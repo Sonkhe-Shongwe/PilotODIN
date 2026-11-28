@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
-    "parent_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
-    "previous_snapshot_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
-    "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
-    "state": "PREPARED",
+    "parent_sha": "ad393b33fa1df4cb9dbef08fd77632aab921d479",
+    "previous_snapshot_sha": "ad393b33fa1df4cb9dbef08fd77632aab921d479",
+    "scope": "Actual source test regression correction and verified 28/28 Windows pass",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
-      "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
-      "start_line": 1614,
-      "end_line": 1618
+      "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
+      "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
+      "start_line": 1620,
+      "end_line": 1624
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Functional use and exact activation prerequisites remain, owner execution approval now recorded and unused; existing source regression authorised and prepared without application acquisition.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Run corrected canonical wheelhouse fixture regression; reconcile actual outcome, then complete exact pre-use disposition and functional activation within existing approval.",
+    "blocker": "Consolidated functional run approved but exact dependency-use disposition and activation not yet complete: actual selected numerical/ReportLab pre-use rights and evidence, primary font SHA256, compatible Windows tools and patched Linux Chrome. Source regression 28/28 passed; no further source diagnostic rerun absent relevant change.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Proceed under already recorded consolidated owner execution authority (no duplicate approval). Reuse corrected b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4 and 28/28 Windows source result, complete only existing concrete pre-use checks and exact activation, then execute Windows followed by Linux within approved caps. Fix demonstrated failures only; no speculative workstreams or additional acceptance gates.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
+        "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
+        "start_line": 1620,
+        "end_line": 1624
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
@@ -302,61 +309,17 @@
   },
   "operation": {
     "id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
-    "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
-    "intended_paths": [
-      ".github/workflows/c5-functional-source-regression-once.yml",
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
-    ],
-    "authority_ref": {
-      "ordinary": "Existing routine scoped source/synthetic CI; latest owner authorises testing and corrections.",
-      "owner_statement": "I approve the previously proposed consolidated C5 closure execution batch under DEV-VM-01, including its exact resource limits and existing security, licensing and acceptance boundaries. Proceed with execution preparation, testing and authorised corrections. No further speculative verification.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "3c67e5435ca494727e7ac6c4f0c327a7a0e47a84",
-        "anchor": "29-november--consolidated-c5-execution-authorisation-and-existing-source-regression-write-ahead",
-        "start_line": 1596,
-        "end_line": 1600
-      }
-    },
-    "binding": {
-      "source_sha": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
-      "source_tree": "d0733a6846561993a6365db8b49cc8bc061c01d7",
-      "workflow": {
-        "path": ".github/workflows/c5-functional-source-regression-once.yml",
-        "blob": "bd1d03eb5041cfed02fddb02471a481b5d358b8b"
-      },
-      "activation_message": "ci(c5): verify canonical wheelhouse fixture [C5-SOURCE-REGRESSION-URI-FIX-20261129]",
-      "limits": {
-        "jobs": 1,
-        "runner": "windows-2022",
-        "attempt": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      },
-      "predecessor": {
-        "activation_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
-        "run_id": 46197848769,
-        "job_id": 141143031328,
-        "tests": 28,
-        "passed": 27,
-        "errors": 1,
-        "outcome": "PIP_IDENTITY",
-        "receipt": {
-          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
-          "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
-          "start_line": 1614,
-          "end_line": 1618
-        }
-      }
-    },
-    "expected_evidence": "Exact source, one Windows job, actual named unittest results or explicit failure; no dependency consumption or acceptance credit.",
-    "recovery": "Check exact HEAD/activation/CI and reconcile before any replay; disarm unique source-only trigger after terminal. Preserve unused consolidated functional approval.",
-    "reconcile_before_retry": false
+    "outcome": "Windows source regression 28/28 passed after two demonstrated source/fixture corrections; exact run 46198011902 job 141143544843; zero application GETs or installs; ordinary source-only activation disarmed. Consolidated execution grant approved and unused.",
+    "reconcile_before_retry": false,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
+      "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
+      "start_line": 1620,
+      "end_line": 1624
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -402,7 +365,22 @@
           },
           "issued_gets": 0,
           "issued_functional_jobs": 0,
-          "correction_candidate": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4"
+          "correction_candidate": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
+          "source_regression": {
+            "source_sha": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
+            "activation_sha": "ad393b33fa1df4cb9dbef08fd77632aab921d479",
+            "run_id": 46198011902,
+            "job_id": 141143544843,
+            "passed": 28,
+            "total": 28,
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
+              "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
+              "start_line": 1620,
+              "end_line": 1624
+            }
+          }
         },
         "reconcile_before_retry": false
       }
@@ -1134,6 +1112,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
+        "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
+        "start_line": 1620,
+        "end_line": 1624
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
