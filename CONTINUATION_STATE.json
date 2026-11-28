@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FIXED-CLOSURE-DOC-AUDIT-20261128",
-    "parent_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
-    "previous_snapshot_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
-    "scope": "Owner-directed active C5 documentation audit and fixed three-milestone scope control",
+    "operation_id": "C5-DEV-VM-01-CORRECTED-PILLOW-DELIVERY-BINDING-20261128",
+    "parent_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
+    "previous_snapshot_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
+    "scope": "Fixed C5 milestone 1: disarmed corrected Pillow delivery, lock/preflight and transport-count binding",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
-      "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
-      "start_line": 1487,
-      "end_line": 1491
+      "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
+      "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
+      "start_line": 1493,
+      "end_line": 1501
     }
   },
   "product": {
@@ -135,9 +135,9 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Milestone 1 in progress: exact corrected Pillow delivery route, applicable internal-development security/rights and compatible tool/browser/lock-manifest binding remain held; use retained evidence and do not reopen established facts or production-only requirements. No functional execution authority.",
+    "blocker": "Milestone 1: conditional paired publisher delivery and corrected lock/manifest candidate now prepared at 240a781a71df547f0993a4dfcf5509d0912dd370. Current Windows route/bytes unobserved, exact applicable internal-use security/rights/notice and managed tool/browser dispositions still held. Actual offline resolution and functional validation pending separate exact authority.",
     "next_action_kind": "PREPARATION",
-    "next_action": "Advance milestone 1 directly: reconcile retained use evidence under C-D09/DEV-VM-01, settle only demonstrated material applicable holds and feasible exact corrected Pillow delivery, then bind compatible graph and one consolidated Windows/Linux execution proposal. No new prerequisites, repeated identity inspections, new assurance frameworks, or standalone speculative research. Report same three milestones and measured delta; if genuinely blocked specify existing criterion, evidence and smallest decision needed. No restricted execution without fresh exact authority.",
+    "next_action": "Complete finite applicable pre-use dispositions under C-D09/DEV-VM-01 using retained S1/S2 facts; use corrected candidate 240a781a71df547f0993a4dfcf5509d0912dd370 and bind only concrete managed tool/browser and exact one-use execution scope. No repeat identity acquisition or standalone delivery probe. Actual compatible installed graph, Windows route and functional tests remain measured requirements of the consolidated Windows-then-Linux batch, no consumption before pre-use clearance or fresh exact execution approval. If truly blocked specify the precise existing requirement and smallest decision or missing evidence.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
@@ -147,6 +147,18 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
         "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
+        "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
+        "start_line": 1493,
+        "end_line": 1501
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+        "blob_sha": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
+        "commit": "240a781a71df547f0993a4dfcf5509d0912dd370"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -192,17 +204,17 @@
     ]
   },
   "operation": {
-    "id": "C5-FIXED-CLOSURE-DOC-AUDIT-20261128",
+    "id": "C5-DEV-VM-01-CORRECTED-PILLOW-DELIVERY-BINDING-20261128",
     "state": "RECONCILED",
-    "starting_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
-    "outcome": "Active C5 policy, navigation, plan/spec precedence and continuation reconciled; same three milestones mandated. No dependency execution or acceptance delta.",
+    "starting_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
+    "outcome": "Official paired publisher upload evidence recovered; exact corrected source-test lock/manifest/driver and receipt binding prepared at 240a781a71df547f0993a4dfcf5509d0912dd370; 17 connector checks PASS, no execution, no acceptance delta.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
-      "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
-      "start_line": 1487,
-      "end_line": 1491
+      "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
+      "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
+      "start_line": 1493,
+      "end_line": 1501
     }
   },
   "authority": {
@@ -782,6 +794,10 @@
       {
         "sha": "2131f6503c98688a5159073597e18b9c724d612b",
         "scope": "Data-only corrected Pillow source-test lock projections and delivery holds; no manifest activation, offline resolver or use."
+      },
+      {
+        "sha": "240a781a71df547f0993a4dfcf5509d0912dd370",
+        "scope": "Disarmed coordinated corrected Pillow source-test locks, preflight historical projection checks, exact publisher route/manifest and request accounting; ten changed paths, 17 connector assertion groups PASS, no source/functional tests run, zero runs, no live workflow/product adoption or execution authority."
       }
     ]
   },
@@ -819,7 +835,8 @@
     "S2 run 46185751142 terminal S2_FONT_STRING after one exact ReportLab transfer (2017267 bytes), 4/4 generated tests passed; no Windows PDFium GET. Font range vs length-cap cause and member not distinguished, detailed evidence unresolved, one-use scope consumed/disarmed; no retry or unused-budget transfer.",
     "Exact Vera duplicate cap refusal reproduced with 25/41 locally hash-matched font members; integrated correction efedd8b untested/disarmed, commercial Type1/Noto and remaining AFM terms plus ReportLab source/cache and Windows PDFium linkage held; new two-wheel proposal awaits fresh authority.",
     "Corrected S2 run 46186791961 passed 13/13 generated tests and 2/2 static inspection rows; exact receipt retained. ReportLab actual use/cache reachability and font terms, PDFium compiled component applicability and corrected Pillow delivery/graph remain held; no general use or acceptance clearance.",
-    "Corrected Pillow inert lock projection 2131f65; 49 rows each, no actual resolver or durable authenticated delivery. ReportLab direct render guards and PDFium generated-only test controls reviewed, not proof of dependency-internal cache/compiled component safety or rights. All use gates retained."
+    "Corrected Pillow inert lock projection 2131f65; 49 rows each, no actual resolver or durable authenticated delivery. ReportLab direct render guards and PDFium generated-only test controls reviewed, not proof of dependency-internal cache/compiled component safety or rights. All use gates retained.",
+    "Corrected source-test candidate 240a781a71df547f0993a4dfcf5509d0912dd370: Linux publisher route historically exact-body verified; paired Windows publisher upload confirmed, versioned Windows delivery proposed not observed; mutable URLs require exact independently measured wheel SHA256/size before any use. Both locks and request accounting rebound, no actual current transport, resolver, source test, tool/browser or functional verification. Applicable pre-use security/rights remain held; no fresh grant."
   ],
   "context": {
     "protocol": {
@@ -894,6 +911,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
+        "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
+        "start_line": 1493,
+        "end_line": 1501
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
