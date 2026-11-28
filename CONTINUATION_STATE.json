@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-SOURCE-REGRESSION-20261129",
-    "parent_sha": "83058820d0b54c7abdc34a53a279c3225778c3fe",
-    "previous_snapshot_sha": "83058820d0b54c7abdc34a53a279c3225778c3fe",
+    "operation_id": "C5-SOURCE-REGRESSION-FIX1-20261129",
+    "parent_sha": "a4d8d261ddb7f970636316d115281348760ba265",
+    "previous_snapshot_sha": "a4d8d261ddb7f970636316d115281348760ba265",
     "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
     "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "3c67e5435ca494727e7ac6c4f0c327a7a0e47a84",
-      "anchor": "29-november--consolidated-c5-execution-authorisation-and-existing-source-regression-write-ahead",
-      "start_line": 1596,
-      "end_line": 1600
+      "blob_sha": "c6d7932070f5ab83bb68f1605c9ad78106fc2c8b",
+      "anchor": "29-november--source-regression-zero-job-syntax-refusal-corrected",
+      "start_line": 1602,
+      "end_line": 1606
     }
   },
   "product": {
@@ -137,12 +137,19 @@
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
     "blocker": "Functional use and exact activation prerequisites remain, owner execution approval now recorded and unused; existing source regression authorised and prepared without application acquisition.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Run existing zero-acquisition source regression against exact candidate; reconcile and disarm; correct demonstrated implementation/test failures. Complete existing pre-use checks and exact consolidated execution binding under recorded approval, no repeated owner approval or speculative criteria.",
+    "next_action": "Run corrected source regression after independently reproduced zero-job YAML syntax failure; reconcile actual results and correct demonstrated failures. Preserve unused approved consolidated functional scope and pre-use conditions.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c6d7932070f5ab83bb68f1605c9ad78106fc2c8b",
+        "anchor": "29-november--source-regression-zero-job-syntax-refusal-corrected",
+        "start_line": 1602,
+        "end_line": 1606
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3c67e5435ca494727e7ac6c4f0c327a7a0e47a84",
@@ -280,9 +287,9 @@
     ]
   },
   "operation": {
-    "id": "C5-SOURCE-REGRESSION-20261129",
+    "id": "C5-SOURCE-REGRESSION-FIX1-20261129",
     "state": "PREPARED",
-    "starting_sha": "83058820d0b54c7abdc34a53a279c3225778c3fe",
+    "starting_sha": "a4d8d261ddb7f970636316d115281348760ba265",
     "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
     "intended_paths": [
       ".github/workflows/c5-functional-source-regression-once.yml",
@@ -305,9 +312,9 @@
       "source_tree": "1b3ab4333ea2df2b14332c20c8ab5cda39cdc979",
       "workflow": {
         "path": ".github/workflows/c5-functional-source-regression-once.yml",
-        "blob": "9983038c186990e3f6f98d8198e2bf38a1025352"
+        "blob": "2b1d01eefa1a25b35fc764f251b87819b4be5c68"
       },
-      "activation_message": "ci(c5): run existing dependency-free source regression once [C5-SOURCE-REGRESSION-20261129]",
+      "activation_message": "ci(c5): run existing dependency-free source regression corrected [C5-SOURCE-REGRESSION-FIX1-20261129]",
       "limits": {
         "jobs": 1,
         "runner": "windows-2022",
@@ -315,6 +322,19 @@
         "minutes": 5,
         "application_gets": 0,
         "installations": 0
+      },
+      "predecessor": {
+        "activation_sha": "a4d8d261ddb7f970636316d115281348760ba265",
+        "run_id": 46197485535,
+        "jobs": 0,
+        "outcome": "YAML_SYNTAX_REFUSAL",
+        "receipt": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "c6d7932070f5ab83bb68f1605c9ad78106fc2c8b",
+          "anchor": "29-november--source-regression-zero-job-syntax-refusal-corrected",
+          "start_line": 1602,
+          "end_line": 1606
+        }
       }
     },
     "expected_evidence": "Exact source, one Windows job, actual named unittest results or explicit failure; no dependency consumption or acceptance credit.",
@@ -1088,6 +1108,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c6d7932070f5ab83bb68f1605c9ad78106fc2c8b",
+        "anchor": "29-november--source-regression-zero-job-syntax-refusal-corrected",
+        "start_line": 1602,
+        "end_line": 1606
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3c67e5435ca494727e7ac6c4f0c327a7a0e47a84",
