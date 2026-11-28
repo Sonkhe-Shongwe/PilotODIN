@@ -1,34 +1,11 @@
-name: C5 existing dependency-free source regression (one attempt)
+name: C5 source regression once (disarmed)
 on:
-  push:
-    branches: [feature/live-dev-workspace-20261023]
-    paths:
-      - '.github/workflows/c5-functional-source-regression-once.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  source-regression:
-    if: >-
-      ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.head_commit.message == 'ci(c5): run existing dependency-free source regression corrected [C5-SOURCE-REGRESSION-FIX1-20261129]' }}
+  disarmed:
+    if: ${{ false }}
     runs-on: windows-2022
-    timeout-minutes: 5
-    env:
-      CI: 'true'
-      PYTHONNOUSERSITE: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ed2f7e98c30b90ad6c2041b7462e09b35b67ab74
-          persist-credentials: false
-      - name: Existing four generated regression modules, cached interpreter only
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD).Trim() -ne 'ed2f7e98c30b90ad6c2041b7462e09b35b67ab74') { throw 'Wrong source checkout' }
-          $python = Join-Path $env:RUNNER_TOOL_CACHE 'Python\3.11.9\x64\python.exe'
-          if (-not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Exact cached interpreter unavailable; no fallback or download' }
-          & $python -I -B -c "import sys,platform; assert sys.implementation.name=='cpython' and sys.version_info[:3]==(3,11,9) and sys.maxsize==9223372036854775807; print(platform.python_version())"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $python -B -m unittest -v qa.c5_managed_dev.test_functional_driver qa.c5_managed_dev.test_python_stage qa.c5_managed_dev.test_validation_coordinator qa.c5_managed_dev.test_validation_witnesses
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: exit 1
