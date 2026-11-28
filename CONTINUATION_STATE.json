@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
-    "parent_sha": "ad393b33fa1df4cb9dbef08fd77632aab921d479",
-    "previous_snapshot_sha": "ad393b33fa1df4cb9dbef08fd77632aab921d479",
-    "scope": "Actual source test regression correction and verified 28/28 Windows pass",
-    "state": "RECONCILED",
+    "operation_id": "C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129",
+    "parent_sha": "9202f109ae3da6450992e4f4024981724f1ec841",
+    "previous_snapshot_sha": "9202f109ae3da6450992e4f4024981724f1ec841",
+    "scope": "One finite data-only pre-use evidence operation under latest C5-specific full delegated authority; exact primary Noto source and 3 selected Windows numerical wheels, 4 direct HTTPS GETs, 59594891 accepted body bytes, 10 minutes, one nonroot disposable Ubuntu24.04 job attempt 1, zero redirects/retries/installation/import/native execution/raw asset publication. Existing approved 178 GET/457977439-byte functional budget unchanged and unused; no expansion of that batch or use clearance.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
-      "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
-      "start_line": 1620,
-      "end_line": 1624
+      "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+      "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+      "start_line": 1626,
+      "end_line": 1630
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Consolidated functional run approved but exact dependency-use disposition and activation not yet complete: actual selected numerical/ReportLab pre-use rights and evidence, primary font SHA256, compatible Windows tools and patched Linux Chrome. Source regression 28/28 passed; no further source diagnostic rerun absent relevant change.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Proceed under already recorded consolidated owner execution authority (no duplicate approval). Reuse corrected b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4 and 28/28 Windows source result, complete only existing concrete pre-use checks and exact activation, then execute Windows followed by Linux within approved caps. Fix demonstrated failures only; no speculative workstreams or additional acceptance gates.",
+    "blocker": "Four actual missing input facts being resolved under C5 owner-delegated authority; full functional execution still subject to pre-use and exact binding.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Execute four exact data-only inputs operation once; reconcile actual results and disarm, complete existing applicable use dispositions, tool/browser and exact consolidated functional binding under owner C5 authority.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+        "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+        "start_line": 1626,
+        "end_line": 1630
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
@@ -308,18 +315,58 @@
     ]
   },
   "operation": {
-    "id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
-    "outcome": "Windows source regression 28/28 passed after two demonstrated source/fixture corrections; exact run 46198011902 job 141143544843; zero application GETs or installs; ordinary source-only activation disarmed. Consolidated execution grant approved and unused.",
-    "reconcile_before_retry": false,
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
-      "anchor": "29-november--windows-existing-source-regression-28-of-28-pass-and-disarm",
-      "start_line": 1620,
-      "end_line": 1624
-    }
+    "id": "C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129",
+    "state": "PREPARED",
+    "starting_sha": "9202f109ae3da6450992e4f4024981724f1ec841",
+    "scope": "One finite data-only pre-use evidence operation under latest C5-specific full delegated authority; exact primary Noto source and 3 selected Windows numerical wheels, 4 direct HTTPS GETs, 59594891 accepted body bytes, 10 minutes, one nonroot disposable Ubuntu24.04 job attempt 1, zero redirects/retries/installation/import/native execution/raw asset publication. Existing approved 178 GET/457977439-byte functional budget unchanged and unused; no expansion of that batch or use clearance.",
+    "intended_paths": [
+      ".github/workflows/c5-dev-vm-01-four-missing-inputs-once.yml",
+      "CONTINUATION_STATE.json",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+    ],
+    "authority_ref": {
+      "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
+      "date": "2026-11-29",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+        "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+        "start_line": 1626,
+        "end_line": 1630
+      }
+    },
+    "binding": {
+      "source_sha": "976d131c3e28eddb6c060a8be1d26e8e7f84ba26",
+      "source_tree": "b79af6b51d09e912fa1784e3fa4c0863be69a583",
+      "manifest_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
+      "script": {
+        "path": "qa/c5_managed_dev/dev_vm_01_four_missing_inputs.py",
+        "blob": "e2ef7cb4cde78f08e2a27480a5dc7e62410ab4d7"
+      },
+      "marker": {
+        "path": "qa/c5_managed_dev/APPROVAL_DEV_VM_01_FOUR_INPUTS_20261129.json",
+        "blob": "0a4ab7f90754bff2e902adf37678c52a0c07fbdd"
+      },
+      "workflow": {
+        "path": ".github/workflows/c5-dev-vm-01-four-missing-inputs-once.yml",
+        "blob": "ce28feac7fbf5fb416a1ed716a95db632bb67d54"
+      },
+      "activation_message": "ci(c5): resolve exact four missing pre-use inputs [C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129]",
+      "limits": {
+        "jobs": 1,
+        "runner": "ubuntu-24.04",
+        "minutes": 10,
+        "attempt": 1,
+        "max_gets": 4,
+        "max_body_bytes": 59594891,
+        "redirects": 0,
+        "retries": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Exact one job, attempt 1; at most four independently pinned data acquisitions and primary SHA256/Windows component and notice facts or explicit partial refusal; no use clearance.",
+    "recovery": "Check live HEAD, exact run/job/attempt and output before any further action; reconcile and disarm unique owned workflow. No retry, retain unused original consolidated functional approval.",
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -380,6 +427,64 @@
               "start_line": 1620,
               "end_line": 1624
             }
+          },
+          "delegated_c5_authority": {
+            "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
+            "date": "2026-11-29",
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+              "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+              "start_line": 1626,
+              "end_line": 1630
+            }
+          }
+        },
+        "reconcile_before_retry": false
+      },
+      {
+        "id": "C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129",
+        "state": "APPROVED",
+        "source_sha": "976d131c3e28eddb6c060a8be1d26e8e7f84ba26",
+        "scope": "One finite data-only pre-use evidence operation under latest C5-specific full delegated authority; exact primary Noto source and 3 selected Windows numerical wheels, 4 direct HTTPS GETs, 59594891 accepted body bytes, 10 minutes, one nonroot disposable Ubuntu24.04 job attempt 1, zero redirects/retries/installation/import/native execution/raw asset publication. Existing approved 178 GET/457977439-byte functional budget unchanged and unused; no expansion of that batch or use clearance.",
+        "owner_authority_ref": {
+          "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
+          "date": "2026-11-29",
+          "receipt": {
+            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+            "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+            "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+            "start_line": 1626,
+            "end_line": 1630
+          }
+        },
+        "binding": {
+          "source_sha": "976d131c3e28eddb6c060a8be1d26e8e7f84ba26",
+          "source_tree": "b79af6b51d09e912fa1784e3fa4c0863be69a583",
+          "manifest_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
+          "script": {
+            "path": "qa/c5_managed_dev/dev_vm_01_four_missing_inputs.py",
+            "blob": "e2ef7cb4cde78f08e2a27480a5dc7e62410ab4d7"
+          },
+          "marker": {
+            "path": "qa/c5_managed_dev/APPROVAL_DEV_VM_01_FOUR_INPUTS_20261129.json",
+            "blob": "0a4ab7f90754bff2e902adf37678c52a0c07fbdd"
+          },
+          "workflow": {
+            "path": ".github/workflows/c5-dev-vm-01-four-missing-inputs-once.yml",
+            "blob": "ce28feac7fbf5fb416a1ed716a95db632bb67d54"
+          },
+          "activation_message": "ci(c5): resolve exact four missing pre-use inputs [C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129]",
+          "limits": {
+            "jobs": 1,
+            "runner": "ubuntu-24.04",
+            "minutes": 10,
+            "attempt": 1,
+            "max_gets": 4,
+            "max_body_bytes": 59594891,
+            "redirects": 0,
+            "retries": 0,
+            "installations": 0
           }
         },
         "reconcile_before_retry": false
@@ -994,6 +1099,10 @@
       {
         "sha": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
         "scope": "Correct Windows canonical wheelhouse URI in existing test fixture and add wrong-wheel negative control; unchanged production verifier."
+      },
+      {
+        "sha": "976d131c3e28eddb6c060a8be1d26e8e7f84ba26",
+        "scope": "Exact four missing pre-use input facts only, no package execution or raw upload, one-use candidate bound to separate approved scope."
       }
     ]
   },
@@ -1112,6 +1221,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+        "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+        "start_line": 1626,
+        "end_line": 1630
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "27a6eb07630b410b92fc7fb7c75d50041a43d17e",
