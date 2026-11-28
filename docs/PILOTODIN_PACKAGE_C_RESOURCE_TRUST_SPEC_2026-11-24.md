@@ -1,5 +1,7 @@
 # PilotODIN | Package C integrated resource and trust implementation specification
 
+**Current C5 route (28 November):** [Owner-directed fixed closure scope](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-fixed-c5-closure-scope) and [live state](../CONTINUATION_STATE.json) govern all current C5 sequencing. The original eight-row checklist and substantive safety requirements remain unchanged. Apply C-D09/DEV-VM-01 only within their exact scope; older independent hosted runtime-tree, per-notice inventory and containment methods are historical where superseded, not additional blockers. Only three milestones, no repeated completed inspections or new acceptance gates.
+
 ## 27 November 2026 | Owner-approved C-D09: proportionate development assurance
 
 Owner explicitly approved [exact proposal 2cbed51](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/2cbed51061b61bdeb764b5e179f873c62f06f73e/docs/C5_PROPORTIONALITY_REVIEW_2026-11-27.md), stating: "I approve C-D09 as proposed in checkpoint 2cbed51, including the explicitly limited managed-development bootstrap trust boundary and its residual provider risk. Preserve all product acceptance requirements, application dependency integrity, applicable licence obligations and execution restrictions. Record the decision and prepare the consolidated validation candidate."

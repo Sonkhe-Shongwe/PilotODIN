@@ -128,3 +128,17 @@ Owner supplied the exact GitHub source ZIP at the section 7 checkpoint. Prior lo
 | Repeated current facts and read list | One canonical directive, official score unchanged; compact live read list. Previous references preserved at exact parent. |
 
 **Publication plan:** only the nine existing previously trigger-audited paths in compare fdceaabaa37a78eb6e6f1fc48d437c63256204cc...4a314409968e21fa77c42636c8c6bfa80beba374. Current workflow inventory compared against 120 prior; all 118 common unchanged, 12 changed/new checked at exact HEAD: ten dispatch-only literal false and P2/P4 source/QA filters exclude all nine paths. No new workflow or marker. Non-force expected HEAD; verify exact changed paths, complete workflow identity, unchanged product and score, reference existence, no queued/running CI. Reuse original acceptance evidence, not new qualifying test. [Universal Local AI directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#28-november--universal-local-ai-directive).
+
+## 12. Fixed C5 closure scope audit (28 November 2026)
+
+Reviewed exact live parent d5f1aa5d505491a8801c9bfa42a514de336b12d0 and owner instruction to report the same three closure milestones on every next, with no additions. Scope is active canonical C5 documents, entry routes, and applicable historical plan/spec precedence, not a recertification of every archived Markdown file, upstream link, owner-held master document or product source. Findings and corrections:
+
+| Finding | Correction |
+| --- | --- |
+| README and index still promoted V2 / obsolete inspection and containment routes | Point directly to current V3/DEV-VM-01 and fixed owner scope; preserve old history in Git. |
+| 27 November completion plan and C5/Package C specs could be read as requiring superseded independent runtime-tree, universal notice inventory or privileged custody methods | Add explicit current precedence notes; retain original eight checklist rows and historical text. |
+| Entry point, protocol and continuation state did not mandate the owner's three fixed milestones | Record binding policy, make it the primary current route; state owns progress, every next advances first incomplete milestone and reports actual change only. |
+| Old roadmap and handoff references could compete with live state | Refresh roadmap and discovery pointers; existing compatibility routes/historical archives remain intact. |
+| Latest targeted facts and corrected lock projections could be reopened as generic inspection work | Preserve exact receipts and detached candidate references; completed facts are not reacquisition tasks. |
+
+Official eight-row C5 acceptance checklist unchanged (4/8), source 14/17, P4 14/20, D 0/2. No new acceptance criteria, no execution authority, no policy weakening, no product/dependency/workflow change. Current first milestone is dependency readiness; consolidated Windows/Linux functional validation and correct/integrate/close remain pending. Remaining security/rights/delivery/compatibility requirements are only those demonstrably applicable to the exact intended development use. Owner-local uninspected; all previous evidence and native/release boundaries preserved.

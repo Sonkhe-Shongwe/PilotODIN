@@ -1,5 +1,9 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
+## 28 November | Fixed C5 closure milestones
+
+The [owner-directed fixed C5 closure scope](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-fixed-c5-closure-scope) is the current delivery and reporting contract. Only three milestones: **1. Finalise dependency readiness; 2. Execute consolidated functional validation; 3. Correct, integrate and close C5.** Follow the first incomplete milestone in [live state](../CONTINUATION_STATE.json); no new milestones or acceptance criteria. Existing targeted inspection receipts are complete and must be reused, with only applicable material pre-use issues and corrected delivery/binding outstanding. The original disarmed batch below is historical preparation, not an instruction to repeat its 24-artifact inspection. C-D09/DEV-VM-01 proportionate methods govern; older V2 NO-GO and alternative routes are historical for C5. DLA, D/G2/E2 and release work remain separate; preserve every original safety and authority boundary.
+
 ## 28 November | PRODUCT-FIRST V3 Directive 01: DEV-VM-01 adopted
 
 The owner expressly approved the development-only [DEV-VM-01 policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01). This supersedes the earlier V2 NO-GO evidence-method requirement for independent complete hosted development-job containment/settlement and privileged cross-UID custody **only** in approved synthetic disposable development CI. It does not assert equivalent independent proof, erase failed operations, or alter any native/physical/production requirements. C-D09 dependency, rights, security, tool identity and compatible graph controls remain. No standing execution grant.

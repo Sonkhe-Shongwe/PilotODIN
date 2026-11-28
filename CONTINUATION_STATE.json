@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-DEV-VM-01-S2-APPLICABILITY-AND-LOCK-PREP-20261128",
-    "parent_sha": "daf0fc445ee42901ca7e03bdaec3591905a987cb",
-    "previous_snapshot_sha": "daf0fc445ee42901ca7e03bdaec3591905a987cb",
-    "scope": "Review targeted static facts against scoped actual product/QA sources; prepare inert corrected Pillow lock projections",
+    "operation_id": "C5-FIXED-CLOSURE-DOC-AUDIT-20261128",
+    "parent_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
+    "previous_snapshot_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
+    "scope": "Owner-directed active C5 documentation audit and fixed three-milestone scope control",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "83bac3ff13e94550753ba899a95704e6d2259d42",
-      "anchor": "28-november--dev-vm-01-s2-applicability-review-and-corrected-pillow-lock-projections",
-      "start_line": 1473,
-      "end_line": 1485
+      "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
+      "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
+      "start_line": 1487,
+      "end_line": 1491
     }
   },
   "product": {
@@ -134,16 +134,41 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
-    "scope": "S2 review of actual S1 facts at exact receipt blob 02ce4c6d821bae913691d0a5501fe516df2fd908 and conditional dependency overlays targeting bb46e49; complete exact applicable pre-use and consolidated Windows/Linux regression preparation.",
-    "blocker": "Corrected inert locks prepared; no durable corrected Pillow delivery route or actual resolver, exact ReportLab internal cache/eval reachability and rights, Windows PDFium publisher build applicability and other per-profile security/rights/tool/browser dispositions remain held.",
+    "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
+    "blocker": "Milestone 1 in progress: exact corrected Pillow delivery route, applicable internal-development security/rights and compatible tool/browser/lock-manifest binding remain held; use retained evidence and do not reopen established facts or production-only requirements. No functional execution authority.",
     "next_action_kind": "PREPARATION",
-    "next_action": "Complete finite use-specific applicability review using retained source/publisher evidence (ReportLab direct cache/loader/control-flow and rights, Windows PDFium publisher build/compiled-component scope, other per-profile holds), determine feasible corrected Pillow authenticated delivery route, prepare coordinated exact graph/guard rebind and distinct owner decision where required. No repeat identity acquisition or live lock cutover; no restricted execution without fresh exact authority.",
+    "next_action": "Advance milestone 1 directly: reconcile retained use evidence under C-D09/DEV-VM-01, settle only demonstrated material applicable holds and feasible exact corrected Pillow delivery, then bind compatible graph and one consolidated Windows/Linux execution proposal. No new prerequisites, repeated identity inspections, new assurance frameworks, or standalone speculative research. Report same three milestones and measured delta; if genuinely blocked specify existing criterion, evidence and smallest decision needed. No restricted execution without fresh exact authority.",
     "after": [
-      "Verify consolidated functional Windows/Linux synthetic stages only when applicable pre-use and exact authority satisfied; no auto-use or live merge.",
-      "Close C5 and award only qualifying original evidence; all six P4 and native D/G2/E2/8GB/Gate C requirements preserved.",
-      "DLA parked; P5/installer/release remain unauthorised."
+      "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
+      "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
+        "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
+        "start_line": 1487,
+        "end_line": 1491
+      },
+      {
+        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+        "blob_sha": "a4aee07310442bb6adaddd14be374a05d5d97412",
+        "anchor": "28-november--fixed-c5-closure-milestones"
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_COMPLETION_PLAN_2026-11-27.md",
+        "blob_sha": "97cae185b39cab9e18f368fd204bd41ba5ba8326"
+      },
+      {
+        "path": "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
+        "blob_sha": "3ebf3cdd19d61706cdb68599f1539da03b10cd13",
+        "anchor": "owner-approved-c5-delivery-checklist-26-november-2026"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "83bac3ff13e94550753ba899a95704e6d2259d42",
@@ -157,162 +182,27 @@
         "commit": "2131f6503c98688a5159073597e18b9c724d612b"
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8c68635c76a34f0c82c081c2a39b6a1940e0f836",
-        "anchor": "28-november--dev-vm-01-corrected-s2-static-inspection-pass-and-disarm",
-        "start_line": 1463,
-        "end_line": 1471
-      },
-      {
         "path": "docs/C5_DEV_VM_01_S2_CORRECTED_RECEIPT_46186791961.json",
         "blob_sha": "b4c6e8df4da63b20bc648546e42ba633ddf0fd74"
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "bce55ffddb7de7932684afc3d4017867e3c84d08",
-        "anchor": "28-november--dev-vm-01-fresh-corrected-s2-static-inspection-write-ahead",
-        "start_line": 1459,
-        "end_line": 1461
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "9d13d2cbe7fb3e04617bc60caa054f9fe2df96b4",
-        "anchor": "28-november--dev-vm-01-s2-font-refusal-reproduced-and-disarmed-correction",
-        "start_line": 1421,
-        "end_line": 1457
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f961c24823224e603388cf2e57fd8c13c3fdec0f",
-        "anchor": "28-november--dev-vm-01-s2-targeted-inspection-terminal-refusal-and-disarm",
-        "start_line": 1409,
-        "end_line": 1419
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8cec1525f13f1dc5a8a10691490899c48e43f148",
-        "anchor": "28-november--dev-vm-01-s2-targeted-two-wheel-write-ahead",
-        "start_line": 1405,
-        "end_line": 1407
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "9a25c202e37b64be90e5046b40b9303ecc467d68",
-        "anchor": "28-november--dev-vm-01-s2-two-wheel-static-source-prepared",
-        "start_line": 1399,
-        "end_line": 1403
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "be38a5615cf59d2214a8f2d150bc0a7fa0bdd29b",
-        "anchor": "28-november--dev-vm-01-corrected-windows-pillow-artifact-inspected",
-        "start_line": 1391,
-        "end_line": 1397
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "75d9ffe463487f1278cf249710f8084594e52687",
-        "anchor": "28-november--dev-vm-01-affected-pillow-projection-hold-and-finite-evidence-decision",
-        "start_line": 1381,
-        "end_line": 1389
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "0468e4353c1a0779b7cda867e972919e8a51ee5d",
-        "anchor": "28-november--dev-vm-01-pdfium-notice-discrepancy-resolved-and-remaining-actual-use-holds",
-        "start_line": 1331,
-        "end_line": 1379
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "cd33d37205c4d6d06a0ba98edee616dbacbdb508",
-        "anchor": "28-november--dev-vm-01-disarmed-functional-driver-and-windows-first-workflow",
-        "start_line": 1323,
-        "end_line": 1329
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "fb198aa09b6fbfc05f0bd4a99d87604f4032409b",
-        "anchor": "28-november--dev-vm-01-consolidated-held-source-overlay-and-input-binding",
-        "start_line": 1315,
-        "end_line": 1321
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5dd4d862f19f997206c1b972a48cf89415fd7d78",
-        "anchor": "28-november--dev-vm-01-c5-closure-focus-and-font-witness-rebind",
-        "start_line": 1307,
-        "end_line": 1313
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "6d157d1ec210a6eed43ac94047072cee926235d8",
-        "anchor": "28-november--dev-vm-01-mounted-dataset-version-transition-test-source",
-        "start_line": 1299,
-        "end_line": 1305
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "de38145ce1f823a81bc6cb13fa6c70b3cb7ad200",
-        "anchor": "28-november--dev-vm-01-s2-exact-static-projections-and-mounted-test-source",
-        "start_line": 1289,
-        "end_line": 1297
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "65f8eaadd83abc5ec3fdcc9cf8a15e75061a8604",
-        "anchor": "28-november--dev-vm-01-s1-static-inspection-pass-and-disarm",
-        "start_line": 1283,
-        "end_line": 1287
-      },
-      {
         "path": "docs/C5_DEV_VM_01_S1_RECEIPT_46174130791.json",
         "blob_sha": "02ce4c6d821bae913691d0a5501fe516df2fd908"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "anchor": "28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "anchor": "28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01"
-      },
-      {
-        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "anchor": "28-november--product-first-v3-directive-01-dev-vm-01-adopted"
-      },
-      {
-        "path": "docs/C5_CONSOLIDATED_COMPLETION_PLAN_2026-11-27.md"
-      },
-      {
-        "path": "qa/c5_managed_dev/validation_inputs_20261127.json",
-        "blob_sha": "872bdfd04f320267e39a5aef29fe19b8929f7cbd"
-      },
-      {
-        "path": "qa/c5_managed_dev/pdfium_use_candidate_20261127.json",
-        "blob_sha": "7d89ba820429b2005f7a70cc1b5ed1415f7b1161"
-      },
-      {
-        "path": "qa/c5_managed_dev/validation_workflow.DRAFT.yml",
-        "blob_sha": "d537e518401b2397d748334b0de65131de8a705d"
-      },
-      {
-        "path": "docs/PROJECT_STATUS_CURRENT.md"
       }
     ]
   },
   "operation": {
-    "id": "C5-DEV-VM-01-S2-APPLICABILITY-AND-LOCK-PREP-20261128",
+    "id": "C5-FIXED-CLOSURE-DOC-AUDIT-20261128",
     "state": "RECONCILED",
-    "starting_sha": "daf0fc445ee42901ca7e03bdaec3591905a987cb",
-    "outcome": "Scoped ReportLab/PDFium applicability reviewed; residual internal-use rights/security and delivery held. Two exact 49-row proposed locks, 48 unchanged per profile; no active change, no new acquisition or acceptance.",
+    "starting_sha": "d5f1aa5d505491a8801c9bfa42a514de336b12d0",
+    "outcome": "Active C5 policy, navigation, plan/spec precedence and continuation reconciled; same three milestones mandated. No dependency execution or acceptance delta.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "83bac3ff13e94550753ba899a95704e6d2259d42",
-      "anchor": "28-november--dev-vm-01-s2-applicability-review-and-corrected-pillow-lock-projections",
-      "start_line": 1473,
-      "end_line": 1485
+      "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
+      "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
+      "start_line": 1487,
+      "end_line": 1491
     }
   },
   "authority": {
@@ -1004,6 +894,23 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "9c18539ad8e33e87b3541d07393584fd6d5a712d",
+        "anchor": "28-november--owner-directed-fixed-three-milestone-c5-closure-documentation-audit",
+        "start_line": 1487,
+        "end_line": 1491
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
+        "blob_sha": "5bb818669f86701a3d376302bc3777d82738fdda",
+        "anchor": "12-fixed-c5-closure-scope-audit-28-november-2026"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "83bac3ff13e94550753ba899a95704e6d2259d42",
