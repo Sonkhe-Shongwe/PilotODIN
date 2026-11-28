@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
-    "parent_sha": "43b3dda7aa9ac1a29ffc8184dfa093d1d0040d86",
-    "previous_snapshot_sha": "43b3dda7aa9ac1a29ffc8184dfa093d1d0040d86",
-    "scope": "Separate exact one SciPy data-only standard-tool diagnostic after custom PE reader refusal, under C5 delegated owner authority; one direct GET, 36607512 bytes, one Ubuntu24.04 job, 10 minutes, attempt 1, zero retries/redirects/install/import/native candidate execution/raw publication. Prior consumed four-input scope not replayed; original 178 GET/457977439-byte functional grant remains unchanged and unused.",
-    "state": "PREPARED",
+    "parent_sha": "ba30ef4834c81f0a94cd1ffcb996da4fa69a0f14",
+    "previous_snapshot_sha": "ba30ef4834c81f0a94cd1ffcb996da4fa69a0f14",
+    "scope": "Actual SciPy standard tool package compatibility refusal; preserve evidence and stop isolated diagnostic repeats",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "40cebcd6c3ae8227fc0d7b19bf0b3b9be6ac97cf",
-      "anchor": "29-november--correct-specific-scipy-diagnostic-failure-with-standard-pe-tooling",
-      "start_line": 1640,
-      "end_line": 1642
+      "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
+      "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
+      "start_line": 1644,
+      "end_line": 1648
     }
   },
   "product": {
@@ -133,16 +133,27 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Primary font expected SHA256 resolved (6/6), Windows NumPy/scikit-learn actual component facts recovered; SciPy PE size refusal remains, applicable internal-use dispositions, compatible tools/browser and exact activation outstanding. Existing owner approval active and unused.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Run exact one SciPy standard-tool static diagnostic, reconcile/disarm and complete existing pre-use dispositions and functional binding; no repeated completed inspections.",
+    "blocker": "Existing pre-use conditions still unresolved: SciPy exact Windows component/notice/linkage and hosted tool compatibility; internal-use dispositions and patched browser/activation. Primary Noto expected SHA256 6/6, NumPy/scikit-learn Windows static component facts recovered, Windows source regression 28/28 passed. Both standalone diagnostics consumed/disarmed; no functional execution issued.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Under recorded full C5 owner authority and unused consolidated approval, stop standalone repeats. Resolve compatible managed tool identity BEFORE network transfer from authoritative provider/actual evidence; incorporate remaining finite applicable pre-use conditions into same authenticated staged functional transaction where existing criteria permit, including SciPy, ReportLab, numerical rights/notice and Chrome route. Bind exact checkout and execute Windows followed by Linux; fix demonstrated defects only, no new acceptance or waiver.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
+        "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
+        "start_line": 1644,
+        "end_line": 1648
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_SCIPY_STANDARD_RECEIPT_46199386708.json",
+        "blob_sha": "a3d13ae0f2dfc8991dca579448bef5adf626769d"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "40cebcd6c3ae8227fc0d7b19bf0b3b9be6ac97cf",
@@ -334,57 +345,17 @@
   },
   "operation": {
     "id": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "43b3dda7aa9ac1a29ffc8184dfa093d1d0040d86",
-    "scope": "Separate exact one SciPy data-only standard-tool diagnostic after custom PE reader refusal, under C5 delegated owner authority; one direct GET, 36607512 bytes, one Ubuntu24.04 job, 10 minutes, attempt 1, zero retries/redirects/install/import/native candidate execution/raw publication. Prior consumed four-input scope not replayed; original 178 GET/457977439-byte functional grant remains unchanged and unused.",
-    "intended_paths": [
-      ".github/workflows/c5-dev-vm-01-scipy-standard-pe-once.yml",
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
-    ],
-    "authority_ref": {
-      "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
-      "date": "2026-11-29",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "40cebcd6c3ae8227fc0d7b19bf0b3b9be6ac97cf",
-        "anchor": "29-november--correct-specific-scipy-diagnostic-failure-with-standard-pe-tooling",
-        "start_line": 1640,
-        "end_line": 1642
-      }
-    },
-    "binding": {
-      "source_sha": "97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc",
-      "source_tree": "e9f0445153c588628cb47cee1c356d832d0e5da1",
-      "manifest_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
-      "script": {
-        "path": "qa/c5_managed_dev/dev_vm_01_scipy_standard_pe.py",
-        "blob": "da9c73ea584930e09c30df1fd4e13ba730a8a545"
-      },
-      "marker": {
-        "path": "qa/c5_managed_dev/APPROVAL_DEV_VM_01_SCIPY_STANDARD_PE_20261129.json",
-        "blob": "845778e721afbffbd76798a1dbd963fe3920f067"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-dev-vm-01-scipy-standard-pe-once.yml",
-        "blob": "31454bc7abae46afdbf8268397321967e1acb3aa"
-      },
-      "activation_message": "ci(c5): inspect SciPy linkage with standard tool [C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129]",
-      "limits": {
-        "jobs": 1,
-        "runner": "ubuntu-24.04",
-        "minutes": 10,
-        "attempt": 1,
-        "max_gets": 1,
-        "max_body_bytes": 36607512,
-        "redirects": 0,
-        "retries": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Exact one job, attempt 1, one exact archive verified and selected DLL linkage and notice facts or explicit refusal; no use clearance.",
-    "recovery": "Check exact live HEAD, run/job/attempt and output; reconcile/disarm unique owned workflow, no replay.",
-    "reconcile_before_retry": false
+    "outcome": "Exact run 46199386708 one job, TOOL_PACKAGE refusal after archive hash gate, no complete facts; disarmed, no retry, original functional approval unused.",
+    "reconcile_before_retry": false,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
+      "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
+      "start_line": 1644,
+      "end_line": 1648
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -465,59 +436,20 @@
             "reserved_gets": 4,
             "accepted_facts_bytes": 22987379,
             "primary_font_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
-          }
-        },
-        "reconcile_before_retry": false
-      },
-      {
-        "id": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
-        "state": "APPROVED",
-        "source_sha": "97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc",
-        "scope": "Separate exact one SciPy data-only standard-tool diagnostic after custom PE reader refusal, under C5 delegated owner authority; one direct GET, 36607512 bytes, one Ubuntu24.04 job, 10 minutes, attempt 1, zero retries/redirects/install/import/native candidate execution/raw publication. Prior consumed four-input scope not replayed; original 178 GET/457977439-byte functional grant remains unchanged and unused.",
-        "owner_authority_ref": {
-          "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
-          "date": "2026-11-29",
-          "receipt": {
-            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "40cebcd6c3ae8227fc0d7b19bf0b3b9be6ac97cf",
-            "anchor": "29-november--correct-specific-scipy-diagnostic-failure-with-standard-pe-tooling",
-            "start_line": 1640,
-            "end_line": 1642
-          }
-        },
-        "binding": {
-          "source_sha": "97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc",
-          "source_tree": "e9f0445153c588628cb47cee1c356d832d0e5da1",
-          "manifest_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
-          "script": {
-            "path": "qa/c5_managed_dev/dev_vm_01_scipy_standard_pe.py",
-            "blob": "da9c73ea584930e09c30df1fd4e13ba730a8a545"
           },
-          "marker": {
-            "path": "qa/c5_managed_dev/APPROVAL_DEV_VM_01_SCIPY_STANDARD_PE_20261129.json",
-            "blob": "845778e721afbffbd76798a1dbd963fe3920f067"
-          },
-          "workflow": {
-            "path": ".github/workflows/c5-dev-vm-01-scipy-standard-pe-once.yml",
-            "blob": "31454bc7abae46afdbf8268397321967e1acb3aa"
-          },
-          "activation_message": "ci(c5): inspect SciPy linkage with standard tool [C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129]",
-          "limits": {
-            "jobs": 1,
-            "runner": "ubuntu-24.04",
-            "minutes": 10,
-            "attempt": 1,
-            "max_gets": 1,
-            "max_body_bytes": 36607512,
-            "redirects": 0,
-            "retries": 0,
-            "installations": 0
+          "preuse_scipy_refusal": {
+            "path": "docs/C5_DEV_VM_01_SCIPY_STANDARD_RECEIPT_46199386708.json",
+            "blob_sha": "a3d13ae0f2dfc8991dca579448bef5adf626769d",
+            "run_id": 46199386708,
+            "complete": 0,
+            "reserved_gets": 1,
+            "accepted_facts_bytes": 0
           }
         },
         "reconcile_before_retry": false
       }
     ],
-    "consumed_disarmed_count": 72,
+    "consumed_disarmed_count": 73,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -538,19 +470,19 @@
     ],
     "guards": "64 consumed/disarmed, zero active/pending. Latest run 46139755871 terminal CG_SHARED after startup; 88/88 generated tests, original 4/13, B1/4, cleanup unverified, qualification=false. Previous B 46137431814 CGROUP_MOUNT_COUNT and A failures retained. No replay, security weakening, retry-budget expansion or speculative verifier/collector variants. C1/C2 and OWNED_RESOURCE_ENABLED remain false, no fallback. Reduced inspection/custody and original full regressions held, not waived. C-D09 and prior exact development/technical retry bounds remain binding; no change to independent settlement, rights or evidence method until separately approved. V2 preparation only, no implementation, restricted execution, acquisition/installation, workflow activation, native/model/owner-data or phase work. Codespace stop/consumed-variable cleanup unverified; owner-local uninspected/preserved. Prior chronological guard text preserved at immutable parent state bcbceb51dca20baf5b99d4beff5a94037d1abb5b and exact engineering receipts.",
     "last_consumed": {
-      "id": "C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129",
-      "source_sha": "976d131c3e28eddb6c060a8be1d26e8e7f84ba26",
-      "write_ahead_sha": "a4f44eeeb3fd5337f6fefc88b921835344c38cf1",
-      "activation_sha": "eeb5121a703097620f64285a20f150c7caeeaee0",
-      "run_id": 46198930869,
-      "job_id": 141146463608,
-      "outcome": "PARTIAL_STATIC_FACTS_PE_IMPORT_SIZE_REFUSAL",
+      "id": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
+      "source_sha": "97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc",
+      "write_ahead_sha": "1676f6cb090fc876d81afbd17814b557f400f76d",
+      "activation_sha": "ba30ef4834c81f0a94cd1ffcb996da4fa69a0f14",
+      "run_id": 46199386708,
+      "job_id": 141147947318,
+      "outcome": "TOOL_PACKAGE_REFUSAL",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "4c32262b70f0ed122c5682f06afe6a6701dd778a",
-        "anchor": "29-november--actual-primary-font-digest-and-two-windows-numerical-component-receipts",
-        "start_line": 1632,
-        "end_line": 1638
+        "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
+        "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
+        "start_line": 1644,
+        "end_line": 1648
       }
     }
   },
@@ -1252,6 +1184,17 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
+        "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
+        "start_line": 1644,
+        "end_line": 1648
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_SCIPY_STANDARD_RECEIPT_46199386708.json",
+        "blob_sha": "a3d13ae0f2dfc8991dca579448bef5adf626769d"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "40cebcd6c3ae8227fc0d7b19bf0b3b9be6ac97cf",

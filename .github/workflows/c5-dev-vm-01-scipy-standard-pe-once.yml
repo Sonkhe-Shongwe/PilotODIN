@@ -1,34 +1,11 @@
-name: C5 SciPy standard PE facts (one attempt)
+name: C5 SciPy standard PE facts (consumed)
 on:
-  push:
-    branches: [feature/live-dev-workspace-20261023]
-    paths:
-      - '.github/workflows/c5-dev-vm-01-scipy-standard-pe-once.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  scipy-facts:
-    if: >-
-      ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.head_commit.message == 'ci(c5): inspect SciPy linkage with standard tool [C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129]' }}
+  disarmed:
+    if: ${{ false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      CI: 'true'
-      PYTHONNOUSERSITE: '1'
-      PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc
-          fetch-depth: 2
-          persist-credentials: false
-      - name: Exact SciPy static data only
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = '97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc'
-          test "$(git rev-parse HEAD^)" = 'b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4'
-          test "$(id -u)" -ne 0
-          test "$ImageVersion" = '20261122.23.1'
-          /usr/bin/python3.12 -I -B -c 'import platform,sys; assert platform.machine()=="x86_64" and sys.version_info[:3]==(3,12,3)'
-          /usr/bin/python3.12 -I -B qa/c5_managed_dev/dev_vm_01_scipy_standard_pe.py
+      - run: exit 1
