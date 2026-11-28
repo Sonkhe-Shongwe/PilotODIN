@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-DEV-VM-01-TARGET-BINDING-NUMERICAL-APPLICABILITY-20261129",
-    "parent_sha": "67fbd76c4b0c79d354c4cc9b38463b099db7c1c1",
-    "previous_snapshot_sha": "67fbd76c4b0c79d354c4cc9b38463b099db7c1c1",
-    "scope": "Fixed C5 milestone 1: exact owner target overlay binding and specific numerical advisory disposition",
+    "operation_id": "C5-DEV-VM-01-FONT-EXPECTED-SHA256-PARTIAL-20261129",
+    "parent_sha": "d3af4af2bbe6f9604a0efe61ff4da5d3b8150ef9",
+    "previous_snapshot_sha": "d3af4af2bbe6f9604a0efe61ff4da5d3b8150ef9",
+    "scope": "Fixed C5 milestone 1: three exact expected font notice SHA256s and remaining dependency choice",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e62ed813f70ed87caab968e7e70a57f1296d7749",
-      "anchor": "29-november--dev-vm-01-exact-target-overlay-and-numerical-advisory-disposition",
-      "start_line": 1556,
-      "end_line": 1566
+      "blob_sha": "5cac33837adccb827f64b798308d8916b64e7ead",
+      "anchor": "29-november--dev-vm-01-exact-font-notice-digest-evidence-and-remaining-decision",
+      "start_line": 1568,
+      "end_line": 1582
     }
   },
   "product": {
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Milestone 1: ReportLab corrected version/use decision; actual numerical wheel runtime/notice applicability, concrete remaining use/tool/browser/font conditions and reviewed disposition/activation still held. Exact target overlay static reconciliation complete at 6c400a4033909d6a0c342e6af2f1cc416dffefb9. No execution authority.",
-    "next_action_kind": "PREPARATION",
-    "next_action": "Reuse exact readiness candidate 6c400a4033909d6a0c342e6af2f1cc416dffefb9; stop generic readiness reviews and source-binding rechecks. Resolve precise ReportLab choice (official independently pinned 5.1.3 wheel or specifically selected controlled synthetic-only 5.1.2 with applicable proof, no waiver), actual selected numerical wheel component/notice and other concrete remaining conditions, exact reviewed Windows tools and patched Chrome route, six-font staged identities; bind reviewed disposition and execution checkout. Where exact missing evidence or decision cannot be obtained in authorised scope, stop and request it. Fresh exact consolidated approval before execution; no adoption inferred.",
+    "blocker": "ReportLab version/use decision required (corrected official 5.1.3 independently pinned wheel or specifically selected generated-only 5.1.2 applicability route); selected numerical runtime/notice terms, compatible Windows tools and patched Linux Chrome, primary Noto binary SHA256 and staged conditions, reviewed disposition/activation still held. Five of six expected font SHA256 references available; zero newly staged.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain specific ReportLab route decision; recommend controlled generated-only 5.1.2 applicability review for immediate development, corrected 5.1.3 official wheel for product use; no waiver or consumption inferred. Reuse 6c400a4033909d6a0c342e6af2f1cc416dffefb9 and exact notice SHA256s; resolve only remaining specific numerical runtime/notice, Windows tools, patched Chrome and primary Noto binary SHA256 evidence plus existing staged checks. Bind reviewed disposition and exact checkout then seek fresh consolidated Windows-then-Linux execution approval. No repeated generic inspections or speculative prerequisites.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
@@ -147,6 +147,13 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
         "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5cac33837adccb827f64b798308d8916b64e7ead",
+        "anchor": "29-november--dev-vm-01-exact-font-notice-digest-evidence-and-remaining-decision",
+        "start_line": 1568,
+        "end_line": 1582
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -254,17 +261,17 @@
     ]
   },
   "operation": {
-    "id": "C5-DEV-VM-01-TARGET-BINDING-NUMERICAL-APPLICABILITY-20261129",
+    "id": "C5-DEV-VM-01-FONT-EXPECTED-SHA256-PARTIAL-20261129",
     "state": "RECONCILED",
-    "starting_sha": "67fbd76c4b0c79d354c4cc9b38463b099db7c1c1",
-    "outcome": "Exact bb46e49 target overlay reconciled (38 source/test/config, 22 QA/policy/evidence changes); specific CVE-2021-4048 source affected range resolved; actual selected wheel use held. Candidate 6c400a4033909d6a0c342e6af2f1cc416dffefb9. No functional execution or acceptance delta.",
+    "starting_sha": "d3af4af2bbe6f9604a0efe61ff4da5d3b8150ef9",
+    "outcome": "Three exact expected notice SHA256s computed; two historical font binary digests retained; primary Noto binary SHA256 remains missing. No newly staged file or acceptance credit. Existing readiness candidate unchanged; concrete owner decision and missing evidence remain.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e62ed813f70ed87caab968e7e70a57f1296d7749",
-      "anchor": "29-november--dev-vm-01-exact-target-overlay-and-numerical-advisory-disposition",
-      "start_line": 1556,
-      "end_line": 1566
+      "blob_sha": "5cac33837adccb827f64b798308d8916b64e7ead",
+      "anchor": "29-november--dev-vm-01-exact-font-notice-digest-evidence-and-remaining-decision",
+      "start_line": 1568,
+      "end_line": 1582
     }
   },
   "authority": {
@@ -986,6 +993,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5cac33837adccb827f64b798308d8916b64e7ead",
+        "anchor": "29-november--dev-vm-01-exact-font-notice-digest-evidence-and-remaining-decision",
+        "start_line": 1568,
+        "end_line": 1582
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "e62ed813f70ed87caab968e7e70a57f1296d7749",
