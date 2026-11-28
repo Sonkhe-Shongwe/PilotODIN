@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-SOURCE-REGRESSION-LF-FIX-20261129",
-    "parent_sha": "f776bf1c914ac463b251738ac513b757d81618dc",
-    "previous_snapshot_sha": "f776bf1c914ac463b251738ac513b757d81618dc",
+    "operation_id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
+    "parent_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
+    "previous_snapshot_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
     "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
     "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "b543fb695451bde48cd1293505e98c6a1b5b4b69",
-      "anchor": "29-november--actual-source-regression-failure-and-canonical-checkout-correction",
-      "start_line": 1608,
-      "end_line": 1612
+      "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
+      "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
+      "start_line": 1614,
+      "end_line": 1618
     }
   },
   "product": {
@@ -137,12 +137,19 @@
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
     "blocker": "Functional use and exact activation prerequisites remain, owner execution approval now recorded and unused; existing source regression authorised and prepared without application acquisition.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Run same source regression against corrected canonical checkout candidate; reconcile actual outcome, then complete exact pre-use disposition and functional activation within existing approved scope.",
+    "next_action": "Run corrected canonical wheelhouse fixture regression; reconcile actual outcome, then complete exact pre-use disposition and functional activation within existing approval.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
+        "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
+        "start_line": 1614,
+        "end_line": 1618
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "b543fb695451bde48cd1293505e98c6a1b5b4b69",
@@ -294,9 +301,9 @@
     ]
   },
   "operation": {
-    "id": "C5-SOURCE-REGRESSION-LF-FIX-20261129",
+    "id": "C5-SOURCE-REGRESSION-URI-FIX-20261129",
     "state": "PREPARED",
-    "starting_sha": "f776bf1c914ac463b251738ac513b757d81618dc",
+    "starting_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
     "scope": "Existing four dependency-free generated regression modules against exact detached candidate; one ordinary Windows source CI job, attempt 1, five minutes, exact cached CPython 3.11.9, no application acquisition/install, no real product acceptance claim, no restricted batch consumption.",
     "intended_paths": [
       ".github/workflows/c5-functional-source-regression-once.yml",
@@ -315,13 +322,13 @@
       }
     },
     "binding": {
-      "source_sha": "aa7ffbfbab5bda888d62bf099b9cd7dcc5114fb6",
-      "source_tree": "ceff0a89a924be444f81246652bc806ed4b6bdc8",
+      "source_sha": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
+      "source_tree": "d0733a6846561993a6365db8b49cc8bc061c01d7",
       "workflow": {
         "path": ".github/workflows/c5-functional-source-regression-once.yml",
-        "blob": "fa819efbb10e4a286431eda8b95987da345e207c"
+        "blob": "bd1d03eb5041cfed02fddb02471a481b5d358b8b"
       },
-      "activation_message": "ci(c5): verify canonical manifest checkout [C5-SOURCE-REGRESSION-LF-FIX-20261129]",
+      "activation_message": "ci(c5): verify canonical wheelhouse fixture [C5-SOURCE-REGRESSION-URI-FIX-20261129]",
       "limits": {
         "jobs": 1,
         "runner": "windows-2022",
@@ -331,19 +338,19 @@
         "installations": 0
       },
       "predecessor": {
-        "activation_sha": "f776bf1c914ac463b251738ac513b757d81618dc",
-        "run_id": 46197642475,
-        "job_id": 141142374935,
+        "activation_sha": "6c53110676093ad36bf4a67e65d61ba8d171bae4",
+        "run_id": 46197848769,
+        "job_id": 141143031328,
         "tests": 28,
-        "passed": 22,
-        "errors": 6,
-        "outcome": "MANIFEST_PIN",
+        "passed": 27,
+        "errors": 1,
+        "outcome": "PIP_IDENTITY",
         "receipt": {
           "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "b543fb695451bde48cd1293505e98c6a1b5b4b69",
-          "anchor": "29-november--actual-source-regression-failure-and-canonical-checkout-correction",
-          "start_line": 1608,
-          "end_line": 1612
+          "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
+          "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
+          "start_line": 1614,
+          "end_line": 1618
         }
       }
     },
@@ -395,7 +402,7 @@
           },
           "issued_gets": 0,
           "issued_functional_jobs": 0,
-          "correction_candidate": "aa7ffbfbab5bda888d62bf099b9cd7dcc5114fb6"
+          "correction_candidate": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4"
         },
         "reconcile_before_retry": false
       }
@@ -1005,6 +1012,10 @@
       {
         "sha": "aa7ffbfbab5bda888d62bf099b9cd7dcc5114fb6",
         "scope": "Correct Windows canonical Git checkout of exact QA manifest pins; four-line path-specific .gitattributes, no product/test/acceptance change."
+      },
+      {
+        "sha": "b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4",
+        "scope": "Correct Windows canonical wheelhouse URI in existing test fixture and add wrong-wheel negative control; unchanged production verifier."
       }
     ]
   },
@@ -1123,6 +1134,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4e6f1ce2669c317f2f9adf4510aae3e553a4e251",
+        "anchor": "29-november--actual-checkout-correction-result-and-canonical-wheelhouse-fixture-correction",
+        "start_line": 1614,
+        "end_line": 1618
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "b543fb695451bde48cd1293505e98c6a1b5b4b69",
