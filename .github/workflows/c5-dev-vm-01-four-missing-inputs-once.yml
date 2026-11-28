@@ -1,0 +1,33 @@
+name: C5 four missing input facts (one attempt)
+on:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths:
+      - '.github/workflows/c5-dev-vm-01-four-missing-inputs-once.yml'
+permissions:
+  contents: read
+jobs:
+  pre-use-facts:
+    if: >-
+      ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.head_commit.message == 'ci(c5): resolve exact four missing pre-use inputs [C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 976d131c3e28eddb6c060a8be1d26e8e7f84ba26
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Four exact bounded data-only inputs, no package use
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '976d131c3e28eddb6c060a8be1d26e8e7f84ba26'
+          test "$(git rev-parse HEAD^)" = 'b4fa0b6db92e57dcfe6001ac9127ca8a84ba0ae4'
+          test "$(id -u)" -ne 0
+          /usr/bin/python3.12 -I -B -c 'import platform,sys; assert platform.machine()=="x86_64" and sys.version_info[:3]==(3,12,3)'
+          /usr/bin/python3.12 -I -B qa/c5_managed_dev/dev_vm_01_four_missing_inputs.py
