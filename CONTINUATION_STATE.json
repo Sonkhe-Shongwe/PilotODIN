@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-DEV-VM-01-CORRECTED-PILLOW-DELIVERY-BINDING-20261128",
-    "parent_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
-    "previous_snapshot_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
-    "scope": "Fixed C5 milestone 1: disarmed corrected Pillow delivery, lock/preflight and transport-count binding",
+    "operation_id": "C5-DEV-VM-01-WINDOWS-PDFIUM-PUBLISHER-BINDING-20261128",
+    "parent_sha": "9b11e0fa63dba3114c8960284cb27aedf2f9b898",
+    "previous_snapshot_sha": "9b11e0fa63dba3114c8960284cb27aedf2f9b898",
+    "scope": "Fixed C5 milestone 1: actual Windows PDFium publisher build and exact wheel publication linkage, intended-use assessment",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
-      "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
-      "start_line": 1493,
-      "end_line": 1501
+      "blob_sha": "16a32161542b7a9b64986b35306ead8a2ec61344",
+      "anchor": "28-november--dev-vm-01-windows-pdfium-publisher-build-and-intended-use-applicability",
+      "start_line": 1503,
+      "end_line": 1511
     }
   },
   "product": {
@@ -135,9 +135,9 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Milestone 1: conditional paired publisher delivery and corrected lock/manifest candidate now prepared at 240a781a71df547f0993a4dfcf5509d0912dd370. Current Windows route/bytes unobserved, exact applicable internal-use security/rights/notice and managed tool/browser dispositions still held. Actual offline resolution and functional validation pending separate exact authority.",
+    "blocker": "Milestone 1: corrected paired Pillow delivery/locks bound at 240a781a71df547f0993a4dfcf5509d0912dd370; Windows PDFium exact publisher build/publication linkage now evidenced. Final scoped PDFium use disposition, ReportLab actual trusted cache/markup path and applicable font internal-use terms, corrected Pillow/other applicable retained dependency terms and compatible managed tool/browser binding still held. No functional authority.",
     "next_action_kind": "PREPARATION",
-    "next_action": "Complete finite applicable pre-use dispositions under C-D09/DEV-VM-01 using retained S1/S2 facts; use corrected candidate 240a781a71df547f0993a4dfcf5509d0912dd370 and bind only concrete managed tool/browser and exact one-use execution scope. No repeat identity acquisition or standalone delivery probe. Actual compatible installed graph, Windows route and functional tests remain measured requirements of the consolidated Windows-then-Linux batch, no consumption before pre-use clearance or fresh exact execution approval. If truly blocked specify the precise existing requirement and smallest decision or missing evidence.",
+    "next_action": "Complete finite remaining actual-use dispositions under C-D09/DEV-VM-01; reuse exact paired PDFium build/publication and S1/S2 evidence, no repeat PDFium or Pillow identity probes. Prioritise concrete ReportLab cache/markup reachability and applicable bundled-font internal-use terms, corrected Pillow and other material dependency terms; bind reviewed compatible managed tool/browser and one exact consolidated execution scope. If a genuinely required fact cannot be recovered, name smallest evidence or owner decision, no repeated assurance work. Actual offline graph and Windows then Linux functional tests require fresh exact authority after applicable pre-use clearance.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
@@ -147,6 +147,13 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
         "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "16a32161542b7a9b64986b35306ead8a2ec61344",
+        "anchor": "28-november--dev-vm-01-windows-pdfium-publisher-build-and-intended-use-applicability",
+        "start_line": 1503,
+        "end_line": 1511
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -204,17 +211,17 @@
     ]
   },
   "operation": {
-    "id": "C5-DEV-VM-01-CORRECTED-PILLOW-DELIVERY-BINDING-20261128",
+    "id": "C5-DEV-VM-01-WINDOWS-PDFIUM-PUBLISHER-BINDING-20261128",
     "state": "RECONCILED",
-    "starting_sha": "9692b5de8de45865fc86ab1f3ac5e4a2f3728cd6",
-    "outcome": "Official paired publisher upload evidence recovered; exact corrected source-test lock/manifest/driver and receipt binding prepared at 240a781a71df547f0993a4dfcf5509d0912dd370; 17 connector checks PASS, no execution, no acceptance delta.",
+    "starting_sha": "9b11e0fa63dba3114c8960284cb27aedf2f9b898",
+    "outcome": "Actual Windows PDFium build and publish logs bind exact CP311-tested wheel subject SHA256 to Chromium 8149 build and Brotli compilation; Windows publisher-linkage gap resolved at logged scope; ReportLab/font applicability narrowed without use clearance; no execution or acceptance delta.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
-      "anchor": "28-november--dev-vm-01-corrected-pillow-delivery-and-coordinated-lock-binding",
-      "start_line": 1493,
-      "end_line": 1501
+      "blob_sha": "16a32161542b7a9b64986b35306ead8a2ec61344",
+      "anchor": "28-november--dev-vm-01-windows-pdfium-publisher-build-and-intended-use-applicability",
+      "start_line": 1503,
+      "end_line": 1511
     }
   },
   "authority": {
@@ -836,7 +843,8 @@
     "Exact Vera duplicate cap refusal reproduced with 25/41 locally hash-matched font members; integrated correction efedd8b untested/disarmed, commercial Type1/Noto and remaining AFM terms plus ReportLab source/cache and Windows PDFium linkage held; new two-wheel proposal awaits fresh authority.",
     "Corrected S2 run 46186791961 passed 13/13 generated tests and 2/2 static inspection rows; exact receipt retained. ReportLab actual use/cache reachability and font terms, PDFium compiled component applicability and corrected Pillow delivery/graph remain held; no general use or acceptance clearance.",
     "Corrected Pillow inert lock projection 2131f65; 49 rows each, no actual resolver or durable authenticated delivery. ReportLab direct render guards and PDFium generated-only test controls reviewed, not proof of dependency-internal cache/compiled component safety or rights. All use gates retained.",
-    "Corrected source-test candidate 240a781a71df547f0993a4dfcf5509d0912dd370: Linux publisher route historically exact-body verified; paired Windows publisher upload confirmed, versioned Windows delivery proposed not observed; mutable URLs require exact independently measured wheel SHA256/size before any use. Both locks and request accounting rebound, no actual current transport, resolver, source test, tool/browser or functional verification. Applicable pre-use security/rights remain held; no fresh grant."
+    "Corrected source-test candidate 240a781a71df547f0993a4dfcf5509d0912dd370: Linux publisher route historically exact-body verified; paired Windows publisher upload confirmed, versioned Windows delivery proposed not observed; mutable URLs require exact independently measured wheel SHA256/size before any use. Both locks and request accounting rebound, no actual current transport, resolver, source test, tool/browser or functional verification. Applicable pre-use security/rights remain held; no fresh grant.",
+    "Windows PDFium exact publisher build job 129240809321 and publish job 129257540076 now connect Chromium 8149, Brotli compilation and exact wheel subject SHA256; direct exact DEPS text/signature verification not claimed. No need for repeated identity inspections. Final actual-use disposition and C5 equivalence remain held. ReportLab scoped literal source search/official standard-font guidance narrows intended use, not transitive cache or commercial font rights clearance."
   ],
   "context": {
     "protocol": {
@@ -911,6 +919,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "16a32161542b7a9b64986b35306ead8a2ec61344",
+        "anchor": "28-november--dev-vm-01-windows-pdfium-publisher-build-and-intended-use-applicability",
+        "start_line": 1503,
+        "end_line": 1511
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "6dad972a68c92d69a9a3eee3b19b0b7ec520513a",
