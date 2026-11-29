@@ -117,6 +117,7 @@ def main():
     commands.add_parser('c5-final-inputs', help='Acquire bounded owner-local C5 final toolchain metadata and archive')
     commands.add_parser('c5-final-components', help='Acquire exact reviewed Rust compiler and std archives only')
     commands.add_parser('c5-final-tools', help='Extract and identify exact local final toolchains without execution')
+    commands.add_parser('c5-final-regression', help='Run original eight isolated local Windows final regression checks')
     sync = commands.add_parser('sync-pillow', help='Recover only the pinned Pillow wheels; no install')
     sync.add_argument('--archive-dir', type=Path, help='Reuse existing exact publisher ZIPs without network')
     args = parser.parse_args()
@@ -141,6 +142,9 @@ def main():
         return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_final_inputs.py'), 'components'], cwd=ROOT)
     elif args.command == 'c5-final-tools':
         return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_final_inputs.py'), 'extract'], cwd=ROOT)
+    elif args.command == 'c5-final-regression':
+        root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
+        return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_local_final_regression.py'), str(root)], cwd=ROOT)
     elif args.command == 'sync-pillow':
         sync_pillow(args.archive_dir)
     else:

@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-TOOLS-EXTRACTION-20261129",
-    "parent_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
-    "previous_snapshot_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
-    "scope": "Reconcile owner-reported Rust acquisition; prepare bounded isolated extraction and executable identity review.",
+    "operation_id": "C5-LOCAL-FINAL-REGRESSION-READY-20261129",
+    "parent_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
+    "previous_snapshot_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
+    "scope": "Record owner-reported extraction success and prepare original isolated Windows final regression.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
-      "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
-      "start_line": 1986,
-      "end_line": 1988
+      "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+      "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+      "start_line": 1990,
+      "end_line": 1992
     }
   },
   "product": {
@@ -135,14 +135,26 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local isolated extraction and executable identity checks pending; original eight final regression runner and execution, consolidated hosted corrections and independent Linux/hosted evidence remain.",
+    "blocker": "Owner-local runtime identity and eight original final regression results pending; consolidated hosted corrections and independent Linux/hosted acceptance remain.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-tools once; reconcile local prior receipts/archives, bounded isolated extraction, retain notices and record executable identities. Upload final-tools/summary.json or refusal output. No network or tool execution; preserve all stages.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-regression once; verify exact retained toolchain and prior receipts, run eight original local Windows checks. Upload final-regression/diagnostic.txt and summary.json if generated. Stop on first refusal; preserve all stages, no retry without reconciliation.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+        "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+        "start_line": 1990,
+        "end_line": 1992
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
@@ -1082,10 +1094,10 @@
       "hosted_changes": "NOT_PREPARED_OR_ACTIVATED",
       "windows_final": {
         "original_keys": 8,
-        "rust": "OWNER_REPORTED_DIRECT_1.99.1_WORKS; STABLE_COMPILER_NOT_OBSERVED; 1.100.0_PIN_PENDING",
-        "powershell": "OWNER_REPORTED_5.1; PWSH_NOT_FOUND; 7.6.10_ZIP_METADATA_VERIFIED",
+        "rust": "OWNER_REPORTED_REVIEWED_EXECUTABLE_HASH_MATCH_RUNTIME_PENDING",
+        "powershell": "OWNER_REPORTED_REVIEWED_EXECUTABLE_HASH_MATCH_RUNTIME_PENDING",
         "acquisition": {
-          "status": "OWNER_REPORTED_ALL_ARCHIVES_VERIFIED_EXTRACTION_READY",
+          "status": "OWNER_REPORTED_EXTRACTION_PASS_FINAL_REGRESSION_READY",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
@@ -1122,14 +1134,14 @@
           },
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
-            "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
-            "start_line": 1986,
-            "end_line": 1988
+            "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+            "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+            "start_line": 1990,
+            "end_line": 1992
           },
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-            "blob_sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642",
+            "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
             "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
           },
           "command": "py -3 dev.py c5-final-inputs",
@@ -1145,7 +1157,8 @@
           "windows_runtime": "OWNER_REPORTED_PASS",
           "evidence": "UPLOADED_RAW_METADATA_RECONCILED; POWERSHELL_ZIP_OWNER_LOCAL",
           "next_files": [
-            "final-tools/summary.json"
+            "final-regression/diagnostic.txt",
+            "final-regression/summary.json"
           ],
           "replay": "NOT_REQUIRED",
           "metadata_sha256": {
@@ -1159,7 +1172,7 @@
           "component_helper_sha": "5710b8e1af4ad54c48dd8e5e8a8683a83d1402fd",
           "component_runtime": "OWNER_REPORTED_PASS",
           "extraction": {
-            "status": "READY_OWNER_EXECUTION",
+            "status": "OWNER_REPORTED_PASS",
             "command": "py -3 dev.py c5-final-tools",
             "directory": "final-tools",
             "helper_sha": "14511e34074e7f9df69fa473101b87173da48cda",
@@ -1169,16 +1182,19 @@
               "total": 10
             },
             "network": "NONE",
-            "tool_execution": "NONE",
-            "windows_runtime": "NOT_EXECUTED",
+            "tool_execution": "NOT_EXECUTED",
+            "windows_runtime": "OWNER_REPORTED_EXTRACTION_PASS",
             "reviewed_executable_sha256": {
               "rustc": "d4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1",
               "pwsh": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5"
-            }
+            },
+            "files": 780,
+            "tree_sha256": "cb90a97919d3bfc7950d540413e990b80a715dde8d2a45c595a09e48bafd0b73",
+            "evidence": "SCREENSHOT_ONLY_LOCAL_TREE_AND_RECEIPTS_PENDING_RECHECK"
           }
         },
         "preparation": {
-          "status": "EXACT_COMMAND_PROJECTION_REVIEWED_RUNNER_PENDING_INPUTS",
+          "status": "LOCAL_RUNNER_READY_OWNER_EXECUTION",
           "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
           "keys": [
             "windows:dev-compatibility",
@@ -1192,10 +1208,23 @@
           ],
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
-            "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
-            "start_line": 1974,
-            "end_line": 1976
+            "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+            "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+            "start_line": 1990,
+            "end_line": 1992
+          },
+          "command": "py -3 dev.py c5-final-regression",
+          "directory": "final-regression",
+          "helper_sha": "1da3e709eb797859ff4e720bb33a0b3ba7257891",
+          "static_checks": {
+            "passed": 8,
+            "total": 8
+          },
+          "runtime": "NOT_EXECUTED",
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
+            "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
           }
         }
       },
@@ -1214,45 +1243,45 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-TOOLS-EXTRACTION-20261129",
+    "id": "C5-LOCAL-FINAL-REGRESSION-READY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
-    "scope": "Reconcile owner-reported Rust acquisition; prepare bounded isolated extraction and executable identity review.",
+    "starting_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
+    "scope": "Record owner-reported extraction success and prepare original isolated Windows final regression.",
     "entries": [
       {
-        "path": "tools/c5_final_inputs.py",
+        "path": "tools/c5_local_final_regression.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "14511e34074e7f9df69fa473101b87173da48cda"
+        "sha": "1da3e709eb797859ff4e720bb33a0b3ba7257891"
       },
       {
         "path": "dev.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "fdc1331e195ed46b378eb40791abb5c004f9ef20"
+        "sha": "34d384a61f1a8ba785a94d1eb8965f3db431e126"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642"
+        "sha": "e40cbc1a4ba79667af20ef0f691451a16254da87"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e"
+        "sha": "26cec570c18cf5b429aa90fabf77394db9613755"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
-      "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
-      "start_line": 1986,
-      "end_line": 1988
+      "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+      "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+      "start_line": 1990,
+      "end_line": 1992
     },
-    "outcome": "OWNER_REPORTED_ALL_ARCHIVES_PASS_EXTRACTION_CORE_SYNTHETIC_10_PASS_OWNER_EXECUTION_PENDING"
+    "outcome": "OWNER_REPORTED_780_FILES_AND_TWO_TOOL_HASHES_MATCH_8_STATIC_CHECKS_PASS_RUNTIME_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1445,6 +1474,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642",
         "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
       },
@@ -1529,6 +1563,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
+        "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
+        "start_line": 1990,
+        "end_line": 1992
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
