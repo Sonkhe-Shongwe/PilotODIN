@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-PREFLIGHT-CONSOLIDATED-20261129",
-    "parent_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
-    "previous_snapshot_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
-    "scope": "Record observed in-flight preflight-corrected hosted validation; no new activation.",
+    "parent_sha": "72f8257fe2da15c685496ad40c572d76048e23d9",
+    "previous_snapshot_sha": "72f8257fe2da15c685496ad40c572d76048e23d9",
+    "scope": "Record material Linux terminal failure while independent Windows job runs; no activation or replay.",
     "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
-      "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
-      "start_line": 2034,
-      "end_line": 2036
+      "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+      "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+      "start_line": 2038,
+      "end_line": 2040
     }
   },
   "product": {
@@ -137,12 +137,19 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile GitHub run 46305990891, attempt 1 at exact activation 13c8f1519df6acea8367473ece45940ef0813db8; inspect terminal Windows/Linux jobs and original evidence, disarm exact workflow after terminal reconciliation. No replay or replacement.",
+    "next_action": "Reconcile pending Windows job and terminal run 46305990891 attempt 1. Linux terminal early preflight guard NOBLE_MANAGED_TOOL already observed and recorded; no Noble acquisition or native compilation. Disarm only after terminal reconciliation. No replay or replacement.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+        "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+        "start_line": 2038,
+        "end_line": 2040
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
@@ -1517,6 +1524,32 @@
         "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
         "start_line": 2034,
         "end_line": 2036
+      },
+      "partial_terminal_evidence": {
+        "linux": {
+          "job_id": 141481309122,
+          "conclusion": "failure",
+          "phase": "LINUX_PREFLIGHT_BEFORE_NOBLE_FETCH_OR_PILLOW_BUILD",
+          "failure": "NOBLE_MANAGED_TOOL",
+          "source_blob": "d74afb13e68cdb1c16b33dd3776c2a7fd5ed88b2",
+          "source_line": 92,
+          "guard": "Resolved file must be regular, root-owned, and not group/world writable; checks Ubuntu archive keyring, /usr/bin/gpgv and /usr/bin/dpkg-deb. Logs do not identify which file or predicate failed.",
+          "pdfium_notice_plan": "READY",
+          "aclocal_command": "PASS",
+          "chrome": "AUTHENTICATED_STANDARD_INSTALL; 4 requests 152764713 bytes observed",
+          "noble_fetches": 0,
+          "pillow_build": "NOT_REACHED",
+          "functional_tests": "NOT_REACHED",
+          "cleanup": "Provider post checkout succeeded; no terminal owned scratch receipt.",
+          "windows": "IN_PROGRESS; retain independent execution."
+        },
+        "receipt": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+          "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+          "start_line": 2038,
+          "end_line": 2040
+        }
       }
     },
     "dependency_preflight_correction": {
@@ -1805,6 +1838,32 @@
       "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
       "start_line": 2034,
       "end_line": 2036
+    },
+    "partial_terminal_evidence": {
+      "linux": {
+        "job_id": 141481309122,
+        "conclusion": "failure",
+        "phase": "LINUX_PREFLIGHT_BEFORE_NOBLE_FETCH_OR_PILLOW_BUILD",
+        "failure": "NOBLE_MANAGED_TOOL",
+        "source_blob": "d74afb13e68cdb1c16b33dd3776c2a7fd5ed88b2",
+        "source_line": 92,
+        "guard": "Resolved file must be regular, root-owned, and not group/world writable; checks Ubuntu archive keyring, /usr/bin/gpgv and /usr/bin/dpkg-deb. Logs do not identify which file or predicate failed.",
+        "pdfium_notice_plan": "READY",
+        "aclocal_command": "PASS",
+        "chrome": "AUTHENTICATED_STANDARD_INSTALL; 4 requests 152764713 bytes observed",
+        "noble_fetches": 0,
+        "pillow_build": "NOT_REACHED",
+        "functional_tests": "NOT_REACHED",
+        "cleanup": "Provider post checkout succeeded; no terminal owned scratch receipt.",
+        "windows": "IN_PROGRESS; retain independent execution."
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+        "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+        "start_line": 2038,
+        "end_line": 2040
+      }
     }
   },
   "authority": {
@@ -1935,7 +1994,33 @@
           "status": "completed",
           "conclusion": "failure"
         }
-      ]
+      ],
+      "partial_terminal_evidence": {
+        "linux": {
+          "job_id": 141481309122,
+          "conclusion": "failure",
+          "phase": "LINUX_PREFLIGHT_BEFORE_NOBLE_FETCH_OR_PILLOW_BUILD",
+          "failure": "NOBLE_MANAGED_TOOL",
+          "source_blob": "d74afb13e68cdb1c16b33dd3776c2a7fd5ed88b2",
+          "source_line": 92,
+          "guard": "Resolved file must be regular, root-owned, and not group/world writable; checks Ubuntu archive keyring, /usr/bin/gpgv and /usr/bin/dpkg-deb. Logs do not identify which file or predicate failed.",
+          "pdfium_notice_plan": "READY",
+          "aclocal_command": "PASS",
+          "chrome": "AUTHENTICATED_STANDARD_INSTALL; 4 requests 152764713 bytes observed",
+          "noble_fetches": 0,
+          "pillow_build": "NOT_REACHED",
+          "functional_tests": "NOT_REACHED",
+          "cleanup": "Provider post checkout succeeded; no terminal owned scratch receipt.",
+          "windows": "IN_PROGRESS; retain independent execution."
+        },
+        "receipt": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+          "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+          "start_line": 2038,
+          "end_line": 2040
+        }
+      }
     }
   ],
   "pending_operations": [],
@@ -2186,6 +2271,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "08dd18f0fcd810a7ac9f77f35cfd32c3100fbcea",
+        "anchor": "29-november--linux-early-preflight-terminal-failure-while-windows-remains-in-flight",
+        "start_line": 2038,
+        "end_line": 2040
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
