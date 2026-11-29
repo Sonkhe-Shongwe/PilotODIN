@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-INPUTS-APPROVAL-20261129",
-    "parent_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
-    "previous_snapshot_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
-    "scope": "Record exact owner approval and prepare bounded owner-local input acquisition; review original eight regression command projections.",
+    "operation_id": "C5-LOCAL-FINAL-INPUTS-OWNER-PASS-20261129",
+    "parent_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
+    "previous_snapshot_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
+    "scope": "Record owner-reported final input acquisition success, preserve exact reported pins and route raw metadata reconciliation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
-      "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
-      "start_line": 1974,
-      "end_line": 1976
+      "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
+      "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
+      "start_line": 1978,
+      "end_line": 1980
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local publisher metadata and PowerShell archive acquisition pending; Rust compiler/std component sizes and hashes pending, tool extraction/identity review and final regression runner still outstanding. No further approval needed for exact authorised scope; no hosted activation.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-inputs once. Upload final-toolchain-inputs/summary.json, channel-rust-1.100.0.toml and its .sha256 metadata (not the ZIP); on refusal preserve stage and report. Reconcile exact Rust component pins/bounds before Rust binary acquisition; no extraction or regression execution yet.",
+    "blocker": "Raw Rust publisher manifest/checksum and summary pending independent reconciliation; finite Rust component bounds, archive acquisition and tool identity verification remain. PowerShell archive owner-reported verified; no repeat download.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Owner uploads existing final-toolchain-inputs/summary.json, channel-rust-1.100.0.toml and its .sha256 metadata. No repeat acquisition. Reconcile exact pins and finite Rust component bounds, then prepare isolated component acquisition/extraction and tool identity verification under recorded approval; prepare original eight regression checks.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
+        "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
+        "start_line": 1978,
+        "end_line": 1980
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
@@ -1054,27 +1061,41 @@
         "rust": "OWNER_REPORTED_DIRECT_1.99.1_WORKS; STABLE_COMPILER_NOT_OBSERVED; 1.100.0_PIN_PENDING",
         "powershell": "OWNER_REPORTED_5.1; PWSH_NOT_FOUND; 7.6.10_ZIP_METADATA_VERIFIED",
         "acquisition": {
-          "status": "OWNER_APPROVED_INPUT_RUNNER_READY",
+          "status": "OWNER_REPORTED_INPUT_ACQUISITION_PASS_METADATA_RECONCILIATION_PENDING",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
             "bytes": 109626781,
             "sha256": "7d871531806eb1646264e4bbabd9f0c30c23355591bc756bb9909448c29ae166",
             "publisher": "https://api.github.com/repos/PowerShell/PowerShell/releases/tags/v7.6.10",
-            "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/PowerShell-7.6.10-win-x64.zip"
+            "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/PowerShell-7.6.10-win-x64.zip",
+            "archive_status": "OWNER_REPORTED_EXACT_SIZE_HASH_PASS"
           },
           "rust": {
             "version": "1.100.0",
             "target": "x86_64-pc-windows-msvc",
             "publisher": "https://static.rust-lang.org/dist/channel-rust-1.100.0.toml",
-            "pins": "NOT_RETRIEVED"
+            "pins": "OWNER_REPORTED_MANIFEST_VERIFIED_RAW_METADATA_PENDING",
+            "manifest_sha256": "3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258",
+            "components": [
+              {
+                "name": "rustc",
+                "sha256": "4f1f70145ab94e1036b6a9fb0a1fa1393352999701699aedab4dd2724047149e",
+                "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-x86_64-pc-windows-msvc.tar.xz"
+              },
+              {
+                "name": "rust-std",
+                "sha256": "24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532",
+                "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz"
+              }
+            ]
           },
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
-            "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
-            "start_line": 1974,
-            "end_line": 1976
+            "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
+            "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
+            "start_line": 1978,
+            "end_line": 1980
           },
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -1089,9 +1110,16 @@
             "total": 10
           },
           "scope": "RUST_METADATA_AND_EXACT_POWERSHELL_ZIP_ONLY_NO_EXTRACTION_OR_EXECUTION",
-          "rust_binary_acquisition": "PENDING_EXACT_PUBLISHER_COMPONENT_PINS_AND_BOUNDS",
-          "network_runtime": "NOT_EXECUTED",
-          "windows_runtime": "NOT_EXECUTED"
+          "rust_binary_acquisition": "NOT_EXECUTED_PENDING_RAW_METADATA_RECONCILIATION_AND_BOUNDS",
+          "network_runtime": "OWNER_REPORTED_PASS",
+          "windows_runtime": "OWNER_REPORTED_PASS",
+          "evidence": "TERMINAL_SCREENSHOT_ONLY_RAW_FILES_PENDING",
+          "next_files": [
+            "summary.json",
+            "channel-rust-1.100.0.toml",
+            "channel-rust-1.100.0.toml.sha256"
+          ],
+          "replay": "NOT_REQUIRED"
         },
         "preparation": {
           "status": "EXACT_COMMAND_PROJECTION_REVIEWED_RUNNER_PENDING_INPUTS",
@@ -1130,45 +1158,27 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-INPUTS-APPROVAL-20261129",
+    "id": "C5-LOCAL-FINAL-INPUTS-OWNER-PASS-20261129",
     "state": "RECONCILED",
-    "starting_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
-    "scope": "Record exact owner approval and prepare bounded owner-local input acquisition; review original eight regression command projections.",
+    "starting_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
+    "scope": "Record owner-reported final input acquisition success, preserve exact reported pins and route raw metadata reconciliation.",
     "entries": [
-      {
-        "path": "tools/c5_final_inputs.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "3181d3d3b1a3865b61e97cd3d395adc43d10c161"
-      },
-      {
-        "path": "dev.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "114208fe9a4265afffda5bb2b07c74a6b8e7f409"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547"
-      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d"
+        "sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
-      "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
-      "start_line": 1974,
-      "end_line": 1976
+      "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
+      "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
+      "start_line": 1978,
+      "end_line": 1980
     },
-    "outcome": "OWNER_APPROVAL_RECORDED_INPUT_HELPER_10_SYNTHETIC_CHECKS_PASS_RUNTIME_PENDING"
+    "outcome": "OWNER_SCREENSHOT_PWSH_ARCHIVE_AND_RUST_METADATA_PASS_RAW_RECEIPTS_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1435,6 +1445,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
+        "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
+        "start_line": 1978,
+        "end_line": 1980
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
