@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-CHROME-ROUTE-SOURCE-20261129",
-    "parent_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
-    "previous_snapshot_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
-    "scope": "One ordinary dependency-free Linux changed-source regression; six functional-driver unittest cases and syntax checks, cached exact CPython 3.11.18/Node 22.23.5, no application GET or installation. Not consolidated functional execution.",
-    "state": "PREPARED",
+    "parent_sha": "e805277e592c96e723ddf9a9bc5b4b3d5887fbcd",
+    "previous_snapshot_sha": "e805277e592c96e723ddf9a9bc5b4b3d5887fbcd",
+    "scope": "Conditional patched Chrome route implemented and six targeted Linux source tests plus syntax checks passed",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
-      "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
-      "start_line": 1670,
-      "end_line": 1674
+      "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
+      "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
+      "start_line": 1676,
+      "end_line": 1680
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Conditional Chrome route implemented in disarmed candidate; changed-source regression pending. Remaining actual dependency-use decisions and managed tool/final activation bindings held.",
+    "blocker": "Conditional Chrome route implemented and targeted source checks passed. Remaining exact actual internal-use decisions (including SciPy/ReportLab), compatible managed tool binding and exact reviewed functional activation incomplete. No functional job issued.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Reconcile exact targeted Chrome source regression and disarm. Then settle remaining actual applicable use decisions and tool identities; bind and execute original consolidated Windows-before-Linux functional batch.",
+    "next_action": "Use disarmed tested candidate 42689ab1ad689371b82ff1e76f01559f8d2a4d49. Resolve remaining exact applicable internal-use security/licence decisions using retained facts and staged checks, including SciPy/ReportLab; bind compatible managed tools and exact reviewed disposition/activation, then execute original authorised Windows-before-Linux functional validation. No repeat of unchanged source tests or standalone diagnostic loop.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
+        "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
+        "start_line": 1676,
+        "end_line": 1680
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
@@ -388,44 +395,17 @@
   },
   "operation": {
     "id": "C5-CHROME-ROUTE-SOURCE-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
-    "scope": "One ordinary dependency-free Linux changed-source regression; six functional-driver unittest cases and syntax checks, cached exact CPython 3.11.18/Node 22.23.5, no application GET or installation. Not consolidated functional execution.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
-    ],
-    "authority_ref": {
-      "ordinary": "Routine scoped source and synthetic CI; owner directs C5 continuation.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
-        "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
-        "start_line": 1670,
-        "end_line": 1674
-      }
-    },
-    "binding": {
-      "source_sha": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
-      "source_tree": "4d9ef7a4ad987617a38822c00d6416b533f4d94a",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob": "aed74fe06e4d891390172c8175863b50cc9e3e8a"
-      },
-      "activation_message": "ci(c5): validate conditional Chrome source [C5-CHROME-ROUTE-SOURCE-20261129]",
-      "limits": {
-        "jobs": 1,
-        "runner": "ubuntu-24.04",
-        "attempt": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Six actual named unittest cases and syntax checks or explicit failure.",
-    "recovery": "Reconcile exact run/job, disarm workflow; no replay. Existing functional approval remains unused.",
-    "reconcile_before_retry": false
+    "outcome": "Run 46210570903 job 141183126968 terminal SUCCESS, six unittest cases and Python/Node syntax checks pass; no acquisition/install/browser launch. Disarmed. Functional grant unused.",
+    "reconcile_before_retry": false,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
+      "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
+      "start_line": 1676,
+      "end_line": 1680
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -558,6 +538,22 @@
               "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
               "start_line": 1670,
               "end_line": 1674
+            }
+          },
+          "chrome_route_source_regression": {
+            "source_sha": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
+            "activation_sha": "e805277e592c96e723ddf9a9bc5b4b3d5887fbcd",
+            "run_id": 46210570903,
+            "job_id": 141183126968,
+            "passed": 6,
+            "total": 6,
+            "syntax": "PYTHON_AND_NODE_PASS",
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
+              "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
+              "start_line": 1676,
+              "end_line": 1680
             }
           }
         },
@@ -1319,6 +1315,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
+        "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
+        "start_line": 1676,
+        "end_line": 1680
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
