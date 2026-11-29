@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-REGRESSION-PREFLIGHT-RECOVERY-20261129",
-    "parent_sha": "edceea551919dd312795a93a870852815e22351d",
-    "previous_snapshot_sha": "edceea551919dd312795a93a870852815e22351d",
-    "scope": "Reconcile preflight refusal and preserve exact untracked paths while retaining isolated source checks.",
+    "operation_id": "C5-LOCAL-WINDOWS-FINAL-PASS-20261129",
+    "parent_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
+    "previous_snapshot_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
+    "scope": "Reconcile uploaded successful Windows regression and route remaining hosted preparation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
-      "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
-      "start_line": 1994,
-      "end_line": 1996
+      "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
+      "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
+      "start_line": 1998,
+      "end_line": 2000
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local final regression runtime pending after preflight correction; consolidated hosted corrections and independent Linux/hosted evidence outstanding.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-regression once; preserve both observed untracked directories, reconcile prior diagnostic, use fresh final-regression-r2 and unchanged eight local checks. Upload final-regression-r2/diagnostic.txt and summary.json if generated. Stop on refusal; no retry without reconciliation.",
+    "blocker": "Independent hosted and Linux functional evidence outstanding; C5-HDP-01 hold remains, consolidated hosted corrections not yet prepared.",
+    "next_action_kind": "AGENT_PREPARATION",
+    "next_action": "Prepare the consolidated five demonstrated hosted compatibility corrections on the exact detached source candidate; preserve original predicates and review exact Windows/Linux hosted tool/browser and bounded execution binding. No Windows local replay; no hosted activation without qualifying authority.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
+        "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
+        "start_line": 1998,
+        "end_line": 2000
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
@@ -1106,10 +1113,10 @@
       "hosted_changes": "NOT_PREPARED_OR_ACTIVATED",
       "windows_final": {
         "original_keys": 8,
-        "rust": "OWNER_REPORTED_REVIEWED_EXECUTABLE_HASH_MATCH_RUNTIME_PENDING",
-        "powershell": "OWNER_REPORTED_REVIEWED_EXECUTABLE_HASH_MATCH_RUNTIME_PENDING",
+        "rust": "LOCAL_RUNTIME_VERSION_AND_SYSROOT_VERIFIED_OBJECT_COMPILE_PASS",
+        "powershell": "LOCAL_RUNTIME_VERSION_AND_EIGHT_ENTRYPOINTS_PARSE_PASS",
         "acquisition": {
-          "status": "OWNER_REPORTED_EXTRACTION_PASS_FINAL_REGRESSION_READY",
+          "status": "LOCAL_TOOLCHAINS_REVERIFIED_AND_USED_SUCCESSFULLY",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
@@ -1168,10 +1175,7 @@
           "network_runtime": "OWNER_REPORTED_PASS",
           "windows_runtime": "OWNER_REPORTED_PASS",
           "evidence": "UPLOADED_RAW_METADATA_RECONCILED; POWERSHELL_ZIP_OWNER_LOCAL",
-          "next_files": [
-            "final-regression/diagnostic.txt",
-            "final-regression/summary.json"
-          ],
+          "next_files": [],
           "replay": "NOT_REQUIRED",
           "metadata_sha256": {
             "rust-pins.json": "e25e7d0d28690794ee14d9887d5b2e3a1b2f793be1a4f8f6c74e1c45806d2efa",
@@ -1194,7 +1198,7 @@
               "total": 10
             },
             "network": "NONE",
-            "tool_execution": "NOT_EXECUTED",
+            "tool_execution": "LOCAL_RUNTIME_VERIFIED_AND_ORIGINAL_CHECKS_PASS",
             "windows_runtime": "OWNER_REPORTED_EXTRACTION_PASS",
             "reviewed_executable_sha256": {
               "rustc": "d4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1",
@@ -1202,11 +1206,11 @@
             },
             "files": 780,
             "tree_sha256": "cb90a97919d3bfc7950d540413e990b80a715dde8d2a45c595a09e48bafd0b73",
-            "evidence": "SCREENSHOT_ONLY_LOCAL_TREE_AND_RECEIPTS_PENDING_RECHECK"
+            "evidence": "SUCCESSFUL_REGRESSION_PREFLIGHT_RECHECK_REPORTED_IN_UPLOADED_DIAGNOSTIC"
           }
         },
         "preparation": {
-          "status": "LOCAL_RECOVERY_RUNNER_READY_OWNER_EXECUTION",
+          "status": "LOCAL_WINDOWS_FINAL_REGRESSION_PASS_UPLOADED_EVIDENCE_RECONCILED",
           "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
           "keys": [
             "windows:dev-compatibility",
@@ -1220,10 +1224,10 @@
           ],
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
-            "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
-            "start_line": 1994,
-            "end_line": 1996
+            "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
+            "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
+            "start_line": 1998,
+            "end_line": 2000
           },
           "command": "py -3 dev.py c5-final-regression",
           "directory": "final-regression-r2",
@@ -1232,7 +1236,7 @@
             "passed": 8,
             "total": 8
           },
-          "runtime": "PRIOR_PREFLIGHT_REFUSED_ZERO_REGRESSION_COMMANDS",
+          "runtime": "PASS_8_OF_8_ORIGINAL_COMMANDS",
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
             "blob_sha": "c922f1d679bf6b911de327903630aa58bc94aead",
@@ -1248,9 +1252,61 @@
             ],
             "synthetic_status_cases": 9,
             "disposable_git_checks": 2,
-            "completed_regression_commands": 0,
-            "windows_runtime": "NOT_EXECUTED"
-          }
+            "completed_regression_commands": 8,
+            "windows_runtime": "PASS"
+          },
+          "result": {
+            "status": "LOCAL_WINDOWS_FINAL_REGRESSION_PASS_NOT_HOSTED_ACCEPTANCE",
+            "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+            "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+            "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+            "profile": "windows-x64-cp311-source-test",
+            "tool_tree_sha256": "cb90a97919d3bfc7950d540413e990b80a715dde8d2a45c595a09e48bafd0b73",
+            "passed": 8,
+            "failed": 0,
+            "commands": {
+              "windows:dev-compatibility": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf",
+              "windows:npm-installed": "8bee13fb3947be421cc502a82e0d42be64b6139fd6ab3edfa40c3fc953e2869a",
+              "windows:parse-entrypoints": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "windows:guard-fixtures": "4cae7d06c31782f01424e3d925d5e2fa9953c86beda6006a837f55689258681a",
+              "windows:bundle-refusals": "45010e39bea6c83e1e982a31f5f9b933035126405a3a7b4a9f396f2b041d5bdb",
+              "windows:local-numerical": "793da5e88b1532f4d16e981c7b7cff0169a16ba2d2f0ddabb77ded33ced83b3d",
+              "windows:owned-processes": "bb46c5b82ed40ed97fd923883c6d39aa7094c252926f8952dfac91f42f20dc01",
+              "rust:object": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "pending": [
+              "Linux",
+              "hosted"
+            ]
+          },
+          "evidence": {
+            "summary_sha256": "e4cc858c1ae1911926cbefbe67022b333911f0249a47d1703d09df1569f20762",
+            "diagnostic_sha256": "376cbffc2d8912b483dcb726160df4aaef27e260fb00d80a30a2174f3665f15b",
+            "diagnostic_normalized_sha256": "785ce08c7d33aab9bcf327510a390c71d660cc61ab2772babd8b3a12c81f7c42",
+            "summary_bytes": 1286,
+            "diagnostic_bytes": 147021,
+            "logged_commands_exit_zero": 23,
+            "stdout_hashes_matched": 8,
+            "guard_fixtures": {
+              "passed": 163,
+              "skipped": 1
+            },
+            "bundle_refusals": {
+              "passed": 3,
+              "deselected": 9
+            },
+            "numerical": {
+              "scenarios": 5,
+              "passed": true,
+              "modelling_imports": []
+            },
+            "owned_processes": {
+              "passed": 68,
+              "subtests_passed": 133
+            },
+            "rust_warnings": 6
+          },
+          "replay": "NOT_REQUIRED"
         }
       },
       "linux_final": {
@@ -1268,39 +1324,33 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-REGRESSION-PREFLIGHT-RECOVERY-20261129",
+    "id": "C5-LOCAL-WINDOWS-FINAL-PASS-20261129",
     "state": "RECONCILED",
-    "starting_sha": "edceea551919dd312795a93a870852815e22351d",
-    "scope": "Reconcile preflight refusal and preserve exact untracked paths while retaining isolated source checks.",
+    "starting_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
+    "scope": "Reconcile uploaded successful Windows regression and route remaining hosted preparation.",
     "entries": [
       {
-        "path": "tools/c5_local_final_regression.py",
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "b8e688e09a806604b253e1c1d5245f503bb3ab3d"
+        "sha": "ece114f35123cef6c6440174d550821d600419c3"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "c922f1d679bf6b911de327903630aa58bc94aead"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "c75e60bbfc5033eb00244b47412c3397f437fd07"
+        "sha": "e1e4bd42d3088ed3aa79e38411c5056fdd951687"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
-      "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
-      "start_line": 1994,
-      "end_line": 1996
+      "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
+      "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
+      "start_line": 1998,
+      "end_line": 2000
     },
-    "outcome": "ZERO_REGRESSION_COMMANDS_EXECUTED_BOUNDED_RECOVERY_PREPARED_9_SYNTHETIC_2_GIT_CHECKS_PASS"
+    "outcome": "UPLOADED_LOCAL_FINAL_REGRESSION_8_OF_8_PASS_23_ZERO_EXITS_8_STDOUT_HASHES_MATCH"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1478,7 +1528,7 @@
     ]
   },
   "remaining_risks": [
-    "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate has owner-reported Windows local Stage A, Python, font and frontend passes, not hosted validation. Hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Final regression, Linux and hosted evidence remain outstanding. No acceptance change.",
+    "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate passed local Windows Stage A, Python, font, frontend and final regression (8/8 command groups, uploaded evidence reconciled), not hosted acceptance. Five demonstrated hosted compatibility corrections pending; hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Linux and hosted evidence outstanding. No acceptance change.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -1587,6 +1637,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
+        "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
+        "start_line": 1998,
+        "end_line": 2000
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
