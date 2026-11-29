@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-STAGE-A-DESKTOP-HANDOFF-20261129",
-    "parent_sha": "a53dcba15e57300ea4d25e02cf70af51428586e6",
-    "previous_snapshot_sha": "a53dcba15e57300ea4d25e02cf70af51428586e6",
-    "scope": "Owner-reported pre-execution admin guard refusal; standard-user desktop handoff source correction and policy clarification.",
+    "operation_id": "C5-LOCAL-STAGE-A-DIRECT-EXECUTION-20261129",
+    "parent_sha": "e5400f8f0712aff5a85385cf6edb5863145c47c6",
+    "previous_snapshot_sha": "e5400f8f0712aff5a85385cf6edb5863145c47c6",
+    "scope": "Owner-directed direct local Stage A invocation with existing terminal privileges; no runtime evidence yet.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
-      "anchor": "29-november--local-stage-a-elevated-tab-launcher-correction",
-      "start_line": 1894,
-      "end_line": 1896
+      "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
+      "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
+      "start_line": 1898,
+      "end_line": 1900
     }
   },
   "product": {
@@ -135,13 +135,27 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local desktop handoff and Stage A result pending; no tests executed.",
+    "blocker": "Prior handoff request outcome not reported. Close old validation windows; preserve existing stage directory if present. Direct execution result pending.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls existing branch and invokes py -3 dev.py c5-stage-a once from usual terminal; Explorer requests a standard-user validation window. Preserve results and report actual child output; stop on any error.",
+    "next_action": "Owner closes any previous validation window, pulls existing branch, checks stage-a does not exist, and invokes py -3 dev.py c5-stage-a once from usual terminal. If stage exists, preserve and report instead of rerunning.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
+        "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
+        "start_line": 1898,
+        "end_line": 1900
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "542f624e186037504ecf5e218f69b179e924cc08",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
@@ -907,13 +921,13 @@
       }
     },
     "local_stage_a": {
-      "status": "READY_OWNER_EXECUTION_DESKTOP_HANDOFF",
+      "status": "READY_OWNER_DIRECT_EXECUTION",
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
       "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "72932d5804f1e5704e67ebf894f6251eb4c4d800",
+        "blob_sha": "542f624e186037504ecf5e218f69b179e924cc08",
         "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
         "start_line": 3,
         "end_line": 9
@@ -922,41 +936,41 @@
       "command": "py -3 dev.py c5-stage-a",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
-        "anchor": "29-november--local-stage-a-elevated-tab-launcher-correction",
-        "start_line": 1894,
-        "end_line": 1896
+        "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
+        "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
+        "start_line": 1898,
+        "end_line": 1900
       },
-      "prior_attempt": "OWNER_REPORTED_ADMIN_GUARD_REFUSAL_BEFORE_STAGING"
+      "prior_attempt": "ADMIN_REFUSAL_REPORTED; SUBSEQUENT_DESKTOP_HANDOFF_OUTCOME_UNKNOWN"
     }
   },
   "operation": {
-    "id": "C5-LOCAL-STAGE-A-DESKTOP-HANDOFF-20261129",
+    "id": "C5-LOCAL-STAGE-A-DIRECT-EXECUTION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "a53dcba15e57300ea4d25e02cf70af51428586e6",
-    "scope": "Owner-reported pre-execution admin guard refusal; standard-user desktop handoff source correction and policy clarification.",
+    "starting_sha": "e5400f8f0712aff5a85385cf6edb5863145c47c6",
+    "scope": "Owner-directed direct local Stage A invocation with existing terminal privileges; no runtime evidence yet.",
     "entries": [
       {
         "path": "dev.py",
-        "sha": "036760fa66ae67d8bd2805d5c04d6355d2164da7",
+        "sha": "bed9ed47004398e6c5529001bb18b1d61c25b8ee",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "tools/c5_local_stage_a.py",
-        "sha": "405d007c6e5d3d93ddf09d95dab7353a201d8e06",
+        "sha": "0ba4d3e7d492c79aae5b9aafcbbaa1ef375727b9",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "72932d5804f1e5704e67ebf894f6251eb4c4d800",
+        "sha": "542f624e186037504ecf5e218f69b179e924cc08",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
+        "sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
         "mode": "100644",
         "type": "blob"
       }
@@ -964,12 +978,12 @@
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
-      "anchor": "29-november--local-stage-a-elevated-tab-launcher-correction",
-      "start_line": 1894,
-      "end_line": 1896
+      "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
+      "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
+      "start_line": 1898,
+      "end_line": 1900
     },
-    "outcome": "OWNER_REPORTED_PRE_EXECUTION_REFUSAL; DESKTOP_HANDOFF_PREPARED; NO_TEST_RESULT"
+    "outcome": "ADMIN_REFUSAL_REPORTED; SUBSEQUENT_HANDOFF_OUTCOME_UNKNOWN; DIRECT_LAUNCHER_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1161,6 +1175,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "542f624e186037504ecf5e218f69b179e924cc08",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "72932d5804f1e5704e67ebf894f6251eb4c4d800",
         "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
         "start_line": 3,
@@ -1224,6 +1245,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
+        "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
+        "start_line": 1898,
+        "end_line": 1900
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
