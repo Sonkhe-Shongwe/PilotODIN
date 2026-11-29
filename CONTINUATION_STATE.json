@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129",
-    "parent_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
-    "previous_snapshot_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
-    "scope": "One dependency-free Windows source regression, two generated diagnostic tests, five minutes; no native import, application acquisition, installation or functional execution.",
-    "state": "PREPARED",
+    "parent_sha": "27d44e6d21b03889deec562d5fb2689dad236901",
+    "previous_snapshot_sha": "27d44e6d21b03889deec562d5fb2689dad236901",
+    "scope": "Legacy pagination diagnostics source tests passed; exact diagnostic-enabled functional proposal held; workflow disarmed.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
-      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
-      "start_line": 1774,
-      "end_line": 1776
+      "blob_sha": "8ae601d998a954619ad6dc7f2a21c9d6163bca21",
+      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-passes-functional-proposal-held",
+      "start_line": 1778,
+      "end_line": 1780
     }
   },
   "product": {
@@ -133,15 +133,30 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Windows Stage B legacy PDF pagination module failed one of two tests; exact failed node/assertion not retained. All Stage A and six earlier B modules passed. Approval consumed.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile generated legacy pagination diagnostic tests, disarm; prepare exact diagnostic-enabled functional proposal only if passing.",
+    "blocker": "Legacy pagination failed assertion still unknown. Bounded diagnostics source regression passed; actual pytest integration and failing assertion need fresh authorised execution. No speculative product correction. Previous one-use approval consumed.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain fresh exact one-use approval for diagnostic-enabled original C5 functional candidate, Windows 44 then Linux 45 minutes, fresh 178 GET/457977439 archive bytes/131072 publisher bytes, cumulative 245 GET/578130033 archive bytes/327680 publisher bytes, no retries, preserve all safeguards and acceptance; stop on first failure and record bounded assertion label.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8ae601d998a954619ad6dc7f2a21c9d6163bca21",
+        "anchor": "29-november--legacy-pagination-diagnostics-source-regression-passes-functional-proposal-held",
+        "start_line": 1778,
+        "end_line": 1780
+      },
+      {
+        "path": "docs/C5_PAGINATION_DIAGNOSTICS_REGRESSION_46219508473.json",
+        "blob_sha": "4e2945603b7c9efbe0a6353bd1d17e117b666bac"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "002b8e3dea9906ded274fa00cc282a4f9cafa27d"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
@@ -655,35 +670,35 @@
       "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983"
     },
     "corrected_execution": {
-      "candidate": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8",
-      "tree": "41fc2fe3d57f34e5f418f0950b7a639dc7d3a949",
-      "base": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
-      "base_tree": "d5521de74bbe3536566cd21414f8fdb31869b1a0",
+      "candidate": "edcb52726464db8528eed22c87fb8832443775f1",
+      "tree": "cd62e54674c64d6221d99ed5860602abc46a10b8",
+      "base": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
+      "base_tree": "77a67e3f9f94dafba02f149fb31a4a5554b6542c",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-        "blob_sha": "67a5ee9b99dfd4ae643f7dd8c9a2d4632d8d61e2",
-        "commit": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8"
+        "blob_sha": "f3784fb6161ceaa930ab07c63fb7a5d349508034",
+        "commit": "edcb52726464db8528eed22c87fb8832443775f1"
       },
       "source_test": {
-        "run_id": 46217739730,
-        "job_id": 141205530432,
+        "run_id": 46219508473,
+        "job_id": 141210881077,
         "receipt": {
-          "path": "docs/C5_PDFIUM_BINDING_REGRESSION_46217739730.json",
-          "blob_sha": "24e4bbc73157606fc463ff106c3d7dc62c43d24a"
+          "path": "docs/C5_PAGINATION_DIAGNOSTICS_REGRESSION_46219508473.json",
+          "blob_sha": "4e2945603b7c9efbe0a6353bd1d17e117b666bac"
         },
         "result": "PASS_2_OF_2"
       },
       "draft": {
-        "path": "docs/C5_FUNCTIONAL_PDFIUM_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "c9d432efa33e89f48bb871af8eb9cde6811fd312"
+        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "002b8e3dea9906ded274fa00cc282a4f9cafa27d"
       },
       "required_authority": {
-        "additional_gets": 10,
-        "additional_body_bytes": 15323643,
+        "additional_gets": 51,
+        "additional_body_bytes": 93430951,
         "additional_publisher_response_bytes": 65536,
-        "aggregate_gets": 194,
-        "aggregate_body_bytes": 484699082,
-        "aggregate_publisher_response_max_bytes": 262144,
+        "aggregate_gets": 245,
+        "aggregate_body_bytes": 578130033,
+        "aggregate_publisher_response_max_bytes": 327680,
         "fresh_gets": 178,
         "fresh_body_bytes": 457977439,
         "fresh_publisher_response_max_bytes": 131072,
@@ -695,49 +710,19 @@
   },
   "operation": {
     "id": "C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
-    "scope": "One dependency-free Windows source regression, two generated diagnostic tests, five minutes; no native import, application acquisition, installation or functional execution.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
-    ],
-    "authority_ref": {
-      "ordinary": "Routine scoped generated source regression for demonstrated failure diagnostic gap.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
-        "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
-        "start_line": 1774,
-        "end_line": 1776
-      }
-    },
-    "binding": {
-      "source_sha": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
-      "source_tree": "77a67e3f9f94dafba02f149fb31a4a5554b6542c",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "ceee41338fc95fac227e6e08c03b21c1b82d7997"
-      },
-      "activation_message": "ci(c5): verify legacy pagination diagnostics without acquisition [C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129]",
-      "limits": {
-        "jobs": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Two generated methods pass or specific failure; no native or functional acceptance.",
-    "recovery": "Reconcile terminal outcome and disarm; no replay.",
-    "reconcile_before_retry": true,
+    "activation_sha": "27d44e6d21b03889deec562d5fb2689dad236901",
+    "run_id": 46219508473,
+    "outcome": "Two generated methods PASS; no acquisition, installation, native import or functional acceptance. Disarmed.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
-      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
-      "start_line": 1774,
-      "end_line": 1776
-    }
+      "blob_sha": "8ae601d998a954619ad6dc7f2a21c9d6163bca21",
+      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-passes-functional-proposal-held",
+      "start_line": 1778,
+      "end_line": 1780
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1427,6 +1412,10 @@
       {
         "sha": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
         "scope": "Disarmed legacy pagination diagnostics and generated tests, no restricted authority."
+      },
+      {
+        "sha": "edcb52726464db8528eed22c87fb8832443775f1",
+        "scope": "Exact diagnostic-enabled functional proposal only; source regression passed, no native or functional activation authority."
       }
     ]
   },

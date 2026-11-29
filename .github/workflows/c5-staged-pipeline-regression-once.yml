@@ -1,28 +1,11 @@
-name: C5 legacy pagination diagnostics source regression
+name: C5 staged pipeline source regression (disarmed)
 on:
-  push:
-    branches: [feature/live-dev-workspace-20261023]
-    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  windows:
-    if: >-
-      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'cfb7f01413bffde301598240d0ea5b37198e72e0' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): verify legacy pagination diagnostics without acquisition [C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+  disarmed:
+    if: ${{ false }}
     runs-on: windows-2022
-    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: 'cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8'
-          persist-credentials: false
-      - name: Generated pagination failure diagnostics tests
-        shell: pwsh
-        run: |
-          $head = git rev-parse HEAD
-          if ($LASTEXITCODE -ne 0 -or $head -ne 'cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8') { throw 'GIT_HEAD_MISMATCH' }
-          $tree = git rev-parse 'HEAD^{tree}'
-          if ($LASTEXITCODE -ne 0 -or $tree -ne '77a67e3f9f94dafba02f149fb31a4a5554b6542c') { throw 'GIT_TREE_MISMATCH' }
-          Write-Output "C5_CHECKOUT_TREE=$tree"
-          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m unittest -v qa.c5_managed_dev.test_functional_driver.LegacyPaginationDiagnosticTest
-          exit $LASTEXITCODE
+      - run: exit 1
