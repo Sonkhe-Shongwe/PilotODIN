@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-BE030-APPROVED-CONSOLIDATED-BATCH-PREP-20261129",
-    "parent_sha": "99d6f7fd77dc0f8370eb8400fa3511fcaad9196d",
-    "previous_snapshot_sha": "99d6f7fd77dc0f8370eb8400fa3511fcaad9196d",
-    "scope": "Owner-approved geometry method recorded; exact consolidated Windows then Linux batch prepared and held for fresh execution approval.",
-    "state": "RECONCILED",
+    "operation_id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
+    "parent_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
+    "previous_snapshot_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
+    "scope": "Approved exact consolidated batch write-ahead; not issued.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
-      "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
-      "start_line": 1814,
-      "end_line": 1816
+      "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
+      "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
+      "start_line": 1818,
+      "end_line": 1820
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
-    "blocker": "Fresh exact consolidated execution approval required; new test method not yet verified by real Windows/Linux regression.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain fresh explicit one-use approval for exact consolidated candidate 85fa1307fc215549c4507245afde187480944560; Windows 44 min then Linux 45 min only after verified Windows receipt, 178 GETs/457977439 archive and conditional Chrome body bytes/131072 separate publisher cap, zero retries; include exact authenticated conditional Chrome installation on disposable Ubuntu only if needed. Bind exact live parent and one-use workflow guard, write ahead, execute and reconcile/disarm; preserve all original criteria.",
+    "blocker": "",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact one-use workflow, reconcile terminal batch and disarm; no retry.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
+        "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
+        "start_line": 1818,
+        "end_line": 1820
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
@@ -296,7 +303,7 @@
       }
     },
     "consolidated_execution": {
-      "status": "PREPARED_HELD_NO_EXECUTION_AUTHORITY",
+      "status": "APPROVED_PREPARED",
       "base": "39e6c5a87f262a2b2e8dae343ba86be565aef71a",
       "base_tree": "cfd537237c4a02e26679123d508e341710ac8326",
       "candidate": "85fa1307fc215549c4507245afde187480944560",
@@ -344,23 +351,46 @@
     }
   },
   "operation": {
-    "id": "C5-BE030-APPROVED-CONSOLIDATED-BATCH-PREP-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "99d6f7fd77dc0f8370eb8400fa3511fcaad9196d",
-    "outcome": "Method approved within exact generated test; complete original consolidated test scope rebound, static exact checks pass, no activation or restricted execution.",
-    "receipt": {
+    "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
+    "state": "PREPARED",
+    "starting_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
+    "scope": "Exact consolidated Windows then Linux functional validation",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+    ],
+    "authority_ref": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
-      "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
-      "start_line": 1814,
-      "end_line": 1816
+      "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
+      "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
+      "start_line": 1818,
+      "end_line": 1820
     },
-    "reconcile_before_retry": false
+    "expected_evidence": "Exact attempt 1, qualifying Windows and Linux terminal receipts with original tests, bounds and cleanup or actual failure.",
+    "recovery": "Inspect activation and run before action; no replay; disarm on expected live HEAD and reconcile.",
+    "reconcile_before_retry": true,
+    "activation_message": "ci(c5): execute consolidated geometry validation [C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129]",
+    "source_sha": "85fa1307fc215549c4507245afde187480944560",
+    "attempt": 1
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
     "preparation_only": "Owner approved exact BE-030 geometry evidence method for the generated synthetic test only, and consolidated batch preparation; see current receipt. No standing execution grant, no live test integration or native equivalence yet. Earlier exact preparation approvals and boundaries preserved at context.compaction_archive and owning decisions. DEV-VM-01/C-D09 scope binding; parked DLA/V2/G2/E2/R06 not current C5 tasks.",
-    "restricted_active": [],
+    "restricted_active": [
+      {
+        "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
+        "state": "APPROVED",
+        "source_sha": "85fa1307fc215549c4507245afde187480944560",
+        "scope": "One exact batch, Windows 44 min then Linux 45 min gated by successful Windows receipt; 178 GET/457977439 body/131072 publisher cap, conditional exact Chrome route, zero retries",
+        "owner_authority_ref": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
+          "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
+          "start_line": 1818,
+          "end_line": 1820
+        },
+        "reconcile_before_retry": true
+      }
+    ],
     "consumed_disarmed_count": 82,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
