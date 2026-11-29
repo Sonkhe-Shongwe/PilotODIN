@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-TOOLCHAIN-PREP-20261129",
-    "parent_sha": "54482d9a71c4fc9ca3c70347c74daf7e1a68f67f",
-    "previous_snapshot_sha": "54482d9a71c4fc9ca3c70347c74daf7e1a68f67f",
-    "scope": "Record owner toolchain inventory and partial publisher metadata; acquisition held.",
+    "operation_id": "C5-LOCAL-FINAL-INPUTS-APPROVAL-20261129",
+    "parent_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
+    "previous_snapshot_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
+    "scope": "Record exact owner approval and prepare bounded owner-local input acquisition; review original eight regression command projections.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "ed818317de5c940b951b5c3458e909b247adb546",
-      "anchor": "29-november--windows-final-regression-toolchain-inventory-and-held-acquisition-preparation",
-      "start_line": 1970,
-      "end_line": 1972
+      "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+      "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+      "start_line": 1974,
+      "end_line": 1976
     }
   },
   "product": {
@@ -133,16 +133,28 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner approval for new isolated toolchain acquisition and exact Rust publisher component hashes/bounds outstanding; raw r5 diagnostic not supplied. PowerShell official ZIP metadata confirmed.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit owner approval for isolated exact Rust 1.100.0 and portable PowerShell 7.6.10 acquisition preparation and owner-invoked verification. Retrieve exact Rust publisher component checksums and bounds before any acquisition; keep existing tools unchanged. Prepare original eight Windows checks only under existing authority; no frontend replay or hosted activation.",
+    "blocker": "Owner-local publisher metadata and PowerShell archive acquisition pending; Rust compiler/std component sizes and hashes pending, tool extraction/identity review and final regression runner still outstanding. No further approval needed for exact authorised scope; no hosted activation.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-inputs once. Upload final-toolchain-inputs/summary.json, channel-rust-1.100.0.toml and its .sha256 metadata (not the ZIP); on refusal preserve stage and report. Reconcile exact Rust component pins/bounds before Rust binary acquisition; no extraction or regression execution yet.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+        "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+        "start_line": 1974,
+        "end_line": 1976
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "ed818317de5c940b951b5c3458e909b247adb546",
@@ -1042,7 +1054,7 @@
         "rust": "OWNER_REPORTED_DIRECT_1.99.1_WORKS; STABLE_COMPILER_NOT_OBSERVED; 1.100.0_PIN_PENDING",
         "powershell": "OWNER_REPORTED_5.1; PWSH_NOT_FOUND; 7.6.10_ZIP_METADATA_VERIFIED",
         "acquisition": {
-          "status": "HELD_PENDING_EXACT_RUST_PINS_AND_EXPLICIT_APPROVAL",
+          "status": "OWNER_APPROVED_INPUT_RUNNER_READY",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
@@ -1059,10 +1071,47 @@
           },
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "ed818317de5c940b951b5c3458e909b247adb546",
-            "anchor": "29-november--windows-final-regression-toolchain-inventory-and-held-acquisition-preparation",
-            "start_line": 1970,
-            "end_line": 1972
+            "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+            "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+            "start_line": 1974,
+            "end_line": 1976
+          },
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547",
+            "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+          },
+          "command": "py -3 dev.py c5-final-inputs",
+          "directory": "final-toolchain-inputs",
+          "helper_sha": "3181d3d3b1a3865b61e97cd3d395adc43d10c161",
+          "synthetic_tests": {
+            "passed": 10,
+            "total": 10
+          },
+          "scope": "RUST_METADATA_AND_EXACT_POWERSHELL_ZIP_ONLY_NO_EXTRACTION_OR_EXECUTION",
+          "rust_binary_acquisition": "PENDING_EXACT_PUBLISHER_COMPONENT_PINS_AND_BOUNDS",
+          "network_runtime": "NOT_EXECUTED",
+          "windows_runtime": "NOT_EXECUTED"
+        },
+        "preparation": {
+          "status": "EXACT_COMMAND_PROJECTION_REVIEWED_RUNNER_PENDING_INPUTS",
+          "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+          "keys": [
+            "windows:dev-compatibility",
+            "windows:npm-installed",
+            "windows:parse-entrypoints",
+            "windows:guard-fixtures",
+            "windows:bundle-refusals",
+            "windows:local-numerical",
+            "windows:owned-processes",
+            "rust:object"
+          ],
+          "receipt": {
+            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+            "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+            "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+            "start_line": 1974,
+            "end_line": 1976
           }
         }
       },
@@ -1081,27 +1130,45 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-TOOLCHAIN-PREP-20261129",
+    "id": "C5-LOCAL-FINAL-INPUTS-APPROVAL-20261129",
     "state": "RECONCILED",
-    "starting_sha": "54482d9a71c4fc9ca3c70347c74daf7e1a68f67f",
-    "scope": "Record owner toolchain inventory and partial publisher metadata; acquisition held.",
+    "starting_sha": "8a0fb8183b0775fbfcca14219bc85ca66fb765df",
+    "scope": "Record exact owner approval and prepare bounded owner-local input acquisition; review original eight regression command projections.",
     "entries": [
+      {
+        "path": "tools/c5_final_inputs.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3181d3d3b1a3865b61e97cd3d395adc43d10c161"
+      },
+      {
+        "path": "dev.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "114208fe9a4265afffda5bb2b07c74a6b8e7f409"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "ed818317de5c940b951b5c3458e909b247adb546"
+        "sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "ed818317de5c940b951b5c3458e909b247adb546",
-      "anchor": "29-november--windows-final-regression-toolchain-inventory-and-held-acquisition-preparation",
-      "start_line": 1970,
-      "end_line": 1972
+      "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+      "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+      "start_line": 1974,
+      "end_line": 1976
     },
-    "outcome": "INVENTORY_RECONCILED_PWSH_PIN_CONFIRMED_RUST_PIN_AND_AUTHORITY_PENDING"
+    "outcome": "OWNER_APPROVAL_RECORDED_INPUT_HELPER_10_SYNTHETIC_CHECKS_PASS_RUNTIME_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1294,6 +1361,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
@@ -1363,6 +1435,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1c6c8b2145ecab37b54ac5c819bdb910eed9655d",
+        "anchor": "29-november--final-toolchain-acquisition-approval-and-bounded-input-runner",
+        "start_line": 1974,
+        "end_line": 1976
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "ed818317de5c940b951b5c3458e909b247adb546",

@@ -114,6 +114,7 @@ def main():
     commands.add_parser('c5-stage-b', help='Run isolated owner-local Windows Stage B Python/report validation')
     commands.add_parser('c5-font', help='Run isolated owner-local C5 font validation')
     commands.add_parser('c5-frontend', help='Run isolated owner-local C5 frontend validation')
+    commands.add_parser('c5-final-inputs', help='Acquire bounded owner-local C5 final toolchain metadata and archive')
     sync = commands.add_parser('sync-pillow', help='Recover only the pinned Pillow wheels; no install')
     sync.add_argument('--archive-dir', type=Path, help='Reuse existing exact publisher ZIPs without network')
     args = parser.parse_args()
@@ -132,6 +133,8 @@ def main():
     elif args.command == 'c5-frontend':
         root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
         return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_local_frontend.py'), str(root)], cwd=ROOT)
+    elif args.command == 'c5-final-inputs':
+        return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_final_inputs.py')], cwd=ROOT)
     elif args.command == 'sync-pillow':
         sync_pillow(args.archive_dir)
     else:
