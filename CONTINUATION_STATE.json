@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-    "parent_sha": "71fe78be4b59fbccfd03d23a30a3d2451299aadb",
-    "previous_snapshot_sha": "71fe78be4b59fbccfd03d23a30a3d2451299aadb",
-    "scope": "Curl-corrected exact functional run reaches real archive acceptance; Windows refuses first Pillow publisher status, Linux skipped, approval consumed and workflow disarmed.",
-    "state": "RECONCILED",
+    "operation_id": "C5-PILLOW-STATUS-SOURCE-20261129",
+    "parent_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
+    "previous_snapshot_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
+    "scope": "One dependency-free Windows source regression of demonstrated Pillow status-parser weakness; four generated test methods, five minutes, no application acquisition, installation or functional execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "cbf8767bcfbf802924d74725cf83c598fdf3247a",
-      "anchor": "29-november--curl-corrected-functional-transaction-refuses-pillow-publisher-status",
-      "start_line": 1738,
-      "end_line": 1740
+      "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
+      "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
+      "start_line": 1742,
+      "end_line": 1744
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "Exact first Pillow publisher hop refused status at command 18 after four accepted archives; actual status/framing and publisher bytes unknown. Consumed one-use approval; remaining aggregate cap insufficient for a fresh full transaction.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Resolve the demonstrated Pillow publisher status/framing refusal using existing source and generated fixtures only; keep strict 302/redirect host/hash/size checks, no acquisition or replay. Obtain exact fresh bounded approval before any new functional transaction; do not infer actual HTTP status from digest.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile targeted Pillow and prior direct response generated regression, disarm, then bind exact corrected functional candidate only if source tests pass.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
+        "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
+        "start_line": 1742,
+        "end_line": 1744
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "cbf8767bcfbf802924d74725cf83c598fdf3247a",
@@ -596,20 +603,50 @@
     }
   },
   "operation": {
-    "id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "2ae88c2096d70363393cbe7283f07016d4f40741",
-    "activation_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
-    "run_id": 46216261478,
-    "outcome": "Windows FAILURE: PILLOW_PUBLISHER_STATUS; 4 real archives accepted, 5 GETs, no installation or functional tests. Linux SKIPPED. Disarmed, no replay.",
+    "id": "C5-PILLOW-STATUS-SOURCE-20261129",
+    "state": "PREPARED",
+    "starting_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
+    "scope": "One dependency-free Windows source regression of demonstrated Pillow status-parser weakness; four generated test methods, five minutes, no application acquisition, installation or functional execution.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "CONTINUATION_STATE.json"
+    ],
+    "authority_ref": {
+      "ordinary": "Routine scoped generated source regression for demonstrated parser fault.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
+        "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
+        "start_line": 1742,
+        "end_line": 1744
+      }
+    },
+    "binding": {
+      "source_sha": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
+      "source_tree": "71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "046f882d7ffa186e24e2a21617d8a0178f429f06"
+      },
+      "activation_message": "ci(c5): verify Pillow response framing without acquisition [C5-PILLOW-STATUS-SOURCE-20261129]",
+      "limits": {
+        "jobs": 1,
+        "minutes": 5,
+        "application_gets": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Four generated methods pass or specific failure; no functional acceptance.",
+    "recovery": "Reconcile terminal result and disarm; no replay.",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "cbf8767bcfbf802924d74725cf83c598fdf3247a",
-      "anchor": "29-november--curl-corrected-functional-transaction-refuses-pillow-publisher-status",
-      "start_line": 1738,
-      "end_line": 1740
-    },
-    "reconcile_before_retry": false
+      "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
+      "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
+      "start_line": 1742,
+      "end_line": 1744
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1279,6 +1316,10 @@
       {
         "sha": "9a87c3a152976510677150510895a6c114b7881d",
         "scope": "Detached corrected functional execution; not run."
+      },
+      {
+        "sha": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
+        "scope": "Disarmed two-path Pillow status framing correction, strict guards retained; targeted source regression pending, no functional execution authority."
       }
     ]
   },
