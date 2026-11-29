@@ -9,7 +9,14 @@
     "parent_sha": "9bd8171a4dc652121bf8bb200996506e3f6100ba",
     "previous_snapshot_sha": "9bd8171a4dc652121bf8bb200996506e3f6100ba",
     "scope": "Write-ahead for source-only project deletion preview publication.",
-    "state": "ISSUED"
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
+      "anchor": "29-november--owner-approved-project-deletion-preview-published",
+      "start_line": 1870,
+      "end_line": 1872
+    }
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -126,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Verify source-only project-deletion preview branch publication. No deletion of owner projects by agent.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Exercise one newly created disposable synthetic project through Manage projects on the published Live Dev preview; verify actual UI/API deletion and restart. Preserve existing projects pending verification. C5 remains parked.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
+        "anchor": "29-november--owner-approved-project-deletion-preview-published",
+        "start_line": 1870,
+        "end_line": 1872
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
@@ -757,11 +771,30 @@
         "run_id": 46253338421,
         "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d"
       }
+    },
+    "project_deletion": {
+      "status": "PREVIEW_PUBLISHED_CORE_FIXTURE_PASS",
+      "branch": "feature/project-deletion-live-dev-20261129",
+      "sha": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
+      "tree": "6c7010d829c14e0a9e4456cad5fa65fef72a6a64",
+      "core_fixture": {
+        "passed": 9,
+        "total": 9,
+        "scope": "simplified disposable SQLite/filesystem"
+      },
+      "integration": "NOT_EXECUTED",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
+        "anchor": "29-november--owner-approved-project-deletion-preview-published",
+        "start_line": 1870,
+        "end_line": 1872
+      }
     }
   },
   "operation": {
     "id": "LIVE-DEV-PROJECT-DELETION-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "9bd8171a4dc652121bf8bb200996506e3f6100ba",
     "scope": "Owner explicitly approved implementation of permanent individual and bulk project deletion in existing Manage projects. Publish source-only isolated Live Dev preview branch, not actual owner deletion, phase advancement, production or CI activation.",
     "preview_branch": "feature/project-deletion-live-dev-20261129",
@@ -771,8 +804,16 @@
       "CONTINUATION_STATE.json"
     ],
     "expected_evidence": "Preview branch exact candidate SHA; no matching push/create triggers across audited 137 workflows; local exact module syntax and nine disposable SQLite/filesystem scenarios passed with simplified storage fixture; full API, Windows and UI not yet exercised.",
-    "reconcile_before_retry": true,
-    "recovery": "Verify exact branch ref and actual workflow run count. Never overwrite existing branch or owner work."
+    "reconcile_before_retry": false,
+    "recovery": "Verify exact branch ref and actual workflow run count. Never overwrite existing branch or owner work.",
+    "outcome": "PREVIEW_BRANCH_PUBLISHED_CORE_FIXTURE_PASS_FULL_INTEGRATION_PENDING",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
+      "anchor": "29-november--owner-approved-project-deletion-preview-published",
+      "start_line": 1870,
+      "end_line": 1872
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -833,14 +874,7 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "LIVE-DEV-PROJECT-DELETION-20261129",
-      "state": "ISSUED",
-      "preview_branch": "feature/project-deletion-live-dev-20261129",
-      "candidate": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10"
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -946,7 +980,8 @@
       },
       {
         "sha": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
-        "scope": "Owner-directed Live Dev individual/bulk deletion implementation; nine simplified disposable core scenarios passed; actual API/UI test pending."
+        "scope": "Owner-directed Live Dev individual/bulk deletion implementation; nine simplified disposable core scenarios passed; actual API/UI test pending.",
+        "preview_branch": "feature/project-deletion-live-dev-20261129"
       }
     ]
   },
@@ -1015,6 +1050,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
+        "anchor": "29-november--owner-approved-project-deletion-preview-published",
+        "start_line": 1870,
+        "end_line": 1872
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
