@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FRONTEND-NODE-TOOLCHAIN-20261129",
-    "parent_sha": "dd02b4933c35b805f0daf667d24120a6aace29d0",
-    "previous_snapshot_sha": "dd02b4933c35b805f0daf667d24120a6aace29d0",
-    "scope": "Owner-reported tool discovery; official portable toolchain pin and bounded local preparation.",
+    "operation_id": "C5-LOCAL-FRONTEND-RUNNER-20261129",
+    "parent_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
+    "previous_snapshot_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
+    "scope": "Owner-reported portable Node pass; original local frontend validation runner prepared.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
-      "anchor": "29-november--local-frontend-portable-node-toolchain-preparation",
-      "start_line": 1942,
-      "end_line": 1944
+      "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
+      "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
+      "start_line": 1946,
+      "end_line": 1948
     }
   },
   "product": {
@@ -135,13 +135,27 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local exact Node/npm toolchain provisioning pending; frontend runner not implemented.",
+    "blocker": "Local frontend runtime pending; final regression and Linux/hosted evidence outstanding.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner downloads exact portable Node ZIP to fresh local C5 node-toolchain directory with bounded HTTPS and checks published SHA256 before extraction; verifies explicit node.exe and npm-cli.js versions, reports output. Preserve archive and notices; no retry on error without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once in usual Administrator terminal. Preserve stage-b-frontend and upload diagnostic.txt; no retry without reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
+        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
+        "start_line": 1946,
+        "end_line": 1948
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
@@ -1243,7 +1257,7 @@
       "verification": "Owner-uploaded diagnostic shows all seven modes and final ten witness pass receipt; source/profile identities match. Local host not independently accessed."
     },
     "local_frontend": {
-      "status": "READY_OWNER_PORTABLE_TOOLCHAIN",
+      "status": "READY_OWNER_EXECUTION",
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
       "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
@@ -1260,14 +1274,14 @@
       "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
-        "anchor": "29-november--local-frontend-portable-node-toolchain-preparation",
-        "start_line": 1942,
-        "end_line": 1944
+        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
+        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
+        "start_line": 1946,
+        "end_line": 1948
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2cdfbca3aca9b83792e697c8ddf48de985fd440c",
+        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
         "end_line": 9
@@ -1283,24 +1297,45 @@
       },
       "toolchain_directory": "node-toolchain",
       "global_observation": "Program Files nodejs; no fnm/nvm/volta on PATH",
-      "verification": "Official release HTTPS checksum; no independent PGP verification or local archive acquisition"
+      "verification": "Official release HTTPS checksum; no independent PGP verification or local archive acquisition",
+      "toolchain_result": "OWNER_REPORTED_SHA256_VERIFIED_NODE_22.23.5_NPM_10.9.9",
+      "command": "py -3 dev.py c5-frontend",
+      "directory": "stage-b-frontend",
+      "diagnostic": "stage-b-frontend/diagnostic.txt",
+      "checks": {
+        "source_assertions": 17,
+        "passed": 17,
+        "windows_runtime": "NOT_EXECUTED"
+      }
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FRONTEND-NODE-TOOLCHAIN-20261129",
+    "id": "C5-LOCAL-FRONTEND-RUNNER-20261129",
     "state": "RECONCILED",
-    "starting_sha": "dd02b4933c35b805f0daf667d24120a6aace29d0",
-    "scope": "Owner-reported tool discovery; official portable toolchain pin and bounded local preparation.",
+    "starting_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
+    "scope": "Owner-reported portable Node pass; original local frontend validation runner prepared.",
     "entries": [
       {
+        "path": "dev.py",
+        "sha": "ff03dd2a1ea0ba62b103d5b0d22fef35e9cee6f7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "tools/c5_local_frontend.py",
+        "sha": "24be7fb96f82fd3d0af94b63f62f9442aea05a7f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "2cdfbca3aca9b83792e697c8ddf48de985fd440c",
+        "sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
+        "sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
         "mode": "100644",
         "type": "blob"
       }
@@ -1308,12 +1343,12 @@
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
-      "anchor": "29-november--local-frontend-portable-node-toolchain-preparation",
-      "start_line": 1942,
-      "end_line": 1944
+      "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
+      "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
+      "start_line": 1946,
+      "end_line": 1948
     },
-    "outcome": "OFFICIAL_NODE_ZIP_PIN_REVIEWED_OWNER_PROVISIONING_PENDING"
+    "outcome": "OWNER_REPORTED_PORTABLE_NODE_PASS; LOCAL_FRONTEND_RUNNER_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1505,6 +1540,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "2cdfbca3aca9b83792e697c8ddf48de985fd440c",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
@@ -1638,6 +1680,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
+        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
+        "start_line": 1946,
+        "end_line": 1948
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
