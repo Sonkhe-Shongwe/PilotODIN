@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129",
-    "parent_sha": "4b3004f43044c0c890769117d8f81de6d0e2938f",
-    "previous_snapshot_sha": "4b3004f43044c0c890769117d8f81de6d0e2938f",
-    "scope": "Approved exact Windows-only BE-030 diagnostic write-ahead; activation not yet issued.",
-    "state": "PREPARED",
+    "parent_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+    "previous_snapshot_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+    "scope": "Exact one-use activation issued; matching attempt-1 Windows job observed in progress; terminal evidence and disarm pending.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "03b6ebd78192c1cba84aa7fbafa6fcc758194a30",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact one-use workflow from write-ahead HEAD, reconcile terminal run and disarm; no retries.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Inspect exact run 46236260867 attempt 1 and Windows job 141262852595. On terminal result record actual diagnostic/cleanup/budget evidence or explicit uncertainty, then restore exact disarmed workflow with expected live HEAD; consume approval and reconcile. No retry or additional execution.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -790,7 +790,7 @@
       "method_adopted": false
     },
     "geometry_diagnostic_execution": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "base": "bc5f5f519e030896dd2e46a5807a49c868805769",
       "base_tree": "d5cb71e0c7e4f9c417fed4f67d222c603a269d3f",
       "candidate": "3afcce96fa9701afc724be64e240d126555246d8",
@@ -838,12 +838,17 @@
         "blob_sha": "ca13295cc0171e5dea4e6f2b60bf9ef0f6155501",
         "old_blob": "83c749e9bbd28914638943acb074424d3d624402",
         "verification": "One-line readback and complete blob inventory comparison; four parent module paths exist, original paths absent; full-module/native tests not run."
-      }
+      },
+      "activation_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+      "workflow_blob": "e8865275b53b4b37a3d84a6d6f56bac0938a9046",
+      "run_id": 46236260867,
+      "job_id": 141262852595,
+      "attempt": 1
     }
   },
   "operation": {
     "id": "C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "4b3004f43044c0c890769117d8f81de6d0e2938f",
     "scope": "One exact Windows BE-030 diagnostic only",
     "intended_paths": [
@@ -861,7 +866,11 @@
     "reconcile_before_retry": true,
     "activation_message": "ci(c5): execute bounded BE-030 geometry observation [C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129]",
     "source_sha": "3afcce96fa9701afc724be64e240d126555246d8",
-    "attempt": 1
+    "attempt": 1,
+    "activation_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+    "workflow_blob": "e8865275b53b4b37a3d84a6d6f56bac0938a9046",
+    "run_id": 46236260867,
+    "job_id": 141262852595
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -869,7 +878,7 @@
     "restricted_active": [
       {
         "id": "C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "3afcce96fa9701afc724be64e240d126555246d8",
         "scope": "One Windows job 44 minutes, 51 GET, 93430951 archive bytes, 65536 publisher bytes, zero retries; diagnostic only",
         "owner_authority_ref": {
@@ -879,7 +888,11 @@
           "start_line": 1802,
           "end_line": 1804
         },
-        "reconcile_before_retry": true
+        "reconcile_before_retry": true,
+        "activation_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+        "run_id": 46236260867,
+        "job_id": 141262852595,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 81,
@@ -918,7 +931,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46236260867,
+      "sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+      "status": "IN_PROGRESS",
+      "scope": "Exact one-use BE-030 Windows diagnostic; job 141262852595; attempt 1; checkout completed; diagnostic step in progress; no terminal evidence."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
