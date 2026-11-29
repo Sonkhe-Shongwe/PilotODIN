@@ -1,0 +1,59 @@
+name: DEV-VM-01 C5 original consolidated functional validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021"
+  C5_EXECUTION_SOURCE_SHA: "aabad4fe00c46483d34004a7d3b7580dd80069e8"
+  C5_GENERATION: "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000"
+jobs:
+  windows:
+    if: ${{ false }}
+    runs-on: windows-2022
+    timeout-minutes: 44
+    outputs:
+      receipt: ${{ steps.functional.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "aabad4fe00c46483d34004a7d3b7580dd80069e8"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact Windows profile
+        id: functional
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'aabad4fe00c46483d34004a7d3b7580dd80069e8') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '6db9ac0026e3b1fa34477953745d6b4f2bd8aa34') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
+          exit $LASTEXITCODE
+  linux:
+    needs: windows
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "aabad4fe00c46483d34004a7d3b7580dd80069e8"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact Linux profile after Windows receipt
+        id: functional
+        shell: bash
+        env:
+          C5_WINDOWS_RECEIPT: ${{ needs.windows.outputs.receipt }}
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = 'aabad4fe00c46483d34004a7d3b7580dd80069e8'
+          test "$(git rev-parse 'HEAD^{tree}')" = '6db9ac0026e3b1fa34477953745d6b4f2bd8aa34'
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test

@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-PILLOW-STATUS-SOURCE-20261129",
-    "parent_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
-    "previous_snapshot_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
-    "scope": "One dependency-free Windows source regression of demonstrated Pillow status-parser weakness; four generated test methods, five minutes, no application acquisition, installation or functional execution.",
-    "state": "PREPARED",
+    "parent_sha": "4146576d6d615717414f80c2100ff43b22754cd4",
+    "previous_snapshot_sha": "4146576d6d615717414f80c2100ff43b22754cd4",
+    "scope": "Pillow status framing source regression passed 4/4, corrected detached functional candidate bound, workflow disarmed, fresh cumulative budget approval held.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
-      "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
-      "start_line": 1742,
-      "end_line": 1744
+      "blob_sha": "8d7a51a9234ba966a5cfd53e3d84ccf05851755e",
+      "anchor": "29-november--pillow-status-parser-regression-passes-corrected-functional-binding-held",
+      "start_line": 1746,
+      "end_line": 1748
     }
   },
   "product": {
@@ -133,15 +133,30 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Exact first Pillow publisher hop refused status at command 18 after four accepted archives; actual status/framing and publisher bytes unknown. Consumed one-use approval; remaining aggregate cap insufficient for a fresh full transaction.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile targeted Pillow and prior direct response generated regression, disarm, then bind exact corrected functional candidate only if source tests pass.",
+    "blocker": "Previous one-use approval consumed. Corrected Pillow status parser passed generated tests; full new transaction needs explicit fresh authority and cumulative increases of 5 GETs/9447049 archive body bytes/65536 publisher bytes; actual prior publisher status unknown.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit approval for exact Pillow-corrected one-use functional execution, Windows 44 then Linux 45 minutes; 178 GET/457977439 archive bytes and 131072 publisher cap this attempt, cumulative 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations, no retries, preserve all guards and acceptance.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8d7a51a9234ba966a5cfd53e3d84ccf05851755e",
+        "anchor": "29-november--pillow-status-parser-regression-passes-corrected-functional-binding-held",
+        "start_line": 1746,
+        "end_line": 1748
+      },
+      {
+        "path": "docs/C5_PILLOW_STATUS_REGRESSION_46216984154.json",
+        "blob_sha": "3346b73effb31b93e2df56709feac1a6333675ce"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "143e0f1a33df147840f9b3a50acd920955634223"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
@@ -569,33 +584,38 @@
       "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983"
     },
     "corrected_execution": {
-      "candidate": "9a87c3a152976510677150510895a6c114b7881d",
-      "tree": "353b68a3f40879ab05f8f23650e02113c0f1ada0",
-      "base": "974d8221d4f9635c574c6f1c6862428fdebb5db7",
-      "base_tree": "36b9e96c2ff611c279bbbf3e2eb07e286bd885ed",
+      "candidate": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
+      "tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
+      "base": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
+      "base_tree": "71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-        "blob_sha": "decf1703a7ee8b6290021a108d5940150c6196f2",
-        "commit": "9a87c3a152976510677150510895a6c114b7881d"
+        "blob_sha": "fb6e38e49a6ef9de5a226c2ee08fc80b00497ae6",
+        "commit": "aabad4fe00c46483d34004a7d3b7580dd80069e8"
       },
       "source_test": {
-        "run_id": 46215622759,
-        "job_id": 141198939267,
+        "run_id": 46216984154,
+        "job_id": 141203204047,
         "receipt": {
-          "path": "docs/C5_CURL_FRAMING_REGRESSION_46215622759.json",
-          "blob_sha": "13579a086f2dcb75b64d9663cb7adbbd1def732a"
+          "path": "docs/C5_PILLOW_STATUS_REGRESSION_46216984154.json",
+          "blob_sha": "3346b73effb31b93e2df56709feac1a6333675ce"
         },
-        "result": "PASS_2_OF_2"
+        "result": "PASS_4_OF_4"
       },
       "draft": {
-        "path": "docs/C5_FUNCTIONAL_CURL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "47dadcca6d9b9616249a9ca005915ab5e768f466"
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "143e0f1a33df147840f9b3a50acd920955634223"
       },
       "required_authority": {
-        "additional_gets": 1,
-        "additional_body_bytes": 1950951,
-        "aggregate_gets": 179,
-        "aggregate_body_bytes": 459928390,
+        "additional_gets": 5,
+        "additional_body_bytes": 9447049,
+        "additional_publisher_response_bytes": 65536,
+        "aggregate_gets": 184,
+        "aggregate_body_bytes": 469375439,
+        "aggregate_publisher_response_max_bytes": 196608,
+        "fresh_gets": 178,
+        "fresh_body_bytes": 457977439,
+        "fresh_publisher_response_max_bytes": 131072,
         "windows_minutes": 44,
         "linux_minutes": 45,
         "retries": 0
@@ -604,49 +624,19 @@
   },
   "operation": {
     "id": "C5-PILLOW-STATUS-SOURCE-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "f01477ca98217184686f0a275cac3481d49d6b8f",
-    "scope": "One dependency-free Windows source regression of demonstrated Pillow status-parser weakness; four generated test methods, five minutes, no application acquisition, installation or functional execution.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
-    ],
-    "authority_ref": {
-      "ordinary": "Routine scoped generated source regression for demonstrated parser fault.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
-        "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
-        "start_line": 1742,
-        "end_line": 1744
-      }
-    },
-    "binding": {
-      "source_sha": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
-      "source_tree": "71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "046f882d7ffa186e24e2a21617d8a0178f429f06"
-      },
-      "activation_message": "ci(c5): verify Pillow response framing without acquisition [C5-PILLOW-STATUS-SOURCE-20261129]",
-      "limits": {
-        "jobs": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Four generated methods pass or specific failure; no functional acceptance.",
-    "recovery": "Reconcile terminal result and disarm; no replay.",
-    "reconcile_before_retry": true,
+    "activation_sha": "4146576d6d615717414f80c2100ff43b22754cd4",
+    "run_id": 46216984154,
+    "outcome": "Four generated methods PASS; no acquisition/install/functional acceptance. Disarmed.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "bc4464a0baab45b0a0e2a5f35d6f68c29140d78d",
-      "anchor": "29-november--pillow-status-framing-correction-source-regression-write-ahead",
-      "start_line": 1742,
-      "end_line": 1744
-    }
+      "blob_sha": "8d7a51a9234ba966a5cfd53e3d84ccf05851755e",
+      "anchor": "29-november--pillow-status-parser-regression-passes-corrected-functional-binding-held",
+      "start_line": 1746,
+      "end_line": 1748
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1320,6 +1310,10 @@
       {
         "sha": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
         "scope": "Disarmed two-path Pillow status framing correction, strict guards retained; targeted source regression pending, no functional execution authority."
+      },
+      {
+        "sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
+        "scope": "Exact corrected functional candidate, detached; four generated source tests passed on disarmed base, no functional activation or use authority."
       }
     ]
   },
