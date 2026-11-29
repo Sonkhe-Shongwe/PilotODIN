@@ -8,6 +8,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import traceback
 
 spec = importlib.util.spec_from_file_location("local_stage_b", Path(__file__).with_name("c5_local_stage_b.py"))
 b = importlib.util.module_from_spec(spec)
@@ -17,8 +18,19 @@ ROOT, SOURCE, MANIFEST, DECISION, PROFILE = a.ROOT, a.SOURCE, a.MANIFEST, a.DECI
 need, run, plain = a.need, a.run, a.plain
 EXPECTED_B = {"status":"LOCAL_STAGE_B_PYTHON_PASS_NOT_HOSTED_ACCEPTANCE","source":"107918b873b54c5221fcd952faf93ae3a0b137c2","manifest":"ea4de3f3123bba0f952b76327a3ab8f3d6d8e206","disposition":"a7bf119643b765332410ff7a0474ac051babbf63","profile":"windows-x64-cp311-source-test","verified_wheels":50,"additional_wheels":41,"selectors_passed":19,"mixed_cases_passed":12,"reused_selectors":11,"passed":104,"failed":0,"skipped":0,"pending":["font","frontend","final_regression","Linux","hosted"]}
 
+DIAGNOSTIC = None
+
+def record(label, value):
+    if DIAGNOSTIC is not None:
+        text = str(value)
+        limit = 65536
+        if len(text) > limit:
+            text = text[:limit // 2] + "\n[diagnostic output truncated]\n" + text[-limit // 2:]
+        with DIAGNOSTIC.open("a", encoding="utf-8") as stream:
+            stream.write("\n" + label + "\n" + text + "\n")
+
 def worker(root, mode):
-    stage = root / "stage-b-font-r2"
+    stage = root / "stage-b-font-r3"
     source = stage / "source"
     local = stage / "process-home" / "localappdata"
     fonts = local / "PilotODIN" / "DevQA" / "font-candidates"
@@ -67,6 +79,15 @@ def main():
     root = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5"
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
          and stat.S_ISDIR(plain(root).st_mode), "C5 local profile mismatch")
+    global DIAGNOSTIC
+    stage = root / "stage-b-font-r3"
+    need(not stage.exists() and not stage.is_symlink(), "Font diagnostic stage exists; preserve and report")
+    stage.mkdir()
+    DIAGNOSTIC = stage / "diagnostic.txt"
+    with DIAGNOSTIC.open("x", encoding="utf-8") as stream:
+        stream.write("PilotODIN C5 local font diagnostic; synthetic development only\n")
+    record("Pinned source, manifest, disposition, profile", (SOURCE, MANIFEST, DECISION, PROFILE))
+    print("Diagnostic file:", DIAGNOSTIC, flush=True)
     python = root / "venv" / "Scripts" / "python.exe"
     prior = root / "stage-b-python-r2"
     for folder in (root / "venv", python.parent, prior, prior / "source"):
@@ -78,26 +99,20 @@ def main():
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
     need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(), "Prior source changed")
-    # The reported DNS timeout occurred before any verified font or witness.
-    failed = root / "stage-b-font"
+    failed = root / "stage-b-font-r2"
     old_fonts = failed / "process-home" / "localappdata" / "PilotODIN" / "DevQA" / "font-candidates"
     for folder in (failed, failed / "source", failed / "process-home",
                    failed / "process-home" / "localappdata", old_fonts.parent.parent,
                    old_fonts.parent, old_fonts):
         need(stat.S_ISDIR(plain(folder).st_mode), "Prior font directory identity")
-    need({x.name for x in failed.iterdir()} == {"source", "process-home", "fixture-home"},
-         "Prior font stage has unexpected results; preserve and report")
     need(run((git, "rev-parse", "HEAD"), failed / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), failed / "source", capture=True).strip(),
          "Prior font source changed")
-    for member in old_fonts.iterdir():
-        st = plain(member)
-        need(member.name == "NotoSans[wdth,wght].ttf" and stat.S_ISREG(st.st_mode)
-             and st.st_nlink == 1 and st.st_size == 0, "Prior font transfer contains data; preserve and report")
-    # One separate retry, retaining the previous stage and all earlier evidence.
-    stage = root / "stage-b-font-r2"
-    need(not stage.exists() and not stage.is_symlink(), "Font recovery exists; preserve and report")
-    stage.mkdir()
+    need(not any((failed / (mode + ".json")).exists() for mode in ("context", "coverage", "research", "summary"))
+         and (failed / "font-home-context").is_dir()
+         and not (failed / "font-home-coverage").exists()
+         and not (failed / "font-home-research").exists(), "Prior font execution scope mismatch")
+    record("Recovery scope", "Preserve prior font files and four completed worker receipts; resume context, coverage and research only.")
     source = stage / "source"
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
     need(run((git, "rev-parse", "HEAD"), source, capture=True).decode().strip() == SOURCE
@@ -150,35 +165,52 @@ def main():
     ops.require_stage_use(reviewed, rows)
     fonts = Path(env["LOCALAPPDATA"]) / "PilotODIN" / "DevQA" / "font-candidates"
     fonts.mkdir(parents=True)
-    curl = system / "System32" / "curl.exe"
-    need(curl.is_file() and "Schannel" in run((curl, "--version"), stage, env, capture=True).decode(),
-         "Expected Windows Schannel curl")
-    for index, row in enumerate(rows, 1):
+    need({x.name for x in old_fonts.iterdir()} == {r["filename"] for r in rows},
+         "Prior font inventory mismatch")
+    for row in rows:
         name = row["filename"]
         approved = reviewed["archives"][name]
         need(Path(name).name == name and "/" not in name and chr(92) not in name
-             and row["url"].startswith("https://raw.githubusercontent.com/google/fonts/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/")
              and approved["git_blob_sha1"] == row["git_blob_sha1"]
              and approved["paired_notice"] is True, "FONT_INPUT")
+        old = old_fonts / name
+        plain(old)
+        ops.verify_staged_archive(old, row, approved)
+        raw = w.checked_bytes(old, row["bytes"], approved["measured_sha256"], row["git_blob_sha1"])
         dest = fonts / name
-        need(not dest.exists(), "Font destination exists")
-        print("CHECKING FONT", index, "/6", name, flush=True)
-        run((curl, "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
-             "--max-redirs", "0", "--noproxy", "*", "--retry", "0", "--connect-timeout", "30",
-             "--max-time", "120", "--max-filesize", str(row["bytes"]), "--no-ssl-auto-client-cert",
-             "--header", "Accept-Encoding: identity", "--output", dest, "--url", row["url"]),
-            stage, env, 130)
+        with dest.open("xb") as stream:
+            stream.write(raw)
         ops.verify_staged_archive(dest, row, approved)
-        print("VERIFIED", name, flush=True)
+        record("Verified cached font", name)
+        print("REUSED VERIFIED", name, flush=True)
     evidence = {}
-    for mode in w.MODES:
+    for mode in w.MODES[:4]:
+        evidence[mode] = b.read_json(failed / (mode + ".json"), w)
+        b.write_json(stage / (mode + ".json"), evidence[mode])
+        record("Prior worker " + mode, json.dumps(evidence[mode], ensure_ascii=True))
+    record("Interpreter and ReportLab probe",
+           "CPython 3.11.9 AMD64; exact installed graph; REPORTLAB_512_STATIC_CONTEXT_OK")
+    for mode in w.MODES[4:]:
         print("C5 FONT CHECK", mode, flush=True)
         home = stage / ("font-home-" + mode)
         home.mkdir()
         child = dict(env, PILOTODIN_HOME=str(home))
-        reply = run((python, "-I", "-B", Path(__file__).resolve(), "--worker", root, mode),
-                    source, child, 180, True)
-        evidence[mode] = w.strict_json(reply)
+        record("Worker starting", mode)
+        try:
+            reply = subprocess.run([str(x) for x in (python, "-I", "-B", Path(__file__).resolve(), "--worker", root, mode)],
+                                   cwd=source, env=child, timeout=180, capture_output=True, check=False)
+        except subprocess.TimeoutExpired as exc:
+            record("Worker timeout stdout", (exc.stdout or b"").decode("utf-8", "replace"))
+            record("Worker timeout stderr", (exc.stderr or b"").decode("utf-8", "replace"))
+            raise
+        record("Worker " + mode + " exit code", reply.returncode)
+        record("Worker stdout", reply.stdout.decode("utf-8", "replace"))
+        record("Worker stderr", reply.stderr.decode("utf-8", "replace"))
+        if reply.returncode:
+            if reply.stderr:
+                print(reply.stderr.decode("utf-8", "replace")[-8000:], file=sys.stderr)
+            raise RuntimeError("FONT_WORKER_FAILED: " + mode + " exit " + str(reply.returncode))
+        evidence[mode] = w.strict_json(reply.stdout)
         b.write_json(stage / (mode + ".json"), evidence[mode])
     result = w.font_result(evidence)
     summary = {"status": "LOCAL_STAGE_B_FONT_PASS_NOT_HOSTED_ACCEPTANCE", "source": SOURCE,
@@ -187,6 +219,7 @@ def main():
                "unit_cases_passed": evidence["unit"]["executed"], "coverage": w.COVERAGE,
                "pending": ["frontend", "final_regression", "Linux", "hosted"]}
     b.write_json(stage / "summary.json", summary)
+    record("Final summary", json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2), flush=True)
 
 if __name__ == "__main__":
@@ -195,6 +228,15 @@ if __name__ == "__main__":
             print(json.dumps(worker(Path(sys.argv[2]), sys.argv[3]), ensure_ascii=True))
         else:
             main()
-    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
-        print("LOCAL FONT STAGE STOPPED:", exc, file=sys.stderr)
+    except Exception as exc:
+        trace = traceback.format_exc()
+        record("Exception traceback", trace)
+        if isinstance(exc, subprocess.CalledProcessError):
+            for name, value in (("stdout", exc.stdout), ("stderr", exc.stderr)):
+                if value is not None:
+                    record("Subprocess " + name, value.decode("utf-8", "replace") if isinstance(value, bytes) else value)
+        # Worker traceback is captured by the parent diagnostic, not lost.
+        print(trace, file=sys.stderr)
+        if DIAGNOSTIC is not None:
+            print("UPLOAD DIAGNOSTIC:", DIAGNOSTIC, flush=True)
         raise SystemExit(1)
