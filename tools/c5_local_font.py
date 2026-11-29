@@ -29,8 +29,46 @@ def record(label, value):
         with DIAGNOSTIC.open("a", encoding="utf-8") as stream:
             stream.write("\n" + label + "\n" + text + "\n")
 
+def probe_c5_context(root: Path, entries: list[dict]) -> dict:
+    """C5 candidate-only equivalent of the historical in-memory context probe."""
+    from io import BytesIO
+    from p2_pdf_unicode_context_devqa import (
+        PDFUnicodePlanError, selected_review_sources, register_scoped_faces,
+        verified_font_coverage, plan_font_runs, paragraph_markup, FONT_NAMES,
+        TEXT, CHART_LABEL, make_chart_drawing, inspect_synthetic_pdf_bytes,
+    )
+    from reportlab import Version as reportlab_version
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    if reportlab_version != "5.1.2":
+        raise PDFUnicodePlanError("C5 pinned ReportLab 5.1.2 required")
+    sources = selected_review_sources(root, entries)
+    faces = register_scoped_faces(sources)
+    coverage = verified_font_coverage(faces)
+    runs = plan_font_runs(TEXT, coverage)
+    markup = paragraph_markup(runs, FONT_NAMES)
+    style = ParagraphStyle("ODIN_P2_U2F_IN_MEMORY", fontName=FONT_NAMES["regular"],
+                           fontSize=12, leading=18, wordWrap="CJK")
+    paragraph = Paragraph(markup, style)
+    drawing = make_chart_drawing(CHART_LABEL, coverage, pdfmetrics.stringWidth)
+    output = BytesIO()
+    doc = SimpleDocTemplate(output, pagesize=A4, pageCompression=1,
+                            leftMargin=43, rightMargin=43,
+                            topMargin=40, bottomMargin=46)
+    doc.build([paragraph, Spacer(1, 20), drawing])
+    result = inspect_synthetic_pdf_bytes(output.getvalue())
+    return {"state": "SCOPED_FONT_CONTEXT_IN_MEMORY_PASS", "stage": "completed",
+            "reportlab_version": reportlab_version, "verified_source_files": 6,
+            "font_roles_registered": 3, **result,
+            "product_unicode_pdf": "NOT_TESTED", "release_font_approval": "NOT_GRANTED",
+            "installer": "NOT_TESTED", "visual_acceptance": "NOT_TESTED"}
+
+
 def worker(root, mode):
-    stage = root / "stage-b-font-r3"
+    stage = root / "stage-b-font-r4"
     source = stage / "source"
     local = stage / "process-home" / "localappdata"
     fonts = local / "PilotODIN" / "DevQA" / "font-candidates"
@@ -53,7 +91,7 @@ def worker(root, mode):
     from tools.pdf_test_inspection import require_pdfium
     require_pdfium()
     from p2_pdf_cmap_scoped_devqa import render_child, run_unit_worker
-    from p2_pdf_unicode_context_devqa import (probe_in_memory, selected_review_sources,
+    from p2_pdf_unicode_context_devqa import (selected_review_sources,
         register_scoped_faces, verified_font_coverage, FONT_NAMES)
     from p2_pdf_font_coverage_probe import audit
     from p2_pdf_tounicode_research import local_experiment
@@ -62,7 +100,9 @@ def worker(root, mode):
     if mode in ("baseline", "corrected"):
         return render_child(mode)
     if mode == "context":
-        return probe_in_memory(fonts, entries)
+        historical = (source / "tools/p2_pdf_unicode_context_devqa.py").read_bytes().replace(b"\r\n", b"\n")
+        need(w.blob(historical) == "50c1196bb9c258f3bbee94ef040c79f3497812f5", "CONTEXT_SOURCE_PIN")
+        return probe_c5_context(fonts, entries)
     if mode == "coverage":
         paths = selected_review_sources(fonts, entries)
         return audit({"regular": paths["regular"], "cjk": paths["cjk"], "emoji": paths["symbol"]})
@@ -80,7 +120,7 @@ def main():
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
          and stat.S_ISDIR(plain(root).st_mode), "C5 local profile mismatch")
     global DIAGNOSTIC
-    stage = root / "stage-b-font-r3"
+    stage = root / "stage-b-font-r4"
     need(not stage.exists() and not stage.is_symlink(), "Font diagnostic stage exists; preserve and report")
     stage.mkdir()
     DIAGNOSTIC = stage / "diagnostic.txt"
@@ -99,7 +139,7 @@ def main():
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
     need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(), "Prior source changed")
-    failed = root / "stage-b-font-r2"
+    failed = root / "stage-b-font-r3"
     old_fonts = failed / "process-home" / "localappdata" / "PilotODIN" / "DevQA" / "font-candidates"
     for folder in (failed, failed / "source", failed / "process-home",
                    failed / "process-home" / "localappdata", old_fonts.parent.parent,
@@ -112,7 +152,14 @@ def main():
          and (failed / "font-home-context").is_dir()
          and not (failed / "font-home-coverage").exists()
          and not (failed / "font-home-research").exists(), "Prior font execution scope mismatch")
-    record("Recovery scope", "Preserve prior font files and four completed worker receipts; resume context, coverage and research only.")
+    diagnostic = failed / "diagnostic.txt"
+    st = plain(diagnostic)
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and 0 < st.st_size <= 1024**2,
+         "Prior diagnostic identity")
+    previous = diagnostic.read_text(encoding="utf-8")
+    need("PDFUnicodePlanError: Owner-verified ReportLab version changed" in previous
+         and "FONT_WORKER_FAILED: context exit 1" in previous, "Prior context refusal differs")
+    record("Recovery scope", "Prior diagnostic confirms historical 4.5.1 guard; retain historical helper, run explicit 5.1.2 candidate context probe; preserve four completed receipts and six font inputs.")
     source = stage / "source"
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
     need(run((git, "rev-parse", "HEAD"), source, capture=True).decode().strip() == SOURCE
@@ -211,8 +258,11 @@ def main():
                 print(reply.stderr.decode("utf-8", "replace")[-8000:], file=sys.stderr)
             raise RuntimeError("FONT_WORKER_FAILED: " + mode + " exit " + str(reply.returncode))
         evidence[mode] = w.strict_json(reply.stdout)
+        if mode == "context":
+            need(evidence[mode]["reportlab_version"] == "5.1.2", "CONTEXT_CANDIDATE_VERSION")
         b.write_json(stage / (mode + ".json"), evidence[mode])
     result = w.font_result(evidence)
+    record("Context probe scope", "C5 candidate-specific 5.1.2 adapter; historical 4.5.1 helper unchanged")
     summary = {"status": "LOCAL_STAGE_B_FONT_PASS_NOT_HOSTED_ACCEPTANCE", "source": SOURCE,
                "manifest": MANIFEST, "disposition": DECISION, "profile": PROFILE,
                "verified_font_inputs": 6, "modes": len(evidence), "passed": len(result["passed"]),
