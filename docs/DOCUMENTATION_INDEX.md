@@ -1,12 +1,14 @@
 # PilotODIN | Documentation index
 
-**Current local AI direction (28 November):** [Universal Local AI directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#28-november--universal-local-ai-directive) and [owner direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-universal-local-ai-architecture). Granite/Liquid are proposed candidates only; historical Qwen/Ollama guides and dated P4 worklist headers are not live instructions. [current documentation audit](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#12-fixed-c5-closure-scope-audit-28-november-2026).
+**Current local AI direction (28 November):** [Universal Local AI directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#28-november--universal-local-ai-directive) and [owner direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-universal-local-ai-architecture). Granite/Liquid are proposed candidates only; historical Qwen/Ollama guides and dated P4 worklist headers are not live instructions. [current documentation audit](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#13-live-documentation-audit-and-continuation-compaction-29-november-2026).
 
 **CURRENT START:** [AGENTS](../AGENTS.md) and [machine-readable state](../CONTINUATION_STATE.json). [Continuation v2 contract](./continuation/PROTOCOL.md) controls startup, operational ownership and checkpointing. The legacy handoff/journal are compatibility routes; full pre-migration contents are retained at [immutable snapshot b9864b7](https://github.com/Sonkhe-Shongwe/PilotODIN/tree/b9864b70fb9bb5a72d0f79c37f15b94100722192). All historic evidence and substantive governance remain available.
 
 **Live navigation.** One owner per fact; use the links below for discovery, not a mandatory work queue. Read the compact live task list; replace superseded pointers instead of accumulating chronology, and consolidate active risks. Preserve historical receipts in the ledger and immutable Git history.
 
 ## Current authoritative route, in reading order
+
+Current C5 diagnostic evidence: [run 46236260867 receipt](./C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json). Use live state for action; the [complete pre-compaction state](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a/CONTINUATION_STATE.json) retains all historical reading lists, preparation decisions, detached candidates and risk chronology. Historical evidence is not a work order.
 
 | Purpose | Canonical record |
 | --- | --- |
@@ -22,7 +24,7 @@
 | Official acceptance | [Scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [P4 worklist](./P4_80_ACCEPTANCE_WORKLIST_AND_EVIDENCE_INTAKE_2026-11-12.md), [G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md), [N12 runbook](../qa/p4_native/N12_TRACE.md), [Stage 1 golden reference](./P4_N12_STAGE1_GOLDEN_REFERENCE_AND_BACKWARD_VERIFICATION_2026-11-21.md) |
 | Local AI implementation direction | [Universal Local AI directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#28-november--universal-local-ai-directive); historical local analytics/resource evidence retained; current candidate task is owned by live state. |
 | Research and use-case context | [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [local analytics plan](./P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md), [8 GB resource evidence](./RESOURCE_AWARE_MODE_DESIGN.md#everyday-ram-range-and-system-headroom), [Master QA #2](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/2), [owner evidence #9](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/9) |
-| Historical evidence and audit | [Session archive](./SESSION_HANDOFF_CURRENT.md), [current documentation audit](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#10-28-november-continuation-consolidation-and-product-first-audit), [26 November post-PDFium audit](./DOCUMENTATION_AUDIT_C5_POST_PDFIUM_2026-11-26.md), [historical C4 audit](./DOCUMENTATION_AUDIT_C4_READINESS_2026-11-25.md), [previous migration audit](./DOCUMENTATION_AUDIT_C_MIGRATION_2026-11-25.md), [pre-audit index](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/bd7c1639c3b98ae93e0d83b8170e189dc042b365/docs/DOCUMENTATION_INDEX.md) |
+| Historical evidence and audit | [Session archive](./SESSION_HANDOFF_CURRENT.md), [current documentation audit](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#13-live-documentation-audit-and-continuation-compaction-29-november-2026), [26 November post-PDFium audit](./DOCUMENTATION_AUDIT_C5_POST_PDFIUM_2026-11-26.md), [historical C4 audit](./DOCUMENTATION_AUDIT_C4_READINESS_2026-11-25.md), [previous migration audit](./DOCUMENTATION_AUDIT_C_MIGRATION_2026-11-25.md), [pre-audit index](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/bd7c1639c3b98ae93e0d83b8170e189dc042b365/docs/DOCUMENTATION_INDEX.md) |
 
 <a name="current-development-references"></a>
 
