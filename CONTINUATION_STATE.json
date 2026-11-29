@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129",
-    "parent_sha": "f398ec9d4eb2eb0548bcee6fd22b6eef670011ff",
-    "previous_snapshot_sha": "f398ec9d4eb2eb0548bcee6fd22b6eef670011ff",
-    "scope": "One exact approved hosted workflow activation; outcome requires reconciliation.",
+    "parent_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+    "previous_snapshot_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+    "scope": "Record observed in-flight hosted validation; no new activation.",
     "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "1a673f2cd4fca4ca858dede790c104aa311cb6b5",
-      "anchor": "29-november--owner-approves-exact-consolidated-hosted-execution",
-      "start_line": 2010,
-      "end_line": 2012
+      "blob_sha": "1fc67cfea5eaa507b045937f6568dc91a1b4db20",
+      "anchor": "29-november--approved-consolidated-hosted-validation-issued-and-observed",
+      "start_line": 2014,
+      "end_line": 2016
     }
   },
   "product": {
@@ -137,12 +137,19 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile one exact activation push and GitHub workflow run, confirm two independent original C5 jobs and terminal evidence; never replay. Disarm exact workflow after reconciliation.",
+    "next_action": "Reconcile GitHub run 46296500044, attempt 1 at exact activation adea4bb4db5a44e576ef44f2804245874518c971; inspect terminal Windows/Linux jobs and original evidence, disarm exact workflow after terminal reconciliation. No replay or replacement.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1fc67cfea5eaa507b045937f6568dc91a1b4db20",
+        "anchor": "29-november--approved-consolidated-hosted-validation-issued-and-observed",
+        "start_line": 2014,
+        "end_line": 2016
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "1a673f2cd4fca4ca858dede790c104aa311cb6b5",
@@ -1379,7 +1386,7 @@
       }
     },
     "hosted_execution_binding": {
-      "status": "ISSUED_RECONCILIATION_REQUIRED",
+      "status": "RUN_IN_PROGRESS",
       "operation_id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129",
       "candidate": "7c24600d82429238f37b4e96d8da5c51c74d6b39",
       "tree": "cb39b62c073b2cb643ef6aaf93eb68b9562b194c",
@@ -1428,7 +1435,7 @@
         "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
       },
       "approval": "ISSUED_NO_REPLAY",
-      "runs": 0,
+      "runs": 1,
       "verification": "Exact four binding-only file changes, prior disposition identical except source and generation; previous original selectors, manifest, profile decisions, guards and tool identities retained. Zero candidate runs. No runtime tests. Audited workflow diff from 7d48cbc to live HEAD contains no workflow path changes. New draft is outside .github/workflows.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -1443,6 +1450,29 @@
         "anchor": "29-november--owner-approves-exact-consolidated-hosted-execution",
         "start_line": 2010,
         "end_line": 2012
+      },
+      "run_id": 46296500044,
+      "activation_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+      "jobs": [
+        {
+          "id": 141451572890,
+          "name": "windows",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141451573169,
+          "name": "linux",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1fc67cfea5eaa507b045937f6568dc91a1b4db20",
+        "anchor": "29-november--approved-consolidated-hosted-validation-issued-and-observed",
+        "start_line": 2014,
+        "end_line": 2016
       }
     }
   },
@@ -1492,7 +1522,30 @@
     "recovery": "Inspect actual branch and exact runs before retry; no replay, no replacements. Disarm exact owned workflow on reconciliation. No credit before qualifying evidence.",
     "reconcile_before_retry": true,
     "activation_parent": "f398ec9d4eb2eb0548bcee6fd22b6eef670011ff",
-    "workflow_blob": "00d3f1c53d976227b8a5291874a999a0954c9ba5"
+    "workflow_blob": "00d3f1c53d976227b8a5291874a999a0954c9ba5",
+    "activation_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+    "run_id": 46296500044,
+    "jobs": [
+      {
+        "id": 141451572890,
+        "name": "windows",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 141451573169,
+        "name": "linux",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "1fc67cfea5eaa507b045937f6568dc91a1b4db20",
+      "anchor": "29-november--approved-consolidated-hosted-validation-issued-and-observed",
+      "start_line": 2014,
+      "end_line": 2016
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1557,7 +1610,10 @@
           "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
         },
         "activation_parent": "f398ec9d4eb2eb0548bcee6fd22b6eef670011ff",
-        "workflow_blob": "00d3f1c53d976227b8a5291874a999a0954c9ba5"
+        "workflow_blob": "00d3f1c53d976227b8a5291874a999a0954c9ba5",
+        "activation_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+        "run_id": 46296500044,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 86,
@@ -1592,7 +1648,29 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46296500044,
+      "sha": "adea4bb4db5a44e576ef44f2804245874518c971",
+      "status": "IN_PROGRESS",
+      "scope": "Single approved C5 independent hosted Windows/Linux original validation; reconcile terminal results and disarm; no replay.",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 141451572890,
+          "name": "windows",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141451573169,
+          "name": "linux",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -1826,6 +1904,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1fc67cfea5eaa507b045937f6568dc91a1b4db20",
+        "anchor": "29-november--approved-consolidated-hosted-validation-issued-and-observed",
+        "start_line": 2014,
+        "end_line": 2016
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "1a673f2cd4fca4ca858dede790c104aa311cb6b5",
