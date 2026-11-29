@@ -1,0 +1,38 @@
+name: C5 staged pipeline correction and product source contracts
+on:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths:
+      - '.github/workflows/c5-staged-pipeline-regression-once.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.run_attempt == 1 && github.event.head_commit.message == 'ci(c5): validate staged pipeline correction and product source contracts [C5-STAGED-PIPELINE-REGRESSION-20261129]' }}
+    runs-on: windows-2022
+    timeout-minutes: 5
+    env:
+      CI: 'true'
+      PYTHONNOUSERSITE: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 32a9c298307b44e196eb23059ccc9dfe991f4b16
+          persist-credentials: false
+      - name: Standard unittest and node test, exact cached toolchains
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD).Trim() -ne '32a9c298307b44e196eb23059ccc9dfe991f4b16') { throw 'Wrong checkout' }
+          $python = Join-Path $env:RUNNER_TOOL_CACHE 'Python\3.11.9\x64\python.exe'
+          $node = Join-Path $env:RUNNER_TOOL_CACHE 'node\22.23.5\x64\node.exe'
+          if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $node -PathType Leaf)) { throw 'Cached exact tools unavailable; no download' }
+          & $python -I -B -c "import sys,platform; assert sys.implementation.name=='cpython' and sys.version_info[:3]==(3,11,9) and sys.maxsize==9223372036854775807; print(platform.python_version())"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((& $node --version) -ne 'v22.23.5') { throw 'Node version mismatch' }
+          & $python -B -m unittest -v qa.c5_managed_dev.test_functional_driver qa.c5_managed_dev.test_python_stage qa.c5_managed_dev.test_validation_coordinator qa.c5_managed_dev.test_validation_witnesses
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $node --test frontend/tests/linked-analytics-filters.test.cjs frontend/tests/p4-target-opportunities-contracts.test.cjs frontend/tests/p4-business-context-contracts.test.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
