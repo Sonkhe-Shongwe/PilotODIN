@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FUNCTIONAL-PAGINATION-DIAGNOSTICS-20261129",
-    "parent_sha": "5f1675f3c57842214e9f5784cb323d046e232e2e",
-    "previous_snapshot_sha": "5f1675f3c57842214e9f5784cb323d046e232e2e",
-    "scope": "Exact legacy observation page assertion isolated; Windows 58/59 repeated; Linux skipped; consumed approval disarmed.",
+    "operation_id": "C5-LEGACY-GEOMETRY-CANDIDATE-CHECKPOINT-20261129",
+    "parent_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
+    "previous_snapshot_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
+    "scope": "Disarmed legacy geometry candidate preserved and independently verified (12/12 pure controls); native evidence remains unavailable.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7f24292b6afafb29bad9343bb6c196fe420b3789",
-      "anchor": "29-november--legacy-observation-page-assertion-isolated",
-      "start_line": 1786,
-      "end_line": 1788
+      "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
+      "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
+      "start_line": 1790,
+      "end_line": 1792
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Exact legacy pagination assertion observation_pages == [2] failed, while three pages and chart on page 3 passed. Actual list and geometry unknown; cannot distinguish extraction format from actual table placement. Approval consumed.",
+    "blocker": "Actual PDFium observation-page list and physical header/row geometry not retained; detached diagnostic candidate passed 12/12 pure tests, but actual native evidence and fresh execution authority absent.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Review exact legacy table header/layout and PDFium extraction source; prepare narrowly justified geometry-aware equivalent test evidence or product correction, preserving original predicates, and generated negative/positive checks. Changed evidence method or real native execution requires explicit authority. No acquisition or replay.",
+    "next_action": "Prepare one exact bounded diagnostic-only execution binding to observe actual generated fixture page list, header/row geometry and original predicate outcomes without modifying the original acceptance test; seek fresh explicit approval before native use/acquisition. If physical co-location is proven, propose equivalent test method for explicit owner approval; if not, correct demonstrated renderer defect. No blind consolidated rerun or acceptance credit.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
+        "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
+        "start_line": 1790,
+        "end_line": 1792
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7f24292b6afafb29bad9343bb6c196fe420b3789",
@@ -733,21 +740,38 @@
         "linux_minutes": 45,
         "retries": 0
       }
+    },
+    "geometry_candidate": {
+      "commit": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
+      "tree": "b9425092bdebc9f5b120b8057df03ab44a51071a",
+      "status": "DISARMED_PURE_CONTROLS_12_OF_12",
+      "files": [
+        {
+          "path": "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
+          "commit": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
+          "blob_sha": "7964e603508aa4d9be23c3e0b660ec1c03c1d9fd"
+        },
+        {
+          "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
+          "commit": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
+          "blob_sha": "53805ece0fe0a75f25ade64fb3089e0019bdd1ed"
+        }
+      ],
+      "native": "NOT_EXECUTED",
+      "method_adopted": false
     }
   },
   "operation": {
-    "id": "C5-FUNCTIONAL-PAGINATION-DIAGNOSTICS-20261129",
+    "id": "C5-LEGACY-GEOMETRY-CANDIDATE-CHECKPOINT-20261129",
     "state": "RECONCILED",
-    "starting_sha": "38a19a7cc61d0b44f723ba9002a6da30a84519ed",
-    "activation_sha": "9bb863f701f2087cf35147cc2fd6d7a3d5eb3641",
-    "run_id": 46219917233,
-    "outcome": "Windows Stage A 19/19, full Python installation, native checks PASS; Stage B 39 pass/1 fail at exact observation_pages == [2] assertion. Linux SKIPPED. Disarmed, no replay.",
+    "starting_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
+    "outcome": "Candidate e79cd8a exact two QA blobs read back; 12/12 standard-library generated controls pass; zero candidate CI runs; no product, workflow, approval or acceptance change.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7f24292b6afafb29bad9343bb6c196fe420b3789",
-      "anchor": "29-november--legacy-observation-page-assertion-isolated",
-      "start_line": 1786,
-      "end_line": 1788
+      "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
+      "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
+      "start_line": 1790,
+      "end_line": 1792
     },
     "reconcile_before_retry": false
   },
@@ -1443,6 +1467,10 @@
       {
         "sha": "edcb52726464db8528eed22c87fb8832443775f1",
         "scope": "Exact diagnostic-enabled functional proposal only; source regression passed, no native or functional activation authority."
+      },
+      {
+        "sha": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
+        "scope": "Disarmed two-file exact legacy table geometry diagnostic candidate; independently reproduced 12/12 pure generated controls, no native or CI run; unchanged acceptance, not integrated."
       }
     ]
   },
@@ -1565,6 +1593,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
+        "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
+        "start_line": 1790,
+        "end_line": 1792
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4040c921e17a5531434d145d98df52901f4fb146",
