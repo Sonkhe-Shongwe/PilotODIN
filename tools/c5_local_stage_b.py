@@ -75,19 +75,27 @@ def verify_wheel(path, row, decision, ops, p):
                  a.hashlib.sha256(archive.read(info)).hexdigest() == member["sha256"],
                  "Native member identity")
 
-def run_selector(python, source, stage, env, selector, expected, c, w):
+LOCAL_RECEIPT_PLUGIN = "import json\nimport os\nfrom pathlib import Path\nfrom _pytest.subtests import SubtestReport\nfrom qa.c5_managed_dev import pytest_receipt as base\npytest_collection_finish = base.pytest_collection_finish\npytest_collectreport = base.pytest_collectreport\npytest_internalerror = base.pytest_internalerror\n_subtests = {}\ndef pytest_runtest_logreport(report):\n    if isinstance(report, SubtestReport):\n        if report.when != \"call\" or report.outcome != \"passed\" or hasattr(report, \"wasxfail\"):\n            base._errors = True\n            base.pytest_runtest_logreport(report)\n        else:\n            _subtests[report.nodeid] = _subtests.get(report.nodeid, 0) + 1\n        return\n    base.pytest_runtest_logreport(report)\ndef pytest_sessionfinish(session, exitstatus):\n    if set(_subtests) - set(base._collected) or (session.config.option.collectonly and _subtests):\n        base._errors = True\n    base.pytest_sessionfinish(session, exitstatus)\n    with Path(os.environ[\"C5_PDFIUM_TEST_STATUS\"] + \".subtests.json\").open(\"x\", encoding=\"ascii\") as stream:\n        json.dump(_subtests, stream, sort_keys=True)\n"
+
+def run_selector(python, source, stage, env, selector, expected, c, w, plugin_dir):
     stage.mkdir()
     reports = []
     for mode in ("COLLECTION", "EXECUTION"):
         child = c.consolidated_fixture_environment(selector, mode, stage, env)
         status = stage / (mode.lower() + ".json")
         child["C5_PDFIUM_TEST_STATUS"] = str(status)
-        child["PYTHONPATH"] = str(source)
+        child["PYTHONPATH"] = os.pathsep.join((str(source), str(plugin_dir)))
         args = (python, "-B", "-m", "pytest", "-p", "no:cacheprovider",
-                "-p", "qa.c5_managed_dev.pytest_receipt", "--strict-markers", "-q")
+                "-p", "c5_local_receipt", "--strict-markers", "-q")
         run(args + (("--collect-only",) if mode == "COLLECTION" else ()) + (selector,),
             source, child, 180)
         reports.append(read_json(status, w))
+        subtests = read_json(Path(str(status) + ".subtests.json"), w)
+        need(isinstance(subtests, dict) and set(subtests) <= set(reports[-1]["collected"])
+             and all(type(n) is int and n > 0 for n in subtests.values())
+             and (mode != "COLLECTION" or not subtests), "SUBTEST_RECEIPT")
+        if mode == "EXECUTION" and selector == "tests/test_p2_pdf_unicode_context_devqa.py":
+            need(sum(subtests.values()) == 8, "EXPECTED_EIGHT_SUBTESTS")
     return c.receipt_pair(*reports, selector, expected)
 
 def main():
@@ -110,12 +118,21 @@ def main():
     need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(),
          "Prior source changed")
-    stage = root / "stage-b-python"
-    need(not stage.exists() and not stage.is_symlink(), "Stage B exists; preserve and report")
+    old_stage = root / "stage-b-python"
+    for folder in (old_stage, old_stage / "source", old_stage / "wheelhouse"):
+        need(stat.S_ISDIR(plain(folder).st_mode), "Prior Stage B directory")
+    need(run((git, "rev-parse", "HEAD"), old_stage / "source", capture=True).decode().strip() == SOURCE
+         and not run((git, "status", "--porcelain"), old_stage / "source", capture=True).strip(),
+         "Prior Stage B source changed")
+    need(not (old_stage / "summary.json").exists()
+         and not (old_stage / "pytest-12" / "verified.json").exists()
+         and not any((old_stage / ("pytest-" + str(i))).exists() for i in range(13, 20))
+         and not (old_stage / "mixed-worker").exists(), "Unexpected prior execution state")
+    stage = root / "stage-b-python-r2"
+    need(not stage.exists() and not stage.is_symlink(), "Stage B recovery exists; preserve and report")
     stage.mkdir()
     source = stage / "source"
-    house = stage / "wheelhouse"
-    house.mkdir()
+    house = old_stage / "wheelhouse"
     # Fresh worktree, same verified local Git object; never touch the Stage A worktree.
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
     need(run((git, "rev-parse", "HEAD"), source, capture=True).decode().strip() == SOURCE
@@ -152,47 +169,23 @@ def main():
     need(version == "(3, 11, 9) AMD64 " + str(root / "venv"), "C5 venv identity")
     pip = profile["pip"]
     pip_meta = reviewed["archives"][pip["filename"]]["wheel_expectation"]["metadata_sha256"]
-    inventory(python, smoke, stage, env, pip_meta, p)
+    inventory(python, full, stage, env, pip_meta, p)
     need(native_check(python, profile, source, stage, env) == EXPECTED_A["native_sha256"],
          "Stage A native identity")
     need({x.name for x in (prior / "wheelhouse").iterdir()} ==
          {r["filename"] for r in [pip, *smoke]}, "Stage A wheelhouse mismatch")
-    for row in [pip, *smoke]:
-        old = prior / "wheelhouse" / row["filename"]
-        verify_wheel(old, row, reviewed["archives"][row["filename"]], ops, p)
-        if row is not pip:
-            with old.open("rb") as inp, (house / row["filename"]).open("xb") as out:
-                shutil.copyfileobj(inp, out)
-    curl = system / "System32" / "curl.exe"
-    need(curl.is_file() and "Schannel" in run((curl, "--version"), stage, env, capture=True).decode(),
-         "Expected Windows Schannel curl")
-    print("C5 LOCAL STAGE B: staging 41 remaining reviewed wheels", flush=True)
-    for index, row in enumerate(remaining, 1):
-        name = row["filename"]
-        dest = house / name
-        need(Path(name).name == name and not dest.exists(), "Wheel path")
-        print("CHECKING", index, "/41", name, flush=True)
-        run((curl, "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
-             "--max-redirs", "0", "--noproxy", "*", "--retry", "0", "--connect-timeout", "10",
-             "--max-time", "120", "--max-filesize", str(row["bytes"]), "--no-ssl-auto-client-cert",
-             "--header", "Accept-Encoding: identity", "--output", dest, "--url", row["url"]),
-            stage, env, 130)
-        verify_wheel(dest, row, reviewed["archives"][name], ops, p)
-        print("VERIFIED", name, flush=True)
+    verify_wheel(prior / "wheelhouse" / pip["filename"], pip, reviewed["archives"][pip["filename"]], ops, p)
     need({x.name for x in house.iterdir()} == {r["filename"] for r in full}, "Full wheelhouse inventory")
-    lock = stage / "full-lock.txt"
+    for row in full:
+        verify_wheel(house / row["filename"], row, reviewed["archives"][row["filename"]], ops, p)
     lock_path = source / "backend" / "locks" / (PROFILE + ".txt")
-    with lock.open("xb") as out:
-        out.write(p.check_lock(lock_path.read_bytes(), profile))
-    report = stage / "pip-report.json"
-    commands = p.pip_arguments(python, house, lock, report)
-    run(commands["dry_run"], stage, env, 180)
-    p.validate_resolution(w.strict_json(report.read_bytes()), full, house)
-    run(commands["install"], stage, env, 180)
+    lock = p.check_lock(lock_path.read_bytes(), profile)
+    need(p.check_lock((old_stage / "full-lock.txt").read_bytes(), profile) == lock, "Prior lock mismatch")
+    report = read_json(old_stage / "pip-report.json", w)
+    p.validate_resolution(report, full, house)
+    commands = p.pip_arguments(python, house, old_stage / "full-lock.txt", old_stage / "pip-report.json")
     run(commands["check"], stage, env, 60)
-    inventory(python, full, stage, env, pip_meta, p)
-    need(native_check(python, profile, source, stage, env) == EXPECTED_A["native_sha256"],
-         "Native identity changed")
+    print("C5 STAGE B: prior exact graph verified; no downloads or installation", flush=True)
     # Original static ReportLab probe, with the C5-owned root covering its existing venv.
     need(run((python, "-I", "-B", "-c", REPORTLAB_PROBE, source, root,
               "d60e6262cb1e3d19cbea70e250ade9c5ee1bc0ab"), stage, env, 30, True
@@ -206,11 +199,35 @@ def main():
         "test_exact_synthetic_example_reduced_and_chart_values_kept_together",
         "test_chart_default_size_and_opt_in_size_are_distinct")]
     outcomes = {}
-    for index, selector in enumerate(selectors, 1):
+    for index, selector in enumerate(selectors[:11], 1):
+        old = old_stage / ("pytest-" + str(index))
+        need(stat.S_ISDIR(plain(old).st_mode), "Prior selector directory")
+        result = c.receipt_pair(read_json(old / "collection.json", w), read_json(old / "execution.json", w),
+                                selector, legacy_expected if selector == legacy else None)
+        need(result == read_json(old / "verified.json", w), "Prior selector receipt mismatch")
+        outcomes[selector] = result
+    selector = selectors[11]
+    need(selector == "tests/test_p2_pdf_unicode_context_devqa.py", "Prior selector mismatch")
+    old = old_stage / "pytest-12"
+    need(stat.S_ISDIR(plain(old).st_mode), "Prior selector 12 directory")
+    collection = read_json(old / "collection.json", w)
+    execution = read_json(old / "execution.json", w)
+    nodes = collection["collected"]
+    need(len(nodes) == 10 and collection["exitstatus"] == execution["exitstatus"] == 0
+         and collection["mode"] == "COLLECTION" and execution["mode"] == "EXECUTION"
+         and collection["passed"] == collection["failed"] == collection["skipped"] == collection["xfailed"] == []
+         and execution["collected"] == nodes and execution["skipped"] == execution["xfailed"] == []
+         and bool(execution["failed"]) and set(execution["failed"]).isdisjoint(execution["passed"])
+         and set(execution["failed"]) | set(execution["passed"]) == set(nodes), "Prior receipt refusal differs")
+    print("C5 STAGE B: 11 prior selector receipts verified; resuming at 12/19", flush=True)
+    plugin_dir = stage / "receipt-plugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "c5_local_receipt.py").write_text(LOCAL_RECEIPT_PLUGIN, encoding="utf-8")
+    for index, selector in enumerate(selectors[11:], 12):
         print("C5 STAGE B TEST", index, "/19", selector, flush=True)
         testdir = stage / ("pytest-" + str(index))
         result = run_selector(python, source, testdir, env, selector,
-                              legacy_expected if selector == legacy else None, c, w)
+                              legacy_expected if selector == legacy else None, c, w, plugin_dir)
         outcomes[selector] = result
         write_json(testdir / "verified.json", result)
     from tools.qa_foundation import create_run
@@ -232,7 +249,7 @@ def main():
     summary = {"status": "LOCAL_STAGE_B_PYTHON_PASS_NOT_HOSTED_ACCEPTANCE", "source": SOURCE,
                "manifest": MANIFEST, "disposition": DECISION, "profile": PROFILE,
                "verified_wheels": 50, "additional_wheels": 41, "selectors_passed": 19,
-               "mixed_cases_passed": 12, "passed": sum(len(r["passed"]) for r in outcomes.values()),
+               "mixed_cases_passed": 12, "reused_selectors": 11, "passed": sum(len(r["passed"]) for r in outcomes.values()),
                "failed": 0, "skipped": 0, "pending": ["font", "frontend", "final_regression", "Linux", "hosted"]}
     write_json(stage / "outcomes.json", outcomes)
     write_json(stage / "summary.json", summary)

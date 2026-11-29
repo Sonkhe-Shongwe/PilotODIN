@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-STAGE-B-PYTHON-20261129",
-    "parent_sha": "f5e4c591a9f903547fe3d99c63a0f927411ac6f2",
-    "previous_snapshot_sha": "f5e4c591a9f903547fe3d99c63a0f927411ac6f2",
-    "scope": "Owner-approved remaining local Windows C5 privilege scope and original Stage B Python/report runner; no execution yet.",
+    "operation_id": "C5-LOCAL-STAGE-B-SUBTEST-RECOVERY-20261129",
+    "parent_sha": "7270873c57120942f009199ac5123b1993a7ab61",
+    "previous_snapshot_sha": "7270873c57120942f009199ac5123b1993a7ab61",
+    "scope": "Reconciled owner-reported Stage B receipt refusal; local typed subtest correction and bounded recovery.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
-      "anchor": "29-november--owner-approved-local-stage-b-python-and-report-runner",
-      "start_line": 1914,
-      "end_line": 1916
+      "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+      "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
+      "start_line": 1918,
+      "end_line": 1920
     }
   },
   "product": {
@@ -135,13 +135,27 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Stage B Python/report owner runtime pending; font/frontend/final regression and Linux/hosted remain.",
+    "blocker": "Stage B local receipt protocol rejected successful typed subtests; corrected recovery pending owner execution.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and executes py -3 dev.py c5-stage-b once in usual Administrator terminal. Preserve stage-b-python on any error; report terminal output. No repeat without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-stage-b once. Recovery verifies prior graph and 11 selector receipts; reruns selectors 12–19 plus mixed workers; no downloads/reinstall. Preserve all stages on error.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
+        "start_line": 1918,
+        "end_line": 1920
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
@@ -1015,20 +1029,20 @@
       "verification": "Printed owner screenshot summary matched pinned identities; local receipt files not independently read"
     },
     "local_stage_b": {
-      "status": "READY_OWNER_EXECUTION_PYTHON_REPORT",
+      "status": "READY_OWNER_SUBTEST_RECOVERY",
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5595140b568d63e457ea046224f9f2aa2ed339ca",
+        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
         "end_line": 9
       },
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
-        "anchor": "29-november--owner-approved-local-stage-b-python-and-report-runner",
-        "start_line": 1914,
-        "end_line": 1916
+        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
+        "start_line": 1918,
+        "end_line": 1920
       },
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
@@ -1040,8 +1054,8 @@
       "command": "py -3 dev.py c5-stage-b",
       "directory": "stage-b-python",
       "checks": {
-        "source_assertions": 14,
-        "passed": 14,
+        "source_assertions": 11,
+        "passed": 11,
         "windows_runtime": "NOT_EXECUTED"
       },
       "pending": [
@@ -1050,36 +1064,32 @@
         "final_regression",
         "Linux",
         "hosted"
-      ]
+      ],
+      "recovery_directory": "stage-b-python-r2",
+      "prior_attempt": "OWNER_REPORTED_11_SELECTORS_ACCEPTED_SELECTOR_12_10_TESTS_8_SUBTESTS_PASS_PYTEST_REFUSED"
     }
   },
   "operation": {
-    "id": "C5-LOCAL-STAGE-B-PYTHON-20261129",
+    "id": "C5-LOCAL-STAGE-B-SUBTEST-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "f5e4c591a9f903547fe3d99c63a0f927411ac6f2",
-    "scope": "Owner-approved remaining local Windows C5 privilege scope and original Stage B Python/report runner; no execution yet.",
+    "starting_sha": "7270873c57120942f009199ac5123b1993a7ab61",
+    "scope": "Reconciled owner-reported Stage B receipt refusal; local typed subtest correction and bounded recovery.",
     "entries": [
       {
-        "path": "dev.py",
-        "sha": "5b09a81bf447e0cc1f98f9277b90f32419ec8712",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
         "path": "tools/c5_local_stage_b.py",
-        "sha": "ada2d49022622e6a5d2e337fdf99a1b7c1227d04",
+        "sha": "0936922325b1f9454474e558ac44cbc41b9510d4",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "5595140b568d63e457ea046224f9f2aa2ed339ca",
+        "sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
+        "sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
         "mode": "100644",
         "type": "blob"
       }
@@ -1087,12 +1097,12 @@
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
-      "anchor": "29-november--owner-approved-local-stage-b-python-and-report-runner",
-      "start_line": 1914,
-      "end_line": 1916
+      "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+      "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
+      "start_line": 1918,
+      "end_line": 1920
     },
-    "outcome": "LOCAL_STAGE_B_PYTHON_RUNNER_PREPARED_OWNER_EXECUTION_PENDING"
+    "outcome": "OWNER_REPORTED_SELECTOR_12_TESTS_PASS_RECEIPT_REFUSAL; RECOVERY_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1284,6 +1294,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "5595140b568d63e457ea046224f9f2aa2ed339ca",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
@@ -1375,6 +1392,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
+        "start_line": 1918,
+        "end_line": 1920
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
