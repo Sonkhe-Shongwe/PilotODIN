@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129",
-    "parent_sha": "186d7a771d110ad5f6d6bb1777e375c25415f70a",
-    "previous_snapshot_sha": "186d7a771d110ad5f6d6bb1777e375c25415f70a",
-    "scope": "Reconcile terminal failed hosted validation and disarm consumed activation.",
+    "operation_id": "C5-DEPENDENCY-PREFLIGHT-CORRECTION-20261129",
+    "parent_sha": "640253cedaec250f2957bace9c80f1178e9f59d3",
+    "previous_snapshot_sha": "640253cedaec250f2957bace9c80f1178e9f59d3",
+    "scope": "Record disarmed consolidated dependency correction and preflight; no activation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "977f5b3e5e8ee502e5ac0ec0ceeb2b246bfea227",
-      "anchor": "29-november--consolidated-hosted-run-failed-at-two-concrete-dependency-blockers",
-      "start_line": 2018,
-      "end_line": 2020
+      "blob_sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93",
+      "anchor": "29-november--consolidated-dependency-correction-and-early-preflight-prepared",
+      "start_line": 2022,
+      "end_line": 2024
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Two observed dependency blockers: Windows PDFium licence name recognition and Linux missing NASM for dav1d. Fresh execution binding/approval needed after correction.",
+    "blocker": "New NASM signed-index acquisition route and finite bounds need exact review/binding before hosted execution; actual Linux host prerequisites and five hosted compatibility fixes unverified.",
     "next_action_kind": "AGENT_PREPARATION",
-    "next_action": "Prepare narrow source-only PDFium exact reviewed notice recognition and Linux NASM authenticated pinned prerequisite. Verify generated controls; preserve AVIF features and all original tests. Bind fresh execution only after exact new input review and approval; no replay or local Windows repeat.",
+    "next_action": "Complete exact new hosted binding review of prepared detached 2c7bef1, specifically authenticated NASM input and finite index/package scope; verify minimal prerequisite preflight compatibility and bind one consolidated execution. Seek fresh owner approval for new scope before activation. No replay or Windows local retest.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93",
+        "anchor": "29-november--consolidated-dependency-correction-and-early-preflight-prepared",
+        "start_line": 2022,
+        "end_line": 2024
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "977f5b3e5e8ee502e5ac0ec0ceeb2b246bfea227",
@@ -1520,109 +1527,101 @@
       },
       "conclusion": "failure",
       "acceptance": "NO_NEW_CREDIT"
+    },
+    "dependency_preflight_correction": {
+      "status": "DETACHED_SOURCE_ONLY_PREPARATION_PARTIALLY_VERIFIED",
+      "candidate": "2c7bef1f6f4c0735c4b0350253e90823a95ca081",
+      "tree": "a3694a1e67b49a622adbd4b6e16dcbafdfaf1f05",
+      "parent": "9fecd7133c0fe764972c90660a65fb13fe9eda15",
+      "scope": "Owner-approved two dependency corrections and lightweight early preflight in the existing C5 driver; no new acceptance rows or execution.",
+      "entries": [
+        {
+          "path": "qa/c5_managed_dev/notice_policy.py",
+          "sha": "ad012e1b2fe5c1e10ede0385d9b1cf0e56bf01be"
+        },
+        {
+          "path": "qa/c5_managed_dev/linux_build_preflight.py",
+          "sha": "1ec66afaf7fc05139f2d79c2612eea2bf61d394b"
+        },
+        {
+          "path": "qa/c5_managed_dev/profile_operations.py",
+          "sha": "223945a1ca9089bf789dca4aaa3a025710518863"
+        },
+        {
+          "path": "qa/c5_managed_dev/pillow_source_binding.py",
+          "sha": "c2a8ee63a1498bb71cac86dc156d4b3c00fe598c"
+        },
+        {
+          "path": "qa/c5_managed_dev/pillow_source_build.py",
+          "sha": "98d729380921cc7381ff290c5859bd11bc1c0d1d"
+        }
+      ],
+      "verification": {
+        "notice_controls": "7/7 exact helper bytes passed",
+        "nasm_parser_controls": "8/8 exact source fragment passed",
+        "nasm_parser_fragment_sha": "551016d7ee0ad8261c5878c79b2bfedff3b3c838",
+        "static_checks": "13/13",
+        "reviewed_archive_rows": [
+          86,
+          86
+        ],
+        "nonconventional_primary_pinned_sets": [
+          "pypdfium2 Windows",
+          "pypdfium2 Linux"
+        ],
+        "held_archive_decisions": 0,
+        "actual_hosted_runs": 0
+      },
+      "inputs": {
+        "nasm": {
+          "package": "nasm:amd64=2.16.01-1build1",
+          "source": "https://archive.ubuntu.com/ubuntu noble universe",
+          "metadata": "Fresh isolated APT signed index; standard Ubuntu archive keyring; exact version/architecture/path/size/hash checked against signed index; package cap 1048576 bytes.",
+          "route": "Unprivileged apt-get update/download with isolated configuration, no retries or redirect; dpkg-deb extract to owned scratch, no installation scripts or global change, verify version/hash and notice, prepend only private binary directory. Recheck binary binding before vcpkg build.",
+          "bounds": "Proposed extra APT index update 180s, exact package download 60s, extraction 30s; 15s HTTPS timeout; zero retries. Metadata transfer count/byte limits not independently established; fresh scope review and approval required."
+        },
+        "upstream_evidence": {
+          "dav1d_port": "41d3b97a2a59d753d17d0b70fcde8ffe221e0e73",
+          "nasm_recipe": "eda7b5d97fe3c51b47f1058a6ec06df3ec60e028",
+          "aom_port": "8a96094bb112877fbfd6ac7b4f21166041464db6",
+          "libxcb_port": "81956238a1b620565e47e74991bedd6995776277",
+          "libxcb_manifest": "fda2d4fb37410ec637a6669071c7bee0059d9934",
+          "vcpkg_make": "5a53847bef13db7b10ca4149507662c1f740665d",
+          "dav1d_meson": "accc0cde536659945bcf3ead0e97dc6e78d74caf"
+        }
+      },
+      "remaining": "Exact managed image package inventory could not be recovered at attempted public ref; host tools and three autoconf macro files checked early in candidate, not observed present. No actual NASM signed metadata, package bytes, APT compatibility or Linux build runtime verified. CMake/Meson/Ninja existing vcpkg-managed route retained. PDFium check early uses disposition paths, not actual wheel; original actual archive hash/metadata/all 37 notices/native checks remain at original stage. Existing five compatibility fixes and local 8/8 retained.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93",
+        "anchor": "29-november--consolidated-dependency-correction-and-early-preflight-prepared",
+        "start_line": 2022,
+        "end_line": 2024
+      }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129",
+    "id": "C5-DEPENDENCY-PREFLIGHT-CORRECTION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "051bcdb5edfe6d8142a81b90ac0b43ca34ac4d50",
-    "scope": "Owner-approved exact same-job Pillow source build and original C5 functional selectors, independent Windows/Linux.",
-    "intended_paths": [
-      "CONTINUATION_STATE.json",
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "1a673f2cd4fca4ca858dede790c104aa311cb6b5",
-      "anchor": "29-november--owner-approves-exact-consolidated-hosted-execution",
-      "start_line": 2010,
-      "end_line": 2012
-    },
-    "execution_candidate": "7c24600d82429238f37b4e96d8da5c51c74d6b39",
-    "execution_tree": "cb39b62c073b2cb643ef6aaf93eb68b9562b194c",
-    "generation": "9fecd7133c0fe764972c90660a65fb13fe9eda15000000000000000000000000",
-    "bounds": {
-      "jobs": 2,
-      "profiles": [
-        "windows-2022",
-        "ubuntu-24.04"
-      ],
-      "job_minutes_each": 100,
-      "aggregate_job_minutes": 200,
-      "source_build_seconds_each": 3240,
-      "build_process_seconds_each": 3300,
-      "remaining_functional_seconds_each": 2340,
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "app_direct_gets": 166,
-      "app_direct_bytes": 283532096,
-      "builder_direct_gets_including_redirects": 17,
-      "builder_direct_archive_max_bytes": 38532016,
-      "conditional_chrome_gets": 4,
-      "conditional_chrome_max_bytes": 155231488,
-      "source_git_fetches": 4,
-      "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
-    },
-    "activation_message": "ci(c5): execute corrected consolidated hosted profiles [C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129]",
-    "expected_evidence": "Actual GitHub run/job identity, stage A/B and original final regression receipts, measured source-built Pillow linkage and cleanup; retain failures.",
-    "recovery": "Inspect actual branch and exact runs before retry; no replay, no replacements. Disarm exact owned workflow on reconciliation. No credit before qualifying evidence.",
-    "reconcile_before_retry": false,
-    "activation_parent": "f398ec9d4eb2eb0548bcee6fd22b6eef670011ff",
-    "workflow_blob": "00d3f1c53d976227b8a5291874a999a0954c9ba5",
-    "activation_sha": "adea4bb4db5a44e576ef44f2804245874518c971",
-    "run_id": 46296500044,
-    "jobs": [
+    "starting_sha": "640253cedaec250f2957bace9c80f1178e9f59d3",
+    "scope": "Record disarmed consolidated dependency correction and preflight; no activation.",
+    "entries": [
       {
-        "id": 141451572890,
-        "name": "windows",
-        "status": "completed",
-        "conclusion": "failure",
-        "failure": "STAGED_PRIMARY_NOTICE_MISSING",
-        "phase": "STAGE_A_PREPARE_BEFORE_TESTS",
-        "pillow": {
-          "build": "PASS",
-          "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-          "bytes": 8443624,
-          "sha256": "b1d124a28850f242ba8acd20892f729c13ffb2908640756e79eca9642f952594",
-          "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
-          "notice_sha256": "058b3d1b2bc16832066eb1d7d47922a51f1f5761f8664be5c436226b4cdc746d",
-          "source_disposition": "239254a8c4600500ba28afd8376f30f2eb3ea057d080389426d356f62b21c93a",
-          "installed_features": "NOT_EXECUTED"
-        },
-        "archive_uses_accepted": 8,
-        "app_direct_accepted": 5,
-        "archive_body_bytes_accepted": 16032329,
-        "package": "pypdfium2-5.15.2-py3-none-win_amd64.whl",
-        "package_sha256": "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd",
-        "cause": "Generic primary-notice basename regex excludes exact reviewed PDFium licence names; required notice verification not reached.",
-        "cleanup": "Provider post checkout success; no terminal owned scratch receipt."
-      },
-      {
-        "id": 141451573169,
-        "name": "linux",
-        "status": "completed",
-        "conclusion": "failure",
-        "failure": "COMMAND_FAILED_50",
-        "phase": "PILLOW_NATIVE_SOURCE_BUILD_BEFORE_STAGE_A",
-        "cause": "vcpkg dav1d:pilotodin-x64-linux BUILD_FAILED, Could not find nasm. CMake acquisition also reported, not established as failing cause.",
-        "chrome": {
-          "route": "AUTHENTICATED_STANDARD_INSTALL",
-          "gets": 4,
-          "received_bytes": 152764713,
-          "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998"
-        },
-        "archive_uses_accepted": 0,
-        "cleanup": "Provider post checkout success; no terminal owned scratch receipt."
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93"
       }
     ],
+    "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "977f5b3e5e8ee502e5ac0ec0ceeb2b246bfea227",
-      "anchor": "29-november--consolidated-hosted-run-failed-at-two-concrete-dependency-blockers",
-      "start_line": 2018,
-      "end_line": 2020
+      "blob_sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93",
+      "anchor": "29-november--consolidated-dependency-correction-and-early-preflight-prepared",
+      "start_line": 2022,
+      "end_line": 2024
     },
-    "outcome": "TERMINAL_BOTH_FAILED_WINDOWS_BUILD_PASS_PDFIUM_NOTICE_REFUSAL_LINUX_NASM_MISSING_DISARMED"
+    "outcome": "DETACHED_FIVE_PATH_CORRECTION_15_PURE_13_STATIC_CHECKS_NO_ACTIVATION"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1804,10 +1803,15 @@
       {
         "sha": "7c24600d82429238f37b4e96d8da5c51c74d6b39",
         "scope": "Detached exact consolidated hosted execution binding; no approval, zero runs; not integrated."
+      },
+      {
+        "sha": "2c7bef1f6f4c0735c4b0350253e90823a95ca081",
+        "scope": "Five QA-path disarmed PDFium and Linux NASM preflight correction, 15 pure controls and 13 static assertions passed; runtime and new acquisition scope held."
       }
     ]
   },
   "remaining_risks": [
+    "Prepared 2c7bef1 PDFium exact notice routing and isolated NASM route; source-only tests pass, actual APT and Linux host tool/macro availability not verified; new execution binding/approval pending.",
     "Latest hosted run 46296500044: Windows source-built Pillow wheel bound successfully but PDFium generic primary notice recognition refused before Stage A tests; Linux Chrome authenticated install passed, vcpkg dav1d missing NASM. No final receipt, no new acceptance. Five hosted compatibility fixes not reached. Prior failures preserved.",
     "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate passed local Windows Stage A, Python, font, frontend and final regression (8/8 command groups, uploaded evidence reconciled), not hosted acceptance. Five demonstrated hosted compatibility corrections prepared in detached 9fecd71, static checked only; hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Linux and hosted evidence outstanding. No acceptance change.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
@@ -1918,6 +1922,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17f87e18ca55d12642fdc1f2cdbe552f1e464f93",
+        "anchor": "29-november--consolidated-dependency-correction-and-early-preflight-prepared",
+        "start_line": 2022,
+        "end_line": 2024
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "977f5b3e5e8ee502e5ac0ec0ceeb2b246bfea227",
