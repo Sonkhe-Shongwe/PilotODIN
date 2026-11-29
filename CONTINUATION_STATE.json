@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FRONTEND-RUNNER-20261129",
-    "parent_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
-    "previous_snapshot_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
-    "scope": "Owner-reported portable Node pass; original local frontend validation runner prepared.",
+    "operation_id": "C5-LOCAL-FRONTEND-NPM-CONFIG-RECOVERY-20261129",
+    "parent_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
+    "previous_snapshot_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
+    "scope": "Reconciled owner diagnostic and corrected local npm config collision before acquisition.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
-      "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
-      "start_line": 1946,
-      "end_line": 1948
+      "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
+      "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
+      "start_line": 1950,
+      "end_line": 1952
     }
   },
   "product": {
@@ -135,13 +135,25 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Local frontend runtime pending; final regression and Linux/hosted evidence outstanding.",
+    "blocker": "Corrected local frontend runtime pending; final regression and Linux/hosted evidence outstanding.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once in usual Administrator terminal. Preserve stage-b-frontend and upload diagnostic.txt; no retry without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; preserve original stage and upload stage-b-frontend-r2/diagnostic.txt. No repeat without reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
+        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
+        "start_line": 1950,
+        "end_line": 1952
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
@@ -1274,17 +1286,15 @@
       "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
-        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
-        "start_line": 1946,
-        "end_line": 1948
+        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
+        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
+        "start_line": 1950,
+        "end_line": 1952
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
+        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
       "toolchain": {
         "version": "22.23.5",
@@ -1301,54 +1311,58 @@
       "toolchain_result": "OWNER_REPORTED_SHA256_VERIFIED_NODE_22.23.5_NPM_10.9.9",
       "command": "py -3 dev.py c5-frontend",
       "directory": "stage-b-frontend",
-      "diagnostic": "stage-b-frontend/diagnostic.txt",
+      "diagnostic": "stage-b-frontend-r2/diagnostic.txt",
       "checks": {
         "source_assertions": 17,
         "passed": 17,
         "windows_runtime": "NOT_EXECUTED"
+      },
+      "prior_attempt": "OWNER_DIAGNOSTIC_NPM_DOUBLE_LOADING_CONFIG_PRE_ACQUISITION",
+      "recovery_directory": "stage-b-frontend-r2",
+      "correction": {
+        "scope": "Distinct private empty user/global npm config files in both preflight and offline witness",
+        "prior_extracted_files": 2032,
+        "prior_node_version": "22.23.5",
+        "prior_npm_exit": 1,
+        "prior_archives": 0,
+        "mechanism_reproduction": "Container npm 10.9.2 duplicate exit 1 distinct exit 0; no pinned Windows execution"
       }
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FRONTEND-RUNNER-20261129",
+    "id": "C5-LOCAL-FRONTEND-NPM-CONFIG-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "d28a9df0ecedefe5770c8404c71f672209ef59bb",
-    "scope": "Owner-reported portable Node pass; original local frontend validation runner prepared.",
+    "starting_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
+    "scope": "Reconciled owner diagnostic and corrected local npm config collision before acquisition.",
     "entries": [
       {
-        "path": "dev.py",
-        "sha": "ff03dd2a1ea0ba62b103d5b0d22fef35e9cee6f7",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
         "path": "tools/c5_local_frontend.py",
-        "sha": "24be7fb96f82fd3d0af94b63f62f9442aea05a7f",
         "mode": "100644",
-        "type": "blob"
+        "type": "blob",
+        "sha": "189125838e728f7ecc60f5c3593df2f469985357"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
         "mode": "100644",
-        "type": "blob"
+        "type": "blob",
+        "sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
         "mode": "100644",
-        "type": "blob"
+        "type": "blob",
+        "sha": "2049f0cdabde571a3120931cf24cbe5116e9213a"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
-      "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
-      "start_line": 1946,
-      "end_line": 1948
+      "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
+      "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
+      "start_line": 1950,
+      "end_line": 1952
     },
-    "outcome": "OWNER_REPORTED_PORTABLE_NODE_PASS; LOCAL_FRONTEND_RUNNER_PREPARED"
+    "outcome": "OWNER_DIAGNOSTIC_PRE_ACQUISITION_CONFIG_FAILURE; BOUNDED_LOCAL_CORRECTION_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1540,6 +1554,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
@@ -1680,6 +1699,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
+        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
+        "start_line": 1950,
+        "end_line": 1952
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",

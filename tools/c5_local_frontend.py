@@ -116,8 +116,11 @@ def local_frontend_witness(profile_id, node, npm_cli, work, scratch, env, rows, 
         need(hashlib.sha512(raw).hexdigest() == row['sha512'], 'NPM_ARCHIVE_HASH')
     print('C5 FRONTEND: verified archives; preparing offline cache', flush=True)
     cache = Path(scratch) / 'npm-cache'; cache.mkdir()
-    config = Path(scratch) / 'npmrc'; config.touch(exist_ok=False)
-    child = dict(env, PATH=str(Path(node).parent), NPM_CONFIG_USERCONFIG=str(config), NPM_CONFIG_GLOBALCONFIG=str(config), NPM_CONFIG_CACHE=str(cache),
+    user_config = Path(scratch) / 'user.npmrc'
+    global_config = Path(scratch) / 'global.npmrc'
+    for config in (user_config, global_config):
+        need(stat.S_ISREG(plain(config).st_mode) and config.stat().st_size == 0, 'NPM_CONFIG_IDENTITY')
+    child = dict(env, PATH=str(Path(node).parent), NPM_CONFIG_USERCONFIG=str(user_config), NPM_CONFIG_GLOBALCONFIG=str(global_config), NPM_CONFIG_CACHE=str(cache),
                  NPM_CONFIG_OFFLINE='true', NPM_CONFIG_IGNORE_SCRIPTS='true', NPM_CONFIG_AUDIT='false', NPM_CONFIG_FUND='false',
                  NPM_CONFIG_UPDATE_NOTIFIER='false', PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1')
     need(run((str(node), '--version'), cwd=work, env=child, seconds=10).strip() == b'v22.23.5', 'NODE_VERSION')
@@ -150,7 +153,15 @@ def main():
     root = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5"
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
          and stat.S_ISDIR(plain(root).st_mode), "Local profile identity")
-    stage = root / "stage-b-frontend"
+    failed = root / "stage-b-frontend"
+    for folder in (failed, failed / "source", failed / "process-home", failed / "fixture-home"):
+        need(stat.S_ISDIR(plain(folder).st_mode), "Prior frontend stage identity")
+    need({p.name for p in failed.iterdir()} == {"source", "process-home", "fixture-home", "diagnostic.txt"}, "Prior frontend stage has unexpected outputs; reconcile")
+    old_log = failed / "diagnostic.txt"
+    need(stat.S_ISREG(plain(old_log).st_mode) and 0 < old_log.stat().st_size <= 1048576, "Prior diagnostic identity")
+    log = old_log.read_text(encoding="utf-8")
+    need("double-loading config" in log and 'as "global", previously loaded as "user"' in log and "Verified portable toolchain" in log and "Verified archive" not in log and "Final summary" not in log, "Prior failure not reconciled")
+    stage = root / "stage-b-frontend-r2"
     need(not stage.exists() and not stage.is_symlink(), "Frontend stage exists; preserve and report")
     stage.mkdir()
     LOCAL_STAGE = stage
@@ -162,6 +173,10 @@ def main():
     need(git is not None, "Git unavailable")
     need(run((git, "branch", "--show-current"), ROOT).decode().strip()
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
+    need(run((git, "rev-parse", "HEAD"), failed / "source").decode().strip() == SOURCE
+         and not run((git, "status", "--porcelain"), failed / "source").strip(), "Prior frontend source changed")
+    for name in ("node_modules", "dist"):
+        need(not (failed / "source" / "frontend" / name).exists(), "Unexpected prior frontend build output")
     prior = root / "stage-b-font-r4"
     for folder in (prior, prior / "source"):
         need(stat.S_ISDIR(plain(folder).st_mode), "Prior font directory")
@@ -201,9 +216,13 @@ def main():
     lock = work / "package-lock.json"
     w.checked_bytes(lock, lock.stat().st_size, git_blob=w.LOCK_PIN)
     # Check explicit portable versions before any package acquisition.
+    user_config, global_config = stage / "user.npmrc", stage / "global.npmrc"
+    for config in (user_config, global_config):
+        config.touch(exist_ok=False)
     version_env = dict(env, PATH=str(node.parent), NPM_CONFIG_OFFLINE="true",
-                       NPM_CONFIG_USERCONFIG=os.devnull, NPM_CONFIG_GLOBALCONFIG=os.devnull,
-                       NPM_CONFIG_UPDATE_NOTIFIER="false")
+                       NPM_CONFIG_USERCONFIG=str(user_config), NPM_CONFIG_GLOBALCONFIG=str(global_config),
+                       NPM_CONFIG_IGNORE_SCRIPTS="true", NPM_CONFIG_AUDIT="false", NPM_CONFIG_FUND="false",
+                       NPM_CONFIG_UPDATE_NOTIFIER="false", PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="1")
     need(run((node, "--version"), work, version_env, 10).strip() == b"v22.23.5", "NODE_VERSION")
     need(run((node, npm_cli, "--version"), work, version_env, 10).strip() == b"10.9.9", "NPM_VERSION")
     need(run((node, "-p", "process.platform + ':' + process.arch"), work, version_env, 10).strip() == b"win32:x64", "Node architecture")
