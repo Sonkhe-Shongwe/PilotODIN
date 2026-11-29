@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-RUST-COMPONENTS-20261129",
-    "parent_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
-    "previous_snapshot_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
-    "scope": "Reconcile uploaded manifest/checksum and receipts; prepare approved bounded two-component acquisition.",
+    "operation_id": "C5-LOCAL-FINAL-TOOLS-EXTRACTION-20261129",
+    "parent_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
+    "previous_snapshot_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
+    "scope": "Reconcile owner-reported Rust acquisition; prepare bounded isolated extraction and executable identity review.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
-      "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
-      "start_line": 1982,
-      "end_line": 1984
+      "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
+      "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
+      "start_line": 1986,
+      "end_line": 1988
     }
   },
   "product": {
@@ -135,14 +135,26 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local exact Rust compiler/std archive acquisition pending; isolated extraction and tool identity verification and eight Windows regression checks outstanding. No further metadata upload or PowerShell download required.",
+    "blocker": "Owner-local isolated extraction and executable identity checks pending; original eight final regression runner and execution, consolidated hosted corrections and independent Linux/hosted evidence remain.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-components once; existing five input files reverified, only two pinned Rust archives acquired within 256 MiB combined ceiling. Upload final-toolchain-components/summary.json or refusal output; preserve all stages. No extraction, tool execution or regression until reconciled.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-tools once; reconcile local prior receipts/archives, bounded isolated extraction, retain notices and record executable identities. Upload final-tools/summary.json or refusal output. No network or tool execution; preserve all stages.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
+        "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
+        "start_line": 1986,
+        "end_line": 1988
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
@@ -1073,7 +1085,7 @@
         "rust": "OWNER_REPORTED_DIRECT_1.99.1_WORKS; STABLE_COMPILER_NOT_OBSERVED; 1.100.0_PIN_PENDING",
         "powershell": "OWNER_REPORTED_5.1; PWSH_NOT_FOUND; 7.6.10_ZIP_METADATA_VERIFIED",
         "acquisition": {
-          "status": "METADATA_RECONCILED_RUST_COMPONENT_RUNNER_READY",
+          "status": "OWNER_REPORTED_ALL_ARCHIVES_VERIFIED_EXTRACTION_READY",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
@@ -1081,7 +1093,7 @@
             "sha256": "7d871531806eb1646264e4bbabd9f0c30c23355591bc756bb9909448c29ae166",
             "publisher": "https://api.github.com/repos/PowerShell/PowerShell/releases/tags/v7.6.10",
             "url": "https://github.com/PowerShell/PowerShell/releases/download/v7.6.10/PowerShell-7.6.10-win-x64.zip",
-            "archive_status": "OWNER_REPORTED_EXACT_SIZE_HASH_PASS"
+            "archive_status": "OWNER_REPORTED_REVERIFIED"
           },
           "rust": {
             "version": "1.100.0",
@@ -1094,26 +1106,30 @@
                 "name": "rustc",
                 "sha256": "4f1f70145ab94e1036b6a9fb0a1fa1393352999701699aedab4dd2724047149e",
                 "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-x86_64-pc-windows-msvc.tar.xz",
-                "maximum_bytes": 201326592
+                "maximum_bytes": 201326592,
+                "bytes": 77945164,
+                "archive_status": "OWNER_REPORTED_HASH_PASS"
               },
               {
                 "name": "rust-std",
                 "sha256": "24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532",
                 "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz",
-                "maximum_bytes": 67108864
+                "maximum_bytes": 67108864,
+                "bytes": 23418404,
+                "archive_status": "OWNER_REPORTED_HASH_PASS"
               }
             ]
           },
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
-            "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
-            "start_line": 1982,
-            "end_line": 1984
+            "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
+            "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
+            "start_line": 1986,
+            "end_line": 1988
           },
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-            "blob_sha": "f1ab198fb8c59528283a07f246dda46be6f26da1",
+            "blob_sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642",
             "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
           },
           "command": "py -3 dev.py c5-final-inputs",
@@ -1124,12 +1140,12 @@
             "total": 10
           },
           "scope": "RUST_METADATA_AND_EXACT_POWERSHELL_ZIP_ONLY_NO_EXTRACTION_OR_EXECUTION",
-          "rust_binary_acquisition": "READY_OWNER_EXECUTION_TWO_ARCHIVES_ONLY",
+          "rust_binary_acquisition": "OWNER_REPORTED_PASS_RAW_COMPONENT_RECEIPTS_LOCAL_PENDING_RECHECK",
           "network_runtime": "OWNER_REPORTED_PASS",
           "windows_runtime": "OWNER_REPORTED_PASS",
           "evidence": "UPLOADED_RAW_METADATA_RECONCILED; POWERSHELL_ZIP_OWNER_LOCAL",
           "next_files": [
-            "final-toolchain-components/summary.json"
+            "final-tools/summary.json"
           ],
           "replay": "NOT_REQUIRED",
           "metadata_sha256": {
@@ -1141,7 +1157,25 @@
           "component_command": "py -3 dev.py c5-final-components",
           "component_directory": "final-toolchain-components",
           "component_helper_sha": "5710b8e1af4ad54c48dd8e5e8a8683a83d1402fd",
-          "component_runtime": "NOT_EXECUTED"
+          "component_runtime": "OWNER_REPORTED_PASS",
+          "extraction": {
+            "status": "READY_OWNER_EXECUTION",
+            "command": "py -3 dev.py c5-final-tools",
+            "directory": "final-tools",
+            "helper_sha": "14511e34074e7f9df69fa473101b87173da48cda",
+            "tested_core_blob": "4a4ab1a568bda216677f3a51f7dc66026fb1d0d4",
+            "synthetic_tests": {
+              "passed": 10,
+              "total": 10
+            },
+            "network": "NONE",
+            "tool_execution": "NONE",
+            "windows_runtime": "NOT_EXECUTED",
+            "reviewed_executable_sha256": {
+              "rustc": "d4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1",
+              "pwsh": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5"
+            }
+          }
         },
         "preparation": {
           "status": "EXACT_COMMAND_PROJECTION_REVIEWED_RUNNER_PENDING_INPUTS",
@@ -1180,45 +1214,45 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-RUST-COMPONENTS-20261129",
+    "id": "C5-LOCAL-FINAL-TOOLS-EXTRACTION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
-    "scope": "Reconcile uploaded manifest/checksum and receipts; prepare approved bounded two-component acquisition.",
+    "starting_sha": "fcc58b80cd1b9370961584a9fe14386d372e445d",
+    "scope": "Reconcile owner-reported Rust acquisition; prepare bounded isolated extraction and executable identity review.",
     "entries": [
       {
         "path": "tools/c5_final_inputs.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "5710b8e1af4ad54c48dd8e5e8a8683a83d1402fd"
+        "sha": "14511e34074e7f9df69fa473101b87173da48cda"
       },
       {
         "path": "dev.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "889297434c45a4bf640a74c16b5adacf47c4d607"
+        "sha": "fdc1331e195ed46b378eb40791abb5c004f9ef20"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "f1ab198fb8c59528283a07f246dda46be6f26da1"
+        "sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3"
+        "sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
-      "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
-      "start_line": 1982,
-      "end_line": 1984
+      "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
+      "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
+      "start_line": 1986,
+      "end_line": 1988
     },
-    "outcome": "RAW_METADATA_RECONCILED_COMPONENT_ACQUISITION_PREPARED_OWNER_EXECUTION_PENDING"
+    "outcome": "OWNER_REPORTED_ALL_ARCHIVES_PASS_EXTRACTION_CORE_SYNTHETIC_10_PASS_OWNER_EXECUTION_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1411,6 +1445,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2d7a60de8e5ea9f6fb38e0e7be7109ab9ebc9642",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f1ab198fb8c59528283a07f246dda46be6f26da1",
         "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
       },
@@ -1490,6 +1529,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f1d7dcf5e5d06abc1572d11adfbfc41f784d528e",
+        "anchor": "29-november--owner-reported-rust-archive-pass-and-isolated-toolchain-extraction-preparation",
+        "start_line": 1986,
+        "end_line": 1988
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",

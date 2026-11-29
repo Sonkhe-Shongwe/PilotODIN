@@ -10,6 +10,9 @@ import tomllib
 import urllib.parse
 import urllib.request
 import time
+import shutil
+import tarfile
+import zipfile
 
 RUST = 'https://static.rust-lang.org/dist/channel-rust-1.100.0.toml'
 PS_NAME = 'PowerShell-7.6.10-win-x64.zip'
@@ -196,9 +199,220 @@ def acquire_components():
         json.dump(result, out, indent=2)
     print(json.dumps(result, indent=2), flush=True)
 
+
+# The exact reviewed hosted binary hashes are also checked here before any
+# version invocation. Local evidence never substitutes for hosted acceptance.
+COMPONENT_BYTES = (77945164, 23418404)
+TOOL_HASHES = {
+    'rustc': 'd4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1',
+    'pwsh': 'e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5',
+}
+
+
+def checked_receipt(path):
+    st = path.lstat()
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and not path.is_symlink()
+         and not getattr(st, 'st_file_attributes', 0) & 0x400 and 0 < st.st_size <= 65536,
+         'COMPONENT_RECEIPT: ' + path.name)
+    return json.loads(path.read_bytes())
+
+
+def reconcile_components(prior):
+    plain_dir(prior)
+    rows = []
+    names = {'summary.json'}
+    for row, (name, digest, cap), size in zip(expected_components(), RUST_COMPONENTS, COMPONENT_BYTES, strict=True):
+        filename = name + '-1.100.0-' + TARGET + '.tar.xz'
+        expected = {**row, 'filename': filename, 'bytes': size, 'maximum_bytes': cap}
+        check_file(prior / filename, size, digest)
+        receipt = name + '-receipt.json'
+        need(checked_receipt(prior / receipt) == expected, 'COMPONENT_RECEIPT_MISMATCH: ' + name)
+        names.update((filename, receipt))
+        rows.append(expected)
+    need({p.name for p in prior.iterdir()} == names, 'COMPONENT_INPUT_SET')
+    need(checked_receipt(prior / 'summary.json') ==
+         {'status': 'RUST_ARCHIVES_VERIFIED_NO_EXTRACTION_OR_EXECUTION',
+          'manifest_sha256': MANIFEST_SHA, 'components': rows,
+          'powershell_reverified': {'bytes': PS_SIZE, 'sha256': PS_SHA}}, 'COMPONENT_SUMMARY')
+    return rows
+
+
+def safe_parts(name):
+    parts = name.rstrip('/').split('/')
+    reserved = {'CON', 'PRN', 'AUX', 'NUL', 'CONIN$', 'CONOUT$',
+                *('COM' + x for x in '123456789¹²³'), *('LPT' + x for x in '123456789¹²³')}
+    need(0 < len(parts) <= 40 and all(
+        p and p not in ('.', '..') and len(p) <= 255 and p[-1] not in ' .'
+        and not any(ord(c) < 32 or c in '<>:"\\|?*' for c in p)
+        and p.split('.')[0].upper() not in reserved for p in parts),
+        'UNSAFE_ARCHIVE_PATH: ' + repr(name[:200]))
+    return tuple(parts)
+
+
+class Extractor:
+    def __init__(self, root):
+        self.root = root
+        self.names = {}
+        self.files = {}
+
+    def directory(self, parts):
+        for n in range(1, len(parts)+1):
+            key = '/'.join(parts[:n])
+            folded = key.casefold()
+            old = self.names.setdefault(folded, (key, 'dir'))
+            need(old == (key, 'dir'), 'PATH_COLLISION: ' + key)
+            path = self.root.joinpath(*parts[:n])
+            path.mkdir(exist_ok=True)
+            plain_dir(path)
+
+    def member(self, parts, is_dir, size, stream=None):
+        need(parts, 'EMPTY_DESTINATION')
+        if is_dir:
+            self.directory(parts)
+            return
+        self.directory(parts[:-1])
+        key = '/'.join(parts)
+        folded = key.casefold()
+        need(folded not in self.names, 'DUPLICATE_DESTINATION: ' + key)
+        self.names[folded] = (key, 'file')
+        need(stream is not None and 0 <= size <= 512*1024**2, 'MEMBER_SIZE')
+        path = self.root.joinpath(*parts)
+        digest = hashlib.sha256()
+        total = 0
+        with path.open('xb') as out:
+            while True:
+                chunk = stream.read(min(65536, size-total+1))
+                if not chunk:
+                    break
+                total += len(chunk)
+                need(total <= size, 'MEMBER_LENGTH')
+                out.write(chunk)
+                digest.update(chunk)
+        need(total == size, 'MEMBER_LENGTH')
+        check_file(path, size, digest.hexdigest())
+        self.files[key] = {'bytes': size, 'sha256': digest.hexdigest()}
+
+
+def extract_rust(path, name, dest):
+    component = name if name == 'rustc' else 'rust-std-' + TARGET
+    top = name + '-1.100.0-' + TARGET
+    seen = set()
+    total = 0
+    count = 0
+    with tarfile.open(path, 'r|xz') as archive:
+        for info in archive:
+            count += 1
+            total += info.size
+            need(count <= 30000 and 0 <= total <= 2*1024**3
+                 and (info.isdir() or info.isreg()) and not info.issparse()
+                 and (not info.isdir() or info.size == 0), 'RUST_MEMBER_TYPE_OR_BOUND')
+            parts = safe_parts(info.name)
+            need(parts[0] == top, 'RUST_ARCHIVE_ROOT')
+            key = '/'.join(parts).casefold()
+            need(key not in seen, 'DUPLICATE_RUST_MEMBER')
+            seen.add(key)
+            if len(parts) == 1:
+                need(info.isdir(), 'RUST_ROOT_TYPE')
+                continue
+            # Never run the publisher installer. Keep distribution metadata
+            # separately, and merge only the component payload into the sysroot.
+            if parts[1] == component and len(parts) > 2 and parts[2] != 'manifest.in':
+                target = ('rust',) + parts[2:]
+            elif parts[1] == component and len(parts) == 2:
+                need(info.isdir(), 'RUST_COMPONENT_ROOT')
+                continue
+            else:
+                target = ('notices', name) + parts[1:]
+            if info.isdir():
+                dest.member(target, True, 0)
+            else:
+                with archive.extractfile(info) as stream:
+                    dest.member(target, False, info.size, stream)
+    prefix = dest.root / 'notices' / name
+    for notice in ('LICENSE-APACHE', 'LICENSE-MIT'):
+        key = f'notices/{name}/{notice}'
+        need(key in dest.files and dest.files[key]['bytes'] > 0, 'RUST_NOTICE_MISSING: ' + key)
+    need((prefix / 'components').read_text(encoding='utf-8').split() == [component],
+         'RUST_COMPONENT_LIST')
+    need(f'notices/{name}/{component}/manifest.in' in dest.files, 'RUST_PAYLOAD_MANIFEST')
+    return {'members': count, 'bytes': total}
+
+
+def extract_powershell(path, dest):
+    total = 0
+    seen = set()
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+        need(0 < len(infos) <= 30000, 'ZIP_MEMBER_COUNT')
+        for info in infos:
+            parts = safe_parts(info.filename)
+            key = '/'.join(parts).casefold()
+            total += info.file_size
+            mode = stat.S_IFMT(info.external_attr >> 16)
+            need(key not in seen and 0 <= total <= 2*1024**3 and not info.flag_bits & 1
+                 and not info.external_attr & 0x400
+                 and mode in (0, stat.S_IFDIR if info.is_dir() else stat.S_IFREG)
+                 and (not info.is_dir() or info.file_size == 0), 'ZIP_MEMBER_TYPE_OR_BOUND')
+            seen.add(key)
+            if info.is_dir():
+                dest.member(('pwsh',) + parts, True, 0)
+            else:
+                with archive.open(info) as stream:
+                    dest.member(('pwsh',) + parts, False, info.file_size, stream)
+    for notice in ('license.txt', 'thirdpartynotices.txt'):
+        need(any(k.casefold() == 'pwsh/' + notice and v['bytes'] > 0
+                 for k, v in dest.files.items()), 'POWERSHELL_NOTICE_MISSING: ' + notice)
+    return {'members': len(infos), 'bytes': total}
+
+
+def prepare_tools():
+    need(os.name == 'nt' and not os.environ.get('GITHUB_ACTIONS'), 'OWNER_WINDOWS_ONLY')
+    root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
+    need(root.is_absolute() and root.resolve() == root, 'LOCAL_ROOT')
+    for folder in (root, *root.parents):
+        plain_dir(folder)
+    inputs = root / 'final-toolchain-inputs'
+    components = root / 'final-toolchain-components'
+    stage = root / 'final-tools'
+    need(not stage.exists() and not stage.is_symlink(), 'TOOLS_STAGE_EXISTS')
+    reconcile_inputs(inputs)
+    rows = reconcile_components(components)
+    need(shutil.disk_usage(root).free >= 7*1024**3, 'INSUFFICIENT_FREE_SPACE_7_GIB')
+    stage.mkdir(exist_ok=False)
+    print('Tool directory:', stage, flush=True)
+    dest = Extractor(stage)
+    stats = {}
+    for row in rows:
+        print('Extracting', row['name'], flush=True)
+        stats[row['name']] = extract_rust(components / row['filename'], row['name'], dest)
+    print('Extracting PowerShell', flush=True)
+    stats['pwsh'] = extract_powershell(inputs / PS_NAME, dest)
+    rust = stage / 'rust' / 'bin' / 'rustc.exe'
+    pwsh = stage / 'pwsh' / 'pwsh.exe'
+    lib = stage / 'rust' / 'lib' / 'rustlib' / TARGET / 'lib'
+    plain_dir(lib)
+    need(any(p.name.startswith('libstd-') and p.suffix == '.rlib' for p in lib.iterdir()), 'RUST_STD_NOT_FOUND')
+    tools = {}
+    for name, path in (('rustc', rust), ('pwsh', pwsh)):
+        row = dest.files.get(path.relative_to(stage).as_posix())
+        need(row is not None and row['bytes'] > 0, 'TOOL_NOT_FOUND: ' + name)
+        tools[name] = {'path': str(path), **row, 'matches_reviewed_hosted_binary': row['sha256'] == TOOL_HASHES[name]}
+    with (stage / 'tree.json').open('x', encoding='utf-8') as out:
+        json.dump(dest.files, out, sort_keys=True, indent=2)
+    result = {'status': 'LOCAL_TOOLCHAIN_EXTRACTED_NOT_EXECUTED', 'archives': stats,
+              'files': len(dest.files), 'tools': tools, 'rust_target': TARGET,
+              'tree_sha256': hashlib.sha256((stage / 'tree.json').read_bytes()).hexdigest()}
+    with (stage / 'summary.json').open('x', encoding='utf-8') as out:
+        json.dump(result, out, indent=2)
+    print(json.dumps(result, indent=2), flush=True)
+    need(all(x['matches_reviewed_hosted_binary'] for x in tools.values()),
+         'LOCAL_EXECUTABLE_HASH_REVIEW_REQUIRED')
+
 if __name__ == '__main__':
     try:
-        if sys.argv[1:] == ['components']:
+        if sys.argv[1:] == ['extract']:
+            prepare_tools()
+        elif sys.argv[1:] == ['components']:
             acquire_components()
         else:
             need(not sys.argv[1:], 'UNKNOWN_ARGUMENT')
