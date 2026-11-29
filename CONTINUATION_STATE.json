@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-READINESS-MACRO-20261129",
-    "parent_sha": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
-    "previous_snapshot_sha": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
-    "scope": "One readiness macro completed; exact scoped applicable-use decisions and functional source/draft binding prepared, original functional validation not run.",
-    "state": "RECONCILED",
+    "operation_id": "C5-DEV-VM-01-FUNCTIONAL-20261129",
+    "parent_sha": "ee212be626453fdc52bf8daca1b85a496bd83387",
+    "previous_snapshot_sha": "ee212be626453fdc52bf8daca1b85a496bd83387",
+    "scope": "Original exact approved Windows then Linux functional validation, 45 minutes each, max 178 GETs/457977439 accepted bytes and separately bounded publisher responses, zero retries, preserve all staged pre-use and original acceptance predicates. No product adoption.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
-      "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
-      "start_line": 1686,
-      "end_line": 1692
+      "blob_sha": "06e5882cf2f4c1a632570a4478ada531909652fb",
+      "anchor": "29-november--original-consolidated-functional-execution-write-ahead",
+      "start_line": 1694,
+      "end_line": 1696
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": null,
-    "next_action_kind": "EXECUTE_APPROVED",
-    "next_action": "Prepare exact one-use push write-ahead against observed live HEAD using bound draft 065a8a697063cbbe47e2662c63923dc996ed4d1c and detached source 39f51704705e9b7c5e6ddb38d0f08f59140eafee; run original approved Windows then Linux functional transaction once, with actual pre-use and original acceptance guards; stop and reconcile any mismatch/failure, no speculative source-only reruns.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile original one-use functional execution and actual evidence; no blind retry.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "06e5882cf2f4c1a632570a4478ada531909652fb",
+        "anchor": "29-november--original-consolidated-functional-execution-write-ahead",
+        "start_line": 1694,
+        "end_line": 1696
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
@@ -420,17 +427,52 @@
     ]
   },
   "operation": {
-    "id": "C5-READINESS-MACRO-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "6baaf672151af010102a25580409480b12718a1c",
-    "outcome": "Run 46212249429 attempt 1, both jobs terminal SUCCESS, 12/12 exact static facts, 65629063 accepted bytes; no install or functional execution. Disarmed. 172-row scoped disposition and exact detached next binding prepared.",
-    "reconcile_before_retry": false,
+    "id": "C5-DEV-VM-01-FUNCTIONAL-20261129",
+    "state": "PREPARED",
+    "starting_sha": "ee212be626453fdc52bf8daca1b85a496bd83387",
+    "scope": "Original exact approved Windows then Linux functional validation, 45 minutes each, max 178 GETs/457977439 accepted bytes and separately bounded publisher responses, zero retries, preserve all staged pre-use and original acceptance predicates. No product adoption.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "CONTINUATION_STATE.json",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+    ],
+    "binding": {
+      "source_sha": "39f51704705e9b7c5e6ddb38d0f08f59140eafee",
+      "source_tree": "886fa53f14a85b698a5d203a26e0b54c6c2fdc88",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "811f5666c75c6f20183638407956dd3fd849dfc3"
+      },
+      "activation_message": "ci(c5): execute original consolidated functional validation [C5-DEV-VM-01-FUNCTIONAL-20261129]",
+      "limits": {
+        "profiles": 2,
+        "minutes_each": 45,
+        "max_gets": 178,
+        "max_body_bytes": 457977439,
+        "base_gets": 174,
+        "base_body_bytes": 302614879,
+        "publisher_response_max_bytes": 131072,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_bytes": 155231488,
+        "retries": 0
+      }
+    },
+    "authority_ref": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "3c67e5435ca494727e7ac6c4f0c327a7a0e47a84",
+      "anchor": "29-november--consolidated-c5-execution-authorisation-and-existing-source-regression-write-ahead",
+      "start_line": 1596,
+      "end_line": 1600
+    },
+    "expected_evidence": "Terminal Windows and Linux receipts, original functional predicates, accounting and cleanup; preserve exact failure evidence",
+    "recovery": "Reconcile and disarm, no replay",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
-      "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
-      "start_line": 1686,
-      "end_line": 1692
+      "blob_sha": "06e5882cf2f4c1a632570a4478ada531909652fb",
+      "anchor": "29-november--original-consolidated-functional-execution-write-ahead",
+      "start_line": 1694,
+      "end_line": 1696
     }
   },
   "authority": {
@@ -459,7 +501,7 @@
           }
         },
         "binding": {
-          "status": "APPROVED_EXACT_SOURCE_BOUND_NOT_ACTIVATED",
+          "status": "EXACT_ONE_USE_WRITE_AHEAD",
           "source_target": "bb46e49035f3853e4b1a0045d45c3a984a232064",
           "candidate": "ed2f7e98c30b90ad6c2041b7462e09b35b67ab74",
           "readiness_blob": "4d1975b47477081182415d0de26dbbf3f192d034",
@@ -608,9 +650,15 @@
             "path": "docs/C5_FUNCTIONAL_EXECUTION_BOUND_DRAFT_2026-11-29.yml",
             "blob_sha": "065a8a697063cbbe47e2662c63923dc996ed4d1c"
           },
-          "generation": "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000"
+          "generation": "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000",
+          "activation_workflow": {
+            "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+            "blob_sha": "811f5666c75c6f20183638407956dd3fd849dfc3",
+            "parent": "ee212be626453fdc52bf8daca1b85a496bd83387",
+            "message": "ci(c5): execute original consolidated functional validation [C5-DEV-VM-01-FUNCTIONAL-20261129]"
+          }
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 74,
@@ -1379,6 +1427,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "06e5882cf2f4c1a632570a4478ada531909652fb",
+        "anchor": "29-november--original-consolidated-functional-execution-write-ahead",
+        "start_line": 1694,
+        "end_line": 1696
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
