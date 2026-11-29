@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-OWNER-LOCAL-PREPARATION-20261129",
-    "parent_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
-    "previous_snapshot_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
-    "scope": "Owner-reported isolated Python and exact Pillow cache preparation, pending local-use scope decision; docs only.",
+    "operation_id": "C5-LOCAL-WINDOWS-STAGE-A-20261129",
+    "parent_sha": "c2195cea4ff6cf365196e93bcd737f4507e79d73",
+    "previous_snapshot_sha": "c2195cea4ff6cf365196e93bcd737f4507e79d73",
+    "scope": "Owner-approved local Windows synthetic development policy and Stage A runner publication; no owner execution yet.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
-      "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
-      "start_line": 1886,
-      "end_line": 1888
+      "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+      "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
+      "start_line": 1890,
+      "end_line": 1892
     }
   },
   "product": {
@@ -133,15 +133,29 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Existing reviewed dependency use and DEV-VM-01 evidence scope are GitHub-hosted; owner-local isolated functional development use requires explicit scope decision and applicable review. Local cache recovered; installed graph and tests not run.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Approve bounded owner-executed local Windows synthetic development testing with exact reviewed inputs, no existing project data, no redistribution, no hosted guard bypass or acceptance substitution. Then prepare exact local setup and original functional selectors; Linux/hosted obligations remain.",
+    "blocker": "Stage A owner-executed local result pending; Stage B not yet implemented; Linux/hosted formal evidence outstanding.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Owner pulls existing branch, opens normal non-admin PowerShell and runs py -3 dev.py c5-stage-a once. Preserve stage-a directory and share terminal result/summary. Stop on error; no rerun or Stage B until reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+        "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
+        "start_line": 1890,
+        "end_line": 1892
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
@@ -877,25 +891,79 @@
         "start_line": 1886,
         "end_line": 1888
       }
+    },
+    "local_stage_a": {
+      "status": "READY_OWNER_EXECUTION",
+      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
+        "start_line": 3,
+        "end_line": 9
+      },
+      "expected_count": 19,
+      "command": "py -3 dev.py c5-stage-a",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+        "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
+        "start_line": 1890,
+        "end_line": 1892
+      }
     }
   },
   "operation": {
-    "id": "C5-OWNER-LOCAL-PREPARATION-20261129",
+    "id": "C5-LOCAL-WINDOWS-STAGE-A-20261129",
     "state": "RECONCILED",
-    "starting_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
-    "scope": "Owner-reported isolated Python and exact Pillow cache preparation, pending local-use scope decision; docs only.",
+    "starting_sha": "c2195cea4ff6cf365196e93bcd737f4507e79d73",
+    "scope": "Owner-approved local Windows synthetic development policy and Stage A runner publication; no owner execution yet.",
+    "entries": [
+      {
+        "path": "tools/c5_local_stage_a.py",
+        "sha": "bdc9729bd405ac8a96c407385328a2ae48cec040",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "dev.py",
+        "sha": "809c9cb4e9fcc19ba2b16b74b6215a3ec1d94a30",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha": "9efe02c9ca9184f2c4f0f9055ce752abd9685594",
+        "mode": "100644",
+        "type": "blob"
+      }
+    ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
-      "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
-      "start_line": 1886,
-      "end_line": 1888
+      "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+      "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
+      "start_line": 1890,
+      "end_line": 1892
     },
-    "outcome": "OWNER_REPORTED_LOCAL_PYTHON_AND_ORIGINAL_WHEEL_CACHE_READY; HOSTED_ACCEPTANCE_UNCHANGED"
+    "outcome": "LOCAL_STAGE_A_RUNNER_PUBLISHED_SOURCE_ONLY; OWNER_EXECUTION_PENDING; NO_C5_CREDIT"
   },
   "authority": {
-    "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
+    "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
     "preparation_only": "C5-HDP-01 active only within explicit owner-adopted exact proposal and its finite bounds; outside that scope no new standing authority. Earlier approvals consumed. No storage, owner device, production/native product/model/phase advance.",
     "restricted_active": [
       {
@@ -1084,6 +1152,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
       },
@@ -1133,6 +1208,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
+        "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
+        "start_line": 1890,
+        "end_line": 1892
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
