@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "parent_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
-    "previous_snapshot_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
-    "scope": "Exact one-use Pillow-corrected consolidated functional validation issued; Windows job observed running; terminal evidence pending. No replay.",
-    "state": "ISSUED",
+    "parent_sha": "726c44bba02b3b32f1278754d3af16f0c3a8ef69",
+    "previous_snapshot_sha": "726c44bba02b3b32f1278754d3af16f0c3a8ef69",
+    "scope": "Pillow-corrected functional run passed acquisition and Stage A offline install; native verification command failed; Linux skipped; consumed approval disarmed.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
-      "anchor": "29-november--owner-approved-pillow-corrected-functional-execution-write-ahead",
-      "start_line": 1750,
-      "end_line": 1752
+      "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
+      "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
+      "start_line": 1754,
+      "end_line": 1756
     }
   },
   "product": {
@@ -133,15 +133,26 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "VERIFYING",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile actual terminal run 46217337729, job evidence and cumulative acquisition counters; safely disarm exact workflow, retain failures or integrate qualifying evidence only. No replay or new execution.",
+    "blocker": "Stage A verify_loaded_native command 32 refused; exact test-only PDFium execution guard remains false in detached checkout, actual child exception not recorded. Approval consumed; fresh full transaction exceeds remaining cumulative budget.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Resolve demonstrated Stage A native verification blocker through exact source/overlay review and dependency-free generated checks only; preserve original disarm outside scoped authorised test execution, all native path/size/hash/loader checks and original Stage A/B predicates. Add bounded named failure evidence. No acquisition or replay. Fresh exact functional authority required.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
+        "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
+        "start_line": 1754,
+        "end_line": 1756
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_RECEIPT_46217337729.json",
+        "blob_sha": "303c62ad4b993302a503e3b6519acd3d7cadb01b"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
@@ -564,25 +575,27 @@
       }
     ],
     "last_functional_execution": {
-      "candidate": "9a87c3a152976510677150510895a6c114b7881d",
-      "tree": "353b68a3f40879ab05f8f23650e02113c0f1ada0",
-      "base": "974d8221d4f9635c574c6f1c6862428fdebb5db7",
+      "candidate": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
+      "tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
+      "base": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-        "blob_sha": "decf1703a7ee8b6290021a108d5940150c6196f2",
-        "commit": "9a87c3a152976510677150510895a6c114b7881d"
+        "blob_sha": "fb6e38e49a6ef9de5a226c2ee08fc80b00497ae6",
+        "commit": "aabad4fe00c46483d34004a7d3b7580dd80069e8"
       },
       "receipt": {
-        "path": "docs/C5_FUNCTIONAL_CURL_CORRECTED_RECEIPT_46216261478.json",
-        "blob_sha": "47d6bcef4b5589657034f6ea0f6307efa1b47fb9"
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_RECEIPT_46217337729.json",
+        "blob_sha": "303c62ad4b993302a503e3b6519acd3d7cadb01b"
       },
       "bootstrap": "PASS",
-      "reserved_gets": 5,
-      "reserved_body_bytes": 9447049,
-      "accepted_body_bytes": 2123887,
-      "aggregate_gets": 6,
-      "aggregate_reserved_body_bytes": 11398000,
-      "publisher_reserved_bytes": 65536
+      "pillow": "PASS_302_200_HASH",
+      "stage_a_installation": "PASS",
+      "reserved_gets": 10,
+      "reserved_body_bytes": 15323643,
+      "accepted_body_bytes": 15323643,
+      "aggregate_gets": 16,
+      "aggregate_reserved_body_bytes": 26721643,
+      "publisher_reserved_bytes": 131072
     },
     "corrected_workflow_draft": {
       "path": "docs/C5_FUNCTIONAL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
@@ -631,120 +644,25 @@
   },
   "operation": {
     "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
-    "scope": "One explicitly approved exact Pillow-corrected functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations. No retries or scope expansion.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
-      "anchor": "29-november--owner-approved-pillow-corrected-functional-execution-write-ahead",
-      "start_line": 1750,
-      "end_line": 1752
-    },
-    "binding": {
-      "source_sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
-      "source_tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "2a00fe966b0e52392983cf7859dfb61bbd9738dd"
-      },
-      "activation_message": "ci(c5): execute Pillow-corrected functional transaction [C5-FUNCTIONAL-PILLOW-CORRECTED-20261129]",
-      "limits": {
-        "profiles": 2,
-        "windows_minutes": 44,
-        "linux_minutes": 45,
-        "max_gets": 184,
-        "max_body_bytes": 469375439,
-        "publisher_response_max_bytes": 196608,
-        "fresh_max_gets": 178,
-        "fresh_max_body_bytes": 457977439,
-        "fresh_publisher_response_max_bytes": 131072,
-        "prior_reserved_gets": 6,
-        "prior_reserved_body_bytes": 11398000,
-        "prior_reserved_publisher_response_bytes": 65536,
-        "retries": 0
-      }
-    },
-    "expected_evidence": "Actual Windows and Linux terminal receipts, original functional predicates, accounting and cleanup or specific refusal.",
-    "recovery": "Reconcile exact activation and terminal run, disarm, no replay.",
-    "reconcile_before_retry": true,
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
-      "anchor": "29-november--owner-approved-pillow-corrected-functional-execution-write-ahead",
-      "start_line": 1750,
-      "end_line": 1752
-    },
     "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
     "run_id": 46217337729,
-    "observed_windows_job_id": 141204303776
+    "outcome": "Windows FAILURE: COMMAND_FAILED_32 in verify_loaded_native after nine archives and successful Stage A locked offline installation. Pillow 302/200 and identity PASS. Linux SKIPPED. Disarmed, no replay.",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
+      "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
+      "start_line": 1754,
+      "end_line": 1756
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
     "preparation_only": "Owner approved consolidated shared-bundle disarmed acquisition-before-signature source and exact limited existing host bootstrap; owner approved proposed limited local Docker control-plane and host-derived rootfs trust/no-pull isolation method for preparation only. Authentication before extraction/use; no Docker invocation, acquisition, verification execution, installation or live cutover authorised. Owner approved bounded first-collision encoded public member-path diagnostic preparation and static/synthetic verification only; exact approval in C5 spec owner-approved-bounded-first-collision-diagnostic-preparation-only. No restricted execution authority. Owner approved finite exact Linux data-only terminfo inventory policy and bounded receipt projection as proposed in 8cc1a696, preparation and static/synthetic verification only; exact approval in C5 spec owner-approved-finite-exact-linux-terminfo-inventory-policy-and-bounded-receipt-preparation-only. Strict Windows/gh and other safeguards unchanged; no acquisition, extraction or restricted execution. Owner explicitly approved preparation and static/synthetic verification only of Approach C observation-only candidate (11 fixed roles, five minutes); no restricted execution, acquisition, Docker invocation or active policy change. Exact reference in C5 spec owner-approved-bounded-approach-c-observation-candidate-preparation-only. Owner approved Approach C metadata-only preparation/static/synthetic verification under 13 GET/10-minute proposed limits; no actual acquisition, package downloads, installation, Docker invocation, restricted execution or active trust policy change. Exact spec anchor owner-approved-bounded-approach-c-metadata-only-preparation-and-synthetic-core. Owner approved narrow metadata bootstrap preparation on existing two reviewed images including GnuPG/necessary existing dependencies, no acquisition/restricted execution/integrated verification/active policy change, original 13 GET/10 min bounds. Exact spec anchor owner-approved-narrow-metadata-bootstrap-preparation-and-finite-key-evidence-contract. Owner approved two-stage key/metadata sequence preparation including bounded public signing-key private repository retention proposal, combined 13 GET/600s/256 MiB; no actual acquisition, restricted execution or active policy change. Exact spec anchor owner-approved-two-stage-preparation-and-consolidated-custody-core. Owner approved exact C-D09 managed-development CI evidence rationalisation at proposal 2cbed51, recorded in C5 implementation spec; limited bootstrap trust and residual risk accepted, prepare concrete bounded validation candidate only, no acquisition, installation, restricted execution, migration, new expenditure or phase advancement. Owner approved one-time C5 proportionate publisher-first inspection method (okay lets try that), recorded at docs/C5_PROPORTIONATE_INSPECTION_DECISION_2026-11-27.md; no new restricted authority or acceptance waiver. Owner explicitly approved standalone Windows Stage A preparation preserving all security and acceptance requirements; see docs/C5_STANDALONE_WINDOWS_A_PREPARATION_2026-11-27.md. No restricted execution grant. Owner explicitly approved exact Astral CPython 3.11.18 Windows x64 candidate for standalone Stage A preparation only; docs/C5_WINDOWS_A_ASTRAL_PREPARATION_2026-11-27.md. No new restricted grant. Owner explicitly approved simplified C5 applicability-based development policy and preparation of consolidated Stage A transaction; see ENGINEERING_DECISIONS_CURRENT.md section 27-november--owner-approved-c5-applicability-policy-and-consolidated-stage-a-transaction. No restricted authority or acceptance waiver. Owner explicitly approved bounded G2 equivalent evidence feasibility assessment and design only; see ENGINEERING_DECISIONS_CURRENT.md section 27-november--g2-equivalent-evidence-feasibility-and-design-disposition. Assessment complete, no implementation, live method adoption or restricted execution authority. Owner adopted aggressive product-first framework (okay lets follow you new frame work); PRODUCT-FIRST-20261127 in phase policy. Independent concrete scoped P4 source work and narrowly rationalised standard C5 control metadata preparation, no new restricted execution grant. Owner approved preparation of bounded browser-only GitHub verification (okay do ti); detached 26ab490, no activation/acquisition/execution grant; exact receipt in engineering decisions. Owner approved proceeding with corrected Chrome .88 and Playwright 1.65.1 alternative (do it), exact candidate 920df39 prepared; no exact bounded activation grant yet; preserve original locks. Owner explicitly approved isolated ReportLab 5.1.2 evaluation and coordinated dependency-range and lock preparation, preserving all security, acceptance and execution boundaries; exact owner decision in ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-isolated-reportlab-512-projections-and-metadata-holds. Detached 4dd5525 data-only proposal; no acquisition, installation, execution or live adoption authority. Owner explicitly approved reduced 24-artifact static inspection scope and exact execution-binding preparation, 24 direct GETs/104436509 bytes/30 minutes/one attempt/no redirects or retries, preserving all boundaries; ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-reduced-static-receipt-and-custody-binding-preparation. Preparation only; no actual GET, dispatch or installation authority. Owner explicitly approved preparation of bounded read-only hosted cgroup v2 feasibility observation, five minutes, one attempt, zero package downloads, no privilege or security changes; ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-read-only-cgroup-feasibility-preparation. No actual observation/dispatch or acquisition authority. Owner approved isolated method evaluation/preparation, prioritising existing provider isolation or constrained cgroup subtree; no execution/privileged operations/security modification/package acquisition without distinct authority; ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-isolated-method-evaluation-and-system-manager-projection. Owner explicitly approved preparation of proportionate Managed Hosted Tool Assurance as narrow C-D09 extension: standard Ubuntu package checks, observed executable identities and same-job rechecks; no independent reconstructed managed executable manifests; preserve containment/settlement/trusted privileged startup/dependency integrity/rights/original data/acceptance. No privilege/acquisition/installation or active workflows until exact separate approval. See ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-managed-hosted-tool-assurance-and-disarmed-consolidated-candidate. Owner approved narrow systemd service quiet/diagnostic source correction and generated regression only (okay lets do that); exact detached 88cdf6d, no privileged run or evidence method change. Owner approved finite upstream-supported /run diagnostic/restructuring preparation (lets do it), detached 8bbfc5a; no exact restricted grant, no security weakening or live method adoption. Owner explicitly approved narrow exact named failed-unit reset correction preparation and generated regression only; fresh clean A may serve as prospective B gate, historical failure unchanged, separate exact execution/B authority mandatory; detached 9840f65/c6ed4df. Owner explicitly accepts limited host-runtime isolation objective rather than literal /run inaccessibility and approves narrow detached B observer/wrapper and targeted generated regression preparation only; a2fd5f54fea557c8f0794fecb63211e14e277160, receipt 28-november--owner-approved-detached-b-private-runtime-preparation-and-targeted-regression. No execution, activation, acquisition, installation or automatic B. Owner approved narrow strict cgroup topology verification correction and generated regression (okay lets do that); detached 35ae3127c3d10f8ea74d3f30df1df3571cc1a38c and inert binding a734fefb9f147d0095190d816e11df95eaecf604; no execution, activation, acquisition, installation, retries or automatic downstream work. Owner approved PRODUCT-FIRST V2 architecture direction and documentation cleanup (i approve also do a document, audit , clean uppdate, optimize (without losing key information)); finite C5/G2 and test coverage assessment only, no implementation or changed method/authority. See policy 28-november-2026--owner-approved-product-first-v2-architecture-direction. Owner explicitly approved proposed E2 and R06 engineering preparation, preserving all original requirements and approval boundaries; P4-E2-R06-PREP-20261128, see ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-e2-and-r06-preparation-and-readiness-holds. No native/model/acquisition/owner-device access, execution, workflow or method adoption authority. Owner explicitly approved focused dependency-free Explore regression preparation using existing P4 infrastructure and isolated development ref; binding 0264f7d77cc3f9c1b11e00a255e5742b10ea6e9f, PERF-EXPLORE-SOURCE-BINDING-20261128. No branch creation, workflow activation, dependency installation or restricted execution authority. Owner explicitly approved finite isolated Qwen3 0.6B source preparation using existing infrastructure, no acquisition/native execution/owner-device access; finite assessment reconciled NO-GO without implementation or tests, see docs/ENGINEERING_DECISIONS_CURRENT.md#28-november--owner-approved-qwen3-06b-finite-preparation-no-go. No restricted grant. Owner requested new Universal Local AI direction and documentation audit, DLA-DIRECTIVE-AUDIT-20261128. Prior narrow Qwen provenance/settlement preparation approval is recorded but parked, not transferable. Current Granite/Liquid direction and finite read-only readiness proposal only; exact adoption, evidence-method changes, execution, acquisition, native/model/owner access, integration and release require separate authority. Owner explicitly approved DLA Stage 1 isolated source preparation and proposed independent runtime-member expectation method at 6fcfa10; no artifact acquisition, native execution, owner-device access or production integration. Partial disarmed candidate a35e92936c95cebf33e4062863944c3fd92b6b4f retained; no new restricted grant, no transfer. Owner expressly approved DEV-VM-01 under PRODUCT-FIRST V3 (28 Nov), managed disposable ordinary synthetic CI risk and scope as policy section; prepare one consolidated bounded C5 batch targeting bb46e49. Development-only evidence-method change, no restricted execution authority; plan 0f454aa disarmed. Preserve all native product acceptance, dependency integrity, security and rights. Owner explicitly selects controlled ReportLab 5.1.2 synthetic-only applicability verification and remaining scoped preparation on 29 November; exact receipt 29-november--owner-selects-controlled-reportlab-512-synthetic-applicability-route. No use clearance, acquisition/install/functional execution, product adoption or change to existing boundaries. Detached ed2f7e98c30b90ad6c2041b7462e09b35b67ab74.",
-    "restricted_active": [
-      {
-        "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-        "state": "ISSUED",
-        "source_sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
-        "scope": "One explicitly approved exact Pillow-corrected functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations. No retries or scope expansion.",
-        "owner_authority_ref": {
-          "owner_statement": "I explicitly approve the exact Pillow-corrected one-use C5 functional validation, Windows 44 minutes then Linux 45 minutes, with cumulative limits of 184 GET requests, 469375439 archive body bytes and 196608 publisher response bytes. Preserve all existing security, licensing, integrity and acceptance requirements. No automatic retries. Proceed.",
-          "date": "2026-11-29",
-          "receipt": {
-            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
-            "anchor": "29-november--owner-approved-pillow-corrected-functional-execution-write-ahead",
-            "start_line": 1750,
-            "end_line": 1752
-          }
-        },
-        "binding": {
-          "status": "EXACT_ONE_USE_WRITE_AHEAD",
-          "execution_candidate": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
-          "execution_tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
-          "final_disarmed_base": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
-          "reviewed_disposition": {
-            "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-            "blob_sha": "fb6e38e49a6ef9de5a226c2ee08fc80b00497ae6",
-            "commit": "aabad4fe00c46483d34004a7d3b7580dd80069e8"
-          },
-          "generation": "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000",
-          "limits": {
-            "profiles": 2,
-            "windows_minutes": 44,
-            "linux_minutes": 45,
-            "max_gets": 184,
-            "max_body_bytes": 469375439,
-            "publisher_response_max_bytes": 196608,
-            "fresh_max_gets": 178,
-            "fresh_max_body_bytes": 457977439,
-            "fresh_publisher_response_max_bytes": 131072,
-            "prior_reserved_gets": 6,
-            "prior_reserved_body_bytes": 11398000,
-            "prior_reserved_publisher_response_bytes": 65536,
-            "retries": 0
-          },
-          "issued_gets": null,
-          "issued_functional_jobs": 1,
-          "activation_workflow": {
-            "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-            "blob_sha": "2a00fe966b0e52392983cf7859dfb61bbd9738dd",
-            "parent": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
-            "message": "ci(c5): execute Pillow-corrected functional transaction [C5-FUNCTIONAL-PILLOW-CORRECTED-20261129]"
-          },
-          "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
-          "run_id": 46217337729
-        },
-        "reconcile_before_retry": true
-      }
-    ],
-    "consumed_disarmed_count": 78,
+    "restricted_active": [],
+    "consumed_disarmed_count": 79,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -765,29 +683,22 @@
     ],
     "guards": "64 consumed/disarmed, zero active/pending. Latest run 46139755871 terminal CG_SHARED after startup; 88/88 generated tests, original 4/13, B1/4, cleanup unverified, qualification=false. Previous B 46137431814 CGROUP_MOUNT_COUNT and A failures retained. No replay, security weakening, retry-budget expansion or speculative verifier/collector variants. C1/C2 and OWNED_RESOURCE_ENABLED remain false, no fallback. Reduced inspection/custody and original full regressions held, not waived. C-D09 and prior exact development/technical retry bounds remain binding; no change to independent settlement, rights or evidence method until separately approved. V2 preparation only, no implementation, restricted execution, acquisition/installation, workflow activation, native/model/owner-data or phase work. Codespace stop/consumed-variable cleanup unverified; owner-local uninspected/preserved. Prior chronological guard text preserved at immutable parent state bcbceb51dca20baf5b99d4beff5a94037d1abb5b and exact engineering receipts.",
     "last_consumed": {
-      "id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-      "source_sha": "9a87c3a152976510677150510895a6c114b7881d",
-      "activation_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
-      "run_id": 46216261478,
-      "job_id": 141200958525,
-      "outcome": "PILLOW_PUBLISHER_STATUS",
+      "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
+      "source_sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
+      "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+      "run_id": 46217337729,
+      "job_id": 141204303776,
+      "outcome": "STAGE_A_NATIVE_VERIFICATION_COMMAND_32_FAILURE",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "cbf8767bcfbf802924d74725cf83c598fdf3247a",
-        "anchor": "29-november--curl-corrected-functional-transaction-refuses-pillow-publisher-status",
-        "start_line": 1738,
-        "end_line": 1740
+        "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
+        "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
+        "start_line": 1754,
+        "end_line": 1756
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46217337729,
-      "sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
-      "status": "IN_PROGRESS",
-      "scope": "One-use Windows then Linux exact candidate aabad4fe00c46483d34004a7d3b7580dd80069e8; Windows job 141204303776 observed running; actual acquisition counters unknown; Linux conditional. No replay."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -1467,7 +1378,8 @@
     "Managed tool observation candidate c3b838fd9ffc943627974c48be35889c9530db92 aligns existing adapter with C-D09, no actual current runner proof. Published Linux image still Chrome .36; historical authenticated .88-1 smoke route not automatically authorised or implemented in consolidated driver. Exact Windows CP311.9/curl security/compatibility and reviewed tool identities held. Four generated tests unexecuted; no functional acceptance.",
     "Consolidated readiness proposal 1fe7e5f6b85bccf0c14722eaf182c72ee4a67a43 is not an executable reviewed-use disposition. ReportLab version/use, actual numerical runtime applicability, remaining specific staged conditions, patched Chrome/Windows tool and source binding required. Restored fixture source and tests unexecuted, no acceptance credit.",
     "Static target binding resolved in 6c400a4033909d6a0c342e6af2f1cc416dffefb9; numerical source advisory resolved only at recorded build pins, actual runtime/notice/use remains held. Exact ReportLab choice and execution binding required; no repeat generic research.",
-    "Run 46216261478 accepted four real archive transport hashes (2123887 bytes), then refused first Pillow publisher status; actual HTTP status and response body unavailable, no second hop or installation, no terminal cleanup receipt. 6 cumulative GETs and 11398000 conservatively reserved archive body bytes, 65536 publisher response cap reserved. Consumed/disarmed; no replay. C5 4/8 unchanged."
+    "Run 46216261478 accepted four real archive transport hashes (2123887 bytes), then refused first Pillow publisher status; actual HTTP status and response body unavailable, no second hop or installation, no terminal cleanup receipt. 6 cumulative GETs and 11398000 conservatively reserved archive body bytes, 65536 publisher response cap reserved. Consumed/disarmed; no replay. C5 4/8 unchanged.",
+    "Run 46217337729 passed real Pillow delivery and Stage A offline install, then verify_loaded_native command 32 failed before tests. Exact PDFium test execution guard false; actual child exception unknown. Cumulative 16 GET/26721643 reserved archive bytes/131072 publisher cap. Consumed/disarmed, no replay. No acceptance delta."
   ],
   "context": {
     "protocol": {
