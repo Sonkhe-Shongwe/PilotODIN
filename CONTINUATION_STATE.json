@@ -5,18 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-STANDARD-PILLOW-SOURCE-BUILD-20261129",
-    "parent_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
-    "previous_snapshot_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
-    "scope": "Concrete source-only same-job Pillow build step; no hosted execution or acceptance.",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
-      "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
-      "start_line": 1860,
-      "end_line": 1864
-    }
+    "operation_id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
+    "parent_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
+    "previous_snapshot_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
+    "scope": "Write-ahead for one same-job source build and original functional validation per platform.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -133,11 +126,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "Hosted handoff unavailable; source build implementation now exists, but builder-tool lock, actual source-built output and existing pipeline binding not yet established.",
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Bind exact locked builder tools and official source/vcpkg tool inputs, then integrate same-job source-built wheel into existing staged functional validation with measured identity, security/use disposition and finite job scope. Execute both profiles under adopted mandate; no standalone build-only CI, no further routine owner approval.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Execute and reconcile exactly the one prepared independent source-build plus functional batch; no repeat activation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -706,7 +699,7 @@
         "upstream": "python-pillow/Pillow",
         "commit": "35a4496add72b26df649238d84a5be55a0b264ef",
         "brotli": "1.2.1",
-        "status": "IMPLEMENTED_SOURCE_ONLY",
+        "status": "BOUND_FOR_EXECUTION",
         "path": "qa/c5_managed_dev/pillow_source_build.py",
         "blob_sha": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
         "vcpkg_source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
@@ -717,19 +710,42 @@
           "start_line": 1860,
           "end_line": 1864
         },
-        "execution": "NOT_EXECUTED"
+        "execution": "PREPARED",
+        "candidate": "159074f947e3634822529165c592888cf95a7b62",
+        "tree": "4e23f1b133595923fecdc8622381be9eddf71afa",
+        "bounds": {
+          "jobs": 2,
+          "profiles": [
+            "windows-2022",
+            "ubuntu-24.04"
+          ],
+          "job_minutes_each": 100,
+          "aggregate_job_minutes": 200,
+          "source_build_seconds_each": 3240,
+          "build_process_seconds_each": 3300,
+          "remaining_functional_seconds_each": 2340,
+          "replacements": 0,
+          "transfer_retries_direct": 0,
+          "app_direct_gets": 166,
+          "app_direct_bytes": 283532096,
+          "builder_direct_gets_including_redirects": 17,
+          "builder_direct_archive_max_bytes": 38532016,
+          "conditional_chrome_gets": 4,
+          "conditional_chrome_max_bytes": 155231488,
+          "source_git_fetches": 4,
+          "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
+        }
       }
     }
   },
   "operation": {
-    "id": "C5-STANDARD-PILLOW-SOURCE-BUILD-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
-    "scope": "Implement standard pinned upstream Pillow/vcpkg build step under adopted mandate.",
+    "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
+    "state": "PREPARED",
+    "starting_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
+    "scope": "Compile corrected Pillow in the same job then run retained C5 selectors. Explicit owner: lets compile and execute then. Standard Development Mandate; no old HDP replacement.",
     "intended_paths": [
-      "qa/c5_managed_dev/pillow_source_build.py",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
+      "CONTINUATION_STATE.json",
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -738,17 +754,34 @@
       "start_line": 3,
       "end_line": 7
     },
-    "expected_evidence": "Exact published source and pinned upstream tool/registry metadata; no CI activation.",
-    "outcome": "BUILD_STEP_IMPLEMENTED_NOT_EXECUTED; CONSOLIDATED_BINDING_PENDING",
-    "recovery": "Verify live HEAD, exact source and unchanged workflows; proceed to existing consolidated validation binding.",
-    "reconcile_before_retry": false,
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
-      "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
-      "start_line": 1860,
-      "end_line": 1864
-    }
+    "execution_candidate": "159074f947e3634822529165c592888cf95a7b62",
+    "execution_tree": "4e23f1b133595923fecdc8622381be9eddf71afa",
+    "generation": "6ab623302cb25e18ab88853fddcfc0815f90ad62000000000000000000000000",
+    "bounds": {
+      "jobs": 2,
+      "profiles": [
+        "windows-2022",
+        "ubuntu-24.04"
+      ],
+      "job_minutes_each": 100,
+      "aggregate_job_minutes": 200,
+      "source_build_seconds_each": 3240,
+      "build_process_seconds_each": 3300,
+      "remaining_functional_seconds_each": 2340,
+      "replacements": 0,
+      "transfer_retries_direct": 0,
+      "app_direct_gets": 166,
+      "app_direct_bytes": 283532096,
+      "builder_direct_gets_including_redirects": 17,
+      "builder_direct_archive_max_bytes": 38532016,
+      "conditional_chrome_gets": 4,
+      "conditional_chrome_max_bytes": 155231488,
+      "source_git_fetches": 4,
+      "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
+    },
+    "expected_evidence": "Actual compiled wheel and native linkage/feature output, then original Stage A/B and full platform functional receipts; preserve terminal failure if any.",
+    "recovery": "Only one exact push activation with this prepared commit as event.before; on any unknown result inspect exact HEAD and run, never replay. Disarm exact owned workflow once reconciled. No acceptance before actual evidence.",
+    "reconcile_before_retry": true
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -809,7 +842,14 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
+      "state": "PREPARED",
+      "candidate": "159074f947e3634822529165c592888cf95a7b62",
+      "workflow": ".github/workflows/c5-staged-pipeline-regression-once.yml"
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -908,6 +948,10 @@
       {
         "sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
         "scope": "Exact initial independent HDP execution candidate."
+      },
+      {
+        "sha": "159074f947e3634822529165c592888cf95a7b62",
+        "scope": "Exact same-job source-built Pillow binding of original C5 independent functional candidate; seven QA paths only, not integrated."
       }
     ]
   },
