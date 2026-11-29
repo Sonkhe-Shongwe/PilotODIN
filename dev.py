@@ -111,6 +111,7 @@ def main():
     commands.add_parser('start', help='Launch the existing prepared Windows preview')
     commands.add_parser('status', help='Show source and corrected Pillow cache status')
     commands.add_parser('c5-stage-a', help='Run isolated owner-local Windows Stage A validation')
+    commands.add_parser('c5-stage-b', help='Run isolated owner-local Windows Stage B Python/report validation')
     sync = commands.add_parser('sync-pillow', help='Recover only the pinned Pillow wheels; no install')
     sync.add_argument('--archive-dir', type=Path, help='Reuse existing exact publisher ZIPs without network')
     args = parser.parse_args()
@@ -120,6 +121,9 @@ def main():
         return subprocess.call([sys.executable, str(ROOT / 'tools' / 'live_dev.py')], cwd=ROOT)
     elif args.command == 'c5-stage-a':
         return launch_c5_stage_a()
+    elif args.command == 'c5-stage-b':
+        root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
+        return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'c5_local_stage_b.py'), str(root)], cwd=ROOT)
     elif args.command == 'sync-pillow':
         sync_pillow(args.archive_dir)
     else:

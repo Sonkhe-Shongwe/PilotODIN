@@ -1,5 +1,13 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 29 November 2026 | Owner-approved remaining local Windows C5 development tests
+
+Owner expressly approved: "Approve the remaining isolated local Windows C5 development tests using my existing Administrator PowerShell privileges. Preserve original security, dependency integrity, synthetic data restrictions and acceptance requirements. Proceed with Stage B implementation."
+
+Extend the existing-token allowance to remaining owner-invoked isolated local Windows C5 development tests only. No additional elevation, OS changes, owner-data access, real model/native product execution, redistribution, installer, hosted guard bypass or change to acceptance/evidence requirements. Local environment separation is not an OS sandbox. Existing applicable exact identity, rights, notice, native and synthetic-only controls remain. No per-command privilege reapproval for this scope.
+
+First Stage B Python/report batch: `py -3 dev.py c5-stage-b`. Verify original Stage A summary and collection/execution receipts, clean exact source, existing dedicated CP311 venv inventory and loaded PDFium pin. Preserve all earlier stages and create a separate stage-b-python directory and detached worktree from the local exact Git object. Reverify nine previous wheels; acquire 41 remaining exact reviewed Windows wheels (78,107,308 bytes; one HTTPS request per wheel, 120s transfer cap each, no retry); use original full hash lock, offline dry-run/installation/check, installed metadata inventory, native identity and ReportLab static pre-use probe. The C5-owned root contains both the existing venv and new private process homes. Run original 19 Stage B pytest selectors (collection/execution, 180s each) and two mixed-report workers (3 and 9 cases, 180s each) using original predicates, isolated synthetic fixture homes and status receipts. Stop on first failure; preserve all partial work and no repeat without reconciliation. Font, frontend and final regression remain separate pending preparation under this approval. Linux and formal hosted evidence unchanged. No phase/score changes on local results alone.
+
 ## 29 November 2026 | Owner-approved local Windows C5 development testing
 
 Owner explicitly approved: "I approve isolated owner-executed local Windows C5 development testing using exact reviewed dependencies and synthetic data. Preserve all security requirements, existing projects, original acceptance criteria and Linux verification obligations. Proceed with implementation."
