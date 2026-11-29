@@ -332,9 +332,100 @@ def main():
     record("Final summary", json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2), flush=True)
 
+
+def recover_postbuild():
+    """Resume the one observed post-build failure without running npm or Vite."""
+    global DIAG
+    need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "Local Windows only")
+    root = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5"
+    need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
+         and stat.S_ISDIR(plain(root).st_mode), "Local profile identity")
+    prior = root / "stage-b-frontend-r3"
+    stage = root / "stage-b-frontend-r4"
+    need(not stage.exists() and not stage.is_symlink(), "Recovery stage exists; preserve and report")
+    stage.mkdir()
+    DIAG = stage / "diagnostic.txt"
+    DIAG.write_text("PilotODIN C5 local post-build recovery; no install or build replay\n", encoding="utf-8")
+    print("Diagnostic file:", DIAG, flush=True)
+    for folder in (prior, prior / "source", prior / "source/frontend", prior / "archives"):
+        need(stat.S_ISDIR(plain(folder).st_mode), "Prior directory identity")
+    need(not any((prior / n).exists() for n in ("summary.json", "outcomes.json")),
+         "Unexpected prior success receipt")
+    old_log = prior / "diagnostic.txt"
+    st = plain(old_log)
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and 0 < st.st_size <= 1048576, "Prior diagnostic identity")
+    log = old_log.read_text(encoding="utf-8")
+    digest = hashlib.sha256(log.encode("utf-8")).hexdigest()
+    need(digest == "335af0e756b0401476d5cfcf8fb39e11be9e84b0f6f5ea131e42d6f697229dd6",
+         "Prior diagnostic differs from uploaded reviewed evidence")
+    record("Verified prior diagnostic text SHA256", digest)
+    git = shutil.which("git")
+    need(git is not None, "Git unavailable")
+    need(run((git, "branch", "--show-current"), ROOT).decode().strip()
+         == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
+    source = prior / "source"
+    need(run((git, "rev-parse", "HEAD"), source).decode().strip() == SOURCE
+         and not run((git, "status", "--porcelain"), source).strip(), "Prior frontend source changed")
+    raw = a.run((git, "show", SOURCE + ":qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json"), source, capture=True)
+    dr = a.run((git, "show", a.DECISION_SOURCE + ":qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json"), source, capture=True)
+    need(a.digest(raw) == MANIFEST and a.digest(dr) == DECISION, "Review identity mismatch")
+    sys.path.insert(0, str(source))
+    from qa.c5_managed_dev import validation_witnesses as w, profile_operations as ops
+    plan, decision = w.read_plan(raw), json.loads(dr)
+    profile, = [r for r in plan["profiles"] if r["id"] == PROFILE]
+    reviewed = decision["profiles"][PROFILE]
+    rows = profile["npm_archives"]
+    need(profile["node"] == "22.23.5" and profile["npm"] == "10.9.9"
+         and rows == w.profile_inputs(PROFILE)["npm_archives"]
+         and len(rows) == len({r["id"] for r in rows}) == len({r["filename"] for r in rows}) == 30
+         and sum(r["bytes"] for r in rows) == 30978940, "Frontend profile")
+    ops.require_stage_use(reviewed, rows)
+    font_stage = root / "stage-b-font-r4"
+    need(b.read_json(font_stage / "summary.json", w) == EXPECTED_FONT, "Font summary mismatch")
+    evidence = {mode: b.read_json(font_stage / (mode + ".json"), w) for mode in w.MODES}
+    need(evidence["context"]["reportlab_version"] == "5.1.2" and w.font_result(evidence)["state"] == "PASS",
+         "Prior font result")
+    need(b.read_json(root / "stage-b-python-r2" / "summary.json", w) == font.EXPECTED_B, "Prior Python summary")
+    verify_toolchain(root)
+    extra = prior / "archives"
+    need({p.name for p in extra.iterdir()} == {r["filename"] for r in rows}, "Prior archive set")
+    for row in rows:
+        path = extra / row["filename"]
+        need(stat.S_ISREG(plain(path).st_mode), "Prior archive identity")
+        verify_local_archive(path, row, reviewed["archives"][row["filename"]], w, ops)
+    print("30/30 cached archives reverified; no downloads", flush=True)
+    work = w.owned(source / "frontend", root)
+    lock = work / "package-lock.json"
+    w.checked_bytes(lock, lock.stat().st_size, git_blob=w.LOCK_PIN)
+    helper_spec = importlib.util.spec_from_file_location("c5_frontend_postbuild", Path(__file__).with_name("c5_frontend_postbuild.py"))
+    helper = importlib.util.module_from_spec(helper_spec)
+    helper_spec.loader.exec_module(helper)
+    graph = helper.graph(work, {r["id"]: r["version"] for r in rows}, postbuild=True)
+    record("Post-build installed graph", graph)
+    print("Post-build installed graph verified", flush=True)
+    outputs = helper.build_receipt(log, work / "dist")
+    record("Current logged build-output hashes (not historical hashes)", outputs)
+    expected = list(w.FRONTEND_NODES)
+    need(expected == plan["stage_b"]["frontend"]["expected"], "Frontend witness set")
+    result = {"collected": expected, "passed": expected, "state": "PASS"}
+    summary = {"status": "LOCAL_STAGE_B_FRONTEND_PASS_NOT_HOSTED_ACCEPTANCE", "source": SOURCE,
+               "manifest": MANIFEST, "disposition": DECISION, "profile": PROFILE,
+               "node": "22.23.5", "npm": "10.9.9", "node_zip_sha256": TOOL_HASH,
+               "verified_archives": len(rows), "passed": len(expected), "failed": 0,
+               "pending": ["final_regression", "Linux", "hosted"]}
+    b.write_json(stage / "recovery.json", {"prior_diagnostic_text_sha256": digest, "prior_stage": prior.name,
+                 "original_commands": "OWNER_RECORDED_EXIT_0", "postbuild_graph": graph,
+                 "current_logged_output_sha256": outputs, "reexecuted_build_commands": 0,
+                 "network_requests": 0, "scope": "LOCAL_DEVELOPMENT_ONLY"})
+    b.write_json(stage / "outcomes.json", result)
+    b.write_json(stage / "summary.json", summary)
+    record("Final summary", json.dumps(summary, indent=2))
+    print(json.dumps(summary, indent=2), flush=True)
+
+
 if __name__ == "__main__":
     try:
-        main()
+        recover_postbuild()
     except Exception:
         trace = traceback.format_exc()
         record("Exception traceback", trace)
