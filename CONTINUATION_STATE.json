@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-FUNCTIONAL-PDFIUM-BOUND-20261129",
-    "parent_sha": "236b6f167ea321d0f9de9cb96670dd9c71bb8fef",
-    "previous_snapshot_sha": "236b6f167ea321d0f9de9cb96670dd9c71bb8fef",
-    "scope": "One explicitly approved exact PDFium-bound functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 194 GET/484699082 archive bytes/262144 publisher bytes including prior conservative reservations. No retries or scope expansion.",
-    "state": "PREPARED",
+    "parent_sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
+    "previous_snapshot_sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
+    "scope": "Exact one-use PDFium-bound consolidated functional validation issued; Windows job observed; terminal evidence pending. No replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "99cd86cb93b9b6e31dac3aa16cc4bd574919d71a",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "VERIFYING",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact PDFium-bound functional activation and actual terminal evidence; disarm, preserve results and no replay.",
+    "next_action": "Reconcile actual terminal run 46218189736, job evidence and cumulative acquisition counters; safely disarm exact workflow, retain failures or integrate qualifying evidence only. No replay or new execution.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -673,7 +673,7 @@
   },
   "operation": {
     "id": "C5-FUNCTIONAL-PDFIUM-BOUND-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "236b6f167ea321d0f9de9cb96670dd9c71bb8fef",
     "scope": "One explicitly approved exact PDFium-bound functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 194 GET/484699082 archive bytes/262144 publisher bytes including prior conservative reservations. No retries or scope expansion.",
     "intended_paths": [
@@ -721,7 +721,10 @@
       "anchor": "29-november--owner-approved-pdfium-bound-functional-execution-write-ahead",
       "start_line": 1766,
       "end_line": 1768
-    }
+    },
+    "activation_sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
+    "run_id": 46218189736,
+    "observed_windows_job_id": 141206922122
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -729,7 +732,7 @@
     "restricted_active": [
       {
         "id": "C5-FUNCTIONAL-PDFIUM-BOUND-20261129",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8",
         "scope": "One explicitly approved exact PDFium-bound functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 194 GET/484699082 archive bytes/262144 publisher bytes including prior conservative reservations. No retries or scope expansion.",
         "owner_authority_ref": {
@@ -769,14 +772,16 @@
             "prior_reserved_publisher_response_bytes": 131072,
             "retries": 0
           },
-          "issued_gets": 0,
-          "issued_functional_jobs": 0,
+          "issued_gets": null,
+          "issued_functional_jobs": 1,
           "activation_workflow": {
             "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
             "blob_sha": "654b42e57ef231b50d35913e345a18eb3836a3b8",
             "parent": "236b6f167ea321d0f9de9cb96670dd9c71bb8fef",
             "message": "ci(c5): execute PDFium-bound functional transaction [C5-FUNCTIONAL-PDFIUM-BOUND-20261129]"
-          }
+          },
+          "activation_sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
+          "run_id": 46218189736
         },
         "reconcile_before_retry": true
       }
@@ -817,7 +822,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46218189736,
+      "sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
+      "status": "IN_PROGRESS",
+      "scope": "One-use Windows then Linux exact candidate 23439da4ca99cef798bd8b81d86bb4236ec7a0f8; Windows job 141206922122 observed; actual acquisition counters unknown; Linux conditional. No replay."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
