@@ -28,15 +28,16 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
+    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
     """Recover local durable records without automatic provider requests."""
     # FastAPI BackgroundTasks do not survive a backend restart. Explicitly
     # fail orphaned ML records before admitting new work; never auto-retrain.
+    project_deletion.recover()
     interrupted=dataset_publication.recover_pending()
     if interrupted:
         logging.warning("Reconciled %s incomplete dataset publication(s)", interrupted)
@@ -101,6 +102,9 @@ async def desktop_session_guard(request: Request, call_next):
     if archived is not None:
         return JSONResponse({"detail": "Project is archived. Restore it in Manage projects before making changes."},status_code=409)
     return await call_next(request)
+
+
+app.add_middleware(project_deletion.ExclusiveDeletion)
 
 
 class ExperimentRequest(BaseModel):
@@ -217,11 +221,41 @@ def change_project_lifecycle(project_id: str, body: ProjectLifecycleRequest):
 
 @app.get("/api/projects/{project_id}/deletion-impact")
 def get_project_deletion_impact(project_id: str, expected_revision: int = Query(ge=0)):
-    """Read-only deletion impact review; no deletion capability is exposed."""
+    """Read-only, revision-bound impact review; separate confirmation is required."""
     try:
         return project_delete_impact.impact(project_id, expected_revision)
     except project_lifecycle.ProjectLifecycleError as error:
         raise HTTPException(status_code=error.status,detail=str(error)) from error
+
+
+class ProjectDeleteSelection(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    name: str = Field(min_length=1,max_length=255)
+    expected_revision: int = Field(ge=0)
+    linked_sqlite_rows: int = Field(ge=1)
+
+
+class ProjectDeleteRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    confirmation: Literal['DELETE']
+    projects: list[ProjectDeleteSelection] = Field(min_length=1,max_length=100)
+
+
+@app.get("/api/projects/deletion-capability")
+def project_deletion_capability():
+    return {"available": project_deletion.enabled()}
+
+
+@app.post("/api/projects/delete")
+def delete_projects(body: ProjectDeleteRequest):
+    try:
+        return project_deletion.delete_selected([item.model_dump() for item in body.projects])
+    except project_lifecycle.ProjectLifecycleError as error:
+        raise HTTPException(status_code=error.status, detail=str(error)) from error
+    except (OSError, RuntimeError, ValueError):
+        logging.exception("Managed project deletion did not complete normally")
+        raise HTTPException(status_code=409, detail="Deletion could not be confirmed. Refresh the catalogue and restart Live Dev if recovery is required.") from None
 
 
 @app.get("/api/projects/{project_id}")

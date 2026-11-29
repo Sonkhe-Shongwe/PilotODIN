@@ -6,10 +6,17 @@
   },
   "checkpoint": {
     "operation_id": "LIVE-DEV-PROJECT-DELETION-INTEGRATION-20261129",
-    "parent_sha": "02f21a6e24033ade0168dd0fc37dab1b7b2aad44",
-    "previous_snapshot_sha": "02f21a6e24033ade0168dd0fc37dab1b7b2aad44",
-    "scope": "Owner requested integrate preview into existing Live Dev branch. Source-only publication, no owner data access or delete, no release or phase advance. Use GitHub standard [skip ci] to prevent unrelated existing push workflows from acquiring unresolved C5 dependencies or running broad suites. All workflow files unchanged.",
-    "state": "PREPARED"
+    "parent_sha": "5ea81fb9520a8b0abaff9243abf7a1b01e17f952",
+    "previous_snapshot_sha": "5ea81fb9520a8b0abaff9243abf7a1b01e17f952",
+    "scope": "Exact eight project deletion paths integrated on existing branch; source-only publication awaiting readback.",
+    "state": "ISSUED",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+      "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+      "start_line": 1874,
+      "end_line": 1876
+    }
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -126,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Publish exact prepared single-branch integration; reconcile ref and run count. No owner project deletion.",
+    "next_action": "Verify integrated active branch and zero runs; no owner data deletion.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -766,28 +773,28 @@
       }
     },
     "project_deletion": {
-      "status": "PREVIEW_PUBLISHED_CORE_FIXTURE_PASS",
+      "status": "INTEGRATION_ISSUED",
       "branch": "feature/project-deletion-live-dev-20261129",
       "sha": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
       "tree": "6c7010d829c14e0a9e4456cad5fa65fef72a6a64",
       "core_fixture": {
-        "passed": 9,
-        "total": 9,
+        "passed": 10,
+        "total": 10,
         "scope": "simplified disposable SQLite/filesystem"
       },
-      "integration": "NOT_EXECUTED",
+      "integration": "SOURCE_ONLY_FULL_APP_UNVERIFIED",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
-        "anchor": "29-november--owner-approved-project-deletion-preview-published",
-        "start_line": 1870,
-        "end_line": 1872
+        "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+        "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+        "start_line": 1874,
+        "end_line": 1876
       }
     }
   },
   "operation": {
     "id": "LIVE-DEV-PROJECT-DELETION-INTEGRATION-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "02f21a6e24033ade0168dd0fc37dab1b7b2aad44",
     "scope": "Owner requested integrate preview into existing Live Dev branch. Source-only publication, no owner data access or delete, no release or phase advance. Use GitHub standard [skip ci] to prevent unrelated existing push workflows from acquiring unresolved C5 dependencies or running broad suites. All workflow files unchanged.",
     "intended_paths": [
@@ -854,7 +861,14 @@
     ],
     "preview_source": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
     "expected_evidence": "Exact revised core module 10/10 simplified disposable SQLite/filesystem scenarios; actual full API, browser and Windows not verified. Nonforce integration and verify zero triggered runs.",
-    "reconcile_before_retry": true
+    "reconcile_before_retry": true,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+      "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+      "start_line": 1874,
+      "end_line": 1876
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -918,7 +932,7 @@
   "pending_operations": [
     {
       "id": "LIVE-DEV-PROJECT-DELETION-INTEGRATION-20261129",
-      "state": "PREPARED",
+      "state": "ISSUED",
       "entries": [
         {
           "path": "backend/main.py",
