@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-READINESS-MACRO-20261129",
-    "parent_sha": "6baaf672151af010102a25580409480b12718a1c",
-    "previous_snapshot_sha": "6baaf672151af010102a25580409480b12718a1c",
-    "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
-    "state": "PREPARED",
+    "parent_sha": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
+    "previous_snapshot_sha": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
+    "scope": "One readiness macro completed; exact scoped applicable-use decisions and functional source/draft binding prepared, original functional validation not run.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
-      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
-      "start_line": 1682,
-      "end_line": 1684
+      "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
+      "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
+      "start_line": 1686,
+      "end_line": 1692
     }
   },
   "product": {
@@ -133,16 +133,35 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Conditional Chrome route implemented and targeted source checks passed. Remaining exact actual internal-use decisions (including SciPy/ReportLab), compatible managed tool binding and exact reviewed functional activation incomplete. No functional job issued.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile single macro readiness run, actual applicable-use decisions and managed tool binding; preserve original functional approval until pre-use complete.",
+    "status": "READY",
+    "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
+    "blocker": null,
+    "next_action_kind": "EXECUTE_APPROVED",
+    "next_action": "Prepare exact one-use push write-ahead against observed live HEAD using bound draft 065a8a697063cbbe47e2662c63923dc996ed4d1c and detached source 39f51704705e9b7c5e6ddb38d0f08f59140eafee; run original approved Windows then Linux functional transaction once, with actual pre-use and original acceptance guards; stop and reconcile any mismatch/failure, no speculative source-only reruns.",
     "after": [
-      "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
-      "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
+      "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
+        "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
+        "start_line": 1686,
+        "end_line": 1692
+      },
+      {
+        "path": "docs/C5_READINESS_MACRO_RECEIPT_46212249429.json",
+        "blob_sha": "1fe97945e49cb4d5c4ab057b364221e35f6cb4cb"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_EXECUTION_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "065a8a697063cbbe47e2662c63923dc996ed4d1c"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+        "blob_sha": "33d6f82782c06b2fa576804cfbfe4da6b3e5beb4",
+        "commit": "39f51704705e9b7c5e6ddb38d0f08f59140eafee"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
@@ -402,49 +421,16 @@
   },
   "operation": {
     "id": "C5-READINESS-MACRO-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "6baaf672151af010102a25580409480b12718a1c",
-    "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
-      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
-      "start_line": 1682,
-      "end_line": 1684
-    },
-    "binding": {
-      "source_sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
-      "source_tree": "a951fb64bf3e70e4efc203e94949832adb3e3a18",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "f41e55c4915d53c1bc0abe00dfa500908bf7301c"
-      },
-      "activation_message": "ci(c5): consolidate remaining dependency readiness evidence [C5-READINESS-MACRO-20261129]",
-      "limits": {
-        "jobs": 2,
-        "windows_minutes": 5,
-        "linux_minutes": 15,
-        "max_gets": 12,
-        "max_body_bytes": 65629063,
-        "retries": 0,
-        "redirects": 0,
-        "install": false
-      }
-    },
-    "expected_evidence": "Tool identities and exact archive/notice/native metadata receipts, terminal job accounting; no use-rights inference",
-    "recovery": "Reconcile exact run and disarm, never replay or widen scope",
-    "reconcile_before_retry": true,
+    "outcome": "Run 46212249429 attempt 1, both jobs terminal SUCCESS, 12/12 exact static facts, 65629063 accepted bytes; no install or functional execution. Disarmed. 172-row scoped disposition and exact detached next binding prepared.",
+    "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
-      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
-      "start_line": 1682,
-      "end_line": 1684
+      "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
+      "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
+      "start_line": 1686,
+      "end_line": 1692
     }
   },
   "authority": {
@@ -473,7 +459,7 @@
           }
         },
         "binding": {
-          "status": "APPROVED_SCOPE_NOT_ACTIVATION_BOUND",
+          "status": "APPROVED_EXACT_SOURCE_BOUND_NOT_ACTIVATED",
           "source_target": "bb46e49035f3853e4b1a0045d45c3a984a232064",
           "candidate": "ed2f7e98c30b90ad6c2041b7462e09b35b67ab74",
           "readiness_blob": "4d1975b47477081182415d0de26dbbf3f192d034",
@@ -595,56 +581,39 @@
               "start_line": 1676,
               "end_line": 1680
             }
-          }
+          },
+          "readiness_macro": {
+            "run_id": 46212249429,
+            "source": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+            "jobs": [
+              141188333060,
+              141188423309
+            ],
+            "receipt": {
+              "path": "docs/C5_READINESS_MACRO_RECEIPT_46212249429.json",
+              "blob_sha": "1fe97945e49cb4d5c4ab057b364221e35f6cb4cb"
+            },
+            "accepted_bytes": 65629063,
+            "records": 12
+          },
+          "final_disarmed_base": "71620971fd6c582f1415252f2e0f25701d93eeae",
+          "execution_candidate": "39f51704705e9b7c5e6ddb38d0f08f59140eafee",
+          "execution_tree": "886fa53f14a85b698a5d203a26e0b54c6c2fdc88",
+          "reviewed_disposition": {
+            "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+            "blob_sha": "33d6f82782c06b2fa576804cfbfe4da6b3e5beb4",
+            "commit": "39f51704705e9b7c5e6ddb38d0f08f59140eafee"
+          },
+          "bound_draft": {
+            "path": "docs/C5_FUNCTIONAL_EXECUTION_BOUND_DRAFT_2026-11-29.yml",
+            "blob_sha": "065a8a697063cbbe47e2662c63923dc996ed4d1c"
+          },
+          "generation": "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000"
         },
         "reconcile_before_retry": false
-      },
-      {
-        "id": "C5-READINESS-MACRO-20261129",
-        "state": "APPROVED",
-        "source_sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
-        "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
-        "owner_authority_ref": {
-          "owner_statement": "i want this solved in one macro run dont come bak without solving this take your time",
-          "date": "2026-11-29",
-          "receipt": {
-            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
-            "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
-            "start_line": 1682,
-            "end_line": 1684
-          },
-          "delegated_c5_authority": {
-            "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
-            "date": "2026-11-29",
-            "receipt": {
-              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-              "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
-              "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
-              "start_line": 1626,
-              "end_line": 1630
-            }
-          }
-        },
-        "binding": {
-          "status": "EXACT_ONE_USE_WRITE_AHEAD",
-          "source_tree": "a951fb64bf3e70e4efc203e94949832adb3e3a18",
-          "workflow_blob": "f41e55c4915d53c1bc0abe00dfa500908bf7301c",
-          "limits": {
-            "jobs": 2,
-            "windows_minutes": 5,
-            "linux_minutes": 15,
-            "max_gets": 12,
-            "max_body_bytes": 65629063,
-            "retries": 0,
-            "redirects": 0,
-            "install": false
-          }
-        },
-        "reconcile_before_retry": true
       }
     ],
-    "consumed_disarmed_count": 73,
+    "consumed_disarmed_count": 74,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -665,19 +634,18 @@
     ],
     "guards": "64 consumed/disarmed, zero active/pending. Latest run 46139755871 terminal CG_SHARED after startup; 88/88 generated tests, original 4/13, B1/4, cleanup unverified, qualification=false. Previous B 46137431814 CGROUP_MOUNT_COUNT and A failures retained. No replay, security weakening, retry-budget expansion or speculative verifier/collector variants. C1/C2 and OWNED_RESOURCE_ENABLED remain false, no fallback. Reduced inspection/custody and original full regressions held, not waived. C-D09 and prior exact development/technical retry bounds remain binding; no change to independent settlement, rights or evidence method until separately approved. V2 preparation only, no implementation, restricted execution, acquisition/installation, workflow activation, native/model/owner-data or phase work. Codespace stop/consumed-variable cleanup unverified; owner-local uninspected/preserved. Prior chronological guard text preserved at immutable parent state bcbceb51dca20baf5b99d4beff5a94037d1abb5b and exact engineering receipts.",
     "last_consumed": {
-      "id": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
-      "source_sha": "97e5f6b3cb0a0380873f3d995d55b7ebaafaf6bc",
-      "write_ahead_sha": "1676f6cb090fc876d81afbd17814b557f400f76d",
-      "activation_sha": "ba30ef4834c81f0a94cd1ffcb996da4fa69a0f14",
-      "run_id": 46199386708,
-      "job_id": 141147947318,
-      "outcome": "TOOL_PACKAGE_REFUSAL",
+      "id": "C5-READINESS-MACRO-20261129",
+      "source_sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+      "activation_sha": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
+      "run_id": 46212249429,
+      "job_id": 141188423309,
+      "outcome": "SUCCESS_STATIC_FACTS_ONLY",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "19219cb607b7582ee3fc0f6c3e60967f6748c1e1",
-        "anchor": "29-november--scipy-standard-tool-compatibility-refusal-and-stop-standalone-diagnostics",
-        "start_line": 1644,
-        "end_line": 1648
+        "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
+        "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
+        "start_line": 1686,
+        "end_line": 1692
       }
     }
   },
@@ -1285,6 +1253,14 @@
       {
         "sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
         "scope": "Disarmed readiness macro source plus npm SHA512 classification correction; no install or source adoption."
+      },
+      {
+        "sha": "71620971fd6c582f1415252f2e0f25701d93eeae",
+        "scope": "Scoped reviewed use decisions and staged guards, source-only readback; no product adoption."
+      },
+      {
+        "sha": "39f51704705e9b7c5e6ddb38d0f08f59140eafee",
+        "scope": "Exact detached executable functional candidate, source/disposition pins bound; never merged or dispatched. No functional pass."
       }
     ]
   },
@@ -1403,6 +1379,21 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "12fa4a88746cd2e3025fb480c8e69b137fc05d93",
+        "anchor": "29-november--consolidated-readiness-macro-success-and-exact-scoped-functional-binding",
+        "start_line": 1686,
+        "end_line": 1692
+      },
+      {
+        "path": "docs/C5_READINESS_MACRO_RECEIPT_46212249429.json",
+        "blob_sha": "1fe97945e49cb4d5c4ab057b364221e35f6cb4cb"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_EXECUTION_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "065a8a697063cbbe47e2662c63923dc996ed4d1c"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
