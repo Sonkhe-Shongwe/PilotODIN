@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129",
-    "parent_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
-    "previous_snapshot_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
-    "scope": "One ordinary Windows dependency-free diagnostic, 5 minutes, exact prior corrected candidate, explicit shell head/tree probes and bootstrap only; monkeypatch acquisition and run_profile to refuse, zero application GET/install/functional execution.",
-    "state": "PREPARED",
+    "parent_sha": "2f3cca975977d49c2b1670579daccb79936b7f1f",
+    "previous_snapshot_sha": "2f3cca975977d49c2b1670579daccb79936b7f1f",
+    "scope": "Actual tree pin truncation isolated, corrected and diagnostic disarmed.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
-      "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
-      "start_line": 1710,
-      "end_line": 1712
+      "blob_sha": "6140363e5ca376d917b0cb5baf7af7629133f451",
+      "anchor": "29-november--windows-tree-guard-truncation-isolated-and-corrected",
+      "start_line": 1714,
+      "end_line": 1716
     }
   },
   "product": {
@@ -133,15 +133,30 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Corrected functional transaction exited before driver output; failed guard not identified and no further functional activation authorised.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile one dependency-free early exit isolation and disarm.",
+    "blocker": "Truncated tree guard identified and corrected in disarmed workflow. No further functional activation authorised; actual bootstrap and functional tests not yet passed.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner explicit authorisation of one fresh corrected Windows/Linux functional transaction within original cumulative application budget and reduced time bounds; full-length SHA workflow readback mandatory, no replay.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6140363e5ca376d917b0cb5baf7af7629133f451",
+        "anchor": "29-november--windows-tree-guard-truncation-isolated-and-corrected",
+        "start_line": 1714,
+        "end_line": 1716
+      },
+      {
+        "path": "docs/C5_WINDOWS_BOOTSTRAP_ISOLATION_46214429371.json",
+        "blob_sha": "553f1f81dcbc8ec6aec532c95b533223a7fa4b46"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "5483f482d7d5e2a8fb7a9e5d5bb0f0b04eb7fc0f"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
@@ -463,7 +478,7 @@
     ],
     "last_functional_execution": {
       "candidate": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
-      "tree": "8e8406a654d55fc5d485f3b52983",
+      "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983",
       "base": "d5222b150affecc5e3064905f7a3316ecb988e36",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
@@ -473,54 +488,33 @@
       "receipt": {
         "path": "docs/C5_FUNCTIONAL_CORRECTED_RECEIPT_46214219746.json",
         "blob_sha": "9d255b7c757df74e71448bf110de0eee4f3a5d21"
+      },
+      "prior_truncated_tree": "8e8406a654d55fc5d485f3b52983",
+      "diagnosis_receipt": {
+        "path": "docs/C5_WINDOWS_BOOTSTRAP_ISOLATION_46214429371.json",
+        "blob_sha": "553f1f81dcbc8ec6aec532c95b533223a7fa4b46"
       }
+    },
+    "corrected_workflow_draft": {
+      "path": "docs/C5_FUNCTIONAL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+      "blob_sha": "5483f482d7d5e2a8fb7a9e5d5bb0f0b04eb7fc0f",
+      "source": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+      "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983"
     }
   },
   "operation": {
     "id": "C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
-    "scope": "One ordinary Windows dependency-free diagnostic, 5 minutes, exact prior corrected candidate, explicit shell head/tree probes and bootstrap only; monkeypatch acquisition and run_profile to refuse, zero application GET/install/functional execution.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
-    ],
-    "authority_ref": {
-      "ordinary": "Routine scoped dependency-free source CI for demonstrated technical failure.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
-        "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
-        "start_line": 1710,
-        "end_line": 1712
-      }
-    },
-    "binding": {
-      "source_sha": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
-      "source_tree": "8e8406a654d55fc5d485f3b52983",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "63f037c7de7e2b5858d063068e9adb366d25e38f"
-      },
-      "activation_message": "ci(c5): isolate exact Windows early exit without acquisition [C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129]",
-      "limits": {
-        "jobs": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Exact observed shell guard or Windows bootstrap result; no application use.",
-    "recovery": "Reconcile and disarm; no replay.",
-    "reconcile_before_retry": true,
+    "outcome": "Run 46214429371 failed before bootstrap due to truncated expected tree, confirmed prior corrected functional guard same defect. Actual full tree matches Git API; no application use. Disarmed.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
-      "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
-      "start_line": 1710,
-      "end_line": 1712
-    }
+      "blob_sha": "6140363e5ca376d917b0cb5baf7af7629133f451",
+      "anchor": "29-november--windows-tree-guard-truncation-isolated-and-corrected",
+      "start_line": 1714,
+      "end_line": 1716
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1300,6 +1294,21 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6140363e5ca376d917b0cb5baf7af7629133f451",
+        "anchor": "29-november--windows-tree-guard-truncation-isolated-and-corrected",
+        "start_line": 1714,
+        "end_line": 1716
+      },
+      {
+        "path": "docs/C5_WINDOWS_BOOTSTRAP_ISOLATION_46214429371.json",
+        "blob_sha": "553f1f81dcbc8ec6aec532c95b533223a7fa4b46"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "5483f482d7d5e2a8fb7a9e5d5bb0f0b04eb7fc0f"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",

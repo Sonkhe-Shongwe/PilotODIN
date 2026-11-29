@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "run_id": 46214429371,
+  "job_id": 141195158508,
+  "activation": "2f3cca975977d49c2b1670579daccb79936b7f1f",
+  "source": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+  "conclusion": "failure",
+  "observed_tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983",
+  "expected_git_api_tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983",
+  "diagnostic_guard": "8e8406a654d55fc5d485f3b52983",
+  "previous_functional_guard": "8e8406a654d55fc5d485f3b52983",
+  "stored_continuation_tree": "8e8406a654d55fc5d485f3b52983",
+  "diagnosis": "Actual checkout tree matches immutable Git object. Both workflow comparison literals and continuation binding are truncated to 28 characters. Functional and diagnostic precheck fail before Python. Correct full-length pin; preserve exact comparison.",
+  "application_gets": 0,
+  "installation": false,
+  "bootstrap_pass": false
+}
