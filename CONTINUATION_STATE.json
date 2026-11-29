@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "STANDARD-DEV-MANDATE-20261129",
-    "parent_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
-    "previous_snapshot_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
-    "scope": "Adopt owner-approved single-repository development mandate; tested offline exact-wheel bootstrap and existing launcher entry point; no hosted execution.",
+    "operation_id": "C5-STANDARD-PILLOW-SOURCE-BUILD-20261129",
+    "parent_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
+    "previous_snapshot_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
+    "scope": "Concrete source-only same-job Pillow build step; no hosted execution or acceptance.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
-      "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
-      "start_line": 1854,
-      "end_line": 1858
+      "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
+      "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
+      "start_line": 1860,
+      "end_line": 1864
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Original corrected wheels recovered; hosted handoff not established. Official pinned source build permitted, but stock upstream recipe has mutable/unpinned dependency downloads; use minimal authenticated pinned native build inputs. No installed graph or functional result yet.",
+    "blocker": "Hosted handoff unavailable; source build implementation now exists, but builder-tool lock, actual source-built output and existing pipeline binding not yet established.",
     "next_action_kind": "IMPLEMENT",
-    "next_action": "Resolve same-job corrected Pillow delivery or official pinned upstream source build with fixed Brotli and applicable ordinary development-use terms. Reuse existing functional driver and original independent Windows/Linux validation; bind exact finite execution under Standard Development Mandate without another routine approval. Do not build a new assurance system.",
+    "next_action": "Bind exact locked builder tools and official source/vcpkg tool inputs, then integrate same-job source-built wheel into existing staged functional validation with measured identity, security/use disposition and finite job scope. Execute both profiles under adopted mandate; no standalone build-only CI, no further routine owner approval.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
+        "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
+        "start_line": 1860,
+        "end_line": 1864
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
@@ -699,18 +706,28 @@
         "upstream": "python-pillow/Pillow",
         "commit": "35a4496add72b26df649238d84a5be55a0b264ef",
         "brotli": "1.2.1",
-        "status": "NEXT_IMPLEMENTATION"
+        "status": "IMPLEMENTED_SOURCE_ONLY",
+        "path": "qa/c5_managed_dev/pillow_source_build.py",
+        "blob_sha": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
+        "vcpkg_source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+        "receipt": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
+          "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
+          "start_line": 1860,
+          "end_line": 1864
+        },
+        "execution": "NOT_EXECUTED"
       }
     }
   },
   "operation": {
-    "id": "STANDARD-DEV-MANDATE-20261129",
+    "id": "C5-STANDARD-PILLOW-SOURCE-BUILD-20261129",
     "state": "RECONCILED",
-    "starting_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
-    "scope": "Owner-approved standard development policy and source-only CLI; offline exact original archive reuse demonstration.",
+    "starting_sha": "a7a6dd027ecdbf1641fb755401112be3a8abf28b",
+    "scope": "Implement standard pinned upstream Pillow/vcpkg build step under adopted mandate.",
     "intended_paths": [
-      "dev.py",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "qa/c5_managed_dev/pillow_source_build.py",
       "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "CONTINUATION_STATE.json"
     ],
@@ -721,16 +738,16 @@
       "start_line": 3,
       "end_line": 7
     },
-    "expected_evidence": "Published policy/source, local syntax and exact archive reuse result, no workflow activation.",
-    "outcome": "POLICY_ADOPTED; ENTRY_POINT_IMPLEMENTED; OFFLINE_RECOVERY_AND_REUSE_PASS; HOSTED_DELIVERY_OR_BUILD_OUTSTANDING",
-    "recovery": "Verify exact branch HEAD, no triggered run, preserve original C5 scope.",
+    "expected_evidence": "Exact published source and pinned upstream tool/registry metadata; no CI activation.",
+    "outcome": "BUILD_STEP_IMPLEMENTED_NOT_EXECUTED; CONSOLIDATED_BINDING_PENDING",
+    "recovery": "Verify live HEAD, exact source and unchanged workflows; proceed to existing consolidated validation binding.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
-      "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
-      "start_line": 1854,
-      "end_line": 1858
+      "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
+      "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
+      "start_line": 1860,
+      "end_line": 1864
     }
   },
   "authority": {
@@ -895,7 +912,7 @@
     ]
   },
   "remaining_risks": [
-    "Corrected exact Pillow wheels recovered; automated local cache recovery verified; runner delivery or pinned official source build remains outstanding. Original acceptance, applicable internal-use rights, no public upload and release holds retained.",
+    "Original corrected wheel cache recovered; standard pinned source build implemented but not executed. Exact builder-tool lock and consolidated same-job binding outstanding. No independent functional results or change to acceptance.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -959,6 +976,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
+        "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
+        "start_line": 1860,
+        "end_line": 1864
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
