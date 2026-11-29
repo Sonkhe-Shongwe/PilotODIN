@@ -6,10 +6,17 @@
   },
   "checkpoint": {
     "operation_id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-    "parent_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
-    "previous_snapshot_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
-    "scope": "Actual run located; both independent jobs recorded. Outcome awaits terminal evidence.",
-    "state": "ISSUED"
+    "parent_sha": "27c86ab7e8ea28ebe7002fd8bfdb807088ec51f2",
+    "previous_snapshot_sha": "27c86ab7e8ea28ebe7002fd8bfdb807088ec51f2",
+    "scope": "Reconcile terminal failed source-build batch and owner-directed deletion correction.",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+      "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+      "start_line": 1866,
+      "end_line": 1868
+    }
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -126,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Hosted handoff unavailable; source build implementation now exists, but builder-tool lock, actual source-built output and existing pipeline binding not yet established.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact run 46253338421 and both jobs. Record actual build and functional evidence or concrete failure; disarm owned activation, never replay. No acceptance credit for pending run.",
+    "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Owner-directed scoped project deletion feature in existing Manage projects; preserve C5 open and existing P1 deletion safety design. Do not rerun C5 build or operate on owner data.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+        "start_line": 1866,
+        "end_line": 1868
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
@@ -274,17 +288,29 @@
       }
     ],
     "last_functional_execution": {
-      "run_id": 46219917233,
-      "source_sha": "edcb52726464db8528eed22c87fb8832443775f1",
-      "activation_sha": "9bb863f701f2087cf35147cc2fd6d7a3d5eb3641",
-      "stage_a": "PASS_19_OF_19",
-      "stage_b": "39_PASS_1_FAIL_OBSERVATION_PAGE",
-      "linux": "SKIPPED",
+      "run_id": 46253338421,
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 141316311162,
+          "name": "linux",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 141316311345,
+          "name": "windows",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
       "receipt": {
-        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_RECEIPT_46219917233.json",
-        "blob_sha": "95cb095b6a76bc390476a67d25e0fb236beeea9d"
-      },
-      "approval": "CONSUMED_DISARMED"
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+        "start_line": 1866,
+        "end_line": 1868
+      }
     },
     "geometry_candidate": {
       "commit": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
@@ -705,12 +731,12 @@
         "vcpkg_source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
         "receipt": {
           "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
-          "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
-          "start_line": 1860,
-          "end_line": 1864
+          "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+          "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+          "start_line": 1866,
+          "end_line": 1868
         },
-        "execution": "IN_PROGRESS",
+        "execution": "FAILED_BOTH_PROFILES",
         "candidate": "159074f947e3634822529165c592888cf95a7b62",
         "tree": "4e23f1b133595923fecdc8622381be9eddf71afa",
         "bounds": {
@@ -742,7 +768,7 @@
   },
   "operation": {
     "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
     "scope": "Compile corrected Pillow in the same job then run retained C5 selectors. Explicit owner: lets compile and execute then. Standard Development Mandate; no old HDP replacement.",
     "intended_paths": [
@@ -783,26 +809,34 @@
     },
     "expected_evidence": "Actual compiled wheel and native linkage/feature output, then original Stage A/B and full platform functional receipts; preserve terminal failure if any.",
     "recovery": "Only one exact push activation with this prepared commit as event.before; on any unknown result inspect exact HEAD and run, never replay. Disarm exact owned workflow once reconciled. No acceptance before actual evidence.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "activation_parent": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
     "activation_message": "ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]",
     "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
     "run_id": 46253338421,
-    "observed_status": "in_progress",
+    "observed_status": "completed",
     "jobs": [
       {
         "id": 141316311162,
         "name": "linux",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "failure"
       },
       {
         "id": 141316311345,
         "name": "windows",
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "failure"
       }
-    ]
+    ],
+    "outcome": "BOTH_FAILED_BEFORE_FUNCTIONAL_TESTS; Linux vcpkg install exit 1; Windows Pillow missing zlib; no replay.",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+      "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+      "start_line": 1866,
+      "end_line": 1868
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -830,7 +864,7 @@
         }
       }
     ],
-    "consumed_disarmed_count": 85,
+    "consumed_disarmed_count": 86,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -862,39 +896,8 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "id": 46253338421,
-      "attempt": 1,
-      "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
-      "execution_source": "159074f947e3634822529165c592888cf95a7b62",
-      "status": "in_progress",
-      "jobs": [
-        {
-          "id": 141316311162,
-          "name": "linux",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 141316311345,
-          "name": "windows",
-          "status": "in_progress",
-          "conclusion": null
-        }
-      ]
-    }
-  ],
-  "pending_operations": [
-    {
-      "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-      "state": "ISSUED",
-      "candidate": "159074f947e3634822529165c592888cf95a7b62",
-      "workflow": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
-      "run_id": 46253338421
-    }
-  ],
+  "pending_runs": [],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -1065,6 +1068,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
+        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
+        "start_line": 1866,
+        "end_line": 1868
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
