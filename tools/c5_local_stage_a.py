@@ -44,6 +44,35 @@ def plain(path):
          "Unexpected reparse point")
     return st
 
+def local_stage_a_rows(plan, profile):
+    """Select the original eight smoke wheels without hosted transport assumptions."""
+    names = {"colorama", "iniconfig", "packaging", "pillow", "pluggy",
+             "pygments", "pypdfium2", "pytest"}
+    need(profile in plan["profiles"] and profile["id"] == PROFILE, "PROFILE")
+    wheels = profile["wheels"]
+    rows = [r for r in wheels if r["name"] in names]
+    need(len(wheels) == 49 and len(rows) == 8 and {r["name"] for r in rows} == names,
+         "WHEEL_SPLIT")
+    all_rows = [profile["pip"], *wheels, *profile["fonts"], *profile["npm_archives"]]
+    need(len(all_rows) == len({r["filename"] for r in all_rows}) == 86
+         and len({r["url"] for r in all_rows}) == 86
+         and sum(r["bytes"] for r in all_rows) == profile["application_bounds"]["body_bytes"],
+         "INPUT_BUDGET")
+    routed = [r for r in all_rows if "transport" in r]
+    need(len(routed) == 1 and routed[0]["name"] == "pillow"
+         and routed[0]["version"] == "13.1.0.dev0"
+         and routed[0]["transport"] == "PILLOW_PUBLISHER_ONE_REDIRECT"
+         and routed[0]["sha256"] == "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+         "LOCAL_PILLOW_IDENTITY")
+    inputs = [profile["pip"], *rows]
+    downloads = [r for r in inputs if r.get("name") != "pillow"]
+    need(len(inputs) == 9 and sum(r["bytes"] for r in inputs) == 15323643
+         and len(downloads) == 8 and sum(r["bytes"] for r in downloads) == 8000481
+         and all(r["url"].startswith("https://files.pythonhosted.org/") for r in downloads),
+         "LOCAL_STAGE_A_BOUNDS")
+    return rows
+
+
 def main():
     need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "Local Windows only")
     # Owner explicitly permits existing elevated session for this local synthetic run.
@@ -62,14 +91,27 @@ def main():
     need(git is not None, "Git unavailable")
     need(run((git, "branch", "--show-current"), ROOT, capture=True).decode().strip()
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
-    stage = root / "stage-a"
-    need(not stage.exists() and not stage.is_symlink(), "Stage A already exists; preserve prior results and stop")
+    # Recover only the reported pre-acquisition refusal; preserve the old worktree.
+    prior = root / "stage-a"
+    need(prior.is_dir() and stat.S_ISDIR(plain(prior).st_mode)
+         and {x.name for x in prior.iterdir()} == {"source", "wheelhouse"},
+         "Prior stage not a clean pre-acquisition refusal; preserve and report")
+    for folder in (prior / "source", prior / "wheelhouse"):
+        need(stat.S_ISDIR(plain(folder).st_mode), "Prior stage directory mismatch")
+    need(not any((prior / "wheelhouse").iterdir()), "Prior wheelhouse is not empty")
+    need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
+         and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(),
+         "Prior test source changed; preserve and report")
+    need(json.loads(run((python, "-I", "-B", "-c",
+        "import importlib.metadata as m,json; print(json.dumps([d.metadata['Name'] for d in m.distributions()]))"),
+        root, capture=True)) == [], "C5 venv is not empty")
+    stage = root / "stage-a-r2"
+    need(not stage.exists() and not stage.is_symlink(), "Recovery stage already exists; preserve and report")
     stage.mkdir()
     source = stage / "source"
     house = stage / "wheelhouse"
     house.mkdir()
-    print("C5 LOCAL STAGE A: preparing exact detached test source", flush=True)
-    run((git, "fetch", "--no-tags", "https://github.com/Sonkhe-Shongwe/PilotODIN.git", SOURCE), ROOT, seconds=180)
+    print("C5 LOCAL STAGE A: reusing verified local Git source; prior stage preserved", flush=True)
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
     need(run((git, "rev-parse", "HEAD"), source, capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), source, capture=True).strip(), "Exact test source not clean")
@@ -84,7 +126,7 @@ def main():
     # Use only pure validation helpers. Never invoke hosted adapters or change their gates.
     sys.path.insert(0, str(source))
     from qa.c5_managed_dev import profile_operations as operations, python_stage as p, validation_coordinator as c
-    rows, _ = c.split_inputs(plan, profile)
+    rows = local_stage_a_rows(plan, profile)
     inputs = [profile["pip"], *rows]
     operations.require_stage_use(reviewed, inputs)
     need(len(inputs) == 9 and sum(r["bytes"] for r in inputs) < 20 * 1024**2,
@@ -93,7 +135,7 @@ def main():
     curl = system / "System32" / "curl.exe"
     need(curl.is_file() and "Schannel" in run((curl, "--version"), stage, capture=True).decode(),
          "Expected Windows Schannel curl")
-    print("C5 LOCAL STAGE A: staging 9 exact wheel inputs", flush=True)
+    print("C5 LOCAL STAGE A: local cached-Pillow route verified; staging 9 exact wheel inputs", flush=True)
     for row in inputs:
         name = row["filename"]
         need(Path(name).name == name and not (house / name).exists(), "Wheel path")
