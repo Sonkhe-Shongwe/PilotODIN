@@ -1,11 +1,60 @@
-name: C5 staged pipeline source regression (disarmed)
+# One-use Standard Development Mandate: source build and original functional validation; no replay.
+name: C5 source build and consolidated functional validation
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "f86f7d11df705ed217572b85ed99d68a367f8e39"
+  C5_EXECUTION_SOURCE_SHA: "e600961a2b60f3755215726a80c934ebc043c4a6"
+  C5_GENERATION: "f86f7d11df705ed217572b85ed99d68a367f8e39000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'b79a1067bf0773a5731baac9a60f6576ad6f31f4' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute preflight-corrected consolidated hosted profiles [C5-HOSTED-PREFLIGHT-CONSOLIDATED-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 100
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "e600961a2b60f3755215726a80c934ebc043c4a6"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Windows profile
+        id: functional
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'e600961a2b60f3755215726a80c934ebc043c4a6') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '1d78374be5c9fd6d864f0daabe65c9f373fb5bbb') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
+          exit $LASTEXITCODE
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'b79a1067bf0773a5731baac9a60f6576ad6f31f4' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute preflight-corrected consolidated hosted profiles [C5-HOSTED-PREFLIGHT-CONSOLIDATED-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "e600961a2b60f3755215726a80c934ebc043c4a6"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Linux profile
+        id: functional
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = 'e600961a2b60f3755215726a80c934ebc043c4a6'
+          test "$(git rev-parse 'HEAD^{tree}')" = '1d78374be5c9fd6d864f0daabe65c9f373fb5bbb'
+          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test
