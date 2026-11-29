@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-STAGE-B-SUBTEST-RECOVERY-20261129",
-    "parent_sha": "7270873c57120942f009199ac5123b1993a7ab61",
-    "previous_snapshot_sha": "7270873c57120942f009199ac5123b1993a7ab61",
-    "scope": "Reconciled owner-reported Stage B receipt refusal; local typed subtest correction and bounded recovery.",
+    "operation_id": "C5-LOCAL-STAGE-B-PASS-FONT-READY-20261129",
+    "parent_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
+    "previous_snapshot_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
+    "scope": "Owner-reported Stage B Python pass reconciled; original font validation runner prepared.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
-      "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
-      "start_line": 1918,
-      "end_line": 1920
+      "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+      "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+      "start_line": 1922,
+      "end_line": 1924
     }
   },
   "product": {
@@ -135,13 +135,27 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Stage B local receipt protocol rejected successful typed subtests; corrected recovery pending owner execution.",
+    "blocker": "Local font runtime evidence pending; frontend/final regression and Linux/hosted remain.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-stage-b once. Recovery verifies prior graph and 11 selector receipts; reruns selectors 12–19 plus mixed workers; no downloads/reinstall. Preserve all stages on error.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-font once in usual Administrator terminal. Preserve stage-b-font on error and report output; no rerun without reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+        "start_line": 1922,
+        "end_line": 1924
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
@@ -1029,20 +1043,20 @@
       "verification": "Printed owner screenshot summary matched pinned identities; local receipt files not independently read"
     },
     "local_stage_b": {
-      "status": "READY_OWNER_SUBTEST_RECOVERY",
+      "status": "OWNER_REPORTED_PASS",
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
+        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
         "end_line": 9
       },
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
-        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
-        "start_line": 1918,
-        "end_line": 1920
+        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+        "start_line": 1922,
+        "end_line": 1924
       },
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
@@ -1066,30 +1080,96 @@
         "hosted"
       ],
       "recovery_directory": "stage-b-python-r2",
-      "prior_attempt": "OWNER_REPORTED_11_SELECTORS_ACCEPTED_SELECTOR_12_10_TESTS_8_SUBTESTS_PASS_PYTEST_REFUSED"
+      "prior_attempt": "OWNER_REPORTED_11_SELECTORS_ACCEPTED_SELECTOR_12_10_TESTS_8_SUBTESTS_PASS_PYTEST_REFUSED",
+      "result": {
+        "status": "LOCAL_STAGE_B_PYTHON_PASS_NOT_HOSTED_ACCEPTANCE",
+        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+        "profile": "windows-x64-cp311-source-test",
+        "verified_wheels": 50,
+        "additional_wheels": 41,
+        "selectors_passed": 19,
+        "mixed_cases_passed": 12,
+        "reused_selectors": 11,
+        "passed": 104,
+        "failed": 0,
+        "skipped": 0,
+        "pending": [
+          "font",
+          "frontend",
+          "final_regression",
+          "Linux",
+          "hosted"
+        ]
+      },
+      "verification": "Owner-pasted summary matches pinned identities; local files not independently read"
+    },
+    "local_font": {
+      "status": "READY_OWNER_EXECUTION",
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+        "start_line": 1922,
+        "end_line": 1924
+      },
+      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+      "command": "py -3 dev.py c5-font",
+      "directory": "stage-b-font",
+      "font_inputs": 6,
+      "bytes": 21067691,
+      "modes": 7,
+      "witnesses": 10,
+      "checks": {
+        "source_assertions": 12,
+        "passed": 12,
+        "windows_runtime": "NOT_EXECUTED"
+      },
+      "pending": [
+        "frontend",
+        "final_regression",
+        "Linux",
+        "hosted"
+      ]
     }
   },
   "operation": {
-    "id": "C5-LOCAL-STAGE-B-SUBTEST-RECOVERY-20261129",
+    "id": "C5-LOCAL-STAGE-B-PASS-FONT-READY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "7270873c57120942f009199ac5123b1993a7ab61",
-    "scope": "Reconciled owner-reported Stage B receipt refusal; local typed subtest correction and bounded recovery.",
+    "starting_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
+    "scope": "Owner-reported Stage B Python pass reconciled; original font validation runner prepared.",
     "entries": [
       {
-        "path": "tools/c5_local_stage_b.py",
-        "sha": "0936922325b1f9454474e558ac44cbc41b9510d4",
+        "path": "dev.py",
+        "sha": "69491e5bbfae5f5b2049f2ea9068bf14bb108d12",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "tools/c5_local_font.py",
+        "sha": "fde899ea01c080c94f39931b46fb62fe2e912329",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
+        "sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
+        "sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
         "mode": "100644",
         "type": "blob"
       }
@@ -1097,12 +1177,12 @@
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
-      "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
-      "start_line": 1918,
-      "end_line": 1920
+      "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+      "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+      "start_line": 1922,
+      "end_line": 1924
     },
-    "outcome": "OWNER_REPORTED_SELECTOR_12_TESTS_PASS_RECEIPT_REFUSAL; RECOVERY_PREPARED"
+    "outcome": "OWNER_REPORTED_STAGE_B_104_PASS_IDENTITIES_MATCH; LOCAL_FONT_RUNNER_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1294,6 +1374,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
@@ -1392,6 +1479,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
+        "start_line": 1922,
+        "end_line": 1924
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
