@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-    "parent_sha": "dba60b76541113ad13f57b9d47cad29f26b0e99c",
-    "previous_snapshot_sha": "dba60b76541113ad13f57b9d47cad29f26b0e99c",
-    "scope": "Terminal consolidated batch failure before Stage A tests; exact workflow restored, grant consumed, failure evidence preserved.",
+    "operation_id": "C5-HDP-01-PREPARATION-20261129",
+    "parent_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
+    "previous_snapshot_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
+    "scope": "Prepared proposed temporary hybrid C5 protocol and finite consolidated mandate; no execution grant or policy adoption.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
-      "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
-      "start_line": 1822,
-      "end_line": 1824
+      "blob_sha": "260c11546e68103023405385c061073657baab14",
+      "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
+      "start_line": 1826,
+      "end_line": 1828
     }
   },
   "product": {
@@ -135,13 +135,24 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
-    "blocker": "Windows Pillow redirected GET refused with curl exit 63 before any tests; original exact artifact delivery not verified in this run. No retry on transport refusal under this grant.",
-    "next_action_kind": "PREPARE",
-    "next_action": "Use retained Pillow delivery evidence to identify smallest concrete transport/identity correction or exact bounded publisher observation; no extra acquisition or replay until fresh authority. Keep original pins, security and acceptance criteria. Then complete consolidated validation under exact approved scope.",
+    "blocker": "Owner adoption of exact temporary C5-HDP-01 mandate required; previous Windows Pillow delivery refusal remains unresolved. Public repository cannot host internal-only reusable artifacts.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Seek one explicit adoption of exact C5-HDP-01 proposal 62887c5c7de60277751b3b833dc2d1e337cdb8cc; independent hosted profiles, early exact Pillow acquisition with numeric diagnostics, same-job verified wheelhouse, initial plus one qualifying technical replacement per platform, finite caps and expiry. Then implement narrow QA/runner changes, verify pure controls and exact write-ahead/activation under that mandate. No public or cross-job artifact transfer, no local device or unapproved input changes.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
+        "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "260c11546e68103023405385c061073657baab14",
+        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
+        "start_line": 1826,
+        "end_line": 1828
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
@@ -370,45 +381,72 @@
       "failed_transfer_bytes": "UNKNOWN",
       "cleanup": "NO_TERMINAL_RECEIPT",
       "acceptance": "NO_NEW_CREDIT"
+    },
+    "hybrid_protocol": {
+      "status": "PREPARED_PROPOSED_NOT_ACTIVE",
+      "proposal": {
+        "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
+        "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "260c11546e68103023405385c061073657baab14",
+        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
+        "start_line": 1826,
+        "end_line": 1828
+      },
+      "baseline": {
+        "candidate": "85fa1307fc215549c4507245afde187480944560",
+        "tree": "31aa1652b14e676d12822cfcd6c6b5e6323856f4",
+        "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition_blob": "ead89ea0975ca17fed2146989fc6e6b1fd5879ef"
+      },
+      "proposed_scope": {
+        "windows_jobs": 2,
+        "linux_jobs": 2,
+        "windows_minutes_per_job": 44,
+        "linux_minutes_per_job": 45,
+        "total_job_minutes": 178,
+        "gets": 356,
+        "archive_and_conditional_chrome_body_bytes": 915692734,
+        "publisher_response_max_bytes": 262144,
+        "transfer_retries": 0,
+        "technical_replacements_per_profile": 1,
+        "artifact_uploads": 0,
+        "artifact_downloads": 0,
+        "external_storage_bytes": 0,
+        "aggregate_gets": 703,
+        "aggregate_body_bytes": 1680684669,
+        "aggregate_publisher_response_max_bytes": 720896,
+        "expiry_utc": "2026-12-06T08:00:00Z",
+        "early_expiry": "C5 closure, budget exhaustion or owner revocation"
+      },
+      "custody": {
+        "repository_visibility": "PUBLIC_VERIFIED",
+        "cross_job": "HELD_PRIVATE_DESTINATION_AND_RIGHTS_APPROVAL",
+        "same_job": "EXISTING_VERIFIED_SCRATCH_WHEELHOUSE_ONLY"
+      },
+      "implementation": "NOT_STARTED",
+      "execution": "NOT_AUTHORISED"
     }
   },
   "operation": {
-    "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
+    "id": "C5-HDP-01-PREPARATION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
-    "scope": "Exact consolidated Windows then Linux functional validation",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
-      "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
-      "start_line": 1818,
-      "end_line": 1820
-    },
-    "expected_evidence": "Exact attempt 1, qualifying Windows and Linux terminal receipts with original tests, bounds and cleanup or actual failure.",
-    "recovery": "Inspect activation and run before action; no replay; disarm on expected live HEAD and reconcile.",
-    "reconcile_before_retry": false,
-    "activation_message": "ci(c5): execute consolidated geometry validation [C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129]",
-    "source_sha": "85fa1307fc215549c4507245afde187480944560",
-    "attempt": 1,
-    "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-    "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
-    "run_id": 46239897930,
-    "windows_job_id": 141274093492,
-    "outcome": "WINDOWS_PILLOW_TRANSPORT_SIZE_REFUSAL_LINUX_SKIPPED; no tests executed; grant consumed/disarmed.",
+    "starting_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
+    "outcome": "Proposal prepared; public repo excludes cross-job artifact custody; original acceptance and authority unchanged.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
-      "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
-      "start_line": 1822,
-      "end_line": 1824
-    }
+      "blob_sha": "260c11546e68103023405385c061073657baab14",
+      "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
+      "start_line": 1826,
+      "end_line": 1828
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
-    "preparation_only": "Owner approved exact BE-030 geometry evidence method for the generated synthetic test only, and consolidated batch preparation; see current receipt. No standing execution grant, no live test integration or native equivalence yet. Earlier exact preparation approvals and boundaries preserved at context.compaction_archive and owning decisions. DEV-VM-01/C-D09 scope binding; parked DLA/V2/G2/E2/R06 not current C5 tasks.",
+    "preparation_only": "Owner approved temporary C5-HDP-01 preparation only; exact proposal in task.hybrid_protocol. BE-030 exact generated geometry method remains approved, native equivalence pending. No standing execution grant, no live policy amendment, cross-job custody, owner-device access or product integration. Prior exact preparation decisions and boundaries retained.",
     "restricted_active": [],
     "consumed_disarmed_count": 83,
     "consumed_history": {
@@ -542,7 +580,7 @@
     ]
   },
   "remaining_risks": [
-    "BE-030 geometry method approved, native equivalence pending. Consolidated run 46239897930 failed before Stage A tests at exact Pillow redirected transport size limit; Linux skipped. Identify material delivery issue without changing integrity guard or replaying; fresh exact authority required for acquisition. All original eight C5 rows and consolidated Windows/Linux validation remain required.",
+    "C5-HDP-01 proposed for independent validation and early Pillow diagnosis; owner adoption required. Public repo and internal-use-only dispositions exclude cross-job artifact upload until separately reviewed private destination and rights. Prior Windows transport refusal unresolved; Linux not tested. All eight C5 rows unchanged.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -601,6 +639,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "260c11546e68103023405385c061073657baab14",
+        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
+        "start_line": 1826,
+        "end_line": 1828
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
