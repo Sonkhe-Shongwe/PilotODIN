@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-PREFLIGHT-CONSOLIDATED-20261129",
-    "parent_sha": "b79a1067bf0773a5731baac9a60f6576ad6f31f4",
-    "previous_snapshot_sha": "b79a1067bf0773a5731baac9a60f6576ad6f31f4",
-    "scope": "One exact approved preflight-corrected hosted workflow activation; outcome requires reconciliation.",
+    "parent_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+    "previous_snapshot_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+    "scope": "Record observed in-flight preflight-corrected hosted validation; no new activation.",
     "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "44e0ba062d11a11d2de6fa361e8c9b5e6f0c0786",
-      "anchor": "29-november--owner-approves-exact-preflight-corrected-consolidated-hosted-execution",
-      "start_line": 2030,
-      "end_line": 2032
+      "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
+      "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
+      "start_line": 2034,
+      "end_line": 2036
     }
   },
   "product": {
@@ -137,12 +137,19 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile one exact activation push and GitHub workflow run, confirm two independent original C5 jobs and terminal evidence; never replay. Disarm exact workflow after reconciliation.",
+    "next_action": "Reconcile GitHub run 46305990891, attempt 1 at exact activation 13c8f1519df6acea8367473ece45940ef0813db8; inspect terminal Windows/Linux jobs and original evidence, disarm exact workflow after terminal reconciliation. No replay or replacement.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
+        "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
+        "start_line": 2034,
+        "end_line": 2036
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "44e0ba062d11a11d2de6fa361e8c9b5e6f0c0786",
@@ -1414,7 +1421,7 @@
       }
     },
     "hosted_execution_binding": {
-      "status": "ISSUED_RECONCILIATION_REQUIRED",
+      "status": "RUN_IN_PROGRESS",
       "operation_id": "C5-HOSTED-PREFLIGHT-CONSOLIDATED-20261129",
       "candidate": "e600961a2b60f3755215726a80c934ebc043c4a6",
       "tree": "1d78374be5c9fd6d864f0daabe65c9f373fb5bbb",
@@ -1472,7 +1479,7 @@
         "noble_route": "Exact Ubuntu Noble release signed by managed Ubuntu archive keyring, immutable release date and SHA256-pinned universe amd64 index; exact NASM 2.16.01-1build1 amd64 and only if missing ax_check_compile_flag.m4 exact autoconf-archive 20220903-3 all; both authenticated package rows and archive bytes checked; private extraction, retained notices, no maintainer scripts/sudo/global change, no retry/redirect/fallback."
       },
       "approval": "ISSUED_NO_REPLAY",
-      "runs": 0,
+      "runs": 1,
       "verification": "Exact disarmed child f86f7d11; one changed Linux preflight path from prepared 2c7bef1; exact four binding-only candidate paths, original manifest and all disposition fields except source/generation preserved; exact parser source fragment 6c20dfb86ab096925e7223b2bbdef4e2e1ff5c5c passed 20 generated cases; no actual network or hosted run. Prior failed run and consumed reservation preserved. Live disarmed workflow set unchanged since failure reconciliation.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -1487,6 +1494,29 @@
         "anchor": "29-november--owner-approves-exact-preflight-corrected-consolidated-hosted-execution",
         "start_line": 2030,
         "end_line": 2032
+      },
+      "run_id": 46305990891,
+      "activation_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+      "jobs": [
+        {
+          "id": 141481308715,
+          "name": "windows",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141481309122,
+          "name": "linux",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
+        "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
+        "start_line": 2034,
+        "end_line": 2036
       }
     },
     "dependency_preflight_correction": {
@@ -1752,7 +1782,30 @@
     "recovery": "Inspect actual branch and exact runs before retry; no replay or replacements. Disarm exact owned workflow on reconciliation. No credit before qualifying evidence.",
     "reconcile_before_retry": true,
     "activation_parent": "b79a1067bf0773a5731baac9a60f6576ad6f31f4",
-    "workflow_blob": "99a6fb651b065f30c98551a47c336a2a6fca4dee"
+    "workflow_blob": "99a6fb651b065f30c98551a47c336a2a6fca4dee",
+    "activation_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+    "run_id": 46305990891,
+    "jobs": [
+      {
+        "id": 141481308715,
+        "name": "windows",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 141481309122,
+        "name": "linux",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ],
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
+      "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
+      "start_line": 2034,
+      "end_line": 2036
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1824,7 +1877,10 @@
           "noble_route": "Exact Ubuntu Noble release signed by managed Ubuntu archive keyring, immutable release date and SHA256-pinned universe amd64 index; exact NASM 2.16.01-1build1 amd64 and only if missing ax_check_compile_flag.m4 exact autoconf-archive 20220903-3 all; both authenticated package rows and archive bytes checked; private extraction, retained notices, no maintainer scripts/sudo/global change, no retry/redirect/fallback."
         },
         "activation_parent": "b79a1067bf0773a5731baac9a60f6576ad6f31f4",
-        "workflow_blob": "99a6fb651b065f30c98551a47c336a2a6fca4dee"
+        "workflow_blob": "99a6fb651b065f30c98551a47c336a2a6fca4dee",
+        "activation_sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+        "run_id": 46305990891,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 87,
@@ -1859,7 +1915,29 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46305990891,
+      "sha": "13c8f1519df6acea8367473ece45940ef0813db8",
+      "status": "IN_PROGRESS",
+      "scope": "Single approved C5 independent hosted Windows/Linux original validation including bounded Noble prerequisites; reconcile terminal results and disarm; no replay.",
+      "attempt": 1,
+      "jobs": [
+        {
+          "id": 141481308715,
+          "name": "windows",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141481309122,
+          "name": "linux",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ]
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2108,6 +2186,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4eb59ca859e70ce1713c170cff91e10d788864bb",
+        "anchor": "29-november--approved-preflight-corrected-hosted-validation-issued-and-observed",
+        "start_line": 2034,
+        "end_line": 2036
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "44e0ba062d11a11d2de6fa361e8c9b5e6f0c0786",
