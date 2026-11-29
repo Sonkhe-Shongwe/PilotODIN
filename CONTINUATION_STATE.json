@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-STAGED-PIPELINE-REGRESSION-20261129",
-    "parent_sha": "a5747eb4788c477a28d389971148c826bf30b66c",
-    "previous_snapshot_sha": "a5747eb4788c477a28d389971148c826bf30b66c",
-    "scope": "Stage-specific pipeline source correction and 45 passing Windows source checks",
+    "operation_id": "C5-EXACT-FONT-AND-CHROME-PINS-20261129",
+    "parent_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
+    "previous_snapshot_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
+    "scope": "Correct invalid Noto OFL digest in both profiles and bind retained exact patched Chrome identities",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c9feb2c933cca3edcf9f4d9f20acbf29aa83cd56",
-      "anchor": "29-november--staged-pipeline-correction-and-45-windows-source-checks-pass",
-      "start_line": 1656,
-      "end_line": 1660
+      "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
+      "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
+      "start_line": 1662,
+      "end_line": 1668
     }
   },
   "product": {
@@ -135,14 +135,26 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Stage-specific pipeline refactor and 45 source checks pass; actual dependency-use decisions including SciPy, managed tool/browser compatibility and exact final functional activation remain incomplete. No functional job issued.",
+    "blocker": "Font expected references corrected (12/12 valid syntax); retained exact patched Chrome identities bound. Conditional Chrome installation route not implemented; remaining actual scoped dependency-use decisions (including SciPy/ReportLab) and compatible managed tool/final activation binding still held. No functional job issued.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Reuse corrected 32a9c298307b44e196eb23059ccc9dfe991f4b16 with 30/30 unittest +15/15 source contract evidence. Bind finite applicable security/licence use decisions and compatible managed tools including patched Chrome, then activate original consolidated Windows-then-Linux functional validation. No repeated source tests unless relevant change; no standalone diagnostic loop or duplicate approvals.",
+    "next_action": "Use disarmed readiness candidate f356189ff804d2012f645215eafddab4a8f4a1fa and tested source 32a9c298307b44e196eb23059ccc9dfe991f4b16. Implement exact existing conditional signed Chrome route with retained package/executable/credits pins and no duplicate npm GETs; settle applicable internal-use decisions and compatible managed tool binding, then activate original authorised Windows-before-Linux functional validation. No repeated standalone inspections or source tests absent relevant change.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
+        "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
+        "start_line": 1662,
+        "end_line": 1668
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "blob_sha": "9da478898f2d9c9ea6ce3ae43689678807d8df83",
+        "commit": "f356189ff804d2012f645215eafddab4a8f4a1fa"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c9feb2c933cca3edcf9f4d9f20acbf29aa83cd56",
@@ -363,17 +375,17 @@
     ]
   },
   "operation": {
-    "id": "C5-STAGED-PIPELINE-REGRESSION-20261129",
+    "id": "C5-EXACT-FONT-AND-CHROME-PINS-20261129",
     "state": "RECONCILED",
-    "starting_sha": "59ccda3d562a861f22ebbabd56996b374891f523",
-    "outcome": "Exact Windows run 46208401417 job 141176275660: 30/30 unittest and 15/15 Node source contracts, no acquisition/install; source workflow disarmed. Full functional execution still unbound and unused.",
+    "starting_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
+    "outcome": "Verified detached one-path readiness correction; no source adapter implementation, acquisition, installation, activation or tests. Existing source evidence retained.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c9feb2c933cca3edcf9f4d9f20acbf29aa83cd56",
-      "anchor": "29-november--staged-pipeline-correction-and-45-windows-source-checks-pass",
-      "start_line": 1656,
-      "end_line": 1660
+      "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
+      "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
+      "start_line": 1662,
+      "end_line": 1668
     }
   },
   "authority": {
@@ -483,6 +495,18 @@
               "anchor": "29-november--staged-pipeline-correction-and-45-windows-source-checks-pass",
               "start_line": 1656,
               "end_line": 1660
+            }
+          },
+          "corrected_readiness_candidate": {
+            "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+            "blob_sha": "9da478898f2d9c9ea6ce3ae43689678807d8df83",
+            "commit": "f356189ff804d2012f645215eafddab4a8f4a1fa",
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
+              "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
+              "start_line": 1662,
+              "end_line": 1668
             }
           }
         },
@@ -1114,6 +1138,10 @@
       {
         "sha": "32a9c298307b44e196eb23059ccc9dfe991f4b16",
         "scope": "Corrected standard staged pre-use admission and archive checks; existing predicates and pins retained, no use clearance or activation."
+      },
+      {
+        "sha": "f356189ff804d2012f645215eafddab4a8f4a1fa",
+        "scope": "Corrected 62-character primary Noto OFL digest in both profiles; bound retained exact Chrome package/executable/credits hashes. Disarmed readiness only, no browser route implementation or use clearance."
       }
     ]
   },
@@ -1232,6 +1260,18 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
+        "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
+        "start_line": 1662,
+        "end_line": 1668
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "blob_sha": "9da478898f2d9c9ea6ce3ae43689678807d8df83",
+        "commit": "f356189ff804d2012f645215eafddab4a8f4a1fa"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c9feb2c933cca3edcf9f4d9f20acbf29aa83cd56",
