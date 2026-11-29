@@ -115,9 +115,94 @@ def main():
     print(json.dumps(result, indent=2), flush=True)
 
 
+
+# Fixed independently reconciled owner-local evidence. Caps are engineering
+# transfer ceilings, not claimed publisher byte sizes.
+MANIFEST_SHA = '3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258'
+RUST_COMPONENTS = (
+    ('rustc', '4f1f70145ab94e1036b6a9fb0a1fa1393352999701699aedab4dd2724047149e', 192*1024**2),
+    ('rust-std', '24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532', 64*1024**2),
+)
+INPUT_FILES = {
+    'channel-rust-1.100.0.toml': (893976, MANIFEST_SHA),
+    'channel-rust-1.100.0.toml.sha256': (92, '7759a37e28d41a09b4d67d0febfbed352a079c244e5ba694d517d361c7e7475e'),
+    'rust-pins.json': (581, 'e25e7d0d28690794ee14d9887d5b2e3a1b2f793be1a4f8f6c74e1c45806d2efa'),
+    'summary.json': (872, 'fd73c15a5099970530ad9a4680b150c0e71da451978bc575f24290bdc2c415cb'),
+    PS_NAME: (PS_SIZE, PS_SHA),
+}
+
+
+def check_file(path, size, digest):
+    st = path.lstat()
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and not path.is_symlink()
+         and not getattr(st, 'st_file_attributes', 0) & 0x400 and st.st_size == size,
+         'INPUT_FILE_IDENTITY: ' + path.name)
+    with path.open('rb') as stream:
+        actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+    need(actual == digest, 'INPUT_HASH: ' + path.name)
+
+
+def expected_components():
+    return [{'name': name, 'url': f'https://static.rust-lang.org/dist/2026-11-12/{name}-1.100.0-{TARGET}.tar.xz',
+             'sha256': digest} for name, digest, _ in RUST_COMPONENTS]
+
+
+def reconcile_inputs(prior):
+    plain_dir(prior)
+    need({p.name for p in prior.iterdir()} == set(INPUT_FILES), 'PRIOR_INPUT_SET')
+    for name, (size, digest) in INPUT_FILES.items():
+        check_file(prior / name, size, digest)
+    pins = rust_pins((prior / 'channel-rust-1.100.0.toml').read_bytes(),
+                     (prior / 'channel-rust-1.100.0.toml.sha256').read_bytes())
+    need(pins == {'manifest_sha256': MANIFEST_SHA, 'components': expected_components()}
+         and json.loads((prior / 'rust-pins.json').read_bytes()) == pins, 'PIN_RECONCILIATION')
+    need(json.loads((prior / 'summary.json').read_bytes()) ==
+         {'rust': pins, 'powershell': {'name': PS_NAME, 'bytes': PS_SIZE, 'sha256': PS_SHA},
+          'status': 'ARCHIVE_AND_METADATA_ONLY_NO_EXTRACTION_OR_EXECUTION'}, 'INPUT_SUMMARY')
+    return pins
+
+
+def acquire_components():
+    need(os.name == 'nt' and not os.environ.get('GITHUB_ACTIONS'), 'OWNER_WINDOWS_ONLY')
+    root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
+    need(root.is_absolute() and root.resolve() == root, 'LOCAL_ROOT')
+    for folder in (root, *root.parents):
+        plain_dir(folder)
+    prior = root / 'final-toolchain-inputs'
+    stage = root / 'final-toolchain-components'
+    need(not stage.exists() and not stage.is_symlink(), 'COMPONENT_STAGE_EXISTS')
+    pins = reconcile_inputs(prior)
+    print('Prior metadata and PowerShell ZIP reverified; no repeat downloads', flush=True)
+    stage.mkdir(exist_ok=False)
+    print('Component directory:', stage, flush=True)
+    rows = []
+    for row, (name, digest, cap) in zip(pins['components'], RUST_COMPONENTS, strict=True):
+        filename = name + '-1.100.0-' + TARGET + '.tar.xz'
+        dest = stage / filename
+        print('Acquiring', filename, 'maximum bytes', cap, flush=True)
+        actual = fetch(row['url'], dest, cap)
+        need(actual == digest, 'RUST_ARCHIVE_HASH: ' + name)
+        size = dest.stat().st_size
+        need(0 < size <= cap, 'RUST_ARCHIVE_SIZE: ' + name)
+        check_file(dest, size, digest)
+        rows.append({**row, 'filename': filename, 'bytes': size, 'sha256': actual, 'maximum_bytes': cap})
+        with (stage / (name + '-receipt.json')).open('x', encoding='utf-8') as out:
+            json.dump(rows[-1], out, indent=2)
+        print('VERIFIED', filename, size, flush=True)
+    result = {'status': 'RUST_ARCHIVES_VERIFIED_NO_EXTRACTION_OR_EXECUTION',
+              'manifest_sha256': MANIFEST_SHA, 'components': rows,
+              'powershell_reverified': {'bytes': PS_SIZE, 'sha256': PS_SHA}}
+    with (stage / 'summary.json').open('x', encoding='utf-8') as out:
+        json.dump(result, out, indent=2)
+    print(json.dumps(result, indent=2), flush=True)
+
 if __name__ == '__main__':
     try:
-        main()
+        if sys.argv[1:] == ['components']:
+            acquire_components()
+        else:
+            need(not sys.argv[1:], 'UNKNOWN_ARGUMENT')
+            main()
     except Exception as exc:
         # Never print a signed redirect URL or arbitrary environment details.
         print('STOP:', type(exc).__name__, str(exc) if isinstance(exc, RuntimeError) else 'input acquisition refused; preserve stage', file=sys.stderr)

@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-INPUTS-OWNER-PASS-20261129",
-    "parent_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
-    "previous_snapshot_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
-    "scope": "Record owner-reported final input acquisition success, preserve exact reported pins and route raw metadata reconciliation.",
+    "operation_id": "C5-LOCAL-FINAL-RUST-COMPONENTS-20261129",
+    "parent_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
+    "previous_snapshot_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
+    "scope": "Reconcile uploaded manifest/checksum and receipts; prepare approved bounded two-component acquisition.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
-      "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
-      "start_line": 1978,
-      "end_line": 1980
+      "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
+      "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
+      "start_line": 1982,
+      "end_line": 1984
     }
   },
   "product": {
@@ -133,16 +133,28 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Raw Rust publisher manifest/checksum and summary pending independent reconciliation; finite Rust component bounds, archive acquisition and tool identity verification remain. PowerShell archive owner-reported verified; no repeat download.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner uploads existing final-toolchain-inputs/summary.json, channel-rust-1.100.0.toml and its .sha256 metadata. No repeat acquisition. Reconcile exact pins and finite Rust component bounds, then prepare isolated component acquisition/extraction and tool identity verification under recorded approval; prepare original eight regression checks.",
+    "blocker": "Owner-local exact Rust compiler/std archive acquisition pending; isolated extraction and tool identity verification and eight Windows regression checks outstanding. No further metadata upload or PowerShell download required.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-components once; existing five input files reverified, only two pinned Rust archives acquired within 256 MiB combined ceiling. Upload final-toolchain-components/summary.json or refusal output; preserve all stages. No extraction, tool execution or regression until reconciled.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
+        "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
+        "start_line": 1982,
+        "end_line": 1984
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f1ab198fb8c59528283a07f246dda46be6f26da1",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
@@ -1061,7 +1073,7 @@
         "rust": "OWNER_REPORTED_DIRECT_1.99.1_WORKS; STABLE_COMPILER_NOT_OBSERVED; 1.100.0_PIN_PENDING",
         "powershell": "OWNER_REPORTED_5.1; PWSH_NOT_FOUND; 7.6.10_ZIP_METADATA_VERIFIED",
         "acquisition": {
-          "status": "OWNER_REPORTED_INPUT_ACQUISITION_PASS_METADATA_RECONCILIATION_PENDING",
+          "status": "METADATA_RECONCILED_RUST_COMPONENT_RUNNER_READY",
           "powershell": {
             "version": "7.6.10",
             "name": "PowerShell-7.6.10-win-x64.zip",
@@ -1075,31 +1087,33 @@
             "version": "1.100.0",
             "target": "x86_64-pc-windows-msvc",
             "publisher": "https://static.rust-lang.org/dist/channel-rust-1.100.0.toml",
-            "pins": "OWNER_REPORTED_MANIFEST_VERIFIED_RAW_METADATA_PENDING",
+            "pins": "UPLOADED_MANIFEST_CHECKSUM_AND_RECEIPTS_RECONCILED",
             "manifest_sha256": "3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258",
             "components": [
               {
                 "name": "rustc",
                 "sha256": "4f1f70145ab94e1036b6a9fb0a1fa1393352999701699aedab4dd2724047149e",
-                "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-x86_64-pc-windows-msvc.tar.xz"
+                "url": "https://static.rust-lang.org/dist/2026-11-12/rustc-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+                "maximum_bytes": 201326592
               },
               {
                 "name": "rust-std",
                 "sha256": "24ad2f28791e08a573b9c7df5efa3ace884eecd1fa7e7f5b62c65f4b49bb4532",
-                "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz"
+                "url": "https://static.rust-lang.org/dist/2026-11-12/rust-std-1.100.0-x86_64-pc-windows-msvc.tar.xz",
+                "maximum_bytes": 67108864
               }
             ]
           },
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
-            "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
-            "start_line": 1978,
-            "end_line": 1980
+            "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
+            "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
+            "start_line": 1982,
+            "end_line": 1984
           },
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-            "blob_sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547",
+            "blob_sha": "f1ab198fb8c59528283a07f246dda46be6f26da1",
             "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
           },
           "command": "py -3 dev.py c5-final-inputs",
@@ -1110,16 +1124,24 @@
             "total": 10
           },
           "scope": "RUST_METADATA_AND_EXACT_POWERSHELL_ZIP_ONLY_NO_EXTRACTION_OR_EXECUTION",
-          "rust_binary_acquisition": "NOT_EXECUTED_PENDING_RAW_METADATA_RECONCILIATION_AND_BOUNDS",
+          "rust_binary_acquisition": "READY_OWNER_EXECUTION_TWO_ARCHIVES_ONLY",
           "network_runtime": "OWNER_REPORTED_PASS",
           "windows_runtime": "OWNER_REPORTED_PASS",
-          "evidence": "TERMINAL_SCREENSHOT_ONLY_RAW_FILES_PENDING",
+          "evidence": "UPLOADED_RAW_METADATA_RECONCILED; POWERSHELL_ZIP_OWNER_LOCAL",
           "next_files": [
-            "summary.json",
-            "channel-rust-1.100.0.toml",
-            "channel-rust-1.100.0.toml.sha256"
+            "final-toolchain-components/summary.json"
           ],
-          "replay": "NOT_REQUIRED"
+          "replay": "NOT_REQUIRED",
+          "metadata_sha256": {
+            "rust-pins.json": "e25e7d0d28690794ee14d9887d5b2e3a1b2f793be1a4f8f6c74e1c45806d2efa",
+            "summary.json": "fd73c15a5099970530ad9a4680b150c0e71da451978bc575f24290bdc2c415cb",
+            "channel-rust-1.100.0.toml": "3051e859570f64a8c5acb9d09e87425db52c7d97287c67e8f6d57d7d34ef9258",
+            "channel-rust-1.100.0.toml.sha256": "7759a37e28d41a09b4d67d0febfbed352a079c244e5ba694d517d361c7e7475e"
+          },
+          "component_command": "py -3 dev.py c5-final-components",
+          "component_directory": "final-toolchain-components",
+          "component_helper_sha": "5710b8e1af4ad54c48dd8e5e8a8683a83d1402fd",
+          "component_runtime": "NOT_EXECUTED"
         },
         "preparation": {
           "status": "EXACT_COMMAND_PROJECTION_REVIEWED_RUNNER_PENDING_INPUTS",
@@ -1158,27 +1180,45 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-INPUTS-OWNER-PASS-20261129",
+    "id": "C5-LOCAL-FINAL-RUST-COMPONENTS-20261129",
     "state": "RECONCILED",
-    "starting_sha": "f98fee7f3fe238040ead1869f847f300d1aabf7c",
-    "scope": "Record owner-reported final input acquisition success, preserve exact reported pins and route raw metadata reconciliation.",
+    "starting_sha": "6fe6d47e8da14a1b644dfdd87a023ef609906e25",
+    "scope": "Reconcile uploaded manifest/checksum and receipts; prepare approved bounded two-component acquisition.",
     "entries": [
+      {
+        "path": "tools/c5_final_inputs.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5710b8e1af4ad54c48dd8e5e8a8683a83d1402fd"
+      },
+      {
+        "path": "dev.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "889297434c45a4bf640a74c16b5adacf47c4d607"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f1ab198fb8c59528283a07f246dda46be6f26da1"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140"
+        "sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
-      "anchor": "29-november--owner-reported-final-toolchain-metadata-and-powershell-archive-pass",
-      "start_line": 1978,
-      "end_line": 1980
+      "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
+      "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
+      "start_line": 1982,
+      "end_line": 1984
     },
-    "outcome": "OWNER_SCREENSHOT_PWSH_ARCHIVE_AND_RUST_METADATA_PASS_RAW_RECEIPTS_PENDING"
+    "outcome": "RAW_METADATA_RECONCILED_COMPONENT_ACQUISITION_PREPARED_OWNER_EXECUTION_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1371,6 +1411,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f1ab198fb8c59528283a07f246dda46be6f26da1",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "b0bdbcc5167dbbe113c746ff150a1dd6cdee7547",
         "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
       },
@@ -1445,6 +1490,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8ace9bc22e1a63cdae6157fb4d91939687b05ff3",
+        "anchor": "29-november--final-rust-metadata-reconciliation-and-bounded-component-acquisition",
+        "start_line": 1982,
+        "end_line": 1984
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "d4fc213af76d3fabb3b843c5f00ef36f9d9e2140",
