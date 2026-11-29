@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-    "parent_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
-    "previous_snapshot_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
-    "scope": "Approved exact consolidated batch write-ahead; not issued.",
-    "state": "PREPARED",
+    "parent_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+    "previous_snapshot_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+    "scope": "Exact one-use consolidated validation issued; Windows checkout complete, profile running, Linux receipt gated; terminal evidence pending.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
     "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact one-use workflow, reconcile terminal batch and disarm; no retry.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile run 46239897930 attempt 1; verify Windows and conditional Linux job terminal receipts and budgets, record actual qualifying evidence or failures, restore exact disarmed workflow, consume approval. No retry or replay.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -303,7 +303,7 @@
       }
     },
     "consolidated_execution": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "base": "39e6c5a87f262a2b2e8dae343ba86be565aef71a",
       "base_tree": "cfd537237c4a02e26679123d508e341710ac8326",
       "candidate": "85fa1307fc215549c4507245afde187480944560",
@@ -347,12 +347,17 @@
         "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
         "start_line": 1814,
         "end_line": 1816
-      }
+      },
+      "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+      "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
+      "run_id": 46239897930,
+      "windows_job_id": 141274093492,
+      "attempt": 1
     }
   },
   "operation": {
     "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
     "scope": "Exact consolidated Windows then Linux functional validation",
     "intended_paths": [
@@ -370,7 +375,11 @@
     "reconcile_before_retry": true,
     "activation_message": "ci(c5): execute consolidated geometry validation [C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129]",
     "source_sha": "85fa1307fc215549c4507245afde187480944560",
-    "attempt": 1
+    "attempt": 1,
+    "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+    "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
+    "run_id": 46239897930,
+    "windows_job_id": 141274093492
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -378,7 +387,7 @@
     "restricted_active": [
       {
         "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "85fa1307fc215549c4507245afde187480944560",
         "scope": "One exact batch, Windows 44 min then Linux 45 min gated by successful Windows receipt; 178 GET/457977439 body/131072 publisher cap, conditional exact Chrome route, zero retries",
         "owner_authority_ref": {
@@ -388,7 +397,11 @@
           "start_line": 1818,
           "end_line": 1820
         },
-        "reconcile_before_retry": true
+        "reconcile_before_retry": true,
+        "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+        "run_id": 46239897930,
+        "windows_job_id": 141274093492,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 82,
@@ -427,7 +440,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46239897930,
+      "sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+      "status": "IN_PROGRESS",
+      "scope": "Exact attempt-1 consolidated Windows then Linux; Windows job 141274093492, Linux gated, terminal receipts pending."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
