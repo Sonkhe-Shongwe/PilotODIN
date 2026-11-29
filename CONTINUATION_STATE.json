@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HDP-01-PREPARATION-20261129",
-    "parent_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
-    "previous_snapshot_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
-    "scope": "Prepared proposed temporary hybrid C5 protocol and finite consolidated mandate; no execution grant or policy adoption.",
-    "state": "RECONCILED",
+    "operation_id": "C5-HDP-01-INITIAL-20261129",
+    "parent_sha": "e0545eebc5bfd547f6895e4e9324a6d3664a1af0",
+    "previous_snapshot_sha": "e0545eebc5bfd547f6895e4e9324a6d3664a1af0",
+    "scope": "HDP policy adopted; exact initial independent profiles prepared and reservation written ahead.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "260c11546e68103023405385c061073657baab14",
-      "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
-      "start_line": 1826,
-      "end_line": 1828
+      "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
+      "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
+      "start_line": 1830,
+      "end_line": 1832
     }
   },
   "product": {
@@ -133,15 +133,31 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
-    "blocker": "Owner adoption of exact temporary C5-HDP-01 mandate required; previous Windows Pillow delivery refusal remains unresolved. Public repository cannot host internal-only reusable artifacts.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Seek one explicit adoption of exact C5-HDP-01 proposal 62887c5c7de60277751b3b833dc2d1e337cdb8cc; independent hosted profiles, early exact Pillow acquisition with numeric diagnostics, same-job verified wheelhouse, initial plus one qualifying technical replacement per platform, finite caps and expiry. Then implement narrow QA/runner changes, verify pure controls and exact write-ahead/activation under that mandate. No public or cross-job artifact transfer, no local device or unapproved input changes.",
+    "status": "PREPARED",
+    "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
+    "blocker": "",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate initial exact independent profiles with one-use guard; reconcile both actual terminal outcomes and disarm; apply only qualifying technical correction within remaining mandate.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
+        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
+        "start_line": 1830,
+        "end_line": 1832
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
+        "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
+      },
+      {
+        "path": "docs/C5_HDP_INITIAL_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "48be1a6e594446ed23aee4e35ed02ed704e4f3f7"
+      },
       {
         "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
         "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
@@ -188,14 +204,14 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope",
         "start_line": 3,
         "end_line": 13
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01"
       },
       {
@@ -383,17 +399,17 @@
       "acceptance": "NO_NEW_CREDIT"
     },
     "hybrid_protocol": {
-      "status": "PREPARED_PROPOSED_NOT_ACTIVE",
+      "status": "ACTIVE_APPROVED_INITIAL_PREPARED",
       "proposal": {
         "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
         "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
       },
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "260c11546e68103023405385c061073657baab14",
-        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
-        "start_line": 1826,
-        "end_line": 1828
+        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
+        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
+        "start_line": 1830,
+        "end_line": 1832
       },
       "baseline": {
         "candidate": "85fa1307fc215549c4507245afde187480944560",
@@ -426,28 +442,88 @@
         "cross_job": "HELD_PRIVATE_DESTINATION_AND_RIGHTS_APPROVAL",
         "same_job": "EXISTING_VERIFIED_SCRATCH_WHEELHOUSE_ONLY"
       },
-      "implementation": "NOT_STARTED",
-      "execution": "NOT_AUTHORISED"
+      "implementation": "EXACT_CANDIDATE_PREPARED_PURE_HELPER_3_PASS",
+      "execution": "PREPARED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
+        "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
+      },
+      "initial": {
+        "candidate": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+        "tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+        "base": "46ac3ff0efe18fa81deb7ff4cab994e091a9f734",
+        "generation": "46ac3ff0efe18fa81deb7ff4cab994e091a9f734000000000000000000000000",
+        "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition_blob": "a7bf119643b765332410ff7a0474ac051babbf63",
+        "draft": {
+          "path": "docs/C5_HDP_INITIAL_BOUND_DRAFT_2026-11-29.yml",
+          "blob_sha": "48be1a6e594446ed23aee4e35ed02ed704e4f3f7"
+        },
+        "operation_id": "C5-HDP-01-INITIAL-20261129",
+        "reserved": {
+          "windows_jobs": 1,
+          "linux_jobs": 1,
+          "job_minutes": 89,
+          "gets": 178,
+          "archive_and_conditional_chrome_body_bytes": 457846367,
+          "publisher_response_max_bytes": 131072
+        },
+        "pure_controls": {
+          "passed": 3,
+          "total": 3,
+          "helper_blob": "c067cf8c8d674e43ee298b98862e64b6b1cecc1a",
+          "test_blob": "a8a7ad183a2b124b5b455e56f4de7489f107eeca"
+        }
+      },
+      "remaining_after_initial": {
+        "windows_jobs": 1,
+        "linux_jobs": 1,
+        "job_minutes": 89,
+        "gets": 178,
+        "archive_and_conditional_chrome_body_bytes": 457846367,
+        "publisher_response_max_bytes": 131072
+      }
     }
   },
   "operation": {
-    "id": "C5-HDP-01-PREPARATION-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "ddbadf16f8d09751b20d1fba7c6f9dfc64105cd3",
-    "outcome": "Proposal prepared; public repo excludes cross-job artifact custody; original acceptance and authority unchanged.",
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "260c11546e68103023405385c061073657baab14",
-      "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
-      "start_line": 1826,
-      "end_line": 1828
+    "id": "C5-HDP-01-INITIAL-20261129",
+    "state": "PREPARED",
+    "starting_sha": "e0545eebc5bfd547f6895e4e9324a6d3664a1af0",
+    "scope": "C5-HDP-01 initial independent Windows/Linux jobs",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+    ],
+    "authority_ref": {
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
+      "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
     },
-    "reconcile_before_retry": false
+    "expected_evidence": "Both exact attempt-1 terminal profile receipts or actual refusal, match original predicates and source, reconcile each job and disarm.",
+    "recovery": "Check exact activation and runs, reconcile no replay; only bounded proven technical replacements per mandate.",
+    "reconcile_before_retry": true,
+    "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+    "activation_message": "ci(c5): execute independent HDP initial profiles [C5-HDP-01-INITIAL-20261129]",
+    "attempt": 1
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
-    "preparation_only": "Owner approved temporary C5-HDP-01 preparation only; exact proposal in task.hybrid_protocol. BE-030 exact generated geometry method remains approved, native equivalence pending. No standing execution grant, no live policy amendment, cross-job custody, owner-device access or product integration. Prior exact preparation decisions and boundaries retained.",
-    "restricted_active": [],
+    "preparation_only": "C5-HDP-01 active only within explicit owner-adopted exact proposal and its finite bounds; outside that scope no new standing authority. Earlier approvals consumed. No storage, owner device, production/native product/model/phase advance.",
+    "restricted_active": [
+      {
+        "id": "C5-HDP-01",
+        "state": "APPROVED",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
+          "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
+        },
+        "scope": "Exact adopted proposal, initial two independent jobs reserved; one qualifying technical replacement per platform only; finite caps/expiry, no storage or transfer retries",
+        "expires_utc": "2026-12-06T08:00:00Z",
+        "reserved_operation": "C5-HDP-01-INITIAL-20261129",
+        "reconcile_before_retry": true
+      }
+    ],
     "consumed_disarmed_count": 83,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
@@ -576,11 +652,19 @@
       {
         "sha": "85fa1307fc215549c4507245afde187480944560",
         "scope": "Held exact consolidated Windows/Linux execution source; no execution authority, zero runs."
+      },
+      {
+        "sha": "46ac3ff0efe18fa81deb7ff4cab994e091a9f734",
+        "scope": "Disarmed HDP independent scheduling and Pillow observation, pure helper controls 3/3."
+      },
+      {
+        "sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+        "scope": "Exact initial independent HDP execution candidate."
       }
     ]
   },
   "remaining_risks": [
-    "C5-HDP-01 proposed for independent validation and early Pillow diagnosis; owner adoption required. Public repo and internal-use-only dispositions exclude cross-job artifact upload until separately reviewed private destination and rights. Prior Windows transport refusal unresolved; Linux not tested. All eight C5 rows unchanged.",
+    "HDP initial exact independent profiles prepared; Pillow delivery identity unresolved until actual run, BE-030 corrected native pending. All original acceptance unchanged.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -595,29 +679,34 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
+        "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope",
         "start_line": 3,
         "end_line": 13
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "27-november-2026--owner-approved-consolidated-c5-development-preparation-and-engineering-autonomy"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "27-november-2026--owner-approved-github-only-development-installation-and-bounded-technical-autonomy"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6d0af7b951106594c1f48efa1391553c79e20d09",
+        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
         "anchor": "27-november-2026--owner-approved-bounded-technical-retry-rule"
       },
       {
@@ -639,6 +728,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
+        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
+        "start_line": 1830,
+        "end_line": 1832
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "260c11546e68103023405385c061073657baab14",
