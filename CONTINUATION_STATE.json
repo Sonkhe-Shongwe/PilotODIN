@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-STAGE-A-PDFIUM-NOTICES-20261129",
-    "parent_sha": "eec212ae2c321684361f84b75771b4350b0f9f11",
-    "previous_snapshot_sha": "eec212ae2c321684361f84b75771b4350b0f9f11",
-    "scope": "Reconcile owner-reported PDFium notice refusal; correct local primary filename handling and preserve staged wheels.",
+    "operation_id": "C5-LOCAL-STAGE-A-PASS-20261129",
+    "parent_sha": "bd4f8dbfc1b6b809dcfb4f4f6bad717fb11e42c3",
+    "previous_snapshot_sha": "bd4f8dbfc1b6b809dcfb4f4f6bad717fb11e42c3",
+    "scope": "Owner-reported successful local Stage A; exact summary reconciliation; no acceptance substitution.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-      "anchor": "29-november--local-stage-a-pdfium-primary-notice-correction",
-      "start_line": 1906,
-      "end_line": 1908
+      "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+      "anchor": "29-november--owner-local-stage-a-functional-success",
+      "start_line": 1910,
+      "end_line": 1912
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Prior PDFium notice filename refusal before installation; corrected precise notice handling and recovery ready; owner runtime result pending.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and invokes py -3 dev.py c5-stage-a once. Reverify eight prior wheels and clean source, preserve stage-a-r2, run stage-a-r3, fetch only pytest after PDFium verification. Report terminal result; stop on any error.",
+    "blocker": "Local Stage B runner preparation and elevated execution scope decision remain; Linux/hosted evidence outstanding.",
+    "next_action_kind": "ENGINEERING_ACTION",
+    "next_action": "Prepare original local Stage B, reusing exact Stage A receipt and graph, 41 additional reviewed wheels, original selectors and staged checks. For owner execution in elevated terminal obtain explicit Stage B scope approval; no implicit privilege expansion or acceptance substitution.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+        "anchor": "29-november--owner-local-stage-a-functional-success",
+        "start_line": 1910,
+        "end_line": 1912
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
@@ -949,7 +956,7 @@
       }
     },
     "local_stage_a": {
-      "status": "READY_OWNER_NOTICE_RECOVERY",
+      "status": "OWNER_REPORTED_PASS",
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
       "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
@@ -964,10 +971,10 @@
       "command": "py -3 dev.py c5-stage-a",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-        "anchor": "29-november--local-stage-a-pdfium-primary-notice-correction",
-        "start_line": 1906,
-        "end_line": 1908
+        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+        "anchor": "29-november--owner-local-stage-a-functional-success",
+        "start_line": 1910,
+        "end_line": 1912
       },
       "prior_attempt": "OWNER_REPORTED_SEVEN_WHEELS_VERIFIED_STAGED_PRIMARY_NOTICE_MISSING",
       "recovery_directory": "stage-a-r3",
@@ -975,49 +982,39 @@
         "source_assertions": 10,
         "passed": 10,
         "windows_runtime": "NOT_EXECUTED"
-      }
+      },
+      "result": {
+        "status": "LOCAL_STAGE_A_PASS_NOT_HOSTED_ACCEPTANCE",
+        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+        "profile": "windows-x64-cp311-source-test",
+        "native_sha256": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29",
+        "verified_wheels": 9,
+        "collected": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "collection_seconds": 0.41,
+      "test_seconds": 0.6,
+      "verification": "Printed owner screenshot summary matched pinned identities; local receipt files not independently read"
     }
   },
   "operation": {
-    "id": "C5-LOCAL-STAGE-A-PDFIUM-NOTICES-20261129",
+    "id": "C5-LOCAL-STAGE-A-PASS-20261129",
     "state": "RECONCILED",
-    "starting_sha": "eec212ae2c321684361f84b75771b4350b0f9f11",
-    "scope": "Reconcile owner-reported PDFium notice refusal; correct local primary filename handling and preserve staged wheels.",
-    "entries": [
-      {
-        "path": "dev.py",
-        "sha": "c779504a201bcd643048b2e43c4d92dc832f15fb",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "tools/c5_local_stage_a.py",
-        "sha": "7c4478584967970acf3761c1d2a4e7af00adf87b",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "f3bc58f24d93e09e73c7b20763ec8dfe6a047812",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-        "mode": "100644",
-        "type": "blob"
-      }
-    ],
+    "starting_sha": "bd4f8dbfc1b6b809dcfb4f4f6bad717fb11e42c3",
+    "scope": "Owner-reported successful local Stage A; exact summary reconciliation; no acceptance substitution.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-      "anchor": "29-november--local-stage-a-pdfium-primary-notice-correction",
-      "start_line": 1906,
-      "end_line": 1908
+      "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+      "anchor": "29-november--owner-local-stage-a-functional-success",
+      "start_line": 1910,
+      "end_line": 1912
     },
-    "outcome": "OWNER_REPORTED_SEVEN_VERIFIED_WHEELS_PDFIUM_NOTICE_REFUSAL; EXACT_PRIMARY_NOTICE_CORRECTION_PREPARED"
+    "outcome": "LOCAL_STAGE_A_19_OF_19_OWNER_REPORTED_PASS_IDENTITIES_MATCH; NO_HOSTED_ACCEPTANCE_CREDIT"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1293,6 +1290,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+        "anchor": "29-november--owner-local-stage-a-functional-success",
+        "start_line": 1910,
+        "end_line": 1912
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
