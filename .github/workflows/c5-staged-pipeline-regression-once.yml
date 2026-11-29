@@ -1,11 +1,60 @@
-name: C5 staged pipeline source regression (disarmed)
+# One-use Standard Development Mandate: source build and original functional validation; no replay.
+name: C5 source build and consolidated functional validation
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+  C5_EXECUTION_SOURCE_SHA: "159074f947e3634822529165c592888cf95a7b62"
+  C5_GENERATION: "6ab623302cb25e18ab88853fddcfc0815f90ad62000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '2a7c5c059e65a9d4b343776a5781a867bde5ce1d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 100
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "159074f947e3634822529165c592888cf95a7b62"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Windows profile
+        id: functional
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne '159074f947e3634822529165c592888cf95a7b62') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '4e23f1b133595923fecdc8622381be9eddf71afa') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
+          exit $LASTEXITCODE
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '2a7c5c059e65a9d4b343776a5781a867bde5ce1d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "159074f947e3634822529165c592888cf95a7b62"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Linux profile
+        id: functional
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = '159074f947e3634822529165c592888cf95a7b62'
+          test "$(git rev-parse 'HEAD^{tree}')" = '4e23f1b133595923fecdc8622381be9eddf71afa'
+          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test

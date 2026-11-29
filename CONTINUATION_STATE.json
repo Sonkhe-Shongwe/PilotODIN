@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-    "parent_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
-    "previous_snapshot_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
-    "scope": "Write-ahead for one same-job source build and original functional validation per platform.",
-    "state": "PREPARED"
+    "parent_sha": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
+    "previous_snapshot_sha": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
+    "scope": "One-use source build and existing functional validation activation; outcome not yet known.",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -126,11 +126,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "Hosted handoff unavailable; source build implementation now exists, but builder-tool lock, actual source-built output and existing pipeline binding not yet established.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Execute and reconcile exactly the one prepared independent source-build plus functional batch; no repeat activation.",
+    "next_action": "Reconcile the single source-build and functional workflow run. Do not replay or claim completion until actual terminal results.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -710,7 +710,7 @@
           "start_line": 1860,
           "end_line": 1864
         },
-        "execution": "PREPARED",
+        "execution": "ISSUED",
         "candidate": "159074f947e3634822529165c592888cf95a7b62",
         "tree": "4e23f1b133595923fecdc8622381be9eddf71afa",
         "bounds": {
@@ -740,7 +740,7 @@
   },
   "operation": {
     "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "6ab623302cb25e18ab88853fddcfc0815f90ad62",
     "scope": "Compile corrected Pillow in the same job then run retained C5 selectors. Explicit owner: lets compile and execute then. Standard Development Mandate; no old HDP replacement.",
     "intended_paths": [
@@ -781,7 +781,9 @@
     },
     "expected_evidence": "Actual compiled wheel and native linkage/feature output, then original Stage A/B and full platform functional receipts; preserve terminal failure if any.",
     "recovery": "Only one exact push activation with this prepared commit as event.before; on any unknown result inspect exact HEAD and run, never replay. Disarm exact owned workflow once reconciled. No acceptance before actual evidence.",
-    "reconcile_before_retry": true
+    "reconcile_before_retry": true,
+    "activation_parent": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
+    "activation_message": "ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -845,7 +847,7 @@
   "pending_operations": [
     {
       "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-      "state": "PREPARED",
+      "state": "ISSUED",
       "candidate": "159074f947e3634822529165c592888cf95a7b62",
       "workflow": ".github/workflows/c5-staged-pipeline-regression-once.yml"
     }
