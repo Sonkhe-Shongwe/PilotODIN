@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-    "parent_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-    "previous_snapshot_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-    "scope": "Exact one-use consolidated validation issued; Windows checkout complete, profile running, Linux receipt gated; terminal evidence pending.",
-    "state": "ISSUED",
+    "parent_sha": "dba60b76541113ad13f57b9d47cad29f26b0e99c",
+    "previous_snapshot_sha": "dba60b76541113ad13f57b9d47cad29f26b0e99c",
+    "scope": "Terminal consolidated batch failure before Stage A tests; exact workflow restored, grant consumed, failure evidence preserved.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
-      "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
-      "start_line": 1818,
-      "end_line": 1820
+      "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
+      "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
+      "start_line": 1822,
+      "end_line": 1824
     }
   },
   "product": {
@@ -133,15 +133,26 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
-    "blocker": "",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile run 46239897930 attempt 1; verify Windows and conditional Linux job terminal receipts and budgets, record actual qualifying evidence or failures, restore exact disarmed workflow, consume approval. No retry or replay.",
+    "blocker": "Windows Pillow redirected GET refused with curl exit 63 before any tests; original exact artifact delivery not verified in this run. No retry on transport refusal under this grant.",
+    "next_action_kind": "PREPARE",
+    "next_action": "Use retained Pillow delivery evidence to identify smallest concrete transport/identity correction or exact bounded publisher observation; no extra acquisition or replay until fresh authority. Keep original pins, security and acceptance criteria. Then complete consolidated validation under exact approved scope.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
+        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
+        "start_line": 1822,
+        "end_line": 1824
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
+        "blob_sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
@@ -303,7 +314,7 @@
       }
     },
     "consolidated_execution": {
-      "status": "ISSUED_IN_PROGRESS",
+      "status": "TERMINAL_FAILURE_CONSUMED_DISARMED",
       "base": "39e6c5a87f262a2b2e8dae343ba86be565aef71a",
       "base_tree": "cfd537237c4a02e26679123d508e341710ac8326",
       "candidate": "85fa1307fc215549c4507245afde187480944560",
@@ -342,22 +353,28 @@
       },
       "verification": "Complete exact tree/blob comparison; original manifest JSON identical except approved overlay; exact disposition scope unchanged except bindings; 86 archive uses per platform; no new execution; adjusted reporter tests not run.",
       "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
-        "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
-        "start_line": 1814,
-        "end_line": 1816
+        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
+        "blob_sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632"
       },
       "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
       "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
       "run_id": 46239897930,
       "windows_job_id": 141274093492,
-      "attempt": 1
+      "attempt": 1,
+      "linux_job_id": 141274185486,
+      "windows": "PILLOW_TRANSPORT_SIZE_REFUSAL_BEFORE_STAGE_A_TESTS",
+      "linux": "SKIPPED",
+      "actual_accepted_archives": 4,
+      "actual_accepted_archive_bytes": 2123887,
+      "requests_inferred": 6,
+      "failed_transfer_bytes": "UNKNOWN",
+      "cleanup": "NO_TERMINAL_RECEIPT",
+      "acceptance": "NO_NEW_CREDIT"
     }
   },
   "operation": {
     "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "b7a049dec1e137147b1007dc6161edab4a28fd65",
     "scope": "Exact consolidated Windows then Linux functional validation",
     "intended_paths": [
@@ -372,39 +389,28 @@
     },
     "expected_evidence": "Exact attempt 1, qualifying Windows and Linux terminal receipts with original tests, bounds and cleanup or actual failure.",
     "recovery": "Inspect activation and run before action; no replay; disarm on expected live HEAD and reconcile.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "activation_message": "ci(c5): execute consolidated geometry validation [C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129]",
     "source_sha": "85fa1307fc215549c4507245afde187480944560",
     "attempt": 1,
     "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
     "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
     "run_id": 46239897930,
-    "windows_job_id": 141274093492
+    "windows_job_id": 141274093492,
+    "outcome": "WINDOWS_PILLOW_TRANSPORT_SIZE_REFUSAL_LINUX_SKIPPED; no tests executed; grant consumed/disarmed.",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
+      "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
+      "start_line": 1822,
+      "end_line": 1824
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
     "preparation_only": "Owner approved exact BE-030 geometry evidence method for the generated synthetic test only, and consolidated batch preparation; see current receipt. No standing execution grant, no live test integration or native equivalence yet. Earlier exact preparation approvals and boundaries preserved at context.compaction_archive and owning decisions. DEV-VM-01/C-D09 scope binding; parked DLA/V2/G2/E2/R06 not current C5 tasks.",
-    "restricted_active": [
-      {
-        "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-        "state": "ISSUED",
-        "source_sha": "85fa1307fc215549c4507245afde187480944560",
-        "scope": "One exact batch, Windows 44 min then Linux 45 min gated by successful Windows receipt; 178 GET/457977439 body/131072 publisher cap, conditional exact Chrome route, zero retries",
-        "owner_authority_ref": {
-          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
-          "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
-          "start_line": 1818,
-          "end_line": 1820
-        },
-        "reconcile_before_retry": true,
-        "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-        "run_id": 46239897930,
-        "windows_job_id": 141274093492,
-        "attempt": 1
-      }
-    ],
-    "consumed_disarmed_count": 82,
+    "restricted_active": [],
+    "consumed_disarmed_count": 83,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -423,31 +429,24 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "82 consumed/disarmed; zero active restricted approvals and zero pending runs/operations. Latest run 46236260867 diagnostic-only success; original BE-030 1 pass/1 fail, physical page-three geometry observed, two newline predicates false; no acceptance or method adoption. Conservative cumulative 169 GET/307014496 archive bytes/327680 publisher cap; no replay or budget transfer. C1/C2 and OWNED_RESOURCE_ENABLED remain false; no fallback or security weakening. C-D09/DEV-VM-01 and exact retry bounds binding. Prior privileged/cgroup failures and cleanup uncertainty retained in immutable pre-compaction state; no renewed assurance workstream. Owner-local uninspected/preserved, Codespace stop/consumed-variable cleanup unverified. Installer frozen, no phase/release advance.",
+    "guards": "83 consumed/disarmed; zero active/pending. Latest consolidated run 46239897930 Windows Pillow size-limit refusal (curl 63) before tests; Linux skipped; no retries. Conservative cumulative grant caps 347 GET/764991935 archive and conditional Chrome body bytes/458752 publisher cap, not actual consumption. Prior diagnostic and original failure preserved. C1/C2 and OWNED_RESOURCE_ENABLED false; no fallback, security weakening, transfer or replay. C-D09/DEV-VM-01 scope binding. Prior privileged/cgroup failures and cleanup uncertainty preserved; owner-local uninspected, Codespace stop/consumed-variable cleanup unverified. Installer frozen; no phase/release advance.",
     "last_consumed": {
-      "id": "C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129",
-      "source_sha": "3afcce96fa9701afc724be64e240d126555246d8",
-      "activation_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
-      "run_id": 46236260867,
-      "job_id": 141262852595,
-      "outcome": "DIAGNOSTIC_SUCCESS_ORIGINAL_TEST_FAILURE",
+      "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
+      "source_sha": "85fa1307fc215549c4507245afde187480944560",
+      "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+      "run_id": 46239897930,
+      "job_id": 141274093492,
+      "outcome": "WINDOWS_PILLOW_TRANSPORT_SIZE_REFUSAL_LINUX_SKIPPED; no tests executed; grant consumed/disarmed.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "94292a424ef983c71ac0362287b283dc9d6e35c3",
-        "anchor": "29-november--be-030-diagnostic-proves-header-extraction-mismatch-on-windows",
-        "start_line": 1806,
-        "end_line": 1808
+        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
+        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
+        "start_line": 1822,
+        "end_line": 1824
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46239897930,
-      "sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-      "status": "IN_PROGRESS",
-      "scope": "Exact attempt-1 consolidated Windows then Linux; Windows job 141274093492, Linux gated, terminal receipts pending."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -543,7 +542,7 @@
     ]
   },
   "remaining_risks": [
-    "BE-030 exact generated geometry method approved, native equivalence pending; exact consolidated batch 85fa1307fc215549c4507245afde187480944560 held for fresh bounded approval. Original failure preserved; all eight C5 rows and Windows/Linux validation/integration remain required.",
+    "BE-030 geometry method approved, native equivalence pending. Consolidated run 46239897930 failed before Stage A tests at exact Pillow redirected transport size limit; Linux skipped. Identify material delivery issue without changing integrity guard or replaying; fresh exact authority required for acquisition. All original eight C5 rows and consolidated Windows/Linux validation remain required.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -602,6 +601,17 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
+        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
+        "start_line": 1822,
+        "end_line": 1824
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
+        "blob_sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
