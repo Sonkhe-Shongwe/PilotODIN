@@ -1,11 +1,28 @@
-name: C5 staged pipeline source regression (disarmed)
+name: C5 direct curl framing source regression
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '97e7a73499342e6d782471b2fda30cdd2b0e4908' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): verify corrected curl framing without acquisition [C5-CURL-FRAMING-SOURCE-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 5
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '974d8221d4f9635c574c6f1c6862428fdebb5db7'
+          persist-credentials: false
+      - name: Generated response framing and refusal tests
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne '974d8221d4f9635c574c6f1c6862428fdebb5db7') { throw 'GIT_HEAD_MISMATCH' }
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '36b9e96c2ff611c279bbbf3e2eb07e286bd885ed') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m unittest -v qa.c5_managed_dev.test_functional_driver.DirectCurlResponseTest
+          exit $LASTEXITCODE
