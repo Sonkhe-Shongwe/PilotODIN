@@ -82,6 +82,11 @@ def verify_tools(root):
     return rust, pwsh
 
 
+def live_status_ok(raw):
+    allowed = {b'?? PilotODIN-dev-backup-20261129-124943/', b'?? frontend/src-tauri/gen/'}
+    return set(raw.splitlines()) <= allowed
+
+
 def main():
     global STAGE
     need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "LOCAL_WINDOWS_ONLY")
@@ -89,7 +94,15 @@ def main():
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root, "LOCAL_ROOT")
     for folder in (root, *root.parents):
         ordinary_dir(folder)
-    stage = root / "final-regression"
+    prior = root / "final-regression"
+    ordinary_dir(prior)
+    need({p.name for p in prior.iterdir()} == {"diagnostic.txt"}, "PRIOR_REGRESSION_OUTPUT_SET")
+    prior_log = prior / "diagnostic.txt"
+    st = plain(prior_log)
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and 0 < st.st_size <= 1048576, "PRIOR_DIAGNOSTIC_IDENTITY")
+    need(hashlib.sha256(prior_log.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+         == "da6f384dbeab6c922b4eeecf5f9ef7bd893f5480ac1e8e13f069d153efb7cc70", "PRIOR_DIAGNOSTIC_HASH")
+    stage = root / "final-regression-r2"
     need(not stage.exists() and not stage.is_symlink(), "FINAL_STAGE_EXISTS; PRESERVE")
     stage.mkdir()
     STAGE = stage
@@ -101,7 +114,10 @@ def main():
     need(git is not None, "GIT_UNAVAILABLE")
     need(run((git, "branch", "--show-current"), a.ROOT).decode().strip()
          == "feature/live-dev-workspace-20261023", "WRONG_BRANCH")
-    need(not run((git, "status", "--porcelain"), a.ROOT).strip(), "LIVE_CHECKOUT_NOT_CLEAN")
+    status = run((git, "status", "--porcelain=v1", "--untracked-files=normal"), a.ROOT)
+    need(live_status_ok(status), "LIVE_CHECKOUT_UNREVIEWED_CHANGES")
+    front.record("Live checkout status", "Only the two previously observed untracked paths may remain; their contents are not used.")
+    print("Live checkout verified; existing untracked directories preserved", flush=True)
     rust, pwsh = verify_tools(root)
     print("780 extracted files and reviewed executable identities verified", flush=True)
     node, _ = front.verify_toolchain(root)

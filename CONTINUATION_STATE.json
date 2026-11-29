@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FINAL-REGRESSION-READY-20261129",
-    "parent_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
-    "previous_snapshot_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
-    "scope": "Record owner-reported extraction success and prepare original isolated Windows final regression.",
+    "operation_id": "C5-LOCAL-FINAL-REGRESSION-PREFLIGHT-RECOVERY-20261129",
+    "parent_sha": "edceea551919dd312795a93a870852815e22351d",
+    "previous_snapshot_sha": "edceea551919dd312795a93a870852815e22351d",
+    "scope": "Reconcile preflight refusal and preserve exact untracked paths while retaining isolated source checks.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
-      "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
-      "start_line": 1990,
-      "end_line": 1992
+      "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
+      "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
+      "start_line": 1994,
+      "end_line": 1996
     }
   },
   "product": {
@@ -135,14 +135,26 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local runtime identity and eight original final regression results pending; consolidated hosted corrections and independent Linux/hosted acceptance remain.",
+    "blocker": "Owner-local final regression runtime pending after preflight correction; consolidated hosted corrections and independent Linux/hosted evidence outstanding.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-regression once; verify exact retained toolchain and prior receipts, run eight original local Windows checks. Upload final-regression/diagnostic.txt and summary.json if generated. Stop on first refusal; preserve all stages, no retry without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-final-regression once; preserve both observed untracked directories, reconcile prior diagnostic, use fresh final-regression-r2 and unchanged eight local checks. Upload final-regression-r2/diagnostic.txt and summary.json if generated. Stop on refusal; no retry without reconciliation.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
+        "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
+        "start_line": 1994,
+        "end_line": 1996
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c922f1d679bf6b911de327903630aa58bc94aead",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
@@ -1194,7 +1206,7 @@
           }
         },
         "preparation": {
-          "status": "LOCAL_RUNNER_READY_OWNER_EXECUTION",
+          "status": "LOCAL_RECOVERY_RUNNER_READY_OWNER_EXECUTION",
           "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
           "keys": [
             "windows:dev-compatibility",
@@ -1208,23 +1220,36 @@
           ],
           "receipt": {
             "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-            "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
-            "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
-            "start_line": 1990,
-            "end_line": 1992
+            "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
+            "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
+            "start_line": 1994,
+            "end_line": 1996
           },
           "command": "py -3 dev.py c5-final-regression",
-          "directory": "final-regression",
-          "helper_sha": "1da3e709eb797859ff4e720bb33a0b3ba7257891",
+          "directory": "final-regression-r2",
+          "helper_sha": "b8e688e09a806604b253e1c1d5245f503bb3ab3d",
           "static_checks": {
             "passed": 8,
             "total": 8
           },
-          "runtime": "NOT_EXECUTED",
+          "runtime": "PRIOR_PREFLIGHT_REFUSED_ZERO_REGRESSION_COMMANDS",
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-            "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
+            "blob_sha": "c922f1d679bf6b911de327903630aa58bc94aead",
             "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+          },
+          "recovery": {
+            "prior_directory": "final-regression",
+            "prior_diagnostic_text_sha256": "da6f384dbeab6c922b4eeecf5f9ef7bd893f5480ac1e8e13f069d153efb7cc70",
+            "prior_diagnostic_sha256": "a76794ef85b7197ec5fd4fc0f90308825c5cc3d667e22fe2c0a7ff4035a7c315",
+            "allowed_untracked": [
+              "PilotODIN-dev-backup-20261129-124943/",
+              "frontend/src-tauri/gen/"
+            ],
+            "synthetic_status_cases": 9,
+            "disposable_git_checks": 2,
+            "completed_regression_commands": 0,
+            "windows_runtime": "NOT_EXECUTED"
           }
         }
       },
@@ -1243,45 +1268,39 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FINAL-REGRESSION-READY-20261129",
+    "id": "C5-LOCAL-FINAL-REGRESSION-PREFLIGHT-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "542b6b6be300616fbd51921f5a211def875c25b5",
-    "scope": "Record owner-reported extraction success and prepare original isolated Windows final regression.",
+    "starting_sha": "edceea551919dd312795a93a870852815e22351d",
+    "scope": "Reconcile preflight refusal and preserve exact untracked paths while retaining isolated source checks.",
     "entries": [
       {
         "path": "tools/c5_local_final_regression.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "1da3e709eb797859ff4e720bb33a0b3ba7257891"
-      },
-      {
-        "path": "dev.py",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "34d384a61f1a8ba785a94d1eb8965f3db431e126"
+        "sha": "b8e688e09a806604b253e1c1d5245f503bb3ab3d"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "e40cbc1a4ba79667af20ef0f691451a16254da87"
+        "sha": "c922f1d679bf6b911de327903630aa58bc94aead"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "26cec570c18cf5b429aa90fabf77394db9613755"
+        "sha": "c75e60bbfc5033eb00244b47412c3397f437fd07"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
-      "anchor": "29-november--owner-reported-toolchain-extraction-and-original-windows-final-regression-preparation",
-      "start_line": 1990,
-      "end_line": 1992
+      "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
+      "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
+      "start_line": 1994,
+      "end_line": 1996
     },
-    "outcome": "OWNER_REPORTED_780_FILES_AND_TWO_TOOL_HASHES_MATCH_8_STATIC_CHECKS_PASS_RUNTIME_PENDING"
+    "outcome": "ZERO_REGRESSION_COMMANDS_EXECUTED_BOUNDED_RECOVERY_PREPARED_9_SYNTHETIC_2_GIT_CHECKS_PASS"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1474,6 +1493,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c922f1d679bf6b911de327903630aa58bc94aead",
+        "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e40cbc1a4ba79667af20ef0f691451a16254da87",
         "anchor": "29-november-2026--owner-approved-isolated-final-regression-toolchain-acquisition"
       },
@@ -1563,6 +1587,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c75e60bbfc5033eb00244b47412c3397f437fd07",
+        "anchor": "29-november--windows-final-regression-preflight-refusal-and-bounded-untracked-path-recovery",
+        "start_line": 1994,
+        "end_line": 1996
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "26cec570c18cf5b429aa90fabf77394db9613755",
