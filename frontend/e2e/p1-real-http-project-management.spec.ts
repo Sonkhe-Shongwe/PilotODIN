@@ -38,7 +38,7 @@ async function guardBrowser(context:BrowserContext,did:string,eid:string){
    await route.abort('blockedbyclient');return;
   }
   const path=url.pathname.slice(4);
-  const read=path==='/projects'||path==='/projects/manage'||path==='/ai/settings'
+  const read=path==='/projects'||path==='/projects/manage'||path==='/projects/deletion-capability'||path==='/ai/settings'
    ||[did,eid].some(id=>new RegExp('^/projects/'+id+'(?:/(?:live-profile|quality|quality/history|quality/preview|preparation|features|target-opportunities))?$').test(path));
   const impactRead=path==='/projects/'+did+'/deletion-impact'
    && [...url.searchParams.keys()].length===1

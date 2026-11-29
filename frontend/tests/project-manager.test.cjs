@@ -9,7 +9,7 @@ test('new independent Manage projects control opens the accessible dialog',()=>{
  assert.match(shell,/projectManagerOpen&&<ProjectManager/);
  assert.match(manager,/role="dialog" aria-modal="true"/);
 });
-test('only revision-bound reversible metadata changes, no permanent delete',()=>{
+test('revision-bound metadata changes remain separate from confirmed deletion',()=>{
  assert.match(manager,/get<ManagedProject\[]>\('\/projects\/manage'\)/);
  assert.match(manager,/put<ManagedProject>/);
  assert.match(manager,/expected_revision:project.revision/);
@@ -31,11 +31,11 @@ test('escape keyboard focus containment and return, no active Studio reload',()=
 test('read-only impact review is pinned to project revision with no destructive call',()=>{
  assert.match(manager,/deletion-impact\?expected_revision=/);
  assert.match(manager,/get<DeletionImpact>/);
- assert.match(manager,/result\.preview_only!==true\|\|result\.deletion_available!==false/);
+ assert.match(manager,/result\.preview_only!==true\|\|typeof result\.deletion_available!=='boolean'/);
  assert.match(manager,/role="region" aria-label="Deletion impact review"/);
  assert.match(manager,/Permanent deletion is unavailable/);
  assert.match(manager,/onClick=\{\(\)=>void review\(p\)\}/);
- assert.doesNotMatch(manager,/DELETE|method:'DELETE'|deleteProject|purgeProject/);
+ assert.doesNotMatch(manager.slice(manager.indexOf('const review=async'),manager.indexOf('const change=async')),/post<|put<|method:'DELETE'/);
 });
 
 test('remote lifecycle signal has no personal data; backend verification precedes UI updates',()=>{
@@ -91,4 +91,21 @@ test('selector full hit area, hover/focus and wider rename field remain wired',(
  assert.match(selectorCss,/\.po-project-switcher:focus-within\{/);
  assert.match(renameCss,/max-width:440px/);
  assert.match(renameCss,/@media\(max-width:620px\).*\.po-pm-edit input\{flex:1 1 100%;max-width:none\}/s);
+});
+
+test('single and bulk delete share a focused confirmation view and retain both consent gates',()=>{
+ assert.match(manager,/confirming\?<section className="po-pm-confirm"/);
+ assert.match(manager,/:reviewId!==null\?/);
+ assert.match(manager,/onClick=\{\(\)=>void reviewDelete\(\[p\.id\]\)\}/);
+ assert.match(manager,/onClick=\{\(\)=>void reviewDelete\(selected\)\}/);
+ assert.match(manager,/confirmation!=='DELETE'\|\|!irreversible/);
+ assert.match(manager,/confirmation:'DELETE',projects:deleteReview\.map/);
+ assert.match(manager,/expected_revision:p\.revision,linked_sqlite_rows:p\.linked_sqlite_rows/);
+ assert.match(manager,/confirmInput\.current\?\.focus\(\)/);
+ assert.match(manager,/onClick=\{cancelDelete\}/);
+ assert.match(manager,/onDeleted\?\.\(ids\)/);
+ const css=file('project-manager.css');
+ assert.match(css,/\.po-pm-scroll\{[^}]*overflow-y:auto/);
+ assert.doesNotMatch(css,/\.po-pm-(?:confirm|impact)\{[^}]*overflow-y:auto/);
+ assert.match(css,/\.po-pm-dialog>header,\.po-pm-dialog>footer\{flex:0 0 auto/);
 });
