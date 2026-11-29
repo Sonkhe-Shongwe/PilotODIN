@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LEGACY-GEOMETRY-CANDIDATE-CHECKPOINT-20261129",
-    "parent_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
-    "previous_snapshot_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
-    "scope": "Disarmed legacy geometry candidate preserved and independently verified (12/12 pure controls); native evidence remains unavailable.",
+    "operation_id": "C5-BE030-BOUNDED-GEOMETRY-PREPARATION-20261129",
+    "parent_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
+    "previous_snapshot_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
+    "scope": "Exact Windows-only BE-030 diagnostic execution candidate and inert draft prepared; fresh restricted approval required.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
-      "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
-      "start_line": 1790,
-      "end_line": 1792
+      "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
+      "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
+      "start_line": 1794,
+      "end_line": 1796
     }
   },
   "product": {
@@ -135,13 +135,24 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Actual PDFium observation-page list and physical header/row geometry not retained; detached diagnostic candidate passed 12/12 pure tests, but actual native evidence and fresh execution authority absent.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Prepare one exact bounded diagnostic-only execution binding to observe actual generated fixture page list, header/row geometry and original predicate outcomes without modifying the original acceptance test; seek fresh explicit approval before native use/acquisition. If physical co-location is proven, propose equivalent test method for explicit owner approval; if not, correct demonstrated renderer defect. No blind consolidated rerun or acceptance credit.",
+    "blocker": "Actual observation-page list and physical glyph geometry unknown; exact diagnostic-only proposal prepared, fresh one-use native/acquisition approval required.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit fresh approval for exact Windows-only diagnostic source dfec5a53e68808ee793df4dbde51ad1509d070bf, 44 minutes, 51 GETs/93430951 archive bytes/65536 publisher cap, zero retries, then bind live parent and one-use workflow guard, write ahead, execute and reconcile/disarm. No functional acceptance or new evidence method adoption.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
+        "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
+        "start_line": 1794,
+        "end_line": 1796
+      },
+      {
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "a5762ecccfbc95b8e852fbccb3a7f60ef0bd8f84"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
@@ -759,19 +770,48 @@
       ],
       "native": "NOT_EXECUTED",
       "method_adopted": false
+    },
+    "geometry_diagnostic_execution": {
+      "status": "PREPARED_HELD_NO_EXECUTION_AUTHORITY",
+      "base": "bc5f5f519e030896dd2e46a5807a49c868805769",
+      "base_tree": "d5cb71e0c7e4f9c417fed4f67d222c603a269d3f",
+      "candidate": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
+      "tree": "dd8eb1b7eeb2c70d8c81478342bf58859194eb7a",
+      "generation": "bc5f5f519e030896dd2e46a5807a49c868805769000000000000000000000000",
+      "disposition": {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+        "commit": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
+        "blob_sha": "a16ffa5884beff5755461c383ac3bbe7e155e71b"
+      },
+      "draft": {
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "a5762ecccfbc95b8e852fbccb3a7f60ef0bd8f84"
+      },
+      "fixture_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
+      "pure_controls": "6/6 source-copied functions; exact test blob matched; full module not run",
+      "required_authority": {
+        "windows_minutes": 44,
+        "gets": 51,
+        "archive_body_bytes": 93430951,
+        "publisher_response_max_bytes": 65536,
+        "retries": 0,
+        "aggregate_gets": 169,
+        "aggregate_archive_body_bytes": 307014496,
+        "aggregate_publisher_response_max_bytes": 327680
+      }
     }
   },
   "operation": {
-    "id": "C5-LEGACY-GEOMETRY-CANDIDATE-CHECKPOINT-20261129",
+    "id": "C5-BE030-BOUNDED-GEOMETRY-PREPARATION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "878d01ffaae9be319494e79c2864afb0f90282fd",
-    "outcome": "Candidate e79cd8a exact two QA blobs read back; 12/12 standard-library generated controls pass; zero candidate CI runs; no product, workflow, approval or acceptance change.",
+    "starting_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
+    "outcome": "Prepared disarmed base and detached diagnostic-only execution source; six source-copied pure controls passed, exact test blob matched, fixture preserved, no execution/acquisition/acceptance change.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
-      "anchor": "29-november--legacy-pagination-geometry-candidate-preserved",
-      "start_line": 1790,
-      "end_line": 1792
+      "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
+      "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
+      "start_line": 1794,
+      "end_line": 1796
     },
     "reconcile_before_retry": false
   },
@@ -1471,6 +1511,14 @@
       {
         "sha": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
         "scope": "Disarmed two-file exact legacy table geometry diagnostic candidate; independently reproduced 12/12 pure generated controls, no native or CI run; unchanged acceptance, not integrated."
+      },
+      {
+        "sha": "bc5f5f519e030896dd2e46a5807a49c868805769",
+        "scope": "Disarmed exact BE-030 observation transaction; three added QA files; no acquisition or native execution."
+      },
+      {
+        "sha": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
+        "scope": "Detached exact diagnostic-only execution source; original full driver and final regression disarmed; zero candidate runs, fresh exact restricted execution approval required."
       }
     ]
   },
@@ -1593,6 +1641,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
+        "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
+        "start_line": 1794,
+        "end_line": 1796
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "90e3fbcafa41042620c4dce1fd89d035a0648f62",
