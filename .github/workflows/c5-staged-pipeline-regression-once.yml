@@ -1,11 +1,39 @@
-name: C5 staged pipeline source regression (disarmed)
+name: C5 BE-030 bounded geometry observation
+# Exact owner-approved one-use activation; no replay.
+# No Linux, npm, fonts, browser, installer, owner data or acceptance verdict.
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "bc5f5f519e030896dd2e46a5807a49c868805769"
+  C5_EXECUTION_SOURCE_SHA: "3afcce96fa9701afc724be64e240d126555246d8"
+  C5_GENERATION: "bc5f5f519e030896dd2e46a5807a49c868805769000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'c3bb88b66008b5f0cf08ea57b9db4ba8c0a4bd3a' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute bounded BE-030 geometry observation [C5-BE030-IMPORT-CORRECTED-EXECUTION-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 44
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "3afcce96fa9701afc724be64e240d126555246d8"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact generated BE-030 diagnostic
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne '3afcce96fa9701afc724be64e240d126555246d8') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '17d3b410b033b5a1dc447828aef309120ca7e359') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.legacy_geometry_candidate.diagnostic_driver
+          exit $LASTEXITCODE
