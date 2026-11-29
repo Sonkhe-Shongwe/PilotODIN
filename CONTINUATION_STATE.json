@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-WINDOWS-FINAL-PASS-20261129",
-    "parent_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
-    "previous_snapshot_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
-    "scope": "Reconcile uploaded successful Windows regression and route remaining hosted preparation.",
+    "operation_id": "C5-HOSTED-COMPATIBILITY-CONSOLIDATED-20261129",
+    "parent_sha": "019338d3273864dac8ac3e0558412b76572fae54",
+    "previous_snapshot_sha": "019338d3273864dac8ac3e0558412b76572fae54",
+    "scope": "Record detached consolidated hosted compatibility fixes; no activation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
-      "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
-      "start_line": 1998,
-      "end_line": 2000
+      "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
+      "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
+      "start_line": 2002,
+      "end_line": 2004
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Independent hosted and Linux functional evidence outstanding; C5-HDP-01 hold remains, consolidated hosted corrections not yet prepared.",
+    "blocker": "Exact hosted execution binding and new consolidated approval pending; Windows local regression complete; Linux and hosted acceptance outstanding.",
     "next_action_kind": "AGENT_PREPARATION",
-    "next_action": "Prepare the consolidated five demonstrated hosted compatibility corrections on the exact detached source candidate; preserve original predicates and review exact Windows/Linux hosted tool/browser and bounded execution binding. No Windows local replay; no hosted activation without qualifying authority.",
+    "next_action": "Bind exact consolidated hosted Windows/Linux execution to detached corrected candidate 9fecd7133c0fe764972c90660a65fb13fe9eda15, coordinated reviewed disposition and workflow, finite bounds and original criteria; seek single owner approval. Preserve earlier failed source-build evidence and C5-HDP-01 hold. No local replay or hosted activation.",
     "after": [
       "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
+        "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
+        "start_line": 2002,
+        "end_line": 2004
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
@@ -1110,7 +1117,7 @@
         "C5-specific 5.1.2 font context",
         "post-build exact empty .vite-temp directory"
       ],
-      "hosted_changes": "NOT_PREPARED_OR_ACTIVATED",
+      "hosted_changes": "FIVE_CORRECTIONS_PREPARED_DETACHED_DISARMED",
       "windows_final": {
         "original_keys": 8,
         "rust": "LOCAL_RUNTIME_VERSION_AND_SYSROOT_VERIFIED_OBJECT_COMPILE_PASS",
@@ -1320,37 +1327,62 @@
         "anchor": "29-november--frontend-successful-build-post-build-recovery-and-remaining-execution-path-review",
         "start_line": 1958,
         "end_line": 1960
+      },
+      "hosted_candidate": {
+        "sha": "9fecd7133c0fe764972c90660a65fb13fe9eda15",
+        "tree": "f1e45533a52fdb7356f6e19779899806e8f9d52a",
+        "parent": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "entries": [
+          {
+            "path": "qa/c5_managed_dev/validation_witnesses.py",
+            "sha": "dd7513e42bf0b4e5f5e2479328fd4e6015496659"
+          },
+          {
+            "path": "qa/c5_managed_dev/profile_operations.py",
+            "sha": "ae1dee42110f1fb09249a3750301cc6941ab914e"
+          },
+          {
+            "path": "qa/c5_managed_dev/pytest_receipt.py",
+            "sha": "d3b77f92b26805753abd903f4e02cf6041f5f264"
+          }
+        ],
+        "static_checks": {
+          "passed": 7,
+          "total": 7
+        },
+        "runtime": "NOT_EXECUTED",
+        "receipt": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
+          "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
+          "start_line": 2002,
+          "end_line": 2004
+        }
       }
     }
   },
   "operation": {
-    "id": "C5-LOCAL-WINDOWS-FINAL-PASS-20261129",
+    "id": "C5-HOSTED-COMPATIBILITY-CONSOLIDATED-20261129",
     "state": "RECONCILED",
-    "starting_sha": "7721775087550a8f2fc0693e4ccfb632b34d31ac",
-    "scope": "Reconcile uploaded successful Windows regression and route remaining hosted preparation.",
+    "starting_sha": "019338d3273864dac8ac3e0558412b76572fae54",
+    "scope": "Record detached consolidated hosted compatibility fixes; no activation.",
     "entries": [
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "ece114f35123cef6c6440174d550821d600419c3"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "e1e4bd42d3088ed3aa79e38411c5056fdd951687"
+        "sha": "2f25df4941a16b09725b67e1918efa5d2968f97d"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
-      "anchor": "29-november--windows-final-regression-completed-and-uploaded-evidence-reconciled",
-      "start_line": 1998,
-      "end_line": 2000
+      "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
+      "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
+      "start_line": 2002,
+      "end_line": 2004
     },
-    "outcome": "UPLOADED_LOCAL_FINAL_REGRESSION_8_OF_8_PASS_23_ZERO_EXITS_8_STDOUT_HASHES_MATCH"
+    "outcome": "FIVE_CORRECTIONS_PREPARED_DETACHED_THREE_QA_PATHS_SEVEN_STATIC_CHECKS_PASS"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1524,11 +1556,15 @@
       {
         "sha": "107918b873b54c5221fcd952faf93ae3a0b137c2",
         "scope": "Four QA-path disarmed correction: exact Windows zlib alias, bounded Linux failure summaries and narrow owned Git pack cleanup fallback; 13 connector source assertions; generated/native/hosted tests not run."
+      },
+      {
+        "sha": "9fecd7133c0fe764972c90660a65fb13fe9eda15",
+        "scope": "Five demonstrated hosted compatibility corrections across three QA files, detached/disarmed; seven static assertions passed, runtime untested."
       }
     ]
   },
   "remaining_risks": [
-    "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate passed local Windows Stage A, Python, font, frontend and final regression (8/8 command groups, uploaded evidence reconciled), not hosted acceptance. Five demonstrated hosted compatibility corrections pending; hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Linux and hosted evidence outstanding. No acceptance change.",
+    "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate passed local Windows Stage A, Python, font, frontend and final regression (8/8 command groups, uploaded evidence reconciled), not hosted acceptance. Five demonstrated hosted compatibility corrections prepared in detached 9fecd71, static checked only; hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Linux and hosted evidence outstanding. No acceptance change.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -1637,6 +1673,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
+        "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
+        "start_line": 2002,
+        "end_line": 2004
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "ece114f35123cef6c6440174d550821d600419c3",
