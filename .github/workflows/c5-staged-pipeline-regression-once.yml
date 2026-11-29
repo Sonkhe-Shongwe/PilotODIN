@@ -1,11 +1,28 @@
-name: C5 staged pipeline source regression (disarmed)
+name: C5 PDFium binding source regression
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '869c969ad6c8dfa1a3927b5a5da1e5081a207e76' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): verify PDFium guard binding without acquisition [C5-PDFIUM-BINDING-SOURCE-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 5
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '81e453ef6308336b50c430ed60d75e5fcbab8fce'
+          persist-credentials: false
+      - name: Generated PDFium guard and probe source tests
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne '81e453ef6308336b50c430ed60d75e5fcbab8fce') { throw 'GIT_HEAD_MISMATCH' }
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne 'd5521de74bbe3536566cd21414f8fdb31869b1a0') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m unittest -v qa.c5_managed_dev.test_functional_driver.NativeBindingSourceTest
+          exit $LASTEXITCODE

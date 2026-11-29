@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "parent_sha": "726c44bba02b3b32f1278754d3af16f0c3a8ef69",
-    "previous_snapshot_sha": "726c44bba02b3b32f1278754d3af16f0c3a8ef69",
-    "scope": "Pillow-corrected functional run passed acquisition and Stage A offline install; native verification command failed; Linux skipped; consumed approval disarmed.",
-    "state": "RECONCILED",
+    "operation_id": "C5-PDFIUM-BINDING-SOURCE-20261129",
+    "parent_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
+    "previous_snapshot_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
+    "scope": "One dependency-free Windows source regression, two generated tests, five minutes; mocked PDFium import/version only, syntax and diagnostic order; no native import, application acquisition, installation or functional execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
-      "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
-      "start_line": 1754,
-      "end_line": 1756
+      "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
+      "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
+      "start_line": 1758,
+      "end_line": 1760
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "Stage A verify_loaded_native command 32 refused; exact test-only PDFium execution guard remains false in detached checkout, actual child exception not recorded. Approval consumed; fresh full transaction exceeds remaining cumulative budget.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Resolve demonstrated Stage A native verification blocker through exact source/overlay review and dependency-free generated checks only; preserve original disarm outside scoped authorised test execution, all native path/size/hash/loader checks and original Stage A/B predicates. Add bounded named failure evidence. No acquisition or replay. Fresh exact functional authority required.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile targeted PDFium guard and probe source tests; disarm; bind corrected detached execution only after source checks.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
+        "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
+        "start_line": 1758,
+        "end_line": 1760
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
@@ -643,20 +650,50 @@
     }
   },
   "operation": {
-    "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
-    "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
-    "run_id": 46217337729,
-    "outcome": "Windows FAILURE: COMMAND_FAILED_32 in verify_loaded_native after nine archives and successful Stage A locked offline installation. Pillow 302/200 and identity PASS. Linux SKIPPED. Disarmed, no replay.",
+    "id": "C5-PDFIUM-BINDING-SOURCE-20261129",
+    "state": "PREPARED",
+    "starting_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
+    "scope": "One dependency-free Windows source regression, two generated tests, five minutes; mocked PDFium import/version only, syntax and diagnostic order; no native import, application acquisition, installation or functional execution.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "CONTINUATION_STATE.json"
+    ],
+    "authority_ref": {
+      "ordinary": "Routine scoped generated source regression for demonstrated test binding fault.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
+        "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
+        "start_line": 1758,
+        "end_line": 1760
+      }
+    },
+    "binding": {
+      "source_sha": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
+      "source_tree": "d5521de74bbe3536566cd21414f8fdb31869b1a0",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "7fea98ad50ffaf994e9f57c00e103c4fb2693779"
+      },
+      "activation_message": "ci(c5): verify PDFium guard binding without acquisition [C5-PDFIUM-BINDING-SOURCE-20261129]",
+      "limits": {
+        "jobs": 1,
+        "minutes": 5,
+        "application_gets": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Two generated methods pass or specific failure; no native or functional acceptance.",
+    "recovery": "Reconcile terminal outcome and disarm; no replay.",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "34c589fb7d726774dc831cb993c21538e44f3a60",
-      "anchor": "29-november--pillow-corrected-functional-run-reaches-native-verification-refusal",
-      "start_line": 1754,
-      "end_line": 1756
-    },
-    "reconcile_before_retry": false
+      "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
+      "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
+      "start_line": 1758,
+      "end_line": 1760
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1334,6 +1371,10 @@
       {
         "sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
         "scope": "Exact corrected functional candidate, detached; four generated source tests passed on disarmed base, no functional activation or use authority."
+      },
+      {
+        "sha": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
+        "scope": "Disarmed native probe diagnostic markers and mock source tests; no native execution authority."
       }
     ]
   },
