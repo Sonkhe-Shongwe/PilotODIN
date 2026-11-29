@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HDP-01-INITIAL-20261129",
-    "parent_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
-    "previous_snapshot_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
-    "scope": "Exact independent HDP initial run issued; both checkout complete and both profiles running.",
-    "state": "ISSUED",
+    "parent_sha": "5f7c7319b6fd20bc769d9c61db9b77e79a63131d",
+    "previous_snapshot_sha": "5f7c7319b6fd20bc769d9c61db9b77e79a63131d",
+    "scope": "Both independent HDP jobs terminal transport refusal; evidence reconciled and exact workflow disarmed.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
-      "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
-      "start_line": 1830,
-      "end_line": 1832
+      "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+      "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+      "start_line": 1834,
+      "end_line": 1836
     }
   },
   "product": {
@@ -133,15 +133,26 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile both terminal jobs in run 46244712996, verify original receipt identities and counts, record actual outcomes and disarm. Only qualifying replacements under HDP remaining mandate.",
+    "blocker": "Both pinned Pillow publisher-delivery declared sizes exceed exact reviewed pins (Windows +671, Linux +339 bytes), curl 63 before wheel body. Under HDP no retry on unresolved transport/size/hash/identity refusal; no qualifying replacement.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain exact approved stable/immutable compatible Pillow input or independently verified exact original archive delivery route; fresh authority for changed input/origin or bounded external observation, security/rights/graph review before use. Do not rerun current mutable delivery or increase cap. Then bind affected profiles within explicitly eligible remaining or fresh budget and complete all original tests.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
+        "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+        "start_line": 1834,
+        "end_line": 1836
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
@@ -399,7 +410,7 @@
       "acceptance": "NO_NEW_CREDIT"
     },
     "hybrid_protocol": {
-      "status": "ACTIVE_INITIAL_ISSUED",
+      "status": "ACTIVE_REPLACEMENTS_HELD_TRANSPORT_SIZE_REFUSAL",
       "proposal": {
         "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
         "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
@@ -443,7 +454,7 @@
         "same_job": "EXISTING_VERIFIED_SCRATCH_WHEELHOUSE_ONLY"
       },
       "implementation": "EXACT_CANDIDATE_PREPARED_PURE_HELPER_3_PASS",
-      "execution": "IN_PROGRESS",
+      "execution": "INITIAL_TERMINAL_FAILURE_RECONCILED_DISARMED",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
@@ -480,7 +491,78 @@
         "run_id": 46244712996,
         "windows_job_id": 141289123388,
         "linux_job_id": 141289123126,
-        "attempt": 1
+        "attempt": 1,
+        "status": "TERMINAL_FAILURE_CONSUMED",
+        "receipt": {
+          "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
+          "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
+        },
+        "windows": {
+          "profile": "windows-x64-cp311-source-test",
+          "job_id": 141289123388,
+          "conclusion": "failure",
+          "checkout_source": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+          "checkout_tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+          "phase": "STAGE_A_FIRST_PILLOW_ACQUISITION_BEFORE_INSTALL_OR_TEST",
+          "pillow_expected_bytes": 7323162,
+          "pillow_expected_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+          "pillow_publisher": {
+            "exit_code": 0,
+            "status": 302,
+            "declared_bytes": "UNKNOWN",
+            "received_bytes": 4065
+          },
+          "pillow_redirect": {
+            "exit_code": 63,
+            "status": 200,
+            "declared_bytes": 7323833,
+            "received_bytes": 0
+          },
+          "declared_excess_bytes": 671,
+          "driver_error": "COMMAND_FAILED_15",
+          "archive_uses_accepted": 0,
+          "archive_body_bytes_accepted": 0,
+          "reported_wheel_body_received_bytes": 0,
+          "requests_from_exact_two_command_path": 2,
+          "cleanup": "Finally cleanup path; no terminal cleanup receipt. Provider job completed; no independent settlement claim.",
+          "stage_a": "NOT_EXECUTED",
+          "stage_b": "NOT_EXECUTED",
+          "be030": "NOT_EXECUTED",
+          "functional": "NOT_EXECUTED"
+        },
+        "linux": {
+          "profile": "linux-x64-cp311-source-test",
+          "job_id": 141289123126,
+          "conclusion": "failure",
+          "checkout_source": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+          "checkout_tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+          "phase": "STAGE_A_FIRST_PILLOW_ACQUISITION_BEFORE_INSTALL_OR_TEST",
+          "pillow_expected_bytes": 7577621,
+          "pillow_expected_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
+          "pillow_publisher": {
+            "exit_code": 0,
+            "status": 302,
+            "declared_bytes": "UNKNOWN",
+            "received_bytes": 4189
+          },
+          "pillow_redirect": {
+            "exit_code": 63,
+            "status": 200,
+            "declared_bytes": 7577960,
+            "received_bytes": 0
+          },
+          "declared_excess_bytes": 339,
+          "driver_error": "COMMAND_FAILED_27",
+          "archive_uses_accepted": 0,
+          "archive_body_bytes_accepted": 0,
+          "reported_wheel_body_received_bytes": 0,
+          "requests_from_exact_two_command_path": 2,
+          "cleanup": "Finally cleanup path; no terminal cleanup receipt. Provider job completed; no independent settlement claim.",
+          "stage_a": "NOT_EXECUTED",
+          "stage_b": "NOT_EXECUTED",
+          "be030": "NOT_EXECUTED",
+          "functional": "NOT_EXECUTED"
+        }
       },
       "remaining_after_initial": {
         "windows_jobs": 1,
@@ -488,13 +570,22 @@
         "job_minutes": 89,
         "gets": 178,
         "archive_and_conditional_chrome_body_bytes": 457846367,
-        "publisher_response_max_bytes": 131072
+        "publisher_response_max_bytes": 131072,
+        "status": "HELD_CONDITIONAL_ONLY"
+      },
+      "replacement_eligibility": "NONE_UNRESOLVED_TRANSPORT_SIZE_IDENTITY",
+      "latest_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+        "start_line": 1834,
+        "end_line": 1836
       }
     }
   },
   "operation": {
     "id": "C5-HDP-01-INITIAL-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "e0545eebc5bfd547f6895e4e9324a6d3664a1af0",
     "scope": "C5-HDP-01 initial independent Windows/Linux jobs",
     "intended_paths": [
@@ -507,7 +598,7 @@
     },
     "expected_evidence": "Both exact attempt-1 terminal profile receipts or actual refusal, match original predicates and source, reconcile each job and disarm.",
     "recovery": "Check exact activation and runs, reconcile no replay; only bounded proven technical replacements per mandate.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
     "activation_message": "ci(c5): execute independent HDP initial profiles [C5-HDP-01-INITIAL-20261129]",
     "attempt": 1,
@@ -515,7 +606,15 @@
     "workflow_blob": "296a886e5eb8046e1e723a858da18b33b67e0b96",
     "run_id": 46244712996,
     "windows_job_id": 141289123388,
-    "linux_job_id": 141289123126
+    "linux_job_id": 141289123126,
+    "outcome": "BOTH_INDEPENDENT_PROFILES_DECLARED_PILLOW_SIZE_EXCEEDS_PIN; zero accepted archives or tests; initial reservation consumed; replacement held.",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+      "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+      "start_line": 1834,
+      "end_line": 1836
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -523,7 +622,7 @@
     "restricted_active": [
       {
         "id": "C5-HDP-01",
-        "state": "ISSUED",
+        "state": "APPROVED",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
           "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
@@ -531,14 +630,19 @@
         },
         "scope": "Exact adopted proposal, initial two independent jobs reserved; one qualifying technical replacement per platform only; finite caps/expiry, no storage or transfer retries",
         "expires_utc": "2026-12-06T08:00:00Z",
-        "reserved_operation": "C5-HDP-01-INITIAL-20261129",
-        "reconcile_before_retry": true,
+        "reserved_operation": null,
+        "reconcile_before_retry": false,
         "activation_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
         "run_id": 46244712996,
-        "attempt": 1
+        "attempt": 1,
+        "hold": "NO_QUALIFYING_REPLACEMENT: unresolved publisher delivery size and identity refusal; no execution currently eligible. Mandate only retains conditional replacements until expiry.",
+        "initial_consumed": {
+          "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
+          "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
+        }
       }
     ],
-    "consumed_disarmed_count": 83,
+    "consumed_disarmed_count": 84,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -557,31 +661,27 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "83 consumed/disarmed; zero active/pending. Latest consolidated run 46239897930 Windows Pillow size-limit refusal (curl 63) before tests; Linux skipped; no retries. Conservative cumulative grant caps 347 GET/764991935 archive and conditional Chrome body bytes/458752 publisher cap, not actual consumption. Prior diagnostic and original failure preserved. C1/C2 and OWNED_RESOURCE_ENABLED false; no fallback, security weakening, transfer or replay. C-D09/DEV-VM-01 scope binding. Prior privileged/cgroup failures and cleanup uncertainty preserved; owner-local uninspected, Codespace stop/consumed-variable cleanup unverified. Installer frozen; no phase/release advance.",
+    "guards": "84 consumed/disarmed operation reservations; HDP initial complete failure, one conditional replacement each held with no eligible activation; zero pending jobs/operations. Both HTTP 200 declared lengths exceed reviewed Pillow pins, curl 63, no accepted archive or test. Prior conservative reserved totals plus HDP initial 525 GET/1222838302 body/589824 publisher, not actual usage. No cap/pin/rights/security change or replay. C1/C2 and OWNED_RESOURCE_ENABLED false; prior failures, cleanup uncertainty and owner-local unknowns retained. No owner/device, storage transfer, installer, release or phase advance.",
     "last_consumed": {
-      "id": "C5-CONSOLIDATED-GEOMETRY-EXECUTION-20261129",
-      "source_sha": "85fa1307fc215549c4507245afde187480944560",
-      "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
-      "run_id": 46239897930,
-      "job_id": 141274093492,
-      "outcome": "WINDOWS_PILLOW_TRANSPORT_SIZE_REFUSAL_LINUX_SKIPPED; no tests executed; grant consumed/disarmed.",
+      "id": "C5-HDP-01-INITIAL-20261129",
+      "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+      "activation_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
+      "run_id": 46244712996,
+      "job_ids": [
+        141289123388,
+        141289123126
+      ],
+      "outcome": "BOTH_INDEPENDENT_PROFILES_DECLARED_PILLOW_SIZE_EXCEEDS_PIN; zero accepted archives or tests; initial reservation consumed; replacement held.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
-        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
-        "start_line": 1822,
-        "end_line": 1824
+        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+        "start_line": 1834,
+        "end_line": 1836
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46244712996,
-      "sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
-      "status": "IN_PROGRESS",
-      "scope": "Initial independent HDP Windows 141289123388 and Linux 141289123126; both running."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -685,7 +785,7 @@
     ]
   },
   "remaining_risks": [
-    "HDP initial exact independent profiles prepared; Pillow delivery identity unresolved until actual run, BE-030 corrected native pending. All original acceptance unchanged.",
+    "Both independent HDP profiles refused at first Pillow redirected GET with declared sizes exceeding pins. Exact identity unresolved, no eligible technical replacement; obtain approved immutable compatible dependency or exact pinned original archive delivery. BE-030 corrected native and all original functional receipts pending. C5 acceptance unchanged.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -749,6 +849,17 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
+        "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
+        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
+        "start_line": 1834,
+        "end_line": 1836
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
