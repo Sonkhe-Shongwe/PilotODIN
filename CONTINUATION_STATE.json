@@ -6,10 +6,17 @@
   },
   "checkpoint": {
     "operation_id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
-    "parent_sha": "b8e2cc8b5e98f5a840c8f19de5756d5d8327d6ae",
-    "previous_snapshot_sha": "b8e2cc8b5e98f5a840c8f19de5756d5d8327d6ae",
-    "scope": "Write-ahead: two exact original publisher artifact retrievals only; no CI activation.",
-    "state": "ISSUED"
+    "parent_sha": "9167f4795140bcb5dcc79b9e623c0c136a47b8c8",
+    "previous_snapshot_sha": "9167f4795140bcb5dcc79b9e623c0c136a47b8c8",
+    "scope": "Both original publisher ZIPs and corrected CP311 wheels recovered and exact identities matched; runner delivery hold, no CI.",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+      "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+      "start_line": 1848,
+      "end_line": 1852
+    }
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -126,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Latest official stable Pillow 13.0.0 matches historical rejected wheels; Linux confirmed affected Brotli 1.2.0 (CVE-2026-111497), Windows same-source concern. No corrected stable wheel identified. Exact original corrected nightly delivery unresolved; existing HDP replacements held.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Retrieve exact original artifacts once each, reconcile actual delivery, establish permitted runner route before consolidated validation.",
+    "blocker": "Both exact corrected original Pillow wheels recovered and verified in current session. No supported private handoff into GitHub Actions runners or target Actions-read credential available; no public upload, broad PAT, or signed URL disclosure.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Use a supported private temporary runner-input delivery route for the two exact recovered wheel files (no public storage, no broad PAT). Rebind existing functional driver to exact input and execute the already authorised consolidated profiles under existing guards. No further publisher download or new diagnostic framework; if no route available, obtain explicit separate local disposable validation disposition.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+        "start_line": 1848,
+        "end_line": 1852
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
@@ -598,8 +612,9 @@
       "proposal": "Two independent profiles after exact new input review; no fresh budget or source binding until eligible inputs."
     },
     "original_artifact_recovery": {
-      "status": "ISSUED",
-      "targets": [
+      "status": "BOTH_RECOVERED_VERIFIED",
+      "owner_authority": "Authorise acquisition of the two exact original corrected Pillow publisher artifacts, using their existing verified identities. Prepare and execute consolidated Windows and Linux functional validation within the established security and licensing requirements. Use existing verification tools. Prioritise working functionality and avoid introducing additional assurance frameworks or diagnostic workstreams.",
+      "results": [
         {
           "profile": "windows",
           "artifact_id": 14984289920,
@@ -607,7 +622,11 @@
           "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
           "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
           "wheel_bytes": 7323162,
-          "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96"
+          "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+          "status": "MATCHED",
+          "outer_members": 9,
+          "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
+          "license_sha256": "4e92498fcc45d10d397460b11556fb416bb984d83f755afb5ab41671ebdf8576"
         },
         {
           "profile": "linux",
@@ -616,15 +635,28 @@
           "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
           "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
           "wheel_bytes": 7577621,
-          "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d"
+          "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
+          "status": "MATCHED",
+          "outer_members": 9,
+          "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
+          "license_sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
         }
       ],
-      "owner_authority": "Authorise acquisition of the two exact original corrected Pillow publisher artifacts, using their existing verified identities. Prepare and execute consolidated Windows and Linux functional validation within the established security and licensing requirements. Use existing verification tools. Prioritise working functionality and avoid introducing additional assurance frameworks or diagnostic workstreams."
+      "zip_bytes_total": 131867984,
+      "custody": "CURRENT_SESSION_ONLY; PRIVATE_RUNNER_HANDOFF_NOT_ESTABLISHED",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+        "start_line": 1848,
+        "end_line": 1852
+      },
+      "functional_execution": "NOT_EXECUTED_TRANSPORT_PREREQUISITE"
     }
   },
   "operation": {
     "id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "b8e2cc8b5e98f5a840c8f19de5756d5d8327d6ae",
     "scope": "One authenticated connector download per exact original publisher artifact, normal provider redirect only, no retries or substitution. Maximum expected aggregate ZIP body 131867984 bytes. Verify whole archive identity before parsing; only selected CP311 wheel; no public storage, owner-device or installation in this operation. Connector transport does not expose an independent streaming byte cap; exact provider metadata checked before request and size/hash after receipt.",
     "intended_paths": [
@@ -654,7 +686,43 @@
     "source_run": 45528042532,
     "expected_evidence": "Actual accessible ZIP bytes, exact archive and selected wheel size/hash, or actual refusal. No CI until permitted delivery and exact source binding.",
     "recovery": "Treat each possibly issued connector download as consumed; do not repeat without reconciliation. Preserve no-public-custody and existing C5 requirements.",
-    "reconcile_before_retry": true
+    "reconcile_before_retry": false,
+    "outcome": "BOTH_EXACT_ARTIFACTS_AND_WHEELS_MATCHED; 131867984 ZIP bytes; no CI/install; private runner handoff unavailable.",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+      "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+      "start_line": 1848,
+      "end_line": 1852
+    },
+    "results": [
+      {
+        "profile": "windows",
+        "artifact_id": 14984289920,
+        "zip_bytes": 66081602,
+        "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
+        "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+        "wheel_bytes": 7323162,
+        "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+        "status": "MATCHED",
+        "outer_members": 9,
+        "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
+        "license_sha256": "4e92498fcc45d10d397460b11556fb416bb984d83f755afb5ab41671ebdf8576"
+      },
+      {
+        "profile": "linux",
+        "artifact_id": 14985180992,
+        "zip_bytes": 65786382,
+        "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
+        "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "wheel_bytes": 7577621,
+        "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
+        "status": "MATCHED",
+        "outer_members": 9,
+        "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
+        "license_sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
+      }
+    ]
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -682,7 +750,7 @@
         }
       }
     ],
-    "consumed_disarmed_count": 84,
+    "consumed_disarmed_count": 85,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -703,52 +771,19 @@
     ],
     "guards": "84 consumed/disarmed operation reservations; HDP initial complete failure, one conditional replacement each held with no eligible activation; zero pending jobs/operations. Both HTTP 200 declared lengths exceed reviewed Pillow pins, curl 63, no accepted archive or test. Prior conservative reserved totals plus HDP initial 525 GET/1222838302 body/589824 publisher, not actual usage. No cap/pin/rights/security change or replay. C1/C2 and OWNED_RESOURCE_ENABLED false; prior failures, cleanup uncertainty and owner-local unknowns retained. No owner/device, storage transfer, installer, release or phase advance.",
     "last_consumed": {
-      "id": "C5-HDP-01-INITIAL-20261129",
-      "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
-      "activation_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
-      "run_id": 46244712996,
-      "job_ids": [
-        141289123388,
-        141289123126
-      ],
-      "outcome": "BOTH_INDEPENDENT_PROFILES_DECLARED_PILLOW_SIZE_EXCEEDS_PIN; zero accepted archives or tests; initial reservation consumed; replacement held.",
+      "id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
+      "scope": "Two exact original artifact acquisitions only; both matched",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-        "start_line": 1834,
-        "end_line": 1836
+        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+        "start_line": 1848,
+        "end_line": 1852
       }
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
-      "state": "ISSUED",
-      "scope": "One authenticated connector download per exact original publisher artifact, normal provider redirect only, no retries or substitution. Maximum expected aggregate ZIP body 131867984 bytes. Verify whole archive identity before parsing; only selected CP311 wheel; no public storage, owner-device or installation in this operation. Connector transport does not expose an independent streaming byte cap; exact provider metadata checked before request and size/hash after receipt.",
-      "targets": [
-        {
-          "profile": "windows",
-          "artifact_id": 14984289920,
-          "zip_bytes": 66081602,
-          "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
-          "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-          "wheel_bytes": 7323162,
-          "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96"
-        },
-        {
-          "profile": "linux",
-          "artifact_id": 14985180992,
-          "zip_bytes": 65786382,
-          "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
-          "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-          "wheel_bytes": 7577621,
-          "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d"
-        }
-      ]
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -851,7 +886,7 @@
     ]
   },
   "remaining_risks": [
-    "Pillow stable 13.0.0 known affected Linux Brotli 1.2.0; no corrected stable identified. Both HDP profiles refused at first mutable nightly GET; original exact corrected delivery unresolved, no eligible technical replacement. Held consolidated proposal and exact rejected pins in latest decision receipt; BE-030 corrected native and all original functional receipts pending. C5 unchanged.",
+    "Both original corrected Pillow archives/wheels recovered and exact hash/metadata/notice matched in current session. Private runner handoff unavailable; no CI or install. Prior nightly refusals, stable affected component, HDP held replacements and all original C5 acceptance requirements preserved.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -915,6 +950,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
+        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
+        "start_line": 1848,
+        "end_line": 1852
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
