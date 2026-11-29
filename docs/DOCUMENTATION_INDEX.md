@@ -8,7 +8,7 @@
 
 ## Current authoritative route, in reading order
 
-Current C5 diagnostic evidence: [run 46236260867 receipt](./C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json). Use live state for action; the [complete pre-compaction state](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a/CONTINUATION_STATE.json) retains all historical reading lists, preparation decisions, detached candidates and risk chronology. Historical evidence is not a work order.
+Current C5 local development evidence: [frontend pass and documentation consolidation](./ENGINEERING_DECISIONS_CURRENT.md#29-november--owner-reported-local-frontend-pass-and-documentation-consolidation). [Earlier BE-030 diagnostic receipt](./C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json) remains historical evidence. Use [live state](../CONTINUATION_STATE.json) for action. [Pre-cleanup state 1ac2046](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1ac20468f8a4ff4dd1c3d683952529c199812f46/CONTINUATION_STATE.json) retains the complete previous reading list, recovery history, approvals and candidates; [earlier pre-compaction state](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a/CONTINUATION_STATE.json) remains available. Historical evidence is not a work order.
 
 | Purpose | Canonical record |
 | --- | --- |

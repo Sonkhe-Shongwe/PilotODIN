@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FRONTEND-OPTIONAL-SCOPE-RECOVERY-20261129",
-    "parent_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
-    "previous_snapshot_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
-    "scope": "Reconcile r4 empty scope refusal; restore exact graph compatibility with pinned platform-optional scope.",
+    "operation_id": "C5-DOCUMENTATION-CONSOLIDATION-20261129",
+    "parent_sha": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
+    "previous_snapshot_sha": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
+    "scope": "Documentation-only consolidation; record owner-reported r5 local frontend pass and route final regression.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
-      "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
-      "start_line": 1962,
-      "end_line": 1964
+      "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
+      "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
+      "start_line": 1966,
+      "end_line": 1968
     }
   },
   "product": {
@@ -135,24 +135,35 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Owner-local post-build graph receipt pending; final regression tool identities and consolidated hosted compatibility corrections pending; Linux/hosted evidence outstanding.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; receipt-only recovery writes stage-b-frontend-r5/diagnostic.txt. Upload diagnostic; no repeat without reconciliation.",
+    "blocker": "Windows final regression tool identities and runner preparation remain; consolidated hosted corrections and independent Linux/hosted evidence outstanding. R5 screenshot is owner-reported pass; complete diagnostic not yet supplied.",
+    "next_action_kind": "AGENT_PREPARATION",
+    "next_action": "Prepare the original eight Windows final regression checks: reconcile the successful r5 diagnostic if supplied, review exact local Rust and PowerShell identities and compatibility, and prepare a bounded owner-invoked source/synthetic runner only within existing authority. No frontend replay or hosted activation.",
     "after": [
+      "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
-        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
-        "start_line": 1962,
-        "end_line": 1964
+        "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
+        "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
+        "start_line": 1966,
+        "end_line": 1968
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "29-november-2026--owner-adopted-standard-development-mandate"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -162,229 +173,9 @@
         "end_line": 1960
       },
       {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5dc805858c5c71e57f6d7b81a98176ec17a29f6c",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
-        "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
-        "start_line": 1954,
-        "end_line": 1956
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "738898fe8bdc4664ce8648919876093f836b52b0",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
-        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
-        "start_line": 1950,
-        "end_line": 1952
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
-        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
-        "start_line": 1946,
-        "end_line": 1948
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
-        "anchor": "29-november--local-frontend-portable-node-toolchain-preparation",
-        "start_line": 1942,
-        "end_line": 1944
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2cdfbca3aca9b83792e697c8ddf48de985fd440c",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
-        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
-        "start_line": 1938,
-        "end_line": 1940
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-        "anchor": "29-november--confirmed-font-context-version-mismatch-and-c5-specific-correction",
-        "start_line": 1934,
-        "end_line": 1936
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cb1d9adef399be4ebbf103d122ec51b53196e979",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8545be538d28d59d7c6ea5ec7dd94f47703b4b69",
-        "anchor": "29-november--local-font-context-refusal-and-diagnostic-continuation",
-        "start_line": 1930,
-        "end_line": 1932
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "938d91409297f97e554a9989012bdd2a3d996d45",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
-        "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
-        "start_line": 1926,
-        "end_line": 1928
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
-        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
-        "start_line": 1922,
-        "end_line": 1924
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
-        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
-        "start_line": 1918,
-        "end_line": 1920
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
-        "anchor": "29-november--owner-approved-local-stage-b-python-and-report-runner",
-        "start_line": 1914,
-        "end_line": 1916
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5595140b568d63e457ea046224f9f2aa2ed339ca",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
-        "anchor": "29-november--owner-local-stage-a-functional-success",
-        "start_line": 1910,
-        "end_line": 1912
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-        "anchor": "29-november--local-stage-a-pdfium-primary-notice-correction",
-        "start_line": 1906,
-        "end_line": 1908
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f3bc58f24d93e09e73c7b20763ec8dfe6a047812",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67f8d2e197c7beb5306d9f0b9a76de51be814874",
-        "anchor": "29-november--local-stage-a-cached-pillow-transport-correction",
-        "start_line": 1902,
-        "end_line": 1904
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5628e9bf1c657d15d25b5bc59e00b916bbc4bdae",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
-        "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
-        "start_line": 1898,
-        "end_line": 1900
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "542f624e186037504ecf5e218f69b179e924cc08",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
-        "anchor": "29-november--local-stage-a-elevated-tab-launcher-correction",
-        "start_line": 1894,
-        "end_line": 1896
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "72932d5804f1e5704e67ebf894f6251eb4c4d800",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
-        "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
-        "start_line": 1890,
-        "end_line": 1892
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
+        "path": "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
+        "blob_sha": "3ebf3cdd19d61706cdb68599f1539da03b10cd13",
+        "anchor": "owner-approved-c5-delivery-checklist-26-november-2026"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -401,169 +192,8 @@
         "end_line": 1884
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
-        "anchor": "29-november--compact-project-management-and-deletion-ux",
-        "start_line": 1878,
-        "end_line": 1880
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
-        "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
-        "start_line": 1874,
-        "end_line": 1876
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
-        "anchor": "29-november--owner-approved-project-deletion-preview-published",
-        "start_line": 1870,
-        "end_line": 1872
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
-        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
-        "start_line": 1866,
-        "end_line": 1868
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
-        "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
-        "start_line": 1860,
-        "end_line": 1864
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
-        "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
-        "start_line": 1854,
-        "end_line": 1858
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "22f250cb45e6ec6ca889d417779744d7ffd7b1e0",
-        "anchor": "29-november-2026--owner-adopted-standard-development-mandate",
-        "start_line": 3,
-        "end_line": 7
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
-        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
-        "start_line": 1848,
-        "end_line": 1852
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
-        "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
-        "start_line": 1838,
-        "end_line": 1846
-      },
-      {
         "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
         "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-        "start_line": 1834,
-        "end_line": 1836
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
-        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
-        "start_line": 1830,
-        "end_line": 1832
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
-        "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
-      },
-      {
-        "path": "docs/C5_HDP_INITIAL_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "48be1a6e594446ed23aee4e35ed02ed704e4f3f7"
-      },
-      {
-        "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
-        "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "260c11546e68103023405385c061073657baab14",
-        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
-        "start_line": 1826,
-        "end_line": 1828
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
-        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
-        "start_line": 1822,
-        "end_line": 1824
-      },
-      {
-        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
-        "blob_sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f29cefe3287b4eba51d8f8e348d69aa86221cdd3",
-        "anchor": "29-november--owner-approved-consolidated-validation-execution-write-ahead",
-        "start_line": 1818,
-        "end_line": 1820
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
-        "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
-        "start_line": 1814,
-        "end_line": 1816
-      },
-      {
-        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "06cebd788f209b56aa1f3f4ad14f79f5c5c1ca54"
-      },
-      {
-        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
-        "blob_sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
-        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope",
-        "start_line": 3,
-        "end_line": 13
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
-        "anchor": "28-november-2026--owner-approved-product-first-v3-directive-01-and-dev-vm-01"
-      },
-      {
-        "path": "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
-        "blob_sha": "3ebf3cdd19d61706cdb68599f1539da03b10cd13",
-        "anchor": "owner-approved-c5-delivery-checklist-26-november-2026"
-      },
-      {
-        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "5298ad4a60cff773026c073bcae2b4cac5bd6861",
-        "anchor": "28-november--fixed-c5-closure-milestones"
-      },
-      {
-        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_RECEIPT_46219917233.json",
-        "blob_sha": "95cb095b6a76bc390476a67d25e0fb236beeea9d"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
-        "blob_sha": "ee1d82555716e3691ae8ad6a5b494d6982f5c7e9",
-        "anchor": "13-live-documentation-audit-and-continuation-compaction-29-november-2026"
       }
     ],
     "last_functional_execution": {
@@ -1198,8 +828,6 @@
         "windows_runtime": "NOT_EXECUTED"
       },
       "pending": [
-        "font",
-        "frontend",
         "final_regression",
         "Linux",
         "hosted"
@@ -1261,7 +889,6 @@
         "windows_runtime": "NOT_EXECUTED"
       },
       "pending": [
-        "frontend",
         "final_regression",
         "Linux",
         "hosted"
@@ -1305,33 +932,47 @@
       "verification": "Owner-uploaded diagnostic shows all seven modes and final ten witness pass receipt; source/profile identities match. Local host not independently accessed."
     },
     "local_frontend": {
-      "status": "READY_OWNER_EXECUTION",
-      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-      "node": "22.23.5",
-      "npm": "10.9.9",
-      "archives": 30,
-      "bytes": 30978940,
+      "status": "OWNER_REPORTED_PASS",
+      "result": {
+        "status": "LOCAL_STAGE_B_FRONTEND_PASS_NOT_HOSTED_ACCEPTANCE",
+        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+        "profile": "windows-x64-cp311-source-test",
+        "node": "22.23.5",
+        "npm": "10.9.9",
+        "node_zip_sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
+        "verified_archives": 30,
+        "passed": 4,
+        "failed": 0,
+        "pending": [
+          "final_regression",
+          "Linux",
+          "hosted"
+        ]
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
+        "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
+        "start_line": 1966,
+        "end_line": 1968
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
+      "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
       "expected": [
         "frontend:offline_install",
         "frontend:installed_lock_identity",
         "frontend:typescript",
         "frontend:vite_build"
       ],
-      "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
-        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
-        "start_line": 1962,
-        "end_line": 1964
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
+      "completed_directory": "stage-b-frontend-r5",
+      "diagnostic": "stage-b-frontend-r5/diagnostic.txt",
+      "verification": "OWNER_TERMINAL_SCREENSHOT; RAW_R5_DIAGNOSTIC_AND_JSON_NOT_SUPPLIED",
       "toolchain": {
         "version": "22.23.5",
         "npm": "10.9.9",
@@ -1340,38 +981,6 @@
         "sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
         "publisher_receipt": "https://nodejs.org/en/blog/release/v22.23.5",
         "max_bytes": 67108864
-      },
-      "toolchain_directory": "node-toolchain",
-      "global_observation": "Program Files nodejs; no fnm/nvm/volta on PATH",
-      "verification": "Official release HTTPS checksum; no independent PGP verification or local archive acquisition",
-      "toolchain_result": "OWNER_REPORTED_SHA256_VERIFIED_NODE_22.23.5_NPM_10.9.9",
-      "command": "py -3 dev.py c5-frontend",
-      "directory": "stage-b-frontend",
-      "diagnostic": "stage-b-frontend-r5/diagnostic.txt",
-      "checks": {
-        "source_assertions": 17,
-        "passed": 17,
-        "windows_runtime": "NOT_EXECUTED"
-      },
-      "prior_attempt": "OWNER_DIAGNOSTIC_R4_30_ARCHIVES_REVERIFIED_EMPTY_PACKAGE_SCOPE_REFUSAL",
-      "recovery_directory": "stage-b-frontend-r5",
-      "correction": {
-        "scope": "Distinct private empty user/global npm config files in both preflight and offline witness",
-        "prior_extracted_files": 2032,
-        "prior_node_version": "22.23.5",
-        "prior_npm_exit": 1,
-        "prior_archives": 0,
-        "mechanism_reproduction": "Container npm 10.9.2 duplicate exit 1 distinct exit 0; no pinned Windows execution"
-      },
-      "archive_recovery": {
-        "prior_verified": 9,
-        "prior_transfers": 10,
-        "prior_bytes": 16647563,
-        "remaining_transfers": 20,
-        "remaining_bytes": 14331377,
-        "actual_tenth_root": "estree",
-        "scope": "Exact three @types package roots; original predicates retained; no hosted change",
-        "source_assertions": 13
       },
       "postbuild_recovery": {
         "prior_stage": "stage-b-frontend-r3",
@@ -1385,7 +994,7 @@
         ],
         "modules": 1662,
         "build_seconds": 5.9,
-        "graph": "REFUSED_EMPTY_PACKAGE_SCOPE_NAME_UNOBSERVED",
+        "graph": "OWNER_REPORTED_VERIFIED",
         "helper_blob": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce",
         "synthetic_tests": {
           "passed": 17,
@@ -1394,12 +1003,20 @@
         "actual_log_parser_fixture_outputs": 15,
         "network_requests": 0,
         "build_replays": 0,
-        "windows_runtime": "NOT_EXECUTED",
+        "windows_runtime": "OWNER_REPORTED_PASS",
         "scope": "LOCAL_DEVELOPMENT_ONLY",
         "prior_recovery_stage": "stage-b-frontend-r4",
         "prior_recovery_diagnostic_text_sha256": "cf8242ac5c38544c8cd1fbfe57d41a2a383f390aa953f30d62c6bcb7cd76a21a",
         "optional_scope": "@napi-rs",
-        "lock_blob": "5ee5736f9672e117c981b97446376cfb907d27c6"
+        "lock_blob": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "optional_scope_observed": "NOT_LOGGED"
+      },
+      "replay": "NOT_REQUIRED; preserve prior stages",
+      "history": {
+        "commit": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "260c83c4dd7420413a33acce80ead26eb8babb10",
+        "scope": "Exact pre-cleanup state: all 66 task references, 24 governance refs, 41 evidence refs, original recovery details, all approval holds and detached candidates; older compaction archive remains linked from this snapshot. Historical instructions are not authority."
       }
     },
     "remaining_path_review": {
@@ -1433,45 +1050,39 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FRONTEND-OPTIONAL-SCOPE-RECOVERY-20261129",
+    "id": "C5-DOCUMENTATION-CONSOLIDATION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
-    "scope": "Reconcile r4 empty scope refusal; restore exact graph compatibility with pinned platform-optional scope.",
+    "starting_sha": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
+    "scope": "Documentation-only consolidation; record owner-reported r5 local frontend pass and route final regression.",
     "entries": [
       {
-        "path": "tools/c5_local_frontend.py",
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "36930ccc5924aaf4f5fc63cdd2c777c1356aee47"
+        "sha": "708f672d59c4996095f18965288794b9c0a0c7de"
       },
       {
-        "path": "tools/c5_frontend_postbuild.py",
+        "path": "docs/DOCUMENTATION_INDEX.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce"
+        "sha": "b3bcecc69ff7ce2833dce23d14b1b40bc097bbf1"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "mode": "100644",
-        "type": "blob",
-        "sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc"
+        "sha": "51469676258997cda36a711ce431dbeee8bc07fd"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
-      "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
-      "start_line": 1962,
-      "end_line": 1964
+      "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
+      "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
+      "start_line": 1966,
+      "end_line": 1968
     },
-    "outcome": "R4_ALL_ARCHIVES_REVERIFIED_EMPTY_SCOPE_REFUSAL; TESTED_R5_RECOVERY_PREPARED"
+    "outcome": "OWNER_REPORTED_FRONTEND_4_OF_4_PASS; HISTORICAL_REFS_COMPACTED; NO_EXECUTION_OR_ACCEPTANCE_CHANGE"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1496,7 +1107,8 @@
         "initial_consumed": {
           "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
-        }
+        },
+        "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
       }
     ],
     "consumed_disarmed_count": 86,
@@ -1648,7 +1260,7 @@
     ]
   },
   "remaining_risks": [
-    "Original corrected wheel cache recovered; pinned source-build batch run 46253338421 failed both platforms before original functional stage. Windows zlib name mismatch and cleanup refusal addressed in detached 107918b source candidate, not tested; Linux vcpkg failed port unestablished. No independent functional results or change to acceptance.",
+    "Original corrected wheel cache recovered; hosted source-build run 46253338421 failed both platforms before original functional stage. Detached 107918b source candidate has owner-reported Windows local Stage A, Python, font and frontend passes, not hosted validation. Hosted zlib/cleanup corrections untested in hosted context; Linux vcpkg failed port unestablished. Final regression, Linux and hosted evidence remain outstanding. No acceptance change.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -1663,114 +1275,23 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5dc805858c5c71e57f6d7b81a98176ec17a29f6c",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "738898fe8bdc4664ce8648919876093f836b52b0",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "29-november-2026--owner-adopted-standard-development-mandate"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cc723e8ef0ba345066ea8cc799dbb46299463301",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2cdfbca3aca9b83792e697c8ddf48de985fd440c",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cb1d9adef399be4ebbf103d122ec51b53196e979",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "938d91409297f97e554a9989012bdd2a3d996d45",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "295cf69a8e475f83b6b2030788bc611f6f11f8da",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5595140b568d63e457ea046224f9f2aa2ed339ca",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f3bc58f24d93e09e73c7b20763ec8dfe6a047812",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5628e9bf1c657d15d25b5bc59e00b916bbc4bdae",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "542f624e186037504ecf5e218f69b179e924cc08",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "72932d5804f1e5704e67ebf894f6251eb4c4d800",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "1ba611bc8b206d230e437fffcfeca9b010091a9d",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
+        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
+        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -1813,7 +1334,7 @@
     "knowledge": [
       {
         "path": "docs/DOCUMENTATION_INDEX.md",
-        "blob_sha": "3f16280b5b5f81d19920b55c9c5aa7077cf60499"
+        "blob_sha": "b3bcecc69ff7ce2833dce23d14b1b40bc097bbf1"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md"
@@ -1825,10 +1346,10 @@
     "evidence": [
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
-        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
-        "start_line": 1962,
-        "end_line": 1964
+        "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
+        "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
+        "start_line": 1966,
+        "end_line": 1968
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -1839,59 +1360,10 @@
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
-        "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
-        "start_line": 1954,
-        "end_line": 1956
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
-        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
-        "start_line": 1950,
-        "end_line": 1952
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a5479366dae523e7d7efd089d9baf7d6be53d85d",
-        "anchor": "29-november--owner-local-portable-node-success-and-frontend-runner",
-        "start_line": 1946,
-        "end_line": 1948
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7d3f96a780f63ef79ec9455f8acdb833cf32b5c6",
-        "anchor": "29-november--local-frontend-portable-node-toolchain-preparation",
-        "start_line": 1942,
-        "end_line": 1944
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
-        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
-        "start_line": 1938,
-        "end_line": 1940
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-        "anchor": "29-november--confirmed-font-context-version-mismatch-and-c5-specific-correction",
-        "start_line": 1934,
-        "end_line": 1936
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8545be538d28d59d7c6ea5ec7dd94f47703b4b69",
-        "anchor": "29-november--local-font-context-refusal-and-diagnostic-continuation",
-        "start_line": 1930,
-        "end_line": 1932
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
-        "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
-        "start_line": 1926,
-        "end_line": 1928
+        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
+        "anchor": "29-november--owner-local-stage-a-functional-success",
+        "start_line": 1910,
+        "end_line": 1912
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -1902,66 +1374,10 @@
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5e7b4c8d88a8af334c2bad2eeac0cb10b83c9a90",
-        "anchor": "29-november--local-stage-b-subtest-receipt-correction-and-recovery",
-        "start_line": 1918,
-        "end_line": 1920
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5bf87fc12eaaabff3d8fb7638030ad88ad89edaf",
-        "anchor": "29-november--owner-approved-local-stage-b-python-and-report-runner",
-        "start_line": 1914,
-        "end_line": 1916
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
-        "anchor": "29-november--owner-local-stage-a-functional-success",
-        "start_line": 1910,
-        "end_line": 1912
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "483618d068368a82ab7581abc7f5e6bf81891477",
-        "anchor": "29-november--local-stage-a-pdfium-primary-notice-correction",
-        "start_line": 1906,
-        "end_line": 1908
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67f8d2e197c7beb5306d9f0b9a76de51be814874",
-        "anchor": "29-november--local-stage-a-cached-pillow-transport-correction",
-        "start_line": 1902,
-        "end_line": 1904
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "1a620377ae43407f79ef7a6c2416988fc17995f6",
-        "anchor": "29-november--owner-directed-direct-local-stage-a-execution",
-        "start_line": 1898,
-        "end_line": 1900
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "22f64c4172b3f8e5f303d83eb1d8b3eb2cc844e0",
-        "anchor": "29-november--local-stage-a-elevated-tab-launcher-correction",
-        "start_line": 1894,
-        "end_line": 1896
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11a67646288546b17de48bbcca28390fb4a14f1a",
-        "anchor": "29-november--owner-local-c5-stage-a-implementation-and-approval",
-        "start_line": 1890,
-        "end_line": 1892
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
-        "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
-        "start_line": 1886,
-        "end_line": 1888
+        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+        "start_line": 1938,
+        "end_line": 1940
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -1971,103 +1387,12 @@
         "end_line": 1884
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
-        "anchor": "29-november--compact-project-management-and-deletion-ux",
-        "start_line": 1878,
-        "end_line": 1880
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
-        "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
-        "start_line": 1874,
-        "end_line": 1876
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
-        "anchor": "29-november--owner-approved-project-deletion-preview-published",
-        "start_line": 1870,
-        "end_line": 1872
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
-        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
-        "start_line": 1866,
-        "end_line": 1868
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "63ae37c56bb9627a40452b600841f0ecf12802bc",
-        "anchor": "29-november--standard-same-job-pillow-source-build-implementation",
-        "start_line": 1860,
-        "end_line": 1864
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
-        "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
-        "start_line": 1854,
-        "end_line": 1858
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
-        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
-        "start_line": 1848,
-        "end_line": 1852
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
-        "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
-        "start_line": 1838,
-        "end_line": 1846
-      },
-      {
         "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
         "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-        "start_line": 1834,
-        "end_line": 1836
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
-        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
-        "start_line": 1830,
-        "end_line": 1832
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "260c11546e68103023405385c061073657baab14",
-        "anchor": "29-november--temporary-hybrid-c5-development-mandate-proposed",
-        "start_line": 1826,
-        "end_line": 1828
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "83cfe748c8088f54a388329d3ec3582a1aa979c1",
-        "anchor": "29-november--consolidated-geometry-validation-stopped-at-pillow-transport-size-limit",
-        "start_line": 1822,
-        "end_line": 1824
-      },
-      {
         "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
         "blob_sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "aa13a6a04b8ec3b0479b5999e2895320081b442d",
-        "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
-        "start_line": 1814,
-        "end_line": 1816
       },
       {
         "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
@@ -2076,15 +1401,6 @@
       {
         "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_RECEIPT_46219917233.json",
         "blob_sha": "95cb095b6a76bc390476a67d25e0fb236beeea9d"
-      },
-      {
-        "path": "docs/PILOTODIN_PACKAGE_C_EVIDENCE_2026-11-24.md"
-      },
-      {
-        "path": "docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md"
-      },
-      {
-        "path": "docs/P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md"
       }
     ],
     "archive": {
@@ -2104,6 +1420,12 @@
       "path": "CONTINUATION_STATE.json",
       "blob_sha": "2c871d6eb71d04a01f6e70828291f373d5a10698",
       "scope": "Complete byte-preserved previous live state. Recover task.read (95), context.evidence (111), unpublished.detached (166), remaining_risks (45), authority.preparation_only and original operation history on demand. All historical refs retain their original commit/blob/anchor metadata. This snapshot is not an authority grant or proof detached objects will be retained indefinitely; do not delete candidates or owner work."
+    },
+    "latest_compaction": {
+      "commit": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
+      "path": "CONTINUATION_STATE.json",
+      "blob_sha": "260c83c4dd7420413a33acce80ead26eb8babb10",
+      "scope": "Exact pre-cleanup state: all 66 task references, 24 governance refs, 41 evidence refs, original recovery details, all approval holds and detached candidates; older compaction archive remains linked from this snapshot. Historical instructions are not authority."
     }
   }
 }

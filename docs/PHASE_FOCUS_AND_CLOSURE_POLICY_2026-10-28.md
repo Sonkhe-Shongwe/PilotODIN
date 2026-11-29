@@ -2,6 +2,8 @@
 
 ## 29 November 2026 | Owner-approved remaining local Windows C5 development tests
 
+**Current disposition (29 November):** The owner-reported r5 frontend recovery completed (four passed, zero failed). Earlier frontend attempt instructions below are historical, not reusable execution permission. Preserve original stages; no repeat of completed local tests by default. See [latest receipt](./ENGINEERING_DECISIONS_CURRENT.md#29-november--owner-reported-local-frontend-pass-and-documentation-consolidation) and [live state](../CONTINUATION_STATE.json) for next action. Final regression and Linux/hosted acceptance remain outstanding; all original authority and evidence boundaries remain unchanged.
+
 Owner expressly approved: "Approve the remaining isolated local Windows C5 development tests using my existing Administrator PowerShell privileges. Preserve original security, dependency integrity, synthetic data restrictions and acceptance requirements. Proceed with Stage B implementation."
 
 Extend the existing-token allowance to remaining owner-invoked isolated local Windows C5 development tests only. No additional elevation, OS changes, owner-data access, real model/native product execution, redistribution, installer, hosted guard bypass or change to acceptance/evidence requirements. Local environment separation is not an OS sandbox. Existing applicable exact identity, rights, notice, native and synthetic-only controls remain. No per-command privilege reapproval for this scope.
