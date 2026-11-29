@@ -1,59 +1,11 @@
-name: DEV-VM-01 C5 original consolidated functional validation
+name: C5 staged pipeline source regression (disarmed)
 on:
-  push:
-    branches: [feature/live-dev-workspace-20261023]
-    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
+  workflow_dispatch:
 permissions:
   contents: read
-env:
-  CI: "true"
-  PYTHONDONTWRITEBYTECODE: "1"
-  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
-  C5_BASE_SOURCE_SHA: "d5222b150affecc5e3064905f7a3316ecb988e36"
-  C5_EXECUTION_SOURCE_SHA: "e22f11617275dbb76a2d51aca79ac2a6a05eef4d"
-  C5_GENERATION: "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000"
 jobs:
-  windows:
-    if: >-
-      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '9d4e66279e2cb5320c3a804c5ec649f9adf91ec1' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): corrected Windows environment functional transaction [C5-FUNCTIONAL-CORRECTED-ENV-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+  disarmed:
+    if: ${{ false }}
     runs-on: windows-2022
-    timeout-minutes: 44
-    outputs:
-      receipt: ${{ steps.functional.outputs.receipt }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: "e22f11617275dbb76a2d51aca79ac2a6a05eef4d"
-          persist-credentials: false
-          fetch-depth: 2
-      - name: Exact Windows profile
-        id: functional
-        shell: pwsh
-        run: |
-          if ((git rev-parse HEAD) -ne 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d') { exit 1 }
-          if ((git rev-parse 'HEAD^{tree}') -ne '8e8406a654d55fc5d485f3b52983') { exit 1 }
-          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
-          exit $LASTEXITCODE
-  linux:
-    needs: windows
-    if: >-
-      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '9d4e66279e2cb5320c3a804c5ec649f9adf91ec1' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): corrected Windows environment functional transaction [C5-FUNCTIONAL-CORRECTED-ENV-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: "e22f11617275dbb76a2d51aca79ac2a6a05eef4d"
-          persist-credentials: false
-          fetch-depth: 2
-      - name: Exact Linux profile after Windows receipt
-        id: functional
-        shell: bash
-        env:
-          C5_WINDOWS_RECEIPT: ${{ needs.windows.outputs.receipt }}
-        run: |
-          set -euo pipefail
-          test "$(id -u)" != 0
-          test "$(git rev-parse HEAD)" = 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d'
-          test "$(git rev-parse 'HEAD^{tree}')" = '8e8406a654d55fc5d485f3b52983'
-          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test
+      - run: exit 1
