@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HOSTED-COMPATIBILITY-CONSOLIDATED-20261129",
-    "parent_sha": "019338d3273864dac8ac3e0558412b76572fae54",
-    "previous_snapshot_sha": "019338d3273864dac8ac3e0558412b76572fae54",
-    "scope": "Record detached consolidated hosted compatibility fixes; no activation.",
+    "operation_id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129-PREP",
+    "parent_sha": "de239bd6b221f6439a59b5de615b93ce6264d9d0",
+    "previous_snapshot_sha": "de239bd6b221f6439a59b5de615b93ce6264d9d0",
+    "scope": "Publish held hosted binding and approval request; no activation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
-      "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
-      "start_line": 2002,
-      "end_line": 2004
+      "blob_sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1",
+      "anchor": "29-november--consolidated-hosted-execution-binding-prepared",
+      "start_line": 2006,
+      "end_line": 2008
     }
   },
   "product": {
@@ -133,16 +133,27 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Exact hosted execution binding and new consolidated approval pending; Windows local regression complete; Linux and hosted acceptance outstanding.",
-    "next_action_kind": "AGENT_PREPARATION",
-    "next_action": "Bind exact consolidated hosted Windows/Linux execution to detached corrected candidate 9fecd7133c0fe764972c90660a65fb13fe9eda15, coordinated reviewed disposition and workflow, finite bounds and original criteria; seek single owner approval. Preserve earlier failed source-build evidence and C5-HDP-01 hold. No local replay or hosted activation.",
+    "blocker": "Fresh consolidated owner approval for the exact two-job hosted execution binding required; C5-HDP-01 remains held. Linux vcpkg failure cause still unknown; hosted corrections not runtime tested.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain single owner approval for 7c24600d82429238f37b4e96d8da5c51c74d6b39 and held draft e864f78f17297e2b4c04286ca6ab1ad25ae5df93 under recorded finite bounds. On approval publish exact write-ahead, verify fresh HEAD, all matching triggers and final parent binding, then issue one non-force activation and reconcile; no replay. No local repeat.",
     "after": [
-      "Prepare consolidated hosted compatibility corrections and independent Linux/Windows hosted validation under existing exact authority; no activation without valid scope and bindings.",
-      "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
+      "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
+      "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1",
+        "anchor": "29-november--consolidated-hosted-execution-binding-prepared",
+        "start_line": 2006,
+        "end_line": 2008
+      },
+      {
+        "path": "docs/C5_HOSTED_CONSOLIDATED_REPLACEMENT_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "e864f78f17297e2b4c04286ca6ab1ad25ae5df93"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
@@ -1359,30 +1370,95 @@
           "end_line": 2004
         }
       }
+    },
+    "hosted_execution_binding": {
+      "status": "DETACHED_BOUND_PENDING_FRESH_OWNER_APPROVAL",
+      "operation_id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129",
+      "candidate": "7c24600d82429238f37b4e96d8da5c51c74d6b39",
+      "tree": "cb39b62c073b2cb643ef6aaf93eb68b9562b194c",
+      "parent": "9fecd7133c0fe764972c90660a65fb13fe9eda15",
+      "generation": "9fecd7133c0fe764972c90660a65fb13fe9eda15000000000000000000000000",
+      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition_blob": "a4612bfd452b40168b18004fa2fa08b2773d9f00",
+      "source_bindings": {
+        "functional_driver": "ad79bfe0a70fe9234474894e19831617f2178bf1",
+        "validation_witnesses": "1b50dc2665f99e3f93c86b2b8581de36dfc8465f",
+        "profile_operations": "355a48c01db6769d41a76dee3defd0136dd83645"
+      },
+      "draft": {
+        "path": "docs/C5_HOSTED_CONSOLIDATED_REPLACEMENT_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "e864f78f17297e2b4c04286ca6ab1ad25ae5df93"
+      },
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+        "prior_template_blob": "f01f993c2222bdd3e7003eb1223d0675865bd72d",
+        "activation_message": "ci(c5): execute corrected consolidated hosted profiles [C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129]",
+        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED",
+        "trigger": "one non-force push attempt 1, exact before/after/message, independent Windows/Linux jobs"
+      },
+      "bounds": {
+        "jobs": 2,
+        "profiles": [
+          "windows-2022",
+          "ubuntu-24.04"
+        ],
+        "job_minutes_each": 100,
+        "aggregate_job_minutes": 200,
+        "source_build_seconds_each": 3240,
+        "build_process_seconds_each": 3300,
+        "remaining_functional_seconds_each": 2340,
+        "replacements": 0,
+        "transfer_retries_direct": 0,
+        "app_direct_gets": 166,
+        "app_direct_bytes": 283532096,
+        "builder_direct_gets_including_redirects": 17,
+        "builder_direct_archive_max_bytes": 38532016,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_max_bytes": 155231488,
+        "source_git_fetches": 4,
+        "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
+      },
+      "approval": "NOT_GRANTED",
+      "runs": 0,
+      "verification": "Exact four binding-only file changes, prior disposition identical except source and generation; previous original selectors, manifest, profile decisions, guards and tool identities retained. Zero candidate runs. No runtime tests. Audited workflow diff from 7d48cbc to live HEAD contains no workflow path changes. New draft is outside .github/workflows.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1",
+        "anchor": "29-november--consolidated-hosted-execution-binding-prepared",
+        "start_line": 2006,
+        "end_line": 2008
+      }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-COMPATIBILITY-CONSOLIDATED-20261129",
+    "id": "C5-HOSTED-CONSOLIDATED-REPLACEMENT-20261129-PREP",
     "state": "RECONCILED",
-    "starting_sha": "019338d3273864dac8ac3e0558412b76572fae54",
-    "scope": "Record detached consolidated hosted compatibility fixes; no activation.",
+    "starting_sha": "de239bd6b221f6439a59b5de615b93ce6264d9d0",
+    "scope": "Publish held hosted binding and approval request; no activation.",
     "entries": [
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "2f25df4941a16b09725b67e1918efa5d2968f97d"
+        "sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1"
+      },
+      {
+        "path": "docs/C5_HOSTED_CONSOLIDATED_REPLACEMENT_BOUND_DRAFT_2026-11-29.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e864f78f17297e2b4c04286ca6ab1ad25ae5df93"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
-      "anchor": "29-november--consolidated-five-hosted-compatibility-corrections-prepared",
-      "start_line": 2002,
-      "end_line": 2004
+      "blob_sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1",
+      "anchor": "29-november--consolidated-hosted-execution-binding-prepared",
+      "start_line": 2006,
+      "end_line": 2008
     },
-    "outcome": "FIVE_CORRECTIONS_PREPARED_DETACHED_THREE_QA_PATHS_SEVEN_STATIC_CHECKS_PASS"
+    "outcome": "DETACHED_EXACT_BINDING_AND_HELD_DRAFT_PREPARED_NO_ACTIVATION"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1560,6 +1636,10 @@
       {
         "sha": "9fecd7133c0fe764972c90660a65fb13fe9eda15",
         "scope": "Five demonstrated hosted compatibility corrections across three QA files, detached/disarmed; seven static assertions passed, runtime untested."
+      },
+      {
+        "sha": "7c24600d82429238f37b4e96d8da5c51c74d6b39",
+        "scope": "Detached exact consolidated hosted execution binding; no approval, zero runs; not integrated."
       }
     ]
   },
@@ -1673,6 +1753,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "3ccd8f2f2d1a5acae0871667008409e2d4e191c1",
+        "anchor": "29-november--consolidated-hosted-execution-binding-prepared",
+        "start_line": 2006,
+        "end_line": 2008
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "2f25df4941a16b09725b67e1918efa5d2968f97d",
