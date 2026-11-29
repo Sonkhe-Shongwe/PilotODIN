@@ -99,7 +99,7 @@ def launch_c5_stage_a():
         raise RuntimeError('C5 Stage A is Windows-only')
     script = ROOT / 'tools' / 'c5_local_stage_a.py'
     root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
-    if (root / 'stage-a-r2').exists() or (root / 'stage-a-r2').is_symlink():
+    if (root / 'stage-a-r3').exists() or (root / 'stage-a-r3').is_symlink():
         raise RuntimeError('Recovery stage already exists; preserve prior results')
     return subprocess.call([sys.executable, '-I', '-B', '-u', str(script), str(root)], cwd=ROOT)
 

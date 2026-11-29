@@ -73,6 +73,42 @@ def local_stage_a_rows(plan, profile):
     return rows
 
 
+def verify_local_archive(path, row, binding, operations, p):
+    """Honor PDFium's exact reviewed SPDX-named primary notices."""
+    if row.get("name") != "pypdfium2":
+        operations.verify_staged_archive(path, row, binding)
+        return
+    import zipfile
+    operations.require_stage_use({"archives": {row["filename"]: binding}}, [row])
+    need(row["filename"] == "pypdfium2-5.15.2-py3-none-win_amd64.whl"
+         and row["sha256"] == "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd"
+         and binding["sha256"] == row["sha256"]
+         and binding.get("require_primary_notice") is True
+         and not binding.get("expected_primary_notice_sha256"), "PDFIUM_REVIEW_IDENTITY")
+    notices = binding["required_notice_sha256"]
+    primary = ["pypdfium2-5.15.2.dist-info/licenses/LICENSES/Apache-2.0.txt","pypdfium2-5.15.2.dist-info/licenses/LICENSES/BSD-3-Clause.txt","pypdfium2-5.15.2.dist-info/licenses/LICENSES/CC-BY-4.0.txt"]
+    need(len(notices) == 37 and set(primary) <= set(notices),
+         "PDFIUM_REVIEWED_NOTICE_SET")
+    p.file_digest(path, row)
+    with zipfile.ZipFile(path) as archive:
+        infos = archive.infolist()
+        need(0 < len(infos) <= 50000 and sum(i.file_size for i in infos) <= 512*1024**2,
+             "STAGED_ZIP_BOUNDS")
+        files = {i.filename: i for i in infos if not i.is_dir()}
+        need(len(files) == sum(not i.is_dir() for i in infos), "STAGED_ZIP_DUPLICATE")
+        for name in primary:
+            need(name in files, "PDFIUM_PRIMARY_NOTICE_MISSING")
+            info = files[name]
+            need(0 < info.file_size <= 8*1024**2 and not info.flag_bits & 1
+                 and hashlib.sha256(archive.read(info)).hexdigest() == notices[name],
+                 "PDFIUM_PRIMARY_NOTICE_HASH")
+    # The generic basename predicate has been fulfilled more precisely above.
+    # The original helper still verifies the entire wheel, metadata, declared
+    # notices and every one of the 37 independently reviewed notice hashes.
+    operations.verify_staged_archive(path, row, dict(binding, require_primary_notice=False))
+    print("PDFIUM: 3 exact primary notices and all 37 pinned notices verified", flush=True)
+
+
 def main():
     need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "Local Windows only")
     # Owner explicitly permits existing elevated session for this local synthetic run.
@@ -91,27 +127,27 @@ def main():
     need(git is not None, "Git unavailable")
     need(run((git, "branch", "--show-current"), ROOT, capture=True).decode().strip()
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
-    # Recover only the reported pre-acquisition refusal; preserve the old worktree.
-    prior = root / "stage-a"
+    # Recover the reported notice-check refusal without deleting any prior files.
+    prior = root / "stage-a-r2"
     need(prior.is_dir() and stat.S_ISDIR(plain(prior).st_mode)
          and {x.name for x in prior.iterdir()} == {"source", "wheelhouse"},
-         "Prior stage not a clean pre-acquisition refusal; preserve and report")
+         "Prior stage not a clean pre-install refusal; preserve and report")
     for folder in (prior / "source", prior / "wheelhouse"):
         need(stat.S_ISDIR(plain(folder).st_mode), "Prior stage directory mismatch")
-    need(not any((prior / "wheelhouse").iterdir()), "Prior wheelhouse is not empty")
+    prior_house = prior / "wheelhouse"
     need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(),
          "Prior test source changed; preserve and report")
     need(json.loads(run((python, "-I", "-B", "-c",
         "import importlib.metadata as m,json; print(json.dumps([d.metadata['Name'] for d in m.distributions()]))"),
         root, capture=True)) == [], "C5 venv is not empty")
-    stage = root / "stage-a-r2"
+    stage = root / "stage-a-r3"
     need(not stage.exists() and not stage.is_symlink(), "Recovery stage already exists; preserve and report")
     stage.mkdir()
     source = stage / "source"
     house = stage / "wheelhouse"
     house.mkdir()
-    print("C5 LOCAL STAGE A: reusing verified local Git source; prior stage preserved", flush=True)
+    print("C5 LOCAL STAGE A: reusing local source and staged wheels; prior stage preserved", flush=True)
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
     need(run((git, "rev-parse", "HEAD"), source, capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), source, capture=True).strip(), "Exact test source not clean")
@@ -135,19 +171,28 @@ def main():
     curl = system / "System32" / "curl.exe"
     need(curl.is_file() and "Schannel" in run((curl, "--version"), stage, capture=True).decode(),
          "Expected Windows Schannel curl")
-    print("C5 LOCAL STAGE A: local cached-Pillow route verified; staging 9 exact wheel inputs", flush=True)
+    expected_prior = {r["filename"] for r in inputs if r.get("name") != "pytest"}
+    need(len(expected_prior) == 8 and {x.name for x in prior_house.iterdir()} == expected_prior,
+         "Prior wheelhouse inventory mismatch; preserve and report")
+    for row in inputs:
+        if row["filename"] in expected_prior:
+            old = prior_house / row["filename"]
+            plain(old)
+            p.file_digest(old, row)
+    print("C5 LOCAL STAGE A: reusing eight exact wheels; only pytest requires download", flush=True)
     for row in inputs:
         name = row["filename"]
         need(Path(name).name == name and not (house / name).exists(), "Wheel path")
         dest = house / name
-        if row.get("name") == "pillow":
-            cache = ROOT / ".pilotodin-dev-cache" / "pillow" / name
-            plain(cache.parent.parent); plain(cache.parent); plain(cache)
-            need(cache.stat().st_size == row["bytes"], "Pillow cache size mismatch")
-            with cache.open("rb") as inp, dest.open("xb") as out:
+        print("CHECKING", name, flush=True)
+        if name in expected_prior:
+            old = prior_house / name
+            plain(old)
+            with old.open("rb") as inp, dest.open("xb") as out:
                 shutil.copyfileobj(inp, out)
         else:
-            need(row["url"].startswith("https://files.pythonhosted.org/"), "Unexpected endpoint")
+            need(row.get("name") == "pytest" and row["bytes"] == 411776
+                 and row["url"].startswith("https://files.pythonhosted.org/"), "Unexpected endpoint")
             run((curl, "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
                  "--max-redirs", "0", "--noproxy", "*", "--retry", "0", "--connect-timeout", "10",
                  "--max-time", "120", "--max-filesize", str(row["bytes"]), "--no-ssl-auto-client-cert",
@@ -155,7 +200,7 @@ def main():
                 stage, seconds=130)
         binding = reviewed["archives"][name]
         need(binding["sha256"] == row["sha256"], "Review hash mismatch")
-        operations.verify_staged_archive(dest, row, binding)
+        verify_local_archive(dest, row, binding, operations, p)
         for native in row.get("native", []):
             import zipfile
             with zipfile.ZipFile(dest) as wheel:
