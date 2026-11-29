@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-SOURCE-BUILD-CORRECTION-PREPARED-20261129",
-    "parent_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
-    "previous_snapshot_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
-    "scope": "Owner-reported compact manager feature confirmation; resume C5; detached narrow source-build correction and verified documentation checkpoint only.",
+    "operation_id": "C5-OWNER-LOCAL-PREPARATION-20261129",
+    "parent_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
+    "previous_snapshot_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
+    "scope": "Owner-reported isolated Python and exact Pillow cache preparation, pending local-use scope decision; docs only.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
-      "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
-      "start_line": 1882,
-      "end_line": 1884
+      "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
+      "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
+      "start_line": 1886,
+      "end_line": 1888
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Prior Linux vcpkg port failure unresolved; Windows zlib import-library name mismatch and read-only Git pack cleanup refusal have detached source corrections, not yet executed.",
-    "next_action_kind": "ENGINEERING_ACTION",
-    "next_action": "Verify detached correction 107918b with generated controls, then prepare and bind a fresh finite independent Windows/Linux same-job source-build and original C5 functional batch under the Standard Development Mandate. Verify workflow triggers, exact inputs and limits before activation; no replay.",
+    "blocker": "Existing reviewed dependency use and DEV-VM-01 evidence scope are GitHub-hosted; owner-local isolated functional development use requires explicit scope decision and applicable review. Local cache recovered; installed graph and tests not run.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Approve bounded owner-executed local Windows synthetic development testing with exact reviewed inputs, no existing project data, no redistribution, no hosted guard bypass or acceptance substitution. Then prepare exact local setup and original functional selectors; Linux/hosted obligations remain.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
+        "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
+        "start_line": 1886,
+        "end_line": 1888
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
@@ -855,30 +862,37 @@
         "start_line": 1882,
         "end_line": 1884
       }
+    },
+    "owner_local_preparation": {
+      "status": "OWNER_REPORTED_READY",
+      "python": "3.11.9 AMD64 isolated UV venv",
+      "pillow_cache": "BOTH_EXACT_PINS_READY_BY_DEV_PY",
+      "node": "24.22.0",
+      "npm": "11.19.1",
+      "rust": "TOOLCHAIN_ERROR",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
+        "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
+        "start_line": 1886,
+        "end_line": 1888
+      }
     }
   },
   "operation": {
-    "id": "C5-SOURCE-BUILD-CORRECTION-PREPARED-20261129",
+    "id": "C5-OWNER-LOCAL-PREPARATION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
-    "scope": "Owner-reported compact manager feature confirmation; resume C5; detached narrow source-build correction and verified documentation checkpoint only.",
-    "candidate": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-    "tree": "2134d2d3e00a4485f4dee3b804dcfec92543eb8c",
-    "checks": {
-      "connector_source_assertions": 13,
-      "passed": 13,
-      "python_tests": "NOT_EXECUTED",
-      "hosted_execution": "NOT_EXECUTED"
-    },
+    "starting_sha": "0dcac61d3530baf5d07edaf494519cbc656b988f",
+    "scope": "Owner-reported isolated Python and exact Pillow cache preparation, pending local-use scope decision; docs only.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
-      "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
-      "start_line": 1882,
-      "end_line": 1884
+      "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
+      "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
+      "start_line": 1886,
+      "end_line": 1888
     },
-    "outcome": "OWNER_REPORTED_FEATURE_WORKS; C5_RESUMED; DETACHED_BUILD_CORRECTION_PREPARED; NO_EXECUTION_OR_ACCEPTANCE_CHANGE"
+    "outcome": "OWNER_REPORTED_LOCAL_PYTHON_AND_ORIGINAL_WHEEL_CACHE_READY; HOSTED_ACCEPTANCE_UNCHANGED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1119,6 +1133,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8db558b965b5c6be75da53b00d17c03f0cda0d71",
+        "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
+        "start_line": 1886,
+        "end_line": 1888
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
