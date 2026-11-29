@@ -93,6 +93,45 @@ def update():
     subprocess.run(['git', 'pull', '--ff-only', 'origin', BRANCH], cwd=ROOT, check=True)
 
 
+def launch_c5_stage_a():
+    """Keep the usual elevated console; delegate execution to the desktop user."""
+    if os.name != 'nt':
+        raise RuntimeError('C5 Stage A is Windows-only')
+    import ctypes
+    script = ROOT / 'tools' / 'c5_local_stage_a.py'
+    root = Path(os.environ['LOCALAPPDATA']) / 'PilotODIN-C5'
+    if (root / 'stage-a').exists() or (root / 'stage-a').is_symlink():
+        raise RuntimeError('Stage A already exists; preserve prior results')
+    if not ctypes.windll.shell32.IsUserAnAdmin():
+        return subprocess.call([sys.executable, '-I', '-B', '-u', str(script), str(root)], cwd=ROOT)
+    # Explorer's desktop ShellExecute runs in the interactive desktop context.
+    # The child independently rejects elevation and a different C5 root.
+    powershell = Path(os.environ['SystemRoot']) / 'System32' / 'WindowsPowerShell' / 'v1.0' / 'powershell.exe'
+    def ps_literal(value):
+        return "'" + str(value).replace("'", "''") + "'"
+    args = [str(powershell), '-NoLogo', '-NoProfile', '-NonInteractive', '-Command']
+    launch = r"""
+$ErrorActionPreference = 'Stop'
+$shell = New-Object -ComObject Shell.Application
+$windows = $shell.Windows()
+$loc = 0
+$empty = $null
+$hwnd = 0
+$desktop = $windows.FindWindowSW([ref]$loc,[ref]$empty,8,[ref]$hwnd,1)
+if ($null -eq $desktop) { throw 'Interactive desktop shell unavailable' }
+$sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+$child = "if ([Security.Principal.WindowsIdentity]::GetCurrent().User.Value -ne '$sid') { throw 'C5 desktop user mismatch' }; " + $env:PILOTODIN_C5_CHILD_COMMAND
+$desktop.Document.Application.ShellExecute($env:PILOTODIN_C5_POWERSHELL, ('-NoLogo -NoProfile -NoExit -Command ' + $child), $env:PILOTODIN_C5_REPO, 'open', 1)
+"""
+    env = dict(os.environ, PILOTODIN_C5_POWERSHELL=str(powershell),
+               PILOTODIN_C5_REPO=str(ROOT),
+               PILOTODIN_C5_CHILD_COMMAND="& " + ps_literal(sys.executable) +
+               " -I -B -u " + ps_literal(script) + " " + ps_literal(root))
+    subprocess.run(args + [launch], cwd=ROOT, env=env, check=True, timeout=30)
+    print('C5 launch requested through the Windows desktop. See the validation window for the actual result.')
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -108,7 +147,7 @@ def main():
     elif args.command == 'start':
         return subprocess.call([sys.executable, str(ROOT / 'tools' / 'live_dev.py')], cwd=ROOT)
     elif args.command == 'c5-stage-a':
-        return subprocess.call([sys.executable, str(ROOT / 'tools' / 'c5_local_stage_a.py')], cwd=ROOT)
+        return launch_c5_stage_a()
     elif args.command == 'sync-pillow':
         sync_pillow(args.archive_dir)
     else:

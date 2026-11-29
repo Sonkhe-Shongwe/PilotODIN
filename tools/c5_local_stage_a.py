@@ -46,8 +46,9 @@ def plain(path):
 
 def main():
     need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "Local Windows only")
-    need(not ctypes.windll.shell32.IsUserAnAdmin(), "Open normal, non-administrator PowerShell")
+    need(not ctypes.windll.shell32.IsUserAnAdmin(), "Desktop handoff did not obtain standard user privileges; no testing started")
     root = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5"
+    need(len(sys.argv) == 2 and Path(sys.argv[1]) == root, "C5 desktop profile mismatch")
     need(root.is_dir() and root.resolve() == root and stat.S_ISDIR(plain(root).st_mode), "C5 root missing or redirected")
     python = root / "venv" / "Scripts" / "python.exe"
     for path in (root / "venv", python.parent, python):
