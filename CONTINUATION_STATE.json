@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
-    "parent_sha": "9167f4795140bcb5dcc79b9e623c0c136a47b8c8",
-    "previous_snapshot_sha": "9167f4795140bcb5dcc79b9e623c0c136a47b8c8",
-    "scope": "Both original publisher ZIPs and corrected CP311 wheels recovered and exact identities matched; runner delivery hold, no CI.",
+    "operation_id": "STANDARD-DEV-MANDATE-20261129",
+    "parent_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
+    "previous_snapshot_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
+    "scope": "Adopt owner-approved single-repository development mandate; tested offline exact-wheel bootstrap and existing launcher entry point; no hosted execution.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
-      "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
-      "start_line": 1848,
-      "end_line": 1852
+      "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
+      "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
+      "start_line": 1854,
+      "end_line": 1858
     }
   },
   "product": {
@@ -133,15 +133,29 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Both exact corrected original Pillow wheels recovered and verified in current session. No supported private handoff into GitHub Actions runners or target Actions-read credential available; no public upload, broad PAT, or signed URL disclosure.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Use a supported private temporary runner-input delivery route for the two exact recovered wheel files (no public storage, no broad PAT). Rebind existing functional driver to exact input and execute the already authorised consolidated profiles under existing guards. No further publisher download or new diagnostic framework; if no route available, obtain explicit separate local disposable validation disposition.",
+    "blocker": "Original corrected wheels recovered; hosted handoff not established. Official pinned source build permitted, but stock upstream recipe has mutable/unpinned dependency downloads; use minimal authenticated pinned native build inputs. No installed graph or functional result yet.",
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Resolve same-job corrected Pillow delivery or official pinned upstream source build with fixed Brotli and applicable ordinary development-use terms. Reuse existing functional driver and original independent Windows/Linux validation; bind exact finite execution under Standard Development Mandate without another routine approval. Do not build a new assurance system.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
+        "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
+        "start_line": 1854,
+        "end_line": 1858
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "22f250cb45e6ec6ca889d417779744d7ffd7b1e0",
+        "anchor": "29-november-2026--owner-adopted-standard-development-mandate",
+        "start_line": 3,
+        "end_line": 7
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
@@ -652,77 +666,72 @@
         "end_line": 1852
       },
       "functional_execution": "NOT_EXECUTED_TRANSPORT_PREREQUISITE"
+    },
+    "standard_development": {
+      "status": "ADOPTED",
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "22f250cb45e6ec6ca889d417779744d7ffd7b1e0",
+        "anchor": "29-november-2026--owner-adopted-standard-development-mandate",
+        "start_line": 3,
+        "end_line": 7
+      },
+      "entry_point": {
+        "path": "dev.py",
+        "blob_sha": "c1a62e15bec7401bc101d7f81f7ef1cc207598d4",
+        "commands": [
+          "update",
+          "start",
+          "status",
+          "sync-pillow"
+        ],
+        "local": "SYNTAX_OFFLINE_EXACT_ARCHIVE_RECOVERY_CACHE_REUSE_PASS",
+        "network": "NOT_EXECUTED"
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
+        "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
+        "start_line": 1854,
+        "end_line": 1858
+      },
+      "source_build": {
+        "upstream": "python-pillow/Pillow",
+        "commit": "35a4496add72b26df649238d84a5be55a0b264ef",
+        "brotli": "1.2.1",
+        "status": "NEXT_IMPLEMENTATION"
+      }
     }
   },
   "operation": {
-    "id": "C5-ORIGINAL-PILLOW-ARTIFACT-RECOVERY-20261129",
+    "id": "STANDARD-DEV-MANDATE-20261129",
     "state": "RECONCILED",
-    "starting_sha": "b8e2cc8b5e98f5a840c8f19de5756d5d8327d6ae",
-    "scope": "One authenticated connector download per exact original publisher artifact, normal provider redirect only, no retries or substitution. Maximum expected aggregate ZIP body 131867984 bytes. Verify whole archive identity before parsing; only selected CP311 wheel; no public storage, owner-device or installation in this operation. Connector transport does not expose an independent streaming byte cap; exact provider metadata checked before request and size/hash after receipt.",
+    "starting_sha": "7d48cbc11f8836364705b25e3bd60beba605ab81",
+    "scope": "Owner-approved standard development policy and source-only CLI; offline exact original archive reuse demonstration.",
     "intended_paths": [
+      "dev.py",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "CONTINUATION_STATE.json"
     ],
-    "authority": "Authorise acquisition of the two exact original corrected Pillow publisher artifacts, using their existing verified identities. Prepare and execute consolidated Windows and Linux functional validation within the established security and licensing requirements. Use existing verification tools. Prioritise working functionality and avoid introducing additional assurance frameworks or diagnostic workstreams.",
-    "targets": [
-      {
-        "profile": "windows",
-        "artifact_id": 14984289920,
-        "zip_bytes": 66081602,
-        "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
-        "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-        "wheel_bytes": 7323162,
-        "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96"
-      },
-      {
-        "profile": "linux",
-        "artifact_id": 14985180992,
-        "zip_bytes": 65786382,
-        "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
-        "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-        "wheel_bytes": 7577621,
-        "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d"
-      }
-    ],
-    "source_run": 45528042532,
-    "expected_evidence": "Actual accessible ZIP bytes, exact archive and selected wheel size/hash, or actual refusal. No CI until permitted delivery and exact source binding.",
-    "recovery": "Treat each possibly issued connector download as consumed; do not repeat without reconciliation. Preserve no-public-custody and existing C5 requirements.",
+    "authority_ref": {
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "22f250cb45e6ec6ca889d417779744d7ffd7b1e0",
+      "anchor": "29-november-2026--owner-adopted-standard-development-mandate",
+      "start_line": 3,
+      "end_line": 7
+    },
+    "expected_evidence": "Published policy/source, local syntax and exact archive reuse result, no workflow activation.",
+    "outcome": "POLICY_ADOPTED; ENTRY_POINT_IMPLEMENTED; OFFLINE_RECOVERY_AND_REUSE_PASS; HOSTED_DELIVERY_OR_BUILD_OUTSTANDING",
+    "recovery": "Verify exact branch HEAD, no triggered run, preserve original C5 scope.",
     "reconcile_before_retry": false,
-    "outcome": "BOTH_EXACT_ARTIFACTS_AND_WHEELS_MATCHED; 131867984 ZIP bytes; no CI/install; private runner handoff unavailable.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
-      "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
-      "start_line": 1848,
-      "end_line": 1852
-    },
-    "results": [
-      {
-        "profile": "windows",
-        "artifact_id": 14984289920,
-        "zip_bytes": 66081602,
-        "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
-        "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-        "wheel_bytes": 7323162,
-        "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
-        "status": "MATCHED",
-        "outer_members": 9,
-        "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
-        "license_sha256": "4e92498fcc45d10d397460b11556fb416bb984d83f755afb5ab41671ebdf8576"
-      },
-      {
-        "profile": "linux",
-        "artifact_id": 14985180992,
-        "zip_bytes": 65786382,
-        "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
-        "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-        "wheel_bytes": 7577621,
-        "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
-        "status": "MATCHED",
-        "outer_members": 9,
-        "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
-        "license_sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
-      }
-    ]
+      "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
+      "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
+      "start_line": 1854,
+      "end_line": 1858
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -886,7 +895,7 @@
     ]
   },
   "remaining_risks": [
-    "Both original corrected Pillow archives/wheels recovered and exact hash/metadata/notice matched in current session. Private runner handoff unavailable; no CI or install. Prior nightly refusals, stable affected component, HDP held replacements and all original C5 acceptance requirements preserved.",
+    "Corrected exact Pillow wheels recovered; automated local cache recovery verified; runner delivery or pinned official source build remains outstanding. Original acceptance, applicable internal-use rights, no public upload and release holds retained.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -950,6 +959,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e5b044f2f15ad4f3fb2de04755d244483bf9ecbf",
+        "anchor": "29-november--standard-development-mandate-adopted-and-single-entry-point-implemented",
+        "start_line": 1854,
+        "end_line": 1858
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
