@@ -18,7 +18,7 @@ need, run, plain = a.need, a.run, a.plain
 EXPECTED_B = {"status":"LOCAL_STAGE_B_PYTHON_PASS_NOT_HOSTED_ACCEPTANCE","source":"107918b873b54c5221fcd952faf93ae3a0b137c2","manifest":"ea4de3f3123bba0f952b76327a3ab8f3d6d8e206","disposition":"a7bf119643b765332410ff7a0474ac051babbf63","profile":"windows-x64-cp311-source-test","verified_wheels":50,"additional_wheels":41,"selectors_passed":19,"mixed_cases_passed":12,"reused_selectors":11,"passed":104,"failed":0,"skipped":0,"pending":["font","frontend","final_regression","Linux","hosted"]}
 
 def worker(root, mode):
-    stage = root / "stage-b-font"
+    stage = root / "stage-b-font-r2"
     source = stage / "source"
     local = stage / "process-home" / "localappdata"
     fonts = local / "PilotODIN" / "DevQA" / "font-candidates"
@@ -78,8 +78,25 @@ def main():
          == "feature/live-dev-workspace-20261023", "Wrong Live Dev branch")
     need(run((git, "rev-parse", "HEAD"), prior / "source", capture=True).decode().strip() == SOURCE
          and not run((git, "status", "--porcelain"), prior / "source", capture=True).strip(), "Prior source changed")
-    stage = root / "stage-b-font"
-    need(not stage.exists() and not stage.is_symlink(), "Font stage exists; preserve and report")
+    # The reported DNS timeout occurred before any verified font or witness.
+    failed = root / "stage-b-font"
+    old_fonts = failed / "process-home" / "localappdata" / "PilotODIN" / "DevQA" / "font-candidates"
+    for folder in (failed, failed / "source", failed / "process-home",
+                   failed / "process-home" / "localappdata", old_fonts.parent.parent,
+                   old_fonts.parent, old_fonts):
+        need(stat.S_ISDIR(plain(folder).st_mode), "Prior font directory identity")
+    need({x.name for x in failed.iterdir()} == {"source", "process-home", "fixture-home"},
+         "Prior font stage has unexpected results; preserve and report")
+    need(run((git, "rev-parse", "HEAD"), failed / "source", capture=True).decode().strip() == SOURCE
+         and not run((git, "status", "--porcelain"), failed / "source", capture=True).strip(),
+         "Prior font source changed")
+    for member in old_fonts.iterdir():
+        st = plain(member)
+        need(member.name == "NotoSans[wdth,wght].ttf" and stat.S_ISREG(st.st_mode)
+             and st.st_nlink == 1 and st.st_size == 0, "Prior font transfer contains data; preserve and report")
+    # One separate retry, retaining the previous stage and all earlier evidence.
+    stage = root / "stage-b-font-r2"
+    need(not stage.exists() and not stage.is_symlink(), "Font recovery exists; preserve and report")
     stage.mkdir()
     source = stage / "source"
     run((git, "worktree", "add", "--detach", source, SOURCE), ROOT, seconds=180)
@@ -147,7 +164,7 @@ def main():
         need(not dest.exists(), "Font destination exists")
         print("CHECKING FONT", index, "/6", name, flush=True)
         run((curl, "--disable", "--silent", "--show-error", "--fail", "--proto", "=https",
-             "--max-redirs", "0", "--noproxy", "*", "--retry", "0", "--connect-timeout", "10",
+             "--max-redirs", "0", "--noproxy", "*", "--retry", "0", "--connect-timeout", "30",
              "--max-time", "120", "--max-filesize", str(row["bytes"]), "--no-ssl-auto-client-cert",
              "--header", "Accept-Encoding: identity", "--output", dest, "--url", row["url"]),
             stage, env, 130)

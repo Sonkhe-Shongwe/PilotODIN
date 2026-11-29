@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-STAGE-B-PASS-FONT-READY-20261129",
-    "parent_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
-    "previous_snapshot_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
-    "scope": "Owner-reported Stage B Python pass reconciled; original font validation runner prepared.",
+    "operation_id": "C5-LOCAL-FONT-DNS-RECOVERY-20261129",
+    "parent_sha": "638f59f7abfa4e80904fc50840697d9412b378f6",
+    "previous_snapshot_sha": "638f59f7abfa4e80904fc50840697d9412b378f6",
+    "scope": "Reconciled owner-reported first font DNS timeout; guarded one-attempt local recovery prepared.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
-      "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
-      "start_line": 1922,
-      "end_line": 1924
+      "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
+      "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
+      "start_line": 1926,
+      "end_line": 1928
     }
   },
   "product": {
@@ -135,13 +135,27 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Local font runtime evidence pending; frontend/final regression and Linux/hosted remain.",
+    "blocker": "Font publisher hostname DNS resolution on owner machine; no font test executed. Guarded recovery pending owner DNS check and execution.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-font once in usual Administrator terminal. Preserve stage-b-font on error and report output; no rerun without reconciliation.",
+    "next_action": "Owner checks Resolve-DnsName raw.githubusercontent.com; if successful pulls branch and invokes py -3 dev.py c5-font once. Recovery preserves prior stage, requires clean source and no prior font bytes, uses stage-b-font-r2. Stop and report on any error.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
+        "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
+        "start_line": 1926,
+        "end_line": 1928
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
@@ -1106,20 +1120,20 @@
       "verification": "Owner-pasted summary matches pinned identities; local files not independently read"
     },
     "local_font": {
-      "status": "READY_OWNER_EXECUTION",
+      "status": "READY_OWNER_DNS_RECOVERY",
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
+        "blob_sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
         "end_line": 9
       },
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
-        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
-        "start_line": 1922,
-        "end_line": 1924
+        "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
+        "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
+        "start_line": 1926,
+        "end_line": 1928
       },
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
@@ -1131,8 +1145,8 @@
       "modes": 7,
       "witnesses": 10,
       "checks": {
-        "source_assertions": 12,
-        "passed": 12,
+        "source_assertions": 10,
+        "passed": 10,
         "windows_runtime": "NOT_EXECUTED"
       },
       "pending": [
@@ -1140,36 +1154,32 @@
         "final_regression",
         "Linux",
         "hosted"
-      ]
+      ],
+      "recovery_directory": "stage-b-font-r2",
+      "prior_attempt": "OWNER_REPORTED_FIRST_FONT_DNS_TIMEOUT_CURL_28"
     }
   },
   "operation": {
-    "id": "C5-LOCAL-STAGE-B-PASS-FONT-READY-20261129",
+    "id": "C5-LOCAL-FONT-DNS-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "e795884631476091ab4bdfeaa40838cc06efd0da",
-    "scope": "Owner-reported Stage B Python pass reconciled; original font validation runner prepared.",
+    "starting_sha": "638f59f7abfa4e80904fc50840697d9412b378f6",
+    "scope": "Reconciled owner-reported first font DNS timeout; guarded one-attempt local recovery prepared.",
     "entries": [
       {
-        "path": "dev.py",
-        "sha": "69491e5bbfae5f5b2049f2ea9068bf14bb108d12",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
         "path": "tools/c5_local_font.py",
-        "sha": "fde899ea01c080c94f39931b46fb62fe2e912329",
+        "sha": "9b63aeeefb8404f254b045c9473f679bd36a4633",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
+        "sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
         "mode": "100644",
         "type": "blob"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
+        "sha": "a115fadb33232556f1837bb17c5623adb8320af9",
         "mode": "100644",
         "type": "blob"
       }
@@ -1177,12 +1187,12 @@
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
-      "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
-      "start_line": 1922,
-      "end_line": 1924
+      "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
+      "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
+      "start_line": 1926,
+      "end_line": 1928
     },
-    "outcome": "OWNER_REPORTED_STAGE_B_104_PASS_IDENTITIES_MATCH; LOCAL_FONT_RUNNER_PREPARED"
+    "outcome": "OWNER_REPORTED_DNS_TIMEOUT_FIRST_FONT; RECOVERY_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1374,6 +1384,13 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3ffabf55c9ca8c21fb87e9d25cdf6731ca16caeb",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
+        "start_line": 3,
+        "end_line": 9
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
         "start_line": 3,
@@ -1479,6 +1496,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a115fadb33232556f1837bb17c5623adb8320af9",
+        "anchor": "29-november--local-font-dns-timeout-and-bounded-recovery",
+        "start_line": 1926,
+        "end_line": 1928
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
