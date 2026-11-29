@@ -88,7 +88,7 @@ export function ProjectManager({currentProjectId,onClose,onChanged,onDeleted}:Pr
   }finally{if(epoch===reviewEpoch.current)setImpactBusy(false)}
  };
  const change=async(project:ManagedProject,action:Action)=>{
-  if(busy)return;
+  if(busy||deleteReview.length>0)return;
   if(action==='archive'&&project.id===currentProjectId){
    setError('Switch to a different project before archiving the current one.');
    return;
@@ -207,7 +207,7 @@ export function ProjectManager({currentProjectId,onClose,onChanged,onDeleted}:Pr
    </div>}
    {deleteReview.length>0&&<section className="po-pm-impact" role="region" aria-label="Confirm permanent deletion">
     <strong>Delete {deleteReview.length} selected project(s) permanently?</strong>
-    <ul>{deleteReview.map(p=><li key={p.project_id}><span title={p.project_id}>{p.name} ({p.project_id.slice(0,8)})</span><strong>{p.linked_sqlite_rows} records</strong></li>)}</ul>
+    <ul>{deleteReview.map(p=><li key={p.project_id}><span>{p.name}<small style={{display:'block',overflowWrap:'anywhere'}}>{p.project_id}</small></span><strong>{p.linked_sqlite_rows} records · {p.artifacts.linked_model_directories_present} model folders</strong></li>)}</ul>
     <p>Managed original copies, model files, records and unsaved work in these projects will be removed. External files, saved exports and backups are not deleted.</p>
     <label htmlFor="po-delete-confirm">Type DELETE to confirm</label>
     <input id="po-delete-confirm" value={confirmation} disabled={busy} onChange={e=>setConfirmation(e.target.value)} autoComplete="off"/>
@@ -218,7 +218,7 @@ export function ProjectManager({currentProjectId,onClose,onChanged,onDeleted}:Pr
    {loading?<p role="status" className="po-pm-loading">Loading projects…</p>:
     <div className="po-pm-scroll"><section aria-label="Active projects"><h3>Active projects ({active.length})</h3><ul>{active.map(item)}</ul>{!active.length&&<p>No active projects.</p>}</section>
     <section aria-label="Archived projects"><h3>Archived projects ({archived.length})</h3><ul>{archived.map(item)}</ul>{!archived.length&&<p>No archived projects.</p>}</section></div>}
-   <footer><span>Archive is reversible. No project files are deleted.</span><button type="button" disabled={busy} onClick={onClose}>Done</button></footer>
+   <footer><span>{canDelete?'Archive is reversible. Delete permanently removes selected project data.':'Archive is reversible. No project files are deleted.'}</span><button type="button" disabled={busy} onClick={onClose}>Done</button></footer>
   </div>
  </div>;
 }

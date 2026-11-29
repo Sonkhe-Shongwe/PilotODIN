@@ -672,3 +672,58 @@ def test_report_write_transaction_precedes_concurrent_archive(workspace, monkeyp
             "SELECT current_version FROM quality_state WHERE project_id=?",(a,)
         ).fetchone()[0]==0
     assert all(path.read_bytes()==payload for path,payload,_ in sources)
+
+
+def test_live_dev_single_and_bulk_permanent_deletion(workspace, monkeypatch):
+    """Actual local API and generated projects, never an owner workspace."""
+    client, home, (a,b), sources = workspace
+    # Existing in-process fixture has no product process lease. Production
+    # admission is unchanged; this seam is confined to the disposable store.
+    monkeypatch.setattr(main.project_deletion, "enabled", lambda: True)
+    checked = storage.check_write_path
+    def fixture_check(path, **options):
+        assert Path(path).is_relative_to(home)
+        options.pop("require_owned", None)
+        return checked(path, **options)
+    monkeypatch.setattr(storage, "check_write_path", fixture_check)
+
+    def body(ids):
+        result = []
+        for pid in ids:
+            row = next(p for p in client.get("/api/projects/manage").json() if p["id"] == pid)
+            response = client.get(f"/api/projects/{pid}/deletion-impact", params={"expected_revision":row["revision"]})
+            assert response.status_code == 200
+            impact = response.json()
+            assert impact["deletion_available"] is True
+            result.append({"id":pid,"name":row["name"],"expected_revision":row["revision"],
+                           "linked_sqlite_rows":impact["linked_sqlite_rows"]})
+        return {"confirmation":"DELETE","projects":result}
+
+    assert client.get("/api/projects/deletion-capability").json() == {"available":True}
+    original = body([a])
+    wrong = {**original,"confirmation":"CANCEL"}
+    assert client.post("/api/projects/delete",json=wrong).status_code == 422
+    stale = body([a,b])
+    stale["projects"][0]["expected_revision"] += 1
+    assert client.post("/api/projects/delete",json=stale).status_code == 409
+    assert all(path.read_bytes()==payload for path,payload,_ in sources)
+
+    result = client.post("/api/projects/delete",json=original)
+    assert result.status_code == 200, result.text
+    assert result.json() == {"deleted":[a],"cleanup_pending":False}
+    assert client.get(f"/api/projects/{a}").status_code == 404
+    assert not sources[0][0].exists()
+    assert sources[1][0].read_bytes() == sources[1][1]
+    assert {row["id"] for row in client.get("/api/projects").json()} == {b}
+
+    created = client.post("/api/projects", files={"file":("gamma.csv",b"Key,Amount\nx,10\ny,20\n","text/csv")})
+    assert created.status_code == 201, created.text
+    third = created.json()["id"]
+    result = client.post("/api/projects/delete",json=body([b,third]))
+    assert result.status_code == 200, result.text
+    assert set(result.json()["deleted"]) == {b,third}
+    assert result.json()["cleanup_pending"] is False
+    assert client.get("/api/projects/manage").json() == []
+    assert list((home/"datasets").iterdir()) == []
+    with storage.connect() as con:
+        assert con.execute("SELECT COUNT(*) FROM project_deletions_v1").fetchone()[0] == 0

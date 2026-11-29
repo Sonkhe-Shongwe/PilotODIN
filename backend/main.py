@@ -221,7 +221,7 @@ def change_project_lifecycle(project_id: str, body: ProjectLifecycleRequest):
 
 @app.get("/api/projects/{project_id}/deletion-impact")
 def get_project_deletion_impact(project_id: str, expected_revision: int = Query(ge=0)):
-    """Read-only deletion impact review; no deletion capability is exposed."""
+    """Read-only, revision-bound impact review; separate confirmation is required."""
     try:
         return project_delete_impact.impact(project_id, expected_revision)
     except project_lifecycle.ProjectLifecycleError as error:
