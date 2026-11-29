@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-EXACT-FONT-AND-CHROME-PINS-20261129",
-    "parent_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
-    "previous_snapshot_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
-    "scope": "Correct invalid Noto OFL digest in both profiles and bind retained exact patched Chrome identities",
-    "state": "RECONCILED",
+    "operation_id": "C5-CHROME-ROUTE-SOURCE-20261129",
+    "parent_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
+    "previous_snapshot_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
+    "scope": "One ordinary dependency-free Linux changed-source regression; six functional-driver unittest cases and syntax checks, cached exact CPython 3.11.18/Node 22.23.5, no application GET or installation. Not consolidated functional execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
-      "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
-      "start_line": 1662,
-      "end_line": 1668
+      "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
+      "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
+      "start_line": 1670,
+      "end_line": 1674
     }
   },
   "product": {
@@ -135,14 +135,26 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
-    "blocker": "Font expected references corrected (12/12 valid syntax); retained exact patched Chrome identities bound. Conditional Chrome installation route not implemented; remaining actual scoped dependency-use decisions (including SciPy/ReportLab) and compatible managed tool/final activation binding still held. No functional job issued.",
+    "blocker": "Conditional Chrome route implemented in disarmed candidate; changed-source regression pending. Remaining actual dependency-use decisions and managed tool/final activation bindings held.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Use disarmed readiness candidate f356189ff804d2012f645215eafddab4a8f4a1fa and tested source 32a9c298307b44e196eb23059ccc9dfe991f4b16. Implement exact existing conditional signed Chrome route with retained package/executable/credits pins and no duplicate npm GETs; settle applicable internal-use decisions and compatible managed tool binding, then activate original authorised Windows-before-Linux functional validation. No repeated standalone inspections or source tests absent relevant change.",
+    "next_action": "Reconcile exact targeted Chrome source regression and disarm. Then settle remaining actual applicable use decisions and tool identities; bind and execute original consolidated Windows-before-Linux functional batch.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
+        "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
+        "start_line": 1670,
+        "end_line": 1674
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "blob_sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+        "commit": "42689ab1ad689371b82ff1e76f01559f8d2a4d49"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
@@ -375,18 +387,45 @@
     ]
   },
   "operation": {
-    "id": "C5-EXACT-FONT-AND-CHROME-PINS-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "a698d2b52f47a12571279252af7ad08b0c5765f7",
-    "outcome": "Verified detached one-path readiness correction; no source adapter implementation, acquisition, installation, activation or tests. Existing source evidence retained.",
-    "reconcile_before_retry": false,
-    "receipt": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
-      "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
-      "start_line": 1662,
-      "end_line": 1668
-    }
+    "id": "C5-CHROME-ROUTE-SOURCE-20261129",
+    "state": "PREPARED",
+    "starting_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
+    "scope": "One ordinary dependency-free Linux changed-source regression; six functional-driver unittest cases and syntax checks, cached exact CPython 3.11.18/Node 22.23.5, no application GET or installation. Not consolidated functional execution.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "CONTINUATION_STATE.json",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+    ],
+    "authority_ref": {
+      "ordinary": "Routine scoped source and synthetic CI; owner directs C5 continuation.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
+        "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
+        "start_line": 1670,
+        "end_line": 1674
+      }
+    },
+    "binding": {
+      "source_sha": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
+      "source_tree": "4d9ef7a4ad987617a38822c00d6416b533f4d94a",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob": "aed74fe06e4d891390172c8175863b50cc9e3e8a"
+      },
+      "activation_message": "ci(c5): validate conditional Chrome source [C5-CHROME-ROUTE-SOURCE-20261129]",
+      "limits": {
+        "jobs": 1,
+        "runner": "ubuntu-24.04",
+        "attempt": 1,
+        "minutes": 5,
+        "application_gets": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Six actual named unittest cases and syntax checks or explicit failure.",
+    "recovery": "Reconcile exact run/job, disarm workflow; no replay. Existing functional approval remains unused.",
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -507,6 +546,18 @@
               "anchor": "29-november--exact-font-digest-correction-and-retained-chrome-identity-binding",
               "start_line": 1662,
               "end_line": 1668
+            }
+          },
+          "chrome_route_candidate": {
+            "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+            "blob_sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+            "commit": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
+              "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
+              "start_line": 1670,
+              "end_line": 1674
             }
           }
         },
@@ -1142,6 +1193,14 @@
       {
         "sha": "f356189ff804d2012f645215eafddab4a8f4a1fa",
         "scope": "Corrected 62-character primary Noto OFL digest in both profiles; bound retained exact Chrome package/executable/credits hashes. Disarmed readiness only, no browser route implementation or use clearance."
+      },
+      {
+        "sha": "a1c00e43f67b84d25fe8fe3ebd0ef4fea3e65c1b",
+        "scope": "Disarmed conditional Chrome route implementation."
+      },
+      {
+        "sha": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
+        "scope": "Corrected disarmed Chrome route and generated source tests, historical credits locale; no use clearance."
       }
     ]
   },
@@ -1260,6 +1319,18 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "16841daac98eae48df3e4b4ef813380e51d4f6f8",
+        "anchor": "29-november--conditional-chrome-route-implementation-and-targeted-source-regression-write-ahead",
+        "start_line": 1670,
+        "end_line": 1674
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "blob_sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+        "commit": "42689ab1ad689371b82ff1e76f01559f8d2a4d49"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "fb634f5c9ae15c70ece73dbe3b037479e8299ceb",
