@@ -9,7 +9,7 @@
     "parent_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
     "previous_snapshot_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
     "scope": "Owner requested implement entire compact deletion UX on normal Live Dev branch. Four frontend paths only; no backend/data changes, no owner deletion. Standard [skip ci] to avoid broad existing unrelated C5-blocked dependency jobs, unchanged workflow definitions.",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Verify active branch integration and unchanged workflow definitions; no owner data operations.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Pull existing Live Dev branch, restart and inspect compact manager and deletion confirmation; C5 remains parked.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
+        "anchor": "29-november--compact-project-management-and-deletion-ux",
+        "start_line": 1878,
+        "end_line": 1880
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
@@ -800,7 +807,7 @@
       "integrated_sha": "f4a43d0ebf1e2383b009281ca90594638d8e593c",
       "active_branch": "feature/live-dev-workspace-20261023",
       "ux": {
-        "status": "INTEGRATION_ISSUED",
+        "status": "INTEGRATED_ACTIVE_BRANCH",
         "source_checks": {
           "passed": 11,
           "total": 11
@@ -813,13 +820,14 @@
           "anchor": "29-november--compact-project-management-and-deletion-ux",
           "start_line": 1878,
           "end_line": 1880
-        }
+        },
+        "integrated_sha": "ec01a479c7d180b48fb9539df674a0aca83ff125"
       }
     }
   },
   "operation": {
     "id": "LIVE-DEV-PROJECT-MANAGER-UX-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
     "scope": "Owner requested implement entire compact deletion UX on normal Live Dev branch. Four frontend paths only; no backend/data changes, no owner deletion. Standard [skip ci] to avoid broad existing unrelated C5-blocked dependency jobs, unchanged workflow definitions.",
     "entries": [
@@ -856,14 +864,15 @@
       "full_build": "NOT_EXECUTED",
       "browser": "NOT_EXECUTED"
     },
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
       "anchor": "29-november--compact-project-management-and-deletion-ux",
       "start_line": 1878,
       "end_line": 1880
-    }
+    },
+    "outcome": "UX_INTEGRATED_ACTIVE_BRANCH; 11_SOURCE_CHECKS_PASS; FULL_BUILD_AND_BROWSER_UNVERIFIED; NO_CI_RUNS"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -924,38 +933,7 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "LIVE-DEV-PROJECT-MANAGER-UX-20261129",
-      "state": "ISSUED",
-      "entries": [
-        {
-          "path": "frontend/src/ProjectManager.tsx",
-          "sha": "34bd34063e0af6bd50112c8933252b33820a19fb",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/src/project-manager.css",
-          "sha": "f22834abf180136e7886081d27e65e7396e047b8",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/tests/project-manager.test.cjs",
-          "sha": "5d70731a656301f0b4a51b0b342585be36082892",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/e2e/p1-real-http-project-management.spec.ts",
-          "sha": "18d733e7a9ebc16f77510df385cf2532a204b630",
-          "mode": "100644",
-          "type": "blob"
-        }
-      ]
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -1131,6 +1109,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
+        "anchor": "29-november--compact-project-management-and-deletion-ux",
+        "start_line": 1878,
+        "end_line": 1880
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
