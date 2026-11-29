@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "run_id": 46215303015,
+  "activation": "3096b6d26b31e62c6f60f725c82668c5b7d63891",
+  "source": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+  "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983",
+  "attempt": 1,
+  "jobs": {
+    "windows": {
+      "id": 141197934293,
+      "conclusion": "failure"
+    },
+    "linux": {
+      "id": 141198019039,
+      "conclusion": "skipped"
+    }
+  },
+  "status": "APPLICATION_RESPONSE_REFUSAL_FIRST_PIP",
+  "markers": [
+    "C5_CHECKOUT_HEAD=e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+    "C5_CHECKOUT_TREE=8e8406a654d55fc5d485f3d32437acb3f3b52983",
+    "C5_MANAGED_TOOL_OBSERVED interpreter C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe 5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+    "C5_MANAGED_TOOL_OBSERVED node C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe 247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a",
+    "C5_MANAGED_TOOL_OBSERVED npm_cli C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node_modules\\npm\\bin\\npm-cli.js 3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+    "C5_MANAGED_TOOL_OBSERVED rustc C:\\Users\\runneradmin\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe d4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1",
+    "C5_MANAGED_TOOL_OBSERVED cargo C:\\Users\\runneradmin\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe f381bae27c59588eacf69208e115b2c001a2998afed83a2e9084ea93620737b1",
+    "C5_MANAGED_TOOL_OBSERVED git C:\\Program Files\\Git\\bin\\git.exe 177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+    "C5_MANAGED_TOOL_OBSERVED curl C:\\Windows\\System32\\curl.exe 73d24149ff289afc49ec41f08918ef9faa727d39ad993e929757dc2ddafab805",
+    "C5_MANAGED_TOOL_OBSERVED powershell C:\\Program Files\\PowerShell\\7\\pwsh.exe e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+    "C5_COMMAND 1 git.exe 0 23d3e609fa002b3801a6288beab97cdbb17aa6dbd7b1d824e3dc59a631c7fde1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 2 git.exe 0 cf95b59044db8b8f4023f0efc657850118f2491d3611110676788e99093711a5 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 3 git.exe 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_MANAGED_RUNNER_IMAGE 20261123.376.1",
+    "C5_COMMAND 4 git.exe 0 5be4d6dbff5662667c583145c2a3faaae4fd521cb6a24b4c629b7e053f02e54f e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 5 curl.exe 0 462db4e956d97703eae92a1863090a26987ab7b9bc55c43b4e11565918cc56a4 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 6 pwsh.exe 0 b6055ef2048f27d19b8a692b0383db79ce7308e74fdf8308f1f40fbd1e419860 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 7 python.exe 0 9099318d0c4c43c5934f0d4233fbaedb5247ee9d2977a83c14751c0e7af76aa2 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 8 node.exe 0 6aff48828de66fbac1ebde4c0c96dd197aa1013dc9964508988344265818e783 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 9 node.exe 0 d49bd31f65cb736f4045946e1c8365657cfed300dc0e4f173af5e93ab4500e1a e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 10 rustc.exe 0 698f45a67e59874026cab3dd64e006568182c32cd41b91ebee512d8ab10c398d e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 11 cargo.exe 0 d62bac2223cd9bd1a54c0ccd82d4084b7d1d60044855e2f6a1b49f4f77e6f41c e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 12 python.exe 0 8cadbe4e952932649b81273f765f2dcdbd44aae7f02ab49c93f6e9d0a156f19e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 13 node.exe 0 597dc386a00a8ea61384e9ba13d9e55594b85e746217cdf5d118e19d301ef8f5 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "C5_COMMAND 14 curl.exe 0 4f24eed08fa112b48fc31d5cd0927b7685302823428a8c3f0b6c65498b59ae41 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "bootstrap": "PASS",
+  "failure": {
+    "line": 332,
+    "predicate": "len(reply)==3 and reply[:2]==['200','0']",
+    "curl_exit": 0,
+    "stdout_sha256": "4f24eed08fa112b48fc31d5cd0927b7685302823428a8c3f0b6c65498b59ae41",
+    "source": "https://github.com/curl/curl/blob/curl-8_21_0/src/tool_writeout_json.c",
+    "source_blob": "7ea18860a5b1536429b20fe296008623a56812d5",
+    "diagnosis": "curl headerJSON writes comma/newline between fields and newline before closing brace; splitlines length exactly three cannot parse ordinary multi-line header object. Actual raw response discarded, not independently verified; preserve HTTP checks and no acceptance."
+  },
+  "accounting": {
+    "application_get_reservations": 1,
+    "accepted_archive_bytes": 0,
+    "reserved_body_bytes": 1950951,
+    "independent_wire_bytes": null,
+    "installations": 0,
+    "terminal_receipts": 0
+  },
+  "next": "Correct framing and test using generated multiline response, then seek explicit fresh budget only for one replacement pip request; no reuse of consumed grant."
+}
