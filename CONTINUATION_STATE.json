@@ -5,15 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "DOC-AUDIT-C5-CONTINUITY-COMPACTION-20261129",
-    "parent_sha": "7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a",
-    "previous_snapshot_sha": "7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a",
-    "scope": "Documentation inventory, current-authority reconciliation and lossless continuation compaction; no engineering acceptance change.",
+    "operation_id": "C5-BE030-GLYPH-EQUIVALENT-CORRECTION-PREP-20261129",
+    "parent_sha": "8ecfdd1f5a5aa0a14a1f0c7cb47c4a4e19a37100",
+    "previous_snapshot_sha": "8ecfdd1f5a5aa0a14a1f0c7cb47c4a4e19a37100",
+    "scope": "Held exact BE-030 geometry-equivalent test proposal; pure controls passed; approval required before method adoption.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
-      "blob_sha": "ee1d82555716e3691ae8ad6a5b494d6982f5c7e9",
-      "anchor": "13-live-documentation-audit-and-continuation-compaction-29-november-2026"
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "2310c08b96f07712ce2749a72e026393cf1943bf",
+      "anchor": "29-november--held-geometry-equivalent-be-030-test-correction",
+      "start_line": 1810,
+      "end_line": 1812
     }
   },
   "product": {
@@ -131,25 +133,25 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2: resolve demonstrated BE-030 extraction-format incompatibility without weakening original pagination predicates; complete consolidated Windows then Linux validation only under fresh exact authority. Milestone 1 scoped dependency readiness complete; milestone 3 pending.",
-    "blocker": "",
-    "next_action_kind": "PREPARE",
-    "next_action": "Prepare smallest geometry-equivalent replacement proposal for the two original BE-030 header predicates using exact observed glyph geometry, preserving physical co-location, exact table content, ordering, three pages and all other original assertions. Include negative controls and explicit owner approval before method adoption or any new restricted execution. Do not change product renderer based on current evidence.",
+    "blocker": "Exact geometry-equivalent header evidence method requires explicit owner approval; original regression remains failing. Native equivalence and consolidated Windows/Linux validation not run.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit approval to adopt proposed BE-030 geometry-equivalent header evidence method at exact detached candidate 3789e2bdb202cda457c87f2b57cf50deb31f5026 (2pt alignment tolerance, fail-closed exact ordered rows and all unchanged original assertions). Then prepare exact consolidated Windows-then-Linux execution binding and seek fresh bounded execution approval. No restricted execution or product integration inferred.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
       {
-        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
-        "blob_sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6"
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2310c08b96f07712ce2749a72e026393cf1943bf",
+        "anchor": "29-november--held-geometry-equivalent-be-030-test-correction",
+        "start_line": 1810,
+        "end_line": 1812
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "94292a424ef983c71ac0362287b283dc9d6e35c3",
-        "anchor": "29-november--be-030-diagnostic-proves-header-extraction-mismatch-on-windows",
-        "start_line": 1806,
-        "end_line": 1808
+        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
+        "blob_sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -250,17 +252,48 @@
         "archive_body_bytes": 307014496,
         "publisher_response_max_bytes": 327680
       }
+    },
+    "geometry_equivalent_proposal": {
+      "candidate": "3789e2bdb202cda457c87f2b57cf50deb31f5026",
+      "tree": "e6bbef767c13ddc7ec11177d23dae5c21e143383",
+      "parent": "e79cd8a01d801a14f1189e6e79df88a3ca87f870",
+      "status": "HELD_METHOD_APPROVAL_REQUIRED",
+      "original_fixture_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
+      "blobs": {
+        "tests/test_p2_legacy_pdf_pagination.py": "2a0c947e422f2041c4137c493f96d8ce1391147c",
+        "tools/pdf_legacy_table_geometry.py": "000f80ff2a43500944895d0b396dbb64f968beaf",
+        "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py": "3a890b94c3d51f57709984d6dd2770b5bc3a077e"
+      },
+      "pure_controls": {
+        "methods": 5,
+        "passed": 5,
+        "negative_subcases": 16,
+        "separator_variants": 4,
+        "observed_page3_coordinates": "PASS",
+        "local_git_blobs_match": true
+      },
+      "native": "NOT_EXECUTED",
+      "method_adopted": false,
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2310c08b96f07712ce2749a72e026393cf1943bf",
+        "anchor": "29-november--held-geometry-equivalent-be-030-test-correction",
+        "start_line": 1810,
+        "end_line": 1812
+      }
     }
   },
   "operation": {
-    "id": "DOC-AUDIT-C5-CONTINUITY-COMPACTION-20261129",
+    "id": "C5-BE030-GLYPH-EQUIVALENT-CORRECTION-PREP-20261129",
     "state": "RECONCILED",
-    "starting_sha": "7b2ec1abb8f7a1bad5f4207fe384491fa5ed4f7a",
-    "outcome": "Current entry routes and active directive corrected; stale guard reconciled; live state compacted, previous exact state preserved; no product, policy, acceptance or workflow change.",
+    "starting_sha": "8ecfdd1f5a5aa0a14a1f0c7cb47c4a4e19a37100",
+    "outcome": "Three-path detached QA candidate, five pure tests pass incl 16 negative subcases; original fixture and all unaffected predicates preserved; no native run/adoption/credit.",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
-      "blob_sha": "ee1d82555716e3691ae8ad6a5b494d6982f5c7e9",
-      "anchor": "13-live-documentation-audit-and-continuation-compaction-29-november-2026"
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "2310c08b96f07712ce2749a72e026393cf1943bf",
+      "anchor": "29-november--held-geometry-equivalent-be-030-test-correction",
+      "start_line": 1810,
+      "end_line": 1812
     },
     "reconcile_before_retry": false
   },
@@ -380,11 +413,19 @@
       {
         "sha": "3afcce96fa9701afc724be64e240d126555246d8",
         "scope": "Exact diagnostic-only corrected sibling, one parent-package import line changed; no execution authority, zero runs."
+      },
+      {
+        "sha": "5bf1ef729ebe8ce503a9aecf735fd6a94a9c1bbb",
+        "scope": "Superseded held geometry-equivalence draft; corrected negative reorder test only."
+      },
+      {
+        "sha": "3789e2bdb202cda457c87f2b57cf50deb31f5026",
+        "scope": "Held three-path geometry-equivalent BE-030 correction, five pure controls and 16 negative subcases passed; native disarmed; explicit method approval required."
       }
     ]
   },
   "remaining_risks": [
-    "BE-030 actual physical chart/table co-location and four exact ordered rows verified in run 46236260867; both literal-newline predicates false and unchanged original regression 1 pass/1 fail. Prepare narrow geometry-equivalent proposal, obtain explicit method approval, verify equivalence; full Windows and Linux consolidated validation, integration and all eight original C5 rows remain required.",
+    "BE-030 exact page-three physical co-location verified, original literal newline regression still fails. Held geometry-equivalent proposal 3789e2bdb202cda457c87f2b57cf50deb31f5026 passes pure controls; explicit method adoption approval, exact native equivalence and consolidated Windows/Linux validation, integration and all eight original rows remain required.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -444,15 +485,15 @@
     ],
     "evidence": [
       {
-        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
-        "blob_sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6"
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2310c08b96f07712ce2749a72e026393cf1943bf",
+        "anchor": "29-november--held-geometry-equivalent-be-030-test-correction",
+        "start_line": 1810,
+        "end_line": 1812
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "94292a424ef983c71ac0362287b283dc9d6e35c3",
-        "anchor": "29-november--be-030-diagnostic-proves-header-extraction-mismatch-on-windows",
-        "start_line": 1806,
-        "end_line": 1808
+        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
+        "blob_sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6"
       },
       {
         "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_RECEIPT_46219917233.json",
