@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "LIVE-DEV-PROJECT-MANAGER-UX-20261129",
-    "parent_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
-    "previous_snapshot_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
-    "scope": "Owner requested implement entire compact deletion UX on normal Live Dev branch. Four frontend paths only; no backend/data changes, no owner deletion. Standard [skip ci] to avoid broad existing unrelated C5-blocked dependency jobs, unchanged workflow definitions.",
+    "operation_id": "C5-SOURCE-BUILD-CORRECTION-PREPARED-20261129",
+    "parent_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
+    "previous_snapshot_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
+    "scope": "Owner-reported compact manager feature confirmation; resume C5; detached narrow source-build correction and verified documentation checkpoint only.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
-      "anchor": "29-november--compact-project-management-and-deletion-ux",
-      "start_line": 1878,
-      "end_line": 1880
+      "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+      "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+      "start_line": 1882,
+      "end_line": 1884
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
-    "next_action_kind": "OWNER_ACTION",
-    "next_action": "Pull existing Live Dev branch, restart and inspect compact manager and deletion confirmation; C5 remains parked.",
+    "blocker": "Prior Linux vcpkg port failure unresolved; Windows zlib import-library name mismatch and read-only Git pack cleanup refusal have detached source corrections, not yet executed.",
+    "next_action_kind": "ENGINEERING_ACTION",
+    "next_action": "Verify detached correction 107918b with generated controls, then prepare and bind a fresh finite independent Windows/Linux same-job source-build and original C5 functional batch under the Standard Development Mandate. Verify workflow triggers, exact inputs and limits before activation; no replay.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+        "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+        "start_line": 1882,
+        "end_line": 1884
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
@@ -823,56 +830,55 @@
         },
         "integrated_sha": "ec01a479c7d180b48fb9539df674a0aca83ff125"
       }
+    },
+    "owner_project_manager_confirmation": {
+      "status": "OWNER_REPORTED_WORKS",
+      "head": "f06f737ddc23e632d6269c062ea78a5b04346658",
+      "scope": "User reports feature works; precise test cases and automated browser/full build not independently verified",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+        "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+        "start_line": 1882,
+        "end_line": 1884
+      }
+    },
+    "source_build_correction": {
+      "candidate": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+      "tree": "2134d2d3e00a4485f4dee3b804dcfec92543eb8c",
+      "parent": "159074f947e3634822529165c592888cf95a7b62",
+      "status": "DETACHED_DISARMED_SOURCE_ONLY",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+        "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+        "start_line": 1882,
+        "end_line": 1884
+      }
     }
   },
   "operation": {
-    "id": "LIVE-DEV-PROJECT-MANAGER-UX-20261129",
+    "id": "C5-SOURCE-BUILD-CORRECTION-PREPARED-20261129",
     "state": "RECONCILED",
-    "starting_sha": "ee6f4079ebdcb29f2108de9c38c0c8864e8aea0f",
-    "scope": "Owner requested implement entire compact deletion UX on normal Live Dev branch. Four frontend paths only; no backend/data changes, no owner deletion. Standard [skip ci] to avoid broad existing unrelated C5-blocked dependency jobs, unchanged workflow definitions.",
-    "entries": [
-      {
-        "path": "frontend/src/ProjectManager.tsx",
-        "sha": "34bd34063e0af6bd50112c8933252b33820a19fb",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "frontend/src/project-manager.css",
-        "sha": "f22834abf180136e7886081d27e65e7396e047b8",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "frontend/tests/project-manager.test.cjs",
-        "sha": "5d70731a656301f0b4a51b0b342585be36082892",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "frontend/e2e/p1-real-http-project-management.spec.ts",
-        "sha": "18d733e7a9ebc16f77510df385cf2532a204b630",
-        "mode": "100644",
-        "type": "blob"
-      }
-    ],
-    "candidate": "9d4a6b56c353f9734fe456f429c41af2f1beea91",
-    "tree": "757ace0bc6da16152c4f7b3cbf03bfc636be1727",
+    "starting_sha": "f06f737ddc23e632d6269c062ea78a5b04346658",
+    "scope": "Owner-reported compact manager feature confirmation; resume C5; detached narrow source-build correction and verified documentation checkpoint only.",
+    "candidate": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+    "tree": "2134d2d3e00a4485f4dee3b804dcfec92543eb8c",
     "checks": {
-      "source_contracts": 11,
-      "passed": 11,
-      "full_build": "NOT_EXECUTED",
-      "browser": "NOT_EXECUTED"
+      "connector_source_assertions": 13,
+      "passed": 13,
+      "python_tests": "NOT_EXECUTED",
+      "hosted_execution": "NOT_EXECUTED"
     },
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
-      "anchor": "29-november--compact-project-management-and-deletion-ux",
-      "start_line": 1878,
-      "end_line": 1880
+      "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+      "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+      "start_line": 1882,
+      "end_line": 1884
     },
-    "outcome": "UX_INTEGRATED_ACTIVE_BRANCH; 11_SOURCE_CHECKS_PASS; FULL_BUILD_AND_BROWSER_UNVERIFIED; NO_CI_RUNS"
+    "outcome": "OWNER_REPORTED_FEATURE_WORKS; C5_RESUMED; DETACHED_BUILD_CORRECTION_PREPARED; NO_EXECUTION_OR_ACCEPTANCE_CHANGE"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1041,11 +1047,15 @@
         "sha": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
         "scope": "Owner-directed Live Dev individual/bulk deletion implementation; nine simplified disposable core scenarios passed; actual API/UI test pending.",
         "preview_branch": "feature/project-deletion-live-dev-20261129"
+      },
+      {
+        "sha": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "scope": "Four QA-path disarmed correction: exact Windows zlib alias, bounded Linux failure summaries and narrow owned Git pack cleanup fallback; 13 connector source assertions; generated/native/hosted tests not run."
       }
     ]
   },
   "remaining_risks": [
-    "Original corrected wheel cache recovered; standard pinned source build implemented but not executed. Exact builder-tool lock and consolidated same-job binding outstanding. No independent functional results or change to acceptance.",
+    "Original corrected wheel cache recovered; pinned source-build batch run 46253338421 failed both platforms before original functional stage. Windows zlib name mismatch and cleanup refusal addressed in detached 107918b source candidate, not tested; Linux vcpkg failed port unestablished. No independent functional results or change to acceptance.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -1109,6 +1119,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
+        "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
+        "start_line": 1882,
+        "end_line": 1884
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
