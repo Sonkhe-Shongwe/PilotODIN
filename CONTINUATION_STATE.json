@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-PDFIUM-BINDING-SOURCE-20261129",
-    "parent_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
-    "previous_snapshot_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
-    "scope": "One dependency-free Windows source regression, two generated tests, five minutes; mocked PDFium import/version only, syntax and diagnostic order; no native import, application acquisition, installation or functional execution.",
-    "state": "PREPARED",
+    "parent_sha": "a90c3e7d0d72f07c6abe612181b5b1b18e7bff4b",
+    "previous_snapshot_sha": "a90c3e7d0d72f07c6abe612181b5b1b18e7bff4b",
+    "scope": "PDFium guard and native diagnostic source tests passed; exact detached functional proposal bound; fresh one-use approval held; workflow disarmed.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
-      "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
-      "start_line": 1758,
-      "end_line": 1760
+      "blob_sha": "6eebe2eb8c49f58f1219b3ed54682ca1f4498cba",
+      "anchor": "29-november--pdfium-binding-source-regression-passes-exact-functional-proposal-held",
+      "start_line": 1762,
+      "end_line": 1764
     }
   },
   "product": {
@@ -133,15 +133,30 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Stage A verify_loaded_native command 32 refused; exact test-only PDFium execution guard remains false in detached checkout, actual child exception not recorded. Approval consumed; fresh full transaction exceeds remaining cumulative budget.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile targeted PDFium guard and probe source tests; disarm; bind corrected detached execution only after source checks.",
+    "blocker": "PDFium test-only binding corrected in detached proposal; source regression passes. Actual native verification still required. Prior one-use approval consumed; full fresh transaction requires explicit cumulative budget increase.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain fresh exact one-use approval for PDFium-bound C5 functional candidate, Windows 44 then Linux 45 minutes, fresh 178 GET/457977439 archive bytes/131072 publisher bytes, cumulative 194 GET/484699082 archive bytes/262144 publisher bytes, no retries, preserve all safeguards and acceptance.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "6eebe2eb8c49f58f1219b3ed54682ca1f4498cba",
+        "anchor": "29-november--pdfium-binding-source-regression-passes-exact-functional-proposal-held",
+        "start_line": 1762,
+        "end_line": 1764
+      },
+      {
+        "path": "docs/C5_PDFIUM_BINDING_REGRESSION_46217739730.json",
+        "blob_sha": "24e4bbc73157606fc463ff106c3d7dc62c43d24a"
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PDFIUM_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "c9d432efa33e89f48bb871af8eb9cde6811fd312"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
@@ -611,35 +626,35 @@
       "tree": "8e8406a654d55fc5d485f3d32437acb3f3b52983"
     },
     "corrected_execution": {
-      "candidate": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
-      "tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
-      "base": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
-      "base_tree": "71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
+      "candidate": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8",
+      "tree": "41fc2fe3d57f34e5f418f0950b7a639dc7d3a949",
+      "base": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
+      "base_tree": "d5521de74bbe3536566cd21414f8fdb31869b1a0",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-        "blob_sha": "fb6e38e49a6ef9de5a226c2ee08fc80b00497ae6",
-        "commit": "aabad4fe00c46483d34004a7d3b7580dd80069e8"
+        "blob_sha": "67a5ee9b99dfd4ae643f7dd8c9a2d4632d8d61e2",
+        "commit": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8"
       },
       "source_test": {
-        "run_id": 46216984154,
-        "job_id": 141203204047,
+        "run_id": 46217739730,
+        "job_id": 141205530432,
         "receipt": {
-          "path": "docs/C5_PILLOW_STATUS_REGRESSION_46216984154.json",
-          "blob_sha": "3346b73effb31b93e2df56709feac1a6333675ce"
+          "path": "docs/C5_PDFIUM_BINDING_REGRESSION_46217739730.json",
+          "blob_sha": "24e4bbc73157606fc463ff106c3d7dc62c43d24a"
         },
-        "result": "PASS_4_OF_4"
+        "result": "PASS_2_OF_2"
       },
       "draft": {
-        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "143e0f1a33df147840f9b3a50acd920955634223"
+        "path": "docs/C5_FUNCTIONAL_PDFIUM_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "c9d432efa33e89f48bb871af8eb9cde6811fd312"
       },
       "required_authority": {
-        "additional_gets": 5,
-        "additional_body_bytes": 9447049,
+        "additional_gets": 10,
+        "additional_body_bytes": 15323643,
         "additional_publisher_response_bytes": 65536,
-        "aggregate_gets": 184,
-        "aggregate_body_bytes": 469375439,
-        "aggregate_publisher_response_max_bytes": 196608,
+        "aggregate_gets": 194,
+        "aggregate_body_bytes": 484699082,
+        "aggregate_publisher_response_max_bytes": 262144,
         "fresh_gets": 178,
         "fresh_body_bytes": 457977439,
         "fresh_publisher_response_max_bytes": 131072,
@@ -651,49 +666,19 @@
   },
   "operation": {
     "id": "C5-PDFIUM-BINDING-SOURCE-20261129",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "869c969ad6c8dfa1a3927b5a5da1e5081a207e76",
-    "scope": "One dependency-free Windows source regression, two generated tests, five minutes; mocked PDFium import/version only, syntax and diagnostic order; no native import, application acquisition, installation or functional execution.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "CONTINUATION_STATE.json"
-    ],
-    "authority_ref": {
-      "ordinary": "Routine scoped generated source regression for demonstrated test binding fault.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
-        "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
-        "start_line": 1758,
-        "end_line": 1760
-      }
-    },
-    "binding": {
-      "source_sha": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
-      "source_tree": "d5521de74bbe3536566cd21414f8fdb31869b1a0",
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "7fea98ad50ffaf994e9f57c00e103c4fb2693779"
-      },
-      "activation_message": "ci(c5): verify PDFium guard binding without acquisition [C5-PDFIUM-BINDING-SOURCE-20261129]",
-      "limits": {
-        "jobs": 1,
-        "minutes": 5,
-        "application_gets": 0,
-        "installations": 0
-      }
-    },
-    "expected_evidence": "Two generated methods pass or specific failure; no native or functional acceptance.",
-    "recovery": "Reconcile terminal outcome and disarm; no replay.",
-    "reconcile_before_retry": true,
+    "activation_sha": "a90c3e7d0d72f07c6abe612181b5b1b18e7bff4b",
+    "run_id": 46217739730,
+    "outcome": "Two generated methods PASS; no acquisition, installation, real native import or functional acceptance. Disarmed.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "53b08eef7d508b5b631984bd5eed00cd893a9fd5",
-      "anchor": "29-november--pdfium-binding-source-regression-write-ahead",
-      "start_line": 1758,
-      "end_line": 1760
-    }
+      "blob_sha": "6eebe2eb8c49f58f1219b3ed54682ca1f4498cba",
+      "anchor": "29-november--pdfium-binding-source-regression-passes-exact-functional-proposal-held",
+      "start_line": 1762,
+      "end_line": 1764
+    },
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1375,6 +1360,10 @@
       {
         "sha": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
         "scope": "Disarmed native probe diagnostic markers and mock source tests; no native execution authority."
+      },
+      {
+        "sha": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8",
+        "scope": "Exact PDFium-bound functional execution proposal only; source regression passed, no native or functional activation authority."
       }
     ]
   },
