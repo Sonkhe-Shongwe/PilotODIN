@@ -71,7 +71,7 @@ COUNTS: tuple[tuple[str, str, str, str], ...] = (
 )
 # The one-row FK certificate is internal database metadata, not project data.
 # Unknown user/plugin tables remain unclassified retention blockers.
-KNOWN_TABLES = frozenset(item[0] for item in COUNTS) | {'pilotodin_fk_gate_v1'}
+KNOWN_TABLES = frozenset(item[0] for item in COUNTS) | {'pilotodin_fk_gate_v1', 'project_deletions_v1'}
 
 
 def impact(project_id: str, expected_revision: int) -> dict:
@@ -142,7 +142,9 @@ def impact(project_id: str, expected_revision: int) -> dict:
         elif item.is_dir():
             model_candidates += 1
 
-    blockers = ["Permanent deletion is not implemented or authorised."]
+    from . import project_deletion
+    available = project_deletion.enabled()
+    blockers = [] if available else ["Permanent deletion is not available in this runtime."]
     if pending_training:
         blockers.append("Model training is queued or running.")
     if running_odin:
@@ -160,7 +162,7 @@ def impact(project_id: str, expected_revision: int) -> dict:
         "revision": row["revision"],
         "archived": row["archived_at"] is not None,
         "preview_only": True,
-        "deletion_available": False,
+        "deletion_available": available and not blockers,
         "records": counts,
         "linked_sqlite_rows": sum(item["count"] for item in counts),
         "unclassified_tables": unknown,

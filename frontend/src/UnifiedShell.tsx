@@ -219,7 +219,8 @@ export function UnifiedShell(){
    void get<ManagedProject[]>('/projects/manage').then(rows=>{
     if(!active||request!==sequence)return;
     const row=rows.find(item=>item.id===signal.id);
-    if(!row||row.revision<signal.revision)return;
+    if(!row){void refreshProjects();return;}
+    if(row.revision<signal.revision)return;
     const isArchived=row.archived_at!==null;
     if(row.id===currentProjectRef.current){
      heldArchivedRef.current=isArchived?row.id:'';
@@ -667,6 +668,28 @@ export function UnifiedShell(){
   window.dispatchEvent(new CustomEvent('pilotodin:project-metadata-changed',
    {detail:{id:next.id,name:next.name,filename:next.filename,archived:next.archived_at!==null}}));
  };
+ const projectsDeleted=(ids:string[])=>{
+  catalogRequests.current.invalidate();
+  setProjects(rows=>rows.filter(p=>!ids.includes(p.id)));
+  const current=currentProjectRef.current;
+  try{
+   for(const id of ids){
+    localStorage.removeItem(keyFor(id));localStorage.removeItem(activeKey(id));localStorage.removeItem(dockStorageKey(id));
+    publishProjectLifecycleSignal({id,revision:0,archived:false});
+   }
+   if(ids.includes(localStorage.getItem('pilotodin-current')||''))localStorage.removeItem('pilotodin-current');
+  }catch{/* confirmed server deletion remains authoritative */}
+  if(ids.includes(current)){
+   pendingExternalSwitch.current=null;primaryProjectHandoff.current=null;
+   editedPrimary.current=null;editedDock.current=null;
+   heldArchivedRef.current='';setHeldArchivedId('');
+   currentProjectRef.current='';setProjectId('');setActive('overview');
+   setOpenTabs(['overview']);setDock(parseDockLayout(null));setRestoredFor(null);setWarning('');
+   navigate('overview');
+   window.dispatchEvent(new CustomEvent('pilotodin:project-changed',{detail:{reason:'deleted'}}));
+  }
+  void refreshProjects();
+ };
  const chooseProject=(id:string,approvedNative=false)=>{
   if(!id||id===projectId||!workspaceReady)return;
   // A previous approval for this exact in-flight read is not a second switch.
@@ -918,7 +941,7 @@ export function UnifiedShell(){
    <button type="button" className="po-new-project-action" title="Import a CSV or Excel file as a separate project" aria-label="New project: import dataset" onClick={()=>navigateWithDockGuard('overview',()=>setNewProjectOpen(true))}><Plus size={16} aria-hidden="true"/><span>New project</span></button>
    <button type="button" className="po-manage-project-action" title="Rename, archive or restore projects" aria-label="Manage projects" onClick={()=>setProjectManagerOpen(true)}><Settings2 size={16} aria-hidden="true"/><span>Manage</span></button>
   </header>
-  {projectManagerOpen&&<ProjectManager currentProjectId={projectId} onClose={()=>setProjectManagerOpen(false)} onChanged={metadataChanged}/>}
+  {projectManagerOpen&&<ProjectManager currentProjectId={projectId} onClose={()=>setProjectManagerOpen(false)} onChanged={metadataChanged} onDeleted={projectsDeleted}/>}
   <div className="po-shell-row">
    <button type="button" className={`po-nav-backdrop ${sidebarMode==='expanded'?'po-nav-backdrop-open':''}`} aria-label="Close sidebar" aria-hidden={sidebarMode!=='expanded'} tabIndex={sidebarMode==='expanded'?0:-1} disabled={sidebarMode!=='expanded'} onClick={toggleSidebar}/>
    <nav className={`po-global-rail po-rail-${sidebarMode}`} aria-label="Workspace navigation">

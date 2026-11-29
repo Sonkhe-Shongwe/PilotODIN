@@ -266,6 +266,9 @@ def _inventory(con, source, verify, checkpoint, *, recorded_source=None):
     # rather than silently making a backup that implies a completed release.
     if export_publication.validate_existing_schema(con) and export_publication.pending_page(con, limit=1):
         raise SnapshotBlocked("Unsettled export transfer; recovery required")
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='project_deletions_v1'").fetchone():
+        if con.execute("SELECT 1 FROM project_deletions_v1 LIMIT 1").fetchone():
+            raise SnapshotBlocked("Unsettled project deletion; restart Live Dev to recover before backing up")
     plan = {}
     projects = {}
     folded = set()
