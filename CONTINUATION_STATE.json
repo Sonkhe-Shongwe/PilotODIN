@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FUNCTIONAL-CORRECTED-ENV-20261129",
-    "parent_sha": "cde34add5bd07460b947f8e431ba6c988aae2b35",
-    "previous_snapshot_sha": "cde34add5bd07460b947f8e431ba6c988aae2b35",
-    "scope": "Corrected functional run failed before observed driver output; reconciled and disarmed.",
-    "state": "RECONCILED",
+    "operation_id": "C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129",
+    "parent_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
+    "previous_snapshot_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
+    "scope": "One ordinary Windows dependency-free diagnostic, 5 minutes, exact prior corrected candidate, explicit shell head/tree probes and bootstrap only; monkeypatch acquisition and run_profile to refuse, zero application GET/install/functional execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "dbc113bfdf046d63604bc74c2e69c37563068865",
-      "anchor": "29-november--corrected-functional-transaction-early-exit-reconciled",
-      "start_line": 1706,
-      "end_line": 1708
+      "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
+      "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
+      "start_line": 1710,
+      "end_line": 1712
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "Corrected functional transaction exited before driver output; failed guard not identified and no further functional activation authorised.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Isolate actual Windows shell precheck/bootstrapping failure with one bounded dependency-free diagnostic; no application downloads or functional retry. Record cause and exact correction.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile one dependency-free early exit isolation and disarm.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
+        "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
+        "start_line": 1710,
+        "end_line": 1712
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "dbc113bfdf046d63604bc74c2e69c37563068865",
@@ -470,18 +477,50 @@
     }
   },
   "operation": {
-    "id": "C5-FUNCTIONAL-CORRECTED-ENV-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "9d4e66279e2cb5320c3a804c5ec649f9adf91ec1",
-    "outcome": "Run 46214219746 failure, Windows early unexplained exit, Linux skipped, no driver/acquisition evidence or terminal receipts; disarmed.",
+    "id": "C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129",
+    "state": "PREPARED",
+    "starting_sha": "da20fb4f6a4df8635f5c5be92c3e33510175a978",
+    "scope": "One ordinary Windows dependency-free diagnostic, 5 minutes, exact prior corrected candidate, explicit shell head/tree probes and bootstrap only; monkeypatch acquisition and run_profile to refuse, zero application GET/install/functional execution.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "CONTINUATION_STATE.json"
+    ],
+    "authority_ref": {
+      "ordinary": "Routine scoped dependency-free source CI for demonstrated technical failure.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
+        "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
+        "start_line": 1710,
+        "end_line": 1712
+      }
+    },
+    "binding": {
+      "source_sha": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+      "source_tree": "8e8406a654d55fc5d485f3b52983",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "63f037c7de7e2b5858d063068e9adb366d25e38f"
+      },
+      "activation_message": "ci(c5): isolate exact Windows early exit without acquisition [C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129]",
+      "limits": {
+        "jobs": 1,
+        "minutes": 5,
+        "application_gets": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Exact observed shell guard or Windows bootstrap result; no application use.",
+    "recovery": "Reconcile and disarm; no replay.",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "dbc113bfdf046d63604bc74c2e69c37563068865",
-      "anchor": "29-november--corrected-functional-transaction-early-exit-reconciled",
-      "start_line": 1706,
-      "end_line": 1708
-    },
-    "reconcile_before_retry": false
+      "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
+      "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
+      "start_line": 1710,
+      "end_line": 1712
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1261,6 +1300,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "945ec2e81c101a4fdfd7ec4adc8f7e3ca0d9599c",
+        "anchor": "29-november--exact-windows-early-exit-isolation-write-ahead",
+        "start_line": 1710,
+        "end_line": 1712
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "dbc113bfdf046d63604bc74c2e69c37563068865",

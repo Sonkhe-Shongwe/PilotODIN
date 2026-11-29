@@ -1,11 +1,65 @@
-name: C5 staged pipeline source regression (disarmed)
+name: C5 exact Windows bootstrap failure isolation (no acquisition)
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  C5_BASE_SOURCE_SHA: "d5222b150affecc5e3064905f7a3316ecb988e36"
+  C5_EXECUTION_SOURCE_SHA: "e22f11617275dbb76a2d51aca79ac2a6a05eef4d"
+  C5_GENERATION: "79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'da20fb4f6a4df8635f5c5be92c3e33510175a978' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): isolate exact Windows early exit without acquisition [C5-WINDOWS-BOOTSTRAP-ISOLATION-20261129]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 5
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d'
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact shell prechecks and bootstrap only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_HEAD_COMMAND' }
+          Write-Output "C5_DIAGNOSTIC_HEAD=$head"
+          if ($head -ne 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d') { throw 'GIT_HEAD_MISMATCH' }
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_TREE_COMMAND' }
+          Write-Output "C5_DIAGNOSTIC_TREE=$tree"
+          if ($tree -ne '8e8406a654d55fc5d485f3b52983') { throw 'GIT_TREE_MISMATCH' }
+          $py = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if (!(Test-Path -LiteralPath $py -PathType Leaf)) { throw 'PYTHON_MISSING' }
+          Write-Output 'C5_DIAGNOSTIC_PYTHON_START'
+          $code = @'
+          import os, sys
+          from qa.c5_managed_dev import functional_driver as d
+          from qa.c5_managed_dev import validation_witnesses as w
+          from qa.c5_managed_dev import profile_operations as op
+          def deny(*a, **k):
+              raise RuntimeError('DIAGNOSTIC_ACQUISITION_FORBIDDEN')
+          d.Adapter.acquire = deny
+          d.Adapter.pillow_get = deny
+          op.run_profile = deny
+          w.need(os.name=='nt','DIAGNOSTIC_HOST')
+          w.require_live()
+          plan=w.read_plan((w.ROOT/d.PLAN_PATH).read_bytes())
+          profile,=[p for p in plan['profiles'] if p['id']==d.PROFILES[0]]
+          reviewed,_=op.disposition((w.ROOT/d.DISPOSITION_PATH).read_bytes(),plan,profile,os.environ['C5_EXECUTION_SOURCE_SHA'],os.environ['C5_GENERATION'])
+          print('C5_DIAGNOSTIC_DISPOSITION_BOUND',flush=True)
+          a=d.Adapter(profile,reviewed,os.environ['C5_EXECUTION_SOURCE_SHA'],os.environ['C5_GENERATION'])
+          try:
+              a.check_bootstrap()
+              print('C5_DIAGNOSTIC_BOOTSTRAP_PASS',flush=True)
+          finally:
+              a.cleanup()
+          '@
+          & $py -B -c $code
+          if ($LASTEXITCODE -ne 0) { throw "DIAGNOSTIC_PYTHON_EXIT_$LASTEXITCODE" }
