@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FUNCTIONAL-PDFIUM-BOUND-20261129",
-    "parent_sha": "17954a72fe4f2b7b8989bf202070040e1fbbc1c1",
-    "previous_snapshot_sha": "17954a72fe4f2b7b8989bf202070040e1fbbc1c1",
-    "scope": "PDFium-bound run passed Windows Stage A and full Python installation; partial Stage B, legacy pagination failure; Linux skipped; consumed approval disarmed.",
-    "state": "RECONCILED",
+    "operation_id": "C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129",
+    "parent_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
+    "previous_snapshot_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
+    "scope": "One dependency-free Windows source regression, two generated diagnostic tests, five minutes; no native import, application acquisition, installation or functional execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "3354d4e75dd8b37e89cdf124172d90700897bb56",
-      "anchor": "29-november--pdfium-bound-functional-run-passes-stage-a-and-partial-stage-b",
-      "start_line": 1770,
-      "end_line": 1772
+      "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
+      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
+      "start_line": 1774,
+      "end_line": 1776
     }
   },
   "product": {
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "Windows Stage B legacy PDF pagination module failed one of two tests; exact failed node/assertion not retained. All Stage A and six earlier B modules passed. Approval consumed.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Narrowly improve existing pytest receipt bounded failure-node and synthetic assertion evidence using source-only generated checks; inspect exact legacy pagination fixture and preserve all original requirements. No speculative product correction, acquisition or replay. Fresh exact authority for real validation required.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile generated legacy pagination diagnostic tests, disarm; prepare exact diagnostic-enabled functional proposal only if passing.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
+        "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
+        "start_line": 1774,
+        "end_line": 1776
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3354d4e75dd8b37e89cdf124172d90700897bb56",
@@ -687,20 +694,50 @@
     }
   },
   "operation": {
-    "id": "C5-FUNCTIONAL-PDFIUM-BOUND-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "236b6f167ea321d0f9de9cb96670dd9c71bb8fef",
-    "activation_sha": "4a2d358928ee13e3d9217d9f6ff647d79ade45aa",
-    "run_id": 46218189736,
-    "outcome": "Windows Stage A 19/19 and native checks PASS, full Python installation PASS, Stage B 39 pass/1 fail at legacy pagination; Linux SKIPPED. Disarmed, no replay.",
+    "id": "C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129",
+    "state": "PREPARED",
+    "starting_sha": "cfb7f01413bffde301598240d0ea5b37198e72e0",
+    "scope": "One dependency-free Windows source regression, two generated diagnostic tests, five minutes; no native import, application acquisition, installation or functional execution.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "CONTINUATION_STATE.json"
+    ],
+    "authority_ref": {
+      "ordinary": "Routine scoped generated source regression for demonstrated failure diagnostic gap.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
+        "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
+        "start_line": 1774,
+        "end_line": 1776
+      }
+    },
+    "binding": {
+      "source_sha": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
+      "source_tree": "77a67e3f9f94dafba02f149fb31a4a5554b6542c",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "ceee41338fc95fac227e6e08c03b21c1b82d7997"
+      },
+      "activation_message": "ci(c5): verify legacy pagination diagnostics without acquisition [C5-PAGINATION-DIAGNOSTICS-SOURCE-20261129]",
+      "limits": {
+        "jobs": 1,
+        "minutes": 5,
+        "application_gets": 0,
+        "installations": 0
+      }
+    },
+    "expected_evidence": "Two generated methods pass or specific failure; no native or functional acceptance.",
+    "recovery": "Reconcile terminal outcome and disarm; no replay.",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "3354d4e75dd8b37e89cdf124172d90700897bb56",
-      "anchor": "29-november--pdfium-bound-functional-run-passes-stage-a-and-partial-stage-b",
-      "start_line": 1770,
-      "end_line": 1772
-    },
-    "reconcile_before_retry": false
+      "blob_sha": "68eaf82b31ad7af494a5080373a72eca3e4440ca",
+      "anchor": "29-november--legacy-pagination-diagnostics-source-regression-write-ahead",
+      "start_line": 1774,
+      "end_line": 1776
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -1386,6 +1423,10 @@
       {
         "sha": "23439da4ca99cef798bd8b81d86bb4236ec7a0f8",
         "scope": "Exact PDFium-bound functional execution proposal only; source regression passed, no native or functional activation authority."
+      },
+      {
+        "sha": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
+        "scope": "Disarmed legacy pagination diagnostics and generated tests, no restricted authority."
       }
     ]
   },
