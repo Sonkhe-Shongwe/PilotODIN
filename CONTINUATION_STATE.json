@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-CHROME-ROUTE-SOURCE-20261129",
-    "parent_sha": "e805277e592c96e723ddf9a9bc5b4b3d5887fbcd",
-    "previous_snapshot_sha": "e805277e592c96e723ddf9a9bc5b4b3d5887fbcd",
-    "scope": "Conditional patched Chrome route implemented and six targeted Linux source tests plus syntax checks passed",
-    "state": "RECONCILED",
+    "operation_id": "C5-READINESS-MACRO-20261129",
+    "parent_sha": "6baaf672151af010102a25580409480b12718a1c",
+    "previous_snapshot_sha": "6baaf672151af010102a25580409480b12718a1c",
+    "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
-      "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
-      "start_line": 1676,
-      "end_line": 1680
+      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+      "start_line": 1682,
+      "end_line": 1684
     }
   },
   "product": {
@@ -136,13 +136,20 @@
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 1/3: Finalise dependency readiness. Reuse completed exact S1/S2 static inspections and corrected lock projections; settle only concrete applicable existing pre-use, delivery, compatible tool/browser and exact execution binding requirements. Original C5 eight rows unchanged.",
     "blocker": "Conditional Chrome route implemented and targeted source checks passed. Remaining exact actual internal-use decisions (including SciPy/ReportLab), compatible managed tool binding and exact reviewed functional activation incomplete. No functional job issued.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Use disarmed tested candidate 42689ab1ad689371b82ff1e76f01559f8d2a4d49. Resolve remaining exact applicable internal-use security/licence decisions using retained facts and staged checks, including SciPy/ReportLab; bind compatible managed tools and exact reviewed disposition/activation, then execute original authorised Windows-before-Linux functional validation. No repeat of unchanged source tests or standalone diagnostic loop.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile single macro readiness run, actual applicable-use decisions and managed tool binding; preserve original functional approval until pre-use complete.",
     "after": [
       "Milestone 2: Execute consolidated functional validation (pending). Exact approved bounded Windows then Linux, original PDFium/font/backend/frontend/browser/tool/guard predicates; actual compatible offline locked graph.",
       "Milestone 3: Correct, integrate and close C5 (pending). Resolve demonstrated failures, integrate on qualifying authorised evidence, reconcile original eight rows and formally close. D preparation remains separate; all native/P4/P5/installer/release boundaries unchanged."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+        "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+        "start_line": 1682,
+        "end_line": 1684
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
@@ -394,17 +401,50 @@
     ]
   },
   "operation": {
-    "id": "C5-CHROME-ROUTE-SOURCE-20261129",
-    "state": "RECONCILED",
-    "starting_sha": "8ba2d3b5b7021860d27db3045c863c6b00b278c7",
-    "outcome": "Run 46210570903 job 141183126968 terminal SUCCESS, six unittest cases and Python/Node syntax checks pass; no acquisition/install/browser launch. Disarmed. Functional grant unused.",
-    "reconcile_before_retry": false,
+    "id": "C5-READINESS-MACRO-20261129",
+    "state": "PREPARED",
+    "starting_sha": "6baaf672151af010102a25580409480b12718a1c",
+    "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
+    "intended_paths": [
+      ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "CONTINUATION_STATE.json",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+    ],
+    "authority_ref": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+      "start_line": 1682,
+      "end_line": 1684
+    },
+    "binding": {
+      "source_sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+      "source_tree": "a951fb64bf3e70e4efc203e94949832adb3e3a18",
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "f41e55c4915d53c1bc0abe00dfa500908bf7301c"
+      },
+      "activation_message": "ci(c5): consolidate remaining dependency readiness evidence [C5-READINESS-MACRO-20261129]",
+      "limits": {
+        "jobs": 2,
+        "windows_minutes": 5,
+        "linux_minutes": 15,
+        "max_gets": 12,
+        "max_body_bytes": 65629063,
+        "retries": 0,
+        "redirects": 0,
+        "install": false
+      }
+    },
+    "expected_evidence": "Tool identities and exact archive/notice/native metadata receipts, terminal job accounting; no use-rights inference",
+    "recovery": "Reconcile exact run and disarm, never replay or widen scope",
+    "reconcile_before_retry": true,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
-      "anchor": "29-november--conditional-chrome-route-six-source-tests-pass-and-disarm",
-      "start_line": 1676,
-      "end_line": 1680
+      "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+      "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+      "start_line": 1682,
+      "end_line": 1684
     }
   },
   "authority": {
@@ -558,6 +598,50 @@
           }
         },
         "reconcile_before_retry": false
+      },
+      {
+        "id": "C5-READINESS-MACRO-20261129",
+        "state": "APPROVED",
+        "source_sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+        "scope": "One owner-directed consolidated readiness-only operation: actual managed tool identity on Windows and Linux, remaining eight Windows wheel and four native npm static facts (including SciPy), no candidate code use. 12 direct GETs, 65629063 accepted body bytes, zero redirects/retries, Windows 5 minutes and Linux 15 minutes, no install, raw publication or functional execution. Separate from original unused functional budget.",
+        "owner_authority_ref": {
+          "owner_statement": "i want this solved in one macro run dont come bak without solving this take your time",
+          "date": "2026-11-29",
+          "receipt": {
+            "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+            "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+            "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+            "start_line": 1682,
+            "end_line": 1684
+          },
+          "delegated_c5_authority": {
+            "owner_statement": "next you have my full authority now untill we resolve this c5 closure",
+            "date": "2026-11-29",
+            "receipt": {
+              "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+              "blob_sha": "b608c7bdae151f16b4bd9c984c1bc7ce440537be",
+              "anchor": "29-november--owner-delegates-c5-closure-autonomy-four-missing-input-facts-write-ahead",
+              "start_line": 1626,
+              "end_line": 1630
+            }
+          }
+        },
+        "binding": {
+          "status": "EXACT_ONE_USE_WRITE_AHEAD",
+          "source_tree": "a951fb64bf3e70e4efc203e94949832adb3e3a18",
+          "workflow_blob": "f41e55c4915d53c1bc0abe00dfa500908bf7301c",
+          "limits": {
+            "jobs": 2,
+            "windows_minutes": 5,
+            "linux_minutes": 15,
+            "max_gets": 12,
+            "max_body_bytes": 65629063,
+            "retries": 0,
+            "redirects": 0,
+            "install": false
+          }
+        },
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 73,
@@ -1197,6 +1281,10 @@
       {
         "sha": "42689ab1ad689371b82ff1e76f01559f8d2a4d49",
         "scope": "Corrected disarmed Chrome route and generated source tests, historical credits locale; no use clearance."
+      },
+      {
+        "sha": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+        "scope": "Disarmed readiness macro source plus npm SHA512 classification correction; no install or source adoption."
       }
     ]
   },
@@ -1315,6 +1403,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "02386b5701cf0ed5288c5147902e51fdcf903632",
+        "anchor": "29-november--owner-directed-consolidated-readiness-evidence-and-npm-digest-correction",
+        "start_line": 1682,
+        "end_line": 1684
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "6afe8e7cdf301f9a6175c533365195a2aa83c439",
