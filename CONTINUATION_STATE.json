@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HDP-01-INITIAL-20261129",
-    "parent_sha": "5f7c7319b6fd20bc769d9c61db9b77e79a63131d",
-    "previous_snapshot_sha": "5f7c7319b6fd20bc769d9c61db9b77e79a63131d",
-    "scope": "Both independent HDP jobs terminal transport refusal; evidence reconciled and exact workflow disarmed.",
+    "operation_id": "C5-PILLOW-STABLE-METADATA-PREPARATION-20261129",
+    "parent_sha": "8d0ec52fdc143d594d8902cb8124dcb5d2f5d9ee",
+    "previous_snapshot_sha": "8d0ec52fdc143d594d8902cb8124dcb5d2f5d9ee",
+    "scope": "Metadata-only stable Pillow research; exact rejected stable identities retained, held conditional consolidated proposal; no eligible stable replacement or execution.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-      "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-      "start_line": 1834,
-      "end_line": 1836
+      "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+      "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+      "start_line": 1838,
+      "end_line": 1846
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Both pinned Pillow publisher-delivery declared sizes exceed exact reviewed pins (Windows +671, Linux +339 bytes), curl 63 before wheel body. Under HDP no retry on unresolved transport/size/hash/identity refusal; no qualifying replacement.",
+    "blocker": "Latest official stable Pillow 13.0.0 matches historical rejected wheels; Linux confirmed affected Brotli 1.2.0 (CVE-2026-111497), Windows same-source concern. No corrected stable wheel identified. Exact original corrected nightly delivery unresolved; existing HDP replacements held.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain exact approved stable/immutable compatible Pillow input or independently verified exact original archive delivery route; fresh authority for changed input/origin or bounded external observation, security/rights/graph review before use. Do not rerun current mutable delivery or increase cap. Then bind affected profiles within explicitly eligible remaining or fresh budget and complete all original tests.",
+    "next_action": "Choose separately authorised exact-original-wheel private/authenticated delivery feasibility (no mutable retry) or await corrected official stable release. If neither possible, separately consider pinned upstream-source build carrying fix. No acquisition or execution until exact eligible inputs, rights/security and fresh finite authority; then complete original independent functional profiles.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+        "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+        "start_line": 1838,
+        "end_line": 1846
+      },
       {
         "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
         "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
@@ -581,39 +588,49 @@
         "start_line": 1834,
         "end_line": 1836
       }
+    },
+    "stable_replacement_preparation": {
+      "status": "NO_ELIGIBLE_STABLE_RELEASE_HELD",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+        "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+        "start_line": 1838,
+        "end_line": 1846
+      },
+      "stable": "13.0.0",
+      "rejected_candidate": "2e7f10c6d23b14cebc76051c80b71eee0b17db57",
+      "source_preparation": "Held exact rebind plan only; no executable lock or code change, no replacement pin authorised.",
+      "execution": "NOT_AUTHORISED",
+      "proposal": "Two independent profiles after exact new input review; no fresh budget or source binding until eligible inputs."
     }
   },
   "operation": {
-    "id": "C5-HDP-01-INITIAL-20261129",
+    "id": "C5-PILLOW-STABLE-METADATA-PREPARATION-20261129",
     "state": "RECONCILED",
-    "starting_sha": "e0545eebc5bfd547f6895e4e9324a6d3664a1af0",
-    "scope": "C5-HDP-01 initial independent Windows/Linux jobs",
+    "starting_sha": "8d0ec52fdc143d594d8902cb8124dcb5d2f5d9ee",
+    "scope": "Metadata-only stable Pillow research and held consolidated proposal; docs only.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
-      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
-      "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+      "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+      "start_line": 1838,
+      "end_line": 1846
     },
-    "expected_evidence": "Both exact attempt-1 terminal profile receipts or actual refusal, match original predicates and source, reconcile each job and disarm.",
-    "recovery": "Check exact activation and runs, reconcile no replay; only bounded proven technical replacements per mandate.",
+    "expected_evidence": "Official release and advisory metadata, historical exact pin comparison, no package bodies, install or activation.",
+    "recovery": "Verify branch HEAD and exact documentation-only commit, pending state and unchanged workflows; no replay or new acquisition authority.",
     "reconcile_before_retry": false,
-    "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
-    "activation_message": "ci(c5): execute independent HDP initial profiles [C5-HDP-01-INITIAL-20261129]",
-    "attempt": 1,
-    "activation_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
-    "workflow_blob": "296a886e5eb8046e1e723a858da18b33b67e0b96",
-    "run_id": 46244712996,
-    "windows_job_id": 141289123388,
-    "linux_job_id": 141289123126,
-    "outcome": "BOTH_INDEPENDENT_PROFILES_DECLARED_PILLOW_SIZE_EXCEEDS_PIN; zero accepted archives or tests; initial reservation consumed; replacement held.",
+    "outcome": "NO_ELIGIBLE_STABLE_RELEASE; CONDITIONAL_PROPOSAL_HELD; NO_NEW_CREDIT",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-      "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-      "start_line": 1834,
-      "end_line": 1836
+      "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+      "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+      "start_line": 1838,
+      "end_line": 1846
     }
   },
   "authority": {
@@ -785,7 +802,7 @@
     ]
   },
   "remaining_risks": [
-    "Both independent HDP profiles refused at first Pillow redirected GET with declared sizes exceeding pins. Exact identity unresolved, no eligible technical replacement; obtain approved immutable compatible dependency or exact pinned original archive delivery. BE-030 corrected native and all original functional receipts pending. C5 acceptance unchanged.",
+    "Pillow stable 13.0.0 known affected Linux Brotli 1.2.0; no corrected stable identified. Both HDP profiles refused at first mutable nightly GET; original exact corrected delivery unresolved, no eligible technical replacement. Held consolidated proposal and exact rejected pins in latest decision receipt; BE-030 corrected native and all original functional receipts pending. C5 unchanged.",
     "Current development dependency readiness is scoped only to reviewed exact synthetic inputs under C-D09/DEV-VM-01. Prior full locked Windows Python install and native checks passed; no production lock cutover, general redistribution, native desktop, browser or release qualification. Keep ReportLab/Pillow/PDFium exact applicable-use conditions and all guards.",
     "Integrated product source afcb3d6 P2 3/3 and P4 12/12 source-only; prior broad c5f4bd8 scoped source/synthetic baseline retained. Detached consolidated bb46e49 and mounted version-transition 615c0f7 await qualifying functional regression; no product integration implied.",
     "G2 original issuing handle, independent physical destination and complete mutation coverage unresolved; native 44838416004/45342345634 filesystem/network failures retained. G2 alternative NO-GO, G3/G4 pending; D1 production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and positive descendant settlement remain required. D0/2; no native method adoption.",
@@ -849,6 +866,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f36f74dfd04ae3a4881683b75cfc4f6db1fafd66",
+        "anchor": "29-november--stable-pillow-metadata-review-and-held-consolidated-execution-proposal",
+        "start_line": 1838,
+        "end_line": 1846
+      },
       {
         "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
         "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
