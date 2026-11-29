@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FONT-CONTEXT-512-20261129",
-    "parent_sha": "8e086825978727c19b32ddcbbd174990bc603ae1",
-    "previous_snapshot_sha": "8e086825978727c19b32ddcbbd174990bc603ae1",
-    "scope": "Owner diagnostic confirms version mismatch; separate pinned local C5 context adapter and bounded continuation.",
+    "operation_id": "C5-LOCAL-FONT-PASS-FRONTEND-PREREQUISITES-20261129",
+    "parent_sha": "089c01fe1d53748dc729b06022a575c718d42f89",
+    "previous_snapshot_sha": "089c01fe1d53748dc729b06022a575c718d42f89",
+    "scope": "Owner-uploaded successful font diagnostic reconciled; original frontend prerequisites identified.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-      "anchor": "29-november--confirmed-font-context-version-mismatch-and-c5-specific-correction",
-      "start_line": 1934,
-      "end_line": 1936
+      "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+      "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+      "start_line": 1938,
+      "end_line": 1940
     }
   },
   "product": {
@@ -135,13 +135,20 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Historical context probe rejects verified 5.1.2 before rendering. Candidate-specific adapter runtime pending; coverage/research not yet run.",
+    "blocker": "Frontend local exact Node/npm toolchain not yet established; frontend runner, final regression and Linux/hosted evidence pending.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-font once. New stage-b-font-r4 verifies prior diagnostic, cached font identities, four receipts and graph, runs pinned 5.1.2 context and remaining modes. Preserve stages and upload new diagnostic.txt.",
+    "next_action": "Owner reports read-only Node/npm and side-by-side version-manager locations; then prepare exact reviewed isolated frontend toolchain and original offline frontend witness. No global tool changes.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+        "start_line": 1938,
+        "end_line": 1940
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
@@ -1148,7 +1155,7 @@
       "verification": "Owner-pasted summary matches pinned identities; local files not independently read"
     },
     "local_font": {
-      "status": "READY_OWNER_C5_CONTEXT_512",
+      "status": "OWNER_REPORTED_PASS",
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "cb1d9adef399be4ebbf103d122ec51b53196e979",
@@ -1158,10 +1165,10 @@
       },
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-        "anchor": "29-november--confirmed-font-context-version-mismatch-and-c5-specific-correction",
-        "start_line": 1934,
-        "end_line": 1936
+        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+        "start_line": 1938,
+        "end_line": 1940
       },
       "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
       "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
@@ -1192,43 +1199,74 @@
         "version": "5.1.2",
         "rendering_body": "EXACT_EQUAL",
         "scope": "LOCAL_DEVELOPMENT_ONLY"
+      },
+      "result": {
+        "status": "LOCAL_STAGE_B_FONT_PASS_NOT_HOSTED_ACCEPTANCE",
+        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+        "profile": "windows-x64-cp311-source-test",
+        "verified_font_inputs": 6,
+        "modes": 7,
+        "passed": 10,
+        "unit_cases_passed": 9,
+        "coverage": {
+          "latin": "EXTRACTED_EXACT",
+          "greek": "EXTRACTED_EXACT",
+          "cyrillic": "EXTRACTED_EXACT",
+          "rupee": "EXTRACTED_EXACT",
+          "cjk": "EXTRACTED_EXACT",
+          "emoji": "MISMATCH",
+          "mixed": "MISMATCH"
+        },
+        "pending": [
+          "frontend",
+          "final_regression",
+          "Linux",
+          "hosted"
+        ]
+      },
+      "verification": "Owner-uploaded diagnostic shows all seven modes and final ten witness pass receipt; source/profile identities match. Local host not independently accessed."
+    },
+    "local_frontend": {
+      "status": "TOOLCHAIN_PREREQUISITES",
+      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
+      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
+      "node": "22.23.5",
+      "npm": "10.9.9",
+      "archives": 30,
+      "bytes": 30978940,
+      "expected": [
+        "frontend:offline_install",
+        "frontend:installed_lock_identity",
+        "frontend:typescript",
+        "frontend:vite_build"
+      ],
+      "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+        "start_line": 1938,
+        "end_line": 1940
       }
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FONT-CONTEXT-512-20261129",
+    "id": "C5-LOCAL-FONT-PASS-FRONTEND-PREREQUISITES-20261129",
     "state": "RECONCILED",
-    "starting_sha": "8e086825978727c19b32ddcbbd174990bc603ae1",
-    "scope": "Owner diagnostic confirms version mismatch; separate pinned local C5 context adapter and bounded continuation.",
-    "entries": [
-      {
-        "path": "tools/c5_local_font.py",
-        "sha": "62a189f39a3965b8724407462f1a90c3248fe6ed",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "sha": "cb1d9adef399be4ebbf103d122ec51b53196e979",
-        "mode": "100644",
-        "type": "blob"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-        "mode": "100644",
-        "type": "blob"
-      }
-    ],
+    "starting_sha": "089c01fe1d53748dc729b06022a575c718d42f89",
+    "scope": "Owner-uploaded successful font diagnostic reconciled; original frontend prerequisites identified.",
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
-      "anchor": "29-november--confirmed-font-context-version-mismatch-and-c5-specific-correction",
-      "start_line": 1934,
-      "end_line": 1936
+      "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+      "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+      "start_line": 1938,
+      "end_line": 1940
     },
-    "outcome": "OWNER_DIAGNOSTIC_CONFIRMS_LEGACY_VERSION_GUARD; LOCAL_C5_CONTEXT_ADAPTER_PREPARED"
+    "outcome": "OWNER_DIAGNOSTIC_FONT_10_OF_10_PASS; FRONTEND_TOOLCHAIN_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1546,6 +1584,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
+        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
+        "start_line": 1938,
+        "end_line": 1940
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "af8270a6b47ededfb07cdfa074bfc9cc9d370ea0",
