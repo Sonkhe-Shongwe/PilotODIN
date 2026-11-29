@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "parent_sha": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
-    "previous_snapshot_sha": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
-    "scope": "One explicitly approved exact Pillow-corrected functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations. No retries or scope expansion.",
-    "state": "PREPARED",
+    "parent_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+    "previous_snapshot_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+    "scope": "Exact one-use Pillow-corrected consolidated functional validation issued; Windows job observed running; terminal evidence pending. No replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "586fa100a052de3d67a2c705eea5eae84a55479f",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "VERIFYING",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact Pillow-corrected functional activation and actual terminal evidence; disarm, preserve results and no replay.",
+    "next_action": "Reconcile actual terminal run 46217337729, job evidence and cumulative acquisition counters; safely disarm exact workflow, retain failures or integrate qualifying evidence only. No replay or new execution.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -631,7 +631,7 @@
   },
   "operation": {
     "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
     "scope": "One explicitly approved exact Pillow-corrected functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations. No retries or scope expansion.",
     "intended_paths": [
@@ -679,7 +679,10 @@
       "anchor": "29-november--owner-approved-pillow-corrected-functional-execution-write-ahead",
       "start_line": 1750,
       "end_line": 1752
-    }
+    },
+    "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+    "run_id": 46217337729,
+    "observed_windows_job_id": 141204303776
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -687,7 +690,7 @@
     "restricted_active": [
       {
         "id": "C5-FUNCTIONAL-PILLOW-CORRECTED-20261129",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
         "scope": "One explicitly approved exact Pillow-corrected functional validation; Windows 44 then Linux 45 minutes. Fresh 178 GET/457977439 archive bytes/131072 publisher bytes; aggregate 184 GET/469375439 archive bytes/196608 publisher bytes including prior conservative reservations. No retries or scope expansion.",
         "owner_authority_ref": {
@@ -727,14 +730,16 @@
             "prior_reserved_publisher_response_bytes": 65536,
             "retries": 0
           },
-          "issued_gets": 0,
-          "issued_functional_jobs": 0,
+          "issued_gets": null,
+          "issued_functional_jobs": 1,
           "activation_workflow": {
             "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
             "blob_sha": "2a00fe966b0e52392983cf7859dfb61bbd9738dd",
             "parent": "8e3acc987710a215ed5a8ca069fd6bc2810d253d",
             "message": "ci(c5): execute Pillow-corrected functional transaction [C5-FUNCTIONAL-PILLOW-CORRECTED-20261129]"
-          }
+          },
+          "activation_sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+          "run_id": 46217337729
         },
         "reconcile_before_retry": true
       }
@@ -775,7 +780,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46217337729,
+      "sha": "3086e8bb17fb81560f1443612266d2263e8edf11",
+      "status": "IN_PROGRESS",
+      "scope": "One-use Windows then Linux exact candidate aabad4fe00c46483d34004a7d3b7580dd80069e8; Windows job 141204303776 observed running; actual acquisition counters unknown; Linux conditional. No replay."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
