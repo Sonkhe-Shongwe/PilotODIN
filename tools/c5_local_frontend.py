@@ -341,7 +341,7 @@ def recover_postbuild():
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
          and stat.S_ISDIR(plain(root).st_mode), "Local profile identity")
     prior = root / "stage-b-frontend-r3"
-    stage = root / "stage-b-frontend-r4"
+    stage = root / "stage-b-frontend-r5"
     need(not stage.exists() and not stage.is_symlink(), "Recovery stage exists; preserve and report")
     stage.mkdir()
     DIAG = stage / "diagnostic.txt"
@@ -359,6 +359,17 @@ def recover_postbuild():
     need(digest == "335af0e756b0401476d5cfcf8fb39e11be9e84b0f6f5ea131e42d6f697229dd6",
          "Prior diagnostic differs from uploaded reviewed evidence")
     record("Verified prior diagnostic text SHA256", digest)
+    refused = root / "stage-b-frontend-r4"
+    need(stat.S_ISDIR(plain(refused).st_mode)
+         and {p.name for p in refused.iterdir()} == {"diagnostic.txt"}, "Prior recovery output set")
+    refusal_log = refused / "diagnostic.txt"
+    st = plain(refusal_log)
+    need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and 0 < st.st_size <= 1048576,
+         "Prior recovery diagnostic identity")
+    refusal_digest = hashlib.sha256(refusal_log.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+    need(refusal_digest == "cf8242ac5c38544c8cd1fbfe57d41a2a383f390aa953f30d62c6bcb7cd76a21a",
+         "Prior recovery diagnostic differs from reviewed evidence")
+    record("Verified prior recovery diagnostic text SHA256", refusal_digest)
     git = shutil.which("git")
     need(git is not None, "Git unavailable")
     need(run((git, "branch", "--show-current"), ROOT).decode().strip()
@@ -414,7 +425,7 @@ def recover_postbuild():
                "verified_archives": len(rows), "passed": len(expected), "failed": 0,
                "pending": ["final_regression", "Linux", "hosted"]}
     b.write_json(stage / "recovery.json", {"prior_diagnostic_text_sha256": digest, "prior_stage": prior.name,
-                 "original_commands": "OWNER_RECORDED_EXIT_0", "postbuild_graph": graph,
+                 "original_commands": "OWNER_RECORDED_EXIT_0", "prior_recovery_diagnostic_text_sha256": refusal_digest, "postbuild_graph": graph,
                  "current_logged_output_sha256": outputs, "reexecuted_build_commands": 0,
                  "network_requests": 0, "scope": "LOCAL_DEVELOPMENT_ONLY"})
     b.write_json(stage / "outcomes.json", result)

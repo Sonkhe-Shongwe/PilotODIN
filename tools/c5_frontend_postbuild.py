@@ -55,7 +55,13 @@ def graph(work, expected, *, postbuild=False):
             continue
         directory(entry)
         packages = list(entry.iterdir()) if entry.name.startswith('@') else [entry]
-        require(bool(packages), 'EMPTY_PACKAGE_SCOPE')
+        if not packages:
+            # The pinned lock includes @napi-rs/lzma-linux-x64-gnu, optional
+            # and Linux-only; npm may leave its empty scope on Windows.
+            require(entry.name == '@napi-rs' and not any(
+                key.startswith('node_modules/@napi-rs/') for key in expected),
+                'UNEXPECTED_EMPTY_PACKAGE_SCOPE: ' + entry.name)
+            continue
         for package in packages:
             directory(package)
             path = package / 'package.json'

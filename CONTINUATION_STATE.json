@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FRONTEND-POSTBUILD-RECOVERY-20261129",
-    "parent_sha": "79069e1a123f5f24fb6c3d6bbc4bedfba45d5f3d",
-    "previous_snapshot_sha": "79069e1a123f5f24fb6c3d6bbc4bedfba45d5f3d",
-    "scope": "Reconciled successful frontend commands and final graph refusal; focused remaining-path review; local no-replay recovery prepared.",
+    "operation_id": "C5-LOCAL-FRONTEND-OPTIONAL-SCOPE-RECOVERY-20261129",
+    "parent_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
+    "previous_snapshot_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
+    "scope": "Reconcile r4 empty scope refusal; restore exact graph compatibility with pinned platform-optional scope.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400",
-      "anchor": "29-november--frontend-successful-build-post-build-recovery-and-remaining-execution-path-review",
-      "start_line": 1958,
-      "end_line": 1960
+      "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
+      "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
+      "start_line": 1962,
+      "end_line": 1964
     }
   },
   "product": {
@@ -137,11 +137,23 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "Owner-local post-build graph receipt pending; final regression tool identities and consolidated hosted compatibility corrections pending; Linux/hosted evidence outstanding.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; read-only r3 recovery writes stage-b-frontend-r4/diagnostic.txt. Upload diagnostic; no rerun without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; receipt-only recovery writes stage-b-frontend-r5/diagnostic.txt. Upload diagnostic; no repeat without reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
+        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
+        "start_line": 1962,
+        "end_line": 1964
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400",
@@ -1310,14 +1322,14 @@
       "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400",
-        "anchor": "29-november--frontend-successful-build-post-build-recovery-and-remaining-execution-path-review",
-        "start_line": 1958,
-        "end_line": 1960
+        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
+        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
+        "start_line": 1962,
+        "end_line": 1964
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5dc805858c5c71e57f6d7b81a98176ec17a29f6c",
+        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
       "toolchain": {
@@ -1335,14 +1347,14 @@
       "toolchain_result": "OWNER_REPORTED_SHA256_VERIFIED_NODE_22.23.5_NPM_10.9.9",
       "command": "py -3 dev.py c5-frontend",
       "directory": "stage-b-frontend",
-      "diagnostic": "stage-b-frontend-r4/diagnostic.txt",
+      "diagnostic": "stage-b-frontend-r5/diagnostic.txt",
       "checks": {
         "source_assertions": 17,
         "passed": 17,
         "windows_runtime": "NOT_EXECUTED"
       },
-      "prior_attempt": "OWNER_DIAGNOSTIC_ALL_30_ARCHIVES_AND_FOUR_COMMANDS_PASS_POSTBUILD_GRAPH_REFUSAL",
-      "recovery_directory": "stage-b-frontend-r4",
+      "prior_attempt": "OWNER_DIAGNOSTIC_R4_30_ARCHIVES_REVERIFIED_EMPTY_PACKAGE_SCOPE_REFUSAL",
+      "recovery_directory": "stage-b-frontend-r5",
       "correction": {
         "scope": "Distinct private empty user/global npm config files in both preflight and offline witness",
         "prior_extracted_files": 2032,
@@ -1373,17 +1385,21 @@
         ],
         "modules": 1662,
         "build_seconds": 5.9,
-        "graph": "REFUSED_VITE_TEMP_PACKAGE_JSON",
-        "helper_blob": "0bb64dc27f1da24d0b7e1029f6cc975fe04b875e",
+        "graph": "REFUSED_EMPTY_PACKAGE_SCOPE_NAME_UNOBSERVED",
+        "helper_blob": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce",
         "synthetic_tests": {
-          "passed": 11,
-          "total": 11
+          "passed": 17,
+          "total": 17
         },
         "actual_log_parser_fixture_outputs": 15,
         "network_requests": 0,
         "build_replays": 0,
         "windows_runtime": "NOT_EXECUTED",
-        "scope": "LOCAL_DEVELOPMENT_ONLY"
+        "scope": "LOCAL_DEVELOPMENT_ONLY",
+        "prior_recovery_stage": "stage-b-frontend-r4",
+        "prior_recovery_diagnostic_text_sha256": "cf8242ac5c38544c8cd1fbfe57d41a2a383f390aa953f30d62c6bcb7cd76a21a",
+        "optional_scope": "@napi-rs",
+        "lock_blob": "5ee5736f9672e117c981b97446376cfb907d27c6"
       }
     },
     "remaining_path_review": {
@@ -1417,45 +1433,45 @@
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FRONTEND-POSTBUILD-RECOVERY-20261129",
+    "id": "C5-LOCAL-FRONTEND-OPTIONAL-SCOPE-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "79069e1a123f5f24fb6c3d6bbc4bedfba45d5f3d",
-    "scope": "Reconciled successful frontend commands and final graph refusal; focused remaining-path review; local no-replay recovery prepared.",
+    "starting_sha": "79b0db5e633fe54873004820da6a58595bd4ccf6",
+    "scope": "Reconcile r4 empty scope refusal; restore exact graph compatibility with pinned platform-optional scope.",
     "entries": [
       {
         "path": "tools/c5_local_frontend.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "1d3e885e260b2e38f046907a12c05b03fff6aaee"
+        "sha": "36930ccc5924aaf4f5fc63cdd2c777c1356aee47"
       },
       {
         "path": "tools/c5_frontend_postbuild.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "0bb64dc27f1da24d0b7e1029f6cc975fe04b875e"
+        "sha": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "5dc805858c5c71e57f6d7b81a98176ec17a29f6c"
+        "sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400"
+        "sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400",
-      "anchor": "29-november--frontend-successful-build-post-build-recovery-and-remaining-execution-path-review",
-      "start_line": 1958,
-      "end_line": 1960
+      "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
+      "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
+      "start_line": 1962,
+      "end_line": 1964
     },
-    "outcome": "OWNER_DIAGNOSTIC_ALL_FOUR_COMMANDS_SUCCESS_POSTBUILD_GRAPH_REFUSED; TESTED_HELPER_AND_LOCAL_RECOVERY_PREPARED"
+    "outcome": "R4_ALL_ARCHIVES_REVERIFIED_EMPTY_SCOPE_REFUSAL; TESTED_R5_RECOVERY_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1647,6 +1663,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "51148a6b0bf667e39886b0f2bf87021559b4f7a7",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "5dc805858c5c71e57f6d7b81a98176ec17a29f6c",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
@@ -1802,6 +1823,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "8c06ec394ff8d12d05544a0e2c90631238dc24bc",
+        "anchor": "29-november--local-frontend-empty-optional-platform-scope-correction",
+        "start_line": 1962,
+        "end_line": 1964
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "0b2f0762f91619f1a8563ae121be5d7cd50e0400",
