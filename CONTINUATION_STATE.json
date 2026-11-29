@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-BE030-BOUNDED-GEOMETRY-PREPARATION-20261129",
-    "parent_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
-    "previous_snapshot_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
-    "scope": "Exact Windows-only BE-030 diagnostic execution candidate and inert draft prepared; fresh restricted approval required.",
+    "operation_id": "C5-BE030-APPROVED-CANDIDATE-PREFLIGHT-IMPORT-REFUSAL-20261129",
+    "parent_sha": "1ad795b9db7b37d63fc6e16ead84f16e9eb55320",
+    "previous_snapshot_sha": "1ad795b9db7b37d63fc6e16ead84f16e9eb55320",
+    "scope": "Exact approved diagnostic refused in preflight; one-line detached import correction verified; no activation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
-      "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
-      "start_line": 1794,
-      "end_line": 1796
+      "blob_sha": "84b160b5089450c80ff9618f06c54165e6221427",
+      "anchor": "29-november--approved-be-030-candidate-refused-before-activation-exact-import-correction-prepared",
+      "start_line": 1798,
+      "end_line": 1800
     }
   },
   "product": {
@@ -135,13 +135,24 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
-    "blocker": "Actual observation-page list and physical glyph geometry unknown; exact diagnostic-only proposal prepared, fresh one-use native/acquisition approval required.",
+    "blocker": "Approved original candidate has a deterministic parent-package import defect. Corrected exact candidate prepared and statically verified; fresh approval required; actual PDF geometry still unknown.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit fresh approval for exact Windows-only diagnostic source dfec5a53e68808ee793df4dbde51ad1509d070bf, 44 minutes, 51 GETs/93430951 archive bytes/65536 publisher cap, zero retries, then bind live parent and one-use workflow guard, write ahead, execute and reconcile/disarm. No functional acceptance or new evidence method adoption.",
+    "next_action": "Obtain fresh explicit one-use approval for corrected exact candidate 3afcce96fa9701afc724be64e240d126555246d8, maximum 44 minutes, 51 GETs/93430951 archive bytes/65536 publisher cap, zero retries. Bind live parent and exact one-use workflow guard, write ahead, execute and reconcile/disarm. Do not transfer previous exact approval.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "84b160b5089450c80ff9618f06c54165e6221427",
+        "anchor": "29-november--approved-be-030-candidate-refused-before-activation-exact-import-correction-prepared",
+        "start_line": 1798,
+        "end_line": 1800
+      },
+      {
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_IMPORT_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "185be2e946812a731c3b3259c37923b79d0c72c9"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
@@ -772,20 +783,20 @@
       "method_adopted": false
     },
     "geometry_diagnostic_execution": {
-      "status": "PREPARED_HELD_NO_EXECUTION_AUTHORITY",
+      "status": "CORRECTED_PREPARED_HELD_NO_EXECUTION_AUTHORITY",
       "base": "bc5f5f519e030896dd2e46a5807a49c868805769",
       "base_tree": "d5cb71e0c7e4f9c417fed4f67d222c603a269d3f",
-      "candidate": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
-      "tree": "dd8eb1b7eeb2c70d8c81478342bf58859194eb7a",
+      "candidate": "3afcce96fa9701afc724be64e240d126555246d8",
+      "tree": "17d3b410b033b5a1dc447828aef309120ca7e359",
       "generation": "bc5f5f519e030896dd2e46a5807a49c868805769000000000000000000000000",
       "disposition": {
         "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-        "commit": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
+        "commit": "3afcce96fa9701afc724be64e240d126555246d8",
         "blob_sha": "a16ffa5884beff5755461c383ac3bbe7e155e71b"
       },
       "draft": {
-        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_BOUND_DRAFT_2026-11-29.yml",
-        "blob_sha": "a5762ecccfbc95b8e852fbccb3a7f60ef0bd8f84"
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_IMPORT_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "blob_sha": "185be2e946812a731c3b3259c37923b79d0c72c9"
       },
       "fixture_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
       "pure_controls": "6/6 source-copied functions; exact test blob matched; full module not run",
@@ -798,20 +809,42 @@
         "aggregate_gets": 169,
         "aggregate_archive_body_bytes": 307014496,
         "aggregate_publisher_response_max_bytes": 327680
+      },
+      "previous_exact_approval": {
+        "candidate": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
+        "status": "UNISSUED_HELD_DEFECTIVE_SOURCE_ONLY",
+        "owner_authority_ref": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "84b160b5089450c80ff9618f06c54165e6221427",
+          "anchor": "29-november--approved-be-030-candidate-refused-before-activation-exact-import-correction-prepared",
+          "start_line": 1798,
+          "end_line": 1800
+        },
+        "run_count": 0,
+        "application_gets": 0,
+        "archive_body_bytes": 0,
+        "publisher_response_bytes": 0
+      },
+      "correction": {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/diagnostic_driver.py",
+        "commit": "3afcce96fa9701afc724be64e240d126555246d8",
+        "blob_sha": "ca13295cc0171e5dea4e6f2b60bf9ef0f6155501",
+        "old_blob": "83c749e9bbd28914638943acb074424d3d624402",
+        "verification": "One-line readback and complete blob inventory comparison; four parent module paths exist, original paths absent; full-module/native tests not run."
       }
     }
   },
   "operation": {
-    "id": "C5-BE030-BOUNDED-GEOMETRY-PREPARATION-20261129",
+    "id": "C5-BE030-APPROVED-CANDIDATE-PREFLIGHT-IMPORT-REFUSAL-20261129",
     "state": "RECONCILED",
-    "starting_sha": "338d9bc0db774c58dfa1a77ccb5d915f13371626",
-    "outcome": "Prepared disarmed base and detached diagnostic-only execution source; six source-copied pure controls passed, exact test blob matched, fixture preserved, no execution/acquisition/acceptance change.",
+    "starting_sha": "1ad795b9db7b37d63fc6e16ead84f16e9eb55320",
+    "outcome": "PREACTIVATION_SOURCE_REFUSAL; zero jobs, no acquisition; original exact grant unissued and held; corrected candidate differs in one import line only; fresh exact approval required.",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
-      "anchor": "29-november--exact-bounded-be-030-geometry-diagnostic-prepared",
-      "start_line": 1794,
-      "end_line": 1796
+      "blob_sha": "84b160b5089450c80ff9618f06c54165e6221427",
+      "anchor": "29-november--approved-be-030-candidate-refused-before-activation-exact-import-correction-prepared",
+      "start_line": 1798,
+      "end_line": 1800
     },
     "reconcile_before_retry": false
   },
@@ -1519,6 +1552,10 @@
       {
         "sha": "dfec5a53e68808ee793df4dbde51ad1509d070bf",
         "scope": "Detached exact diagnostic-only execution source; original full driver and final regression disarmed; zero candidate runs, fresh exact restricted execution approval required."
+      },
+      {
+        "sha": "3afcce96fa9701afc724be64e240d126555246d8",
+        "scope": "Exact diagnostic-only corrected sibling, one parent-package import line changed; no execution authority, zero runs."
       }
     ]
   },
@@ -1641,6 +1678,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "84b160b5089450c80ff9618f06c54165e6221427",
+        "anchor": "29-november--approved-be-030-candidate-refused-before-activation-exact-import-correction-prepared",
+        "start_line": 1798,
+        "end_line": 1800
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "4e01b87a1b601354bdfe86fd9a2d075c8724a435",
