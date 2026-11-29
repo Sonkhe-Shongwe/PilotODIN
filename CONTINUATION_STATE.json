@@ -9,7 +9,7 @@
     "parent_sha": "5ea81fb9520a8b0abaff9243abf7a1b01e17f952",
     "previous_snapshot_sha": "5ea81fb9520a8b0abaff9243abf7a1b01e17f952",
     "scope": "Exact eight project deletion paths integrated on existing branch; source-only publication awaiting readback.",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
@@ -133,15 +133,22 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "C5 source-build batch failed before functional testing; route parked. Project deletion implementation explicitly requested.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Verify integrated active branch and zero runs; no owner data deletion.",
+    "next_action_kind": "OWNER_ACTION",
+    "next_action": "Pull the existing Live Dev branch and restart; exercise one newly created disposable project through Manage projects before deleting existing projects. No agent access to owner data. C5 remains parked.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+        "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+        "start_line": 1874,
+        "end_line": 1876
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
@@ -773,7 +780,7 @@
       }
     },
     "project_deletion": {
-      "status": "INTEGRATION_ISSUED",
+      "status": "INTEGRATED_ACTIVE_BRANCH",
       "branch": "feature/project-deletion-live-dev-20261129",
       "sha": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
       "tree": "6c7010d829c14e0a9e4456cad5fa65fef72a6a64",
@@ -782,19 +789,21 @@
         "total": 10,
         "scope": "simplified disposable SQLite/filesystem"
       },
-      "integration": "SOURCE_ONLY_FULL_APP_UNVERIFIED",
+      "integration": "SOURCE_PUBLISHED_CORE_FIXTURE_PASS_FULL_APP_UNVERIFIED",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
         "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
         "start_line": 1874,
         "end_line": 1876
-      }
+      },
+      "integrated_sha": "f4a43d0ebf1e2383b009281ca90594638d8e593c",
+      "active_branch": "feature/live-dev-workspace-20261023"
     }
   },
   "operation": {
     "id": "LIVE-DEV-PROJECT-DELETION-INTEGRATION-20261129",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "02f21a6e24033ade0168dd0fc37dab1b7b2aad44",
     "scope": "Owner requested integrate preview into existing Live Dev branch. Source-only publication, no owner data access or delete, no release or phase advance. Use GitHub standard [skip ci] to prevent unrelated existing push workflows from acquiring unresolved C5 dependencies or running broad suites. All workflow files unchanged.",
     "intended_paths": [
@@ -861,14 +870,15 @@
     ],
     "preview_source": "378bc1ab49103a7e8ed2cddf1f804ea6d45c4f10",
     "expected_evidence": "Exact revised core module 10/10 simplified disposable SQLite/filesystem scenarios; actual full API, browser and Windows not verified. Nonforce integration and verify zero triggered runs.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
       "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
       "start_line": 1874,
       "end_line": 1876
-    }
+    },
+    "outcome": "ACTIVE_BRANCH_INTEGRATION_VERIFIED; NO_CI_RUNS; CORE_10_OF_10; FULL_APP_UNVERIFIED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -929,62 +939,7 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "LIVE-DEV-PROJECT-DELETION-INTEGRATION-20261129",
-      "state": "ISSUED",
-      "entries": [
-        {
-          "path": "backend/main.py",
-          "sha": "b1095fb6a93ee5d57ff74bdf2c9d28e9cc32d1be",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "backend/maintenance_backup.py",
-          "sha": "362fbf7cf9f6ace1660e85360a9a3d6744774bb9",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "backend/project_delete_impact.py",
-          "sha": "dfb0c88b9371389b89eacdecf92dc2f0e9976eb4",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "backend/project_deletion.py",
-          "sha": "3237a1fd0b41a4bed04c3d58ee23d83c43685ee3",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/src/ProjectManager.tsx",
-          "sha": "614375b27f63b428086f9e9648fa52ec38b7c865",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/src/UnifiedShell.tsx",
-          "sha": "73766da6f829e8242b3299e9b4d21ea98d212881",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "frontend/src/project-manager.css",
-          "sha": "5b4b4cce410e4509135bd9b4d28c93592640fc73",
-          "mode": "100644",
-          "type": "blob"
-        },
-        {
-          "path": "tests/test_p1_project_lifecycle.py",
-          "sha": "a7e08145f8662057a4a6430976beee0e70835ab0",
-          "mode": "100644",
-          "type": "blob"
-        }
-      ]
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -1160,6 +1115,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+        "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+        "start_line": 1874,
+        "end_line": 1876
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7ce5834cd3c3ba9dcfc30b40cce5108ed5f4515c",
