@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-    "parent_sha": "2ae88c2096d70363393cbe7283f07016d4f40741",
-    "previous_snapshot_sha": "2ae88c2096d70363393cbe7283f07016d4f40741",
-    "scope": "One explicitly approved curl-corrected consolidated functional validation, Windows 44 minutes then Linux 45 minutes, fresh attempt at most 178 GETs/457977439 body bytes; cumulative at most 179 GETs/459928390 reserved/accepted body bytes including one previous pip GET/1950951 bytes, publisher discarded response cap 131072 bytes, no retries or scope expansion.",
-    "state": "PREPARED",
+    "parent_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+    "previous_snapshot_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+    "scope": "Exact one-use curl-corrected consolidated functional validation issued; Windows job observed running; terminal evidence pending. No replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "c52a39ba6e3c707dcad10b4caed8547d3bc78e01",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "VERIFYING",
     "scope": "Fixed C5 milestone 2/3: execute original owner-approved consolidated functional validation, Windows then Linux, exact reviewed source and pre-use predicates. Milestone 1 scoped readiness binding complete; no functional pass inferred.",
     "blocker": "",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact owner-approved curl-corrected functional transaction and disarm; no replay. Check Windows receipt and Linux gating; preserve failed/partial evidence.",
+    "next_action": "Reconcile actual terminal run 46216261478, job evidence and cumulative acquisition counters; safely disarm exact workflow, retain failures or integrate qualifying evidence only. No replay or new execution.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -583,7 +583,7 @@
   },
   "operation": {
     "id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "2ae88c2096d70363393cbe7283f07016d4f40741",
     "scope": "One explicitly approved curl-corrected consolidated functional validation, Windows 44 minutes then Linux 45 minutes, fresh attempt at most 178 GETs/457977439 body bytes; cumulative at most 179 GETs/459928390 reserved/accepted body bytes including one previous pip GET/1950951 bytes, publisher discarded response cap 131072 bytes, no retries or scope expansion.",
     "intended_paths": [
@@ -634,7 +634,10 @@
       "anchor": "29-november--owner-approved-curl-corrected-functional-execution-write-ahead",
       "start_line": 1734,
       "end_line": 1736
-    }
+    },
+    "activation_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+    "run_id": 46216261478,
+    "observed_windows_job_id": 141200958525
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -642,7 +645,7 @@
     "restricted_active": [
       {
         "id": "C5-FUNCTIONAL-CURL-CORRECTED-20261129",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "9a87c3a152976510677150510895a6c114b7881d",
         "scope": "One explicitly approved curl-corrected consolidated functional validation, Windows 44 minutes then Linux 45 minutes, fresh attempt at most 178 GETs/457977439 body bytes; cumulative at most 179 GETs/459928390 reserved/accepted body bytes including one previous pip GET/1950951 bytes, publisher discarded response cap 131072 bytes, no retries or scope expansion.",
         "owner_authority_ref": {
@@ -685,14 +688,16 @@
             "prior_reserved_gets": 1,
             "prior_reserved_body_bytes": 1950951
           },
-          "issued_gets": 0,
-          "issued_functional_jobs": 0,
+          "issued_gets": null,
+          "issued_functional_jobs": 1,
           "activation_workflow": {
             "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
             "blob_sha": "2eac646bb6a743e288da344ea76c57a20c5c5f5d",
             "parent": "2ae88c2096d70363393cbe7283f07016d4f40741",
             "message": "ci(c5): execute curl-corrected functional transaction [C5-FUNCTIONAL-CURL-CORRECTED-20261129]"
-          }
+          },
+          "activation_sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+          "run_id": 46216261478
         },
         "reconcile_before_retry": true
       }
@@ -733,7 +738,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46216261478,
+      "sha": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+      "status": "IN_PROGRESS",
+      "scope": "One-use Windows then Linux exact candidate 9a87c3a152976510677150510895a6c114b7881d; Windows job 141200958525 running at last observation; actual acquisition counters unknown; Linux conditional. No replay."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
