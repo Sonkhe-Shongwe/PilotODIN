@@ -1,6 +1,9 @@
 """Owner-local C5 source-only frontend checks. No hosted activation."""
 from __future__ import annotations
 import hashlib
+import io
+import re
+import tarfile
 import importlib.util
 import json
 import os
@@ -101,6 +104,55 @@ def verify_toolchain(root):
     record("Verified portable toolchain", {"zip_sha256": TOOL_HASH, "files": len(expected)})
     return node_root / "node.exe", node_root / "node_modules/npm/bin/npm-cli.js"
 
+def verify_local_archive(path, row, decision, w, ops):
+    # DefinitelyTyped tarballs can use the unscoped package basename as the root.
+    # Scope this equivalent metadata lookup to the three exact reviewed packages.
+    roots = {"node_modules/@types/estree": "estree",
+             "node_modules/@types/react": "react",
+             "node_modules/@types/react-dom": "react-dom"}
+    if row["id"] not in roots:
+        return ops.verify_staged_archive(path, row, decision)
+    ops.require_stage_use({"archives": {row["filename"]: decision}}, [row])
+    plain(path)
+    raw = w.checked_bytes(path, row["bytes"])
+    need(decision["sha512"] == row["sha512"] == hashlib.sha512(raw).hexdigest()
+         and ("sha256" not in row or hashlib.sha256(raw).hexdigest() == row["sha256"]), "STAGED_NPM_HASH")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        infos = archive.getmembers()
+        need(0 < len(infos) <= 50000 and sum(i.size for i in infos) <= 512*1024**2, "STAGED_TAR_BOUNDS")
+        files = {i.name: i for i in infos if i.isfile()}
+        need(len(files) == sum(i.isfile() for i in infos)
+             and all(i.isfile() or i.isdir() for i in infos), "STAGED_TAR_MEMBERS")
+        root_names = set()
+        for info in infos:
+            parts = info.name.split("/")
+            need(parts and all(x not in ("", ".", "..") and ":" not in x and chr(92) not in x
+                               for x in parts), "STAGED_TAR_PATH")
+            root_names.add(parts[0])
+        need(len(root_names) == 1 and root_names <= {"package", roots[row["id"]]}, "STAGED_TYPES_ROOT")
+        prefix = next(iter(root_names))
+        def read(name, cap):
+            need(name in files, "STAGED_MEMBER_MISSING: " + name)
+            info = files[name]
+            need(0 < info.size <= cap, "STAGED_MEMBER_CAP")
+            with archive.extractfile(info) as stream:
+                return stream.read(cap+1)
+        candidates = [n for n in files if re.fullmatch(r"(?:license|licence|copying|ofl|notice)(?:[._-].*)?", n.rsplit("/", 1)[-1], re.I)]
+        if decision.get("require_primary_notice"):
+            need(bool(candidates) and any(bool(read(n,8*1024**2)) for n in candidates), "STAGED_PRIMARY_NOTICE")
+        expected = decision.get("expected_primary_notice_sha256")
+        if expected:
+            need(re.fullmatch(r"[0-9a-f]{64}", expected) is not None
+                 and any(hashlib.sha256(read(n,8*1024**2)).hexdigest() == expected for n in candidates), "STAGED_PRIMARY_NOTICE_HASH")
+        meta = w.strict_json(read(prefix + "/package.json",2*1024**2))
+        need(meta["version"] == row["version"] and meta["name"] == row["id"].removeprefix("node_modules/")
+             and meta.get("license") == row["declared_license"], "STAGED_NPM_METADATA")
+        for name, digest in decision.get("required_notice_sha256", {}).items():
+            need(name in files and re.fullmatch(r"[0-9a-f]{64}", digest) is not None
+                 and hashlib.sha256(read(name,8*1024**2)).hexdigest() == digest, "STAGED_NOTICE_HASH")
+    record("Verified types archive root", (row["filename"], prefix))
+
+
 def local_frontend_witness(profile_id, node, npm_cli, work, scratch, env, rows, extra, disposition, run):
     # Separate local adapter: hosted activation remains untouched.
     scratch = Path(scratch); need(scratch == LOCAL_STAGE, 'LOCAL_SCOPE')
@@ -153,15 +205,16 @@ def main():
     root = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5"
     need(len(sys.argv) == 2 and Path(sys.argv[1]) == root and root.resolve() == root
          and stat.S_ISDIR(plain(root).st_mode), "Local profile identity")
-    failed = root / "stage-b-frontend"
-    for folder in (failed, failed / "source", failed / "process-home", failed / "fixture-home"):
+    failed = root / "stage-b-frontend-r2"
+    for folder in (failed, failed / "source", failed / "process-home", failed / "fixture-home", failed / "archives"):
         need(stat.S_ISDIR(plain(folder).st_mode), "Prior frontend stage identity")
-    need({p.name for p in failed.iterdir()} == {"source", "process-home", "fixture-home", "diagnostic.txt"}, "Prior frontend stage has unexpected outputs; reconcile")
+    need({p.name for p in failed.iterdir()} == {"source", "process-home", "fixture-home", "diagnostic.txt", "archives", "user.npmrc", "global.npmrc"}, "Prior frontend stage has unexpected outputs; reconcile")
     old_log = failed / "diagnostic.txt"
     need(stat.S_ISREG(plain(old_log).st_mode) and 0 < old_log.stat().st_size <= 1048576, "Prior diagnostic identity")
     log = old_log.read_text(encoding="utf-8")
-    need("double-loading config" in log and 'as "global", previously loaded as "user"' in log and "Verified portable toolchain" in log and "Verified archive" not in log and "Final summary" not in log, "Prior failure not reconciled")
-    stage = root / "stage-b-frontend-r2"
+    need("KeyError: 'package/package.json'" in log and "@types__estree-1.0.9.tgz" in log
+         and "Verified portable toolchain" in log and "Final summary" not in log, "Prior failure not reconciled")
+    stage = root / "stage-b-frontend-r3"
     need(not stage.exists() and not stage.is_symlink(), "Frontend stage exists; preserve and report")
     stage.mkdir()
     LOCAL_STAGE = stage
@@ -231,7 +284,26 @@ def main():
     extra.mkdir()
     curl = system / "System32" / "curl.exe"
     need(curl.is_file() and "Schannel" in run((curl, "--version"), stage, env, 10).decode(), "Expected Windows Schannel curl")
-    for index, row in enumerate(rows, 1):
+    cached_rows = rows[:10]
+    need(cached_rows[-1]["id"] == "node_modules/@types/estree"
+         and sum(row["bytes"] for row in cached_rows) == 16647563
+         and sum(row["bytes"] for row in rows[10:]) == 14331377, "Prior acquisition bounds")
+    old_archives = failed / "archives"
+    need({p.name for p in old_archives.iterdir()} == {r["filename"] for r in cached_rows}, "Prior archive set")
+    need([line for line in log.splitlines() if line] .count("Verified archive") == 9
+         and all("Verified archive\n" + r["filename"] in log for r in cached_rows[:9]), "Prior archive receipts")
+    for row in cached_rows:
+        name = row["filename"]
+        approved = reviewed["archives"][name]
+        original = old_archives / name
+        verify_local_archive(original, row, approved, w, ops)
+        dest = extra / name
+        with original.open("rb") as inp, dest.open("xb") as out:
+            shutil.copyfileobj(inp, out)
+        verify_local_archive(dest, row, approved, w, ops)
+        record("Reused verified archive", name)
+        print("REUSED", name, flush=True)
+    for index, row in enumerate(rows[10:], 11):
         name = row["filename"]
         approved = reviewed["archives"][name]
         need(Path(name).name == name and "/" not in name and chr(92) not in name
@@ -245,7 +317,7 @@ def main():
              "--max-time", "120", "--max-filesize", str(row["bytes"]), "--no-ssl-auto-client-cert",
              "--header", "Accept-Encoding: identity", "--output", dest, "--url", row["url"]),
             stage, env, 130)
-        ops.verify_staged_archive(dest, row, approved)
+        verify_local_archive(dest, row, approved, w, ops)
         record("Verified archive", name)
         print("VERIFIED", name, flush=True)
     result = local_frontend_witness(PROFILE, node, npm_cli, work, stage, env, rows, extra, reviewed, run)

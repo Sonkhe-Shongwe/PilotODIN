@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LOCAL-FRONTEND-NPM-CONFIG-RECOVERY-20261129",
-    "parent_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
-    "previous_snapshot_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
-    "scope": "Reconciled owner diagnostic and corrected local npm config collision before acquisition.",
+    "operation_id": "C5-LOCAL-FRONTEND-TYPES-LAYOUT-RECOVERY-20261129",
+    "parent_sha": "b930a5e2eb6a76b033ccf757815e0f2470454ef7",
+    "previous_snapshot_sha": "b930a5e2eb6a76b033ccf757815e0f2470454ef7",
+    "scope": "Reconciled frontend archive-layout failure; prepared local cache-preserving correction.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
-      "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
-      "start_line": 1950,
-      "end_line": 1952
+      "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
+      "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
+      "start_line": 1954,
+      "end_line": 1956
     }
   },
   "product": {
@@ -135,13 +135,25 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Corrected local frontend runtime pending; final regression and Linux/hosted evidence outstanding.",
+    "blocker": "Local frontend archive-layout recovery and original four runtime checks pending; final regression and Linux/hosted evidence outstanding.",
     "next_action_kind": "OWNER_ACTION",
-    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; preserve original stage and upload stage-b-frontend-r2/diagnostic.txt. No repeat without reconciliation.",
+    "next_action": "Owner pulls branch and runs py -3 dev.py c5-frontend once; preserve previous stages and upload stage-b-frontend-r3/diagnostic.txt. No repeat without reconciliation.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
+        "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
+        "start_line": 1954,
+        "end_line": 1956
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "738898fe8bdc4664ce8648919876093f836b52b0",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
@@ -1286,14 +1298,14 @@
       "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
-        "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
-        "start_line": 1950,
-        "end_line": 1952
+        "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
+        "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
+        "start_line": 1954,
+        "end_line": 1956
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
+        "blob_sha": "738898fe8bdc4664ce8648919876093f836b52b0",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
       "toolchain": {
@@ -1311,14 +1323,14 @@
       "toolchain_result": "OWNER_REPORTED_SHA256_VERIFIED_NODE_22.23.5_NPM_10.9.9",
       "command": "py -3 dev.py c5-frontend",
       "directory": "stage-b-frontend",
-      "diagnostic": "stage-b-frontend-r2/diagnostic.txt",
+      "diagnostic": "stage-b-frontend-r3/diagnostic.txt",
       "checks": {
         "source_assertions": 17,
         "passed": 17,
         "windows_runtime": "NOT_EXECUTED"
       },
-      "prior_attempt": "OWNER_DIAGNOSTIC_NPM_DOUBLE_LOADING_CONFIG_PRE_ACQUISITION",
-      "recovery_directory": "stage-b-frontend-r2",
+      "prior_attempt": "OWNER_DIAGNOSTIC_NPM_VERSION_PASS_NINE_ARCHIVES_VERIFIED_TENTH_METADATA_PATH_REFUSAL",
+      "recovery_directory": "stage-b-frontend-r3",
       "correction": {
         "scope": "Distinct private empty user/global npm config files in both preflight and offline witness",
         "prior_extracted_files": 2032,
@@ -1326,43 +1338,53 @@
         "prior_npm_exit": 1,
         "prior_archives": 0,
         "mechanism_reproduction": "Container npm 10.9.2 duplicate exit 1 distinct exit 0; no pinned Windows execution"
+      },
+      "archive_recovery": {
+        "prior_verified": 9,
+        "prior_transfers": 10,
+        "prior_bytes": 16647563,
+        "remaining_transfers": 20,
+        "remaining_bytes": 14331377,
+        "actual_tenth_root": "UNOBSERVED",
+        "scope": "Exact three @types package roots; original predicates retained; no hosted change",
+        "source_assertions": 13
       }
     }
   },
   "operation": {
-    "id": "C5-LOCAL-FRONTEND-NPM-CONFIG-RECOVERY-20261129",
+    "id": "C5-LOCAL-FRONTEND-TYPES-LAYOUT-RECOVERY-20261129",
     "state": "RECONCILED",
-    "starting_sha": "3cc42626d426671f9b602475b2acb1d39be0e611",
-    "scope": "Reconciled owner diagnostic and corrected local npm config collision before acquisition.",
+    "starting_sha": "b930a5e2eb6a76b033ccf757815e0f2470454ef7",
+    "scope": "Reconciled frontend archive-layout failure; prepared local cache-preserving correction.",
     "entries": [
       {
         "path": "tools/c5_local_frontend.py",
         "mode": "100644",
         "type": "blob",
-        "sha": "189125838e728f7ecc60f5c3593df2f469985357"
+        "sha": "38496574910906dc475a3cac66be60c5f14e1845"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14"
+        "sha": "738898fe8bdc4664ce8648919876093f836b52b0"
       },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "2049f0cdabde571a3120931cf24cbe5116e9213a"
+        "sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520"
       }
     ],
     "reconcile_before_retry": false,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
-      "anchor": "29-november--local-frontend-npm-configuration-collision-and-bounded-recovery",
-      "start_line": 1950,
-      "end_line": 1952
+      "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
+      "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
+      "start_line": 1954,
+      "end_line": 1956
     },
-    "outcome": "OWNER_DIAGNOSTIC_PRE_ACQUISITION_CONFIG_FAILURE; BOUNDED_LOCAL_CORRECTION_PREPARED"
+    "outcome": "OWNER_DIAGNOSTIC_NINE_ARCHIVES_PASS_TENTH_LAYOUT_REFUSAL; CORRECTED_LOCAL_RUNNER_PREPARED"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1554,6 +1576,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "738898fe8bdc4664ce8648919876093f836b52b0",
+        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "8ad3e4fafc0f2bd36e7b06a3296d60ca36f31a14",
         "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
       },
@@ -1699,6 +1726,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "ecf2587fc78ba8c960fcdf1ff10540346d6d8520",
+        "anchor": "29-november--local-frontend-definitelytyped-archive-layout-correction-and-cache-continuation",
+        "start_line": 1954,
+        "end_line": 1956
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "2049f0cdabde571a3120931cf24cbe5116e9213a",
