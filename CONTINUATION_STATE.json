@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
-    "parent_sha": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
-    "previous_snapshot_sha": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
-    "scope": "One-use source build and existing functional validation activation; outcome not yet known.",
+    "parent_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
+    "previous_snapshot_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
+    "scope": "Actual run located; both independent jobs recorded. Outcome awaits terminal evidence.",
     "state": "ISSUED"
   },
   "product": {
@@ -130,7 +130,7 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": "Hosted handoff unavailable; source build implementation now exists, but builder-tool lock, actual source-built output and existing pipeline binding not yet established.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile the single source-build and functional workflow run. Do not replay or claim completion until actual terminal results.",
+    "next_action": "Reconcile exact run 46253338421 and both jobs. Record actual build and functional evidence or concrete failure; disarm owned activation, never replay. No acceptance credit for pending run.",
     "after": [
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close C5 under original eight rows; D separate."
     ],
@@ -710,7 +710,7 @@
           "start_line": 1860,
           "end_line": 1864
         },
-        "execution": "ISSUED",
+        "execution": "IN_PROGRESS",
         "candidate": "159074f947e3634822529165c592888cf95a7b62",
         "tree": "4e23f1b133595923fecdc8622381be9eddf71afa",
         "bounds": {
@@ -734,7 +734,9 @@
           "conditional_chrome_max_bytes": 155231488,
           "source_git_fetches": 4,
           "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job."
-        }
+        },
+        "run_id": 46253338421,
+        "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d"
       }
     }
   },
@@ -783,7 +785,24 @@
     "recovery": "Only one exact push activation with this prepared commit as event.before; on any unknown result inspect exact HEAD and run, never replay. Disarm exact owned workflow once reconciled. No acceptance before actual evidence.",
     "reconcile_before_retry": true,
     "activation_parent": "2a7c5c059e65a9d4b343776a5781a867bde5ce1d",
-    "activation_message": "ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]"
+    "activation_message": "ci(c5): execute same-job source build and functional profiles [C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129]",
+    "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
+    "run_id": 46253338421,
+    "observed_status": "in_progress",
+    "jobs": [
+      {
+        "id": 141316311162,
+        "name": "linux",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 141316311345,
+        "name": "windows",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority.",
@@ -843,13 +862,37 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "id": 46253338421,
+      "attempt": 1,
+      "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
+      "execution_source": "159074f947e3634822529165c592888cf95a7b62",
+      "status": "in_progress",
+      "jobs": [
+        {
+          "id": 141316311162,
+          "name": "linux",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 141316311345,
+          "name": "windows",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
   "pending_operations": [
     {
       "id": "C5-STANDARD-SOURCE-BUILD-FUNCTIONAL-20261129",
       "state": "ISSUED",
       "candidate": "159074f947e3634822529165c592888cf95a7b62",
-      "workflow": ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "workflow": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "activation_sha": "134ea9f49f515d0bc0e4e0bb05d9bce6be582c2d",
+      "run_id": 46253338421
     }
   ],
   "unpublished": {
