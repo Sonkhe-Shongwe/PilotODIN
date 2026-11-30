@@ -1,38 +1,11 @@
-# HELD DRAFT ONLY; replace the write-ahead placeholder only after exact owner execution approval. Diagnostic only; no original acceptance substitution.
-# One-use Linux P4 diagnosis; retain prior Windows PASS and all original acceptance requirements.
-name: C5 P4 targeted real-HTTP browser diagnostic
+name: C5 staged pipeline source regression (disarmed)
 on:
-  push:
-    branches: [feature/live-dev-workspace-20261023]
-    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
+  workflow_dispatch:
 permissions:
   contents: read
-env:
-  CI: "true"
-  PYTHONDONTWRITEBYTECODE: "1"
-  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
-  C5_BASE_SOURCE_SHA: "d7f205a2eac9c57b04e759330a0d61e214abf327"
-  C5_EXECUTION_SOURCE_SHA: "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2"
-  C5_GENERATION: "d7f205a2eac9c57b04e759330a0d61e214abf327000000000000000000000000"
 jobs:
-  linux:
-    if: >-
-      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'c8b798b77dc9f45cd703363df56634ecd5c0216c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 80
+  disarmed:
+    if: ${{ false }}
+    runs-on: windows-2022
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2"
-          persist-credentials: false
-          fetch-depth: 2
-      - name: Prepare reviewed environment and execute 13 original P4 browser cases
-        id: functional
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(id -u)" != 0
-          test "$(git rev-parse HEAD)" = '5d25c9c5f08c2991a49a47a27b8ce8515d5874f2'
-          test "$(git rev-parse 'HEAD^{tree}')" = '31f85452f7542d851d667f4a93bc64c629c9ddcc'
-          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
-          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test --p4-diagnostic
+      - run: exit 1
