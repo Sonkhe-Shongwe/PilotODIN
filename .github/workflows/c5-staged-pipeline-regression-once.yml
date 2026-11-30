@@ -1,11 +1,40 @@
-name: C5 staged pipeline source regression (disarmed)
+# HELD DRAFT ONLY; not a live workflow. Replace the single repeated write-ahead placeholder with the verified approved PREPARED checkpoint SHA only after fresh owner approval and trigger review. No activation authority.
+# One-use Windows only; exact previously passed Linux source/generation. No Linux replay.
+name: C5 exact matching Windows consolidated validation
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "81eba471a933135037a4a90d0ee81a0e12f96926"
+  C5_EXECUTION_SOURCE_SHA: "d8d1439a085145cf80f05abe84a1a8f25330b974"
+  C5_GENERATION: "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
+  windows:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'e2fe2c669281a3bc4c392b1f689d780c8ba78a47' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute matching Windows original consolidated validation [C5-HOSTED-WINDOWS-MATCHED-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
+    timeout-minutes: 100
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "d8d1439a085145cf80f05abe84a1a8f25330b974"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Windows profile
+        id: functional
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne 'd8d1439a085145cf80f05abe84a1a8f25330b974') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '4068e61428b43a7f767f76a00507529fa5e10b3f') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
+          exit $LASTEXITCODE
