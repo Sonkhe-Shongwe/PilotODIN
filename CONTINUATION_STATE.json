@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "P4-DEV-AI-01-QUALITY-20261130",
-    "parent_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
-    "previous_snapshot_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
-    "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
-    "state": "PREPARED",
+    "parent_sha": "40acc4693a3d2437e026843164a54a7a2ba99b40",
+    "previous_snapshot_sha": "8853274155a33bb445317622a6c4db3115549f33",
+    "scope": "Reconcile nine captured real Granite answers, failed qualification and exact scratch disposal failure; disarm.",
+    "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+      "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+      "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
     }
   },
   "product": {
@@ -147,14 +147,14 @@
   },
   "task": {
     "id": "P4-DEV-AI-01-QUALITY-20261130",
-    "status": "PREPARED",
-    "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
-    "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact one-use candidate after workflow validation; original source and new synthetic tests gate acquisition; reconcile terminal evidence and disarm.",
+    "status": "BLOCKED",
+    "scope": "DEV-AI-01 targeted QA correction tested; response visibility and dual completion gate source checks passed; real Granite remains unqualified.",
+    "blocker": "Analytics 0/5, planner 0/4. Nine response previews retained; input copying, unsupported cause claim, wrong planner values and one non-JSON output. Scratch disposal WinError 5 on ggml-base.dll; no independent settlement or physical/production acceptance. One-use grant consumed.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Choose separately authorised finite Granite contract improvement with unchanged strict scoring or separately scoped Liquid AI candidate evaluation. No unchanged repeat, no native execution under consumed grant; resolve disposal before qualification.",
     "after": [
-      "Assess actual response mismatch categories and exact finalisation result; qualify only on unchanged gates.",
-      "Production acceptance unchanged."
+      "Retain Qwen baseline and no production adoption until candidate passes applicable gates.",
+      "No new acceptance credit; production and physical requirements unchanged."
     ],
     "read": [
       {
@@ -394,6 +394,10 @@
       {
         "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+        "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
       }
     ],
     "last_functional_execution": {
@@ -1410,7 +1414,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
+      "current_scope": "DEV-AI-01 quality correction one-use grant consumed; further restricted execution held.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1430,7 +1434,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DEV_AI_01_QUALITY_CORRECTION_APPROVED_PREPARED",
+      "current_disposition": "DEV_AI_01_DIAGNOSTICS_COMPLETE_QUALITY_AND_DISPOSAL_FAILED_DISARMED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3499,7 +3503,7 @@
       }
     },
     "dev_ai_01_quality_batch": {
-      "state": "APPROVED_PREPARED",
+      "state": "FAILED_QUALITY_AND_DISPOSAL_CONSUMED_DISARMED",
       "qa_commit": "c7715858834d6aceb9f492660b6c868961f4759c",
       "qa_tree": "851435fcb47f68b749830023c6c998bee75a1bd0",
       "write_ahead": {
@@ -3510,12 +3514,39 @@
         "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
         "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
       },
-      "credit": 0
+      "credit": 0,
+      "activation_sha": "40acc4693a3d2437e026843164a54a7a2ba99b40",
+      "activation_workflow_blob": "082d6f98bbcf07a2c7ddc12bee8881a82476e462",
+      "run_id": 46491455587,
+      "job_id": 142104835842,
+      "attempt": 1,
+      "terminal_receipt": {
+        "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+        "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
+      },
+      "source_tests": [
+        23,
+        23
+      ],
+      "quality": [
+        0,
+        5
+      ],
+      "planner": [
+        0,
+        4
+      ],
+      "diagnostics": [
+        9,
+        9
+      ],
+      "native_launches": 1,
+      "finalisation": "SCRATCH_DISPOSAL_PERMISSION_ERROR_GGML_BASE_DLL_WINERROR_5"
     }
   },
   "operation": {
     "id": "P4-DEV-AI-01-QUALITY-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
     "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
     "intended_paths": [
@@ -3529,11 +3560,15 @@
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
     "expected_evidence": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
     "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
-    }
+      "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+      "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
+    },
+    "outcome": "REAL_INFERENCE_QUALITY_0_OF_5_PLANNER_0_OF_4_DIAGNOSTICS_9_OF_9_DLL_DISPOSAL_FAILURE_CONSUMED_DISARMED",
+    "activation_sha": "40acc4693a3d2437e026843164a54a7a2ba99b40",
+    "run_id": 46491455587,
+    "job_id": 142104835842
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3560,26 +3595,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-DEV-AI-01-QUALITY-20261130",
-        "state": "APPROVED",
-        "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
-        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
-          "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
-        },
-        "reconcile_before_retry": true,
-        "reserved_operation": "P4-DEV-AI-01-QUALITY-20261130",
-        "write_ahead": {
-          "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
-          "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
-        }
       }
     ],
-    "consumed_disarmed_count": 109,
+    "consumed_disarmed_count": 110,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3600,21 +3618,21 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-DEV-AI-01-MODEL-ROUTING-20261130",
+      "id": "P4-DEV-AI-01-QUALITY-20261130",
       "state": "CONSUMED_DISARMED",
-      "scope": "One routing-corrected DEV-AI-01 bounded batch.",
+      "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2e008360af040d4b59eb71a278b774123fc27df6",
-        "anchor": "30-november-2026--owner-authorises-model-routing-correction-and-one-use-dev-ai-01"
+        "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+        "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
       },
       "receipt": {
-        "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
-        "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+        "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+        "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
       },
-      "outcome": "REAL_INFERENCE_COMPLETED_QUALITY_0_OF_5_PLANNER_0_OF_4_PERMISSION_ERROR_CONSUMED_DISARMED",
-      "run_id": 46487343316,
-      "job_id": 142090340682
+      "outcome": "REAL_INFERENCE_QUALITY_0_OF_5_PLANNER_0_OF_4_DIAGNOSTICS_9_OF_9_DLL_DISPOSAL_FAILURE_CONSUMED_DISARMED",
+      "run_id": 46491455587,
+      "job_id": 142104835842
     },
     "paired_reconciliation": {
       "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
@@ -4836,6 +4854,10 @@
       {
         "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
+        "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
       }
     ],
     "archive": {
