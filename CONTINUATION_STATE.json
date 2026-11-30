@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
-    "parent_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
-    "previous_snapshot_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
-    "scope": "Read-only static inspection of owner-supplied exact runtime ZIP; text evidence only.",
+    "operation_id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
+    "parent_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
+    "previous_snapshot_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
+    "scope": "Owner-supplied publisher pointer metadata intake; exact expected model bytes recorded, no acquisition or execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
-      "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+      "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+      "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
+    "id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
     "status": "BLOCKED",
-    "scope": "Owner-uploaded exact archive identity and all 51 member observations verified; no runtime admission or execution.",
-    "blocker": "Exact Granite publisher pointer/rights, OpenMP/MSVC provenance and applicable use rights/notices, dynamic loader and selected member disposition, independent listener/settlement and admitted evaluation route remain unresolved.",
+    "scope": "Granite exact expected size and publisher SHA256 corroborated via owner-supplied raw pointer; runtime static inventory retained; admission held.",
+    "blocker": "Independent immutable-revision pointer binding, model licence/NOTICE and runtime OpenMP/MSVC use rights/selected backend inventory, independent listener/settlement and admitted evaluation route remain unresolved.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Obtain small official Granite pointer/metadata and exact model licence/notice, not binary; reconcile known runtime rights and selected member inventory. No repeated runtime ZIP acquisition, no model download or execution.",
+    "next_action": "Obtain small immutable revision raw pointer and exact model licence/notice; reconcile runtime use rights and selected dynamic inventory. No model acquisition, repeat archive inspection or execution.",
     "after": [
-      "Only after exact model and runtime use-specific identity/rights and safe settlement route, reconcile held evaluator and Stage 1 for a separately approved bounded evaluation.",
-      "D1/D2, G2, R06, physical acceptance and Gate C remain unchanged; no phase or release."
+      "After exact input provenance and rights, reconcile held Stage 1/evaluator and safe independent settlement route for separately authorised bounded evaluation.",
+      "Package D, G2, R06, Gate C, physical acceptance and all release holds unchanged."
     ],
     "read": [
       {
@@ -224,6 +224,10 @@
       {
         "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
         "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+        "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
       }
     ],
     "last_functional_execution": {
@@ -1240,7 +1244,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Read-only owner-supplied artifact evidence intake complete; prior acquisition remains consumed and all execution held.",
+      "current_scope": "Read-only owner-supplied publisher pointer evidence intake complete; no execution or further acquisition.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1260,7 +1264,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "RUNTIME_ARCHIVE_IDENTITY_AND_MEMBERS_VERIFIED_ADMISSION_HELD",
+      "current_disposition": "GRANITE_EXPECTED_SIZE_RECORDED_ADMISSION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2670,8 +2674,13 @@
         "candidate_revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
         "revision_verified": false,
         "publisher_sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
-        "bytes": null,
-        "declared_license": "Apache-2.0"
+        "bytes": 222662560,
+        "declared_license": "Apache-2.0",
+        "bytes_evidence": {
+          "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+          "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+        },
+        "metadata_corroborated": true
       },
       "runtime": {
         "tag": "b10344",
@@ -2737,29 +2746,45 @@
       "runtime_admitted": false,
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "owner_supplied_granite_pointer": {
+      "status": "EXPECTED_SIZE_AND_HASH_CORROBORATED_OWNER_POINTER",
+      "receipt": {
+        "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+        "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+      },
+      "bytes": 222662560,
+      "sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
+      "revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
+      "revision_binding_independently_verified": false,
+      "source": "owner-transcribed publisher raw main pointer and file page",
+      "model_body_acquired": false,
+      "model_admitted": false,
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
+    "id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
     "state": "RECONCILED",
-    "starting_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
-    "scope": "Read-only owner-supplied archive byte/ZIP/PE/import evidence intake; no new acquisition",
+    "starting_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
+    "scope": "Read-only owner-provided publisher pointer and earlier metadata reconciliation.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md"
+      "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md"
     ],
     "authority_ref": {
-      "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
-      "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
-    },
-    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact observed member receipt and unchanged source/authority/score; no execution",
-    "recovery": "Prior failed acquisition remains consumed. Reuse text observations only after relevant independent review; no replay.",
-    "reconcile_before_retry": false,
-    "outcome": "OWNER_ARCHIVE_MATCH_51_MEMBERS_ADMISSION_HELD",
-    "receipt": {
       "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
       "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+    },
+    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+    "expected_evidence": "Exact expected metadata recorded; no acquisition, execution, score or approval change.",
+    "recovery": "Retain historical pointer provenance limitations; no replay or inferred model admission.",
+    "reconcile_before_retry": false,
+    "outcome": "EXACT_EXPECTED_BYTES_RECORDED_ADMISSION_HELD",
+    "receipt": {
+      "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+      "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
     }
   },
   "authority": {
@@ -3693,6 +3718,10 @@
       {
         "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
         "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
+        "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
       }
     ],
     "archive": {
