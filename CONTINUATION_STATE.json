@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "DOC-AUDIT-POST-C5-20261130",
-    "parent_sha": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
-    "previous_snapshot_sha": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
-    "scope": "Post-C5 documentation-only audit; preserve all original evidence and approval boundaries.",
+    "operation_id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
+    "parent_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
+    "previous_snapshot_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
+    "scope": "Consolidated D1/D2 preparation, exact input/source and existing G2 method disposition; docs only.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
-      "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
+      "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+      "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
     }
   },
   "product": {
@@ -146,15 +146,16 @@
     }
   },
   "task": {
-    "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "CLOSED",
-    "scope": "C5 closed: all eight scoped development/source criteria satisfied; Package C source closed.",
-    "blocker": "No C5 blocker; Package D preparation/execution and phase progression not authorised in this scope.",
+    "id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
+    "status": "BLOCKED",
+    "scope": "D1/D2 consolidated preparation reviewed at exact current source; no build, execution, method change or acceptance.",
+    "blocker": "D1 production build/input admission and complete verified artifact kit unavailable; existing production build/inference guards refuse. D2 original handle/physical object attribution and whole-stream evidence method remain blocked; prior equivalent method feasibility NO-GO.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "C5 complete. Await explicit owner direction for Package D preparation within P4; no additional CI, diagnostics, phase advancement or release.",
+    "next_action": "Preparation complete at source-review scope. Park unworkable G2 route without waiving it; choose separately scoped early E2/R06 readiness track, or supply distinct supported D2 method and exact D1 input/admission plan. No blind CI/native approval or further diagnostics.",
     "after": [
-      "Package D (D1/D2) remains 0/2; separate owner direction before new preparation or execution.",
-      "Preserve native/physical/production/release holds and historical settlement limitations."
+      "D1: only after exact admitted input/artifact route and fresh approval, production-equivalent disposable Windows journey with all original witnesses.",
+      "D2: only after independently supported equivalent method and explicit method adoption or existing method proven feasible; fresh exact execution authority.",
+      "Retain all six official open checks, Gate C, physical 8 GB and release holds."
     ],
     "read": [
       {
@@ -163,7 +164,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca"
+        "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -192,6 +193,14 @@
       {
         "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
         "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
+      },
+      {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      },
+      {
+        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+        "blob_sha": "13f7e34bd35e1c8eaf73b2e41c3848edf86642bf"
       }
     ],
     "last_functional_execution": {
@@ -1208,7 +1217,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "C5 closure complete; documentation audit only fulfilled. No D preparation, CI, native/model activity, evidence-method change, phase advancement or release without explicit owner direction.",
+      "current_scope": "Owner explicitly resumed consolidated D preparation only; fulfilled by finite source-readiness review. Native, CI, acquisition, model, owner data, OS, evidence method, phase and release held.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1228,7 +1237,12 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HALTED_POST_C5_PENDING_D_DIRECTION"
+      "current_disposition": "D_PREPARATION_COMPLETE_BLOCKED_PENDING_VIABLE_ROUTE",
+      "package_d_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
+        "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
+      }
     },
     "windows_hosted_pass": {
       "job_id": 141481308715,
@@ -2557,46 +2571,50 @@
           "promotion": "COMPLETED_EXACT_SOURCE_PROJECTION"
         }
       }
+    },
+    "package_d_preparation": {
+      "status": "REVIEW_COMPLETE_BLOCKED",
+      "D1": "BLOCKED_BEFORE_BUILD_OR_LAUNCH",
+      "D2": "BLOCKED_EXISTING_PROOF_METHOD",
+      "receipt": {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      },
+      "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+      "review_head": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
+      "source_inputs": [
+        7,
+        7
+      ],
+      "vendored_tree_match": true,
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "DOC-AUDIT-POST-C5-20261130",
+    "id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
-    "scope": "Documentation-only post-C5 audit, update, cleanup and active routing optimization.",
+    "starting_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
+    "scope": "Document exact D readiness and blockers after owner-authorised preparation.",
     "intended_paths": [
-      "README.md",
-      "docs/CONTINUE_HERE.md",
-      "docs/DOCUMENTATION_INDEX.md",
-      "docs/LIVE_DEVELOPMENT.md",
-      "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
+      "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-      "docs/PILOTODIN_PACKAGE_C_RESOURCE_TRUST_SPEC_2026-11-24.md",
-      "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
-      "docs/C5_CONSOLIDATED_COMPLETION_PLAN_2026-11-27.md",
-      "docs/P4_80_ACCEPTANCE_WORKLIST_AND_EVIDENCE_INTAKE_2026-11-12.md",
-      "docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md",
-      "AGENTS.md",
-      "docs/P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md",
-      "docs/C5_STANDARD_TOOL_STOP_AND_D1_REQUIREMENTS_2026-11-27.md",
-      "BUILD_D_START_HERE.md",
-      "BUILD_D1_FIXES.md",
-      "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
-      "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
-      "owner_instruction": "lets do a full document audit (update, clean, optimize) without removing critical information take your time you have my full approval to access everyting",
-      "scope": "Documentation audit only"
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
+      "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact documentation-only delta, preserved all other Git blobs, zero new CI, source and acceptance unchanged.",
-    "recovery": "Verify live checkpoint, changed paths and CI; no replay or engineering resumption.",
+    "expected_evidence": "Only four documentation paths, exact unchanged source/QA/workflows, no new CI or acceptance credit.",
+    "recovery": "Read live branch and exact commit/diff; no repeat preparation or execution without new material input/authority.",
     "reconcile_before_retry": false,
-    "outcome": "POST_C5_DOCUMENTATION_AUDIT_PREPARED_FOR_ATOMIC_PUBLICATION",
+    "outcome": "PREPARATION_COMPLETE_D1_D2_BLOCKED_NO_EXECUTION",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
-      "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
+      "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+      "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
     }
   },
   "authority": {
@@ -2645,7 +2663,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "102 consumed/disarmed execution grants unchanged; corrected promotion fulfilled; C5 closed; no further execution or phase authority.",
+    "guards": "102 consumed/disarmed execution grants unchanged; C5 closed; D preparation fulfilled only; no further execution, evidence-method adoption or phase authority.",
     "last_consumed": {
       "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
       "scope": "One direct-package same-job targeted attempt failed on final receipt cap after all test and cleanup assertions; disarmed, no retry.",
@@ -2778,6 +2796,19 @@
       "closure": {
         "path": "docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json",
         "blob_sha": "12f29ac2e9bb61909e007450c7a2be6bff7fdcec"
+      }
+    },
+    "package_d_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "D1/D2 exact-source readiness and existing method disposition; no execution or method adoption",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
+        "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
       }
     }
   },
@@ -3091,6 +3122,11 @@
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
         "blob_sha": "7f4fa28ef5a55d45ea7ea5aae2cdbe79b4040b07",
         "anchor": "28-november--universal-local-ai-directive"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
+        "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
       }
     ],
     "knowledge": [
@@ -3419,6 +3455,10 @@
       {
         "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
         "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
+      },
+      {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
       }
     ],
     "archive": {
