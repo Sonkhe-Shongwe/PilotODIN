@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-PUBLIC-DEPENDENCY-REUSE-20261130-PREPARE",
-    "parent_sha": "44b0b5100033e18df74ed148ba2b1331b16aa479",
-    "previous_snapshot_sha": "44b0b5100033e18df74ed148ba2b1331b16aa479",
-    "scope": "Reconcile public adaptation held; narrow public redistribution requirement and separate exact execution held.",
+    "operation_id": "C5-PUBLIC-RIGHTS-REVIEW-20261130",
+    "parent_sha": "0649ef6efdb70a223e41ba522e2127c05c7559dc",
+    "previous_snapshot_sha": "0649ef6efdb70a223e41ba522e2127c05c7559dc",
+    "scope": "Record narrow public redistribution review and held no-upload alternative.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
-      "blob_sha": "225932a712c621060298d867faa7493d50025157"
+      "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+      "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
     }
   },
   "product": {
@@ -131,15 +131,23 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 3: single public repository dependency reuse drafts prepared. No private repository needed.",
-    "blocker": "Only outstanding pre-producer preparation: establish exact public redistribution obligations and bind reviewed public rights receipt; existing internal-use disposition forbids redistribution. Then fresh exact producer approval. Historical settlement unverified.",
-    "next_action_kind": "PREPARE",
-    "next_action": "Complete narrowly scoped public artifact redistribution preparation using exact exported dependency graph and corresponding source/notice obligations; populate independent rights receipt and bind exact one-use producer draft if supported. No additional CI, upload or paid resources without separate explicit approval. Consumer only after qualifying producer.",
+    "scope": "Fixed C5 milestone 3: public redistribution review complete within available evidence; no-upload same-job alternative held for owner choice.",
+    "blocker": "Existing public artifact rights not established; previous source-build bytes and full corresponding source evidence not retained. Exact no-upload alternative prepared for owner decision; no execution.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner chooses whether to approve one exact no-upload same-job targeted attempt of draft 51b9352747ea624e9dfdf1315169ed85f710eb1c, harness da35086aedade7c6d8be7c1872ebe9c84613c773, candidate be39fee1726bea24a15eb94cbbae275434373c2b, revised authenticated direct package route and recorded bounds, or retain public artifact reuse hold. No retries, promotion, phase or release.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+        "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
+      },
+      {
+        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
+        "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
+      },
       {
         "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
         "blob_sha": "225932a712c621060298d867faa7493d50025157"
@@ -1517,7 +1525,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Public adaptation fulfilled as disabled drafts. Permit only narrow public redistribution preparation within current owner direction; no execution, upload, acquisition, retry, promotion, phase or release.",
+      "current_scope": "Narrow public redistribution preparation complete; no execution, acquisition, upload, retry, additional assurance, promotion, phase or release. Explicit owner decision required for no-upload alternative.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2643,7 +2651,7 @@
       "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH"
     },
     "reusable_dependency_preparation": {
-      "status": "PUBLIC_ADAPTATION_HELD_RIGHTS_BINDING_REQUIRED",
+      "status": "PUBLIC_RIGHTS_NOT_ESTABLISHED_NO_UPLOAD_ALTERNATIVE_HELD",
       "receipt": {
         "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
         "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
@@ -2741,20 +2749,25 @@
           "blob_sha": "6230c96f728c3e43d64b04e7b04a5fb0834d3fc4"
         }
       },
-      "public_rights": "HELD_REQUIREMENTS_NOT_YET_ESTABLISHED"
+      "public_rights": "HELD_REQUIREMENTS_NOT_ESTABLISHED",
+      "rights_review": {
+        "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+        "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
+      },
+      "same_job_alternative": {
+        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
+        "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
+      }
     }
   },
   "operation": {
-    "id": "C5-PUBLIC-DEPENDENCY-REUSE-20261130-PREPARE",
+    "id": "C5-PUBLIC-RIGHTS-REVIEW-20261130",
     "state": "RECONCILED",
-    "starting_sha": "b22d51370e54c96a3f4a43f756659e5361200a78",
-    "scope": "Adapt held dependency producer and consumer to existing public repository only; no acquisition, upload or CI.",
+    "starting_sha": "0649ef6efdb70a223e41ba522e2127c05c7559dc",
+    "scope": "Public redistribution review and documentation-only alternative preparation; no execution.",
     "intended_paths": [
-      "qa/c5_managed_dev/functional_driver.py",
-      "qa/c5_managed_dev/public_dependency_bundle.py",
-      "docs/C5_PUBLIC_DEPENDENCY_PRODUCER_HELD_2026-11-30.yml",
-      "docs/C5_PUBLIC_DEPENDENCY_CONSUMER_HELD_2026-11-30.yml",
-      "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
+      "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+      "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -2764,15 +2777,13 @@
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-    "expected_evidence": "Detached exact adaptation and disarmed drafts, no execution.",
-    "recovery": "Reconcile prepared identities and rights hold; no activation or replay.",
+    "expected_evidence": "Concrete rights limitation and exact held alternative.",
+    "recovery": "Keep public artifact producer and consumer held; new exact owner decision and approval before any execution.",
     "reconcile_before_retry": false,
-    "outcome": "PUBLIC_ADAPTATION_PREPARED_RIGHTS_AND_EXECUTION_HELD",
-    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "outcome": "PUBLIC_REDISTRIBUTION_NOT_ESTABLISHED_ALTERNATIVE_HELD",
     "receipt": {
-      "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
-      "blob_sha": "225932a712c621060298d867faa7493d50025157"
+      "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+      "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
     }
   },
   "authority": {
@@ -2821,7 +2832,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "101 prior consumed/disarmed unchanged; public adaptation prepared, no public upload/execution or paid resources authorised; historical settlement unverified.",
+    "guards": "101 consumed/disarmed unchanged; public artifact upload and CI held; no-upload same-job alternative proposed only. Historical settlement unverified.",
     "last_consumed": {
       "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
       "scope": "One timeout-corrected Ubuntu 24.04 attempt failed before application testing; original disarmed workflow restored; owned settlement unverified; no retry.",
@@ -3128,7 +3139,7 @@
     ]
   },
   "remaining_risks": [
-    "C5 row 8 open: sole public repository adaptation prepared; public redistribution requirements and producer execution held, no artifact or consumer binding; historical run 46427483652 settlement unverified. No retry/promotion.",
+    "C5 row 8 open; public redistribution not established; exact no-upload same-job alternative held; prior settlement unverified. No execution/promotion.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -3229,6 +3240,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+        "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
+      },
+      {
+        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
+        "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
+      },
       {
         "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
         "blob_sha": "225932a712c621060298d867faa7493d50025157"
