@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-P1-P4-TRANSITION-20261130",
-    "parent_sha": "69a52058186857d7deea0135e85c208db2de5c21",
-    "previous_snapshot_sha": "69a52058186857d7deea0135e85c208db2de5c21",
-    "scope": "Exact owner-approved one-use P1 Export to P4 transition execution reservation.",
-    "state": "PREPARED",
+    "parent_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+    "previous_snapshot_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+    "scope": "One-use exact transition activation observed; terminal result pending.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
-      "anchor": "30-november--owner-approves-exact-p1-export-to-p4-transition-diagnostic",
-      "start_line": 2178,
-      "end_line": 2180
+      "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
+      "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
+      "start_line": 2182,
+      "end_line": 2184
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact approved held workflow once using expected HEAD; reconcile actual run, never replay.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Read exact run 46386615892 and job 141738443491 terminal evidence; reconcile bounded results/cleanup and disarm exact activation. No replay or additional job.",
     "after": [
       "On exact approval execute one transition diagnostic only; reconcile terminal result and disarm; preserve bounded failure evidence, stop on failure.",
       "After qualifying transition evidence resolve shared-source equivalence and obtain original full Linux acceptance separately before C5 integration/closure; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
+        "start_line": 2182,
+        "end_line": 2184
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
@@ -1275,7 +1282,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit one-use exact transition diagnostic approval only; all unrelated restrictions and halt remain.",
+      "current_scope": "Exact transition job issued; only terminal reconciliation/disarm authorised, no further execution.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1516,7 +1523,7 @@
       }
     },
     "p1_p4_transition": {
-      "status": "APPROVED_RESERVED_AWAITING_ISSUE",
+      "status": "ISSUED_OBSERVED_PENDING_TERMINAL",
       "operation_id": "C5-P1-P4-TRANSITION-20261130",
       "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
       "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
@@ -1538,7 +1545,8 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+        "activation_parent": "daf040d4b9bc3889c4c765d9decec31b3ae9203e",
+        "activation_blob": "6ae8e31cea3dbb4ea326533a24d10a07a25b1d9d"
       },
       "bounds": {
         "jobs": 1,
@@ -1587,8 +1595,8 @@
         "browser_collection_seconds_aggregate_max": 120,
         "browser_execution_seconds_aggregate_max": 1800
       },
-      "approval": "RESERVED_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": "13 exact-source connector checks passed: four QA paths only, exact original 2+13 case names and blobs, original selector/exclusion, strict Linux transition CLI argument, exact order and relocation before P4 collection, mandatory Stage A/B preparation sequence and native recheck, exact source/disposition/manifest pins, prior generated test bytes and zero candidate runs. Correction helper and bounded failure reporter byte-identical to reviewed inputs; disposition differs only in source and generation. Original acceptance parser retained. Prior 13/13 generated correction tests are historical; no new candidate runtime test or hosted execution.",
       "qualification": "Diagnostic only; no formal Linux acceptance, no equivalence or credit. On failure retain bounded case/category/line or safe P1 title hash, stop; no retry. Success only confirms P1-to-P4 transition; original consolidated Linux terminal receipt and Windows equivalence remain mandatory.",
       "preparation_authority_ref": {
@@ -1611,12 +1619,23 @@
         "anchor": "30-november--owner-approves-exact-p1-export-to-p4-transition-diagnostic",
         "start_line": 2178,
         "end_line": 2180
+      },
+      "activation_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+      "run_id": 46386615892,
+      "job_id": 141738443491,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
+        "start_line": 2182,
+        "end_line": 2184
       }
     }
   },
   "operation": {
     "id": "C5-P1-P4-TRANSITION-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "69a52058186857d7deea0135e85c208db2de5c21",
     "scope": "One Linux attempt-1 diagnostic; 2 original P1 Export then guarded fixture relocation then 13 original P4 real HTTP cases. Same mandatory pinned native Pillow build, Stage A 19-case gate, reviewed Python graph, 30 npm archives, Chrome integrity/credits and existing pre-use checks. No unrelated Stage B regressions, fonts, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. All command limits subordinate to 75-minute driver and 30-minute post-build limits, and 80-minute hosted job timeout. No new acceptance credit.",
     "intended_paths": [
@@ -1682,7 +1701,20 @@
     "activation_message": "ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]",
     "expected_evidence": "One attempt-1 Linux job; 19 Stage A gate, mandatory environment checks, 2 P1 export and 13 P4 cases, isolation marker, bounded failure reporting, cleanup. Diagnostic only.",
     "recovery": "Inspect exact branch commit and run before retry or disarm; no replay, replacement, extra job or full regression.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+    "prepared_sha": "daf040d4b9bc3889c4c765d9decec31b3ae9203e",
+    "workflow_blob": "6ae8e31cea3dbb4ea326533a24d10a07a25b1d9d",
+    "run_id": 46386615892,
+    "job_id": 141738443491,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
+      "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
+      "start_line": 2182,
+      "end_line": 2184
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1712,7 +1744,7 @@
       },
       {
         "id": "C5-P1-P4-TRANSITION-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "owner_authority_ref": {
           "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
           "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
@@ -1723,7 +1755,7 @@
         "scope": "One Linux attempt-1 diagnostic; 2 original P1 Export then guarded fixture relocation then 13 original P4 real HTTP cases. Same mandatory pinned native Pillow build, Stage A 19-case gate, reviewed Python graph, 30 npm archives, Chrome integrity/credits and existing pre-use checks. No unrelated Stage B regressions, fonts, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. All command limits subordinate to 75-minute driver and 30-minute post-build limits, and 80-minute hosted job timeout. No new acceptance credit.",
         "source_sha": "7469c80362a736fe19ef667a0d57c0ad40435835",
         "reserved_operation": "C5-P1-P4-TRANSITION-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -1770,7 +1802,10 @@
           "browser_execution_seconds_each": 900,
           "browser_collection_seconds_aggregate_max": 120,
           "browser_execution_seconds_aggregate_max": 1800
-        }
+        },
+        "activation_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+        "run_id": 46386615892,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 95,
@@ -1792,7 +1827,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "95 consumed/disarmed approvals preserved; one exact reserved transition diagnostic only, attempt 1, no replay or retry, all other restrictions remain.",
+    "guards": "95 prior consumed approvals plus one issued one-use transition approval unavailable for replay. One exact run pending terminal reconciliation; no additional activation, retry, full regression, unrelated work or phase advance.",
     "last_consumed": {
       "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "scope": "Targeted P4 diagnostic PASS 13/13, consumed/disarmed; no replay",
@@ -1805,7 +1840,17 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46386615892,
+      "sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
+      "status": "IN_PROGRESS",
+      "scope": "Exact one-use P1 Export to P4 transition diagnostic; terminal reconciliation required.",
+      "job_id": 141738443491,
+      "attempt": 1,
+      "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2037,6 +2082,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
+        "start_line": 2182,
+        "end_line": 2184
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
