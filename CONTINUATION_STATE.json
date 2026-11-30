@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-FINAL-INTEGRATION-PREPARATION-20261130",
-    "parent_sha": "20fccd61a5d8e1c8560afc2ef62ec5ff34c4e58b",
-    "previous_snapshot_sha": "20fccd61a5d8e1c8560afc2ef62ec5ff34c4e58b",
-    "scope": "Verified detached preparation; live-state reference normalization to exact immutable candidate inventory. No product or evidence change.",
+    "operation_id": "C5-FINAL-INTEGRATION-VERIFICATION-20261130",
+    "parent_sha": "cbfd79991ee6c4575370fcf856f7c938123bedf7",
+    "previous_snapshot_sha": "cbfd79991ee6c4575370fcf856f7c938123bedf7",
+    "scope": "Final static audit and conditional owner promotion authority recorded; no runtime/promotion.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
+      "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+      "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
     }
   },
   "product": {
@@ -132,14 +132,23 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Final C5 row 8 requires final integrated-source guard/acceptance reconciliation and authorised promotion. Combined candidate 37bb934a preserves newer live project-deletion work but is not the runtime-tested commit d8d1439a. Current owner authority permits preparation only and explicitly no additional CI or phase advancement. Do not claim combined-source runtime acceptance.",
+    "blocker": "Original C5 row 8 remains open: combined candidate 37bb934a has app-wide project-deletion middleware/recovery and changed shared frontend not included in the paired exact-source functional runs. Existing live project-deletion receipt is core fixture/source only, build/browser not executed. Need narrow affected integrated regression with generated data; do not repeat unchanged dependency/Stage A/B evidence. New CI needs separate exact approval.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review the exact detached candidate and authorise the minimum final integration/guard verification and promotion scope, using existing paired receipts and no new CI under current approval. If a concrete integrated behavior check needs execution, seek exact bounded authority or owner-invoked isolated local verification rather than automatic CI. No P5/D execution, no release.",
+    "next_action": "Seek separate bounded targeted integration execution authority if CI needed, limited to affected generated lifecycle/deletion, local/consent/version, Explore, frontend build and P1/P4 browser integration plus existing guard checks at exact candidate; no replay of full Stage A/B. Prepare exact bound method only within applicable authority. Conditional promotion authority already recorded; do not request it again. Close C5 only on qualifying evidence.",
     "after": [
-      "Reconcile final combined-source guards and all eight original rows under explicitly authorised scope; promote only qualifying source and preserve current operational docs.",
-      "Record C5 closure and 15/17 only on qualifying evidence. D remains separate; P4 official score unchanged unless its criteria are independently satisfied."
+      "Reconcile targeted exact integrated-source evidence and all original eight rows; promote exact reviewed source non-force while preserving current live docs and owner work, only if qualifying.",
+      "Record C5 closure and source 15/17 when earned; no D execution, P5 or release."
     ],
     "read": [
+      {
+        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
+        "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
+      },
       {
         "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
@@ -1371,7 +1380,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner-approved paired reconciliation and detached final integration preparation fulfilled. No new CI, live promotion or phase advancement.",
+      "current_scope": "Explicit owner conditional promotion and final verification authority active for exact candidate. No new CI without separate approval; promotion held by original row 8 evidence gap.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2199,7 +2208,7 @@
       }
     },
     "final_integration_preparation": {
-      "status": "DETACHED_VERIFIED_NOT_PROMOTED",
+      "status": "DETACHED_STATIC_FINAL_AUDIT_PASS_TARGETED_RUNTIME_OPEN",
       "receipt": {
         "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
@@ -2211,150 +2220,35 @@
       "modified": 55,
       "added": 34,
       "deleted": 0,
-      "untested_combined_source": true
+      "untested_combined_source": true,
+      "audit": {
+        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
+      }
     }
   },
   "operation": {
-    "id": "C5-FINAL-INTEGRATION-PREPARATION-20261130",
+    "id": "C5-FINAL-INTEGRATION-VERIFICATION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "0892287371e851fc67aec81c2475997e8c1f4dc0",
-    "scope": "Prepare a detached, non-activated integration candidate only. Apply exactly 87 candidate-only changes and two reconciled overlap paths, preserve all other live bytes. No workflow, CI, phase, score, product promotion or runtime authority.",
+    "starting_sha": "cbfd79991ee6c4575370fcf856f7c938123bedf7",
+    "scope": "Owner-approved final integrated-source verification, static audit and conditional promotion only. No runtime or CI performed.",
     "intended_paths": [
-      "backend/locks/linux-x64-cp311-source-test.txt",
-      "backend/locks/windows-x64-cp311-source-test.txt",
-      "backend/requirements-test.txt",
-      "backend/requirements.txt",
-      "backend/resource_routes.py",
-      "backend/verified_answers.py",
-      "contracts/build_input_policy_v1.json",
-      "frontend/e2e/isolated-workspace.spec.ts",
-      "frontend/e2e/p4-real-http-review-queue.spec.ts",
-      "frontend/package-lock.json",
-      "frontend/package.json",
-      "frontend/src/AIWorkspace.tsx",
-      "frontend/src/AssistantWorkspace.tsx",
-      "frontend/src/ExploreWorkspace.tsx",
-      "frontend/tests/desktop-ai-boundaries.test.cjs",
-      "frontend/tests/linked-analytics-filters.test.cjs",
-      "qa/c5_managed_dev/final_witnesses.py",
-      "qa/c5_managed_dev/profile_operations.py",
-      "qa/c5_managed_dev/pytest_receipt.py",
-      "qa/c5_managed_dev/python_stage.py",
-      "qa/c5_managed_dev/test_python_stage.py",
-      "qa/c5_managed_dev/test_validation_coordinator.py",
-      "qa/c5_managed_dev/test_validation_witnesses.py",
-      "qa/c5_managed_dev/validation_coordinator.py",
-      "qa/c5_managed_dev/validation_witnesses.py",
-      "qa/c5_metadata/graph_review.py",
-      "tests/test_a4_frozen_chart_visuals.py",
-      "tests/test_a4_mixed_report_pagination.py",
-      "tests/test_a4_model_evidence_reports.py",
-      "tests/test_a4_quality_audit_reporting.py",
-      "tests/test_build_e_persistent_reports.py",
-      "tests/test_c1_product_integration.py",
-      "tests/test_c4_cloud_intent.py",
-      "tests/test_c5_build_input_preflight.py",
-      "tests/test_explore_linked_filters.py",
-      "tests/test_explore_to_report_evidence.py",
-      "tests/test_p2_legacy_pdf_pagination.py",
-      "tests/test_p2_legacy_pdf_visual_source.py",
-      "tests/test_p2_mixed_report_devqa.py",
-      "tests/test_p2_pdf_export_route_integration.py",
-      "tests/test_p2_pdf_unicode_context_devqa.py",
-      "tests/test_p2_report_display_disclosure.py",
-      "tests/test_p4_r03_verified_answers.py",
-      "tests/test_report_exhibit_render.py",
-      "tools/Run_P2_Legacy_PDF_Visual_Local.py",
-      "tools/build_input_preflight.py",
-      "tools/p2_actual_unicode_report_devqa.py",
-      "tools/p2_mixed_report_devqa.py",
-      "tools/p2_pdf_cmap_scoped_devqa.py",
-      "tools/p2_pdf_font_coverage_probe.py",
-      "tools/p2_pdf_tounicode_research.py",
-      "tools/p2_pdf_unicode_context_devqa.py",
-      "tools/p2_pdf_visual_devqa.py",
-      ".gitattributes",
-      "frontend/e2e/c5-managed-browser.ts",
-      "frontend/playwright.c5-intercepted.config.ts",
-      "frontend/playwright.c5-p1-real-http.config.ts",
-      "frontend/playwright.c5-p4-real-http.config.ts",
-      "qa/c5_managed_dev/chrome_credits.cjs",
-      "qa/c5_managed_dev/chrome_route.py",
-      "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
-      "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
-      "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
-      "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
-      "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
-      "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
-      "qa/c5_managed_dev/functional_driver.py",
-      "qa/c5_managed_dev/functional_regression.py",
-      "qa/c5_managed_dev/hybrid_controls.py",
-      "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
-      "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py",
-      "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
-      "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
-      "qa/c5_managed_dev/linux_build_preflight.py",
-      "qa/c5_managed_dev/notice_policy.py",
-      "qa/c5_managed_dev/pillow_source_binding.py",
-      "qa/c5_managed_dev/readiness_macro.py",
-      "qa/c5_managed_dev/test_browser_fixture_isolation.py",
-      "qa/c5_managed_dev/test_functional_driver.py",
-      "qa/c5_managed_dev/test_hybrid_controls.py",
-      "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
-      "qa/c5_metadata/historical_requirements_20261125.txt",
-      "qa/c5_metadata/historical_requirements_test_20261125.txt",
-      "tests/c5_pdfium_fixture_helpers.py",
-      "tests/test_c5_pdfium_inspection_equivalence.py",
-      "tools/pdf_legacy_table_geometry.py",
-      "tools/pdf_test_inspection.py",
-      "backend/main.py",
-      "qa/c5_managed_dev/pillow_source_build.py"
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
-      "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
+      "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
+      "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
     },
-    "expected_evidence": "Exact planned 89-path tree delta; no deletion, no workflow change, live-only paths and project deletion preserved; candidate production/source profiles remain BLOCKED; final integrated runtime untested.",
-    "recovery": "If interrupted, inspect exact detached commit/tree and live HEAD. Do not move a ref to candidate, activate CI, or repeat a publication blindly. Candidate must be bound to exact prepared checkpoint before creation.",
+    "expected_evidence": "Exact candidate locks/guards and existing paired evidence; original row 8 requires affected integrated regression.",
+    "recovery": "Read exact audit; conditional promotion held until qualifying evidence; no new CI without explicit separate scope.",
     "reconcile_before_retry": false,
-    "source_candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-    "base_tree": "5f4d06219a074ce7f0cd877382eaab5c8d4652fd",
-    "merge_base": "5c490f1f7a7ea1ba77441b25113be37678fbe09c",
-    "merge_checks": {
-      "backend_main": {
-        "base": "4990c06b7946d1215f30684e39788195e2d44ed8",
-        "tested": "f89886651fc6d1c48e7e20d9c1353a50e90d1589",
-        "live": "b1095fb6a93ee5d57ff74bdf2c9d28e9cc32d1be",
-        "merged": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
-        "added_lines": 38,
-        "hunks": 7,
-        "base_reconstructed_exactly": true
-      },
-      "pillow": {
-        "live": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
-        "selected": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
-        "live_lines_preserved_after_tested_timeout_substitution": 185,
-        "candidate_lines": 241,
-        "timeout_old_seconds": 2400,
-        "timeout_tested_seconds": 3240
-      }
-    },
-    "outcome": "DETACHED_PREPARATION_VERIFIED; exact 89-path delta, no deletions or workflow change, all live non-planned bytes preserved. Combined tree not runtime tested. No live source promotion.",
+    "outcome": "STATIC_FINAL_AUDIT_PASS; ROW8_TARGETED_INTEGRATION_EVIDENCE_OPEN; PROMOTION_HELD",
     "receipt": {
-      "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
-    },
-    "detached_candidate": {
-      "commit": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-      "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
-      "parent": "d9beedb6b9db78d135307bc5a4dd413abf6b33b9",
-      "ref_published": false
-    },
-    "planned_blob_inventory": {
-      "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1",
-      "scope": "exact_delta.paths contains all 89 detached planned paths; detached-only files intentionally absent from live tree"
+      "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+      "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
     }
   },
   "authority": {
@@ -2403,7 +2297,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "98 historical execution approvals remain consumed/disarmed; owner-approved paired reconciliation and detached preparation fulfilled. No further execution, CI, live promotion or phase advancement authorised.",
+    "guards": "98 consumed/disarmed approvals unchanged. Conditional C5 promotion approved but row 8 unverified; no new CI, native/owner/installer/model, phase or release authority.",
     "last_consumed": {
       "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
       "scope": "Exact matching Windows full PASS, one attempt, consumed/disarmed; no replay.",
@@ -2425,6 +2319,22 @@
         "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
       },
       "scope": "Existing receipts only; preparation only, no general evidence-method or execution grant."
+    },
+    "final_integration": {
+      "id": "C5-FINAL-INTEGRATION-VERIFICATION-20261130",
+      "state": "APPROVED_CONDITIONAL",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
+        "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
+      },
+      "receipt": {
+        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
+      },
+      "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+      "scope": "Exact candidate verification and conditional promotion/closure after all eight rows; separate CI approval mandatory; no phase/release.",
+      "promotion": "HELD_MISSING_TARGETED_INTEGRATED_EVIDENCE"
     }
   },
   "pending_runs": [],
@@ -2620,7 +2530,7 @@
     ]
   },
   "remaining_risks": [
-    "Both original matching-source platform receipts qualify under exact owner-approved mapping. Detached combined source 37bb934ae3d4c4fc330903c042cb0dca10a7886e prepared, static identity/guard checked, not runtime tested or promoted. Row 8 remains open; original guards, all four profiles BLOCKED, D/native/physical/release gates retained.",
+    "Exact paired receipts retained. Final combined candidate guard/lock identity audit PASS, but changed project-deletion middleware/routes/shared frontend lack integrated functional evidence. Conditional promotion authorised, held by row 8. All machine profiles BLOCKED.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2632,6 +2542,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
+        "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
@@ -2671,6 +2586,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
+      },
       {
         "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
