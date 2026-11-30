@@ -1,0 +1,94 @@
+name: P4 Liquid 1.2B parity-corrected one-use development proposal
+
+# Exact owner-approved corrected one-use activation. Bound to write-ahead parent and attempt 1.
+on:
+  push:
+    branches:
+      - feature/live-dev-workspace-20261023
+    paths:
+      - 'qa/p4_research/LIQUID_1_2B_PARITY_ONE_USE_20261130.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pilotodin-p4-liquid-1-2b-parity-one-use-20261130
+  cancel-in-progress: false
+
+jobs:
+  liquid-development:
+    if: ${{ github.event_name == 'push' && github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.run_attempt == 1 && github.event.before == '6472ef9632f4a073d1abd25bdce524b9a85c2895' && github.event.head_commit.message == 'P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130 owner approved corrected exact metadata-first native evaluation' }}
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact detached QA source without retained credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '6a1567855f4fa07b756114f70aa0c65224a3f5e5'
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify source and run one bounded development harness
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          
+          def need(ok, code):
+              if not ok:
+                  raise SystemExit(code)
+          
+          need(os.name == "nt" and sys.version_info >= (3, 11) and sys.maxsize > 2**32, "HOST")
+          need(os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_RUN_ATTEMPT") == "1"
+               and os.environ.get("GITHUB_REPOSITORY") == "Sonkhe-Shongwe/PilotODIN"
+               and os.environ.get("GITHUB_REF") == "refs/heads/feature/live-dev-workspace-20261023", "ONE_USE_HOST")
+          root = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
+          need(Path.cwd().resolve() == root, "CHECKOUT_ROOT")
+          need(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == "6a1567855f4fa07b756114f70aa0c65224a3f5e5", "SOURCE_HEAD")
+          pins = {
+              "qa/p4_research/liquid_harness.py": "d020794c83cb5fac90bcf010ce7d9c2f71cc9b5b",
+              "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+              "tests/test_liquid_harness.py": "55723fca45f6d1b32d5d6f80e061f936304ff319",
+              "qa/p4_research/liquid_host.py": "bce1fdb72fb598b9834498fb6e683be0baed9fad",
+              "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+              "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+              "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+              "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+              "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+              "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+              "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+              "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+              "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+              "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+          }
+          def blob(raw):
+              return hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+          for name, expected in pins.items():
+              p = root / name
+              need(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root), "SOURCE_PATH")
+              raw = p.read_bytes()
+              need(blob(raw) == expected or blob(raw.replace(b"\r\n", b"\n")) == expected, "SOURCE_BLOB")
+              compile(raw, name, "exec")
+          p = root / "qa/p4_research/liquid_driver.py"
+          raw = p.read_bytes().replace(b"\r\n", b"\n")
+          need(blob(raw) == pins["qa/p4_research/liquid_driver.py"], "DRIVER_CANONICAL")
+          need(raw.count(b"EXECUTION_BOUND = False\n") == raw.count(b"APPROVED_NOTICES = {}\n") == 1, "DRIVER_BINDING")
+          bound = raw.replace(b"EXECUTION_BOUND = False\n", b"EXECUTION_BOUND = True\n").replace(
+              b"APPROVED_NOTICES = {}\n", b'APPROVED_NOTICES = {"LICENSE": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"}\n')
+          need(blob(bound) == "570de2f229415aaaaefec3bae9178bd72a8a2bd4", "BOUND_DRIVER_BLOB")
+          compile(bound, str(p), "exec")
+          p.write_bytes(bound)
+          need(blob(p.read_bytes()) == "570de2f229415aaaaefec3bae9178bd72a8a2bd4", "BOUND_DRIVER_READBACK")
+          sys.path[:0] = [str(root), str(root / "desktop")]
+          from qa.p4_research import liquid_driver
+          need(Path(liquid_driver.__file__).resolve() == p.resolve() and liquid_driver.EXECUTION_BOUND is True
+               and liquid_driver.APPROVED_NOTICES == {"LICENSE": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"}, "BOUND_MODULE")
+          # The driver performs exact metadata/pointer/notice comparison before artifact bodies.
+          print("LIQUID_SOURCE_BINDING_VERIFIED", flush=True)
+          raise SystemExit(liquid_driver.main())
+          '@ | python -I -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
