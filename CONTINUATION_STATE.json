@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
-    "parent_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
-    "previous_snapshot_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
-    "scope": "Finite b12864 admission preparation and no-go with existing controls.",
+    "operation_id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
+    "parent_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
+    "previous_snapshot_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
+    "scope": "Development-first direction and one consolidated test proposal; no execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
-      "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+      "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
+    "id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
     "status": "BLOCKED",
-    "scope": "b12864 precompiled admission preparation complete at source/design scope; no eligible execution route using existing controls.",
-    "blocker": "Upstream dynamic backend discovery and LoadLibraryW remain; existing JobObject/env/cwd/inventory controls do not independently prevent unapproved DLL loading or prove no-egress and listener settlement. Actual archive/model rights and identities held.",
+    "scope": "Development-first direction; exact consolidated development-only batch proposed for b12864/Granite.",
+    "blocker": "Exact DEV-AI-01 development evidence-method adoption and bounded acquisition/model execution authority required; no executable workflow yet.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review finite no-go. Supply existing independently supported eligible loader/no-egress enforcement and settlement evidence or explicitly choose distinct bounded engineering route preserving all requirements. Absent evidence/decision, park b12864; no acquisition, execution, repeated diagnostics or automatic fallback.",
+    "next_action": "Adopt exact DEV-AI-01 consolidated proposal and one bounded batch, then implement and execute directly within approved bounds after actual mandatory pre-use gates; no repeated readiness loops.",
     "after": [
-      "Only if credible existing mechanism established and separately approved, review exact admission and bounded static intake; no automatic launch.",
-      "Retain all physical, resource, model, D/G2/R06/Gate C/release holds; Core does not earn real LLM credit."
+      "Implement exact inert recipe and reuse evaluator; review hard caps, rights, identity and triggers; fresh write-ahead, activation, reconcile/disarm.",
+      "No official acceptance credit until original production/physical/native gates satisfied."
     ],
     "read": [
       {
@@ -337,6 +337,15 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
         "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
+      },
+      {
+        "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+        "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
+        "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
       }
     ],
     "last_functional_execution": {
@@ -1353,7 +1362,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "b12864 preparation fulfilled; no execution, acquisition, installation, host/security/evidence-method change, build, CI or phase authority.",
+      "current_scope": "Development-first direction and inert proposal only; restricted acquisition/model/native/CI execution remains held until exact adoption.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1373,7 +1382,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "B12864_EXISTING_CONTROLS_NO_GO",
+      "current_disposition": "DEV_AI_01_PROPOSED_NOT_ADOPTED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3280,31 +3289,55 @@
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "dev_ai_01": {
+      "status": "PROPOSED_NOT_ADOPTED",
+      "receipt": {
+        "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+        "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
+        "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
+      },
+      "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+      "runner": "windows-2025-vs2026",
+      "max_jobs": 1,
+      "max_minutes": 30,
+      "max_artifact_body_bytes": 248083830,
+      "max_metadata_bytes": 1048576,
+      "max_gets_and_redirects": 20,
+      "retries": 0,
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "production_acceptance": "UNCHANGED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
+    "id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
     "state": "RECONCILED",
-    "starting_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
-    "scope": "Pinned source and public documentation review only; no product or workflow change.",
+    "starting_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
+    "scope": "Owner direction and bounded inert development proposal only.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+      "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
-      "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
+      "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
+      "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Three docs/state paths only; existing controls, candidate and acceptance held.",
-    "recovery": "Read exact finite disposition. Do not acquire or launch; existing admissible enforcement/settlement evidence or distinct explicit owner route decision needed.",
+    "expected_evidence": "Three documentation/state paths only; original security gates retained; no workflow or product change.",
+    "recovery": "Read exact DEV-AI-01 proposal. Do not infer execution from general direction. Obtain one consolidated adoption/authority then implement reviewed batch directly.",
     "reconcile_before_retry": false,
-    "outcome": "B12864_PREPARATION_COMPLETE_EXISTING_CONTROL_NO_GO",
+    "outcome": "DEVELOPMENT_FIRST_DIRECTION_RECORDED_EXACT_BATCH_PROPOSED",
     "receipt": {
-      "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
-      "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+      "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
     }
   },
   "authority": {
@@ -3668,6 +3701,19 @@
       "receipt": {
         "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
         "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      }
+    },
+    "development_first_direction": {
+      "state": "DIRECTION_RECORDED_PREPARATION_ONLY",
+      "scope": "Prioritise delivery; exact DEV-AI-01 adoption and execution authority separate.",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
+        "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+        "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
       }
     }
   },
@@ -4069,6 +4115,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
         "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
+        "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
       }
     ],
     "knowledge": [
@@ -4501,6 +4552,10 @@
       {
         "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
         "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      },
+      {
+        "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+        "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
       }
     ],
     "archive": {
