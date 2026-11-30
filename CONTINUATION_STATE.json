@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
-    "parent_sha": "118efa68890b9f80a039c963ace95a5d1f2715eb",
-    "previous_snapshot_sha": "118efa68890b9f80a039c963ace95a5d1f2715eb",
-    "scope": "Fresh exact corrected DEV-AI-01 batch write-ahead",
-    "state": "PREPARED",
+    "parent_sha": "02dad7c04ea5426472511817db99b0501f03ecab",
+    "previous_snapshot_sha": "7353486347c74e8d472810ddfa18d7dce9d575ac",
+    "scope": "Reconcile source tests, runtime and pointer success; model destination refusal; disarm",
+    "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
+      "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+      "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
     }
   },
   "product": {
@@ -147,14 +147,14 @@
   },
   "task": {
     "id": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
-    "status": "PREPARED",
-    "scope": "One fresh corrected source test batch; proceed directly to unchanged acquisition/evaluation if tests pass; reconcile/disarm; no retry.",
-    "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact corrected batch and reconcile/disarm.",
+    "status": "BLOCKED",
+    "scope": "Corrected DEV-AI-01 passed 18/18 tests and runtime static gates; model transfer refused before native launch.",
+    "blocker": "Model acquisition HTTP_DESTINATION; rejected destination not recorded. No model bytes or real evaluation yet; one-use grant consumed.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Authorise targeted official model redirect resolution and one fresh bounded batch after exact correction, retaining all adopted caps and rights/security requirements. No automatic retry.",
     "after": [
-      "One exact corrected QA batch, same model/runtime and hard bounds, if separately authorised; reconcile/disarm.",
-      "Production acceptance and all physical/native/security/licence obligations unchanged."
+      "No further source or runtime readiness loops; actual five-case evaluation when transfer gate passes.",
+      "Production acceptance unchanged."
     ],
     "read": [
       {
@@ -368,6 +368,10 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
         "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+        "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
       }
     ],
     "last_functional_execution": {
@@ -1384,7 +1388,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One fresh exact corrected DEV-AI-01 batch only.",
+      "current_scope": "Fresh corrected DEV-AI-01 grant consumed; adopted development policy remains; further restricted work held.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1404,7 +1408,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DEV_AI_01_CORRECTED_APPROVED_PREPARED",
+      "current_disposition": "DEV_AI_01_MODEL_DESTINATION_REFUSAL_DISARMED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3373,9 +3377,9 @@
         "execution": "NOT_AUTHORISED"
       },
       "fresh_batch": {
-        "status": "APPROVED_PREPARED",
-        "activation": "APPROVED_ONE_USE",
-        "execution": "APPROVED_ONE_USE_CONDITIONAL",
+        "status": "FAILED_MODEL_DESTINATION_CONSUMED_DISARMED",
+        "activation": "CONSUMED_DISARMED",
+        "execution": "COMPLETED_FAILURE_BEFORE_NATIVE_LAUNCH",
         "write_ahead": {
           "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
           "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
@@ -3398,13 +3402,30 @@
           "path": "docs/P4_DEV_AI_01_RESULT_46482391657.json",
           "blob_sha": "9fdbd5ae4aaa08a93b6524dbf08c501b6abd05e0"
         },
-        "new_credit": 0
+        "new_credit": 0,
+        "activation_sha": "02dad7c04ea5426472511817db99b0501f03ecab",
+        "activation_workflow_blob": "404cb55c4e57e4a9ecd19d4944e6aab4892cfe38",
+        "run_id": 46486444549,
+        "job_id": 142087167502,
+        "attempt": 1,
+        "terminal_receipt": {
+          "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+          "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
+        },
+        "source_tests": [
+          18,
+          18
+        ],
+        "runtime_archive_verified": true,
+        "model_pointer_verified": true,
+        "model_acquisition": "HTTP_DESTINATION_REFUSED",
+        "native_launches": 0
       }
     }
   },
   "operation": {
     "id": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "118efa68890b9f80a039c963ace95a5d1f2715eb",
     "scope": "One fresh corrected source test batch; proceed directly to unchanged acquisition/evaluation if tests pass; reconcile/disarm; no retry.",
     "intended_paths": [
@@ -3418,11 +3439,15 @@
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
     "expected_evidence": "One fresh corrected source test batch; proceed directly to unchanged acquisition/evaluation if tests pass; reconcile/disarm; no retry.",
     "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
-    }
+      "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+      "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
+    },
+    "outcome": "SOURCE_18_OF_18_RUNTIME_VERIFIED_MODEL_REDIRECT_REFUSED_CONSUMED_DISARMED",
+    "activation_sha": "02dad7c04ea5426472511817db99b0501f03ecab",
+    "run_id": 46486444549,
+    "job_id": 142087167502
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3449,26 +3474,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
-        "state": "APPROVED",
-        "scope": "One fresh corrected source test batch; proceed directly to unchanged acquisition/evaluation if tests pass; reconcile/disarm; no retry.",
-        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
-          "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
-        },
-        "reconcile_before_retry": true,
-        "reserved_operation": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
-        "write_ahead": {
-          "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
-          "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
-        }
       }
     ],
-    "consumed_disarmed_count": 107,
+    "consumed_disarmed_count": 108,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3489,21 +3497,21 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+      "id": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
       "state": "CONSUMED_DISARMED",
-      "scope": "One DEV-AI-01 bounded development evaluation batch; no automatic retry.",
+      "scope": "One fresh corrected DEV-AI-01 bounded batch.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
-        "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
+        "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
+        "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
       },
       "receipt": {
-        "path": "docs/P4_DEV_AI_01_RESULT_46482391657.json",
-        "blob_sha": "9fdbd5ae4aaa08a93b6524dbf08c501b6abd05e0"
+        "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+        "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
       },
-      "outcome": "SOURCE_FIXTURE_FAILURE_ACQUISITION_SKIPPED_CONSUMED_DISARMED",
-      "run_id": 46482391657,
-      "job_id": 142072890045
+      "outcome": "SOURCE_18_OF_18_RUNTIME_VERIFIED_MODEL_REDIRECT_REFUSED_CONSUMED_DISARMED",
+      "run_id": 46486444549,
+      "job_id": 142087167502
     },
     "paired_reconciliation": {
       "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
@@ -4691,6 +4699,10 @@
       {
         "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
+        "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
       }
     ],
     "archive": {
