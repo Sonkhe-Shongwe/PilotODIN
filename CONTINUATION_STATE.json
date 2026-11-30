@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-P4-FIXTURE-ISOLATION-PREP-20261130",
-    "parent_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
-    "previous_snapshot_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
-    "scope": "Write-ahead: owner-approved disarmed narrow QA fixture isolation preparation only.",
-    "state": "PREPARED",
+    "parent_sha": "b4d2c898308b4f2bf736099b509732952ccda42c",
+    "previous_snapshot_sha": "b4d2c898308b4f2bf736099b509732952ccda42c",
+    "scope": "Reconciled detached disarmed QA correction and generated disposable verification only.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
-      "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
-      "start_line": 2162,
-      "end_line": 2164
+      "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
+      "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
+      "start_line": 2166,
+      "end_line": 2168
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": null,
-    "next_action_kind": "PREPARE",
-    "next_action": "Prepare detached disarmed QA-only isolation correction at P1-export-to-P4 boundary and execute generated standard-library disposable controls only. No hosted execution or acquisition.",
+    "blocker": "Disarmed QA fixture-isolation correction prepared, generated 13/13 pass. Actual original P1 export to P4 HTTP transition not executed; exact fresh restricted execution binding/approval required. Original consolidated Linux terminal acceptance and Windows shared-source equivalence remain open.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Authorise preparation of a single exact bounded P1 export to P4 transition validation binding using the disarmed QA correction and existing failure observability, with original tests and mandatory pre-use safeguards. No hosted execution or restricted acquisition without fresh exact execution approval. Do not replay diagnostic approval.",
     "after": [
-      "On explicit scope approval, prepare the smallest disarmed QA-driver correction and verify generated disposable isolation/refusal controls; no new product candidate or acceptance changes.",
-      "Obtain separately authorised bounded transition validation, adjudicate shared-source equivalence, then original full Linux terminal acceptance and C5 integration/closure if qualified. D separate."
+      "On separate exact approval, execute bounded transition and reconcile actual original P1/P4 browser results and cleanup; stop on failure and retain bounded failure identity. No new acceptance credit from diagnostic alone.",
+      "Resolve shared-source equivalence and obtain original full Linux terminal acceptance before integration/closure; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
+        "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
+        "start_line": 2166,
+        "end_line": 2168
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1243,7 +1250,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit owner resumption for narrow P1-to-P4 QA correction preparation and generated disposable controls only; all other halt restrictions retained, no hosted execution or restricted acquisition.",
+      "current_scope": "Narrow owner-approved correction preparation and generated controls completed; all hosted execution, restricted acquisition, phase advance and unrelated work held. No blanket resumption.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1443,11 +1450,50 @@
         "start_line": 2154,
         "end_line": 2156
       }
+    },
+    "fixture_isolation_correction": {
+      "candidate": "81eba471a933135037a4a90d0ee81a0e12f96926",
+      "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
+      "tree": "74af85d224a480af5d8552cf054797cbb5914615",
+      "paths": {
+        "qa/c5_managed_dev/functional_regression.py": "2b868285e034a4e6bdc4fa47543e5ab83589e4ae",
+        "qa/c5_managed_dev/test_browser_fixture_isolation.py": "512ae169e8f697ee0c5121063007e177385206ff"
+      },
+      "generated": {
+        "passed": 13,
+        "total": 13,
+        "python": "3.13",
+        "scope": "Exact helper/import and extracted original need/owned/host_scratch guard text, exact test file in agent disposable temp directory; real synthetic SQLite/files and mocked loopback sockets. Not full candidate import, actual Uvicorn/Playwright or hosted runtime.",
+        "helper_projection_blob": "a347c16952c1d987fdb0fb13beefe3857faf3c6f",
+        "guard_projection_blob": "fa7af87f5764019f6d7795dfcbc7646308d114f8",
+        "test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
+        "test_sha256": "38ac80f5cdf608c2f264fed7a2c06e06c98c7f2b9ee2ff3b02af0578d7d0bf5c",
+        "negative_listener_subcases": 3,
+        "resource_warning_final": "NONE_OBSERVED"
+      },
+      "source_checks": "Exact two-path diff, reverse edit byte equality, disarmed regression, prior validated P1 export witness required immediately before P4 list/execution, exact test blob, candidate zero runs; parent 130 workflows unchanged, live 137 untouched.",
+      "status": "DETACHED_DISARMED_GENERATED_CONTROLS_PASS",
+      "execution": "NOT_AUTHORISED",
+      "acceptance": "NO_NEW_CREDIT",
+      "authority_ref": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+        "start_line": 2162,
+        "end_line": 2164
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
+        "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
+        "start_line": 2166,
+        "end_line": 2168
+      }
     }
   },
   "operation": {
     "id": "C5-P4-FIXTURE-ISOLATION-PREP-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
     "scope": "Detached QA-only fixture isolation correction and generated disposable standard-library tests, explicitly no hosted or acquisition.",
     "intended_paths": [
@@ -1463,7 +1509,43 @@
     },
     "expected_evidence": "Exact candidate parent/diff/blobs, generated fixture preservation/refusal controls, no CI, live documentation-only checkpoint.",
     "recovery": "Inspect detached candidate and live branch before retry; do not replay or activate any workflow.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": false,
+    "prepared_sha": "b4d2c898308b4f2bf736099b509732952ccda42c",
+    "detached_candidate": "81eba471a933135037a4a90d0ee81a0e12f96926",
+    "execution_tree": "74af85d224a480af5d8552cf054797cbb5914615",
+    "outcome": "DETACHED_DISARMED_CORRECTION_PREPARED_13_OF_13_GENERATED_CONTROLS_PASS_NO_HOSTED_EXECUTION",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
+      "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
+      "start_line": 2166,
+      "end_line": 2168
+    },
+    "verification": {
+      "candidate": "81eba471a933135037a4a90d0ee81a0e12f96926",
+      "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
+      "tree": "74af85d224a480af5d8552cf054797cbb5914615",
+      "paths": {
+        "qa/c5_managed_dev/functional_regression.py": "2b868285e034a4e6bdc4fa47543e5ab83589e4ae",
+        "qa/c5_managed_dev/test_browser_fixture_isolation.py": "512ae169e8f697ee0c5121063007e177385206ff"
+      },
+      "generated": {
+        "passed": 13,
+        "total": 13,
+        "python": "3.13",
+        "scope": "Exact helper/import and extracted original need/owned/host_scratch guard text, exact test file in agent disposable temp directory; real synthetic SQLite/files and mocked loopback sockets. Not full candidate import, actual Uvicorn/Playwright or hosted runtime.",
+        "helper_projection_blob": "a347c16952c1d987fdb0fb13beefe3857faf3c6f",
+        "guard_projection_blob": "fa7af87f5764019f6d7795dfcbc7646308d114f8",
+        "test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
+        "test_sha256": "38ac80f5cdf608c2f264fed7a2c06e06c98c7f2b9ee2ff3b02af0578d7d0bf5c",
+        "negative_listener_subcases": 3,
+        "resource_warning_final": "NONE_OBSERVED"
+      },
+      "source_checks": "Exact two-path diff, reverse edit byte equality, disarmed regression, prior validated P1 export witness required immediately before P4 list/execution, exact test blob, candidate zero runs; parent 130 workflows unchanged, live 137 untouched.",
+      "status": "DETACHED_DISARMED_GENERATED_CONTROLS_PASS",
+      "execution": "NOT_AUTHORISED",
+      "acceptance": "NO_NEW_CREDIT"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1511,7 +1593,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "Explicit narrow fixture-isolation QA preparation and generated disposable verification allowed; no hosted execution or restricted acquisition. 95 consumed/disarmed approvals remain unavailable; other restrictions unchanged.",
+    "guards": "95 consumed/disarmed reservations, zero pending runs/operations. Narrow QA correction prepared and 13/13 generated controls passed. No hosted execution/acquisition approved; correction remains detached and disarmed. Fresh exact execution binding/approval required; no replay, unrelated work, product/native/model/installer/owner-device/release/phase activity. HDP held.",
     "last_consumed": {
       "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "scope": "Targeted P4 diagnostic PASS 13/13, consumed/disarmed; no replay",
@@ -1697,11 +1779,15 @@
       {
         "sha": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
         "scope": "Exact held P4-only diagnostic, original Stage A safety gate and reviewed runtime graph; no execution authority."
+      },
+      {
+        "sha": "81eba471a933135037a4a90d0ee81a0e12f96926",
+        "scope": "Exact two-path disarmed P1-to-P4 QA fixture isolation correction; 13/13 generated disposable stdlib methods passed on exact helper/guard projections and test bytes. Actual browser transition untested; no execution authority."
       }
     ]
   },
   "remaining_risks": [
-    "Targeted P4 diagnostic 46374612554 PASS 13/13 with exact 77 GETs and successful cleanup. Earlier full run 46367451704 failed final P4 suite without detailed report. Shared P1/P4 SQLite fixture isolation defect source-confirmed; likely historical explanation, not proven failed assertion. Await explicit finite QA preparation scope, then fresh exact execution approval.",
+    "Targeted P4 diagnostic 46374612554 PASS 13/13; earlier full 46367451704 failed final P4 without retained details. Source-confirmed shared P1/P4 fixture defect corrected in detached 81eba471; 13/13 generated disposable controls passed, actual HTTP transition not run, historical assertion identity unknown. Fresh exact bounded execution binding/approval required.",
     "Original full Linux terminal acceptance and Windows source equivalence open. Earlier Windows hosted profile PASS retained at e600961a; diagnostic 46365943505 passed 32/32. Latest Linux run passed APT, Pillow, 66 focused, 1435 backend (6 skipped), 167 Node, Rust and five browser suites; no full receipt. Shared product route/test and harness changes must be adjudicated. Previous failures retained in exact prior state.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
@@ -1748,6 +1834,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
+        "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
+        "start_line": 2166,
+        "end_line": 2168
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
