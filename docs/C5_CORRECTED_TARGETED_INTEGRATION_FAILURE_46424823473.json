@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "operation": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
+    "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
+  },
+  "preparation": {
+    "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+    "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+  },
+  "issued": {
+    "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+    "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+  },
+  "source": {
+    "commit": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "harness": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "harness_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f"
+  },
+  "run": {
+    "id": 46424823473,
+    "job_id": 141868977186,
+    "attempt": 1,
+    "activation": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-11-30T13:05:09Z",
+    "completed_at": "2026-11-30T13:05:51Z",
+    "updated_at": "2026-11-30T13:05:52Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "number": 4,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 7,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 8,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "number": 9,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "observed": {
+    "markers": [
+      "C5_MANAGED_RUNNER_IMAGE 20261122.23.1",
+      "C5_PDFIUM_NOTICE_PLAN_READY",
+      "C5_COMMAND 30 aclocal 0 a5b47b9550be94467cc9f439ab303078bcd76bd0829da842fe24b279c3f2f9b4 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "C5_APT_KEYRING /usr/share/keyrings/ubuntu-archive-keyring.gpg 0 0 0o777",
+      "C5_COMMAND 31 dpkg-query 0 075219863187b3e270538f9bf3e7e2506c342dc7ecb5557b97504840dc0ba718 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "C5_COMMAND 32 dpkg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "C5_APT_KEYRING_PACKAGE_VERIFIED 80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+      "C5_COMMAND 33 apt-get 100 925a1437e86f79ee5b9d9554efba80f0648b4071905ae60b4c3afbf6ff7787ff cda475032a17f4f9203673ce1e1e10e257630ae864cad64edb336bc6bf16245a",
+      "C5_APT_FAILED apt-get update",
+      "C5_APT_DIAGNOSTIC W: Unable to read /etc/apt/-/ - DirectoryExists (2: No such file or directory)",
+      "C5_APT_DIAGNOSTIC E: Failed to fetch [URL]  Could not wait for server fd - select (11: Resource temporarily unavailable) [IP: 91.189.91.83 443]",
+      "C5_APT_DIAGNOSTIC E: Some index files failed to download. They have been ignored, or old ones used instead.",
+      "ValueError: COMMAND_FAILED_33"
+    ],
+    "failed_command": 33,
+    "tool": "apt-get update",
+    "exit_code": 100,
+    "driver_error": "COMMAND_FAILED_33",
+    "stage": "PILLOW_SOURCE_BUILD_PREFLIGHT_BEFORE_SOURCE_BUILD_OR_STAGE_A",
+    "runner_image": "20261122.23.1",
+    "host_keyring_mode": "0777",
+    "private_keyring_package_verified_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "diagnosis": "APT index retrieval failed: server fd select (11: Resource temporarily unavailable), HTTPS endpoint IP 91.189.91.83. Nonzero apt exit triggered existing fail-closed guard; exact external transport cause beyond reported error unestablished. No product defect or test outcome established.",
+    "stage_a": "NOT_EXECUTED",
+    "stage_b": "NOT_EXECUTED",
+    "corrected_source_copy": "NOT_REACHED",
+    "application_regression": "NOT_EXECUTED",
+    "frontend_browser": "NOT_EXECUTED",
+    "app_archive_acceptance_markers": 0,
+    "network_usage": "Bootstrap included approved acquisition/Chrome and APT activity; actual total transport accounting not qualified because terminal receipt absent. No assertion of zero network or independent settlement.",
+    "terminal_marker_present": false,
+    "cleanup": "GitHub post-checkout cleanup and orphan-process cleanup completed. Existing finally cleanup path returned to original COMMAND_FAILED_33 without a secondary cleanup error; no independent owned-scratch settlement receipt."
+  },
+  "disarm": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "from_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
+    "to_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+  },
+  "disposition": "TERMINAL_FAILURE_CONSUMED_DISARMED; no retries or replacement, no corrected-source acceptance, no promotion/phase/release; preserve prior evidence and scores."
+}
