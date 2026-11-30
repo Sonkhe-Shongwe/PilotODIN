@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130",
-    "parent_sha": "8a7033a5df9cf011b57a5bc2390fc1ce559c36fa",
-    "previous_snapshot_sha": "8a7033a5df9cf011b57a5bc2390fc1ce559c36fa",
-    "scope": "One corrected bounded Liquid native job; metadata-first, conditional artifacts, 22 cases maximum and owned settlement; no retry.",
+    "operation_id": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130",
+    "parent_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
+    "previous_snapshot_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
+    "scope": "Documentation-only full inventory and active local intelligence architecture consolidation; historical preservation and routing compaction.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
-      "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
+      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
     }
   },
   "product": {
@@ -118,7 +118,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "5cd6e452f3f7a3b5b492834445fdf2d28145b5b0",
+        "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -146,78 +146,51 @@
     }
   },
   "task": {
-    "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
+    "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA1",
     "status": "BLOCKED",
-    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "Corrected native run consumed/disarmed. Four strict HTTP 200 exact token parity; fifth long-context generation timed out under original 60s socket limit. No semantic grades retained. No confirmed crash/OOM. Further evaluation decision held; no blind retry or timeout relaxation.",
+    "scope": "Current design and owner decision only: finite LIA-1 evidence-retention/timeout-classification source preparation and bounded performance proposal; no implementation or native authority from audit.",
+    "blocker": "Consolidated architecture/design audit complete. Both prior Liquid jobs consumed/disarmed; partial semantic evidence lost and long-context latency unresolved. Need explicit finite LIA-1 preparation authority, no new execution.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision on whether to retain Liquid for narrow evidence-retention/performance diagnostic preparation or stop candidate evaluation. Preserve original 60s strict timeout and exact scoring; any longer exploratory characterization separately authorised and not strict acceptance. No further native execution or preparation under consumed grant.",
+    "next_action": "Obtain owner decision for finite LIA-1 source-only evidence-retention and timeout-classification correction and bounded performance proposal under consolidated architecture spec. Preserve original strict timeout/scoring and all guards. No native run, acquisition, integration, Package D or phase advancement until separately authorised.",
     "after": [
-      "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
-      "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
+      "LIA-2 requires separate exact finite performance and native acquisition/execution authority; keep strict and exploratory evidence separate.",
+      "LIA-3/4/5 controller, qualification, integration and physical acceptance require applicable explicit scope; no successor mapping or floor change implied."
     ],
     "read": [
       {
         "path": "AGENTS.md",
-        "blob_sha": "2dd032fd063b46b5458ac55545998417a900cc1c"
+        "blob_sha": "b6ec95361bf72ee91661305161e08ab3894dafa9"
+      },
+      {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
+        "blob_sha": "53d695bca803c5d19679770a99f90e50b190217a",
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
-        "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
         "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
       },
       {
-        "path": "docs/P4_DLA_V2_LIQUID_PARITY_ACTIVATION_46520456342.md",
-        "blob_sha": "41e71b57f7756d1bd6b52c4f812e85d70af6c604"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
-        "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
-      },
-      {
         "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
         "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
       },
       {
-        "path": "docs/P4_DLA_V2_LIQUID_NATIVE_ACTIVATION_46518080379.md",
-        "blob_sha": "14bded83562b20d4dc22450983ce4b344d19ec80"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
-        "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
-        "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
-        "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-        "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_1_2B.PROPOSED.json",
-        "blob_sha": "871c5eb769cde2d7027a6514c33916457c721252"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
-        "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
+        "path": "docs/PROJECT_STATUS_CURRENT.md",
+        "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
+        "anchor": "p4-engineering-scorecard"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e75342afc0701472002544ee2e0a19de62c5df8e",
-        "anchor": "30-november-2026--owner-authorises-one-corrected-liquid-12b-native-evaluation"
+        "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
+        "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
+      },
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+        "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
       }
     ],
     "last_functional_execution": {
@@ -1234,7 +1207,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Terminal corrected native result reconciled only. No further acquisition, execution or preparation without applicable authority; unrelated holds preserved.",
+      "current_scope": "Documentation audit complete. No new source preparation, acquisition, native execution, integration, Package D or phase progression; unrelated holds and prior grants preserved.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1254,7 +1227,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIQUID_CORRECTED_TIMEOUT_CONSUMED_DISARMED_DECISION_HELD",
+      "current_disposition": "LOCAL_INTELLIGENCE_ARCHITECTURE_LIA1_DECISION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1323,8 +1296,8 @@
       "scope": "Exact hosted Windows generated-fixture source-test profile, no production/release/owner environment admission."
     },
     "documentation_audit": {
-      "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
-      "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
+      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
     },
     "p4_targeted_diagnostic": {
       "status": "TERMINAL_DIAGNOSTIC_SUCCESS_CONSUMED_DISARMED",
@@ -3836,43 +3809,73 @@
             }
           }
         }
+      },
+      "local_intelligence_architecture": {
+        "state": "DOCUMENTATION_CONSOLIDATED_LIA1_OWNER_DECISION_HELD",
+        "spec": {
+          "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+          "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+        },
+        "audit": {
+          "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+          "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+        },
+        "authority": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
+          "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
+        },
+        "prior_native_receipts": [
+          {
+            "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
+            "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
+          },
+          {
+            "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
+            "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
+          }
+        ],
+        "next": "LIA-1 source-only evidence retention, timeout classification, bounded performance proposal if explicitly authorised; no native execution.",
+        "credit": 0
       }
     }
   },
   "operation": {
-    "id": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130",
+    "id": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130",
     "state": "RECONCILED",
-    "starting_sha": "588ca3393308857d1529986a4693ebaa7090e235",
-    "scope": "One corrected bounded Liquid native job; metadata-first, conditional artifacts, 22 cases maximum and owned settlement; no retry.",
+    "starting_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
+    "scope": "Documentation-only full inventory and active local intelligence architecture consolidation; historical preservation and routing compaction.",
     "intended_paths": [
-      ".github/workflows/p4-liquid-1-2b-parity-one-use.yml",
-      "qa/p4_research/LIQUID_1_2B_PARITY_ONE_USE_20261130.txt",
+      "README.md",
+      "AGENTS.md",
+      "docs/CONTINUE_HERE.md",
+      "docs/DOCUMENTATION_INDEX.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+      "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
+      "docs/RESOURCE_AWARE_MODE_DESIGN.md",
+      "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
+      "docs/P4_80_ACCEPTANCE_WORKLIST_AND_EVIDENCE_INTAKE_2026-11-12.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+      "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "e75342afc0701472002544ee2e0a19de62c5df8e",
-      "anchor": "30-november-2026--owner-authorises-one-corrected-liquid-12b-native-evaluation"
+      "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
+      "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
     },
-    "source_sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
-    "expected_evidence": "Exact activation, one attempt-1 job, bounded development receipt or terminal failure, disarm.",
-    "recovery": "Terminal result reconciled; corrected approval consumed and workflow disarmed. No replay or automatic retry.",
+    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+    "expected_evidence": "Exact doc-only delta, new specification, unchanged scorecard and policy prefix, unchanged workflows/product/authority, historical state snapshot, no new pending run.",
+    "recovery": "Verify live checkpoint; do not infer engineering or native approval; recover old state from exact immutable parent if needed.",
     "reconcile_before_retry": false,
-    "approval_id": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130",
-    "marker_blob": "07b7b1896946a8b5cfdb08e0685d03810144e1e6",
-    "disabled_workflow_blob": "42df1784baa2fec37859d0330cbb90d2679a5cfa",
-    "activation_message": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130 owner approved corrected exact metadata-first native evaluation",
-    "prior_operation": "P4-DLA-V2-LIQUID-TOKEN-PARITY-CORRECTION-20261130",
-    "activation_parent": "6472ef9632f4a073d1abd25bdce524b9a85c2895",
-    "activation_workflow_blob": "4e2ef553ac96d7a033d40d6681e8ff8c75ab4f9b",
-    "activation_sha": "f3fb6199db95ef2d96e305c3fabbd25a3f72c118",
-    "run_id": 46520456342,
-    "job_id": 142207477655,
+    "outcome": "DOCUMENTATION_AUDIT_CONSOLIDATED_LIA1_DECISION_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
-      "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
+      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
     },
-    "outcome": "FOUR_NATIVE_COMPLETIONS_EXACT_TOKEN_PARITY_LONG_CONTEXT_GENERATION_TIMEOUT_UNGRADED_OWNED_CLEANUP_OBSERVED_CONSUMED_DISARMED"
+    "prior_operation": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4512,7 +4515,7 @@
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated C5 baseline ccf1cb777d990fc11af763a0e7732531852ed757 exact source projection, scoped development acceptance only; prior afcb3d6 and c5f4bd8 retained, detached and owner-local work preserved, no native/production acceptance.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
-    "R03.3/R03.4 physical 8 GB bundled offline inference and coexistence open; Granite/Liquid proposals only, explicit successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
+    "R03.3/R03.4 physical 8 GB bundled offline inference and coexistence open; Granite failed strict; Liquid 1.2B native loading/four exact-parity responses observed, long-context timeout and semantic grades absent; Liquid 350M untested; all unqualified, explicit successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
     "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain."
   ],
   "context": {
@@ -4522,6 +4525,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
+        "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
         "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
       },
@@ -4529,61 +4537,6 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
         "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
-        "anchor": "30-november-2026--owner-approves-one-direct-package-same-job-targeted-attempt"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c056ea050149917194b8f6d3a73688c06bce2819",
-        "anchor": "30-november-2026--owner-resumes-single-public-repository-dependency-reuse-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "84e5952fe4f0bfced3013bad627a090d46297b8a",
-        "anchor": "30-november-2026--owner-approves-private-dependency-reuse-implementation-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
-        "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
-        "anchor": "30-november-2026--owner-approves-one-timeout-corrected-targeted-c5-integration-attempt"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
-        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
-        "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
-        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
-        "anchor": "30-november-2026--owner-approves-narrow-c5-route-inventory-correction-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
-        "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
-        "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -4606,11 +4559,6 @@
         "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
       },
       {
-        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "7f4fa28ef5a55d45ea7ea5aae2cdbe79b4040b07",
-        "anchor": "28-november--universal-local-ai-directive"
-      },
-      {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
         "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
@@ -4622,101 +4570,6 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
-        "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
-        "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
-        "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0",
-        "anchor": "30-november-2026--owner-authorises-controlled-same-revision-cpu-runtime-build-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e463806cc35c413311b16577d61f6079bfb1fefa",
-        "anchor": "30-november-2026--owner-authorises-loader-hardening-and-r0-windows-toolchain-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
-        "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e7a45faa03d3e6932559552386f3b09812b2b36d",
-        "anchor": "30-november-2026--owner-authorises-one-use-windows-toolchain-preflight"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5f104bd898dba90c17a9ee7f36d702c52aa93fc4",
-        "anchor": "30-november-2026--owner-authorises-targeted-windows-toolchain-preflight-correction-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "eca4254ffc006e1d48a148ce8ffb65ba61bb64f0",
-        "anchor": "30-november-2026--owner-authorises-one-use-corrected-windows-toolchain-preflight"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
-        "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
-        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
-        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
-        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
-        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
-        "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
-        "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
-        "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2e008360af040d4b59eb71a278b774123fc27df6",
-        "anchor": "30-november-2026--owner-authorises-model-routing-correction-and-one-use-dev-ai-01"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
-        "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "1a1cfbea28bd8b97b651bac5e1c936342f4c6765",
         "anchor": "30-november-2026--universal-local-ai-v2-documentation-direction-and-preserved-authority"
       },
@@ -4724,33 +4577,27 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "056acd92bfe34f2377076cc52ac60b17a02be123",
         "anchor": "30-november-2026--owner-authorises-universal-ai-v2-source-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
-        "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3b6835f80e24cf7ed23c350fb218c37154cd73d5",
-        "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
       }
     ],
     "knowledge": [
       {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+      },
+      {
         "path": "docs/DOCUMENTATION_INDEX.md",
-        "blob_sha": "95748ddcd8d56d909eb614acce5141b2f3dbf61d"
+        "blob_sha": "f3c7ad05db0e07581d493b051343983e6d0d420f"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md"
       },
       {
         "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-        "blob_sha": "399708430b3df6da7289df6b217246e67d59de21"
+        "blob_sha": "dd22f5af7a387826dedc7c06939c6cca824227c0"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
+        "blob_sha": "53d695bca803c5d19679770a99f90e50b190217a",
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
       },
       {
@@ -4760,16 +4607,24 @@
     ],
     "evidence": [
       {
+        "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+        "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
+        "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
+        "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
+      },
+      {
         "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
         "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
       },
       {
         "path": "docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json",
         "blob_sha": "12f29ac2e9bb61909e007450c7a2be6bff7fdcec"
-      },
-      {
-        "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
       },
       {
         "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
@@ -4780,297 +4635,12 @@
         "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
       },
       {
-        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
-        "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
-      },
-      {
-        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
-      },
-      {
-        "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
-        "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
-      },
-      {
-        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
-        "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
-      },
-      {
-        "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
-        "blob_sha": "225932a712c621060298d867faa7493d50025157"
-      },
-      {
-        "path": "docs/C5_PUBLIC_DEPENDENCY_PRODUCER_HELD_2026-11-30.yml",
-        "blob_sha": "224d9c9ef829be0aa2b0548343d02ce01a86a2a6"
-      },
-      {
-        "path": "docs/C5_PUBLIC_DEPENDENCY_CONSUMER_HELD_2026-11-30.yml",
-        "blob_sha": "a3b734e17956ee5f1e8669ec4e412532b58c36ee"
-      },
-      {
-        "path": "docs/C5_PRIVATE_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
-        "blob_sha": "e22eecf30a2b7684065508f1bce7b6eec4b3a115"
-      },
-      {
-        "path": "docs/C5_PRIVATE_DEPENDENCY_PRODUCER_HELD_2026-11-30.yml",
-        "blob_sha": "b67d765dc6e5af1ea059d55251e5afbe76f094a7"
-      },
-      {
-        "path": "docs/C5_PRIVATE_DEPENDENCY_CONSUMER_HELD_2026-11-30.yml",
-        "blob_sha": "6230c96f728c3e43d64b04e7b04a5fb0834d3fc4"
-      },
-      {
-        "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
-        "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
-      },
-      {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
-        "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
-      },
-      {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "8c62d054551a35bb7efa64f7a58a0651116a76a2"
-      },
-      {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "7a16ea137f6808ef32aa8944dd3c58fbf57839e5"
-      },
-      {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
-      },
-      {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
-      },
-      {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
-        "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
-      },
-      {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
-      },
-      {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
-      },
-      {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
-      },
-      {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
-      },
-      {
-        "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
-      },
-      {
-        "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
-        "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
-      },
-      {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
-        "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
-      },
-      {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "51c57f73e3c63cb196ff1b070f7be5d4cc4b9bf7"
-      },
-      {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
-      },
-      {
-        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
-        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
-      },
-      {
-        "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
-      },
-      {
-        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
-        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
-      },
-      {
         "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
         "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
       },
       {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "79167cf5cdd3f3b5127f1a79ca5da771b5946655",
-        "anchor": "30-november--exact-matching-windows-validation-issued-and-observed",
-        "start_line": 2218,
-        "end_line": 2220
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
-        "anchor": "30-november--owner-approves-exact-matching-windows-validation",
-        "start_line": 2214,
-        "end_line": 2216
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
-        "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
-        "start_line": 2210,
-        "end_line": 2212
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
-        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
-        "start_line": 2206,
-        "end_line": 2208
-      },
-      {
         "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
         "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
-        "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
-        "start_line": 2202,
-        "end_line": 2204
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
-        "anchor": "30-november--owner-approves-corrected-consolidated-linux-validation",
-        "start_line": 2198,
-        "end_line": 2200
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "35d25e71af7b61a712a0b09b68625eef7f67c972",
-        "anchor": "30-november--corrected-original-full-linux-candidate-held-and-windows-source-delta-assessed",
-        "start_line": 2194,
-        "end_line": 2196
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "49b8226454f8544860778f3c52a6d535a1e0befc",
-        "anchor": "30-november--owner-resumes-consolidated-c5-preparation-after-transition-pass",
-        "start_line": 2190,
-        "end_line": 2192
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c26b4fd40ad3dfdc2decbcc5757ad323b59f00ad",
-        "anchor": "30-november--p1-export-to-p4-transition-passes-15-of-15-and-disarmed",
-        "start_line": 2186,
-        "end_line": 2188
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
-        "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
-        "start_line": 2182,
-        "end_line": 2184
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
-        "anchor": "30-november--owner-approves-exact-p1-export-to-p4-transition-diagnostic",
-        "start_line": 2178,
-        "end_line": 2180
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
-        "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
-        "start_line": 2174,
-        "end_line": 2176
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
-        "anchor": "30-november--owner-authorises-targeted-p1-export-to-p4-validation-preparation",
-        "start_line": 2170,
-        "end_line": 2172
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
-        "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
-        "start_line": 2166,
-        "end_line": 2168
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
-        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
-        "start_line": 2162,
-        "end_line": 2164
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
-        "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
-        "start_line": 2158,
-        "end_line": 2160
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
-        "anchor": "30-november--targeted-p4-diagnostic-passes-13-of-13-stop-for-evidence-evaluation",
-        "start_line": 2154,
-        "end_line": 2156
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
-        "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
-        "start_line": 2150,
-        "end_line": 2152
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
-        "anchor": "30-november--owner-approves-exact-targeted-p4-diagnostic",
-        "start_line": 2146,
-        "end_line": 2148
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
-        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
-        "start_line": 2142,
-        "end_line": 2144
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
-        "blob_sha": "f372a73347757f36bb107d85af7dda287916c042",
-        "anchor": "14-live-documentation-audit-and-halt-preservation-30-november-2026",
-        "start_line": 164,
-        "end_line": 176
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f0677f0713f3fedfe0129a23fb452c81808bfd08",
-        "anchor": "30-november--full-linux-final-p4-browser-failure-reconciled-and-owner-directed-halt",
-        "start_line": 2138,
-        "end_line": 2140
-      },
-      {
-        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46305990891.json",
-        "blob_sha": "716e946af6419337279343d4d49d4a705b030e27"
-      },
-      {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f196916116719c50547bc7e05fbd5105ddd83fac",
-        "anchor": "30-november--intercepted-browser-diagnostic-passes-all-32-and-full-linux-validation-prepared",
-        "start_line": 2126,
-        "end_line": 2128
-      },
-      {
-        "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
-        "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
       },
       {
         "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
@@ -5081,132 +4651,8 @@
         "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
       },
       {
-        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
-        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
-        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
-        "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
-      },
-      {
-        "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
-        "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
-      },
-      {
-        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
-        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
-        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "3ca90d5c55aadaa44a6bf53e05a83e8bdb05c2b7"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
-        "blob_sha": "3f7e376377689f549b1af6a444b89b0dfb50d9fd"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "12ae047ad1acd6587db2040ca828824c06379972"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
-        "blob_sha": "ba7f75534a450071fb4f7398fac7721375878690"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
-        "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
-        "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "2d64315d1a20fa0ee0457ea9a2924d5a4376bbea"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_RESULT_46469501435.json",
-        "blob_sha": "6efbffd5067e19022aad32ca477c009d99d8e3dc"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED.DRAFT.yml",
-        "blob_sha": "148d7cf8b0fc3148388f13c8d56dd2e1c84ab4ee"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTION_2026-11-30.md",
-        "blob_sha": "529fe788493f52268af36082398b9408b213422a"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "957477bfb0c3b702deecfcaeb7fcb95dc345ed94"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_RESULT_46471422383.json",
-        "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
-      },
-      {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
-        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
-        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
-      },
-      {
-        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
-        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
-      },
-      {
-        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
-        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
-      },
-      {
         "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
         "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
-      },
-      {
-        "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
-        "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_RESULT_46482391657.json",
-        "blob_sha": "9fdbd5ae4aaa08a93b6524dbf08c501b6abd05e0"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_CORRECTED_RESULT_46486444549.json",
-        "blob_sha": "60ab67bca434ad07a1fa3b55b148470306fe58cf"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_ROUTING_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "cb273bcd5420e0e608bae5af8b6444f0c2ec0dac"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
-        "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
-      },
-      {
-        "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
       },
       {
         "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
@@ -5219,10 +4665,6 @@
       {
         "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
         "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
-        "blob_sha": "2e96bb24a507a35facf2905440b51cb7941df684"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
@@ -5252,15 +4694,21 @@
       "scope": "Complete byte-preserved previous live state. Recover task.read (95), context.evidence (111), unpublished.detached (166), remaining_risks (45), authority.preparation_only and original operation history on demand. All historical refs retain their original commit/blob/anchor metadata. This snapshot is not an authority grant or proof detached objects will be retained indefinitely; do not delete candidates or owner work."
     },
     "latest_compaction": {
-      "commit": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
+      "commit": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "2be165e5c63627a9bb92c727ae4f47cd75a5365f",
-      "scope": "Exact full pre-audit state retains all 81 prior active read references, governance/evidence, all historic task fields, original approvals and candidate identities. Only active routing compacted; older archive chain retained.",
+      "blob_sha": "e71b3e4c3051ebb10a807fadfa75f9cc734a3cdc",
+      "scope": "Exact complete pre-audit state; recover all 15 task.read, 43 context.governance, 101 context.evidence entries, previous task routing and prior operation from this immutable snapshot. All historical task fields, authority, detached references and earlier archives preserved. No reactivation.",
       "prior": {
-        "commit": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
+        "commit": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
         "path": "CONTINUATION_STATE.json",
-        "blob_sha": "39a064a5a10aa0d458a8fb57e2f673f064502d0f",
-        "scope": "Exact complete pre-audit state; recover all 60 task references, 53 evidence refs, 16 governance refs, 20 risks, 15 archived task fields and all original approvals, candidates and recovery details. Older archive chain preserved there and in context.compaction_archive. No approval or candidate reactivation."
+        "blob_sha": "2be165e5c63627a9bb92c727ae4f47cd75a5365f",
+        "scope": "Exact full pre-audit state retains all 81 prior active read references, governance/evidence, all historic task fields, original approvals and candidate identities. Only active routing compacted; older archive chain retained.",
+        "prior": {
+          "commit": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
+          "path": "CONTINUATION_STATE.json",
+          "blob_sha": "39a064a5a10aa0d458a8fb57e2f673f064502d0f",
+          "scope": "Exact complete pre-audit state; recover all 60 task references, 53 evidence refs, 16 governance refs, 20 risks, 15 archived task fields and all original approvals, candidates and recovery details. Older archive chain preserved there and in context.compaction_archive. No approval or candidate reactivation."
+        }
       }
     }
   }

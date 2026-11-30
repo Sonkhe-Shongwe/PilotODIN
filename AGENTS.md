@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Post-C5 routing:** C5 is closed in scoped development/source evidence. Read live state for the current halt and Package D decision; the fixed C5 scope is retained as historical completed governance, not a repeatable work queue. The documentation audit does not authorise D preparation or execution.
+**Current routing:** C5 closed in scoped development/source evidence. [Local Intelligence Architecture and Performance Specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) extends Universal Local AI V2. Read live state for the current owner hold and next decision. No generic next overrides a halt; this document audit does not authorise preparation, acquisition, native execution, Package D, CI, integration or phase advancement. Historical C5 and Liquid evidence remains available, not a repeatable work queue.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
