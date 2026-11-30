@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-TERMINAL-CAP-EVIDENCE-RECONCILIATION-20261130",
-    "parent_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
-    "previous_snapshot_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
-    "scope": "Owner-approved narrow evidence reconciliation only, no execution/promotion.",
-    "state": "RECONCILED",
+    "operation_id": "C5-CORRECTED-PROMOTION-AND-CLOSURE-20261130",
+    "parent_sha": "cd9b32479aa2b17f73c920aed9d372cb81f6d36b",
+    "previous_snapshot_sha": "cd9b32479aa2b17f73c920aed9d372cb81f6d36b",
+    "scope": "Write ahead exact C5 promotion and closure, no CI.",
+    "state": "PREPARED",
     "receipt": {
-      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
-      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
     }
   },
   "product": {
@@ -130,16 +130,25 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 3: corrected candidate targeted regression requirement evidenced by owner-approved narrow reconciliation; integrate and close pending exact promotion authority.",
     "blocker": "No separate corrected-source promotion authority yet. Full terminal JSON remains absent, owner accepted exact substitute evidence method for this run only.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Approve exact corrected candidate be39fee1726bea24a15eb94cbbae275434373c2b, tree 60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69, promotion preserving live documentation/workflows/unpublished work and formal C5 closure after exact integration checks; no CI, phase or release.",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Apply exact approved candidate source projection then verify and close C5; no CI.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+        "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
+      },
       {
         "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
         "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
@@ -1551,7 +1560,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Narrow evidence reconciliation complete; no new CI, diagnostics, fixes, promotion or phase without separate explicit authority.",
+      "current_scope": "Exact source promotion and closure only; no CI, diagnostics, D preparation, phase or release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2905,31 +2914,28 @@
     }
   },
   "operation": {
-    "id": "C5-TERMINAL-CAP-EVIDENCE-RECONCILIATION-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
-    "scope": "Reconcile existing terminal cap failure evidence only.",
+    "id": "C5-CORRECTED-PROMOTION-AND-CLOSURE-20261130",
+    "state": "PREPARED",
+    "starting_sha": "cd9b32479aa2b17f73c920aed9d372cb81f6d36b",
+    "scope": "Exact corrected candidate source projection preserving live docs, workflows and unpublished work; verify then close.",
     "intended_paths": [
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
-      "CONTINUATION_STATE.json"
+      "90 exact candidate source paths per preparation receipt",
+      "CONTINUATION_STATE.json",
+      "docs/PROJECT_STATUS_CURRENT.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
-      "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+      "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+      "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
-    "expected_evidence": "Narrow accepted development evidence record; provider failure retained, no new CI.",
-    "recovery": "No replay. Separate exact promotion/closure authority required.",
-    "reconcile_before_retry": false,
-    "outcome": "TARGETED_REGRESSION_EVIDENCE_ACCEPTED_PROMOTION_HELD",
+    "expected_evidence": "Exact non-documentation tree identity, no conflict or workflow change, zero new CI, original eight criteria closed.",
+    "recovery": "Inspect exact source projection and expected HEAD; no replay. Reconcile verified promotion and close only when evidenced.",
+    "reconcile_before_retry": true,
     "receipt": {
-      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
-      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
     }
   },
   "authority": {
@@ -3088,6 +3094,21 @@
       },
       "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
       "scope": "Existing exact evidence only; no promotion or CI."
+    },
+    "corrected_promotion": {
+      "state": "APPROVED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+        "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
+      },
+      "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+      "receipt": {
+        "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
+      },
+      "scope": "Exact projection and formal closure only."
     }
   },
   "pending_runs": [],
@@ -3313,6 +3334,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+        "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
         "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
       },
@@ -3410,6 +3436,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
+      },
       {
         "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
         "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
