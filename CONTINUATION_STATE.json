@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130",
-    "parent_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
-    "previous_snapshot_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
-    "scope": "Documentation-only full inventory and active local intelligence architecture consolidation; historical preservation and routing compaction.",
+    "operation_id": "P4-LIA1-EVIDENCE-RELIABILITY-20261201",
+    "parent_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
+    "previous_snapshot_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
+    "scope": "Targeted LIA-1 source correction, synthetic checks and bounded exploratory performance proposal only.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+      "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+      "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
     }
   },
   "product": {
@@ -148,22 +148,31 @@
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA1",
     "status": "BLOCKED",
-    "scope": "Current design and owner decision only: finite LIA-1 evidence-retention/timeout-classification source preparation and bounded performance proposal; no implementation or native authority from audit.",
-    "blocker": "Consolidated architecture/design audit complete. Both prior Liquid jobs consumed/disarmed; partial semantic evidence lost and long-context latency unresolved. Need explicit finite LIA-1 preparation authority, no new execution.",
+    "scope": "LIA-1 targeted evidence reliability source work complete; LIA-2 finite exploratory performance profiling proposal held; no further engineering or execution authority.",
+    "blocker": "LIA-1 source correction verified, no actual new model grades or latency result. LIA-2 distinct two-config performance experiment requires finite source preparation and separately bound native authority.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain owner decision for finite LIA-1 source-only evidence-retention and timeout-classification correction and bounded performance proposal under consolidated architecture spec. Preserve original strict timeout/scoring and all guards. No native run, acquisition, integration, Package D or phase advancement until separately authorised.",
+    "next_action": "Owner decision on narrow LIA-2 exploratory performance profiling preparation under the exact proposed two-config, six-generation maximum comparison (subject to reviewed exact limits). No native execution until separately approved; original strict 60s timeout/scoring unchanged. No generic repeat of old jobs.",
     "after": [
       "LIA-2 requires separate exact finite performance and native acquisition/execution authority; keep strict and exploratory evidence separate.",
       "LIA-3/4/5 controller, qualification, integration and physical acceptance require applicable explicit scope; no successor mapping or floor change implied."
     ],
     "read": [
       {
-        "path": "AGENTS.md",
-        "blob_sha": "b6ec95361bf72ee91661305161e08ab3894dafa9"
-      },
-      {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
         "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+      },
+      {
+        "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+        "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
+        "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
+      },
+      {
+        "path": "AGENTS.md",
+        "blob_sha": "b6ec95361bf72ee91661305161e08ab3894dafa9"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
@@ -182,15 +191,6 @@
         "path": "docs/PROJECT_STATUS_CURRENT.md",
         "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
         "anchor": "p4-engineering-scorecard"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
-        "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-        "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
       }
     ],
     "last_functional_execution": {
@@ -1207,7 +1207,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Documentation audit complete. No new source preparation, acquisition, native execution, integration, Package D or phase progression; unrelated holds and prior grants preserved.",
+      "current_scope": "LIA-1 source-only resumption complete; no profiling implementation, acquisition, native execution, integration, new model training, Package D or phase advancement under this grant; unrelated holds preserved.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1227,7 +1227,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LOCAL_INTELLIGENCE_ARCHITECTURE_LIA1_DECISION_HELD",
+      "current_disposition": "LIA1_SOURCE_COMPLETE_LIA2_PERFORMANCE_PREPARATION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3811,7 +3811,7 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "DOCUMENTATION_CONSOLIDATED_LIA1_OWNER_DECISION_HELD",
+        "state": "LIA1_SOURCE_CORRECTION_VERIFIED_PERFORMANCE_PROPOSAL_HELD",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
           "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -3836,46 +3836,106 @@
           }
         ],
         "next": "LIA-1 source-only evidence retention, timeout classification, bounded performance proposal if explicitly authorised; no native execution.",
-        "credit": 0
+        "credit": 0,
+        "lia1": {
+          "state": "SCOPED_SOURCE_COMPLETE",
+          "source_sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
+          "source_tree": "7bcbd13a405a5a7caf97a296c697730316fce4c0",
+          "parent": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+          "source_blobs": {
+            "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+            "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+            "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+            "qa/p4_research/liquid_host.py": "ba3cb7219744c30ecbadeed934b90a8136407137",
+            "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+            "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+            "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+            "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+            "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+            "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+            "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+            "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+            "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+            "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+          },
+          "receipt": {
+            "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+            "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
+          },
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
+            "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
+          },
+          "tests": [
+            14,
+            14
+          ],
+          "source_compile": [
+            14,
+            14
+          ],
+          "native": "NOT_EXECUTED",
+          "performance_proposal": {
+            "state": "PROPOSAL_ONLY_NO_PREPARATION_OR_EXECUTION_AUTHORITY",
+            "configs": [
+              {
+                "generation_threads": 2,
+                "prompt_threads": 2
+              },
+              {
+                "generation_threads": 2,
+                "prompt_threads": 4
+              }
+            ],
+            "cases": [
+              "dataset_overview",
+              "filtered_median",
+              "long_context_overview"
+            ],
+            "max_generations": 6,
+            "max_worker_launches": 2,
+            "active_workers": 1,
+            "proposed_exploratory_absolute_seconds": 90,
+            "strict_socket_seconds": 60,
+            "strict_unchanged": true,
+            "receipt": {
+              "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+              "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
+            }
+          },
+          "credit": 0
+        }
       }
     }
   },
   "operation": {
-    "id": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130",
+    "id": "P4-LIA1-EVIDENCE-RELIABILITY-20261201",
     "state": "RECONCILED",
-    "starting_sha": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
-    "scope": "Documentation-only full inventory and active local intelligence architecture consolidation; historical preservation and routing compaction.",
+    "starting_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
+    "scope": "Targeted LIA-1 source correction, synthetic checks and bounded exploratory performance proposal only.",
     "intended_paths": [
-      "README.md",
-      "AGENTS.md",
-      "docs/CONTINUE_HERE.md",
-      "docs/DOCUMENTATION_INDEX.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-      "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
-      "docs/RESOURCE_AWARE_MODE_DESIGN.md",
-      "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-      "docs/P4_80_ACCEPTANCE_WORKLIST_AND_EVIDENCE_INTAKE_2026-11-12.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-      "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
+      "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
-      "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
+      "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
+      "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
     },
-    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact doc-only delta, new specification, unchanged scorecard and policy prefix, unchanged workflows/product/authority, historical state snapshot, no new pending run.",
-    "recovery": "Verify live checkpoint; do not infer engineering or native approval; recover old state from exact immutable parent if needed.",
+    "source_sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
+    "expected_evidence": "14/14 tests and pinned source identities/compile, exact source delta, no native or workflow trigger, proposed separate LIA-2 limits.",
+    "recovery": "Preserve detached candidate and exact evidence; do not activate consumed workflows or launch profiling absent applicable separate scope and execution approval.",
     "reconcile_before_retry": false,
-    "outcome": "DOCUMENTATION_AUDIT_CONSOLIDATED_LIA1_DECISION_HELD",
+    "outcome": "LIA1_SCOPED_SOURCE_CORRECTION_VERIFIED_LIA2_PROPOSAL_HELD",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+      "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+      "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
     },
-    "prior_operation": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130"
+    "candidate_sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
+    "candidate_tree": "7bcbd13a405a5a7caf97a296c697730316fce4c0",
+    "prior_operation": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4507,6 +4567,10 @@
       {
         "sha": "df1e33cc5e8b3cd77579912e90c50dbf8477be35",
         "scope": "New disabled exact corrected one-use workflow proposal; no trigger or native authority."
+      },
+      {
+        "sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
+        "scope": "LIA-1 isolated evidence retention and timeout classification source; exact 3-file delta, no native execution or integration. docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md"
       }
     ]
   },
@@ -4523,6 +4587,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
+        "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
@@ -4606,6 +4675,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+        "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
+      },
       {
         "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
         "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
