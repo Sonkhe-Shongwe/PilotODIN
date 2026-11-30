@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
-    "parent_sha": "bf90e60393aba029d1fa8598036126e058fb087b",
-    "previous_snapshot_sha": "bf90e60393aba029d1fa8598036126e058fb087b",
-    "scope": "Terminal Windows PASS exact Linux-matched source, receipt preserved and one-use activation disarmed; strict paired disposition predicate unresolved.",
+    "operation_id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
+    "parent_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
+    "previous_snapshot_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
+    "scope": "Matched receipts reconciled under explicit profile mapping; integration inventory prepared; no live product integration.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
-      "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
+      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
     }
   },
   "product": {
@@ -130,16 +130,25 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Both exact-source independent profiles PASS; strict validation_witnesses.final_eligible requires one shared pre_use_disposition_sha256, but source-built platform-specific Pillow runtime bindings differ (Windows d48a02522d44f1b57313d0a2e58371759e41383ce218de1a434fbb6cf072b85a; Linux 3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416). Owner adjudication required for profile-specific runtime disposition reconciliation under same reviewed base; no evidence-method change or automatic integration authorised.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit owner adjudication of existing strict common-disposition final_eligible mismatch; proposed narrow per-profile runtime disposition mapping anchored to same immutable reviewed base and exact source, retaining both original terminal_profile predicates. No further runtime, new CI, acceptance relaxation, code integration or phase advance without applicable authority.",
+    "blocker": null,
+    "next_action_kind": "RECONCILE",
+    "next_action": "Final integration preparation: preserve all 84 live-only changes, 2 already-identical paths, apply only 87 candidate-only changes in reviewed detached preparation, resolve backend/main.py and Pillow helper overlaps without dropping live project deletion or guard changes. No new CI, live integration or phase advancement under this owner approval. Exact combined tree remains untested; reconcile original eight rows and guards before C5 closure.",
     "after": [
-      "After explicit adjudication, reconcile both exact receipts against unchanged per-profile terminal predicates and any specifically approved paired identity method.",
-      "Integrate only within authorised scope; recheck original eight rows and final source guards before C5 closure. D remains separate."
+      "Review a disarmed integration candidate against exact three-way inventory; retain owner changes, original source identities and all profile/installer/native guards.",
+      "Obtain applicable authority for final integrated-source verification and promotion if required; close C5 only after qualifying evidence and all eight rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+        "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
+      },
       {
         "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
         "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
@@ -1358,7 +1367,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Terminal matching Windows reconciliation and disarm complete; no further execution or integration; explicit owner adjudication required for paired eligibility.",
+      "current_scope": "Explicit owner resumption limited to existing paired reconciliation and final integration preparation, no new CI or phase advance.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1372,6 +1381,11 @@
         "anchor": "30-november--owner-resumes-consolidated-c5-preparation-after-transition-pass",
         "start_line": 2190,
         "end_line": 2192
+      },
+      "paired_reconciliation_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+        "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       }
     },
     "windows_hosted_pass": {
@@ -2044,7 +2058,7 @@
       "artifacts": 0,
       "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
       "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
-      "qualification": "Original full Linux profile PASS at exact candidate; prior Windows profile PASS at different source; same Stage A/B node identities, shared route/test changed. Strict matching final_eligible not established. No release, integration, phase or production qualification.",
+      "qualification": "Original full Linux PASS; matching Windows receipt passes explicit owner-approved profile-specific paired adjudication; not integrated or release qualified.",
       "scope": "Original full Linux generated-fixture source-test profile, no production/release/owner environment admission."
     },
     "windows_matched_binding": {
@@ -2107,7 +2121,7 @@
       "approval": "CONSUMED_DISARMED_NO_REPLAY",
       "runs": 1,
       "verification": "Existing exact candidate has one qualifying full Linux receipt; no new source commit. Same candidate/tree/parent/generation and source/manifest/disposition pins. Original Windows profile branch, input set, source-built Pillow binder, eight final selectors and Windows-only prior successful template retained. Linux-only focused and browser correction branches do not change Windows execution. Builder cap derived from exact pip and packaging plus four 2 MiB builder wheel caps and pinned 6836024-byte vcpkg.exe; 6 direct wheel GETs plus one vcpkg GET and at most one redirect. Application direct byte sum excludes pip, packaging and Pillow locally staged; 86 archive uses maximum includes source-built wheel capped 36607512. No actual new Windows runtime or acquisition.",
-      "qualification": "Both exact-source independent profiles PASS; strict validation_witnesses.final_eligible requires one shared pre_use_disposition_sha256, but source-built platform-specific Pillow runtime bindings differ (Windows d48a02522d44f1b57313d0a2e58371759e41383ce218de1a434fbb6cf072b85a; Linux 3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416). Owner adjudication required for profile-specific runtime disposition reconciliation under same reviewed base; no evidence-method change or automatic integration authorised.",
+      "qualification": "PASS_OWNER_APPROVED_EXACT_PROFILE_MAPPING; all unchanged original per-profile predicates passed under read-only equivalent review; historical common-hash predicate remains false.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
@@ -2174,68 +2188,36 @@
         "strict_final_eligible": false,
         "reason": "Common runtime disposition SHA-256 predicate cannot accept two distinct independently measured platform bindings.",
         "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+      },
+      "paired_reconciliation": {
+        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
       }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
+    "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "7ab34676a09183f78234288a05b3477b8eb4ea65",
-    "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration.",
+    "starting_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
+    "scope": "Owner-approved exact two-profile read-only adjudication and integration inventory; no new execution",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
-      "anchor": "30-november--owner-approves-exact-matching-windows-validation",
-      "start_line": 2214,
-      "end_line": 2216
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+      "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
     },
-    "execution_candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-    "execution_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-    "bounds": {
-      "jobs": 1,
-      "profiles": [
-        "windows-2022"
-      ],
-      "job_minutes_each": 100,
-      "aggregate_job_minutes": 100,
-      "driver_seconds": 5580,
-      "source_build_seconds_each": 3240,
-      "build_process_seconds_each": 3300,
-      "remaining_functional_seconds_each": 2340,
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "app_direct_gets": 83,
-      "app_direct_bytes": 136063420,
-      "app_archive_uses": 86,
-      "app_accepted_max_bytes": 174761932,
-      "builder_direct_gets_including_redirects": 8,
-      "builder_direct_archive_max_bytes": 17315632,
-      "conditional_chrome_gets": 0,
-      "conditional_chrome_max_bytes": 0,
-      "apt_gets": 0,
-      "source_git_fetches": 2,
-      "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-      "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
-    },
-    "activation_message": "ci(c5): execute matching Windows original consolidated validation [C5-HOSTED-WINDOWS-MATCHED-20261130]",
-    "expected_evidence": "One attempt-1 Windows job; original Stage A/B and eight Windows final groups, source-built Pillow, locked inputs, terminal receipt or bounded failure evidence and cleanup.",
-    "recovery": "Inspect exact branch commit and run before any further action; no replay, replacement, extra job or Linux replay.",
+    "expected_evidence": "Both exact receipts satisfy unchanged per-profile predicates; same reviewed base/source/generation; independently recomputed distinct runtime hashes; non-destructive integration inventory.",
+    "recovery": "Inspect checkpoint and receipt; do not replay historical CI or assume live combined source passed.",
     "reconcile_before_retry": false,
-    "activation_sha": "30163410d5439c2f7dd65edadfda5ad7da0f707c",
-    "prepared_sha": "e2fe2c669281a3bc4c392b1f689d780c8ba78a47",
-    "workflow_blob": "25dec997c243fc70cd31272d15a10d3c85797b33",
-    "run_id": 46396016483,
-    "job_id": 141770085666,
-    "attempt": 1,
+    "outcome": "PASS_OWNER_APPROVED_EXACT_PROFILE_MAPPING; integration inventory ready, combined source not applied or tested.",
     "receipt": {
-      "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
-      "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
-    },
-    "outcome": "PASS_FULL_WINDOWS_EXACT_SOURCE; CONSUMED_DISARMED; paired final_eligible blocked by distinct measured runtime disposition hashes; no integration or replay."
+      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2283,7 +2265,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "98 prior consumed/disarmed approvals including exact matching Windows. No pending execution; no qualifying HDP replacement, no new activation or integration authority.",
+    "guards": "98 consumed/disarmed approvals unchanged. Exact paired receipt adjudication completed under owner approval. Final integration preparation only, no new CI or phase advance. No qualifying HDP replacement.",
     "last_consumed": {
       "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
       "scope": "Exact matching Windows full PASS, one attempt, consumed/disarmed; no replay.",
@@ -2291,6 +2273,20 @@
         "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
         "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
       }
+    },
+    "paired_reconciliation": {
+      "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
+      "state": "FULFILLED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+        "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
+      },
+      "receipt": {
+        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+      },
+      "scope": "Existing receipts only; preparation only, no general evidence-method or execution grant."
     }
   },
   "pending_runs": [],
@@ -2482,9 +2478,7 @@
     ]
   },
   "remaining_risks": [
-    "Both exact-source independent profiles PASS; strict validation_witnesses.final_eligible requires one shared pre_use_disposition_sha256, but source-built platform-specific Pillow runtime bindings differ (Windows d48a02522d44f1b57313d0a2e58371759e41383ce218de1a434fbb6cf072b85a; Linux 3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416). Owner adjudication required for profile-specific runtime disposition reconciliation under same reviewed base; no evidence-method change or automatic integration authorised.",
-    "Original full Linux and matching full Windows PASS at identical candidate; strict paired final_eligible and integration/final guard recheck remain.",
-    "Prior Windows 46305990891 PASS at e600961a; Linux PASS at d8d1439a. Identical Stage A/B node identities but shared route/test and source/generation differ. Strict final_eligible not established; original matching evidence and integration/final guard recheck required for row 8. No new execution authorised.",
+    "Matched original Windows/Linux receipts qualify under explicit narrow owner-approved profile-specific reconciliation; combined live integration source untested. 87 candidate-only paths, two overlaps (main.py and Pillow builder), two identical, 84 live-only changes to preserve. Final guard/eight-row recheck remains.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2496,6 +2490,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+        "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e1e4bd42d3088ed3aa79e38411c5056fdd951687",
@@ -2530,6 +2529,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+      },
       {
         "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
         "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
