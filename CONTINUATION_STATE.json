@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-P1-P4-TRANSITION-PREP-20261130",
-    "parent_sha": "df03ddea25558fbd0a77643ba5fe129ed81f33a3",
-    "previous_snapshot_sha": "df03ddea25558fbd0a77643ba5fe129ed81f33a3",
-    "scope": "Write-ahead for exact bounded transition diagnostic preparation, no hosted execution.",
-    "state": "PREPARED",
+    "parent_sha": "42bd2c4b5942b7285ea5866031a4fd64f2c316e4",
+    "previous_snapshot_sha": "42bd2c4b5942b7285ea5866031a4fd64f2c316e4",
+    "scope": "Reconciled exact detached transition diagnostic candidate and held workflow draft; no execution.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
-      "anchor": "30-november--owner-authorises-targeted-p1-export-to-p4-validation-preparation",
-      "start_line": 2170,
-      "end_line": 2172
+      "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
+      "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
+      "start_line": 2174,
+      "end_line": 2176
     }
   },
   "product": {
@@ -133,16 +133,27 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": null,
-    "next_action_kind": "PREPARE",
-    "next_action": "Prepare exact detached transition candidate and held workflow draft; verify binding and scope without executing hosted work.",
+    "blocker": "Exact P1 Export to P4 diagnostic candidate and held draft prepared; no fresh restricted execution approval. Actual transition, original full Linux acceptance and Windows shared-source equivalence remain open.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit fresh approval for exact one-job P1 Export to P4 transition candidate, draft and recorded cumulative limits. Do not activate until write-ahead with exact approved scope and expected parent. No replay or automatic retry.",
     "after": [
-      "On separate exact approval, execute bounded transition and reconcile actual original P1/P4 browser results and cleanup; stop on failure and retain bounded failure identity. No new acceptance credit from diagnostic alone.",
-      "Resolve shared-source equivalence and obtain original full Linux terminal acceptance before integration/closure; D separate."
+      "On exact approval execute one transition diagnostic only; reconcile terminal result and disarm; preserve bounded failure evidence, stop on failure.",
+      "After qualifying transition evidence resolve shared-source equivalence and obtain original full Linux acceptance separately before C5 integration/closure; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
+        "start_line": 2174,
+        "end_line": 2176
+      },
+      {
+        "path": "docs/C5_P1_P4_TRANSITION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "b790290765898eb26a16f6f01275c91961d1931b"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
@@ -1257,7 +1268,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit targeted transition binding preparation only; no hosted execution, restricted acquisition or unrelated work.",
+      "current_scope": "Owner-approved transition preparation completed. All hosted execution, restricted acquisition and unrelated work held pending fresh exact authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1496,11 +1507,102 @@
         "start_line": 2166,
         "end_line": 2168
       }
+    },
+    "p1_p4_transition": {
+      "status": "DETACHED_EXACT_BOUND_AWAITING_FRESH_EXECUTION_AUTHORITY",
+      "operation_id": "C5-P1-P4-TRANSITION-20261130",
+      "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
+      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
+      "tree": "56aaa41f38791c1fbaab9a1ad353a2810992d6f2",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+      "driver_blob": "39ab23497f33555dedf27f9e09f43b8005b1e9f8",
+      "regression_blob": "e7c9f45a8d957d27eb79610bbbe77414fea1be42",
+      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+      "original_p1_spec_blob": "a6427c3e24df2cbad366d335d063c7966fc6f50d",
+      "original_p4_spec_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
+      "generated_test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
+      "draft": {
+        "path": "docs/C5_P1_P4_TRANSITION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "b790290765898eb26a16f6f01275c91961d1931b"
+      },
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+        "activation_message": "ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]",
+        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+      },
+      "bounds": {
+        "jobs": 1,
+        "profiles": [
+          "ubuntu-24.04"
+        ],
+        "job_minutes_each": 80,
+        "aggregate_job_minutes": 80,
+        "source_build_seconds_each": 3240,
+        "build_process_seconds_each": 3300,
+        "remaining_functional_seconds_each": 1800,
+        "focused_collection_seconds": 180,
+        "focused_execution_seconds": 180,
+        "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
+        "replacements": 0,
+        "transfer_retries_direct": 0,
+        "app_direct_gets": 77,
+        "app_direct_bytes": 126400985,
+        "builder_direct_gets_including_redirects": 10,
+        "builder_direct_archive_max_bytes": 38532016,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_max_bytes": 155231488,
+        "source_git_fetches": 2,
+        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
+        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+        "apt_total_seconds": 240,
+        "apt_update_seconds_max": 180,
+        "apt_download_seconds_each_max": 60,
+        "apt_https_timeout_seconds": 15,
+        "apt_download_packages_max": 2,
+        "apt_archive_bytes_each_max_after_download": 1048576,
+        "driver_seconds": 4500,
+        "app_archive_uses": 80,
+        "app_accepted_max_bytes": 165099497,
+        "browser_collection_seconds": 60,
+        "browser_execution_seconds": 900,
+        "browser_cases": 15,
+        "windows_jobs": 0,
+        "attempts": 1,
+        "fonts": 0,
+        "full_regression": 0,
+        "scope": "One Linux attempt-1 diagnostic; 2 original P1 Export then guarded fixture relocation then 13 original P4 real HTTP cases. Same mandatory pinned native Pillow build, Stage A 19-case gate, reviewed Python graph, 30 npm archives, Chrome integrity/credits and existing pre-use checks. No unrelated Stage B regressions, fonts, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. All command limits subordinate to 75-minute driver and 30-minute post-build limits, and 80-minute hosted job timeout. No new acceptance credit.",
+        "browser_suites": 2,
+        "browser_collection_seconds_each": 60,
+        "browser_execution_seconds_each": 900,
+        "browser_collection_seconds_aggregate_max": 120,
+        "browser_execution_seconds_aggregate_max": 1800
+      },
+      "approval": "NOT_GRANTED",
+      "runs": 0,
+      "verification": "13 exact-source connector checks passed: four QA paths only, exact original 2+13 case names and blobs, original selector/exclusion, strict Linux transition CLI argument, exact order and relocation before P4 collection, mandatory Stage A/B preparation sequence and native recheck, exact source/disposition/manifest pins, prior generated test bytes and zero candidate runs. Correction helper and bounded failure reporter byte-identical to reviewed inputs; disposition differs only in source and generation. Original acceptance parser retained. Prior 13/13 generated correction tests are historical; no new candidate runtime test or hosted execution.",
+      "qualification": "Diagnostic only; no formal Linux acceptance, no equivalence or credit. On failure retain bounded case/category/line or safe P1 title hash, stop; no retry. Success only confirms P1-to-P4 transition; original consolidated Linux terminal receipt and Windows equivalence remain mandatory.",
+      "preparation_authority_ref": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
+        "anchor": "30-november--owner-authorises-targeted-p1-export-to-p4-validation-preparation",
+        "start_line": 2170,
+        "end_line": 2172
+      },
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
+        "start_line": 2174,
+        "end_line": 2176
+      }
     }
   },
   "operation": {
     "id": "C5-P1-P4-TRANSITION-PREP-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "df03ddea25558fbd0a77643ba5fe129ed81f33a3",
     "scope": "Exact transition diagnostic preparation only.",
     "intended_paths": [
@@ -1519,7 +1621,95 @@
     },
     "expected_evidence": "Exact detached source, preserved tests and dependency decisions, bounded held draft, zero runs.",
     "recovery": "Reconcile any created Git objects and branch before retry; never activate workflow.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": false,
+    "prepared_sha": "42bd2c4b5942b7285ea5866031a4fd64f2c316e4",
+    "detached_candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
+    "execution_tree": "56aaa41f38791c1fbaab9a1ad353a2810992d6f2",
+    "outcome": "EXACT_TRANSITION_DIAGNOSTIC_BOUND_HELD_NO_EXECUTION",
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
+      "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
+      "start_line": 2174,
+      "end_line": 2176
+    },
+    "verification": {
+      "status": "DETACHED_EXACT_BOUND_AWAITING_FRESH_EXECUTION_AUTHORITY",
+      "operation_id": "C5-P1-P4-TRANSITION-20261130",
+      "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
+      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
+      "tree": "56aaa41f38791c1fbaab9a1ad353a2810992d6f2",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+      "driver_blob": "39ab23497f33555dedf27f9e09f43b8005b1e9f8",
+      "regression_blob": "e7c9f45a8d957d27eb79610bbbe77414fea1be42",
+      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+      "original_p1_spec_blob": "a6427c3e24df2cbad366d335d063c7966fc6f50d",
+      "original_p4_spec_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
+      "generated_test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
+      "draft": {
+        "path": "docs/C5_P1_P4_TRANSITION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "b790290765898eb26a16f6f01275c91961d1931b"
+      },
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+        "activation_message": "ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]",
+        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+      },
+      "bounds": {
+        "jobs": 1,
+        "profiles": [
+          "ubuntu-24.04"
+        ],
+        "job_minutes_each": 80,
+        "aggregate_job_minutes": 80,
+        "source_build_seconds_each": 3240,
+        "build_process_seconds_each": 3300,
+        "remaining_functional_seconds_each": 1800,
+        "focused_collection_seconds": 180,
+        "focused_execution_seconds": 180,
+        "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
+        "replacements": 0,
+        "transfer_retries_direct": 0,
+        "app_direct_gets": 77,
+        "app_direct_bytes": 126400985,
+        "builder_direct_gets_including_redirects": 10,
+        "builder_direct_archive_max_bytes": 38532016,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_max_bytes": 155231488,
+        "source_git_fetches": 2,
+        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
+        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+        "apt_total_seconds": 240,
+        "apt_update_seconds_max": 180,
+        "apt_download_seconds_each_max": 60,
+        "apt_https_timeout_seconds": 15,
+        "apt_download_packages_max": 2,
+        "apt_archive_bytes_each_max_after_download": 1048576,
+        "driver_seconds": 4500,
+        "app_archive_uses": 80,
+        "app_accepted_max_bytes": 165099497,
+        "browser_collection_seconds": 60,
+        "browser_execution_seconds": 900,
+        "browser_cases": 15,
+        "windows_jobs": 0,
+        "attempts": 1,
+        "fonts": 0,
+        "full_regression": 0,
+        "scope": "One Linux attempt-1 diagnostic; 2 original P1 Export then guarded fixture relocation then 13 original P4 real HTTP cases. Same mandatory pinned native Pillow build, Stage A 19-case gate, reviewed Python graph, 30 npm archives, Chrome integrity/credits and existing pre-use checks. No unrelated Stage B regressions, fonts, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. All command limits subordinate to 75-minute driver and 30-minute post-build limits, and 80-minute hosted job timeout. No new acceptance credit.",
+        "browser_suites": 2,
+        "browser_collection_seconds_each": 60,
+        "browser_execution_seconds_each": 900,
+        "browser_collection_seconds_aggregate_max": 120,
+        "browser_execution_seconds_aggregate_max": 1800
+      },
+      "approval": "NOT_GRANTED",
+      "runs": 0,
+      "verification": "13 exact-source connector checks passed: four QA paths only, exact original 2+13 case names and blobs, original selector/exclusion, strict Linux transition CLI argument, exact order and relocation before P4 collection, mandatory Stage A/B preparation sequence and native recheck, exact source/disposition/manifest pins, prior generated test bytes and zero candidate runs. Correction helper and bounded failure reporter byte-identical to reviewed inputs; disposition differs only in source and generation. Original acceptance parser retained. Prior 13/13 generated correction tests are historical; no new candidate runtime test or hosted execution.",
+      "qualification": "Diagnostic only; no formal Linux acceptance, no equivalence or credit. On failure retain bounded case/category/line or safe P1 title hash, stop; no retry. Success only confirms P1-to-P4 transition; original consolidated Linux terminal receipt and Windows equivalence remain mandatory."
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1567,7 +1757,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "95 consumed approvals preserved; explicit exact transition preparation only, no hosted execution or restricted acquisition.",
+    "guards": "95 consumed approvals, zero pending runs/operations. Exact detached P1 Export to P4 diagnostic held; fresh exact execution authority required. No hosted execution, acquisition, replay, retries, product integration, native product/model/installer/owner-device work or phase advance. HDP held.",
     "last_consumed": {
       "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "scope": "Targeted P4 diagnostic PASS 13/13, consumed/disarmed; no replay",
@@ -1757,11 +1947,15 @@
       {
         "sha": "81eba471a933135037a4a90d0ee81a0e12f96926",
         "scope": "Exact two-path disarmed P1-to-P4 QA fixture isolation correction; 13/13 generated disposable stdlib methods passed on exact helper/guard projections and test bytes. Actual browser transition untested; no execution authority."
+      },
+      {
+        "sha": "7469c80362a736fe19ef667a0d57c0ad40435835",
+        "scope": "Exact four-path transition diagnostic binding on verified fixture correction; original P1 Export 2 and P4 13 cases, mandatory pre-use safeguards and bounded failure reporting; held draft, source checks only, no execution authority."
       }
     ]
   },
   "remaining_risks": [
-    "Targeted P4 diagnostic 46374612554 PASS 13/13; earlier full 46367451704 failed final P4 without retained details. Source-confirmed shared P1/P4 fixture defect corrected in detached 81eba471; 13/13 generated disposable controls passed, actual HTTP transition not run, historical assertion identity unknown. Fresh exact bounded execution binding/approval required.",
+    "Original full Linux 46367451704 final P4 failure identity unknown; targeted P4 46374612554 passed 13/13. Shared fixture defect corrected in 81eba471 (generated 13/13). Exact transition 7469c803 prepared and held; no hosted validation. Fresh exact approval required. Full Linux acceptance and Windows shared-source equivalence remain open.",
     "Original full Linux terminal acceptance and Windows source equivalence open. Earlier Windows hosted profile PASS retained at e600961a; diagnostic 46365943505 passed 32/32. Latest Linux run passed APT, Pillow, 66 focused, 1435 backend (6 skipped), 167 Node, Rust and five browser suites; no full receipt. Shared product route/test and harness changes must be adjudicated. Previous failures retained in exact prior state.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
@@ -1808,6 +2002,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
+        "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
+        "start_line": 2174,
+        "end_line": 2176
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
