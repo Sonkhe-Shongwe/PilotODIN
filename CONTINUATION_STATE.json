@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-P4-SHARED-FIXTURE-EVIDENCE-20261130",
-    "parent_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
-    "previous_snapshot_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
-    "scope": "Read-only source evidence reconciliation and documentation checkpoint; no candidate or execution.",
-    "state": "RECONCILED",
+    "operation_id": "C5-P4-FIXTURE-ISOLATION-PREP-20261130",
+    "parent_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
+    "previous_snapshot_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
+    "scope": "Write-ahead: owner-approved disarmed narrow QA fixture isolation preparation only.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
-      "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
-      "start_line": 2158,
-      "end_line": 2160
+      "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+      "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+      "start_line": 2162,
+      "end_line": 2164
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Source-confirmed shared real-HTTP fixture isolation defect: P1 export commits projects into the persistent home; P4 expects an empty catalogue. Strong probable explanation of original Linux command 192 failure, but original assertion identity unavailable. Exact finite QA correction preparation requires owner decision; original full Linux acceptance and Windows shared-source equivalence remain open.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Explicit owner decision to permit narrow QA-only P1-to-P4 fixture isolation correction preparation, retaining exact guarded run home, prior synthetic fixture custody, intra-suite restart persistence, original tests and failure evidence. No restricted execution without fresh exact bound approval.",
+    "blocker": null,
+    "next_action_kind": "PREPARE",
+    "next_action": "Prepare detached disarmed QA-only isolation correction at P1-export-to-P4 boundary and execute generated standard-library disposable controls only. No hosted execution or acquisition.",
     "after": [
       "On explicit scope approval, prepare the smallest disarmed QA-driver correction and verify generated disposable isolation/refusal controls; no new product candidate or acceptance changes.",
       "Obtain separately authorised bounded transition validation, adjudicate shared-source equivalence, then original full Linux terminal acceptance and C5 integration/closure if qualified. D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+        "start_line": 2162,
+        "end_line": 2164
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
@@ -1236,7 +1243,14 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Targeted routine preparation only; restricted execution held pending exact approval. No blanket resumption of old approvals or other work."
+      "current_scope": "Explicit owner resumption for narrow P1-to-P4 QA correction preparation and generated disposable controls only; all other halt restrictions retained, no hosted execution or restricted acquisition.",
+      "fixture_isolation_authority": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+        "start_line": 2162,
+        "end_line": 2164
+      }
     },
     "windows_hosted_pass": {
       "job_id": 141481308715,
@@ -1432,23 +1446,24 @@
     }
   },
   "operation": {
-    "id": "C5-P4-SHARED-FIXTURE-EVIDENCE-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
-    "scope": "Documentation-only evidence checkpoint explicitly requested; no code or workflow change.",
+    "id": "C5-P4-FIXTURE-ISOLATION-PREP-20261130",
+    "state": "PREPARED",
+    "starting_sha": "aa40f982eed95a800b1f2aa4e556c353b02e2a0a",
+    "scope": "Detached QA-only fixture isolation correction and generated disposable standard-library tests, explicitly no hosted or acquisition.",
     "intended_paths": [
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+      "qa/c5_managed_dev/functional_regression.py",
+      "qa/c5_managed_dev/test_browser_fixture_isolation.py"
     ],
-    "reconcile_before_retry": false,
-    "outcome": "SOURCE_ISOLATION_DEFECT_CONFIRMED; HISTORICAL_FAILURE_IDENTITY_UNKNOWN; CORRECTION_HELD_FOR_OWNER_DECISION",
-    "receipt": {
+    "authority_ref": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
-      "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
-      "start_line": 2158,
-      "end_line": 2160
-    }
+      "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+      "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+      "start_line": 2162,
+      "end_line": 2164
+    },
+    "expected_evidence": "Exact candidate parent/diff/blobs, generated fixture preservation/refusal controls, no CI, live documentation-only checkpoint.",
+    "recovery": "Inspect detached candidate and live branch before retry; do not replay or activate any workflow.",
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1496,7 +1511,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "95 consumed/disarmed reservations, zero pending runs/operations. Targeted P4 PASS 13/13; confirmed shared fixture isolation defect in failed candidate, probable but unproven historical failure identity. Owner decision required for finite QA correction preparation. No new candidate, extra job, replay or full regression; HDP held. Prior restrictions preserved; no owner-device, installer, native product/model, release or phase advance.",
+    "guards": "Explicit narrow fixture-isolation QA preparation and generated disposable verification allowed; no hosted execution or restricted acquisition. 95 consumed/disarmed approvals remain unavailable; other restrictions unchanged.",
     "last_consumed": {
       "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "scope": "Targeted P4 diagnostic PASS 13/13, consumed/disarmed; no replay",
@@ -1733,6 +1748,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
+        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
+        "start_line": 2162,
+        "end_line": 2164
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
