@@ -1,5 +1,7 @@
 # PilotODIN Build D: Unified Studio
 
+**Naming clarification:** historical Build D (Unified Studio) is not current P4 Package D (D1/D2 integrated desktop verification). Follow [current state](CONTINUATION_STATE.json) and [Package D1 requirements](docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md); do not execute historical installation or migration instructions by default.
+
 > **Historical Build D guide.** Use the [session handoff](docs/SESSION_HANDOFF_CURRENT.md) for the active checkout and the [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) for native testing and packaging.
 
 This is a **source-code release**, not a signed Windows installer. Build D updates Build C without replacing your saved local projects or the existing analytical engine.

@@ -1,5 +1,7 @@
 # PilotODIN P4 Local analytics implementation plan
 
+**Current direction (30 November 2026):** retain the original physical 8 GB offline/coexistence acceptance and all dated Qwen evidence. The [Universal Local AI directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#28-november--universal-local-ai-directive) governs proposed Granite/Liquid evaluation; neither is qualified or adopted, and an explicit successor mapping remains necessary. C5 closed; D and physical checks held. [Live state](../CONTINUATION_STATE.json) owns the next action.
+
 **18 November 2026 checkpoint.** The owner agreed to improve Ask ODIN's Local analytics first and evaluate additional model components only if they improve measured results. The native median and filter-changing follow-up have scoped owner acceptance. The physical offline retest remains paused under ordinary laptop conditions. [P4 scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) · [Headroom decision](#ordinary-laptop-memory-and-offline-inference)
 
 ## Current evidence

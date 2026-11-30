@@ -1,4 +1,6 @@
 # PilotODIN | C5 standard-tool stopping decision and D1 requirements
+
+**Historical stopping decision:** C5 subsequently closed through the approved matched profiles, targeted evidence reconciliation and source promotion. See [closure](./C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json). Earlier C5 blockers below are historical, not a new work order. D1/D2 remain 0/2 and held pending explicit direction; original D1 requirements and D2/G2 decision remain applicable.
 27 November 2026. Parent 5bcb18b07ed314f3498ecf4ebe78e292bcb2a005. C5 standalone A remains blocked, no new execution authority. Reconciled zero queued/in-progress jobs. Do not create another verifier or alternate runtime.
 
 ## Concrete new evidence

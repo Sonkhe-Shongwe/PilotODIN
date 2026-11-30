@@ -1,5 +1,7 @@
 # PilotODIN | Agent entry point (continuation v2)
 
+**Post-C5 routing:** C5 is closed in scoped development/source evidence. Read live state for the current halt and Package D decision; the fixed C5 scope is retained as historical completed governance, not a repeatable work queue. The documentation audit does not authorise D preparation or execution.
+
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
 0. **Owner-directed halt takes priority.** If `task.owner_directed_halt` is active, generic `next` does not resume engineering, candidate preparation, CI, approval solicitation or phase advancement. Explicitly requested documentation/read-only work is permitted without lifting the halt. Explicit owner resumption and applicable execution approvals remain separate.

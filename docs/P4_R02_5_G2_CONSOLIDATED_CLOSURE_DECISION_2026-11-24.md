@@ -1,5 +1,7 @@
 # G2 consolidated closure-readiness decision
 
+**30 November 2026 routing:** C5 is now closed at 8/8; D2/G2 is still BLOCKED. The eleven blockers, subsequent feasibility NO-GO, original operation counts and required independent evidence remain binding. See [live state](../CONTINUATION_STATE.json), [D1 requirements](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [post-C5 audit](./DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md). No new proof method or native execution approved.
+
 24 November 2026. Controlling execution decision following the owner's instruction to freeze scope, resolve all eleven blockers together, and make a definitive closure decision. This document supersedes the proposed G2.26/G2.27 diagnostic sequence. It is not native approval, a change to an acceptance criterion, or permission to move to G3/P5.
 
 ## Authoritative evidence

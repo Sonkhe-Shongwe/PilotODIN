@@ -1,5 +1,7 @@
 # PilotODIN | D1 production-equivalent disposable journey requirements
 
+**Current boundary (30 November 2026):** [Formal C5 closure](./C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json); C5 8/8, source 15/17, D 0/2, P4 14/20. The requirements below are retained from the 27 November review, not a new execution grant. The earlier C5 runner-blocker exception is historical. D1 readiness review is the recommended next decision; no native launch, build, installation, acquisition, model execution, owner data, OS change, or D2 evidence-method change authorised. [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remains binding; verify exact current source identities before approved execution. [live state](../CONTINUATION_STATE.json); [Post-C5 audit](./DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md).
+
 27 November 2026. Parent 2006718ad2e67d704eab386551dbd3a1150210ff. Independent D1 requirements preparation only under the narrow runner-blocker sequencing exception 082b7431644723ed009a290bb6949771f868b15d. C5 remains blocked; no D source closure, phase advance, build, packaging, native execution, model operation, owner access, OS changes, new evidence method or execution approval. This is a finite requirements deliverable, not a new workstream or diagnostic harness.
 
 ## Exact source-derived production contract
