@@ -1,11 +1,38 @@
-name: C5 staged pipeline source regression (disarmed)
+# HELD DRAFT ONLY; not a live workflow. Replace the single repeated write-ahead placeholder with the verified approved PREPARED checkpoint SHA only after fresh owner approval and trigger review. No activation authority.
+# One-use Linux-only Standard Development Mandate; retain prior Windows PASS at its original source; source equivalence unresolved, no replay.
+name: C5 corrected original consolidated Linux validation
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "81eba471a933135037a4a90d0ee81a0e12f96926"
+  C5_EXECUTION_SOURCE_SHA: "d8d1439a085145cf80f05abe84a1a8f25330b974"
+  C5_GENERATION: "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
-    runs-on: windows-2022
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '2f86aa0e8333706000c45a05c8e6e11f958aa698' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute corrected original consolidated Linux validation [C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "d8d1439a085145cf80f05abe84a1a8f25330b974"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build corrected Pillow and execute Linux profile
+        id: functional
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = 'd8d1439a085145cf80f05abe84a1a8f25330b974'
+          test "$(git rev-parse 'HEAD^{tree}')" = '4068e61428b43a7f767f76a00507529fa5e10b3f'
+          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test
