@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DEV-AI-01-MODEL-ROUTING-20261130",
-    "parent_sha": "64d68e69e70c279e96d6b87380c146459deb1cef",
-    "previous_snapshot_sha": "2fb67de4beac976e1dfd5c2889b7b8504186716f",
-    "scope": "Reconcile actual Granite inference, quality failure and PermissionError; disarm",
-    "state": "RECONCILED",
+    "operation_id": "P4-DEV-AI-01-QUALITY-20261130",
+    "parent_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
+    "previous_snapshot_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
+    "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
+    "state": "PREPARED",
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
-      "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+      "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
     }
   },
   "product": {
@@ -146,14 +146,14 @@
     }
   },
   "task": {
-    "id": "P4-DEV-AI-01-MODEL-ROUTING-20261130",
-    "status": "BLOCKED",
-    "scope": "DEV-AI-01 routing resolved; exact runtime/model loaded and real evaluation completed; qualification failed.",
-    "blocker": "Strict quality 0/5 and planner 0/4; PermissionError during/after finalisation, exact location unreported. No qualifying evidence or independent settlement; one-use grant consumed.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Authorise targeted quality/response-contract and finalisation correction preparation, with bounded synthetic-only mismatch diagnostics and one fresh DEV-AI-01 batch if desired; preserve scoring and bounds. No automatic retry, no further routing readiness.",
+    "id": "P4-DEV-AI-01-QUALITY-20261130",
+    "status": "PREPARED",
+    "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
+    "blocker": "",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact one-use candidate after workflow validation; original source and new synthetic tests gate acquisition; reconcile terminal evidence and disarm.",
     "after": [
-      "Evaluate actual mismatch categories and correct proven contract/cleanup defects; retain candidate selection as conditional.",
+      "Assess actual response mismatch categories and exact finalisation result; qualify only on unchanged gates.",
       "Production acceptance unchanged."
     ],
     "read": [
@@ -385,6 +385,15 @@
       {
         "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
         "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+        "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
       }
     ],
     "last_functional_execution": {
@@ -1401,7 +1410,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Routing-corrected DEV-AI-01 one-use grant consumed; adopted development policy remains; further restricted work held.",
+      "current_scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1421,7 +1430,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DEV_AI_01_REAL_INFERENCE_QUALITY_FAILURE_DISARMED",
+      "current_disposition": "DEV_AI_01_QUALITY_CORRECTION_APPROVED_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3488,33 +3497,43 @@
         ],
         "finalisation": "PERMISSION_ERROR_EXACT_OPERATION_UNKNOWN"
       }
+    },
+    "dev_ai_01_quality_batch": {
+      "state": "APPROVED_PREPARED",
+      "qa_commit": "c7715858834d6aceb9f492660b6c868961f4759c",
+      "qa_tree": "851435fcb47f68b749830023c6c998bee75a1bd0",
+      "write_ahead": {
+        "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+      },
+      "prior_terminal": {
+        "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
+        "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+      },
+      "credit": 0
     }
   },
   "operation": {
-    "id": "P4-DEV-AI-01-MODEL-ROUTING-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "2f493acdf1220db35d0a9bd52bdf1e52265c8abc",
-    "scope": "One routing-corrected fresh batch; proceed to unchanged evaluation if gates pass; reconcile/disarm; no retry.",
+    "id": "P4-DEV-AI-01-QUALITY-20261130",
+    "state": "PREPARED",
+    "starting_sha": "abe1e94b73586d408cf5808b6199fbbf3324c081",
+    "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
     "intended_paths": [
       ".github/workflows/p4-dev-ai-01-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "2e008360af040d4b59eb71a278b774123fc27df6",
-      "anchor": "30-november-2026--owner-authorises-model-routing-correction-and-one-use-dev-ai-01"
+      "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+      "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "One routing-corrected fresh batch; proceed to unchanged evaluation if gates pass; reconcile/disarm; no retry.",
+    "expected_evidence": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
     "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
-    "reconcile_before_retry": false,
+    "reconcile_before_retry": true,
     "receipt": {
-      "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
-      "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
-    },
-    "outcome": "REAL_INFERENCE_COMPLETED_QUALITY_0_OF_5_PLANNER_0_OF_4_PERMISSION_ERROR_CONSUMED_DISARMED",
-    "activation_sha": "64d68e69e70c279e96d6b87380c146459deb1cef",
-    "run_id": 46487343316,
-    "job_id": 142090340682
+      "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3541,6 +3560,23 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-DEV-AI-01-QUALITY-20261130",
+        "state": "APPROVED",
+        "scope": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
+        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+          "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
+        },
+        "reconcile_before_retry": true,
+        "reserved_operation": "P4-DEV-AI-01-QUALITY-20261130",
+        "write_ahead": {
+          "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+          "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+        }
       }
     ],
     "consumed_disarmed_count": 109,
@@ -4122,6 +4158,10 @@
       {
         "sha": "70a95abc6978ee508a110c6b25b0c5f95ba79674",
         "scope": "Exact routing-only DEV-AI-01 QA candidate; no product adoption."
+      },
+      {
+        "sha": "c7715858834d6aceb9f492660b6c868961f4759c",
+        "scope": "Exact targeted DEV-AI-01 QA-only candidate; no product adoption."
       }
     ]
   },
@@ -4327,6 +4367,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "2e008360af040d4b59eb71a278b774123fc27df6",
         "anchor": "30-november-2026--owner-authorises-model-routing-correction-and-one-use-dev-ai-01"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+        "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
       }
     ],
     "knowledge": [
@@ -4787,6 +4832,10 @@
       {
         "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
         "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
       }
     ],
     "archive": {
