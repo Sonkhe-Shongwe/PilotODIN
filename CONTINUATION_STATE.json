@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
-    "parent_sha": "9cc35a23c2382dd60578f934ac7cdf9bd5e450ec",
-    "previous_snapshot_sha": "9cc35a23c2382dd60578f934ac7cdf9bd5e450ec",
-    "scope": "Write ahead exact owner-approved one-use corrected targeted integration execution; no job issued yet.",
-    "state": "PREPARED",
+    "parent_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+    "previous_snapshot_sha": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+    "scope": "Record single exact activation and observed job; terminal reconciliation and disarm pending.",
+    "state": "ISSUED",
     "receipt": {
-      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+      "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
     }
   },
   "product": {
@@ -130,16 +130,20 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 3: owner-approved exact one-attempt corrected integration validation.",
-    "blocker": "",
-    "next_action_kind": "EXECUTE_EXACT_APPROVED",
-    "next_action": "Activate exact approved draft once using fresh write-ahead commit binding; reconcile observed run then terminal evidence and disarm. No retry/promotion.",
+    "blocker": "Terminal job result and evidence not yet available; no completion credit.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Inspect exact run 46424823473 and job 141868977186 at terminal state; reconcile actual test/guard/settlement evidence and restore original disarmed workflow with non-force expected HEAD. No retry or promotion.",
     "after": [
       "On explicit exact execution approval, reconcile current HEAD and pending operations, bind fresh write-ahead SHA, execute at most one attempt, reconcile terminal result and disarm.",
       "Only on qualifying original eight-row evidence and separate exact promotion authority, reconcile source promotion and formal C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+        "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+      },
       {
         "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
@@ -2399,7 +2403,7 @@
       }
     },
     "corrected_targeted_integration": {
-      "status": "APPROVED_WRITE_AHEAD_PREPARED",
+      "status": "ISSUED_PENDING_TERMINAL",
       "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
       "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
       "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
@@ -2447,8 +2451,8 @@
         "apt_archive_bytes_each_max_after_download": 1048576,
         "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
       },
-      "approval": "APPROVED_ONE_ATTEMPT",
-      "runs": 0,
+      "approval": "ISSUED_UNAVAILABLE_FOR_REUSE",
+      "runs": 1,
       "execution_authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
@@ -2457,12 +2461,24 @@
       "write_ahead": {
         "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
-      }
+      },
+      "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+      "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+      "activation_workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
+      "run_id": 46424823473,
+      "job_id": 141868977186,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+        "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+      },
+      "observed_status": "in_progress",
+      "observed_job_status": "in_progress"
     }
   },
   "operation": {
     "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "9cc35a23c2382dd60578f934ac7cdf9bd5e450ec",
     "scope": "One exact corrected integration CI attempt; no retry, promotion or phase.",
     "intended_paths": [
@@ -2483,9 +2499,15 @@
     "recovery": "Inspect exact activation commit, workflow blob and run/job identity before any further action. If unknown, no replay. On terminal outcome reconcile logs and disarm exact owned workflow non-force expected HEAD.",
     "reconcile_before_retry": true,
     "receipt": {
-      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
-    }
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+      "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+    },
+    "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+    "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+    "workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
+    "run_id": 46424823473,
+    "job_id": 141868977186,
+    "attempt": 1
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2515,7 +2537,7 @@
       },
       {
         "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
           "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
@@ -2555,7 +2577,11 @@
           "apt_download_packages_max": 2,
           "apt_archive_bytes_each_max_after_download": 1048576,
           "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
-        }
+        },
+        "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+        "run_id": 46424823473,
+        "job_id": 141868977186,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 99,
@@ -2577,7 +2603,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "99 consumed/disarmed unchanged; exact one attempt reserved under explicit owner approval, not yet issued. No other CI, retry, promotion, phase or release.",
+    "guards": "99 prior consumed/disarmed; one corrected targeted attempt issued, unavailable for reuse, pending terminal reconciliation and disarm. No retry, promotion, phase or release.",
     "last_consumed": {
       "id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
       "scope": "Single targeted Linux integration attempt failed; no retry; original disarmed workflow restored.",
@@ -2632,7 +2658,16 @@
       "execution": "NOT_AUTHORISED"
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46424823473,
+      "sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+      "status": "IN_PROGRESS",
+      "scope": "One approved corrected targeted Ubuntu 24.04 regression; attempt 1.",
+      "job_id": 141868977186,
+      "attempt": 1
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2829,7 +2864,7 @@
     ]
   },
   "remaining_risks": [
-    "C5 row 8 open; corrected source be39fee1726bea24a15eb94cbbae275434373c2b and exact held minimal regression draft c21836cf6125fab5b57ca973a7895e31e11c61e9 prepared; actual affected application, remaining frontend/browser, guard and terminal settlement evidence unexecuted. Separate exact execution and revised-source promotion approval required. Preserve prior failure and passing scoped observations.",
+    "C5 row 8 open; exact corrected targeted CI attempt 1 issued, run 46424823473, job 141868977186. Terminal application and settlement evidence pending. No retry/promotion. Previous failure and paired evidence retained.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2905,6 +2940,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+        "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+      },
       {
         "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
