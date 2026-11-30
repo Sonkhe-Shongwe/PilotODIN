@@ -6,14 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
-    "parent_sha": "62edfda937f3f522025e587d4da982b8145e795a",
-    "previous_snapshot_sha": "62edfda937f3f522025e587d4da982b8145e795a",
-    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
-    "state": "ISSUED",
+    "parent_sha": "bdcc35a265fe040a44b503fcc6cc738eb108b879",
+    "previous_snapshot_sha": "bdcc35a265fe040a44b503fcc6cc738eb108b879",
+    "scope": "Terminal reconciliation of one authorised runtime archive inspection attempt; zero bytes due to DNS failure.",
+    "state": "RECONCILED",
     "receipt": {
-      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
-      "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+      "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+      "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
     }
   },
   "product": {
@@ -148,11 +147,11 @@
   },
   "task": {
     "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
-    "status": "PREPARED",
-    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
-    "blocker": "Granite exact immutable pointer/bytes and rights, runtime archive member/rights inventory, independent listener ownership/settlement and admitted execution route missing.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "One explicitly authorised acquisition/inspection only. Before any transfer verify exact write-ahead HEAD. After issuing, reconcile actual result, never retry. No execution.",
+    "status": "BLOCKED",
+    "scope": "One pinned runtime archive transfer attempt reconciled; no bytes received or static inspection possible.",
+    "blocker": "Analysis environment DNS failure; no runtime member/rights inventory, exact Granite pointer or independent listener settlement.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "No retries or further diagnostics under consumed approval. Obtain independently reviewable member/rights inventory or distinct owner-authorised one-time inspection in a suitable environment; exact Granite pointer and independent settlement remain required.",
     "after": [
       "Reconcile held evaluator and earlier Stage 1 against current source after exact inputs and rights; real listener provider and admitted bounded evaluation route still required.",
       "Separate exact one-attempt evaluation approval; no automatic model fallback or resource floor change.",
@@ -218,6 +217,10 @@
       {
         "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
         "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
       }
     ],
     "last_functional_execution": {
@@ -1234,7 +1237,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit one-use pinned runtime archive static inspection only; all other restrictions remain.",
+      "current_scope": "One-use runtime archive inspection attempted, now consumed/disarmed; all other restrictions remain.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1254,7 +1257,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "ONE_RUNTIME_ARCHIVE_INSPECTION_PREPARED",
+      "current_disposition": "RUNTIME_ARCHIVE_INSPECTION_BLOCKED_DNS_ZERO_BYTES",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2694,11 +2697,28 @@
       },
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "runtime_archive_inspection": {
+      "status": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES",
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      },
+      "write_ahead": "bdcc35a265fe040a44b503fcc6cc738eb108b879",
+      "attempts": 1,
+      "requests": 1,
+      "received_bytes": 0,
+      "observed_sha256": null,
+      "members_verified": false,
+      "private_archive_retained": false,
+      "execution": "NOT_AUTHORISED",
+      "retry": false,
+      "new_credit": 0
     }
   },
   "operation": {
     "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "62edfda937f3f522025e587d4da982b8145e795a",
     "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
     "intended_paths": [
@@ -2713,8 +2733,13 @@
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
     "expected_evidence": "Exact single acquisition result, actual received bytes/hash if available, bounded static inventory and rights disposition, cleanup; no source or workflow change.",
-    "recovery": "Potentially consumed from issuance; do not replay. Reconcile actual private analysis result or UNKNOWN; no retries. Publish terminal receipt and disarm one-use authority.",
-    "reconcile_before_retry": true
+    "recovery": "No replay. Read terminal receipt and preserve prior exact draft/requirements. New acquisition requires distinct explicit scope.",
+    "reconcile_before_retry": false,
+    "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES_GRANT_CONSUMED",
+    "receipt": {
+      "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+      "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2741,21 +2766,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
-        "state": "ISSUED",
-        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-        "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
-          "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
-        },
-        "reconcile_before_retry": true
       }
     ],
-    "consumed_disarmed_count": 102,
+    "consumed_disarmed_count": 103,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -2774,14 +2787,21 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "102 consumed/disarmed grants unchanged; C5 closed; D, E2/R06 and Granite preparation fulfilled only; no execution, acquisition, evidence-method adoption, promotion or phase authority.",
+    "guards": "103 consumed/disarmed grants; existing held historical mandate unchanged; runtime archive one-use grant consumed on zero-byte DNS failure; no replay, acquisition, execution, evidence-method adoption or phase authority.",
     "last_consumed": {
-      "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-      "scope": "One direct-package same-job targeted attempt failed on final receipt cap after all test and cleanup assertions; disarmed, no retry.",
+      "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+      "state": "CONSUMED_DISARMED",
+      "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
+      "owner_authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+        "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+      },
       "receipt": {
-        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
-        "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
-      }
+        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      },
+      "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES"
     },
     "paired_reconciliation": {
       "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
@@ -2947,6 +2967,23 @@
         "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
         "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
       }
+    },
+    "runtime_archive_inspection": {
+      "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+      "state": "CONSUMED_DISARMED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+        "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      },
+      "attempts": 1,
+      "received_bytes": 0,
+      "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES",
+      "retry_authorised": false
     }
   },
   "pending_runs": [],
@@ -3627,6 +3664,10 @@
       {
         "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
         "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
+        "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
       }
     ],
     "archive": {
