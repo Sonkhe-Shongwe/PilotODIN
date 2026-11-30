@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-CONTRACT-PREPARATION-20261130",
-    "parent_sha": "e309a253cf40cf15d2e42cac6e471ab450f601a7",
-    "previous_snapshot_sha": "487480c5e663c9b2735595aabf4573c8ace609b3",
-    "scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
-    "state": "RECONCILED",
+    "operation_id": "P4-DLA-V2-LIQUID-1-2B-PREPARATION-20261130",
+    "parent_sha": "d1a337d35e5e41241451ddb2bdbc36682d481cd9",
+    "previous_snapshot_sha": "d1a337d35e5e41241451ddb2bdbc36682d481cd9",
+    "scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
       "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
@@ -147,11 +147,11 @@
   },
   "task": {
     "id": "P4-DLA-V2-CANDIDATE-DECISION",
-    "status": "BLOCKED",
-    "scope": "Dormant shared request/response contract source prepared and locally synthetic-tested; candidate-specific native harness and approval next.",
+    "status": "PREPARED",
+    "scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
     "blocker": "No candidate qualified. Granite original 0/5 + 0/4, DLL disposal unresolved; Liquid exact rights/artifacts and native compatibility unverified. No native acquisition/execution approval.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Select one finite candidate-specific bounded comparison: Granite contract/root-cause experiment, or prioritised Liquid 1.2B/350M preparation. Bind exact artifacts, rights, original strict screen and separately scored constrained screen, resource limits and positive cleanup before explicit native authority. No unchanged retries or automatic additional model.",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Record exact candidate metadata, conditional rights and finite evaluation proposal; identify unresolved executable/cleanup gates; reconcile.",
     "after": [
       "Compare original and improved contract results separately; no gate substitution.",
       "Physical 8 GB measurement and explicit approval before model-specific admission or cutover.",
@@ -1203,7 +1203,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "DLA V2 source-only preparation complete; further native/model acquisition, execution and active product integration held pending separate explicit scope.",
+      "current_scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1223,7 +1223,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DLA_V2_SOURCE_PREPARED_SYNTHETIC_PASS_NATIVE_HELD",
+      "current_disposition": "LIQUID_1_2B_PREPARATION_ONLY",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3398,38 +3398,40 @@
         "native": "NOT_EXECUTED",
         "production_integration": "NOT_AUTHORISED",
         "credit": 0
+      },
+      "liquid_preparation": {
+        "state": "PREPARED",
+        "prior_receipt": {
+          "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+          "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
+        },
+        "authority": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
+          "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
+        }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-CONTRACT-PREPARATION-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "487480c5e663c9b2735595aabf4573c8ace609b3",
-    "scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
+    "id": "P4-DLA-V2-LIQUID-1-2B-PREPARATION-20261130",
+    "state": "PREPARED",
+    "starting_sha": "d1a337d35e5e41241451ddb2bdbc36682d481cd9",
+    "scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
     "intended_paths": [
-      "qa/p4_research/dla_v2_contract.py",
-      "tests/test_dla_v2_contract.py",
-      "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_1_2B.PROPOSED.json",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "056acd92bfe34f2377076cc52ac60b17a02be123",
-      "anchor": "30-november-2026--owner-authorises-universal-ai-v2-source-preparation"
+      "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
+      "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact recovered source references, bounded pure contract and synthetic tests; original scoring, product routing and all workflow definitions unchanged.",
-    "recovery": "Read live HEAD and candidate diff, inspect test evidence and reconcile; no native operations or replay.",
-    "reconcile_before_retry": false,
-    "receipt": {
-      "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
-      "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
-    },
-    "outcome": "DORMANT_SOURCE_PREPARED_21_OF_21_LOCAL_SYNTHETIC_TESTS_EXACT_GIT_BLOB_MATCH_NATIVE_HELD",
-    "source_blobs": {
-      "module": "696dc59e4a03b300edbbfbd9814dec4e12223409",
-      "tests": "fcf77ba29a68a1fe21d9158ab991f7c8165b0086"
-    }
+    "expected_evidence": "Exact publisher metadata, runtime-source references, conditional rights, finite disarmed comparison proposal and unresolved pre-use gates.",
+    "recovery": "Verify exact HEAD and prepared documents; no retry or activation.",
+    "reconcile_before_retry": true
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4261,6 +4263,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "056acd92bfe34f2377076cc52ac60b17a02be123",
         "anchor": "30-november-2026--owner-authorises-universal-ai-v2-source-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
+        "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
       }
     ],
     "knowledge": [
