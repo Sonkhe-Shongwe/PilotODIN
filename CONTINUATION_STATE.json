@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-APT-20261130",
-    "parent_sha": "f2e759a1981084bb28e5b74d4a170615a63b311b",
-    "previous_snapshot_sha": "f2e759a1981084bb28e5b74d4a170615a63b311b",
-    "scope": "Record explicit owner approval and exact Linux-only write-ahead reservation; no activation.",
-    "state": "PREPARED",
+    "parent_sha": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
+    "previous_snapshot_sha": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
+    "scope": "One exact approved Linux-only activation, outcome requires reconciliation.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
       "blob_sha": "ed3372dcf393c7880d7677c52c64d90e290cc5a5",
@@ -133,11 +133,11 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
-    "next_action_kind": "AGENT_EXECUTION",
-    "next_action": "Verify exact PREPARED write-ahead HEAD and activate once; one Linux job only, preserve Windows PASS; reconcile before retry.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile the exact Linux-only activation and actual job; preserve Windows PASS, disarm after terminal evidence, never replay.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
@@ -1449,7 +1449,7 @@
       }
     },
     "hosted_execution_binding": {
-      "status": "PREPARED_APPROVED_NOT_ISSUED",
+      "status": "ISSUED_RECONCILIATION_REQUIRED",
       "operation_id": "C5-HOSTED-LINUX-APT-20261130",
       "candidate": "4cc95337dbd84af875175a80a7619515517496ff",
       "tree": "03de1fa3f810e92d17e675ee2adeb3b4da2dfee4",
@@ -1473,8 +1473,9 @@
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "prior_template_blob": "5b06f615ad0e7307961aae75298c304c0502857e",
         "activation_message": "ci(c5): execute Linux-only authenticated APT validation [C5-HOSTED-LINUX-APT-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED",
-        "trigger": "One non-force push attempt 1, exact before/after/message, Linux job only"
+        "activation_parent": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
+        "trigger": "One non-force push attempt 1, exact before/after/message, Linux job only",
+        "activation_blob": "93208d879870e2894580c3c6a727d1a8c0e9ba7a"
       },
       "bounds": {
         "jobs": 1,
@@ -1504,7 +1505,7 @@
         "apt_download_packages_max": 2,
         "apt_archive_bytes_each_max_after_download": 1048576
       },
-      "approval": "OWNER_APPROVED_RESERVED",
+      "approval": "ISSUED_NO_REPLAY",
       "runs": 0,
       "windows_pass": {
         "job_id": 141481308715,
@@ -1938,7 +1939,7 @@
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-APT-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "f2e759a1981084bb28e5b74d4a170615a63b311b",
     "scope": "Owner-approved exact Linux-only standard APT, same-job Pillow source build and original C5 functional validation.",
     "intended_paths": [
@@ -1986,7 +1987,9 @@
     "activation_message": "ci(c5): execute Linux-only authenticated APT validation [C5-HOSTED-LINUX-APT-20261130]",
     "expected_evidence": "One exact Linux run/job, APT keyring/package receipts, source wheel and native features, original Stage A/B/browser/final regression and cleanup; preserve Windows PASS.",
     "recovery": "Inspect actual branch and exact run before retry; no replay or replacement. Disarm exact owned workflow on terminal reconciliation.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_parent": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
+    "workflow_blob": "93208d879870e2894580c3c6a727d1a8c0e9ba7a"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2016,7 +2019,7 @@
       },
       {
         "id": "C5-HOSTED-LINUX-APT-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "4cc95337dbd84af875175a80a7619515517496ff",
         "scope": "Exact one-use Linux-only hosted C5 standard APT and original functional validation within recorded finite bounds.",
         "owner_authority_ref": {
@@ -2027,7 +2030,7 @@
           "end_line": 2052
         },
         "reserved_operation": "C5-HOSTED-LINUX-APT-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -2055,7 +2058,9 @@
           "apt_https_timeout_seconds": 15,
           "apt_download_packages_max": 2,
           "apt_archive_bytes_each_max_after_download": 1048576
-        }
+        },
+        "activation_parent": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
+        "workflow_blob": "93208d879870e2894580c3c6a727d1a8c0e9ba7a"
       }
     ],
     "consumed_disarmed_count": 88,
