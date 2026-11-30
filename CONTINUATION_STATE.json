@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
-    "parent_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
-    "previous_snapshot_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
-    "scope": "Owner-supplied publisher pointer metadata intake; exact expected model bytes recorded, no acquisition or execution.",
+    "operation_id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
+    "parent_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
+    "previous_snapshot_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
+    "scope": "Consolidated Granite provenance, licensing and admission source review; current runtime redistribution no-go; no acquisition/execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
-      "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+      "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+      "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
+    "id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
     "status": "BLOCKED",
-    "scope": "Granite exact expected size and publisher SHA256 corroborated via owner-supplied raw pointer; runtime static inventory retained; admission held.",
-    "blocker": "Independent immutable-revision pointer binding, model licence/NOTICE and runtime OpenMP/MSVC use rights/selected backend inventory, independent listener/settlement and admitted evaluation route remain unresolved.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Obtain small immutable revision raw pointer and exact model licence/notice; reconcile runtime use rights and selected dynamic inventory. No model acquisition, repeat archive inspection or execution.",
+    "scope": "Exact upstream runtime workflow/release provenance and concrete rights blocker established. Granite expected identity retained; existing candidates held.",
+    "blocker": "Current Windows CPU archive OpenMP debug_nonredist redistribution excluded; use rights unresolved. Rights-cleared runtime route, exact immutable model pointer/notices and independent settlement required.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Select finite rights-cleared runtime route: recommend same-revision CPU-only no-OpenMP/no-RPC/no dynamic backend source-build preparation with exact build inputs/rights; no build/acquisition/execution under this grant. Supply immutable model pointer and notice evidence when available. No repeated diagnostics.",
     "after": [
-      "After exact input provenance and rights, reconcile held Stage 1/evaluator and safe independent settlement route for separately authorised bounded evaluation.",
-      "Package D, G2, R06, Gate C, physical acceptance and all release holds unchanged."
+      "After separately scoped rights-cleared runtime input/build preparation and approval, obtain exact compatible inventory, reconcile existing Stage 1/evaluator and independent settlement; separately approve any evaluation.",
+      "Physical R03.3/R03.4, D1/D2, R06, G2, Gate C and all original acceptance/release holds unchanged."
     ],
     "read": [
       {
@@ -163,7 +163,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0"
+        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -199,7 +199,7 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "d161692ee641ecf6da894783457579b25e2f0f4b"
+        "blob_sha": "6ce4a5e734fc205870167dac7a0997de807fb6f0"
       },
       {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
@@ -228,6 +228,10 @@
       {
         "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
         "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
       }
     ],
     "last_functional_execution": {
@@ -1244,7 +1248,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Read-only owner-supplied publisher pointer evidence intake complete; no execution or further acquisition.",
+      "current_scope": "Consolidated provenance/licensing/admission review complete at source/metadata scope only; no acquisition or execution.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1264,7 +1268,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "GRANITE_EXPECTED_SIZE_RECORDED_ADMISSION_HELD",
+      "current_disposition": "CURRENT_RUNTIME_REDISTRIBUTION_NO_GO_ALTERNATIVE_ROUTE_DECISION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1284,6 +1288,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
         "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+      },
+      "granite_admission_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
+        "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
       }
     },
     "windows_hosted_pass": {
@@ -2762,29 +2771,67 @@
       "model_admitted": false,
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "granite_admission_review": {
+      "status": "PARTIAL_CURRENT_RUNTIME_REDISTRIBUTION_NO_GO",
+      "receipt": {
+        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      },
+      "model": {
+        "expected_bytes": 222662560,
+        "sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
+        "revision_binding_verified": false,
+        "notices_verified": false
+      },
+      "runtime": {
+        "archive_identity_verified": true,
+        "source_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+        "release_workflow_blob": "968d2d4b7e41bbaf8d53c955d53d9a6fd03c6bc8",
+        "upstream_release_run": 31369999815,
+        "upstream_windows_cpu_x64_job": 93505343659,
+        "openmp_origin": "VS2026 Enterprise MSVC 14.51.36231 debug_nonredist/x64/Microsoft.VC145.OpenMP.LLVM",
+        "redistribution": "NO_GO_ON_AVAILABLE_EVIDENCE",
+        "internal_use": "UNRESOLVED",
+        "admitted": false
+      },
+      "alternative": {
+        "status": "PROPOSED_ONLY",
+        "source_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+        "profile": "CPU only; no OpenMP/RPC/dynamic backend; explicit x64 baseline; build inputs and rights not yet bound"
+      },
+      "existing_candidates": [
+        "a35e92936c95cebf33e4062863944c3fd92b6b4f",
+        "49bdd57416754ee2c6670a2b96e0a143ff342523"
+      ],
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-GRANITE-OWNER-POINTER-20261130",
+    "id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "b9b6b7a4783f8eeb6c42f25e9e11ee1c1b4dfe28",
-    "scope": "Read-only owner-provided publisher pointer and earlier metadata reconciliation.",
+    "starting_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
+    "scope": "Consolidated text/source-only Granite provenance/licensing/admission disposition.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md"
+      "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md"
     ],
     "authority_ref": {
-      "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
-      "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
+      "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact expected metadata recorded; no acquisition, execution, score or approval change.",
-    "recovery": "Retain historical pointer provenance limitations; no replay or inferred model admission.",
+    "expected_evidence": "Concrete upstream workflow/job and rights finding, four documentation paths only; existing source and approvals preserved.",
+    "recovery": "Read exact terminal receipt; no replay or generic diagnostics; distinct decision required for alternative build preparation.",
     "reconcile_before_retry": false,
-    "outcome": "EXACT_EXPECTED_BYTES_RECORDED_ADMISSION_HELD",
+    "outcome": "CURRENT_ARCHIVE_REDISTRIBUTION_NO_GO_REPLACEMENT_PROPOSED_ONLY",
     "receipt": {
-      "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
-      "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+      "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+      "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
     }
   },
   "authority": {
@@ -2833,7 +2880,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "103 consumed/disarmed grants; existing held historical mandate unchanged; runtime archive one-use grant consumed on zero-byte DNS failure; no replay, acquisition, execution, evidence-method adoption or phase authority.",
+    "guards": "103 consumed/disarmed grants unchanged; current runtime archive redistribution no-go and use held; alternative proposed only; no acquisition, build, execution, evidence-method adoption, integration or phase authority.",
     "last_consumed": {
       "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
       "state": "CONSUMED_DISARMED",
@@ -3030,6 +3077,19 @@
       "received_bytes": 0,
       "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES",
       "retry_authorised": false
+    },
+    "granite_admission_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Consolidated provenance/licensing/admission review only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
+        "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      }
     }
   },
   "pending_runs": [],
@@ -3370,6 +3430,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
         "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
+        "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
       }
     ],
     "knowledge": [
@@ -3722,6 +3787,10 @@
       {
         "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
         "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
       }
     ],
     "archive": {
