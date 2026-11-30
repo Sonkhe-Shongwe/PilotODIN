@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130",
-    "parent_sha": "32cb1e30f331a3b6042f6371bcdafba127afe8a9",
-    "previous_snapshot_sha": "32cb1e30f331a3b6042f6371bcdafba127afe8a9",
-    "scope": "Record explicit owner approval and exact corrected browser-only one-use reservation.",
-    "state": "PREPARED",
+    "parent_sha": "8419d4013e2096e0a9eb97ab636636b6f6fdb563",
+    "previous_snapshot_sha": "fcaeda97def6690ccfcbfb650729b6867369fd4b",
+    "scope": "Record issued corrected one-use browser diagnostic and observed run/job; no replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f42ef7100922c2803951037a72e7ec243f32de13",
-      "anchor": "30-november--owner-approves-corrected-browser-only-diagnostic",
-      "start_line": 2106,
-      "end_line": 2108
+      "blob_sha": "0fb11ac0bd5be5fbab5efe51e5482b6d16b9862e",
+      "anchor": "30-november--corrected-browser-only-diagnostic-issued-and-observed",
+      "start_line": 2110,
+      "end_line": 2112
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "None for exact approved activation; diagnostic runtime unverified.",
-    "next_action_kind": "AGENT_EXECUTION",
-    "next_action": "Verify exact PREPARED HEAD and activate one corrected browser-only Linux job once, reconcile and disarm. No replay or additional job.",
+    "blocker": "Corrected browser diagnostic job in progress; runtime result and root cause not yet available.",
+    "next_action_kind": "AGENT_RECONCILIATION",
+    "next_action": "Inspect exact run 46363055526 and Linux job 141662366890 attempt 1. Reconcile terminal diagnostic evidence, disarm exact workflow, then prepare smallest correction based on actual evidence. No replay, additional job or acceptance substitution.",
     "after": [
       "Complete original Linux Stage A/B and final regression on exact authorised source, preserve Windows hosted PASS and resolve shared-source equivalence; reconcile/disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "0fb11ac0bd5be5fbab5efe51e5482b6d16b9862e",
+        "anchor": "30-november--corrected-browser-only-diagnostic-issued-and-observed",
+        "start_line": 2110,
+        "end_line": 2112
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f42ef7100922c2803951037a72e7ec243f32de13",
@@ -2509,7 +2516,7 @@
       }
     },
     "intercepted_browser_diagnostic_corrected": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "operation_id": "C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130",
       "candidate": "86142655b65cc4c0a6ca4ab754f49514109f6583",
       "parent": "059dbcbacd1e852f663831bf0e6f81ac0e529711",
@@ -2528,7 +2535,8 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute corrected browser-only diagnostic [C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+        "activation_parent": "fcaeda97def6690ccfcbfb650729b6867369fd4b",
+        "activation_blob": "1ea9739bedee658da0144173a90c62aecb832578"
       },
       "bounds": {
         "jobs": 1,
@@ -2555,8 +2563,8 @@
         "case_count": 32,
         "network_scope": "Pinned 30 registry.npmjs.org archives; existing exact Chrome conditional route; synthetic intercepted Vite loopback only, no external test data, real backend, owner data, artifacts or cache upload."
       },
-      "approval": "GRANTED_EXACT_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": {
         "offline": "16/16 synthetic standard-library unittest cases passed in disposable assistant sandbox; fake in-memory HTTP responses only, no real dependency fetch, browser, native compile or owner-device access; exact local tested blobs matched remote blobs. Invocation from module directory: python -B -m unittest -v test_browser_npm_acquisition.",
         "manifest": "All 30 real pinned npm rows checked for allowed filename, endpoint, size; exact total 31858348. Existing read_plan normalizes SHA512 for two Playwright rows; reviewed disposition and manifest checks retained.",
@@ -2576,12 +2584,23 @@
         "anchor": "30-november--owner-approves-corrected-browser-only-diagnostic",
         "start_line": 2106,
         "end_line": 2108
+      },
+      "activation_sha": "8419d4013e2096e0a9eb97ab636636b6f6fdb563",
+      "run_id": 46363055526,
+      "job_id": 141662366890,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "0fb11ac0bd5be5fbab5efe51e5482b6d16b9862e",
+        "anchor": "30-november--corrected-browser-only-diagnostic-issued-and-observed",
+        "start_line": 2110,
+        "end_line": 2112
       }
     }
   },
   "operation": {
     "id": "C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "32cb1e30f331a3b6042f6371bcdafba127afe8a9",
     "scope": "Owner-approved exact corrected browser-only diagnostic, no acceptance substitution.",
     "intended_paths": [
@@ -2625,7 +2644,20 @@
     "activation_message": "ci(c5): execute corrected browser-only diagnostic [C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130]",
     "expected_evidence": "One exact Linux attempt-1 job, dedicated npm bound, pinned Chrome checks, 32 original intercepted cases or bounded failure categories and case IDs, cleanup.",
     "recovery": "Reconcile exact run before any retry, no replay or replacement, disarm on terminal.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "8419d4013e2096e0a9eb97ab636636b6f6fdb563",
+    "prepared_sha": "fcaeda97def6690ccfcbfb650729b6867369fd4b",
+    "workflow_blob": "1ea9739bedee658da0144173a90c62aecb832578",
+    "run_id": 46363055526,
+    "job_id": 141662366890,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "0fb11ac0bd5be5fbab5efe51e5482b6d16b9862e",
+      "anchor": "30-november--corrected-browser-only-diagnostic-issued-and-observed",
+      "start_line": 2110,
+      "end_line": 2112
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2655,7 +2687,7 @@
       },
       {
         "id": "C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "86142655b65cc4c0a6ca4ab754f49514109f6583",
         "scope": "Owner-approved exact corrected browser-only diagnostic, no acceptance substitution.",
         "owner_authority_ref": {
@@ -2666,7 +2698,7 @@
           "end_line": 2108
         },
         "reserved_operation": "C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "job_minutes_each": 25,
@@ -2691,7 +2723,10 @@
           "model_operations": 0,
           "case_count": 32,
           "network_scope": "Pinned 30 registry.npmjs.org archives; existing exact Chrome conditional route; synthetic intercepted Vite loopback only, no external test data, real backend, owner data, artifacts or cache upload."
-        }
+        },
+        "activation_sha": "8419d4013e2096e0a9eb97ab636636b6f6fdb563",
+        "run_id": 46363055526,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 91,
@@ -2726,7 +2761,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46363055526,
+      "sha": "8419d4013e2096e0a9eb97ab636636b6f6fdb563",
+      "status": "IN_PROGRESS",
+      "scope": "Exact approved corrected browser-only diagnostic, one Linux job 141662366890 attempt 1; 32 original intercepted tests."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -3013,6 +3055,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "0fb11ac0bd5be5fbab5efe51e5482b6d16b9862e",
+        "anchor": "30-november--corrected-browser-only-diagnostic-issued-and-observed",
+        "start_line": 2110,
+        "end_line": 2112
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f42ef7100922c2803951037a72e7ec243f32de13",
