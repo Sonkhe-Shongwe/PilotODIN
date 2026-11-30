@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-PREPARE",
-    "parent_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
-    "previous_snapshot_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
-    "scope": "Prepare held private dependency reuse proposal only; preserve prior uncertainty.",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
-      "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
-    }
+    "operation_id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-IMPLEMENT",
+    "parent_sha": "ef7355e8e641e6d3120eef635f94c5e11dbee2da",
+    "previous_snapshot_sha": "ef7355e8e641e6d3120eef635f94c5e11dbee2da",
+    "scope": "Write ahead private reuse implementation preparation only.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
@@ -130,16 +126,21 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 3: prepare simplest compliant private reuse path, no additional workstream.",
     "blocker": "Public repo and zero retained source-built artifacts; private destination and cross-job custody/evidence method not yet authorised; prior owned settlement unverified.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner explicitly approves a private GitHub Actions dependency repository and internal-use custody method (held proposal), confirms access/budget and settlement disposition before exact preparation; no CI or acquisition until separate approval.",
+    "next_action_kind": "PREPARE",
+    "next_action": "Prepare private dependency implementation source and held templates only; no CI or paid resources.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "84e5952fe4f0bfced3013bad627a090d46297b8a",
+        "anchor": "30-november-2026--owner-approves-private-dependency-reuse-implementation-preparation"
+      },
       {
         "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
         "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
@@ -1483,7 +1484,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner resumes documentation-only private reuse preparation. No execution, retry, repository creation, cross-job custody, acquisition, promotion, phase or release until separate applicable approval.",
+      "current_scope": "Explicit preparation of approved private reuse method only; no CI, acquisition, retry, promotion, phase or release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2609,7 +2610,7 @@
       "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH"
     },
     "reusable_dependency_preparation": {
-      "status": "HELD_PROPOSAL_PRIVATE_DESTINATION_AND_CUSTODY_APPROVAL_REQUIRED",
+      "status": "APPROVED_IMPLEMENTATION_PREPARATION",
       "receipt": {
         "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
         "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
@@ -2659,36 +2660,41 @@
       "prior_settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
       "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
       "harness": "c5eb1122d74ff9432d279946987b4511c4414aa3",
-      "private_destination": "PROPOSED_NOT_CREATED_NOT_AUTHORISED",
+      "private_destination": "APPROVED_OWNER_CONTROLLED_PRIVATE_REPOSITORY_NOT_PROVISIONED",
       "artifact_availability": "ZERO_RETAINED_SOURCE_BUILT_ARTIFACTS",
-      "execution": "NONE"
+      "execution": "NONE",
+      "implementation_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "84e5952fe4f0bfced3013bad627a090d46297b8a",
+        "anchor": "30-november-2026--owner-approves-private-dependency-reuse-implementation-preparation"
+      }
     }
   },
   "operation": {
-    "id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-PREPARE",
-    "state": "RECONCILED",
-    "starting_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
-    "scope": "Documentation-only private dependency reuse preparation.",
+    "id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-IMPLEMENT",
+    "state": "PREPARED",
+    "starting_sha": "ef7355e8e641e6d3120eef635f94c5e11dbee2da",
+    "scope": "Prepare detached Linux private producer/consumer implementation and held drafts; no actual provisioning or execution via unavailable create-repo capability.",
     "intended_paths": [
-      "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "qa/c5_managed_dev/linux_build_preflight.py",
+      "qa/c5_managed_dev/pillow_source_binding.py",
+      "qa/c5_managed_dev/functional_driver.py",
+      "qa/c5_managed_dev/private_dependency_bundle.py",
+      "docs/C5_PRIVATE_DEPENDENCY_PRODUCER_HELD_2026-11-30.yml",
+      "docs/C5_PRIVATE_DEPENDENCY_CONSUMER_HELD_2026-11-30.yml",
+      "docs/C5_PRIVATE_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
-      "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
+      "blob_sha": "84e5952fe4f0bfced3013bad627a090d46297b8a",
+      "anchor": "30-november-2026--owner-approves-private-dependency-reuse-implementation-preparation"
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-    "expected_evidence": "Exact held proposal and known custody blocker; no execution.",
-    "recovery": "No acquisition or execution; separate explicit private destination/custody method and settlement disposition, then exact batch preparation.",
-    "reconcile_before_retry": false,
-    "outcome": "HELD_PRIVATE_CUSTODY_PROPOSAL_NO_EXECUTION",
-    "receipt": {
-      "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
-      "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
-    }
+    "expected_evidence": "Detached source and held templates, static exact source binding, no execution.",
+    "recovery": "Reconcile exact detached commits and held draft identities before any publication; no CI, acquisition, repository creation or promotion.",
+    "reconcile_before_retry": false
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2736,7 +2742,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "101 consumed/disarmed unchanged; private reuse proposal only, no private repo/custody adoption or execution authority.",
+    "guards": "101 consumed/disarmed approvals unchanged; approved private reuse preparation only; no execution or paid resources.",
     "last_consumed": {
       "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
       "scope": "One timeout-corrected Ubuntu 24.04 attempt failed before application testing; original disarmed workflow restored; owned settlement unverified; no retry.",
@@ -3020,6 +3026,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "84e5952fe4f0bfced3013bad627a090d46297b8a",
+        "anchor": "30-november-2026--owner-approves-private-dependency-reuse-implementation-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
