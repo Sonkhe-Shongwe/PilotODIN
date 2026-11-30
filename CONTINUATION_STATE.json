@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
-    "parent_sha": "b8a115148a59789b15d51f098e91e9b7a771ed5b",
-    "previous_snapshot_sha": "b8a115148a59789b15d51f098e91e9b7a771ed5b",
-    "scope": "Terminal failure reconciliation, exact original workflow disarm; no retry or product source changes.",
+    "operation_id": "C5-FOCUSED-ROUTE-DIAGNOSTIC-20261130",
+    "parent_sha": "0700a84ae9598360005a7a577512b645d2efc28b",
+    "previous_snapshot_sha": "0700a84ae9598360005a7a577512b645d2efc28b",
+    "scope": "Record isolated executed diagnostic; no new CI or product source.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
-      "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
+      "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+      "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
     }
   },
   "product": {
@@ -132,14 +132,18 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "C5 row 8: targeted combined Linux run 46408098609 failed command 130 (104 passed, 58 fixture errors in C4 cloud intent). Exact static route inventory mismatch: 79 actual routes vs 77 classifications; new GET deletion-capability and POST delete omitted. Fail-closed composition rejects unknown routes. No terminal targeted PASS. No retry authorised.",
+    "blocker": "C5 row 8: isolated route guard diagnostic reproduces exact RuntimeError with 79/77 and accepts provisional 79/79; all 58 CI errors share product_composition. Two C1/C3 route-wide auth tests hard-code 77 and fail with proposed 79; preserve exact checks and update expected count. Actual corrected app and remaining regression not executed.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain owner authority for narrow correction preparation of exact route/lifetime classification and mode refusal, preserve all existing safeguards and deletion work. Bind new detached candidate and assess remaining affected regression, including C1 owned composition, without repeating previously established evidence unless needed for safe fresh-environment admission. Separate exact CI execution approval required; no automatic retry or promotion of failed candidate.",
+    "next_action": "Prepare narrow corrected detached candidate only with owner authority: classify both new deletion routes with reviewed resource lifetime and non-dev refusal; update two stale route count assertions and preserve all route-wide negative/auth checks; add focused deletion refusal/composition checks. Separate exact CI authority for remaining validation; no retries of consumed attempt.",
     "after": [
       "Review corrected detached source, exact route inventory and security guard preservation, and bind only outstanding regression evidence.",
       "If qualifying all original eight rows, reconcile conditional promotion authority with corrected source identity before promotion/closure. No P5/D/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+        "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
+      },
       {
         "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
         "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
@@ -1401,7 +1405,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Targeted one-attempt approval consumed and failed; no retries or new execution. Correction preparation requires owner resumption; no promotion, phase/release.",
+      "current_scope": "Owner requested isolated diagnostic completed. No CI or product changes, failed attempt consumed/disarmed, correction preparation and corrected-source promotion subject to explicit authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2331,74 +2335,36 @@
         "cloud_errors": 58,
         "terminal_receipt_present": false
       }
+    },
+    "targeted_route_diagnostic": {
+      "status": "ISOLATED_GUARD_REPRODUCTION_COMPLETE_FULL_APP_UNTESTED",
+      "receipt": {
+        "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+        "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
+      },
+      "checks": 17,
+      "expected": 17,
+      "secondary_assertion_failures": 2,
+      "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e"
     }
   },
   "operation": {
-    "id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
+    "id": "C5-FOCUSED-ROUTE-DIAGNOSTIC-20261130",
     "state": "RECONCILED",
-    "starting_sha": "011ab5f889d061073b1db5bc9659f7bbd411ba64",
-    "scope": "One attempt-1 targeted Ubuntu 24.04 job; exact approved draft, candidate, harness and finite bounds only. No replay, retry or replacement.",
+    "starting_sha": "0700a84ae9598360005a7a577512b645d2efc28b",
+    "scope": "Owner-requested isolated extracted guard and stale assertion diagnostic; documentation only, no hosted execution or product changes.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
+      "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
       "CONTINUATION_STATE.json"
     ],
-    "authority_ref": {
-      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
-      "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
-    },
-    "expected_evidence": "One Linux job attempt 1 with exact checkout and C5_TARGET_INTEGRATION_TERMINAL receipt; observed terminal result, cleanup and exact workflow disarm.",
-    "recovery": "Observe actual branch/ref, exact activation workflow and run/job before any further action. Never replay uncertain or consumed approval; no retry. Bind exact PREPARED checkpoint as activation parent. Reconcile terminal logs and disarm.",
+    "expected_evidence": "Actual local synthetic route guard reproduction, secondary exact assertions and evidence limitations.",
+    "recovery": "Preserve failure receipt and one-attempt disarm, read diagnostic receipt and seek narrow correction authority; no retry.",
     "reconcile_before_retry": false,
-    "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-    "harness_sha": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-    "draft": {
-      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-      "blob_sha": "dd185d574955083a10874ad2d881fcde35b8e06c"
-    },
-    "activation_message": "ci(c5): targeted exact combined integration validation [C5-TARGETED-FINAL-INTEGRATION-20261130]",
-    "attempt": 1,
-    "bounds": {
-      "jobs": 1,
-      "profiles": [
-        "ubuntu-24.04"
-      ],
-      "job_minutes": 100,
-      "driver_seconds": 5580,
-      "source_build_seconds": 3240,
-      "build_process_seconds": 3300,
-      "postbuild_seconds": 2340,
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "application_direct_gets": 77,
-      "application_direct_bytes": 126400985,
-      "application_archive_uses": 80,
-      "application_accepted_max_bytes": 165099497,
-      "builder_direct_gets_including_redirects": 10,
-      "builder_direct_archive_max_bytes": 38532016,
-      "conditional_chrome_gets": 4,
-      "conditional_chrome_max_bytes": 155231488,
-      "source_git_fetches": 2,
-      "checkout_actions": 2,
-      "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-      "apt_total_seconds": 240,
-      "apt_update_seconds_max": 180,
-      "apt_download_seconds_each_max": 60,
-      "apt_https_timeout_seconds": 15,
-      "apt_download_packages_max": 2,
-      "apt_archive_bytes_each_max_after_download": 1048576,
-      "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
-    },
-    "activation_sha": "5bfbcc9984b33a4823c5fc56b381f1fbaffc1e04",
-    "run_id": 46408098609,
-    "job_id": 141811577106,
+    "outcome": "DIAGNOSTIC_REPRODUCED_ROUTE_GUARD_AND_SECONDARY_STALE_ASSERTIONS_FULL_APP_UNTESTED",
     "receipt": {
-      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
-      "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
-    },
-    "outcome": "FAILED_CONSUMED_DISARMED",
-    "terminal": "failure"
+      "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+      "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2679,7 +2645,7 @@
     ]
   },
   "remaining_risks": [
-    "Final C5 row 8 failed. 79 actual routes versus 77 resource classifications, two new project deletion routes unclassified. All original guards and paired receipts preserved; correction and qualifying evidence required.",
+    "C5 row 8 blocked. Executed isolated guard reproducer 17/17 expected, plus two stale 77-route assertions reproduced as failures with 79 entries. Full corrected application and remaining tests unexecuted.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2740,6 +2706,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+        "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
+      },
       {
         "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
         "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
