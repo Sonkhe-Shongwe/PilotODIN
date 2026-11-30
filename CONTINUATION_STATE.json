@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
-    "parent_sha": "211a0ead15d45ac6a7964f4abb1cf4d4ed9cfbfd",
-    "previous_snapshot_sha": "211a0ead15d45ac6a7964f4abb1cf4d4ed9cfbfd",
-    "scope": "Reconcile terminal APT preflight failure and restore exact original disarmed workflow; no retry or promotion.",
+    "operation_id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130-PREPARE",
+    "parent_sha": "ebac5d01e9202c96a696661f335757dbe98d126b",
+    "previous_snapshot_sha": "ebac5d01e9202c96a696661f335757dbe98d126b",
+    "scope": "Record exact timeout-only detached harness and held targeted regression preparation, static verification only.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
-      "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
+      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
     }
   },
   "product": {
@@ -131,15 +131,28 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 3: corrected-source targeted attempt failed during fresh dependency preflight; original acceptance unchanged.",
-    "blocker": "Run 46424823473 failed at approved apt-get update, exit 100 (server fd select EAGAIN), before Pillow source build, Stage A, or affected application tests. No qualifying corrected-source receipt. Owner prohibited retries.",
+    "scope": "Fixed C5 milestone 3: timeout-corrected targeted regression prepared and held.",
+    "blocker": "No execution authority or qualifying corrected-source application receipt. Prior run failed APT preflight; timeout-only harness correction prepared, not executed.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Stop after terminal reconciliation and disarm. No retry, replacement, candidate changes or promotion. Any new engineering/execution requires explicit owner direction and applicable separate exact authority; preserve earlier evidence and 7/8.",
+    "next_action": "Owner may explicitly approve one new attempt of exact held draft 2d294550f295890674463af265ca483ba7ec7b09, application candidate be39fee1726bea24a15eb94cbbae275434373c2b, harness c5eb1122d74ff9432d279946987b4511c4414aa3, Ubuntu 24.04, existing bounds except authorised HTTPS timeout 60 seconds; no retries or promotion. Fresh write-ahead required.",
     "after": [
-      "Only upon explicit owner direction assess a permitted next approach to the outstanding corrected-source regression, preserving original pre-use and acceptance criteria.",
-      "Promotion and C5 closure remain separately held until qualifying evidence; no P5 or release."
+      "Only after separate exact execution approval, bind fresh write-ahead and activate one attempt, reconcile and disarm.",
+      "Separate corrected-source promotion authority and all eight original criteria required for closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
+      },
+      {
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
+        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
+      },
       {
         "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
         "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
@@ -1444,7 +1457,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact one-attempt execution and terminal reconciliation fulfilled. No additional CI, retries, candidate changes, promotion, phase or release.",
+      "current_scope": "Explicit timeout-only preparation fulfilled; no CI execution, retries, further diagnostics, promotion, phase or release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2407,22 +2420,24 @@
       }
     },
     "corrected_targeted_integration": {
-      "status": "FAILED_CONSUMED_DISARMED",
-      "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+      "status": "HELD_PREPARED_EXECUTION_NOT_AUTHORISED",
+      "operation_id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
       "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
       "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+      "harness": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+      "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a",
       "draft": {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
       },
       "receipt": {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
-        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
+        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
       },
       "bounds": {
         "jobs": 1,
@@ -2450,76 +2465,123 @@
         "apt_total_seconds": 240,
         "apt_update_seconds_max": 180,
         "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
+        "apt_https_timeout_seconds": 60,
         "apt_download_packages_max": 2,
         "apt_archive_bytes_each_max_after_download": 1048576,
         "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
       },
-      "approval": "CONSUMED_NO_RETRY",
-      "runs": 1,
-      "execution_authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
-        "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
-      },
-      "write_ahead": {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
-      },
-      "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
-      "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
-      "activation_workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
-      "run_id": 46424823473,
-      "job_id": 141868977186,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
-      },
-      "observed_status": "completed",
-      "observed_job_status": "completed",
-      "observed_conclusion": "failure",
-      "terminal_receipt": {
-        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
-        "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
-      },
-      "qualification": "NO_APPLICATION_TESTS_EXECUTED_APT_PREFLIGHT_FAILURE",
-      "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+      "approval": "NONE_EXECUTION",
+      "runs": 0,
+      "prior_attempt": {
+        "status": "FAILED_CONSUMED_DISARMED",
+        "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+        "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+        "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+        "draft": {
+          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+          "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
+        },
+        "receipt": {
+          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+          "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+        },
+        "authority": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+          "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+        },
+        "bounds": {
+          "jobs": 1,
+          "profiles": [
+            "ubuntu-24.04"
+          ],
+          "job_minutes": 100,
+          "driver_seconds": 5580,
+          "source_build_seconds": 3240,
+          "build_process_seconds": 3300,
+          "postbuild_seconds": 2340,
+          "replacements": 0,
+          "transfer_retries_direct": 0,
+          "application_direct_gets": 77,
+          "application_direct_bytes": 126400985,
+          "application_archive_uses": 80,
+          "application_accepted_max_bytes": 165099497,
+          "builder_direct_gets_including_redirects": 10,
+          "builder_direct_archive_max_bytes": 38532016,
+          "conditional_chrome_gets": 4,
+          "conditional_chrome_max_bytes": 155231488,
+          "source_git_fetches": 2,
+          "checkout_actions": 2,
+          "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+          "apt_total_seconds": 240,
+          "apt_update_seconds_max": 180,
+          "apt_download_seconds_each_max": 60,
+          "apt_https_timeout_seconds": 15,
+          "apt_download_packages_max": 2,
+          "apt_archive_bytes_each_max_after_download": 1048576,
+          "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
+        },
+        "approval": "CONSUMED_NO_RETRY",
+        "runs": 1,
+        "execution_authority": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
+          "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
+        },
+        "write_ahead": {
+          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
+          "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
+        },
+        "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+        "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+        "activation_workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
+        "run_id": 46424823473,
+        "job_id": 141868977186,
+        "attempt": 1,
+        "execution_receipt": {
+          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+          "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
+        },
+        "observed_status": "completed",
+        "observed_job_status": "completed",
+        "observed_conclusion": "failure",
+        "terminal_receipt": {
+          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
+          "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
+        },
+        "qualification": "NO_APPLICATION_TESTS_EXECUTED_APT_PREFLIGHT_FAILURE",
+        "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+      }
     }
   },
   "operation": {
-    "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+    "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130-PREPARE",
     "state": "RECONCILED",
-    "starting_sha": "9cc35a23c2382dd60578f934ac7cdf9bd5e450ec",
-    "scope": "One exact corrected integration CI attempt; no retry, promotion or phase.",
+    "starting_sha": "ebac5d01e9202c96a696661f335757dbe98d126b",
+    "scope": "Narrow APT HTTPS timeout correction and held existing targeted regression preparation.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+      "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
-      "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
+      "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
+      "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-    "draft": {
-      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-      "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
-    },
-    "expected_evidence": "Single push attempt 1, one Linux job, terminal test/identity/settlement receipt; no retry or promotion.",
-    "recovery": "Inspect exact activation commit, workflow blob and run/job identity before any further action. If unknown, no replay. On terminal outcome reconcile logs and disarm exact owned workflow non-force expected HEAD.",
+    "harness_sha": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+    "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a",
+    "expected_evidence": "One-line detached harness correction and exact held draft; no execution.",
+    "recovery": "Verify exact live HEAD, held draft and detached harness identities; separate exact execution approval required, no retry of consumed attempt.",
     "reconcile_before_retry": false,
+    "outcome": "HELD_TIMEOUT_ONLY_DRAFT_STATIC_VERIFIED_NO_CI",
     "receipt": {
-      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
-      "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
-    },
-    "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
-    "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
-    "workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
-    "run_id": 46424823473,
-    "job_id": 141868977186,
-    "attempt": 1,
-    "outcome": "TERMINAL_FAILURE_APT_UPDATE_COMMAND_33_BEFORE_APPLICATION_TESTS"
+      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2567,7 +2629,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "100 consumed/disarmed approvals; one corrected targeted attempt terminal failure, no CI authority, retry/replacement, revised-source promotion, phase or release.",
+    "guards": "100 consumed/disarmed approvals unchanged; timeout-only preparation grant fulfilled, no execution approval, retry, revised-source promotion, phase or release.",
     "last_consumed": {
       "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
       "scope": "One corrected targeted Ubuntu 24.04 attempt failed before application testing; no retry; original disarmed workflow restored.",
@@ -2619,6 +2681,22 @@
         "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
       },
       "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "execution": "NOT_AUTHORISED"
+    },
+    "apt_timeout_preparation": {
+      "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
+        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
+      },
+      "receipt": {
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
+      },
+      "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "harness_sha": "c5eb1122d74ff9432d279946987b4511c4414aa3",
       "execution": "NOT_AUTHORISED"
     }
   },
@@ -2815,11 +2893,15 @@
       {
         "sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
         "scope": "Owner-approved three-path route correction, 20/20 isolated extracted binder/ASGI checks; full product tests not executed, no CI/promotion. Receipt docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json"
+      },
+      {
+        "sha": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+        "scope": "Detached sibling harness; single APT HTTPS timeout 15 to 60 seconds, exact original reviewed parent; no CI or promotion. Receipt docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json"
       }
     ]
   },
   "remaining_risks": [
-    "C5 row 8 open; corrected targeted run 46424823473 failed at APT update command 33 before any product tests. Corrected detached candidate preserved; prior paired evidence retained; no retry or promotion. Terminal settlement receipt absent.",
+    "C5 row 8 open; prior run 46424823473 failed before application testing; timeout-only harness c5eb1122d74ff9432d279946987b4511c4414aa3 and held targeted draft 2d294550f295890674463af265ca483ba7ec7b09 statically prepared. No execution approval or corrected-source terminal evidence. Preserve prior paired and partial evidence.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2831,6 +2913,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
+        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
@@ -2895,6 +2982,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
+      },
+      {
+        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
+      },
       {
         "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
         "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
