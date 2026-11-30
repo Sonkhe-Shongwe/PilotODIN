@@ -23,7 +23,7 @@ Use one non-force expected-HEAD publication for a coherent result, after inspect
 
 ## C5 fixed continuation reporting
 
-While C5 is active, follow the [owner-directed fixed C5 closure scope](../PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-fixed-c5-closure-scope). A generic next advances the first incomplete milestone: finalise dependency readiness; execute consolidated functional validation; correct, integrate and close C5. Report the same three milestones with actual evidence-based change, not a new roadmap. No additional acceptance criteria, repeated established inspections or speculative blockers. Existing required controls and authorisations remain binding. Do not duplicate live task or progress in historical documentation.
+An explicit owner-directed halt supersedes generic continuation and otherwise applicable execution/preparation authority. A documentation-only request does not lift that halt. Require explicit owner resumption and applicable scoped approvals before further engineering. While C5 is active and not halted, follow the [owner-directed fixed C5 closure scope](../PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#28-november-2026--owner-directed-fixed-c5-closure-scope). A generic next advances the first incomplete milestone: finalise dependency readiness; execute consolidated functional validation; correct, integrate and close C5. Report the same three milestones with actual evidence-based change, not a new roadmap. No additional acceptance criteria, repeated established inspections or speculative blockers. Existing required controls and authorisations remain binding. Do not duplicate live task or progress in historical documentation.
 
 ## Recovery, verification and rollback
 
