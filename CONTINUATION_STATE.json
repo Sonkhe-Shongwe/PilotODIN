@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-    "parent_sha": "a03d3047d693ec7e7aeec75c661891c10051ea8a",
-    "previous_snapshot_sha": "a03d3047d693ec7e7aeec75c661891c10051ea8a",
-    "scope": "Reconcile terminal cap failure and restore exact disarmed workflow; no new execution.",
+    "operation_id": "C5-TERMINAL-CAP-EVIDENCE-RECONCILIATION-20261130",
+    "parent_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
+    "previous_snapshot_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
+    "scope": "Owner-approved narrow evidence reconciliation only, no execution/promotion.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
-      "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
+      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
     }
   },
   "product": {
@@ -131,15 +131,24 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
-    "scope": "C5 fixed milestone 3: all targeted tests passed by explicit counts/control flow; final report cap failure; no qualifying full terminal receipt.",
-    "blocker": "TERMINAL_CAP only; exact final JSON absent despite observed passing application and cleanup assertions. Owner decision on narrow evidence-method reconciliation; no retry.",
+    "scope": "Fixed C5 milestone 3: corrected candidate targeted regression requirement evidenced by owner-approved narrow reconciliation; integrate and close pending exact promotion authority.",
+    "blocker": "No separate corrected-source promotion authority yet. Full terminal JSON remains absent, owner accepted exact substitute evidence method for this run only.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision on narrow reconciliation of existing passing evidence and missing full terminal report; no additional CI, diagnostics, preparation, promotion, phase or release without explicit approval.",
+    "next_action": "Approve exact corrected candidate be39fee1726bea24a15eb94cbbae275434373c2b, tree 60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69, promotion preserving live documentation/workflows/unpublished work and formal C5 closure after exact integration checks; no CI, phase or release.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+        "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+      },
       {
         "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
         "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
@@ -1542,7 +1551,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Terminal reconciliation and disarm complete; execution approval consumed. Halt all new CI, diagnostics, fixes, preparation and promotion pending explicit owner decision.",
+      "current_scope": "Narrow evidence reconciliation complete; no new CI, diagnostics, fixes, promotion or phase without separate explicit authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2668,7 +2677,7 @@
       "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH"
     },
     "reusable_dependency_preparation": {
-      "status": "SAME_JOB_TESTS_PASSED_TERMINAL_CAP_FAILED_DISARMED",
+      "status": "TARGETED_REGRESSION_EVIDENCE_RECONCILED_PROMOTION_HELD",
       "receipt": {
         "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
         "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
@@ -2876,46 +2885,52 @@
         },
         "qualification": "ALL_TARGETED_TEST_ASSERTIONS_PASSED_FINAL_RECEIPT_CAP_FAILED",
         "settlement": "OBSERVED_OWNED_SCRATCH_REMOVED_BY_CONTROL_FLOW",
-        "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+        "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+        "evidence_reconciliation": {
+          "status": "ACCEPTED_NARROW_DEVELOPMENT_METHOD",
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+            "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+          },
+          "receipt": {
+            "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+            "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+          },
+          "provider_conclusion": "failure",
+          "targeted_regression": "EVIDENCED",
+          "promotion": "HELD"
+        }
       }
     }
   },
   "operation": {
-    "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
+    "id": "C5-TERMINAL-CAP-EVIDENCE-RECONCILIATION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "0bc7b9ec158eedd1c894dd1ce4ca1a894b511c54",
-    "scope": "One exact no-upload direct-package same-job integration execution, no retries/diagnostics/promotion.",
+    "starting_sha": "91667c57fd75c16f7558691989cf7bbf1ee1b320",
+    "scope": "Reconcile existing terminal cap failure evidence only.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
-      "anchor": "30-november-2026--owner-approves-one-direct-package-same-job-targeted-attempt"
+      "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+      "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
     "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
     "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
-    "draft": {
-      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
-      "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
-    },
-    "expected_evidence": "Exactly one push, one job, attempt 1, terminal evidence and disarm. No retry or promotion.",
-    "recovery": "Inspect exact activation commit and workflow run identity. Never replay on uncertainty. Reconcile terminal evidence and restore exact disarmed workflow with expected HEAD.",
+    "expected_evidence": "Narrow accepted development evidence record; provider failure retained, no new CI.",
+    "recovery": "No replay. Separate exact promotion/closure authority required.",
     "reconcile_before_retry": false,
+    "outcome": "TARGETED_REGRESSION_EVIDENCE_ACCEPTED_PROMOTION_HELD",
     "receipt": {
-      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
-      "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
-    },
-    "activation_sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
-    "activation_parent": "28bea206b94d21883efc19cea94cff7790bce7a1",
-    "workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8",
-    "run_id": 46437622460,
-    "job_id": 141913749795,
-    "attempt": 1,
-    "outcome": "TERMINAL_FAILURE_REPORT_SIZE_CAP_AFTER_ALL_TEST_AND_SETTLEMENT_ASSERTIONS",
-    "settlement": "OBSERVED_OWNED_SCRATCH_REMOVED_BY_CONTROL_FLOW"
+      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2963,7 +2978,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "102 consumed/disarmed; no eligible new execution or retry; current observed cleanup passed, prior historical settlement still unverified.",
+    "guards": "102 consumed/disarmed unchanged; exact run evidence reconciliation accepted, corrected-source promotion held; no CI or retry.",
     "last_consumed": {
       "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
       "scope": "One direct-package same-job targeted attempt failed on final receipt cap after all test and cleanup assertions; disarmed, no retry.",
@@ -3059,6 +3074,20 @@
       },
       "execution": "NOT_AUTHORISED",
       "public_distribution": "HELD"
+    },
+    "terminal_cap_reconciliation": {
+      "state": "FULFILLED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+        "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+      },
+      "receipt": {
+        "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      },
+      "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "scope": "Existing exact evidence only; no promotion or CI."
     }
   },
   "pending_runs": [],
@@ -3270,7 +3299,7 @@
     ]
   },
   "remaining_risks": [
-    "C5 row 8 open: run 46437622460 all targeted tests and owned cleanup guards passed by markers/control flow, final JSON not emitted due TERMINAL_CAP. No automatic acceptance/promotion; historical 46427483652 settlement unresolved.",
+    "C5 row 8 open pending authorised exact corrected-source promotion and closure. Targeted regression requirement evidenced under narrow owner-approved method; provider failure and missing final JSON retained; historical 46427483652 settlement unresolved.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -3282,6 +3311,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+        "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
@@ -3376,6 +3410,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      },
       {
         "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
         "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
