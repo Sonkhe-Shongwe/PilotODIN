@@ -1,6 +1,6 @@
 name: P4 Liquid 1.2B one-use development proposal
 
-# Exact owner-approved one-use activation. Bound to the write-ahead parent and attempt 1.
+# DISARMED after independently observed exact run; historical activation retained in Git.
 on:
   push:
     branches:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   liquid-development:
-    if: ${{ github.event_name == 'push' && github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.run_attempt == 1 && github.event.before == '7e2674c61eb0a3dab15b824c2cd59136f5402cba' && github.event.head_commit.message == 'P4-LIQUID-1-2B-NATIVE-ONCE-20261130 owner approved exact metadata-first one-use native development execution' }}
+    if: ${{ false }} # One-use approval issued to run 46518080379 attempt 1; never replay.
     runs-on: windows-2025-vs2026
     timeout-minutes: 30
     steps:
