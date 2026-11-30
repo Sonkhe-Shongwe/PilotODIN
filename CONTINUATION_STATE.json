@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130",
-    "parent_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
-    "previous_snapshot_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
-    "scope": "Exact disarmed Liquid candidate scoped integrated synthetic source verification; no native, acquisition, activation or phase advancement.",
+    "operation_id": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130",
+    "parent_sha": "a000fd2429eef2086fff5002945655149a986b17",
+    "previous_snapshot_sha": "a000fd2429eef2086fff5002945655149a986b17",
+    "scope": "Liquid final source-only admission review, actual source imports, licence association and revised disarmed one-use proposal; no execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
-      "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
+      "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
+      "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
     }
   },
   "product": {
@@ -149,9 +149,9 @@
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
     "status": "BLOCKED",
     "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "Scoped integrated source verification complete. Exact revision-associated licence/notice bytes and applicable owner eligibility remain unconfirmed; full unmocked transitive dependency imports and final exact execution admission require review. Native acquisition/execution separately held.",
+    "blocker": "Full exact source imports and revised disarmed proposal verified. Immutable later publisher revision has same GGUF SHA and LICENSE, but exact raw LICENSE bytes/digest unavailable from tools; owner eligibility/compliance acknowledgement and separate exact one-use native authorisation remain held.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Advance to final exact Liquid development execution admission review: confirm immutable revision licence/notice association and applicable owner eligibility, verify full unmocked dependency imports when exact source access permits, bind final native safety/request/byte limits and disarmed one-use proposal. No repeat of completed scoped fixture tests unless a material source change; no acquisition or native execution without separate explicit authority.",
+    "next_action": "Obtain exact publisher LICENSE bytes from proposed immutable revision 012803cf70d6cdcf698f0c65fa8f9b7175128770 (owner may supply file), independently verify digest and notice association, confirm owner eligibility/compliance; then bind final exact one-use workflow/source and obtain separate native acquisition/execution authority. Do not rerun completed source fixtures unless materially changed. No download of model/runtime or native execution under current grant.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -170,6 +170,10 @@
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
         "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
+        "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
@@ -3493,7 +3497,7 @@
               31,
               31
             ],
-            "full_unmocked_dependency_imports": "NOT_EXECUTED",
+            "full_unmocked_dependency_imports": "PASS_14_EXACT_MODULE_NAME_IMPORTS_13_UNIQUE_MODULES",
             "native": "NOT_EXECUTED"
           },
           "native": "NOT_EXECUTED",
@@ -3503,17 +3507,121 @@
             "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
             "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
           }
+        },
+        "admission_review": {
+          "state": "SOURCE_IMPORTS_PASS_REVISED_DISARMED_PROPOSAL_LICENCE_BYTES_AND_OWNER_HELD",
+          "receipt": {
+            "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
+            "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
+          },
+          "prior_candidate": "d7af59ef3fdae52c8dc366796092b2c42aff1976",
+          "candidate_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
+          "candidate_tree": "af48504c556300d66ab3f31745c3fcda3fa3b191",
+          "source_blobs": {
+            "qa/p4_research/liquid_harness.py": "ec652e5ccba9c488ffdb683b1ec8fae77b36bbac",
+            "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+            "tests/test_liquid_harness.py": "35c69a02cf7e6c21b81896f38e536f6c147a3117",
+            "qa/p4_research/liquid_host.py": "81314f7099f575f5d9c99d53eda1ab18bcc686f4",
+            "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+            "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+            "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+            "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+            "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+            "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+            "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+            "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+            "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+            "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+          },
+          "proposed_revision": "012803cf70d6cdcf698f0c65fa8f9b7175128770",
+          "original_revision": "4e7112f1437070cf9f49aeb93ad965b946029f75",
+          "model_sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+          "model_bytes": 730895168,
+          "notice_inventory_proposed": [
+            "LICENSE"
+          ],
+          "notice_sha256": null,
+          "rights_owner_eligible": null,
+          "publisher_association": "SAME_MODEL_SHA256_AND_LICENSE_IN_IMMUTABLE_LATER_TREE_RAW_NOTICE_BYTES_UNAVAILABLE",
+          "source_checks": {
+            "exact_original_files": [
+              14,
+              14
+            ],
+            "actual_module_names": [
+              14,
+              14
+            ],
+            "unique_modules": 13,
+            "changed_files_compiled": [
+              3,
+              3
+            ],
+            "targeted_methods": [
+              4,
+              4
+            ],
+            "existing_harness_rerun": [
+              8,
+              8
+            ],
+            "prior_scoped_original": [
+              31,
+              31
+            ],
+            "native": "NOT_EXECUTED"
+          },
+          "bounds": {
+            "jobs": 1,
+            "runner": "windows-2025-vs2026",
+            "job_minutes": 30,
+            "internal_minutes": 24,
+            "artifact_bodies": 2,
+            "artifact_bytes": 756316438,
+            "metadata_bytes": 1048576,
+            "https_requests_and_hops": 20,
+            "retries": 0,
+            "scratch_bytes": 1073741824,
+            "zip_expanded_bytes": 268435456,
+            "zip_members": 256,
+            "receipt_bytes": 65536,
+            "worker_count": 1,
+            "cpu_threads": 2,
+            "parallel": 1,
+            "gpu_layers": 0,
+            "context_tokens": 2048,
+            "analytics_response_tokens": 128,
+            "planner_response_tokens": 128,
+            "temperature": 0,
+            "strict_generation_calls": 9,
+            "improved_generation_calls": 9,
+            "held_out_generation_calls": 4,
+            "max_authorized_generation_calls_proposed": 22,
+            "paid_resources": 0,
+            "loopback_total": 128,
+            "loopback_health": 60,
+            "loopback_auth": 2,
+            "loopback_template": 22,
+            "loopback_tokenize": 22,
+            "loopback_generate": 22,
+            "prompt_tokens": 1920,
+            "inference_available_bytes": 2147483648,
+            "cleanup_reserve_seconds": 30,
+            "attempt": 1
+          },
+          "execution_authorised": false,
+          "credit": 0
         }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130",
+    "id": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130",
     "state": "RECONCILED",
-    "starting_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
-    "scope": "Exact disarmed Liquid candidate scoped integrated synthetic source verification; no native, acquisition, activation or phase advancement.",
+    "starting_sha": "a000fd2429eef2086fff5002945655149a986b17",
+    "scope": "Liquid final source-only admission review, actual source imports, licence association and revised disarmed one-use proposal; no execution.",
     "intended_paths": [
-      "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -3522,17 +3630,17 @@
       "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact candidate source identities, actual original scorer/V2 contract and generated synthetic comparison/driver controls only.",
-    "recovery": "No retry or activation; review separately held execution admission after this verified scoped result.",
+    "expected_evidence": "Exact source import proof, publisher revision association, disarmed candidate, finite held native proposal.",
+    "recovery": "No replay or activation; obtain exact raw licence bytes and owner eligibility, then separately bind authorised one-use execution.",
     "reconcile_before_retry": false,
-    "outcome": "SCOPED_INTEGRATED_SOURCE_VERIFICATION_31_OF_31_FINAL_PASS_NATIVE_AND_FULL_DEPENDENCY_IMPORT_HELD",
+    "outcome": "EXACT_UNMOCKED_IMPORTS_PASS_REVISED_DISARMED_CANDIDATE_NOTICE_DIGEST_AND_ELIGIBILITY_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
-      "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
+      "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
+      "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
     },
-    "candidate_sha": "d7af59ef3fdae52c8dc366796092b2c42aff1976",
-    "candidate_tree": "81e95b12c44c87d251d693511c9fe51539d7396f",
-    "prior_operation": "P4-DLA-V2-LIQUID-HARNESS-20261130"
+    "candidate_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
+    "candidate_tree": "af48504c556300d66ab3f31745c3fcda3fa3b191",
+    "prior_operation": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4148,6 +4256,10 @@
       {
         "sha": "d7af59ef3fdae52c8dc366796092b2c42aff1976",
         "scope": "Exact disarmed Liquid 1.2B QA harness candidate, source implementation and scoped mock controls only; not production integration or execution authority."
+      },
+      {
+        "sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
+        "scope": "Revised disarmed Liquid source proposal: identical model SHA-256 at licence-associated later revision, explicit template HTTP 400/422 independent screen handling. Exact three-file delta; 4/4 targeted and 8/8 existing tests, no execution authority. docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md"
       }
     ]
   },
