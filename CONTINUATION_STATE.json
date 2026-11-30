@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIQUID-1-2B-NATIVE-ONCE-20261130",
-    "parent_sha": "261a9c59dfa2d5ef1abdfa49431e957b8584eab6",
-    "previous_snapshot_sha": "261a9c59dfa2d5ef1abdfa49431e957b8584eab6",
-    "scope": "One bounded Liquid native job; metadata-first admission, conditional acquisition, 22 maximum generations and owned settlement; no retry.",
+    "operation_id": "P4-DLA-V2-LIQUID-TOKEN-PARITY-CORRECTION-20261130",
+    "parent_sha": "ec7a4bde74062fff23f24143cabceb4d33cd43ff",
+    "previous_snapshot_sha": "ec7a4bde74062fff23f24143cabceb4d33cd43ff",
+    "scope": "Source-only token/template parity correction, regression checks, disabled corrected workflow binding.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
-      "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
+      "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
+      "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
     }
   },
   "product": {
@@ -149,9 +149,9 @@
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
     "status": "BLOCKED",
     "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "One-use run consumed/disarmed. Publisher identity, actual inference HTTP 200 and owned cleanup observed. Benchmark stopped at 129 vs 130 prompt tokens; no grade. Pinned runtime source confirms add_special flag mismatch. Targeted source correction and fresh exact native approval required; no automatic retry.",
+    "blocker": "Targeted source parity correction and new disabled exact one-use proposal verified. Previous native run approval consumed. Await separate fresh owner authority for corrected run; no native proof yet.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision on narrow source-only tokenization parity correction to align with pinned b12864 add_special=true, parse_special=true, verify exact equality and template parameters without weakening limits or scoring. No new native execution without fresh exact approval; do not replay consumed marker/run.",
+    "next_action": "Obtain fresh explicit owner approval for exactly one bounded metadata-first corrected Liquid native job using admission_review.parity_correction.one_use_binding. Same prior limits, new marker, exact parent/attempt guard, write-ahead and disarm. No repeat of completed source checks absent material change; no old marker or run replay.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -169,6 +169,15 @@
       {
         "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
         "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
+        "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6a644fa04a642163d7e4bfa3d9e42ae81df2f19b",
+        "anchor": "30-november-2026--owner-continues-narrow-liquid-token-parity-correction"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
@@ -1222,7 +1231,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact one-use Liquid job completed and reconciled. No further acquisition, native execution or preparation beyond current owner authority; preserve unrelated holds.",
+      "current_scope": "Narrow source correction complete; corrected proposal held. No native acquisition or execution until fresh exact approval. Unrelated holds preserved.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1242,7 +1251,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIQUID_ONE_USE_CONSUMED_DISARMED_TARGETED_CORRECTION_HELD",
+      "current_disposition": "LIQUID_PARITY_CORRECTED_NATIVE_APPROVAL_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3525,7 +3534,7 @@
           }
         },
         "admission_review": {
-          "state": "NATIVE_LOAD_AND_COMPLETION_HTTP_200_TOKEN_ACCOUNTING_MISMATCH_BENCHMARK_INCOMPLETE_OWNED_CLEANUP_OBSERVED_CONSUMED_DISARMED",
+          "state": "PARITY_CORRECTED_NATIVE_APPROVAL_HELD",
           "receipt": {
             "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
             "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
@@ -3717,45 +3726,104 @@
             "metadata_bytes": 16156,
             "generation_calls": 1,
             "credit": 0
+          },
+          "parity_correction": {
+            "state": "SOURCE_CORRECTED_VERIFIED_DISABLED_NATIVE_PROPOSAL_HELD",
+            "receipt": {
+              "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
+              "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
+            },
+            "authority": {
+              "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+              "blob_sha": "6a644fa04a642163d7e4bfa3d9e42ae81df2f19b",
+              "anchor": "30-november-2026--owner-continues-narrow-liquid-token-parity-correction"
+            },
+            "prior_candidate": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
+            "candidate_sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+            "candidate_tree": "34f277b72c160cbf335f6a344b430303bbb48b00",
+            "source_blobs": {
+              "qa/p4_research/liquid_harness.py": "d020794c83cb5fac90bcf010ce7d9c2f71cc9b5b",
+              "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+              "tests/test_liquid_harness.py": "55723fca45f6d1b32d5d6f80e061f936304ff319",
+              "qa/p4_research/liquid_host.py": "bce1fdb72fb598b9834498fb6e683be0baed9fad",
+              "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+              "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+              "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+              "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+              "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+              "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+              "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+              "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+              "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+              "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+            },
+            "source_checks": {
+              "tests": [
+                11,
+                11
+              ],
+              "actual_fixed_request_wire_parity": [
+                22,
+                22
+              ],
+              "mock_http_calls": 44,
+              "source_blobs_and_compile": [
+                14,
+                14
+              ],
+              "native": "NOT_EXECUTED"
+            },
+            "one_use_binding": {
+              "state": "DISABLED_DETACHED_PROPOSAL",
+              "workflow_candidate_sha": "df1e33cc5e8b3cd77579912e90c50dbf8477be35",
+              "workflow_candidate_tree": "24cf7e0e85a62dbfaf49e0f7215029fd5179a468",
+              "workflow_path": ".github/workflows/p4-liquid-1-2b-parity-one-use.yml",
+              "workflow_blob": "42df1784baa2fec37859d0330cbb90d2679a5cfa",
+              "trigger_path": "qa/p4_research/LIQUID_1_2B_PARITY_ONE_USE_20261130.txt",
+              "trigger_created": false,
+              "source_sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+              "bound_driver_blob": "570de2f229415aaaaefec3bae9178bd72a8a2bd4",
+              "expected_notice_sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b",
+              "execution_authorised": false,
+              "receipt": {
+                "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
+                "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
+              }
+            },
+            "execution_authorised": false,
+            "credit": 0
           }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-LIQUID-1-2B-NATIVE-ONCE-20261130",
+    "id": "P4-DLA-V2-LIQUID-TOKEN-PARITY-CORRECTION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "b0675b9003d7c671386fb9fdb85305efd6d38be4",
-    "scope": "One bounded Liquid native job; metadata-first admission, conditional acquisition, 22 maximum generations and owned settlement; no retry.",
+    "starting_sha": "ec7a4bde74062fff23f24143cabceb4d33cd43ff",
+    "scope": "Source-only token/template parity correction, regression checks, disabled corrected workflow binding.",
     "intended_paths": [
-      ".github/workflows/p4-liquid-1-2b-one-use.yml",
-      "qa/p4_research/LIQUID_1_2B_ONE_USE_20261130.txt",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "b2980ffbbac51a0dc427885ded34ff8916187036",
-      "anchor": "30-november-2026--owner-authorises-one-bounded-liquid-12b-native-development-execution"
+      "blob_sha": "6a644fa04a642163d7e4bfa3d9e42ae81df2f19b",
+      "anchor": "30-november-2026--owner-continues-narrow-liquid-token-parity-correction"
     },
-    "source_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
-    "expected_evidence": "Exact activation commit, one attempt-1 job and redacted development receipt or bounded terminal failure; verified disarm.",
-    "recovery": "Terminal result reconciled, approval consumed and workflow disarmed. No replay; targeted correction requires applicable authority and fresh native approval.",
+    "source_sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+    "expected_evidence": "Exact changed blobs, 11 local tests, all 22 serialized preflight requests, 14 source identities, disabled workflow.",
+    "recovery": "No activation absent fresh exact owner approval. Prior run consumed/disarmed; use new parity binding only.",
     "reconcile_before_retry": false,
-    "approval_id": "P4-LIQUID-1-2B-NATIVE-ONCE-20261130",
-    "marker_blob": "276b2d86437118c6d3768f32794b9ab6976489bf",
-    "disabled_workflow_blob": "2661e25f8b6a8585ceb50b575784b68a96c3f576",
-    "activation_message": "P4-LIQUID-1-2B-NATIVE-ONCE-20261130 owner approved exact metadata-first one-use native development execution",
-    "prior_operation": "P4-DLA-V2-LIQUID-ONE-USE-BINDING-20261130",
-    "activation_parent": "7e2674c61eb0a3dab15b824c2cd59136f5402cba",
-    "activation_workflow_blob": "f6ef973a0efacc23b2fb14527fbedd02aa9540d4",
-    "activation_sha": "29d5552a5348d69dbabc966d28af012843c63cfc",
-    "run_id": 46518080379,
-    "job_id": 142199030082,
+    "outcome": "CORRECTED_SOURCE_11_OF_11_TESTS_22_WIRE_PARITY_DISABLED_NATIVE_APPROVAL_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
-      "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
+      "path": "docs/P4_DLA_V2_LIQUID_TOKEN_PARITY_CORRECTION_2026-11-30.md",
+      "blob_sha": "be84d4745c975b067c6667fe181da6ef5157a484"
     },
-    "outcome": "NATIVE_LOAD_AND_COMPLETION_HTTP_200_TOKEN_ACCOUNTING_MISMATCH_BENCHMARK_INCOMPLETE_OWNED_CLEANUP_OBSERVED_CONSUMED_DISARMED"
+    "candidate_sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+    "candidate_tree": "34f277b72c160cbf335f6a344b430303bbb48b00",
+    "prior_operation": "P4-LIQUID-1-2B-NATIVE-ONCE-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4379,6 +4447,14 @@
       {
         "sha": "277cad0dd5e4f34c2e18ba63965cec7988ef86df",
         "scope": "Exact disabled one-use Liquid workflow proposal; no marker, no native or acquisition authority; isolated exact source checkout and conditional notice binding. docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md"
+      },
+      {
+        "sha": "6a1567855f4fa07b756114f70aa0c65224a3f5e5",
+        "scope": "Narrow verified Liquid token/template parity correction; no native authority."
+      },
+      {
+        "sha": "df1e33cc5e8b3cd77579912e90c50dbf8477be35",
+        "scope": "New disabled exact corrected one-use workflow proposal; no trigger or native authority."
       }
     ]
   },
