@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HOSTED-LINUX-APT-20261130",
-    "parent_sha": "392fd5a24857f5ce1bcd9dfaeb1620a3a8b18e8e",
-    "previous_snapshot_sha": "392fd5a24857f5ce1bcd9dfaeb1620a3a8b18e8e",
-    "scope": "Reconcile terminal Linux-only regression failure and retain Windows PASS; disarm workflow.",
+    "operation_id": "C5-LINUX-BACKEND-ROUTE-INVENTORY-20261130",
+    "parent_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
+    "previous_snapshot_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
+    "scope": "Record concrete source defect and detached correction, no activation.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "b124aea3341241bd2edbe01fa96d814fd11c1423",
-      "anchor": "30-november--linux-apt-and-native-build-passed-final-backend-regression-errors",
-      "start_line": 2058,
-      "end_line": 2060
+      "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
+      "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
+      "start_line": 2062,
+      "end_line": 2064
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "READY",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Final Linux backend regression 1377 passed, 6 skipped, 58 errors; root cause not captured. APT/native build and preceding tests passed; no terminal receipt.",
+    "blocker": "Confirmed missing Explore bootstrap inventory classification corrected in detached source; likely all 58 fixture setup errors, actual runtime verification pending.",
     "next_action_kind": "AGENT_PREPARATION",
-    "next_action": "Inspect exact Linux backend selector fixtures and shared setup for common error cause; recover existing bounded diagnostic evidence if available, then prepare minimal Linux-only correction or error capture. Preserve APT/native evidence, Windows PASS, original acceptance and material trust safeguards. No blind rerun.",
+    "next_action": "Prepare minimal targeted standard Python fixture regression (C4 58 and existing C1 inventory/guard test coverage) on corrected exact source without repeating full native build or Windows pipeline, verify exact scope and dependency authority before any restricted execution. Reuse prior APT/native success; final original Linux acceptance still required. Improve existing error summary only if needed, no separate diagnostic framework.",
     "after": [
       "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
+        "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
+        "start_line": 2062,
+        "end_line": 2064
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "b124aea3341241bd2edbe01fa96d814fd11c1423",
@@ -2038,79 +2045,68 @@
         "investigation": "Both gpgv and dpkg-deb passed equivalent regular/root-owned/non-group-or-world-writable checks in chrome_route.py immediately beforehand, and were successfully used. Ubuntu archive keyring is the leading suspect, not proven because actual file and stat fields absent. No signature check or acquisition reached. Do not infer compromise or benign misconfiguration."
       },
       "acceptance": "WINDOWS_SCOPED_PASS_RETAINED_NO_FULL_C5_CREDIT"
+    },
+    "linux_backend_route_correction": {
+      "candidate": "8ac3f2bb3f704a5e26debe5494ab5fc621746170",
+      "tree": "201d7dbae6b56ae4e417ebb30e86ba7bbee326b1",
+      "parent": "55a8ba70c07bec978ab1fa29ce6bf3328f8ae629",
+      "status": "DETACHED_DISARMED_SOURCE_CORRECTION_RUNTIME_PENDING",
+      "failure_run": 46328238013,
+      "failed_candidate": "4cc95337dbd84af875175a80a7619515517496ff",
+      "findings": {
+        "registered": 77,
+        "inventory_before": 76,
+        "missing": "GET /api/projects/{project_id}/explore/bootstrap",
+        "guard": "backend/resource_session.py bind_product_routes raises RuntimeError('Product resource route inventory changed') before owned app creation for any unclassified endpoint",
+        "fixture": "tests/test_c1_product_integration.py::product_composition calls main.build_owned_app before yield",
+        "affected": "Nine test functions in tests/test_c4_cloud_intent.py use the fixture, parameter counts [2,1,6,6,2,5,16,18,2] total 58, exact count match; source-level defect established; historical pytest exception identities unavailable, causation of every error remains inference.",
+        "artifact_count": 0
+      },
+      "changes": [
+        {
+          "path": "backend/resource_routes.py",
+          "sha": "8a4206b107992b963d05a32fee55454a71d5f2de",
+          "purpose": "Classify existing route as request/data, matching other Explore materializing endpoints, keep strict route inventory gate."
+        },
+        {
+          "path": "tests/test_c1_product_integration.py",
+          "sha": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+          "purpose": "Update two exact full inventory counts 76 to 77; extend existing training denial test to bootstrap, preserving denial before materialization."
+        }
+      ],
+      "verification": "Exact two-file diff, disarmed driver, 77/77 matched method/path/handler identities, no duplicate route keys, classification and test edits checked, existing Linux C4 selector retained. Source-only assertions, no test execution; no native/CI run. Live backend main differs from detached candidate, so no live product integration; preserve unpublished work. Prior Windows PASS retained scoped to its exact candidate; shared product route change requires targeted equivalence/affected regression review, not automatic Windows rerun.",
+      "next": "Prepare minimal targeted standard Python fixture regression (C4 58 and existing C1 inventory/guard test coverage) on corrected exact source without repeating full native build or Windows pipeline, verify exact scope and dependency authority before any restricted execution. Reuse prior APT/native success; final original Linux acceptance still required. Improve existing error summary only if needed, no separate diagnostic framework.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
+        "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
+        "start_line": 2062,
+        "end_line": 2064
+      }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-LINUX-APT-20261130",
+    "id": "C5-LINUX-BACKEND-ROUTE-INVENTORY-20261130",
     "state": "RECONCILED",
-    "starting_sha": "f2e759a1981084bb28e5b74d4a170615a63b311b",
-    "scope": "Owner-approved exact Linux-only standard APT, same-job Pillow source build and original C5 functional validation.",
-    "intended_paths": [
-      "CONTINUATION_STATE.json",
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "ed3372dcf393c7880d7677c52c64d90e290cc5a5",
-      "anchor": "30-november--owner-approves-exact-linux-only-authenticated-apt-execution",
-      "start_line": 2050,
-      "end_line": 2052
-    },
-    "execution_candidate": "4cc95337dbd84af875175a80a7619515517496ff",
-    "execution_tree": "03de1fa3f810e92d17e675ee2adeb3b4da2dfee4",
-    "generation": "55a8ba70c07bec978ab1fa29ce6bf3328f8ae629000000000000000000000000",
-    "bounds": {
-      "jobs": 1,
-      "profiles": [
-        "ubuntu-24.04"
-      ],
-      "job_minutes_each": 100,
-      "aggregate_job_minutes": 100,
-      "source_build_seconds_each": 3240,
-      "build_process_seconds_each": 3300,
-      "remaining_functional_seconds_each": 2340,
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "app_direct_gets": 83,
-      "app_direct_bytes": 283532096,
-      "builder_direct_gets_including_redirects": 10,
-      "builder_direct_archive_max_bytes": 38532016,
-      "conditional_chrome_gets": 4,
-      "conditional_chrome_max_bytes": 155231488,
-      "source_git_fetches": 2,
-      "native_network_scope": "Only pinned official Pillow/vcpkg commits and vcpkg baseline-resolved named source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build wall clock and disposable runner storage; no independent native transport byte/GET cap claimed. No external binary cache, no upload, no retry of job.",
-      "apt_scope": "Only https://archive.ubuntu.com/ubuntu noble universe amd64, isolated fresh APT config and indices, official Ubuntu 2018 archive signer F6ECB3762474EDA9D21B7022871920D1991BC93C; one update, one exact nasm 2.16.01-1build1 download and conditional one exact autoconf-archive 20220903-3 download; no retries, redirects, additional sources, package installation, system mutation, privilege escalation or maintainer scripts. APT verifies signatures and hashes; package ownership/content verified via dpkg; archive size cap applied after download; 240-second APT window plus existing job limit and scratch, no independent APT metadata GET/byte cap asserted.",
-      "apt_total_seconds": 240,
-      "apt_update_seconds_max": 180,
-      "apt_download_seconds_each_max": 60,
-      "apt_https_timeout_seconds": 15,
-      "apt_download_packages_max": 2,
-      "apt_archive_bytes_each_max_after_download": 1048576
-    },
-    "activation_message": "ci(c5): execute Linux-only authenticated APT validation [C5-HOSTED-LINUX-APT-20261130]",
-    "expected_evidence": "One exact Linux run/job, APT keyring/package receipts, source wheel and native features, original Stage A/B/browser/final regression and cleanup; preserve Windows PASS.",
-    "recovery": "Inspect actual branch and exact run before retry; no replay or replacement. Disarm exact owned workflow on terminal reconciliation.",
-    "reconcile_before_retry": false,
-    "activation_parent": "0ad3616f17e2a000bb8247755a6002377d8c59fa",
-    "workflow_blob": "93208d879870e2894580c3c6a727d1a8c0e9ba7a",
-    "activation_sha": "55036c01b1c801189ece79da8bcec44f83d0a2b0",
-    "run_id": 46328238013,
-    "jobs": [
+    "starting_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
+    "scope": "Record concrete source defect and detached correction, no activation.",
+    "entries": [
       {
-        "id": 141551868219,
-        "name": "linux",
-        "status": "completed",
-        "conclusion": "failure"
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "05089e2c29203f8afd87097f36733a108e37f676"
       }
     ],
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "b124aea3341241bd2edbe01fa96d814fd11c1423",
-      "anchor": "30-november--linux-apt-and-native-build-passed-final-backend-regression-errors",
-      "start_line": 2058,
-      "end_line": 2060
+      "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
+      "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
+      "start_line": 2062,
+      "end_line": 2064
     },
-    "outcome": "LINUX_APT_BUILD_STAGE_A_B_PASS_FINAL_BACKEND_58_ERRORS_DISARMED"
+    "reconcile_before_retry": false,
+    "outcome": "EXACT_ROUTE_INVENTORY_MISMATCH_CORRECTED_DETACHED_RUNTIME_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2312,10 +2308,15 @@
       {
         "sha": "4cc95337dbd84af875175a80a7619515517496ff",
         "scope": "Exact Linux-only hosted APT source binding; zero runs, held pending approval."
+      },
+      {
+        "sha": "8ac3f2bb3f704a5e26debe5494ab5fc621746170",
+        "scope": "Two-file disarmed Explore bootstrap owned data classification correction; 77/77 exact static route match; affected runtime tests not run."
       }
     ]
   },
   "remaining_risks": [
+    "Linux 58 backend errors strongly correlate with 58 fixture uses and proven missing route; detached correction 8ac3f2b untested at runtime, shared product source change must be validated. Prior Windows receipt preserved.",
     "Linux final backend 58 errors not identified in logs; prior APT/build and Stage A/B success recorded. Writable archive keyring mode 0777 observed; signer and package verification passed, no independent attestation. No Windows rerun.",
     "Linux-only standard APT candidate 4cc95337; exact keyring condition and APT runtime unverified. Retain complete Windows PASS, no replay.",
     "Run 46305990891 Windows full scoped PASS preserved; Linux preflight NOBLE_MANAGED_TOOL prior to any Noble fetch/native build; probable keyring predicate, not proven. Linux-only work remains; no overall C5 closure.",
@@ -2431,6 +2432,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
+        "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
+        "start_line": 2062,
+        "end_line": 2064
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "b124aea3341241bd2edbe01fa96d814fd11c1423",
