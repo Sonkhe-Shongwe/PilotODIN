@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-LINUX-BACKEND-ROUTE-INVENTORY-20261130",
-    "parent_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
-    "previous_snapshot_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
-    "scope": "Record concrete source defect and detached correction, no activation.",
+    "operation_id": "C5-LINUX-TARGETED-FIXTURE-REGRESSION-PREP-20261130",
+    "parent_sha": "ca8e1666d2ac88b3ae4d5af9a0c0a5e5b04c4873",
+    "previous_snapshot_sha": "ca8e1666d2ac88b3ae4d5af9a0c0a5e5b04c4873",
+    "scope": "Prepare exact 66-case targeted regression, preserve disarmed state and dependencies.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
-      "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
-      "start_line": 2062,
-      "end_line": 2064
+      "blob_sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded",
+      "anchor": "30-november--focused-linux-fixture-regression-prepared-without-replay",
+      "start_line": 2066,
+      "end_line": 2068
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "READY",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Confirmed missing Explore bootstrap inventory classification corrected in detached source; likely all 58 fixture setup errors, actual runtime verification pending.",
-    "next_action_kind": "AGENT_PREPARATION",
-    "next_action": "Prepare minimal targeted standard Python fixture regression (C4 58 and existing C1 inventory/guard test coverage) on corrected exact source without repeating full native build or Windows pipeline, verify exact scope and dependency authority before any restricted execution. Reuse prior APT/native success; final original Linux acceptance still required. Improve existing error summary only if needed, no separate diagnostic framework.",
+    "blocker": "No retained verified Linux Python graph or built Pillow wheel available; exact dependency binding and fresh bounded execution scope needed. 66 targeted fixture cases prepared, not run.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "If exact verified graph becomes available under existing permitted custody, execute these selectors once within a fresh exact bounded operation. Otherwise prepare one fresh Linux-only original functional batch with focused cases immediately after verified Python graph readiness, before remaining expensive functional stages; no separate duplicate native build or Windows replay. Bind corrected source/disposition and all original Linux selectors, resolve acquisition bounds and material keyring trust conditions before activation. Preserve previous APT/build/Windows evidence, original full Linux test and closure requirements.",
     "after": [
-      "Execute independent hosted Windows/Linux original Stage A/B and final regression once within exact approval; reconcile outcomes and disarm.",
+      "Complete original Linux Stage A/B and final regression on exact authorised source, preserve Windows hosted PASS and resolve shared-source equivalence; reconcile/disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded",
+        "anchor": "30-november--focused-linux-fixture-regression-prepared-without-replay",
+        "start_line": 2066,
+        "end_line": 2068
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
@@ -2083,30 +2090,101 @@
         "start_line": 2062,
         "end_line": 2064
       }
+    },
+    "targeted_linux_fixture_regression": {
+      "status": "TARGETED_SELECTORS_PREPARED_EXECUTION_HELD",
+      "candidate": "8ac3f2bb3f704a5e26debe5494ab5fc621746170",
+      "tree": "201d7dbae6b56ae4e417ebb30e86ba7bbee326b1",
+      "test_blobs": {
+        "c1": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+        "c4": "f0d95be8ecf21b6a1ba7ef7a0df2295bc1e56802"
+      },
+      "expected_collection": {
+        "c4": 58,
+        "c1": 8,
+        "total": 66,
+        "qualification": "Static parameter cardinality; actual collection must equal 66 and all pass."
+      },
+      "selectors": [
+        "tests/test_c4_cloud_intent.py::test_provider_status_and_connection_intent",
+        "tests/test_c4_cloud_intent.py::test_legacy_http_named_request_requires_intent",
+        "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence",
+        "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key",
+        "tests/test_c4_cloud_intent.py::test_connection_accepts_current_status_witness_without_project_payload",
+        "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded",
+        "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version",
+        "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis",
+        "tests/test_c4_cloud_intent.py::test_pinned_local_verified_answer_keeps_exact_version",
+        "tests/test_c1_product_integration.py::test_actual_inventory_is_bound_without_mutating_legacy",
+        "tests/test_c1_product_integration.py::test_actual_upload_and_data_routes_are_denied_while_training_owns_lane",
+        "tests/test_c1_product_integration.py::test_c3_bare_app_refuses_every_route_even_with_legacy_credentials",
+        "tests/test_c1_product_integration.py::test_c3_outer_guard_routewide_negative_and_bounded_preflight_matrix"
+      ],
+      "command_prefix": [
+        "<verified CP311 venv python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "collection_suffix": [
+        "--collect-only"
+      ],
+      "execution_suffix": [
+        "--tb=short",
+        "-rE"
+      ],
+      "bounds": {
+        "collection_seconds": 180,
+        "execution_seconds": 300,
+        "retries": 0,
+        "additional_network_in_test": 0
+      },
+      "preconditions": "Exact corrected clean detached source, fresh disposable synthetic PILOTODIN_HOME, existing reviewed profile graph and source-built Pillow binding/notice/native and ReportLab pre-use checks, no credentials or actual provider/model/native desktop; use existing witnesses. No unchecked graph substitution. Record collection counts, exit status, stdout hash and bounded failing/error identifiers; stop on mismatch. Do not publish raw exceptions or credentials.",
+      "dependency": {
+        "lock_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "reportlab": "5.1.2",
+        "pillow": "13.1.0.dev0",
+        "historical_stable_lock": "HELD_NOT_SUBSTITUTE",
+        "previous_run": 46328238013,
+        "artifacts": 0,
+        "availability": "No retained verified Linux venv or source-built wheel established; previous build proof is evidence only, not a reusable executable. Source lock contains original publisher wheel digest, not prior locally built wheel; existing binding/witness must establish actual source-built identity before execution."
+      },
+      "next": "If exact verified graph becomes available under existing permitted custody, execute these selectors once within a fresh exact bounded operation. Otherwise prepare one fresh Linux-only original functional batch with focused cases immediately after verified Python graph readiness, before remaining expensive functional stages; no separate duplicate native build or Windows replay. Bind corrected source/disposition and all original Linux selectors, resolve acquisition bounds and material keyring trust conditions before activation. Preserve previous APT/build/Windows evidence, original full Linux test and closure requirements.",
+      "runs": 0,
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded",
+        "anchor": "30-november--focused-linux-fixture-regression-prepared-without-replay",
+        "start_line": 2066,
+        "end_line": 2068
+      }
     }
   },
   "operation": {
-    "id": "C5-LINUX-BACKEND-ROUTE-INVENTORY-20261130",
+    "id": "C5-LINUX-TARGETED-FIXTURE-REGRESSION-PREP-20261130",
     "state": "RECONCILED",
-    "starting_sha": "146ade9485fee4e36e20e01e02ba44f4aca5c53e",
-    "scope": "Record concrete source defect and detached correction, no activation.",
+    "starting_sha": "ca8e1666d2ac88b3ae4d5af9a0c0a5e5b04c4873",
+    "scope": "Prepare exact 66-case targeted regression, preserve disarmed state and dependencies.",
     "entries": [
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "mode": "100644",
         "type": "blob",
-        "sha": "05089e2c29203f8afd87097f36733a108e37f676"
+        "sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded"
       }
     ],
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
-      "anchor": "30-november--linux-backend-regression-traced-to-missing-explore-route-classification",
-      "start_line": 2062,
-      "end_line": 2064
+      "blob_sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded",
+      "anchor": "30-november--focused-linux-fixture-regression-prepared-without-replay",
+      "start_line": 2066,
+      "end_line": 2068
     },
     "reconcile_before_retry": false,
-    "outcome": "EXACT_ROUTE_INVENTORY_MISMATCH_CORRECTED_DETACHED_RUNTIME_PENDING"
+    "outcome": "SELECTORS_PREPARED_RUNTIME_HELD_NO_REUSABLE_VERIFIED_LINUX_GRAPH"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2316,6 +2394,7 @@
     ]
   },
   "remaining_risks": [
+    "66-case focused regression prepared on 8ac3f2b; no retained verified Linux graph/actual built wheel, no run or new credit. Fresh exact bounded Linux scope required; no duplicate Windows replay.",
     "Linux 58 backend errors strongly correlate with 58 fixture uses and proven missing route; detached correction 8ac3f2b untested at runtime, shared product source change must be validated. Prior Windows receipt preserved.",
     "Linux final backend 58 errors not identified in logs; prior APT/build and Stage A/B success recorded. Writable archive keyring mode 0777 observed; signer and package verification passed, no independent attestation. No Windows rerun.",
     "Linux-only standard APT candidate 4cc95337; exact keyring condition and APT runtime unverified. Retain complete Windows PASS, no replay.",
@@ -2432,6 +2511,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "fbfc740ce8c127d2cce98b7e0092c83f21ed4ded",
+        "anchor": "30-november--focused-linux-fixture-regression-prepared-without-replay",
+        "start_line": 2066,
+        "end_line": 2068
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "05089e2c29203f8afd87097f36733a108e37f676",
