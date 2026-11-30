@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
-    "parent_sha": "3a2593965bfedf3befcd6f8eaa5526d1529f2db2",
-    "previous_snapshot_sha": "3a2593965bfedf3befcd6f8eaa5526d1529f2db2",
-    "scope": "Reconcile terminal native-prerequisite download limit and unresolved process settlement; restore exact disarmed workflow, no retries.",
+    "operation_id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-PREPARE",
+    "parent_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
+    "previous_snapshot_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
+    "scope": "Prepare held private dependency reuse proposal only; preserve prior uncertainty.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
-      "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
+      "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+      "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
     }
   },
   "product": {
@@ -131,15 +131,24 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 3: timeout-corrected targeted attempt failed in dependency download before application testing.",
-    "blocker": "Run 46427483652: authenticated APT metadata update passed; first pinned package download hit 60-second command limit; owned process/scratch settlement not established. No qualifying corrected-source application receipt. No retries or diagnostics authorised.",
+    "scope": "Fixed C5 milestone 3: prepare simplest compliant private reuse path, no additional workstream.",
+    "blocker": "Public repo and zero retained source-built artifacts; private destination and cross-job custody/evidence method not yet authorised; prior owned settlement unverified.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Stop after terminal reconciliation and disarm. No retry, replacement, diagnostics, candidate changes or promotion. Preserve unresolved process/scratch settlement and all previous evidence. Any future engineering requires explicit owner direction and separate applicable authority; no replay on uncertainty.",
+    "next_action": "Owner explicitly approves a private GitHub Actions dependency repository and internal-use custody method (held proposal), confirms access/budget and settlement disposition before exact preparation; no CI or acquisition until separate approval.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+        "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
+        "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
+      },
       {
         "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
         "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
@@ -1474,7 +1483,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact one-attempt execution and terminal evidence reconciliation fulfilled; owned settlement remains unverified. No additional CI, retries, diagnostics, candidate changes, promotion, phase or release.",
+      "current_scope": "Owner resumes documentation-only private reuse preparation. No execution, retry, repository creation, cross-job custody, acquisition, promotion, phase or release until separate applicable approval.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2598,44 +2607,88 @@
       "qualification": "NO_APPLICATION_TESTS_EXECUTED_APT_DOWNLOAD_LIMIT_SETTLEMENT_UNVERIFIED",
       "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
       "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH"
+    },
+    "reusable_dependency_preparation": {
+      "status": "HELD_PROPOSAL_PRIVATE_DESTINATION_AND_CUSTODY_APPROVAL_REQUIRED",
+      "receipt": {
+        "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+        "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
+        "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
+      },
+      "prior_operation": {
+        "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
+        "state": "RECONCILED",
+        "starting_sha": "1cad53f91b3def18abe590865a4bbeecbaefc4b7",
+        "scope": "One exact timeout-corrected integration CI attempt; no retry, diagnostics, promotion or phase.",
+        "intended_paths": [
+          ".github/workflows/c5-staged-pipeline-regression-once.yml"
+        ],
+        "authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
+          "anchor": "30-november-2026--owner-approves-one-timeout-corrected-targeted-c5-integration-attempt"
+        },
+        "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+        "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+        "harness_sha": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+        "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a",
+        "draft": {
+          "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+          "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
+        },
+        "expected_evidence": "Single push attempt 1, one Linux job, terminal test/identity/settlement receipt; no retry or promotion.",
+        "recovery": "Inspect exact activation commit, workflow blob and run/job identity before any further action. If unknown, no replay. On terminal outcome reconcile logs and restore exact disarmed workflow non-force expected HEAD.",
+        "reconcile_before_retry": true,
+        "receipt": {
+          "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
+          "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
+        },
+        "activation_sha": "6a229e8ea91154eacc0477bbc48a1a6ddc5ff5ce",
+        "activation_parent": "6f714ae57bf143d666aed480f57f6186854ce65d",
+        "workflow_blob": "0cde8e66d664322ccea2ae9a1af5eb0b35ddb489",
+        "run_id": 46427483652,
+        "job_id": 141878099987,
+        "attempt": 1,
+        "outcome": "TERMINAL_FAILURE_APT_DOWNLOAD_COMMAND_LIMIT_AND_UNCERTAIN_PROCESS_SETTLEMENT",
+        "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY"
+      },
+      "prior_settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
+      "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "harness": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+      "private_destination": "PROPOSED_NOT_CREATED_NOT_AUTHORISED",
+      "artifact_availability": "ZERO_RETAINED_SOURCE_BUILT_ARTIFACTS",
+      "execution": "NONE"
     }
   },
   "operation": {
-    "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
+    "id": "C5-PRIVATE-DEPENDENCY-REUSE-20261130-PREPARE",
     "state": "RECONCILED",
-    "starting_sha": "1cad53f91b3def18abe590865a4bbeecbaefc4b7",
-    "scope": "One exact timeout-corrected integration CI attempt; no retry, diagnostics, promotion or phase.",
+    "starting_sha": "fa691afc840ff2346e2c3c049839781736f04d76",
+    "scope": "Documentation-only private dependency reuse preparation.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
-      "anchor": "30-november-2026--owner-approves-one-timeout-corrected-targeted-c5-integration-attempt"
+      "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
+      "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
     },
     "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
     "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-    "harness_sha": "c5eb1122d74ff9432d279946987b4511c4414aa3",
-    "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a",
-    "draft": {
-      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-      "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
-    },
-    "expected_evidence": "Single push attempt 1, one Linux job, terminal test/identity/settlement receipt; no retry or promotion.",
-    "recovery": "Inspect exact activation commit, workflow blob and run/job identity before any further action. If unknown, no replay. On terminal outcome reconcile logs and restore exact disarmed workflow non-force expected HEAD.",
-    "reconcile_before_retry": true,
+    "expected_evidence": "Exact held proposal and known custody blocker; no execution.",
+    "recovery": "No acquisition or execution; separate explicit private destination/custody method and settlement disposition, then exact batch preparation.",
+    "reconcile_before_retry": false,
+    "outcome": "HELD_PRIVATE_CUSTODY_PROPOSAL_NO_EXECUTION",
     "receipt": {
-      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
-      "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
-    },
-    "activation_sha": "6a229e8ea91154eacc0477bbc48a1a6ddc5ff5ce",
-    "activation_parent": "6f714ae57bf143d666aed480f57f6186854ce65d",
-    "workflow_blob": "0cde8e66d664322ccea2ae9a1af5eb0b35ddb489",
-    "run_id": 46427483652,
-    "job_id": 141878099987,
-    "attempt": 1,
-    "outcome": "TERMINAL_FAILURE_APT_DOWNLOAD_COMMAND_LIMIT_AND_UNCERTAIN_PROCESS_SETTLEMENT",
-    "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY"
+      "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+      "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2683,7 +2736,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "101 consumed/disarmed approvals; timeout-corrected targeted attempt terminal failure, owned process/scratch settlement unverified. No CI authority, retry/replacement, additional diagnostics, revised-source promotion, phase or release.",
+    "guards": "101 consumed/disarmed unchanged; private reuse proposal only, no private repo/custody adoption or execution authority.",
     "last_consumed": {
       "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
       "scope": "One timeout-corrected Ubuntu 24.04 attempt failed before application testing; original disarmed workflow restored; owned settlement unverified; no retry.",
@@ -2955,7 +3008,7 @@
     ]
   },
   "remaining_risks": [
-    "C5 row 8 open; timeout-corrected run 46427483652 passed signed APT metadata but first NASM download reached command limit, before application tests; owned process/scratch settlement unverified. Candidate and prior evidence preserved; no replay or promotion.",
+    "C5 row 8 open: no retained source-built wheels, private custody not approved, latest run 46427483652 terminal failure and owned process/scratch settlement unverified; no retry or promotion.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2967,6 +3020,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "168d6dba5daddf8f891ced0475463bc2005e2fbf",
+        "anchor": "30-november-2026--owner-resumes-private-dependency-reuse-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
@@ -3041,6 +3099,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_PRIVATE_DEPENDENCY_REUSE_PROPOSAL_2026-11-30.md",
+        "blob_sha": "d3bea30282adda67086f92a7814e3cf02b04cb3a"
+      },
       {
         "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
         "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
