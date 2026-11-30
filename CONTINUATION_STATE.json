@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-LIQUID-OWNER-LICENCE-20261130",
-    "parent_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
-    "previous_snapshot_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
-    "scope": "Owner supplied licence byte identity and conditional rights evidence only; no native execution.",
+    "operation_id": "P4-DLA-V2-LIQUID-ONE-USE-BINDING-20261130",
+    "parent_sha": "5c9d22e0ccdfa0c36e0a6a695fc82d569b11d091",
+    "previous_snapshot_sha": "5c9d22e0ccdfa0c36e0a6a695fc82d569b11d091",
+    "scope": "Record owner rights confirmation and prepare exact disabled one-use native execution proposal; source-only, no activation.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
-      "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
+      "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
+      "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
     }
   },
   "product": {
@@ -149,9 +149,9 @@
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
     "status": "BLOCKED",
     "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "Owner-supplied raw LICENSE hashed and reviewed. Independent publisher byte match unavailable (429/access restriction), owner eligibility/compliance not yet confirmed, final exact native authority held.",
+    "blocker": "Owner eligibility/compliance confirmed. Exact disabled workflow/source binding prepared. Await separate explicit one-use metadata-first native execution approval; independent publisher raw notice match must pass before any artifact body. No execution authority inferred.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit owner revenue eligibility and licence compliance acknowledgement. Independently match owner-supplied notice digest to immutable publisher bytes, or bind separately authorised metadata-only preflight before artifact acquisition; stop on mismatch. Then final exact one-use source/workflow binding and separate native approval; no broad retest or native execution under present grant.",
+    "next_action": "Obtain explicit owner authority for exactly one bounded metadata-first Liquid 1.2B hosted Windows native job described in the held one-use binding. Only after approval record exact write-ahead activation, verify trigger/job scope and parent-bound attempt-1 guard, publish non-force one-use marker, reconcile actual result and disarm. Stop on publisher notice/pointer mismatch before artifact bodies, no retry. No broad source retest unless materially changed.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -170,6 +170,10 @@
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
         "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
+        "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
@@ -3513,7 +3517,7 @@
           }
         },
         "admission_review": {
-          "state": "OWNER_NOTICE_BYTES_RECEIVED_PUBLISHER_MATCH_AND_ELIGIBILITY_HELD",
+          "state": "OWNER_RIGHTS_CONFIRMED_EXACT_DISABLED_WORKFLOW_PREPARED_EXECUTION_AUTHORITY_HELD",
           "receipt": {
             "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
             "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
@@ -3545,7 +3549,7 @@
             "LICENSE"
           ],
           "notice_sha256": null,
-          "rights_owner_eligible": null,
+          "rights_owner_eligible": true,
           "publisher_association": "SAME_MODEL_SHA256_AND_LICENSE_IN_IMMUTABLE_LATER_TREE_RAW_NOTICE_BYTES_UNAVAILABLE",
           "source_checks": {
             "exact_original_files": [
@@ -3625,18 +3629,56 @@
               "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
               "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
             }
+          },
+          "rights_owner_confirmation": {
+            "status": "OWNER_ASSERTED_BELOW_THRESHOLD_AND_AGREES_TO_COMPLY",
+            "exact_reply": "i confirm",
+            "receipt": {
+              "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
+              "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
+            }
+          },
+          "one_use_binding": {
+            "state": "DISABLED_DETACHED_PROPOSAL",
+            "receipt": {
+              "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
+              "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
+            },
+            "workflow_candidate_sha": "277cad0dd5e4f34c2e18ba63965cec7988ef86df",
+            "workflow_candidate_tree": "79f240ca113c68abefd906117039980c7dfd354e",
+            "workflow_path": ".github/workflows/p4-liquid-1-2b-one-use.yml",
+            "workflow_blob": "2661e25f8b6a8585ceb50b575784b68a96c3f576",
+            "trigger_path": "qa/p4_research/LIQUID_1_2B_ONE_USE_20261130.txt",
+            "trigger_created": false,
+            "source_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
+            "bound_driver_blob": "570de2f229415aaaaefec3bae9178bd72a8a2bd4",
+            "expected_notice_sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b",
+            "notice_match": "MANDATORY_METADATA_GATE_BEFORE_ARTIFACT_BODIES_NOT_YET_OBSERVED",
+            "checks": {
+              "workflow_exact": true,
+              "parsed": true,
+              "embedded_python_compile": true,
+              "source_blobs_and_compile": [
+                14,
+                14
+              ],
+              "bound_driver_hash_compile": true,
+              "initial_wrong_local_mirror_refused": true,
+              "workflow_runs": 0
+            },
+            "execution_authorised": false
           }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-LIQUID-OWNER-LICENCE-20261130",
+    "id": "P4-DLA-V2-LIQUID-ONE-USE-BINDING-20261130",
     "state": "RECONCILED",
-    "starting_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
-    "scope": "Owner supplied licence byte identity and conditional rights evidence only; no native execution.",
+    "starting_sha": "5c9d22e0ccdfa0c36e0a6a695fc82d569b11d091",
+    "scope": "Record owner rights confirmation and prepare exact disabled one-use native execution proposal; source-only, no activation.",
     "intended_paths": [
-      "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -3645,17 +3687,17 @@
       "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Owner-supplied notice digest, limitations and held rights gate.",
-    "recovery": "No replay or activation; obtain owner eligibility and match publisher notice bytes.",
+    "expected_evidence": "Owner assertion, exact disabled workflow, canonical source and conditional notice binding, static checks.",
+    "recovery": "Do not activate absent separate exact owner authority; preserve candidate and verify exact expected HEAD and triggers before activation.",
     "reconcile_before_retry": false,
-    "outcome": "OWNER_NOTICE_HASHED_PUBLISHER_MATCH_AND_ELIGIBILITY_HELD",
+    "outcome": "OWNER_RIGHTS_CONFIRMED_DISABLED_ONE_USE_BINDING_VERIFIED_NATIVE_APPROVAL_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
-      "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
+      "path": "docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md",
+      "blob_sha": "c83c8d40c5adad040ff80faa471434745f5bf57f"
     },
-    "candidate_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
-    "candidate_tree": "af48504c556300d66ab3f31745c3fcda3fa3b191",
-    "prior_operation": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130"
+    "candidate_sha": "277cad0dd5e4f34c2e18ba63965cec7988ef86df",
+    "candidate_tree": "79f240ca113c68abefd906117039980c7dfd354e",
+    "prior_operation": "P4-DLA-V2-LIQUID-OWNER-LICENCE-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4275,6 +4317,10 @@
       {
         "sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
         "scope": "Revised disarmed Liquid source proposal: identical model SHA-256 at licence-associated later revision, explicit template HTTP 400/422 independent screen handling. Exact three-file delta; 4/4 targeted and 8/8 existing tests, no execution authority. docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md"
+      },
+      {
+        "sha": "277cad0dd5e4f34c2e18ba63965cec7988ef86df",
+        "scope": "Exact disabled one-use Liquid workflow proposal; no marker, no native or acquisition authority; isolated exact source checkout and conditional notice binding. docs/P4_DLA_V2_LIQUID_ONE_USE_BINDING_2026-11-30.md"
       }
     ]
   },
