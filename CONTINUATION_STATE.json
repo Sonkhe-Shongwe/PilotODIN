@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-CORRECTED-ROUTE-INTEGRATION-20261130",
-    "parent_sha": "8a3e03dcc8e710a3e71dd046d8aeff03c28edf16",
-    "previous_snapshot_sha": "8a3e03dcc8e710a3e71dd046d8aeff03c28edf16",
-    "scope": "Record exact detached correction and executed isolated binder diagnostic; no CI or product promotion.",
+    "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130-PREPARE",
+    "parent_sha": "174c683a6c301b636d52dacfced505724885f5b4",
+    "previous_snapshot_sha": "174c683a6c301b636d52dacfced505724885f5b4",
+    "scope": "Record owner-authorised minimal corrected-source regression preparation; held draft only, no CI or promotion.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
     }
   },
   "product": {
@@ -131,15 +131,28 @@
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
-    "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Original C5 row 8 remains open. Corrected detached candidate be39fee1726b has exact 79-route inventory and 20/20 isolated binder/refusal checks; actual affected product regression including C1/C3 and C4 remains unexecuted. No CI authority and corrected source not covered by prior exact promotion grant.",
+    "scope": "Fixed C5 milestone 3: corrected-source targeted regression prepared and held; original acceptance unchanged.",
+    "blocker": "C5 row 8 remains open: exact corrected candidate and held regression draft prepared; no execution approval or qualifying corrected-source application receipt; revised-source promotion separately held.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner may explicitly authorise preparation of minimal remaining affected regression on corrected candidate, preserving qualifying prior evidence and all pre-use safeguards; separate exact CI execution approval and corrected-source promotion authority required. No automatic retry, P5 or release.",
+    "next_action": "Owner may explicitly approve one attempt of exact held draft c21836cf6125fab5b57ca973a7895e31e11c61e9 on candidate be39fee1726bea24a15eb94cbbae275434373c2b, Ubuntu 24.04, within recorded prior acquisition, execution and safety bounds; no retry. No activation until exact approval and fresh write-ahead. Separate corrected-source promotion authority required after qualifying evidence.",
     "after": [
-      "Review precise outstanding C1/C3 owned auth/refusal, cloud intent, Explore/local answers and remaining frontend/browser integration selectors; only fresh-environment admission and affected regression, no full replay.",
-      "On separately authorised execution reconcile terminal evidence, then conditional corrected-source promotion and formal C5 closure only if all eight original criteria qualify."
+      "On explicit exact execution approval, reconcile current HEAD and pending operations, bind fresh write-ahead SHA, execute at most one attempt, reconcile terminal result and disarm.",
+      "Only on qualifying original eight-row evidence and separate exact promotion authority, reconcile source promotion and formal C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+      },
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+      },
       {
         "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
@@ -2375,55 +2388,86 @@
         "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
         "anchor": "30-november-2026--owner-approves-narrow-c5-route-inventory-correction-preparation"
       }
+    },
+    "corrected_targeted_integration": {
+      "status": "HELD_PREPARED_EXECUTION_NOT_AUTHORISED",
+      "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+      "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+      "draft": {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
+      },
+      "receipt": {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+      },
+      "bounds": {
+        "jobs": 1,
+        "profiles": [
+          "ubuntu-24.04"
+        ],
+        "job_minutes": 100,
+        "driver_seconds": 5580,
+        "source_build_seconds": 3240,
+        "build_process_seconds": 3300,
+        "postbuild_seconds": 2340,
+        "replacements": 0,
+        "transfer_retries_direct": 0,
+        "application_direct_gets": 77,
+        "application_direct_bytes": 126400985,
+        "application_archive_uses": 80,
+        "application_accepted_max_bytes": 165099497,
+        "builder_direct_gets_including_redirects": 10,
+        "builder_direct_archive_max_bytes": 38532016,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_max_bytes": 155231488,
+        "source_git_fetches": 2,
+        "checkout_actions": 2,
+        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+        "apt_total_seconds": 240,
+        "apt_update_seconds_max": 180,
+        "apt_download_seconds_each_max": 60,
+        "apt_https_timeout_seconds": 15,
+        "apt_download_packages_max": 2,
+        "apt_archive_bytes_each_max_after_download": 1048576,
+        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
+      },
+      "approval": "NONE_EXECUTION",
+      "runs": 0
     }
   },
   "operation": {
-    "id": "C5-CORRECTED-ROUTE-INTEGRATION-20261130",
+    "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130-PREPARE",
     "state": "RECONCILED",
-    "starting_sha": "8bed4f6d66ea07cdf40f187ccf4617cddc169a82",
-    "scope": "Detached correction three exact files plus available isolated diagnostic checks; no CI, promotion or phase.",
+    "starting_sha": "174c683a6c301b636d52dacfced505724885f5b4",
+    "scope": "Prepare held targeted corrected integration draft and evidence receipt only.",
     "intended_paths": [
-      "backend/resource_routes.py",
-      "backend/resource_session.py",
-      "tests/test_c1_product_integration.py"
+      "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+      "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
-      "anchor": "30-november-2026--owner-approves-narrow-c5-route-inventory-correction-preparation"
+      "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+      "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
     },
-    "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-    "source_tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
-    "planned_blobs": [
-      {
-        "path": "backend/resource_routes.py",
-        "old_blob": "8a4206b107992b963d05a32fee55454a71d5f2de",
-        "sha": "5eef1533e57d848ec22c3fd7fdca35f1c4973919",
-        "mode": "100644"
-      },
-      {
-        "path": "backend/resource_session.py",
-        "old_blob": "60a04399e6f68eb4699969e822a3c5ac4d7c55eb",
-        "sha": "a3379f85993a73f2960430396a67e0c053277721",
-        "mode": "100644"
-      },
-      {
-        "path": "tests/test_c1_product_integration.py",
-        "old_blob": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
-        "sha": "f17d4ee7de6976d559518a23ae93736f8f159e15",
-        "mode": "100644"
-      }
-    ],
-    "expected_evidence": "Exact detached child and three blob delta; isolated diagnostic outcomes with limitations.",
-    "recovery": "Verify candidate and planned blob identities before creating or reconciling; do not publish product or execute CI.",
+    "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "source_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
     "reconcile_before_retry": false,
-    "outcome": "DETACHED_CORRECTION_20_ISOLATED_CHECKS_PASS_FULL_APP_UNTESTED",
+    "expected_evidence": "Exact static draft, candidate and authority pins; no CI.",
+    "recovery": "Use exact draft/receipt only after separate owner execution approval and fresh write-ahead; no replay or promotion.",
+    "outcome": "HELD_DRAFT_PREPARED_STATIC_ONLY_NO_CI",
     "receipt": {
-      "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
-    },
-    "candidate_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
-    "candidate_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69"
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2471,7 +2515,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "99 consumed/disarmed approvals unchanged; corrected detached candidate prepared and isolated diagnostic passed; no new CI authority, revised-source promotion, phase or release.",
+    "guards": "99 consumed/disarmed approvals unchanged; new owner grant fulfilled for held preparation only. No CI execution authority, revised-source promotion, phase or release.",
     "last_consumed": {
       "id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
       "scope": "Single targeted Linux integration attempt failed; no retry; original disarmed workflow restored.",
@@ -2509,6 +2553,21 @@
       "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
       "scope": "Exact candidate verification and conditional promotion/closure after all eight rows; separate CI approval mandatory; no phase/release.",
       "promotion": "HELD_TARGETED_FAILURE"
+    },
+    "corrected_targeted_preparation": {
+      "id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+      },
+      "receipt": {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+      },
+      "source_sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+      "execution": "NOT_AUTHORISED"
     }
   },
   "pending_runs": [],
@@ -2708,7 +2767,7 @@
     ]
   },
   "remaining_risks": [
-    "C5 row 8 remains open: corrected detached source be39fee1726bea24a15eb94cbbae275434373c2b passed 20/20 isolated binder checks; actual C1/C3, C4 and remaining affected application regression unqualified. Preserve old failed receipt and exact paired evidence.",
+    "C5 row 8 open; corrected source be39fee1726bea24a15eb94cbbae275434373c2b and exact held minimal regression draft c21836cf6125fab5b57ca973a7895e31e11c61e9 prepared; actual affected application, remaining frontend/browser, guard and terminal settlement evidence unexecuted. Separate exact execution and revised-source promotion approval required. Preserve prior failure and passing scoped observations.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2720,6 +2779,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
+        "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
@@ -2774,6 +2838,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+        "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+      },
+      {
+        "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
+      },
       {
         "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
