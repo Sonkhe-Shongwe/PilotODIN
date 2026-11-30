@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
-    "parent_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
-    "previous_snapshot_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
-    "scope": "Consolidated admission preparation; bind observed toolchain and source metadata; build held.",
+    "operation_id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
+    "parent_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
+    "previous_snapshot_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
+    "scope": "Consolidated build route decision; no eligible route admitted.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
-      "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+      "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
+    "id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
     "status": "BLOCKED",
-    "scope": "Consolidated b10344 toolchain admission preparation completed at available metadata scope; build remains held.",
-    "blocker": "Actual applicable toolchain rights, complete input dependency closure, enforceable build-only offline boundary and private R0 output custody not established. Exact upstream Git tree metadata and 23 observed tool identities bound; no source materialisation or overlay adoption.",
+    "scope": "Build-environment route resolution concluded; hosted route not admitted; existing local isolated alternative conditional.",
+    "blocker": "No verified eligible licensed offline build environment with private R0 custody. Existing local VM availability unknown; hosted route lacks rights/isolation/custody evidence.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner may supply non-sensitive confirmation of an existing eligible licensed, disposable offline Windows build environment with private R0 output custody, or independently supported hosted licence/isolation/custody evidence. Choose one route; do not rerun preflight or approve blind compilation. Then exact bounded materialisation/closure and separate execution decision. All product/physical/G2/R06/release holds remain.",
+    "next_action": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement.",
     "after": [
-      "Bind exact eligible route, source materialisation/transport bounds, full tool and linked-component rights, overlay disposition and reviewed build-only scope.",
-      "Separate owner approval before acquisition or build; preserve all original runtime/physical/D/G2/R06/Gate C/release holds."
+      "If existing route confirmed, bind actual non-sensitive eligibility evidence, source/dependency closure, overlay and exact proposed build bounds; separate execution approval.",
+      "If absent or unknown, park exact route; no repeat or speculative alternative without explicit owner decision. All original acceptance gates unchanged."
     ],
     "read": [
       {
@@ -306,6 +306,19 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
         "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
+        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
       }
     ],
     "last_functional_execution": {
@@ -1322,7 +1335,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated toolchain admission preparation fulfilled at metadata scope; no further acquisition, installation, execution, host/OS change, CI, build, runtime or phase authority.",
+      "current_scope": "Consolidated route review fulfilled; no further execution, acquisition, build, installation, CI, host/account change or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1342,7 +1355,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "TOOLCHAIN_ADMISSION_PARTIAL_BUILD_HELD_MISSING_ELIGIBLE_ROUTE",
+      "current_disposition": "BUILD_ROUTE_HOSTED_NO_GO_EXISTING_LOCAL_CONDITIONAL",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2904,7 +2917,7 @@
       },
       "proposal": {
         "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "5c053f49debfa2dd0e553089657d2b10c622ebcd"
+        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
       },
       "upstream_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
       "upstream_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
@@ -3126,7 +3139,7 @@
       },
       "proposal": {
         "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "5c053f49debfa2dd0e553089657d2b10c622ebcd"
+        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -3163,32 +3176,53 @@
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "build_route_resolution": {
+      "status": "HOSTED_NO_GO_ON_AVAILABLE_EVIDENCE_LOCAL_CONDITIONAL",
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      },
+      "proposal": {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
+        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
+      },
+      "hosted": "NO_GO_AVAILABLE_EVIDENCE",
+      "local": "EXISTENCE_UNKNOWN_CONDITIONAL",
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
+    "id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
-    "scope": "Read-only metadata and inert proposal consolidation only.",
+    "starting_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
+    "scope": "Read-only public text and existing metadata review; inert proposal consolidation.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
       "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-      "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+      "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
-      "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
+      "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
+      "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Four documentation paths, existing flags/overlay/bounds preserved, zero workflow or execution change.",
-    "recovery": "Read exact consolidated disposition and proposal; no blind build or repeated preflight. Require eligible rights/offline/custody route and separate approval.",
+    "expected_evidence": "Four documentation paths only, exact held settings preserved; no workflow/host/account change.",
+    "recovery": "Read route decision; do not retry preflight or build without eligible route and separate exact authority.",
     "reconcile_before_retry": false,
-    "outcome": "ADMISSION_PREPARATION_PARTIAL_SOURCE_AND_TOOL_IDENTITIES_BOUND_BUILD_HELD",
+    "outcome": "HOSTED_ROUTE_NO_GO_EXISTING_LOCAL_ROUTE_CONDITIONAL_OWNER_CONFIRMATION_REQUIRED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
-      "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+      "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
     }
   },
   "authority": {
@@ -3513,6 +3547,19 @@
       "receipt": {
         "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
         "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      }
+    },
+    "build_route_resolution": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Consolidated route review only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
+        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
       }
     }
   },
@@ -3899,6 +3946,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
         "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
+        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
       }
     ],
     "knowledge": [
@@ -4319,6 +4371,10 @@
       {
         "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
         "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
       }
     ],
     "archive": {

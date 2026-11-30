@@ -456,6 +456,35 @@
         "No build until route can actually retain exact output; no self-generated expected inventory or automatic evaluation."
       ]
     },
-    "next_gate": "Owner may supply non-sensitive confirmation of an existing eligible licensed, disposable offline Windows build environment with private R0 output custody, or independently supported hosted licence/isolation/custody evidence. Choose one route; do not rerun preflight or approve blind compilation. Then exact bounded materialisation/closure and separate execution decision. All product/physical/G2/R06/release holds remain."
+    "next_gate": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement.",
+    "route_resolution": {
+      "status": "HOSTED_NO_GO_ON_AVAILABLE_EVIDENCE_LOCAL_CONDITIONAL",
+      "hosted": {
+        "licensing": "NOT_ADMITTED: Microsoft general licensing guidance and product terms do not establish applicable entitlement to the actual Enterprise hosted install for this patched dependency. Community availability is not Enterprise entitlement.",
+        "offline": "NOT_ESTABLISHED: standard Windows runner connected; native workflow container support Linux only, nested virtualisation experimental/unsupported, no admitted existing disconnected child VM. No security changes or new collector.",
+        "custody": "PUBLIC_ARTIFACTS_NO_GO: signed-in repo readers can download; private repository included quota possible but actual destination, remaining allowance, hard spending cap, transfer authority, rights and isolation not established. No new repo or upload.",
+        "cost": "Standard public compute free; private allowance and storage account-specific, larger runners/custom images charged. No account access/settings changes or expenditure."
+      },
+      "local": {
+        "status": "CONDITIONAL_EXISTING_ONLY",
+        "candidate": "Already licensed, disposable Windows x64 VM with compatible installed toolchain, external hypervisor-enforced no network for build interval, pre-staged exact approved inputs, private local disk custody. Community 2026 can be a no-cost licensing candidate for eligible individual developers, exact EULA and actual installed edition/host/use rights must be verified. No new toolchain substitution, installation or VM creation authorised.",
+        "requirements": [
+          "Owner confirms existing eligible licensed Windows x64 VM or isolated build machine with compatible installed toolchain and licence category (no secrets).",
+          "Existing independent isolation mechanism, enforceable offline for full build process tree and verifiable positive settlement; not merely CMake offline flags.",
+          "Private existing local output directory/custody with no owner projects exposed, bounded size, retention and independent output verification; no public upload or paid storage.",
+          "Exact source and tool closure, overlay approval, build bounds and separate acquisition/execution authority remain required."
+        ]
+      },
+      "evidence": [
+        "https://www.microsoft.com/licensing/guidance/Visual-Studio",
+        "https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/",
+        "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts",
+        "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file"
+      ],
+      "next": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement."
+    }
   }
 }
