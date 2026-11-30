@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130-PREP",
-    "parent_sha": "c676c1c37f73da0aa96adbe031ed8cf7fcaaef99",
-    "previous_snapshot_sha": "c676c1c37f73da0aa96adbe031ed8cf7fcaaef99",
-    "scope": "Exact matching Windows held draft prepared on existing Linux-passed source; no execution.",
-    "state": "RECONCILED",
+    "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
+    "parent_sha": "7ab34676a09183f78234288a05b3477b8eb4ea65",
+    "previous_snapshot_sha": "7ab34676a09183f78234288a05b3477b8eb4ea65",
+    "scope": "Exact owner-approved one-use matching Windows execution reservation.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
-      "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
-      "start_line": 2210,
-      "end_line": 2212
+      "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+      "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+      "start_line": 2214,
+      "end_line": 2216
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Original full Linux PASS retained. Exact Windows matching source validation held awaiting fresh execution authority; no changed acceptance or automatic integration.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain fresh explicit approval for exact existing candidate d8d1439a and Windows-only held draft within recorded limits. Execute one original Windows profile, reconcile and disarm; adjudicate matching terminal identities/per-profile runtime dispositions without relaxing original requirements. No Linux replay.",
+    "blocker": null,
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact approved matching Windows workflow once using expected HEAD; reconcile terminal evidence and disarm, never replay.",
     "after": [
       "Resolve strict Windows shared-source eligibility with matching receipt or explicitly approved qualifying reconciliation; no automatic execution.",
       "Integrate and recheck final source original guards and all eight rows under authorised scope before C5 closure. D remains separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+        "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+        "start_line": 2214,
+        "end_line": 2216
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
@@ -1343,7 +1350,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner agreed Windows matching-source preparation only, now held awaiting separate exact execution authority. No further execution or integration.",
+      "current_scope": "Explicit one-use matching Windows execution approval only; other restrictions remain.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2033,7 +2040,7 @@
       "scope": "Original full Linux generated-fixture source-test profile, no production/release/owner environment admission."
     },
     "windows_matched_binding": {
-      "status": "EXACT_EXISTING_SOURCE_BOUND_AWAITING_FRESH_EXECUTION_AUTHORITY",
+      "status": "APPROVED_RESERVED_AWAITING_ISSUE",
       "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
       "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
       "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
@@ -2088,7 +2095,7 @@
         "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
         "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
       },
-      "approval": "NOT_GRANTED",
+      "approval": "RESERVED_ONE_USE",
       "runs": 0,
       "verification": "Existing exact candidate has one qualifying full Linux receipt; no new source commit. Same candidate/tree/parent/generation and source/manifest/disposition pins. Original Windows profile branch, input set, source-built Pillow binder, eight final selectors and Windows-only prior successful template retained. Linux-only focused and browser correction branches do not change Windows execution. Builder cap derived from exact pip and packaging plus four 2 MiB builder wheel caps and pinned 6836024-byte vcpkg.exe; 6 direct wheel GETs plus one vcpkg GET and at most one redirect. Application direct byte sum excludes pip, packaging and Pillow locally staged; 86 archive uses maximum includes source-built wheel capped 36607512. No actual new Windows runtime or acquisition.",
       "qualification": "Necessary exact matching Windows full receipt, not a narrow diagnostic or source-only equivalence claim. Keep original per-profile runtime disposition binding (source-built wheels independently measured); source/generation and reviewed disposition must match, terminal per-profile predicates must independently pass. If final_eligible common runtime disposition hash cannot reconcile differing measured platform wheel dispositions, stop for explicit adjudication; do not fabricate hash equality or relax acceptance.",
@@ -2098,88 +2105,63 @@
         "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
         "start_line": 2210,
         "end_line": 2212
+      },
+      "owner_authority_ref": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+        "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+        "start_line": 2214,
+        "end_line": 2216
       }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-WINDOWS-MATCHED-20261130-PREP",
-    "state": "RECONCILED",
-    "starting_sha": "c676c1c37f73da0aa96adbe031ed8cf7fcaaef99",
-    "scope": "Prepare held Windows-only binding on exact existing Linux-passed source; no execution or new source objects.",
+    "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
+    "state": "PREPARED",
+    "starting_sha": "7ab34676a09183f78234288a05b3477b8eb4ea65",
+    "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration.",
     "intended_paths": [
-      "docs/C5_HOSTED_WINDOWS_MATCHED_BOUND_DRAFT_2026-11-30.yml",
-      "CONTINUATION_STATE.json",
-      "docs/ENGINEERING_DECISIONS_CURRENT.md"
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
-    "outcome": "MATCHED_WINDOWS_BOUND_HELD_NO_EXECUTION",
-    "receipt": {
+    "authority_ref": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
-      "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
-      "start_line": 2210,
-      "end_line": 2212
+      "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+      "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+      "start_line": 2214,
+      "end_line": 2216
     },
-    "verification": {
-      "status": "EXACT_EXISTING_SOURCE_BOUND_AWAITING_FRESH_EXECUTION_AUTHORITY",
-      "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
-      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
-      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
-      "driver_blob": "6af93d6ec9982165d1001d201eb61806a21e07f1",
-      "regression_blob": "941d7043def9fa702a828fc9ac203139a7175f87",
-      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
-      "linux_pass_ref": {
-        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
-        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
-      },
-      "prior_windows_pass_ref": {
-        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46305990891.json",
-        "blob_sha": "716e946af6419337279343d4d49d4a705b030e27"
-      },
-      "draft": {
-        "path": "docs/C5_HOSTED_WINDOWS_MATCHED_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "3745dcbcff859623ba7fe83ad56c2adfff1956e5"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute matching Windows original consolidated validation [C5-HOSTED-WINDOWS-MATCHED-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "windows-2022"
-        ],
-        "job_minutes_each": 100,
-        "aggregate_job_minutes": 100,
-        "driver_seconds": 5580,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 2340,
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 83,
-        "app_direct_bytes": 136063420,
-        "app_archive_uses": 86,
-        "app_accepted_max_bytes": 174761932,
-        "builder_direct_gets_including_redirects": 8,
-        "builder_direct_archive_max_bytes": 17315632,
-        "conditional_chrome_gets": 0,
-        "conditional_chrome_max_bytes": 0,
-        "apt_gets": 0,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
-      },
-      "approval": "NOT_GRANTED",
-      "runs": 0,
-      "verification": "Existing exact candidate has one qualifying full Linux receipt; no new source commit. Same candidate/tree/parent/generation and source/manifest/disposition pins. Original Windows profile branch, input set, source-built Pillow binder, eight final selectors and Windows-only prior successful template retained. Linux-only focused and browser correction branches do not change Windows execution. Builder cap derived from exact pip and packaging plus four 2 MiB builder wheel caps and pinned 6836024-byte vcpkg.exe; 6 direct wheel GETs plus one vcpkg GET and at most one redirect. Application direct byte sum excludes pip, packaging and Pillow locally staged; 86 archive uses maximum includes source-built wheel capped 36607512. No actual new Windows runtime or acquisition.",
-      "qualification": "Necessary exact matching Windows full receipt, not a narrow diagnostic or source-only equivalence claim. Keep original per-profile runtime disposition binding (source-built wheels independently measured); source/generation and reviewed disposition must match, terminal per-profile predicates must independently pass. If final_eligible common runtime disposition hash cannot reconcile differing measured platform wheel dispositions, stop for explicit adjudication; do not fabricate hash equality or relax acceptance."
+    "execution_candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "execution_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+    "bounds": {
+      "jobs": 1,
+      "profiles": [
+        "windows-2022"
+      ],
+      "job_minutes_each": 100,
+      "aggregate_job_minutes": 100,
+      "driver_seconds": 5580,
+      "source_build_seconds_each": 3240,
+      "build_process_seconds_each": 3300,
+      "remaining_functional_seconds_each": 2340,
+      "replacements": 0,
+      "transfer_retries_direct": 0,
+      "app_direct_gets": 83,
+      "app_direct_bytes": 136063420,
+      "app_archive_uses": 86,
+      "app_accepted_max_bytes": 174761932,
+      "builder_direct_gets_including_redirects": 8,
+      "builder_direct_archive_max_bytes": 17315632,
+      "conditional_chrome_gets": 0,
+      "conditional_chrome_max_bytes": 0,
+      "apt_gets": 0,
+      "source_git_fetches": 2,
+      "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
+      "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
     },
+    "activation_message": "ci(c5): execute matching Windows original consolidated validation [C5-HOSTED-WINDOWS-MATCHED-20261130]",
+    "expected_evidence": "One attempt-1 Windows job; original Stage A/B and eight Windows final groups, source-built Pillow, locked inputs, terminal receipt or bounded failure evidence and cleanup.",
+    "recovery": "Inspect exact branch commit and run before any further action; no replay, replacement, extra job or Linux replay.",
     "reconcile_before_retry": false
   },
   "authority": {
@@ -2207,6 +2189,47 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
+        "state": "APPROVED",
+        "owner_authority_ref": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+          "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+          "start_line": 2214,
+          "end_line": 2216
+        },
+        "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration.",
+        "source_sha": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+        "reserved_operation": "C5-HOSTED-WINDOWS-MATCHED-20261130",
+        "reconcile_before_retry": false,
+        "bounds": {
+          "jobs": 1,
+          "profiles": [
+            "windows-2022"
+          ],
+          "job_minutes_each": 100,
+          "aggregate_job_minutes": 100,
+          "driver_seconds": 5580,
+          "source_build_seconds_each": 3240,
+          "build_process_seconds_each": 3300,
+          "remaining_functional_seconds_each": 2340,
+          "replacements": 0,
+          "transfer_retries_direct": 0,
+          "app_direct_gets": 83,
+          "app_direct_bytes": 136063420,
+          "app_archive_uses": 86,
+          "app_accepted_max_bytes": 174761932,
+          "builder_direct_gets_including_redirects": 8,
+          "builder_direct_archive_max_bytes": 17315632,
+          "conditional_chrome_gets": 0,
+          "conditional_chrome_max_bytes": 0,
+          "apt_gets": 0,
+          "source_git_fetches": 2,
+          "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
+          "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
+        }
       }
     ],
     "consumed_disarmed_count": 97,
@@ -2228,7 +2251,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "97 consumed/disarmed approvals, no pending runs/operations. Exact matching Windows held draft only; fresh execution authority required. No Linux replay, retries, additional jobs, owner-device/model/installer or phase advance. HDP held.",
+    "guards": "97 consumed/disarmed approvals preserved; one exact reserved matching Windows job only, attempt 1, no replay/retry/Linux replay, all other restrictions remain.",
     "last_consumed": {
       "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
       "scope": "Original full Linux PASS consumed/disarmed; no replay",
@@ -2477,6 +2500,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
+        "anchor": "30-november--owner-approves-exact-matching-windows-validation",
+        "start_line": 2214,
+        "end_line": 2216
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
