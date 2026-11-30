@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-    "parent_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-    "previous_snapshot_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-    "scope": "One-use exact full Linux activation observed; terminal result pending.",
-    "state": "ISSUED",
+    "parent_sha": "8fb937ee366c0f8c9feda71ec8f1960dfd11bd50",
+    "previous_snapshot_sha": "8fb937ee366c0f8c9feda71ec8f1960dfd11bd50",
+    "scope": "Original full Linux PASS reconciled, exact terminal receipt preserved, disarmed and scoped checklist updated.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
-      "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
-      "start_line": 2202,
-      "end_line": 2204
+      "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+      "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+      "start_line": 2206,
+      "end_line": 2208
     }
   },
   "product": {
@@ -88,7 +88,7 @@
       ]
     },
     "c5_checklist": [
-      4,
+      7,
       8
     ],
     "official_score_projection": {
@@ -104,7 +104,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "f99d18d55e13ad7b52ad066f8e42e0f804e868ec",
+        "blob_sha": "06f47f97e63a169f2ad0501384221c2b418ac84d",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -133,17 +133,27 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Read exact run 46391137913 and job 141753584318 terminal evidence; reconcile full Linux terminal receipt or bounded failure evidence and cleanup; disarm exact activation. No replay or additional job.",
+    "blocker": "Original full Linux PASS; Windows PASS retained at its different source. Strict final same-source receipt pairing not established; shared backend route and integration guard test differ. No further execution authorised.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Resolve smallest qualifying Windows shared-source evidence for corrected full Linux candidate under original matching-source acceptance; retain exact prior Windows PASS, no automatic replay or evidence-method change. Separate authority for any new execution. Integrate and close C5 only after final eligibility.",
     "after": [
-      "On exact owner approval execute only original full Linux profile once; reconcile/disarm, stop on failure.",
-      "Adjudicate smallest qualifying Windows shared-source evidence against original acceptance before integration; no automatic replay.",
-      "Integrate and close C5 only after qualifying original evidence, D remains separate."
+      "Resolve strict Windows shared-source eligibility with matching receipt or explicitly approved qualifying reconciliation; no automatic execution.",
+      "Integrate and recheck final source original guards and all eight rows under authorised scope before C5 closure. D remains separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+        "start_line": 2206,
+        "end_line": 2208
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
@@ -1322,7 +1332,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact consolidated Linux job issued; only terminal reconciliation/disarm authorised, no further execution.",
+      "current_scope": "Approved full Linux completed and reconciled; no further execution without fresh explicit authority. Read-only adjudication permitted, no automatic Windows replay or integration.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1753,7 +1763,7 @@
       }
     },
     "windows_source_equivalence": {
-      "status": "ASSESSED_NOT_ESTABLISHED",
+      "status": "ASSESSED_NOT_ESTABLISHED_LINUX_PASS",
       "previous_pass": "e600961a2b60f3755215726a80c934ebc043c4a6",
       "prior_full_linux": "d7f205a2eac9c57b04e759330a0d61e214abf327",
       "proposed_full_linux": "d8d1439a085145cf80f05abe84a1a8f25330b974",
@@ -1766,10 +1776,11 @@
         "anchor": "30-november--corrected-original-full-linux-candidate-held-and-windows-source-delta-assessed",
         "start_line": 2194,
         "end_line": 2196
-      }
+      },
+      "node_comparison": "Stage A 19 and all Stage B 23 group/118 node identities exact equal; shared route/test delta and strict source/generation match unresolved."
     },
     "linux_corrected_consolidated": {
-      "status": "ISSUED_OBSERVED_PENDING_TERMINAL",
+      "status": "TERMINAL_FULL_LINUX_PASS_CONSUMED_DISARMED",
       "operation_id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
       "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
       "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
@@ -1824,7 +1835,7 @@
         "apt_archive_bytes_each_max_after_download": 1048576,
         "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration."
       },
-      "approval": "ISSUED_NO_REPLAY",
+      "approval": "CONSUMED_NO_REPLAY",
       "runs": 1,
       "verification": "Complete tree comparisons: exactly five QA paths changed against prior full Linux and exactly two QA harness paths against successful transition. Reverse-edit byte equality of original full driver after removing exact failure hook, and corrected full regression after removing exact failure reporter/marker and restoring disarm; exact helper/guard and reporter from 15/15 run, original full command set, original Stage A/B coordinator and focused 66 unchanged, original manifest, disposition identity-only rebind, original product/tests/configs/130 candidate workflows unchanged. Zero candidate runs; no fresh full runtime verification.",
       "qualification": "Full Linux preparation only. Windows shared-source equivalence assessed but not established; original full Linux terminal receipt still required. No credit or integration before qualifying evidence.",
@@ -1859,12 +1870,154 @@
         "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
         "start_line": 2202,
         "end_line": 2204
+      },
+      "terminal": {
+        "run_id": 46391137913,
+        "job_id": 141753584318,
+        "attempt": 1,
+        "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+        "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+        "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+        "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+        "terminal": "PASS_FULL_LINUX_EXACT_SOURCE",
+        "started_at": "2026-11-30T09:30:20Z",
+        "completed_at": "2026-11-30T09:44:47Z",
+        "receipt": {
+          "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+          "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+        },
+        "stage_a": 19,
+        "stage_b_groups": 23,
+        "stage_b_passed_records": 118,
+        "focused": 66,
+        "backend": {
+          "passed": 1435,
+          "skipped": 6
+        },
+        "node": {
+          "passed": 167,
+          "failed": 0,
+          "skipped": 0
+        },
+        "rust": "PASS",
+        "browser": {
+          "browser:intercepted": 32,
+          "browser:p1-import": 1,
+          "browser:p1-quality": 1,
+          "browser:p1-projects": 2,
+          "browser:p1-export": 2,
+          "browser:p4": 13
+        },
+        "functional_groups": 15,
+        "fixture_isolation": "PASS between original export and P4, commands 190–192",
+        "apt": {
+          "status": "PASS",
+          "host_keyring_mode": "0777",
+          "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+        },
+        "wheel": {
+          "bytes": 9939870,
+          "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
+          "disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416"
+        },
+        "chrome": {
+          "gets": 4,
+          "reserved_bytes": 155231488,
+          "accepted_bytes": 152764714,
+          "credits": "PASS"
+        },
+        "application_direct_gets": 83,
+        "application_direct_bytes": 147468676,
+        "archive_uses": 86,
+        "body_bytes": 159499546,
+        "publisher_response_bytes": 0,
+        "cleanup": "OWNED_SCRATCH_REMOVED",
+        "artifacts": 0,
+        "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
+        "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
+        "qualification": "Original full Linux profile PASS at exact candidate; prior Windows profile PASS at different source; same Stage A/B node identities, shared route/test changed. Strict matching final_eligible not established. No release, integration, phase or production qualification."
+      },
+      "terminal_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+        "start_line": 2206,
+        "end_line": 2208
       }
+    },
+    "linux_hosted_pass": {
+      "run_id": 46391137913,
+      "job_id": 141753584318,
+      "attempt": 1,
+      "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "terminal": "PASS_FULL_LINUX_EXACT_SOURCE",
+      "started_at": "2026-11-30T09:30:20Z",
+      "completed_at": "2026-11-30T09:44:47Z",
+      "receipt": {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+      },
+      "stage_a": 19,
+      "stage_b_groups": 23,
+      "stage_b_passed_records": 118,
+      "focused": 66,
+      "backend": {
+        "passed": 1435,
+        "skipped": 6
+      },
+      "node": {
+        "passed": 167,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust": "PASS",
+      "browser": {
+        "browser:intercepted": 32,
+        "browser:p1-import": 1,
+        "browser:p1-quality": 1,
+        "browser:p1-projects": 2,
+        "browser:p1-export": 2,
+        "browser:p4": 13
+      },
+      "functional_groups": 15,
+      "fixture_isolation": "PASS between original export and P4, commands 190–192",
+      "apt": {
+        "status": "PASS",
+        "host_keyring_mode": "0777",
+        "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      },
+      "wheel": {
+        "bytes": 9939870,
+        "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
+        "disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416"
+      },
+      "chrome": {
+        "gets": 4,
+        "reserved_bytes": 155231488,
+        "accepted_bytes": 152764714,
+        "credits": "PASS"
+      },
+      "application_direct_gets": 83,
+      "application_direct_bytes": 147468676,
+      "archive_uses": 86,
+      "body_bytes": 159499546,
+      "publisher_response_bytes": 0,
+      "cleanup": "OWNED_SCRATCH_REMOVED",
+      "artifacts": 0,
+      "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
+      "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
+      "qualification": "Original full Linux profile PASS at exact candidate; prior Windows profile PASS at different source; same Stage A/B node identities, shared route/test changed. Strict matching final_eligible not established. No release, integration, phase or production qualification.",
+      "scope": "Original full Linux generated-fixture source-test profile, no production/release/owner environment admission."
     }
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "141ef894abe82f95f33c5771f7de2d1482f5002a",
     "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration.",
     "intended_paths": [
@@ -1915,7 +2068,7 @@
     "activation_message": "ci(c5): execute corrected original consolidated Linux validation [C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130]",
     "expected_evidence": "One attempt-1 Linux job; complete original Stage A/B, focused 66, PDFium/font/frontend/backend/Node/Rust and all original browser groups, corrected isolation marker, full terminal receipt or bounded failure evidence and cleanup.",
     "recovery": "Inspect exact branch commit and run before retry or disarm; no replay, replacement, extra job or Windows replay.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
     "prepared_sha": "2f86aa0e8333706000c45a05c8e6e11f958aa698",
     "workflow_blob": "ae802579544cb6f486715e52aaa8600bcf9aef82",
@@ -1924,10 +2077,78 @@
     "attempt": 1,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
-      "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
-      "start_line": 2202,
-      "end_line": 2204
+      "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+      "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+      "start_line": 2206,
+      "end_line": 2208
+    },
+    "outcome": "ORIGINAL_FULL_LINUX_PASS_DISARMED_WINDOWS_MATCH_OPEN",
+    "terminal": {
+      "run_id": 46391137913,
+      "job_id": 141753584318,
+      "attempt": 1,
+      "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "terminal": "PASS_FULL_LINUX_EXACT_SOURCE",
+      "started_at": "2026-11-30T09:30:20Z",
+      "completed_at": "2026-11-30T09:44:47Z",
+      "receipt": {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+      },
+      "stage_a": 19,
+      "stage_b_groups": 23,
+      "stage_b_passed_records": 118,
+      "focused": 66,
+      "backend": {
+        "passed": 1435,
+        "skipped": 6
+      },
+      "node": {
+        "passed": 167,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust": "PASS",
+      "browser": {
+        "browser:intercepted": 32,
+        "browser:p1-import": 1,
+        "browser:p1-quality": 1,
+        "browser:p1-projects": 2,
+        "browser:p1-export": 2,
+        "browser:p4": 13
+      },
+      "functional_groups": 15,
+      "fixture_isolation": "PASS between original export and P4, commands 190–192",
+      "apt": {
+        "status": "PASS",
+        "host_keyring_mode": "0777",
+        "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
+      },
+      "wheel": {
+        "bytes": 9939870,
+        "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
+        "disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416"
+      },
+      "chrome": {
+        "gets": 4,
+        "reserved_bytes": 155231488,
+        "accepted_bytes": 152764714,
+        "credits": "PASS"
+      },
+      "application_direct_gets": 83,
+      "application_direct_bytes": 147468676,
+      "archive_uses": 86,
+      "body_bytes": 159499546,
+      "publisher_response_bytes": 0,
+      "cleanup": "OWNED_SCRATCH_REMOVED",
+      "artifacts": 0,
+      "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
+      "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
+      "qualification": "Original full Linux profile PASS at exact candidate; prior Windows profile PASS at different source; same Stage A/B node identities, shared route/test changed. Strict matching final_eligible not established. No release, integration, phase or production qualification."
     }
   },
   "authority": {
@@ -1955,59 +2176,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-        "state": "ISSUED",
-        "owner_authority_ref": {
-          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
-          "anchor": "30-november--owner-approves-corrected-consolidated-linux-validation",
-          "start_line": 2198,
-          "end_line": 2200
-        },
-        "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration.",
-        "source_sha": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-        "reserved_operation": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-        "reconcile_before_retry": true,
-        "bounds": {
-          "jobs": 1,
-          "profiles": [
-            "ubuntu-24.04"
-          ],
-          "job_minutes_each": 100,
-          "aggregate_job_minutes": 100,
-          "source_build_seconds_each": 3240,
-          "build_process_seconds_each": 3300,
-          "remaining_functional_seconds_each": 2340,
-          "focused_collection_seconds": 180,
-          "focused_execution_seconds": 300,
-          "focused_time": "Within unchanged remaining functional cap; no extension",
-          "replacements": 0,
-          "transfer_retries_direct": 0,
-          "app_direct_gets": 83,
-          "app_direct_bytes": 283532096,
-          "builder_direct_gets_including_redirects": 10,
-          "builder_direct_archive_max_bytes": 38532016,
-          "conditional_chrome_gets": 4,
-          "conditional_chrome_max_bytes": 155231488,
-          "source_git_fetches": 2,
-          "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-          "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-          "apt_total_seconds": 240,
-          "apt_update_seconds_max": 180,
-          "apt_download_seconds_each_max": 60,
-          "apt_https_timeout_seconds": 15,
-          "apt_download_packages_max": 2,
-          "apt_archive_bytes_each_max_after_download": 1048576,
-          "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration."
-        },
-        "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-        "run_id": 46391137913,
-        "attempt": 1
       }
     ],
-    "consumed_disarmed_count": 96,
+    "consumed_disarmed_count": 97,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -2026,30 +2197,20 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "96 prior consumed approvals plus one issued one-use full Linux approval unavailable for replay. One exact run pending terminal reconciliation; no additional activation, retry, Windows replay, integration or phase advancement.",
+    "guards": "97 consumed/disarmed approvals, zero pending runs/operations. Original full Linux PASS and earlier Windows PASS scoped separately; strict same-source final eligibility open. No further execution/acquisition/retry/Windows replay/integration/phase advancement without applicable authority. HDP held.",
     "last_consumed": {
-      "id": "C5-P1-P4-TRANSITION-20261130",
-      "scope": "Exact targeted P1 Export to P4 transition PASS 15/15; consumed/disarmed, no replay",
+      "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
+      "scope": "Original full Linux PASS consumed/disarmed; no replay",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c26b4fd40ad3dfdc2decbcc5757ad323b59f00ad",
-        "anchor": "30-november--p1-export-to-p4-transition-passes-15-of-15-and-disarmed",
-        "start_line": 2186,
-        "end_line": 2188
+        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+        "start_line": 2206,
+        "end_line": 2208
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46391137913,
-      "sha": "727fc32a314619655e15898e9d2e687886b4549e",
-      "status": "IN_PROGRESS",
-      "scope": "Exact one-use corrected original full Linux profile; terminal reconciliation required.",
-      "job_id": 141753584318,
-      "attempt": 1,
-      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2238,8 +2399,8 @@
     ]
   },
   "remaining_risks": [
-    "Bounded transition run 46386615892 passed 15/15; full Linux corrected candidate d8d1439a held awaiting fresh exact approval. Historical failure assertion unknown; Windows shared-source gap confirmed (one product route plus integration guard test); original full Linux and Windows equivalence required for closure.",
-    "Original full Linux terminal acceptance and Windows source equivalence open. Earlier Windows hosted profile PASS retained at e600961a; diagnostic 46365943505 passed 32/32. Latest Linux run passed APT, Pillow, 66 focused, 1435 backend (6 skipped), 167 Node, Rust and five browser suites; no full receipt. Shared product route/test and harness changes must be adjudicated. Previous failures retained in exact prior state.",
+    "Original full Linux 46391137913 PASS on corrected candidate d8d1439a; exact terminal receipt retained. Windows shared-source gap remains; historical failure assertion unknown, full corrected sequence now passed.",
+    "Prior Windows 46305990891 PASS at e600961a; Linux PASS at d8d1439a. Identical Stage A/B node identities but shared route/test and source/generation differ. Strict final_eligible not established; original matching evidence and integration/final guard recheck required for row 8. No new execution authorised.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
@@ -2285,6 +2446,17 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
+        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
+        "start_line": 2206,
+        "end_line": 2208
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
