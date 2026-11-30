@@ -1,11 +1,37 @@
-name: C5 staged pipeline source regression (disarmed)
+# One-use Linux-only Standard Development Mandate; retain prior Windows PASS, no replay.
+name: C5 Linux corrected intercepted browser-only diagnostic
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "059dbcbacd1e852f663831bf0e6f81ac0e529711"
+  C5_EXECUTION_SOURCE_SHA: "86142655b65cc4c0a6ca4ab754f49514109f6583"
+  C5_GENERATION: "059dbcbacd1e852f663831bf0e6f81ac0e529711000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
-    runs-on: windows-2022
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'fcaeda97def6690ccfcbfb650729b6867369fd4b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute corrected browser-only diagnostic [C5-HOSTED-INTERCEPTED-BROWSER-DIAGNOSTIC-BOUND-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "86142655b65cc4c0a6ca4ab754f49514109f6583"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Execute intercepted browser-only diagnostic
+        id: functional
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = '86142655b65cc4c0a6ca4ab754f49514109f6583'
+          test "$(git rev-parse 'HEAD^{tree}')" = 'd38690d77d5cfbabd649d4357ecf9d980331b27e'
+          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.intercepted_browser_diagnostic
