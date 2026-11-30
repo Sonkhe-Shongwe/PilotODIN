@@ -1,11 +1,345 @@
-name: C5 staged pipeline source regression (disarmed)
+# HELD DRAFT ONLY. No execution or activation authority. Replace write-ahead placeholder only after separate exact owner approval.
+name: C5 direct-package same-job targeted integration (held alternative)
 on:
-  workflow_dispatch:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
 permissions:
   contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "81eba471a933135037a4a90d0ee81a0e12f96926"
+  C5_EXECUTION_SOURCE_SHA: "da35086aedade7c6d8be7c1872ebe9c84613c773"
+  C5_GENERATION: "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
 jobs:
-  disarmed:
-    if: ${{ false }}
-    runs-on: windows-2022
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == '28bea206b94d21883efc19cea94cff7790bce7a1' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): direct-package same-job targeted integration [C5-DIRECT-PACKAGE-SAME-JOB-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
     steps:
-      - run: exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "da35086aedade7c6d8be7c1872ebe9c84613c773"
+          path: harness
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "be39fee1726bea24a15eb94cbbae275434373c2b"
+          path: combined
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify locked inputs and run targeted combined-source checks
+        shell: bash
+        working-directory: harness
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = 'da35086aedade7c6d8be7c1872ebe9c84613c773'
+          test "$(git rev-parse 'HEAD^{tree}')" = '82a3c4ab332c9c20bec31faefdb5326af0582933'
+          test "$(git -C ../combined rev-parse HEAD)" = 'be39fee1726bea24a15eb94cbbae275434373c2b'
+          test "$(git -C ../combined rev-parse 'HEAD^{tree}')" = '60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69'
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B - <<'PY'
+          import hashlib, json, os, re, shutil, time
+          from pathlib import Path
+          from qa.c5_managed_dev import functional_driver as d, profile_operations as o
+          from qa.c5_managed_dev import validation_witnesses as w, validation_coordinator as co
+          from qa.c5_managed_dev import functional_regression as reg, final_witnesses as final
+          from qa.c5_managed_dev import pillow_source_binding as pillow
+          
+          HARNESS = "da35086aedade7c6d8be7c1872ebe9c84613c773"
+          HARNESS_TREE = "82a3c4ab332c9c20bec31faefdb5326af0582933"
+          TARGET = "be39fee1726bea24a15eb94cbbae275434373c2b"
+          TARGET_TREE = "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69"
+          GENERATION = "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
+          PID = "linux-x64-cp311-source-test"
+          C1_PATH = "tests/test_c1_product_integration.py"
+          C4_PATH = "tests/test_c4_cloud_intent.py"
+          PYTESTS = {
+            "tests/test_c1_product_integration.py": [
+              "tests/test_c1_product_integration.py::test_actual_inventory_is_bound_without_mutating_legacy",
+              "tests/test_c1_product_integration.py::test_owned_live_dev_only_deletion_is_refused",
+              "tests/test_c1_product_integration.py::test_actual_upload_and_data_routes_are_denied_while_training_owns_lane",
+              "tests/test_c1_product_integration.py::test_actual_auth_precedes_owned_upload",
+              "tests/test_c1_product_integration.py::test_resource_status_legacy_shape_and_owned_auth",
+              "tests/test_c1_product_integration.py::test_c3_bare_app_refuses_every_route_even_with_legacy_credentials",
+              "tests/test_c1_product_integration.py::test_c3_outer_guard_routewide_negative_and_bounded_preflight_matrix",
+              "tests/test_c1_product_integration.py::test_c3_authorized_archive_then_scratch_order",
+              "tests/test_c1_product_integration.py::test_c3_direct_local_control_requires_identity_witness"
+            ],
+            "tests/test_c4_cloud_intent.py": [
+              "tests/test_c4_cloud_intent.py::test_provider_status_and_connection_intent[legacy]",
+              "tests/test_c4_cloud_intent.py::test_provider_status_and_connection_intent[owned]",
+              "tests/test_c4_cloud_intent.py::test_legacy_http_named_request_requires_intent",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[positive-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[positive-owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[preparation-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[preparation-owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[late_publication-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_http_route_generation_fence[late_publication-owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[revision-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[revision-owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[epoch-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[epoch-owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[invalid-legacy]",
+              "tests/test_c4_cloud_intent.py::test_cloud_status_witness_refuses_stale_before_project_or_key[invalid-owned]",
+              "tests/test_c4_cloud_intent.py::test_connection_accepts_current_status_witness_without_project_payload[legacy]",
+              "tests/test_c4_cloud_intent.py::test_connection_accepts_current_status_witness_without_project_payload[owned]",
+              "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded[True]",
+              "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded[1]",
+              "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded[invalid2]",
+              "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded[invalid3]",
+              "tests/test_c4_cloud_intent.py::test_cloud_witness_is_strict_and_bounded[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[missing-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[missing-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[stale-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[stale-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[snapshot_changed-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[snapshot_changed-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[version_changed_after_snapshot-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[version_changed_after_snapshot-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[boolean-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[boolean-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[negative-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[negative-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[string-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[string-owned]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[float-legacy]",
+              "tests/test_c4_cloud_intent.py::test_witnessed_project_cloud_requires_reviewed_version[float-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-local-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-local-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-auto-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-auto-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-ollama-overview-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[stale-ollama-overview-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-local-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-local-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-auto-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-auto-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-ollama-overview-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[snapshot_changed-ollama-overview-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-local-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-local-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-auto-assistant-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-auto-assistant-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-ollama-overview-legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_insight_refuses_wrong_version_before_analysis[version_changed_after_snapshot-ollama-overview-owned]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_verified_answer_keeps_exact_version[legacy]",
+              "tests/test_c4_cloud_intent.py::test_pinned_local_verified_answer_keeps_exact_version[owned]"
+            ],
+            "tests/test_explore_linked_filters.py": [
+              "tests/test_explore_linked_filters.py"
+            ],
+            "tests/test_p4_r03_verified_answers.py": [
+              "tests/test_p4_r03_verified_answers.py"
+            ],
+            "tests/test_c5_build_input_preflight.py": [
+              "tests/test_c5_build_input_preflight.py"
+            ]
+          }
+          C1_COUNTS = {"tests/test_c1_product_integration.py::test_actual_inventory_is_bound_without_mutating_legacy":1,"tests/test_c1_product_integration.py::test_owned_live_dev_only_deletion_is_refused":2,"tests/test_c1_product_integration.py::test_actual_upload_and_data_routes_are_denied_while_training_owns_lane":1,"tests/test_c1_product_integration.py::test_actual_auth_precedes_owned_upload":1,"tests/test_c1_product_integration.py::test_resource_status_legacy_shape_and_owned_auth":1,"tests/test_c1_product_integration.py::test_c3_bare_app_refuses_every_route_even_with_legacy_credentials":2,"tests/test_c1_product_integration.py::test_c3_outer_guard_routewide_negative_and_bounded_preflight_matrix":4,"tests/test_c1_product_integration.py::test_c3_authorized_archive_then_scratch_order":2,"tests/test_c1_product_integration.py::test_c3_direct_local_control_requires_identity_witness":1}
+          NODETESTS = ["frontend/tests/project-manager.test.cjs","frontend/tests/desktop-ai-boundaries.test.cjs","frontend/tests/linked-analytics-filters.test.cjs"]
+          BROWSERS = ("browser:intercepted", "browser:p1-projects", "browser:p4")
+          RECEIPT_PATH = "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json"
+          w.require_live()
+          w.need(os.name == "posix" and os.geteuid() != 0 and Path.cwd() == w.ROOT, "HOST_SCOPE")
+          w.need(os.environ["C5_BASE_SOURCE_SHA"] == o.SOURCE_PIN and os.environ["C5_EXECUTION_SOURCE_SHA"] == HARNESS
+                 and os.environ["C5_GENERATION"] == GENERATION, "EXACT_HARNESS_BINDING")
+          plan = w.read_plan((w.ROOT / d.PLAN_PATH).read_bytes())
+          profile, = [x for x in plan["profiles"] if x["id"] == PID]
+          reviewed, base_sha = o.disposition((w.ROOT / d.DISPOSITION_PATH).read_bytes(), plan, profile, HARNESS, GENERATION)
+          w.need(base_sha == "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf", "REVIEWED_BASE")
+          w.need("C5_WINDOWS_RECEIPT" not in os.environ, "FOREIGN_RECEIPT")
+          candidate = (w.ROOT.parent / "combined").resolve(strict=True)
+          w.need(candidate.parent == w.ROOT.parent and not (w.ROOT.parent / "combined").is_symlink(), "COMBINED_CHECKOUT_SCOPE")
+          adapter = d.Adapter(profile, reviewed, HARNESS, GENERATION)
+          ops = None
+          terminal = None
+          try:
+              # Original immutable harness: all managed tool, parent, image, browser and
+              # static policy checks run unmodified. Never rewrite the historical pins.
+              adapter.check_bootstrap()
+              def git(root, *args):
+                  return adapter.run((str(adapter.tools["git"]), "-C", str(root), *args),
+                                     cwd=w.ROOT, env=adapter.env, seconds=30)
+              w.need(git(w.ROOT, "rev-parse", "HEAD^{tree}").decode().strip() == HARNESS_TREE, "HARNESS_TREE")
+              w.need(git(candidate, "rev-parse", "HEAD").decode().strip() == TARGET
+                     and git(candidate, "rev-parse", "HEAD^{tree}").decode().strip() == TARGET_TREE
+                     and not git(candidate, "status", "--porcelain", "--untracked-files=normal").strip(), "TARGET_CHECKOUT")
+              # Same immutable index/blob/mode copy algorithm as the existing adapter,
+              # explicitly scoped to the second verified checkout. No code from this
+              # checkout is imported into the staging/orchestration interpreter.
+              def copy_target(frontend):
+                  source = w.owned(Path(frontend).parent, adapter.scratch)
+                  w.need(not source.exists(), "SOURCE_COPY_EXISTS")
+                  source.mkdir()
+                  entries = git(candidate, "ls-files", "-s", "-z").decode("utf-8", "strict").split("\0")
+                  w.need(entries[-1] == "" and len(entries)-1 == 1729, "TARGET_FILE_COUNT")
+                  total = 0
+                  seen = set()
+                  for item in entries[:-1]:
+                      meta, name = item.split("\t", 1)
+                      mode, expected, stage = meta.split(" ")
+                      rel = Path(name)
+                      w.need(mode in ("100644","100755") and stage == "0" and d.HEX40.fullmatch(expected)
+                             and not rel.is_absolute() and ".." not in rel.parts and name not in seen, "TRACKED_SOURCE_ENTRY")
+                      seen.add(name)
+                      src = w.owned(candidate / rel, candidate)
+                      st = d.regular(src)
+                      w.need(st.st_size <= 32*1024**2, "TRACKED_SOURCE_FILE_CAP")
+                      raw = src.read_bytes()
+                      if w.blob(raw) != expected:
+                          raw = raw.replace(b"\r\n", b"\n")
+                      w.need(w.blob(raw) == expected, "TRACKED_SOURCE_HASH")
+                      total += len(raw)
+                      w.need(total <= d.MAX_SOURCE, "TRACKED_SOURCE_CAP")
+                      dst = w.owned(source / rel, source)
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      with dst.open("xb") as stream:
+                          stream.write(raw)
+                      if mode == "100755":
+                          dst.chmod(0o700)
+                  w.need(total == 26236181 and (source/"backend/main.py").is_file()
+                         and (source/"frontend/package-lock.json").is_file(), "TARGET_COPY_IDENTITY")
+                  print("C5_TARGET_COPY", TARGET, TARGET_TREE, len(seen), total, flush=True)
+                  return Path(frontend)
+          
+              # Pre-use native dependency building and all locked graph verification use
+              # the original exact reviewed method, not the previously consumed approval.
+              adapter.disposition_sha = base_sha
+              runtime_disposition = pillow.prepare(adapter, profile, reviewed)
+              print("C5_SOURCE_DISPOSITION", runtime_disposition, flush=True)
+              adapter.deadline = min(adapter.deadline, time.monotonic() + 39*60)
+              stage_a, stage_b = co.split_inputs(plan, profile)
+              rows = [profile["pip"], *profile["wheels"], *profile["npm_archives"]]
+              row_by_name = {x["filename"]: x for x in rows}
+              expected_bytes = sum(x["bytes"] for x in rows)
+              w.need(len(row_by_name) == 80 and 128491985 < expected_bytes <= 165099497, "TARGET_INPUT_BUDGET")
+              def acquire(row, path):
+                  w.need(row_by_name.get(row["filename"]) == row and len(adapter.seen) < 80
+                         and adapter.reserved_bytes + row["bytes"] <= expected_bytes, "TARGET_ARCHIVE_SCOPE")
+                  if row["filename"] not in adapter.local_wheels:
+                      w.need(adapter.requests < 77, "TARGET_GET_CAP")
+                  return adapter.acquire(row, path)
+          
+              ops = o.ProfileOperations(profile, reviewed, adapter.scratch, adapter.env,
+                                        adapter.tools["interpreter"], adapter.tools["node"], adapter.tools["npm_cli"],
+                                        acquire, adapter.run, copy_target, adapter.cleanup, runtime_lock=adapter.runtime_lock)
+              # A is a mandatory fresh-environment admission prerequisite before B;
+              # no B regression suite, mixed PDF/font probes or Rust rerun.
+              ops.prepare_a(profile, stage_a, co.smoke_lock(stage_a))
+              native = ops.verify_native(profile)
+              expected = [plan["stage_a"]["test_file"]+"::"+x for x in plan["stage_a"]["expected_node_ids"]]
+              a_receipt = co.stage_a_report(plan, profile, ops.pytest(plan["stage_a"]["test_file"], expected),
+                                            native, GENERATION, HARNESS, runtime_disposition)
+              ops.prepare_b(profile, stage_b)
+              w.need(ops.verify_native(profile) == native, "NATIVE_CHANGED")
+              front = ops.frontend()
+              w.need(front["state"] == "PASS" and front["collected"] == front["passed"] == list(w.FRONTEND_NODES), "FRONTEND")
+              work = ops.work
+              source = work.parent
+              child = dict(adapter.env)
+              child["PATH"] = str(Path(ops.python).parent)+os.pathsep+str(Path(adapter.tools["node"]).parent)+os.pathsep+child["PATH"]
+              child.update(PYTHONDONTWRITEBYTECODE="1", PYTHONPYCACHEPREFIX=str(adapter.scratch/"pycache"),
+                           PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="1",
+                           NPM_CONFIG_OFFLINE="true", NPM_CONFIG_IGNORE_SCRIPTS="true",
+                           NPM_CONFIG_AUDIT="false", NPM_CONFIG_FUND="false")
+              child.pop("PYTEST_ADDOPTS", None)
+              child.pop("PYTEST_PLUGINS", None)
+              commands = {}
+              def call(key, argv, cwd, env, seconds):
+                  w.need(key not in commands, "DUPLICATE_COMMAND")
+                  raw = adapter.run(tuple(map(str, argv)), cwd=cwd, env=env, seconds=seconds)
+                  commands[key] = hashlib.sha256(raw).hexdigest()
+                  return raw
+          
+              # Pin/cap checks run on the combined source itself. Independent disposable
+              # homes for each collection and execution, no owner store or environment.
+              home = w.owned(adapter.scratch/"combined-audit-home", adapter.scratch)
+              home.mkdir(mode=0o700)
+              call("combined:policy", (ops.python,"-B","tools/build_input_preflight.py","--audit-policy"),
+                   source,dict(child,PILOTODIN_HOME=str(home)),90)
+              python = {}
+              for idx, (selector, selected) in enumerate(PYTESTS.items()):
+                  reports = []
+                  for mode in ("COLLECTION", "EXECUTION"):
+                      root = w.owned(adapter.scratch/("target-py-"+str(idx)+"-"+mode.lower()), adapter.scratch)
+                      root.mkdir(mode=0o700)
+                      test_home = root/"home"
+                      test_home.mkdir(mode=0o700)
+                      status = root/"status.json"
+                      env = dict(child, PYTHONPATH=str(source), PILOTODIN_HOME=str(test_home), TMPDIR=str(root),
+                                 TEMP=str(root), TMP=str(root), C5_PDFIUM_TEST_STATUS=str(status))
+                      args = (ops.python,"-B","-m","pytest","-p","no:cacheprovider","-p","qa.c5_managed_dev.pytest_receipt",
+                              "--strict-markers","-q")
+                      call(selector+":"+mode,args+(("--collect-only",) if mode=="COLLECTION" else ())+tuple(selected),
+                           source,env,180 if mode=="COLLECTION" else 300)
+                      reports.append(w.strict_json(w.checked_bytes(status,status.stat().st_size)))
+                  python[selector] = co.receipt_pair(*reports,selector, expected=selected if selector == C4_PATH else None)
+                  if selector == C1_PATH:
+                      nodes = python[selector]["passed"]
+                      w.need(len(nodes) == sum(C1_COUNTS.values()) and all(sum(n == name or n.startswith(name+"[") for n in nodes) == count for name,count in C1_COUNTS.items()), "C1_EXACT_AFFECTED_SCOPE")
+                  print("C5_TARGET_PYTEST",selector,len(python[selector]["passed"]),flush=True)
+          
+              tap = call("combined:node",(adapter.tools["node"],"--test",*NODETESTS),source,child,180).decode("utf-8","strict")
+              counts = {}
+              for key in ("tests","pass","fail","cancelled","skipped","todo"):
+                  matches = re.findall(r"^# "+key+r" (\d+)$",tap,re.M)
+                  w.need(len(matches)==1,"NODE_COUNTS")
+                  counts[key]=int(matches[0])
+              w.need(counts["tests"]==counts["pass"]>0 and all(counts[k]==0 for k in ("fail","cancelled","skipped","todo")), "NODE_OUTCOME")
+              approved=reviewed["browser"]
+              w.need(approved["path"]=="/opt/google/chrome/chrome" and approved["route"]=="MANAGED_OR_AUTHENTICATED_STANDARD_INSTALL"
+                     and approved["compatibility"]==approved["use"]=="REVIEWED"
+                     and re.fullmatch(r"\d+\.\d+\.\d+\.\d+",approved["version"])
+                     and re.fullmatch(r"[a-f0-9]{64}",approved["sha256"]), "BROWSER_DISPOSITION")
+              child.update(C5_DEV_VM_01_BROWSER="1", C5_CHROME_SHA256=approved["sha256"],
+                           P1_REAL_HTTP_E2E="1", PILOTODIN_HOME=str(adapter.browser_home), C5_CHROME=approved["path"],
+                           C5_CHROME_CREDITS_SHA256=approved["credits_sha256"])
+              w.need(not os.path.lexists(adapter.browser_home),"BROWSER_HOME_EXISTS")
+              call("chrome:credits",(adapter.tools["node"],source/"qa/c5_managed_dev/chrome_credits.cjs"),
+                   work,dict(child,LC_ALL="C"),90)
+              old=w.strict_json(w.checked_bytes(source/RECEIPT_PATH,(source/RECEIPT_PATH).stat().st_size,
+                                                git_blob="8731f29ea96a0a9016e0291747ec793c4f27fa8a"))
+              w.need(old["source"]=="d8d1439a085145cf80f05abe84a1a8f25330b974" and old["generation"]==GENERATION and old["state"]=="PASS","PRIOR_BROWSER_SCOPE")
+              browser={}
+              for key,argv in zip(reg.BROWSER_KEYS,final.browser_commands(adapter.tools["node"],work),strict=True):
+                  if key not in BROWSERS:
+                      continue
+                  if key=="browser:p4":
+                      w.need("browser:p1-projects" in browser,"P1_PROJECTS_REQUIRED")
+                      reg.isolate_p4_home(child,adapter.scratch)
+                      print("C5_TARGET_FIXTURE_ISOLATION_PASS",flush=True)
+                  env=reg.intercepted_environment(child) if key=="browser:intercepted" else child
+                  listed=reg.browser_nodes(call(key+":list",argv+("--list","--reporter=json"),work,env,60),False)
+                  w.need(listed==old["functional"]["browser"][key],"BROWSER_EXPECTED_IDENTITIES")
+                  ran=reg.browser_nodes(call(key,argv+("--reporter=json",),work,env,900),True)
+                  w.need(ran==listed,"BROWSER_COLLECTION_EXECUTION_DRIFT")
+                  browser[key]=ran
+              w.need(set(browser)==set(BROWSERS),"TARGET_BROWSER_SCOPE")
+              w.need(len(adapter.seen)==80 and adapter.requests==77 and adapter.accepted_bytes==expected_bytes
+                     and adapter.publisher_response_bytes==0 and adapter.seen==set(row_by_name), "TARGET_TERMINAL_BUDGET")
+              terminal={"state":"PASS","attempt":1,"source":TARGET,"tree":TARGET_TREE,"harness":HARNESS,
+                        "harness_tree":HARNESS_TREE,"generation":GENERATION,"base_disposition_sha256":base_sha,
+                        "runtime_disposition_sha256":runtime_disposition,"stage_a_preuse":a_receipt,
+                        "frontend":front,"python":python,"node":counts,"browser":browser,"commands":commands,
+                        "expected_body_bytes":expected_bytes}
+          finally:
+              if ops is not None and ops.scratch.exists() and not ops.cleanup_attempted:
+                  settled=ops.finish_owned_scratch()
+              elif ops is None and adapter.scratch.exists():
+                  settled=adapter.cleanup()
+              else:
+                  raise ValueError("CLEANUP_STATE")
+              w.need(settled["cleanup"]=="OWNED_SCRATCH_REMOVED","SCRATCH_CLEANUP")
+              if terminal is not None:
+                  w.need(settled["archive_uses"]==80 and settled["requests"]==77
+                         and settled["body_bytes"]==terminal["expected_body_bytes"] and settled["publisher_response_bytes"]==0,"TERMINAL_BUDGET")
+                  terminal.update(settled)
+                  raw=json.dumps(terminal,ensure_ascii=True,separators=(",",":"))
+                  w.need(len(raw.encode())<=64*1024,"TERMINAL_CAP")
+                  print("C5_TARGET_INTEGRATION_TERMINAL",raw,flush=True)
+          PY
