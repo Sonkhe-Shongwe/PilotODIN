@@ -97,13 +97,14 @@
     "build_parallelism_candidate": 2
   },
   "blocking": {
-    "dynamic_loader": "GGML_BACKEND_DL=OFF alone does not disable loader API. Exact narrow source hardening overlay or independently demonstrated enforceable no-dynamic-backend route required; no overlay adopted.",
+    "dynamic_loader": "Exact two-file static-only patch prepared and held; no adoption, apply, compile, negative loader test or independent loaded-module evidence.",
     "toolchain": [
-      "exact licensed Windows host or eligible R0 runner and budget",
-      "exact clang, linker, CMake, Ninja, MSVC CRT/SDK headers/libs/tools and rights",
-      "exact source materialisation and complete immutable dependency inventory",
-      "full linked-component licence/NOTICE inventory",
-      "resolved configure cache, actual compile/link graph, no unused required switches"
+      "Documented standard public Windows runner route eligible for free compute; exact allocation, licensed use and current availability unbound",
+      "Exact selected clang/linker/CMake/Ninja/MSVC CRT/SDK bytes, paths and versions; no implicit PATH selection",
+      "Exact source materialisation and complete immutable dependency inventory",
+      "Full linked-component licence/NOTICE inventory",
+      "Resolved configure cache, actual compile/link graph, no unused required switches",
+      "Enforceable offline configure/build boundary, independent output custody without paid storage; no build under preparation grant"
     ],
     "static_inventory": "No new output bytes or expected hashes. Existing nonempty DLL assumption incompatible with possible static layout; candidate-specific reviewed expectation needed, production verifier untouched.",
     "model": "Immutable pointer binding and exact model licence/notice outstanding; model body not needed for build preparation",
@@ -133,5 +134,48 @@
     "no_paid_resources": true,
     "receipt_only_until_independent_review": true
   },
-  "not_a_workflow_or_launcher": true
+  "not_a_workflow_or_launcher": true,
+  "source_overlay": {
+    "status": "SOURCE_DRAFT_NOT_APPLIED_OR_COMPILED",
+    "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
+    "git_blob_sha1": "ba7f75534a450071fb4f7398fac7721375878690",
+    "base_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+    "base_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+    "files": [
+      {
+        "path": "ggml/src/ggml-backend-reg.cpp",
+        "preimage": "e5959467071d583131ecebe462a9b4155cc04f2c",
+        "expected_postimage": "5a9b790737e3d1cd91efda718690e97e5f417852"
+      },
+      {
+        "path": "ggml/src/ggml-backend-dl.cpp",
+        "preimage": "a65cf009055283d8b0b583326452d66c62908aed",
+        "expected_postimage": "4e8bf4e589b47a4d857df19432de2eb50230ae7a"
+      }
+    ],
+    "validation": "Exact unique text anchors, nonoverlapping edits, reverse reconstruction and unified hunk reconstruction; no git apply, compiler or tests run. Expected postimage Git object identities computed via connector, not observed applied checkout.",
+    "net_added_lines": 38,
+    "licence": "Upstream MIT, preserve exact upstream copyright/permission notice",
+    "adopted": false
+  },
+  "runner_candidate": {
+    "status": "PUBLIC_REPOSITORY_STANDARD_COMPUTE_R0_ELIGIBLE_CANDIDATE_ONLY",
+    "repo_public_verified": true,
+    "label": "windows-2025-vs2026",
+    "documentation_commit": "9484dc679c00ab64797889f62b4c72472ee8f9d7",
+    "documentation_blob": "7fc48dec2fe4e48a41f80d21fb3b175b09431158",
+    "image_documented": "20261123.321.1",
+    "os_documented": "10.0.26100 Build 33828",
+    "llvm_documented": "20.1.8",
+    "cmake_documented": "4.5.0",
+    "ninja_documented": "1.13.2",
+    "visual_studio_documented": "18.12.12412.261",
+    "vc_tools_component_documented": "18.12.12405.243",
+    "sdk_package_documented": "10.1.26100.9457",
+    "actual_allocated_image": null,
+    "actual_tool_inventory": null,
+    "exact_applicable_tool_rights": "UNRESOLVED",
+    "network_isolation": "UNRESOLVED",
+    "cost": "Standard public hosted compute free under provider published terms; no larger runner, paid compute, cache, or artifact storage authorised; future cost constraints and output custody must be bound."
+  }
 }
