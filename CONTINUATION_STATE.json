@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
-    "parent_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
-    "previous_snapshot_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
-    "scope": "Consolidated Granite provenance, licensing and admission source review; current runtime redistribution no-go; no acquisition/execution.",
+    "operation_id": "P4-DLA-B10344-CONTROLLED-BUILD-PREP-20261130",
+    "parent_sha": "e19ae3602e641fde01296e6ff107c8e61f5bafd2",
+    "previous_snapshot_sha": "e19ae3602e641fde01296e6ff107c8e61f5bafd2",
+    "scope": "Controlled b10344 CPU runtime build specification; documentation only, no acquisition/execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
-      "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+      "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
     }
   },
   "product": {
@@ -146,15 +146,16 @@
     }
   },
   "task": {
-    "id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
+    "id": "P4-DLA-B10344-CONTROLLED-BUILD-PREP-20261130",
     "status": "BLOCKED",
-    "scope": "Exact upstream runtime workflow/release provenance and concrete rights blocker established. Granite expected identity retained; existing candidates held.",
-    "blocker": "Current Windows CPU archive OpenMP debug_nonredist redistribution excluded; use rights unresolved. Rights-cleared runtime route, exact immutable model pointer/notices and independent settlement required.",
+    "scope": "Controlled build flags and source-level loader risk specified; exact host/toolchain/rights, source identity and loader hardening still required.",
+    "blocker": "GGML_BACKEND_DL OFF does not remove runtime loading APIs; exact reviewed hardening overlay or equivalent enforceable route, licensed R0 toolchain/host, source custody and rights missing.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Select finite rights-cleared runtime route: recommend same-revision CPU-only no-OpenMP/no-RPC/no dynamic backend source-build preparation with exact build inputs/rights; no build/acquisition/execution under this grant. Supply immutable model pointer and notice evidence when available. No repeated diagnostics.",
+    "next_action": "Bind one existing eligible R0 licensed Windows toolchain/host and separately scoped narrow loader hardening source preparation; exact source/dependency/rights review before any acquisition/configure/build. No blind CI or repeat diagnostics.",
     "after": [
-      "After separately scoped rights-cleared runtime input/build preparation and approval, obtain exact compatible inventory, reconcile existing Stage 1/evaluator and independent settlement; separately approve any evaluation.",
-      "Physical R03.3/R03.4, D1/D2, R06, G2, Gate C and all original acceptance/release holds unchanged."
+      "Review exact overlay, source/tool/rights and build-only one-attempt bounds; separate execution approval required, no runtime/model launch.",
+      "After qualifying build inventory, reconcile existing Stage 1/evaluator, exact Granite pointer/notices and independent settlement before separately approved evaluation.",
+      "Package D, G2, R06, Gate C, physical and release holds remain."
     ],
     "read": [
       {
@@ -163,7 +164,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38"
+        "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -199,7 +200,7 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "6ce4a5e734fc205870167dac7a0997de807fb6f0"
+        "blob_sha": "9f85548a0312286b78307142653d1597425f767b"
       },
       {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
@@ -232,6 +233,14 @@
       {
         "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
         "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "3ca90d5c55aadaa44a6bf53e05a83e8bdb05c2b7"
       }
     ],
     "last_functional_execution": {
@@ -1248,7 +1257,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated provenance/licensing/admission review complete at source/metadata scope only; no acquisition or execution.",
+      "current_scope": "Owner controlled build preparation complete at source/documentation scope only; no acquisition or execution.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1268,7 +1277,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "CURRENT_RUNTIME_REDISTRIBUTION_NO_GO_ALTERNATIVE_ROUTE_DECISION_HELD",
+      "current_disposition": "CONTROLLED_RUNTIME_BUILD_SPEC_HELD_EXACT_TOOLCHAIN_AND_LOADER",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1293,6 +1302,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
         "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
+      },
+      "controlled_build_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0",
+        "anchor": "30-november-2026--owner-authorises-controlled-same-revision-cpu-runtime-build-preparation"
       }
     },
     "windows_hosted_pass": {
@@ -2806,32 +2820,54 @@
       ],
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "controlled_runtime_build_preparation": {
+      "status": "HELD_SPECIFICATION_PREPARED",
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
+      },
+      "proposal": {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "3ca90d5c55aadaa44a6bf53e05a83e8bdb05c2b7"
+      },
+      "upstream_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+      "upstream_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+      "source_overlay": "REQUIRED_REVIEW_NOT_ADOPTED",
+      "toolchain": "UNBOUND",
+      "build_host": "UNBOUND",
+      "rights": "UNRESOLVED",
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "additional_cost_target_rand": 0,
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-GRANITE-CONSOLIDATED-ADMISSION-20261130",
+    "id": "P4-DLA-B10344-CONTROLLED-BUILD-PREP-20261130",
     "state": "RECONCILED",
-    "starting_sha": "bf0d0f67acc06cc0b472225e5e509499f623e34f",
-    "scope": "Consolidated text/source-only Granite provenance/licensing/admission disposition.",
+    "starting_sha": "e19ae3602e641fde01296e6ff107c8e61f5bafd2",
+    "scope": "Source-level controlled CPU build specification and loader risk disposition; no executable artifacts.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
+      "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+      "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
-      "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
+      "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0",
+      "anchor": "30-november-2026--owner-authorises-controlled-same-revision-cpu-runtime-build-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Concrete upstream workflow/job and rights finding, four documentation paths only; existing source and approvals preserved.",
-    "recovery": "Read exact terminal receipt; no replay or generic diagnostics; distinct decision required for alternative build preparation.",
+    "expected_evidence": "Exact five live documentation paths, unchanged product/QA/workflows, no acquisition/CI/credit.",
+    "recovery": "Read receipt and non-executable proposal; no replay or generic diagnostics. Bind missing material inputs and distinct authority before work.",
     "reconcile_before_retry": false,
-    "outcome": "CURRENT_ARCHIVE_REDISTRIBUTION_NO_GO_REPLACEMENT_PROPOSED_ONLY",
+    "outcome": "HELD_CONTROLLED_BUILD_SPEC_LOADER_AND_TOOLCHAIN_BLOCKED",
     "receipt": {
-      "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
-      "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+      "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
     }
   },
   "authority": {
@@ -2880,7 +2916,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "103 consumed/disarmed grants unchanged; current runtime archive redistribution no-go and use held; alternative proposed only; no acquisition, build, execution, evidence-method adoption, integration or phase authority.",
+    "guards": "103 consumed/disarmed grants unchanged; prior runtime rights hold retained; controlled build spec held only; no acquisition, configure/build/test, CI, integration, evidence-method or phase authority.",
     "last_consumed": {
       "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
       "state": "CONSUMED_DISARMED",
@@ -3089,6 +3125,19 @@
       "receipt": {
         "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
         "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      }
+    },
+    "controlled_runtime_build_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Controlled source-level build specification only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0",
+        "anchor": "30-november-2026--owner-authorises-controlled-same-revision-cpu-runtime-build-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
       }
     }
   },
@@ -3435,6 +3484,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "3a8fb848f26aaeb58be79a61a9e78eb324b6cc38",
         "anchor": "30-november-2026--owner-authorises-consolidated-granite-provenance-licensing-and-runtime-admission-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "093d90d24822b4a77d5d426fa383ae5e5d40f7b0",
+        "anchor": "30-november-2026--owner-authorises-controlled-same-revision-cpu-runtime-build-preparation"
       }
     ],
     "knowledge": [
@@ -3791,6 +3845,14 @@
       {
         "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
         "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
+        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "3ca90d5c55aadaa44a6bf53e05a83e8bdb05c2b7"
       }
     ],
     "archive": {
