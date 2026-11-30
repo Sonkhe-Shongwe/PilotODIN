@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "P4-DLA-V2-CONTRACT-PREPARATION-20261130",
-    "parent_sha": "487480c5e663c9b2735595aabf4573c8ace609b3",
+    "parent_sha": "e309a253cf40cf15d2e42cac6e471ab450f601a7",
     "previous_snapshot_sha": "487480c5e663c9b2735595aabf4573c8ace609b3",
     "scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
-      "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
+      "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+      "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
     }
   },
   "product": {
@@ -146,16 +146,16 @@
     }
   },
   "task": {
-    "id": "P4-DLA-V2-CONTRACT-PREPARATION",
-    "status": "PREPARED",
-    "scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
-    "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Recover original contracts; implement dormant request/response seam and synthetic tests; verify and checkpoint without activating product or native inference.",
+    "id": "P4-DLA-V2-CANDIDATE-DECISION",
+    "status": "BLOCKED",
+    "scope": "Dormant shared request/response contract source prepared and locally synthetic-tested; candidate-specific native harness and approval next.",
+    "blocker": "No candidate qualified. Granite original 0/5 + 0/4, DLL disposal unresolved; Liquid exact rights/artifacts and native compatibility unverified. No native acquisition/execution approval.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Select one finite candidate-specific bounded comparison: Granite contract/root-cause experiment, or prioritised Liquid 1.2B/350M preparation. Bind exact artifacts, rights, original strict screen and separately scored constrained screen, resource limits and positive cleanup before explicit native authority. No unchanged retries or automatic additional model.",
     "after": [
-      "Compare independently admitted candidates under equivalent evidence conditions, one worker, R0 additional expenditure.",
-      "Physical 8 GB evidence and explicit approval before model-specific admission change or replacement cutover.",
-      "All original acceptance, production, Package D, security, rights and release boundaries unchanged."
+      "Compare original and improved contract results separately; no gate substitution.",
+      "Physical 8 GB measurement and explicit approval before model-specific admission or cutover.",
+      "All original production, Package D, security, rights, lifecycle and release gates unchanged."
     ],
     "read": [
       {
@@ -173,20 +173,20 @@
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
       },
       {
+        "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+        "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
+      },
+      {
+        "path": "qa/p4_research/dla_v2_contract.py",
+        "blob_sha": "696dc59e4a03b300edbbfbd9814dec4e12223409"
+      },
+      {
+        "path": "tests/test_dla_v2_contract.py",
+        "blob_sha": "fcf77ba29a68a1fe21d9158ab991f7c8165b0086"
+      },
+      {
         "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
         "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
-      },
-      {
-        "path": "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
-        "blob_sha": "eb7243cc0a78dd0e4fa68012618fbc2111d94022"
-      },
-      {
-        "path": "docs/RESOURCE_AWARE_MODE_DESIGN.md",
-        "blob_sha": "1e229262ceac692f80a22185d231218dbf0b06ba"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
-        "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
       }
     ],
     "last_functional_execution": {
@@ -1203,7 +1203,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
+      "current_scope": "DLA V2 source-only preparation complete; further native/model acquisition, execution and active product integration held pending separate explicit scope.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1223,7 +1223,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DLA_V2_SOURCE_PREPARATION_EXPLICITLY_AUTHORISED",
+      "current_disposition": "DLA_V2_SOURCE_PREPARED_SYNTHETIC_PASS_NATIVE_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3364,7 +3364,7 @@
       "model_specific_admission": "PROPOSED_NOT_APPROVED",
       "credit": 0,
       "source_preparation": {
-        "state": "PREPARED",
+        "state": "SOURCE_PREPARED_SYNTHETIC_PASS",
         "authority": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
           "blob_sha": "056acd92bfe34f2377076cc52ac60b17a02be123",
@@ -3375,13 +3375,35 @@
         "prior_receipt": {
           "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
           "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
-        }
+        },
+        "receipt": {
+          "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+          "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
+        },
+        "source": {
+          "module": {
+            "path": "qa/p4_research/dla_v2_contract.py",
+            "blob_sha": "696dc59e4a03b300edbbfbd9814dec4e12223409"
+          },
+          "tests": {
+            "path": "tests/test_dla_v2_contract.py",
+            "blob_sha": "fcf77ba29a68a1fe21d9158ab991f7c8165b0086"
+          }
+        },
+        "synthetic": [
+          21,
+          21
+        ],
+        "original_benchmark_recovered": "SCHEMAS_AND_SUMMARY_NOT_COMPLETE_RAW_FIXTURES",
+        "native": "NOT_EXECUTED",
+        "production_integration": "NOT_AUTHORISED",
+        "credit": 0
       }
     }
   },
   "operation": {
     "id": "P4-DLA-V2-CONTRACT-PREPARATION-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "487480c5e663c9b2735595aabf4573c8ace609b3",
     "scope": "Finite dormant model-neutral Planner v2 contract preparation and generated synthetic verification; no native acquisition/execution or active product integration.",
     "intended_paths": [
@@ -3398,7 +3420,16 @@
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
     "expected_evidence": "Exact recovered source references, bounded pure contract and synthetic tests; original scoring, product routing and all workflow definitions unchanged.",
     "recovery": "Read live HEAD and candidate diff, inspect test evidence and reconcile; no native operations or replay.",
-    "reconcile_before_retry": true
+    "reconcile_before_retry": false,
+    "receipt": {
+      "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+      "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
+    },
+    "outcome": "DORMANT_SOURCE_PREPARED_21_OF_21_LOCAL_SYNTHETIC_TESTS_EXACT_GIT_BLOB_MATCH_NATIVE_HELD",
+    "source_blobs": {
+      "module": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+      "tests": "fcf77ba29a68a1fe21d9158ab991f7c8165b0086"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4707,6 +4738,10 @@
       {
         "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
         "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
+      },
+      {
+        "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
+        "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
       }
     ],
     "archive": {
