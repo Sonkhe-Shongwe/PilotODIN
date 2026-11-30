@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
-    "parent_sha": "bdcc35a265fe040a44b503fcc6cc738eb108b879",
-    "previous_snapshot_sha": "bdcc35a265fe040a44b503fcc6cc738eb108b879",
-    "scope": "Terminal reconciliation of one authorised runtime archive inspection attempt; zero bytes due to DNS failure.",
+    "operation_id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
+    "parent_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
+    "previous_snapshot_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
+    "scope": "Read-only static inspection of owner-supplied exact runtime ZIP; text evidence only.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
-      "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
+      "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
     }
   },
   "product": {
@@ -146,16 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+    "id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
     "status": "BLOCKED",
-    "scope": "One pinned runtime archive transfer attempt reconciled; no bytes received or static inspection possible.",
-    "blocker": "Analysis environment DNS failure; no runtime member/rights inventory, exact Granite pointer or independent listener settlement.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "No retries or further diagnostics under consumed approval. Obtain independently reviewable member/rights inventory or distinct owner-authorised one-time inspection in a suitable environment; exact Granite pointer and independent settlement remain required.",
+    "scope": "Owner-uploaded exact archive identity and all 51 member observations verified; no runtime admission or execution.",
+    "blocker": "Exact Granite publisher pointer/rights, OpenMP/MSVC provenance and applicable use rights/notices, dynamic loader and selected member disposition, independent listener/settlement and admitted evaluation route remain unresolved.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Obtain small official Granite pointer/metadata and exact model licence/notice, not binary; reconcile known runtime rights and selected member inventory. No repeated runtime ZIP acquisition, no model download or execution.",
     "after": [
-      "Reconcile held evaluator and earlier Stage 1 against current source after exact inputs and rights; real listener provider and admitted bounded evaluation route still required.",
-      "Separate exact one-attempt evaluation approval; no automatic model fallback or resource floor change.",
-      "D1/D2, R06, physical R03.3/R03.4, Gate C, original acceptance and release holds unchanged."
+      "Only after exact model and runtime use-specific identity/rights and safe settlement route, reconcile held evaluator and Stage 1 for a separately approved bounded evaluation.",
+      "D1/D2, G2, R06, physical acceptance and Gate C remain unchanged; no phase or release."
     ],
     "read": [
       {
@@ -221,6 +220,10 @@
       {
         "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
         "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
+        "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
       }
     ],
     "last_functional_execution": {
@@ -1237,7 +1240,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One-use runtime archive inspection attempted, now consumed/disarmed; all other restrictions remain.",
+      "current_scope": "Read-only owner-supplied artifact evidence intake complete; prior acquisition remains consumed and all execution held.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1257,7 +1260,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "RUNTIME_ARCHIVE_INSPECTION_BLOCKED_DNS_ZERO_BYTES",
+      "current_disposition": "RUNTIME_ARCHIVE_IDENTITY_AND_MEMBERS_VERIFIED_ADMISSION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2714,31 +2717,49 @@
       "execution": "NOT_AUTHORISED",
       "retry": false,
       "new_credit": 0
+    },
+    "owner_supplied_runtime_archive": {
+      "status": "STATIC_IDENTITY_AND_MEMBER_INVENTORY_VERIFIED",
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
+        "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
+      },
+      "archive_bytes": 18406491,
+      "sha256": "c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405",
+      "member_count": 51,
+      "exe_count": 22,
+      "dll_count": 29,
+      "expanded_bytes": 47057248,
+      "pe_x64_headers": 51,
+      "static_server_closure_count": 8,
+      "standalone_notices": 0,
+      "member_observations_verified": true,
+      "runtime_admitted": false,
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+    "id": "P4-DLA-B10344-OWNER-ARCHIVE-STATIC-20261130",
     "state": "RECONCILED",
-    "starting_sha": "62edfda937f3f522025e587d4da982b8145e795a",
-    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
+    "starting_sha": "609d3af1d7e2990639001bb02afbd71502c8f71c",
+    "scope": "Read-only owner-supplied archive byte/ZIP/PE/import evidence intake; no new acquisition",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md"
+      "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md"
     ],
     "authority_ref": {
-      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
-      "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
-    },
-    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact single acquisition result, actual received bytes/hash if available, bounded static inventory and rights disposition, cleanup; no source or workflow change.",
-    "recovery": "No replay. Read terminal receipt and preserve prior exact draft/requirements. New acquisition requires distinct explicit scope.",
-    "reconcile_before_retry": false,
-    "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES_GRANT_CONSUMED",
-    "receipt": {
       "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
       "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+    },
+    "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+    "expected_evidence": "Exact observed member receipt and unchanged source/authority/score; no execution",
+    "recovery": "Prior failed acquisition remains consumed. Reuse text observations only after relevant independent review; no replay.",
+    "reconcile_before_retry": false,
+    "outcome": "OWNER_ARCHIVE_MATCH_51_MEMBERS_ADMISSION_HELD",
+    "receipt": {
+      "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
+      "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
     }
   },
   "authority": {
@@ -3668,6 +3689,10 @@
       {
         "path": "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md",
         "blob_sha": "90c7539a138730e9e8112f6c02f4dbec35016e94"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_OWNER_ARCHIVE_STATIC_2026-11-30.md",
+        "blob_sha": "115ab7eb961dc19c0b8068ae973f66a487fe8ac1"
       }
     ],
     "archive": {
