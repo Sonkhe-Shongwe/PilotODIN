@@ -14,7 +14,7 @@
 | P1 · Data, projects and workspace reliability | Bounded development closed. [Closure register](./P1_CLOSURE_REGISTER_2026-10-28.md) |
 | P2 · Deliver and reporting | Bounded development closed. End-user Unicode PDF and associated font-distribution approval remain deferred. [Closure record](./P2_DEVELOPMENT_CLOSURE_2026-11-06.md) |
 | P3 · Deterministic semantic context | Bounded development closed. [Closure record](./P3_DEVELOPMENT_CLOSURE_2026-11-09.md) |
-| P4 · Target Intelligence | Active phase, engineering halted by owner on 30 November. Packages A and B source closed; Package C active; current source status is in [live state](../CONTINUATION_STATE.json); the fixed C5 closure sequence remains binding but suspended; other P4 work remains subject to its separate scope and authority. Remaining technical gates and owner signoff are tracked below. |
+| P4 · Target Intelligence | Active phase, targeted preparation resumed on 30 November; restricted execution held. Packages A and B source closed; Package C active; current source status is in [live state](../CONTINUATION_STATE.json); the fixed C5 closure sequence remains binding; other P4 work remains subject to its separate scope and authority. Remaining technical gates and owner signoff are tracked below. |
 | P5 · Durable execution and resource coordination | Later phase, unauthorised. Earlier implementation slices are recorded in history. |
 | P6 · Master Analyst and Master Scientist | Later phase. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) |
 | P7 · Autonomous ODIN and orchestration | Later phase. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) |

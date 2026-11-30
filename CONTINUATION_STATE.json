@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "DOC-AUDIT-HALT-CONTINUITY-20261130",
-    "parent_sha": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
-    "previous_snapshot_sha": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
-    "scope": "Documentation-only audit, navigation repair and continuation compaction; engineering halt preserved.",
+    "operation_id": "C5-TARGETED-P4-PREPARATION-20261130",
+    "parent_sha": "000bc6f9bd70d33fd9c00f6c26a9b912681cb5a2",
+    "previous_snapshot_sha": "000bc6f9bd70d33fd9c00f6c26a9b912681cb5a2",
+    "scope": "Resume targeted preparation only and record exact held diagnostic; no execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
-      "blob_sha": "f372a73347757f36bb107d85af7dda287916c042",
-      "anchor": "14-live-documentation-audit-and-halt-preservation-30-november-2026",
-      "start_line": 164,
-      "end_line": 176
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+      "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+      "start_line": 2142,
+      "end_line": 2144
     }
   },
   "product": {
@@ -104,7 +104,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "8915e1d96d0e617d1fbafb50b6f600bde04b9ffb",
+        "blob_sha": "f99d18d55e13ad7b52ad066f8e42e0f804e868ec",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -135,14 +135,25 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "OWNER-DIRECTED HALT: final P4 browser execution failed; detailed cause not retained. No further engineering or execution without explicit owner resumption.",
+    "blocker": "Exact P4 targeted diagnostic prepared. Fresh explicit execution authority required for restricted same-job source build and bounded dependency acquisition; no full acceptance or source equivalence.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "HALT. Do not prepare candidates, fixes, diagnostics, retries, approvals or phase advances; generic next does not resume. Await explicit owner decision to resume or change strategy.",
+    "next_action": "Obtain exact approval for 5d25c9c5f08c2991a49a47a27b8ce8515d5874f2 under 80-minute one-job diagnostic and recorded acquisition limits. Then write ahead, activate once, reconcile and disarm; no replay or further job. No generic next grants execution.",
     "after": [
-      "Only after explicit owner resumption: agree targeted P4 diagnosis with safe failure observability and finite scope; no execution authorised by this record.",
-      "Original full Linux terminal receipt and Windows shared-source equivalence remain mandatory; integrate and close C5 only on qualifying evidence; D separate."
+      "On qualifying targeted evidence, identify demonstrated issue and agree finite correction scope; if no actionable evidence stop, no blind repeat.",
+      "Original full Linux terminal acceptance and Windows shared-source equivalence remain mandatory; full validation separately authorised, then integrate/close C5 if qualified. D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+        "start_line": 2142,
+        "end_line": 2144
+      },
+      {
+        "path": "docs/C5_P4_TARGETED_DIAGNOSTIC_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "e55074b3f85a008acd190215a284cb4cacd81724"
+      },
       {
         "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
         "blob_sha": "f372a73347757f36bb107d85af7dda287916c042",
@@ -1176,7 +1187,7 @@
       }
     },
     "owner_directed_halt": {
-      "status": "OWNER_DIRECTED_HALT",
+      "status": "RESUMED_TARGETED_PREPARATION_ONLY",
       "instruction": "the linux run fialed again analyze it and halt. because we have reached another loop again",
       "scope": "All C5 execution, new candidate preparation, fixes, diagnostics, retries, approval solicitation and phase advancement stopped. Only this terminal reconciliation and disarm authorised. No generic next overrides halt; require explicit owner decision to resume.",
       "reason": "Repeated expensive consolidated runs expose later failures without retaining bounded browser failure identities. Current run reaches final P4 real HTTP suite but fails before JSON parser; cause unavailable. No justification for another blind full run.",
@@ -1188,7 +1199,16 @@
         "anchor": "30-november--full-linux-final-p4-browser-failure-reconciled-and-owner-directed-halt",
         "start_line": 2138,
         "end_line": 2140
-      }
+      },
+      "resumption_instruction": "so lets procceed with our plan",
+      "resumption_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+        "start_line": 2142,
+        "end_line": 2144
+      },
+      "current_scope": "Targeted routine preparation only; restricted execution held pending exact approval. No blanket resumption of old approvals or other work."
     },
     "windows_hosted_pass": {
       "job_id": 141481308715,
@@ -1222,174 +1242,98 @@
       "anchor": "14-live-documentation-audit-and-halt-preservation-30-november-2026",
       "start_line": 164,
       "end_line": 176
+    },
+    "p4_targeted_diagnostic": {
+      "status": "DETACHED_BOUND_AWAITING_FRESH_EXACT_EXECUTION_AUTHORITY",
+      "operation_id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
+      "candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
+      "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
+      "tree": "31f85452f7542d851d667f4a93bc64c629c9ddcc",
+      "generation": "d7f205a2eac9c57b04e759330a0d61e214abf327000000000000000000000000",
+      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "disposition_blob": "148786bf65a7f3e4795614f8679cdecf5b67eab6",
+      "driver_blob": "5ede660c2a9c6f58968b863c1047b34845a3e700",
+      "regression_blob": "762e57e1e820302c62a1921d7418034e8c01180b",
+      "profile_operations_blob": "6136a16f5fdcbaf10339eb41a319d988a2959a06",
+      "original_p4_spec_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
+      "draft": {
+        "path": "docs/C5_P4_TARGETED_DIAGNOSTIC_BOUND_DRAFT_2026-11-30.yml",
+        "blob_sha": "e55074b3f85a008acd190215a284cb4cacd81724"
+      },
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+        "activation_message": "ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]",
+        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+      },
+      "bounds": {
+        "jobs": 1,
+        "profiles": [
+          "ubuntu-24.04"
+        ],
+        "job_minutes_each": 80,
+        "aggregate_job_minutes": 80,
+        "source_build_seconds_each": 3240,
+        "build_process_seconds_each": 3300,
+        "remaining_functional_seconds_each": 1200,
+        "focused_collection_seconds": 180,
+        "focused_execution_seconds": 180,
+        "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
+        "replacements": 0,
+        "transfer_retries_direct": 0,
+        "app_direct_gets": 77,
+        "app_direct_bytes": 126400985,
+        "builder_direct_gets_including_redirects": 10,
+        "builder_direct_archive_max_bytes": 38532016,
+        "conditional_chrome_gets": 4,
+        "conditional_chrome_max_bytes": 155231488,
+        "source_git_fetches": 2,
+        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
+        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+        "apt_total_seconds": 240,
+        "apt_update_seconds_max": 180,
+        "apt_download_seconds_each_max": 60,
+        "apt_https_timeout_seconds": 15,
+        "apt_download_packages_max": 2,
+        "apt_archive_bytes_each_max_after_download": 1048576,
+        "driver_seconds": 4500,
+        "app_archive_uses": 80,
+        "app_accepted_max_bytes": 165099497,
+        "browser_collection_seconds": 60,
+        "browser_execution_seconds": 900,
+        "browser_cases": 13,
+        "windows_jobs": 0,
+        "attempts": 1,
+        "fonts": 0,
+        "full_regression": 0,
+        "scope": "One Linux attempt-1 diagnostic. Existing pinned native Pillow build/Stage A gate, exact reviewed Python graph, 30 npm archives, same Chrome security and 13 original P4 real HTTP browser cases only; no unrelated Stage B regressions, font downloads, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. No new acceptance credit."
+      },
+      "approval": "NOT_GRANTED",
+      "runs": 0,
+      "verification": "Four-path exact diff (two existing QA modules and two source-binding files). Original manifest, P4 spec and config unchanged; all 13 required names match source and BE-024 exclusion retained. Exact failure-reporting helper text 6967 chars FNV32 2604cb52 matched local copy; 12 synthetic assertions passed (including private canary, malformed/duplicate/retry reports, source-line/matcher projection and global error); no full source runtime, browser or dependency execution. Normal full acceptance path and original parser retained. Intermediate detached draft e5a81489 is superseded and has no execution authority.",
+      "qualification": "Diagnostic-only. No full terminal receipt, no new acceptance, no shared-source equivalence claim. If failure remains opaque or isolated pass differs from full run, stop and evaluate evidence before any additional job.",
+      "receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+        "start_line": 2142,
+        "end_line": 2144
+      }
     }
   },
   "operation": {
-    "id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
+    "id": "C5-TARGETED-P4-PREPARATION-20261130",
     "state": "RECONCILED",
-    "starting_sha": "ad00aa57639d14ce7f9a34030fa745464a11921e",
-    "scope": "Owner-approved exact original focused and full Linux validation; no Windows replay or retries.",
-    "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
-    ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "9f5df77bb1717c11dd2ff159e7adfc8dff0af847",
-      "anchor": "30-november--owner-approves-exact-environment-corrected-full-linux-validation",
-      "start_line": 2130,
-      "end_line": 2132
-    },
-    "execution_candidate": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-    "execution_tree": "4f9f4a1bf31a7cab9ba9c34a60be381e724bd090",
-    "generation": "8c6d1c3e015dc16dc54a73d970d3846561568024000000000000000000000000",
-    "bounds": {
-      "jobs": 1,
-      "profiles": [
-        "ubuntu-24.04"
-      ],
-      "job_minutes_each": 100,
-      "aggregate_job_minutes": 100,
-      "source_build_seconds_each": 3240,
-      "build_process_seconds_each": 3300,
-      "remaining_functional_seconds_each": 2340,
-      "focused_collection_seconds": 180,
-      "focused_execution_seconds": 300,
-      "focused_time": "Within unchanged remaining functional cap; no extension",
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "app_direct_gets": 83,
-      "app_direct_bytes": 283532096,
-      "builder_direct_gets_including_redirects": 10,
-      "builder_direct_archive_max_bytes": 38532016,
-      "conditional_chrome_gets": 4,
-      "conditional_chrome_max_bytes": 155231488,
-      "source_git_fetches": 2,
-      "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-      "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-      "apt_total_seconds": 240,
-      "apt_update_seconds_max": 180,
-      "apt_download_seconds_each_max": 60,
-      "apt_https_timeout_seconds": 15,
-      "apt_download_packages_max": 2,
-      "apt_archive_bytes_each_max_after_download": 1048576
-    },
-    "activation_message": "ci(c5): execute environment-corrected Linux focused and original validation [C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130]",
-    "expected_evidence": "One Linux attempt-1 job, original Stage A/B, focused regression and all final test predicates including six browser selectors; exact terminal receipt or failure and cleanup.",
-    "recovery": "Reconcile exact activation and run before any further execution; no replay or replacement; disarm on terminal.",
+    "starting_sha": "000bc6f9bd70d33fd9c00f6c26a9b912681cb5a2",
+    "scope": "Resume targeted preparation only and record exact held diagnostic; no execution.",
+    "outcome": "DETACHED_TARGETED_DIAGNOSTIC_PREPARED; no execution or acceptance",
     "reconcile_before_retry": false,
-    "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
-    "prepared_sha": "87f7583f4652683d224cd3a6bced269a5d2ecfd6",
-    "workflow_blob": "f79e7a871b1351749b2bc5e7d8c3cce9e395e7a4",
-    "run_id": 46367451704,
-    "job_id": 141676330015,
-    "attempt": 1,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "f0677f0713f3fedfe0129a23fb452c81808bfd08",
-      "anchor": "30-november--full-linux-final-p4-browser-failure-reconciled-and-owner-directed-halt",
-      "start_line": 2138,
-      "end_line": 2140
-    },
-    "outcome": "TERMINAL_FAILURE_FINAL_P4_BROWSER; consumed/disarmed; OWNER_DIRECTED_HALT",
-    "terminal": {
-      "run_id": 46367451704,
-      "job_id": 141676330015,
-      "attempt": 1,
-      "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
-      "candidate": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-      "tree": "4f9f4a1bf31a7cab9ba9c34a60be381e724bd090",
-      "terminal": "FAILURE",
-      "created_at": "2026-11-30T06:35:43Z",
-      "updated_at": "2026-11-30T06:54:48Z",
-      "artifacts": 0,
-      "apt": {
-        "status": "PASS",
-        "host_keyring_mode": "0777",
-        "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
-        "nasm_sha256": "22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3",
-        "autoconf_archive_sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7"
-      },
-      "wheel": {
-        "status": "PASS",
-        "bytes": 9939851,
-        "sha256": "0da978f1de9de124aee11bd256861d61ba7699e08ac61cc3b619a80263a3a4ee",
-        "disposition_sha256": "a183031fc6c4f96b1a479424ee201fc46183cc1b6b88d514c58170773cfee75a"
-      },
-      "chrome": {
-        "gets": 4,
-        "reserved_bytes": 155231488,
-        "accepted_bytes": 152764714,
-        "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-        "credits": "PASS"
-      },
-      "focused": {
-        "passed": 66,
-        "marker": "C5_FOCUSED_FIXTURE_PASS 66"
-      },
-      "backend": {
-        "passed": 1435,
-        "skipped": 6,
-        "command": 175,
-        "exit": 0
-      },
-      "bundle_refusals": {
-        "passed": 3,
-        "command": 176
-      },
-      "node": {
-        "passed": 167,
-        "command": 177
-      },
-      "rust": {
-        "status": "PASS",
-        "commands": [
-          178,
-          179
-        ]
-      },
-      "browser": {
-        "intercepted": {
-          "collection": 181,
-          "execution": 182,
-          "exit": 0,
-          "collection_execution_agreement": "PASS inferred from progression through source gates"
-        },
-        "p1_import": {
-          "collection": 183,
-          "execution": 184,
-          "exit": 0
-        },
-        "p1_quality": {
-          "collection": 185,
-          "execution": 186,
-          "exit": 0
-        },
-        "p1_projects": {
-          "collection": 187,
-          "execution": 188,
-          "exit": 0
-        },
-        "p1_export": {
-          "collection": 189,
-          "execution": 190,
-          "exit": 0
-        },
-        "p4": {
-          "collection": 191,
-          "collection_exit": 0,
-          "execution": 192,
-          "exit": 1,
-          "config": "frontend/playwright.c5-p4-real-http.config.ts",
-          "expected_original_cases": 13,
-          "stdout_sha256": "442f1f4b4fac1005b7273d696a96c0100f088726fcd87ff75ef8ea160cdd47e8",
-          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-          "error": "COMMAND_FAILED_192",
-          "cause": "UNKNOWN: no Playwright JSON or safe failing browser identities/categories emitted; exit precedes parser. Cannot infer individual failure, fixture, product defect, count passed, or timeout from hash."
-        }
-      },
-      "cleanup": "Failure path finally invokes owned scratch cleanup when applicable; post-checkout and complete job passed. No independent terminal cleanup receipt.",
-      "acceptance": "NO_FULL_TERMINAL_RECEIPT_NO_NEW_CREDIT"
+      "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+      "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+      "start_line": 2142,
+      "end_line": 2144
     }
   },
   "authority": {
@@ -1438,7 +1382,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "OWNER-DIRECTED HALT supersedes all execution and preparation authority, including held HDP conditional replacements. 94 consumed/disarmed reservations; no pending runs/operations. No generic next resumes; explicit owner decision required. Prior limits, failures and evidence preserved. Installer frozen; C1/C2 and OWNED_RESOURCE_ENABLED false.",
+    "guards": "Owner resumes targeted preparation only. Exact new execution held; 94 consumed/disarmed reservations, no pending runs/operations; HDP remains held, no replay. No generic next overrides execution approval. C1/C2 and OWNED_RESOURCE_ENABLED false; no owner-device, installer, native product/model, release or phase advance.",
     "last_consumed": {
       "id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
       "scope": "Final P4 browser failure reconciled; consumed/disarmed, owner-directed halt",
@@ -1620,11 +1564,15 @@
       {
         "sha": "d7f205a2eac9c57b04e759330a0d61e214abf327",
         "scope": "Held original Linux full candidate, diagnostic-verified harness, exact source/disposition pins; no execution authority."
+      },
+      {
+        "sha": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
+        "scope": "Exact held P4-only diagnostic, original Stage A safety gate and reviewed runtime graph; no execution authority."
       }
     ]
   },
   "remaining_risks": [
-    "OWNER HALT: final P4 real-HTTP suite failed in 46367451704 command 192; cause unknown because full harness retains only hash/exit. All five earlier browser suites passed. No new fix, candidate, diagnostic, execution, retry or approval solicitation; explicit owner resumption required.",
+    "Targeted preparation resumed; exact P4 diagnostic held. Prior P4 run 46367451704 command 192 failed with cause unknown. New bounded reporting helper synthetic checks passed, no actual runtime. No new execution until exact approval; stop if diagnostic not actionable, no blind replay.",
     "Original full Linux terminal acceptance and Windows source equivalence open. Earlier Windows hosted profile PASS retained at e600961a; diagnostic 46365943505 passed 32/32. Latest Linux run passed APT, Pillow, 66 focused, 1435 backend (6 skipped), 167 Node, Rust and five browser suites; no full receipt. Shared product route/test and harness changes must be adjudicated. Previous failures retained in exact prior state.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
@@ -1654,7 +1602,7 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "badef5567daddf9b8f74acf8332f50c4df1148bf",
+        "blob_sha": "7f4fa28ef5a55d45ea7ea5aae2cdbe79b4040b07",
         "anchor": "28-november--universal-local-ai-directive"
       }
     ],
@@ -1671,6 +1619,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
+        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
+        "start_line": 2142,
+        "end_line": 2144
+      },
       {
         "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
         "blob_sha": "f372a73347757f36bb107d85af7dda287916c042",
