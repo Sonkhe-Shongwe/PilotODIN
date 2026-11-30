@@ -5,14 +5,15 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
-    "parent_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
-    "previous_snapshot_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
-    "scope": "Granite input and disarmed existing evaluator source preparation; live documentation only.",
-    "state": "RECONCILED",
+    "operation_id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+    "parent_sha": "62edfda937f3f522025e587d4da982b8145e795a",
+    "previous_snapshot_sha": "62edfda937f3f522025e587d4da982b8145e795a",
+    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
+    "state": "ISSUED",
     "receipt": {
-      "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
-      "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+      "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
     }
   },
   "product": {
@@ -146,12 +147,12 @@
     }
   },
   "task": {
-    "id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
-    "status": "BLOCKED",
-    "scope": "Granite publisher/runtime metadata corroborated; existing evaluator quality-only candidate prepared detached, no acquisition/execution/acceptance.",
+    "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+    "status": "PREPARED",
+    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
     "blocker": "Granite exact immutable pointer/bytes and rights, runtime archive member/rights inventory, independent listener ownership/settlement and admitted execution route missing.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "No further generic preparation. Obtain exact publisher pointer metadata and independently reviewable runtime member/rights inventory; if absent, consider a separately authorised one-time pinned runtime archive inspection only. Do not acquire, install, launch or run CI under this grant.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "One explicitly authorised acquisition/inspection only. Before any transfer verify exact write-ahead HEAD. After issuing, reconcile actual result, never retry. No execution.",
     "after": [
       "Reconcile held evaluator and earlier Stage 1 against current source after exact inputs and rights; real listener provider and admitted bounded evaluation route still required.",
       "Separate exact one-attempt evaluation approval; no automatic model fallback or resource floor change.",
@@ -164,7 +165,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2"
+        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -1233,7 +1234,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner resumed bounded Granite metadata/existing evaluator preparation only; complete at reviewed scope, no acquisition/execution/method adoption/promotion/phase/release.",
+      "current_scope": "Explicit one-use pinned runtime archive static inspection only; all other restrictions remain.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1253,7 +1254,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "GRANITE_HELD_INPUTS_AND_SETTLEMENT",
+      "current_disposition": "ONE_RUNTIME_ARCHIVE_INSPECTION_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1268,6 +1269,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
         "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
+      },
+      "runtime_archive_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+        "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
       }
     },
     "windows_hosted_pass": {
@@ -2691,30 +2697,24 @@
     }
   },
   "operation": {
-    "id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
-    "scope": "Metadata and detached evaluator quality-only preparation; documentation-only live checkpoint.",
+    "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+    "state": "ISSUED",
+    "starting_sha": "62edfda937f3f522025e587d4da982b8145e795a",
+    "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
     "intended_paths": [
-      "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+      "CONTINUATION_STATE.json",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-      "CONTINUATION_STATE.json"
+      "docs/P4_DLA_B10344_ARCHIVE_INSPECTION_2026-11-30.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
-      "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
+      "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+      "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact two-file detached draft, exact four live documentation paths, all live product/QA/workflows unchanged; no CI or score credit.",
-    "recovery": "Read live HEAD and exact held candidate/receipt; no replay or new preparation without material input/authority.",
-    "reconcile_before_retry": false,
-    "outcome": "GRANITE_SOURCE_DRAFT_HELD_EXACT_INPUTS_AND_SETTLEMENT_BLOCKED",
-    "receipt": {
-      "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
-      "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
-    }
+    "expected_evidence": "Exact single acquisition result, actual received bytes/hash if available, bounded static inventory and rights disposition, cleanup; no source or workflow change.",
+    "recovery": "Potentially consumed from issuance; do not replay. Reconcile actual private analysis result or UNKNOWN; no retries. Publish terminal receipt and disarm one-use authority.",
+    "reconcile_before_retry": true
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2741,6 +2741,18 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
+        "state": "ISSUED",
+        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+        "scope": "One anonymous HTTPS acquisition of exact publisher Windows CPU archive, 18406491 bytes, SHA256 c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405, asset 508982136, b10344 commit 7a20b417f4526cae073bd997af5020cea3e7ccbe. One transfer chain, no retries; official GitHub release and HTTPS release-assets redirect only; cap 18406491 body bytes, 90 seconds wall time, disposable isolated analysis memory/temp only, no member extraction or execution. Verify exact size/digest before bounded static ZIP/PE/import/notice inspection, maximum 512 members, 256 MiB total expanded, no unsafe paths, duplicates, encryption or special entries; discard private archive, publish only bounded text inventory/outcome. No install, CI, model acquisition, owner-device access, redistribution or integration. On failure/uncertainty stop, consume/disarm attempted grant and reconcile; no retry.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+          "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
+        },
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 102,
@@ -3270,6 +3282,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
         "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7ff6f5c20550af78f7e3f9ee89a2749f7fc756f0",
+        "anchor": "30-november-2026--owner-authorises-one-pinned-b10344-runtime-archive-inspection"
       }
     ],
     "knowledge": [
