@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-    "parent_sha": "c83a52c16f2ffa750678835773425119843f635f",
-    "previous_snapshot_sha": "c83a52c16f2ffa750678835773425119843f635f",
-    "scope": "Reserve owner-approved exact one-use P4-only diagnostic.",
-    "state": "PREPARED",
+    "parent_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
+    "previous_snapshot_sha": "c8b798b77dc9f45cd703363df56634ecd5c0216c",
+    "scope": "Record exact one-use P4 diagnostic activation and observed run/job; no replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
-      "anchor": "30-november--owner-approves-exact-targeted-p4-diagnostic",
-      "start_line": 2146,
-      "end_line": 2148
+      "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
+      "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
+      "start_line": 2150,
+      "end_line": 2152
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "None for exact approved targeted execution; prior full Linux acceptance remains outstanding.",
-    "next_action_kind": "AGENT_EXECUTION",
-    "next_action": "Activate exact targeted P4 diagnostic once from verified PREPARED HEAD and held draft; observe run, reconcile and disarm. No additional jobs or retries.",
+    "blocker": "Targeted diagnostic issued; terminal result not reconciled. Original full Linux acceptance and Windows source equivalence remain open.",
+    "next_action_kind": "AGENT_RECONCILIATION",
+    "next_action": "Inspect exact run 46374612554 and Linux job 141699100514 attempt 1; reconcile terminal result and disarm. Stop on insufficient actionable evidence. No replay, replacement, additional job or full regression.",
     "after": [
       "On qualifying targeted evidence, identify demonstrated issue and agree finite correction scope; if no actionable evidence stop, no blind repeat.",
       "Original full Linux terminal acceptance and Windows shared-source equivalence remain mandatory; full validation separately authorised, then integrate/close C5 if qualified. D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
+        "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
+        "start_line": 2150,
+        "end_line": 2152
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
@@ -1251,7 +1258,7 @@
       "end_line": 176
     },
     "p4_targeted_diagnostic": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "operation_id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
       "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
@@ -1271,7 +1278,8 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+        "activation_parent": "c8b798b77dc9f45cd703363df56634ecd5c0216c",
+        "activation_blob": "49644929e428cad85af630c15ad0c45e8a576487"
       },
       "bounds": {
         "jobs": 1,
@@ -1315,8 +1323,8 @@
         "full_regression": 0,
         "scope": "One Linux attempt-1 diagnostic. Existing pinned native Pillow build/Stage A gate, exact reviewed Python graph, 30 npm archives, same Chrome security and 13 original P4 real HTTP browser cases only; no unrelated Stage B regressions, font downloads, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. No new acceptance credit."
       },
-      "approval": "GRANTED_EXACT_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": "Four-path exact diff (two existing QA modules and two source-binding files). Original manifest, P4 spec and config unchanged; all 13 required names match source and BE-024 exclusion retained. Exact failure-reporting helper text 6967 chars FNV32 2604cb52 matched local copy; 12 synthetic assertions passed (including private canary, malformed/duplicate/retry reports, source-line/matcher projection and global error); no full source runtime, browser or dependency execution. Normal full acceptance path and original parser retained. Intermediate detached draft e5a81489 is superseded and has no execution authority.",
       "qualification": "Diagnostic-only. No full terminal receipt, no new acceptance, no shared-source equivalence claim. If failure remains opaque or isolated pass differs from full run, stop and evaluate evidence before any additional job.",
       "receipt": {
@@ -1332,12 +1340,23 @@
         "anchor": "30-november--owner-approves-exact-targeted-p4-diagnostic",
         "start_line": 2146,
         "end_line": 2148
+      },
+      "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
+      "run_id": 46374612554,
+      "job_id": 141699100514,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
+        "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
+        "start_line": 2150,
+        "end_line": 2152
       }
     }
   },
   "operation": {
     "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "c83a52c16f2ffa750678835773425119843f635f",
     "scope": "Owner-approved targeted P4 diagnostic and mandatory preparation only; no full regression, replay or retries.",
     "intended_paths": [
@@ -1398,7 +1417,20 @@
     "activation_message": "ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]",
     "expected_evidence": "One attempt-1 Linux job; original 19-case safety gate, reviewed runtime preparation, exact 13 P4 cases or bounded failure identity/category/source lines, cleanup. Diagnostic only.",
     "recovery": "Reconcile exact activation and run before further work; no replay, replacement or extra job. Disarm on terminal; halt on insufficient actionable evidence.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
+    "prepared_sha": "c8b798b77dc9f45cd703363df56634ecd5c0216c",
+    "workflow_blob": "49644929e428cad85af630c15ad0c45e8a576487",
+    "run_id": 46374612554,
+    "job_id": 141699100514,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
+      "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
+      "start_line": 2150,
+      "end_line": 2152
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1428,7 +1460,7 @@
       },
       {
         "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
         "scope": "Owner-approved targeted P4 diagnostic and mandatory preparation only; no full regression, replay or retries.",
         "owner_authority_ref": {
@@ -1439,7 +1471,7 @@
           "end_line": 2148
         },
         "reserved_operation": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -1481,7 +1513,10 @@
           "fonts": 0,
           "full_regression": 0,
           "scope": "One Linux attempt-1 diagnostic. Existing pinned native Pillow build/Stage A gate, exact reviewed Python graph, 30 npm archives, same Chrome security and 13 original P4 real HTTP browser cases only; no unrelated Stage B regressions, font downloads, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. No new acceptance credit."
-        }
+        },
+        "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
+        "run_id": 46374612554,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 94,
@@ -1503,7 +1538,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "94 consumed/disarmed reservations; exact targeted P4 diagnostic reserved for one-use activation only. HDP held; prior failures and bounds retained. No generic next expands this approval; no full regression, Windows replay, additional jobs, automatic retries, owner-device, installer, native product/model, release or phase advance.",
+    "guards": "94 prior consumed/disarmed reservations; current exact P4 diagnostic issued, one pending run, no replay. HDP held, all previous failures and limits retained. No full regression, Windows replay, extra job, retry, owner-device, installer, native product/model, release or phase advance.",
     "last_consumed": {
       "id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
       "scope": "Final P4 browser failure reconciled; consumed/disarmed, owner-directed halt",
@@ -1516,7 +1551,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46374612554,
+      "sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
+      "status": "IN_PROGRESS",
+      "scope": "Exact owner-approved original 13-case P4 diagnostic with mandatory preparation, one Linux job 141699100514 attempt 1."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -1740,6 +1782,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
+        "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
+        "start_line": 2150,
+        "end_line": 2152
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
