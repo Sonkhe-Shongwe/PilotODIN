@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
-    "parent_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
-    "previous_snapshot_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
-    "scope": "Consolidated D1/D2 preparation, exact input/source and existing G2 method disposition; docs only.",
+    "operation_id": "P4-E2-R06-READINESS-20261130",
+    "parent_sha": "5d477374595183a9933fa0341964b8906e89cf70",
+    "previous_snapshot_sha": "5d477374595183a9933fa0341964b8906e89cf70",
+    "scope": "E2/DLA-A publisher metadata and R06 readiness preparation; no execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
-      "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+      "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
     }
   },
   "product": {
@@ -146,16 +146,16 @@
     }
   },
   "task": {
-    "id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
+    "id": "P4-E2-R06-READINESS-20261130",
     "status": "BLOCKED",
-    "scope": "D1/D2 consolidated preparation reviewed at exact current source; no build, execution, method change or acceptance.",
-    "blocker": "D1 production build/input admission and complete verified artifact kit unavailable; existing production build/inference guards refuse. D2 original handle/physical object attribution and whole-stream evidence method remain blocked; prior equivalent method feasibility NO-GO.",
+    "scope": "E2 readiness partially prepared, R06 historical/prospective intake reviewed, Package D blockers preserved.",
+    "blocker": "Exact pinned Granite byte count and immutable provenance, runtime member provenance/rights, safe evaluation route missing; R06 incident-time record availability unknown, prospective independent trace blocked by G2.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Preparation complete at source-review scope. Park unworkable G2 route without waiving it; choose separately scoped early E2/R06 readiness track, or supply distinct supported D2 method and exact D1 input/admission plan. No blind CI/native approval or further diagnostics.",
+    "next_action": "No repeated preparation. Obtain exact publisher pointer/metadata and independent runtime inventory/rights via finite scoped input review, or supply already-existing incident-time evidence availability (yes/no/unknown). No execution. Owner disposition if historical record unavailable preserves strict FAIL and unknown writer.",
     "after": [
-      "D1: only after exact admitted input/artifact route and fresh approval, production-equivalent disposable Windows journey with all original witnesses.",
-      "D2: only after independently supported equivalent method and explicit method adoption or existing method proven feasible; fresh exact execution authority.",
-      "Retain all six official open checks, Gate C, physical 8 GB and release holds."
+      "After exact inputs and safe settlement route, adapt only existing evaluator and prepare separately approved one-candidate evaluation; no new CI until exact approval.",
+      "R06.2 and D2 require viable approved independent evidence method; D1 exact admitted production inputs; no waiver.",
+      "Physical R03.3/R03.4, successor mapping, Gate C and all original requirements remain open."
     ],
     "read": [
       {
@@ -164,7 +164,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d"
+        "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -200,7 +200,19 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "13f7e34bd35e1c8eaf73b2e41c3848edf86642bf"
+        "blob_sha": "e816d6ec081f75c22303a2ca5b71e58f3d31781b"
+      },
+      {
+        "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+        "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      },
+      {
+        "path": "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
+        "blob_sha": "1e44c046694130f34745e4861a6d2fa777ee51e7"
+      },
+      {
+        "path": "docs/P4_24_STORAGE_DRIFT_ISOLATION_SOURCE_VERIFICATION_2026-11-11.md",
+        "blob_sha": "133157cbbe8828a013b53b1ef789f1c75d4770ae"
       }
     ],
     "last_functional_execution": {
@@ -1217,7 +1229,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner explicitly resumed consolidated D preparation only; fulfilled by finite source-readiness review. Native, CI, acquisition, model, owner data, OS, evidence method, phase and release held.",
+      "current_scope": "Owner resumed bounded E2/R06 readiness only; finite review completed, material evidence inputs held. No CI/native/acquisition/owner-device/model/evidence-method/phase/release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1237,11 +1249,16 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "D_PREPARATION_COMPLETE_BLOCKED_PENDING_VIABLE_ROUTE",
+      "current_disposition": "E2_R06_READINESS_REVIEWED_BLOCKED_ON_MATERIAL_INPUT",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
         "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
+      },
+      "e2_r06_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
+        "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
       }
     },
     "windows_hosted_pass": {
@@ -2589,32 +2606,61 @@
       "vendored_tree_match": true,
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "e2_r06_readiness": {
+      "status": "REVIEW_COMPLETE_PARTIAL_INPUTS",
+      "E2": "DLA_A_PARTIALLY_PREPARED_HELD",
+      "R06_1": "OPEN_HISTORICAL_STRICT_FAIL_WRITER_UNKNOWN",
+      "R06_2": "BLOCKED_G2",
+      "receipt": {
+        "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+        "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      },
+      "model": {
+        "publisher": "ibm-granite",
+        "repository": "granite-4.0-h-350m-GGUF",
+        "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+        "candidate_revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
+        "revision_verified": false,
+        "publisher_sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
+        "bytes": null,
+        "declared_license": "Apache-2.0"
+      },
+      "runtime": {
+        "tag": "b10344",
+        "asset_id": 508982136,
+        "bytes": 18406491,
+        "publisher_sha256": "c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405",
+        "members_verified": false
+      },
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-D-CONSOLIDATED-PREPARATION-20261130",
+    "id": "P4-E2-R06-READINESS-20261130",
     "state": "RECONCILED",
-    "starting_sha": "702e810e7c6f3b21960dce94f0d11295bae5d06d",
-    "scope": "Document exact D readiness and blockers after owner-authorised preparation.",
+    "starting_sha": "5d477374595183a9933fa0341964b8906e89cf70",
+    "scope": "Bounded E2/R06 readiness disposition, documentation only",
     "intended_paths": [
-      "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+      "docs/P4_E2_R06_READINESS_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
-      "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
+      "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
+      "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Only four documentation paths, exact unchanged source/QA/workflows, no new CI or acceptance credit.",
-    "recovery": "Read live branch and exact commit/diff; no repeat preparation or execution without new material input/authority.",
+    "expected_evidence": "Four documentation paths only; source/QA/workflows unchanged; no CI or score credit",
+    "recovery": "Read live HEAD and exact receipt; no replay or new preparation without missing material input",
     "reconcile_before_retry": false,
-    "outcome": "PREPARATION_COMPLETE_D1_D2_BLOCKED_NO_EXECUTION",
+    "outcome": "E2_PARTIAL_METADATA_R06_OPEN_D_PRESERVED",
     "receipt": {
-      "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
-      "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+      "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
     }
   },
   "authority": {
@@ -2663,7 +2709,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "102 consumed/disarmed execution grants unchanged; C5 closed; D preparation fulfilled only; no further execution, evidence-method adoption or phase authority.",
+    "guards": "102 consumed/disarmed grants unchanged; C5 closed; D and E2/R06 preparation only fulfilled; no execution, evidence-method adoption or phase authority.",
     "last_consumed": {
       "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
       "scope": "One direct-package same-job targeted attempt failed on final receipt cap after all test and cleanup assertions; disarmed, no retry.",
@@ -2809,6 +2855,19 @@
       "receipt": {
         "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
         "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      }
+    },
+    "e2_r06_readiness": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Finite source/public metadata and incident evidence readiness only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
+        "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+        "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
       }
     }
   },
@@ -3127,6 +3186,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
         "anchor": "30-november-2026--owner-authorises-consolidated-package-d-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
+        "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
       }
     ],
     "knowledge": [
@@ -3459,6 +3523,10 @@
       {
         "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
         "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      },
+      {
+        "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
+        "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
       }
     ],
     "archive": {
