@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
-    "parent_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
-    "previous_snapshot_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
-    "scope": "Matched receipts reconciled under explicit profile mapping; integration inventory prepared; no live product integration.",
-    "state": "RECONCILED",
+    "operation_id": "C5-FINAL-INTEGRATION-PREPARATION-20261130",
+    "parent_sha": "0892287371e851fc67aec81c2475997e8c1f4dc0",
+    "previous_snapshot_sha": "0892287371e851fc67aec81c2475997e8c1f4dc0",
+    "scope": "Write-ahead: exact detached final integration preparation, no execution.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
       "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
@@ -134,7 +134,7 @@
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Final integration preparation: preserve all 84 live-only changes, 2 already-identical paths, apply only 87 candidate-only changes in reviewed detached preparation, resolve backend/main.py and Pillow helper overlaps without dropping live project deletion or guard changes. No new CI, live integration or phase advancement under this owner approval. Exact combined tree remains untested; reconcile original eight rows and guards before C5 closure.",
+    "next_action": "Create detached 89-path integration candidate from exact prepared checkpoint, verify all blob identities and live-only preservation, then record the candidate. No CI or live product integration.",
     "after": [
       "Review a disarmed integration candidate against exact three-way inventory; retain owner changes, original source identities and all profile/installer/native guards.",
       "Obtain applicable authority for final integrated-source verification and promotion if required; close C5 only after qualifying evidence and all eight rows; D separate."
@@ -2196,27 +2196,577 @@
     }
   },
   "operation": {
-    "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "0e0d425af504d8a1922a0c0969d4c3395df87001",
-    "scope": "Owner-approved exact two-profile read-only adjudication and integration inventory; no new execution",
+    "id": "C5-FINAL-INTEGRATION-PREPARATION-20261130",
+    "state": "PREPARED",
+    "starting_sha": "0892287371e851fc67aec81c2475997e8c1f4dc0",
+    "scope": "Prepare a detached, non-activated integration candidate only. Apply exactly 87 candidate-only changes and two reconciled overlap paths, preserve all other live bytes. No workflow, CI, phase, score, product promotion or runtime authority.",
     "intended_paths": [
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
-      "CONTINUATION_STATE.json"
+      "backend/locks/linux-x64-cp311-source-test.txt",
+      "backend/locks/windows-x64-cp311-source-test.txt",
+      "backend/requirements-test.txt",
+      "backend/requirements.txt",
+      "backend/resource_routes.py",
+      "backend/verified_answers.py",
+      "contracts/build_input_policy_v1.json",
+      "frontend/e2e/isolated-workspace.spec.ts",
+      "frontend/e2e/p4-real-http-review-queue.spec.ts",
+      "frontend/package-lock.json",
+      "frontend/package.json",
+      "frontend/src/AIWorkspace.tsx",
+      "frontend/src/AssistantWorkspace.tsx",
+      "frontend/src/ExploreWorkspace.tsx",
+      "frontend/tests/desktop-ai-boundaries.test.cjs",
+      "frontend/tests/linked-analytics-filters.test.cjs",
+      "qa/c5_managed_dev/final_witnesses.py",
+      "qa/c5_managed_dev/profile_operations.py",
+      "qa/c5_managed_dev/pytest_receipt.py",
+      "qa/c5_managed_dev/python_stage.py",
+      "qa/c5_managed_dev/test_python_stage.py",
+      "qa/c5_managed_dev/test_validation_coordinator.py",
+      "qa/c5_managed_dev/test_validation_witnesses.py",
+      "qa/c5_managed_dev/validation_coordinator.py",
+      "qa/c5_managed_dev/validation_witnesses.py",
+      "qa/c5_metadata/graph_review.py",
+      "tests/test_a4_frozen_chart_visuals.py",
+      "tests/test_a4_mixed_report_pagination.py",
+      "tests/test_a4_model_evidence_reports.py",
+      "tests/test_a4_quality_audit_reporting.py",
+      "tests/test_build_e_persistent_reports.py",
+      "tests/test_c1_product_integration.py",
+      "tests/test_c4_cloud_intent.py",
+      "tests/test_c5_build_input_preflight.py",
+      "tests/test_explore_linked_filters.py",
+      "tests/test_explore_to_report_evidence.py",
+      "tests/test_p2_legacy_pdf_pagination.py",
+      "tests/test_p2_legacy_pdf_visual_source.py",
+      "tests/test_p2_mixed_report_devqa.py",
+      "tests/test_p2_pdf_export_route_integration.py",
+      "tests/test_p2_pdf_unicode_context_devqa.py",
+      "tests/test_p2_report_display_disclosure.py",
+      "tests/test_p4_r03_verified_answers.py",
+      "tests/test_report_exhibit_render.py",
+      "tools/Run_P2_Legacy_PDF_Visual_Local.py",
+      "tools/build_input_preflight.py",
+      "tools/p2_actual_unicode_report_devqa.py",
+      "tools/p2_mixed_report_devqa.py",
+      "tools/p2_pdf_cmap_scoped_devqa.py",
+      "tools/p2_pdf_font_coverage_probe.py",
+      "tools/p2_pdf_tounicode_research.py",
+      "tools/p2_pdf_unicode_context_devqa.py",
+      "tools/p2_pdf_visual_devqa.py",
+      ".gitattributes",
+      "frontend/e2e/c5-managed-browser.ts",
+      "frontend/playwright.c5-intercepted.config.ts",
+      "frontend/playwright.c5-p1-real-http.config.ts",
+      "frontend/playwright.c5-p4-real-http.config.ts",
+      "qa/c5_managed_dev/chrome_credits.cjs",
+      "qa/c5_managed_dev/chrome_route.py",
+      "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+      "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+      "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+      "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
+      "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
+      "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
+      "qa/c5_managed_dev/functional_driver.py",
+      "qa/c5_managed_dev/functional_regression.py",
+      "qa/c5_managed_dev/hybrid_controls.py",
+      "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
+      "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py",
+      "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
+      "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+      "qa/c5_managed_dev/linux_build_preflight.py",
+      "qa/c5_managed_dev/notice_policy.py",
+      "qa/c5_managed_dev/pillow_source_binding.py",
+      "qa/c5_managed_dev/readiness_macro.py",
+      "qa/c5_managed_dev/test_browser_fixture_isolation.py",
+      "qa/c5_managed_dev/test_functional_driver.py",
+      "qa/c5_managed_dev/test_hybrid_controls.py",
+      "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+      "qa/c5_metadata/historical_requirements_20261125.txt",
+      "qa/c5_metadata/historical_requirements_test_20261125.txt",
+      "tests/c5_pdfium_fixture_helpers.py",
+      "tests/test_c5_pdfium_inspection_equivalence.py",
+      "tools/pdf_legacy_table_geometry.py",
+      "tools/pdf_test_inspection.py",
+      "backend/main.py",
+      "qa/c5_managed_dev/pillow_source_build.py"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
       "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
     },
-    "expected_evidence": "Both exact receipts satisfy unchanged per-profile predicates; same reviewed base/source/generation; independently recomputed distinct runtime hashes; non-destructive integration inventory.",
-    "recovery": "Inspect checkpoint and receipt; do not replay historical CI or assume live combined source passed.",
+    "expected_evidence": "Exact planned 89-path tree delta; no deletion, no workflow change, live-only paths and project deletion preserved; candidate production/source profiles remain BLOCKED; final integrated runtime untested.",
+    "recovery": "If interrupted, inspect exact detached commit/tree and live HEAD. Do not move a ref to candidate, activate CI, or repeat a publication blindly. Candidate must be bound to exact prepared checkpoint before creation.",
     "reconcile_before_retry": false,
-    "outcome": "PASS_OWNER_APPROVED_EXACT_PROFILE_MAPPING; integration inventory ready, combined source not applied or tested.",
-    "receipt": {
-      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
-      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+    "source_candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "base_tree": "5f4d06219a074ce7f0cd877382eaab5c8d4652fd",
+    "merge_base": "5c490f1f7a7ea1ba77441b25113be37678fbe09c",
+    "planned_blobs": [
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/requirements-test.txt",
+        "sha": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/requirements.txt",
+        "sha": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/resource_routes.py",
+        "sha": "8a4206b107992b963d05a32fee55454a71d5f2de",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/verified_answers.py",
+        "sha": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
+        "mode": "100644"
+      },
+      {
+        "path": "contracts/build_input_policy_v1.json",
+        "sha": "4199163f024864b4507c9f04133e7b08751bdefe",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/isolated-workspace.spec.ts",
+        "sha": "d15f8c8ff239cabf6069883e8e68ba2dbbe148d0",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/p4-real-http-review-queue.spec.ts",
+        "sha": "0994b1a59e064e192bd5c17fef2d52089153837a",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "sha": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/package.json",
+        "sha": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/AIWorkspace.tsx",
+        "sha": "dea25bba10c02db6a36a448ee1698839fb7ede00",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/AssistantWorkspace.tsx",
+        "sha": "0ed34062364385c749287342ba408f7942c85696",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/ExploreWorkspace.tsx",
+        "sha": "4b71f8b53421ac2710dfca5987042ad8c3c3a59e",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/tests/desktop-ai-boundaries.test.cjs",
+        "sha": "3fb0b5cf82ab2797311abfee360731aedfdefc8f",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/tests/linked-analytics-filters.test.cjs",
+        "sha": "e9d7d5e2e7f49fefef8c375c589731c0afac49c7",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/final_witnesses.py",
+        "sha": "5882a7779701c346ece9c5bea5f523567d7d64eb",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/profile_operations.py",
+        "sha": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pytest_receipt.py",
+        "sha": "d3b77f92b26805753abd903f4e02cf6041f5f264",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/python_stage.py",
+        "sha": "98449dd6526613e0470be8f6651f106f0e958381",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_python_stage.py",
+        "sha": "478b125abd9453a6f287f10b3241c9612baf5497",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_coordinator.py",
+        "sha": "e08613c454a16115a8228205e39ccdd73897f22a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_witnesses.py",
+        "sha": "8e8bf5d7ecd9f36c0287cb93a48637a1e5a3d347",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_coordinator.py",
+        "sha": "88d49fc371ed28a09f274befd6bce64bab4e814a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_witnesses.py",
+        "sha": "1b50dc2665f99e3f93c86b2b8581de36dfc8465f",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/graph_review.py",
+        "sha": "88571eb9773b313e7ea8612589807bd1b58ce270",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_frozen_chart_visuals.py",
+        "sha": "81a95ae4eb6c37090ed0e804d6b04d93710da6a1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_mixed_report_pagination.py",
+        "sha": "277197913198e28f8f316b2180c9503c3d7adfab",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_model_evidence_reports.py",
+        "sha": "3e31d69d857345f0dc20180ec7aea8a618043156",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_quality_audit_reporting.py",
+        "sha": "df77bde462dc8c570e5997479bfe06aeae4aabef",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_build_e_persistent_reports.py",
+        "sha": "6c882cf1e43fb33ce0c698abcc52d91af5a4eb61",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c1_product_integration.py",
+        "sha": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c4_cloud_intent.py",
+        "sha": "f0d95be8ecf21b6a1ba7ef7a0df2295bc1e56802",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c5_build_input_preflight.py",
+        "sha": "2348471d93b889463bae54164b4210a304e80bc1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_explore_linked_filters.py",
+        "sha": "028dd75d7d1f8d8faf3be10e2d6f24272ffa7b3b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_explore_to_report_evidence.py",
+        "sha": "761a24a96f73dd66d3f08ceafad836f2145dc60b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_pagination.py",
+        "sha": "2a0c947e422f2041c4137c493f96d8ce1391147c",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_visual_source.py",
+        "sha": "5b97f8e333f32c7c9fde1903760d8ebdb8b5098e",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_mixed_report_devqa.py",
+        "sha": "df6bde27c953cb5f11133fbb53605c6f53af1bd1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_pdf_export_route_integration.py",
+        "sha": "d3b065f16fc6c3b740c0c37c22d15c15e5036b2b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_pdf_unicode_context_devqa.py",
+        "sha": "068429367bd2568cf6e7cf9dd44de7b4af1c72e1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_report_display_disclosure.py",
+        "sha": "446160845dda426303466472373c09d4ea7b5513",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p4_r03_verified_answers.py",
+        "sha": "9ec51bd667f9ca363cc7369c48e6232f26c3a947",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_report_exhibit_render.py",
+        "sha": "0e9a14b6f8583dcf79851b4ffd3f8af471fef3fe",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/Run_P2_Legacy_PDF_Visual_Local.py",
+        "sha": "8714956d7c99178afee6456a8b6c5920cc6aa019",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/build_input_preflight.py",
+        "sha": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_actual_unicode_report_devqa.py",
+        "sha": "9c99a49f93356ff1b587bb07e1223967cee08c93",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_mixed_report_devqa.py",
+        "sha": "d71043ac5eadd8b8e874e8d8aa77c72586625bb8",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_cmap_scoped_devqa.py",
+        "sha": "4e8399a1c28fe0495c56222ccb0a9b7193402a15",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_font_coverage_probe.py",
+        "sha": "3815eebaa14c205b5898277cc64526aae1f23189",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_tounicode_research.py",
+        "sha": "e2da1edb1d1ea1716c69807345c2ee1a4e7864b0",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_unicode_context_devqa.py",
+        "sha": "50c1196bb9c258f3bbee94ef040c79f3497812f5",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_visual_devqa.py",
+        "sha": "38ac832758f8a0265ecacb36a8e386d5040a1722",
+        "mode": "100644"
+      },
+      {
+        "path": ".gitattributes",
+        "sha": "9f4836e6addd0cec3a9e0500a51f6c16533e7e0d",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/c5-managed-browser.ts",
+        "sha": "88f7f870eaaacd98b36e38ff81da04cd15cd533c",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-intercepted.config.ts",
+        "sha": "6da41377f8eb11b90ced888724f79ac2c4fa285c",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-p1-real-http.config.ts",
+        "sha": "a8dcff48207b614af9250fb04e3b41f017941f5a",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-p4-real-http.config.ts",
+        "sha": "6aa8676b86c346fd8010fa9f76be4250f32a4774",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_credits.cjs",
+        "sha": "ee24d39ea66ef1e7be8290d6fb83f9259edce592",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_route.py",
+        "sha": "53a335622ab2c53c94e802502b1d2da479600ab6",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+        "sha": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+        "sha": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
+        "sha": "02ab23183bf013dd6b8753dc25dfc622c5a37d37",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
+        "sha": "524c9c9608b6d7e0d39adefd952beca4c9518cc2",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
+        "sha": "d34f87e3a21cb03d47d446c91f737c1c89dac6e5",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_driver.py",
+        "sha": "6af93d6ec9982165d1001d201eb61806a21e07f1",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_regression.py",
+        "sha": "941d7043def9fa702a828fc9ac203139a7175f87",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/hybrid_controls.py",
+        "sha": "c067cf8c8d674e43ee298b98862e64b6b1cecc1a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
+        "sha": "7964e603508aa4d9be23c3e0b660ec1c03c1d9fd",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py",
+        "sha": "3a890b94c3d51f57709984d6dd2770b5bc3a077e",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
+        "sha": "53805ece0fe0a75f25ade64fb3089e0019bdd1ed",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/linux_build_preflight.py",
+        "sha": "f3a82d4e73d3dd8f671d3012b5c9b1b085139570",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/notice_policy.py",
+        "sha": "ad012e1b2fe5c1e10ede0385d9b1cf0e56bf01be",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_binding.py",
+        "sha": "c2a8ee63a1498bb71cac86dc156d4b3c00fe598c",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/readiness_macro.py",
+        "sha": "e8b1b7021717d2670eef52c5cc3a67643c97c2eb",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_browser_fixture_isolation.py",
+        "sha": "512ae169e8f697ee0c5121063007e177385206ff",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_functional_driver.py",
+        "sha": "d344520396db38479df5bebab8a93199a498ca14",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_hybrid_controls.py",
+        "sha": "a8a7ad183a2b124b5b455e56f4de7489f107eeca",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_20261125.txt",
+        "sha": "30d347462aa29b4db9c7308079f231185f4c1703",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_test_20261125.txt",
+        "sha": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/c5_pdfium_fixture_helpers.py",
+        "sha": "15b6e000fb182034fdf174da8d3070bd9bf6a522",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c5_pdfium_inspection_equivalence.py",
+        "sha": "60fd899c00d04a8dd434579fda3d9adf2b867a24",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/pdf_legacy_table_geometry.py",
+        "sha": "000f80ff2a43500944895d0b396dbb64f968beaf",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/pdf_test_inspection.py",
+        "sha": "d8a516c40ae2bb2c2b624d5b2881dfc6e58aefc3",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/main.py",
+        "sha": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_build.py",
+        "sha": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+        "mode": "100644"
+      }
+    ],
+    "merge_checks": {
+      "backend_main": {
+        "base": "4990c06b7946d1215f30684e39788195e2d44ed8",
+        "tested": "f89886651fc6d1c48e7e20d9c1353a50e90d1589",
+        "live": "b1095fb6a93ee5d57ff74bdf2c9d28e9cc32d1be",
+        "merged": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+        "added_lines": 38,
+        "hunks": 7,
+        "base_reconstructed_exactly": true
+      },
+      "pillow": {
+        "live": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
+        "selected": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+        "live_lines_preserved_after_tested_timeout_substitution": 185,
+        "candidate_lines": 241,
+        "timeout_old_seconds": 2400,
+        "timeout_tested_seconds": 3240
+      }
     }
   },
   "authority": {
@@ -2265,7 +2815,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "98 consumed/disarmed approvals unchanged. Exact paired receipt adjudication completed under owner approval. Final integration preparation only, no new CI or phase advance. No qualifying HDP replacement.",
+    "guards": "Owner-approved detached preparation only; exact paired receipts qualified. No new CI, phase advance or product promotion. All historical execution approvals remain consumed/disarmed.",
     "last_consumed": {
       "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
       "scope": "Exact matching Windows full PASS, one attempt, consumed/disarmed; no replay.",
