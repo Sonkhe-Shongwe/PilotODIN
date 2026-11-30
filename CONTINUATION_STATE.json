@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
-    "parent_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
-    "previous_snapshot_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
-    "scope": "Consolidated build route decision; no eligible route admitted.",
+    "operation_id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
+    "parent_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
+    "previous_snapshot_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
+    "scope": "Finite precompiled runtime comparison; no admission or execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
-      "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+      "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
+    "id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
     "status": "BLOCKED",
-    "scope": "Build-environment route resolution concluded; hosted route not admitted; existing local isolated alternative conditional.",
-    "blocker": "No verified eligible licensed offline build environment with private R0 custody. Existing local VM availability unknown; hosted route lacks rights/isolation/custody evidence.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement.",
+    "scope": "Finite precompiled runtime comparison complete; b12864 preferred conditional candidate; custom compilation parked.",
+    "blocker": "New official b12864 has improved LLVM OpenMP provenance but dynamic loader remains reachable; alternative security/admission route not adopted, full rights and runtime bytes unverified.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Review exact precompiled b12864 candidate; separately authorise preparation of alternative controlled-loader admission route, preserving all original security and acceptance requirements. If unavailable, reject without acquisition. No automatic fallback.",
     "after": [
-      "If existing route confirmed, bind actual non-sensitive eligibility evidence, source/dependency closure, overlay and exact proposed build bounds; separate execution approval.",
-      "If absent or unknown, park exact route; no repeat or speculative alternative without explicit owner decision. All original acceptance gates unchanged."
+      "If credible exact security route established and approved, separately authorise bounded static archive intake with pinned metadata and rights review; no launch.",
+      "Preserve existing model, physical, D/G2/R06/Gate C/release gates; no self-attested credit."
     ],
     "read": [
       {
@@ -319,6 +319,15 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
         "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
+      },
+      {
+        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
+        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
       }
     ],
     "last_functional_execution": {
@@ -1335,7 +1344,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated route review fulfilled; no further execution, acquisition, build, installation, CI, host/account change or phase authority.",
+      "current_scope": "Precompiled comparison fulfilled; no runtime adoption, acquisition, execution, compilation, CI or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1355,7 +1364,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "BUILD_ROUTE_HOSTED_NO_GO_EXISTING_LOCAL_CONDITIONAL",
+      "current_disposition": "PRECOMPILED_B12864_CONDITIONAL_CUSTOM_BUILD_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3197,32 +3206,61 @@
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "precompiled_runtime_comparison": {
+      "status": "PREFERRED_CANDIDATE_HELD",
+      "receipt": {
+        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
+        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
+      },
+      "custom_build": "PARKED_UNCHANGED",
+      "candidate": {
+        "repository": "ggml-org/llama.cpp",
+        "tag": "b12864",
+        "commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+        "asset_id": 812923316,
+        "name": "llama-b12864-bin-win-cpu-x64.zip",
+        "bytes": 25421270,
+        "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
+        "openmp": "LLVM_22_1_8_SOURCE_PROVENANCE_ONLY",
+        "loader": "DYNAMIC_UNADMITTED",
+        "rights": "UNRESOLVED",
+        "actual_bytes": "NOT_ACQUIRED",
+        "adopted": false
+      },
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B10344-BUILD-ROUTE-RESOLUTION-20261130",
+    "id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
     "state": "RECONCILED",
-    "starting_sha": "b233b73262879f5f192afb3546090c6a6151ffb2",
-    "scope": "Read-only public text and existing metadata review; inert proposal consolidation.",
+    "starting_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
+    "scope": "Public metadata/source comparison only; custom build parked.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-      "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
+      "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
-      "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
+      "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
+      "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Four documentation paths only, exact held settings preserved; no workflow/host/account change.",
-    "recovery": "Read route decision; do not retry preflight or build without eligible route and separate exact authority.",
+    "expected_evidence": "Three docs/state paths only; no workflow or product changes.",
+    "recovery": "Read finite comparison and owner decision; no acquisition, activation or substitution.",
     "reconcile_before_retry": false,
-    "outcome": "HOSTED_ROUTE_NO_GO_EXISTING_LOCAL_ROUTE_CONDITIONAL_OWNER_CONFIRMATION_REQUIRED",
+    "outcome": "PRECOMPILED_B12864_PREFERRED_CONDITIONAL_NO_ADMISSION",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
-      "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+      "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
     }
   },
   "authority": {
@@ -3560,6 +3598,19 @@
       "receipt": {
         "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
         "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      }
+    },
+    "precompiled_runtime_comparison": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Finite precompiled comparison only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
+        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
       }
     }
   },
@@ -3951,6 +4002,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
         "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
+        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
       }
     ],
     "knowledge": [
@@ -4375,6 +4431,10 @@
       {
         "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
         "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
+      },
+      {
+        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
       }
     ],
     "archive": {
