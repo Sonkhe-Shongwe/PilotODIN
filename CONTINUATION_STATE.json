@@ -5,17 +5,17 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-    "parent_sha": "ae66836f98d7b4245a1c6153fc65fd71c09edc32",
-    "previous_snapshot_sha": "ae66836f98d7b4245a1c6153fc65fd71c09edc32",
-    "scope": "Reconcile successful targeted P4 diagnostic, disarm consumed workflow and stop for evidence evaluation.",
+    "operation_id": "C5-P4-SHARED-FIXTURE-EVIDENCE-20261130",
+    "parent_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
+    "previous_snapshot_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
+    "scope": "Read-only source evidence reconciliation and documentation checkpoint; no candidate or execution.",
     "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
-      "anchor": "30-november--targeted-p4-diagnostic-passes-13-of-13-stop-for-evidence-evaluation",
-      "start_line": 2154,
-      "end_line": 2156
+      "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
+      "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
+      "start_line": 2158,
+      "end_line": 2160
     }
   },
   "product": {
@@ -135,14 +135,21 @@
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
     "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "P4 passes in isolation but earlier consolidated P4 failure remains unexplained. Stop per exact approval; no further execution or speculative correction. Original full Linux acceptance and Windows source equivalence open.",
+    "blocker": "Source-confirmed shared real-HTTP fixture isolation defect: P1 export commits projects into the persistent home; P4 expects an empty catalogue. Strong probable explanation of original Linux command 192 failure, but original assertion identity unavailable. Exact finite QA correction preparation requires owner decision; original full Linux acceptance and Windows shared-source equivalence remain open.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Evaluate isolated pass versus original consolidated failure. Read-only analysis of existing suite setup/order and shared-state lifetime is appropriate if requested; no new candidate, product correction or execution on generic next without explicit owner decision and applicable scope approval.",
+    "next_action": "Explicit owner decision to permit narrow QA-only P1-to-P4 fixture isolation correction preparation, retaining exact guarded run home, prior synthetic fixture custody, intra-suite restart persistence, original tests and failure evidence. No restricted execution without fresh exact bound approval.",
     "after": [
-      "On qualifying targeted evidence, identify demonstrated issue and agree finite correction scope; if no actionable evidence stop, no blind repeat.",
-      "Original full Linux terminal acceptance and Windows shared-source equivalence remain mandatory; full validation separately authorised, then integrate/close C5 if qualified. D separate."
+      "On explicit scope approval, prepare the smallest disarmed QA-driver correction and verify generated disposable isolation/refusal controls; no new product candidate or acceptance changes.",
+      "Obtain separately authorised bounded transition validation, adjudicate shared-source equivalence, then original full Linux terminal acceptance and C5 integration/closure if qualified. D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
+        "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
+        "start_line": 2158,
+        "end_line": 2160
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
@@ -1425,138 +1432,22 @@
     }
   },
   "operation": {
-    "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
+    "id": "C5-P4-SHARED-FIXTURE-EVIDENCE-20261130",
     "state": "RECONCILED",
-    "starting_sha": "c83a52c16f2ffa750678835773425119843f635f",
-    "scope": "Owner-approved targeted P4 diagnostic and mandatory preparation only; no full regression, replay or retries.",
+    "starting_sha": "27a172532f4825bdb59dee8b2e52d06c6e9b34f4",
+    "scope": "Documentation-only evidence checkpoint explicitly requested; no code or workflow change.",
     "intended_paths": [
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "CONTINUATION_STATE.json",
+      "docs/ENGINEERING_DECISIONS_CURRENT.md"
     ],
-    "authority_ref": {
-      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
-      "anchor": "30-november--owner-approves-exact-targeted-p4-diagnostic",
-      "start_line": 2146,
-      "end_line": 2148
-    },
-    "execution_candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
-    "execution_tree": "31f85452f7542d851d667f4a93bc64c629c9ddcc",
-    "generation": "d7f205a2eac9c57b04e759330a0d61e214abf327000000000000000000000000",
-    "bounds": {
-      "jobs": 1,
-      "profiles": [
-        "ubuntu-24.04"
-      ],
-      "job_minutes_each": 80,
-      "aggregate_job_minutes": 80,
-      "source_build_seconds_each": 3240,
-      "build_process_seconds_each": 3300,
-      "remaining_functional_seconds_each": 1200,
-      "focused_collection_seconds": 180,
-      "focused_execution_seconds": 180,
-      "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
-      "replacements": 0,
-      "transfer_retries_direct": 0,
-      "app_direct_gets": 77,
-      "app_direct_bytes": 126400985,
-      "builder_direct_gets_including_redirects": 10,
-      "builder_direct_archive_max_bytes": 38532016,
-      "conditional_chrome_gets": 4,
-      "conditional_chrome_max_bytes": 155231488,
-      "source_git_fetches": 2,
-      "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-      "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-      "apt_total_seconds": 240,
-      "apt_update_seconds_max": 180,
-      "apt_download_seconds_each_max": 60,
-      "apt_https_timeout_seconds": 15,
-      "apt_download_packages_max": 2,
-      "apt_archive_bytes_each_max_after_download": 1048576,
-      "driver_seconds": 4500,
-      "app_archive_uses": 80,
-      "app_accepted_max_bytes": 165099497,
-      "browser_collection_seconds": 60,
-      "browser_execution_seconds": 900,
-      "browser_cases": 13,
-      "windows_jobs": 0,
-      "attempts": 1,
-      "fonts": 0,
-      "full_regression": 0,
-      "scope": "One Linux attempt-1 diagnostic. Existing pinned native Pillow build/Stage A gate, exact reviewed Python graph, 30 npm archives, same Chrome security and 13 original P4 real HTTP browser cases only; no unrelated Stage B regressions, font downloads, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. No new acceptance credit."
-    },
-    "activation_message": "ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]",
-    "expected_evidence": "One attempt-1 Linux job; original 19-case safety gate, reviewed runtime preparation, exact 13 P4 cases or bounded failure identity/category/source lines, cleanup. Diagnostic only.",
-    "recovery": "Reconcile exact activation and run before further work; no replay, replacement or extra job. Disarm on terminal; halt on insufficient actionable evidence.",
     "reconcile_before_retry": false,
-    "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
-    "prepared_sha": "c8b798b77dc9f45cd703363df56634ecd5c0216c",
-    "workflow_blob": "49644929e428cad85af630c15ad0c45e8a576487",
-    "run_id": 46374612554,
-    "job_id": 141699100514,
-    "attempt": 1,
+    "outcome": "SOURCE_ISOLATION_DEFECT_CONFIRMED; HISTORICAL_FAILURE_IDENTITY_UNKNOWN; CORRECTION_HELD_FOR_OWNER_DECISION",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
-      "anchor": "30-november--targeted-p4-diagnostic-passes-13-of-13-stop-for-evidence-evaluation",
-      "start_line": 2154,
-      "end_line": 2156
-    },
-    "outcome": "TARGETED_P4_13_OF_13_PASS_CONSUMED_DISARMED; prior full failure unexplained",
-    "terminal": {
-      "run_id": 46374612554,
-      "job_id": 141699100514,
-      "attempt": 1,
-      "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
-      "candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
-      "tree": "31f85452f7542d851d667f4a93bc64c629c9ddcc",
-      "terminal": "SUCCESS_DIAGNOSTIC_ONLY",
-      "created_at": "2026-11-30T07:33:17Z",
-      "updated_at": "2026-11-30T07:44:49Z",
-      "artifacts": 0,
-      "apt": {
-        "status": "PASS",
-        "host_keyring_mode": "0777",
-        "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
-      },
-      "wheel": {
-        "bytes": 9939856,
-        "sha256": "858dbad753b217eae1adaddd889dbc49afb80d4b16af664960d596da958248b0",
-        "disposition_sha256": "58db34bf5348f3bfc2ecf2c244f8aaae0661d84b29c96b81dba7c3dddb8c12f2",
-        "features": "PASS"
-      },
-      "chrome": {
-        "gets": 4,
-        "reserved_bytes": 155231488,
-        "accepted_bytes": 152764714,
-        "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-        "credits": "PASS"
-      },
-      "stage_a": {
-        "passed": 19
-      },
-      "frontend": "PASS inferred from reaching browser gate",
-      "browser": {
-        "collection": 123,
-        "execution": 124,
-        "expected": 13,
-        "collected": 13,
-        "passed": 13,
-        "stdout_sha256": "0c01a6111d9797e259531dbd21609144ba45be46772dfe3f18c2aadf6c356863",
-        "exit": 0,
-        "collection_execution_agreement": "PASS"
-      },
-      "application_direct_gets": 77,
-      "application_direct_bytes": 126400985,
-      "settlement": {
-        "archive_uses": 80,
-        "requests": 77,
-        "body_bytes": 138431841,
-        "publisher_response_bytes": 0,
-        "cleanup": "OWNED_SCRATCH_REMOVED"
-      },
-      "acceptance": "DIAGNOSTIC_ONLY_NO_NEW_CREDIT",
-      "interpretation": "Same original P4 test spec passed independently; full run 46367451704 failed final P4 command 192. Cause not reproduced; order/state/resource/timing hypotheses unproven. No product defect established. Per approved stop conditions no further job, speculative fix or full regression; evaluate evidence before any new authority."
+      "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
+      "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
+      "start_line": 2158,
+      "end_line": 2160
     }
   },
   "authority": {
@@ -1605,7 +1496,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "95 consumed/disarmed reservations, zero pending runs/operations. Targeted P4 PASS but original consolidated failure cause unknown; stop on insufficient actionable evidence per owner approval. No speculative fix, new candidate, extra job, replay or full regression; HDP held. Prior restrictions preserved; no owner-device, installer, native product/model, release or phase advance.",
+    "guards": "95 consumed/disarmed reservations, zero pending runs/operations. Targeted P4 PASS 13/13; confirmed shared fixture isolation defect in failed candidate, probable but unproven historical failure identity. Owner decision required for finite QA correction preparation. No new candidate, extra job, replay or full regression; HDP held. Prior restrictions preserved; no owner-device, installer, native product/model, release or phase advance.",
     "last_consumed": {
       "id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
       "scope": "Targeted P4 diagnostic PASS 13/13, consumed/disarmed; no replay",
@@ -1795,7 +1686,7 @@
     ]
   },
   "remaining_risks": [
-    "Targeted P4 diagnostic 46374612554 PASS 13/13 with exact 77 GETs and successful cleanup. Earlier full run 46367451704 failed final P4 suite with no detailed report. Cause not reproduced. Stop for evidence evaluation; no new correction or run on insufficient actionable evidence.",
+    "Targeted P4 diagnostic 46374612554 PASS 13/13 with exact 77 GETs and successful cleanup. Earlier full run 46367451704 failed final P4 suite without detailed report. Shared P1/P4 SQLite fixture isolation defect source-confirmed; likely historical explanation, not proven failed assertion. Await explicit finite QA preparation scope, then fresh exact execution approval.",
     "Original full Linux terminal acceptance and Windows source equivalence open. Earlier Windows hosted profile PASS retained at e600961a; diagnostic 46365943505 passed 32/32. Latest Linux run passed APT, Pillow, 66 focused, 1435 backend (6 skipped), 167 Node, Rust and five browser suites; no full receipt. Shared product route/test and harness changes must be adjudicated. Previous failures retained in exact prior state.",
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated product baseline afcb3d6 source-only, earlier c5f4bd8 source/synthetic. Detached and owner-local work preserved; no product integration implied. All prior candidates and held preparations recoverable from archived state; no replay.",
@@ -1842,6 +1733,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "7a81062b2fe6ddc0477ba7a77d2aaf44a94923f0",
+        "anchor": "30-november--p1-to-p4-shared-fixture-isolation-defect-confirmed-in-source",
+        "start_line": 2158,
+        "end_line": 2160
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
