@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-    "parent_sha": "ab014f279180f17e3da1c8e73324d122af9b7882",
-    "previous_snapshot_sha": "0ce9b8471707f90d3f7da04015ac9630382ad521",
-    "scope": "Reconcile successful 23/23 Windows toolchain observation and disarm exact activation; no admission.",
+    "operation_id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
+    "parent_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
+    "previous_snapshot_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
+    "scope": "Consolidated admission preparation; bind observed toolchain and source metadata; build held.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
-      "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+      "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+      "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
+    "id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
     "status": "BLOCKED",
-    "scope": "Corrected Windows toolchain observation completed 23/23; exact metadata retained; toolchain and build admission remain ungranted.",
-    "blocker": "Toolchain licensing/use rights, complete exact input dependency closure, offline enforcement, overlay and output custody not yet bound. No build or acquisition authority.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review 23/23 observation receipt; separately authorise consolidated admission preparation against exact observed tool identities, existing build specification, rights, dependency closure, offline boundary and custody. No execution.",
+    "scope": "Consolidated b10344 toolchain admission preparation completed at available metadata scope; build remains held.",
+    "blocker": "Actual applicable toolchain rights, complete input dependency closure, enforceable build-only offline boundary and private R0 output custody not established. Exact upstream Git tree metadata and 23 observed tool identities bound; no source materialisation or overlay adoption.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Owner may supply non-sensitive confirmation of an existing eligible licensed, disposable offline Windows build environment with private R0 output custody, or independently supported hosted licence/isolation/custody evidence. Choose one route; do not rerun preflight or approve blind compilation. Then exact bounded materialisation/closure and separate execution decision. All product/physical/G2/R06/release holds remain.",
     "after": [
-      "Review exact build-only input admission and scope; require separate explicit approval before acquisition or compilation.",
-      "D1/D2, physical R03, R06, G2, Gate C and release holds remain unchanged."
+      "Bind exact eligible route, source materialisation/transport bounds, full tool and linked-component rights, overlay disposition and reviewed build-only scope.",
+      "Separate owner approval before acquisition or build; preserve all original runtime/physical/D/G2/R06/Gate C/release holds."
     ],
     "read": [
       {
@@ -293,6 +293,19 @@
       {
         "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
         "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "5c053f49debfa2dd0e553089657d2b10c622ebcd"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
+        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
       }
     ],
     "last_functional_execution": {
@@ -1309,7 +1322,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One-use wrapper repair and observation fulfilled; no additional execution, acquisition, build, runtime or phase authority.",
+      "current_scope": "Consolidated toolchain admission preparation fulfilled at metadata scope; no further acquisition, installation, execution, host/OS change, CI, build, runtime or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1329,7 +1342,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "WINDOWS_TOOLCHAIN_OBSERVED_23_OF_23_DISARMED_ADMISSION_HELD",
+      "current_disposition": "TOOLCHAIN_ADMISSION_PARTIAL_BUILD_HELD_MISSING_ELIGIBLE_ROUTE",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2891,13 +2904,13 @@
       },
       "proposal": {
         "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "12ae047ad1acd6587db2040ca828824c06379972"
+        "blob_sha": "5c053f49debfa2dd0e553089657d2b10c622ebcd"
       },
       "upstream_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
       "upstream_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
       "source_overlay": "EXACT_DRAFT_HELD_NOT_ADOPTED",
-      "toolchain": "PUBLISHED_INVENTORY_PINNED_ACTUAL_UNBOUND",
-      "build_host": "STANDARD_PUBLIC_R0_CANDIDATE_NOT_ALLOCATED",
+      "toolchain": "OBSERVED_23_OF_23_PARTIAL_CLOSURE",
+      "build_host": "STANDARD_PUBLIC_OBSERVED_NOT_ADMITTED",
       "rights": "UNRESOLVED",
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
@@ -3104,33 +3117,79 @@
           "rights": "NOT_ADMITTED"
         }
       }
+    },
+    "toolchain_admission_preparation": {
+      "status": "PARTIAL_BUILD_NO_GO",
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+      },
+      "proposal": {
+        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+        "blob_sha": "5c053f49debfa2dd0e553089657d2b10c622ebcd"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
+        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
+      },
+      "observations": {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+      },
+      "source_tree": {
+        "repository": "ggml-org/llama.cpp",
+        "commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+        "tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+        "provider_recursive_tree_complete": true,
+        "entries": 3743,
+        "regular_blobs": 3375,
+        "regular_blob_bytes": 168108331,
+        "trees": 368,
+        "special_modes": 0,
+        "casefold_NFC_collisions": 0,
+        "invalid_basic_windows_names": 0,
+        "max_relative_path_characters": 161,
+        "gitmodules_empty": true,
+        "gitattributes_absent": true,
+        "qualification": "Public Git tree metadata only, not locally verified content. Source tree includes tracked vocabulary/fixture GGUF blobs; a later acquisition scope must explicitly account for them, not acquire Granite or silently substitute a partial tree.",
+        "materialisation_candidate": "Exact commit/tree, verify each Git object/path/mode/size and full tree before any overlay; no mutable branch, arbitrary source archive, autocrlf conversion, filters, submodules or hooks; actual transport/byte/time caps, git identity, source custody and exact acquisition authority still required.",
+        "archive_sha256": null
+      },
+      "rights": "NOT_ADMITTED",
+      "offline": "NOT_ESTABLISHED",
+      "custody": "HELD",
+      "overlay": "NOT_ADOPTED_OR_APPLIED",
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
+    "id": "P4-DLA-B10344-CONSOLIDATED-TOOLCHAIN-ADMISSION-PREP-20261130",
     "state": "RECONCILED",
-    "starting_sha": "9a27d18f544d16af0c276a210f6a4962188aa0bc",
-    "scope": "Wrapper repair and one unchanged corrected Windows toolchain observation job.",
+    "starting_sha": "bc19124e8ae0c921d8d84989ec6eb3549457d53f",
+    "scope": "Read-only metadata and inert proposal consolidation only.",
     "intended_paths": [
-      ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml"
+      "CONTINUATION_STATE.json",
+      "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
+      "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
-      "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
+      "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
+      "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "One provider run/job attempt 1; reconcile actual bounded receipt, remove exact new workflow; no admission or acceptance credit.",
-    "recovery": "Inspect actual head, activation, run and job before any action. No replay. If uncertain retain grant as potentially consumed; disarm safely with expected HEAD.",
+    "expected_evidence": "Four documentation paths, existing flags/overlay/bounds preserved, zero workflow or execution change.",
+    "recovery": "Read exact consolidated disposition and proposal; no blind build or repeated preflight. Require eligible rights/offline/custody route and separate approval.",
     "reconcile_before_retry": false,
+    "outcome": "ADMISSION_PREPARATION_PARTIAL_SOURCE_AND_TOOL_IDENTITIES_BOUND_BUILD_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
-      "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
-    },
-    "outcome": "SUCCESS_23_OF_23_OBSERVED_NOT_ADMITTED_CONSUMED_DISARMED",
-    "activation_sha": "ab014f279180f17e3da1c8e73324d122af9b7882",
-    "run_id": 46472409774,
-    "job_id": 142037503337
+      "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+      "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3441,6 +3500,19 @@
       "receipt": {
         "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTION_2026-11-30.md",
         "blob_sha": "529fe788493f52268af36082398b9408b213422a"
+      }
+    },
+    "toolchain_admission_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Consolidated toolchain admission preparation only.",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
+        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
       }
     }
   },
@@ -3822,6 +3894,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
         "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
+        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
       }
     ],
     "knowledge": [
@@ -4238,6 +4315,10 @@
       {
         "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
         "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+      },
+      {
+        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
+        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
       }
     ],
     "archive": {
