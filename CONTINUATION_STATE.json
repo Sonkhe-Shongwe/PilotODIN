@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
-    "parent_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
-    "previous_snapshot_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
-    "scope": "Development-first direction and one consolidated test proposal; no execution.",
-    "state": "RECONCILED",
+    "operation_id": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+    "parent_sha": "a9966ea316cf87a2cbd4deeb1d6b0143e3ae301b",
+    "previous_snapshot_sha": "a9966ea316cf87a2cbd4deeb1d6b0143e3ae301b",
+    "scope": "DEV-AI-01 adopted; exact QA candidate and one-use batch write-ahead.",
+    "state": "PREPARED",
     "receipt": {
-      "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
-      "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+      "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
     }
   },
   "product": {
@@ -146,12 +146,12 @@
     }
   },
   "task": {
-    "id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
-    "status": "BLOCKED",
-    "scope": "Development-first direction; exact consolidated development-only batch proposed for b12864/Granite.",
-    "blocker": "Exact DEV-AI-01 development evidence-method adoption and bounded acquisition/model execution authority required; no executable workflow yet.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Adopt exact DEV-AI-01 consolidated proposal and one bounded batch, then implement and execute directly within approved bounds after actual mandatory pre-use gates; no repeated readiness loops.",
+    "id": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+    "status": "PREPARED",
+    "scope": "DEV-AI-01 adopted; exact QA candidate prepared for one guarded run.",
+    "blocker": "",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Validate and publish exact one-use activation, observe and reconcile/disarm; no retries.",
     "after": [
       "Implement exact inert recipe and reuse evaluator; review hard caps, rights, identity and triggers; fresh write-ahead, activation, reconcile/disarm.",
       "No official acceptance credit until original production/physical/native gates satisfied."
@@ -346,6 +346,15 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
         "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+        "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
       }
     ],
     "last_functional_execution": {
@@ -1362,7 +1371,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Development-first direction and inert proposal only; restricted acquisition/model/native/CI execution remains held until exact adoption.",
+      "current_scope": "DEV-AI-01 one bounded batch authorised; all other restricted work and phase holds remain.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1382,7 +1391,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "DEV_AI_01_PROPOSED_NOT_ADOPTED",
+      "current_disposition": "DEV_AI_01_APPROVED_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3291,7 +3300,7 @@
       "new_credit": 0
     },
     "dev_ai_01": {
-      "status": "PROPOSED_NOT_ADOPTED",
+      "status": "APPROVED_PREPARED",
       "receipt": {
         "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
         "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
@@ -3309,35 +3318,49 @@
       "max_metadata_bytes": 1048576,
       "max_gets_and_redirects": 20,
       "retries": 0,
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
+      "acquisition": "APPROVED_ONE_BATCH_CONDITIONAL",
+      "execution": "APPROVED_ONE_BATCH_CONDITIONAL",
       "production_acceptance": "UNCHANGED",
-      "new_credit": 0
+      "new_credit": 0,
+      "execution_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+        "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
+      },
+      "write_ahead": {
+        "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
+      },
+      "qa_candidate": {
+        "commit": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86",
+        "tree": "9df4588add764818b17952c49cf23aed6b34f11c",
+        "script_blob": "8f84bf60b55dc92e1ff7896566f7705ff92f484c",
+        "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+        "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+        "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
+      }
     }
   },
   "operation": {
-    "id": "P4-DLA-DEVELOPMENT-FIRST-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "c55ab2893373a51d367b9c93c7dc77497246ac94",
-    "scope": "Owner direction and bounded inert development proposal only.",
+    "id": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+    "state": "PREPARED",
+    "starting_sha": "a9966ea316cf87a2cbd4deeb1d6b0143e3ae301b",
+    "scope": "One bounded managed Windows development-only acquisition/evaluation batch.",
     "intended_paths": [
-      "CONTINUATION_STATE.json",
-      "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+      ".github/workflows/p4-dev-ai-01-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
-      "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
+      "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+      "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Three documentation/state paths only; original security gates retained; no workflow or product change.",
-    "recovery": "Read exact DEV-AI-01 proposal. Do not infer execution from general direction. Obtain one consolidated adoption/authority then implement reviewed batch directly.",
-    "reconcile_before_retry": false,
-    "outcome": "DEVELOPMENT_FIRST_DIRECTION_RECORDED_EXACT_BATCH_PROPOSED",
+    "expected_evidence": "One job, source tests then bounded metadata/runtime/model intake and development-only five-case evaluation if mandatory gates pass; reconcile and disarm on any result, no retry.",
+    "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
+    "reconcile_before_retry": true,
     "receipt": {
-      "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
-      "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+      "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
     }
   },
   "authority": {
@@ -3365,6 +3388,23 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+        "state": "APPROVED",
+        "scope": "One job, source tests then bounded metadata/runtime/model intake and development-only five-case evaluation if mandatory gates pass; reconcile and disarm on any result, no retry.",
+        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+          "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
+        },
+        "reconcile_before_retry": true,
+        "reserved_operation": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+        "write_ahead": {
+          "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+          "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
+        }
       }
     ],
     "consumed_disarmed_count": 106,
@@ -3930,6 +3970,14 @@
       {
         "sha": "49bdd57416754ee2c6670a2b96e0a143ff342523",
         "scope": "Held existing evaluator five-case quality-only and four mock test methods; no CLI wiring, model registration, acquisition, execution, acceptance or promotion. Exact tree and blob identities in Granite preparation receipt."
+      },
+      {
+        "sha": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86",
+        "scope": "Exact DEV-AI-01 QA-only candidate; no product adoption."
+      },
+      {
+        "sha": "489cce2d863f15d0382f4abb71fdec675d2c34f8",
+        "scope": "Intermediate DEV-AI-01 candidate, superseded before activation; no execution."
       }
     ]
   },
@@ -4120,6 +4168,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0a6c203fc738e8111df6e5f131a9d3e0924112b7",
         "anchor": "30-november-2026--owner-directs-development-first-proportionate-security"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+        "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
       }
     ],
     "knowledge": [
@@ -4556,6 +4609,10 @@
       {
         "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
         "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+      },
+      {
+        "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+        "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
       }
     ],
     "archive": {
