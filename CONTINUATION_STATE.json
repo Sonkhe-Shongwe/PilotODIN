@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-E2-R06-READINESS-20261130",
-    "parent_sha": "5d477374595183a9933fa0341964b8906e89cf70",
-    "previous_snapshot_sha": "5d477374595183a9933fa0341964b8906e89cf70",
-    "scope": "E2/DLA-A publisher metadata and R06 readiness preparation; no execution.",
+    "operation_id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
+    "parent_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
+    "previous_snapshot_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
+    "scope": "Granite input and disarmed existing evaluator source preparation; live documentation only.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
-      "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+      "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
     }
   },
   "product": {
@@ -146,16 +146,16 @@
     }
   },
   "task": {
-    "id": "P4-E2-R06-READINESS-20261130",
+    "id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
     "status": "BLOCKED",
-    "scope": "E2 readiness partially prepared, R06 historical/prospective intake reviewed, Package D blockers preserved.",
-    "blocker": "Exact pinned Granite byte count and immutable provenance, runtime member provenance/rights, safe evaluation route missing; R06 incident-time record availability unknown, prospective independent trace blocked by G2.",
+    "scope": "Granite publisher/runtime metadata corroborated; existing evaluator quality-only candidate prepared detached, no acquisition/execution/acceptance.",
+    "blocker": "Granite exact immutable pointer/bytes and rights, runtime archive member/rights inventory, independent listener ownership/settlement and admitted execution route missing.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "No repeated preparation. Obtain exact publisher pointer/metadata and independent runtime inventory/rights via finite scoped input review, or supply already-existing incident-time evidence availability (yes/no/unknown). No execution. Owner disposition if historical record unavailable preserves strict FAIL and unknown writer.",
+    "next_action": "No further generic preparation. Obtain exact publisher pointer metadata and independently reviewable runtime member/rights inventory; if absent, consider a separately authorised one-time pinned runtime archive inspection only. Do not acquire, install, launch or run CI under this grant.",
     "after": [
-      "After exact inputs and safe settlement route, adapt only existing evaluator and prepare separately approved one-candidate evaluation; no new CI until exact approval.",
-      "R06.2 and D2 require viable approved independent evidence method; D1 exact admitted production inputs; no waiver.",
-      "Physical R03.3/R03.4, successor mapping, Gate C and all original requirements remain open."
+      "Reconcile held evaluator and earlier Stage 1 against current source after exact inputs and rights; real listener provider and admitted bounded evaluation route still required.",
+      "Separate exact one-attempt evaluation approval; no automatic model fallback or resource floor change.",
+      "D1/D2, R06, physical R03.3/R03.4, Gate C, original acceptance and release holds unchanged."
     ],
     "read": [
       {
@@ -164,7 +164,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2"
+        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -200,7 +200,7 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e816d6ec081f75c22303a2ca5b71e58f3d31781b"
+        "blob_sha": "d161692ee641ecf6da894783457579b25e2f0f4b"
       },
       {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
@@ -213,6 +213,10 @@
       {
         "path": "docs/P4_24_STORAGE_DRIFT_ISOLATION_SOURCE_VERIFICATION_2026-11-11.md",
         "blob_sha": "133157cbbe8828a013b53b1ef789f1c75d4770ae"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
       }
     ],
     "last_functional_execution": {
@@ -1229,7 +1233,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner resumed bounded E2/R06 readiness only; finite review completed, material evidence inputs held. No CI/native/acquisition/owner-device/model/evidence-method/phase/release.",
+      "current_scope": "Owner resumed bounded Granite metadata/existing evaluator preparation only; complete at reviewed scope, no acquisition/execution/method adoption/promotion/phase/release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1249,7 +1253,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "E2_R06_READINESS_REVIEWED_BLOCKED_ON_MATERIAL_INPUT",
+      "current_disposition": "GRANITE_HELD_INPUTS_AND_SETTLEMENT",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1259,6 +1263,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
         "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
+      },
+      "granite_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
+        "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
       }
     },
     "windows_hosted_pass": {
@@ -2635,32 +2644,76 @@
       },
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "granite_preparation": {
+      "status": "PARTIAL_INPUTS_DETACHED_EVALUATOR_PREPARED",
+      "receipt": {
+        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
+      },
+      "model": {
+        "publisher": "ibm-granite",
+        "repository": "granite-4.0-h-350m-GGUF",
+        "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
+        "candidate_revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
+        "revision_verified": false,
+        "publisher_sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
+        "bytes": null,
+        "declared_license": "Apache-2.0"
+      },
+      "runtime": {
+        "tag": "b10344",
+        "asset_id": 508982136,
+        "bytes": 18406491,
+        "publisher_sha256": "c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405",
+        "members_verified": false,
+        "tag_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+        "tag_verified": true,
+        "root_licence": "MIT",
+        "source_architecture": "granitehybrid"
+      },
+      "candidate": {
+        "sha": "49bdd57416754ee2c6670a2b96e0a143ff342523",
+        "tree": "e1e8589e138750d0dbaa435390a42579a0ac70c6",
+        "base": "41a62f1446a514fcc8494b84a9e952617772faa5",
+        "intermediate": "f7f4edba920bd4f6900d61bfb19cd9efee640d65",
+        "prior_stage1": "a35e92936c95cebf33e4062863944c3fd92b6b4f",
+        "blobs": {
+          "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+          "tests/test_p4_r03_worker_comparison.py": "6a86a89fb7a75e079994bf57075a6dc578b757cf"
+        },
+        "tests": "NOT_EXECUTED",
+        "cli_wired": false,
+        "live_integrated": false
+      },
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-E2-R06-READINESS-20261130",
+    "id": "P4-DLA-GRANITE-INPUT-AND-EVALUATOR-20261130",
     "state": "RECONCILED",
-    "starting_sha": "5d477374595183a9933fa0341964b8906e89cf70",
-    "scope": "Bounded E2/R06 readiness disposition, documentation only",
+    "starting_sha": "41a62f1446a514fcc8494b84a9e952617772faa5",
+    "scope": "Metadata and detached evaluator quality-only preparation; documentation-only live checkpoint.",
     "intended_paths": [
-      "docs/P4_E2_R06_READINESS_2026-11-30.md",
+      "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
-      "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
+      "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
+      "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Four documentation paths only; source/QA/workflows unchanged; no CI or score credit",
-    "recovery": "Read live HEAD and exact receipt; no replay or new preparation without missing material input",
+    "expected_evidence": "Exact two-file detached draft, exact four live documentation paths, all live product/QA/workflows unchanged; no CI or score credit.",
+    "recovery": "Read live HEAD and exact held candidate/receipt; no replay or new preparation without material input/authority.",
     "reconcile_before_retry": false,
-    "outcome": "E2_PARTIAL_METADATA_R06_OPEN_D_PRESERVED",
+    "outcome": "GRANITE_SOURCE_DRAFT_HELD_EXACT_INPUTS_AND_SETTLEMENT_BLOCKED",
     "receipt": {
-      "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
-      "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+      "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
     }
   },
   "authority": {
@@ -2709,7 +2762,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "102 consumed/disarmed grants unchanged; C5 closed; D and E2/R06 preparation only fulfilled; no execution, evidence-method adoption or phase authority.",
+    "guards": "102 consumed/disarmed grants unchanged; C5 closed; D, E2/R06 and Granite preparation fulfilled only; no execution, acquisition, evidence-method adoption, promotion or phase authority.",
     "last_consumed": {
       "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
       "scope": "One direct-package same-job targeted attempt failed on final receipt cap after all test and cleanup assertions; disarmed, no retry.",
@@ -2868,6 +2921,19 @@
       "receipt": {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
         "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      }
+    },
+    "granite_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Bounded publisher metadata and detached existing evaluator adaptation",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
+        "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
       }
     }
   },
@@ -3076,6 +3142,14 @@
       {
         "sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
         "scope": "Held public repository adaptation of dependency reuse QA infrastructure, exact three-path delta, no execution/promotion. Receipt docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json"
+      },
+      {
+        "sha": "f7f4edba920bd4f6900d61bfb19cd9efee640d65",
+        "scope": "Intermediate disarmed existing evaluator quality-only draft; superseded by shape-before-index correction; no test/activation."
+      },
+      {
+        "sha": "49bdd57416754ee2c6670a2b96e0a143ff342523",
+        "scope": "Held existing evaluator five-case quality-only and four mock test methods; no CLI wiring, model registration, acquisition, execution, acceptance or promotion. Exact tree and blob identities in Granite preparation receipt."
       }
     ]
   },
@@ -3191,6 +3265,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "548a2aa6918c167b664a3a66a2b0a5acb140ffa2",
         "anchor": "30-november-2026--owner-authorises-bounded-e2-and-r06-readiness-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0191f9095081569658e2696ffc727bb5237570d2",
+        "anchor": "30-november-2026--owner-authorises-bounded-granite-input-verification-and-existing-evaluator-preparation"
       }
     ],
     "knowledge": [
@@ -3527,6 +3606,10 @@
       {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
         "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
+      },
+      {
+        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
+        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
       }
     ],
     "archive": {
