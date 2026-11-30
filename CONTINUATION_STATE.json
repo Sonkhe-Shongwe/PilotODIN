@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-    "parent_sha": "0bc7b9ec158eedd1c894dd1ce4ca1a894b511c54",
-    "previous_snapshot_sha": "0bc7b9ec158eedd1c894dd1ce4ca1a894b511c54",
-    "scope": "Write ahead exact one-use no-upload integration; no job issued.",
-    "state": "PREPARED",
+    "parent_sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+    "previous_snapshot_sha": "28bea206b94d21883efc19cea94cff7790bce7a1",
+    "scope": "Record exact issued run; terminal reconciliation and disarm pending.",
+    "state": "ISSUED",
     "receipt": {
-      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
+      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+      "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
     }
   },
   "product": {
@@ -130,16 +130,20 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 3: public redistribution review complete within available evidence; no-upload same-job alternative held for owner choice.",
     "blocker": "Existing public artifact rights not established; previous source-build bytes and full corresponding source evidence not retained. Exact no-upload alternative prepared for owner decision; no execution.",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact approved one-use draft after write-ahead; reconcile terminal and disarm only.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Check existing run 46437622460 only; reconcile terminal evidence and restore disarmed workflow. No retries or further diagnostics.",
     "after": [
       "No further execution or diagnostic work under this consumed grant. Preserve recorded settlement limitation.",
       "Separate corrected-source promotion authority and all eight original criteria required for C5 closure; no P5/release."
     ],
     "read": [
+      {
+        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+        "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
+      },
       {
         "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
@@ -2768,10 +2772,10 @@
         "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
       },
       "same_job_execution": {
-        "status": "APPROVED_WRITE_AHEAD_PREPARED",
+        "status": "ISSUED_ONE_ATTEMPT",
         "operation_id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-        "approval": "APPROVED_ONE_ATTEMPT",
-        "runs": 0,
+        "approval": "ISSUED_NO_RETRY",
+        "runs": 1,
         "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
         "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
         "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
@@ -2848,13 +2852,25 @@
           "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
           "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
         },
-        "prior_settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY"
+        "prior_settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
+        "activation_sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+        "activation_parent": "28bea206b94d21883efc19cea94cff7790bce7a1",
+        "activation_workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8",
+        "run_id": 46437622460,
+        "job_id": 141913749795,
+        "attempt": 1,
+        "execution_receipt": {
+          "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+          "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
+        },
+        "observed_status": "in_progress",
+        "observed_job_status": "in_progress"
       }
     }
   },
   "operation": {
     "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "0bc7b9ec158eedd1c894dd1ce4ca1a894b511c54",
     "scope": "One exact no-upload direct-package same-job integration execution, no retries/diagnostics/promotion.",
     "intended_paths": [
@@ -2877,9 +2893,15 @@
     "recovery": "Inspect exact activation commit and workflow run identity. Never replay on uncertainty. Reconcile terminal evidence and restore exact disarmed workflow with expected HEAD.",
     "reconcile_before_retry": true,
     "receipt": {
-      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
-    }
+      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+      "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
+    },
+    "activation_sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+    "activation_parent": "28bea206b94d21883efc19cea94cff7790bce7a1",
+    "workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8",
+    "run_id": 46437622460,
+    "job_id": 141913749795,
+    "attempt": 1
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2909,7 +2931,7 @@
       },
       {
         "id": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
           "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
@@ -2978,7 +3000,10 @@
           "uploads": 0,
           "artifact_downloads": 0,
           "replacements": 0
-        }
+        },
+        "activation_sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+        "run_id": 46437622460,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 101,
@@ -3000,7 +3025,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "101 previous consumed/disarmed; one exact new approval reserved; no retries, uploads or promotion.",
+    "guards": "101 previous consumed/disarmed; one issued single-attempt approval, no retry or downstream action.",
     "last_consumed": {
       "id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
       "scope": "One timeout-corrected Ubuntu 24.04 attempt failed before application testing; original disarmed workflow restored; owned settlement unverified; no retry.",
@@ -3098,7 +3123,14 @@
       "public_distribution": "HELD"
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46437622460,
+      "sha": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+      "status": "IN_PROGRESS",
+      "scope": "One exact approved no-upload targeted C5 integration; reconcile existing run only."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -3413,6 +3445,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+        "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
+      },
       {
         "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
