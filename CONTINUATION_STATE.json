@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130",
-    "parent_sha": "a000fd2429eef2086fff5002945655149a986b17",
-    "previous_snapshot_sha": "a000fd2429eef2086fff5002945655149a986b17",
-    "scope": "Liquid final source-only admission review, actual source imports, licence association and revised disarmed one-use proposal; no execution.",
+    "operation_id": "P4-DLA-V2-LIQUID-OWNER-LICENCE-20261130",
+    "parent_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
+    "previous_snapshot_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
+    "scope": "Owner supplied licence byte identity and conditional rights evidence only; no native execution.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
-      "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
+      "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
+      "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
     }
   },
   "product": {
@@ -149,9 +149,9 @@
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
     "status": "BLOCKED",
     "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "Full exact source imports and revised disarmed proposal verified. Immutable later publisher revision has same GGUF SHA and LICENSE, but exact raw LICENSE bytes/digest unavailable from tools; owner eligibility/compliance acknowledgement and separate exact one-use native authorisation remain held.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Obtain exact publisher LICENSE bytes from proposed immutable revision 012803cf70d6cdcf698f0c65fa8f9b7175128770 (owner may supply file), independently verify digest and notice association, confirm owner eligibility/compliance; then bind final exact one-use workflow/source and obtain separate native acquisition/execution authority. Do not rerun completed source fixtures unless materially changed. No download of model/runtime or native execution under current grant.",
+    "blocker": "Owner-supplied raw LICENSE hashed and reviewed. Independent publisher byte match unavailable (429/access restriction), owner eligibility/compliance not yet confirmed, final exact native authority held.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit owner revenue eligibility and licence compliance acknowledgement. Independently match owner-supplied notice digest to immutable publisher bytes, or bind separately authorised metadata-only preflight before artifact acquisition; stop on mismatch. Then final exact one-use source/workflow binding and separate native approval; no broad retest or native execution under present grant.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -170,6 +170,10 @@
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
         "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
+        "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
@@ -3509,7 +3513,7 @@
           }
         },
         "admission_review": {
-          "state": "SOURCE_IMPORTS_PASS_REVISED_DISARMED_PROPOSAL_LICENCE_BYTES_AND_OWNER_HELD",
+          "state": "OWNER_NOTICE_BYTES_RECEIVED_PUBLISHER_MATCH_AND_ELIGIBILITY_HELD",
           "receipt": {
             "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
             "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
@@ -3610,18 +3614,29 @@
             "attempt": 1
           },
           "execution_authorised": false,
-          "credit": 0
+          "credit": 0,
+          "owner_supplied_notice": {
+            "name": "LICENSE",
+            "bytes": 10596,
+            "sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b",
+            "git_blob_sha1": "d24c9208b10e63d317589bc8d6fc34967c3068d3",
+            "status": "OWNER_SUPPLIED_RAW_BYTES_HASHED_PUBLISHER_MATCH_HELD",
+            "receipt": {
+              "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
+              "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
+            }
+          }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130",
+    "id": "P4-DLA-V2-LIQUID-OWNER-LICENCE-20261130",
     "state": "RECONCILED",
-    "starting_sha": "a000fd2429eef2086fff5002945655149a986b17",
-    "scope": "Liquid final source-only admission review, actual source imports, licence association and revised disarmed one-use proposal; no execution.",
+    "starting_sha": "1b332588b740b78695c242bc88cbd5ea3156366e",
+    "scope": "Owner supplied licence byte identity and conditional rights evidence only; no native execution.",
     "intended_paths": [
-      "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -3630,17 +3645,17 @@
       "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact source import proof, publisher revision association, disarmed candidate, finite held native proposal.",
-    "recovery": "No replay or activation; obtain exact raw licence bytes and owner eligibility, then separately bind authorised one-use execution.",
+    "expected_evidence": "Owner-supplied notice digest, limitations and held rights gate.",
+    "recovery": "No replay or activation; obtain owner eligibility and match publisher notice bytes.",
     "reconcile_before_retry": false,
-    "outcome": "EXACT_UNMOCKED_IMPORTS_PASS_REVISED_DISARMED_CANDIDATE_NOTICE_DIGEST_AND_ELIGIBILITY_HELD",
+    "outcome": "OWNER_NOTICE_HASHED_PUBLISHER_MATCH_AND_ELIGIBILITY_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_ADMISSION_REVIEW_2026-11-30.md",
-      "blob_sha": "7bb61b67cef1cbb6d1ed9dd2fdb7d85e16a1099b"
+      "path": "docs/P4_DLA_V2_LIQUID_OWNER_LICENCE_EVIDENCE_2026-11-30.md",
+      "blob_sha": "9a5c42d70b6e33edfc42d4b596e5aa8f46e1151d"
     },
     "candidate_sha": "8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79",
     "candidate_tree": "af48504c556300d66ab3f31745c3fcda3fa3b191",
-    "prior_operation": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130"
+    "prior_operation": "P4-DLA-V2-LIQUID-ADMISSION-REVIEW-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
