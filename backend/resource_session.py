@@ -192,6 +192,22 @@ def bind_product_routes(source, coordinator, autonomy_owner, owned_insight, *,
             response=JSONResponse({"detail":str(exc)},status_code=exc.status)
         await response(scope,receive,send)
 
+    def refuse_live_dev_route(key):
+        """Fixed non-mutating response in the owned composition, before body parsing."""
+        if key == ("GET", "/api/projects/deletion-capability"):
+            payload, status = {"available": False}, 200
+        elif key == ("POST", "/api/projects/delete"):
+            payload, status = {
+                "detail": "Permanent deletion is currently available only in isolated Live Dev."
+            }, 409
+        else:
+            raise RuntimeError("Unclassified Live Dev-only resource route")
+
+        async def refused(scope, receive, send):
+            await JSONResponse(payload, status_code=status,
+                               headers={"Cache-Control": "no-store"})(scope, receive, send)
+        return refused
+
     for original in source.router.routes:
         if not isinstance(original,APIRoute):
             continue
@@ -207,6 +223,10 @@ def bind_product_routes(source, coordinator, autonomy_owner, owned_insight, *,
             route.app=UploadRoute(upload,coordinator,plan)
         elif plan.lifetime in ("autonomy_handoff","staged_inference","control"):
             route.app=binding.scope_app(original.app)
+        elif plan.lifetime == "live_dev_only":
+            if plan.operation is not None:
+                raise RuntimeError("Live Dev-only refusal cannot acquire a resource lane")
+            route.app = refuse_live_dev_route((next(iter(route.methods)), route.path))
         elif plan.lifetime not in ("metadata","integrity_status"):
             raise RuntimeError("Unclassified resource lifetime")
         target.router.routes.append(route)

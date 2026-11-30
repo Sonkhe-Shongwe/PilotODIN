@@ -1010,3 +1010,57 @@ def test_witnessed_project_cloud_requires_reviewed_version(
         assert response.status_code==(409 if case in {"stale","snapshot_changed","version_changed_after_snapshot"} else 422),response.text
         assert not calls and not host_calls and ai._cloud_slot is None
         assert not coordinator.status()["active"]
+
+
+# Local version pinning is separate from provider/consent selection.
+@pytest.mark.parametrize("composition",["legacy","owned"])
+@pytest.mark.parametrize("provider,context",[("local","assistant"),("auto","assistant"),("ollama","overview")])
+@pytest.mark.parametrize("case",["stale","snapshot_changed","version_changed_after_snapshot"])
+def test_pinned_local_insight_refuses_wrong_version_before_analysis(
+        product_composition,dispatch,monkeypatch,composition,provider,context,case):
+    app=main.app if composition=="legacy" else product_composition[0]
+    _,calls=dispatch
+    _,coordinator,_,host_calls=product_composition
+    with fixture_client(app) as client:
+        seed=client.post("/api/projects",files={"file":("fixture.csv",b"amount,group\n1,A\n2,B\n3,A\n","text/csv")})
+        assert seed.status_code==201,seed.text
+        pid=seed.json()["id"]
+        payload={"context":context,"selected_provider":provider,"cloud_intent":False,
+                 "expected_dataset_version":1 if case=="stale" else 0}
+        if provider=="ollama":
+            payload["continuation_text"]="Earlier synthetic explanation"
+        for name in ("current_data","current_data_with_findings"):
+            original=getattr(main.quality,name)
+            if case=="stale":
+                def refused(*args,**kwargs):
+                    pytest.fail("Stale local version reached snapshot allocation")
+                monkeypatch.setattr(main.quality,name,refused)
+            else:
+                def changed(*args,original=original,**kwargs):
+                    snapshot=original(*args,**kwargs)
+                    if case=="snapshot_changed":
+                        return (snapshot[0],snapshot[1]+1,*snapshot[2:])
+                    monkeypatch.setattr(main.quality,"current_version",lambda *_:snapshot[1]+1)
+                    return snapshot
+                monkeypatch.setattr(main.quality,name,changed)
+        monkeypatch.setattr(main.verified_answers,"answer",lambda *a,**k:pytest.fail("Stale local version reached computation"))
+        monkeypatch.setattr(main.ai_context,"build",lambda *a,**k:pytest.fail("Stale local version reached context"))
+        monkeypatch.setattr(ai,"respond",lambda *a,**k:pytest.fail("Stale local version reached provider"))
+        response=client.post(f"/api/projects/{pid}/ai/insight",json=payload)
+        assert response.status_code==409,response.text
+        assert not calls and not host_calls and not coordinator.status()["active"]
+
+
+@pytest.mark.parametrize("composition",["legacy","owned"])
+def test_pinned_local_verified_answer_keeps_exact_version(product_composition,composition):
+    app=main.app if composition=="legacy" else product_composition[0]
+    with fixture_client(app) as client:
+        seed=client.post("/api/projects",files={"file":("fixture.csv",b"amount,group\n1,A\n2,B\n3,A\n","text/csv")})
+        assert seed.status_code==201,seed.text
+        pid=seed.json()["id"]
+        response=client.post(f"/api/projects/{pid}/ai/insight",json={
+            "context":"assistant","question":"What is the dataset overview?",
+            "selected_provider":"local","expected_dataset_version":0})
+        assert response.status_code==200,response.text
+        assert response.json()["dataset_version"]==0
+        assert response.json()["facts"]["rows"]==3

@@ -1,4 +1,5 @@
 """C-D09 conditional validation witnesses. No live activation or acquisition."""
+import base64
 import hashlib
 import json
 import os
@@ -7,11 +8,13 @@ from pathlib import Path
 import stat
 import sys
 
-LIVE_ENABLED = False
+LIVE_ENABLED = True
+# Candidate-specific version; no claim of compatibility before measured equivalence.
+REPORTLAB_CANDIDATE = '5.1.2'
 ROOT = Path(__file__).resolve().parents[2]
-MANIFEST_PIN = '7d89ba820429b2005f7a70cc1b5ed1415f7b1161'
+MANIFEST_PIN = 'ea4de3f3123bba0f952b76327a3ab8f3d6d8e206'
 FONT_PIN = '73c49622be94353123af3dd99fe88326c0696cdd'
-LOCK_PIN = '845bc92192a1b77432f4d472c7a056f47ca3a3a7'
+LOCK_PIN = '5ee5736f9672e117c981b97446376cfb907d27c6'
 COVERAGE = dict.fromkeys(('latin', 'greek', 'cyrillic', 'rupee', 'cjk'), 'EXTRACTED_EXACT')
 COVERAGE.update(emoji='MISMATCH', mixed='MISMATCH')
 MODES = ('unit', 'baseline', 'corrected', 'actual', 'context', 'coverage', 'research')
@@ -53,6 +56,17 @@ def read_plan(raw):
     plan = strict_json(raw)
     need(len(plan['source_overlay']['paths']) == 29 and len(plan['stage_a']['expected_node_ids']) == 19, 'PLAN_SCOPE')
     need([len(plan['stage_b'][k]) for k in ('regular_modules', 'contract_modules', 'selected_nodes')] == [10, 3, 6], 'PLAN_STAGE_B')
+    for profile in plan.get('profiles', []):
+        for row in profile.get('npm_archives', []):
+            integrity = row['integrity']
+            need(integrity.startswith('sha512-'), 'NPM_INTEGRITY_ALGORITHM')
+            encoded = integrity.removeprefix('sha512-')
+            raw_digest = base64.b64decode(encoded, validate=True)
+            need(len(raw_digest)==64 and base64.b64encode(raw_digest).decode()==encoded,
+                 'NPM_INTEGRITY_ENCODING')
+            expected = raw_digest.hex()
+            need(row.get('sha512',expected)==expected, 'NPM_INTEGRITY_CONFLICT')
+            row['sha512'] = expected
     return plan
 
 
@@ -89,7 +103,7 @@ def host_scratch(scratch):
 
 
 def profile_inputs(profile_id):
-    raw = (ROOT / 'qa/c5_managed_dev/pdfium_use_candidate_20261127.json').read_bytes()
+    raw = (ROOT / 'qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json').read_bytes()
     plan = read_plan(raw)
     profile, = [p for p in plan['profiles'] if p['id'] == profile_id]
     return profile
@@ -117,6 +131,44 @@ def stage_fonts(profile_id, rows, disposition, extra, scratch):
     return local, fonts
 
 
+def probe_c5_context(root: Path, entries: list[dict]) -> dict:
+    """C5 candidate-only equivalent of the historical in-memory context probe."""
+    from io import BytesIO
+    from p2_pdf_unicode_context_devqa import (
+        PDFUnicodePlanError, selected_review_sources, register_scoped_faces,
+        verified_font_coverage, plan_font_runs, paragraph_markup, FONT_NAMES,
+        TEXT, CHART_LABEL, make_chart_drawing, inspect_synthetic_pdf_bytes,
+    )
+    from reportlab import Version as reportlab_version
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    if reportlab_version != "5.1.2":
+        raise PDFUnicodePlanError("C5 pinned ReportLab 5.1.2 required")
+    sources = selected_review_sources(root, entries)
+    faces = register_scoped_faces(sources)
+    coverage = verified_font_coverage(faces)
+    runs = plan_font_runs(TEXT, coverage)
+    markup = paragraph_markup(runs, FONT_NAMES)
+    style = ParagraphStyle("ODIN_P2_U2F_IN_MEMORY", fontName=FONT_NAMES["regular"],
+                           fontSize=12, leading=18, wordWrap="CJK")
+    paragraph = Paragraph(markup, style)
+    drawing = make_chart_drawing(CHART_LABEL, coverage, pdfmetrics.stringWidth)
+    output = BytesIO()
+    doc = SimpleDocTemplate(output, pagesize=A4, pageCompression=1,
+                            leftMargin=43, rightMargin=43,
+                            topMargin=40, bottomMargin=46)
+    doc.build([paragraph, Spacer(1, 20), drawing])
+    result = inspect_synthetic_pdf_bytes(output.getvalue())
+    return {"state": "SCOPED_FONT_CONTEXT_IN_MEMORY_PASS", "stage": "completed",
+            "reportlab_version": reportlab_version, "verified_source_files": 6,
+            "font_roles_registered": 3, **result,
+            "product_unicode_pdf": "NOT_TESTED", "release_font_approval": "NOT_GRANTED",
+            "installer": "NOT_TESTED", "visual_acceptance": "NOT_TESTED"}
+
+
 def font_mode(mode, fonts):
     require_live()
     need(mode in MODES, 'FONT_MODE')
@@ -141,7 +193,7 @@ def font_mode(mode, fonts):
     if mode in ('baseline', 'corrected'):
         return render_child(mode)
     if mode == 'context':
-        return probe_in_memory(fonts, entries)
+        return probe_c5_context(fonts, entries)
     if mode == 'coverage':
         paths = selected_review_sources(fonts, entries)
         return audit({'regular': paths['regular'], 'cjk': paths['cjk'], 'emoji': paths['symbol']})
@@ -159,7 +211,7 @@ def font_result(evidence):
     unit, baseline, corrected = (evidence[k] for k in MODES[:3])
     need(unit == {'state': 'PASS', 'expected': 9, 'executed': 9, 'failures': 0, 'errors': 0, 'skipped': 0}, 'CMAP_UNIT')
     need(baseline['exact'] is False and corrected['exact'] is True and re.fullmatch(r'[0-9a-f]{64}', baseline['pixel_sha256'])
-         and baseline['pixel_sha256'] == corrected['pixel_sha256'] and baseline['reportlab_version'] == corrected['reportlab_version'] == '4.5.1', 'CMAP_EQUIVALENCE')
+         and baseline['pixel_sha256'] == corrected['pixel_sha256'] and baseline['reportlab_version'] == corrected['reportlab_version'] == REPORTLAB_CANDIDATE, 'CMAP_EQUIVALENCE')
     actual = evidence['actual']
     need(all(actual[k] is True for k in ('real_backend_report_pdf', 'legacy_default_report_preserved',
          'unicode_title_narrative_table_chart', 'chart_metric_values_unchanged', 'immutable_revision_and_html',
@@ -174,7 +226,7 @@ def font_result(evidence):
     research = evidence['research']
     need(research['state'] == 'RESEARCH_ONLY' and research['baseline_matches'] is False and
          research['corrected_matches'] is True and research['same_rendered_pixels'] is True and
-         research['product_acceptance'] == research['visual_acceptance'] == 'NOT_TESTED', 'FONT_RESEARCH')
+         research['reportlab_version'] == REPORTLAB_CANDIDATE and research['product_acceptance'] == research['visual_acceptance'] == 'NOT_TESTED', 'FONT_RESEARCH')
     return {'collected': list(FONT_NODES), 'passed': list(FONT_NODES), 'state': 'PASS'}
 
 
@@ -208,11 +260,15 @@ def mixed_witness(python, scratch, env, run):
     return result
 
 
-def installed_graph(work, expected):
+def installed_graph(work, expected, *, postbuild=False):
     work = Path(work); modules = owned(work / 'node_modules', work)
     observed = {}
     for entry in modules.iterdir():
         if entry.name in ('.bin', '.package-lock.json'):
+            continue
+        if entry.name == '.vite-temp':
+            need(postbuild and owned(entry, work).is_dir()
+                 and not any(entry.iterdir()), 'VITE_TEMP_IDENTITY')
             continue
         need(owned(entry, work).is_dir(), 'INSTALLED_PATH')
         for package in entry.iterdir() if entry.name.startswith('@') else [entry]:
@@ -239,8 +295,11 @@ def frontend_witness(profile_id, node, npm_cli, work, scratch, env, rows, extra,
         raw = checked_bytes(owned(extra / row['filename'], extra), row['bytes'])
         need(hashlib.sha512(raw).hexdigest() == row['sha512'], 'NPM_ARCHIVE_HASH')
     cache = Path(scratch) / 'npm-cache'; cache.mkdir()
-    config = Path(scratch) / 'npmrc'; config.touch(exist_ok=False)
-    child = dict(env, PATH=str(Path(node).parent), NPM_CONFIG_USERCONFIG=str(config), NPM_CONFIG_GLOBALCONFIG=str(config), NPM_CONFIG_CACHE=str(cache),
+    user_config = Path(scratch) / 'user.npmrc'
+    global_config = Path(scratch) / 'global.npmrc'
+    for config in (user_config, global_config):
+        config.touch(exist_ok=False)
+    child = dict(env, PATH=str(Path(node).parent), NPM_CONFIG_USERCONFIG=str(user_config), NPM_CONFIG_GLOBALCONFIG=str(global_config), NPM_CONFIG_CACHE=str(cache),
                  NPM_CONFIG_OFFLINE='true', NPM_CONFIG_IGNORE_SCRIPTS='true', NPM_CONFIG_AUDIT='false', NPM_CONFIG_FUND='false',
                  NPM_CONFIG_UPDATE_NOTIFIER='false', PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD='1')
     need(run((str(node), '--version'), cwd=work, env=child, seconds=10).strip() == b'v22.23.5', 'NODE_VERSION')
@@ -260,7 +319,7 @@ def frontend_witness(profile_id, node, npm_cli, work, scratch, env, rows, extra,
     run((str(node), str(modules / 'typescript/bin/tsc'), '--noEmit'), cwd=work, env=child, seconds=180)
     run((str(node), str(modules / 'vite/bin/vite.js'), 'build'), cwd=work, env=child, seconds=180)
     need(lock.read_bytes() == original, 'NPM_LOCK_MUTATION')
-    installed_graph(work, expected)
+    installed_graph(work, expected, postbuild=True)
     return {'collected': list(FRONTEND_NODES), 'passed': list(FRONTEND_NODES), 'state': 'PASS'}
 
 
@@ -281,7 +340,7 @@ def stage_a_eligible(plan, report, profile, generation, source, disposition_sha2
 
 def terminal_profile(plan, receipt, profile, generation, source, disposition_sha256):
     need(set(receipt) == {'profile', 'generation', 'source', 'attempt', 'state', 'stage_a', 'stage_b',
-         'archive_uses', 'body_bytes', 'requests', 'cleanup'}, 'TERMINAL_FIELDS')
+         'archive_uses', 'body_bytes', 'requests', 'publisher_response_bytes', 'cleanup', 'functional'}, 'TERMINAL_FIELDS')
     need((receipt['profile'], receipt['generation'], receipt['source'], receipt['state'], receipt['cleanup']) ==
          (profile['id'], generation, source, 'PASS', 'OWNED_SCRATCH_REMOVED') and type(receipt['attempt']) is int and receipt['attempt'] == 1, 'TERMINAL_IDENTITY')
     stage_a_eligible(plan, receipt['stage_a'], profile, generation, source, disposition_sha256)
@@ -301,10 +360,14 @@ def terminal_profile(plan, receipt, profile, generation, source, disposition_sha
             need(len(nodes) == (3 if key == 'mixed:contract' else 9), 'MIXED_COUNT')
         else:
             need(tuple(nodes) == (FONT_NODES if key == 'font:equivalence' else FRONTEND_NODES), 'WITNESS_SET')
+    from qa.c5_managed_dev.functional_regression import verify_result
+    verify_result(profile['id'], receipt['functional'])
     bounds = profile['application_bounds']
-    need(all(type(receipt[k]) is int for k in ('archive_uses', 'requests', 'body_bytes')) and
-         receipt['archive_uses'] == receipt['requests'] == bounds['archive_uses'] == 86 and
-         receipt['body_bytes'] == bounds['body_bytes'], 'TERMINAL_BUDGET')
+    need(all(type(receipt[k]) is int for k in ('archive_uses', 'requests', 'body_bytes', 'publisher_response_bytes')) and
+         receipt['archive_uses'] == bounds['archive_uses'] == 86 and
+         receipt['requests'] == bounds['requests'] == 83 and
+         receipt['body_bytes'] == bounds['body_bytes'] and
+         receipt['publisher_response_bytes'] == bounds['publisher_response_max_bytes'] == 0, 'TERMINAL_BUDGET')
 
 
 def linux_eligible(plan, windows, generation, source, disposition_sha256):

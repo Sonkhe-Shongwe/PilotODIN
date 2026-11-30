@@ -10,7 +10,7 @@ from pathlib import Path
 from . import validation_witnesses as w
 from . import validation_coordinator as c
 
-LIVE_ENABLED = False
+LIVE_ENABLED = True
 MAX_WHEEL = 36607512
 SHA256 = re.compile(r'[0-9a-f]{64}\Z')
 
@@ -175,6 +175,57 @@ def resolve_install(python, rows, lock, house, scratch, env, pip_meta, run):
     report.unlink()
 
 
+
+def reportlab_preuse(python, scratch, env, run):
+    """Check exact 5.1.2 configuration inputs before any Stage B report import.
+    Generated-only hosted preparation; no ReportLab import, configuration
+    execution, font cache read, or additional acceptance row.
+    """
+    require_live()
+    scratch = w.host_scratch(scratch)
+    need(env.get('PYTHONNOUSERSITE') == '1'
+         and not any(k.upper().startswith('RL_') for k in env), 'REPORTLAB_ENV')
+    script = r"""
+import ast, hashlib, importlib.metadata as metadata, os, pathlib, sys
+from importlib.machinery import PathFinder
+root=pathlib.Path(sys.argv[1]).resolve(strict=True)
+scratch=pathlib.Path(sys.argv[2]).resolve(strict=True)
+prefix=pathlib.Path(sys.prefix).resolve(strict=True)
+home=pathlib.Path.home().resolve(strict=True)
+def need(ok, code):
+    if not ok: raise RuntimeError(code)
+need(prefix.is_relative_to(scratch) and home.is_relative_to(scratch), 'REPORTLAB_PRIVATE_CONTEXT')
+need(not any(k.upper().startswith('RL_') for k in os.environ), 'REPORTLAB_ENV')
+need(not os.path.lexists(home/'.reportlab_settings'), 'REPORTLAB_HOME_SETTINGS')
+search=[str(root),str(root/'tools'),str(root/'backend'),str(root/'tests'),str(scratch),*sys.path]
+need(PathFinder.find_spec('reportlab_settings', search) is None, 'REPORTLAB_EXTERNAL_SETTINGS')
+spec=PathFinder.find_spec('reportlab', search)
+need(spec is not None and spec.origin is not None and spec.submodule_search_locations is not None, 'REPORTLAB_SPEC')
+package=pathlib.Path(spec.origin).resolve(strict=True).parent
+need(package.is_relative_to(prefix) and metadata.version('reportlab')=='5.1.2', 'REPORTLAB_VERSION_OR_ORIGIN')
+need(PathFinder.find_spec('reportlab.local_rl_settings', [str(package)]) is None, 'REPORTLAB_LOCAL_SETTINGS')
+settings=package/'rl_settings.py'
+need(settings.is_file() and not settings.is_symlink() and settings.stat().st_size<=131072, 'REPORTLAB_SETTINGS_FILE')
+raw=settings.read_bytes()
+need(hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sys.argv[3], 'REPORTLAB_SETTINGS_SOURCE')
+tree=ast.parse(raw)
+wanted={'std14Embed':False,'toColorCanUse':'rl_extended_literal_eval'}
+observed={}
+for node in tree.body:
+    if isinstance(node, ast.Assign):
+        for target in node.targets:
+            if isinstance(target, ast.Name) and target.id in wanted:
+                need(target.id not in observed, 'REPORTLAB_SETTING_DUPLICATE')
+                observed[target.id]=ast.literal_eval(node.value)
+need(observed==wanted,'REPORTLAB_SETTINGS_DEFAULTS')
+print('REPORTLAB_512_STATIC_CONTEXT_OK')
+"""
+    out = run((str(python), '-I', '-B', '-c', script, str(w.ROOT), str(scratch),
+               'd60e6262cb1e3d19cbea70e250ade9c5ee1bc0ab'),
+              cwd=scratch, env=env, seconds=30)
+    need(out.decode('ascii').strip() == 'REPORTLAB_512_STATIC_CONTEXT_OK', 'REPORTLAB_CONTEXT_REFUSED')
+
+
 def verify_loaded_native(python, profile, scratch, env, run):
     """Verify installed member hash and actual loader mapping after authorised import."""
     require_live()
@@ -183,22 +234,29 @@ def verify_loaded_native(python, profile, scratch, env, run):
     script = r"""
 import ctypes, hashlib, importlib.metadata as metadata, json, os, pathlib, sys
 from importlib import util
+def marker(stage):
+    print('C5_NATIVE_STAGE '+stage, file=sys.stderr, flush=True)
+marker('PREIMPORT_PATH')
 spec = util.find_spec("pypdfium2_raw")
 if spec is None or spec.origin is None: raise RuntimeError("native package absent")
 pre = pathlib.Path(spec.origin).parent / pathlib.Path(sys.argv[1]).name
 pre = pre.resolve(strict=True)
 if not pre.is_relative_to(pathlib.Path(sys.prefix).resolve()) or pre.stat().st_size != int(sys.argv[4]):
     raise RuntimeError("native path/size mismatch before import")
+marker('PREIMPORT_HASH')
 with pre.open("rb") as stream:
     if hashlib.file_digest(stream, "sha256").hexdigest() != sys.argv[3]:
         raise RuntimeError("native digest mismatch before import")
+marker('TEST_GATE_IMPORT')
 sys.path.insert(0, sys.argv[2])
 from tools.pdf_test_inspection import require_pdfium
 require_pdfium()
+marker('PACKAGE_IMPORT')
 import pypdfium2
 import pypdfium2_raw
 path = pathlib.Path(pypdfium2_raw.__file__).parent / pathlib.Path(__import__('sys').argv[1]).name
 path = path.resolve(strict=True)
+marker('LOADER_MAPPING')
 if os.name == 'nt':
     kernel = ctypes.WinDLL('kernel32', use_last_error=True)
     handle = kernel.GetModuleHandleW
@@ -219,6 +277,7 @@ else:
         parts = line.split(None, 5)
         if len(parts) == 6 and parts[5].startswith('/') and not parts[5].endswith(' (deleted)'):
             if pathlib.Path(parts[5]).resolve() == path: loaded = True
+marker('POSTIMPORT_HASH')
 with path.open('rb') as f:
     sha = hashlib.file_digest(f, 'sha256').hexdigest()
 print(json.dumps({'loaded': loaded, 'sha256': sha, 'bytes': path.stat().st_size,

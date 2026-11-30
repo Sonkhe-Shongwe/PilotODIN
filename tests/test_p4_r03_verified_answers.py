@@ -42,6 +42,45 @@ class VerifiedAnswersTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
 
+    def test_missingness_overview_discloses_bounded_column_coverage(self):
+        # Each field is observed at least once, so inferred schemas remain valid.
+        frame = pd.DataFrame({
+            f'field_{i:02d}': [None] * (i + 1) + list(range(16 - i))
+            for i in range(15)
+        })
+        project = self.import_frame(frame)
+        result = self.ask(project, 'Which columns have missing values and why does it matter?')
+        facts = result['facts']
+        self.assertEqual(result['analysis']['operation'], 'missingness_overview')
+        self.assertEqual(facts['affected_columns'], 15)
+        self.assertEqual(facts['shown_columns'], 12)
+        self.assertEqual(facts['omitted_columns'], 3)
+        self.assertIs(facts['truncated'], True)
+        self.assertEqual(facts['missing_by_column'],
+                         {f'field_{i:02d}': i + 1 for i in range(14, 2, -1)})
+        self.assertIn('Showing 12 of 15 affected columns', result['answer'])
+        self.assertIn('3 not shown', result['answer'])
+
+    def test_missingness_overview_complete_and_empty_coverage(self):
+        for count in (0, 1, 12):
+            with self.subTest(affected=count):
+                frame = pd.DataFrame({
+                    f'field_{i:02d}': [None, 1, 2] if i < count else [0, 1, 2]
+                    for i in range(13)
+                })
+                project = self.import_frame(frame)
+                result = self.ask(project, 'Show missing values by column')
+                facts = result['facts']
+                self.assertEqual(facts['affected_columns'], count)
+                self.assertEqual(facts['shown_columns'], count)
+                self.assertEqual(facts['omitted_columns'], 0)
+                self.assertIs(facts['truncated'], False)
+                self.assertEqual(facts['missing_by_column'],
+                                 {f'field_{i:02d}': 1 for i in range(count)})
+                self.assertNotIn('not shown', result['answer'])
+                if count == 0:
+                    self.assertIn('none detected', result['answer'])
+
     def test_five_benchmark_answers_are_computed_through_the_api(self):
         clean = pd.DataFrame({name: range(80) for name in ['id', 'x', 'y', 'z', 'premium']})
         complete = self.import_frame(clean)

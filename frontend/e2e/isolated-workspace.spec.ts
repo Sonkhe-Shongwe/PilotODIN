@@ -323,6 +323,18 @@ async function installIsolatedAPI(context:BrowserContext,withProject:boolean,wit
         missing_targets:0,transformations:[],warnings:[]};
     // The Explore UI mounts multiple read-only panels, even for history-only
     // navigation. Match the local backend's response shapes and data version.
+    }else if(withProject&&pathname===`/projects/${TEST_PROJECT}/explore/bootstrap`
+      &&url.search==='?expected_version=0'){
+      result={project_id:TEST_PROJECT,version:0,
+        overview:{version:0,rows:2,missing_cells:0,exact_duplicates:0,source:'synthetic_test_fixture',
+          columns:[{name:'fraud_reported',kind:'categorical',unique:2,missing:0,missing_pct:0},
+            {name:'amount',kind:'numeric',unique:2,missing:0,missing_pct:0,min:10,max:20,mean:15,median:15}]},
+        insights:{version:0,findings:[],method:'deterministic_descriptive_rules'},
+        recommended:{version:0,recommendations:[]},
+        filter_catalog:{version:0,max_filters:4,
+          columns:[{name:'fraud_reported',kind:'categorical',options:['N','Y'],missing:0},
+            {name:'amount',kind:'numeric',min:10,max:20,missing:0}],
+          note:'Test-owned filter catalogue; no data changes.'}};
     }else if(withProject&&pathname===`/projects/${TEST_PROJECT}/explore/overview`){
       result={version:0,rows:2,missing_cells:0,exact_duplicates:0,source:'synthetic_test_fixture',
         columns:[{name:'fraud_reported',kind:'categorical',unique:2,missing:0,missing_pct:0},
@@ -1674,3 +1686,217 @@ test('C4 mounted consent catches missed witness changes and mismatched cloud res
   expect(audit.writes).toEqual([]);
   expect(audit.blockedOrigins).toEqual([]);
 });
+
+/** DEV-VM-01: mounted local insight version binding. Every response below is
+ * synthetic, never an actual model call. Keep the existing deny-by-default
+ * API route for all other traffic. */
+async function installLocalVersionAPI(context:BrowserContext){
+  const audit=await installIsolatedAPI(context,true);
+  const posted:Record<string,unknown>[]=[];
+  type Reply={answer:string;version?:number;scope?:string;incomplete?:boolean;wait?:Promise<void>};
+  const replies:Reply[]=[];
+  let workingVersion=0;
+  const profileReads:number[]=[];
+  await context.route(UI_ORIGIN+'/api/projects/'+TEST_PROJECT+'/live-profile',async route=>{
+    const req=route.request();
+    if(req.method()!=='GET'||req.headers()['x-pilotodin-dev-request']!=='1'||new URL(req.url()).search!==''){
+      await route.fallback();return;
+    }
+    profileReads.push(workingVersion);
+    await route.fulfill({status:200,json:{version:workingVersion,profile}});
+  });
+  await context.addInitScript(id=>{
+    localStorage.setItem('pilotodin-current',id);
+    localStorage.setItem('pilotodin-workspace-tabs-v1-'+id,JSON.stringify(['overview','assistant']));
+    localStorage.setItem('pilotodin-workspace-active-v1-'+id,'assistant');
+    localStorage.setItem('pilotodin-ai-provider-assistant','ollama');
+    localStorage.setItem('pilotodin-ai-provider-overview','ollama');
+  },TEST_PROJECT);
+  await context.route(UI_ORIGIN+'/api/projects/'+TEST_PROJECT+'/ai/insight',async route=>{
+    const req=route.request();
+    if(req.method()!=='POST'||req.headers()['x-pilotodin-dev-request']!=='1'||new URL(req.url()).search!==''){
+      await route.fallback();return;
+    }
+    const body=req.postDataJSON() as Record<string,unknown>;
+    const continuation=body.continuation_text;
+    const isContinue=typeof continuation==='string';
+    const base=['context','question','selected_provider','cloud_intent','expected_dataset_version'];
+    const keys=body.context==='assistant'?[...base,'continuation_text']:[...base,'target','experiment_id','deep',isContinue?'continuation_text':'prediction'];
+    if(!['assistant','overview'].includes(String(body.context))||body.expected_dataset_version!==workingVersion||
+      body.selected_provider!=='ollama'||body.cloud_intent!==false||Object.keys(body).length!==keys.length||
+      !keys.every(key=>Object.hasOwn(body,key))||
+      (isContinue?body.question!=='Continue the previous explanation.':
+        body.question!==(body.context==='assistant'?'Synthetic local version question':'What should I investigate first in this dataset and why?'))||
+      (body.context==='assistant'&&!isContinue&&continuation!==null)||
+      (body.context==='overview'&&(body.target!==null||body.experiment_id!==null||
+        body.deep!==isContinue||(!isContinue&&body.prediction!==null)))||!replies.length){
+      await route.fallback();return;
+    }
+    const reply=replies.shift()!;
+    posted.push(body);
+    if(reply.wait)await reply.wait;
+    await route.fulfill({status:200,json:{source:'local_llm',provider:'ollama',model:'synthetic-fixture',
+      answer:reply.answer,fallback:false,reason:'Intercepted fixture only',attempts:[],
+      dataset_version:reply.version??body.expected_dataset_version,scope:reply.scope??body.context,incomplete:reply.incomplete??false}});
+  });
+  return {audit,posted,replies,profileReads,advanceVersion(){workingVersion+=1;}};
+}
+
+for(const scope of ['assistant','overview'] as const){
+  test('C5 mounted local '+scope+' rejects mismatched scope/version and binds continuation',async({page,context})=>{
+    const {audit,posted,replies}=await installLocalVersionAPI(context);
+    await page.goto('/#/studio/assistant');
+    let panel=page.locator('.assistant-page');
+    if(scope==='overview'){
+      await page.getByRole('button',{name:'Home',exact:true}).click();
+      await page.getByRole('button',{name:'Investigate with ODIN',exact:true}).click();
+      panel=page.getByRole('complementary',{name:'ODIN intelligence panel'});
+    }
+    await panel.getByLabel(scope==='assistant'?'Choose intelligence':'Intelligence',{exact:true}).selectOption('ollama');
+    async function submit(){
+      if(scope==='assistant'){
+        await panel.getByRole('textbox',{name:'Dataset question'}).fill('Synthetic local version question');
+        await panel.getByRole('button',{name:'Ask',exact:true}).click();
+      }else{
+        await panel.getByRole('button',{name:/^(Investigate with ODIN|Refresh analysis)$/}).click();
+      }
+    }
+    const rejected='Dataset version or workspace changed. Result not shown; refresh the workspace.';
+    for(const [field,reply] of [
+      ['version',{answer:'Wrong version must not render.',version:1}],
+      ['scope',{answer:'Wrong scope must not render.',scope:scope==='assistant'?'overview':'assistant'}],
+    ] as const){
+      replies.push(reply);const count=posted.length;await submit();
+      await expect.poll(()=>posted.length).toBe(count+1);
+      await expect(panel.getByText(rejected,{exact:true})).toHaveCount(scope==='assistant'?count+1:1);
+      await expect(panel.getByText(reply.answer,{exact:true})).toHaveCount(0);
+      expect(posted[count].context,field).toBe(scope);
+    }
+    const first='Synthetic accepted local explanation.';
+    replies.push({answer:first,incomplete:true});await submit();
+    await expect(panel.getByText(first,{exact:true})).toBeVisible();
+    const next=panel.getByRole('button',{name:'Continue answer →'});
+    replies.push({answer:'Synthetic continuation must not render.',version:1});
+    await next.click();
+    if(scope==='assistant')await expect(panel.getByText(rejected,{exact:true})).toHaveCount(3);
+    else await expect(panel.getByText('Dataset version or workspace changed. Continuation not shown; refresh the workspace.',{exact:true})).toBeVisible();
+    await expect(panel.getByText('Synthetic continuation must not render.',{exact:true})).toHaveCount(0);
+    expect(posted[3].continuation_text).toBe(first);
+    // Assistant appends an error after a refused continuation, so start a new
+    // explicit request rather than silently reusing the earlier answer.
+    const fresh='Synthetic fresh local explanation.';
+    replies.push({answer:fresh,incomplete:true});await submit();
+    await expect(panel.getByText(fresh,{exact:true})).toBeVisible();
+    replies.push({answer:'Synthetic accepted continuation.'});await next.click();
+    await expect(panel.getByText('Synthetic accepted continuation.',{exact:false})).toBeVisible();
+    expect(posted[5].continuation_text).toBe(fresh);
+    expect(posted).toHaveLength(6);
+    expect(posted.every(body=>body.expected_dataset_version===0&&body.cloud_intent===false&&body.context===scope)).toBe(true);
+    expect(replies).toEqual([]);
+    expect(audit.writes).toEqual([]);
+    expect(audit.blockedOrigins).toEqual([]);
+  });
+}
+
+test('C5 mounted local assistant discards delayed response after leaving and reopening its view',async({page,context})=>{
+  const {audit,posted,replies}=await installLocalVersionAPI(context);
+  let release!:()=>void;
+  const wait=new Promise<void>(resolve=>{release=resolve});
+  replies.push({answer:'Synthetic late answer must not render.',wait});
+  try{
+    await page.goto('/#/studio/assistant');
+    const panel=page.locator('.assistant-page');
+    await panel.getByLabel('Choose intelligence').selectOption('ollama');
+    await panel.getByRole('textbox',{name:'Dataset question'}).fill('Synthetic local version question');
+    await panel.getByRole('button',{name:'Ask',exact:true}).click();
+    await expect.poll(()=>posted.length).toBe(1);
+    await page.getByRole('button',{name:'Home',exact:true}).click();
+    await expect(panel).toHaveCount(0);
+    release();
+    await page.goto('/#/studio/assistant');
+    await expect(panel.getByLabel('Choose intelligence')).toBeVisible();
+    await expect(panel.getByText('Synthetic late answer must not render.',{exact:true})).toHaveCount(0);
+    replies.push({answer:'Synthetic reopened answer.'});
+    await panel.getByRole('textbox',{name:'Dataset question'}).fill('Synthetic local version question');
+    await panel.getByRole('button',{name:'Ask',exact:true}).click();
+    await expect(panel.getByText('Synthetic reopened answer.',{exact:true})).toBeVisible();
+    expect(posted).toHaveLength(2);
+  }finally{release()}
+  expect(audit.writes).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
+/** Exercise the real renderer's dataset-changed event and live-profile GET
+ * while a v0 continuation is still pending. No navigation/reload, no data
+ * mutation and no real inference. Observe v1 context before releasing v0. */
+for(const scope of ['assistant','overview'] as const){
+  test('C5 mounted local '+scope+' discards a delayed continuation across dataset versions',async({page,context})=>{
+    const {audit,posted,replies,profileReads,advanceVersion}=await installLocalVersionAPI(context);
+    let release!:()=>void;
+    const gate=new Promise<void>(resolve=>{release=resolve});
+    const first='Synthetic v0 partial answer.';
+    const stale='Synthetic stale v0 continuation must never render.';
+    const fresh='Synthetic v1 fresh answer.';
+    try{
+      await page.goto('/#/studio/assistant');
+      let panel=page.locator('.assistant-page');
+      if(scope==='overview'){
+        await page.getByRole('button',{name:'Home',exact:true}).click();
+        await page.getByRole('button',{name:'Investigate with ODIN',exact:true}).click();
+        panel=page.getByRole('complementary',{name:'ODIN intelligence panel'});
+      }
+      const provider=panel.getByLabel(scope==='assistant'?'Choose intelligence':'Intelligence',{exact:true});
+      await provider.selectOption('ollama');
+      async function submit(){
+        if(scope==='assistant'){
+          await panel.getByRole('textbox',{name:'Dataset question'}).fill('Synthetic local version question');
+          await panel.getByRole('button',{name:'Ask',exact:true}).click();
+        }else{
+          await panel.getByRole('button',{name:/^(Investigate with ODIN|Refresh analysis)$/}).click();
+        }
+      }
+      replies.push({answer:first,incomplete:true});
+      await submit();
+      await expect(panel.getByText(first,{exact:true})).toBeVisible();
+      const continuation=panel.getByRole('button',{name:'Continue answer →'});
+      replies.push({answer:stale,wait:gate});
+      await continuation.click();
+      await expect.poll(()=>posted.length).toBe(2);
+      expect(posted[1].continuation_text).toBe(first);
+      expect(posted[1].expected_dataset_version).toBe(0);
+      const originalURL=page.url();
+      advanceVersion();
+      const refreshed=page.waitForResponse(response=>response.url()===UI_ORIGIN+'/api/projects/'+TEST_PROJECT+'/live-profile'&&response.status()===200);
+      await page.evaluate(id=>window.dispatchEvent(new CustomEvent('pilotodin:dataset-changed',{detail:{projectId:id}})),TEST_PROJECT);
+      const refreshedResponse=await refreshed;
+      expect((await refreshedResponse.json()).version).toBe(1);
+      await expect.poll(()=>profileReads.includes(1)).toBe(true);
+      // The old answer and continuation affordance must disappear before the
+      // original request returns. The same page and drawer remain visible.
+      await expect(panel).toBeVisible();
+      await expect(panel.getByText(first,{exact:true})).toHaveCount(0);
+      await expect(continuation).toHaveCount(0);
+      expect(page.url()).toBe(originalURL);
+      const delayed=page.waitForResponse(response=>response.url()===UI_ORIGIN+'/api/projects/'+TEST_PROJECT+'/ai/insight'&&response.status()===200);
+      release();
+      const delayedResponse=await delayed;
+      const delayedBody=await delayedResponse.json();
+      expect(delayedBody.dataset_version).toBe(0);
+      expect(delayedBody.answer).toBe(stale);
+      await expect(provider).toBeEnabled();
+      await page.evaluate(()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+      await expect(panel.getByText(stale,{exact:false})).toHaveCount(0);
+      await expect(panel.getByText(first,{exact:false})).toHaveCount(0);
+      await expect(continuation).toHaveCount(0);
+      replies.push({answer:fresh});
+      await submit();
+      await expect(panel.getByText(fresh,{exact:true})).toBeVisible();
+      expect(posted.map(body=>body.expected_dataset_version)).toEqual([0,0,1]);
+      expect(posted.every(body=>body.context===scope&&body.cloud_intent===false&&body.selected_provider==='ollama')).toBe(true);
+      expect(scope==='assistant'?posted[2].continuation_text===null:!Object.hasOwn(posted[2],'continuation_text')).toBe(true);
+      expect(replies).toEqual([]);
+      expect(audit.writes).toEqual([]);
+      expect(audit.blockedOrigins).toEqual([]);
+    }finally{release()}
+  });
+}

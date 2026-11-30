@@ -24,6 +24,10 @@ ROUTES = MappingProxyType({
     ("GET", "/api/projects/manage"): RoutePlan("manage_projects", "metadata", None),
     ("PUT", "/api/projects/{project_id}/lifecycle"): RoutePlan("change_project_lifecycle", "control", None),
     ("GET", "/api/projects/{project_id}/deletion-impact"): RoutePlan("get_project_deletion_impact", "metadata", None),
+    # Deliberately unavailable in owned desktop composition. The legacy Live
+    # Dev server retains its independent exclusive-deletion/workspace guards.
+    ("GET", "/api/projects/deletion-capability"): RoutePlan("project_deletion_capability", "live_dev_only", None),
+    ("POST", "/api/projects/delete"): RoutePlan("delete_projects", "live_dev_only", None),
     ("GET", "/api/projects/{project_id}"): RoutePlan("get_project", "metadata", None),
     ("GET", "/api/projects/{project_id}/preparation"): RoutePlan("prepare", "request", "data"),
     ("POST", "/api/projects/{project_id}/experiments"): RoutePlan("new_experiment", "training_handoff", "training"),
@@ -51,6 +55,7 @@ ROUTES = MappingProxyType({
     ("GET", "/api/projects/{project_id}/semantic-reviews"): RoutePlan("list_human_semantic_reviews", "request", "data"),
     ("POST", "/api/projects/{project_id}/semantic-reviews"): RoutePlan("save_human_semantic_review", "request", "data"),
     ("GET", "/api/projects/{project_id}/columns/detail"): RoutePlan("column_investigation_detail", "request", "data"),
+    ("GET", "/api/projects/{project_id}/explore/bootstrap"): RoutePlan("explore_bootstrap", "request", "data"),
     ("GET", "/api/projects/{project_id}/explore/overview"): RoutePlan("explore_overview", "request", "data"),
     ("GET", "/api/projects/{project_id}/explore/chart"): RoutePlan("explore_chart", "request", "data"),
     ("GET", "/api/projects/{project_id}/explore/correlation"): RoutePlan("explore_correlation", "request", "data"),

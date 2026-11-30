@@ -28,7 +28,7 @@ def browser_commands(node, frontend):
     w.need(Path(node).is_absolute() and Path(frontend).is_absolute(),'BROWSER_PATH')
     cli = Path(frontend)/'node_modules/playwright/cli.js'
     base = (str(node),str(cli),'test')
-    return tuple(base+('--config=playwright.c5-p1-real-http.config.ts','-g',selector)
+    return (base+('--config=playwright.c5-intercepted.config.ts',),)+tuple(base+('--config=playwright.c5-p1-real-http.config.ts','-g',selector)
                  for selector in P1_SELECTORS)+(base+('--config=playwright.c5-p4-real-http.config.ts',
                                                      '--grep-invert',P4_EXCLUDED),)
 

@@ -720,3 +720,16 @@ test('C4 confirmed project POST refuses redirects without retry',async()=>{
   ()=>true),/redirect refused/);
  assert.equal(calls,1);
 });
+
+
+test('local ODIN panels bind the requested version and refuse cross-version or cross-workspace responses',()=>{
+ const assistant=fs.readFileSync(path.join(__dirname,'../src/AssistantWorkspace.tsx'),'utf8');
+ const insight=fs.readFileSync(path.join(__dirname,'../src/AIWorkspace.tsx'),'utf8');
+ assert.ok(assistant.includes('...route,expected_dataset_version:version,continuation_text:'));
+ assert.ok(assistant.includes("r.dataset_version!==version||r.scope!=='assistant'"));
+ assert.ok(assistant.includes('last.version!==version'));
+ assert.ok(insight.includes('...route,expected_dataset_version:version}'));
+ assert.ok(insight.includes('continuation_text:result.answer,expected_dataset_version:version}'));
+ assert.ok(insight.includes('result.dataset_version!==version||result.scope!==scope'));
+ assert.equal(insight.split('r.dataset_version!==version||r.scope!==scope').length-1,2);
+});

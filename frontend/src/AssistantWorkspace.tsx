@@ -86,7 +86,7 @@ export function AssistantWorkspace({projectId,version,onSettings}:{projectId:str
   },[provider,session,cloudAPI,cloudName]);
   async function ask(q:string,continuation?:string){
     const last=messages[messages.length-1];
-    if(continuation&&(!last||last.role!=='assistant'||!localPanelMayContinue(last.answerSource)||last.content!==continuation))return;
+    if(continuation&&(!last||last.role!=='assistant'||!localPanelMayContinue(last.answerSource)||last.version!==version||last.content!==continuation))return;
     const route=routeAvailable?localPanelRequest(continuation?'ollama':provider):null;
     if(busy||(!route&&(!cloudAvailable||Boolean(continuation)))||!cloudConsentIsCurrent(session.generation)||(!q.trim()&&!continuation))return;
     const ticket=fence.begin();if(!ticket)return;
@@ -98,9 +98,10 @@ export function AssistantWorkspace({projectId,version,onSettings}:{projectId:str
       let r:Response;
       if(route){
         r=await post<Response>(`/projects/${projectId}/ai/insight`,
-          {context:'assistant',question:q||'Continue the previous explanation.',...route,continuation_text:continuation??null,
+          {context:'assistant',question:q||'Continue the previous explanation.',...route,expected_dataset_version:version,continuation_text:continuation??null,
             ...(route.selected_provider==='local'&&localFollowUp.current?{local_follow_up:localFollowUp.current}:{})});
         if(!current()||r.source==='cloud_llm')return;
+        if(r.dataset_version!==version||r.scope!=='assistant')throw new Error('Dataset version or workspace changed. Result not shown; refresh the workspace.');
       }else{
         const outcome=await confirmedProjectCloud<Response>(savedCloud,provider,version,
           ()=>window.confirm(projectCloudConfirmationText(provider,'assistant',version,q,false)),

@@ -6,18 +6,18 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-import validation_witnesses as v
+from qa.c5_managed_dev import validation_witnesses as v, functional_regression as final
 
 
 def font_fixture():
     return {'unit': {'state': 'PASS', 'expected': 9, 'executed': 9, 'failures': 0, 'errors': 0, 'skipped': 0},
-            'baseline': {'exact': False, 'pixel_sha256': 'a'*64, 'reportlab_version': '4.5.1'},
-            'corrected': {'exact': True, 'pixel_sha256': 'a'*64, 'reportlab_version': '4.5.1'},
+            'baseline': {'exact': False, 'pixel_sha256': 'a'*64, 'reportlab_version': '5.1.2'},
+            'corrected': {'exact': True, 'pixel_sha256': 'a'*64, 'reportlab_version': '5.1.2'},
             'actual': dict.fromkeys(('real_backend_report_pdf', 'legacy_default_report_preserved', 'unicode_title_narrative_table_chart',
                        'chart_metric_values_unchanged', 'immutable_revision_and_html', 'footer_and_pages', 'page_bounds'), True) | {'pages': 2},
             'context': dict.fromkeys(('paragraph_exact', 'vector_label_exact', 'one_page', 'page_bounds_ok'), True) | {'state': 'SCOPED_FONT_CONTEXT_IN_MEMORY_PASS'},
             'coverage': {'scope': 'DEVELOPER_PROBE_NOT_ACCEPTANCE', 'samples': {k: {'state': x} for k,x in v.COVERAGE.items()}},
-            'research': {'state': 'RESEARCH_ONLY', 'baseline_matches': False, 'corrected_matches': True, 'same_rendered_pixels': True,
+            'research': {'state': 'RESEARCH_ONLY', 'reportlab_version': '5.1.2', 'baseline_matches': False, 'corrected_matches': True, 'same_rendered_pixels': True,
                          'product_acceptance': 'NOT_TESTED', 'visual_acceptance': 'NOT_TESTED'}}
 
 
@@ -26,7 +26,7 @@ def plan_fixture():
             'stage_b': {'regular_modules': ['tests/r'+str(n)+'.py' for n in range(10)], 'contract_modules': ['tests/c'+str(n)+'.py' for n in range(3)],
                         'selected_nodes': ['tests/s.py::test_'+str(n) for n in range(6)]},
             'profiles': [{'id': platform+'-x64-cp311-source-test', 'wheels': [{'name': 'pypdfium2', 'native': [{'sha256': x*64}]}],
-                          'application_bounds': {'archive_uses': 86, 'body_bytes': size}} for platform,x,size in [('windows','a',145308536),('linux','b',156575988)]]}
+                          'application_bounds': {'archive_uses': 86, 'body_bytes': size, 'requests': 87, 'publisher_response_max_bytes': 65536}} for platform,x,size in [('windows','a',145432891),('linux','b',156700343)]]}
 
 
 def terminal_fixture(plan, profile):
@@ -37,9 +37,11 @@ def terminal_fixture(plan, profile):
     cases.update({k: [k] for k in b['selected_nodes']})
     cases.update({'mixed:contract': ['contract.'+str(n) for n in range(3)], 'mixed:mixed': ['mixed.'+str(n) for n in range(9)],
                   'font:equivalence': list(v.FONT_NODES), 'frontend:compatibility': list(v.FRONTEND_NODES)})
+    browser = {} if profile['id'].startswith('windows-') else {k: (sorted(final.MOUNTED|final.CLOUD) if k=='browser:intercepted' else ['fixture'+str(i) for i in range(13)] if k=='browser:p4' else ['fixture']) for k in final.BROWSER_KEYS}
+    functional = {'state':'PASS','commands':dict.fromkeys(final.expected_keys(profile['id']),'a'*64),'browser':browser}
     return {'profile': profile['id'], 'generation': 'c'*64, 'source': 'd'*40, 'attempt': 1, 'state': 'PASS', 'stage_a': stage_a,
-            'stage_b': {k: {'collected': x, 'passed': x[:], 'state': 'PASS'} for k,x in cases.items()},
-            'archive_uses': 86, 'requests': 86, 'body_bytes': profile['application_bounds']['body_bytes'], 'cleanup': 'OWNED_SCRATCH_REMOVED'}
+            'stage_b': {k: {'collected': x, 'passed': x[:], 'state': 'PASS'} for k,x in cases.items()}, 'functional': functional,
+            'archive_uses': 86, 'requests': 87, 'publisher_response_bytes': 0, 'body_bytes': profile['application_bounds']['body_bytes'], 'cleanup': 'OWNED_SCRATCH_REMOVED'}
 
 
 class WitnessTest(unittest.TestCase):
@@ -70,7 +72,8 @@ class WitnessTest(unittest.TestCase):
     def test_font_refuses_missing_or_changed_evidence(self):
         for mode, field, bad in [('unit','skipped',1), ('baseline','exact',True), ('corrected','pixel_sha256','b'*64),
                                  ('actual','page_bounds',False), ('actual','pages',5), ('context','vector_label_exact',False),
-                                 ('research','visual_acceptance','PASS')]:
+                                 ('research','visual_acceptance','PASS'), ('baseline','reportlab_version','4.5.1'),
+                                 ('corrected','reportlab_version','4.5.1'), ('research','reportlab_version','4.5.1')]:
             e = font_fixture(); e[mode][field] = bad
             with self.subTest(mode=mode, field=field), self.assertRaises(ValueError):
                 v.font_result(e)
@@ -86,10 +89,13 @@ class WitnessTest(unittest.TestCase):
             v.linux_eligible(plan, linux, 'c'*64, 'd'*40, 'e'*64)
         with self.assertRaises(ValueError):
             v.final_eligible(plan, [linux,windows], 'c'*64, 'd'*40, 'e'*64)
+        for bad in ([windows], [windows,dict(linux,state='FAIL')], [windows,dict(linux,source='a'*40)], [windows,dict(linux,generation='a'*64)]):
+            with self.subTest(receipts=len(bad)), self.assertRaises(ValueError):
+                v.final_eligible(plan,bad,'c'*64,'d'*40,'e'*64)
 
     def test_stage_refusal(self):
         plan = plan_fixture(); w = terminal_fixture(plan, plan['profiles'][0])
-        for field, value in [('attempt',2), ('requests',87), ('body_bytes',1), ('cleanup','UNKNOWN')]:
+        for field, value in [('attempt',2), ('requests',86), ('requests',88), ('publisher_response_bytes',65537), ('body_bytes',1), ('cleanup','UNKNOWN')]:
             r = copy.deepcopy(w); r[field] = value
             with self.assertRaises(ValueError):
                 v.linux_eligible(plan, r, 'c'*64, 'd'*40, 'e'*64)
@@ -97,6 +103,9 @@ class WitnessTest(unittest.TestCase):
             r = copy.deepcopy(w); r['stage_a'][field] = value
             with self.assertRaises(ValueError):
                 v.linux_eligible(plan, r, 'c'*64, 'd'*40, 'e'*64)
+        r = copy.deepcopy(w); r['functional']['commands'].pop('rust:object')
+        with self.assertRaises(ValueError):
+            v.linux_eligible(plan, r, 'c'*64, 'd'*40, 'e'*64)
         r = copy.deepcopy(w); r['stage_b'].pop('font:equivalence')
         with self.assertRaises(ValueError):
             v.linux_eligible(plan, r, 'c'*64, 'd'*40, 'e'*64)

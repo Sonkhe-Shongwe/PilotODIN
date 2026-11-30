@@ -73,12 +73,15 @@ def load_inputs(root=ROOT):
             {p["profile"] for p in inv["profiles"]} == set(TARGETS),
             "TARGET_PROFILE_SET")
     roots = []
-    for rel in ("backend/requirements.txt", "backend/requirements-test.txt"):
-        for rawline in canonical_source(root, rel).decode("utf-8").splitlines():
+    for rel, pin in (("qa/c5_metadata/historical_requirements_20261125.txt", "30d347462aa29b4db9c7308079f231185f4c1703"),
+                     ("qa/c5_metadata/historical_requirements_test_20261125.txt", "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8")):
+        historical = canonical_source(root, rel)
+        require(git_blob(historical) == pin, "HISTORICAL_ROOT_PIN")
+        for rawline in historical.decode("utf-8").splitlines():
             line = rawline.strip()
             if not line or line.startswith("#"):
                 continue
-            if rel.endswith("-test.txt") and line == "-r requirements.txt":
+            if rel == "qa/c5_metadata/historical_requirements_test_20261125.txt" and line == "-r requirements.txt":
                 continue
             require(not line.startswith("-"), "UNSUPPORTED_ROOT_DIRECTIVE")
             req = Requirement(line)
@@ -239,6 +242,7 @@ def review(root=ROOT):
     inv, releases, roots = load_inputs(root)
     return {"schema_version": 1, "status": "BLOCKED",
             "receipt_sha256": RECEIPT_SHA,
+            "evidence_scope": "HISTORICAL_RELEASE_GRAPH_NOT_CURRENT_CANDIDATE",
             "profiles": [review_profile(p, releases, roots) for p in inv["profiles"]]}
 
 
@@ -247,6 +251,7 @@ def main():
     for p in report["profiles"]:
         summary = {
             "profile": p["profile"], "status": p["status"],
+            "evidence_scope": report["evidence_scope"],
             "declared_graph": p["declared_graph"], "roots": len(p["root_requirements"]),
             "reachable": p["reachable_packages"], "active_edges": len(p["active_edges"]),
             "inactive": p["inactive_declarations"],

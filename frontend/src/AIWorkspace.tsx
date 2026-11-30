@@ -164,7 +164,8 @@ export function AIInsight({projectId,scope,version,target,experimentId,predictio
     const body={context:scope,question,target:target||null,experiment_id:experimentId||null,deep};
     setBusy(true);setError('');try{
       if(route){
-        const r=await post<Analysis>(`/projects/${projectId}/ai/insight`,{...body,prediction:prediction||null,...route});
+        const r=await post<Analysis>(`/projects/${projectId}/ai/insight`,{...body,prediction:prediction||null,...route,expected_dataset_version:version});
+        if(current()&&r.source!=='cloud_llm'&&(r.dataset_version!==version||r.scope!==scope))throw new Error('Dataset version or workspace changed. Result not shown; refresh the workspace.');
         if(current()&&r.source!=='cloud_llm')setResult(r);
       }else{
         const outcome=await confirmedProjectCloud<Analysis>(savedCloud,selectedProvider,version,
@@ -179,10 +180,11 @@ export function AIInsight({projectId,scope,version,target,experimentId,predictio
   }
   useEffect(()=>{if(auto&&routeAvailable&&!session.pending)void run(false)},[auto,fingerprint]);
   async function continueInsight(){
-    if(!result||busy||!routeAvailable||!localPanelMayContinue(result.source)||!cloudConsentIsCurrent(session.generation))return;
+    if(!result||busy||!routeAvailable||!localPanelMayContinue(result.source)||result.dataset_version!==version||result.scope!==scope||!cloudConsentIsCurrent(session.generation))return;
     const ticket=fence.begin();if(!ticket)return;setBusy(true);setError('');try{
       const continuationProvider = 'ollama';
-      const r=await post<Analysis>(`/projects/${projectId}/ai/insight`,{context:scope,question:'Continue the previous explanation.',target:target||null,experiment_id:experimentId||null,deep:true,selected_provider:continuationProvider,cloud_intent:false,continuation_text:result.answer});
+      const r=await post<Analysis>(`/projects/${projectId}/ai/insight`,{context:scope,question:'Continue the previous explanation.',target:target||null,experiment_id:experimentId||null,deep:true,selected_provider:continuationProvider,cloud_intent:false,continuation_text:result.answer,expected_dataset_version:version});
+      if(fence.isCurrent(ticket)&&cloudConsentIsCurrent(session.generation)&&r.source!=='cloud_llm'&&(r.dataset_version!==version||r.scope!==scope))throw new Error('Dataset version or workspace changed. Continuation not shown; refresh the workspace.');
       if(fence.isCurrent(ticket)&&cloudConsentIsCurrent(session.generation)&&r.source!=='cloud_llm')setResult({...r,answer:result.answer+'\n\n'+r.answer});
     }catch(e){if(fence.isCurrent(ticket)&&cloudConsentIsCurrent(session.generation))setError((e as Error).message)}finally{if(fence.finish(ticket))setBusy(false)}
   }

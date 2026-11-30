@@ -57,6 +57,53 @@ def test_actual_inventory_is_bound_without_mutating_legacy(product,product_compo
     assert all(r is not legacy[r.path] for r in app.routes if isinstance(r,APIRoute))
     assert client.get("/api/health").status_code==200
 
+@pytest.mark.parametrize("mode,origin", (("desktop", None),
+                                         ("dev", "http://127.0.0.1:5173")))
+def test_owned_live_dev_only_deletion_is_refused(product_composition, monkeypatch, mode, origin):
+    from pathlib import Path
+    from backend.resource_http import OwnedHTTP
+
+    app, c, _, _ = product_composition
+    trust = RequestTrust(mode, 18042, token_hex(32), origin)
+    capability = ("GET", "/api/projects/deletion-capability")
+    deletion = ("POST", "/api/projects/delete")
+    for key in (capability, deletion):
+        assert ROUTES[key].lifetime == "live_dev_only" and ROUTES[key].operation is None
+        with pytest.raises(ValueError):
+            OwnedHTTP(None, c, ROUTES[key])
+    with closing(fixture_client(app, trust=trust)) as client:
+        response = upload(client)
+        assert response.status_code == 201, response.text
+        pid = response.json()["id"]
+        before = storage.get_project(pid)
+        source = Path(before["dataset_path"])
+        original = source.read_bytes()
+        # Even a positive legacy eligibility predicate cannot enable deletion
+        # through the separate owned composition. No deletion code may run.
+        monkeypatch.setattr(main.project_deletion, "enabled", lambda: True)
+        monkeypatch.setattr(main.project_deletion, "delete_selected",
+                            lambda *_: pytest.fail("Owned deletion reached mutation"))
+        body = {"confirmation": "DELETE", "projects": [
+            {"id": pid, "name": before["name"], "expected_revision": 0,
+             "linked_sqlite_rows": 1}]}
+        lease = c.try_acquire(Operation.TRAINING).lease
+        assert lease is not None and c.start(lease)
+        try:
+            status = client.get(capability[1])
+            assert status.status_code == 200 and status.json() == {"available": False}
+            refused = client.post(deletion[1], json=body)
+            assert refused.status_code == 409
+            assert "only in isolated Live Dev" in refused.json()["detail"]
+            assert status.headers["cache-control"] == refused.headers["cache-control"] == "no-store"
+            assert c.status()["operation"] == "training"
+            assert storage.get_project(pid) == before and source.read_bytes() == original
+        finally:
+            assert c.release(lease)
+    with closing(fixture_client(app, trust=trust, authenticated=False)) as denied:
+        assert denied.get(capability[1]).status_code == 401
+        assert denied.post(deletion[1], json=body).status_code == 401
+
+
 def test_actual_upload_and_data_routes_are_denied_while_training_owns_lane(product,monkeypatch):
     client,c,_,_=product
     response=upload(client)
@@ -67,6 +114,7 @@ def test_actual_upload_and_data_routes_are_denied_while_training_owns_lane(produ
     monkeypatch.setattr(quality,"current_data",lambda *a:pytest.fail("Materialized while denied"))
     assert upload(client).status_code==503
     assert client.get(f"/api/projects/{pid}/preparation").status_code==503
+    assert client.get(f"/api/projects/{pid}/explore/bootstrap?expected_version=0").status_code==503
     assert client.get("/api/projects").status_code==200
     assert client.get("/api/resource/status").json()["workload"]["operation"]=="training"
     assert c.release(lease)
@@ -346,7 +394,7 @@ def test_c3_bare_app_refuses_every_route_even_with_legacy_credentials(
     app = main.app if composition == "legacy" else product_composition[0]
     observed = {(method, route.path) for route in app.routes if isinstance(route, APIRoute)
                 for method in route.methods}
-    assert observed == set(ROUTES) and len(observed) == 76
+    assert observed == set(ROUTES) and len(observed) == 79
     _c3_refusal_witnesses(monkeypatch)
     secret = "b"*64
     monkeypatch.setenv("PILOTODIN_DESKTOP_SESSION", secret)
@@ -387,7 +435,7 @@ def test_c3_outer_guard_routewide_negative_and_bounded_preflight_matrix(
     origin_header = (b"origin", origin.encode("ascii"))
 
     async def exercise():
-        assert len(ROUTES) == 76
+        assert len(ROUTES) == 79
         for method, template in sorted(ROUTES):
             path = _c3_path(template)
             cases = (

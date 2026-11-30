@@ -12,6 +12,8 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -34,7 +36,7 @@ ROOT_KEYS = (
     "AVIF_ROOT", "JPEG_ROOT", "JPEG2K_ROOT", "TIFF_ROOT", "ZLIB_ROOT",
     "FREETYPE_ROOT", "HARFBUZZ_ROOT", "FRIBIDI_ROOT", "WEBP_ROOT", "LCMS_ROOT",
 )
-SECONDS = 2400
+SECONDS = 3240
 
 
 def sha(path: Path) -> str:
@@ -45,6 +47,51 @@ def sha(path: Path) -> str:
 def need(condition: bool, message: str) -> None:
     if not condition:
         raise RuntimeError(message)
+
+
+def windows_zlib_import_alias(prefix: Path) -> bool:
+    """Expose the pinned vcpkg zlib import library under a Pillow-recognised name."""
+    lib = prefix / "lib"
+    header = prefix / "include" / "zlib.h"
+    original = lib / "libz.lib"
+    alias = lib / "zlib.lib"
+    for path in (header, original):
+        st = path.lstat()
+        need(stat.S_ISREG(st.st_mode) and not getattr(st, "st_file_attributes", 0) & 0x400
+             and path.resolve() == path and st.st_size > 0, "Unexpected zlib build input")
+    for existing in (lib / "z.lib", alias, lib / "zdll.lib"):
+        need(not existing.exists() and not existing.is_symlink(), "Ambiguous zlib import library")
+    with original.open("rb") as inp, alias.open("xb") as out:
+        shutil.copyfileobj(inp, out)
+    need(sha(original) == sha(alias), "zlib import alias identity mismatch")
+    return True
+
+
+def remove_owned_builder_tree(root: Path) -> None:
+    """Retry only read-only Git pack-file deletion in owned runner scratch."""
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    root = root.resolve(strict=True)
+    need(root != runner and root.is_relative_to(runner), "Cleanup scope")
+    def onerror(func, name, exc_info):
+        path = Path(name)
+        if os.name != "nt" or func is not os.unlink or not isinstance(exc_info[1], PermissionError):
+            raise exc_info[1]
+        relative = path.relative_to(root)
+        parts = relative.parts
+        st = path.lstat()
+        need(path.resolve() == path and stat.S_ISREG(st.st_mode)
+             and getattr(st, "st_file_attributes", 0) & 1
+             and not getattr(st, "st_file_attributes", 0) & 0x400
+             and tuple(parts[-4:-1]) == (".git", "objects", "pack")
+             and path.suffix in (".idx", ".pack", ".rev"), "Unexpected cleanup refusal")
+        for parent in path.parents:
+            if parent == runner:
+                break
+            need(not getattr(parent.lstat(), "st_file_attributes", 0) & 0x400,
+                 "Cleanup reparse point")
+        path.chmod(stat.S_IREAD | stat.S_IWRITE)
+        func(path)
+    shutil.rmtree(root, onerror=onerror)
 
 
 def build(source: Path, registry: Path, workspace: Path) -> Path:
@@ -77,6 +124,7 @@ def build(source: Path, registry: Path, workspace: Path) -> Path:
     need(tool.is_file() and not tool.is_symlink() and tool.stat().st_size == size and sha(tool) == digest,
          "vcpkg executable identity mismatch")
     workspace.mkdir()
+    (workspace / 'downloads').mkdir()
     deadline = time.monotonic() + SECONDS
     env = dict(os.environ)
     for key in list(env):
@@ -112,6 +160,11 @@ def build(source: Path, registry: Path, workspace: Path) -> Path:
         "name": "pilotodin-dev-pillow-native", "version-string": "1",
         "builtin-baseline": VCPKG_SOURCE, "dependencies": ports,
     }), encoding="utf-8")
+    if host == "Linux":
+        nasm = Path(env["C5_NASM_PATH"])
+        need(nasm.is_file() and not nasm.is_symlink() and nasm.resolve() == nasm
+             and nasm.is_relative_to(runner) and shutil.which("nasm", path=env["PATH"]) == str(nasm)
+             and sha(nasm) == env["C5_NASM_SHA256"], "Reviewed NASM binding drift")
     # Standard vcpkg port integrity, source hashes and immutable registry.
     run([tool, "install", "--triplet=" + target,
          "--host-triplet=" + ("x64-windows" if host == "Windows" else "x64-linux"),
@@ -119,6 +172,9 @@ def build(source: Path, registry: Path, workspace: Path) -> Path:
          "--overlay-triplets=" + str(triplets), "--binarysource=clear", "--disable-metrics"])
     prefix = installed / target
     need((prefix / "include").is_dir() and (prefix / "lib").is_dir(), "Native build output missing")
+    if host == "Windows":
+        windows_zlib_import_alias(prefix)
+        print("C5_SOURCE_ZLIB_IMPORT_ALIAS_VERIFIED", flush=True)
     # Preserve applicable notices in the job and include them with the built wheel.
     notices = sorted((prefix / "share").glob("*/copyright"))
     need(any(x.parent.name == "brotli" for x in notices) and

@@ -36,12 +36,13 @@ PROFILES = {
     "linux-x64-cp311-source-test": ("linux", "cp311", "source-test", "backend/locks/linux-x64-cp311-source-test.txt", ["interpreter_distribution","pip_distribution","selected_wheel_graph","wheel_metadata_and_tags","wheel_artifact_sha256","license_inventory"]),
     "windows-x64-browser-dev": ("windows", "unresolved", "browser-dev", None, ["interpreter_distribution","pip_distribution","selected_wheel_graph","wheel_metadata_and_tags","wheel_artifact_sha256","license_inventory","node_npm_toolchain","installed_tree_identity","legacy_environment_compatibility"]),
 }
-# Exact reviewed definitions at 0df12bb, separate from the historical v1
-# policy schema. A matching definition does not authorise its consumption.
+# Exact candidate source-test definitions; production lock remains the historical
+# 4.5.1 graph and is BLOCKED against the new requirement. A matching definition
+# does not authorise consumption or certify production compatibility.
 REVIEWED_LOCK_PINS = {
     "backend/locks/windows-x64-cp311-production-build.txt": ("c28770c27a8e4add9037c1aeab20044880c4eaef", 4665),
-    "backend/locks/windows-x64-cp311-source-test.txt": ("6dba467333bd1111d4375aa10f268c0cb360cb2f", 5200),
-    "backend/locks/linux-x64-cp311-source-test.txt": ("2d4601fc3103afc34df25a2b4f24646a959c1f6e", 5198),
+    "backend/locks/windows-x64-cp311-source-test.txt": ("92303177614bf0fa659c51814298e293c4a9edf9", 5268),
+    "backend/locks/linux-x64-cp311-source-test.txt": ("736a27560eccd492d817ccf26c56d3f0836c6ee4", 5266),
 }
 WHEEL_FIELDS = {
     "name", "version", "filename", "bytes", "sha256", "source",

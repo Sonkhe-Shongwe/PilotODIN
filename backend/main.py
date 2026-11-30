@@ -891,6 +891,20 @@ def column_investigation_detail(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@app.get("/api/projects/{project_id}/explore/bootstrap")
+def explore_bootstrap(project_id: str, expected_version: int = Query(ge=0)):
+    """Build all initial Explore summaries from one verified working snapshot."""
+    project_or_404(project_id)
+    frame, version = quality_response(quality.current_data, project_id)
+    if version != expected_version:
+        raise HTTPException(status_code=409, detail="Working dataset version changed. Refresh the project before opening Explore.")
+    return {"project_id": project_id, "version": version,
+            "overview": analytics.describe(frame, version),
+            "insights": analytics.insights(frame, version),
+            "recommended": analytics.recommended_charts(frame, version),
+            "filter_catalog": explore_filters.catalog(frame, version)}
+
+
 @app.get("/api/projects/{project_id}/explore/overview")
 def explore_overview(project_id: str):
     project_or_404(project_id)
@@ -1275,6 +1289,21 @@ def _require_reviewed_cloud_version(project_id, body, snapshot_version=None):
                             headers={"Cache-Control":"no-store"})
 
 
+def _require_local_insight_version(project_id, body, snapshot_version=None):
+    """Bind an explicitly versioned local request to the observed snapshot.
+
+    Existing unversioned callers retain their compatibility. Explicit named
+    cloud requests retain their independent consent and version fence.
+    """
+    expected = body.expected_dataset_version
+    if expected is None or (body.cloud_intent is True and body.selected_provider in ai_provider.PROVIDERS):
+        return
+    if ((snapshot_version is not None and snapshot_version != expected)
+            or not _insight_context_current(project_id, expected)):
+        raise HTTPException(status_code=409, detail='Dataset version changed; refresh the workspace before requesting analysis',
+                            headers={"Cache-Control":"no-store"})
+
+
 @app.post('/api/projects/{project_id}/ai/insight')
 def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
     _local_request(request)
@@ -1298,11 +1327,14 @@ def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
         raise HTTPException(status_code=422,detail='Unsupported workspace context')
     try:
         question=body.question.strip() or ai_context.TASKS[body.context]
+        _require_local_insight_version(project_id, body)
         if body.context == 'assistant' and body.selected_provider == 'local':
             df,version=quality.current_data(project_id)
+            _require_local_insight_version(project_id, body, version)
             previous = (verified_answers.FollowUp(**body.local_follow_up.model_dump())
                         if body.local_follow_up and not body.continuation_text else None)
             verified = verified_answers.answer(df, version, project_id, question, previous)
+            _require_local_insight_version(project_id, body, version)
             return {**ai_provider.local_rules_result(verified['answer'], reason='Verified local analytics selected'),
                     **verified, 'dataset_version':version, 'privacy':'summary_only_no_rows',
                     'scope':body.context, 'investigation':None, 'investigation_steps':[],
@@ -1311,6 +1343,7 @@ def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
         working_data = quality.current_data_with_findings(project_id)
         df, version, _ = working_data
         _require_reviewed_cloud_version(project_id, body, version)
+        _require_local_insight_version(project_id, body, version)
         context=ai_context.build(project_id,body.context,question,body.target,body.experiment_id,body.prediction,
                                  working_data=working_data)
         local=analytics.answer(df,version,question[:350])['answer'] if body.context=='assistant' else ai_context.local_advice(context,body.context)
@@ -1339,6 +1372,7 @@ def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
                 not _insight_context_current(project_id,version)
                 or not ai_provider.cloud_consent_current(consent_revision)):
             raise HTTPException(status_code=409,detail='Insight became stale; request a new result')
+        _require_local_insight_version(project_id, body, version)
         return {**result,'dataset_version':version,'privacy':'summary_only_no_rows',
                 'scope':body.context,'investigation':plan['local_report'] if plan else None,
                 'investigation_steps':plan['steps'] if plan else [],
@@ -1603,11 +1637,14 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
             if body.context not in ai_context.TASKS:
                 raise HTTPException(status_code=422,detail='Unsupported workspace context')
             question = body.question.strip() or ai_context.TASKS[body.context]
+            _require_local_insight_version(project_id, body)
             if body.context == 'assistant' and body.selected_provider == 'local':
                 df, version = quality.current_data(project_id)
+                _require_local_insight_version(project_id, body, version)
                 previous = (verified_answers.FollowUp(**body.local_follow_up.model_dump())
                             if body.local_follow_up and not body.continuation_text else None)
                 verified = verified_answers.answer(df,version,project_id,question,previous)
+                _require_local_insight_version(project_id, body, version)
                 return {"direct": {**ai_provider.local_rules_result(verified['answer'],
                         reason='Verified local analytics selected'), **verified,
                         'dataset_version':version, 'privacy':'summary_only_no_rows',
@@ -1617,6 +1654,7 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
             working = quality.current_data_with_findings(project_id)
             df,version,_ = working
             _require_reviewed_cloud_version(project_id, body, version)
+            _require_local_insight_version(project_id, body, version)
             context = ai_context.build(project_id,body.context,question,body.target,
                         body.experiment_id,body.prediction,working_data=working)
             local = (analytics.answer(df,version,question[:350])['answer']

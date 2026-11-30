@@ -304,10 +304,18 @@ def answer(frame: pd.DataFrame, version: int, project_id: str, question: str,
         return {'answer': text, 'facts': facts, 'analysis': {'operation': 'training_status'}}
     if MISSING_OVERVIEW.fullmatch(folded):
         missing = frame.isna().sum()
-        found = missing[missing > 0].sort_values(ascending=False, kind='stable').head(12)
+        affected = missing[missing > 0]
+        found = affected.sort_values(ascending=False, kind='stable').head(12)
+        total = len(affected)
+        shown = len(found)
         text = ', '.join(f'{column}: {count:,}' for column, count in found.items()) or 'none detected'
-        facts = {'missing_by_column': {name: int(count) for name, count in found.items()}}
-        return {'answer': f'Missing values by column: {text}.', 'facts': facts,
+        omitted = total - shown
+        coverage = (f' Showing {shown:,} of {total:,} affected columns; '
+                    f'{omitted:,} not shown (highest missing counts first).') if omitted else ''
+        facts = {'missing_by_column': {name: int(count) for name, count in found.items()},
+                 'affected_columns': total, 'shown_columns': shown, 'omitted_columns': omitted,
+                 'truncated': omitted > 0}
+        return {'answer': f'Missing values by column: {text}.{coverage}', 'facts': facts,
                 'analysis': {'operation': 'missingness_overview'}}
     follow = FOLLOW_UP.fullmatch(question)
     try:
