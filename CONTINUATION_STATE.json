@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
-    "parent_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
-    "previous_snapshot_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
-    "scope": "Finite precompiled runtime comparison; no admission or execution.",
+    "operation_id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
+    "parent_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
+    "previous_snapshot_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
+    "scope": "Finite b12864 admission preparation and no-go with existing controls.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
-      "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+      "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
     }
   },
   "product": {
@@ -146,15 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
+    "id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
     "status": "BLOCKED",
-    "scope": "Finite precompiled runtime comparison complete; b12864 preferred conditional candidate; custom compilation parked.",
-    "blocker": "New official b12864 has improved LLVM OpenMP provenance but dynamic loader remains reachable; alternative security/admission route not adopted, full rights and runtime bytes unverified.",
+    "scope": "b12864 precompiled admission preparation complete at source/design scope; no eligible execution route using existing controls.",
+    "blocker": "Upstream dynamic backend discovery and LoadLibraryW remain; existing JobObject/env/cwd/inventory controls do not independently prevent unapproved DLL loading or prove no-egress and listener settlement. Actual archive/model rights and identities held.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review exact precompiled b12864 candidate; separately authorise preparation of alternative controlled-loader admission route, preserving all original security and acceptance requirements. If unavailable, reject without acquisition. No automatic fallback.",
+    "next_action": "Review finite no-go. Supply existing independently supported eligible loader/no-egress enforcement and settlement evidence or explicitly choose distinct bounded engineering route preserving all requirements. Absent evidence/decision, park b12864; no acquisition, execution, repeated diagnostics or automatic fallback.",
     "after": [
-      "If credible exact security route established and approved, separately authorise bounded static archive intake with pinned metadata and rights review; no launch.",
-      "Preserve existing model, physical, D/G2/R06/Gate C/release gates; no self-attested credit."
+      "Only if credible existing mechanism established and separately approved, review exact admission and bounded static intake; no automatic launch.",
+      "Retain all physical, resource, model, D/G2/R06/Gate C/release holds; Core does not earn real LLM credit."
     ],
     "read": [
       {
@@ -328,6 +328,15 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
         "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
+      },
+      {
+        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
+        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
       }
     ],
     "last_functional_execution": {
@@ -1344,7 +1353,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Precompiled comparison fulfilled; no runtime adoption, acquisition, execution, compilation, CI or phase authority.",
+      "current_scope": "b12864 preparation fulfilled; no execution, acquisition, installation, host/security/evidence-method change, build, CI or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1364,7 +1373,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PRECOMPILED_B12864_CONDITIONAL_CUSTOM_BUILD_PARKED",
+      "current_disposition": "B12864_EXISTING_CONTROLS_NO_GO",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3236,31 +3245,66 @@
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "precompiled_runtime_admission": {
+      "status": "NO_GO_EXISTING_CONTROLS",
+      "receipt": {
+        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
+      },
+      "authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
+        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
+      },
+      "candidate": {
+        "repository": "ggml-org/llama.cpp",
+        "tag": "b12864",
+        "commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+        "asset_id": 812923316,
+        "name": "llama-b12864-bin-win-cpu-x64.zip",
+        "bytes": 25421270,
+        "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
+        "openmp": "LLVM_22_1_8_SOURCE_PROVENANCE_ONLY",
+        "loader": "DYNAMIC_UNADMITTED",
+        "rights": "UNRESOLVED",
+        "actual_bytes": "NOT_ACQUIRED",
+        "adopted": false
+      },
+      "custom_build": "PARKED_UNCHANGED",
+      "source_compatibility": "DOCUMENTED_ONLY",
+      "loader": "UNCONTROLLED_DISCOVERY_REACHABLE",
+      "offline": "INDEPENDENT_ENFORCEMENT_UNESTABLISHED",
+      "settlement": "INDEPENDENT_LISTENER_PROVIDER_UNESTABLISHED",
+      "rights": "NOT_ADMITTED",
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-PRECOMPILED-RUNTIME-COMPARISON-20261130",
+    "id": "P4-DLA-B12864-PRECOMPILED-ADMISSION-PREP-20261130",
     "state": "RECONCILED",
-    "starting_sha": "ab2dff04a2c720d7876181f3478f09a1c60b4c54",
-    "scope": "Public metadata/source comparison only; custom build parked.",
+    "starting_sha": "8eb99d520fabf4d6a04de5de9bfcffcd9b878595",
+    "scope": "Pinned source and public documentation review only; no product or workflow change.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
+      "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
-      "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
+      "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
+      "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Three docs/state paths only; no workflow or product changes.",
-    "recovery": "Read finite comparison and owner decision; no acquisition, activation or substitution.",
+    "expected_evidence": "Three docs/state paths only; existing controls, candidate and acceptance held.",
+    "recovery": "Read exact finite disposition. Do not acquire or launch; existing admissible enforcement/settlement evidence or distinct explicit owner route decision needed.",
     "reconcile_before_retry": false,
-    "outcome": "PRECOMPILED_B12864_PREFERRED_CONDITIONAL_NO_ADMISSION",
+    "outcome": "B12864_PREPARATION_COMPLETE_EXISTING_CONTROL_NO_GO",
     "receipt": {
-      "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
-      "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+      "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
     }
   },
   "authority": {
@@ -3611,6 +3655,19 @@
       "receipt": {
         "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
         "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      }
+    },
+    "precompiled_runtime_admission": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Exact b12864 route source/design review",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
+        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
       }
     }
   },
@@ -4007,6 +4064,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
         "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
+        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
       }
     ],
     "knowledge": [
@@ -4435,6 +4497,10 @@
       {
         "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
         "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
+      },
+      {
+        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
+        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
       }
     ],
     "archive": {
