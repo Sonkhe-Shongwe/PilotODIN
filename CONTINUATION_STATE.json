@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-LIQUID-HARNESS-20261130",
-    "parent_sha": "90511ea6bdcf117b9f1c9bbeb4925cf5dab0ddd1",
-    "previous_snapshot_sha": "90511ea6bdcf117b9f1c9bbeb4925cf5dab0ddd1",
-    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
+    "operation_id": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130",
+    "parent_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
+    "previous_snapshot_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
+    "scope": "Exact disarmed Liquid candidate scoped integrated synthetic source verification; no native, acquisition, activation or phase advancement.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-      "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+      "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+      "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
     }
   },
   "product": {
@@ -149,9 +149,9 @@
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
     "status": "BLOCKED",
     "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
-    "blocker": "Exact candidate integrated source-only checks using actual pinned legacy scorer/evaluator and V2 contract, plus staging-helper compile/import, outstanding. Direct sandbox clone DNS unavailable; scoped mock controls passed. Native acquisition/execution separately held.",
+    "blocker": "Scoped integrated source verification complete. Exact revision-associated licence/notice bytes and applicable owner eligibility remain unconfirmed; full unmocked transitive dependency imports and final exact execution admission require review. Native acquisition/execution separately held.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Complete exact detached candidate source-only integrated synthetic verification (no acquisition, no native/CI). Mirror exact blobs, run real pinned scorer and V2 contract against generated responses and mock host, verify staging imports and failure bounds; reconcile the result before any execution proposal.",
+    "next_action": "Advance to final exact Liquid development execution admission review: confirm immutable revision licence/notice association and applicable owner eligibility, verify full unmocked dependency imports when exact source access permits, bind final native safety/request/byte limits and disarmed one-use proposal. No repeat of completed scoped fixture tests unless a material source change; no acquisition or native execution without separate explicit authority.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -172,12 +172,12 @@
         "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
       },
       {
-        "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-        "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+        "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+        "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
       },
       {
-        "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
-        "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
+        "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
+        "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_1_2B.PROPOSED.json",
@@ -3433,10 +3433,10 @@
         },
         "rights": "CONDITIONAL_TEXT_REVIEWED_EXACT_ARTIFACT_ASSOCIATION_AND_USER_ELIGIBILITY_HELD",
         "native": "NOT_EXECUTED",
-        "harness": "SOURCE_IMPLEMENTED_DETACHED_PARTIAL_SYNTHETIC_VERIFICATION",
+        "harness": "SOURCE_IMPLEMENTED_SCOPED_INTEGRATED_VERIFICATION_PASS_NATIVE_HELD",
         "credit": 0,
         "harness_preparation": {
-          "state": "SOURCE_IMPLEMENTED_SCOPED_SYNTHETIC_PASS_INTEGRATED_VERIFICATION_HELD",
+          "state": "SCOPED_INTEGRATED_SYNTHETIC_VERIFICATION_PASS",
           "authority": {
             "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
             "blob_sha": "3b6835f80e24cf7ed23c350fb218c37154cd73d5",
@@ -3462,8 +3462,8 @@
             "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409"
           },
           "receipt": {
-            "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-            "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+            "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+            "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
           },
           "synthetic": {
             "unittest": [
@@ -3471,23 +3471,49 @@
               8
             ],
             "inline_host_driver": "PASS_MOCK_CONTROLS_ONLY",
-            "actual_scorer_contract": "NOT_EXECUTED",
-            "staging_helper_local_compile": "NOT_EXECUTED"
+            "actual_scorer_contract": "PASS_REAL_PINNED_MODULES_11_OF_11",
+            "staging_helper_local_compile": "PASS_EXACT_BLOB_AND_IMPORT_WITH_UNUSED_DEPENDENCY_DOUBLES",
+            "staging_controls": [
+              4,
+              4
+            ],
+            "original_evaluator_equivalence": [
+              3,
+              3
+            ],
+            "driver_simulation": [
+              5,
+              5
+            ],
+            "driver_initial_fixture_failure": [
+              3,
+              5
+            ],
+            "final_total": [
+              31,
+              31
+            ],
+            "full_unmocked_dependency_imports": "NOT_EXECUTED",
+            "native": "NOT_EXECUTED"
           },
           "native": "NOT_EXECUTED",
           "execution_authorised": false,
-          "credit": 0
+          "credit": 0,
+          "prior_verification_receipt": {
+            "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
+            "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+          }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-LIQUID-HARNESS-20261130",
+    "id": "P4-DLA-V2-LIQUID-INTEGRATED-SOURCE-VERIFY-20261130",
     "state": "RECONCILED",
-    "starting_sha": "6f52eee4d8fb3f141073ad5c05c5f229bb49e57b",
-    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
+    "starting_sha": "389f8986ccdc4f4dc2574fe2121c3d0390d7db3d",
+    "scope": "Exact disarmed Liquid candidate scoped integrated synthetic source verification; no native, acquisition, activation or phase advancement.",
     "intended_paths": [
-      "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
+      "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -3496,16 +3522,17 @@
       "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact detached candidate; generated unit checks, unchanged strict scorer, no native job.",
-    "recovery": "Reconcile actual branch and detached candidate; no activation or retry.",
+    "expected_evidence": "Exact candidate source identities, actual original scorer/V2 contract and generated synthetic comparison/driver controls only.",
+    "recovery": "No retry or activation; review separately held execution admission after this verified scoped result.",
     "reconcile_before_retry": false,
-    "outcome": "SOURCE_IMPLEMENTED_DETACHED_CANDIDATE_SCOPED_MOCK_SYNTHETIC_PASS_INTEGRATED_VERIFICATION_OUTSTANDING",
+    "outcome": "SCOPED_INTEGRATED_SOURCE_VERIFICATION_31_OF_31_FINAL_PASS_NATIVE_AND_FULL_DEPENDENCY_IMPORT_HELD",
     "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-      "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+      "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+      "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
     },
     "candidate_sha": "d7af59ef3fdae52c8dc366796092b2c42aff1976",
-    "candidate_tree": "81e95b12c44c87d251d693511c9fe51539d7396f"
+    "candidate_tree": "81e95b12c44c87d251d693511c9fe51539d7396f",
+    "prior_operation": "P4-DLA-V2-LIQUID-HARNESS-20261130"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4844,6 +4871,10 @@
       {
         "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
         "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
+      },
+      {
+        "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
+        "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
       }
     ],
     "archive": {
