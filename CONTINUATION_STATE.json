@@ -6,13 +6,13 @@
   },
   "checkpoint": {
     "operation_id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-    "parent_sha": "9a27d18f544d16af0c276a210f6a4962188aa0bc",
-    "previous_snapshot_sha": "9a27d18f544d16af0c276a210f6a4962188aa0bc",
-    "scope": "Exact wrapper repair and fresh preflight write-ahead; no execution yet.",
-    "state": "PREPARED",
+    "parent_sha": "ab014f279180f17e3da1c8e73324d122af9b7882",
+    "previous_snapshot_sha": "0ce9b8471707f90d3f7da04015ac9630382ad521",
+    "scope": "Reconcile successful 23/23 Windows toolchain observation and disarm exact activation; no admission.",
+    "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
+      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+      "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
     }
   },
   "product": {
@@ -147,14 +147,14 @@
   },
   "task": {
     "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-    "status": "PREPARED",
-    "scope": "Fresh one-use corrected R0 observation following full wrapper YAML validation.",
-    "blocker": "",
-    "next_action_kind": "EXECUTE",
-    "next_action": "Validate complete exact activation YAML and blob, publish single-file activation and reconcile/disarm; no replay.",
+    "status": "BLOCKED",
+    "scope": "Corrected Windows toolchain observation completed 23/23; exact metadata retained; toolchain and build admission remain ungranted.",
+    "blocker": "Toolchain licensing/use rights, complete exact input dependency closure, offline enforcement, overlay and output custody not yet bound. No build or acquisition authority.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Review 23/23 observation receipt; separately authorise consolidated admission preparation against exact observed tool identities, existing build specification, rights, dependency closure, offline boundary and custody. No execution.",
     "after": [
-      "Reconcile actual fresh attempt only if separately authorised; no automatic build or admission.",
-      "Toolchain rights, dependency closure and offline enforcement and all D/G2/R06/physical/release gates remain held."
+      "Review exact build-only input admission and scope; require separate explicit approval before acquisition or compilation.",
+      "D1/D2, physical R03, R06, G2, Gate C and release holds remain unchanged."
     ],
     "read": [
       {
@@ -289,6 +289,10 @@
       {
         "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
       }
     ],
     "last_functional_execution": {
@@ -1305,7 +1309,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact one-use wrapper repair and corrected preflight approved; other execution and phase holds remain.",
+      "current_scope": "One-use wrapper repair and observation fulfilled; no additional execution, acquisition, build, runtime or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1325,7 +1329,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "WRAPPER_REPAIR_ONE_USE_APPROVED_PREPARED",
+      "current_disposition": "WINDOWS_TOOLCHAIN_OBSERVED_23_OF_23_DISARMED_ADMISSION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3058,9 +3062,9 @@
           "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
         },
         "wrapper_repair": {
-          "status": "WRITE_AHEAD_PREPARED",
-          "activation": "APPROVED_ONE_USE",
-          "execution": "APPROVED_ONE_USE_OBSERVATION_ONLY",
+          "status": "SUCCESS_OBSERVED_ONLY_CONSUMED_DISARMED",
+          "activation": "CONSUMED_DISARMED",
+          "execution": "COMPLETED_SUCCESS_OBSERVATION_ONLY",
           "write_ahead": {
             "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
             "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
@@ -3078,14 +3082,33 @@
             "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_RESULT_46471422383.json",
             "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
           },
-          "new_credit": 0
+          "new_credit": 0,
+          "activation_sha": "ab014f279180f17e3da1c8e73324d122af9b7882",
+          "activation_workflow_blob": "6fc1c440be0e40b5317955593a2f724bb5e2279f",
+          "run_id": 46472409774,
+          "job_id": 142037503337,
+          "attempt": 1,
+          "job_count": 1,
+          "observations_completed": 23,
+          "observations_expected": 23,
+          "actual_host": {
+            "image_os": "win25-vs2026",
+            "image_version": "20261123.321.1",
+            "sdk": "10.0.26100.0",
+            "msvc": "14.52.37025"
+          },
+          "terminal_receipt": {
+            "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+            "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+          },
+          "rights": "NOT_ADMITTED"
         }
       }
     }
   },
   "operation": {
     "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "9a27d18f544d16af0c276a210f6a4962188aa0bc",
     "scope": "Wrapper repair and one unchanged corrected Windows toolchain observation job.",
     "intended_paths": [
@@ -3099,11 +3122,15 @@
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
     "expected_evidence": "One provider run/job attempt 1; reconcile actual bounded receipt, remove exact new workflow; no admission or acceptance credit.",
     "recovery": "Inspect actual head, activation, run and job before any action. No replay. If uncertain retain grant as potentially consumed; disarm safely with expected HEAD.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "receipt": {
-      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
-      "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
-    }
+      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+      "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+    },
+    "outcome": "SUCCESS_23_OF_23_OBSERVED_NOT_ADMITTED_CONSUMED_DISARMED",
+    "activation_sha": "ab014f279180f17e3da1c8e73324d122af9b7882",
+    "run_id": 46472409774,
+    "job_id": 142037503337
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3130,26 +3157,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-        "state": "APPROVED",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
-          "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
-        },
-        "scope": "One provider run/job attempt 1; reconcile actual bounded receipt, remove exact new workflow; no admission or acceptance credit.",
-        "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-        "reconcile_before_retry": true,
-        "reserved_operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
-        "write_ahead": {
-          "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
-          "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
-        }
       }
     ],
-    "consumed_disarmed_count": 105,
+    "consumed_disarmed_count": 106,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3170,20 +3180,21 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-CORRECTED-20261130",
+      "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
       "state": "CONSUMED_DISARMED",
-      "scope": "Fresh corrected one-use public Windows toolchain observation; no automatic retries.",
+      "scope": "Fresh repaired wrapper one-use public Windows toolchain observation; no automatic retries.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "eca4254ffc006e1d48a148ce8ffb65ba61bb64f0",
-        "anchor": "30-november-2026--owner-authorises-one-use-corrected-windows-toolchain-preflight"
+        "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
+        "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
       },
       "receipt": {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_RESULT_46471422383.json",
-        "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
       },
-      "outcome": "FAILED_ZERO_JOB_ACTIVATION_YAML_DEFECT_CONSUMED_DISARMED",
-      "run_id": 46471422383
+      "outcome": "SUCCESS_23_OF_23_OBSERVED_NOT_ADMITTED_CONSUMED_DISARMED",
+      "run_id": 46472409774,
+      "job_id": 142037503337
     },
     "paired_reconciliation": {
       "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
@@ -4223,6 +4234,10 @@
       {
         "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
         "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
       }
     ],
     "archive": {
