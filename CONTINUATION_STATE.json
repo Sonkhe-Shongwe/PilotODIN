@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-    "parent_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
-    "previous_snapshot_sha": "b1ee597080cd5a6b023fc9ef84cd66a3989ce727",
-    "scope": "Record issued one-use Linux validation and observed exact run/job; no replay.",
-    "state": "ISSUED",
+    "parent_sha": "dc9655e43e774225a574e47fdb13f14b1d39759a",
+    "previous_snapshot_sha": "dc9655e43e774225a574e47fdb13f14b1d39759a",
+    "scope": "Reconcile terminal Linux failure, preserve passing evidence and disarm one-use workflow.",
+    "state": "RECONCILED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
-      "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
-      "start_line": 2078,
-      "end_line": 2080
+      "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+      "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+      "start_line": 2082,
+      "end_line": 2084
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Exact Linux job in progress; terminal test evidence not yet available.",
-    "next_action_kind": "AGENT_RECONCILIATION",
-    "next_action": "Inspect exact run 46334559433 and Linux job 141571796457 attempt 1. Reconcile terminal result and disarm exact owned workflow; no replay, additional job or new credit without qualifying evidence.",
+    "blocker": "First intercepted Playwright browser execution command 182 failed after 66 focused tests, 1435 backend and 167 Node tests passed; raw JSON unavailable, exact browser cause unknown. Remaining five original browser groups and terminal receipt outstanding.",
+    "next_action_kind": "AGENT_PREPARATION",
+    "next_action": "Prepare smallest targeted intercepted browser reproduction/diagnostic using existing reviewed frontend dependency and Chrome scope with bounded structured failure categories and allowlisted test identities; inspect exact browser config/fixture and preserve sandbox, no real backend or model. Avoid a duplicate native build merely for intercepted browser reproduction. Fresh exact bounded execution scope needed before activation; retain original full Linux terminal acceptance, previous successful Windows and Linux evidence, no replay.",
     "after": [
       "Complete original Linux Stage A/B and final regression on exact authorised source, preserve Windows hosted PASS and resolve shared-source equivalence; reconcile/disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+        "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+        "start_line": 2082,
+        "end_line": 2084
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
@@ -2184,7 +2191,7 @@
       }
     },
     "focused_final_linux_binding": {
-      "status": "ISSUED_IN_PROGRESS",
+      "status": "TERMINAL_FAILURE_DISARMED",
       "operation_id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
       "candidate": "8c6d1c3e015dc16dc54a73d970d3846561568024",
       "tree": "fd15115d6a230f0cd15572ad94fea4c470aecb89",
@@ -2235,7 +2242,7 @@
         "apt_download_packages_max": 2,
         "apt_archive_bytes_each_max_after_download": 1048576
       },
-      "approval": "ISSUED_NO_REPLAY",
+      "approval": "CONSUMED_NO_REPLAY",
       "runs": 1,
       "verification": "1667 blob paths on both prior exact Linux and new candidate; seven changed paths only: two prior route/test corrections, coordinator focused gate, bounded failure identifier reporting, private pinned keyring, source/disposition binding pair. Manifest, original full functional regression and all reviewed dispositions except source/generation unchanged. Static source verification only; no actual collection, pytest, APT or runtime. All five historical detached entries verified from original exact tree; historical-only references retained.",
       "receipt": {
@@ -2262,12 +2269,95 @@
         "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
         "start_line": 2078,
         "end_line": 2080
+      },
+      "terminal_evidence": {
+        "run_id": 46334559433,
+        "job_id": 141571796457,
+        "attempt": 1,
+        "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+        "candidate": "8c6d1c3e015dc16dc54a73d970d3846561568024",
+        "tree": "fd15115d6a230f0cd15572ad94fea4c470aecb89",
+        "terminal": "FAILURE",
+        "functional_step_seconds": 758,
+        "artifacts": 0,
+        "apt": {
+          "status": "PASS",
+          "system_mode": "0777",
+          "private_keyring_pinned_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+          "nasm_sha256": "22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3",
+          "autoconf_archive_sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7",
+          "trust_limit": "No independent host attestation; private pinned-copy gate passed, original host mode remains 0777."
+        },
+        "wheel": {
+          "status": "PASS",
+          "bytes": 9939868,
+          "sha256": "4d8c723008340f277cb50b388970b9a9ff6e26413a9b67ac6e64838d64c14597",
+          "disposition_sha256": "385d423b0c88687d1173324df6aeff6afc844563079a4a1d83b2805e87454fbe"
+        },
+        "stage_a": {
+          "passed": 19
+        },
+        "focused": {
+          "collected": 66,
+          "passed": 66,
+          "marker": "C5_FOCUSED_FIXTURE_PASS 66",
+          "command": 86
+        },
+        "stage_b": "All preceding original Stage B operations returned successfully; terminal receipt absent. Counts in logs: 19 pytest execution groups, other mixed/font/frontend operations returned 0.",
+        "final": {
+          "historical_graph_inventory_writer_lease_compile": "PASS",
+          "backend": {
+            "passed": 1435,
+            "skipped": 6,
+            "errors": 0,
+            "command": 175,
+            "exit": 0,
+            "stdout_sha256": "94087854c68f0fa4f9668e5a8ce7094f1116f24dbe524ff39867f473f1704544"
+          },
+          "bundle_refusals": {
+            "passed": 3,
+            "command": 176
+          },
+          "node_contracts": {
+            "passed": 167,
+            "failed": 0,
+            "skipped": 0,
+            "command": 177
+          },
+          "rust_compile_execute": "PASS commands 178/179",
+          "chrome_credits": "PASS command 180",
+          "browser_collection": {
+            "key": "browser:intercepted",
+            "command": 181,
+            "exit": 0,
+            "stdout_sha256": "ea10fab4ed29f28242e120bcabfed8e1cc9e365bdda6c0d0ffc5e7e7f4127dc2"
+          },
+          "browser_execution": {
+            "key": "browser:intercepted",
+            "config": "frontend/playwright.c5-intercepted.config.ts",
+            "command": 182,
+            "exit": 1,
+            "stdout_sha256": "790eb9ccc6f9c77f9db0ebdfc787fc489ba713c3cc02331fd5e5aaf25cb0cf9d",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "cause": "UNKNOWN: Playwright JSON stored only in disposable scratch and not emitted or retained; no individual browser error or sandbox cause established."
+          },
+          "remaining": "Four P1 real HTTP selectors and P4 browser validation not reached."
+        },
+        "cleanup": "Failure path finally invoked owned scratch cleanup; original command failure propagated without cleanup exception, no terminal cleanup receipt. GitHub post-checkout and Complete job succeeded. Do not claim independent cleanup proof."
+      },
+      "terminal_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+        "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+        "start_line": 2082,
+        "end_line": 2084
       }
     }
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "6d16d15f13ce8a6fd8b1e2f5102ccbe8c1a96fc4",
     "scope": "Exact approved Linux-only corrected focused 66-case and original functional validation.",
     "intended_paths": [
@@ -2317,7 +2407,7 @@
     "activation_message": "ci(c5): execute corrected Linux focused and original validation [C5-HOSTED-LINUX-FOCUSED-FINAL-20261130]",
     "expected_evidence": "One Linux attempt-1 job, private pinned APT and source-built Pillow/graph/native receipts, exact 66-case collection/execution, original Stage A/B and final regression incl browser, cleanup; no Windows replay.",
     "recovery": "Inspect exact branch and run before any retry. No replay or replacement; disarm exact owned workflow on terminal reconciliation.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
     "prepared_sha": "b1ee597080cd5a6b023fc9ef84cd66a3989ce727",
     "workflow_blob": "b086b88baa1f7d77899ffb4f628dcea6d147a571",
@@ -2326,11 +2416,20 @@
     "attempt": 1,
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
-      "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
-      "start_line": 2078,
-      "end_line": 2080
-    }
+      "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+      "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+      "start_line": 2082,
+      "end_line": 2084
+    },
+    "outcome": "FOCUSED_66_AND_BACKEND_PASS_FIRST_INTERCEPTED_BROWSER_EXECUTION_FAIL_DISARMED",
+    "entries": [
+      {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+      }
+    ]
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2357,58 +2456,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-        "state": "ISSUED",
-        "source_sha": "8c6d1c3e015dc16dc54a73d970d3846561568024",
-        "scope": "Exact approved Linux-only corrected focused 66-case and original functional validation.",
-        "owner_authority_ref": {
-          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-          "blob_sha": "30d6605c4add821b55166acb3f8cf3ce3892b05c",
-          "anchor": "30-november--owner-approves-exact-corrected-linux-only-focused-and-final-execution",
-          "start_line": 2074,
-          "end_line": 2076
-        },
-        "reserved_operation": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-        "reconcile_before_retry": true,
-        "bounds": {
-          "jobs": 1,
-          "profiles": [
-            "ubuntu-24.04"
-          ],
-          "job_minutes_each": 100,
-          "aggregate_job_minutes": 100,
-          "source_build_seconds_each": 3240,
-          "build_process_seconds_each": 3300,
-          "remaining_functional_seconds_each": 2340,
-          "focused_collection_seconds": 180,
-          "focused_execution_seconds": 300,
-          "focused_time": "Within unchanged remaining functional cap; no extension",
-          "replacements": 0,
-          "transfer_retries_direct": 0,
-          "app_direct_gets": 83,
-          "app_direct_bytes": 283532096,
-          "builder_direct_gets_including_redirects": 10,
-          "builder_direct_archive_max_bytes": 38532016,
-          "conditional_chrome_gets": 4,
-          "conditional_chrome_max_bytes": 155231488,
-          "source_git_fetches": 2,
-          "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-          "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-          "apt_total_seconds": 240,
-          "apt_update_seconds_max": 180,
-          "apt_download_seconds_each_max": 60,
-          "apt_https_timeout_seconds": 15,
-          "apt_download_packages_max": 2,
-          "apt_archive_bytes_each_max_after_download": 1048576
-        },
-        "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
-        "run_id": 46334559433,
-        "attempt": 1
       }
     ],
-    "consumed_disarmed_count": 89,
+    "consumed_disarmed_count": 90,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -2429,25 +2479,18 @@
     ],
     "guards": "84 consumed/disarmed operation reservations; HDP initial complete failure, one conditional replacement each held with no eligible activation; zero pending jobs/operations. Both HTTP 200 declared lengths exceed reviewed Pillow pins, curl 63, no accepted archive or test. Prior conservative reserved totals plus HDP initial 525 GET/1222838302 body/589824 publisher, not actual usage. No cap/pin/rights/security change or replay. C1/C2 and OWNED_RESOURCE_ENABLED false; prior failures, cleanup uncertainty and owner-local unknowns retained. No owner/device, storage transfer, installer, release or phase advance.",
     "last_consumed": {
-      "id": "C5-HOSTED-LINUX-APT-20261130",
-      "scope": "One Linux-only job terminal backend errors, APT/build PASS, disarmed",
+      "id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
+      "scope": "Exact one-use Linux-only job; terminal browser failure, disarmed. No replay.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "b124aea3341241bd2edbe01fa96d814fd11c1423",
-        "anchor": "30-november--linux-apt-and-native-build-passed-final-backend-regression-errors",
-        "start_line": 2058,
-        "end_line": 2060
+        "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+        "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+        "start_line": 2082,
+        "end_line": 2084
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46334559433,
-      "sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
-      "status": "IN_PROGRESS",
-      "scope": "Exact approved Linux-only C5, one job 141571796457 attempt 1; focused 66 and original Stage A/B/final regression."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2604,6 +2647,7 @@
     ]
   },
   "remaining_risks": [
+    "Run 46334559433 failed at browser:intercepted execution; all 66 focused and 1435 backend tests passed; no raw Playwright report retained; root cause unknown. Private pinned APT keyring gate passed, system mode 0777 retained; not independent host attestation. No acceptance credit or replay.",
     "Focused 66-case gate, private hash-pinned APT keyring and original Linux final regression now bound in held candidate 8c6d1c3e015dc16dc54a73d970d3846561568024; static only. No fresh execution authority, runtime or credit. Historical-only detached references verified, generic live-path validator limitation remains.",
     "66-case focused regression prepared on 8ac3f2b; no retained verified Linux graph/actual built wheel, no run or new credit. Fresh exact bounded Linux scope required; no duplicate Windows replay.",
     "Linux 58 backend errors strongly correlate with 58 fixture uses and proven missing route; detached correction 8ac3f2b untested at runtime, shared product source change must be validated. Prior Windows receipt preserved.",
@@ -2722,6 +2766,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "9cadfaf02c48f42b3871e31a5632cbaf75a30622",
+        "anchor": "30-november--corrected-linux-backend-passed-first-browser-execution-failed",
+        "start_line": 2082,
+        "end_line": 2084
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
