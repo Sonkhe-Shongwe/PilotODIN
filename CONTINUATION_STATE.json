@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-B10344-LOADER-TOOLCHAIN-PREP-20261130",
-    "parent_sha": "68b975be4755c93916262e13a156cc24171125ca",
-    "previous_snapshot_sha": "68b975be4755c93916262e13a156cc24171125ca",
-    "scope": "Held two-file static backend overlay and R0 standard hosted toolchain evidence; no acquisition/execution.",
+    "operation_id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-PREP-20261130",
+    "parent_sha": "7e6979fc58c6eb5a6f0fddb2c0e9ec3767ab0925",
+    "previous_snapshot_sha": "7e6979fc58c6eb5a6f0fddb2c0e9ec3767ab0925",
+    "scope": "Exact disarmed Windows toolchain preflight draft and review; no acquisition or activation.",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
-      "blob_sha": "3f7e376377689f549b1af6a444b89b0dfb50d9fd"
+      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+      "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
     }
   },
   "product": {
@@ -146,16 +146,15 @@
     }
   },
   "task": {
-    "id": "P4-DLA-B10344-LOADER-TOOLCHAIN-PREP-20261130",
+    "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-PREP-20261130",
     "status": "BLOCKED",
-    "scope": "Inert exact source overlay drafted; public standard Windows compute eligible for R0 and published inventory pinned; no applied source or actual host verification.",
-    "blocker": "Actual licensed host/tool identities, source custody, exact rights, enforceable offline build/output custody and reviewed overlay adoption remain missing; no build/execution authorised.",
+    "scope": "One standard public Windows toolchain metadata preflight draft prepared outside workflow directory with two disarming guards.",
+    "blocker": "Exact preflight activation not authorised; actual host/tool identities and full rights/closure unbound.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Use existing independently verified licensed host inventory if available, otherwise separately scope one bounded standard public Windows preflight-only tool identity job (no acquisition, install, build or runtime); no workflow activation under this grant. Bind exact inputs/rights, offline boundary and output custody before build.",
+    "next_action": "Review exact inert draft and approve separately scoped one-use activation with exact write-ahead and matching workflow review; no acquisition, installation, build, model or runtime. No generic next or replay.",
     "after": [
-      "Review actual tool identity receipt and exact overlay adoption, bind source/rights/offline/output custody; separate build-only approval required, no runtime/model launch.",
-      "After qualifying build inventory reconcile existing Stage 1/evaluator, exact Granite pointer/notices and independent settlement before separately approved evaluation.",
-      "Package D, G2, R06, Gate C, physical and release holds remain."
+      "Reconcile actual tool receipt, provider outcome and one-use disarm; no self-attested admission or automatic build.",
+      "Bind exact inputs, rights, overlay, offline enforcement and output custody before separate build-only approval; all physical/Package D/G2/R06/release holds unchanged."
     ],
     "read": [
       {
@@ -164,7 +163,7 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e463806cc35c413311b16577d61f6079bfb1fefa"
+        "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md",
@@ -200,7 +199,7 @@
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "6db5700dbc8a59d2d1908fbbad197c3a7aceb826"
+        "blob_sha": "af1f7cd2d94314e0313d3fd1f295b8f0f8724c3f"
       },
       {
         "path": "docs/P4_E2_R06_READINESS_2026-11-30.md",
@@ -249,6 +248,14 @@
       {
         "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
         "blob_sha": "ba7f75534a450071fb4f7398fac7721375878690"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+        "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+        "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
       }
     ],
     "last_functional_execution": {
@@ -1265,7 +1272,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Loader hardening and R0 toolchain source/metadata preparation complete; no acquisition or execution.",
+      "current_scope": "Bounded preflight preparation fulfilled; exact workflow activation not authorised.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1285,7 +1292,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "STATIC_OVERLAY_DRAFT_R0_TOOLCHAIN_CANDIDATE_ACTUAL_INPUTS_HELD",
+      "current_disposition": "WINDOWS_TOOLCHAIN_PREFLIGHT_DRAFT_DISARMED_PENDING_EXACT_APPROVAL",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1320,6 +1327,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e463806cc35c413311b16577d61f6079bfb1fefa",
         "anchor": "30-november-2026--owner-authorises-loader-hardening-and-r0-windows-toolchain-preparation"
+      },
+      "windows_preflight_resumption_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
+        "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
       }
     },
     "windows_hosted_pass": {
@@ -2915,34 +2927,59 @@
       "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
+    },
+    "windows_toolchain_preflight": {
+      "status": "EXACT_DRAFT_HELD",
+      "receipt": {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+        "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
+      },
+      "draft": {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+        "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
+      },
+      "runner": "windows-2025-vs2026",
+      "job_count": 1,
+      "timeout_minutes": 5,
+      "script_seconds": 180,
+      "expected_rows": 23,
+      "max_rows": 24,
+      "max_file_bytes": 268435456,
+      "max_total_bytes": 1073741824,
+      "max_receipt_bytes": 24576,
+      "actual_host": null,
+      "rights": "UNRESOLVED",
+      "activation": "NOT_AUTHORISED",
+      "acquisition": "NOT_AUTHORISED",
+      "execution": "NOT_AUTHORISED",
+      "new_credit": 0
     }
   },
   "operation": {
-    "id": "P4-DLA-B10344-LOADER-TOOLCHAIN-PREP-20261130",
+    "id": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-PREP-20261130",
     "state": "RECONCILED",
-    "starting_sha": "68b975be4755c93916262e13a156cc24171125ca",
-    "scope": "Inert source overlay, published R0 runner metadata, existing held spec update.",
+    "starting_sha": "7e6979fc58c6eb5a6f0fddb2c0e9ec3767ab0925",
+    "scope": "Inert preflight source and exact review only.",
     "intended_paths": [
       "CONTINUATION_STATE.json",
-      "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
-      "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-      "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
+      "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+      "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "e463806cc35c413311b16577d61f6079bfb1fefa",
-      "anchor": "30-november-2026--owner-authorises-loader-hardening-and-r0-windows-toolchain-preparation"
+      "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
+      "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact six docs/patch paths; unchanged product/QA/workflows; no acquisition/CI/credit.",
-    "recovery": "Read receipt and exact patch/spec; no replay; distinct authority and actual inputs before execution.",
+    "expected_evidence": "Five documentation paths only; existing source/QA/workflows unchanged; no runs.",
+    "recovery": "Read exact held draft and receipt; no replay or activation without distinct scope.",
     "reconcile_before_retry": false,
-    "outcome": "EXACT_OVERLAY_DRAFT_R0_PUBLISHED_CANDIDATE_ACTUAL_TOOLCHAIN_HELD",
+    "outcome": "PREFLIGHT_DRAFT_PREPARED_DISARMED_NO_EXECUTION",
     "receipt": {
-      "path": "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
-      "blob_sha": "3f7e376377689f549b1af6a444b89b0dfb50d9fd"
+      "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+      "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
     }
   },
   "authority": {
@@ -2991,7 +3028,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "103 consumed/disarmed grants unchanged; runtime rights hold retained; inert overlay/host candidate held; no acquisition, apply/configure/build/test, CI, integration, evidence-method or phase authority.",
+    "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
       "id": "P4-DLA-B10344-ARCHIVE-INSPECTION-20261130",
       "state": "CONSUMED_DISARMED",
@@ -3226,6 +3263,19 @@
       "receipt": {
         "path": "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
         "blob_sha": "3f7e376377689f549b1af6a444b89b0dfb50d9fd"
+      }
+    },
+    "windows_toolchain_preflight_preparation": {
+      "state": "FULFILLED_PREPARATION_ONLY",
+      "scope": "Inert preflight source and review only",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
+        "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
+      },
+      "receipt": {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+        "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
       }
     }
   },
@@ -3582,6 +3632,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "e463806cc35c413311b16577d61f6079bfb1fefa",
         "anchor": "30-november-2026--owner-authorises-loader-hardening-and-r0-windows-toolchain-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
+        "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
       }
     ],
     "knowledge": [
@@ -3958,6 +4013,14 @@
       {
         "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
         "blob_sha": "ba7f75534a450071fb4f7398fac7721375878690"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_PREPARATION_2026-11-30.md",
+        "blob_sha": "237a961e21ed8391a30a90a264f07c1d7bf9b371"
+      },
+      {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+        "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
       }
     ],
     "archive": {
