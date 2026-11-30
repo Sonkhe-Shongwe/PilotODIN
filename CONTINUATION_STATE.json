@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-    "parent_sha": "141ef894abe82f95f33c5771f7de2d1482f5002a",
-    "previous_snapshot_sha": "141ef894abe82f95f33c5771f7de2d1482f5002a",
-    "scope": "Exact owner-approved one-use consolidated Linux execution reservation.",
-    "state": "PREPARED",
+    "parent_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+    "previous_snapshot_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+    "scope": "One-use exact full Linux activation observed; terminal result pending.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
-      "anchor": "30-november--owner-approves-corrected-consolidated-linux-validation",
-      "start_line": 2198,
-      "end_line": 2200
+      "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
+      "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
+      "start_line": 2202,
+      "end_line": 2204
     }
   },
   "product": {
@@ -133,17 +133,24 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
     "blocker": null,
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact approved full Linux workflow once using expected HEAD; reconcile terminal evidence and disarm, never replay.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Read exact run 46391137913 and job 141753584318 terminal evidence; reconcile full Linux terminal receipt or bounded failure evidence and cleanup; disarm exact activation. No replay or additional job.",
     "after": [
       "On exact owner approval execute only original full Linux profile once; reconcile/disarm, stop on failure.",
       "Adjudicate smallest qualifying Windows shared-source evidence against original acceptance before integration; no automatic replay.",
       "Integrate and close C5 only after qualifying original evidence, D remains separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
+        "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
+        "start_line": 2202,
+        "end_line": 2204
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
@@ -1315,7 +1322,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit one-use consolidated Linux execution approval only; all other restrictions remain.",
+      "current_scope": "Exact consolidated Linux job issued; only terminal reconciliation/disarm authorised, no further execution.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1762,7 +1769,7 @@
       }
     },
     "linux_corrected_consolidated": {
-      "status": "APPROVED_RESERVED_AWAITING_ISSUE",
+      "status": "ISSUED_OBSERVED_PENDING_TERMINAL",
       "operation_id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
       "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
       "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
@@ -1782,7 +1789,8 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute corrected original consolidated Linux validation [C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+        "activation_parent": "2f86aa0e8333706000c45a05c8e6e11f958aa698",
+        "activation_blob": "ae802579544cb6f486715e52aaa8600bcf9aef82"
       },
       "bounds": {
         "jobs": 1,
@@ -1816,8 +1824,8 @@
         "apt_archive_bytes_each_max_after_download": 1048576,
         "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration."
       },
-      "approval": "RESERVED_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": "Complete tree comparisons: exactly five QA paths changed against prior full Linux and exactly two QA harness paths against successful transition. Reverse-edit byte equality of original full driver after removing exact failure hook, and corrected full regression after removing exact failure reporter/marker and restoring disarm; exact helper/guard and reporter from 15/15 run, original full command set, original Stage A/B coordinator and focused 66 unchanged, original manifest, disposition identity-only rebind, original product/tests/configs/130 candidate workflows unchanged. Zero candidate runs; no fresh full runtime verification.",
       "qualification": "Full Linux preparation only. Windows shared-source equivalence assessed but not established; original full Linux terminal receipt still required. No credit or integration before qualifying evidence.",
       "preparation_authority_ref": {
@@ -1840,12 +1848,23 @@
         "anchor": "30-november--owner-approves-corrected-consolidated-linux-validation",
         "start_line": 2198,
         "end_line": 2200
+      },
+      "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+      "run_id": 46391137913,
+      "job_id": 141753584318,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
+        "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
+        "start_line": 2202,
+        "end_line": 2204
       }
     }
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "141ef894abe82f95f33c5771f7de2d1482f5002a",
     "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration.",
     "intended_paths": [
@@ -1896,7 +1915,20 @@
     "activation_message": "ci(c5): execute corrected original consolidated Linux validation [C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130]",
     "expected_evidence": "One attempt-1 Linux job; complete original Stage A/B, focused 66, PDFium/font/frontend/backend/Node/Rust and all original browser groups, corrected isolation marker, full terminal receipt or bounded failure evidence and cleanup.",
     "recovery": "Inspect exact branch commit and run before retry or disarm; no replay, replacement, extra job or Windows replay.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+    "prepared_sha": "2f86aa0e8333706000c45a05c8e6e11f958aa698",
+    "workflow_blob": "ae802579544cb6f486715e52aaa8600bcf9aef82",
+    "run_id": 46391137913,
+    "job_id": 141753584318,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
+      "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
+      "start_line": 2202,
+      "end_line": 2204
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -1926,7 +1958,7 @@
       },
       {
         "id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "owner_authority_ref": {
           "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
           "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
@@ -1937,7 +1969,7 @@
         "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration.",
         "source_sha": "d8d1439a085145cf80f05abe84a1a8f25330b974",
         "reserved_operation": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -1969,7 +2001,10 @@
           "apt_download_packages_max": 2,
           "apt_archive_bytes_each_max_after_download": 1048576,
           "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration."
-        }
+        },
+        "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
+        "run_id": 46391137913,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 96,
@@ -1991,7 +2026,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "96 consumed/disarmed approvals preserved; one exact reserved full Linux job only, attempt 1, no replay/retry/Windows replay, all other restrictions remain.",
+    "guards": "96 prior consumed approvals plus one issued one-use full Linux approval unavailable for replay. One exact run pending terminal reconciliation; no additional activation, retry, Windows replay, integration or phase advancement.",
     "last_consumed": {
       "id": "C5-P1-P4-TRANSITION-20261130",
       "scope": "Exact targeted P1 Export to P4 transition PASS 15/15; consumed/disarmed, no replay",
@@ -2004,7 +2039,17 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46391137913,
+      "sha": "727fc32a314619655e15898e9d2e687886b4549e",
+      "status": "IN_PROGRESS",
+      "scope": "Exact one-use corrected original full Linux profile; terminal reconciliation required.",
+      "job_id": 141753584318,
+      "attempt": 1,
+      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2240,6 +2285,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
+        "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
+        "start_line": 2202,
+        "end_line": 2204
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
