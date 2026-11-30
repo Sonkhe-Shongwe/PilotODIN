@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
-    "parent_sha": "8a42a3e2ee706f7bafd5e88277a5f21de50256c1",
-    "previous_snapshot_sha": "8a42a3e2ee706f7bafd5e88277a5f21de50256c1",
-    "scope": "Held targeted final integration draft prepared; no activation or execution.",
-    "state": "RECONCILED",
+    "parent_sha": "011ab5f889d061073b1db5bc9659f7bbd411ba64",
+    "previous_snapshot_sha": "011ab5f889d061073b1db5bc9659f7bbd411ba64",
+    "scope": "Write-ahead reservation of exact approved targeted integration attempt, no activation yet.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
       "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
@@ -130,16 +130,21 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "Targeted exact combined-source integration batch prepared in held draft; separate owner execution approval required. Original C5 row 8 remains open; promotion conditional authority already recorded.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain separate exact owner approval for one attempt-1 Linux targeted final integration job bound to held draft dd185d574955083a10874ad2d881fcde35b8e06c, combined source 37bb934ae3d4c4fc330903c042cb0dca10a7886e, immutable harness d8d1439a085145cf80f05abe84a1a8f25330b974, and exact finite bounds. No automatic retry. After terminal qualification, use already granted conditional promotion authority; no P5 or release.",
+    "blocker": null,
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact approved one-use workflow by replacing single write-ahead placeholder with actual PREPARED checkpoint SHA; change only workflow path. Observe exact run and job, never retry or replay. Reconcile and disarm after terminal evidence.",
     "after": [
       "After exact owner approval, publish fresh write-ahead operation and one-use activation only if all pins/trigger/bounds match. Verify actual job, reconcile terminal evidence and disarm without retry.",
       "If all eight original rows qualify, promote exact reviewed combined source while preserving later live operational docs and close C5; otherwise record concrete blocker."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+        "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
+      },
       {
         "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
         "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
@@ -1388,7 +1393,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit conditional final promotion authority active; targeted batch preparation complete. No CI without separate exact approval. No phase/release.",
+      "current_scope": "Explicit owner resumption for one exact targeted final integration attempt only; conditional promotion after qualifying evidence; no other execution, retry, phase or release.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -2235,7 +2240,7 @@
       }
     },
     "targeted_final_integration": {
-      "status": "HELD_DRAFT_NOT_APPROVED_NOT_EXECUTED",
+      "status": "APPROVED_PREPARED",
       "operation_id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
       "candidate": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
       "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
@@ -2287,32 +2292,70 @@
         "activation_message": "ci(c5): targeted exact combined integration validation [C5-TARGETED-FINAL-INTEGRATION-20261130]",
         "write_ahead_placeholder": "WRITE_AHEAD_COMMIT_REQUIRED_AFTER_APPROVAL"
       },
-      "approval": "REQUIRED_SEPARATE_EXACT",
-      "runs": 0
+      "approval": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+        "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
+      },
+      "runs": 0,
+      "attempt": 1,
+      "prepared_from": "011ab5f889d061073b1db5bc9659f7bbd411ba64"
     }
   },
   "operation": {
     "id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "8a42a3e2ee706f7bafd5e88277a5f21de50256c1",
-    "scope": "Prepare exact disarmed targeted final integration batch, no execution.",
+    "state": "PREPARED",
+    "starting_sha": "011ab5f889d061073b1db5bc9659f7bbd411ba64",
+    "scope": "One attempt-1 targeted Ubuntu 24.04 job; exact approved draft, candidate, harness and finite bounds only. No replay, retry or replacement.",
     "intended_paths": [
-      "docs/C5_TARGETED_FINAL_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-      "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-      "CONTINUATION_STATE.json"
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
-      "anchor": "30-november-2026--owner-approves-conditional-final-c5-integration-and-closure"
+      "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+      "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
     },
-    "expected_evidence": "Held draft, exact combined source and harness pins, finite bounds, explicit separate CI approval required.",
-    "recovery": "Read exact held draft and receipt; no activation without separate owner approval or replay of historical approvals.",
-    "reconcile_before_retry": false,
-    "outcome": "HELD_DRAFT_PREPARED; NO CI; NO PROMOTION",
-    "receipt": {
-      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-      "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
+    "expected_evidence": "One Linux job attempt 1 with exact checkout and C5_TARGET_INTEGRATION_TERMINAL receipt; observed terminal result, cleanup and exact workflow disarm.",
+    "recovery": "Observe actual branch/ref, exact activation workflow and run/job before any further action. Never replay uncertain or consumed approval; no retry. Bind exact PREPARED checkpoint as activation parent. Reconcile terminal logs and disarm.",
+    "reconcile_before_retry": true,
+    "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "harness_sha": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "draft": {
+      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+      "blob_sha": "dd185d574955083a10874ad2d881fcde35b8e06c"
+    },
+    "activation_message": "ci(c5): targeted exact combined integration validation [C5-TARGETED-FINAL-INTEGRATION-20261130]",
+    "attempt": 1,
+    "bounds": {
+      "jobs": 1,
+      "profiles": [
+        "ubuntu-24.04"
+      ],
+      "job_minutes": 100,
+      "driver_seconds": 5580,
+      "source_build_seconds": 3240,
+      "build_process_seconds": 3300,
+      "postbuild_seconds": 2340,
+      "replacements": 0,
+      "transfer_retries_direct": 0,
+      "application_direct_gets": 77,
+      "application_direct_bytes": 126400985,
+      "application_archive_uses": 80,
+      "application_accepted_max_bytes": 165099497,
+      "builder_direct_gets_including_redirects": 10,
+      "builder_direct_archive_max_bytes": 38532016,
+      "conditional_chrome_gets": 4,
+      "conditional_chrome_max_bytes": 155231488,
+      "source_git_fetches": 2,
+      "checkout_actions": 2,
+      "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+      "apt_total_seconds": 240,
+      "apt_update_seconds_max": 180,
+      "apt_download_seconds_each_max": 60,
+      "apt_https_timeout_seconds": 15,
+      "apt_download_packages_max": 2,
+      "apt_archive_bytes_each_max_after_download": 1048576,
+      "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
     }
   },
   "authority": {
@@ -2340,6 +2383,55 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
+        "state": "RESERVED",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+          "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
+        },
+        "scope": "One attempt-1 targeted Ubuntu 24.04 job; exact approved draft, candidate, harness and finite bounds only. No replay, retry or replacement.",
+        "reserved_operation": "C5-TARGETED-FINAL-INTEGRATION-20261130",
+        "reconcile_before_retry": true,
+        "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+        "draft": {
+          "path": "docs/C5_TARGETED_FINAL_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
+          "blob_sha": "dd185d574955083a10874ad2d881fcde35b8e06c"
+        },
+        "bounds": {
+          "jobs": 1,
+          "profiles": [
+            "ubuntu-24.04"
+          ],
+          "job_minutes": 100,
+          "driver_seconds": 5580,
+          "source_build_seconds": 3240,
+          "build_process_seconds": 3300,
+          "postbuild_seconds": 2340,
+          "replacements": 0,
+          "transfer_retries_direct": 0,
+          "application_direct_gets": 77,
+          "application_direct_bytes": 126400985,
+          "application_archive_uses": 80,
+          "application_accepted_max_bytes": 165099497,
+          "builder_direct_gets_including_redirects": 10,
+          "builder_direct_archive_max_bytes": 38532016,
+          "conditional_chrome_gets": 4,
+          "conditional_chrome_max_bytes": 155231488,
+          "source_git_fetches": 2,
+          "checkout_actions": 2,
+          "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+          "apt_total_seconds": 240,
+          "apt_update_seconds_max": 180,
+          "apt_download_seconds_each_max": 60,
+          "apt_https_timeout_seconds": 15,
+          "apt_download_packages_max": 2,
+          "apt_archive_bytes_each_max_after_download": 1048576,
+          "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
+        },
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 98,
@@ -2361,7 +2453,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "98 consumed/disarmed approvals unchanged. Held targeted draft is not approved for execution; conditional final promotion only if original row 8 qualifies.",
+    "guards": "98 prior approvals consumed/disarmed; one exact targeted validation approval RESERVED. No retry, phase advance or release. Conditional promotion after qualifying evidence only.",
     "last_consumed": {
       "id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
       "scope": "Exact matching Windows full PASS, one attempt, consumed/disarmed; no replay.",
@@ -2606,6 +2698,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+        "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "3381df1686d676b5f7c45ac0e929586caf188d23",
