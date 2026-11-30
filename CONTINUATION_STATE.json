@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-    "parent_sha": "6d16d15f13ce8a6fd8b1e2f5102ccbe8c1a96fc4",
-    "previous_snapshot_sha": "6d16d15f13ce8a6fd8b1e2f5102ccbe8c1a96fc4",
-    "scope": "Explicit owner approval and exact one-use Linux write-ahead reservation; no activation.",
-    "state": "PREPARED",
+    "parent_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+    "previous_snapshot_sha": "b1ee597080cd5a6b023fc9ef84cd66a3989ce727",
+    "scope": "Record issued one-use Linux validation and observed exact run/job; no replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "30d6605c4add821b55166acb3f8cf3ce3892b05c",
-      "anchor": "30-november--owner-approves-exact-corrected-linux-only-focused-and-final-execution",
-      "start_line": 2074,
-      "end_line": 2076
+      "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
+      "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
+      "start_line": 2078,
+      "end_line": 2080
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "None for the exact approved activation; runtime verification pending.",
-    "next_action_kind": "AGENT_EXECUTION",
-    "next_action": "Verify exact PREPARED HEAD and publish one-use Linux activation once; reconcile exact run before retry and disarm at terminal.",
+    "blocker": "Exact Linux job in progress; terminal test evidence not yet available.",
+    "next_action_kind": "AGENT_RECONCILIATION",
+    "next_action": "Inspect exact run 46334559433 and Linux job 141571796457 attempt 1. Reconcile terminal result and disarm exact owned workflow; no replay, additional job or new credit without qualifying evidence.",
     "after": [
       "Complete original Linux Stage A/B and final regression on exact authorised source, preserve Windows hosted PASS and resolve shared-source equivalence; reconcile/disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
+        "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
+        "start_line": 2078,
+        "end_line": 2080
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "30d6605c4add821b55166acb3f8cf3ce3892b05c",
@@ -2177,7 +2184,7 @@
       }
     },
     "focused_final_linux_binding": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "operation_id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
       "candidate": "8c6d1c3e015dc16dc54a73d970d3846561568024",
       "tree": "fd15115d6a230f0cd15572ad94fea4c470aecb89",
@@ -2193,8 +2200,9 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute corrected Linux focused and original validation [C5-HOSTED-LINUX-FOCUSED-FINAL-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED",
-        "trigger": "One non-force push attempt 1, exact before/after/message, Linux only"
+        "activation_parent": "b1ee597080cd5a6b023fc9ef84cd66a3989ce727",
+        "trigger": "One non-force push attempt 1, exact before/after/message, Linux only",
+        "activation_blob": "b086b88baa1f7d77899ffb4f628dcea6d147a571"
       },
       "bounds": {
         "jobs": 1,
@@ -2227,8 +2235,8 @@
         "apt_download_packages_max": 2,
         "apt_archive_bytes_each_max_after_download": 1048576
       },
-      "approval": "GRANTED_EXACT_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": "1667 blob paths on both prior exact Linux and new candidate; seven changed paths only: two prior route/test corrections, coordinator focused gate, bounded failure identifier reporting, private pinned keyring, source/disposition binding pair. Manifest, original full functional regression and all reviewed dispositions except source/generation unchanged. Static source verification only; no actual collection, pytest, APT or runtime. All five historical detached entries verified from original exact tree; historical-only references retained.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -2243,12 +2251,23 @@
         "anchor": "30-november--owner-approves-exact-corrected-linux-only-focused-and-final-execution",
         "start_line": 2074,
         "end_line": 2076
+      },
+      "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+      "run_id": 46334559433,
+      "job_id": 141571796457,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
+        "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
+        "start_line": 2078,
+        "end_line": 2080
       }
     }
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "6d16d15f13ce8a6fd8b1e2f5102ccbe8c1a96fc4",
     "scope": "Exact approved Linux-only corrected focused 66-case and original functional validation.",
     "intended_paths": [
@@ -2298,7 +2317,20 @@
     "activation_message": "ci(c5): execute corrected Linux focused and original validation [C5-HOSTED-LINUX-FOCUSED-FINAL-20261130]",
     "expected_evidence": "One Linux attempt-1 job, private pinned APT and source-built Pillow/graph/native receipts, exact 66-case collection/execution, original Stage A/B and final regression incl browser, cleanup; no Windows replay.",
     "recovery": "Inspect exact branch and run before any retry. No replay or replacement; disarm exact owned workflow on terminal reconciliation.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+    "prepared_sha": "b1ee597080cd5a6b023fc9ef84cd66a3989ce727",
+    "workflow_blob": "b086b88baa1f7d77899ffb4f628dcea6d147a571",
+    "run_id": 46334559433,
+    "job_id": 141571796457,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
+      "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
+      "start_line": 2078,
+      "end_line": 2080
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2328,7 +2360,7 @@
       },
       {
         "id": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "8c6d1c3e015dc16dc54a73d970d3846561568024",
         "scope": "Exact approved Linux-only corrected focused 66-case and original functional validation.",
         "owner_authority_ref": {
@@ -2339,7 +2371,7 @@
           "end_line": 2076
         },
         "reserved_operation": "C5-HOSTED-LINUX-FOCUSED-FINAL-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -2370,7 +2402,10 @@
           "apt_https_timeout_seconds": 15,
           "apt_download_packages_max": 2,
           "apt_archive_bytes_each_max_after_download": 1048576
-        }
+        },
+        "activation_sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+        "run_id": 46334559433,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 89,
@@ -2405,7 +2440,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46334559433,
+      "sha": "50f038d01a62bcc159955c754a4c99afbfc4397c",
+      "status": "IN_PROGRESS",
+      "scope": "Exact approved Linux-only C5, one job 141571796457 attempt 1; focused 66 and original Stage A/B/final regression."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -2680,6 +2722,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "decbe1f31f9c48f6adfa690c67c83da6fcce582e",
+        "anchor": "30-november--approved-corrected-linux-only-validation-issued-and-observed",
+        "start_line": 2078,
+        "end_line": 2080
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "30d6605c4add821b55166acb3f8cf3ce3892b05c",
