@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-DLA-V2-LIQUID-1-2B-PREPARATION-20261130",
-    "parent_sha": "b5723e1b9ea9c7ce080c09268dbac890a61a6c06",
-    "previous_snapshot_sha": "d1a337d35e5e41241451ddb2bdbc36682d481cd9",
-    "scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
-    "state": "RECONCILED",
+    "operation_id": "P4-DLA-V2-LIQUID-HARNESS-20261130",
+    "parent_sha": "6f52eee4d8fb3f141073ad5c05c5f229bb49e57b",
+    "previous_snapshot_sha": "6f52eee4d8fb3f141073ad5c05c5f229bb49e57b",
+    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
+    "state": "PREPARED",
     "receipt": {
       "path": "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
       "blob_sha": "2e96bb24a507a35facf2905440b51cb7941df684"
@@ -147,11 +147,11 @@
   },
   "task": {
     "id": "P4-DLA-V2-LIQUID-1-2B-HARNESS",
-    "status": "BLOCKED",
-    "scope": "Liquid candidate metadata and finite proposed comparison recorded; executable driver, exact fixtures, rights and cleanup preparation pending.",
-    "blocker": "No native grant. Revision-associated licence/notice identity and applicable owner eligibility held; candidate-specific driver, held-out fixture/scorer mapping and corrected owned cleanup not yet tested. Prior Granite cap insufficient.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Authorise one finite source-only Liquid 1.2B harness preparation with exact original and improved fixture/scorer binding, bounded acquisition/loopback budgets, fail-closed owned cleanup and synthetic tests; resolve applicable licence eligibility/notice association. Then separately authorise one exact native acquisition/evaluation. No replay or automatic next model.",
+    "status": "PREPARED",
+    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
+    "blocker": "",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Prepare detached QA harness and run local synthetic checks, verify exact candidate and publish disarmed checkpoint.",
     "after": [
       "Compare raw vs improved intelligence and measured memory separately; no grade substitution.",
       "No production integration, policy change, phase advance or physical acceptance before applicable evidence."
@@ -1202,7 +1202,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Liquid 1.2B read-only metadata and proposal preparation reconciled; executable candidate preparation and native execution remain held pending explicit scope.",
+      "current_scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1222,7 +1222,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIQUID_1_2B_POINTER_VERIFIED_PROPOSAL_HELD",
+      "current_disposition": "LIQUID_HARNESS_SOURCE_ONLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3434,34 +3434,40 @@
         "rights": "CONDITIONAL_TEXT_REVIEWED_EXACT_ARTIFACT_ASSOCIATION_AND_USER_ELIGIBILITY_HELD",
         "native": "NOT_EXECUTED",
         "harness": "NOT_IMPLEMENTED",
-        "credit": 0
+        "credit": 0,
+        "harness_preparation": {
+          "state": "PREPARED",
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "3b6835f80e24cf7ed23c350fb218c37154cd73d5",
+            "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
+          },
+          "prior_receipt": {
+            "path": "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
+            "blob_sha": "2e96bb24a507a35facf2905440b51cb7941df684"
+          }
+        }
       }
     }
   },
   "operation": {
-    "id": "P4-DLA-V2-LIQUID-1-2B-PREPARATION-20261130",
-    "state": "RECONCILED",
-    "starting_sha": "d1a337d35e5e41241451ddb2bdbc36682d481cd9",
-    "scope": "Finite Liquid 1.2B metadata, licence, runtime source compatibility and bounded evaluation proposal; no acquisition or native execution.",
+    "id": "P4-DLA-V2-LIQUID-HARNESS-20261130",
+    "state": "PREPARED",
+    "starting_sha": "6f52eee4d8fb3f141073ad5c05c5f229bb49e57b",
+    "scope": "Liquid 1.2B isolated driver, strict/improved/held-out evaluation and Windows owned cleanup source preparation and generated synthetic verification only.",
     "intended_paths": [
-      "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
-      "docs/P4_DLA_V2_LIQUID_1_2B.PROPOSED.json",
+      "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
-      "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
+      "blob_sha": "3b6835f80e24cf7ed23c350fb218c37154cd73d5",
+      "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
     },
     "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "expected_evidence": "Exact publisher metadata, runtime-source references, conditional rights, finite disarmed comparison proposal and unresolved pre-use gates.",
-    "recovery": "Verify exact HEAD and prepared documents; no retry or activation.",
-    "reconcile_before_retry": false,
-    "receipt": {
-      "path": "docs/P4_DLA_V2_LIQUID_1_2B_PREPARATION_2026-11-30.md",
-      "blob_sha": "2e96bb24a507a35facf2905440b51cb7941df684"
-    },
-    "outcome": "LIQUID_POINTER_AND_PUBLISHER_COMPARISON_VERIFIED_DISARMED_PROPOSAL_RIGHTS_AND_HARNESS_HELD"
+    "expected_evidence": "Exact detached candidate; generated unit checks, unchanged strict scorer, no native job.",
+    "recovery": "Reconcile actual branch and detached candidate; no activation or retry.",
+    "reconcile_before_retry": true
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4298,6 +4304,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
         "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "3b6835f80e24cf7ed23c350fb218c37154cd73d5",
+        "anchor": "30-november-2026--owner-authorises-liquid-12b-harness-preparation"
       }
     ],
     "knowledge": [
