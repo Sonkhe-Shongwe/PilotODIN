@@ -6,16 +6,16 @@
   },
   "checkpoint": {
     "operation_id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
-    "parent_sha": "ad00aa57639d14ce7f9a34030fa745464a11921e",
-    "previous_snapshot_sha": "ad00aa57639d14ce7f9a34030fa745464a11921e",
-    "scope": "Reserve owner-approved exact one-use full Linux focused and original validation.",
-    "state": "PREPARED",
+    "parent_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
+    "previous_snapshot_sha": "87f7583f4652683d224cd3a6bced269a5d2ecfd6",
+    "scope": "Record exact one-use full Linux activation and observed run/job; no replay.",
+    "state": "ISSUED",
     "receipt": {
       "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-      "blob_sha": "9f5df77bb1717c11dd2ff159e7adfc8dff0af847",
-      "anchor": "30-november--owner-approves-exact-environment-corrected-full-linux-validation",
-      "start_line": 2130,
-      "end_line": 2132
+      "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
+      "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
+      "start_line": 2134,
+      "end_line": 2136
     }
   },
   "product": {
@@ -133,16 +133,23 @@
   },
   "task": {
     "id": "C5-DEV-VM-01-S2-PREUSE-AND-OVERLAY-20261128",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Fixed C5 milestone 2 under adopted temporary independent-profile mandate; original acceptance unchanged.",
-    "blocker": "None for exact approved execution; full Linux terminal result and Windows source equivalence remain outstanding.",
-    "next_action_kind": "AGENT_EXECUTION",
-    "next_action": "Activate exact full Linux candidate once from verified PREPARED HEAD and held draft; observe run, reconcile and disarm. No Windows replay, extra job or retry.",
+    "blocker": "Exact full Linux validation issued; terminal result not reconciled. Windows shared-source equivalence remains open.",
+    "next_action_kind": "AGENT_RECONCILIATION",
+    "next_action": "Inspect exact run 46367451704 and Linux job 141676330015 attempt 1; reconcile terminal receipt or failure, disarm workflow and adjudicate shared-source equivalence before awarding acceptance. No replay, replacement or additional jobs.",
     "after": [
       "Complete original Linux Stage A/B and final regression on exact authorised source, preserve Windows hosted PASS and resolve shared-source equivalence; reconcile/disarm.",
       "Milestone 3: correct demonstrated failures, integrate only qualifying authorised evidence and formally close original eight C5 rows; D separate."
     ],
     "read": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
+        "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
+        "start_line": 2134,
+        "end_line": 2136
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "9f5df77bb1717c11dd2ff159e7adfc8dff0af847",
@@ -2809,7 +2816,7 @@
       }
     },
     "linux_environment_final_binding": {
-      "status": "APPROVED_PREPARED",
+      "status": "ISSUED_IN_PROGRESS",
       "operation_id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
       "candidate": "d7f205a2eac9c57b04e759330a0d61e214abf327",
       "parent": "8c6d1c3e015dc16dc54a73d970d3846561568024",
@@ -2827,7 +2834,8 @@
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
         "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
         "activation_message": "ci(c5): execute environment-corrected Linux focused and original validation [C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130]",
-        "activation_parent": "AFTER_APPROVAL_EXACT_WRITE_AHEAD_SHA_REQUIRED"
+        "activation_parent": "87f7583f4652683d224cd3a6bced269a5d2ecfd6",
+        "activation_blob": "f79e7a871b1351749b2bc5e7d8c3cce9e395e7a4"
       },
       "bounds": {
         "jobs": 1,
@@ -2860,8 +2868,8 @@
         "apt_download_packages_max": 2,
         "apt_archive_bytes_each_max_after_download": 1048576
       },
-      "approval": "GRANTED_EXACT_ONE_USE",
-      "runs": 0,
+      "approval": "ISSUED_NO_REPLAY",
+      "runs": 1,
       "verification": "Exact three-path diff against previous full Linux candidate: regression blob matches successful diagnostic, only source/disposition pins otherwise changed; manifest and reviewed profile decisions unchanged. Windows PASS retained at e600961a2b60f3755215726a80c934ebc043c4a6; nine-path difference includes earlier shared route/test correction, equivalence adjudication remains open. New full runtime unverified.",
       "receipt": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
@@ -2876,12 +2884,23 @@
         "anchor": "30-november--owner-approves-exact-environment-corrected-full-linux-validation",
         "start_line": 2130,
         "end_line": 2132
+      },
+      "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
+      "run_id": 46367451704,
+      "job_id": 141676330015,
+      "attempt": 1,
+      "execution_receipt": {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
+        "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
+        "start_line": 2134,
+        "end_line": 2136
       }
     }
   },
   "operation": {
     "id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "ad00aa57639d14ce7f9a34030fa745464a11921e",
     "scope": "Owner-approved exact original focused and full Linux validation; no Windows replay or retries.",
     "intended_paths": [
@@ -2931,7 +2950,20 @@
     "activation_message": "ci(c5): execute environment-corrected Linux focused and original validation [C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130]",
     "expected_evidence": "One Linux attempt-1 job, original Stage A/B, focused regression and all final test predicates including six browser selectors; exact terminal receipt or failure and cleanup.",
     "recovery": "Reconcile exact activation and run before any further execution; no replay or replacement; disarm on terminal.",
-    "reconcile_before_retry": false
+    "reconcile_before_retry": true,
+    "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
+    "prepared_sha": "87f7583f4652683d224cd3a6bced269a5d2ecfd6",
+    "workflow_blob": "f79e7a871b1351749b2bc5e7d8c3cce9e395e7a4",
+    "run_id": 46367451704,
+    "job_id": 141676330015,
+    "attempt": 1,
+    "receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
+      "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
+      "start_line": 2134,
+      "end_line": 2136
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2961,7 +2993,7 @@
       },
       {
         "id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "d7f205a2eac9c57b04e759330a0d61e214abf327",
         "scope": "Owner-approved exact original focused and full Linux validation; no Windows replay or retries.",
         "owner_authority_ref": {
@@ -2972,7 +3004,7 @@
           "end_line": 2132
         },
         "reserved_operation": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
-        "reconcile_before_retry": false,
+        "reconcile_before_retry": true,
         "bounds": {
           "jobs": 1,
           "profiles": [
@@ -3003,7 +3035,10 @@
           "apt_https_timeout_seconds": 15,
           "apt_download_packages_max": 2,
           "apt_archive_bytes_each_max_after_download": 1048576
-        }
+        },
+        "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
+        "run_id": 46367451704,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 93,
@@ -3025,7 +3060,7 @@
       "release",
       "replay of consumed or uncertain approval"
     ],
-    "guards": "93 consumed/disarmed reservations; no pending runs/operations. HDP conditional replacements held, prior failures and bounds retained. C1/C2 and OWNED_RESOURCE_ENABLED false. No owner-device, storage transfer, installer, release or phase advance.",
+    "guards": "93 prior consumed/disarmed reservations; current full Linux validation issued, one pending run, no replay. HDP conditional replacements held. All prior failures and limits retained. C1/C2 and OWNED_RESOURCE_ENABLED false. No owner-device, storage transfer, installer, release or phase advance.",
     "last_consumed": {
       "id": "C5-HOSTED-INTERCEPTED-ENVIRONMENT-DIAGNOSTIC-20261130",
       "scope": "32/32 diagnostic success, consumed/disarmed, no acceptance substitution",
@@ -3038,7 +3073,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46367451704,
+      "sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
+      "status": "IN_PROGRESS",
+      "scope": "Exact owner-approved full Linux original focused and final validation, one Linux job 141676330015 attempt 1."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -3333,6 +3375,13 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
+        "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
+        "start_line": 2134,
+        "end_line": 2136
+      },
       {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "9f5df77bb1717c11dd2ff159e7adfc8dff0af847",
