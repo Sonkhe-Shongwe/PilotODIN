@@ -1,6 +1,6 @@
 name: P4 Liquid 1.2B parity-corrected one-use development proposal
 
-# Exact owner-approved corrected one-use activation. Bound to write-ahead parent and attempt 1.
+# DISARMED after independently observed exact run and job; historical activation retained in Git.
 on:
   push:
     branches:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   liquid-development:
-    if: ${{ github.event_name == 'push' && github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.run_attempt == 1 && github.event.before == '6472ef9632f4a073d1abd25bdce524b9a85c2895' && github.event.head_commit.message == 'P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130 owner approved corrected exact metadata-first native evaluation' }}
+    if: ${{ false }} # One-use approval issued to run 46520456342 attempt 1; never replay.
     runs-on: windows-2025-vs2026
     timeout-minutes: 30
     steps:
