@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Owner-authorised one-use persistent autonomous validation](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-one-persistent-autonomous-validation) prepared. Prior candidate 3774b5f; targeted synthetic owned HTTP, backend and frontend compilation, promotion only on verified pass. No native/model/CPU/installer, retry or acceptance changes.
+**Current routing:** [Exact one-use persistent autonomous validation](docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json) prepared: 9bac0e2 and da35086; 19 admission + 79 backend and four frontend witness checks. No native/model/browser/CPU/installer, retry or acceptance changes. Promote only on qualifying exact pass.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

@@ -6,8 +6,8 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "parent_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
-    "previous_snapshot_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
+    "parent_sha": "becca853c0149d22f45dfe496c0a76322fa25312",
+    "previous_snapshot_sha": "becca853c0149d22f45dfe496c0a76322fa25312",
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
     "state": "PREPARED"
   },
@@ -168,12 +168,16 @@
     "status": "PREPARED",
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
     "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Prepare exact owned-route generated regression tests, reviewed bounded one-use workflow, then execute if admissible.",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact bound single hosted validation if all admission checks pass, then reconcile and disarm.",
     "after": [
       "Reconcile result and disarm; source promotion only on verified pass."
     ],
     "read": [
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
@@ -3401,8 +3405,8 @@
     "state": "PREPARED",
     "starting_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
-    "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
-    "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
+    "candidate_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+    "candidate_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
     "intended_paths": [
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "tests/test_p4_persistent_owned_http.py",
@@ -3417,10 +3421,18 @@
       "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
       "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
     },
-    "expected_evidence": "Exact single attempt-1 terminal receipt and test identity parity, frontend witness and settlement. Promote exact source only after success.",
-    "recovery": "Reconcile live branch, exact activation, run/job and evidence before any write; no retry. Disarm on terminal outcome.",
+    "expected_evidence": "Exact one attempt: 19 admission + 79 selected backend tests and four frontend witness checks, bounded settlement, then conditional promotion.",
+    "recovery": "Verify exact provider run and terminal receipt; no retry; disarm and promote only on qualifying pass.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201"
+    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
+    "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "binding": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+      "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
+    },
+    "approval_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3447,6 +3459,24 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+        "state": "APPROVED",
+        "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+          "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+        },
+        "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+        "candidate_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+        "binding": {
+          "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+          "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
+        },
+        "reserved_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 121,
