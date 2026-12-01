@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-    "parent_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
-    "previous_snapshot_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
-    "scope": "Exact narrow corrected detached candidate prepared, source-only test marker not published",
-    "state": "PREPARED"
+    "parent_sha": "be0cf96b9390f91ed063714332a7566e61ed04ce",
+    "previous_snapshot_sha": "be0cf96b9390f91ed063714332a7566e61ed04ce",
+    "scope": "Issue one exact corrected source-only synthetic regression; native remains held",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
     "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Issue one authorised exact source-only regression job, reconcile terminal evidence and disarm; native remains held.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile one exact source-only regression job, then disarm; no native or retries.",
     "after": [
       "If source-only correction authorised, preserve exact numeric/unique batch validation and improve redacted failure classification; verify before any separately authorised native decision.",
       "LIA-3/4/5, Package D and phase advancement remain held."
@@ -4170,7 +4170,7 @@
   },
   "operation": {
     "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
     "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
     "intended_paths": [
@@ -4198,7 +4198,8 @@
     "expected_evidence": "Exact candidate/source/tree/19 compile checks, disarm gates and 22 synthetic tests, terminal job log, no native/acquisition, final disarm",
     "recovery": "Inspect actual marker, HEAD, exact run before action; no replay. Reconcile and disarm at terminal outcome.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201"
+    "prior_operation": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
+    "activation_parent": "be0cf96b9390f91ed063714332a7566e61ed04ce"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4228,7 +4229,7 @@
       },
       {
         "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
         "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
         "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
@@ -4245,7 +4246,8 @@
           "path": "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
           "blob_sha": "ce3d05f81601e48de570380286be7fb31ee1c707"
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true,
+        "activation_parent": "be0cf96b9390f91ed063714332a7566e61ed04ce"
       }
     ],
     "consumed_disarmed_count": 114,
