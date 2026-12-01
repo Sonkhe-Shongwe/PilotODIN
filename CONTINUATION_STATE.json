@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA1-EVIDENCE-RELIABILITY-20261201",
-    "parent_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
-    "previous_snapshot_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
-    "scope": "Targeted LIA-1 source correction, synthetic checks and bounded exploratory performance proposal only.",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
-      "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
-    }
+    "operation_id": "P4-LIA2-PROFILING-SOURCE-20261201",
+    "parent_sha": "8bb2ea7bba454d522afb0f523e0f10f250631195",
+    "previous_snapshot_sha": "8bb2ea7bba454d522afb0f523e0f10f250631195",
+    "scope": "Write-ahead: isolated LIA-2 source and synthetic checks only",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -146,17 +142,22 @@
     }
   },
   "task": {
-    "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA1",
-    "status": "BLOCKED",
-    "scope": "LIA-1 targeted evidence reliability source work complete; LIA-2 finite exploratory performance profiling proposal held; no further engineering or execution authority.",
-    "blocker": "LIA-1 source correction verified, no actual new model grades or latency result. LIA-2 distinct two-config performance experiment requires finite source preparation and separately bound native authority.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision on narrow LIA-2 exploratory performance profiling preparation under the exact proposed two-config, six-generation maximum comparison (subject to reviewed exact limits). No native execution until separately approved; original strict 60s timeout/scoring unchanged. No generic repeat of old jobs.",
+    "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
+    "status": "IN_PROGRESS",
+    "scope": "Owner-authorised finite source-only profiling preparation and synthetic verification",
+    "blocker": null,
+    "next_action_kind": "ENGINEERING",
+    "next_action": "Implement isolated comparison and bounded profiling transport; synthetic verification only; publish receipt and hold native execution.",
     "after": [
       "LIA-2 requires separate exact finite performance and native acquisition/execution authority; keep strict and exploratory evidence separate.",
       "LIA-3/4/5 controller, qualification, integration and physical acceptance require applicable explicit scope; no successor mapping or floor change implied."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
+        "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
+      },
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
         "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -1207,7 +1208,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "LIA-1 source-only resumption complete; no profiling implementation, acquisition, native execution, integration, new model training, Package D or phase advancement under this grant; unrelated holds preserved.",
+      "current_scope": "LIA-2 source-only preparation authorised; native execution/acquisition and unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1227,7 +1228,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA1_SOURCE_COMPLETE_LIA2_PERFORMANCE_PREPARATION_HELD",
+      "current_disposition": "LIA2_SOURCE_PREPARATION_AUTHORISED_NATIVE_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3910,32 +3911,26 @@
     }
   },
   "operation": {
-    "id": "P4-LIA1-EVIDENCE-RELIABILITY-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "a799ceac6769bba99efb3999b9f9eb4e6832ac69",
-    "scope": "Targeted LIA-1 source correction, synthetic checks and bounded exploratory performance proposal only.",
+    "id": "P4-LIA2-PROFILING-SOURCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "8bb2ea7bba454d522afb0f523e0f10f250631195",
+    "scope": "Detached source-only LIA-2 profiling candidate; no native execution/acquisition",
     "intended_paths": [
+      "qa/p4_research/liquid_profile.py",
+      "tests/test_liquid_profile.py",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
+      "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
-      "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
+      "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
+      "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
     },
-    "source_sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
-    "expected_evidence": "14/14 tests and pinned source identities/compile, exact source delta, no native or workflow trigger, proposed separate LIA-2 limits.",
-    "recovery": "Preserve detached candidate and exact evidence; do not activate consumed workflows or launch profiling absent applicable separate scope and execution approval.",
-    "reconcile_before_retry": false,
-    "outcome": "LIA1_SCOPED_SOURCE_CORRECTION_VERIFIED_LIA2_PROPOSAL_HELD",
-    "receipt": {
-      "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
-      "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
-    },
-    "candidate_sha": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
-    "candidate_tree": "7bcbd13a405a5a7caf97a296c697730316fce4c0",
-    "prior_operation": "DOC-AUDIT-LOCAL-INTELLIGENCE-ARCHITECTURE-20261130"
+    "expected_evidence": "Exact candidate blobs, synthetic tests, explicit limitations and no new acceptance",
+    "recovery": "Inspect detached candidate and branch before retry; never activate workflows or acquire artifacts.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-LIA1-EVIDENCE-RELIABILITY-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
