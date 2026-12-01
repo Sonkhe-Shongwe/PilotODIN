@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "parent_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
-    "previous_snapshot_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
-    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
-    "state": "PREPARED"
+    "parent_sha": "06ce8e05277b701b369b9a9d931ad87b41b4066e",
+    "previous_snapshot_sha": "06ce8e05277b701b369b9a9d931ad87b41b4066e",
+    "scope": "Persistent autonomous integration candidate, 26/26 isolated synthetic tests, full app/owned/UI validation pending.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -165,15 +165,19 @@
   },
   "task": {
     "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
-    "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Integrate bounded deterministic plans with existing owned supervisor and durable investigation journal, test synthetic persistence and refusal boundaries.",
+    "blocker": "Exact persistent owned integration source candidate locally tested against disposable SQLite and registry fixtures; full application owned supervisor, resource, report and frontend regression not run. Hosted dependency acquisition/activation requires applicable finite authority.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Consolidated targeted hosted synthetic validation of exact persistent autonomous candidate with actual owned supervisor, journal, resume/cancel/stale/resource gates, report exclusion, existing manual/model mock regression and frontend typecheck. No model/native inference, CPU, installer or release. Review exact inputs and reconcile one-use run before promotion.",
     "after": [
-      "Reconcile scoped evidence; full product regression before promotion."
+      "Promote exact integration source only on qualifying verified evidence."
     ],
     "read": [
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+        "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
@@ -709,7 +713,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
+      "current_scope": "Finite persistent integration source work completed; no hosted activation, promotion or native/model/CPU/installer/acceptance/phase change without applicable scope.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -729,7 +733,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_AUTONOMOUS_INTEGRATION_EXPLICITLY_AUTHORISED",
+      "current_disposition": "PERSISTENT_AUTONOMOUS_INTEGRATION_SOURCE_VERIFIED_FULL_APP_HELD_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -824,6 +828,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
         "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
+      },
+      "persistent_autonomous_integration_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
+        "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
       }
     },
     "documentation_audit": {
@@ -3346,11 +3355,45 @@
       "host_integration": "NOT_RUN",
       "durable_journal": "NOT_RUN",
       "acceptance_credit": 0
+    },
+    "persistent_autonomous_integration": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+      "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848",
+      "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
+      "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
+      "source_blobs": {
+        "backend/autonomous_analysis.py": "28686df95aa597bd3490211610d9d2801ab01484",
+        "backend/persistent_analysis.py": "d8d3b5c0fd763ef4f2cd17b077293974bef7a017",
+        "backend/autonomy.py": "ac0483a7d0b0fe0362fb6b741f39020f45d7a1b9",
+        "backend/reports.py": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
+        "frontend/src/InvestigationCanvas.tsx": "fb68f2db33ec92df3c499af1f0d077819e3b7c27",
+        "tests/test_p4_autonomous_analysis.py": "c53af457f403b93388b1d4c5035e26422d07ba8e",
+        "tests/test_p4_persistent_analysis.py": "9097d8212b24e9b6a4357c838f2de6879ed653a4",
+        "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79"
+      },
+      "local_methods": [
+        26,
+        26
+      ],
+      "planner_methods": [
+        14,
+        14
+      ],
+      "sqlite_methods": [
+        12,
+        12
+      ],
+      "ci": "NOT_RUN",
+      "full_app": "NOT_RUN",
+      "owned_supervisor": "NOT_RUN",
+      "frontend": "NOT_RUN",
+      "acceptance_credit": 0,
+      "model_calls": 0
     }
   },
   "operation": {
     "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
     "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
     "intended_paths": [
@@ -3372,8 +3415,16 @@
     },
     "expected_evidence": "Exact candidate and synthetic SQLite journal verification, explicit limits on full-app proof.",
     "recovery": "Reconcile exact candidate and test evidence; no replay or unapproved hosted activation; non-force checkpoint.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
+    "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
+    "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
+    "source_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
+    "receipt": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+      "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
+    },
+    "outcome": "PERSISTENT_AUTONOMOUS_INTEGRATION_SOURCE_26_OF_26_PASS_FULL_APP_VALIDATION_HELD"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4102,6 +4153,10 @@
       {
         "sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
         "scope": "Bounded autonomous objective decomposition source candidate, 14/14 isolated local tests, no live route activation."
+      },
+      {
+        "sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
+        "scope": "Explicit deterministic owned journal integration candidate, 26/26 isolated local tests; full application/UI/resource regression held, not promoted."
       }
     ]
   },
@@ -4126,7 +4181,8 @@
     "Hybrid deterministic-first candidate: 13/13 selected local synthetic tests, 10 numerical goldens, no model calls. Exact quoted limited grammar only; explicit supplied steps, no autonomous decomposition, durable persistence, real host scope/lease or live route regression. Product baseline and all acceptance gates unchanged; CPU/native routes parked.",
     "Hybrid product source integrated: 7/7 isolated registry and 5/5 isolated exact direct-handler tests passed. Two full-app methods compiled but not run; actual auth/storage/owned route and broader regression remain unproven. No general natural-language, multi-step controller or native model qualification; official score unchanged.",
     "Hybrid full-app scoped backend validation passed 30/30 with 19/19 environment admission on exact Linux source. New HTTP cases 2/2; no full backend suite, actual owned desktop/native/physical, native model, multi-step or release qualification. Original acceptance holds remain.",
-    "Autonomous multi-step candidate 14/14 isolated generated-fixture tests; three quoted-grammar objective families, transient evidence, host callbacks not independent custody/admission, no durable journal/resume/actual owned route or full backend regression. All original acceptance gates unchanged."
+    "Autonomous multi-step candidate 14/14 isolated generated-fixture tests; three quoted-grammar objective families, transient evidence, host callbacks not independent custody/admission, no durable journal/resume/actual owned route or full backend regression. All original acceptance gates unchanged.",
+    "Persistent autonomous integration candidate: 26/26 isolated local tests, real disposable SQLite but host/schema doubles; actual owned supervisor, complete backend, report export, UI build and full restart/lease behaviour not verified. No native/physical or acceptance advancement."
   ],
   "context": {
     "protocol": {
@@ -4266,6 +4322,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+        "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
+      },
       {
         "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
         "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
