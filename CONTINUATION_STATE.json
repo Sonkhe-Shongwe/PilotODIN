@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-B12864-OWNER-SUPPLIED-ARCHIVE-STATIC-REVIEW-20261201",
-    "parent_sha": "1fb09daa95bd5d76fd7df88113bc06cd6428a8f5",
-    "previous_snapshot_sha": "1fb09daa95bd5d76fd7df88113bc06cd6428a8f5",
-    "scope": "Owner-supplied archive static review; no product/acceptance changes",
+    "operation_id": "P4-CPU-BACKEND-AB-CONSOLIDATED-PREP-20261201",
+    "parent_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
+    "previous_snapshot_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
+    "scope": "Detached disarmed A/B source preparation and live state/receipt checkpoint; no execution/acceptance",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
-      "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
+      "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+      "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
     }
   },
   "product": {
@@ -146,17 +146,26 @@
     }
   },
   "task": {
-    "id": "P4-CPU-BACKEND-BOUNDED-AB-DECISION",
+    "id": "P4-CPU-BACKEND-AB-REVIEW-AND-AUTHORITY",
     "status": "BLOCKED",
-    "scope": "Owner-supplied archive static PASS, 14 CPU DLLs and same generic/Haswell nine-file closure verified; target host and bounded A/B authority held.",
-    "blocker": "Actual intended host CPU/OS compatibility evidence and separate comparison authority; no executable preparation or launch inferred.",
+    "scope": "Consolidated dormant A/B QA candidate prepared with five exact-blob synthetic CPU gate tests passed; full candidate regression and actual probe tool/host identity held. No activation or native authority.",
+    "blocker": "Consolidated exact candidate/source verification, independently reviewed PowerShell/.NET probe tool identity and use rights, exact one-use workflow binding and fresh owner execution authority. Actual CPU/OS state must pass before acquisition/launch.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Consider one finite same-model generic versus Haswell exploratory comparison with fail-closed CPU/OS, exact archive/member/rights and loader admission on intended host. Obtain separate explicit preparation/execution scope. No acquisition, CI, launch or integration inferred.",
+    "next_action": "Review the finite disarmed candidate and remaining permitted source/synthetic verification, resolve exact trusted probe tool/runtime identity and bind one reviewed hosted execution scope separately. No native/CI/acquisition or activation inferred. Avoid standalone repeated diagnostic loops.",
     "after": [
-      "After actual authorized A/B performance evidence, compact structured planner quality.",
+      "After one approved same-model A/B produces measured evidence, consider compact structured planner quality.",
       "Then model qualification and physical integration under existing gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+        "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
+        "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
+      },
       {
         "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
         "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
@@ -564,7 +573,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner supplied requested new archive; read-only inspection complete. No remote acquisition replay, candidate preparation, host access, CI/native execution, integration or phase advance.",
+      "current_scope": "Owner authorised finite consolidated A/B source preparation, now completed/held for review. No acquisition, CI/native, owner access, integration, phase advance or new approval inferred.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -584,7 +593,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "OWNER_SUPPLIED_ARCHIVE_STATIC_VERIFIED_HOST_AND_AB_AUTHORITY_HELD",
+      "current_disposition": "CPU_AB_DORMANT_SOURCE_PREPARED_FULL_REVIEW_AND_EXECUTION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -634,6 +643,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
         "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
+      },
+      "cpu_ab_preparation_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
+        "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
       }
     },
     "documentation_audit": {
@@ -2676,31 +2690,77 @@
       "haswell_sha256": "829f75aecf97c554d52c2f29b1301d137a4911d0811027b9da4c0d3f24a73de7",
       "host_compatibility": "NOT_ESTABLISHED",
       "scope": "STATIC_ONLY_NO_EXECUTION"
+    },
+    "cpu_ab_preparation": {
+      "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+      "blob_sha": "19466fff12529d04862a96e52f18bcd140573704",
+      "source_base": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+      "source_candidate": "a09a73683fcbeb39f9d9c427be5898b8a332ce71",
+      "source_tree": "a9542c90d390bfc6b338c4af4014048a74dd3fa7",
+      "intermediate_candidate": "351ad93a74bcbb7b06ca6f1dbc4eb51ef0902e93",
+      "source_blobs": {
+        "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+        "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+        "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+        "qa/p4_research/liquid_host.py": "d1b8a06176f9677807b3d58022930cb0da2faf10",
+        "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+        "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+        "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+        "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+        "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+        "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+        "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+        "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+        "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+        "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "qa/p4_research/liquid_profile.py": "4a23709feac265866859ea4122f53d3260dd5842",
+        "tests/test_liquid_profile.py": "445cdfd87c27c846b2f9b3ec9811a1282438e1ac",
+        "qa/p4_research/liquid_profile_driver.py": "d033b96d6d972d0f7ff3edbfef7ade96e2736988",
+        "qa/p4_research/liquid_profile_stage.py": "ecb356303c4368936c58e1fa55bbb5b9d56dd8e6",
+        "tests/test_liquid_profile_driver.py": "5c69ab542bdd256cd33c8f9a9be5d4cda49cb7ff",
+        "qa/p4_research/cpu_ab_gate.py": "ad8bcb8f80f83073534fe08d07bc75e827f6a4b3",
+        "qa/p4_research/cpu_ab_probe.ps1": "5ee2478d029fbc5f589c06ea590f5a292e33d0cb",
+        "tests/test_cpu_ab_gate.py": "029d361fb59eae87fbd0100ba12cc78f61b44a20"
+      },
+      "source_assertions": [
+        11,
+        11
+      ],
+      "cpu_gate_unit_methods": [
+        5,
+        5
+      ],
+      "full_regression": "NOT_RUN",
+      "host_probe": "NOT_RUN",
+      "probe_tool_identity": "NOT_BOUND",
+      "execution": "DISARMED",
+      "acceptance_credit": 0
     }
   },
   "operation": {
-    "id": "P4-B12864-OWNER-SUPPLIED-ARCHIVE-STATIC-REVIEW-20261201",
+    "id": "P4-CPU-BACKEND-AB-CONSOLIDATED-PREP-20261201",
     "state": "RECONCILED",
-    "starting_sha": "1fb09daa95bd5d76fd7df88113bc06cd6428a8f5",
-    "scope": "Read-only supplied ZIP review and checkpoint",
+    "starting_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
+    "scope": "One consolidated source-only A/B preparation and synthetic gate verification; no CI/native",
     "intended_paths": [
       "AGENTS.md",
       "CONTINUATION_STATE.json",
-      "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md"
+      "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
-      "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
+      "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
+      "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
     },
-    "expected_evidence": "Pinned archive, bounded PE member identities, closure and notice; no execution",
-    "recovery": "Inspect live parent and receipt before repeating publication; consumed remote grant remains disarmed.",
+    "expected_evidence": "Exact isolated source candidate and tree; hard disarm; bounded comparison and gate; synthetic results and limitations; no product or acceptance change",
+    "recovery": "Read live parent/candidate and exact receipt, reconcile any operation before retry; no existing or consumed execution grant reused.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-B12864-STATIC-CPU-EVIDENCE-20261201",
-    "outcome": "OWNER_SUPPLIED_PINNED_ARCHIVE_STATIC_PASS_HOST_COMPATIBILITY_HELD",
+    "prior_operation": "P4-B12864-OWNER-SUPPLIED-ARCHIVE-STATIC-REVIEW-20261201",
+    "outcome": "DORMANT_CPU_AB_SOURCE_PREPARED_GATE_5_OF_5_FULL_REVIEW_HELD",
     "receipt": {
-      "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
-      "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
+      "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+      "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
     }
   },
   "authority": {
@@ -3389,6 +3449,14 @@
       {
         "sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
         "scope": "Dormant level-4 trace correction; no native binding or integration"
+      },
+      {
+        "sha": "351ad93a74bcbb7b06ca6f1dbc4eb51ef0902e93",
+        "scope": "Intermediate disarmed CPU backend A/B source preparation; superseded by final candidate, no execution or integration"
+      },
+      {
+        "sha": "a09a73683fcbeb39f9d9c427be5898b8a332ce71",
+        "scope": "Final disarmed CPU backend A/B QA source preparation; exact CPU gate synthetic 5/5, full source/runtime review held; no execution or integration"
       }
     ]
   },
@@ -3401,13 +3469,19 @@
     "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain.",
     "Hardware source review complete: pinned release build intends x64 variants; selected archive receipt retained generic closure only. Haswell conditional first option; exact optimized member and OS compatibility unavailable. Dynamic loader and independent evidence/security holds unchanged.",
     "b12864 one bounded static acquisition failed DNS before HTTP/bytes; no retry. Retained actual hosted run log lacks CPU/OS compatibility evidence. Exact optimized member/rights and host compatibility remain unverified; no additional acceptance.",
-    "Owner-supplied b12864 archive static PASS; all 14 CPU variants and same static closure verified; actual host compatibility, loader, rights/production and performance held."
+    "Owner-supplied b12864 archive static PASS; all 14 CPU variants and same static closure verified; actual host compatibility, loader, rights/production and performance held.",
+    "CPU A/B candidate prepared, exact gate synthetic 5/5 only; remaining full source/test review, independently established PowerShell/.NET tool identity/use rights, actual target CPU/OS compatibility and exact one-use authority held. Independent native safety/physical and all acceptance requirements unchanged."
   ],
   "context": {
     "protocol": {
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
+        "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
@@ -3486,6 +3560,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+        "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
+      },
       {
         "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
         "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
