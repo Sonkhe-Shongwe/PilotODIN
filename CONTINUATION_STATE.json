@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "parent_sha": "ce980b90c3457e7dfe46eafa523e18d494274a19",
-    "previous_snapshot_sha": "ce980b90c3457e7dfe46eafa523e18d494274a19",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+    "parent_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+    "previous_snapshot_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+    "scope": "Exact one-use persistent autonomous validation observed; single pending job, no retry; conditional source promotion on verified pass",
     "state": "ISSUED"
   },
   "product": {
@@ -169,7 +169,7 @@
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile one exact authorised hosted persistent autonomous validation attempt; no retry; disarm and promote only on qualifying pass.",
+    "next_action": "Inspect exact provider run 46661771261 job 142692967590 attempt 1. On terminal result reconcile receipts, consume grant and restore original disarmed workflow. Promote exact candidate only on qualifying pass and trigger review; no retry.",
     "after": [
       "Reconcile result and disarm; source promotion only on verified pass."
     ],
@@ -3438,7 +3438,12 @@
       "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
       "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
     },
-    "activation_message": "ci(p4): one approved persistent autonomous regression [P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201]"
+    "activation_message": "ci(p4): one approved persistent autonomous regression [P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201]",
+    "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+    "run_id": 46661771261,
+    "job_id": 142692967590,
+    "provider_status": "in_progress",
+    "provider_updated_at": "2026-12-01T13:56:38Z"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3487,7 +3492,10 @@
         "workflow": {
           "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
           "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
-        }
+        },
+        "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+        "run_id": 46661771261,
+        "job_id": 142692967590
       }
     ],
     "consumed_disarmed_count": 121,
@@ -3873,7 +3881,22 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46661771261,
+      "sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+      "status": "IN_PROGRESS",
+      "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+      "job_id": 142692967590,
+      "attempt": 1,
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
+      },
+      "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+      "provider_updated_at": "2026-12-01T13:56:38Z"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
