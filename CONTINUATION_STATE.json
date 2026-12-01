@@ -6,10 +6,14 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-    "parent_sha": "36379b5598dbb35761f7a06b4bc3bf3043e93b48",
-    "previous_snapshot_sha": "36379b5598dbb35761f7a06b4bc3bf3043e93b48",
-    "scope": "Issue approved single source-only job by exact marker; reconcile before any retry",
-    "state": "ISSUED"
+    "parent_sha": "a83b17cd13dfacea51920ebab17bc972c9d5d0b8",
+    "previous_snapshot_sha": "a83b17cd13dfacea51920ebab17bc972c9d5d0b8",
+    "scope": "Terminal exact synthetic PASS, approval consumed, one-use workflow disarmed, native held",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+      "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
+    }
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,24 +147,24 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "IN_PROGRESS",
-    "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Observe exact activation run and terminal job; no retry; disarm after reconciliation.",
+    "status": "BLOCKED",
+    "scope": "LIA-2 source preparation and 20/20 identified synthetic tests complete; native performance unmeasured; separate native execution decision required.",
+    "blocker": "Fresh exact finite native profiling acquisition/execution authority and reviewed activation binding required; source-only approval consumed.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner decision on one bounded LIA-2 native exploratory experiment under the verified candidate and existing finite comparison limits; if explicitly approved, prepare and review exact bound driver/notice map and one-use workflow/marker, then reconcile one run without retries.",
     "after": [
-      "Verify exact original-module synthetic check, then separately approve any native acquisition/execution.",
-      "LIA-3/4/5, Package D and phase advancement held."
+      "Native exploratory evidence is not strict or physical acceptance; LIA-3/4/5 remain held pending separate applicable authority.",
+      "Package D and phase advancement remain held."
     ],
     "read": [
+      {
+        "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+        "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "2612dbbdf0593cf799ce9a8e15b14d2043619e4d",
         "anchor": "1-december-2026--owner-authorises-one-lia-2-original-source-synthetic-verification"
-      },
-      {
-        "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
-        "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
       },
       {
         "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
@@ -169,11 +173,6 @@
       {
         "path": "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
         "blob_sha": "431f51c87d231a41689f84fccfa510a1dde5fe08"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
-        "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
       },
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
@@ -1199,7 +1198,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One exact LIA-2 hosted synthetic verification authorised; all native and other holds unchanged.",
+      "current_scope": "LIA-2 source-only synthetic preparation complete; one-use source approval consumed and disarmed. Native acquisition/execution held for separate exact owner decision; other holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1219,7 +1218,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_ORIGINAL_SOURCE_SYNTHETIC_ONCE_AUTHORISED",
+      "current_disposition": "LIA2_SOURCE_AND_SYNTHETIC_VERIFIED_NATIVE_AUTHORITY_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3803,7 +3802,7 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "LIA2_STAGE_COMPILE_PASS_ORIGINAL_MODULE_SYNTHETIC_AUTHORITY_HELD",
+        "state": "LIA2_SOURCE_AND_SYNTHETIC_VERIFIED_NATIVE_AUTHORITY_HELD",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
           "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -3827,7 +3826,7 @@
             "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
           }
         ],
-        "next": "Owner decision on one source-only standard hosted synthetic verification job under exact proposal; no native acquisition/execution or activation under current grant. After actual passing original-module check, present separate exact bounded native profiling proposal.",
+        "next": "Owner decision on one bounded LIA-2 native exploratory experiment under the verified candidate and existing finite comparison limits; if explicitly approved, prepare and review exact bound driver/notice map and one-use workflow/marker, then reconcile one run without retries.",
         "credit": 0,
         "lia1": {
           "state": "SCOPED_SOURCE_COMPLETE",
@@ -3899,7 +3898,7 @@
           "credit": 0
         },
         "lia2": {
-          "state": "CORE_AND_HOST_SOURCE_PREPARED_FINAL_SYNTHETIC_CHECK_HELD",
+          "state": "SOURCE_AND_SYNTHETIC_VERIFIED_NATIVE_HELD",
           "source_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
           "source_tree": "8b43af1f7d446f8855ae6a2e1b1849b25cde6bbe",
           "parent": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
@@ -3973,13 +3972,13 @@
           "omp_num_threads": 2,
           "omp_thread_limit": 4,
           "upstream_source_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
-          "native_binding": "DORMANT_SOURCE_IMPLEMENTED_STAGE_COMPILE_PASS_ORIGINAL_MODULE_CHECK_OUTSTANDING",
+          "native_binding": "DORMANT_SOURCE_VERIFIED_NATIVE_EXECUTION_HELD",
           "native": "NOT_EXECUTED",
           "artifact_acquisition": "NOT_EXECUTED",
           "execution_authorised": false,
           "credit": 0,
           "host_binding": {
-            "state": "DORMANT_SOURCE_IMPLEMENTED",
+            "state": "DORMANT_SOURCE_VERIFIED",
             "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
             "source_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
             "parent": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
@@ -4006,7 +4005,7 @@
               7,
               7
             ],
-            "original_module_integration": "NOT_RUN_FINITE_HOSTED_SOURCE_ONLY_PROPOSAL_HELD",
+            "original_module_integration": "PASS_EXACT_HOSTED_SOURCE",
             "receipt": {
               "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
               "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
@@ -4040,9 +4039,35 @@
               "proposed_jobs": 1,
               "runner": "ubuntu-24.04",
               "max_minutes": 5,
-              "activation_authorised": false,
+              "activation_authorised": true,
               "native": false,
-              "credit": 0
+              "credit": 0,
+              "approval_consumed": true,
+              "activation_sha": "a83b17cd13dfacea51920ebab17bc972c9d5d0b8",
+              "run_id": 46559545939,
+              "job_id": 142343175100,
+              "status": "SUCCESS",
+              "source_pins_and_compile": [
+                19,
+                19
+              ],
+              "original_module_synthetic": [
+                1,
+                1
+              ],
+              "identified_synthetic_total": [
+                20,
+                20
+              ],
+              "python": "3.12.3",
+              "result": {
+                "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+                "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
+              },
+              "disarmed_workflow": {
+                "path": ".github/workflows/p4-lia2-original-source-one-use.yml",
+                "blob_sha": "ccfd2cac16d218d8cac4136df1e4fa24715af091"
+              }
             }
           }
         }
@@ -4051,7 +4076,7 @@
   },
   "operation": {
     "id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "4bd259ae7bc7ba82c4e01219779078eb414d78a8",
     "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
     "intended_paths": [
@@ -4079,9 +4104,21 @@
     },
     "expected_evidence": "Exact activation commit, single run attempt 1, one terminal job, 19/19 pin/compile and original-module synthetic test log, disarm and zero acceptance credit.",
     "recovery": "Inspect exact marker, workflow, branch and run before any action; no replay or retries. Disarm once terminal outcome known.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "prior_operation": "P4-LIA2-STAGE-COMPILE-AND-SOURCE-VERIFY-PROPOSAL-20261201",
-    "activation_parent": "36379b5598dbb35761f7a06b4bc3bf3043e93b48"
+    "activation_parent": "36379b5598dbb35761f7a06b4bc3bf3043e93b48",
+    "activation_sha": "a83b17cd13dfacea51920ebab17bc972c9d5d0b8",
+    "run_id": 46559545939,
+    "job_id": 142343175100,
+    "outcome": "EXACT_SOURCE_19_OF_19_COMPILE_ORIGINAL_MODULE_SYNTHETIC_PASS_CONSUMED_DISARMED",
+    "disarmed_workflow": {
+      "path": ".github/workflows/p4-lia2-original-source-one-use.yml",
+      "blob_sha": "ccfd2cac16d218d8cac4136df1e4fa24715af091"
+    },
+    "receipt": {
+      "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+      "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4108,31 +4145,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-        "state": "ISSUED",
-        "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
-        "source_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
-        "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "2612dbbdf0593cf799ce9a8e15b14d2043619e4d",
-          "anchor": "1-december-2026--owner-authorises-one-lia-2-original-source-synthetic-verification"
-        },
-        "workflow": {
-          "path": ".github/workflows/p4-lia2-original-source-one-use.yml",
-          "blob_sha": "94f6e5d033081195dfe19ee39c4b33df867ed7f0"
-        },
-        "marker": {
-          "path": "qa/p4_research/LIA2_ORIGINAL_SOURCE_ONE_USE_20261201.txt",
-          "blob_sha": "9128f322143e2562aee268740ff17b5aa854451d"
-        },
-        "reconcile_before_retry": true,
-        "activation_parent": "36379b5598dbb35761f7a06b4bc3bf3043e93b48"
       }
     ],
-    "consumed_disarmed_count": 112,
+    "consumed_disarmed_count": 113,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -4153,21 +4168,35 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-LIQUID-1-2B-PARITY-NATIVE-ONCE-20261130",
+      "id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
       "state": "CONSUMED_DISARMED",
-      "scope": "One corrected exact metadata-first Liquid native evaluation attempt 1, unchanged bounds, no retry.",
+      "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e75342afc0701472002544ee2e0a19de62c5df8e",
-        "anchor": "30-november-2026--owner-authorises-one-corrected-liquid-12b-native-evaluation"
+        "blob_sha": "2612dbbdf0593cf799ce9a8e15b14d2043619e4d",
+        "anchor": "1-december-2026--owner-authorises-one-lia-2-original-source-synthetic-verification"
       },
       "receipt": {
-        "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
-        "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
+        "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+        "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
       },
-      "outcome": "FOUR_NATIVE_COMPLETIONS_EXACT_TOKEN_PARITY_LONG_CONTEXT_GENERATION_TIMEOUT_UNGRADED_OWNED_CLEANUP_OBSERVED_CONSUMED_DISARMED",
-      "run_id": 46520456342,
-      "job_id": 142207477655
+      "outcome": "EXACT_SOURCE_19_OF_19_COMPILE_ORIGINAL_MODULE_SYNTHETIC_PASS_CONSUMED_DISARMED",
+      "run_id": 46559545939,
+      "job_id": 142343175100,
+      "activation_sha": "a83b17cd13dfacea51920ebab17bc972c9d5d0b8",
+      "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "workflow": {
+        "path": ".github/workflows/p4-lia2-original-source-one-use.yml",
+        "blob_sha": "94f6e5d033081195dfe19ee39c4b33df867ed7f0"
+      },
+      "disarmed_workflow": {
+        "path": ".github/workflows/p4-lia2-original-source-one-use.yml",
+        "blob_sha": "ccfd2cac16d218d8cac4136df1e4fa24715af091"
+      },
+      "marker": {
+        "path": "qa/p4_research/LIA2_ORIGINAL_SOURCE_ONE_USE_20261201.txt",
+        "blob_sha": "9128f322143e2562aee268740ff17b5aa854451d"
+      }
     },
     "paired_reconciliation": {
       "id": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
@@ -4865,6 +4894,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
+        "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
+      },
       {
         "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
         "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"

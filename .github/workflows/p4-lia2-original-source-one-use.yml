@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   original-source-synthetic:
-    if: ${{ github.run_attempt == 1 && github.event.repository.private == false }}
+    if: ${{ false }} # Consumed by exact successful run 46559545939 attempt 1; never replay.
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
