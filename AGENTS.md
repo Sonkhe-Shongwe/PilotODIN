@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Owner-authorised targeted persistent fixture correction](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-targeted-persistent-fixture-correction) prepared. One fresh finite Python-only validation after fixture and safe failure witness correction; prior frontend/SQLite/planner evidence retained. No native/model/CPU/installer, retry or acceptance change.
+**Current routing:** [Exact one-use persistent corrective validation](docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json) prepared. Corrected report fixture and bounded failure witness only; c3878a1, 19 admission + 53 backend checks, no frontend reacquisition, no native/model/CPU/installer/retry or acceptance change.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

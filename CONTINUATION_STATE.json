@@ -6,8 +6,8 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "parent_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
-    "previous_snapshot_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
+    "parent_sha": "668ed2f06090e18149d130dfb3aa07495bcfa69a",
+    "previous_snapshot_sha": "668ed2f06090e18149d130dfb3aa07495bcfa69a",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
     "state": "PREPARED"
   },
@@ -168,12 +168,16 @@
     "status": "PREPARED",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
     "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Correct fixture and add bounded failure witness; verify locally where possible, bind fresh one-use corrective run.",
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate exact bound corrective run if all admission checks pass, then reconcile and disarm.",
     "after": [
       "Reconcile terminal result; conditional promotion review only on qualifying evidence."
     ],
     "read": [
+      {
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
@@ -3453,8 +3457,8 @@
       "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
       "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
     },
-    "candidate_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
-    "candidate_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+    "candidate_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+    "candidate_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
@@ -3470,9 +3474,17 @@
       "AGENTS.md",
       ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
-    "expected_evidence": "Fixture repair, required schema guard, bounded failure witness, 19 admission and 53 backend exact test identity parity, settled one attempt. Earlier unchanged frontend/planner/SQLite evidence preserved.",
+    "expected_evidence": "One fresh attempt, 19 admission + 53 selected backend tests; exact safe failure witness if refused; retained prior frontend/planner/SQLite evidence only on unchanged pins.",
     "recovery": "Reconcile exact binding and provider before any new action. No retry; disarm on terminal outcome.",
-    "reconcile_before_retry": true
+    "reconcile_before_retry": true,
+    "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "binding": {
+      "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+      "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+    },
+    "approval_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3499,6 +3511,24 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+        "state": "APPROVED",
+        "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+          "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+        },
+        "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+        "candidate_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+        "binding": {
+          "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+          "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+        },
+        "reserved_operation": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 122,
