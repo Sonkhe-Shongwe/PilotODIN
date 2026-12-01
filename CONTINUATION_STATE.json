@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
-    "parent_sha": "a136321d48203eaa2fda9d9bfde5a234d82bcd38",
-    "previous_snapshot_sha": "a136321d48203eaa2fda9d9bfde5a234d82bcd38",
-    "scope": "Reconcile zero-transfer owner-local stop and prepare fresh exact corrected acquisition; no enlarged authority, installation or acceptance change.",
-    "state": "PREPARED"
+    "parent_sha": "4fa8ae0b27a64ecfc1ab8a5179ef122e7093cb5d",
+    "previous_snapshot_sha": "4fa8ae0b27a64ecfc1ab8a5179ef122e7093cb5d",
+    "scope": "Record R1 partial acquisition STOP; preserve custody and hold further transfers pending reconciliation. No installation or acceptance change.",
+    "state": "UNKNOWN"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -168,11 +168,11 @@
   },
   "task": {
     "id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "One owner-local unprivileged acquisition and notice inventory of exactly 60 pinned .deb bodies (91,443,642 bytes) from archive.ubuntu.com HTTPS; zero redirects/retries, per-body 180s and batch 1800s application deadlines, 30s socket timeout, private exclusive destination and attempt marker, exact pre-existing package-version guard, SHA256/size/package/version/architecture checks, bounded temporary tar inspection only. No sudo or installation at this stage. Preserve archives and notices; reconcile before reviewed offline exact installation. No other distribution/Windows/system Python/data changes, hosted replay, product/native/model/installer execution, redistribution or acceptance change. R0 target.",
-    "blocker": "Corrected exact archive acquisition and applicable notice review outstanding.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner invokes corrected exact script once; reconcile fixed PASS/STOP receipt, review notices, then bind exact offline installation under unchanged authority.",
+    "blocker": "R1 stopped at locales BODY_SHORT. Exact local completed and partial archive custody unknown; additional transfer requires reconciled evidence and separate correction authority.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Read-only inventory of native-archives-20261201, exact sizes/hashes and per-package receipts, original R1 marker/result presence. Preserve everything, no replay or acquisition.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,7 +180,11 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "3e6cb1665991c84dafa185f3c6973e903ab4235f"
+        "blob_sha": "4a515398866d36c7e2e60b5aaf502998eb31d511"
+      },
+      {
+        "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
+        "blob_sha": "3912509ce02ae2c1c6535fd5c14754bfa180b640"
       },
       {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_RECOVERY_2026-12-01.json",
@@ -238,7 +242,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "9cb398a778371dfcbe4e6f7b97bfee32b7a7ba30"
+        "blob_sha": "32542d19e81170282d3ae5c0a4e9221cd5120043"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -599,7 +603,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Previous acquisition stopped before transfer per owner recovery; exact unchanged 60-package replacement prepared; no sudo/install until notice review. No hosted replay, promotion or acceptance substitution.",
+      "current_scope": "R1 native archive acquisition stopped mid-transfer; read-only custody reconciliation only. Separate correction authority required before further requests. Existing exact installation authority unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -619,7 +623,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "NATIVE_ARCHIVES_R1_PREPARED",
+      "current_disposition": "NATIVE_ARCHIVES_R1_BODY_SHORT_CUSTODY_UNKNOWN",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3724,7 +3728,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "NATIVE_ARCHIVES_R1_PREPARED",
+      "status": "NATIVE_ARCHIVES_R1_BODY_SHORT_CUSTODY_UNKNOWN",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3732,7 +3736,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "3e6cb1665991c84dafa185f3c6973e903ab4235f"
+        "blob_sha": "4a515398866d36c7e2e60b5aaf502998eb31d511"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3806,7 +3810,7 @@
         ],
         "native_toolchain": "OWNER_APPROVED_EXACT_TRANSACTION_AWAIT_ARCHIVES",
         "native_plan": "PASS_OWNER_REPORTED_METADATA_ONLY",
-        "native_archives": "ZERO_TRANSFER_STOP_RECONCILED_R1_PREPARED"
+        "native_archives": "STOP_BODY_SHORT_CUSTODY_UNKNOWN"
       },
       "milestones": [
         3,
@@ -3918,14 +3922,18 @@
           "path": "tools/wsl_native_archives_r1.py",
           "blob_sha": "7f32ba39215795cf92ea154a34cd1a995e7cf306"
         },
-        "status": "PREPARED",
+        "status": "STOP_PARTIAL_CUSTODY_UNKNOWN",
         "scope": "One owner-local unprivileged acquisition and notice inventory of exactly 60 pinned .deb bodies (91,443,642 bytes) from archive.ubuntu.com HTTPS; zero redirects/retries, per-body 180s and batch 1800s application deadlines, 30s socket timeout, private exclusive destination and attempt marker, exact pre-existing package-version guard, SHA256/size/package/version/architecture checks, bounded temporary tar inspection only. No sudo or installation at this stage. Preserve archives and notices; reconcile before reviewed offline exact installation. No other distribution/Windows/system Python/data changes, hosted replay, product/native/model/installer execution, redistribution or acceptance change. R0 target.",
         "validation": "EXTRACTED_PARSER_12_OF_12_AND_STATIC_REVIEW",
-        "execution": "NOT_EXECUTED",
+        "execution": "STOP_BODY_SHORT_LOCALES",
         "attempt": 2,
         "recovery_receipt": {
           "path": "docs/WSL_V2_NATIVE_ARCHIVES_RECOVERY_2026-12-01.json",
           "blob_sha": "b44ab10be8d1d953ce0c1c38720e776df4e6ba05"
+        },
+        "receipt": {
+          "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
+          "blob_sha": "3912509ce02ae2c1c6535fd5c14754bfa180b640"
         }
       },
       "native_archives_previous": {
@@ -3948,7 +3956,7 @@
   },
   "operation": {
     "id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
-    "state": "PREPARED",
+    "state": "UNKNOWN",
     "starting_sha": "a136321d48203eaa2fda9d9bfde5a234d82bcd38",
     "scope": "One owner-local unprivileged acquisition and notice inventory of exactly 60 pinned .deb bodies (91,443,642 bytes) from archive.ubuntu.com HTTPS; zero redirects/retries, per-body 180s and batch 1800s application deadlines, 30s socket timeout, private exclusive destination and attempt marker, exact pre-existing package-version guard, SHA256/size/package/version/architecture checks, bounded temporary tar inspection only. No sudo or installation at this stage. Preserve archives and notices; reconcile before reviewed offline exact installation. No other distribution/Windows/system Python/data changes, hosted replay, product/native/model/installer execution, redistribution or acceptance change. R0 target.",
     "authority_ref": {
@@ -3967,7 +3975,12 @@
     "expected_evidence": "Fixed PASS_ARCHIVES_STAGED_NOTICE_REVIEW_PENDING 60 exact bodies and notice inventories, parser checks 12; or bounded STOP stage/package; no install.",
     "recovery": "Preserve private archive/partial/marker and package receipts. Do not replay after marker or uncertain outcome. Reconcile exact failing stage before next operation.",
     "reconcile_before_retry": true,
-    "approval_id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1"
+    "approval_id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
+    "outcome": "STOP_BODY_SHORT_LOCALES_CUSTODY_UNKNOWN",
+    "receipt": {
+      "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
+      "blob_sha": "3912509ce02ae2c1c6535fd5c14754bfa180b640"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3997,7 +4010,7 @@
       },
       {
         "id": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
-        "state": "APPROVED",
+        "state": "UNKNOWN",
         "scope": "One owner-local unprivileged acquisition and notice inventory of exactly 60 pinned .deb bodies (91,443,642 bytes) from archive.ubuntu.com HTTPS; zero redirects/retries, per-body 180s and batch 1800s application deadlines, 30s socket timeout, private exclusive destination and attempt marker, exact pre-existing package-version guard, SHA256/size/package/version/architecture checks, bounded temporary tar inspection only. No sudo or installation at this stage. Preserve archives and notices; reconcile before reviewed offline exact installation. No other distribution/Windows/system Python/data changes, hosted replay, product/native/model/installer execution, redistribution or acceptance change. R0 target.",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -5014,6 +5027,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
+        "blob_sha": "3912509ce02ae2c1c6535fd5c14754bfa180b640"
+      },
+      {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_RECOVERY_2026-12-01.json",
         "blob_sha": "b44ab10be8d1d953ce0c1c38720e776df4e6ba05"
       },
@@ -5051,7 +5068,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "3e6cb1665991c84dafa185f3c6973e903ab4235f"
+        "blob_sha": "4a515398866d36c7e2e60b5aaf502998eb31d511"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -5071,7 +5088,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "9cb398a778371dfcbe4e6f7b97bfee32b7a7ba30"
+        "blob_sha": "32542d19e81170282d3ae5c0a4e9221cd5120043"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
