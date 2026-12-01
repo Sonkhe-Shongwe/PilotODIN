@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "parent_sha": "96d90a81763a46584fbe47e3415b83cf88773d78",
-    "previous_snapshot_sha": "96d90a81763a46584fbe47e3415b83cf88773d78",
-    "scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
-    "state": "PREPARED"
+    "parent_sha": "c2c28099db53eac4462cf976b6360682eb2f6393",
+    "previous_snapshot_sha": "c2c28099db53eac4462cf976b6360682eb2f6393",
+    "scope": "Verified bounded hybrid analytical intelligence source candidate and generated-fixture numerical checks; product integration held.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,15 +143,20 @@
   },
   "task": {
     "id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
-    "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Implement and verify one bounded deterministic-first hybrid source slice with explicit safe intent grammar, version-pinned trusted registry and model-neutral presentation; record exact evidence and limits.",
+    "blocker": "First bounded hybrid QA slice verified; actual host policy/snapshot custody, live backend route integration and broader regression not yet established. Wider integration and native execution not activated by finite source authority.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Review scoped deterministic-first integration into the existing verified local answer path and obtain distinct product-integration authority before promotion; no native model run or CPU optimisation. Preserve all existing local answer capabilities and acceptance gates.",
     "after": [
-      "Scoped integration review after source evidence; native/physical and release gates separate."
+      "Scoped source integration candidate with real backend route regression, subject to separate applicable authority.",
+      "Native/physical and release gates remain separate."
     ],
     "read": [
+      {
+        "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
@@ -647,7 +652,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
+      "current_scope": "Finite hybrid source package completed; no native execution, CPU route reopening, product integration/promotion, acceptance or phase advance without applicable authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -667,7 +672,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HYBRID_SOURCE_PACKAGE_EXPLICITLY_AUTHORISED_CPU_PARKED",
+      "current_disposition": "HYBRID_BOUNDED_SOURCE_VERIFIED_INTEGRATION_HELD_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3149,11 +3154,46 @@
       "scratch_disposal": "OBSERVED_REMOVED",
       "tool_executions": 0,
       "acceptance_credit": 0
+    },
+    "hybrid_analytical_source": {
+      "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d",
+      "candidate_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
+      "candidate_tree": "f9108fdfd9fc277005c52588fb5cb23520f3439e",
+      "source_blobs": {
+        "qa/p4_research/hybrid_analytical.py": "f9c90a1c1e03fe559806bf1af35c14bdc62f315b",
+        "tests/test_hybrid_analytical.py": "190016e2838afdbd2995ba886935766701231ae6",
+        "tests/test_hybrid_verified_registry.py": "21284cf913e288e196a6019cfabcc4237c3b1c40",
+        "backend/verified_answers.py": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
+        "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
+        "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
+      },
+      "local_methods": [
+        13,
+        13
+      ],
+      "controller_methods": [
+        9,
+        9
+      ],
+      "registry_methods": [
+        4,
+        4
+      ],
+      "numerical_goldens": [
+        10,
+        10
+      ],
+      "model_calls": 0,
+      "product_integration": "NOT_RUN",
+      "native": "NOT_RUN",
+      "ci": "NOT_RUN",
+      "acceptance_credit": 0
     }
   },
   "operation": {
     "id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "96d90a81763a46584fbe47e3415b83cf88773d78",
     "scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
     "intended_paths": [
@@ -3170,8 +3210,16 @@
     },
     "expected_evidence": "Exact isolated source and bounded generated-fixture test results; no native model or acceptance credit",
     "recovery": "Reconcile exact candidate and tests; publish a non-force checkpoint, preserve failed results; no native activation or new diagnostic loop.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
+    "candidate_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
+    "candidate_tree": "f9108fdfd9fc277005c52588fb5cb23520f3439e",
+    "source_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
+    "receipt": {
+      "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
+    },
+    "outcome": "HYBRID_SCOPED_SOURCE_13_OF_13_LOCAL_TESTS_PASS_10_NUMERICAL_GOLDENS_PRODUCT_INTEGRATION_HELD"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3891,6 +3939,14 @@
       {
         "sha": "78a0ec56c251ae2939ef2b030ad797c88c3e3537",
         "scope": "Final CSI-4 disarmed source plus exact new driver regression; 17/17 selected synthetic methods pass; conditional one-use review binding, no execution"
+      },
+      {
+        "sha": "57e0be2ca38a98af3e5fa7b0bd45e0bd6c58d1e6",
+        "scope": "Intermediate hybrid QA candidate; 9 controller tests, superseded by registry-tested candidate"
+      },
+      {
+        "sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
+        "scope": "Bounded hybrid QA source and exact existing registry goldens; 13/13 isolated selected methods, no product activation"
       }
     ]
   },
@@ -3911,7 +3967,8 @@
     "Compact planner QA source passed 10 selected tests and 8 generated golden calculations with supplied model proposals, not actual model quality or full backend integration. Host scope/policy/lease, durable multi-step evidence and actual native/physical gates remain held. CPU route parked.",
     "CSI-4 exact compact quality screen synthetic 8/8 with supplied responses only. Actual proposal quality, tokens, latency/memory and full driver/host/rights activation remain unverified; CPU parked, no native authority.",
     "Final CSI-4 selected real-driver/transport synthetic integration passed; actual model accuracy, actual host/publisher metadata and independent egress/physical acceptance unverified. Exact proposed workflow disabled in docs, separate one-use owner rights/R0 and live activation checks held. No further preparation cycle.",
-    "CSI-4 terminal actual native compact quality: exact 2/8, four semantic mismatches, two schema/policy refusals; all eight completed, 17/17 synthetic, source binding 23/23. No actual tool executions or acceptance credit. Owned settlement and scratch disposal observed; independent egress/settlement, physical 8 GB and production/redistribution not evaluated. One-use consumed; no retry or new preparation."
+    "CSI-4 terminal actual native compact quality: exact 2/8, four semantic mismatches, two schema/policy refusals; all eight completed, 17/17 synthetic, source binding 23/23. No actual tool executions or acceptance credit. Owned settlement and scratch disposal observed; independent egress/settlement, physical 8 GB and production/redistribution not evaluated. One-use consumed; no retry or new preparation.",
+    "Hybrid deterministic-first candidate: 13/13 selected local synthetic tests, 10 numerical goldens, no model calls. Exact quoted limited grammar only; explicit supplied steps, no autonomous decomposition, durable persistence, real host scope/lease or live route regression. Product baseline and all acceptance gates unchanged; CPU/native routes parked."
   ],
   "context": {
     "protocol": {
@@ -4031,6 +4088,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
+      },
       {
         "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
         "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
