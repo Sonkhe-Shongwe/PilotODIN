@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "parent_sha": "c7690076ec45b074529bee394239968d63de4454",
-    "previous_snapshot_sha": "c7690076ec45b074529bee394239968d63de4454",
-    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
-    "state": "PREPARED"
+    "parent_sha": "0d9dea3163143d2c0254bd0d04dc2ef5c39655ac",
+    "previous_snapshot_sha": "0d9dea3163143d2c0254bd0d04dc2ef5c39655ac",
+    "scope": "Bounded autonomous multi-step source candidate; 14/14 isolated tests, no product activation.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -165,15 +165,19 @@
   },
   "task": {
     "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
-    "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Implement bounded deterministic decomposition of supported read-only objectives and verified evidence coverage using existing registry; verify generated fixtures.",
+    "blocker": "Finite source package complete; trusted host DATA admission, frame custody, durable journal and live route integration remain unverified and require distinct applicable product integration authority.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Integrate bounded deterministic multi-step plans into existing persistent autonomy/investigations journal and owned DATA resource/version/approval fences under explicit scoped product integration authority; preserve existing model and manual routes. Test actual durable receipts, resume, cancellation, stale and route behavior. No native/CPU or phase advance.",
     "after": [
-      "Host/journal integration review separately gated."
+      "Host/journal integration candidate and exact regression under applicable authority."
     ],
     "read": [
+      {
+        "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+        "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
@@ -700,7 +704,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
+      "current_scope": "Finite source package completed; no host/product integration or hosted/native/CPU/installer, acceptance or phase advance without applicable authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -720,7 +724,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "AUTONOMOUS_MULTISTEP_SOURCE_EXPLICITLY_AUTHORISED",
+      "current_disposition": "AUTONOMOUS_MULTISTEP_SOURCE_VERIFIED_INTEGRATION_HELD_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -810,6 +814,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
         "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
+      },
+      "autonomous_multistep_source_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
+        "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
       }
     },
     "documentation_audit": {
@@ -3311,11 +3320,32 @@
       ],
       "state": "PASS",
       "acceptance_credit": 0
+    },
+    "autonomous_multistep_source": {
+      "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+      "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11",
+      "candidate_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
+      "candidate_tree": "e69b6b7577dc098045329d2db5eb9e36e4ebd673",
+      "source_blobs": {
+        "backend/autonomous_analysis.py": "15c404591f246d15003ffc0265e5f7d890cf16e0",
+        "tests/test_p4_autonomous_analysis.py": "c53af457f403b93388b1d4c5035e26422d07ba8e",
+        "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79"
+      },
+      "local_methods": [
+        14,
+        14
+      ],
+      "families": 3,
+      "model_calls": 0,
+      "ci": "NOT_RUN",
+      "host_integration": "NOT_RUN",
+      "durable_journal": "NOT_RUN",
+      "acceptance_credit": 0
     }
   },
   "operation": {
     "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "c7690076ec45b074529bee394239968d63de4454",
     "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
     "intended_paths": [
@@ -3332,8 +3362,16 @@
     },
     "expected_evidence": "Exact source candidate, generated-fixture numerical, objective coverage and refusal tests; host integration separately held.",
     "recovery": "Reconcile exact source and test results, publish non-force checkpoint; no CI/native replay or product route activation.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+    "candidate_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
+    "candidate_tree": "e69b6b7577dc098045329d2db5eb9e36e4ebd673",
+    "source_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
+    "receipt": {
+      "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+      "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
+    },
+    "outcome": "AUTONOMOUS_MULTISTEP_SOURCE_14_OF_14_PASS_HOST_JOURNAL_INTEGRATION_HELD"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4058,6 +4096,10 @@
       {
         "sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
         "scope": "Bounded hybrid QA source and exact existing registry goldens; 13/13 isolated selected methods, no product activation"
+      },
+      {
+        "sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
+        "scope": "Bounded autonomous objective decomposition source candidate, 14/14 isolated local tests, no live route activation."
       }
     ]
   },
@@ -4081,7 +4123,8 @@
     "CSI-4 terminal actual native compact quality: exact 2/8, four semantic mismatches, two schema/policy refusals; all eight completed, 17/17 synthetic, source binding 23/23. No actual tool executions or acceptance credit. Owned settlement and scratch disposal observed; independent egress/settlement, physical 8 GB and production/redistribution not evaluated. One-use consumed; no retry or new preparation.",
     "Hybrid deterministic-first candidate: 13/13 selected local synthetic tests, 10 numerical goldens, no model calls. Exact quoted limited grammar only; explicit supplied steps, no autonomous decomposition, durable persistence, real host scope/lease or live route regression. Product baseline and all acceptance gates unchanged; CPU/native routes parked.",
     "Hybrid product source integrated: 7/7 isolated registry and 5/5 isolated exact direct-handler tests passed. Two full-app methods compiled but not run; actual auth/storage/owned route and broader regression remain unproven. No general natural-language, multi-step controller or native model qualification; official score unchanged.",
-    "Hybrid full-app scoped backend validation passed 30/30 with 19/19 environment admission on exact Linux source. New HTTP cases 2/2; no full backend suite, actual owned desktop/native/physical, native model, multi-step or release qualification. Original acceptance holds remain."
+    "Hybrid full-app scoped backend validation passed 30/30 with 19/19 environment admission on exact Linux source. New HTTP cases 2/2; no full backend suite, actual owned desktop/native/physical, native model, multi-step or release qualification. Original acceptance holds remain.",
+    "Autonomous multi-step candidate 14/14 isolated generated-fixture tests; three quoted-grammar objective families, transient evidence, host callbacks not independent custody/admission, no durable journal/resume/actual owned route or full backend regression. All original acceptance gates unchanged."
   ],
   "context": {
     "protocol": {
@@ -4216,6 +4259,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+        "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
+      },
       {
         "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
         "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
