@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**STOP; read-only recovery prepared:** [Pillow staging STOP](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json), WHEEL_METADATA after archive hash verification. Worker `tools/wsl_pillow_input_recovery.py`, blob `f58a3e369c5962f837454f6622ab7a1d03dfb4c8`. Exact cached body/marker state unknown until recovery. No transfer or installation. Native toolchain PASS retained; bridge 4/6.
+**Prepared, not executed:** `P4-WSL-V21-PILLOW-INPUT-RESUME-20261201`. [Owner recovery PASS](./WSL_V21_PILLOW_INPUT_RECOVERY_RESULT_2026-12-01.json), setuptools retained and five archives/two Git fetches unused. Worker `tools/wsl_pillow_inputs_resume.py`, blob `f8f36475aef4c51f5b348e1268ee529098fd0e66`. Native toolchain PASS retained; bridge 4/6.
 
 ## Actual owner-reported prerequisites
 
@@ -70,9 +70,13 @@ One fresh owner-invoked protected offline Ubuntu-24.04 transaction for exact pre
 
 One owner-invoked nonroot private WSL staging of five existing pinned builder wheels and pinned Linux vcpkg tool, reuse staged pip/packaging, and two shallow exact official Pillow/vcpkg Git checkouts; no install, execution of acquired inputs, native port acquisition, sudo or hosted run. Max seven direct archive HTTP requests including one release redirect, 19,125,384 accepted new archive-body bytes, two logical pinned Git fetches, 1800-second batch/180-second per-body/240-second per-Git command, 8 GiB free-space floor. Git transfer bytes not independently capped. Preserve private journal and original sources, inspect wheel metadata and notice inventory before later admission; no blind replay or redistribution. [Preparation](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json). Prior source pins reused; static source review only; owner syntax preflight required. Builder artifacts retained privately and not admitted for execution yet. Original hosted checks remain intact. Native port graph and local adapter must be bound before build.
 
-## Pillow input recovery (current)
+## Pillow input recovery (complete; historical preparation)
 
 Owner-invoked read-only reconciliation of exact existing Pillow input staging journal, verify original hash-pinned bodies and markers, distinguish exact root distribution metadata from nested bundled metadata, determine unused transfers and source checkout state; no network, new package writes, install, sudo, native build or replay. Original recursive METADATA selection likely counted bundled distributions; exact owner archive not yet inspected. Corrected primary-root rule passed seven generated ZIP cases in container, not the complete recovery worker. No metadata or licence admission from tests alone. [STOP evidence](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json). Preserve existing archive bodies, all markers and original source trees. No additional acquisition until recovery proves custody and unused budget and applicable authority is bound.
+
+## Unused Pillow inputs continuation (current)
+
+Resume proven unused portion of original exact Pillow input staging under existing consolidated owner authority. Revalidate retained setuptools body, markers, primary metadata and 19 notice candidates; reuse pip and packaging; acquire only four remaining pinned builder wheels and one pinned vcpkg executable, plus two previously unstarted exact Git fetches. No replay or overwrite of original body, no installation, build, sudo, hosted job, redistribution or acceptance change. Maximum six remaining archive HTTP requests including one redirect; 17,028,232 new body bytes, two logical Git fetches, fresh bounded 1800-second continuation window with original 180-second body and 240-second Git command limits, 8 GiB floor. Original aggregate body/request caps unchanged; Git transfer bytes not independently capped. Preserve original journal and reserve one continuation before network; stop on any drift or failure. [Reconciled owner receipt](./WSL_V21_PILLOW_INPUT_RECOVERY_RESULT_2026-12-01.json). Original metadata failure confirmed by 12 nested metadata entries, exact primary metadata and archive hash verified. New parser inventories primary and vendored notice candidates; notices are not yet admitted. Static narrow continuation review; actual owner syntax preflight and execution pending. No new acceptance credit.
 
 ## Clipboard convention
 
