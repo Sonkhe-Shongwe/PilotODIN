@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-    "parent_sha": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
-    "previous_snapshot_sha": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
-    "scope": "Terminal native exploratory failure at batch evidence gate; exact receipt retained; one-use approval consumed/disarmed",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
-      "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
-    }
+    "operation_id": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
+    "parent_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
+    "previous_snapshot_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
+    "scope": "Prepare exact narrow startup-log source correction and scoped synthetic tests",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -147,16 +143,21 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "BLOCKED",
-    "scope": "LIA-2 exact native exploratory run terminal before auth or generation; source preparation verified, native performance unmeasured.",
-    "blocker": "STARTUP_BATCH_UNVERIFIED; private startup log not retained; pinned source indicates default prefix/timestamp mismatch with bare-line parser; actual batch not verified. No repeat native execution authorised.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision whether to park Liquid profiling or permit a narrowly scoped source-only startup log evidence correction and synthetic checks. No native retry, artifact acquisition, product integration, strict acceptance change or phase advancement without fresh applicable authority.",
+    "status": "PREPARED",
+    "scope": "Narrow startup-log flags, fail-closed redacted batch evidence diagnostics, targeted source-only regression tests; no native execution or acquisition",
+    "blocker": null,
+    "next_action_kind": "ENGINEERING",
+    "next_action": "Implement only narrow startup-log correction in detached source and verify by source-only synthetic tests.",
     "after": [
       "If source-only correction authorised, preserve exact numeric/unique batch validation and improve redacted failure classification; verify before any separately authorised native decision.",
       "LIA-3/4/5, Package D and phase advancement remain held."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+        "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
+      },
       {
         "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
         "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
@@ -1202,7 +1203,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One native LIA-2 experiment completed terminal failure; approval consumed/disarmed; no further execution or preparation inferred; unrelated holds unchanged.",
+      "current_scope": "Explicit narrow startup-log correction and source-only synthetic testing resumed. Native acquisition/execution and unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1222,7 +1223,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_NATIVE_STARTUP_BATCH_GATE_FAILED_OWNER_DECISION_HELD",
+      "current_disposition": "LIA2_STARTUP_LOG_CORRECTION_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -4126,51 +4127,29 @@
     }
   },
   "operation": {
-    "id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "b8b0ac6acaff51b4a35280b94f491372d0961fd7",
-    "scope": "One exact finite native exploratory job attempt 1 on standard public Windows 2025 x64, 30 min outer/24 min internal, max 2 sequential launches/6 generations, exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+    "id": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
+    "state": "PREPARED",
+    "starting_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
+    "scope": "Narrow startup-log flags, fail-closed redacted batch evidence diagnostics, targeted source-only regression tests; no native execution or acquisition",
     "intended_paths": [
+      "qa/p4_research/liquid_profile.py",
+      "qa/p4_research/liquid_profile_driver.py",
+      "tests/test_liquid_profile.py",
+      "tests/test_liquid_profile_driver.py",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      ".github/workflows/p4-lia2-native-profile-one-use.yml",
-      "qa/p4_research/LIA2_NATIVE_PROFILE_ONE_USE_20261201.txt",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
-      "anchor": "1-december-2026--owner-authorises-one-lia-2-native-exploratory-performance-experiment"
+      "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+      "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
     },
     "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
-    "candidate_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
     "candidate_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
-    "bound_driver_blob": "9c2bb7128d452d5ebbea77680f3a81786afd89fc",
-    "approval_id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-    "workflow": {
-      "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
-      "blob_sha": "eb845f000d4033cabd1e0b7539e0e062fe967461"
-    },
-    "marker": {
-      "path": "qa/p4_research/LIA2_NATIVE_PROFILE_ONE_USE_20261201.txt",
-      "blob_sha": "2881c60a348dc463a5a56761fee1afcd14aee9de"
-    },
-    "expected_evidence": "One exact activation SHA, one attempt 1 terminal job, bounded redacted profile receipt/actual failure, no retry, disarm and zero acceptance credit.",
-    "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay; reconcile and disarm after terminal observation.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-    "activation_parent": "1b1fa9ec9ab5937192749adabfffe2b798538e5f",
-    "activation_sha": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
-    "run_id": 46566843252,
-    "job_id": 142367828843,
-    "outcome": "NATIVE_STARTUP_BATCH_UNVERIFIED_ZERO_GENERATIONS_SETTLED_DISPOSED_CONSUMED_DISARMED",
-    "disarmed_workflow": {
-      "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
-      "blob_sha": "8ff3b0848410bec259a92378de832241670f5d23"
-    },
-    "receipt": {
-      "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
-      "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
-    }
+    "expected_evidence": "Exact detached source delta, unchanged strict pins, compile and scoped synthetic regression results, no native/acquisition",
+    "recovery": "Verify exact detached candidate and actual run state before any action. No native retry or activation. Preserve all prior failure evidence.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4848,6 +4827,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+        "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
