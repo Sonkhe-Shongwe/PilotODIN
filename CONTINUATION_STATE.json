@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
-    "parent_sha": "d49ac0eebf2badd3b1fe8240c55ea9035667a997",
-    "previous_snapshot_sha": "d49ac0eebf2badd3b1fe8240c55ea9035667a997",
-    "scope": "Prepared owner-local exact synthetic development validation runner and write-ahead routing; no execution or product/acceptance change.",
+    "operation_id": "P4-DEV-BRIDGE-V1-20261201",
+    "parent_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
+    "previous_snapshot_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
+    "scope": "Write-ahead for owner-approved development bridge and one dedicated synthetic receipt issue; existing local operation remains prepared.",
     "state": "PREPARED"
   },
   "product": {
@@ -3599,6 +3599,16 @@
       "linux": "NOT_TESTED",
       "acceptance_credit": 0,
       "attempt": 1
+    },
+    "dev_bridge": {
+      "status": "PREPARED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
+        "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
+      },
+      "issue_marker": "PILOTODIN-DEV-BRIDGE-V1",
+      "scope": "Implement owner-invoked Local-GitHub Development Bridge v1 at R0. One dedicated public synthetic evidence issue; fixed first adapter for already approved exact persistent candidate; safe source fetch/fast-forward only, exact allowlist, local journal, sanitised receipts, no arbitrary remote commands or automatic test retry. No token creation, native/product/model/CPU, dependency acquisition, OS change, hosted run, acceptance, promotion or phase advance."
     }
   },
   "operation": {
@@ -4061,7 +4071,32 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "P4-DEV-BRIDGE-V1-20261201",
+      "state": "PREPARED",
+      "starting_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
+      "scope": "Implement owner-invoked Local-GitHub Development Bridge v1 at R0. One dedicated public synthetic evidence issue; fixed first adapter for already approved exact persistent candidate; safe source fetch/fast-forward only, exact allowlist, local journal, sanitised receipts, no arbitrary remote commands or automatic test retry. No token creation, native/product/model/CPU, dependency acquisition, OS change, hosted run, acceptance, promotion or phase advance.",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
+        "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
+      },
+      "intended_paths": [
+        "tools/dev_bridge.py",
+        "tools/test_dev_bridge.py",
+        "dev.py",
+        "PilotODIN_Dev.bat",
+        "docs/DEV_BRIDGE_CURRENT.md",
+        "CONTINUATION_STATE.json",
+        "AGENTS.md",
+        "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+      ],
+      "expected_evidence": "Dedicated issue marker PILOTODIN-DEV-BRIDGE-V1; exact source and offline generated checks, no owner or live transport execution.",
+      "recovery": "Inspect issue list by exact marker/title before any create/retry; preserve primary local validation grant and no new run. Reconcile branch expected HEAD.",
+      "reconcile_before_retry": true
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -4423,6 +4458,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
+        "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
