@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
-    "parent_sha": "a54493807e318b6584d4e5368d98c338459719b1",
-    "previous_snapshot_sha": "a54493807e318b6584d4e5368d98c338459719b1",
-    "scope": "Final disarmed CPU A/B preparation and terminal park; no activation or acceptance",
+    "operation_id": "P4-COMPACT-STRUCTURED-INTELLIGENCE-CONSOLIDATED-SOURCE-20261201",
+    "parent_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
+    "previous_snapshot_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
+    "scope": "Isolated compact one-step QA source and synthetic verified calculations; no CI/native or acceptance change",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
-      "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
+      "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
     }
   },
   "product": {
@@ -146,17 +146,31 @@
     }
   },
   "task": {
-    "id": "P4-COMPACT-STRUCTURED-PLANNING-OWNER-DECISION",
+    "id": "P4-COMPACT-PLANNER-QUALITY-SCREEN-REVIEW",
     "status": "BLOCKED",
-    "scope": "Final CPU A/B source preparation completed to available evidence, route PARKED by explicit finite stop rule; 37 selected synthetic methods passed, no actual performance evidence. Await distinct owner direction, no continued CPU diagnostics or activation.",
-    "blocker": "CPU route inadmissible: original scorer integration not run, actual installed probe identity/rights and Windows ABI/capability unverified. Owner stop rule prohibits further diagnostic loop; new planning/other P4 scope requires separate decision.",
+    "scope": "Scoped LIA-3 compact one-step QA source and deterministic adapter implemented, 10/10 selected methods including eight generated golden calculations passed; actual model quality/latency and full host integration not established. CPU A/B remains parked.",
+    "blocker": "Actual compact model proposal quality/token/latency and native admission unverified; full real backend dependency/route regression, independent policy/snapshot/lease and durable multi-step controller held. Fresh scoped quality-screen review and separate execution authority needed; no CI/native permitted.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Stop CPU optimisation route. Preserve disarmed candidate and non-executable binding. Owner may explicitly choose bounded compact structured planner QA/source preparation using existing deterministic tools and original strict benchmarks, other P4 acceptance work, or stop. No new source/CI/native/acquisition/integration inferred.",
+    "next_action": "Review one finite compact structured planner quality screen using existing generic-only runtime/harness if admissible, preserve strict/improved/held-out native screens, freeze separate compact corpus and exact scoring/rights/host/source/call limits; no acquisition, CI/native, model selection or integration without applicable approval. CPU route remains parked; stop if inadmissible, no repeated diagnostics.",
     "after": [
-      "Only after separate owner decision, pursue scoped compact structured planner or alternative P4 work.",
-      "Model qualification and physical integration under existing acceptance gates."
+      "After scoped quality evidence, decide model suitability and remaining LIA-3 controller/qualification work.",
+      "Then approved integration and representative physical proof under unchanged gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
+      },
+      {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "d1efa27acf84e92bc1814991ecd33c49d064ce92",
+        "anchor": "7-evaluation-design-and-staged-roadmap"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
+        "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
+      },
       {
         "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
         "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
@@ -594,7 +608,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner authorised final finite CPU A/B source preparation, now consumed/reconciled and parked. No more CPU diagnostics, downloads, activation solicitation, CI/native, owner access, product integration or phase authority. Explicit new direction required.",
+      "current_scope": "Owner authorised finite compact structured intelligence QA source/synthetic batch; completed and reconciled. CPU A/B remains parked; native, CI, acquisition, owner access, product integration and phase advance held.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -614,7 +628,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "CPU_AB_PARKED_OWNER_STOP_RULE_COMPACT_PLANNING_DECISION_HELD",
+      "current_disposition": "COMPACT_ONE_STEP_QA_SOURCE_VERIFIED_ACTUAL_QUALITY_HELD_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -674,6 +688,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
         "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
+      },
+      "compact_structured_intelligence_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
+        "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
       }
     },
     "documentation_audit": {
@@ -2889,33 +2908,73 @@
       "execution": "DISARMED",
       "disposition": "PARKED_INADMISSIBLE_OWNER_STOP_RULE",
       "acceptance_credit": 0
+    },
+    "compact_structured_intelligence": {
+      "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e",
+      "source_candidate": "c790c8d08683f4e32f85235281801996fa133268",
+      "source_tree": "2a337c624bb30f22648581b83f490673a93521c3",
+      "source_blobs": {
+        "qa/p4_research/compact_planner.py": "7387714af64d9b37f16430eaf878b2bfe3bc08ee",
+        "qa/p4_research/compact_verified_adapter.py": "ab9bd76dd39a729af20c8f8d621fc9d12fc99de4",
+        "tests/test_compact_planner.py": "ed0d26d276feed92606845b0b4889f9579011e3d",
+        "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+        "backend/verified_answers.py": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
+        "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
+        "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
+      },
+      "synthetic_methods": [
+        10,
+        10
+      ],
+      "golden_calculations": [
+        8,
+        8
+      ],
+      "fixture_wide_columns": [
+        40,
+        2
+      ],
+      "fixture_request_bytes": [
+        7688,
+        1836
+      ],
+      "fixture_request_reduction_percent": 76.12,
+      "actual_rendered_tokens": "NOT_MEASURED",
+      "model_quality": "NOT_EVALUATED",
+      "native": "NOT_RUN",
+      "ci": "NOT_RUN",
+      "backend_dependency_test": "EXACT_VERIFIED_ANSWERS_WITH_PINNED_HELPER_EXTRACTS_AND_STORAGE_SENTINEL_ONLY",
+      "full_regression": "NOT_RUN",
+      "product_integration": "NOT_AUTHORISED",
+      "acceptance_credit": 0
     }
   },
   "operation": {
-    "id": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
+    "id": "P4-COMPACT-STRUCTURED-INTELLIGENCE-CONSOLIDATED-SOURCE-20261201",
     "state": "RECONCILED",
-    "starting_sha": "a54493807e318b6584d4e5368d98c338459719b1",
-    "scope": "Final finite source-only CPU A/B preparation and selected synthetic tests, disarmed binding and park",
+    "starting_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
+    "scope": "One consolidated compact structured intelligence QA source implementation and synthetic testing; no CI/native",
     "intended_paths": [
       "AGENTS.md",
       "CONTINUATION_STATE.json",
-      "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
-      "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+      "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
-      "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
+      "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
+      "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
     },
-    "expected_evidence": "Exact candidate and source pins, package/lifecycle/output and driver fixtures, no execution; terminal stop if inadmissible",
-    "recovery": "Inspect exact live state, candidate and receipt before action. CPU route parked, no prior approvals replayed, no further diagnostics/activation without explicit new owner decision.",
+    "expected_evidence": "Exact detached source and tests, verified deterministic calculation reuse, measured serialized request and test evidence, explicit actual-model/integration limitations",
+    "recovery": "Read live head, exact candidate and receipt; no CPU reopening, acquisition, execution or prior approval replay.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-CPU-AB-POWERSHELL-STATIC-INTAKE-20261201",
-    "outcome": "SOURCE_PREPARED_37_SELECTED_TESTS_PASS_CPU_ROUTE_PARKED_INADMISSIBLE",
+    "prior_operation": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
+    "outcome": "COMPACT_ONE_STEP_QA_SOURCE_IMPLEMENTED_10_OF_10_METHODS_8_OF_8_GOLDENS_ACTUAL_QUALITY_HELD",
     "receipt": {
-      "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
-      "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
+      "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
     }
   },
   "authority": {
@@ -3620,6 +3679,10 @@
       {
         "sha": "324f7255e0d9168d3f5b863c38c48ef607eb7e06",
         "scope": "Final disarmed CPU A/B exact installed-package and owned probe source; 37 selected synthetic tests passed, nine compiled local Python blobs; original scorer test and native admission held; parked under owner stop rule"
+      },
+      {
+        "sha": "c790c8d08683f4e32f85235281801996fa133268",
+        "scope": "Scoped LIA-3 compact one-step QA source; exact V2 and verified deterministic adapter, 10/10 selected methods including 8 generated golden calculations, no model execution or integration"
       }
     ]
   },
@@ -3636,13 +3699,19 @@
     "CPU A/B candidate prepared, exact gate synthetic 5/5 only; remaining full source/test review, independently established PowerShell/.NET tool identity/use rights, actual target CPU/OS compatibility and exact one-use authority held. Independent native safety/physical and all acceptance requirements unchanged.",
     "CPU A/B readiness: narrow cross-profile token-count defect corrected; 19/19 limited synthetic checks. Exact PowerShell installed executable/dependency rights and probe lifecycle/output admission, actual CPU/OS and remaining integration verification held; no native authority.",
     "PowerShell exact package inventory verified; actual host installed match, probe bounded lifetime/output/settlement, integrated tests and separate activation authority remain held. No further speculative package acquisition; finite prepare or park CPU route.",
-    "Final CPU A/B finite preparation terminal PARKED: 37 selected synthetic tests passed; original scorer integration not run, actual installed probe/rights/Windows ABI/capabilities unverified. No performance evidence or acceptance credit. No further CPU diagnostics/downloads/activation solicitation under explicit stop rule."
+    "Final CPU A/B finite preparation terminal PARKED: 37 selected synthetic tests passed; original scorer integration not run, actual installed probe/rights/Windows ABI/capabilities unverified. No performance evidence or acceptance credit. No further CPU diagnostics/downloads/activation solicitation under explicit stop rule.",
+    "Compact planner QA source passed 10 selected tests and 8 generated golden calculations with supplied model proposals, not actual model quality or full backend integration. Host scope/policy/lease, durable multi-step evidence and actual native/physical gates remain held. CPU route parked."
   ],
   "context": {
     "protocol": {
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
+        "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
@@ -3731,6 +3800,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
+      },
       {
         "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
         "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
