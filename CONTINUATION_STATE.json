@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-V21-STAGE-PUBLICATION-PREPARATION-20261201",
-    "parent_sha": "5986b87a082b223e4bfec60654271d554bdc5f53",
-    "previous_snapshot_sha": "5986b87a082b223e4bfec60654271d554bdc5f53",
-    "scope": "Exact offline protected-stage and publication-helper tests, source-only, no activation or acceptance changes.",
+    "operation_id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
+    "parent_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
+    "previous_snapshot_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
+    "scope": "Exact source and prior evidence readiness review; no activation or acceptance change.",
     "state": "RECONCILED"
   },
   "product": {
@@ -167,12 +167,12 @@
     }
   },
   "task": {
-    "id": "P4-WSL-V21-STAGE-PUBLICATION-PREPARATION-20261201",
-    "status": "READY",
-    "scope": "Consolidated v2.1 source preparation only; preserve exact prior scope.",
-    "blocker": "Bounded recovery approval and exact activation readiness outstanding; actual notices required before privileged transaction. Live publisher target and installer launcher not bound.",
-    "next_action_kind": "SOURCE_PREPARATION",
-    "next_action": "Prioritise final exact recovery readiness and single bounded transfer approval/activation, retain five verified bodies; prepare independent later offline installation and publication gates without unnecessary serial owner approvals. No transfer until explicit bounded authority.",
+    "id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
+    "status": "BLOCKED",
+    "scope": "One bounded recovery decision and exact activation.",
+    "blocker": "Explicit bounded recovery authority required; actual notices and exact offline installer binding outstanding.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit consolidated 55-body recovery approval (110 requests, 172543812 expected body bytes, one transient retry per body, known-state checkpoint resume); bind exact reviewed wrapper and issue one owner-local command.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,11 +180,15 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "a2c8e1394e913897ea4d8e56abd43d152c72d448"
+        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
       },
       {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "bdd10289c50cfc493fbb5140a1c1688a8d0077d0"
+        "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
+      },
+      {
+        "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
+        "blob_sha": "561fb98d764ffb81bf93c89b90cf4e6757c35a3c"
       },
       {
         "path": "docs/WSL_V21_STAGE_PUBLICATION_PREPARATION_2026-12-01.json",
@@ -294,7 +298,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "6a4c32040e39d6d335d9387b14099d8c77c4226d"
+        "blob_sha": "ca016af05ea9a1cd73b96a36ce18d15dedbb2342"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -655,7 +659,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated v2.1 source-only preparation. Protected staging and publication helpers tested offline, no actual transfer, privileged transaction or live receipt publication. Exact installation authority unchanged.",
+      "current_scope": "Consolidated source preparation complete for archive recovery; explicit bounded authority required. No activation or scope change.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -675,7 +679,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "V21_STAGE_PUBLICATION_HELPERS_VERIFIED_SOURCE_ONLY",
+      "current_disposition": "V21_RECOVERY_READY_AWAIT_BOUNDED_AUTHORITY",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3780,7 +3784,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "V21_STAGE_PUBLICATION_HELPERS_VERIFIED_SOURCE_ONLY",
+      "status": "V21_RECOVERY_READY_AWAIT_BOUNDED_AUTHORITY",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3788,7 +3792,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "a2c8e1394e913897ea4d8e56abd43d152c72d448"
+        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3878,7 +3882,8 @@
         "stage_publication_helpers": [
           11,
           11
-        ]
+        ],
+        "recovery_readiness": "EXACT_PLAN_MATCH_60_OF_60"
       },
       "milestones": [
         3,
@@ -4035,7 +4040,7 @@
       "v21": {
         "design": {
           "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-          "blob_sha": "bdd10289c50cfc493fbb5140a1c1688a8d0077d0"
+          "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
         },
         "core": {
           "path": "tools/wsl_transfer_core.py",
@@ -4053,7 +4058,7 @@
           12,
           12
         ],
-        "wrapper": "SYNTHETIC_8_OF_8_NOT_ACTIVATED",
+        "wrapper": "REVIEWED_SYNTHETIC_8_OF_8_AWAIT_ACTIVATION",
         "publication": "SYNTHETIC_STATE_MACHINE_ONLY_NO_LIVE_TARGET",
         "recovery_authority": "NOT_GRANTED",
         "execution": "NOT_EXECUTED",
@@ -4104,31 +4109,32 @@
         "stage_publication_checks": [
           11,
           11
-        ]
+        ],
+        "readiness_receipt": {
+          "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
+          "blob_sha": "561fb98d764ffb81bf93c89b90cf4e6757c35a3c"
+        }
       }
     }
   },
   "operation": {
-    "id": "P4-WSL-V21-STAGE-PUBLICATION-PREPARATION-20261201",
+    "id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
     "state": "RECONCILED",
-    "starting_sha": "5986b87a082b223e4bfec60654271d554bdc5f53",
-    "scope": "Source-only offline helper preparation and verification.",
+    "starting_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
+    "scope": "Exact recovery source and prior evidence review only.",
     "intended_paths": [
-      "tools/wsl_transaction_stage.py",
-      "tools/wsl_receipt_publication.py",
-      "tools/test_wsl_v21_stage_publication.py",
-      "docs/WSL_V21_STAGE_PUBLICATION_PREPARATION_2026-12-01.json",
+      "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
       "AGENTS.md",
       "docs/DEV_BRIDGE_WSL_CURRENT.md",
       "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
       "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "11/11 synthetic helper tests with exact source blobs.",
-    "outcome": "HELPERS_11_OF_11_COMBINED_42_OF_42",
+    "expected_evidence": "60 matching rows, 55 remaining bodies, 86271906 bytes, unchanged prior checks.",
+    "outcome": "EXACT_RECOVERY_READY_AWAIT_OWNER_DECISION",
     "receipt": {
-      "path": "docs/WSL_V21_STAGE_PUBLICATION_PREPARATION_2026-12-01.json",
-      "blob_sha": "e4b45c478212aa6541e5b73a8e3c5719b1dfa1fd"
+      "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
+      "blob_sha": "561fb98d764ffb81bf93c89b90cf4e6757c35a3c"
     },
     "reconcile_before_retry": false
   },
@@ -5167,6 +5173,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
+        "blob_sha": "561fb98d764ffb81bf93c89b90cf4e6757c35a3c"
+      },
+      {
         "path": "docs/WSL_V21_STAGE_PUBLICATION_PREPARATION_2026-12-01.json",
         "blob_sha": "e4b45c478212aa6541e5b73a8e3c5719b1dfa1fd"
       },
@@ -5176,7 +5186,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "bdd10289c50cfc493fbb5140a1c1688a8d0077d0"
+        "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
       },
       {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_CUSTODY_2026-12-01.json",
@@ -5224,7 +5234,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "a2c8e1394e913897ea4d8e56abd43d152c72d448"
+        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -5244,7 +5254,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "6a4c32040e39d6d335d9387b14099d8c77c4226d"
+        "blob_sha": "ca016af05ea9a1cd73b96a36ce18d15dedbb2342"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",

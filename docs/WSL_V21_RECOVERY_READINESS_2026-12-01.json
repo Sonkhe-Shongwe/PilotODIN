@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-RECOVERY-READINESS-20261201",
+  "base_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
+  "evidence_kind": "EXACT_SOURCE_AND_PRIOR_EVIDENCE_REVIEW",
+  "recovery_source": {
+    "path": "tools/wsl_native_recovery_v21.DRAFT.py",
+    "blob_sha": "23db5abd81453e9d193335978bdc7e717fd2e376"
+  },
+  "signed_plan": {
+    "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+    "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
+  },
+  "verification": {
+    "embedded_plan_exact_match": true,
+    "package_count": 60,
+    "unique_archive_basenames": 60,
+    "total_bytes": 91443642,
+    "max_single_body_bytes": 21084546,
+    "retained_packages": 5,
+    "retained_bytes": 5171736,
+    "remaining_packages": 55,
+    "remaining_body_bytes": 86271906,
+    "prior_recorded_checks": [
+      42,
+      42
+    ],
+    "new_tests_executed": 0
+  },
+  "proposed_recovery": {
+    "operation": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+    "scope": "Exact nonroot archive recovery and notice inventory; preserve old artifacts, known journal resume only, no redirects or substitutions, one transient retry per remaining body.",
+    "max_requests": 110,
+    "max_expected_body_bytes": 172543812,
+    "normal_body_bytes": 86271906,
+    "session_seconds": 3600,
+    "marker_window_seconds": 7200,
+    "authority": "NOT_GRANTED",
+    "installation": "HELD_PENDING_NOTICE_REVIEW_AND_EXACT_OFFLINE_BINDING"
+  },
+  "limitations": [
+    "No new tests or actual WSL execution. Prior recorded checks are synthetic.",
+    "Body limits exclude protocol overhead; not independent network quotas.",
+    "Ambiguous journal or hardlink promotion state conservatively refuses replay.",
+    "Unavailable pinned versions, licensing or integrity mismatch stop. Installer launcher and live publisher outstanding."
+  ],
+  "official_credit": 0,
+  "source_credit": 0
+}
