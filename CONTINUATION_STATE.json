@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
-    "parent_sha": "d922297046c81f911ce4a1300854b856183cfc09",
-    "previous_snapshot_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
-    "scope": "Hardware-aware local AI documentation consolidation and progress reconciliation; no product/acceptance/authority change",
+    "operation_id": "P4-HARDWARE-CPU-BACKEND-SOURCE-REVIEW-20261201",
+    "parent_sha": "04783aa5e7e31c79f29a43a0b79bb54c38d02023",
+    "previous_snapshot_sha": "04783aa5e7e31c79f29a43a0b79bb54c38d02023",
+    "scope": "Bounded CPU source and retained evidence review; exact static intake held; docs/state only",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
-      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+      "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+      "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
     }
   },
   "product": {
@@ -146,20 +146,29 @@
     }
   },
   "task": {
-    "id": "P4-LOCAL-INTELLIGENCE-HARDWARE-AWARE-REVIEW",
+    "id": "P4-CPU-BACKEND-EXACT-EVIDENCE-INTAKE",
     "status": "BLOCKED",
-    "scope": "Hardware-aware local intelligence design documented; LIA-1 scoped complete; LIA-2 incomplete and model unqualified; source-only hardware review awaits owner direction.",
-    "blocker": "Fresh explicit owner authority for a bounded source-only hardware execution and exact backend packaging review, or owner decision to park. No verified compatible optimised backend or measured speed benefit; no integration or execution authority.",
+    "scope": "Bounded hardware/CPU source review completed. Haswell first conditional candidate; exact optimized archive member and OS-enabled CPU compatibility unverified. Static intake and native comparison held.",
+    "blocker": "No exact retained optimized DLL member digest/import closure or verified CPU/OS capability. Fresh explicit bounded static evidence intake authority or existing independently verifiable evidence required; separate native authorization after admission.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision whether to authorise a bounded source-only hardware execution and exact CPU backend packaging review, then separately consider finite same-model performance and compact structured quality evaluation. No native execution, acquisition, CI, candidate preparation, model selection or integration inferred.",
+    "next_action": "Owner decision whether to authorize one bounded static archive-member and host-capability evidence intake (no launch) or supply existing exact independent evidence. If admitted, separately consider exact same-model generic versus Haswell comparison. No download, host execution, candidate preparation, CI or native inference inferred.",
     "after": [
-      "After expressly approved hardware review, propose separately bounded same-model generic versus compatible optimised runtime comparison under preserved controls.",
-      "After actual performance evidence, consider separately scoped compact structured planner quality and qualification; LIA-3/4/5, Package D and phase advancement remain held."
+      "After exact member, rights and host capability evidence, separately authorize finite same-model generic versus compatible optimized comparison under preserved controls.",
+      "After measured performance, consider compact structured planner quality and qualification; Package D, physical acceptance and phase advancement held."
     ],
     "read": [
       {
+        "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+        "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
+        "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
+      },
+      {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "594f1c171f7628a75fbf5772b84dd9e7e154ba37"
+        "blob_sha": "f2fe579cd515b81683ca142a07e460c3f4afa0e2"
       },
       {
         "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
@@ -170,18 +179,13 @@
         "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
       },
       {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
-        "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
-      },
-      {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
         "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
         "anchor": "p4-engineering-scorecard"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e60a04819bbe6f7be3be0edd886f17609358f8bd",
+        "blob_sha": "9bceeb63b0f85a4e00ee40d0bc5caa3d9ac211c8",
         "anchor": "1-december--hardware-aware-local-intelligence-direction"
       },
       {
@@ -547,7 +551,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner documentation-only request completed. All engineering, acquisition, CI/native, model selection, integration, D/P5/P8 and unrelated holds unchanged. Generic next cannot resume.",
+      "current_scope": "Owner expressly resumed one bounded source-only hardware execution and CPU backend packaging review; completed. No further preparation, acquisition, owner-host access, CI/native, selection, integration, D/P5/P8 or unrelated work authorized.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -567,7 +571,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HARDWARE_AWARE_DESIGN_DOCUMENTED_OWNER_DECISION_HELD",
+      "current_disposition": "HARDWARE_SOURCE_REVIEW_COMPLETE_EXACT_EVIDENCE_INTAKE_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -607,6 +611,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f50bfe6020b4c3f6561761d6c99d5eb138b593a1",
         "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
+      },
+      "hardware_review_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
+        "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
       }
     },
     "documentation_audit": {
@@ -2608,42 +2617,39 @@
           }
         }
       }
+    },
+    "hardware_source_review": {
+      "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+      "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f",
+      "scope": "Source-only review complete; optimized binary admission, OS compatibility and performance not evaluated."
     }
   },
   "operation": {
-    "id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
+    "id": "P4-HARDWARE-CPU-BACKEND-SOURCE-REVIEW-20261201",
     "state": "RECONCILED",
-    "starting_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
-    "scope": "Documentation and state-only consolidation; no new execution or acceptance change",
+    "starting_sha": "04783aa5e7e31c79f29a43a0b79bb54c38d02023",
+    "scope": "Source-only review and documentation/state checkpoint; no execution",
     "intended_paths": [
       "AGENTS.md",
-      "README.md",
-      "docs/CONTINUE_HERE.md",
-      "docs/DOCUMENTATION_INDEX.md",
-      "docs/PROJECT_STATUS_CURRENT.md",
-      "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-      "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
-      "docs/RESOURCE_AWARE_MODE_DESIGN.md",
-      "docs/LIVE_DEVELOPMENT.md",
-      "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
       "CONTINUATION_STATE.json",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+      "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
-      "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
+      "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
+      "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
     },
-    "expected_evidence": "Exact documentation-only tree delta, prior evidence preserved, original scorecard arithmetic and scope, state validation, no CI/native/acquisition",
-    "recovery": "Reconcile exact prepared HEAD, planned document paths, immutable parent and final outcome before further publication. Never infer engineering or execution authority.",
+    "expected_evidence": "Exact source pins, release metadata, prior selected closure, compatibility and loader limits; unchanged acceptance and source",
+    "recovery": "Inspect expected parent, exact intended paths, receipt and live branch runs before retry; never infer acquisition or execution authority.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "outcome": "DOCUMENTATION_DIRECTION_CONSOLIDATED_PROGRESS_RECALCULATED_NO_NEW_ACCEPTANCE_OR_EXECUTION",
+    "prior_operation": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
+    "outcome": "SOURCE_REVIEW_COMPLETE_OPTIMIZED_BINARY_AND_HOST_COMPATIBILITY_HELD_NO_ACCEPTANCE",
     "receipt": {
-      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
-      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+      "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+      "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
     }
   },
   "authority": {
@@ -3323,13 +3329,19 @@
     "Integrated C5 baseline ccf1cb777d990fc11af763a0e7732531852ed757 exact source projection, scoped development acceptance only; prior afcb3d6 and c5f4bd8 retained, detached and owner-local work preserved, no native/production acceptance.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
     "R03.3/R03.4 physical 8 GB bundled offline inference/coexistence open; Granite failed strict; latest Liquid LIA-2 startup actual batch verified, 0/2 exact-output grades, 1030-token timeout; generic-only QA CPU backend, compatible optimised backend/performance and improved structured planner quality unverified. All candidates unqualified, original Qwen successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
-    "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain."
+    "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain.",
+    "Hardware source review complete: pinned release build intends x64 variants; selected archive receipt retained generic closure only. Haswell conditional first option; exact optimized member and OS compatibility unavailable. Dynamic loader and independent evidence/security holds unchanged."
   ],
   "context": {
     "protocol": {
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
+        "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
@@ -3398,6 +3410,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+        "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
+      },
       {
         "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
         "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
