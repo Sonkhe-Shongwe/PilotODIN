@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-BRIDGE-V2-PROVENANCE-20261201",
-    "parent_sha": "1d6713093ce7d53150797d8269a2c4b5e8e5f275",
-    "previous_snapshot_sha": "1d6713093ce7d53150797d8269a2c4b5e8e5f275",
-    "scope": "Read-only runtime build attestation evidence reconciliation; notice gate held; no installation, product, acceptance or authority change.",
-    "state": "RECONCILED"
+    "operation_id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+    "parent_sha": "db7aa0971e74ad26a68be1d6cb66d27ff1edaf8b",
+    "previous_snapshot_sha": "db7aa0971e74ad26a68be1d6cb66d27ff1edaf8b",
+    "scope": "Reconcile runtime notice review, prepare exact one-use owner-local private runtime installation; no runtime execution, product promotion or earned acceptance.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -139,7 +139,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "0861d5a9a7323a65e2d6123c66b454519dd45936",
+        "blob_sha": "aebda38072545f52e806a5dcd65807760dce6a94",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -167,20 +167,32 @@
     }
   },
   "task": {
-    "id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-    "status": "BLOCKED",
-    "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
-    "blocker": "Exact runtime attestation matches staged digest and public immutable release asset metadata. Applicable archive notice review and isolated installation implementation remain required. Pillow, full cache, Linux adapter and validation remain outstanding.",
+    "id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+    "status": "PREPARED",
+    "scope": "One owner-invoked offline private runtime-only installation and empty --without-pip virtual environment on exact Ubuntu-24.04 WSL2 x86_64. Exact previously staged CPython 3.11.18 archive; 49288374 bytes and SHA256 pin; 100000 members/2 GiB expanded bound, 8 GiB free floor, data-filtered extraction to exclusive new private directory, retain notices and attempt marker. Two runtime identity smoke checks (90 seconds each) and one empty venv creation (120 seconds). No download, application dependency or Pillow installation, sudo, system Python changes, native product/model/CPU/installer, owner data, redistribution, hosted run, promotion or phase/acceptance changes. R0 target; no retry after marker.",
+    "blocker": "Owner-local runtime-only installation receipt required; Pillow, complete locked environment, Linux adapter and tests remain outstanding.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Read-only inventory and applicable notice review of the exact staged archive using existing system Python (no extraction to disk or execution); retain all notices. Review bounded isolated runtime installation only after notice and provenance gates qualify.",
+    "next_action": "Run exact reviewed installer once from verified live preparation commit using current WSL runbook, then reconcile fixed PASS/STOP receipt and local journal; no replay or further acquisition.",
     "after": [
-      "Prepare isolated runtime installation and exact reviewed Pillow native build under consolidated WSL approval after provenance and applicable notices qualify.",
-      "Implement reviewed local Linux execution/receipt adapter; exact admission and 53 backend nodes remain outstanding. Hosted acceptance and promotion remain separate."
+      "Prepare exact reviewed native Pillow source build and isolated locked dependency install using preserved private wheel cache.",
+      "Implement reviewed Linux adapter, then separately bind 19 admission and 53 backend synthetic checks; hosted acceptance and promotion remain separate."
     ],
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "34d2959448c7d301a6d3ee4a633eb5177a975e3e"
+        "blob_sha": "896d39abab1762742f0d1da57a70bce917f732cc"
+      },
+      {
+        "path": "docs/WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json",
+        "blob_sha": "b43121dcd972d116d7b5d211491cfce638cf78c3"
+      },
+      {
+        "path": "tools/wsl_runtime_install.py",
+        "blob_sha": "de7d4b0791b92e55ebb2f09b25739faef372bc0e"
+      },
+      {
+        "path": "tools/test_wsl_runtime_install.py",
+        "blob_sha": "d6dded5325e5028930fa9daace20fc017371c6b5"
       },
       {
         "path": "docs/WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json",
@@ -197,16 +209,12 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a"
+        "blob_sha": "5e7d62e77486a43553c2a90055e2b649084c3850"
       },
       {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "0861d5a9a7323a65e2d6123c66b454519dd45936",
+        "blob_sha": "aebda38072545f52e806a5dcd65807760dce6a94",
         "anchor": "p4-engineering-scorecard"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_DEV_BRIDGE_2026-12-01.md",
-        "blob_sha": "dfc147803775a427d373842f783aa08e3ccc17b7"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -567,7 +575,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "WSL staging grant consumed. Build attestation matched; consolidated preparation continues with read-only applicable archive notice review. No extraction to disk/use before gate, hosted replay, promotion, evidence substitution or phase change.",
+      "current_scope": "WSL staging consumed; provenance/notices reviewed for internal use. One exact owner-invoked runtime-only install prepared within consolidated approval. No hosted replay, promotion, model/CPU/native product, evidence substitution or phase change.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -587,7 +595,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "WSL_BUILD_ATTESTATION_MATCHED_AWAIT_NOTICE_REVIEW",
+      "current_disposition": "WSL_RUNTIME_ONLY_INSTALL_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3692,7 +3700,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "BUILD_ATTESTATION_MATCHED_AWAIT_NOTICE_REVIEW",
+      "status": "RUNTIME_ONLY_INSTALL_PREPARED",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3700,7 +3708,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "34d2959448c7d301a6d3ee4a633eb5177a975e3e"
+        "blob_sha": "896d39abab1762742f0d1da57a70bce917f732cc"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3735,7 +3743,7 @@
         "bytes": 49288374,
         "provenance": "OWNER_LOCAL_GH_VERIFIED_RESULT_INDEPENDENT_SIGNATURE_AND_IDENTITY_MATCH",
         "installed": false,
-        "notice_review": "PENDING"
+        "notice_review": "PASS_PRIVATE_INTERNAL_DEVELOPMENT_ONLY"
       },
       "bounds": {
         "wheel_archives": 49,
@@ -3766,10 +3774,14 @@
         "publication": "NOT_IMPLEMENTED",
         "acceptance_credit": 0,
         "runtime_attestation": "MATCHED",
-        "runtime_notices": "PENDING"
+        "runtime_notices": "PASS_PRIVATE_INTERNAL_DEVELOPMENT_ONLY",
+        "install_preparation_offline": [
+          11,
+          11
+        ]
       },
       "milestones": [
-        2,
+        3,
         6
       ],
       "staging_receipt": {
@@ -3779,32 +3791,53 @@
       "provenance_receipt": {
         "path": "docs/WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json",
         "blob_sha": "c3068e990859d878e82c6f3d1556fa9cd0e427a7"
+      },
+      "notice_receipt": {
+        "path": "docs/WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json",
+        "blob_sha": "b43121dcd972d116d7b5d211491cfce638cf78c3"
+      },
+      "runtime_install": {
+        "id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+        "status": "PREPARED",
+        "scope": "One owner-invoked offline private runtime-only installation and empty --without-pip virtual environment on exact Ubuntu-24.04 WSL2 x86_64. Exact previously staged CPython 3.11.18 archive; 49288374 bytes and SHA256 pin; 100000 members/2 GiB expanded bound, 8 GiB free floor, data-filtered extraction to exclusive new private directory, retain notices and attempt marker. Two runtime identity smoke checks (90 seconds each) and one empty venv creation (120 seconds). No download, application dependency or Pillow installation, sudo, system Python changes, native product/model/CPU/installer, owner data, redistribution, hosted run, promotion or phase/acceptance changes. R0 target; no retry after marker.",
+        "script": {
+          "path": "tools/wsl_runtime_install.py",
+          "blob_sha": "de7d4b0791b92e55ebb2f09b25739faef372bc0e"
+        },
+        "tests": {
+          "path": "tools/test_wsl_runtime_install.py",
+          "blob_sha": "d6dded5325e5028930fa9daace20fc017371c6b5"
+        },
+        "receipt_expected": "Fixed PASS/STOP JSON; 59 notices, 29 unique, exact CPython 3.11.18 x86_64 SOABI, empty venv, no app/Pillow, zero acceptance",
+        "execution": "NOT_EXECUTED",
+        "attempt": 1
       }
     }
   },
   "operation": {
-    "id": "P4-WSL-BRIDGE-V2-PROVENANCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "1d6713093ce7d53150797d8269a2c4b5e8e5f275",
-    "scope": "Read-only supplied attestation evidence and publisher metadata review; no runtime or product execution.",
+    "id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+    "state": "PREPARED",
+    "starting_sha": "db7aa0971e74ad26a68be1d6cb66d27ff1edaf8b",
+    "scope": "One owner-invoked offline private runtime-only installation and empty --without-pip virtual environment on exact Ubuntu-24.04 WSL2 x86_64. Exact previously staged CPython 3.11.18 archive; 49288374 bytes and SHA256 pin; 100000 members/2 GiB expanded bound, 8 GiB free floor, data-filtered extraction to exclusive new private directory, retain notices and attempt marker. Two runtime identity smoke checks (90 seconds each) and one empty venv creation (120 seconds). No download, application dependency or Pillow installation, sudo, system Python changes, native product/model/CPU/installer, owner data, redistribution, hosted run, promotion or phase/acceptance changes. R0 target; no retry after marker.",
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
       "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
     },
     "intended_paths": [
-      "docs/WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json",
+      "tools/wsl_runtime_install.py",
+      "tools/test_wsl_runtime_install.py",
+      "docs/WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json",
+      "AGENTS.md",
       "docs/DEV_BRIDGE_WSL_CURRENT.md",
+      "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
       "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "Exact signed subject, certificate and source/build identity with notice gate held.",
-    "recovery": "Preserve parent staging receipt and private archive; do not replay acquisition or completed attestation by default.",
-    "reconcile_before_retry": false,
-    "outcome": "BUILD_ATTESTATION_MATCHED_NOTICE_GATE_HELD",
-    "receipt": {
-      "path": "docs/WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json",
-      "blob_sha": "c3068e990859d878e82c6f3d1556fa9cd0e427a7"
-    }
+    "expected_evidence": "Fixed PASS/STOP JSON; 59 notices, 29 unique, exact CPython 3.11.18 x86_64 SOABI, empty venv, no app/Pillow, zero acceptance",
+    "recovery": "Inspect fixed owner receipt/local journal; preserve original archives, partial installation and marker. Do not replay after marker or uncertain outcome. No fresh acquisition.",
+    "reconcile_before_retry": true,
+    "approval_id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3831,6 +3864,30 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+        "state": "APPROVED",
+        "scope": "One owner-invoked offline private runtime-only installation and empty --without-pip virtual environment on exact Ubuntu-24.04 WSL2 x86_64. Exact previously staged CPython 3.11.18 archive; 49288374 bytes and SHA256 pin; 100000 members/2 GiB expanded bound, 8 GiB free floor, data-filtered extraction to exclusive new private directory, retain notices and attempt marker. Two runtime identity smoke checks (90 seconds each) and one empty venv creation (120 seconds). No download, application dependency or Pillow installation, sudo, system Python changes, native product/model/CPU/installer, owner data, redistribution, hosted run, promotion or phase/acceptance changes. R0 target; no retry after marker.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
+          "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
+        },
+        "source_sha": "db7aa0971e74ad26a68be1d6cb66d27ff1edaf8b",
+        "source_sha_scope": "Preparation baseline; executable identity is exact script blob in this checkpoint",
+        "script": {
+          "path": "tools/wsl_runtime_install.py",
+          "blob_sha": "de7d4b0791b92e55ebb2f09b25739faef372bc0e"
+        },
+        "tests": {
+          "path": "tools/test_wsl_runtime_install.py",
+          "blob_sha": "d6dded5325e5028930fa9daace20fc017371c6b5"
+        },
+        "reserved_operation": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+        "reconcile_before_retry": true,
+        "owner_invoked_only": true,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 123,
@@ -4782,6 +4839,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json",
+        "blob_sha": "b43121dcd972d116d7b5d211491cfce638cf78c3"
+      },
+      {
         "path": "docs/WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json",
         "blob_sha": "c3068e990859d878e82c6f3d1556fa9cd0e427a7"
       },
@@ -4795,7 +4856,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "34d2959448c7d301a6d3ee4a633eb5177a975e3e"
+        "blob_sha": "896d39abab1762742f0d1da57a70bce917f732cc"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -4815,7 +4876,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a"
+        "blob_sha": "5e7d62e77486a43553c2a90055e2b649084c3850"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",

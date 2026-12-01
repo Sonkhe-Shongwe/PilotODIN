@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Current route: [WSL v2](docs/DEV_BRIDGE_WSL_CURRENT.md), runtime provenance before installation. Windows 53/53 and WSL staging attempts are consumed. [Intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) separate source, evidence and acceptance. Native/model/CPU and phase holds unchanged.
+**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Current route: [WSL v2](docs/DEV_BRIDGE_WSL_CURRENT.md), reviewed private runtime-only installation. Windows 53/53 and WSL staging attempts are consumed. [Intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) separate source, evidence and acceptance. Native/model/CPU and phase holds unchanged.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
