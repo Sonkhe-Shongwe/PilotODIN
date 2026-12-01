@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-V21-CONSOLIDATED-PREPARATION-20261201",
-    "parent_sha": "096c84fa4045c5f19c616e1d1ef043307028079f",
-    "previous_snapshot_sha": "096c84fa4045c5f19c616e1d1ef043307028079f",
-    "scope": "Consolidated v2.1 source-only design, exact tested transfer core and inactive recovery draft; no activation, OS changes or acceptance credit.",
+    "operation_id": "P4-WSL-V21-INTEGRATION-VERIFICATION-20261201",
+    "parent_sha": "e0544d31ac87f20bb16d8ddf5f54cad7f01fd902",
+    "previous_snapshot_sha": "e0544d31ac87f20bb16d8ddf5f54cad7f01fd902",
+    "scope": "Record exact offline wrapper and APT guard test results; source-only, no activation, OS changes or acceptance credit.",
     "state": "RECONCILED"
   },
   "product": {
@@ -167,12 +167,12 @@
     }
   },
   "task": {
-    "id": "P4-WSL-V21-CONSOLIDATED-PREPARATION-20261201",
+    "id": "P4-WSL-V21-INTEGRATION-VERIFICATION-20261201",
     "status": "READY",
-    "scope": "Consolidated source preparation only; preserve original exact scope and existing approval, no transfer/installation activation.",
-    "blocker": "Integrated recovery wrapper tests and explicit bounded recovery authority remain required; applicable notice and offline install binding, WSL-specific Pillow adapter and publication outstanding.",
+    "scope": "Consolidated v2.1 source preparation only; preserve original recovery and installation boundaries.",
+    "blocker": "Privileged offline installation launcher and fixed receipt publication adapter outstanding; recovery still requires exact bounded authority and activation; actual notices and WSL execution unverified.",
     "next_action_kind": "SOURCE_PREPARATION",
-    "next_action": "Complete exact recovery wrapper integration and failure-injection verification; prepare offline installation and fixed receipt/publication design together; bind remaining 55-body transfer only after explicit bounded authority.",
+    "next_action": "Implement exact offline installer launcher using tested guard and protected input/notice binding, plus minimal fixed-schema WSL evidence publisher; prepare WSL Pillow adapter and consolidated execution gates. No additional transfer until explicit bounded recovery authority.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,11 +180,27 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "e9e29712c3d7d697e78c4d23ecbbb9080a7382d3"
+        "blob_sha": "5c0bf8c3ee8761668b032afc768d690228cc6244"
       },
       {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "7febba27e57f1bfd422202a8121c16ceae95bb7b"
+        "blob_sha": "6b2b00e23f9bc5cffadf40c594adff1098d279a0"
+      },
+      {
+        "path": "docs/WSL_V21_INTEGRATION_VERIFICATION_2026-12-01.json",
+        "blob_sha": "aacbad2144f2d8aade68254c666344c14e81320f"
+      },
+      {
+        "path": "tools/wsl_apt_guard.py",
+        "blob_sha": "102a13c4c7138aeeafede27f89e2aab223d27942"
+      },
+      {
+        "path": "tools/test_wsl_apt_guard.py",
+        "blob_sha": "2a1b6ce5cb5bab8cabe37e8294452e13f9134434"
+      },
+      {
+        "path": "tools/test_wsl_native_recovery_v21.py",
+        "blob_sha": "c5e3ad267fe657393a4c64fa776faa00af496ff8"
       },
       {
         "path": "tools/wsl_transfer_core.py",
@@ -262,7 +278,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "2ebd40fb493c0dd9cc21821b9f4eac624b54563d"
+        "blob_sha": "56607d79eb13688cafd7ecf911f50b5346606bfd"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -623,7 +639,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner approved consolidated v2.1 engineering preparation; source-only. R1 consumed; no further requests until explicit bounded recovery authority and exact activation. Exact installation authority unchanged; hosted/product holds unchanged.",
+      "current_scope": "Consolidated v2.1 source-only preparation; offline integration and transaction guard passed synthetic tests. No network acquisition or privileged activation, unchanged exact installation authority and hosted/product holds.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -643,7 +659,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "V21_CONSOLIDATED_SOURCE_PREPARATION",
+      "current_disposition": "V21_INTEGRATION_GUARDS_VERIFIED_SOURCE_ONLY",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3748,7 +3764,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "V21_CONSOLIDATED_SOURCE_PREPARATION",
+      "status": "V21_INTEGRATION_GUARDS_VERIFIED_SOURCE_ONLY",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3756,7 +3772,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "e9e29712c3d7d697e78c4d23ecbbb9080a7382d3"
+        "blob_sha": "5c0bf8c3ee8761668b032afc768d690228cc6244"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3835,7 +3851,14 @@
           12,
           12
         ],
-        "recovery_wrapper": "DRAFT_STATIC_ONLY"
+        "recovery_wrapper": [
+          8,
+          8
+        ],
+        "apt_guard": [
+          11,
+          11
+        ]
       },
       "milestones": [
         3,
@@ -3992,7 +4015,7 @@
       "v21": {
         "design": {
           "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-          "blob_sha": "7febba27e57f1bfd422202a8121c16ceae95bb7b"
+          "blob_sha": "6b2b00e23f9bc5cffadf40c594adff1098d279a0"
         },
         "core": {
           "path": "tools/wsl_transfer_core.py",
@@ -4010,33 +4033,62 @@
           12,
           12
         ],
-        "wrapper": "DRAFT_STATIC_ONLY_NOT_ACTIVATED",
+        "wrapper": "SYNTHETIC_8_OF_8_NOT_ACTIVATED",
         "publication": "NOT_IMPLEMENTED",
         "recovery_authority": "NOT_GRANTED",
-        "execution": "NOT_EXECUTED"
+        "execution": "NOT_EXECUTED",
+        "wrapper_tests": {
+          "path": "tools/test_wsl_native_recovery_v21.py",
+          "blob_sha": "c5e3ad267fe657393a4c64fa776faa00af496ff8"
+        },
+        "apt_guard": {
+          "path": "tools/wsl_apt_guard.py",
+          "blob_sha": "102a13c4c7138aeeafede27f89e2aab223d27942"
+        },
+        "apt_guard_tests": {
+          "path": "tools/test_wsl_apt_guard.py",
+          "blob_sha": "2a1b6ce5cb5bab8cabe37e8294452e13f9134434"
+        },
+        "integration_receipt": {
+          "path": "docs/WSL_V21_INTEGRATION_VERIFICATION_2026-12-01.json",
+          "blob_sha": "aacbad2144f2d8aade68254c666344c14e81320f"
+        },
+        "integration_checks": [
+          8,
+          8
+        ],
+        "apt_guard_checks": [
+          11,
+          11
+        ],
+        "combined_checks": [
+          31,
+          31
+        ]
       }
     }
   },
   "operation": {
-    "id": "P4-WSL-V21-CONSOLIDATED-PREPARATION-20261201",
+    "id": "P4-WSL-V21-INTEGRATION-VERIFICATION-20261201",
     "state": "RECONCILED",
-    "starting_sha": "096c84fa4045c5f19c616e1d1ef043307028079f",
-    "scope": "Consolidated design and source-only recovery implementation, exact Linux container synthetic core test results; inactive draft wrapper.",
+    "starting_sha": "e0544d31ac87f20bb16d8ddf5f54cad7f01fd902",
+    "scope": "Offline synthetic integration and pure transaction-guard verification only.",
     "intended_paths": [
-      "tools/wsl_transfer_core.py",
-      "tools/test_wsl_transfer_core.py",
-      "tools/wsl_native_recovery_v21.DRAFT.py",
-      "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
+      "tools/test_wsl_native_recovery_v21.py",
+      "tools/wsl_apt_guard.py",
+      "tools/test_wsl_apt_guard.py",
+      "docs/WSL_V21_INTEGRATION_VERIFICATION_2026-12-01.json",
       "AGENTS.md",
       "docs/DEV_BRIDGE_WSL_CURRENT.md",
       "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+      "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "12/12 synthetic core tests and matching Git blobs, no WSL execution.",
-    "outcome": "CORE_12_OF_12_DRAFT_WRAPPER_HELD",
+    "expected_evidence": "8/8 exact wrapper synthetic integration and 11/11 offline transaction-guard tests, exact Git blobs.",
+    "outcome": "WRAPPER_8_OF_8_APT_GUARD_11_OF_11",
     "receipt": {
-      "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-      "blob_sha": "7febba27e57f1bfd422202a8121c16ceae95bb7b"
+      "path": "docs/WSL_V21_INTEGRATION_VERIFICATION_2026-12-01.json",
+      "blob_sha": "aacbad2144f2d8aade68254c666344c14e81320f"
     },
     "reconcile_before_retry": false
   },
@@ -5075,8 +5127,12 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V21_INTEGRATION_VERIFICATION_2026-12-01.json",
+        "blob_sha": "aacbad2144f2d8aade68254c666344c14e81320f"
+      },
+      {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "7febba27e57f1bfd422202a8121c16ceae95bb7b"
+        "blob_sha": "6b2b00e23f9bc5cffadf40c594adff1098d279a0"
       },
       {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_CUSTODY_2026-12-01.json",
@@ -5124,7 +5180,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "e9e29712c3d7d697e78c4d23ecbbb9080a7382d3"
+        "blob_sha": "5c0bf8c3ee8761668b032afc768d690228cc6244"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -5144,7 +5200,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "2ebd40fb493c0dd9cc21821b9f4eac624b54563d"
+        "blob_sha": "56607d79eb13688cafd7ecf911f50b5346606bfd"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
