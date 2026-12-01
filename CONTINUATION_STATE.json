@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "parent_sha": "17a4e38bbca7498e9f08b81b807ca156327b0657",
-    "previous_snapshot_sha": "17a4e38bbca7498e9f08b81b807ca156327b0657",
-    "scope": "Reconcile failed one-use persistent autonomous validation; exact failing node, fixture diagnosis, no promotion, disarm.",
-    "state": "RECONCILED"
+    "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "parent_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
+    "previous_snapshot_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
+    "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -164,16 +164,21 @@
     }
   },
   "task": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "status": "BLOCKED",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
-    "blocker": "One-use validation failed one of six owned HTTP tests; exact assertion not emitted. Confirmed missing report schema initializer in fresh test fixture; remaining 47 checks not reached. No promotion or retry authorised.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Propose finite correction of report fixture schema initialization and bounded synthetic failure observability, then review targeted validation of failing/remaining cases under applicable distinct authority. Preserve source, prior passing evidence and original gates; no blind rerun.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "status": "PREPARED",
+    "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
+    "blocker": null,
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Correct fixture and add bounded failure witness; verify locally where possible, bind fresh one-use corrective run.",
     "after": [
-      "Review exact source correction and evidence before any new hosted attempt."
+      "Reconcile terminal result; conditional promotion review only on qualifying evidence."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+      },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
         "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
@@ -726,7 +731,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Terminal reconciliation only completed; no new correction, CI retry, native/model/CPU, promotion, installer, acceptance or phase advance without applicable explicit authority.",
+      "current_scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -746,7 +751,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_AUTONOMOUS_VALIDATION_FAILED_CONSUMED_DISARMED_FIXTURE_CORRECTION_HELD",
+      "current_disposition": "PERSISTENT_FIXTURE_CORRECTION_EXPLICITLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3439,58 +3444,35 @@
     }
   },
   "operation": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "state": "PREPARED",
+    "starting_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
+    "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
+    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+    "prior_receipt": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+    },
     "candidate_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
     "candidate_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+    "authority_ref": {
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+      "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+    },
     "intended_paths": [
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "tests/test_p4_persistent_owned_http.py",
-      "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_DRAFT_2026-12-01.yml.txt",
-      "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+      "qa/c5_managed_dev/persistent_failure_witness.py",
+      "docs/P4_PERSISTENT_CORRECTIVE_DRAFT_2026-12-01.yml.txt",
+      "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
       "CONTINUATION_STATE.json",
       "AGENTS.md",
       ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
-    "authority_ref": {
-      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
-      "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
-    },
-    "expected_evidence": "Exact one attempt: 19 admission + 79 selected backend tests and four frontend witness checks, bounded settlement, then conditional promotion.",
-    "recovery": "Verify exact provider run and terminal receipt; no retry; disarm and promote only on qualifying pass.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
-    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
-    "binding": {
-      "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
-      "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
-    },
-    "approval_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "activation_parent": "ce980b90c3457e7dfe46eafa523e18d494274a19",
-    "workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
-    },
-    "activation_message": "ci(p4): one approved persistent autonomous regression [P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201]",
-    "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-    "run_id": 46661771261,
-    "job_id": 142692967590,
-    "provider_status": "completed",
-    "provider_updated_at": "2026-12-01T14:07:12Z",
-    "outcome": "FAIL_OWNED_HTTP_5_OF_6_FRONTEND_PASS_FIXTURE_DEFECT_IDENTIFIED_CONSUMED_DISARMED",
-    "receipt": {
-      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
-      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
-    },
-    "disarmed_workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
-    }
+    "expected_evidence": "Fixture repair, required schema guard, bounded failure witness, 19 admission and 53 backend exact test identity parity, settled one attempt. Earlier unchanged frontend/planner/SQLite evidence preserved.",
+    "recovery": "Reconcile exact binding and provider before any new action. No retry; disarm on terminal outcome.",
+    "reconcile_before_retry": true
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4260,6 +4242,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
