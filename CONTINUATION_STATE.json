@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "parent_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
-    "previous_snapshot_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
-    "scope": "Write-ahead exact trace-verbosity native one-use job; marker absent",
-    "state": "PREPARED"
+    "parent_sha": "76082b57c694fb855ebbb2a51e95fd04d7e7fd5f",
+    "previous_snapshot_sha": "76082b57c694fb855ebbb2a51e95fd04d7e7fd5f",
+    "scope": "Issue one exact trace-verbosity native exploratory experiment",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
     "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Activate only exact trace-verbosity native one-use marker at prepared HEAD, reconcile one job without retries.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile exact trace-verbosity native one-use run, then disarm; no retries.",
     "after": [
       "If expressly authorised, bind corrected candidate and fresh exact one-use activation under unchanged native limits, then reconcile actual result.",
       "LIA-3/4/5, Package D and phase advancement remain held."
@@ -4283,7 +4283,7 @@
   },
   "operation": {
     "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
     "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
     "intended_paths": [
@@ -4313,7 +4313,8 @@
     "expected_evidence": "One exact activation, one attempt 1 terminal job, bounded redacted native profile receipt or actual failure, consumed/disarmed, zero automatic acceptance credit",
     "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay or retry; reconcile and disarm after terminal observation.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201"
+    "prior_operation": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
+    "activation_parent": "76082b57c694fb855ebbb2a51e95fd04d7e7fd5f"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4343,7 +4344,7 @@
       },
       {
         "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
         "source_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
         "bound_driver_blob": "20850ecfcb705445966969848a9d053b3502599e",
@@ -4361,7 +4362,8 @@
           "path": "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
           "blob_sha": "80db1d2b04bf07c8f202572914b278c5f0645434"
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true,
+        "activation_parent": "76082b57c694fb855ebbb2a51e95fd04d7e7fd5f"
       }
     ],
     "consumed_disarmed_count": 117,
