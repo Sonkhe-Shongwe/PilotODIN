@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-VERBOSITY-CORRECTION-20261201",
-    "parent_sha": "d1f057e37c0bbaf70850bfc21d0f6f8167601044",
-    "previous_snapshot_sha": "d1f057e37c0bbaf70850bfc21d0f6f8167601044",
-    "scope": "Prepare exact fixed level-4 log verbosity source correction and synthetic regression",
+    "operation_id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
+    "parent_sha": "1142fdcc644f6cb8f7e1ecba903604aea3568be2",
+    "previous_snapshot_sha": "1142fdcc644f6cb8f7e1ecba903604aea3568be2",
+    "scope": "Exact trace verbosity candidate prepared, source-only test marker absent",
     "state": "PREPARED"
   },
   "product": {
@@ -144,10 +144,10 @@
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
     "status": "PREPARED",
-    "scope": "Only add fixed --log-verbosity 4 for A/B and targeted regression assertions. No native/acquisition, all guards unchanged.",
+    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and 22 tests; no native/acquisition/retries/expenditure.",
     "blocker": null,
     "next_action_kind": "ENGINEERING",
-    "next_action": "Prepare only fixed trace verbosity option and targeted assertions, source-only regression.",
+    "next_action": "Issue one exact source-only synthetic job and reconcile terminal result; native held.",
     "after": [
       "Preserve prior native failures and exact strict batch/scoring/ownership requirements.",
       "LIA-3/4/5, Package D and phase advancement remain held."
@@ -1195,7 +1195,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit level-4 correction and source-only verification resumed; all native and unrelated holds unchanged.",
+      "current_scope": "Fixed level 4 correction prepared; one source-only test authorised; native and unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -4228,21 +4228,43 @@
             "scratch_disposal": "OBSERVED_REMOVED",
             "allow_b_after_inactivity": false,
             "credit": 0
+          },
+          "verbosity_correction": {
+            "state": "SOURCE_PREPARED_TEST_PENDING",
+            "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+            "source_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
+            "parent": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+            "source_blobs": {
+              "qa/p4_research/liquid_profile.py": "4216722199c5424fceee28f0b93f25f783f4f718",
+              "tests/test_liquid_profile.py": "3a88aeb9c2a08e2199ef4e2730c855ab2dfc15c4",
+              "tests/test_liquid_profile_driver.py": "347805ab14ddf3771f1b847155b3a5bb7f73e034"
+            },
+            "baseline_ref": {
+              "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+              "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+            },
+            "authority": {
+              "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+              "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",
+              "anchor": "1-december-2026--owner-authorises-targeted-lia-2-trace-verbosity-correction"
+            },
+            "log_verbosity": 4,
+            "native": false,
+            "artifact_acquisition": false,
+            "credit": 0
           }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-LIA2-VERBOSITY-CORRECTION-20261201",
+    "id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
     "state": "PREPARED",
-    "starting_sha": "d1f057e37c0bbaf70850bfc21d0f6f8167601044",
-    "scope": "Only add fixed --log-verbosity 4 for A/B and targeted regression assertions. No native/acquisition, all guards unchanged.",
+    "starting_sha": "1142fdcc644f6cb8f7e1ecba903604aea3568be2",
+    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and 22 tests; no native/acquisition/retries/expenditure.",
     "intended_paths": [
-      "qa/p4_research/liquid_profile.py",
-      "tests/test_liquid_profile.py",
-      "tests/test_liquid_profile_driver.py",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
+      "qa/p4_research/LIA2_TRACE_VERBOSITY_SYNTHETIC_ONE_USE_20261201.txt",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -4250,12 +4272,22 @@
       "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",
       "anchor": "1-december-2026--owner-authorises-targeted-lia-2-trace-verbosity-correction"
     },
-    "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
-    "candidate_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
-    "expected_evidence": "Exact three-file detached delta; 19 pins/compile and scoped source regression; no native",
-    "recovery": "Inspect exact detached candidate and actual run state; no native activation, no replay.",
+    "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+    "candidate_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+    "candidate_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
+    "approval_id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
+    "workflow": {
+      "path": ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
+      "blob_sha": "7570e99728ae00f5aa1d518efa29db21e28d50ef"
+    },
+    "marker": {
+      "path": "qa/p4_research/LIA2_TRACE_VERBOSITY_SYNTHETIC_ONE_USE_20261201.txt",
+      "blob_sha": "4f73697ce017fdf026821e56bca8ebc9ef2ed931"
+    },
+    "expected_evidence": "19 pins/compile, disarm guards, 22 tests, terminal exact one-use synthetic result",
+    "recovery": "Verify actual marker/HEAD/run state before action; no replay; reconcile and disarm.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-CORRECTED-NATIVE-PROFILE-ONCE-20261201"
+    "prior_operation": "P4-LIA2-VERBOSITY-CORRECTION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4282,6 +4314,27 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
+        "state": "APPROVED",
+        "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+        "source_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
+        "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and 22 tests; no native/acquisition/retries/expenditure.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",
+          "anchor": "1-december-2026--owner-authorises-targeted-lia-2-trace-verbosity-correction"
+        },
+        "workflow": {
+          "path": ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
+          "blob_sha": "7570e99728ae00f5aa1d518efa29db21e28d50ef"
+        },
+        "marker": {
+          "path": "qa/p4_research/LIA2_TRACE_VERBOSITY_SYNTHETIC_ONE_USE_20261201.txt",
+          "blob_sha": "4f73697ce017fdf026821e56bca8ebc9ef2ed931"
+        },
+        "reconcile_before_retry": false
       }
     ],
     "consumed_disarmed_count": 116,
@@ -4921,6 +4974,10 @@
       {
         "sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
         "scope": "Dormant narrow LIA-2 startup-log source correction; no native binding or product integration"
+      },
+      {
+        "sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+        "scope": "Dormant level-4 trace correction; no native binding or integration"
       }
     ]
   },
