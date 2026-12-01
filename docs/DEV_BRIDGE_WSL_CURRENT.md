@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**STOP; reconciliation required:** `P4-WSL-V21-NATIVE-INSTALL-20261201`. [Owner stop receipt](./WSL_V21_NATIVE_INSTALL_STOP_2026-12-01.json). Protected simulation passed; actual APT nonzero. Exact error, hook state and installed inventory delta unknown. Read-only recovery `tools/wsl_native_install_reconcile.py`, blob `730f6c2ce8d422f2ed51f5c351c321dc5c4b0406`; no install replay or repair. WSL 3/6; P4 official 14/20 and source 15/17 unchanged.
+**Reconciled STOP; owner decision required:** [Native transaction recovery](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json). Hook exit 71, zero installed package changes, clean dpkg audit. Original attempt consumed. Proposed local-file-only method configuration, fresh exact owner approval required. WSL 3/6; official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -53,6 +53,10 @@ One owner-invoked scoped sudo exact offline Ubuntu-24.04 installation of 60 revi
 Static exact source and signed plan comparison; previous pure guard/stage checks retained. Exact new wrapper could not be copied into agent container for syntax execution (network unavailable); owner command compiles source before invoking. No actual APT hook or privileged execution yet; fail closed, preserve root-owned journal; no replay.
 
 Journal reservation precedes root staging and issued marker precedes APT; protected local-only configuration and preinstall hook guard the exact transaction. Root worker receives reviewed source via stdin with no root imports from checkout; APT package maintainer scripts remain allowed under the exact approval. No independent network sandbox or independent host attestation. Keep all root journal files and owner cache. On STOP do not retry or run repair commands until reconciled. Owner runs guarded fast-forward, exact blob/HEAD and syntax checks, execution, clipboard in one PowerShell block. Original installation authority was exercised; do not reuse. Read-only recovery only; owner syntax preflight, exact pinned worker, bounded APT errors and inventory comparison. Privileged journal read is confined to this existing transaction; no mutation or repair.
+
+## Reconciled installation refusal and proposed correction
+
+Owner recovery shows hook exit 71, APT 100, unchanged inventory and clean dpkg audit. Hook input was not recorded. Agent isolated APT 3.0.3 reproduction with two generated packages and fake dpkg shows --no-download yields empty hook input; file-only method directory with no --no-download yields both exact local paths, and deliberate hook refusal prevents any dpkg execution. [Evidence](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json). Not actual Noble verification. Propose one fresh exact transaction using file-only APT acquisition (only root-owned file method exposed, no remote sources/methods), retaining protected hashes, exact solver, full preinstall path set, baseline, durable journal, post-delta and tool smoke checks. Preserve original failed journal; no removal, repair or replay. New privileged attempt and changed acquisition configuration require distinct owner authority; no new archive download or broader OS change.
 
 ## Clipboard convention
 
