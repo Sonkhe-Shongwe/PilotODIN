@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
+  "base_sha": "922de7b33a3e16ab07b406c4f40ea2c91d3dc032",
+  "prior_stop": {
+    "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
+    "blob_sha": "3912509ce02ae2c1c6535fd5c14754bfa180b640"
+  },
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_CUSTODY_INVENTORY",
+  "result": {
+    "marker_exists": true,
+    "receipt_exists": false,
+    "archives": [
+      {
+        "filename": "autoconf-archive_20220903-3_all.deb",
+        "bytes": 681370,
+        "sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7"
+      },
+      {
+        "filename": "flex_2.6.4-8.2build1_amd64.deb",
+        "bytes": 300754,
+        "sha256": "c5604f55827b50e3f568b4731b7799f86b147454c867be02bc141d9d8ce561ff"
+      },
+      {
+        "filename": "libc-bin_2.39-0ubuntu8.12_amd64.deb",
+        "bytes": 681714,
+        "sha256": "22f0393621e72ed1b53d228ee332180269182b5445761c7d7b74f5cba75a1dd6"
+      },
+      {
+        "filename": "libc6_2.39-0ubuntu8.12_amd64.deb",
+        "bytes": 3264258,
+        "sha256": "d821b41fc59cb4978ecd53bc83e5c964ac15d305c8d2ac4c8a35aebe55010fb9"
+      },
+      {
+        "filename": "locales_2.39-0ubuntu8.12_all.deb.partial",
+        "bytes": 4063196,
+        "sha256": "bdd4863ff737b9f9853d778741030254b730fff4839848ecde33ca403a500118"
+      },
+      {
+        "filename": "m4_1.4.19-4build1_amd64.deb",
+        "bytes": 243640,
+        "sha256": "30ea715845a1863abd55d11e47ab91513130bf347852d4cdeae69e9d98fa795c"
+      }
+    ],
+    "package_receipts": [
+      "autoconf-archive.json",
+      "flex.json",
+      "libc-bin.json",
+      "libc6.json",
+      "m4.json"
+    ]
+  },
+  "reconciled": {
+    "completed_exact": 5,
+    "completed_bytes": 5171736,
+    "partial": {
+      "filename": "locales_2.39-0ubuntu8.12_all.deb.partial",
+      "bytes": 4063196,
+      "sha256": "bdd4863ff737b9f9853d778741030254b730fff4839848ecde33ca403a500118"
+    },
+    "partial_expected_bytes": 4231592,
+    "partial_missing_bytes": 168396,
+    "never_requested": 54,
+    "remaining_exact_bodies": 55,
+    "remaining_body_bytes": 86271906
+  },
+  "qualification": "All five reported complete sizes/hashes match signed metadata plan. Owner local filesystem and individual notice receipt contents not independently inspected. Partial hash is custody evidence only, not package authenticity. Transfer root cause unknown. No installation.",
+  "disposition": "PARTIAL_CUSTODY_RECONCILED_R1_CONSUMED",
+  "proposed_recovery": {
+    "authority": "NOT_GRANTED",
+    "scope": "One fresh bounded checkpointed acquisition of exact remaining 55 bodies from existing pinned HTTPS URLs; reuse verified five, preserve original partial and receipts, at most two requests per remaining body (one retry only on transient short read/timeout/connection failure), no redirects/substitution/retry on integrity or policy failure, no repeat accepted bodies, stop and reconcile after exhausted retry.",
+    "max_requests": 110,
+    "max_body_bytes": 172543812,
+    "normal_body_bytes": 86271906,
+    "installation": "NOT_AUTHORIZED_BY_RECOVERY"
+  },
+  "official_credit": 0,
+  "source_credit": 0
+}
