@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "parent_sha": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
-    "previous_snapshot_sha": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
-    "scope": "Issue one exact CSI-4 native quality evaluation",
+    "parent_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+    "previous_snapshot_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+    "scope": "Exact CSI-4 activation observed; pending single job, no retry",
     "state": "ISSUED"
   },
   "product": {
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-CSI4-NATIVE-QUALITY-ONCE",
-    "status": "IN_PROGRESS",
+    "status": "VERIFYING",
     "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact issued CSI-4 run, attempt 1 only; never replay; disarm after terminal observation.",
+    "next_action": "Reconcile exact pending run 46636161240 attempt 1, job 142603092091; inspect terminal log receipt, no replay/retry; disarm after terminal observation.",
     "after": [
       "One terminal actual quality receipt if separately authorised and admitted.",
       "Owner decision based on actual quality or stop; original acceptance gates unchanged."
@@ -3147,7 +3147,12 @@
     "recovery": "Inspect live HEAD, marker, workflow and provider run/job before action; no replay. Reconcile terminal outcome and disarm.",
     "reconcile_before_retry": true,
     "prior_operation": "P4-CSI4-FINAL-EXECUTION-READINESS-20261201",
-    "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97"
+    "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
+    "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+    "run_id": 46636161240,
+    "job_id": 142603092091,
+    "provider_status": "in_progress",
+    "provider_updated_at": "2026-12-01T11:24:45Z"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3196,7 +3201,10 @@
           "blob_sha": "ba4475e216fa61fc9f2d0717a6f2780221e181ae"
         },
         "reconcile_before_retry": true,
-        "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97"
+        "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
+        "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+        "run_id": 46636161240,
+        "job_id": 142603092091
       }
     ],
     "consumed_disarmed_count": 119,
@@ -3581,7 +3589,22 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46636161240,
+      "sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+      "status": "IN_PROGRESS",
+      "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
+      "job_id": 142603092091,
+      "attempt": 1,
+      "workflow": {
+        "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+        "blob_sha": "411dff39cd8a39970f2e870b35ecd80b67097131"
+      },
+      "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
+      "provider_updated_at": "2026-12-01T11:24:45Z"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
