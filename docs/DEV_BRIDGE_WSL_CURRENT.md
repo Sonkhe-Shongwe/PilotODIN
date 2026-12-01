@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-LOCAL-ONLY-SIMULATION-20261201`. Both prior APT simulations exited 100 with archive availability error; owner screenshot reconciled. Local-only exact simulation prepared, not executed. No download or installation. [Result](./WSL_V21_APT_DIAGNOSTIC_RESULT_2026-12-01.json). Script `tools/wsl_apt_local_only_simulation.py`, blob `bda2042ae7d69fd9214477c0652db4dd7c5ef26f`. WSL 3/6; P4 official 14/20, source 15/17 unchanged.
+**Prepared, not executed:** `P4-WSL-V21-NATIVE-INSTALL-20261201`. [Local-only solver PASS](./WSL_V21_LOCAL_ONLY_SIMULATION_RESULT_2026-12-01.json), exact 60 package events, 57 new/3 upgrades/0 removals. Worker `tools/wsl_native_install_v21.py`, blob `9fd860d1152422f84ce4da6ffca549fff1806e9a`. Existing scoped sudo authority, no new download. WSL 3/6; official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -34,7 +34,7 @@ WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 ins
 
 [Recovery](./WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json) PASS 60/60; [notice and simulation receipt](./WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json) records 30 unique full texts independently rehashed, 29 archive plus existing GCC-14 base. Licence scope private internal only, no redistribution clearance. APT simulation exit 100, no event set, stderr discarded by prior script. Actual cause unknown; no installation. No repeat acquisition or notice collection.
 
-Prepared P4-WSL-V21-APT-DIAGNOSTIC-20261201, script tools/wsl_apt_diagnostic.py blob 00c6ba8ff075ce904622f8d87146524d240d77e5. Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication. Owner screenshot reconciled: both modes exit 100, no events, unchanged installed inventory. Do not replay. The new local-only simulation removes competing repository candidates using a temporary empty source/index configuration, retains --no-download and all exact transaction guards. Generated fixture command tests on APT 3.0.3: valid local archive exit 0, missing dependency exit 100; actual Noble wrapper not tested. Capture bounded output and submit via clipboard. Existing installation authority unchanged, held until exact solver and protected transaction binding. No acceptance change.
+Prepared P4-WSL-V21-APT-DIAGNOSTIC-20261201, script tools/wsl_apt_diagnostic.py blob 00c6ba8ff075ce904622f8d87146524d240d77e5. Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication. Owner screenshot reconciled: both modes exit 100, no events, unchanged installed inventory. Do not replay. The new local-only simulation removes competing repository candidates using a temporary empty source/index configuration, retains --no-download and all exact transaction guards. Generated fixture command tests on APT 3.0.3: valid local archive exit 0, missing dependency exit 100; actual Noble wrapper not tested. Owner subsequently reported local-only solver PASS 60/60; actual installation not performed. Existing installation authority unchanged. No acceptance change.
 
 ## Exact source and transport binding
 
@@ -45,6 +45,14 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 ## Verification
 
 Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact transaction simulation and installation remain unverified.
+
+## Protected installation (current)
+
+One owner-invoked scoped sudo exact offline Ubuntu-24.04 installation of 60 reviewed local package bodies (57 new, three exact upgrades, zero removals). Protected root-owned staging, original notice and hash binding, exact APT simulation, preinstall path-set and baseline guard, durable journal, actual inventory delta, unprivileged compiler and tool smoke checks. No new package acquisition, other distributions, model/native product/installer, hosted runs or acceptance changes.
+
+Static exact source and signed plan comparison; previous pure guard/stage checks retained. Exact new wrapper could not be copied into agent container for syntax execution (network unavailable); owner command compiles source before invoking. No actual APT hook or privileged execution yet; fail closed, preserve root-owned journal; no replay.
+
+Journal reservation precedes root staging and issued marker precedes APT; protected local-only configuration and preinstall hook guard the exact transaction. Root worker receives reviewed source via stdin with no root imports from checkout; APT package maintainer scripts remain allowed under the exact approval. No independent network sandbox or independent host attestation. Keep all root journal files and owner cache. On STOP do not retry or run repair commands until reconciled. Owner runs guarded fast-forward, exact blob/HEAD and syntax checks, execution, clipboard in one PowerShell block. No new approval needed for the unchanged package scope.
 
 ## Clipboard convention
 
