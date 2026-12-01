@@ -42,3 +42,7 @@ The known retained five match 5,171,736 bytes; original locales partial 4,063,19
 ## Bounded recovery activation
 
 Owner explicitly approved the final scope in the governing phase policy. The exact unchanged integrated wrapper blob 23db5abd81453e9d193335978bdc7e717fd2e376 is reserved under P4-WSL-V21-NATIVE-RECOVERY-20261201; previous readiness records remain historical. No further preparation gate for recovery; invoke from owner-local PowerShell. No downloads observed yet. Privileged installation and live publication are not activated.
+
+## Owner recovery result
+
+[Recovery receipt](./WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json): PASS 60/60 reported archive identities match signed plan, no install. Consume recovery, preserve all artifacts. Full notice review and exact non-root APT simulation prepared together (tools/wsl_native_notice_simulation.py, e3ff5b400012ea074814b4e98e651025fd1e4b74); actual installed GCC-14 base notice must be resolved. Static review only, not executed. No additional transfer or official credit.
