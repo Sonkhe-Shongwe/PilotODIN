@@ -60,3 +60,6 @@ Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a4
 
 
 [Builder environment and native plan PASS](./WSL_V21_PILLOW_BUILDER_PLAN_RESULT_2026-12-02.json): seven installed private builder packages, 40 exact native package/triplet entries, 35 distinct ports. Bounded private native build prepared, not executed. Bridge 4/6, official/source/workstream unchanged.
+
+
+[Native build STOP](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json): exact preflight 40/40, HarfBuzz failure at 12/40. Read-only reconciliation prepared; no replay. Bridge 4/6, official/source scores unchanged.
