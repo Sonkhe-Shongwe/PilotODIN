@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-APT-DIAGNOSTIC-20261201`. [Live state](../CONTINUATION_STATE.json) owns routing. Exact script `tools/wsl_apt_diagnostic.py`, blob `00c6ba8ff075ce904622f8d87146524d240d77e5`, preparation commit `a709eef6934b057988db190cb586591418ca1f0c`. No sudo, downloads or installation. Submit exact solver output; do not repeat completed acquisition or notices. WSL 3/6; P4 official 14/20, source 15/17 unchanged.
+**Prepared, not executed:** `P4-WSL-V21-LOCAL-ONLY-SIMULATION-20261201`. Both prior APT simulations exited 100 with archive availability error; owner screenshot reconciled. Local-only exact simulation prepared, not executed. No download or installation. [Result](./WSL_V21_APT_DIAGNOSTIC_RESULT_2026-12-01.json). Script `tools/wsl_apt_local_only_simulation.py`, blob `bda2042ae7d69fd9214477c0652db4dd7c5ef26f`. WSL 3/6; P4 official 14/20, source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -34,7 +34,7 @@ WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 ins
 
 [Recovery](./WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json) PASS 60/60; [notice and simulation receipt](./WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json) records 30 unique full texts independently rehashed, 29 archive plus existing GCC-14 base. Licence scope private internal only, no redistribution clearance. APT simulation exit 100, no event set, stderr discarded by prior script. Actual cause unknown; no installation. No repeat acquisition or notice collection.
 
-Prepared P4-WSL-V21-APT-DIAGNOSTIC-20261201, script tools/wsl_apt_diagnostic.py blob 00c6ba8ff075ce904622f8d87146524d240d77e5. Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication. Static review only, actual owner-local execution pending. Capture bounded diagnostics and submit. Existing installation authority unchanged, held until exact solver and protected transaction binding. No acceptance change.
+Prepared P4-WSL-V21-APT-DIAGNOSTIC-20261201, script tools/wsl_apt_diagnostic.py blob 00c6ba8ff075ce904622f8d87146524d240d77e5. Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication. Owner screenshot reconciled: both modes exit 100, no events, unchanged installed inventory. Do not replay. The new local-only simulation removes competing repository candidates using a temporary empty source/index configuration, retains --no-download and all exact transaction guards. Generated fixture command tests on APT 3.0.3: valid local archive exit 0, missing dependency exit 100; actual Noble wrapper not tested. Capture bounded output and submit via clipboard. Existing installation authority unchanged, held until exact solver and protected transaction binding. No acceptance change.
 
 ## Exact source and transport binding
 
@@ -45,6 +45,10 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 ## Verification
 
 Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact transaction simulation and installation remain unverified.
+
+## Clipboard convention
+
+For requested owner terminal output, keep it visible and copy the bounded result using PowerShell `Set-Clipboard`. Never capture credentials or unrelated private logs.
 
 ## Remaining within consolidated scope
 
