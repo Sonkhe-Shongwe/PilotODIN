@@ -6,10 +6,14 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-    "parent_sha": "be0cf96b9390f91ed063714332a7566e61ed04ce",
-    "previous_snapshot_sha": "be0cf96b9390f91ed063714332a7566e61ed04ce",
-    "scope": "Issue one exact corrected source-only synthetic regression; native remains held",
-    "state": "ISSUED"
+    "parent_sha": "403aea49fe8d356021f4cf71352058b4fe4a8984",
+    "previous_snapshot_sha": "403aea49fe8d356021f4cf71352058b4fe4a8984",
+    "scope": "Exact narrow startup correction verified 22/22; source-only job consumed/disarmed; native held",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+      "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+    }
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,16 +147,20 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "IN_PROGRESS",
-    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile one exact source-only regression job, then disarm; no native or retries.",
+    "status": "BLOCKED",
+    "scope": "LIA-2 startup-log correction complete; 22/22 exact synthetic regression tests passed; corrected native behavior not evaluated.",
+    "blocker": "Fresh explicit owner authority for a new finite native performance experiment using the corrected exact candidate and separately reviewed one-use binding, or owner decision to park.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner decision whether to run one new bounded native exploratory experiment on corrected exact candidate 7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc under previous finite limits, or park Liquid; no automatic retry, acquisition, native execution, integration or phase advancement.",
     "after": [
-      "If source-only correction authorised, preserve exact numeric/unique batch validation and improve redacted failure classification; verify before any separately authorised native decision.",
+      "If expressly approved, review and bind corrected driver and fresh exact one-use activation under unchanged native limits, then reconcile actual result.",
       "LIA-3/4/5, Package D and phase advancement remain held."
     ],
     "read": [
+      {
+        "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+        "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
@@ -163,21 +171,8 @@
         "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
       },
       {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
-        "anchor": "1-december-2026--owner-authorises-one-lia-2-native-exploratory-performance-experiment"
-      },
-      {
         "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
         "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
-      },
-      {
-        "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
-        "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
-      },
-      {
-        "path": "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
-        "blob_sha": "431f51c87d231a41689f84fccfa510a1dde5fe08"
       },
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
@@ -1203,7 +1198,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Narrow correction candidate prepared; exact synthetic verification only authorised; native and unrelated holds unchanged.",
+      "current_scope": "Narrow source-only correction complete; synthetic verification consumed/disarmed; no further native authority or preparation inferred; unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1223,7 +1218,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_STARTUP_LOG_CORRECTION_AUTHORISED",
+      "current_disposition": "LIA2_STARTUP_CORRECTION_SOURCE_VERIFIED_NATIVE_DECISION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3807,7 +3802,7 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "LIA2_NATIVE_STARTUP_BATCH_GATE_FAILED_OWNER_DECISION_HELD",
+        "state": "LIA2_STARTUP_CORRECTION_SOURCE_VERIFIED_NATIVE_DECISION_HELD",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
           "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -3831,7 +3826,7 @@
             "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
           }
         ],
-        "next": "Owner decision whether to park Liquid profiling or permit a narrowly scoped source-only startup log evidence correction and synthetic checks. No native retry, artifact acquisition, product integration, strict acceptance change or phase advancement without fresh applicable authority.",
+        "next": "Owner decision whether to run one new bounded native exploratory experiment on corrected exact candidate 7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc under previous finite limits, or park Liquid; no automatic retry, acquisition, native execution, integration or phase advancement.",
         "credit": 0,
         "lia1": {
           "state": "SCOPED_SOURCE_COMPLETE",
@@ -3903,7 +3898,7 @@
           "credit": 0
         },
         "lia2": {
-          "state": "NATIVE_EXPLORATORY_STARTUP_EVIDENCE_FAILED",
+          "state": "STARTUP_LOG_CORRECTION_SOURCE_VERIFIED_NATIVE_HELD",
           "source_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
           "source_tree": "8b43af1f7d446f8855ae6a2e1b1849b25cde6bbe",
           "parent": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
@@ -3977,7 +3972,7 @@
           "omp_num_threads": 2,
           "omp_thread_limit": 4,
           "upstream_source_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
-          "native_binding": "DORMANT_SOURCE_VERIFIED_NATIVE_ATTEMPT_CONSUMED",
+          "native_binding": "CORRECTED_DORMANT_SOURCE_VERIFIED_NATIVE_EXECUTION_HELD",
           "native": "TERMINAL_FAILURE_BEFORE_GENERATION",
           "artifact_acquisition": "EXACT_PINNED_BODIES_ACQUIRED_AND_DISPOSED",
           "execution_authorised": false,
@@ -4123,7 +4118,7 @@
             "credit": 0
           },
           "startup_log_correction": {
-            "state": "SOURCE_PREPARED_TEST_PENDING",
+            "state": "SOURCE_AND_SYNTHETIC_VERIFIED",
             "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
             "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
             "parent": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
@@ -4162,7 +4157,33 @@
             "source_changes": "Explicit no-log-prefix/no-log-timestamps; fail-closed complete unique exact batch evidence with fixed redacted diagnostics; no native gate changes",
             "native": false,
             "artifact_acquisition": false,
-            "credit": 0
+            "credit": 0,
+            "receipt": {
+              "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+              "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+            },
+            "activation_sha": "403aea49fe8d356021f4cf71352058b4fe4a8984",
+            "run_id": 46590878730,
+            "job_id": 142448142341,
+            "source_pins_compile": [
+              19,
+              19
+            ],
+            "synthetic": [
+              22,
+              22
+            ],
+            "new_methods": 2,
+            "negative_parser_fixtures": 15,
+            "workflow": {
+              "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+              "blob_sha": "744a01e76d84a1aff5de1ceff799da40f114b3ce"
+            },
+            "disarmed_workflow": {
+              "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+              "blob_sha": "5e2bdd6a202833f04bc4778252ab2e68df46906e"
+            },
+            "approval_consumed": true
           }
         }
       }
@@ -4170,7 +4191,7 @@
   },
   "operation": {
     "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
     "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
     "intended_paths": [
@@ -4197,9 +4218,21 @@
     },
     "expected_evidence": "Exact candidate/source/tree/19 compile checks, disarm gates and 22 synthetic tests, terminal job log, no native/acquisition, final disarm",
     "recovery": "Inspect actual marker, HEAD, exact run before action; no replay. Reconcile and disarm at terminal outcome.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "prior_operation": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
-    "activation_parent": "be0cf96b9390f91ed063714332a7566e61ed04ce"
+    "activation_parent": "be0cf96b9390f91ed063714332a7566e61ed04ce",
+    "activation_sha": "403aea49fe8d356021f4cf71352058b4fe4a8984",
+    "run_id": 46590878730,
+    "job_id": 142448142341,
+    "outcome": "NARROW_STARTUP_LOG_CORRECTION_22_OF_22_SOURCE_REGRESSION_PASS_CONSUMED_DISARMED",
+    "disarmed_workflow": {
+      "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+      "blob_sha": "5e2bdd6a202833f04bc4778252ab2e68df46906e"
+    },
+    "receipt": {
+      "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+      "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4226,31 +4259,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-        "state": "ISSUED",
-        "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
-        "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
-        "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
-          "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
-        },
-        "workflow": {
-          "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
-          "blob_sha": "744a01e76d84a1aff5de1ceff799da40f114b3ce"
-        },
-        "marker": {
-          "path": "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
-          "blob_sha": "ce3d05f81601e48de570380286be7fb31ee1c707"
-        },
-        "reconcile_before_retry": true,
-        "activation_parent": "be0cf96b9390f91ed063714332a7566e61ed04ce"
       }
     ],
-    "consumed_disarmed_count": 114,
+    "consumed_disarmed_count": 115,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -4271,34 +4282,34 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
+      "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
       "state": "CONSUMED_DISARMED",
-      "scope": "One exact finite native exploratory job attempt 1 on standard public Windows 2025 x64, 30 min outer/24 min internal, max 2 sequential launches/6 generations, exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+      "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
-        "anchor": "1-december-2026--owner-authorises-one-lia-2-native-exploratory-performance-experiment"
+        "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+        "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
       },
       "receipt": {
-        "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
-        "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
+        "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+        "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
       },
-      "outcome": "NATIVE_STARTUP_BATCH_UNVERIFIED_ZERO_GENERATIONS_SETTLED_DISPOSED_CONSUMED_DISARMED",
-      "run_id": 46566843252,
-      "job_id": 142367828843,
-      "activation_sha": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
-      "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "outcome": "NARROW_STARTUP_LOG_CORRECTION_22_OF_22_SOURCE_REGRESSION_PASS_CONSUMED_DISARMED",
+      "run_id": 46590878730,
+      "job_id": 142448142341,
+      "activation_sha": "403aea49fe8d356021f4cf71352058b4fe4a8984",
+      "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
       "workflow": {
-        "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
-        "blob_sha": "eb845f000d4033cabd1e0b7539e0e062fe967461"
+        "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+        "blob_sha": "744a01e76d84a1aff5de1ceff799da40f114b3ce"
       },
       "disarmed_workflow": {
-        "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
-        "blob_sha": "8ff3b0848410bec259a92378de832241670f5d23"
+        "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+        "blob_sha": "5e2bdd6a202833f04bc4778252ab2e68df46906e"
       },
       "marker": {
-        "path": "qa/p4_research/LIA2_NATIVE_PROFILE_ONE_USE_20261201.txt",
-        "blob_sha": "2881c60a348dc463a5a56761fee1afcd14aee9de"
+        "path": "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
+        "blob_sha": "ce3d05f81601e48de570380286be7fb31ee1c707"
       }
     },
     "paired_reconciliation": {
@@ -5011,6 +5022,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
+        "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
+      },
       {
         "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
         "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
