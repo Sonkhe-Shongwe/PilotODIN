@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Reconciled STOP; owner decision required:** [Native transaction recovery](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json). Hook exit 71, zero installed package changes, clean dpkg audit. Original attempt consumed. Proposed local-file-only method configuration, fresh exact owner approval required. WSL 3/6; official 14/20 and source 15/17 unchanged.
+**Prepared, not executed:** `P4-WSL-V21-NATIVE-INSTALL-FILE-ONLY-20261201`. [Preparation and verification](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_PREPARATION_2026-12-01.json). New owner-approved exact 60-package local-file-only transaction; original journal retained. Script `tools/wsl_native_install_file_only.py`, blob `f18076e9d48c9db45fa09cfce8abe499eee5e46b`. WSL 3/6; official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -57,6 +57,10 @@ Journal reservation precedes root staging and issued marker precedes APT; protec
 ## Reconciled installation refusal and proposed correction
 
 Owner recovery shows hook exit 71, APT 100, unchanged inventory and clean dpkg audit. Hook input was not recorded. Agent isolated APT 3.0.3 reproduction with two generated packages and fake dpkg shows --no-download yields empty hook input; file-only method directory with no --no-download yields both exact local paths, and deliberate hook refusal prevents any dpkg execution. [Evidence](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json). Not actual Noble verification. Propose one fresh exact transaction using file-only APT acquisition (only root-owned file method exposed, no remote sources/methods), retaining protected hashes, exact solver, full preinstall path set, baseline, durable journal, post-delta and tool smoke checks. Preserve original failed journal; no removal, repair or replay. New privileged attempt and changed acquisition configuration require distinct owner authority; no new archive download or broader OS change.
+
+## Corrected file-only installation (current)
+
+One fresh owner-invoked protected offline Ubuntu-24.04 transaction for exact previously reviewed 60 archive bodies, 91,443,642 bytes, 57 new packages, three disclosed upgrades, zero removals; local-file-only APT method, empty repository configuration, no remote acquisition, exact original solver, archive, licensing, preinstall and inventory guards; preserve old journal; no replay or other package changes. [New owner authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-approves-one-corrected-file-only-native-installation). [Preparation evidence](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_PREPARATION_2026-12-01.json): independent generated fixture reproduces empty input with --no-download and exact two paths with file-only acquisition. Deliberately refused before mutating dpkg calls; fake dpkg queried foreign architectures only. New worker static review; exact full script syntax preflight and actual installation pending. New root-owned journal distinct from failed original, compare complete prior baseline, expose only file method, no remote methods or package sources, original guard preserved. No replay or repair on STOP.
 
 ## Clipboard convention
 
