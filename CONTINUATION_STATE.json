@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "parent_sha": "668ed2f06090e18149d130dfb3aa07495bcfa69a",
-    "previous_snapshot_sha": "668ed2f06090e18149d130dfb3aa07495bcfa69a",
+    "parent_sha": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
+    "previous_snapshot_sha": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-    "state": "PREPARED"
+    "state": "ISSUED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -165,11 +165,11 @@
   },
   "task": {
     "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
     "blocker": null,
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate exact bound corrective run if all admission checks pass, then reconcile and disarm.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile single fresh authorised corrective run; no retry; disarm and review exact combined evidence.",
     "after": [
       "Reconcile terminal result; conditional promotion review only on qualifying evidence."
     ],
@@ -3449,7 +3449,7 @@
   },
   "operation": {
     "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
     "prior_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
@@ -3484,7 +3484,13 @@
       "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
       "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
     },
-    "approval_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201"
+    "approval_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "activation_parent": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
+    "workflow": {
+      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
+    },
+    "activation_message": "ci(p4): one approved persistent corrective regression [P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201]"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3514,7 +3520,7 @@
       },
       {
         "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -3528,7 +3534,12 @@
           "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
         },
         "reserved_operation": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-        "reconcile_before_retry": true
+        "reconcile_before_retry": true,
+        "activation_parent": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
+        "workflow": {
+          "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+          "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
+        }
       }
     ],
     "consumed_disarmed_count": 122,
