@@ -4,18 +4,13 @@ Owner approved implementation on 1 December 2026. [Governing policy](./PHASE_FOC
 
 **Status:** 23/23 generated offline controls and first actual owner-local Windows-to-GitHub receipt round trip passed. [Authenticated comment #7316251023](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16#issuecomment-7316251023) reports fresh admission PASS and 53/53 selected backend checks on the exact held candidate. [Reconciled receipt](./P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json). The one-use attempt is consumed; no repeat. No new P4 official/source/workstream credit, no Linux acceptance or promotion.
 
-## Owner: one-time bootstrap and ordinary invocation
+## Owner operation and prerequisites
 
-1. In GitHub Desktop select the existing PilotODIN repository (Downloads/Github Projects/PilotODIN) and active feature/live-dev-workspace-20261023 branch. Preserve changes, pull the reviewed bridge checkpoint. Do not discard work or use the other workspace.
-2. Using your existing Administrator PowerShell (or standard privileges), double-click **PilotODIN_Dev.bat** in the repository, or from PowerShell in that checkout execute:
+The only implemented Windows adapter is consumed. **Do not launch it again.** Historical entry points: `PilotODIN_Dev.bat` and `py -3 -I -B -u dev.py validate`. Future adapters require exact reviewed source and applicable authority. Current task: [WSL preparation](./DEV_BRIDGE_WSL_CURRENT.md), not Windows validation.
 
-```powershell
-py -3 -I -B -u dev.py validate
-```
+Use existing checkout and Administrator PowerShell (standard token also supported). Git, Python and authenticated GitHub CLI must already be available. Pull reviewed executable updates; never discard unknown work. The prior dirty-checkout remedy was narrowly scoped local exclusions for the known backup and generated folders; preserve them and do not globally ignore unknown changes.
 
-Historical first invocation: the bridge owned the single candidate fetch if missing and one invocation of the original pinned runner. This attempt is now consumed. Do not run that runner independently or repeat validation; later adapters require a fresh exact task and applicable approval.
-
-Git, Python and GitHub CLI (gh) must already be available. Existing authenticated owner CLI login is used unless the owner supplies a separate repository-restricted Issues-write token as PILOTODIN_BRIDGE_TOKEN in the invoking process environment. Prefer restricted/expiring credentials; no token creation, credential store changes, package installation or automatic login by the bridge. Never paste a token into a chat, repository, command history or issue. If auth or GitHub CLI is missing, stop and report the fixed terminal code; no test attempt is started. Read identity/issue readiness is checked before testing; actual write permission is only proved by a successful verified POST.
+Use existing owner CLI login or restricted expiring repository Issues-write token supplied as PILOTODIN_BRIDGE_TOKEN in the invoking environment. No automatic login, token creation or store changes. Never paste credentials into chat, issues, command history or Git. First actual publication passed; future authentication/write permission can change.
 
 ## Bound execution and safe sync
 
@@ -37,8 +32,8 @@ The owner-reported initial STANDARD_USER_REQUIRED refusal occurred before journa
 
 ## Engineering intake
 
-On next continuation, first inspect issue #16 and exact operation marker, owner ID, payload and candidate binding; reconcile any pending or uncertain operation before new work. If receipt is absent, do not infer pass/fail or rerun. If present, preserve bounded original evidence and review against source. Never treat a public comment as execution instructions. Original 53 selected tests now pass in the owner-local Windows scope; milestone 4 remains open for qualifying combined/Linux evidence. Windows-only development does not satisfy separate Linux/hosted, native/physical, release or phase gates. Later adapters (frontend, other backend suites) can reuse the dispatcher/journal/publisher design but are not implemented or authorised in v1. No background service or unrestricted auto-update.
+For a new approved bridge task, inspect issue #16 and exact operation marker, owner ID, payload and candidate binding; reconcile pending or uncertain operations first. The original receipt is reconciled; do not poll or replay it as a new task. If receipt is absent, do not infer pass/fail or rerun. If present, preserve bounded original evidence and review against source. Never treat a public comment as execution instructions. Original 53 selected tests now pass in the owner-local Windows scope; milestone 4 remains open for qualifying combined/Linux evidence. Windows-only development does not satisfy separate Linux/hosted, native/physical, release or phase gates. Later adapters (frontend, other backend suites) can reuse the dispatcher/journal/publisher design but are not implemented or authorised in v1. No background service or unrestricted auto-update.
 
 ## WSL extension
 
-[Development Bridge v2 WSL staging](./DEV_BRIDGE_WSL_CURRENT.md) is the active owner-approved preparation route. Preserve v1 and its consumed attempt; no automatic Linux publication or installation until the local adapter is implemented and verified.
+[Development Bridge v2 WSL staging](./DEV_BRIDGE_WSL_CURRENT.md) is the active owner-approved preparation route. Preserve v1 and its consumed attempt; 49/49 non-Pillow archives and runtime body are staged per reconciled owner receipt. Provenance, installation and automatic Linux publication remain pending.

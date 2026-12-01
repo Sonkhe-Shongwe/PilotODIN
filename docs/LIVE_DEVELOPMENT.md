@@ -2,7 +2,7 @@
 
 **Purpose:** iteratively polish PilotODIN's fonts, colours, navigation, charts, ODIN interactions, and Python analytics without waiting for a new Windows NSIS installer after every change.
 
-For the active phase and next task, see the [current handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) and [active journal](./ACTIVE_WORK_JOURNAL.md). This guide describes the existing source-preview mechanism, not authorisation to perform setup or run any restricted operation. Reuse an already prepared environment; dependency acquisition, actual native/model activity, owner-data operations and installer work remain separately governed. Use disposable projects for development and reuse a prepared development environment where available. The owner’s intermediate installer freeze applies through P4–P7. [Phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md)
+For active phase and task see [live state](../CONTINUATION_STATE.json). For validation and automated receipts use [Development Bridge](./DEV_BRIDGE_CURRENT.md); for current Linux setup use [WSL v2](./DEV_BRIDGE_WSL_CURRENT.md). Browser preview is separate. This guide describes the existing source-preview mechanism, not authorisation to perform setup or run any restricted operation. Reuse an already prepared environment; dependency acquisition, actual native/model activity, owner-data operations and installer work remain separately governed. Use disposable projects for development and reuse a prepared development environment where available. The owner’s intermediate installer freeze applies through P4–P7. [Phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md)
 
 **Current position (1 December 2026):** P4 active, C5 closed in scoped development/source evidence. A/B/C source closed; D held. [Official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance; live state owns source counts and the next decision. G2 blocked, G3/G4 pending, all four machine profiles BLOCKED, P5 unauthorised and installer frozen. [C5 closure](./C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json). [Current local AI direction](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md); no execution inferred from the source-preview guide.
 
@@ -56,7 +56,7 @@ To observe the UI on the same run, open **Ask ODIN**, select **Local analytics**
 
 ## Quick quality checks (no NSIS build)
 
-Historical local commands, for an already approved disposable test environment only. The pip install line requires applicable dependency-acquisition authority; routine C4 hosted synthetic CI is separate. Do not execute these commands merely because this guide exists.
+Historical local commands, not the current validation route. Use only with an explicitly approved disposable test environment. The pip install line requires applicable dependency-acquisition authority; routine C4 hosted synthetic CI is separate. Do not execute these commands merely because this guide exists.
 
 ```powershell
 .\.venv-live\Scripts\python.exe -m pip install -r backend\requirements-test.txt

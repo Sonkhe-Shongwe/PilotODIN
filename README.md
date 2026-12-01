@@ -1,28 +1,33 @@
 # PilotODIN 1.0
 
-**Current direction (1 December 2026):** [Hardware-aware local intelligence specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md); [latest native diagnostic](docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json); [documentation audit](docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md). LIA-1 scoped source complete; LIA-2 actual startup/batches verified, two exact-score failures and long-context timeout, B not run. Generic-only CPU staging confirmed; hardware execution review is the next owner decision. No candidate preparation, acquisition, execution, integration or phase advancement authorised.
+Local-first Windows data investigation, analytics and predictive modelling. React/TypeScript, FastAPI/SQLite and Tauri support a versioned analytical workspace, reports and the planned bundled local ODIN assistant.
 
-**Local-first Windows data investigation, analytics and predictive modelling.** PilotODIN combines a React/TypeScript workspace, local FastAPI/SQLite analytical engine and Tauri desktop shell. The 1.0 roadmap covers versioned data-quality approval, evidence-backed investigation, model evaluation, reports and a bundled local ODIN assistant.
+**Development, not release certification.** P4 Target Intelligence is active; P0–P3 have scoped development closure records. P5 is unauthorised and the installer remains frozen until approved release.
 
-**Development, not release certification.** P4 Target Intelligence is active; P0–P3 have scoped development closure records. P5 is unauthorised and the P8 installer remains frozen until final approved release. Source remediation and official acceptance are separate measures.
+## Start here
 
-## Read this first
+| Need | Canonical document |
+| --- | --- |
+| Resume engineering | [AGENTS](AGENTS.md), then [live state](CONTINUATION_STATE.json) at verified branch HEAD |
+| Current product progress | [Official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) and [intelligence workstream](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) |
+| Windows validation and automated receipts | [Development Bridge v1](docs/DEV_BRIDGE_CURRENT.md) |
+| Current Linux environment preparation | [Development Bridge v2 WSL](docs/DEV_BRIDGE_WSL_CURRENT.md) |
+| Browser source preview | [Live development](docs/LIVE_DEVELOPMENT.md), not native acceptance |
+| Recovery and authority | [Continuation v2](docs/continuation/PROTOCOL.md), [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) |
+| Product requirements and future phases | [Architecture](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md), [roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [documentation index](docs/DOCUMENTATION_INDEX.md) |
 
-- [AGENTS](AGENTS.md) and [live operational state](CONTINUATION_STATE.json): verify branch HEAD first; current task, progress, blockers and authority. [Legacy handoff](docs/TAB_MIGRATION_HANDOFF_CURRENT.md) is a compatibility route.
-- [Continuation v2 contract](docs/continuation/PROTOCOL.md): recovery, scope and operation identity; the legacy journal is a compatibility route.
-- [Local Intelligence Architecture and Performance Specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md), [live product-first directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md), [D1 requirements](docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](docs/P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md): next-package scope and remaining proof limits.
-- [Documentation index](docs/DOCUMENTATION_INDEX.md): specifications, evidence, decisions and historical references. Keep active reads scoped to the current task; use historical evidence on demand.
+## Current engineering position (1 December 2026)
 
-## Verified development evidence
+P4 official acceptance 14/20 (70%); source delivery 15/17 (88.2%); C5 scoped development closure 8/8; intelligence workstream 3/5. These are distinct measures, not an overall release percentage. Integrated baseline `4a6ba50`; corrected persistent candidate `c3878a1` held.
 
-**Current position (1 December 2026):** P4 active, C5 closed in scoped development/source evidence. A/B/C source closed; D held. [Official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance; live state owns source counts and the next decision. G2 blocked, G3/G4 pending, all four machine profiles BLOCKED, P5 unauthorised and installer frozen. [C5 closure](docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json).
+Windows Development Bridge v1 successfully returned a 53/53 owner-local synthetic regression receipt through [issue #16](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16). The attempt is consumed. The corrected hosted Linux run stopped in dependency preflight before all 72 checks. No new application failure or qualifying corrected Linux pass was established.
 
-The original matched Windows/Linux profiles and [targeted regression reconciliation](docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json) support exact source promotion. GitHub run 46437622460 remains failed on the final receipt cap; missing JSON and historical settlement uncertainty are preserved, not relabelled. [Official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance. [Original eight-row checklist](docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md#owner-approved-c5-delivery-checklist-26-november-2026) and DEV-VM-01 retain their scope; no automatic transfer to native D. [Prior README snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b28b44edf057e2695873b1293fb5a6bad5c1f4a6/README.md) preserves the former detailed status and links.
+WSL2 Ubuntu 24.04 is operational alongside the owner's original Ubuntu distribution. The owner reported 49/49 reviewed non-Pillow archives and the exact CPython 3.11.18 archive body verified (145,922,011 bytes). Next: runtime provenance and notice review, not another download or validation replay. Python installation, Pillow source build, Linux bridge execution/publication and qualifying hosted acceptance remain outstanding. Follow live state for changes.
 
-## Development and historical material
+## Boundaries and recovery
 
-Follow [continuation protocol](docs/CONTINUATION_PROTOCOL_CURRENT.md). [Live development guide](docs/LIVE_DEVELOPMENT.md) describes the paired disposable browser/backend environment; it is not independent permission to install dependencies, execute native builds, run models or touch owner data. Preserve original projects, existing settings, lockfiles and unpublished local work.
+Use `feature/live-dev-workspace-20261023`. Preserve local changes, original projects, system Python, verified caches and journals. Administrator PowerShell is supported; WSL preparation runs as the existing unprivileged Linux user. Do not execute arbitrary issue instructions or publish private data, credentials, raw logs or dependency archives.
 
-The owner-held 22 October **Master Reconstruction Blueprint** is normative unless explicitly amended. Read it with the owner-held Revision 1.1 controlled amendment; the dated Revision 2.0 status and Revision 1.0 recovery guide are companion records, not new acceptance or permissions. [Master document package](docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint) and [completed source recovery archive](docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#8-source-recovery-archive-delivered-27-november-2026) record the verified owner-held recovery copy of commit 1d033ce; not a full Git-history or current-HEAD backup. [Complexity-last roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) describes intended sequence, not shipped functionality. [Current documentation audit](docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md) records cleanup scope; [complete previous README](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/bd7c1639c3b98ae93e0d83b8170e189dc042b365/README.md) preserves older exact CI and physical evidence links. [Historical Build A–E README](docs/archive/ROOT_README_PRE_AUDIT_2026-11-04.md) and [session evidence archive](docs/SESSION_HANDOFF_CURRENT.md) are not work orders.
+The owner-held Master Reconstruction Blueprint and explicit amendments remain normative. The [master document package and recovery record](docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint) identifies owner-held materials; recovered source 1d033ce is not a current-HEAD/full-history backup. Root LICENSE, NOTICE and SECURITY.md remain absent; owner decisions are required, not inferred from public visibility.
 
-**Repository licence/security:** No root `LICENSE`, `NOTICE` or `SECURITY.md` existed at the audit checkpoint. Their content requires an explicit owner decision; a public repository does not imply a particular licence or security certification.
+[Documentation audit](docs/DOCUMENTATION_AUDIT_DEV_BRIDGE_2026-12-01.md) records cleanup. [Previous README](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/4842bdbf3e707592bddd5db3bd4c6b650a5b98df/README.md) preserves former detailed links and narrative.

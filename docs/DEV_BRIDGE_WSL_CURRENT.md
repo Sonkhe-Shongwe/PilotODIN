@@ -6,16 +6,26 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 installed and account provisioning complete. Owner terminal shows Ubuntu 24.04.5 Noble, x86_64, UID 1000, system Python 3.12.3, both distributions registered as WSL2. Owner reported 160.76 GB free on C before staging. No claim of installed dedicated runtime, complete native toolchain or Linux validation. Do not replace either system Python. Existing Windows bridge uses owner Administrator PowerShell; WSL stage uses the existing unprivileged Linux user, no sudo or added elevation.
 
-## Stage 1: exact private archive staging (owner-reported PASS; consumed)
+## Stage 1: complete, do not replay
 
-From the clean reviewed active Windows repository, pull the checkpoint in GitHub Desktop. In existing Administrator PowerShell, ensure at least 20 GiB free on the drive hosting the WSL distribution (the Linux virtual disk free value is not physical capacity). For the default C-drive installation:
+[Owner terminal receipt](./WSL_V2_STAGING_RESULT_2026-12-01.json): 49/49 non-Pillow archives, 96,633,637 bytes, and CPython 3.11.18 archive SHA256 verified; 145,922,011 total archive bytes. Owner reported 160.76 GB free on C before staging. Staging grant consumed. Preserve private Linux directory `~/PilotODIN-DevBridge-v2`, archive bodies, reviewed-inputs and attempt markers. Do not delete or reacquire these inputs or run the old bootstrap command again. Original staging instructions: [previous runbook](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/4842bdbf3e707592bddd5db3bd4c6b650a5b98df/docs/DEV_BRIDGE_WSL_CURRENT.md).
+
+## Current step: read-only runtime provenance intake
+
+Use existing Administrator PowerShell and authenticated Windows GitHub CLI. Runtime is staged only. Verify immutable publisher release, the actual staged archive as release asset, and build attestation restricted to expected publisher workflow. Review complete verified certificate and statement (source/signer identities and digests, subject and builder); certificate-only output does not establish all provenance. No archive upload, re-download, extraction, execution or fallback.
 
 ```powershell
-Get-PSDrive C | Select-Object Name,@{N='FreeGB';E={[math]::Round($_.Free/1GB,2)}}
-wsl -d Ubuntu-24.04 -- /usr/bin/python3 -I -B tools/wsl_bootstrap.py
+$archive = wsl -d Ubuntu-24.04 -- bash -c 'wslpath -w ~/PilotODIN-DevBridge-v2/archives/cpython-3.11.18+20261124-x86_64-unknown-linux-gnu-install_only.tar.gz'
+& {
+    gh release verify 20261124 -R astral-sh/python-build-standalone
+    if ($LASTEXITCODE -ne 0) { return }
+    gh release verify-asset 20261124 "$archive" -R astral-sh/python-build-standalone
+    if ($LASTEXITCODE -ne 0) { return }
+    gh attestation verify "$archive" -R astral-sh/python-build-standalone --signer-workflow astral-sh/python-build-standalone/.github/workflows/release.yml --format json
+}
 ```
 
-Only run the second command after verifying sufficient physical disk space. WSL starts in the current repository directory; the stage reads exact pinned source inputs there and writes only inside the private native Linux directory ~/PilotODIN-DevBridge-v2. Do not run with sudo or change WSL configuration. No packages are installed by this stage. Preserve all stage files on failure; do not delete markers or repeat a failed transfer. Share only the terminal WSL STAGING COMPLETE summary or WSL STAGING STOPPED code. The automatic v2 publication adapter is not implemented yet; no private log, machine path, archives or credentials should be sent or posted. Verified complete cache entries can be revalidated without downloading; a reserved but incomplete body is a reconciliation blocker, not retry permission.
+Report verification results and relevant public publisher provenance fields only. Do not publish private paths or credentials. If any check fails, stop and review evidence. This block is not yet observed executed. Runtime use also needs applicable notice review and reviewed isolated installation implementation. Do not replace Ubuntu system Python.
 
 ## Exact source and transport binding
 
@@ -26,10 +36,6 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 ## Verification
 
 Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. No claimed installation or verified native dependency graph.
-
-## Stage 1 result and next action
-
-[Reconciled owner terminal receipt](./WSL_V2_STAGING_RESULT_2026-12-01.json): 49/49 non-Pillow archives, 96,633,637 bytes, runtime body SHA256 verified; 145,922,011 total expected archive bytes. Runtime provenance PENDING, installation NOT_PERFORMED, Pillow HELD_SOURCE_BUILD. Original staging grant consumed; do not re-download or delete cache. Read-only provenance intake is next: use existing Windows GitHub CLI to verify the exact immutable release, local WSL archive release-asset attestation and SLSA build attestation restricted to astral-sh/python-build-standalone/.github/workflows/release.yml. Inspect certificate source/signer identity, digests and actual builder; do not infer signer digest from release tag. No archive upload, extraction, execution, or fallback if verification fails. Preserve output scope to publisher attestation evidence. 
 
 ## Remaining within consolidated scope
 

@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-    "parent_sha": "fdb4e952efd1528ceff87842f39615e94db03da6",
-    "previous_snapshot_sha": "fdb4e952efd1528ceff87842f39615e94db03da6",
-    "state": "RECONCILED",
-    "scope": "Reconcile owner-reported WSL staging PASS; exact archive cache and runtime body verified per terminal, provenance/installation held, no acceptance change."
+    "operation_id": "P4-DOC-AUDIT-DEV-BRIDGE-20261201",
+    "parent_sha": "4842bdbf3e707592bddd5db3bd4c6b650a5b98df",
+    "previous_snapshot_sha": "4842bdbf3e707592bddd5db3bd4c6b650a5b98df",
+    "scope": "Documentation-only active routing audit and reference reconciliation; previous state preserved at parent; no changed authority, source, evidence or earned acceptance.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -139,7 +139,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19",
+        "blob_sha": "0861d5a9a7323a65e2d6123c66b454519dd45936",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -172,31 +172,19 @@
     "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
     "blocker": "49/49 reviewed non-Pillow archives and exact runtime body staged per owner terminal receipt. Cryptographic runtime provenance and applicable notice review required before extraction/execution. Native Pillow, installation, full cache, Linux adapter and validation remain outstanding.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Read-only owner-local provenance intake via existing Windows GitHub CLI: verify exact release 20261124, staged asset and actual build attestation restricted to publisher release workflow; review certificate signer/source identity and builder, notices before runtime extraction or execution. No re-download, fallback or hosted execution.",
+    "next_action": "Read-only owner-local provenance intake using the commands in the current WSL runbook: verify exact release 20261124, staged asset and actual build attestation restricted to publisher release workflow. Review full verified certificate and statement (signer/source identity and digests, subject and builder) and applicable notices before runtime extraction/execution. No re-download, fallback, hosted execution or acceptance substitution.",
     "after": [
       "Prepare isolated runtime installation and exact reviewed Pillow native build under consolidated WSL approval after provenance and applicable notices qualify.",
       "Implement reviewed local Linux execution/receipt adapter; exact admission and 53 backend nodes remain outstanding. Hosted acceptance and promotion remain separate."
     ],
     "read": [
       {
+        "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
+        "blob_sha": "0bea1673e956d63c408f3d698774b55bad8cf6a8"
+      },
+      {
         "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
         "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
-      },
-      {
-        "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
-      },
-      {
-        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d"
-      },
-      {
-        "path": "tools/wsl_bootstrap.py",
-        "blob_sha": "c7a2ff11e22b02742df42d279c178f6d2bef2178"
-      },
-      {
-        "path": "tools/test_wsl_bootstrap.py",
-        "blob_sha": "30a9c6b00f802792de5f6b5afed14680fbc0fd6a"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -204,44 +192,17 @@
         "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
       },
       {
-        "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
-        "blob_sha": "1c15110e83a78e40687a6b1e98740098be4f893b"
-      },
-      {
-        "path": "tools/dev_bridge.py",
-        "blob_sha": "2aa70436e1c3a9c5115ebae7868484921a17a931"
-      },
-      {
-        "path": "tools/test_dev_bridge.py",
-        "blob_sha": "d2b5299883d5ec81bdcb7b9ba690b9c878041749"
-      },
-      {
-        "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
-        "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
-      },
-      {
-        "path": "tools/p4_persistent_local.py",
-        "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
-      },
-      {
-        "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
-        "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
-      },
-      {
-        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
-        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
-      },
-      {
-        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
-        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+        "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a"
       },
       {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19"
+        "blob_sha": "0861d5a9a7323a65e2d6123c66b454519dd45936",
+        "anchor": "p4-engineering-scorecard"
       },
       {
-        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "4a5f29f494d3f1742de86241ebb2a3b45d75c1ba"
+        "path": "docs/DOCUMENTATION_AUDIT_DEV_BRIDGE_2026-12-01.md",
+        "blob_sha": "dfc147803775a427d373842f783aa08e3ccc17b7"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -725,25 +686,61 @@
       }
     },
     "documentation_audit": {
-      "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927",
-      "pre_audit_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
-      "scope": "Current routing and metadata only; preserve prior documents, official scorecard and historical refs",
+      "path": "docs/DOCUMENTATION_AUDIT_DEV_BRIDGE_2026-12-01.md",
+      "blob_sha": "dfc147803775a427d373842f783aa08e3ccc17b7",
+      "pre_audit_sha": "4842bdbf3e707592bddd5db3bd4c6b650a5b98df",
+      "previous_state": {
+        "commit": "4842bdbf3e707592bddd5db3bd4c6b650a5b98df",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "9733ea42384e79138ab7d05ef8478bc3692e5db7",
+        "scope": "Exact full pre-audit state including old active reads, prior audit metadata, knowledge pins, evidence and all approvals. Historical records are not reactivated."
+      },
+      "scope": "Focused active documentation audit; nine documents updated; current routing, consumed attempts and provenance intake clarified. No source/authority/acceptance change.",
       "updated": [
         {
+          "path": "README.md",
+          "blob_sha": "05580e568aa767fa9b317c1b6999e97bc6d0efee"
+        },
+        {
+          "path": "AGENTS.md",
+          "blob_sha": "39e502c74cc9012a56d21ab704132a79e27c4e03"
+        },
+        {
+          "path": "docs/DOCUMENTATION_INDEX.md",
+          "blob_sha": "2901188d275079638fe966cbf459f85dc8d344eb"
+        },
+        {
           "path": "docs/PROJECT_STATUS_CURRENT.md",
-          "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19"
+          "blob_sha": "0861d5a9a7323a65e2d6123c66b454519dd45936"
         },
         {
-          "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-          "blob_sha": "2ca76e337e4c4542ef334b23fbdb6593f87b4970"
+          "path": "docs/DEV_BRIDGE_CURRENT.md",
+          "blob_sha": "e4664bf901f7dbbf10499421a9b56e7a450aa8f0"
         },
         {
-          "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-          "blob_sha": "4a5f29f494d3f1742de86241ebb2a3b45d75c1ba"
+          "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
+          "blob_sha": "0bea1673e956d63c408f3d698774b55bad8cf6a8"
+        },
+        {
+          "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+          "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a"
+        },
+        {
+          "path": "docs/LIVE_DEVELOPMENT.md",
+          "blob_sha": "618962703a024c240a1954f365ef2f87b6127c00"
+        },
+        {
+          "path": "BUILD_D_START_HERE.md",
+          "blob_sha": "15e1a49a4c86387d69ed7ab6fa68a3759fb91748"
         }
       ],
-      "baseline_verification_metadata_repaired": true
+      "checks": {
+        "local_markdown_path_occurrences": 221,
+        "missing_paths": 0,
+        "scorecard_exact": true,
+        "active_reads_before": 16,
+        "active_reads_after": 6
+      }
     },
     "reusable_dependency_preparation": {
       "status": "C5_CLOSED_NO_UPLOAD_ROUTE_DEFER_REUSE",
@@ -3572,7 +3569,7 @@
     },
     "intelligence_workstream": {
       "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d",
+      "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a",
       "scope": "Provisional operational milestone tracker, not official acceptance or execution authority",
       "milestones": [
         3,
@@ -3658,7 +3655,7 @@
       },
       "receipt": {
         "path": "docs/DEV_BRIDGE_CURRENT.md",
-        "blob_sha": "3998772ea9c5044fa57671d612f015eab5d8f10b"
+        "blob_sha": "e4664bf901f7dbbf10499421a9b56e7a450aa8f0"
       },
       "operation_id": "P4-DEV-BRIDGE-V1-20261201",
       "verification": {
@@ -3699,7 +3696,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
+        "blob_sha": "0bea1673e956d63c408f3d698774b55bad8cf6a8"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -4755,22 +4752,22 @@
     "knowledge": [
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "594f1c171f7628a75fbf5772b84dd9e7e154ba37"
+        "blob_sha": "4a5f29f494d3f1742de86241ebb2a3b45d75c1ba"
       },
       {
         "path": "docs/DOCUMENTATION_INDEX.md",
-        "blob_sha": "1dff5c91f1cb2759b5137e34e7ba1e4d71b12efd"
+        "blob_sha": "2901188d275079638fe966cbf459f85dc8d344eb"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md"
       },
       {
         "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-        "blob_sha": "ec6cee153c2d6e12acd232d306cd902005706375"
+        "blob_sha": "2ca76e337e4c4542ef334b23fbdb6593f87b4970"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e60a04819bbe6f7be3be0edd886f17609358f8bd",
+        "blob_sha": "9bceeb63b0f85a4e00ee40d0bc5caa3d9ac211c8",
         "anchor": "1-december--hardware-aware-local-intelligence-direction"
       },
       {
@@ -4780,12 +4777,16 @@
     ],
     "evidence": [
       {
+        "path": "docs/DOCUMENTATION_AUDIT_DEV_BRIDGE_2026-12-01.md",
+        "blob_sha": "dfc147803775a427d373842f783aa08e3ccc17b7"
+      },
+      {
         "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
         "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
+        "blob_sha": "0bea1673e956d63c408f3d698774b55bad8cf6a8"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -4793,7 +4794,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_CURRENT.md",
-        "blob_sha": "3998772ea9c5044fa57671d612f015eab5d8f10b"
+        "blob_sha": "e4664bf901f7dbbf10499421a9b56e7a450aa8f0"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
@@ -4805,7 +4806,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d"
+        "blob_sha": "e3e65274c133fb3e9b0d075e7ddb68852765f02a"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
