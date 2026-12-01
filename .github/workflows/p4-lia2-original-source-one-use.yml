@@ -1,0 +1,77 @@
+name: P4 LIA2 exact original source synthetic once
+on:
+  push:
+    branches:
+      - feature/live-dev-workspace-20261023
+    paths:
+      - 'qa/p4_research/LIA2_ORIGINAL_SOURCE_ONE_USE_20261201.txt'
+permissions:
+  contents: read
+concurrency:
+  group: pilotodin-lia2-original-source-once-20261201
+  cancel-in-progress: false
+jobs:
+  original-source-synthetic:
+    if: ${{ github.run_attempt == 1 && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact isolated source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef'
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify pinned source and run one synthetic test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = "Sonkhe-Shongwe/PilotODIN"
+          test "$(git rev-parse HEAD)" = "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef"
+          test "$(git rev-parse 'HEAD^{tree}')" = "ba40fbf1c7259090ca2867f42b5d46f23a26e5df"
+          test -z "$(git status --porcelain)"
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 -B - <<'PY'
+          import hashlib, pathlib, platform, struct, sys
+          assert sys.implementation.name == 'cpython' and sys.version_info >= (3,11)
+          assert platform.system() == 'Linux' and platform.machine() == 'x86_64' and struct.calcsize('P') == 8
+          pins = {
+              'qa/p4_research/liquid_harness.py': '821cd3e0ca5655ea90e423a2b4681420b72871b4',
+              'qa/p4_research/liquid_cleanup.py': '348ab73b54901ac05d4569ce84779050765c8e4a',
+              'tests/test_liquid_harness.py': 'd9749dd8a282bf255cc727ff4d028a400d3b45b1',
+              'qa/p4_research/liquid_host.py': 'ba3cb7219744c30ecbadeed934b90a8136407137',
+              'qa/p4_research/liquid_driver.py': '4cc72f160866a36f015d54cffbb4d06282bd42ee',
+              'qa/p4_research/liquid_stage.py': 'ac78e75a50b265726f30f8a3d56f5b3c9cca5c70',
+              'qa/p4_research/dla_stage1_contract.py': '3ddd48e82355975c7344119c4cd3e0692e1b2805',
+              'qa/p4_research/dev_ai_01_diagnostics.py': '9d664f29f3e9fb0158c63db42e41cf43a0a64ba0',
+              'desktop/verify_live_bundled_inference.py': '3fbad000075d338a91a41829642a658a385b2979',
+              'desktop/offline_analytics_cases.py': '4b2e3e7a2733b60506df5f2d252506e9eafd400f',
+              'qa/p4_research/dla_v2_contract.py': '696dc59e4a03b300edbbfbd9814dec4e12223409',
+              'desktop/verify_inference_assets.py': 'ca74928616b07bd3e603713983b8f6a666536333',
+              'tools/c5_archive_preflight.py': '0f5b2d16b2b406f30dc87100594e1b400714e974',
+              'tools/build_input_preflight.py': '7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b',
+              'qa/p4_research/liquid_profile.py': '91b8c74e65eb7e984d50c3a1a8ff0f9240d29f24',
+              'tests/test_liquid_profile.py': 'd3d5b3f1821b1707de3c000eb17b030a26e14817',
+              'qa/p4_research/liquid_profile_driver.py': '336f2ba80c5ea5a0ba498f26e390de28a46c3126',
+              'qa/p4_research/liquid_profile_stage.py': '7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220',
+              'tests/test_liquid_profile_driver.py': 'c47e8c6d2f7a4fa9dd9bb23eace1085a8b51aa9d',
+          }
+          for name, expected in pins.items():
+              path = pathlib.Path(name)
+              assert path.is_file() and not path.is_symlink(), name
+              raw = path.read_bytes()
+              actual = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+              assert actual == expected, name
+              compile(raw, name, 'exec')
+          print('LIA2_SOURCE_IDENTITY_AND_COMPILE=19/19')
+          from qa.p4_research import liquid_profile_driver as d
+          assert d.EXECUTION_BOUND is False and d.APPROVED_NOTICES == {} and d.ALLOW_B_AFTER_INACTIVITY is False
+          print('LIA2_NATIVE_DISARM=CONFIRMED')
+          print('CPYTHON_VERSION='+platform.python_version())
+          PY
+          PYTHONPATH=desktop:.:tests python3 -B -m unittest -v test_liquid_profile_driver.OriginalScorerTests.test_original_matrix
+          test -z "$(git status --porcelain)"
+          echo 'LIA2_ORIGINAL_MODULE_SYNTHETIC=PASS'
