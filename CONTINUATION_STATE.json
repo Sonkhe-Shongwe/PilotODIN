@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-PROFILING-SOURCE-20261201",
-    "parent_sha": "885164f69fdbe0d875cf54791324b769ae00fac2",
-    "previous_snapshot_sha": "885164f69fdbe0d875cf54791324b769ae00fac2",
-    "scope": "LIA-2 isolated profiling core and 12/12 synthetic tests; exact native host binding outstanding.",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
-      "blob_sha": "431f51c87d231a41689f84fccfa510a1dde5fe08"
-    }
+    "operation_id": "P4-LIA2-HOST-BINDING-20261201",
+    "parent_sha": "88ea88c73b806289c5058383f8932db517cdff9e",
+    "previous_snapshot_sha": "88ea88c73b806289c5058383f8932db517cdff9e",
+    "scope": "Write-ahead: dormant profiling host binding and synthetic checks only",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -147,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "READY",
+    "status": "IN_PROGRESS",
     "scope": "LIA-2 isolated exploratory core verified; finish exact dormant native host binding under existing finite source-only authority; no acquisition or native execution.",
     "blocker": "Exact native host/acquisition binding and original-module integrated synthetic verification not yet complete; native authority withheld.",
     "next_action_kind": "ENGINEERING",
-    "next_action": "Complete exact dormant LIA-2 host binding and integrated synthetic verification under existing source-only grant; reuse stage/licence, owned job and cleanup guards without reactivating consumed workflows. Then request separately bound native acquisition/execution authority for reviewed exact candidate.",
+    "next_action": "Prepare dormant host and scoped synthetic verification, then checkpoint exact source; no native activation.",
     "after": [
       "Native acquisition/execution requires separate explicit authority and exact finite one-use binding; no strict credit from exploratory evidence.",
       "LIA-3/4/5 controller, qualification, integration and physical acceptance held; no Package D or phase advancement."
@@ -3982,15 +3978,15 @@
     }
   },
   "operation": {
-    "id": "P4-LIA2-PROFILING-SOURCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "8bb2ea7bba454d522afb0f523e0f10f250631195",
-    "scope": "Detached source-only LIA-2 profiling candidate; no native execution/acquisition",
+    "id": "P4-LIA2-HOST-BINDING-20261201",
+    "state": "PREPARED",
+    "starting_sha": "88ea88c73b806289c5058383f8932db517cdff9e",
+    "scope": "Exact detached LIA-2 source-only host/acquisition binding and integrated synthetic verification; no native execution",
     "intended_paths": [
-      "qa/p4_research/liquid_profile.py",
-      "tests/test_liquid_profile.py",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
+      "qa/p4_research/liquid_profile_driver.py",
+      "qa/p4_research/liquid_profile_stage.py",
+      "tests/test_liquid_profile_driver.py",
+      "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -3998,18 +3994,10 @@
       "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
       "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
     },
-    "expected_evidence": "Exact candidate blobs, synthetic tests, explicit limitations and no new acceptance",
-    "recovery": "Inspect detached candidate and branch before retry; never activate workflows or acquire artifacts.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA1-EVIDENCE-RELIABILITY-20261201",
-    "source_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
-    "candidate_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
-    "candidate_tree": "8b43af1f7d446f8855ae6a2e1b1849b25cde6bbe",
-    "outcome": "LIA2_CORE_SOURCE_SYNTHETIC_VERIFIED_HOST_BINDING_OUTSTANDING_NATIVE_HELD",
-    "receipt": {
-      "path": "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
-      "blob_sha": "431f51c87d231a41689f84fccfa510a1dde5fe08"
-    }
+    "expected_evidence": "Dormant binding, bounded staging/worker/settlement, original scorer integration tests, exact source identities, no native or CI",
+    "recovery": "Inspect candidate and live branch before retry. Preserve strict source and all consumed approvals; no activation or acquisition.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-LIA2-PROFILING-SOURCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
