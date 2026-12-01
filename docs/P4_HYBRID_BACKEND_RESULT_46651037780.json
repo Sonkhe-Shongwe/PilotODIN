@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+    "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+  },
+  "binding": {
+    "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+    "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
+  },
+  "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+  "workflow": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
+  },
+  "provider": {
+    "run_id": 46651037780,
+    "job_id": 142654970071,
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "head_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+    "created_at": "2026-12-01T12:55:39Z",
+    "updated_at": "2026-12-01T13:07:56Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "terminal": {
+    "state": "PASS",
+    "attempt": 1,
+    "source": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+    "tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+    "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+    "base_disposition_sha256": "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf",
+    "runtime_disposition_sha256": "0411c3bc46f9ca1c99f9774d50d2760cd4e76ad5078b9e4aa0899dd9bc714c15",
+    "stage_a_preuse": {
+      "collected": [
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_disarmed_gate_refuses_before_metadata_or_native_import",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_ordered_text_numbers_revision_and_raster",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[-5-150]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[198-150]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20--5]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20-198]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_nonzero_page_origin_mapping_and_rotation_refusal",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_changed_omitted_forbidden_and_reordered_content_controls",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_blank_wrong_size_and_page_count_malformed_truncated_controls",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_supplementary_unicode_map_and_same_engine_pixel_identity",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_bmp_unicode_map",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_sparse_continuation_retains_nonfooter_extent_predicate",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_fully_off_page_canary_cannot_be_silently_lost",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_distinct_crop_and_user_unit_refused",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_malformed_with_eof_requires_reader_refusal",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_generated_footer_does_not_hide_sparse_or_footer_only_page[False]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_generated_footer_does_not_hide_sparse_or_footer_only_page[True]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_ambiguous_footer_refuses_and_unrelated_bottom_text_counts",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_missing_continuation_geometry_refuses"
+      ],
+      "passed": [
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_disarmed_gate_refuses_before_metadata_or_native_import",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_ordered_text_numbers_revision_and_raster",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[-5-150]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[198-150]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20--5]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20-198]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_nonzero_page_origin_mapping_and_rotation_refusal",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_changed_omitted_forbidden_and_reordered_content_controls",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_blank_wrong_size_and_page_count_malformed_truncated_controls",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_supplementary_unicode_map_and_same_engine_pixel_identity",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_bmp_unicode_map",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_sparse_continuation_retains_nonfooter_extent_predicate",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_fully_off_page_canary_cannot_be_silently_lost",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_distinct_crop_and_user_unit_refused",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_malformed_with_eof_requires_reader_refusal",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_generated_footer_does_not_hide_sparse_or_footer_only_page[False]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_generated_footer_does_not_hide_sparse_or_footer_only_page[True]",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_ambiguous_footer_refuses_and_unrelated_bottom_text_counts",
+        "tests/test_c5_pdfium_inspection_equivalence.py::test_missing_continuation_geometry_refuses"
+      ],
+      "state": "PASS",
+      "profile": "linux-x64-cp311-source-test",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "source": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+      "stage": "A",
+      "failed": [],
+      "skipped": [],
+      "xfailed": [],
+      "native_sha256": "c76dc0f7839644bfa7c3e3107a6068df714e339c861bb7d4519907b821d427f9",
+      "pre_use_disposition_sha256": "0411c3bc46f9ca1c99f9774d50d2760cd4e76ad5078b9e4aa0899dd9bc714c15"
+    },
+    "python": {
+      "tests/test_p4_hybrid_integration.py": {
+        "collected": [
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_summary_operations",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_rates_preserve_denominator",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_grouped_missingness_and_blank_group",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_follow_up_scope",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_unsupported_ambiguous_and_foreign",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_quoted_labels_are_data_not_instructions",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_existing_routes_retained",
+          "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_new_wording_and_provider_bypass",
+          "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_version_and_project_followup_isolation"
+        ],
+        "passed": [
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_summary_operations",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_rates_preserve_denominator",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_grouped_missingness_and_blank_group",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_follow_up_scope",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_unsupported_ambiguous_and_foreign",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_quoted_labels_are_data_not_instructions",
+          "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_existing_routes_retained",
+          "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_new_wording_and_provider_bypass",
+          "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_version_and_project_followup_isolation"
+        ],
+        "state": "PASS"
+      },
+      "tests/test_p4_r03_verified_answers.py": {
+        "collected": [
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_discloses_bounded_column_coverage",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_complete_and_empty_coverage",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_five_benchmark_answers_are_computed_through_the_api",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_unknown_column_and_label_do_not_invent_a_rate_or_count",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_grouped_missingness_and_denominators_on_owner_smoke_csv",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_follow_up_changes_only_one_filter_for_the_same_version",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_held_out_schema_paraphrases_and_ambiguous_short_names",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_training_status_uses_execution_evidence_and_current_project_version",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_explicit_model_requests_keep_provider_routing",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_offline_model_deferral_preserves_the_verified_filtered_answer",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_fallback_preserves_investigations_and_unrecognised_questions",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_context_keeps_its_findings_when_quality_advances",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_candidate_floor_requires_the_isolated_desktop_profile",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_records_distinct_preflight_and_generation_observations",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_wide_prompt_keeps_question_and_metrics_without_cloud_continuation",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_local_transports_receive_complete_json_and_keep_local_prediction",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_saved_evaluation_only_sends_approved_aggregates",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_unfittable_required_context_uses_verified_fallback",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_individual_prediction_stays_local",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_hybrid_local_failure_never_sends_cloud_context",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_consent_and_local_mode_still_gate_cloud_transport"
+        ],
+        "passed": [
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_discloses_bounded_column_coverage",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_complete_and_empty_coverage",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_five_benchmark_answers_are_computed_through_the_api",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_unknown_column_and_label_do_not_invent_a_rate_or_count",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_grouped_missingness_and_denominators_on_owner_smoke_csv",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_follow_up_changes_only_one_filter_for_the_same_version",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_held_out_schema_paraphrases_and_ambiguous_short_names",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_training_status_uses_execution_evidence_and_current_project_version",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_explicit_model_requests_keep_provider_routing",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_offline_model_deferral_preserves_the_verified_filtered_answer",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_fallback_preserves_investigations_and_unrecognised_questions",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_context_keeps_its_findings_when_quality_advances",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_candidate_floor_requires_the_isolated_desktop_profile",
+          "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_records_distinct_preflight_and_generation_observations",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_wide_prompt_keeps_question_and_metrics_without_cloud_continuation",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_local_transports_receive_complete_json_and_keep_local_prediction",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_saved_evaluation_only_sends_approved_aggregates",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_unfittable_required_context_uses_verified_fallback",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_individual_prediction_stays_local",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_hybrid_local_failure_never_sends_cloud_context",
+          "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_consent_and_local_mode_still_gate_cloud_transport"
+        ],
+        "state": "PASS"
+      }
+    },
+    "commands": {
+      "combined:policy": "6a1f32f7670e59d97eb4c9c7857513d96ae7b480aa406a6375b99a69558256a2",
+      "tests/test_p4_hybrid_integration.py:COLLECTION": "e03a507897925be9e03f33d0117431712a1c2015ac1454e9afaf2b6f783c0d4f",
+      "tests/test_p4_hybrid_integration.py:EXECUTION": "6075cad504e02c0d9409276ba36ed64b70223b39bcc9115b54fd408f2df15024",
+      "tests/test_p4_r03_verified_answers.py:COLLECTION": "a9a3290b806156ed63c2ee33f4b04ea44ded10df7e92f5a88940a9a60f55026d",
+      "tests/test_p4_r03_verified_answers.py:EXECUTION": "5f9c7bf3926da9134f75cd2ccf322af57eaa03f00574667f3a39d0769b1ed4a1"
+    },
+    "expected_body_bytes": 106573497,
+    "archive_uses": 50,
+    "requests": 47,
+    "body_bytes": 106573497,
+    "publisher_response_bytes": 0,
+    "cleanup": "OWNED_SCRATCH_REMOVED"
+  },
+  "observed_markers": [
+    "2026-12-01T12:56:00.8919848Z C5_MANAGED_RUNNER_IMAGE 20261122.23.1",
+    "2026-12-01T12:56:06.0683950Z C5_PDFIUM_NOTICE_PLAN_READY",
+    "2026-12-01T12:59:23.9982450Z C5_BUILDER_INPUT pip-26.3-py3-none-any.whl 1950951 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "2026-12-01T12:59:26.8034134Z C5_BUILDER_INPUT packaging-26.4-py3-none-any.whl 140049 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "2026-12-01T12:59:26.9065497Z C5_BUILDER_INPUT setuptools-84.2.1-py3-none-any.whl 876263 ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "2026-12-01T12:59:27.0085414Z C5_BUILDER_INPUT pybind11-3.1.0-py3-none-any.whl 319402 b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0",
+    "2026-12-01T12:59:27.1102401Z C5_BUILDER_INPUT auditwheel-6.8.1-py3-none-any.whl 65293 9cc3a9038d970c843ede84c6ebd3d837350162f6bb1843c11bda8a5d6b5fe39a",
+    "2026-12-01T12:59:27.2119411Z C5_BUILDER_INPUT pyelftools-0.33-py3-none-any.whl 201178 f215ad5f47d3f1373a21496a6c9e0707c622840d0622f23ff7ce08678b020036",
+    "2026-12-01T12:59:27.3138969Z C5_BUILDER_INPUT patchelf-0.17.2.4-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl 482846 d9b35ebfada70c02679ad036407d9724ffe1255122ba4ac5e4be5868618a5689",
+    "2026-12-01T12:59:32.3564122Z C5_BUILDER_INPUT vcpkg 8639624 8b10d43c1392a2d51622b1e439cb952289dcf56cbb595eb935847e79fe00d303",
+    "2026-12-01T13:07:17.2063111Z C5_SOURCE_WHEEL_BOUND pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl 9939860 dedceab94cda0a018f73543e8d694ac26af1237ad839f99524ac4a59d10258ec 9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+    "2026-12-01T13:07:21.9180251Z C5_SOURCE_PILLOW_FEATURES_AND_BROTLI_OK",
+    "2026-12-01T13:07:39.9063448Z C5_TARGET_COPY 4a6ba50a5a39200fabfdfb06669ca8142cce807d a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d 1861 27565767",
+    "2026-12-01T13:07:44.8261044Z P4_HYBRID_PYTEST tests/test_p4_hybrid_integration.py 9",
+    "2026-12-01T13:07:51.3983674Z P4_HYBRID_PYTEST tests/test_p4_r03_verified_answers.py 21"
+  ],
+  "verification": {
+    "exact_binding": true,
+    "stage_a": [
+      19,
+      19
+    ],
+    "hybrid": [
+      9,
+      9
+    ],
+    "full_app_new": [
+      2,
+      2
+    ],
+    "existing_verified_answers": [
+      21,
+      21
+    ],
+    "backend": [
+      30,
+      30
+    ],
+    "total": [
+      49,
+      49
+    ],
+    "retry_count": 0,
+    "official_acceptance_credit": 0
+  },
+  "limitations": [
+    "Scoped hosted Linux backend validation, not full suite, native/physical Windows, general natural-language, owned desktop runtime, model quality or release acceptance.",
+    "Provider observed cleanup and passing receipt; not independent complete egress or host settlement proof. Historical unresolved settlement remains.",
+    "Application archive body count excludes builder and signed package metadata/body acquisition. No paid resources requested; account billing not independently verified.",
+    "Checkout action provider warning: Node 20 deprecated and forced to Node 24; no failure; future action maintenance separately reviewed.",
+    "Same-job source-built Pillow has measured distinct identity, no public redistribution. No new model inference or installer."
+  ],
+  "next": "Proposed next finite source package: deterministic autonomous multi-step analytical planning with typed intent, bounded read-only plans, existing registry, evidence and version fencing. New architectural implementation requires explicit resumption; no generic next beyond reconciliation."
+}
