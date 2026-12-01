@@ -46,3 +46,8 @@ Finish targeted validation/promotion, then address remaining P4 acceptance and f
 ## Audit provenance
 
 Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a44f087a74c95. Current routing text in status, roadmap and architecture supersedes stale hardware-first/compact-quality-next wording. Historical technical bodies, native failures and scorecard criteria/points retained; previous exact text remains available at that commit. Migration handoff already routes to live state and historical session handoff already declares itself an archive; left unchanged. Product verification metadata normalised to the existing continuation validator contract from the exact successful hosted receipt (tested source vs separate activation SHA). No source edits, new CI, dependency acquisition or phase change.
+
+
+### 1 December WSL update
+
+[Corrected native toolchain PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), exact 60-package delta and toolchain smoke verification. Bridge 4/6, official and source scores unchanged; [Pillow builder input staging](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json) prepared, not executed. All prior install attempts consumed. No Linux candidate validation or promotion yet.

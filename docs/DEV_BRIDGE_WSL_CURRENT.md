@@ -4,11 +4,11 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-NATIVE-INSTALL-FILE-ONLY-20261201`. [Preparation and verification](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_PREPARATION_2026-12-01.json). New owner-approved exact 60-package local-file-only transaction; original journal retained. Script `tools/wsl_native_install_file_only.py`, blob `f18076e9d48c9db45fa09cfce8abe499eee5e46b`. WSL 3/6; official 14/20 and source 15/17 unchanged.
+**Prepared, not executed:** `P4-WSL-V21-PILLOW-INPUT-STAGING-20261201`. [Exact native transaction PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), 60/60, 16 tool/2 macro/2 compiler probes; bridge 4/6. [Pillow input-only staging preparation](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json), script `tools/wsl_pillow_inputs.py`, blob `8235eaf13c9242749594d2796913b34b4835f019`. Official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
-WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 installed and account provisioning complete. Owner terminal shows Ubuntu 24.04.5 Noble, x86_64, UID 1000, system Python 3.12.3, both distributions registered as WSL2. Owner reported 160.76 GB free on C before staging. Private runtime installation is reconciled below; complete native toolchain and Linux validation remain outstanding. Do not replace either system Python. Existing Windows bridge uses owner Administrator PowerShell; WSL stages run unprivileged except the separately approved exact Ubuntu-24.04 native transaction, still held.
+WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 installed and account provisioning complete. Owner terminal shows Ubuntu 24.04.5 Noble, x86_64, UID 1000, system Python 3.12.3, both distributions registered as WSL2. Owner reported 160.76 GB free on C before staging. Private runtime installation is reconciled below; native toolchain now passes owner-local verification; Pillow and Linux validation remain outstanding. Do not replace either system Python. Existing Windows bridge uses owner Administrator PowerShell; WSL stages run unprivileged except the separately approved exact Ubuntu-24.04 native transaction, now consumed.
 
 ## Stage 1: complete, do not replay
 
@@ -44,7 +44,7 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 
 ## Verification
 
-Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact transaction simulation and installation remain unverified.
+Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact native transaction and tool probes passed owner-local; application dependencies remain held.
 
 ## Protected installation (attempted; STOP)
 
@@ -58,9 +58,17 @@ Journal reservation precedes root staging and issued marker precedes APT; protec
 
 Owner recovery shows hook exit 71, APT 100, unchanged inventory and clean dpkg audit. Hook input was not recorded. Agent isolated APT 3.0.3 reproduction with two generated packages and fake dpkg shows --no-download yields empty hook input; file-only method directory with no --no-download yields both exact local paths, and deliberate hook refusal prevents any dpkg execution. [Evidence](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json). Not actual Noble verification. Propose one fresh exact transaction using file-only APT acquisition (only root-owned file method exposed, no remote sources/methods), retaining protected hashes, exact solver, full preinstall path set, baseline, durable journal, post-delta and tool smoke checks. Preserve original failed journal; no removal, repair or replay. New privileged attempt and changed acquisition configuration require distinct owner authority; no new archive download or broader OS change.
 
-## Corrected file-only installation (current)
+## Corrected file-only installation (complete; historical preparation)
 
 One fresh owner-invoked protected offline Ubuntu-24.04 transaction for exact previously reviewed 60 archive bodies, 91,443,642 bytes, 57 new packages, three disclosed upgrades, zero removals; local-file-only APT method, empty repository configuration, no remote acquisition, exact original solver, archive, licensing, preinstall and inventory guards; preserve old journal; no replay or other package changes. [New owner authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-approves-one-corrected-file-only-native-installation). [Preparation evidence](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_PREPARATION_2026-12-01.json): independent generated fixture reproduces empty input with --no-download and exact two paths with file-only acquisition. Deliberately refused before mutating dpkg calls; fake dpkg queried foreign architectures only. New worker static review; exact full script syntax preflight and actual installation pending. New root-owned journal distinct from failed original, compare complete prior baseline, expose only file method, no remote methods or package sources, original guard preserved. No replay or repair on STOP.
+
+## Native toolchain terminal result (complete; do not replay)
+
+[Owner receipt](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json): protected simulation and exact hook PASS, 57 newly installed and three approved upgrades, zero removals or unrelated installed changes, clean dpkg audit, 16 tool/2 macro/2 compiler checks PASS. Both installation grants consumed; preserve both root-owned journals and all archive caches. No independent host attestation or application/acceptance claim. Bridge 4/6.
+
+## Pillow builder input staging (current)
+
+One owner-invoked nonroot private WSL staging of five existing pinned builder wheels and pinned Linux vcpkg tool, reuse staged pip/packaging, and two shallow exact official Pillow/vcpkg Git checkouts; no install, execution of acquired inputs, native port acquisition, sudo or hosted run. Max seven direct archive HTTP requests including one release redirect, 19,125,384 accepted new archive-body bytes, two logical pinned Git fetches, 1800-second batch/180-second per-body/240-second per-Git command, 8 GiB free-space floor. Git transfer bytes not independently capped. Preserve private journal and original sources, inspect wheel metadata and notice inventory before later admission; no blind replay or redistribution. [Preparation](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json). Prior source pins reused; static source review only; owner syntax preflight required. Builder artifacts retained privately and not admitted for execution yet. Original hosted checks remain intact. Native port graph and local adapter must be bound before build.
 
 ## Clipboard convention
 
