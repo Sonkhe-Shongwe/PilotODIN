@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-    "parent_sha": "c099c8e85694081aac4556e32da3b61cdd269401",
-    "previous_snapshot_sha": "c099c8e85694081aac4556e32da3b61cdd269401",
-    "scope": "Owner-approved WSL setup; exact staging utility and 10/10 generated offline controls, runtime body and 49 reviewed archive pins; no actual acquisition, installation or acceptance change yet.",
-    "state": "PREPARED"
+    "parent_sha": "fdb4e952efd1528ceff87842f39615e94db03da6",
+    "previous_snapshot_sha": "fdb4e952efd1528ceff87842f39615e94db03da6",
+    "state": "RECONCILED",
+    "scope": "Reconcile owner-reported WSL staging PASS; exact archive cache and runtime body verified per terminal, provenance/installation held, no acceptance change."
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -170,17 +170,25 @@
     "id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
     "status": "BLOCKED",
     "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
-    "blocker": "WSL2 Ubuntu 24.04 owner-reported operational; exact staged archive acquisition not executed yet. Runtime provenance, isolated installation, native Pillow build, Linux bridge and validation remain outstanding.",
+    "blocker": "49/49 reviewed non-Pillow archives and exact runtime body staged per owner terminal receipt. Cryptographic runtime provenance and applicable notice review required before extraction/execution. Native Pillow, installation, full cache, Linux adapter and validation remain outstanding.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner pulls this reviewed checkpoint and checks physical WSL-host drive free space, then runs the single non-root WSL staging utility from the Windows repository. Reconcile fixed summary or refusal code; preserve all verified cache and partial transfer markers. No blind replay.",
+    "next_action": "Read-only owner-local provenance intake via existing Windows GitHub CLI: verify exact release 20261124, staged asset and actual build attestation restricted to publisher release workflow; review certificate signer/source identity and builder, notices before runtime extraction or execution. No re-download, fallback or hosted execution.",
     "after": [
-      "Review actual runtime release/asset/build attestation and notices; adapt exact isolated runtime installation and previously reviewed Pillow source/native input preparation without hosted guard changes, within approved bounds.",
-      "Implement reviewed local Linux execution and automatic bounded receipt adapter, then bind exact 19 admission and 53 selected regression nodes. Keep hosted acceptance and promotion separate."
+      "Prepare isolated runtime installation and exact reviewed Pillow native build under consolidated WSL approval after provenance and applicable notices qualify.",
+      "Implement reviewed local Linux execution/receipt adapter; exact admission and 53 backend nodes remain outstanding. Hosted acceptance and promotion remain separate."
     ],
     "read": [
       {
+        "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
+        "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
+      },
+      {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b71702a13d6bfb3efd50322f4d361c7ed993c9f2"
+        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
+      },
+      {
+        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+        "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d"
       },
       {
         "path": "tools/wsl_bootstrap.py",
@@ -189,10 +197,6 @@
       {
         "path": "tools/test_wsl_bootstrap.py",
         "blob_sha": "30a9c6b00f802792de5f6b5afed14680fbc0fd6a"
-      },
-      {
-        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "33749a3943e31b7e13f467cc62875728db63dc37"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -598,7 +602,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner explicitly approves consolidated WSL environment preparation; first exact owner-invoked archive staging only. No hosted replay, evidence substitution, promotion or phase change. Subsequent local installation requires reviewed exact provenance and implementation under this scope.",
+      "current_scope": "WSL staging grant consumed. Consolidated owner approval retained for reviewed WSL-specific preparation; read-only runtime provenance intake next, no extraction/use before review. No hosted replay, promotion, evidence substitution or phase change.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -618,7 +622,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "WSL_STAGING_SOURCE_VERIFIED_AWAIT_OWNER_RECEIPT",
+      "current_disposition": "WSL_STAGING_PASS_AWAIT_RUNTIME_PROVENANCE",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3568,7 +3572,7 @@
     },
     "intelligence_workstream": {
       "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "blob_sha": "33749a3943e31b7e13f467cc62875728db63dc37",
+      "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d",
       "scope": "Provisional operational milestone tracker, not official acceptance or execution authority",
       "milestones": [
         3,
@@ -3687,7 +3691,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "STAGING_SOURCE_VERIFIED_PENDING_OWNER_EXECUTION",
+      "status": "STAGING_PASS_OWNER_REPORTED_AWAIT_RUNTIME_PROVENANCE",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3695,7 +3699,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b71702a13d6bfb3efd50322f4d361c7ed993c9f2"
+        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3713,7 +3717,8 @@
         "architecture": "x86_64",
         "uid": 1000,
         "system_python": "3.12.3",
-        "prior_distribution_preserved": "Ubuntu"
+        "prior_distribution_preserved": "Ubuntu",
+        "physical_c_free_gb_reported": 160.76
       },
       "profile": "linux-x64-cp311-source-test",
       "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
@@ -3749,12 +3754,12 @@
           11,
           11
         ],
-        "live_wsl": "NOT_RUN",
+        "live_wsl": "PASS_OWNER_REPORTED",
         "staged_wheels": [
-          0,
+          49,
           49
         ],
-        "runtime_body": "NOT_ACQUIRED",
+        "runtime_body": "SHA256_VERIFIED",
         "installation": "NOT_PERFORMED",
         "publication": "NOT_IMPLEMENTED",
         "acceptance_credit": 0
@@ -3762,12 +3767,16 @@
       "milestones": [
         2,
         6
-      ]
+      ],
+      "staging_receipt": {
+        "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
+        "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
+      }
     }
   },
   "operation": {
     "id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "c099c8e85694081aac4556e32da3b61cdd269401",
     "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
     "authority_ref": {
@@ -3787,8 +3796,13 @@
     ],
     "expected_evidence": "Fixed WSL STAGING COMPLETE receipt or WSL STAGING STOPPED code; exact private verified bodies and local reservation markers retained; no runtime execution or install.",
     "recovery": "Inspect owner-reported fixed receipt and preserve cache/markers. No repeat of a reserved incomplete transfer. Reconcile before proceeding. Prior Windows grant remains consumed.",
-    "reconcile_before_retry": true,
-    "approval_id": "P4-WSL-BRIDGE-V2-STAGING-20261201"
+    "reconcile_before_retry": false,
+    "approval_id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
+    "outcome": "PASS_OWNER_REPORTED_WSL_STAGING_49_OF_49_RUNTIME_BODY_SHA256",
+    "receipt": {
+      "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
+      "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3815,20 +3829,6 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-        "state": "APPROVED",
-        "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
-          "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
-        },
-        "reserved_operation": "P4-WSL-BRIDGE-V2-STAGING-20261201",
-        "reconcile_before_retry": true,
-        "owner_invoked_only": true,
-        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 123,
@@ -4231,6 +4231,25 @@
       "receipt": {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
         "blob_sha": "1c15110e83a78e40687a6b1e98740098be4f893b"
+      }
+    },
+    "last_wsl_staging_consumed": {
+      "id": "P4-WSL-BRIDGE-V2-STAGING-20261201",
+      "state": "CONSUMED_NO_REPLAY",
+      "scope": "Owner-invoked WSL2 Ubuntu-24.04 private staging of exactly 49 reviewed non-Pillow wheel archives (pip + 48; 96633637 bytes) and one exact CPython 3.11.18 archive (49288374 bytes). One request per missing body plus at most one release redirect; no blind replay, extraction or execution of runtime before provenance review, no installation in this stage, sudo, system Python changes, native product, model, installer, owner data, redistribution, hosted run, promotion or acceptance changes. R0 target.",
+      "owner_authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
+        "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
+      },
+      "reserved_operation": "P4-WSL-BRIDGE-V2-STAGING-20261201",
+      "reconcile_before_retry": false,
+      "owner_invoked_only": true,
+      "attempt": 1,
+      "outcome": "PASS_OWNER_REPORTED_WSL_STAGING_49_OF_49_RUNTIME_BODY_SHA256",
+      "receipt": {
+        "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
+        "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
       }
     }
   },
@@ -4761,8 +4780,12 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V2_STAGING_RESULT_2026-12-01.json",
+        "blob_sha": "f9976e873a3d62f74f822ac622d7ca3ed5525f43"
+      },
+      {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b71702a13d6bfb3efd50322f4d361c7ed993c9f2"
+        "blob_sha": "bbef61566aaedfa7d2e37efc4ecd1b93fece3290"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -4782,7 +4805,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "33749a3943e31b7e13f467cc62875728db63dc37"
+        "blob_sha": "c893bc84f4c08c121dc496d4ddfe233eb4ea034d"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
