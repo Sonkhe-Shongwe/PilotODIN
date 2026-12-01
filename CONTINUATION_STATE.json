@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-CORRECTED-NATIVE-PROFILE-ONCE-20261201",
-    "parent_sha": "3bba5208c2882d349977d76e26617dc368fa77f4",
-    "previous_snapshot_sha": "3bba5208c2882d349977d76e26617dc368fa77f4",
-    "scope": "Issue one exact corrected native exploratory experiment",
+    "parent_sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+    "previous_snapshot_sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+    "scope": "Exact corrected native one-use run observed in progress; no result or retry",
     "state": "ISSUED"
   },
   "product": {
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "IN_PROGRESS",
+    "status": "VERIFYING",
     "scope": "One corrected exact finite native exploratory Windows standard public job attempt 1; original finite limits unchanged, exact pinned acquisition, no B after A timeout, no retries, integration or phase advance.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile the exact corrected native one-use run, then disarm; no retries.",
+    "next_action": "Reconcile exact run 46595572629 job 142463706763 on activation a421399f242b150d55bcb67727e4e71d3c33ddc5. No retry, further activation or credit. At terminal observation inspect actual receipt, record outcome and disarm.",
     "after": [
       "If expressly approved, review and bind corrected driver and fresh exact one-use activation under unchanged native limits, then reconcile actual result.",
       "LIA-3/4/5, Package D and phase advancement remain held."
@@ -1199,7 +1199,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One exact corrected LIA-2 native experiment authorised; all unrelated holds unchanged.",
+      "current_scope": "One corrected native LIA-2 experiment issued and observed in progress; only reconciliation and terminal disarm authorised. All other holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1219,7 +1219,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_CORRECTED_NATIVE_ONCE_AUTHORISED",
+      "current_disposition": "LIA2_CORRECTED_NATIVE_ONE_USE_ISSUED_PENDING_TERMINAL",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3803,7 +3803,7 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "LIA2_STARTUP_CORRECTION_SOURCE_VERIFIED_NATIVE_DECISION_HELD",
+        "state": "LIA2_CORRECTED_NATIVE_ISSUED_PENDING_TERMINAL",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
           "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -3827,7 +3827,7 @@
             "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
           }
         ],
-        "next": "Owner decision whether to run one new bounded native exploratory experiment on corrected exact candidate 7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc under previous finite limits, or park Liquid; no automatic retry, acquisition, native execution, integration or phase advancement.",
+        "next": "Reconcile exact run 46595572629 job 142463706763 on activation a421399f242b150d55bcb67727e4e71d3c33ddc5. No retry, further activation or credit. At terminal observation inspect actual receipt, record outcome and disarm.",
         "credit": 0,
         "lia1": {
           "state": "SCOPED_SOURCE_COMPLETE",
@@ -3899,7 +3899,7 @@
           "credit": 0
         },
         "lia2": {
-          "state": "STARTUP_LOG_CORRECTION_SOURCE_VERIFIED_NATIVE_HELD",
+          "state": "CORRECTED_NATIVE_ISSUED_PENDING_TERMINAL",
           "source_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
           "source_tree": "8b43af1f7d446f8855ae6a2e1b1849b25cde6bbe",
           "parent": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
@@ -3976,7 +3976,7 @@
           "native_binding": "CORRECTED_DORMANT_SOURCE_VERIFIED_NATIVE_EXECUTION_HELD",
           "native": "TERMINAL_FAILURE_BEFORE_GENERATION",
           "artifact_acquisition": "EXACT_PINNED_BODIES_ACQUIRED_AND_DISPOSED",
-          "execution_authorised": false,
+          "execution_authorised": true,
           "credit": 0,
           "host_binding": {
             "state": "DORMANT_SOURCE_VERIFIED",
@@ -4185,6 +4185,36 @@
               "blob_sha": "5e2bdd6a202833f04bc4778252ab2e68df46906e"
             },
             "approval_consumed": true
+          },
+          "corrected_native_experiment": {
+            "state": "ISSUED_IN_PROGRESS",
+            "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+            "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
+            "bound_driver_blob": "20850ecfcb705445966969848a9d053b3502599e",
+            "authority": {
+              "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+              "blob_sha": "5d0a6c6ec86c952b94fcb7daeb93c2723a20f3d3",
+              "anchor": "1-december-2026--owner-authorises-one-corrected-lia-2-native-exploratory-experiment"
+            },
+            "workflow": {
+              "path": ".github/workflows/p4-lia2-corrected-native-profile-once.yml",
+              "blob_sha": "511f84a24c794c74fc387b6d383b55a15db2c0bb"
+            },
+            "marker": {
+              "path": "qa/p4_research/LIA2_CORRECTED_NATIVE_PROFILE_ONE_USE_20261201.txt",
+              "blob_sha": "09eedec4669b3ab31377111e46b19b1637eb4a7a"
+            },
+            "activation_sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+            "run_id": 46595572629,
+            "job_id": 142463706763,
+            "attempt": 1,
+            "runner": "windows-2025",
+            "provider_updated_at": "2026-12-01T07:05:40Z",
+            "max_generations": 6,
+            "max_launches": 2,
+            "allow_b_after_inactivity": false,
+            "native_result": "NOT_YET_OBSERVED",
+            "credit": 0
           }
         }
       }
@@ -4223,7 +4253,12 @@
     "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay or retry; reconcile and disarm at terminal outcome.",
     "reconcile_before_retry": true,
     "prior_operation": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
-    "activation_parent": "3bba5208c2882d349977d76e26617dc368fa77f4"
+    "activation_parent": "3bba5208c2882d349977d76e26617dc368fa77f4",
+    "activation_sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+    "run_id": 46595572629,
+    "job_id": 142463706763,
+    "provider_status": "in_progress",
+    "provider_updated_at": "2026-12-01T07:05:40Z"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4272,7 +4307,10 @@
           "blob_sha": "09eedec4669b3ab31377111e46b19b1637eb4a7a"
         },
         "reconcile_before_retry": true,
-        "activation_parent": "3bba5208c2882d349977d76e26617dc368fa77f4"
+        "activation_parent": "3bba5208c2882d349977d76e26617dc368fa77f4",
+        "activation_sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+        "run_id": 46595572629,
+        "job_id": 142463706763
       }
     ],
     "consumed_disarmed_count": 115,
@@ -4639,7 +4677,22 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46595572629,
+      "sha": "a421399f242b150d55bcb67727e4e71d3c33ddc5",
+      "status": "IN_PROGRESS",
+      "scope": "One corrected exact finite native exploratory Windows standard public job attempt 1; original finite limits unchanged, exact pinned acquisition, no B after A timeout, no retries, integration or phase advance.",
+      "job_id": 142463706763,
+      "attempt": 1,
+      "workflow": {
+        "path": ".github/workflows/p4-lia2-corrected-native-profile-once.yml",
+        "blob_sha": "511f84a24c794c74fc387b6d383b55a15db2c0bb"
+      },
+      "operation_id": "P4-LIA2-CORRECTED-NATIVE-PROFILE-ONCE-20261201",
+      "provider_updated_at": "2026-12-01T07:05:40Z"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
