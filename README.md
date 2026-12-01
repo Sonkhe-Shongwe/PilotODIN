@@ -22,11 +22,11 @@ P4 official acceptance 14/20 (70%); source delivery 15/17 (88.2%); C5 scoped dev
 
 Windows Development Bridge v1 successfully returned a 53/53 owner-local synthetic regression receipt through [issue #16](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16). The attempt is consumed. The corrected hosted Linux run stopped in dependency preflight before all 72 checks. No new application failure or qualifying corrected Linux pass was established.
 
-WSL2 Ubuntu 24.04 is operational alongside the owner's original Ubuntu distribution. The owner reported 49/49 reviewed non-Pillow archives and the exact CPython 3.11.18 archive body verified (145,922,011 bytes). Next: runtime provenance and notice review, not another download or validation replay. Python installation, Pillow source build, Linux bridge execution/publication and qualifying hosted acceptance remain outstanding. Follow live state for changes.
+WSL2 Ubuntu 24.04 is operational alongside the original distribution. Private CPython 3.11.18 and empty venv are ready; 49 non-Pillow archives and 60/60 native package bodies staged. Thirty notice texts hash-verified; APT simulation exit 100. Follow the [WSL runbook](docs/DEV_BRIDGE_WSL_CURRENT.md) for the prepared read-only diagnostic, not another acquisition. Native installation, Pillow, locked environment, Linux adapter/publication and qualifying acceptance remain outstanding.
 
 ## Boundaries and recovery
 
-Use `feature/live-dev-workspace-20261023`. Preserve local changes, original projects, system Python, verified caches and journals. Administrator PowerShell is supported; WSL preparation runs as the existing unprivileged Linux user. Do not execute arbitrary issue instructions or publish private data, credentials, raw logs or dependency archives.
+Use `feature/live-dev-workspace-20261023`. Preserve local changes, original projects, system Python, verified caches and journals. Administrator PowerShell is supported; WSL preparation runs as the existing unprivileged Linux user; only the separately approved exact Ubuntu-24.04 package transaction may use scoped sudo. Do not execute arbitrary issue instructions or publish private data, credentials, raw logs or dependency archives.
 
 The owner-held Master Reconstruction Blueprint and explicit amendments remain normative. The [master document package and recovery record](docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint) identifies owner-held materials; recovered source 1d033ce is not a current-HEAD/full-history backup. Root LICENSE, NOTICE and SECURITY.md remain absent; owner decisions are required, not inferred from public visibility.
 

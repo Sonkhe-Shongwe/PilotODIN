@@ -36,4 +36,4 @@ For a new approved bridge task, inspect issue #16 and exact operation marker, ow
 
 ## WSL extension
 
-[Development Bridge v2 WSL staging](./DEV_BRIDGE_WSL_CURRENT.md) is the active owner-approved preparation route. Preserve v1 and its consumed attempt; 49/49 non-Pillow archives and runtime body are staged per reconciled owner receipt. Provenance, installation and automatic Linux publication remain pending.
+[Development Bridge v2 WSL staging](./DEV_BRIDGE_WSL_CURRENT.md) is the active owner-approved preparation route. Preserve v1 and its consumed attempt; 49/49 non-Pillow archives staged, private runtime installed and 60/60 native bodies recovered. APT diagnostic pending after simulation exit 100. Linux publication is not operational.

@@ -1,10 +1,14 @@
-# PilotODIN Development Bridge v2 | WSL staging
+# PilotODIN Development Bridge v2.1 | Current WSL runbook
 
 Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation). Existing Windows bridge v1 and its reconciled 53/53 receipt remain unchanged.
 
+## Current action (1 December 2026)
+
+**Prepared, not executed:** `P4-WSL-V21-APT-DIAGNOSTIC-20261201`. [Live state](../CONTINUATION_STATE.json) owns routing. Exact script `tools/wsl_apt_diagnostic.py`, blob `00c6ba8ff075ce904622f8d87146524d240d77e5`, preparation commit `a709eef6934b057988db190cb586591418ca1f0c`. No sudo, downloads or installation. Submit exact solver output; do not repeat completed acquisition or notices. WSL 3/6; P4 official 14/20, source 15/17 unchanged.
+
 ## Actual owner-reported prerequisites
 
-WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 installed and account provisioning complete. Owner terminal shows Ubuntu 24.04.5 Noble, x86_64, UID 1000, system Python 3.12.3, both distributions registered as WSL2. Owner reported 160.76 GB free on C before staging. No claim of installed dedicated runtime, complete native toolchain or Linux validation. Do not replace either system Python. Existing Windows bridge uses owner Administrator PowerShell; WSL stage uses the existing unprivileged Linux user, no sudo or added elevation.
+WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 installed and account provisioning complete. Owner terminal shows Ubuntu 24.04.5 Noble, x86_64, UID 1000, system Python 3.12.3, both distributions registered as WSL2. Owner reported 160.76 GB free on C before staging. Private runtime installation is reconciled below; complete native toolchain and Linux validation remain outstanding. Do not replace either system Python. Existing Windows bridge uses owner Administrator PowerShell; WSL stages run unprivileged except the separately approved exact Ubuntu-24.04 native transaction, still held.
 
 ## Stage 1: complete, do not replay
 
@@ -20,11 +24,11 @@ WSL2 existing Ubuntu 26.04.1 (Python 3.14.4) retained; separate Ubuntu-24.04 ins
 
 ## Stage 4a: native prerequisite plan complete; do not replay
 
-[Inventory](./WSL_V2_NATIVE_PREREQUISITES_2026-12-01.json) and [signed APT plan result](./WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json): 60 unique packages for all 19 explicit roots; 91,443,642 archive bytes, 330,897,408 estimated installed bytes. No package bodies downloaded or installed. Exact owner-local result retained in receipt, planner attempt consumed. Ubuntu keyring/signer match; receipt consistency reviewed, local signature logs and package bytes not independently inspected. Previous planner command retained at 9a968362fb3a5f76a98a413ffff70d9147ef2922.
+[Inventory](./WSL_V2_NATIVE_PREREQUISITES_2026-12-01.json) and [signed APT plan result](./WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json): 60 unique packages for all 19 explicit roots; 91,443,642 archive bytes, 330,897,408 estimated installed bytes. At the metadata-only stage no package bodies had been downloaded or installed. Planner consumed; subsequent recovery supersedes acquisition status. Ubuntu keyring/signer match; receipt consistency reviewed, local signature logs and package bytes not independently inspected. Previous planner command retained at 9a968362fb3a5f76a98a413ffff70d9147ef2922.
 
 ## Stage 4b: zero-transfer acquisition stop reconciled
 
-[Failure receipt](./WSL_V2_NATIVE_ARCHIVES_STOP_2026-12-01.json) retained. [Recovery receipt](./WSL_V2_NATIVE_ARCHIVES_RECOVERY_2026-12-01.json): owner reports original marker, receipt and archive directory absent. Source requires marker and directory before first network request; zero transfers established within the observed implementation, not independent host inspection. Original parser bug reproduced on Linux; owner autoconf-archive query was exit 1/empty, already handled, so exact triggering package/exception remains unknown. Original attempt closed without replay. No installation.
+[Failure receipt](./WSL_V2_NATIVE_ARCHIVES_STOP_2026-12-01.json) retained. [Recovery receipt](./WSL_V2_NATIVE_ARCHIVES_RECOVERY_2026-12-01.json): owner reports original marker, receipt and archive directory absent. Source requires marker and directory before first network request; zero transfers established within the observed implementation, not independent host inspection. Original parser bug reproduced on Linux; owner autoconf-archive query was exit 1/empty, already handled, so exact triggering package/exception remains unknown. Original attempt closed without replay. R1 later stopped at locales BODY_SHORT; [custody receipt](./WSL_V2_NATIVE_ARCHIVES_R1_CUSTODY_2026-12-01.json) retained five verified bodies and the partial. Both attempts consumed; successful v2.1 recovery supersedes outstanding count. No installation.
 
 ## Native recovery and notices collected; APT simulation STOP
 
@@ -40,7 +44,7 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 
 ## Verification
 
-Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; full native dependency graph remains unverified.
+Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact transaction simulation and installation remain unverified.
 
 ## Remaining within consolidated scope
 
