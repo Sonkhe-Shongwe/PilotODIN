@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "parent_sha": "6a34269066e15408bc8d5b2906e0d93f9421315a",
-    "previous_snapshot_sha": "6a34269066e15408bc8d5b2906e0d93f9421315a",
-    "scope": "Trace startup verified; two exact-score failures and one header inactivity timeout; diagnostic preserved; consumed/disarmed",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
-      "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
-    }
+    "operation_id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
+    "parent_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
+    "previous_snapshot_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
+    "scope": "Write-ahead documentation-only hardware-aware local AI directive and progress reconciliation",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -147,64 +143,35 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "BLOCKED",
-    "scope": "LIA-2 trace startup verified; two completed exact-score failures, long-context timeout; A incomplete/B not run; candidate unqualified.",
-    "blocker": "Quality 0/2 completed strict-body cases and 1030-token header inactivity timeout at 60 s; raw output not retained; no full strict or physical qualification.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Recommend park Liquid as unqualified default. Owner decision whether to park or permit distinct finite source-only compact schema-constrained quality diagnostic proposal. No automatic retry, acquisition, native execution, integration, acceptance change or phase advance.",
+    "status": "PREPARED",
+    "scope": "Documentation and state-only consolidation; no new execution or acceptance change",
+    "blocker": null,
+    "next_action_kind": "ENGINEERING",
+    "next_action": "Complete documentation-only audit and publish reconciled active navigation; no product engineering or execution.",
     "after": [
       "Preserve exact strict benchmark, partial evidence, existing resource/safety/rights gates.",
       "LIA-3/4/5, Package D and phase advancement remain held."
     ],
     "read": [
       {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
+        "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
+      },
+      {
         "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
         "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
-        "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
-      },
-      {
-        "path": "docs/P4_LIA2_TRACE_VERBOSITY_CORRECTION_46598079980.md",
-        "blob_sha": "8a7fe8f2fbfc9b87379509d5a701a2e9502d8c56"
-      },
-      {
-        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
       },
       {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
         "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
         "anchor": "p4-engineering-scorecard"
+      },
+      {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
       }
     ],
-    "last_functional_execution": {
-      "run_id": 46253338421,
-      "conclusion": "failure",
-      "jobs": [
-        {
-          "id": 141316311162,
-          "name": "linux",
-          "status": "completed",
-          "conclusion": "failure"
-        },
-        {
-          "id": 141316311345,
-          "name": "windows",
-          "status": "completed",
-          "conclusion": "failure"
-        }
-      ],
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c60f28cb2d949bba942207d83056b6dd7ce894af",
-        "anchor": "29-november--source-build-batch-failed-owner-directed-project-deletion-feature",
-        "start_line": 1866,
-        "end_line": 1868
-      }
-    },
     "geometry_equivalent_proposal": {
       "candidate": "3789e2bdb202cda457c87f2b57cf50deb31f5026",
       "tree": "e6bbef767c13ddc7ec11177d23dae5c21e143383",
@@ -416,48 +383,6 @@
         "end_line": 1836
       }
     },
-    "original_artifact_recovery": {
-      "status": "BOTH_RECOVERED_VERIFIED",
-      "owner_authority": "Authorise acquisition of the two exact original corrected Pillow publisher artifacts, using their existing verified identities. Prepare and execute consolidated Windows and Linux functional validation within the established security and licensing requirements. Use existing verification tools. Prioritise working functionality and avoid introducing additional assurance frameworks or diagnostic workstreams.",
-      "results": [
-        {
-          "profile": "windows",
-          "artifact_id": 14984289920,
-          "zip_bytes": 66081602,
-          "zip_sha256": "33e1209e2352a39ab7603970c94225e040c55a1285f6798b2e3e348ee27cb87d",
-          "wheel": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-          "wheel_bytes": 7323162,
-          "wheel_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
-          "status": "MATCHED",
-          "outer_members": 9,
-          "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
-          "license_sha256": "4e92498fcc45d10d397460b11556fb416bb984d83f755afb5ab41671ebdf8576"
-        },
-        {
-          "profile": "linux",
-          "artifact_id": 14985180992,
-          "zip_bytes": 65786382,
-          "zip_sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
-          "wheel": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-          "wheel_bytes": 7577621,
-          "wheel_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
-          "status": "MATCHED",
-          "outer_members": 9,
-          "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
-          "license_sha256": "dda12a98c1979cf3d94df1cff45d27a4cb3f04a60c76f76902ac54cac03ec0ce"
-        }
-      ],
-      "zip_bytes_total": 131867984,
-      "custody": "CURRENT_SESSION_ONLY; PRIVATE_RUNNER_HANDOFF_NOT_ESTABLISHED",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11683a80622c8c122d42f011a158128513ae6080",
-        "anchor": "29-november--both-exact-original-corrected-pillow-artifacts-recovered",
-        "start_line": 1848,
-        "end_line": 1852
-      },
-      "functional_execution": "NOT_EXECUTED_TRANSPORT_PREREQUISITE"
-    },
     "standard_development": {
       "status": "ADOPTED",
       "authority": {
@@ -568,18 +493,6 @@
         "integrated_sha": "ec01a479c7d180b48fb9539df674a0aca83ff125"
       }
     },
-    "owner_project_manager_confirmation": {
-      "status": "OWNER_REPORTED_WORKS",
-      "head": "f06f737ddc23e632d6269c062ea78a5b04346658",
-      "scope": "User reports feature works; precise test cases and automated browser/full build not independently verified",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "e0d6e0e31be1406b1dc5cec3a17151c5223d3979",
-        "anchor": "29-november--owner-confirms-project-manager-c5-source-build-correction-prepared",
-        "start_line": 1882,
-        "end_line": 1884
-      }
-    },
     "owner_local_preparation": {
       "status": "OWNER_REPORTED_READY",
       "python": "3.11.9 AMD64 isolated UV venv",
@@ -593,583 +506,6 @@
         "anchor": "29-november--owner-local-c5-preparation-and-original-pillow-cache-recovered",
         "start_line": 1886,
         "end_line": 1888
-      }
-    },
-    "local_stage_a": {
-      "status": "OWNER_REPORTED_PASS",
-      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f3bc58f24d93e09e73c7b20763ec8dfe6a047812",
-        "anchor": "29-november-2026--owner-approved-local-windows-c5-development-testing",
-        "start_line": 3,
-        "end_line": 9
-      },
-      "expected_count": 19,
-      "command": "py -3 dev.py c5-stage-a",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "5872856d3bcc624999af932a503031790ca56a91",
-        "anchor": "29-november--owner-local-stage-a-functional-success",
-        "start_line": 1910,
-        "end_line": 1912
-      },
-      "prior_attempt": "OWNER_REPORTED_SEVEN_WHEELS_VERIFIED_STAGED_PRIMARY_NOTICE_MISSING",
-      "recovery_directory": "stage-a-r3",
-      "checks": {
-        "source_assertions": 10,
-        "passed": 10,
-        "windows_runtime": "NOT_EXECUTED"
-      },
-      "result": {
-        "status": "LOCAL_STAGE_A_PASS_NOT_HOSTED_ACCEPTANCE",
-        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-        "profile": "windows-x64-cp311-source-test",
-        "native_sha256": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29",
-        "verified_wheels": 9,
-        "collected": 19,
-        "passed": 19,
-        "failed": 0,
-        "skipped": 0
-      },
-      "collection_seconds": 0.41,
-      "test_seconds": 0.6,
-      "verification": "Printed owner screenshot summary matched pinned identities; local receipt files not independently read"
-    },
-    "local_stage_b": {
-      "status": "OWNER_REPORTED_PASS",
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "dd71c1cad5d7c89c961d2f96b18209f38dcd40ab",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "a4ddcff09fbbedb5d009ec6a9f7cc5ca5c803131",
-        "anchor": "29-november--local-stage-b-python-success-and-font-validation-preparation",
-        "start_line": 1922,
-        "end_line": 1924
-      },
-      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-      "additional_wheels": 41,
-      "additional_bytes": 78107308,
-      "selectors": 19,
-      "mixed_cases": 12,
-      "command": "py -3 dev.py c5-stage-b",
-      "directory": "stage-b-python",
-      "checks": {
-        "source_assertions": 11,
-        "passed": 11,
-        "windows_runtime": "NOT_EXECUTED"
-      },
-      "pending": [
-        "final_regression",
-        "Linux",
-        "hosted"
-      ],
-      "recovery_directory": "stage-b-python-r2",
-      "prior_attempt": "OWNER_REPORTED_11_SELECTORS_ACCEPTED_SELECTOR_12_10_TESTS_8_SUBTESTS_PASS_PYTEST_REFUSED",
-      "result": {
-        "status": "LOCAL_STAGE_B_PYTHON_PASS_NOT_HOSTED_ACCEPTANCE",
-        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-        "profile": "windows-x64-cp311-source-test",
-        "verified_wheels": 50,
-        "additional_wheels": 41,
-        "selectors_passed": 19,
-        "mixed_cases_passed": 12,
-        "reused_selectors": 11,
-        "passed": 104,
-        "failed": 0,
-        "skipped": 0,
-        "pending": [
-          "font",
-          "frontend",
-          "final_regression",
-          "Linux",
-          "hosted"
-        ]
-      },
-      "verification": "Owner-pasted summary matches pinned identities; local files not independently read"
-    },
-    "local_font": {
-      "status": "OWNER_REPORTED_PASS",
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "cb1d9adef399be4ebbf103d122ec51b53196e979",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests",
-        "start_line": 3,
-        "end_line": 9
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "2f2d6b98384fab6c93c2d7897de96a161c97dbd8",
-        "anchor": "29-november--owner-local-font-validation-success-frontend-prerequisites",
-        "start_line": 1938,
-        "end_line": 1940
-      },
-      "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-      "command": "py -3 dev.py c5-font",
-      "directory": "stage-b-font",
-      "font_inputs": 6,
-      "bytes": 21067691,
-      "modes": 7,
-      "witnesses": 10,
-      "checks": {
-        "source_assertions": 13,
-        "passed": 13,
-        "windows_runtime": "NOT_EXECUTED"
-      },
-      "pending": [
-        "final_regression",
-        "Linux",
-        "hosted"
-      ],
-      "recovery_directory": "stage-b-font-r4",
-      "prior_attempt": "OWNER_DIAGNOSTIC_CONFIRMED_REPORTLAB_LEGACY_451_GUARD",
-      "diagnostic": "stage-b-font-r4/diagnostic.txt",
-      "likely_cause": "CONFIRMED legacy 4.5.1 guard against reviewed 5.1.2 graph",
-      "context_adapter": {
-        "historical_blob": "50c1196bb9c258f3bbee94ef040c79f3497812f5",
-        "version": "5.1.2",
-        "rendering_body": "EXACT_EQUAL",
-        "scope": "LOCAL_DEVELOPMENT_ONLY"
-      },
-      "result": {
-        "status": "LOCAL_STAGE_B_FONT_PASS_NOT_HOSTED_ACCEPTANCE",
-        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-        "profile": "windows-x64-cp311-source-test",
-        "verified_font_inputs": 6,
-        "modes": 7,
-        "passed": 10,
-        "unit_cases_passed": 9,
-        "coverage": {
-          "latin": "EXTRACTED_EXACT",
-          "greek": "EXTRACTED_EXACT",
-          "cyrillic": "EXTRACTED_EXACT",
-          "rupee": "EXTRACTED_EXACT",
-          "cjk": "EXTRACTED_EXACT",
-          "emoji": "MISMATCH",
-          "mixed": "MISMATCH"
-        },
-        "pending": [
-          "frontend",
-          "final_regression",
-          "Linux",
-          "hosted"
-        ]
-      },
-      "verification": "Owner-uploaded diagnostic shows all seven modes and final ten witness pass receipt; source/profile identities match. Local host not independently accessed."
-    },
-    "local_frontend": {
-      "status": "OWNER_REPORTED_PASS",
-      "result": {
-        "status": "LOCAL_STAGE_B_FRONTEND_PASS_NOT_HOSTED_ACCEPTANCE",
-        "source": "107918b873b54c5221fcd952faf93ae3a0b137c2",
-        "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-        "disposition": "a7bf119643b765332410ff7a0474ac051babbf63",
-        "profile": "windows-x64-cp311-source-test",
-        "node": "22.23.5",
-        "npm": "10.9.9",
-        "node_zip_sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
-        "verified_archives": 30,
-        "passed": 4,
-        "failed": 0,
-        "pending": [
-          "final_regression",
-          "Linux",
-          "hosted"
-        ]
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "708f672d59c4996095f18965288794b9c0a0c7de",
-        "anchor": "29-november--owner-reported-local-frontend-pass-and-documentation-consolidation",
-        "start_line": 1966,
-        "end_line": 1968
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "51469676258997cda36a711ce431dbeee8bc07fd",
-        "anchor": "29-november-2026--owner-approved-remaining-local-windows-c5-development-tests"
-      },
-      "scope": "SYNTHETIC_SOURCE_ONLY_NO_BROWSER_LAUNCH",
-      "expected": [
-        "frontend:offline_install",
-        "frontend:installed_lock_identity",
-        "frontend:typescript",
-        "frontend:vite_build"
-      ],
-      "completed_directory": "stage-b-frontend-r5",
-      "diagnostic": "stage-b-frontend-r5/diagnostic.txt",
-      "verification": "OWNER_TERMINAL_SCREENSHOT; RAW_R5_DIAGNOSTIC_AND_JSON_NOT_SUPPLIED",
-      "toolchain": {
-        "version": "22.23.5",
-        "npm": "10.9.9",
-        "filename": "node-v22.23.5-win-x64.zip",
-        "url": "https://nodejs.org/dist/v22.23.5/node-v22.23.5-win-x64.zip",
-        "sha256": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
-        "publisher_receipt": "https://nodejs.org/en/blog/release/v22.23.5",
-        "max_bytes": 67108864
-      },
-      "postbuild_recovery": {
-        "prior_stage": "stage-b-frontend-r3",
-        "prior_log_normalized_sha256": "335af0e756b0401476d5cfcf8fb39e11be9e84b0f6f5ea131e42d6f697229dd6",
-        "verified_archives": 30,
-        "command_exits": [
-          0,
-          0,
-          0,
-          0
-        ],
-        "modules": 1662,
-        "build_seconds": 5.9,
-        "graph": "OWNER_REPORTED_VERIFIED",
-        "helper_blob": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce",
-        "synthetic_tests": {
-          "passed": 17,
-          "total": 17
-        },
-        "actual_log_parser_fixture_outputs": 15,
-        "network_requests": 0,
-        "build_replays": 0,
-        "windows_runtime": "OWNER_REPORTED_PASS",
-        "scope": "LOCAL_DEVELOPMENT_ONLY",
-        "prior_recovery_stage": "stage-b-frontend-r4",
-        "prior_recovery_diagnostic_text_sha256": "cf8242ac5c38544c8cd1fbfe57d41a2a383f390aa953f30d62c6bcb7cd76a21a",
-        "optional_scope": "@napi-rs",
-        "lock_blob": "5ee5736f9672e117c981b97446376cfb907d27c6",
-        "optional_scope_observed": "NOT_LOGGED"
-      },
-      "replay": "NOT_REQUIRED; preserve prior stages",
-      "history": {
-        "commit": "1ac20468f8a4ff4dd1c3d683952529c199812f46",
-        "path": "CONTINUATION_STATE.json",
-        "blob_sha": "260c83c4dd7420413a33acce80ead26eb8babb10",
-        "scope": "Exact pre-cleanup state: all 66 task references, 24 governance refs, 41 evidence refs, original recovery details, all approval holds and detached candidates; older compaction archive remains linked from this snapshot. Historical instructions are not authority."
-      }
-    },
-    "intercepted_environment_correction": {
-      "status": "TERMINAL_SUCCESS_CONSUMED_DISARMED",
-      "operation_id": "C5-HOSTED-INTERCEPTED-ENVIRONMENT-DIAGNOSTIC-20261130",
-      "candidate": "f2669dec04befad01175dbfa0d82b44b33bce630",
-      "parent": "86142655b65cc4c0a6ca4ab754f49514109f6583",
-      "tree": "d1b3adad5196121f0ec1daf79b4a3d60d24a7d2a",
-      "generation": "86142655b65cc4c0a6ca4ab754f49514109f6583000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "78366456a04a5fd9a1fac53a439a32f18f502cd4",
-      "regression_blob": "853f48114cb2d57f809729883f74f9c1a3f9b7b0",
-      "diagnostic_blob": "ac7b8d55477debe354c99f2b71558032681cf0c8",
-      "profile_operations_blob": "4e4c91b02e69e3c6b9b6f5021b8bedd4c7f3a0a8",
-      "draft": {
-        "path": "docs/C5_HOSTED_INTERCEPTED_ENVIRONMENT_DIAGNOSTIC_DRAFT_2026-11-30.yml",
-        "blob_sha": "c1cb3520288689b30d1c9264c64d6e10b30c718f"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute environment-corrected browser-only diagnostic [C5-HOSTED-INTERCEPTED-ENVIRONMENT-DIAGNOSTIC-20261130]",
-        "activation_parent": "33b02c6d7c604084f89bf01ffdd1b13603043681",
-        "activation_blob": "133ee710b9ae90ffca0140f7f3190e99db93fe59"
-      },
-      "bounds": {
-        "jobs": 1,
-        "job_minutes_each": 25,
-        "aggregate_job_minutes": 25,
-        "driver_seconds": 1440,
-        "attempts": 1,
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "npm_gets": 30,
-        "npm_bytes": 31858348,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "total_max_gets": 34,
-        "total_max_body_bytes": 187089836,
-        "chrome_scope": "Unchanged reviewed exact authenticated Chrome route 158.0.8127.88 (managed matching or conditional authenticated install in disposable runner with existing restricted standard OS installation); original sandbox mandatory, credits and executable digest checked. No additional OS change.",
-        "collection_seconds": 60,
-        "execution_seconds": 900,
-        "python_dependency_gets": 0,
-        "native_builds": 0,
-        "windows_jobs": 0,
-        "real_backend": 0,
-        "model_operations": 0,
-        "case_count": 32,
-        "network_scope": "Pinned 30 registry.npmjs.org archives; existing exact Chrome conditional route; synthetic intercepted Vite loopback only, no external test data, real backend, owner data, artifacts or cache upload."
-      },
-      "approval": "CONSUMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "7 pure Python assertions on exact helper text in disposable assistant environment; copy semantics, known flags removed, no flags input, four forbidden-prefix variants rejected. Connector re-read helper matches tested text; exact four-path candidate comparison; manifest/reviewed profiles unchanged apart from source/generation bindings. No actual browser, full harness, native or dependency run.",
-      "qualification": "Diagnostic only; prior Windows PASS and Linux partial evidence retained. Full original Linux acceptance and source equivalence remain mandatory.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "7dcfd5fce3aed75a47ef726d93501cebadd70e95",
-        "anchor": "30-november--intercepted-web-server-environment-conflict-reconciled-and-correction-prepared",
-        "start_line": 2114,
-        "end_line": 2116
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "16e019df0e94b4d366d88af829809a204f10225e",
-        "anchor": "30-november--owner-approves-exact-environment-corrected-browser-diagnostic",
-        "start_line": 2118,
-        "end_line": 2120
-      },
-      "activation_sha": "f0b0e69efbcf64a02b20d227acfffd9d2059b9cc",
-      "run_id": 46365943505,
-      "job_id": 141671551133,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "11e658a62cd3b38fa9e7d86cc6d0ec78d4827391",
-        "anchor": "30-november--environment-corrected-browser-diagnostic-issued-and-observed",
-        "start_line": 2122,
-        "end_line": 2124
-      },
-      "terminal": {
-        "run_id": 46365943505,
-        "job_id": 141671551133,
-        "attempt": 1,
-        "activation_sha": "f0b0e69efbcf64a02b20d227acfffd9d2059b9cc",
-        "candidate": "f2669dec04befad01175dbfa0d82b44b33bce630",
-        "tree": "d1b3adad5196121f0ec1daf79b4a3d60d24a7d2a",
-        "terminal": "SUCCESS",
-        "artifacts": 0,
-        "npm": {
-          "gets": 30,
-          "accepted_bytes": 31858348,
-          "accepted_archives": 30,
-          "offline_install_graph_typecheck_build": "PASS"
-        },
-        "chrome": {
-          "gets": 4,
-          "reserved_bytes": 155231488,
-          "accepted_bytes": 152764714,
-          "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-          "credits": "PASS"
-        },
-        "collection": {
-          "command": 64,
-          "exit": 0,
-          "cases": 32
-        },
-        "execution": {
-          "command": 65,
-          "exit": 0,
-          "passed": 32,
-          "stdout_sha256": "caa912f8fa18a8bcafd39e6c7eb7df166d152011f8639101767361e251b568bc"
-        },
-        "cleanup": "C5_BROWSER_DIAGNOSTIC_CLEANUP_PASS; post-checkout and Complete job success",
-        "acceptance": "DIAGNOSTIC_ONLY_NO_NEW_CREDIT"
-      },
-      "terminal_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f196916116719c50547bc7e05fbd5105ddd83fac",
-        "anchor": "30-november--intercepted-browser-diagnostic-passes-all-32-and-full-linux-validation-prepared",
-        "start_line": 2126,
-        "end_line": 2128
-      }
-    },
-    "linux_environment_final_binding": {
-      "status": "TERMINAL_FAILURE_CONSUMED_DISARMED",
-      "operation_id": "C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130",
-      "candidate": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-      "parent": "8c6d1c3e015dc16dc54a73d970d3846561568024",
-      "tree": "4f9f4a1bf31a7cab9ba9c34a60be381e724bd090",
-      "generation": "8c6d1c3e015dc16dc54a73d970d3846561568024000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "58dabd0c0486dff9b3a563854a04f0a3bd9f5ce6",
-      "regression_blob": "853f48114cb2d57f809729883f74f9c1a3f9b7b0",
-      "profile_operations_blob": "8c75ddefacb7935e9cbce245e7099254698d0dd5",
-      "draft": {
-        "path": "docs/C5_HOSTED_LINUX_ENVIRONMENT_FINAL_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "f2995791a1aa75f682f4cef2774e43600994e62c"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute environment-corrected Linux focused and original validation [C5-HOSTED-LINUX-ENVIRONMENT-FINAL-20261130]",
-        "activation_parent": "87f7583f4652683d224cd3a6bced269a5d2ecfd6",
-        "activation_blob": "f79e7a871b1351749b2bc5e7d8c3cce9e395e7a4"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes_each": 100,
-        "aggregate_job_minutes": 100,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 2340,
-        "focused_collection_seconds": 180,
-        "focused_execution_seconds": 300,
-        "focused_time": "Within unchanged remaining functional cap; no extension",
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 83,
-        "app_direct_bytes": 283532096,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576
-      },
-      "approval": "CONSUMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "Exact three-path diff against previous full Linux candidate: regression blob matches successful diagnostic, only source/disposition pins otherwise changed; manifest and reviewed profile decisions unchanged. Windows PASS retained at e600961a2b60f3755215726a80c934ebc043c4a6; nine-path difference includes earlier shared route/test correction, equivalence adjudication remains open. New full runtime unverified.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f196916116719c50547bc7e05fbd5105ddd83fac",
-        "anchor": "30-november--intercepted-browser-diagnostic-passes-all-32-and-full-linux-validation-prepared",
-        "start_line": 2126,
-        "end_line": 2128
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "9f5df77bb1717c11dd2ff159e7adfc8dff0af847",
-        "anchor": "30-november--owner-approves-exact-environment-corrected-full-linux-validation",
-        "start_line": 2130,
-        "end_line": 2132
-      },
-      "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
-      "run_id": 46367451704,
-      "job_id": 141676330015,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c6cddb3706507781e3eaf55f1bfa473700ba6fff",
-        "anchor": "30-november--environment-corrected-full-linux-validation-issued-and-observed",
-        "start_line": 2134,
-        "end_line": 2136
-      },
-      "terminal": {
-        "run_id": 46367451704,
-        "job_id": 141676330015,
-        "attempt": 1,
-        "activation_sha": "d6d1d4d701c4477aa8c22a4618709806d9287ede",
-        "candidate": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-        "tree": "4f9f4a1bf31a7cab9ba9c34a60be381e724bd090",
-        "terminal": "FAILURE",
-        "created_at": "2026-11-30T06:35:43Z",
-        "updated_at": "2026-11-30T06:54:48Z",
-        "artifacts": 0,
-        "apt": {
-          "status": "PASS",
-          "host_keyring_mode": "0777",
-          "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
-          "nasm_sha256": "22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3",
-          "autoconf_archive_sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7"
-        },
-        "wheel": {
-          "status": "PASS",
-          "bytes": 9939851,
-          "sha256": "0da978f1de9de124aee11bd256861d61ba7699e08ac61cc3b619a80263a3a4ee",
-          "disposition_sha256": "a183031fc6c4f96b1a479424ee201fc46183cc1b6b88d514c58170773cfee75a"
-        },
-        "chrome": {
-          "gets": 4,
-          "reserved_bytes": 155231488,
-          "accepted_bytes": 152764714,
-          "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-          "credits": "PASS"
-        },
-        "focused": {
-          "passed": 66,
-          "marker": "C5_FOCUSED_FIXTURE_PASS 66"
-        },
-        "backend": {
-          "passed": 1435,
-          "skipped": 6,
-          "command": 175,
-          "exit": 0
-        },
-        "bundle_refusals": {
-          "passed": 3,
-          "command": 176
-        },
-        "node": {
-          "passed": 167,
-          "command": 177
-        },
-        "rust": {
-          "status": "PASS",
-          "commands": [
-            178,
-            179
-          ]
-        },
-        "browser": {
-          "intercepted": {
-            "collection": 181,
-            "execution": 182,
-            "exit": 0,
-            "collection_execution_agreement": "PASS inferred from progression through source gates"
-          },
-          "p1_import": {
-            "collection": 183,
-            "execution": 184,
-            "exit": 0
-          },
-          "p1_quality": {
-            "collection": 185,
-            "execution": 186,
-            "exit": 0
-          },
-          "p1_projects": {
-            "collection": 187,
-            "execution": 188,
-            "exit": 0
-          },
-          "p1_export": {
-            "collection": 189,
-            "execution": 190,
-            "exit": 0
-          },
-          "p4": {
-            "collection": 191,
-            "collection_exit": 0,
-            "execution": 192,
-            "exit": 1,
-            "config": "frontend/playwright.c5-p4-real-http.config.ts",
-            "expected_original_cases": 13,
-            "stdout_sha256": "442f1f4b4fac1005b7273d696a96c0100f088726fcd87ff75ef8ea160cdd47e8",
-            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            "error": "COMMAND_FAILED_192",
-            "cause": "UNKNOWN: no Playwright JSON or safe failing browser identities/categories emitted; exit precedes parser. Cannot infer individual failure, fixture, product defect, count passed, or timeout from hash."
-          }
-        },
-        "cleanup": "Failure path finally invokes owned scratch cleanup when applicable; post-checkout and complete job passed. No independent terminal cleanup receipt.",
-        "acceptance": "NO_FULL_TERMINAL_RECEIPT_NO_NEW_CREDIT"
-      },
-      "terminal_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f0677f0713f3fedfe0129a23fb452c81808bfd08",
-        "anchor": "30-november--full-linux-final-p4-browser-failure-reconciled-and-owner-directed-halt",
-        "start_line": 2138,
-        "end_line": 2140
       }
     },
     "owner_directed_halt": {
@@ -1194,7 +530,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Trace native experiment terminal; approval consumed/disarmed, diagnostic complete; no further engineering or execution inferred; unrelated holds unchanged.",
+      "current_scope": "Explicit documentation audit only, engineering/native and unrelated holds preserved.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1214,7 +550,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_TRACE_NATIVE_PARTIAL_QUALITY_LATENCY_UNQUALIFIED_OWNER_DECISION",
+      "current_disposition": "HARDWARE_AWARE_DOCUMENTATION_AUDIT_ONLY",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -1256,1106 +592,9 @@
         "anchor": "30-november-2026--owner-authorises-bounded-windows-toolchain-preflight-preparation"
       }
     },
-    "windows_hosted_pass": {
-      "job_id": 141481308715,
-      "state": "PASS",
-      "candidate": "e600961a2b60f3755215726a80c934ebc043c4a6",
-      "tree": "1d78374be5c9fd6d864f0daabe65c9f373fb5bbb",
-      "generation": "f86f7d11df705ed217572b85ed99d68a367f8e39000000000000000000000000",
-      "stage_a": 19,
-      "stage_b_groups": 23,
-      "stage_b_passed_records": 118,
-      "final_regression_groups": 8,
-      "archive_uses": 86,
-      "requests": 83,
-      "body_bytes": 146598045,
-      "cleanup": "OWNED_SCRATCH_REMOVED",
-      "receipt": {
-        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46305990891.json",
-        "blob_sha": "716e946af6419337279343d4d49d4a705b030e27"
-      },
-      "pillow": {
-        "sha256": "e4de042353df4844f379db35d43e7d9155fca2d12b5b84ee22ca13714bcbed68",
-        "bytes": 8443625,
-        "features": "PASS",
-        "brotli": "PASS"
-      },
-      "scope": "Exact hosted Windows generated-fixture source-test profile, no production/release/owner environment admission."
-    },
     "documentation_audit": {
       "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
       "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
-    },
-    "p4_targeted_diagnostic": {
-      "status": "TERMINAL_DIAGNOSTIC_SUCCESS_CONSUMED_DISARMED",
-      "operation_id": "C5-P4-TARGETED-DIAGNOSTIC-20261130",
-      "candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
-      "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-      "tree": "31f85452f7542d851d667f4a93bc64c629c9ddcc",
-      "generation": "d7f205a2eac9c57b04e759330a0d61e214abf327000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "148786bf65a7f3e4795614f8679cdecf5b67eab6",
-      "driver_blob": "5ede660c2a9c6f58968b863c1047b34845a3e700",
-      "regression_blob": "762e57e1e820302c62a1921d7418034e8c01180b",
-      "profile_operations_blob": "6136a16f5fdcbaf10339eb41a319d988a2959a06",
-      "original_p4_spec_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
-      "draft": {
-        "path": "docs/C5_P4_TARGETED_DIAGNOSTIC_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "e55074b3f85a008acd190215a284cb4cacd81724"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute targeted original P4 browser diagnostic [C5-P4-TARGETED-DIAGNOSTIC-20261130]",
-        "activation_parent": "c8b798b77dc9f45cd703363df56634ecd5c0216c",
-        "activation_blob": "49644929e428cad85af630c15ad0c45e8a576487"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes_each": 80,
-        "aggregate_job_minutes": 80,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 1200,
-        "focused_collection_seconds": 180,
-        "focused_execution_seconds": 180,
-        "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 77,
-        "app_direct_bytes": 126400985,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576,
-        "driver_seconds": 4500,
-        "app_archive_uses": 80,
-        "app_accepted_max_bytes": 165099497,
-        "browser_collection_seconds": 60,
-        "browser_execution_seconds": 900,
-        "browser_cases": 13,
-        "windows_jobs": 0,
-        "attempts": 1,
-        "fonts": 0,
-        "full_regression": 0,
-        "scope": "One Linux attempt-1 diagnostic. Existing pinned native Pillow build/Stage A gate, exact reviewed Python graph, 30 npm archives, same Chrome security and 13 original P4 real HTTP browser cases only; no unrelated Stage B regressions, font downloads, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. No new acceptance credit."
-      },
-      "approval": "CONSUMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "Four-path exact diff (two existing QA modules and two source-binding files). Original manifest, P4 spec and config unchanged; all 13 required names match source and BE-024 exclusion retained. Exact failure-reporting helper text 6967 chars FNV32 2604cb52 matched local copy; 12 synthetic assertions passed (including private canary, malformed/duplicate/retry reports, source-line/matcher projection and global error); no full source runtime, browser or dependency execution. Normal full acceptance path and original parser retained. Intermediate detached draft e5a81489 is superseded and has no execution authority.",
-      "qualification": "Diagnostic-only. No full terminal receipt, no new acceptance, no shared-source equivalence claim. If failure remains opaque or isolated pass differs from full run, stop and evaluate evidence before any additional job.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "dea35f679d4cbe4c2b05bdd3952149f2828c7fa4",
-        "anchor": "30-november--owner-resumes-simplified-c5-preparation-targeted-p4-diagnostic-bound",
-        "start_line": 2142,
-        "end_line": 2144
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c1280f484b4fd9ef96ee6e5bc89278eb938b46ad",
-        "anchor": "30-november--owner-approves-exact-targeted-p4-diagnostic",
-        "start_line": 2146,
-        "end_line": 2148
-      },
-      "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
-      "run_id": 46374612554,
-      "job_id": 141699100514,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "84d33f113740487b421e2f45fe350e7d7b4167d6",
-        "anchor": "30-november--targeted-p4-diagnostic-issued-and-observed",
-        "start_line": 2150,
-        "end_line": 2152
-      },
-      "terminal": {
-        "run_id": 46374612554,
-        "job_id": 141699100514,
-        "attempt": 1,
-        "activation_sha": "d4c27ebe6dbc04bd485c7d21c3c085f4a9f293ab",
-        "candidate": "5d25c9c5f08c2991a49a47a27b8ce8515d5874f2",
-        "tree": "31f85452f7542d851d667f4a93bc64c629c9ddcc",
-        "terminal": "SUCCESS_DIAGNOSTIC_ONLY",
-        "created_at": "2026-11-30T07:33:17Z",
-        "updated_at": "2026-11-30T07:44:49Z",
-        "artifacts": 0,
-        "apt": {
-          "status": "PASS",
-          "host_keyring_mode": "0777",
-          "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
-        },
-        "wheel": {
-          "bytes": 9939856,
-          "sha256": "858dbad753b217eae1adaddd889dbc49afb80d4b16af664960d596da958248b0",
-          "disposition_sha256": "58db34bf5348f3bfc2ecf2c244f8aaae0661d84b29c96b81dba7c3dddb8c12f2",
-          "features": "PASS"
-        },
-        "chrome": {
-          "gets": 4,
-          "reserved_bytes": 155231488,
-          "accepted_bytes": 152764714,
-          "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-          "credits": "PASS"
-        },
-        "stage_a": {
-          "passed": 19
-        },
-        "frontend": "PASS inferred from reaching browser gate",
-        "browser": {
-          "collection": 123,
-          "execution": 124,
-          "expected": 13,
-          "collected": 13,
-          "passed": 13,
-          "stdout_sha256": "0c01a6111d9797e259531dbd21609144ba45be46772dfe3f18c2aadf6c356863",
-          "exit": 0,
-          "collection_execution_agreement": "PASS"
-        },
-        "application_direct_gets": 77,
-        "application_direct_bytes": 126400985,
-        "settlement": {
-          "archive_uses": 80,
-          "requests": 77,
-          "body_bytes": 138431841,
-          "publisher_response_bytes": 0,
-          "cleanup": "OWNED_SCRATCH_REMOVED"
-        },
-        "acceptance": "DIAGNOSTIC_ONLY_NO_NEW_CREDIT",
-        "interpretation": "Same original P4 test spec passed independently; full run 46367451704 failed final P4 command 192. Cause not reproduced; order/state/resource/timing hypotheses unproven. No product defect established. Per approved stop conditions no further job, speculative fix or full regression; evaluate evidence before any new authority."
-      },
-      "terminal_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "cb6f3741fa25a95ea8ed315b7719b0efd7f3bf38",
-        "anchor": "30-november--targeted-p4-diagnostic-passes-13-of-13-stop-for-evidence-evaluation",
-        "start_line": 2154,
-        "end_line": 2156
-      }
-    },
-    "fixture_isolation_correction": {
-      "candidate": "81eba471a933135037a4a90d0ee81a0e12f96926",
-      "parent": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-      "tree": "74af85d224a480af5d8552cf054797cbb5914615",
-      "paths": {
-        "qa/c5_managed_dev/functional_regression.py": "2b868285e034a4e6bdc4fa47543e5ab83589e4ae",
-        "qa/c5_managed_dev/test_browser_fixture_isolation.py": "512ae169e8f697ee0c5121063007e177385206ff"
-      },
-      "generated": {
-        "passed": 13,
-        "total": 13,
-        "python": "3.13",
-        "scope": "Exact helper/import and extracted original need/owned/host_scratch guard text, exact test file in agent disposable temp directory; real synthetic SQLite/files and mocked loopback sockets. Not full candidate import, actual Uvicorn/Playwright or hosted runtime.",
-        "helper_projection_blob": "a347c16952c1d987fdb0fb13beefe3857faf3c6f",
-        "guard_projection_blob": "fa7af87f5764019f6d7795dfcbc7646308d114f8",
-        "test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
-        "test_sha256": "38ac80f5cdf608c2f264fed7a2c06e06c98c7f2b9ee2ff3b02af0578d7d0bf5c",
-        "negative_listener_subcases": 3,
-        "resource_warning_final": "NONE_OBSERVED"
-      },
-      "source_checks": "Exact two-path diff, reverse edit byte equality, disarmed regression, prior validated P1 export witness required immediately before P4 list/execution, exact test blob, candidate zero runs; parent 130 workflows unchanged, live 137 untouched.",
-      "status": "DETACHED_DISARMED_GENERATED_CONTROLS_PASS",
-      "execution": "NOT_AUTHORISED",
-      "acceptance": "NO_NEW_CREDIT",
-      "authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
-        "anchor": "30-november--owner-authorises-narrow-p1-to-p4-fixture-isolation-preparation",
-        "start_line": 2162,
-        "end_line": 2164
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "1d16b37ed39417eb9ef7711554c51613ee1f612c",
-        "anchor": "30-november--disarmed-p1-to-p4-fixture-isolation-correction-prepared-and-verified",
-        "start_line": 2166,
-        "end_line": 2168
-      }
-    },
-    "p1_p4_transition": {
-      "status": "TERMINAL_DIAGNOSTIC_SUCCESS_CONSUMED_DISARMED",
-      "operation_id": "C5-P1-P4-TRANSITION-20261130",
-      "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
-      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
-      "tree": "56aaa41f38791c1fbaab9a1ad353a2810992d6f2",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
-      "driver_blob": "39ab23497f33555dedf27f9e09f43b8005b1e9f8",
-      "regression_blob": "e7c9f45a8d957d27eb79610bbbe77414fea1be42",
-      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
-      "original_p1_spec_blob": "a6427c3e24df2cbad366d335d063c7966fc6f50d",
-      "original_p4_spec_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
-      "generated_test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
-      "draft": {
-        "path": "docs/C5_P1_P4_TRANSITION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "b790290765898eb26a16f6f01275c91961d1931b"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]",
-        "activation_parent": "daf040d4b9bc3889c4c765d9decec31b3ae9203e",
-        "activation_blob": "6ae8e31cea3dbb4ea326533a24d10a07a25b1d9d"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes_each": 80,
-        "aggregate_job_minutes": 80,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 1800,
-        "focused_collection_seconds": 180,
-        "focused_execution_seconds": 180,
-        "focused_time": "Original mandatory 19-case Stage A pre-use gate only; no 66-case focused replay.",
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 77,
-        "app_direct_bytes": 126400985,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576,
-        "driver_seconds": 4500,
-        "app_archive_uses": 80,
-        "app_accepted_max_bytes": 165099497,
-        "browser_collection_seconds": 60,
-        "browser_execution_seconds": 900,
-        "browser_cases": 15,
-        "windows_jobs": 0,
-        "attempts": 1,
-        "fonts": 0,
-        "full_regression": 0,
-        "scope": "One Linux attempt-1 diagnostic; 2 original P1 Export then guarded fixture relocation then 13 original P4 real HTTP cases. Same mandatory pinned native Pillow build, Stage A 19-case gate, reviewed Python graph, 30 npm archives, Chrome integrity/credits and existing pre-use checks. No unrelated Stage B regressions, fonts, Rust execution, Windows replay, model, installer, artifact/cache upload or retries. All command limits subordinate to 75-minute driver and 30-minute post-build limits, and 80-minute hosted job timeout. No new acceptance credit.",
-        "browser_suites": 2,
-        "browser_collection_seconds_each": 60,
-        "browser_execution_seconds_each": 900,
-        "browser_collection_seconds_aggregate_max": 120,
-        "browser_execution_seconds_aggregate_max": 1800
-      },
-      "approval": "CONSUMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "13 exact-source connector checks passed: four QA paths only, exact original 2+13 case names and blobs, original selector/exclusion, strict Linux transition CLI argument, exact order and relocation before P4 collection, mandatory Stage A/B preparation sequence and native recheck, exact source/disposition/manifest pins, prior generated test bytes and zero candidate runs. Correction helper and bounded failure reporter byte-identical to reviewed inputs; disposition differs only in source and generation. Original acceptance parser retained. Prior 13/13 generated correction tests are historical; no new candidate runtime test or hosted execution.",
-      "qualification": "Diagnostic only; no formal Linux acceptance, no equivalence or credit. On failure retain bounded case/category/line or safe P1 title hash, stop; no retry. Success only confirms P1-to-P4 transition; original consolidated Linux terminal receipt and Windows equivalence remain mandatory.",
-      "preparation_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "0c36b9bef870c5bd0b22a75f949cdd481e281b64",
-        "anchor": "30-november--owner-authorises-targeted-p1-export-to-p4-validation-preparation",
-        "start_line": 2170,
-        "end_line": 2172
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "17c0e4924663db3f688b3c692851373d877c7503",
-        "anchor": "30-november--exact-p1-export-to-p4-transition-validation-candidate-held",
-        "start_line": 2174,
-        "end_line": 2176
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "68ba5ef177f96c5a173bc208a585c03972fc1a01",
-        "anchor": "30-november--owner-approves-exact-p1-export-to-p4-transition-diagnostic",
-        "start_line": 2178,
-        "end_line": 2180
-      },
-      "activation_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
-      "run_id": 46386615892,
-      "job_id": 141738443491,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c4aee984b69187e19bade1744234f9d8d1ce9a1c",
-        "anchor": "30-november--exact-p1-export-to-p4-transition-diagnostic-issued-and-observed",
-        "start_line": 2182,
-        "end_line": 2184
-      },
-      "terminal": {
-        "run_id": 46386615892,
-        "job_id": 141738443491,
-        "attempt": 1,
-        "activation_sha": "eb5b52d1374eb919c253eebe4a60417ea7f32c95",
-        "candidate": "7469c80362a736fe19ef667a0d57c0ad40435835",
-        "tree": "56aaa41f38791c1fbaab9a1ad353a2810992d6f2",
-        "terminal": "SUCCESS_DIAGNOSTIC_ONLY",
-        "started_at": "2026-11-30T09:00:53Z",
-        "completed_at": "2026-11-30T09:11:42Z",
-        "artifacts": 0,
-        "apt": {
-          "status": "PASS",
-          "host_keyring_mode": "0777",
-          "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
-        },
-        "wheel": {
-          "bytes": 9939856,
-          "sha256": "bfcbedafbca59b31ce0fe733d8e35477fd53dc3ab2cad7faff345c4304a83f9a",
-          "disposition_sha256": "73e37303cff18f1dbd9f3f08acc6c03666e422977d15cd8fd8cc1db7909e4e65"
-        },
-        "chrome": {
-          "gets": 4,
-          "reserved_bytes": 155231488,
-          "accepted_bytes": 152764714,
-          "sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
-          "credits": "PASS"
-        },
-        "stage_a": {
-          "passed": 19
-        },
-        "frontend": "PASS inferred from reaching browser gate",
-        "browser": {
-          "p1_export": {
-            "collection": 123,
-            "execution": 124,
-            "passed": 2,
-            "stdout_sha256": "ed06619137ee3554f57e0ccd52d6c8ba84a2bd9ddf3c6d3767ad150a01f5893a"
-          },
-          "isolation": {
-            "status": "PASS",
-            "timestamp": "2026-11-30T09:10:33.4760320Z"
-          },
-          "p4": {
-            "collection": 125,
-            "execution": 126,
-            "passed": 13,
-            "stdout_sha256": "ebe71d8417dacf0722ae2283c7241f5ef8e31a51b21c188653a0bf34e647ab4b"
-          },
-          "collection_execution_agreement": "PASS",
-          "total": 15
-        },
-        "application_direct_gets": 77,
-        "application_direct_bytes": 126400985,
-        "settlement": {
-          "archive_uses": 80,
-          "requests": 77,
-          "body_bytes": 138431841,
-          "publisher_response_bytes": 0,
-          "cleanup": "OWNED_SCRATCH_REMOVED"
-        },
-        "warning": "GitHub reported pinned checkout action targets Node 20 and is forced onto Node 24; job completed successfully. No new blocker or independent host attestation claimed.",
-        "acceptance": "DIAGNOSTIC_ONLY_NO_NEW_CREDIT",
-        "interpretation": "Verified corrected transition in actual HTTP browser execution; previous full Linux failure identity remains unknown, no full Linux terminal acceptance or Windows shared-source equivalence. No replay or new execution."
-      },
-      "terminal_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "c26b4fd40ad3dfdc2decbcc5757ad323b59f00ad",
-        "anchor": "30-november--p1-export-to-p4-transition-passes-15-of-15-and-disarmed",
-        "start_line": 2186,
-        "end_line": 2188
-      }
-    },
-    "windows_source_equivalence": {
-      "status": "MATCHING_WINDOWS_ISSUED_PENDING_TERMINAL",
-      "previous_pass": "e600961a2b60f3755215726a80c934ebc043c4a6",
-      "prior_full_linux": "d7f205a2eac9c57b04e759330a0d61e214abf327",
-      "proposed_full_linux": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "exact_tree_comparison": "Complete nontruncated direct blob tree diff: 8 differences Windows to prior full Linux (three-dot comparison 9 not exact); 9 differences Windows to new full Linux, including added generated isolation test. Only product delta is backend/resource_routes.py addition of GET /api/projects/{project_id}/explore/bootstrap RoutePlan('explore_bootstrap','request','data'); integration test extends route count 76 to 77 and asserts 503 denial during training. Six QA differences to prior full Linux: source/disposition, driver, regression, Linux preflight, profile binding, coordinator. validation_witnesses identical. New correction is QA only and POSIX path, but shared product change is real.",
-      "windows_scope": "Prior exact PASS retained; 19 Stage A, 23 Stage B groups, 118 passed records, 8 final regression groups. Windows receipt does not include changed C1 route inventory/guard tests; coordinator's added 66 focused cases Linux-only. No assertion that old Windows PASS covers changed shared route. No need to replay merely for QA Linux-only changes; shared route coverage still needs applicable original acceptance adjudication, not a new criterion.",
-      "decision": "Do not certify shared-source equivalence from a nonidentical source or Linux evidence alone. Preserve previous Windows pass; after full Linux receipt (if approved) determine smallest qualifying Windows evidence required under existing acceptance authority, without automatic Windows replay or substituted criteria.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "35d25e71af7b61a712a0b09b68625eef7f67c972",
-        "anchor": "30-november--corrected-original-full-linux-candidate-held-and-windows-source-delta-assessed",
-        "start_line": 2194,
-        "end_line": 2196
-      },
-      "node_comparison": "Stage A 19 and all Stage B 23 group/118 node identities exact equal; shared route/test delta and strict source/generation match unresolved.",
-      "matching_binding_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
-        "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
-        "start_line": 2210,
-        "end_line": 2212
-      }
-    },
-    "linux_corrected_consolidated": {
-      "status": "TERMINAL_FULL_LINUX_PASS_CONSUMED_DISARMED",
-      "operation_id": "C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130",
-      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
-      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
-      "driver_blob": "6af93d6ec9982165d1001d201eb61806a21e07f1",
-      "regression_blob": "941d7043def9fa702a828fc9ac203139a7175f87",
-      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
-      "generated_test_blob": "512ae169e8f697ee0c5121063007e177385206ff",
-      "draft": {
-        "path": "docs/C5_HOSTED_LINUX_CORRECTED_CONSOLIDATED_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "f51db89994173c01897f6fdf84e1d6183334ab3c"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute corrected original consolidated Linux validation [C5-HOSTED-LINUX-CORRECTED-CONSOLIDATED-20261130]",
-        "activation_parent": "2f86aa0e8333706000c45a05c8e6e11f958aa698",
-        "activation_blob": "ae802579544cb6f486715e52aaa8600bcf9aef82"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes_each": 100,
-        "aggregate_job_minutes": 100,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 2340,
-        "focused_collection_seconds": 180,
-        "focused_execution_seconds": 300,
-        "focused_time": "Within unchanged remaining functional cap; no extension",
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 83,
-        "app_direct_bytes": 283532096,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576,
-        "scope": "Original full Linux source-test profile including mandatory Stage A/B, focused 66, PDFium/fonts/frontend/backend/Node/Rust, all six original browser suites, exact fixture isolation and bounded failure report; no Windows job, additional execution or retry. Same 100-minute job, 93-minute original driver and 39-minute post-build caps; no acceptance change or product integration."
-      },
-      "approval": "CONSUMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "Complete tree comparisons: exactly five QA paths changed against prior full Linux and exactly two QA harness paths against successful transition. Reverse-edit byte equality of original full driver after removing exact failure hook, and corrected full regression after removing exact failure reporter/marker and restoring disarm; exact helper/guard and reporter from 15/15 run, original full command set, original Stage A/B coordinator and focused 66 unchanged, original manifest, disposition identity-only rebind, original product/tests/configs/130 candidate workflows unchanged. Zero candidate runs; no fresh full runtime verification.",
-      "qualification": "Full Linux preparation only. Windows shared-source equivalence assessed but not established; original full Linux terminal receipt still required. No credit or integration before qualifying evidence.",
-      "preparation_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "49b8226454f8544860778f3c52a6d535a1e0befc",
-        "anchor": "30-november--owner-resumes-consolidated-c5-preparation-after-transition-pass",
-        "start_line": 2190,
-        "end_line": 2192
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "35d25e71af7b61a712a0b09b68625eef7f67c972",
-        "anchor": "30-november--corrected-original-full-linux-candidate-held-and-windows-source-delta-assessed",
-        "start_line": 2194,
-        "end_line": 2196
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "865fed51518cc43b1db9d1598a1c059275450275",
-        "anchor": "30-november--owner-approves-corrected-consolidated-linux-validation",
-        "start_line": 2198,
-        "end_line": 2200
-      },
-      "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-      "run_id": 46391137913,
-      "job_id": 141753584318,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "29f5a2adb8746e16b22c50f880276d8f97b9992a",
-        "anchor": "30-november--corrected-consolidated-linux-validation-issued-and-observed",
-        "start_line": 2202,
-        "end_line": 2204
-      },
-      "terminal": {
-        "run_id": 46391137913,
-        "job_id": 141753584318,
-        "attempt": 1,
-        "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-        "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-        "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-        "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-        "terminal": "PASS_FULL_LINUX_EXACT_SOURCE",
-        "started_at": "2026-11-30T09:30:20Z",
-        "completed_at": "2026-11-30T09:44:47Z",
-        "receipt": {
-          "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
-          "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
-        },
-        "stage_a": 19,
-        "stage_b_groups": 23,
-        "stage_b_passed_records": 118,
-        "focused": 66,
-        "backend": {
-          "passed": 1435,
-          "skipped": 6
-        },
-        "node": {
-          "passed": 167,
-          "failed": 0,
-          "skipped": 0
-        },
-        "rust": "PASS",
-        "browser": {
-          "browser:intercepted": 32,
-          "browser:p1-import": 1,
-          "browser:p1-quality": 1,
-          "browser:p1-projects": 2,
-          "browser:p1-export": 2,
-          "browser:p4": 13
-        },
-        "functional_groups": 15,
-        "fixture_isolation": "PASS between original export and P4, commands 190–192",
-        "apt": {
-          "status": "PASS",
-          "host_keyring_mode": "0777",
-          "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-          "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
-        },
-        "wheel": {
-          "bytes": 9939870,
-          "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
-          "disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416"
-        },
-        "chrome": {
-          "gets": 4,
-          "reserved_bytes": 155231488,
-          "accepted_bytes": 152764714,
-          "credits": "PASS"
-        },
-        "application_direct_gets": 83,
-        "application_direct_bytes": 147468676,
-        "archive_uses": 86,
-        "body_bytes": 159499546,
-        "publisher_response_bytes": 0,
-        "cleanup": "OWNED_SCRATCH_REMOVED",
-        "artifacts": 0,
-        "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
-        "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
-        "qualification": "Original full Linux profile PASS at exact candidate; prior Windows profile PASS at different source; same Stage A/B node identities, shared route/test changed. Strict matching final_eligible not established. No release, integration, phase or production qualification."
-      },
-      "terminal_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "638647177df00dd690c7c6f8460ce708f8b0b97c",
-        "anchor": "30-november--original-corrected-consolidated-linux-profile-passes-and-disarmed",
-        "start_line": 2206,
-        "end_line": 2208
-      }
-    },
-    "linux_hosted_pass": {
-      "run_id": 46391137913,
-      "job_id": 141753584318,
-      "attempt": 1,
-      "activation_sha": "727fc32a314619655e15898e9d2e687886b4549e",
-      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "terminal": "PASS_FULL_LINUX_EXACT_SOURCE",
-      "started_at": "2026-11-30T09:30:20Z",
-      "completed_at": "2026-11-30T09:44:47Z",
-      "receipt": {
-        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
-        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
-      },
-      "stage_a": 19,
-      "stage_b_groups": 23,
-      "stage_b_passed_records": 118,
-      "focused": 66,
-      "backend": {
-        "passed": 1435,
-        "skipped": 6
-      },
-      "node": {
-        "passed": 167,
-        "failed": 0,
-        "skipped": 0
-      },
-      "rust": "PASS",
-      "browser": {
-        "browser:intercepted": 32,
-        "browser:p1-import": 1,
-        "browser:p1-quality": 1,
-        "browser:p1-projects": 2,
-        "browser:p1-export": 2,
-        "browser:p4": 13
-      },
-      "functional_groups": 15,
-      "fixture_isolation": "PASS between original export and P4, commands 190–192",
-      "apt": {
-        "status": "PASS",
-        "host_keyring_mode": "0777",
-        "private_pinned_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
-        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C"
-      },
-      "wheel": {
-        "bytes": 9939870,
-        "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
-        "disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416"
-      },
-      "chrome": {
-        "gets": 4,
-        "reserved_bytes": 155231488,
-        "accepted_bytes": 152764714,
-        "credits": "PASS"
-      },
-      "application_direct_gets": 83,
-      "application_direct_bytes": 147468676,
-      "archive_uses": 86,
-      "body_bytes": 159499546,
-      "publisher_response_bytes": 0,
-      "cleanup": "OWNED_SCRATCH_REMOVED",
-      "artifacts": 0,
-      "warning": "Pinned checkout action targets deprecated Node 20, forced to Node 24 by GitHub; successful job.",
-      "settlement_reconciliation": "Original static manifest 157137297 bytes includes 7577621-byte publisher Pillow; exact same-job source build measured 9939870 bytes. Existing pillow_source_binding.py explicitly replaces that row and recomputes body bytes, requests=83, publisher response max=0. 159499546 exact runtime projection matches receipt. Initial reconciliation comparison to static manifest refused before any write; corrected read-only projection, no CI retry.",
-      "qualification": "Original full Linux PASS; matching Windows receipt passes explicit owner-approved profile-specific paired adjudication; not integrated or release qualified.",
-      "scope": "Original full Linux generated-fixture source-test profile, no production/release/owner environment admission."
-    },
-    "windows_matched_binding": {
-      "status": "PASS_FULL_WINDOWS_EXACT_SOURCE_CONSUMED_DISARMED",
-      "operation_id": "C5-HOSTED-WINDOWS-MATCHED-20261130",
-      "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
-      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-      "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
-      "driver_blob": "6af93d6ec9982165d1001d201eb61806a21e07f1",
-      "regression_blob": "941d7043def9fa702a828fc9ac203139a7175f87",
-      "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
-      "linux_pass_ref": {
-        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
-        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
-      },
-      "prior_windows_pass_ref": {
-        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46305990891.json",
-        "blob_sha": "716e946af6419337279343d4d49d4a705b030e27"
-      },
-      "draft": {
-        "path": "docs/C5_HOSTED_WINDOWS_MATCHED_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "3745dcbcff859623ba7fe83ad56c2adfff1956e5"
-      },
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): execute matching Windows original consolidated validation [C5-HOSTED-WINDOWS-MATCHED-20261130]",
-        "activation_parent": "e2fe2c669281a3bc4c392b1f689d780c8ba78a47",
-        "activation_blob": "25dec997c243fc70cd31272d15a10d3c85797b33"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "windows-2022"
-        ],
-        "job_minutes_each": 100,
-        "aggregate_job_minutes": 100,
-        "driver_seconds": 5580,
-        "source_build_seconds_each": 3240,
-        "build_process_seconds_each": 3300,
-        "remaining_functional_seconds_each": 2340,
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "app_direct_gets": 83,
-        "app_direct_bytes": 136063420,
-        "app_archive_uses": 86,
-        "app_accepted_max_bytes": 174761932,
-        "builder_direct_gets_including_redirects": 8,
-        "builder_direct_archive_max_bytes": 17315632,
-        "conditional_chrome_gets": 0,
-        "conditional_chrome_max_bytes": 0,
-        "apt_gets": 0,
-        "source_git_fetches": 2,
-        "native_network_scope": "Same pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload.",
-        "scope": "One attempt-1 Windows-2022 original development source-test profile on exact Linux-passed commit/tree/parent/generation and reviewed disposition. Original Stage A 19, all Stage B 23 groups/118 records, all eight original Windows final groups, exact source-built Pillow/locked graph, guard and cleanup evidence. No Linux, APT/Chrome, retries, owner machine, installer, native product or model execution; no evidence-method change or automatic integration."
-      },
-      "approval": "CONSUMED_DISARMED_NO_REPLAY",
-      "runs": 1,
-      "verification": "Existing exact candidate has one qualifying full Linux receipt; no new source commit. Same candidate/tree/parent/generation and source/manifest/disposition pins. Original Windows profile branch, input set, source-built Pillow binder, eight final selectors and Windows-only prior successful template retained. Linux-only focused and browser correction branches do not change Windows execution. Builder cap derived from exact pip and packaging plus four 2 MiB builder wheel caps and pinned 6836024-byte vcpkg.exe; 6 direct wheel GETs plus one vcpkg GET and at most one redirect. Application direct byte sum excludes pip, packaging and Pillow locally staged; 86 archive uses maximum includes source-built wheel capped 36607512. No actual new Windows runtime or acquisition.",
-      "qualification": "PASS_OWNER_APPROVED_EXACT_PROFILE_MAPPING; all unchanged original per-profile predicates passed under read-only equivalent review; historical common-hash predicate remains false.",
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "912d7536aae2b87c85738f15286fa0eec5b801b5",
-        "anchor": "30-november--exact-matched-windows-validation-held-after-full-linux-pass",
-        "start_line": 2210,
-        "end_line": 2212
-      },
-      "owner_authority_ref": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "decf170462ad657e2d8406ce0a40db9ef232491d",
-        "anchor": "30-november--owner-approves-exact-matching-windows-validation",
-        "start_line": 2214,
-        "end_line": 2216
-      },
-      "activation_sha": "30163410d5439c2f7dd65edadfda5ad7da0f707c",
-      "run_id": 46396016483,
-      "job_id": 141770085666,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "79167cf5cdd3f3b5127f1a79ca5da771b5946655",
-        "anchor": "30-november--exact-matching-windows-validation-issued-and-observed",
-        "start_line": 2218,
-        "end_line": 2220
-      },
-      "terminal_receipt": {
-        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
-        "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
-      },
-      "terminal": {
-        "run_id": 46396016483,
-        "job_id": 141770085666,
-        "attempt": 1,
-        "completed_at": "2026-11-30T10:17:29Z",
-        "source": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-        "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-        "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-        "stage_a": 19,
-        "stage_b_groups": 23,
-        "stage_b_records": 118,
-        "functional_groups": 8,
-        "guard_fixtures": {
-          "passed": 163,
-          "skipped": 1
-        },
-        "bundle_refusals": 3,
-        "wheel": {
-          "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
-          "bytes": 8443623,
-          "sha256": "8f6d64b0036db8609b1c002d177f95cb4ab4b43dbad31bbba77bf11329d8711d",
-          "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
-          "notice_sha256": "058b3d1b2bc16832066eb1d7d47922a51f1f5761f8664be5c436226b4cdc746d"
-        },
-        "runtime_disposition_sha256": "d48a02522d44f1b57313d0a2e58371759e41383ce218de1a434fbb6cf072b85a",
-        "linux_runtime_disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416",
-        "application_direct_gets": 83,
-        "application_direct_bytes": 136063420,
-        "archive_uses": 86,
-        "body_bytes": 146598043,
-        "publisher_response_bytes": 0,
-        "cleanup": "OWNED_SCRATCH_REMOVED",
-        "artifacts": 0,
-        "source_and_stage_nodes_match": true,
-        "strict_final_eligible": false,
-        "reason": "Common runtime disposition SHA-256 predicate cannot accept two distinct independently measured platform bindings.",
-        "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
-      },
-      "paired_reconciliation": {
-        "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
-        "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
-      }
-    },
-    "final_integration_preparation": {
-      "status": "DETACHED_STATIC_FINAL_AUDIT_PASS_TARGETED_RUNTIME_OPEN",
-      "receipt": {
-        "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
-      },
-      "commit": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-      "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
-      "parent": "d9beedb6b9db78d135307bc5a4dd413abf6b33b9",
-      "planned_paths": 89,
-      "modified": 55,
-      "added": 34,
-      "deleted": 0,
-      "untested_combined_source": true,
-      "audit": {
-        "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
-        "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
-      }
-    },
-    "targeted_final_integration": {
-      "status": "FAILED_CONSUMED_DISARMED",
-      "operation_id": "C5-TARGETED-FINAL-INTEGRATION-20261130",
-      "candidate": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-      "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
-      "harness": "d8d1439a085145cf80f05abe84a1a8f25330b974",
-      "harness_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
-      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
-      "draft": {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "dd185d574955083a10874ad2d881fcde35b8e06c"
-      },
-      "receipt": {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes": 100,
-        "driver_seconds": 5580,
-        "source_build_seconds": 3240,
-        "build_process_seconds": 3300,
-        "postbuild_seconds": 2340,
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "application_direct_gets": 77,
-        "application_direct_bytes": 126400985,
-        "application_archive_uses": 80,
-        "application_accepted_max_bytes": 165099497,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "checkout_actions": 2,
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 15,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
-      },
-      "workflow": {
-        "workflow_path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "live_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-        "activation_message": "ci(c5): targeted exact combined integration validation [C5-TARGETED-FINAL-INTEGRATION-20261130]",
-        "write_ahead_placeholder": "WRITE_AHEAD_COMMIT_REQUIRED_AFTER_APPROVAL"
-      },
-      "approval": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
-        "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
-      },
-      "runs": 1,
-      "attempt": 1,
-      "prepared_from": "011ab5f889d061073b1db5bc9659f7bbd411ba64",
-      "activation_sha": "5bfbcc9984b33a4823c5fc56b381f1fbaffc1e04",
-      "activation_workflow_blob": "93ace565529c588c49976bd65d0b4bc54d292b14",
-      "run_id": 46408098609,
-      "job_id": 141811577106,
-      "execution_receipt": {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "51c57f73e3c63cb196ff1b070f7be5d4cc4b9bf7"
-      },
-      "observed_status": "completed",
-      "observed_conclusion": "failure",
-      "approval_consumed": true,
-      "terminal_receipt": {
-        "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
-        "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
-      },
-      "qualification": "FAIL_COMMAND_130_CLOUD_FIXTURE_ERRORS",
-      "observed": {
-        "stage_a_passed": 19,
-        "lifecycle_passed": 22,
-        "cloud_passed": 104,
-        "cloud_errors": 58,
-        "terminal_receipt_present": false
-      }
-    },
-    "targeted_route_diagnostic": {
-      "status": "ISOLATED_GUARD_REPRODUCTION_COMPLETE_FULL_APP_UNTESTED",
-      "receipt": {
-        "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
-        "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
-      },
-      "checks": 17,
-      "expected": 17,
-      "secondary_assertion_failures": 2,
-      "source_sha": "37bb934ae3d4c4fc330903c042cb0dca10a7886e"
-    },
-    "corrected_route_integration": {
-      "status": "DETACHED_ISOLATED_DIAGNOSTIC_PASS_FULL_APP_UNTESTED",
-      "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
-      "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-      "parent": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
-      "receipt": {
-        "path": "docs/C5_CORRECTED_ROUTE_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "9a4f9a55261d9b9a7893d6cf888895471ac83907"
-      },
-      "checks": [
-        20,
-        20
-      ],
-      "new_ci": 0,
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
-        "anchor": "30-november-2026--owner-approves-narrow-c5-route-inventory-correction-preparation"
-      }
-    },
-    "corrected_targeted_integration": {
-      "status": "FAILED_CONSUMED_DISARMED",
-      "operation_id": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
-      "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
-      "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-      "harness": "c5eb1122d74ff9432d279946987b4511c4414aa3",
-      "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a",
-      "draft": {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-        "blob_sha": "2d294550f295890674463af265ca483ba7ec7b09"
-      },
-      "receipt": {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
-        "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4dfdc1a8c1d6f2113bf33112ffbebff7cd8c06b4",
-        "anchor": "30-november-2026--owner-authorises-narrow-apt-timeout-correction-preparation"
-      },
-      "bounds": {
-        "jobs": 1,
-        "profiles": [
-          "ubuntu-24.04"
-        ],
-        "job_minutes": 100,
-        "driver_seconds": 5580,
-        "source_build_seconds": 3240,
-        "build_process_seconds": 3300,
-        "postbuild_seconds": 2340,
-        "replacements": 0,
-        "transfer_retries_direct": 0,
-        "application_direct_gets": 77,
-        "application_direct_bytes": 126400985,
-        "application_archive_uses": 80,
-        "application_accepted_max_bytes": 165099497,
-        "builder_direct_gets_including_redirects": 10,
-        "builder_direct_archive_max_bytes": 38532016,
-        "conditional_chrome_gets": 4,
-        "conditional_chrome_max_bytes": 155231488,
-        "source_git_fetches": 2,
-        "checkout_actions": 2,
-        "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-        "apt_total_seconds": 240,
-        "apt_update_seconds_max": 180,
-        "apt_download_seconds_each_max": 60,
-        "apt_https_timeout_seconds": 60,
-        "apt_download_packages_max": 2,
-        "apt_archive_bytes_each_max_after_download": 1048576,
-        "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
-      },
-      "approval": "CONSUMED_NO_RETRY",
-      "runs": 1,
-      "prior_attempt": {
-        "status": "FAILED_CONSUMED_DISARMED",
-        "operation_id": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
-        "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
-        "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
-        "draft": {
-          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_BOUND_DRAFT_2026-11-30.yml",
-          "blob_sha": "c21836cf6125fab5b57ca973a7895e31e11c61e9"
-        },
-        "receipt": {
-          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
-          "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
-        },
-        "authority": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "4065868dcff1f6a624f3669859c7fb98c0dd83db",
-          "anchor": "30-november-2026--owner-authorises-minimal-corrected-c5-integration-regression-preparation"
-        },
-        "bounds": {
-          "jobs": 1,
-          "profiles": [
-            "ubuntu-24.04"
-          ],
-          "job_minutes": 100,
-          "driver_seconds": 5580,
-          "source_build_seconds": 3240,
-          "build_process_seconds": 3300,
-          "postbuild_seconds": 2340,
-          "replacements": 0,
-          "transfer_retries_direct": 0,
-          "application_direct_gets": 77,
-          "application_direct_bytes": 126400985,
-          "application_archive_uses": 80,
-          "application_accepted_max_bytes": 165099497,
-          "builder_direct_gets_including_redirects": 10,
-          "builder_direct_archive_max_bytes": 38532016,
-          "conditional_chrome_gets": 4,
-          "conditional_chrome_max_bytes": 155231488,
-          "source_git_fetches": 2,
-          "checkout_actions": 2,
-          "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
-          "apt_total_seconds": 240,
-          "apt_update_seconds_max": 180,
-          "apt_download_seconds_each_max": 60,
-          "apt_https_timeout_seconds": 15,
-          "apt_download_packages_max": 2,
-          "apt_archive_bytes_each_max_after_download": 1048576,
-          "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
-        },
-        "approval": "CONSUMED_NO_RETRY",
-        "runs": 1,
-        "execution_authority": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
-          "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
-        },
-        "write_ahead": {
-          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-          "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
-        },
-        "activation_sha": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
-        "activation_parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
-        "activation_workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
-        "run_id": 46424823473,
-        "job_id": 141868977186,
-        "attempt": 1,
-        "execution_receipt": {
-          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
-          "blob_sha": "5fddb06fbc06e101c703d288a122c83722931bda"
-        },
-        "observed_status": "completed",
-        "observed_job_status": "completed",
-        "observed_conclusion": "failure",
-        "terminal_receipt": {
-          "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_FAILURE_46424823473.json",
-          "blob_sha": "57c89db2b05483d39c07fd105fb131a1578021e7"
-        },
-        "qualification": "NO_APPLICATION_TESTS_EXECUTED_APT_PREFLIGHT_FAILURE",
-        "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
-      },
-      "execution_authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
-        "anchor": "30-november-2026--owner-approves-one-timeout-corrected-targeted-c5-integration-attempt"
-      },
-      "write_ahead": {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
-        "blob_sha": "7a16ea137f6808ef32aa8944dd3c58fbf57839e5"
-      },
-      "activation_sha": "6a229e8ea91154eacc0477bbc48a1a6ddc5ff5ce",
-      "activation_parent": "6f714ae57bf143d666aed480f57f6186854ce65d",
-      "activation_workflow_blob": "0cde8e66d664322ccea2ae9a1af5eb0b35ddb489",
-      "run_id": 46427483652,
-      "job_id": 141878099987,
-      "attempt": 1,
-      "execution_receipt": {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
-        "blob_sha": "8c62d054551a35bb7efa64f7a58a0651116a76a2"
-      },
-      "observed_status": "completed",
-      "observed_job_status": "completed",
-      "observed_conclusion": "failure",
-      "terminal_receipt": {
-        "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
-        "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
-      },
-      "qualification": "NO_APPLICATION_TESTS_EXECUTED_APT_DOWNLOAD_LIMIT_SETTLEMENT_UNVERIFIED",
-      "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
-      "settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH"
     },
     "reusable_dependency_preparation": {
       "status": "C5_CLOSED_NO_UPLOAD_ROUTE_DEFER_REUSE",
@@ -4333,53 +2572,35 @@
     }
   },
   "operation": {
-    "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
-    "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+    "id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
+    "scope": "Documentation and state-only consolidation; no new execution or acceptance change",
     "intended_paths": [
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      ".github/workflows/p4-lia2-trace-native-profile-once.yml",
-      "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
-      "CONTINUATION_STATE.json"
+      "AGENTS.md",
+      "README.md",
+      "docs/CONTINUE_HERE.md",
+      "docs/DOCUMENTATION_INDEX.md",
+      "docs/PROJECT_STATUS_CURRENT.md",
+      "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
+      "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+      "docs/P4_LOCAL_ANALYTICS_IMPLEMENTATION_PLAN_2026-11-15.md",
+      "docs/RESOURCE_AWARE_MODE_DESIGN.md",
+      "docs/LIVE_DEVELOPMENT.md",
+      "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+      "CONTINUATION_STATE.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
-      "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
+      "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
+      "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
     },
-    "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
-    "candidate_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
-    "candidate_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
-    "bound_driver_blob": "20850ecfcb705445966969848a9d053b3502599e",
-    "approval_id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
-    "workflow": {
-      "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
-      "blob_sha": "e1ce39c31038684ff254ae8b57b3bb74d88a4d35"
-    },
-    "marker": {
-      "path": "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
-      "blob_sha": "80db1d2b04bf07c8f202572914b278c5f0645434"
-    },
-    "expected_evidence": "One exact activation, one attempt 1 terminal job, bounded redacted native profile receipt or actual failure, consumed/disarmed, zero automatic acceptance credit",
-    "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay or retry; reconcile and disarm after terminal observation.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
-    "activation_parent": "76082b57c694fb855ebbb2a51e95fd04d7e7fd5f",
-    "activation_sha": "b35952bdb40432878c4a30a50656947e8123ea24",
-    "run_id": 46598964913,
-    "job_id": 142475047380,
-    "provider_status": "completed",
-    "provider_updated_at": "2026-12-01T07:34:36Z",
-    "outcome": "TRACE_STARTUP_VERIFIED_2_SCORE_FAILURES_1_TIMEOUT_SETTLED_DISPOSED_CONSUMED_DISARMED",
-    "disarmed_workflow": {
-      "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
-      "blob_sha": "d56f112a48a7452763ca1d0ca1734a87e9c71bd6"
-    },
-    "receipt": {
-      "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
-      "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
-    }
+    "expected_evidence": "Exact documentation-only tree delta, prior evidence preserved, original scorecard arithmetic and scope, state validation, no CI/native/acquisition",
+    "recovery": "Reconcile exact prepared HEAD, planned document paths, immutable parent and final outcome before further publication. Never infer engineering or execution authority.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -5067,48 +3288,8 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
-        "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",
-        "anchor": "1-december-2026--owner-authorises-targeted-lia-2-trace-verbosity-correction"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "5d0a6c6ec86c952b94fcb7daeb93c2723a20f3d3",
-        "anchor": "1-december-2026--owner-authorises-one-corrected-lia-2-native-exploratory-experiment"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
-        "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
-        "anchor": "1-december-2026--owner-authorises-one-lia-2-native-exploratory-performance-experiment"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2612dbbdf0593cf799ce9a8e15b14d2043619e4d",
-        "anchor": "1-december-2026--owner-authorises-one-lia-2-original-source-synthetic-verification"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
-        "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "fb93c8f435b9c27f4b7cbed161d2e5ac7629fc90",
-        "anchor": "1-december-2026--owner-resumes-lia1-narrow-evidence-reliability-preparation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "ead61385bbf28f7ea9d7ab23d102659ba87e5464",
-        "anchor": "30-november-2026--local-intelligence-architecture-documentation-consolidation"
+        "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
+        "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -5119,16 +3300,6 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
         "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
-        "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e1e4bd42d3088ed3aa79e38411c5056fdd951687",
-        "anchor": "28-november-2026--owner-directed-fixed-c5-closure-scope"
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -5154,11 +3325,6 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "1a1cfbea28bd8b97b651bac5e1c936342f4c6765",
         "anchor": "30-november-2026--universal-local-ai-v2-documentation-direction-and-preserved-authority"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "056acd92bfe34f2377076cc52ac60b17a02be123",
-        "anchor": "30-november-2026--owner-authorises-universal-ai-v2-source-preparation"
       }
     ],
     "knowledge": [
@@ -5197,52 +3363,12 @@
         "blob_sha": "8a7fe8f2fbfc9b87379509d5a701a2e9502d8c56"
       },
       {
-        "path": "docs/P4_LIA2_CORRECTED_NATIVE_PROFILE_RESULT_46595572629.json",
-        "blob_sha": "7b108dc36072d73aa005e6f575d49c6f998a9608"
-      },
-      {
-        "path": "docs/P4_LIA2_STARTUP_LOG_CORRECTION_46590878730.md",
-        "blob_sha": "20fb26ed3613417f0e6fa3cd9856cd07f40a21c4"
-      },
-      {
-        "path": "docs/P4_LIA2_NATIVE_PROFILE_RESULT_46566843252.json",
-        "blob_sha": "9cda42ba81339c011b495847888d2aaba288ffb7"
-      },
-      {
-        "path": "docs/P4_LIA2_ORIGINAL_SOURCE_RESULT_46559545939.md",
-        "blob_sha": "754f1041eef543a60560f03a9ce54f48be971b24"
-      },
-      {
-        "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
-        "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
-      },
-      {
-        "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
-        "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
-      },
-      {
-        "path": "docs/P4_LIA2_PROFILE_SOURCE_2026-12-01.md",
-        "blob_sha": "431f51c87d231a41689f84fccfa510a1dde5fe08"
-      },
-      {
         "path": "docs/P4_LIA1_EVIDENCE_RELIABILITY_AND_PERFORMANCE_PROPOSAL_2026-12-01.md",
         "blob_sha": "4e136845543e6cc39143051ba152525d8d9c70fa"
       },
       {
-        "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-        "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
-      },
-      {
         "path": "docs/P4_DLA_V2_LIQUID_PARITY_RESULT_46520456342.json",
         "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_NATIVE_RESULT_46518080379.json",
-        "blob_sha": "4ba9ac8661927e0132fd45de5f94ad11f30b5c04"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_POST_C5_2026-11-30.md",
-        "blob_sha": "3975021c0eb482d99b729d3859e1875b56c11a0b"
       },
       {
         "path": "docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json",
@@ -5251,10 +3377,6 @@
       {
         "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
         "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
-      },
-      {
-        "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
-        "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
       },
       {
         "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
@@ -5273,28 +3395,8 @@
         "blob_sha": "77e5e5afb3f32ea226e3e5f4236b607b49af5a73"
       },
       {
-        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
-        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
-      },
-      {
         "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
         "blob_sha": "0e0769ca43e98572c7780e56f7c45d44cbb39ae4"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
-        "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
-      },
-      {
-        "path": "docs/P4_DLA_V2_SOURCE_PREPARATION_2026-11-30.md",
-        "blob_sha": "34817cb592077d7aa15b512778f2315c39ecc20a"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_HARNESS_2026-11-30.md",
-        "blob_sha": "accdf79ee52210eab4fa2476c8a67012d8180289"
-      },
-      {
-        "path": "docs/P4_DLA_V2_LIQUID_INTEGRATED_SOURCE_VERIFICATION_2026-11-30.md",
-        "blob_sha": "2e3cb212d57f6016784f8c9377d3dc761c383a42"
       }
     ],
     "archive": {
@@ -5316,21 +3418,56 @@
       "scope": "Complete byte-preserved previous live state. Recover task.read (95), context.evidence (111), unpublished.detached (166), remaining_risks (45), authority.preparation_only and original operation history on demand. All historical refs retain their original commit/blob/anchor metadata. This snapshot is not an authority grant or proof detached objects will be retained indefinitely; do not delete candidates or owner work."
     },
     "latest_compaction": {
-      "commit": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
+      "commit": "279baf3511b04a7024b346cebbfb6ed84065f056",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "e71b3e4c3051ebb10a807fadfa75f9cc734a3cdc",
-      "scope": "Exact complete pre-audit state; recover all 15 task.read, 43 context.governance, 101 context.evidence entries, previous task routing and prior operation from this immutable snapshot. All historical task fields, authority, detached references and earlier archives preserved. No reactivation.",
+      "blob_sha": "d9b184edbe9c873364a7deb8e2ebc68e3ec867a9",
+      "scope": "Exact full pre-audit state, including all superseded task fields, historical read/governance/evidence references and all original approval/candidate/operation metadata. Recover historical values from this immutable ancestor. No reactivation.",
       "prior": {
-        "commit": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
+        "commit": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
         "path": "CONTINUATION_STATE.json",
-        "blob_sha": "2be165e5c63627a9bb92c727ae4f47cd75a5365f",
-        "scope": "Exact full pre-audit state retains all 81 prior active read references, governance/evidence, all historic task fields, original approvals and candidate identities. Only active routing compacted; older archive chain retained.",
+        "blob_sha": "e71b3e4c3051ebb10a807fadfa75f9cc734a3cdc",
+        "scope": "Exact complete pre-audit state; recover all 15 task.read, 43 context.governance, 101 context.evidence entries, previous task routing and prior operation from this immutable snapshot. All historical task fields, authority, detached references and earlier archives preserved. No reactivation.",
         "prior": {
-          "commit": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
+          "commit": "b28b44edf057e2695873b1293fb5a6bad5c1f4a6",
           "path": "CONTINUATION_STATE.json",
-          "blob_sha": "39a064a5a10aa0d458a8fb57e2f673f064502d0f",
-          "scope": "Exact complete pre-audit state; recover all 60 task references, 53 evidence refs, 16 governance refs, 20 risks, 15 archived task fields and all original approvals, candidates and recovery details. Older archive chain preserved there and in context.compaction_archive. No approval or candidate reactivation."
+          "blob_sha": "2be165e5c63627a9bb92c727ae4f47cd75a5365f",
+          "scope": "Exact full pre-audit state retains all 81 prior active read references, governance/evidence, all historic task fields, original approvals and candidate identities. Only active routing compacted; older archive chain retained.",
+          "prior": {
+            "commit": "545871ce947188b5fe5b6db2544b9f88d228e5d2",
+            "path": "CONTINUATION_STATE.json",
+            "blob_sha": "39a064a5a10aa0d458a8fb57e2f673f064502d0f",
+            "scope": "Exact complete pre-audit state; recover all 60 task references, 53 evidence refs, 16 governance refs, 20 risks, 15 archived task fields and all original approvals, candidates and recovery details. Older archive chain preserved there and in context.compaction_archive. No approval or candidate reactivation."
+          }
         }
+      },
+      "archived_task_keys": [
+        "last_functional_execution",
+        "original_artifact_recovery",
+        "owner_project_manager_confirmation",
+        "local_stage_a",
+        "local_stage_b",
+        "local_font",
+        "local_frontend",
+        "intercepted_environment_correction",
+        "linux_environment_final_binding",
+        "windows_hosted_pass",
+        "p4_targeted_diagnostic",
+        "fixture_isolation_correction",
+        "p1_p4_transition",
+        "windows_source_equivalence",
+        "linux_corrected_consolidated",
+        "linux_hosted_pass",
+        "windows_matched_binding",
+        "final_integration_preparation",
+        "targeted_final_integration",
+        "targeted_route_diagnostic",
+        "corrected_route_integration",
+        "corrected_targeted_integration"
+      ],
+      "old_reference_counts": {
+        "read": 5,
+        "governance": 19,
+        "evidence": 27
       }
     }
   }
