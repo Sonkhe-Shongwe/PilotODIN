@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "parent_sha": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
-    "previous_snapshot_sha": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+    "parent_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+    "previous_snapshot_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+    "scope": "Exact one-use hybrid backend activation observed; single pending job, no retry",
     "state": "ISSUED"
   },
   "product": {
@@ -160,7 +160,7 @@
     "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
     "blocker": null,
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile single authorised hybrid backend attempt; no retry or second activation. Restore disarmed workflow on terminal result.",
+    "next_action": "Inspect exact provider run 46651037780 job 142654970071 attempt 1. On terminal result reconcile actual receipts, consume grant and restore original disarmed workflow; no retry.",
     "after": [
       "No retry; stop on material refusal or failed validation."
     ],
@@ -3293,7 +3293,12 @@
       "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
       "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
     },
-    "activation_message": "ci(p4): one approved hybrid backend regression [P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201]"
+    "activation_message": "ci(p4): one approved hybrid backend regression [P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201]",
+    "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+    "run_id": 46651037780,
+    "job_id": 142654970071,
+    "provider_status": "in_progress",
+    "provider_updated_at": "2026-12-01T12:55:43Z"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3342,7 +3347,10 @@
         "workflow": {
           "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
           "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
-        }
+        },
+        "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+        "run_id": 46651037780,
+        "job_id": 142654970071
       }
     ],
     "consumed_disarmed_count": 120,
@@ -3731,7 +3739,22 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 46651037780,
+      "sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
+      "status": "IN_PROGRESS",
+      "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+      "job_id": 142654970071,
+      "attempt": 1,
+      "workflow": {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
+      },
+      "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+      "provider_updated_at": "2026-12-01T12:55:43Z"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
