@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-WSL-V2-NATIVE-PLAN-20261201",
-    "parent_sha": "3186636b0f2045e2a1345dfa1e5aa145dfccf8f2",
-    "previous_snapshot_sha": "3186636b0f2045e2a1345dfa1e5aa145dfccf8f2",
-    "scope": "Reconcile owner-native prerequisite inventory and prepare bounded signed metadata-only dependency plan, no package download/installation or acceptance changes.",
-    "state": "PREPARED"
+    "parent_sha": "9a968362fb3a5f76a98a413ffff70d9147ef2922",
+    "previous_snapshot_sha": "9a968362fb3a5f76a98a413ffff70d9147ef2922",
+    "scope": "Reconcile signed metadata-only native plan PASS; consume one-use reservation, hold OS package-change boundary. No package acquisition, installation, product or acceptance changes.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -167,12 +167,12 @@
     }
   },
   "task": {
-    "id": "P4-WSL-V2-NATIVE-PLAN-20261201",
-    "status": "PREPARED",
-    "scope": "One unprivileged owner-invoked private authenticated APT metadata update from official archive.ubuntu.com HTTPS Noble, noble-updates and noble-security main/universe only; pinned keyring SHA256 and signer F6ECB3762474EDA9D21B7022871920D1991BC93C, package ownership verification, no redirects or automatic retries; solver simulation of 19 explicit roots with no recommends; exact version, architecture, filename, SHA256, archive bytes, installed-size estimate and prior-version changes. No .deb download or installation, no sudo, system APT writes, system Python changes, compiler execution, native product/model/installer, hosted run, redistribution or acceptance changes. 600s overall plan, index 360s, simulation/metadata 60s each; 256 MiB file limit, 1 GiB private metadata disk check, 8 GiB WSL free floor; plan cap 180 packages/350 MiB archive bodies/1.5 GiB estimated installed bytes. Application bounds, not independent network egress quotas. R0 target, preserve attempt marker and private logs.",
-    "blocker": "Exact authenticated native package closure, applicable licence review and private-prefix compiler feasibility outstanding.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner invokes exact pinned metadata-only planner once; reconcile fixed PASS_METADATA_ONLY/STOP JSON, then review exact package graph, size, notices and private installation feasibility. Do not acquire package bodies before review.",
+    "id": "P4-WSL-V2-NATIVE-TOOLCHAIN-BOUNDARY-20261201",
+    "status": "BLOCKED",
+    "scope": "Prepare reviewed native prerequisites for WSL development within explicit owner scope; no system changes under existing authority.",
+    "blocker": "Authenticated solver proposes 60 packages including libc6, libc-bin and locales upgrades; normal APT transaction exceeds no-sudo/private-only scope. Private sysroot closure not established.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit owner decision on narrowly scoped package-manager installation in dedicated Ubuntu-24.04 only (three exact existing-package updates disclosed), or retain private-only boundary and design isolated toolchain/sysroot. Do not acquire or install yet.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,7 +180,11 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "67648f9ad87fff5e132d50c414e8b9226122c206"
+        "blob_sha": "3de778f6107fbdd2d368e0bc176af11f75255384"
+      },
+      {
+        "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+        "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
       },
       {
         "path": "docs/WSL_V2_NATIVE_PREREQUISITES_2026-12-01.json",
@@ -218,7 +222,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "1df6a3ec53612cc5adf55ed322a5c686848ba14c"
+        "blob_sha": "01eae5bca57e355986012cb64470aafc837b2f9a"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -579,7 +583,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Runtime-only operation consumed; native toolchain inventory reconciled; one signed metadata-only owner-local solver plan prepared. No package downloads/install, hosted replay, promotion, evidence substitution or phase change.",
+      "current_scope": "Native metadata operation consumed; system package changes exceed existing private-only authority; explicit owner scope decision required. No hosted replay, promotion, evidence substitution or phase change.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -599,7 +603,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "NATIVE_METADATA_PLAN_PREPARED",
+      "current_disposition": "NATIVE_PLAN_PASS_OS_CHANGE_BOUNDARY_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3704,7 +3708,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "NATIVE_METADATA_PLAN_PREPARED",
+      "status": "NATIVE_PLAN_PASS_OS_CHANGE_BOUNDARY_HELD",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3712,7 +3716,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "67648f9ad87fff5e132d50c414e8b9226122c206"
+        "blob_sha": "3de778f6107fbdd2d368e0bc176af11f75255384"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3784,8 +3788,8 @@
           11,
           11
         ],
-        "native_toolchain": "OWNER_REPORTED_4_OF_20",
-        "native_plan": "NOT_EXECUTED"
+        "native_toolchain": "HELD_OS_CHANGE_BOUNDARY",
+        "native_plan": "PASS_OWNER_REPORTED_METADATA_ONLY"
       },
       "milestones": [
         3,
@@ -3833,7 +3837,7 @@
           "path": "tools/wsl_native_plan.py",
           "blob_sha": "3bf602da4b0933a123e0089062ce3f81aa6c71af"
         },
-        "status": "PREPARED",
+        "status": "PASS_METADATA_ONLY_CONSUMED",
         "scope": "One unprivileged owner-invoked private authenticated APT metadata update from official archive.ubuntu.com HTTPS Noble, noble-updates and noble-security main/universe only; pinned keyring SHA256 and signer F6ECB3762474EDA9D21B7022871920D1991BC93C, package ownership verification, no redirects or automatic retries; solver simulation of 19 explicit roots with no recommends; exact version, architecture, filename, SHA256, archive bytes, installed-size estimate and prior-version changes. No .deb download or installation, no sudo, system APT writes, system Python changes, compiler execution, native product/model/installer, hosted run, redistribution or acceptance changes. 600s overall plan, index 360s, simulation/metadata 60s each; 256 MiB file limit, 1 GiB private metadata disk check, 8 GiB WSL free floor; plan cap 180 packages/350 MiB archive bodies/1.5 GiB estimated installed bytes. Application bounds, not independent network egress quotas. R0 target, preserve attempt marker and private logs.",
         "roots": [
           "gcc",
@@ -3857,14 +3861,40 @@
           "autoconf-archive=20220903-3"
         ],
         "validation": "STATIC_REVIEW_ONLY",
-        "execution": "NOT_EXECUTED",
-        "attempt": 1
+        "execution": "PASS_METADATA_ONLY",
+        "attempt": 1,
+        "receipt": {
+          "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+          "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
+        },
+        "summary": {
+          "packages": 60,
+          "archive_bytes": 91443642,
+          "installed_bytes_estimate": 330897408,
+          "existing_version_changes": [
+            {
+              "package": "libc6",
+              "previous": "2.39-0ubuntu8.8",
+              "version": "2.39-0ubuntu8.12"
+            },
+            {
+              "package": "libc-bin",
+              "previous": "2.39-0ubuntu8.8",
+              "version": "2.39-0ubuntu8.12"
+            },
+            {
+              "package": "locales",
+              "previous": "2.39-0ubuntu8.8",
+              "version": "2.39-0ubuntu8.12"
+            }
+          ]
+        }
       }
     }
   },
   "operation": {
     "id": "P4-WSL-V2-NATIVE-PLAN-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "3186636b0f2045e2a1345dfa1e5aa145dfccf8f2",
     "scope": "One unprivileged owner-invoked private authenticated APT metadata update from official archive.ubuntu.com HTTPS Noble, noble-updates and noble-security main/universe only; pinned keyring SHA256 and signer F6ECB3762474EDA9D21B7022871920D1991BC93C, package ownership verification, no redirects or automatic retries; solver simulation of 19 explicit roots with no recommends; exact version, architecture, filename, SHA256, archive bytes, installed-size estimate and prior-version changes. No .deb download or installation, no sudo, system APT writes, system Python changes, compiler execution, native product/model/installer, hosted run, redistribution or acceptance changes. 600s overall plan, index 360s, simulation/metadata 60s each; 256 MiB file limit, 1 GiB private metadata disk check, 8 GiB WSL free floor; plan cap 180 packages/350 MiB archive bodies/1.5 GiB estimated installed bytes. Application bounds, not independent network egress quotas. R0 target, preserve attempt marker and private logs.",
     "authority_ref": {
@@ -3882,8 +3912,13 @@
     ],
     "expected_evidence": "Fixed PASS_METADATA_ONLY with exact bounded package plan and prior installed-version changes or STOP code; no package downloads or installation.",
     "recovery": "Inspect owner receipt and preserve private logs/marker; no replay after attempt or uncertain outcome; review exact package identities before acquisition.",
-    "reconcile_before_retry": true,
-    "approval_id": "P4-WSL-V2-NATIVE-PLAN-20261201"
+    "reconcile_before_retry": false,
+    "approval_id": "P4-WSL-V2-NATIVE-PLAN-20261201",
+    "outcome": "PASS_METADATA_ONLY_SYSTEM_PACKAGE_CHANGE_BOUNDARY_HELD",
+    "receipt": {
+      "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+      "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3910,29 +3945,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-WSL-V2-NATIVE-PLAN-20261201",
-        "state": "APPROVED",
-        "scope": "One unprivileged owner-invoked private authenticated APT metadata update from official archive.ubuntu.com HTTPS Noble, noble-updates and noble-security main/universe only; pinned keyring SHA256 and signer F6ECB3762474EDA9D21B7022871920D1991BC93C, package ownership verification, no redirects or automatic retries; solver simulation of 19 explicit roots with no recommends; exact version, architecture, filename, SHA256, archive bytes, installed-size estimate and prior-version changes. No .deb download or installation, no sudo, system APT writes, system Python changes, compiler execution, native product/model/installer, hosted run, redistribution or acceptance changes. 600s overall plan, index 360s, simulation/metadata 60s each; 256 MiB file limit, 1 GiB private metadata disk check, 8 GiB WSL free floor; plan cap 180 packages/350 MiB archive bodies/1.5 GiB estimated installed bytes. Application bounds, not independent network egress quotas. R0 target, preserve attempt marker and private logs.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
-          "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
-        },
-        "source_sha": "3186636b0f2045e2a1345dfa1e5aa145dfccf8f2",
-        "source_sha_scope": "Preparation baseline; exact executable blob bound",
-        "script": {
-          "path": "tools/wsl_native_plan.py",
-          "blob_sha": "3bf602da4b0933a123e0089062ce3f81aa6c71af"
-        },
-        "reserved_operation": "P4-WSL-V2-NATIVE-PLAN-20261201",
-        "reconcile_before_retry": true,
-        "owner_invoked_only": true,
-        "attempt": 1
       }
     ],
-    "consumed_disarmed_count": 124,
+    "consumed_disarmed_count": 125,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -4381,6 +4396,16 @@
         "path": "docs/WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json",
         "blob_sha": "490dbb515e1167bddf2a5c97358849b96b8477c5"
       }
+    },
+    "last_wsl_native_plan_consumed": {
+      "id": "P4-WSL-V2-NATIVE-PLAN-20261201",
+      "state": "CONSUMED_NO_REPLAY",
+      "outcome": "PASS_METADATA_ONLY",
+      "receipt": {
+        "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+        "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
+      },
+      "reconcile_before_retry": false
     }
   },
   "pending_runs": [],
@@ -4910,6 +4935,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json",
+        "blob_sha": "80c8437ee705d05e42c5e957d10a690ca80721ea"
+      },
+      {
         "path": "docs/WSL_V2_NATIVE_PREREQUISITES_2026-12-01.json",
         "blob_sha": "aa76f0204970d4cdd8c72a5e92a50da975cb0d60"
       },
@@ -4935,7 +4964,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "67648f9ad87fff5e132d50c414e8b9226122c206"
+        "blob_sha": "3de778f6107fbdd2d368e0bc176af11f75255384"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -4955,7 +4984,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "1df6a3ec53612cc5adf55ed322a5c686848ba14c"
+        "blob_sha": "01eae5bca57e355986012cb64470aafc837b2f9a"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
