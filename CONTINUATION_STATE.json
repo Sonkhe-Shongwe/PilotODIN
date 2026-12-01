@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
-    "parent_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
-    "previous_snapshot_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
-    "scope": "Prepare exact narrow startup-log source correction and scoped synthetic tests",
+    "operation_id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
+    "parent_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
+    "previous_snapshot_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
+    "scope": "Exact narrow corrected detached candidate prepared, source-only test marker not published",
     "state": "PREPARED"
   },
   "product": {
@@ -144,10 +144,10 @@
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
     "status": "PREPARED",
-    "scope": "Narrow startup-log flags, fail-closed redacted batch evidence diagnostics, targeted source-only regression tests; no native execution or acquisition",
+    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
     "blocker": null,
     "next_action_kind": "ENGINEERING",
-    "next_action": "Implement only narrow startup-log correction in detached source and verify by source-only synthetic tests.",
+    "next_action": "Issue one authorised exact source-only regression job, reconcile terminal evidence and disarm; native remains held.",
     "after": [
       "If source-only correction authorised, preserve exact numeric/unique batch validation and improve redacted failure classification; verify before any separately authorised native decision.",
       "LIA-3/4/5, Package D and phase advancement remain held."
@@ -1203,7 +1203,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit narrow startup-log correction and source-only synthetic testing resumed. Native acquisition/execution and unrelated holds unchanged.",
+      "current_scope": "Narrow correction candidate prepared; exact synthetic verification only authorised; native and unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -4121,22 +4121,61 @@
             "scratch_disposal": "OBSERVED_REMOVED",
             "allow_b_after_inactivity": false,
             "credit": 0
+          },
+          "startup_log_correction": {
+            "state": "SOURCE_PREPARED_TEST_PENDING",
+            "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+            "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
+            "parent": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+            "source_blobs": {
+              "qa/p4_research/liquid_profile.py": "4dde95aa9014aeab1ec3b8cdbe8e07f494941a0e",
+              "qa/p4_research/liquid_profile_driver.py": "8f44ff186a757e998a0d9e9a24e68e67c1a4a478",
+              "tests/test_liquid_profile.py": "258fd1ae2bc2c73a08192c86ef2907f1d88290aa",
+              "tests/test_liquid_profile_driver.py": "6d1abad4699db57873c447984f6e230a5c3cf444"
+            },
+            "baseline_source_blobs": {
+              "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+              "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+              "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+              "qa/p4_research/liquid_host.py": "ba3cb7219744c30ecbadeed934b90a8136407137",
+              "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+              "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+              "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+              "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+              "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+              "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+              "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+              "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+              "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+              "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+              "qa/p4_research/liquid_profile.py": "4dde95aa9014aeab1ec3b8cdbe8e07f494941a0e",
+              "tests/test_liquid_profile.py": "258fd1ae2bc2c73a08192c86ef2907f1d88290aa",
+              "qa/p4_research/liquid_profile_driver.py": "8f44ff186a757e998a0d9e9a24e68e67c1a4a478",
+              "qa/p4_research/liquid_profile_stage.py": "7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220",
+              "tests/test_liquid_profile_driver.py": "6d1abad4699db57873c447984f6e230a5c3cf444"
+            },
+            "authority": {
+              "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+              "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+              "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
+            },
+            "source_changes": "Explicit no-log-prefix/no-log-timestamps; fail-closed complete unique exact batch evidence with fixed redacted diagnostics; no native gate changes",
+            "native": false,
+            "artifact_acquisition": false,
+            "credit": 0
           }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201",
+    "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
     "state": "PREPARED",
-    "starting_sha": "0404aaa1ff2afa3590f627786c93b6036ebe2c9a",
-    "scope": "Narrow startup-log flags, fail-closed redacted batch evidence diagnostics, targeted source-only regression tests; no native execution or acquisition",
+    "starting_sha": "52a33847e4008de9c2738901bcb5714ce11901e9",
+    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
     "intended_paths": [
-      "qa/p4_research/liquid_profile.py",
-      "qa/p4_research/liquid_profile_driver.py",
-      "tests/test_liquid_profile.py",
-      "tests/test_liquid_profile_driver.py",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+      "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -4144,12 +4183,22 @@
       "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
       "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
     },
-    "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
-    "candidate_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
-    "expected_evidence": "Exact detached source delta, unchanged strict pins, compile and scoped synthetic regression results, no native/acquisition",
-    "recovery": "Verify exact detached candidate and actual run state before any action. No native retry or activation. Preserve all prior failure evidence.",
+    "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+    "candidate_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+    "candidate_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
+    "approval_id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
+    "workflow": {
+      "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+      "blob_sha": "744a01e76d84a1aff5de1ceff799da40f114b3ce"
+    },
+    "marker": {
+      "path": "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
+      "blob_sha": "ce3d05f81601e48de570380286be7fb31ee1c707"
+    },
+    "expected_evidence": "Exact candidate/source/tree/19 compile checks, disarm gates and 22 synthetic tests, terminal job log, no native/acquisition, final disarm",
+    "recovery": "Inspect actual marker, HEAD, exact run before action; no replay. Reconcile and disarm at terminal outcome.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201"
+    "prior_operation": "P4-LIA2-STARTUP-LOG-CORRECTION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4176,6 +4225,27 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201",
+        "state": "APPROVED",
+        "source_sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+        "source_tree": "90fdd0c74c2ef4637f6d12d6db79002be3776fd7",
+        "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and exact profile/driver tests; no native acquisition/execution, retries or expenditure.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "da44e30e007abfc93f0ddd15d78f042f0af57cd3",
+          "anchor": "1-december-2026--owner-authorises-narrow-lia-2-startup-log-correction"
+        },
+        "workflow": {
+          "path": ".github/workflows/p4-lia2-startup-log-synthetic-once.yml",
+          "blob_sha": "744a01e76d84a1aff5de1ceff799da40f114b3ce"
+        },
+        "marker": {
+          "path": "qa/p4_research/LIA2_STARTUP_LOG_SYNTHETIC_ONE_USE_20261201.txt",
+          "blob_sha": "ce3d05f81601e48de570380286be7fb31ee1c707"
+        },
+        "reconcile_before_retry": false
       }
     ],
     "consumed_disarmed_count": 114,
@@ -4811,6 +4881,10 @@
       {
         "sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
         "scope": "Dormant LIA-2 host binding, exact three-file delta, 19/19 scoped synthetic tests, full original-module check outstanding, native held. docs/P4_LIA2_HOST_BINDING_2026-12-01.md"
+      },
+      {
+        "sha": "7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc",
+        "scope": "Dormant narrow LIA-2 startup-log source correction; no native binding or product integration"
       }
     ]
   },
