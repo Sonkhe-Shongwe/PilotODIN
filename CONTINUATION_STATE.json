@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "parent_sha": "a3099b4e5c7ed60923063d2f805c14198017cb50",
-    "previous_snapshot_sha": "a3099b4e5c7ed60923063d2f805c14198017cb50",
-    "scope": "Write-ahead exact CSI-4 one-use job; disabled workflow only, marker absent",
-    "state": "PREPARED"
+    "parent_sha": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
+    "previous_snapshot_sha": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
+    "scope": "Issue one exact CSI-4 native quality evaluation",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-CSI4-NATIVE-QUALITY-ONCE",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
     "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Activate only exact fresh marker and active workflow at prepared HEAD, one run attempt 1; reconcile and disarm without retry.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile exact issued CSI-4 run, attempt 1 only; never replay; disarm after terminal observation.",
     "after": [
       "One terminal actual quality receipt if separately authorised and admitted.",
       "Owner decision based on actual quality or stop; original acceptance gates unchanged."
@@ -3116,7 +3116,7 @@
   },
   "operation": {
     "id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "a3099b4e5c7ed60923063d2f805c14198017cb50",
     "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
     "intended_paths": [
@@ -3146,7 +3146,8 @@
     "expected_evidence": "Exact one activation, terminal attempt 1 job, bounded CSI4 receipt or provider refusal, no retry, consume and disarm",
     "recovery": "Inspect live HEAD, marker, workflow and provider run/job before action; no replay. Reconcile terminal outcome and disarm.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-CSI4-FINAL-EXECUTION-READINESS-20261201"
+    "prior_operation": "P4-CSI4-FINAL-EXECUTION-READINESS-20261201",
+    "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3176,7 +3177,7 @@
       },
       {
         "id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "78a0ec56c251ae2939ef2b030ad797c88c3e3537",
         "source_tree": "54304660747ff066413b143338f4363a5f1a5de2",
         "bound_driver_blob": "d5a108f5e969eac50abe348307a2403ee9f9f4f5",
@@ -3194,7 +3195,8 @@
           "path": "qa/p4_research/CSI4_COMPACT_QUALITY_ONE_USE_20261201.txt",
           "blob_sha": "ba4475e216fa61fc9f2d0717a6f2780221e181ae"
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true,
+        "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97"
       }
     ],
     "consumed_disarmed_count": 119,
