@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-CPU-AB-POWERSHELL-STATIC-INTAKE-20261201",
-    "parent_sha": "5a3e245402f67a42959279cf276f64933568f313",
-    "previous_snapshot_sha": "5a3e245402f67a42959279cf276f64933568f313",
-    "scope": "Owner-supplied package static evidence only; no execution/acceptance",
+    "operation_id": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
+    "parent_sha": "a54493807e318b6584d4e5368d98c338459719b1",
+    "previous_snapshot_sha": "a54493807e318b6584d4e5368d98c338459719b1",
+    "scope": "Final disarmed CPU A/B preparation and terminal park; no activation or acceptance",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
-      "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
+      "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+      "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
     }
   },
   "product": {
@@ -146,17 +146,30 @@
     }
   },
   "task": {
-    "id": "P4-CPU-AB-FINAL-PROBE-PREPARATION",
+    "id": "P4-COMPACT-STRUCTURED-PLANNING-OWNER-DECISION",
     "status": "BLOCKED",
-    "scope": "Owner-supplied PowerShell package exact identity and full 658-file inventory verified; actual installed tool match, bounded probe lifecycle/output and integrated source tests held for one finite source preparation; no execution authority.",
-    "blocker": "Actual intended installed tool/dependency identity and reviewed use rights, bounded probe lifetime/output/positive settlement and remaining driver/scorer verification; separate preparation/execution authority. No new archive acquisition required.",
+    "scope": "Final CPU A/B source preparation completed to available evidence, route PARKED by explicit finite stop rule; 37 selected synthetic methods passed, no actual performance evidence. Await distinct owner direction, no continued CPU diagnostics or activation.",
+    "blocker": "CPU route inadmissible: original scorer integration not run, actual installed probe identity/rights and Windows ABI/capability unverified. Owner stop rule prohibits further diagnostic loop; new planning/other P4 scope requires separate decision.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Authorize one finite source-only preparation to implement exact package-derived installed-tool comparison and bounded probe lifetime/output/settlement, complete remaining integrated tests and prepare disarmed one-use binding. If no admissible result, park hardware route and seek decision on compact structured planning; no repeated diagnostic or downloads. No CI, model acquisition, native execution or integration inferred.",
+    "next_action": "Stop CPU optimisation route. Preserve disarmed candidate and non-executable binding. Owner may explicitly choose bounded compact structured planner QA/source preparation using existing deterministic tools and original strict benchmarks, other P4 acceptance work, or stop. No new source/CI/native/acquisition/integration inferred.",
     "after": [
-      "If admitted and separately approved, one finite same-model A/B including actual host gate.",
-      "If admission or A/B unsuitable, park optimisation and seek compact structured planner scope."
+      "Only after separate owner decision, pursue scoped compact structured planner or alternative P4 work.",
+      "Model qualification and physical integration under existing acceptance gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+        "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
+      },
+      {
+        "path": "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "b36b130c4abe168c5f06bac981b92536b1b419f5"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
+        "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
+      },
       {
         "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
         "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
@@ -581,7 +594,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "New requested owner-supplied PowerShell package static inspection completed. No new preparation, installation, probe/native/CI launch, acquisition, integration or phase advance inferred.",
+      "current_scope": "Owner authorised final finite CPU A/B source preparation, now consumed/reconciled and parked. No more CPU diagnostics, downloads, activation solicitation, CI/native, owner access, product integration or phase authority. Explicit new direction required.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -601,7 +614,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "POWERSHELL_STATIC_EXPECTATIONS_VERIFIED_FINAL_FINITE_PREPARATION_HELD",
+      "current_disposition": "CPU_AB_PARKED_OWNER_STOP_RULE_COMPACT_PLANNING_DECISION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -656,6 +669,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
         "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
+      },
+      "cpu_ab_final_preparation_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
+        "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
       }
     },
     "documentation_audit": {
@@ -2816,31 +2834,88 @@
       "actual_installed_match": "NOT_EVALUATED",
       "execution": "DISARMED",
       "acceptance_credit": 0
+    },
+    "cpu_ab_final_preparation": {
+      "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+      "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b",
+      "binding": {
+        "path": "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "b36b130c4abe168c5f06bac981b92536b1b419f5"
+      },
+      "source_candidate": "324f7255e0d9168d3f5b863c38c48ef607eb7e06",
+      "source_tree": "abff24118b5546f9d73b73f4b36c71fdf4eb053a",
+      "previous_candidate": "5bddb0047820c8b1aebb1c0aaa6d105011b3f1df",
+      "source_blobs": {
+        "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+        "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+        "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+        "qa/p4_research/liquid_host.py": "d1b8a06176f9677807b3d58022930cb0da2faf10",
+        "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+        "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+        "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+        "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+        "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+        "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+        "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+        "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+        "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+        "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "qa/p4_research/liquid_profile.py": "e13aed77dbe7b45eb2da893271144e75a3c70ac8",
+        "tests/test_liquid_profile.py": "3c373b4262145b897d7a50ba182bb4fda9e01865",
+        "qa/p4_research/liquid_profile_driver.py": "7b9b893b1f24a203ef0668d932bbf6c09adfab2f",
+        "qa/p4_research/liquid_profile_stage.py": "ecb356303c4368936c58e1fa55bbb5b9d56dd8e6",
+        "tests/test_liquid_profile_driver.py": "6f32317580efcda92cadb3ccf3c720c77f097592",
+        "qa/p4_research/cpu_ab_gate.py": "4e6cba97a9f788c6d8ae93dd86471ae4772acddd",
+        "qa/p4_research/cpu_ab_probe.ps1": "5ee2478d029fbc5f589c06ea590f5a292e33d0cb",
+        "tests/test_cpu_ab_gate.py": "029d361fb59eae87fbd0100ba12cc78f61b44a20",
+        "qa/p4_research/cpu_ab_probe_control.py": "34abc8db1871cfb15603ab81a77f54a6679a9cff",
+        "qa/p4_research/cpu_ab_owned_probe.py": "32d189d24824ff757fb79af63aa0b136bdec1d3e",
+        "tests/test_cpu_ab_probe_control.py": "e6e6779405a64236e15b03bba73ef6729221cf24"
+      },
+      "synthetic_methods": [
+        37,
+        37
+      ],
+      "locally_compiled_exact_files": 9,
+      "source_assertions": [
+        11,
+        11
+      ],
+      "original_scorer_integration": "NOT_RUN",
+      "full_regression": "NOT_RUN",
+      "actual_windows_probe": "NOT_RUN",
+      "probe_identity": "EXPECTED_PACKAGE_BOUND_IN_SOURCE_ACTUAL_HOST_NOT_EVALUATED",
+      "probe_rights": "UNBOUND",
+      "execution": "DISARMED",
+      "disposition": "PARKED_INADMISSIBLE_OWNER_STOP_RULE",
+      "acceptance_credit": 0
     }
   },
   "operation": {
-    "id": "P4-CPU-AB-POWERSHELL-STATIC-INTAKE-20261201",
+    "id": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
     "state": "RECONCILED",
-    "starting_sha": "5a3e245402f67a42959279cf276f64933568f313",
-    "scope": "Read-only exact supplied PowerShell ZIP inspection and text checkpoint",
+    "starting_sha": "a54493807e318b6584d4e5368d98c338459719b1",
+    "scope": "Final finite source-only CPU A/B preparation and selected synthetic tests, disarmed binding and park",
     "intended_paths": [
       "AGENTS.md",
       "CONTINUATION_STATE.json",
-      "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md"
+      "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+      "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
-      "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
+      "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
+      "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
     },
-    "expected_evidence": "Exact publisher pin, bounded full package member inventory, core host imports and notices, no execution",
-    "recovery": "Read exact receipt and live state; no remote acquisition or consumed authority replay.",
+    "expected_evidence": "Exact candidate and source pins, package/lifecycle/output and driver fixtures, no execution; terminal stop if inadmissible",
+    "recovery": "Inspect exact live state, candidate and receipt before action. CPU route parked, no prior approvals replayed, no further diagnostics/activation without explicit new owner decision.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-CPU-AB-CONSOLIDATED-READINESS-REVIEW-20261201",
-    "outcome": "POWERSHELL_PACKAGE_STATIC_PASS_INSTALLED_TOOL_AND_LIFECYCLE_ADMISSION_HELD",
+    "prior_operation": "P4-CPU-AB-POWERSHELL-STATIC-INTAKE-20261201",
+    "outcome": "SOURCE_PREPARED_37_SELECTED_TESTS_PASS_CPU_ROUTE_PARKED_INADMISSIBLE",
     "receipt": {
-      "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
-      "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
+      "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+      "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
     }
   },
   "authority": {
@@ -3541,6 +3616,10 @@
       {
         "sha": "5bddb0047820c8b1aebb1c0aaa6d105011b3f1df",
         "scope": "Disarmed corrected CPU A/B candidate; cross-profile prompt token-count parity regression; 19/19 limited synthetic tests; exact probe and execution held"
+      },
+      {
+        "sha": "324f7255e0d9168d3f5b863c38c48ef607eb7e06",
+        "scope": "Final disarmed CPU A/B exact installed-package and owned probe source; 37 selected synthetic tests passed, nine compiled local Python blobs; original scorer test and native admission held; parked under owner stop rule"
       }
     ]
   },
@@ -3556,13 +3635,19 @@
     "Owner-supplied b12864 archive static PASS; all 14 CPU variants and same static closure verified; actual host compatibility, loader, rights/production and performance held.",
     "CPU A/B candidate prepared, exact gate synthetic 5/5 only; remaining full source/test review, independently established PowerShell/.NET tool identity/use rights, actual target CPU/OS compatibility and exact one-use authority held. Independent native safety/physical and all acceptance requirements unchanged.",
     "CPU A/B readiness: narrow cross-profile token-count defect corrected; 19/19 limited synthetic checks. Exact PowerShell installed executable/dependency rights and probe lifecycle/output admission, actual CPU/OS and remaining integration verification held; no native authority.",
-    "PowerShell exact package inventory verified; actual host installed match, probe bounded lifetime/output/settlement, integrated tests and separate activation authority remain held. No further speculative package acquisition; finite prepare or park CPU route."
+    "PowerShell exact package inventory verified; actual host installed match, probe bounded lifetime/output/settlement, integrated tests and separate activation authority remain held. No further speculative package acquisition; finite prepare or park CPU route.",
+    "Final CPU A/B finite preparation terminal PARKED: 37 selected synthetic tests passed; original scorer integration not run, actual installed probe/rights/Windows ABI/capabilities unverified. No performance evidence or acceptance credit. No further CPU diagnostics/downloads/activation solicitation under explicit stop rule."
   ],
   "context": {
     "protocol": {
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
+        "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
@@ -3646,6 +3731,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+        "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
+      },
+      {
+        "path": "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "b36b130c4abe168c5f06bac981b92536b1b419f5"
+      },
       {
         "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
         "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
