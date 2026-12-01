@@ -6,61 +6,74 @@
   },
   "checkpoint": {
     "operation_id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "parent_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
-    "previous_snapshot_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
-    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
-    "state": "PREPARED"
+    "parent_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+    "previous_snapshot_sha": "767e14f09a32c478765bd0f6c647c417032394d3",
+    "scope": "Promoted exact deterministic-first registry integration source; scoped synthetic tests passed, full app regression held.",
+    "state": "RECONCILED"
   },
   "product": {
-    "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
-    "scope": "Exact integrated corrected C5 source projection, scoped development/source acceptance via owner-approved reconciled candidate evidence. No new CI at promoted SHA, no native/physical/production/release acceptance.",
+    "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+    "scope": "Scoped development-branch hybrid registry source integration; seven isolated registry and five extracted direct HTTP-handler methods passed; full backend/owned route/native/acceptance/release not established.",
     "verification": [],
     "source_candidate": {
-      "sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
-      "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+      "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+      "tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
       "receipt": {
-        "path": "docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json",
-        "blob_sha": "12f29ac2e9bb61909e007450c7a2be6bff7fdcec"
+        "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+        "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
       }
     },
-    "accepted_evidence": {
-      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
-      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
-    },
     "previous_integrated_baseline": {
-      "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
-      "scope": "Latest integrated product source-only verification; full dependency-consuming regression deferred, not broad or native acceptance.",
-      "verification": [
-        {
-          "run_id": 46049494187,
-          "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
-          "status": "SUCCESS",
-          "scope": "P2 3/3 built-in Node source contracts; full regression deferred"
-        },
-        {
-          "run_id": 46049494186,
-          "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
-          "status": "SUCCESS",
-          "scope": "P4 12/12 original standard-library unittest source contracts; full regression deferred"
+      "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+      "scope": "Exact integrated corrected C5 source projection, scoped development/source acceptance via owner-approved reconciled candidate evidence. No new CI at promoted SHA, no native/physical/production/release acceptance.",
+      "verification": [],
+      "source_candidate": {
+        "sha": "be39fee1726bea24a15eb94cbbae275434373c2b",
+        "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+        "receipt": {
+          "path": "docs/C5_CORRECTED_PROMOTION_AND_CLOSURE_2026-11-30.json",
+          "blob_sha": "12f29ac2e9bb61909e007450c7a2be6bff7fdcec"
         }
-      ],
-      "prior_broad_baseline": {
-        "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
-        "scope": "Latest verified P2/P4 ordinary source/synthetic baseline; not Windows desktop compilation or native acceptance",
+      },
+      "accepted_evidence": {
+        "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+        "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+      },
+      "previous_integrated_baseline": {
+        "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
+        "scope": "Latest integrated product source-only verification; full dependency-consuming regression deferred, not broad or native acceptance.",
         "verification": [
           {
-            "run_id": 46008752167,
-            "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
+            "run_id": 46049494187,
+            "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
             "status": "SUCCESS",
-            "scope": "P2 report safety, standalone writer, actual production frontend build"
+            "scope": "P2 3/3 built-in Node source contracts; full regression deferred"
           },
           {
-            "run_id": 46008752135,
-            "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
+            "run_id": 46049494186,
+            "sha": "afcb3d614ce42a419191b6d20b3c9fe39b35c830",
             "status": "SUCCESS",
-            "scope": "P4 source/synthetic, Windows storage object compile and synthetic engine lifecycle, disposable browser; native preservation collector skipped"
+            "scope": "P4 12/12 original standard-library unittest source contracts; full regression deferred"
           }
-        ]
+        ],
+        "prior_broad_baseline": {
+          "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
+          "scope": "Latest verified P2/P4 ordinary source/synthetic baseline; not Windows desktop compilation or native acceptance",
+          "verification": [
+            {
+              "run_id": 46008752167,
+              "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
+              "status": "SUCCESS",
+              "scope": "P2 report safety, standalone writer, actual production frontend build"
+            },
+            {
+              "run_id": 46008752135,
+              "sha": "c5f4bd8b9737e62de5010ee483f3405f2809cc4b",
+              "status": "SUCCESS",
+              "scope": "P4 source/synthetic, Windows storage object compile and synthetic engine lifecycle, disposable browser; native preservation collector skipped"
+            }
+          ]
+        }
       }
     }
   },
@@ -143,15 +156,19 @@
   },
   "task": {
     "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "status": "PREPARED",
+    "status": "BLOCKED",
     "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
-    "blocker": null,
-    "next_action_kind": "IMPLEMENT",
-    "next_action": "Integrate deterministic intent grammar into existing verified local-answer registry and test existing and new query contracts, including real HTTP test source where executable.",
+    "blocker": "Complete exact backend checkout and approved dependencies unavailable to local isolated test environment; two compiled full-app HTTP methods and existing full regression not executed. Native and CPU routes remain parked.",
+    "next_action_kind": "MISSING_ACCESS",
+    "next_action": "Run the actual HybridHTTPTests and existing verified-answer regression on the pinned integrated product source in the established disposable full-backend test profile. No owner data, new model/native execution, paid CI, or unapproved hosted activation.",
     "after": [
-      "Broader route validation as needed; no new native or phase authority."
+      "Reconcile actual full application results before broader integration or acceptance claims."
     ],
     "read": [
+      {
+        "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+        "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
@@ -656,7 +673,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
+      "current_scope": "Exact finite hybrid source integration and generated-fixture validation; full app regression requires pinned disposable backend environment. No native/model/CPU/installer, acceptance or phase advancement.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -676,7 +693,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HYBRID_PRODUCT_INTEGRATION_EXPLICITLY_AUTHORISED_CPU_PARKED",
+      "current_disposition": "HYBRID_PRODUCT_REGISTRY_SOURCE_PROMOTED_FULL_APP_VALIDATION_PENDING_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3198,11 +3215,41 @@
       "native": "NOT_RUN",
       "ci": "NOT_RUN",
       "acceptance_credit": 0
+    },
+    "hybrid_product_integration": {
+      "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+      "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa",
+      "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+      "source_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+      "source_blobs": {
+        "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79",
+        "tests/test_p4_hybrid_integration.py": "e2019105532314c70bd198433db0349f23b5881b",
+        "backend/main.py": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+        "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
+        "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
+      },
+      "registry_methods": [
+        7,
+        7
+      ],
+      "isolated_direct_handler_methods": [
+        5,
+        5
+      ],
+      "full_application_methods": {
+        "prepared": 2,
+        "executed": 0,
+        "status": "NOT_RUN"
+      },
+      "model_calls": 0,
+      "native": "NOT_RUN",
+      "ci": "NOT_RUN",
+      "acceptance_credit": 0
     }
   },
   "operation": {
     "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
     "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
     "intended_paths": [
@@ -3219,8 +3266,16 @@
     },
     "expected_evidence": "Exact source delta, synthetic analytical and request-path regression; report unavailable full integration separately.",
     "recovery": "Reconcile exact candidate and test evidence; non-force expected-HEAD publication only; no native or approval replay.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
+    "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+    "candidate_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+    "candidate_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+    "receipt": {
+      "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+      "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
+    },
+    "outcome": "HYBRID_PRODUCT_SOURCE_INTEGRATED_7_REGISTRY_AND_5_ISOLATED_HANDLER_TESTS_PASS_FULL_APP_REGRESSION_PENDING"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3969,7 +4024,8 @@
     "CSI-4 exact compact quality screen synthetic 8/8 with supplied responses only. Actual proposal quality, tokens, latency/memory and full driver/host/rights activation remain unverified; CPU parked, no native authority.",
     "Final CSI-4 selected real-driver/transport synthetic integration passed; actual model accuracy, actual host/publisher metadata and independent egress/physical acceptance unverified. Exact proposed workflow disabled in docs, separate one-use owner rights/R0 and live activation checks held. No further preparation cycle.",
     "CSI-4 terminal actual native compact quality: exact 2/8, four semantic mismatches, two schema/policy refusals; all eight completed, 17/17 synthetic, source binding 23/23. No actual tool executions or acceptance credit. Owned settlement and scratch disposal observed; independent egress/settlement, physical 8 GB and production/redistribution not evaluated. One-use consumed; no retry or new preparation.",
-    "Hybrid deterministic-first candidate: 13/13 selected local synthetic tests, 10 numerical goldens, no model calls. Exact quoted limited grammar only; explicit supplied steps, no autonomous decomposition, durable persistence, real host scope/lease or live route regression. Product baseline and all acceptance gates unchanged; CPU/native routes parked."
+    "Hybrid deterministic-first candidate: 13/13 selected local synthetic tests, 10 numerical goldens, no model calls. Exact quoted limited grammar only; explicit supplied steps, no autonomous decomposition, durable persistence, real host scope/lease or live route regression. Product baseline and all acceptance gates unchanged; CPU/native routes parked.",
+    "Hybrid product source integrated: 7/7 isolated registry and 5/5 isolated exact direct-handler tests passed. Two full-app methods compiled but not run; actual auth/storage/owned route and broader regression remain unproven. No general natural-language, multi-step controller or native model qualification; official score unchanged."
   ],
   "context": {
     "protocol": {
@@ -4094,6 +4150,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+        "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
+      },
       {
         "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
         "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"

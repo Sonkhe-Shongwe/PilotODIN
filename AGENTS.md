@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Owner-authorised hybrid product integration](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-hybrid-product-integration) prepared; prior [bounded source receipt](docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md) retained. CPU parked; no native/model acquisition, installer, acceptance or phase changes. Read live state for exact scope.
+**Current routing:** [Hybrid product integration receipt](docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md): exact development source 4a6ba50 integrated into verified local analytical registry; 7/7 isolated registry and 5/5 isolated direct-handler methods passed. Two full-application methods compiled, not run; next is actual full backend disposable regression, complete checkout/access held. Prior QA and CSI-4 native failure retained. CPU parked; no native/model acquisition, paid CI, installer, acceptance or phase advance. Read live state for exact scope.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
