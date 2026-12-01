@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-V21-NATIVE-NOTICE-SIMULATION-20261201",
-    "parent_sha": "1763396986129b7b7445ffd9d5e60efc4f19f5ca",
-    "previous_snapshot_sha": "1763396986129b7b7445ffd9d5e60efc4f19f5ca",
-    "scope": "Reconcile successful bounded recovery and prepare combined read-only notice review and offline simulation.",
+    "operation_id": "P4-WSL-V21-APT-DIAGNOSTIC-20261201",
+    "parent_sha": "5c1e52024eb76037b0f5bb510629c89652a99b6c",
+    "previous_snapshot_sha": "5c1e52024eb76037b0f5bb510629c89652a99b6c",
+    "scope": "Reconcile notice collection and solver stop; prepare targeted read-only diagnostic.",
     "state": "PREPARED"
   },
   "product": {
@@ -167,12 +167,12 @@
     }
   },
   "task": {
-    "id": "P4-WSL-V21-NATIVE-NOTICE-SIMULATION-20261201",
+    "id": "P4-WSL-V21-APT-DIAGNOSTIC-20261201",
     "status": "PREPARED",
-    "scope": "One owner-invoked read-only Ubuntu-24.04 review of all 60 retained archive identities, full unique notice texts and notice links, installed gcc-14-base notice and ownership, exact installed baseline and apt-get -s --no-download --no-remove --no-install-recommends local archive simulation. Verify unchanged installed inventory; no sudo, new transfer, actual install, private inventory publication or acceptance change. Existing exact installation authority unchanged; source static review only.",
-    "blocker": "Full notice contents and external target review; exact real Ubuntu APT simulation evidence outstanding.",
+    "scope": "Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication.",
+    "blocker": "APT exit 100, detailed cause unknown; exact simulation and privileged transaction binding outstanding.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner invokes exact read-only review script and submits complete JSON; review notices and solver, then bind offline installation within existing scope.",
+    "next_action": "Owner runs targeted read-only solver diagnostic; reconcile detailed output before installation.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,7 +180,15 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "da1141fb7bdef9a38b0901e394b682dbc8cef42d"
+        "blob_sha": "34bf1d775c4fd47c719e846616ab26ee14b84005"
+      },
+      {
+        "path": "docs/WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json",
+        "blob_sha": "520924282ecf3bba8c32bc4fe07bb9922a3a5d46"
+      },
+      {
+        "path": "tools/wsl_apt_diagnostic.py",
+        "blob_sha": "00c6ba8ff075ce904622f8d87146524d240d77e5"
       },
       {
         "path": "docs/WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json",
@@ -306,7 +314,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "d46818a425ae0e214cbac9a9a28b5dc2a174b218"
+        "blob_sha": "3aa3d8fd29241b9f42c113dec10dc765149d56c5"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -667,7 +675,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Recovery consumed PASS. Read-only exact notice review and simulation only; no new transfers or privileged installation. Existing installation authority unchanged.",
+      "current_scope": "Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -687,7 +695,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "V21_NATIVE_RECOVERY_PASS_NOTICE_SIMULATION_PREPARED",
+      "current_disposition": "V21_NOTICE_COLLECTED_APT_STOP_DIAGNOSTIC_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3792,7 +3800,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "V21_NATIVE_RECOVERY_PASS_NOTICE_SIMULATION_PREPARED",
+      "status": "V21_NOTICE_COLLECTED_APT_STOP_DIAGNOSTIC_PREPARED",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3800,7 +3808,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "da1141fb7bdef9a38b0901e394b682dbc8cef42d"
+        "blob_sha": "34bf1d775c4fd47c719e846616ab26ee14b84005"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3872,7 +3880,7 @@
           11,
           11
         ],
-        "native_toolchain": "INSTALLATION_HELD_NOTICE_SIMULATION",
+        "native_toolchain": "HELD_APT_EXIT_100",
         "native_plan": "PASS_OWNER_REPORTED_METADATA_ONLY",
         "native_archives": "PASS_OWNER_REPORTED_60_OF_60",
         "recovery_core": [
@@ -3892,7 +3900,7 @@
           11
         ],
         "recovery_readiness": "EXACT_PLAN_MATCH_60_OF_60_AUTHORISED",
-        "native_notices": "INVENTORY_ONLY_FULL_REVIEW_PENDING"
+        "native_notices": "FULL_30_TEXTS_HASH_MATCH_INTERNAL_USE_ONLY"
       },
       "milestones": [
         3,
@@ -4137,32 +4145,43 @@
             "path": "tools/wsl_native_notice_simulation.py",
             "blob_sha": "e3ff5b400012ea074814b4e98e651025fd1e4b74"
           },
-          "status": "PREPARED_STATIC_REVIEW_ONLY"
+          "status": "NOTICE_COLLECTED_APT_EXIT_100",
+          "receipt": {
+            "path": "docs/WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json",
+            "blob_sha": "520924282ecf3bba8c32bc4fe07bb9922a3a5d46"
+          }
+        },
+        "apt_diagnostic": {
+          "id": "P4-WSL-V21-APT-DIAGNOSTIC-20261201",
+          "script": {
+            "path": "tools/wsl_apt_diagnostic.py",
+            "blob_sha": "00c6ba8ff075ce904622f8d87146524d240d77e5"
+          },
+          "status": "PREPARED_STATIC_ONLY"
         }
       }
     }
   },
   "operation": {
-    "id": "P4-WSL-V21-NATIVE-NOTICE-SIMULATION-20261201",
+    "id": "P4-WSL-V21-APT-DIAGNOSTIC-20261201",
     "state": "PREPARED",
-    "starting_sha": "1763396986129b7b7445ffd9d5e60efc4f19f5ca",
-    "scope": "One owner-invoked read-only Ubuntu-24.04 review of all 60 retained archive identities, full unique notice texts and notice links, installed gcc-14-base notice and ownership, exact installed baseline and apt-get -s --no-download --no-remove --no-install-recommends local archive simulation. Verify unchanged installed inventory; no sudo, new transfer, actual install, private inventory publication or acceptance change. Existing exact installation authority unchanged; source static review only.",
+    "starting_sha": "5c1e52024eb76037b0f5bb510629c89652a99b6c",
+    "scope": "Read-only nonroot Ubuntu-24.04 exact local archive APT simulation with detailed diagnostics; try existing system configuration then original private signed index if needed, no update, download, sudo or installation. Verify unchanged installed inventory and exact package set. No unrelated inventory publication.",
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "blob_sha": "d0edd9a9fec9a8d247bd4b88b48ea141c5c6543b",
       "anchor": "1-december-2026--owner-authorises-exact-ubuntu-2404-native-toolchain-transaction"
     },
     "intended_paths": [
-      "tools/wsl_native_notice_simulation.py",
-      "docs/WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json",
+      "tools/wsl_apt_diagnostic.py",
+      "docs/WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json",
       "AGENTS.md",
       "docs/DEV_BRIDGE_WSL_CURRENT.md",
       "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "Full 29 unique archive notice texts, external gcc-14-base notice, exact APT simulation event set or bounded STOP; no install.",
-    "recovery": "Read-only review; preserve any output; reconcile before privileged operation.",
+    "expected_evidence": "Exact simulation PASS or bounded solver diagnostics; unchanged inventory.",
+    "recovery": "Read-only diagnostic; reconcile before actual installation.",
     "reconcile_before_retry": true
   },
   "authority": {
@@ -5210,6 +5229,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json",
+        "blob_sha": "520924282ecf3bba8c32bc4fe07bb9922a3a5d46"
+      },
+      {
         "path": "docs/WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json",
         "blob_sha": "4eccd5ce46815066be22611d3495e1a6749488ff"
       },
@@ -5275,7 +5298,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "da1141fb7bdef9a38b0901e394b682dbc8cef42d"
+        "blob_sha": "34bf1d775c4fd47c719e846616ab26ee14b84005"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -5295,7 +5318,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "d46818a425ae0e214cbac9a9a28b5dc2a174b218"
+        "blob_sha": "3aa3d8fd29241b9f42c113dec10dc765149d56c5"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
