@@ -5,15 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
-    "parent_sha": "034085df940f55b63477c80648bb28790f9915c8",
-    "previous_snapshot_sha": "034085df940f55b63477c80648bb28790f9915c8",
-    "scope": "Exact level-4 trace correction verified 22/22; synthetic workflow consumed/disarmed; native held",
-    "state": "RECONCILED",
-    "receipt": {
-      "path": "docs/P4_LIA2_TRACE_VERBOSITY_CORRECTION_46598079980.md",
-      "blob_sha": "8a7fe8f2fbfc9b87379509d5a701a2e9502d8c56"
-    }
+    "operation_id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
+    "parent_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
+    "previous_snapshot_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
+    "scope": "Write-ahead exact trace-verbosity native one-use job; marker absent",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -147,16 +143,21 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "BLOCKED",
-    "scope": "Fixed level-4 trace verbosity correction complete; exact 22/22 source regression passed; actual native behavior not evaluated.",
-    "blocker": "Fresh explicit owner authority for a distinct bounded native experiment using exact level-4 candidate or owner decision to park; no retry or execution authority inferred.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision whether to run one new bounded native exploratory experiment using corrected exact candidate 8a2e0d2c5247f28d64256fd80983371d0f5b53d1 under unchanged prior finite limits, or park Liquid. No automatic retry, acquisition, native execution, product integration or phase advancement.",
+    "status": "PREPARED",
+    "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+    "blocker": null,
+    "next_action_kind": "ENGINEERING",
+    "next_action": "Activate only exact trace-verbosity native one-use marker at prepared HEAD, reconcile one job without retries.",
     "after": [
       "If expressly authorised, bind corrected candidate and fresh exact one-use activation under unchanged native limits, then reconcile actual result.",
       "LIA-3/4/5, Package D and phase advancement remain held."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
+        "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
+      },
       {
         "path": "docs/P4_LIA2_TRACE_VERBOSITY_CORRECTION_46598079980.md",
         "blob_sha": "8a7fe8f2fbfc9b87379509d5a701a2e9502d8c56"
@@ -1194,7 +1195,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Targeted level-4 correction and synthetic verification complete, consumed/disarmed. Native and unrelated holds unchanged.",
+      "current_scope": "One exact trace-verbosity native experiment authorised; all unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1214,7 +1215,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_TRACE_VERBOSITY_SOURCE_VERIFIED_NATIVE_DECISION_HELD",
+      "current_disposition": "LIA2_TRACE_NATIVE_ONCE_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -4281,49 +4282,38 @@
     }
   },
   "operation": {
-    "id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "1142fdcc644f6cb8f7e1ecba903604aea3568be2",
-    "scope": "One standard public ubuntu-24.04 source-only regression job attempt 1, max five minutes, 19 pins/compile and 22 tests; no native/acquisition/retries/expenditure.",
+    "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "115af70aa03facd1c457e6d2b4b21ff6ca31ae20",
+    "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
     "intended_paths": [
-      ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
-      "qa/p4_research/LIA2_TRACE_VERBOSITY_SYNTHETIC_ONE_USE_20261201.txt",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      ".github/workflows/p4-lia2-trace-native-profile-once.yml",
+      "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",
-      "anchor": "1-december-2026--owner-authorises-targeted-lia-2-trace-verbosity-correction"
+      "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
+      "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
     },
     "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
     "candidate_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
     "candidate_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
-    "approval_id": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201",
+    "bound_driver_blob": "20850ecfcb705445966969848a9d053b3502599e",
+    "approval_id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
     "workflow": {
-      "path": ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
-      "blob_sha": "7570e99728ae00f5aa1d518efa29db21e28d50ef"
+      "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
+      "blob_sha": "e1ce39c31038684ff254ae8b57b3bb74d88a4d35"
     },
     "marker": {
-      "path": "qa/p4_research/LIA2_TRACE_VERBOSITY_SYNTHETIC_ONE_USE_20261201.txt",
-      "blob_sha": "4f73697ce017fdf026821e56bca8ebc9ef2ed931"
+      "path": "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
+      "blob_sha": "80db1d2b04bf07c8f202572914b278c5f0645434"
     },
-    "expected_evidence": "19 pins/compile, disarm guards, 22 tests, terminal exact one-use synthetic result",
-    "recovery": "Verify actual marker/HEAD/run state before action; no replay; reconcile and disarm.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA2-VERBOSITY-CORRECTION-20261201",
-    "activation_parent": "8e80af26bac8e3226d2dfbef601c6d5b4749d8a3",
-    "activation_sha": "034085df940f55b63477c80648bb28790f9915c8",
-    "run_id": 46598079980,
-    "job_id": 142472109377,
-    "outcome": "EXACT_LEVEL4_TRACE_VERBOSITY_CORRECTION_22_OF_22_SOURCE_REGRESSION_PASS_CONSUMED_DISARMED",
-    "disarmed_workflow": {
-      "path": ".github/workflows/p4-lia2-trace-verbosity-synthetic-once.yml",
-      "blob_sha": "515e90600c700517d05065680579ab6bbf7a0b65"
-    },
-    "receipt": {
-      "path": "docs/P4_LIA2_TRACE_VERBOSITY_CORRECTION_46598079980.md",
-      "blob_sha": "8a7fe8f2fbfc9b87379509d5a701a2e9502d8c56"
-    }
+    "expected_evidence": "One exact activation, one attempt 1 terminal job, bounded redacted native profile receipt or actual failure, consumed/disarmed, zero automatic acceptance credit",
+    "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay or retry; reconcile and disarm after terminal observation.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4350,6 +4340,28 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
+        "state": "APPROVED",
+        "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+        "source_tree": "71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5",
+        "bound_driver_blob": "20850ecfcb705445966969848a9d053b3502599e",
+        "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
+          "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
+        },
+        "workflow": {
+          "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
+          "blob_sha": "e1ce39c31038684ff254ae8b57b3bb74d88a4d35"
+        },
+        "marker": {
+          "path": "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
+          "blob_sha": "80db1d2b04bf07c8f202572914b278c5f0645434"
+        },
+        "reconcile_before_retry": false
       }
     ],
     "consumed_disarmed_count": 117,
@@ -5009,6 +5021,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
+        "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a817eea4fe242ff52b1f77952f0061216364e6df",

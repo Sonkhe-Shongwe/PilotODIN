@@ -1,0 +1,95 @@
+name: P4 LIA2 trace native exploratory profile once
+on:
+  push:
+    branches:
+      - feature/live-dev-workspace-20261023
+    paths:
+      - 'qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt'
+permissions:
+  contents: read
+concurrency:
+  group: pilotodin-lia2-trace-native-profile-once-20261201
+  cancel-in-progress: false
+jobs:
+  native-exploratory-profile:
+    if: ${{ github.run_attempt == 1 && github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Checkout exact isolated source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '8a2e0d2c5247f28d64256fd80983371d0f5b53d1'
+          persist-credentials: false
+          fetch-depth: 1
+          submodules: false
+          lfs: false
+      - name: Verify source and execute one bounded exploratory comparison
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import platform
+          def need(ok, code):
+              if not ok: raise SystemExit(code)
+          need(os.name == 'nt' and sys.version_info >= (3,11) and sys.maxsize > 2**32, 'HOST')
+          need(os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_RUN_ATTEMPT') == '1' and os.environ.get('GITHUB_REPOSITORY') == 'Sonkhe-Shongwe/PilotODIN' and os.environ.get('GITHUB_REF') == 'refs/heads/feature/live-dev-workspace-20261023' and os.environ.get('RUNNER_OS') == 'Windows' and os.environ.get('RUNNER_ARCH') == 'X64', 'ONE_USE_HOST')
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          need(Path.cwd().resolve() == root, 'CHECKOUT_ROOT')
+          need(subprocess.check_output(['git','rev-parse','HEAD'], cwd=root, text=True).strip() == '8a2e0d2c5247f28d64256fd80983371d0f5b53d1', 'SOURCE_HEAD')
+          need(subprocess.check_output(['git','rev-parse','HEAD^{tree}'], cwd=root, text=True).strip() == '71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5', 'SOURCE_TREE')
+          need(not subprocess.check_output(['git','status','--porcelain'], cwd=root, text=True).strip(), 'DIRTY_CHECKOUT')
+          pins = {
+              'qa/p4_research/liquid_harness.py': '821cd3e0ca5655ea90e423a2b4681420b72871b4',
+              'qa/p4_research/liquid_cleanup.py': '348ab73b54901ac05d4569ce84779050765c8e4a',
+              'tests/test_liquid_harness.py': 'd9749dd8a282bf255cc727ff4d028a400d3b45b1',
+              'qa/p4_research/liquid_host.py': 'ba3cb7219744c30ecbadeed934b90a8136407137',
+              'qa/p4_research/liquid_driver.py': '4cc72f160866a36f015d54cffbb4d06282bd42ee',
+              'qa/p4_research/liquid_stage.py': 'ac78e75a50b265726f30f8a3d56f5b3c9cca5c70',
+              'qa/p4_research/dla_stage1_contract.py': '3ddd48e82355975c7344119c4cd3e0692e1b2805',
+              'qa/p4_research/dev_ai_01_diagnostics.py': '9d664f29f3e9fb0158c63db42e41cf43a0a64ba0',
+              'desktop/verify_live_bundled_inference.py': '3fbad000075d338a91a41829642a658a385b2979',
+              'desktop/offline_analytics_cases.py': '4b2e3e7a2733b60506df5f2d252506e9eafd400f',
+              'qa/p4_research/dla_v2_contract.py': '696dc59e4a03b300edbbfbd9814dec4e12223409',
+              'desktop/verify_inference_assets.py': 'ca74928616b07bd3e603713983b8f6a666536333',
+              'tools/c5_archive_preflight.py': '0f5b2d16b2b406f30dc87100594e1b400714e974',
+              'tools/build_input_preflight.py': '7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b',
+              'qa/p4_research/liquid_profile.py': '4216722199c5424fceee28f0b93f25f783f4f718',
+              'tests/test_liquid_profile.py': '3a88aeb9c2a08e2199ef4e2730c855ab2dfc15c4',
+              'qa/p4_research/liquid_profile_driver.py': '8f44ff186a757e998a0d9e9a24e68e67c1a4a478',
+              'qa/p4_research/liquid_profile_stage.py': '7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220',
+              'tests/test_liquid_profile_driver.py': '347805ab14ddf3771f1b847155b3a5bb7f73e034',
+          }
+          def blob(raw):
+              return hashlib.sha1(b'blob '+str(len(raw)).encode('ascii')+b'\0'+raw).hexdigest()
+          for name, expected in pins.items():
+              path = root/name
+              need(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root), 'SOURCE_PATH')
+              raw = path.read_bytes()
+              need(blob(raw) == expected or blob(raw.replace(b'\r\n',b'\n')) == expected, 'SOURCE_BLOB')
+              compile(raw,name,'exec')
+          driver = root/'qa/p4_research/liquid_profile_driver.py'
+          raw = driver.read_bytes().replace(b'\r\n',b'\n')
+          need(blob(raw) == pins['qa/p4_research/liquid_profile_driver.py'], 'DRIVER_CANONICAL')
+          need(raw.count(b'EXECUTION_BOUND = False\n') == raw.count(b'APPROVED_NOTICES = {}\n') == raw.count(b'ALLOW_B_AFTER_INACTIVITY = False\n') == 1,'BINDING_PREIMAGE')
+          changed = raw.replace(b'EXECUTION_BOUND = False\n',b'EXECUTION_BOUND = True\n').replace(b'APPROVED_NOTICES = {}\n',b"APPROVED_NOTICES = {'LICENSE': '5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b'}\n")
+          need(blob(changed) == '20850ecfcb705445966969848a9d053b3502599e', 'BOUND_BLOB')
+          compile(changed,str(driver),'exec')
+          driver.write_bytes(changed)
+          need(blob(driver.read_bytes()) == '20850ecfcb705445966969848a9d053b3502599e', 'BOUND_READBACK')
+          sys.path[:0] = [str(root),str(root/'desktop')]
+          from qa.p4_research import liquid_profile_driver as d, liquid_driver as strict
+          need(Path(d.__file__).resolve() == driver.resolve() and d.EXECUTION_BOUND is True and d.APPROVED_NOTICES == d.EXPECTED_NOTICES and d.ALLOW_B_AFTER_INACTIVITY is False,'BOUND_MODULE')
+          need(strict.EXECUTION_BOUND is False and strict.APPROVED_NOTICES == {}, 'STRICT_DISARM')
+          print('LIA2_NATIVE_SOURCE_BINDING=19/19',flush=True)
+          print('LIA2_NATIVE_BOUND_DRIVER=20850ecfcb705445966969848a9d053b3502599e',flush=True)
+          print('LIA2_STRICT_DISARM_AND_NO_B_AFTER_TIMEOUT=CONFIRMED',flush=True)
+          print('CPYTHON_VERSION='+platform.python_version(),flush=True)
+          raise SystemExit(d.main())
+          '@ | python -I -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
