@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "parent_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
-    "previous_snapshot_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
-    "scope": "Terminal corrective run reconciliation and focused owner-requested documentation audit; no product/source/acceptance change or new execution.",
-    "state": "RECONCILED"
+    "operation_id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+    "parent_sha": "d49ac0eebf2badd3b1fe8240c55ea9035667a997",
+    "previous_snapshot_sha": "d49ac0eebf2badd3b1fe8240c55ea9035667a997",
+    "scope": "Prepared owner-local exact synthetic development validation runner and write-ahead routing; no execution or product/acceptance change.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -167,19 +167,28 @@
     }
   },
   "task": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
     "status": "BLOCKED",
-    "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-    "blocker": "Corrective validation failed during direct official APT package archive transfer (curl exit 28, COMMAND_FAILED_22) after signed index/metadata checks. All 72 planned checks not reached. Corrected fixture remains unverified; no retry or promotion authorised.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review a reliable admissible dependency-delivery or owner-local validation route for the exact corrected persistent candidate under fresh scoped authority. No blind replay; finish qualifying validation and review promotion before broader optimisation/adaptive work.",
+    "scope": "One owner-invoked isolated Windows synthetic development attempt on exact corrected candidate using existing reviewed C5 graph and archive/notice/metadata/native dependency checks; retain previous Stage A 19/19 as historical; run original 53 selected nodes. No dependency acquisition or installation, no hosted run, no native product/model/CPU/installer, real projects, phase/acceptance changes or promotion. R0 target; no repeat after marker.",
+    "blocker": "Owner-local execution and bounded receipt not available in this session. Existing local C5 environment and exact candidate must pass all checks; no substitution for Linux acceptance.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Owner invokes the prepared local runner once from a clean active checkout after exact candidate fetch if missing; reconcile bounded terminal output and group/admission receipts. No retry, hosted activation or promotion before receipt and separate disposition.",
     "after": [
-      "Preserve current implementation and previous evidence; native/model/CPU/installer and phase holds unchanged."
+      "Review actual owner-local 53-node result and any exact failure witness; preserve previous Linux failures and historical Stage A evidence.",
+      "Determine admissible qualifying Linux validation and promotion disposition only under applicable fresh authority; no native/model/CPU/installer or phase changes."
     ],
     "read": [
       {
+        "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
+        "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
+      },
+      {
+        "path": "tools/p4_persistent_local.py",
+        "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
+      },
+      {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927"
+        "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99"
       },
       {
         "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
@@ -205,6 +214,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
         "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+        "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -565,7 +579,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner-requested focused documentation audit and terminal reconciliation completed. No new execution, preparation, acquisition, retry, promotion, native/model/CPU, installer, acceptance or phase advance without applicable authority.",
+      "current_scope": "Owner-local persistent validation preparation only; one owner-invoked isolated Windows synthetic attempt under narrow scope, no agent device access or hosted retry, native/model/CPU, installer, acceptance, promotion or phase advance.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -585,7 +599,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_CORRECTIVE_PREFLIGHT_FAILED_CONSUMED_DISARMED_DOCUMENTATION_AUDITED",
+      "current_disposition": "OWNER_LOCAL_PERSISTENT_VALIDATION_PREPARED_AWAIT_RECEIPT",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3535,73 +3549,91 @@
     },
     "intelligence_workstream": {
       "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927",
+      "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99",
       "scope": "Provisional operational milestone tracker, not official acceptance or execution authority",
       "milestones": [
         3,
         5
       ],
       "proposed_optimisation": "PLANNING_ONLY"
+    },
+    "persistent_owner_local_validation": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+      "source_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+      "runner": {
+        "path": "tools/p4_persistent_local.py",
+        "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
+      },
+      "binding": {
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+      },
+      "scope": "One owner-invoked isolated Windows synthetic development attempt on exact corrected candidate using existing reviewed C5 graph and archive/notice/metadata/native dependency checks; retain previous Stage A 19/19 as historical; run original 53 selected nodes. No dependency acquisition or installation, no hosted run, no native product/model/CPU/installer, real projects, phase/acceptance changes or promotion. R0 target; no repeat after marker.",
+      "receipt": {
+        "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
+        "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
+      },
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+        "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
+      },
+      "checks": {
+        "backend": [
+          0,
+          53
+        ],
+        "historical_stage_a": [
+          19,
+          19
+        ],
+        "fresh_admission": "NOT_RUN",
+        "runner_pure_binding": [
+          4,
+          4
+        ],
+        "python_syntax": "PASS"
+      },
+      "promotion": "HELD",
+      "linux": "NOT_TESTED",
+      "acceptance_credit": 0,
+      "attempt": 1
     }
   },
   "operation": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
-    "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "prior_receipt": {
-      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
-      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
-    },
-    "candidate_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
-    "candidate_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+    "id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+    "state": "PREPARED",
+    "starting_sha": "d49ac0eebf2badd3b1fe8240c55ea9035667a997",
+    "scope": "One owner-invoked isolated Windows synthetic development attempt on exact corrected candidate using existing reviewed C5 graph and archive/notice/metadata/native dependency checks; retain previous Stage A 19/19 as historical; run original 53 selected nodes. No dependency acquisition or installation, no hosted run, no native product/model/CPU/installer, real projects, phase/acceptance changes or promotion. R0 target; no repeat after marker.",
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
-      "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+      "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+      "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
     },
     "intended_paths": [
+      "tools/p4_persistent_local.py",
+      "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
       "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "tests/test_p4_persistent_owned_http.py",
-      "qa/c5_managed_dev/persistent_failure_witness.py",
-      "docs/P4_PERSISTENT_CORRECTIVE_DRAFT_2026-12-01.yml.txt",
-      "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
-      "CONTINUATION_STATE.json",
+      "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
       "AGENTS.md",
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "One fresh attempt, 19 admission + 53 selected backend tests; exact safe failure witness if refused; retained prior frontend/planner/SQLite evidence only on unchanged pins.",
-    "recovery": "Reconcile exact binding and provider before any new action. No retry; disarm on terminal outcome.",
-    "reconcile_before_retry": false,
+    "expected_evidence": "One owner-local admission receipt, exact selected group collection/execution receipts and bounded failure or terminal 53/53 summary. Local development evidence only.",
+    "recovery": "Do not repeat after attempt marker. Reconcile owner output and preserved stage first; no hosted retry or candidate promotion. Prior corrective operation preserved at starting_sha and its exact failure receipt.",
+    "reconcile_before_retry": true,
     "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
-    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
-    "binding": {
-      "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
-      "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+    "source_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+    "runner": {
+      "path": "tools/p4_persistent_local.py",
+      "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
     },
-    "approval_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "activation_parent": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
-    "workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
-    },
-    "activation_message": "ci(p4): one approved persistent corrective regression [P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201]",
-    "activation_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
-    "run_id": 46665468469,
-    "job_id": 142706083083,
-    "provider_status": "completed",
-    "provider_updated_at": "2026-12-01T14:19:57Z",
-    "outcome": "FAIL_APT_DIRECT_ARCHIVE_CURL_28_BEFORE_72_CHECKS_CONSUMED_DISARMED",
-    "receipt": {
+    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+    "prior_receipt": {
       "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
       "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
     },
-    "disarmed_workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
-    }
+    "approval_id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3628,6 +3660,21 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+        "state": "APPROVED",
+        "scope": "One owner-invoked isolated Windows synthetic development attempt on exact corrected candidate using existing reviewed C5 graph and archive/notice/metadata/native dependency checks; retain previous Stage A 19/19 as historical; run original 53 selected nodes. No dependency acquisition or installation, no hosted run, no native product/model/CPU/installer, real projects, phase/acceptance changes or promotion. R0 target; no repeat after marker.",
+        "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+          "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
+        },
+        "reserved_operation": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+        "reconcile_before_retry": true,
+        "owner_invoked_only": true,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 123,
@@ -4378,6 +4425,11 @@
     "governance": [
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+        "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
         "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
       },
@@ -4520,12 +4572,16 @@
     ],
     "evidence": [
       {
+        "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
+        "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
+      },
+      {
         "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
         "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927"
+        "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
