@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**STOP; read-only recovery prepared:** [HarfBuzz build STOP](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json), preflight 40/40 PASS, native exit 1 at 12/40. Recovery worker `tools/wsl_pillow_native_recovery.py`, blob `38800ab3ed27b54ffd1c20587286ffe75b55ec57`. Preserve prior outputs; bridge 4/6.
+**STOP; independent diagnostic v2 prepared:** [First recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json), missing path unknown. Worker `tools/wsl_pillow_native_diagnostic_v2.py`, blob `c7046a93300b6c3154cca62480a6e4996ff07cd7`. Native HarfBuzz cause unresolved; no replay. Bridge 4/6.
 
 ## Actual owner-reported prerequisites
 
@@ -92,9 +92,13 @@ Resume proven unused portion of original exact Pillow input staging under existi
 
 Static review of all 35 distinct pinned portfile recipes and four tool recipe blob pins; no new full worker runtime test or parser test claimed. Linux `libiconv` and `pthread`/`pthreads` empty compatibility cases handled by pinned portfiles; `xcb-util-m4` installs macros but emits an empty copyright file, not a licence waiver. The worker reports all missing/empty notices for reconciliation, not admission. Native asset transport relies on standard pinned vcpkg recipe verification; no independent network restriction or byte/GET cap. The 7200s owner-local build cap and 12/8 GiB disk floors are local-specific engineering decisions, not hosted-job replacement. Original hosted source-build guards unchanged. On STOP preserve journals and no replay.
 
-## Native build reconciliation (current)
+## Native build reconciliation (first recovery attempted; STOP)
 
 [Owner failure receipt](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json). HarfBuzz configured successfully; Ninja install returned 1. Underlying compiler failure not yet visible, 11 earlier package positions observed but actual installed graph not verified. Read-only reconciliation of exact failed private native build: verify reserved/issued/preflight/exit markers and prior 40-entry graph; enumerate actual installed package/triplet core versions and features, incomplete and anomalous statuses, remaining entries and top-level cache file sizes. Extract bounded relevant HarfBuzz compiler/Ninja diagnostic lines from fixed build logs; current memory, swap, cgroup counters and disk space for context only, not historical OOM proof. No downloads, compiler invocation, package install, sudo, modification or replay. Preserve original journal and all staged sources/builder/native outputs; require exact corrective scope and authority before additional build. Static recovery worker only; owner syntax and runtime pending.
+
+## Native build independent diagnostic v2 (current)
+
+[First recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json). FileNotFoundError without path; no replay or download. Read-only independent probes of existing private native build journal, fixed HarfBuzz compiler output and stderr, exact package database and numeric update journal, cache listing, current memory/swap/cgroup and disk. Report missing paths individually and retain available diagnostics even when other probes fail. No subprocess execution, network, package install, native build, repair, sudo or modification. In-memory reconstruction of status/update records is provisional and must be reviewed before any resume. Preserve all original evidence and no replay. Pinned vcpkg source uses status updates during install; missing compacted status is a possibility, not a verified cause. Static review only; no runtime or tests claimed. Original native operation UNKNOWN.
 
 ## Clipboard convention
 

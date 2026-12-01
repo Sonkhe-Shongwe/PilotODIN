@@ -63,3 +63,6 @@ Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a4
 
 
 [Native build STOP](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json): exact preflight 40/40, HarfBuzz failure at 12/40. Read-only reconciliation prepared; no replay. Bridge 4/6, official/source scores unchanged.
+
+
+[Native recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json): FileNotFoundError, no replay/download. Independent read-only diagnostic v2 prepared; HarfBuzz cause and partial graph unresolved. No score change.
