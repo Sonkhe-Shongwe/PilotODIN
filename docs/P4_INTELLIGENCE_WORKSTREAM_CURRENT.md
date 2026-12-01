@@ -50,4 +50,4 @@ Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a4
 
 ### 1 December WSL update
 
-[Corrected native toolchain PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), exact 60-package delta and toolchain smoke verification. Bridge 4/6, official and source scores unchanged; [Pillow builder input staging](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json) prepared, not executed. All prior install attempts consumed. No Linux candidate validation or promotion yet.
+[Corrected native toolchain PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), exact 60-package delta and toolchain smoke verification. Bridge 4/6, official and source scores unchanged; [Pillow builder input staging](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json) stopped at WHEEL_METADATA; [read-only recovery prepared](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json). No reacquisition or build yet. All prior install attempts consumed. No Linux candidate validation or promotion yet.

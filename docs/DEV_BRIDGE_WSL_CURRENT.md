@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-PILLOW-INPUT-STAGING-20261201`. [Exact native transaction PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), 60/60, 16 tool/2 macro/2 compiler probes; bridge 4/6. [Pillow input-only staging preparation](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json), script `tools/wsl_pillow_inputs.py`, blob `8235eaf13c9242749594d2796913b34b4835f019`. Official 14/20 and source 15/17 unchanged.
+**STOP; read-only recovery prepared:** [Pillow staging STOP](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json), WHEEL_METADATA after archive hash verification. Worker `tools/wsl_pillow_input_recovery.py`, blob `f58a3e369c5962f837454f6622ab7a1d03dfb4c8`. Exact cached body/marker state unknown until recovery. No transfer or installation. Native toolchain PASS retained; bridge 4/6.
 
 ## Actual owner-reported prerequisites
 
@@ -66,9 +66,13 @@ One fresh owner-invoked protected offline Ubuntu-24.04 transaction for exact pre
 
 [Owner receipt](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json): protected simulation and exact hook PASS, 57 newly installed and three approved upgrades, zero removals or unrelated installed changes, clean dpkg audit, 16 tool/2 macro/2 compiler checks PASS. Both installation grants consumed; preserve both root-owned journals and all archive caches. No independent host attestation or application/acceptance claim. Bridge 4/6.
 
-## Pillow builder input staging (current)
+## Pillow builder input staging (attempted; STOP)
 
 One owner-invoked nonroot private WSL staging of five existing pinned builder wheels and pinned Linux vcpkg tool, reuse staged pip/packaging, and two shallow exact official Pillow/vcpkg Git checkouts; no install, execution of acquired inputs, native port acquisition, sudo or hosted run. Max seven direct archive HTTP requests including one release redirect, 19,125,384 accepted new archive-body bytes, two logical pinned Git fetches, 1800-second batch/180-second per-body/240-second per-Git command, 8 GiB free-space floor. Git transfer bytes not independently capped. Preserve private journal and original sources, inspect wheel metadata and notice inventory before later admission; no blind replay or redistribution. [Preparation](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json). Prior source pins reused; static source review only; owner syntax preflight required. Builder artifacts retained privately and not admitted for execution yet. Original hosted checks remain intact. Native port graph and local adapter must be bound before build.
+
+## Pillow input recovery (current)
+
+Owner-invoked read-only reconciliation of exact existing Pillow input staging journal, verify original hash-pinned bodies and markers, distinguish exact root distribution metadata from nested bundled metadata, determine unused transfers and source checkout state; no network, new package writes, install, sudo, native build or replay. Original recursive METADATA selection likely counted bundled distributions; exact owner archive not yet inspected. Corrected primary-root rule passed seven generated ZIP cases in container, not the complete recovery worker. No metadata or licence admission from tests alone. [STOP evidence](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json). Preserve existing archive bodies, all markers and original source trees. No additional acquisition until recovery proves custody and unused budget and applicable authority is bound.
 
 ## Clipboard convention
 

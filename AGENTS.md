@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Current route: [WSL v2](docs/DEV_BRIDGE_WSL_CURRENT.md), exact native install PASS (60 packages, 16 tool/2 macro/2 compiler probes), bridge 4/6. Next pinned Pillow builder input staging, no installation/build yet. All previous native attempts consumed; retain journals. [Intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) separate source, evidence and acceptance. Native/model/CPU and phase holds unchanged.
+**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Current route: [WSL v2](docs/DEV_BRIDGE_WSL_CURRENT.md), exact native install PASS (60 packages, 16 tool/2 macro/2 compiler probes), bridge 4/6. Pillow input staging STOP WHEEL_METADATA; exact read-only recovery prepared, no transfer replay or installation/build. All previous native attempts consumed; retain journals. [Intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) separate source, evidence and acceptance. Native/model/CPU and phase holds unchanged.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
