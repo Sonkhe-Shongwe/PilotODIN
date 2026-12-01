@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-CPU-BACKEND-AB-CONSOLIDATED-PREP-20261201",
-    "parent_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
-    "previous_snapshot_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
-    "scope": "Detached disarmed A/B source preparation and live state/receipt checkpoint; no execution/acceptance",
+    "operation_id": "P4-CPU-AB-CONSOLIDATED-READINESS-REVIEW-20261201",
+    "parent_sha": "3e64d28b73e848ded08b42eca4d6b0cb27d36e4f",
+    "previous_snapshot_sha": "3e64d28b73e848ded08b42eca4d6b0cb27d36e4f",
+    "scope": "Readiness review and detached narrow correction; exact probe admission held; no native/acceptance",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
-      "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
+      "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+      "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
     }
   },
   "product": {
@@ -146,17 +146,21 @@
     }
   },
   "task": {
-    "id": "P4-CPU-BACKEND-AB-REVIEW-AND-AUTHORITY",
+    "id": "P4-CPU-AB-PROBE-EXACT-ADMISSION",
     "status": "BLOCKED",
-    "scope": "Consolidated dormant A/B QA candidate prepared with five exact-blob synthetic CPU gate tests passed; full candidate regression and actual probe tool/host identity held. No activation or native authority.",
-    "blocker": "Consolidated exact candidate/source verification, independently reviewed PowerShell/.NET probe tool identity and use rights, exact one-use workflow binding and fresh owner execution authority. Actual CPU/OS state must pass before acquisition/launch.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review the finite disarmed candidate and remaining permitted source/synthetic verification, resolve exact trusted probe tool/runtime identity and bind one reviewed hosted execution scope separately. No native/CI/acquisition or activation inferred. Avoid standalone repeated diagnostic loops.",
+    "scope": "Consolidated readiness review completed to available evidence; cross-profile token-count drift corrected and 19 exact synthetic tests passed. Actual probe tool/runtime identity, bounded lifetime/output and remaining integrated source verification held; no activation authority.",
+    "blocker": "PowerShell 7.6.10 historical manifest and publisher package metadata verified, but independent exact installed pwsh/.NET dependency identities and rights unavailable; probe process descendant settlement/output bound not established; remaining driver/scorer integration suite not run.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Obtain independently verifiable existing exact probe tool/dependency evidence or new owner-supplied pinned PowerShell ZIP for authorised static inspection. Resolve probe trust/lifetime/output and remaining source tests together; bind exact one-use experiment only when admissible and separately authorised. No repeated remote acquisition, CI/native, owner device access or integration inferred.",
     "after": [
-      "After one approved same-model A/B produces measured evidence, consider compact structured planner quality.",
-      "Then model qualification and physical integration under existing gates."
+      "After exact admitted candidate and separate owner execution authority, one finite same-model A/B with fail-closed host gate.",
+      "After measured A/B, compact structured planner quality and qualification under existing gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+        "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
+      },
       {
         "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
         "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
@@ -573,7 +577,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner authorised finite consolidated A/B source preparation, now completed/held for review. No acquisition, CI/native, owner access, integration, phase advance or new approval inferred.",
+      "current_scope": "Owner agreed consolidated readiness review; narrow source-only token-count correction and synthetic checks completed. Exact probe admission held; no acquisition, CI/native, owner access, integration or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -593,7 +597,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "CPU_AB_DORMANT_SOURCE_PREPARED_FULL_REVIEW_AND_EXECUTION_HELD",
+      "current_disposition": "CPU_AB_REVIEW_CORRECTED_SOURCE_EXACT_PROBE_ADMISSION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -2735,32 +2739,84 @@
       "probe_tool_identity": "NOT_BOUND",
       "execution": "DISARMED",
       "acceptance_credit": 0
+    },
+    "cpu_ab_readiness": {
+      "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+      "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3",
+      "previous_candidate": "a09a73683fcbeb39f9d9c427be5898b8a332ce71",
+      "source_candidate": "5bddb0047820c8b1aebb1c0aaa6d105011b3f1df",
+      "source_tree": "2e81c03ff20585193c0aa74ce6d5875639e388d0",
+      "source_blobs": {
+        "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+        "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+        "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+        "qa/p4_research/liquid_host.py": "d1b8a06176f9677807b3d58022930cb0da2faf10",
+        "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+        "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+        "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+        "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+        "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+        "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+        "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+        "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+        "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+        "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "qa/p4_research/liquid_profile.py": "e13aed77dbe7b45eb2da893271144e75a3c70ac8",
+        "tests/test_liquid_profile.py": "3c373b4262145b897d7a50ba182bb4fda9e01865",
+        "qa/p4_research/liquid_profile_driver.py": "d033b96d6d972d0f7ff3edbfef7ade96e2736988",
+        "qa/p4_research/liquid_profile_stage.py": "ecb356303c4368936c58e1fa55bbb5b9d56dd8e6",
+        "tests/test_liquid_profile_driver.py": "5c69ab542bdd256cd33c8f9a9be5d4cda49cb7ff",
+        "qa/p4_research/cpu_ab_gate.py": "ad8bcb8f80f83073534fe08d07bc75e827f6a4b3",
+        "qa/p4_research/cpu_ab_probe.ps1": "5ee2478d029fbc5f589c06ea590f5a292e33d0cb",
+        "tests/test_cpu_ab_gate.py": "029d361fb59eae87fbd0100ba12cc78f61b44a20"
+      },
+      "synthetic_tests": [
+        19,
+        19
+      ],
+      "original_candidate_tests": [
+        18,
+        18
+      ],
+      "locally_compiled_exact_files": 4,
+      "cross_profile_prompt_count_drift": "CORRECTED",
+      "full_regression": "NOT_RUN",
+      "probe_tool": "PowerShell 7.6.10 historical image manifest only",
+      "probe_zip": {
+        "asset_id": 732745470,
+        "bytes": 109626781,
+        "sha256": "7d871531806eb1646264e4bbabd9f0c30c23355591bc756bb9909448c29ae166",
+        "actual_member_hashes": "NOT_AVAILABLE"
+      },
+      "probe_identity": "NOT_BOUND",
+      "host_compatibility": "NOT_EVALUATED",
+      "execution": "DISARMED",
+      "acceptance_credit": 0
     }
   },
   "operation": {
-    "id": "P4-CPU-BACKEND-AB-CONSOLIDATED-PREP-20261201",
+    "id": "P4-CPU-AB-CONSOLIDATED-READINESS-REVIEW-20261201",
     "state": "RECONCILED",
-    "starting_sha": "d67b8a5e0dfbdc59e6b0087bf4ec942a19d95866",
-    "scope": "One consolidated source-only A/B preparation and synthetic gate verification; no CI/native",
+    "starting_sha": "3e64d28b73e848ded08b42eca4d6b0cb27d36e4f",
+    "scope": "Consolidated source review, synthetic checks and narrow A/B parity correction; no execution",
     "intended_paths": [
       "AGENTS.md",
       "CONTINUATION_STATE.json",
-      "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+      "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
       "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
     },
-    "expected_evidence": "Exact isolated source candidate and tree; hard disarm; bounded comparison and gate; synthetic results and limitations; no product or acceptance change",
-    "recovery": "Read live parent/candidate and exact receipt, reconcile any operation before retry; no existing or consumed execution grant reused.",
+    "expected_evidence": "Verified exact source correction, synthetic results, publisher metadata and precise remaining blockers",
+    "recovery": "Inspect live parent, candidate and receipt before further action; no prior activation or approval replay.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-B12864-OWNER-SUPPLIED-ARCHIVE-STATIC-REVIEW-20261201",
-    "outcome": "DORMANT_CPU_AB_SOURCE_PREPARED_GATE_5_OF_5_FULL_REVIEW_HELD",
+    "prior_operation": "P4-CPU-BACKEND-AB-CONSOLIDATED-PREP-20261201",
+    "outcome": "TOKEN_COUNT_DRIFT_CORRECTED_19_OF_19_SYNTHETIC_PROBE_ADMISSION_HELD",
     "receipt": {
-      "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
-      "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
+      "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+      "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
     }
   },
   "authority": {
@@ -3457,6 +3513,10 @@
       {
         "sha": "a09a73683fcbeb39f9d9c427be5898b8a332ce71",
         "scope": "Final disarmed CPU backend A/B QA source preparation; exact CPU gate synthetic 5/5, full source/runtime review held; no execution or integration"
+      },
+      {
+        "sha": "5bddb0047820c8b1aebb1c0aaa6d105011b3f1df",
+        "scope": "Disarmed corrected CPU A/B candidate; cross-profile prompt token-count parity regression; 19/19 limited synthetic tests; exact probe and execution held"
       }
     ]
   },
@@ -3470,7 +3530,8 @@
     "Hardware source review complete: pinned release build intends x64 variants; selected archive receipt retained generic closure only. Haswell conditional first option; exact optimized member and OS compatibility unavailable. Dynamic loader and independent evidence/security holds unchanged.",
     "b12864 one bounded static acquisition failed DNS before HTTP/bytes; no retry. Retained actual hosted run log lacks CPU/OS compatibility evidence. Exact optimized member/rights and host compatibility remain unverified; no additional acceptance.",
     "Owner-supplied b12864 archive static PASS; all 14 CPU variants and same static closure verified; actual host compatibility, loader, rights/production and performance held.",
-    "CPU A/B candidate prepared, exact gate synthetic 5/5 only; remaining full source/test review, independently established PowerShell/.NET tool identity/use rights, actual target CPU/OS compatibility and exact one-use authority held. Independent native safety/physical and all acceptance requirements unchanged."
+    "CPU A/B candidate prepared, exact gate synthetic 5/5 only; remaining full source/test review, independently established PowerShell/.NET tool identity/use rights, actual target CPU/OS compatibility and exact one-use authority held. Independent native safety/physical and all acceptance requirements unchanged.",
+    "CPU A/B readiness: narrow cross-profile token-count defect corrected; 19/19 limited synthetic checks. Exact PowerShell installed executable/dependency rights and probe lifecycle/output admission, actual CPU/OS and remaining integration verification held; no native authority."
   ],
   "context": {
     "protocol": {
@@ -3560,6 +3621,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+        "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
+      },
       {
         "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
         "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
