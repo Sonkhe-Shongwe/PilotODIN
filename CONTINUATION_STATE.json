@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "parent_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
-    "previous_snapshot_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
+    "parent_sha": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
+    "previous_snapshot_sha": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
     "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
-    "state": "PREPARED"
+    "state": "ISSUED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -156,11 +156,11 @@
   },
   "task": {
     "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
     "blocker": null,
-    "next_action_kind": "EXECUTE",
-    "next_action": "Activate one exact approved hosted regression if all mandatory admission checks pass; reconcile actual outcome and disarm.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile single authorised hybrid backend attempt; no retry or second activation. Restore disarmed workflow on terminal result.",
     "after": [
       "No retry; stop on material refusal or failed validation."
     ],
@@ -3258,7 +3258,7 @@
   },
   "operation": {
     "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
     "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
     "intended_paths": [
@@ -3287,7 +3287,13 @@
     "expected_evidence": "One attempt-1 terminal provider job; exact 19 stage-A and 30 backend test identities with collection/execution parity, bounded receipts and cleanup; otherwise stop on refusal.",
     "recovery": "Inspect exact live branch, workflow and provider run before action; no replay. On terminal outcome consume grant, restore exact disarmed workflow, record receipt and limitations.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-HYBRID-PRODUCT-INTEGRATION-20261201"
+    "prior_operation": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
+    "activation_parent": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
+    "workflow": {
+      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
+    },
+    "activation_message": "ci(p4): one approved hybrid backend regression [P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201]"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3317,7 +3323,7 @@
       },
       {
         "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
         "owner_authority_ref": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -3331,7 +3337,12 @@
           "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
         },
         "reserved_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-        "reconcile_before_retry": true
+        "reconcile_before_retry": true,
+        "activation_parent": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
+        "workflow": {
+          "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+          "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
+        }
       }
     ],
     "consumed_disarmed_count": 120,
