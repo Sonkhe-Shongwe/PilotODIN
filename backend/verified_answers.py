@@ -286,8 +286,40 @@ def _follow_up(frame: pd.DataFrame, project_id: str, version: int, previous: Fol
     raise AnalysisQuestion('Which calculation should I use for this filter? Ask a new question about the current dataset.')
 
 
+# Only complete, explicitly scoped paraphrases are translated. Preserve exact
+# quoted identifiers and labels; the existing resolver still owns all validation.
+_HYBRID_FIELD = r'("[^"\r\n]{1,200}")'
+_HYBRID_REVERSE_SUMMARY = re.compile(
+    rf'(?:among|for) (?:rows|records) with {_HYBRID_FIELD} (?:=|equals|is) {_HYBRID_FIELD}, '
+    rf'(?:what is the |show the |calculate the )?(median|mean|average|sum|total|min|minimum|max|maximum) (?:of )?{_HYBRID_FIELD}', re.I)
+_HYBRID_MISSINGNESS = re.compile(
+    rf'missingness (?:of|in|for) {_HYBRID_FIELD} (?:grouped by|by|per) {_HYBRID_FIELD}', re.I)
+_HYBRID_ALL_ROWS = re.compile(
+    rf'of all (?:rows|records), what (?:percentage|percent|share|proportion) (?:have|has) '
+    rf'{_HYBRID_FIELD} (?:=|equals|is) {_HYBRID_FIELD}', re.I)
+_HYBRID_LABELLED = re.compile(
+    rf'of (?:labelled|labeled) {_HYBRID_FIELD}, what (?:percentage|percent|share|proportion) (?:are|is|equal) {_HYBRID_FIELD}', re.I)
+
+
 def _clean(question: str) -> str:
-    return question.strip().rstrip('?.').strip()
+    cleaned = question.strip().rstrip('?.').strip()
+    # Bound only the new grammar; leave legacy input handling unchanged.
+    if len(cleaned) > 1000:
+        return cleaned
+    match = _HYBRID_REVERSE_SUMMARY.fullmatch(cleaned)
+    if match:
+        column, label, operation, measure = match.groups()
+        return f'{operation.lower()} of {measure} where {column} = {label}'
+    match = _HYBRID_MISSINGNESS.fullmatch(cleaned)
+    if match:
+        return f'Compare missing values for {match[1]} by {match[2]}'
+    match = _HYBRID_ALL_ROWS.fullmatch(cleaned)
+    if match:
+        return f'Percentage of all rows with {match[1]} = {match[2]}'
+    match = _HYBRID_LABELLED.fullmatch(cleaned)
+    if match:
+        return f'Percentage of labelled {match[1]} equal {match[2]}'
+    return cleaned
 
 
 def answer(frame: pd.DataFrame, version: int, project_id: str, question: str,
