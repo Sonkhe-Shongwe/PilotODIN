@@ -1,0 +1,45 @@
+# P4 | Intelligence workstream and progress
+
+**As of 1 December 2026.** Compact operational dashboard; not an acceptance scorecard, new phase, or execution authority. [Live state](../CONTINUATION_STATE.json) is the routing/recovery authority; [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) owns permissions. [Official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance. Do not load historical journals as current work orders.
+
+## Progress
+
+| Measure | Result | Meaning |
+| --- | --- | --- |
+| P4 official engineering acceptance | 14/20 (70%) | Core 4/4, R02 4/6, R03 2/4, R04 2/2, R05 2/2, R06 0/2 |
+| P4 source delivery | 15/17 (88.2%) | A/B/C each 5/5, D 0/2 |
+| C5 scoped closure | 8/8 | Development/source only |
+| Hybrid/autonomous workstream (provisional operational tracker) | 3/5 (60%) | Equal milestone counts; not effort, release readiness or official credit |
+
+Milestones are counted once only at their specified scope. A detached, source-tested candidate is not a promoted product. No combined overall percentage or inference about time remaining.
+
+| Milestone | Status | Evidence |
+| --- | --- | --- |
+| 1. Hybrid analytical integration | Complete, targeted product verification | [49/49 hosted: 19 admission + 30 backend](./P4_HYBRID_BACKEND_RESULT_46651037780.json), product baseline 4a6ba50 |
+| 2. Bounded multi-step planning | Complete, scoped source | [14/14 fixture tests](./P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md) |
+| 3. Persistent investigation integration | Complete, scoped source | [26/26 fixture tests](./P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md); owned supervisor, journal and canvas source, no live promotion |
+| 4. End-to-end integration validation | Outstanding | [First hosted run](./P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json): 54 observed pass, 1 failed, 47 not reached; fixture omitted report schema init. [Corrective run](./P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json): dependency-preflight timeout, 72 checks not reached. |
+| 5. Verified product promotion | Outstanding | Corrected candidate c3878a1 held; only qualifying evidence and exact delta review permit promotion. |
+
+Prior planner, SQLite and frontend checks (14+12+4) remain scoped evidence on unchanged product/test pins. The 5/6 owned HTTP pass is historical; corrected six-case test suite remains unverified. No counting repeated tests as new milestones. The exact [corrective binding](./P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json) preserves the candidate and selected test nodes.
+
+## Immediate disposition
+
+Corrective run 46665468469 failed during signed-APT direct archive transfer (curl exit 28; wrapper COMMAND_FAILED_22), before any application test. Original dependency and integrity safeguards remain intact. The one-use approval is consumed/disarmed; no replay, acquisition, new preparation or phase advance is authorised by this audit. Review a reliable, admissible validation route before any further authorised execution. Native inference/model acquisition/CPU optimisation remain parked. Original six official checks R02.5, R02.6, R03.3, R03.4, R06.1, R06.2 remain open. Gate C, N12, D, owner signoff, physical 8 GB and final installer/release obligations remain unchanged.
+
+## Proposed analytical engine optimisation (planning only)
+
+After the current workstream, consider a finite measured optimisation package within applicable phase boundaries. Source inspection of candidate c3878a1 shows repeated working-version materialisation and plan compilation in persistent_analysis.advance; verified_answers already uses grouped/vectorised pandas operations. These are opportunities, not measured bottlenecks or a reason to bypass trusted resource admission.
+
+- First establish baseline: identical generated datasets, exact source/hardware/runtime; 1k, 10k, 100k rows and an admitted 1m-row stress tier, variable widths, nulls and group cardinality. Record wall time by load/plan/calculation/journal stage, p50/p95 with sample counts, peak process/whole-app memory at the declared scope, scan/materialisation counts, and receipt parity.
+- Reuse version-pinned read-only data, masks, counts and aggregates only within trusted lifecycle/admission/custody; bounded memory/eviction, invalidation on version/project/permission/lease changes; no raw-row persistent cache or cross-project reuse. Prefer selective columns and existing vectorised/grouped registry operations. Preserve exact denominator, null, blank-group, numerical and evidence semantics.
+- Candidate targets for owner review after baseline: 100% golden-case correctness and unchanged refusal/security checks; 30% lower median latency and 20% lower peak memory are proposed goals only, not acceptance thresholds or achieved improvements. Measure both improvements and regressions, including cancellation/stale/failure paths. Do not weaken evidence checks or trade correctness for speed.
+- Broader descriptive, diagnostic, temporal, relationship, statistical and business analytics; adaptive evidence-directed planning only within the official phased architecture and separate applicable authority. No second analytical engine, unbounded search, model or CPU work.
+
+## Sequence after this workstream
+
+Finish targeted validation/promotion, then address remaining P4 acceptance and formal closure. P5 is durable execution/resource coordination; P6 Master Analyst then Master Scientist; P7 advanced autonomous orchestration/local language intelligence; P8 integrated offline Windows release. Adaptive reasoning and optimisation are proposals, not additional P4 acceptance rows or authorisation to advance phases. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) and [architecture](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) preserve the original sequence.
+
+## Audit provenance
+
+Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a44f087a74c95. Current routing text in status, roadmap and architecture supersedes stale hardware-first/compact-quality-next wording. Historical technical bodies, native failures and scorecard criteria/points retained; previous exact text remains available at that commit. Migration handoff already routes to live state and historical session handoff already declares itself an archive; left unchanged. Product verification metadata normalised to the existing continuation validator contract from the exact successful hosted receipt (tested source vs separate activation SHA). No source edits, new CI, dependency acquisition or phase change.

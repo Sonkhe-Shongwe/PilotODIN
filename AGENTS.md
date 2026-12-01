@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Exact one-use persistent corrective validation](docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json) prepared. Corrected report fixture and bounded failure witness only; c3878a1, 19 admission + 53 backend checks, no frontend reacquisition, no native/model/CPU/installer/retry or acceptance change.
+**Current routing:** [Intelligence workstream tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) consolidates current progress (provisional 3/5 milestones). [Corrective result](docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json): run 46665468469 failed dependency preflight (curl 28); all 72 checks not reached. Grant consumed/disarmed; corrected candidate c3878a1 held. Review an admissible validation route only under fresh scope. Native/model/CPU and phase holds unchanged. Optimisation proposals are planning only.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

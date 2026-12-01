@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "parent_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
-    "previous_snapshot_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
-    "scope": "Exact one-use persistent corrective validation observed; single pending job, no retry; promotion subject to qualifying combined evidence",
-    "state": "ISSUED"
+    "parent_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
+    "previous_snapshot_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
+    "scope": "Terminal corrective run reconciliation and focused owner-requested documentation audit; no product/source/acceptance change or new execution.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -21,7 +21,10 @@
         "run_id": 46651037780,
         "scope": "Targeted hosted Linux synthetic backend and admission tests",
         "passed": 49,
-        "total": 49
+        "total": 49,
+        "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+        "status": "SUCCESS",
+        "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e"
       }
     ],
     "source_candidate": {
@@ -136,7 +139,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
+        "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -165,216 +168,43 @@
   },
   "task": {
     "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Inspect exact provider run 46665468469 job 142706083083 attempt 1. Reconcile receipts, consume grant and restore original disarmed workflow; review conditional promotion on qualifying combined evidence and exact source delta. No retry.",
+    "blocker": "Corrective validation failed during direct official APT package archive transfer (curl exit 28, COMMAND_FAILED_22) after signed index/metadata checks. All 72 planned checks not reached. Corrected fixture remains unverified; no retry or promotion authorised.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Review a reliable admissible dependency-delivery or owner-local validation route for the exact corrected persistent candidate under fresh scoped authority. No blind replay; finish qualifying validation and review promotion before broader optimisation/adaptive work.",
     "after": [
-      "Reconcile terminal result; conditional promotion review only on qualifying evidence."
+      "Preserve current implementation and previous evidence; native/model/CPU/installer and phase holds unchanged."
     ],
     "read": [
       {
-        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
-        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+        "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927"
       },
       {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
-        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+        "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
+      },
+      {
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
         "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
       },
       {
-        "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
-        "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
-        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
-      },
-      {
-        "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
-        "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
-        "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
-      },
-      {
-        "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
-        "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
-        "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
-      },
-      {
-        "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
-        "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
-      },
-      {
-        "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
-        "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
-        "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
-      },
-      {
-        "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
-        "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
-        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
-      },
-      {
-        "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
-        "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
-        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation"
-      },
-      {
-        "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
-        "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
-        "anchor": "1-december-2026--owner-authorises-one-exact-csi-4-native-quality-evaluation"
-      },
-      {
-        "path": "docs/P4_CSI4_FINAL_READINESS_2026-12-01.md",
-        "blob_sha": "b48646dbc67f62e6cc1a15ef52f283be72aa3a64"
-      },
-      {
-        "path": "docs/P4_CSI4_FINAL_ONE_USE_BINDING_2026-12-01.json",
-        "blob_sha": "868d5bf6985cfbddb0c13a8eb103f1f4882c25b5"
-      },
-      {
-        "path": "docs/P4_CSI4_ONE_USE_WORKFLOW_DISABLED_2026-12-01.yml.txt",
-        "blob_sha": "ebe79f70a0c83029f00fe8237ed86edd8609c6fd"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "1a1ad569858485b91cfd7a1b0324f59762a10d76",
-        "anchor": "1-december-2026--owner-authorises-final-consolidated-csi-4-execution-readiness-review"
-      },
-      {
-        "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
-        "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
-      },
-      {
-        "path": "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
-        "blob_sha": "e1de4d240555d41a650efe3474dad19970f6e118"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
-        "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
-      },
-      {
-        "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
-        "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
-      },
-      {
-        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "d1efa27acf84e92bc1814991ecd33c49d064ce92",
-        "anchor": "7-evaluation-design-and-staged-roadmap"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
-        "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
-      },
-      {
-        "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
-        "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
-      },
-      {
-        "path": "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
-        "blob_sha": "b36b130c4abe168c5f06bac981b92536b1b419f5"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
-        "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
-      },
-      {
-        "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
-        "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
-      },
-      {
-        "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
-        "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
-      },
-      {
-        "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
-        "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
-      },
-      {
-        "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
-        "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
-      },
-      {
-        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
-        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
-        "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
-      },
-      {
-        "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
-        "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
-        "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
-      },
-      {
-        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "f2fe579cd515b81683ca142a07e460c3f4afa0e2"
-      },
-      {
-        "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
-        "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
-      },
-      {
-        "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
-        "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
-      },
-      {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
-        "anchor": "p4-engineering-scorecard"
+        "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19"
       },
       {
-        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "9bceeb63b0f85a4e00ee40d0bc5caa3d9ac211c8",
-        "anchor": "1-december--hardware-aware-local-intelligence-direction"
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "4a5f29f494d3f1742de86241ebb2a3b45d75c1ba"
       },
       {
-        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
-        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -735,7 +565,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
+      "current_scope": "Owner-requested focused documentation audit and terminal reconciliation completed. No new execution, preparation, acquisition, retry, promotion, native/model/CPU, installer, acceptance or phase advance without applicable authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -755,7 +585,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_FIXTURE_CORRECTION_EXPLICITLY_AUTHORISED",
+      "current_disposition": "PERSISTENT_CORRECTIVE_PREFLIGHT_FAILED_CONSUMED_DISARMED_DOCUMENTATION_AUDITED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -858,8 +688,25 @@
       }
     },
     "documentation_audit": {
-      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
-      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+      "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+      "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927",
+      "pre_audit_sha": "a0547b060c17cd18193b66e15f5a44f087a74c95",
+      "scope": "Current routing and metadata only; preserve prior documents, official scorecard and historical refs",
+      "updated": [
+        {
+          "path": "docs/PROJECT_STATUS_CURRENT.md",
+          "blob_sha": "b1bea182bc302774b88f608ed6f11cb32d064b19"
+        },
+        {
+          "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
+          "blob_sha": "2ca76e337e4c4542ef334b23fbdb6593f87b4970"
+        },
+        {
+          "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+          "blob_sha": "4a5f29f494d3f1742de86241ebb2a3b45d75c1ba"
+        }
+      ],
+      "baseline_verification_metadata_repaired": true
     },
     "reusable_dependency_preparation": {
       "status": "C5_CLOSED_NO_UPLOAD_ROUTE_DEFER_REUSE",
@@ -3445,11 +3292,261 @@
       "planned": 102,
       "promoted": false,
       "acceptance_credit": 0
+    },
+    "historical_read_refs": [
+      {
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+        "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+      },
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+      },
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+      },
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+        "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
+        "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
+      },
+      {
+        "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+        "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
+        "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
+      },
+      {
+        "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
+        "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
+      },
+      {
+        "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+      },
+      {
+        "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+        "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
+        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
+      },
+      {
+        "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
+        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation"
+      },
+      {
+        "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+        "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
+        "anchor": "1-december-2026--owner-authorises-one-exact-csi-4-native-quality-evaluation"
+      },
+      {
+        "path": "docs/P4_CSI4_FINAL_READINESS_2026-12-01.md",
+        "blob_sha": "b48646dbc67f62e6cc1a15ef52f283be72aa3a64"
+      },
+      {
+        "path": "docs/P4_CSI4_FINAL_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "868d5bf6985cfbddb0c13a8eb103f1f4882c25b5"
+      },
+      {
+        "path": "docs/P4_CSI4_ONE_USE_WORKFLOW_DISABLED_2026-12-01.yml.txt",
+        "blob_sha": "ebe79f70a0c83029f00fe8237ed86edd8609c6fd"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "1a1ad569858485b91cfd7a1b0324f59762a10d76",
+        "anchor": "1-december-2026--owner-authorises-final-consolidated-csi-4-execution-readiness-review"
+      },
+      {
+        "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+        "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
+      },
+      {
+        "path": "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
+        "blob_sha": "e1de4d240555d41a650efe3474dad19970f6e118"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
+      },
+      {
+        "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
+        "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
+      },
+      {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "d1efa27acf84e92bc1814991ecd33c49d064ce92",
+        "anchor": "7-evaluation-design-and-staged-roadmap"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
+        "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
+      },
+      {
+        "path": "docs/P4_CPU_AB_FINAL_PREPARATION_AND_STOP_2026-12-01.md",
+        "blob_sha": "ef646a955b9e24bf215ca8fb4a39ee7dedaa377b"
+      },
+      {
+        "path": "docs/P4_CPU_AB_DISARMED_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "b36b130c4abe168c5f06bac981b92536b1b419f5"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "4a93ad3f128c8548af25003f1e0acc9b0ccccc73",
+        "anchor": "1-december-2026--owner-authorises-final-cpu-ab-preparation-with-stop-rule"
+      },
+      {
+        "path": "docs/P4_CPU_AB_POWERSHELL_STATIC_INTAKE_2026-12-01.md",
+        "blob_sha": "5d15e617d76321ac1d41a6559539cdf1693b7a51"
+      },
+      {
+        "path": "docs/P4_CPU_AB_CONSOLIDATED_READINESS_REVIEW_2026-12-01.md",
+        "blob_sha": "71f9ddfabb292ab5ad200dedeae169c51479b0d3"
+      },
+      {
+        "path": "docs/P4_CPU_BACKEND_AB_CONSOLIDATED_PREPARATION_2026-12-01.md",
+        "blob_sha": "19466fff12529d04862a96e52f18bcd140573704"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7939d7107450db3e4e5043c6166d0a411b676261",
+        "anchor": "1-december-2026--owner-authorises-consolidated-cpu-backend-ab-preparation"
+      },
+      {
+        "path": "docs/P4_B12864_OWNER_SUPPLIED_ARCHIVE_REVIEW_2026-12-01.md",
+        "blob_sha": "5144b54da7da1ee7e82b4a015d4054918e8dcb2d"
+      },
+      {
+        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
+        "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
+      },
+      {
+        "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
+        "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
+        "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
+      },
+      {
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "f2fe579cd515b81683ca142a07e460c3f4afa0e2"
+      },
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+        "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+      },
+      {
+        "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
+        "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
+      },
+      {
+        "path": "docs/PROJECT_STATUS_CURRENT.md",
+        "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
+        "anchor": "p4-engineering-scorecard"
+      },
+      {
+        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+        "blob_sha": "9bceeb63b0f85a4e00ee40d0bc5caa3d9ac211c8",
+        "anchor": "1-december--hardware-aware-local-intelligence-direction"
+      },
+      {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
+      }
+    ],
+    "persistent_corrective_validation": {
+      "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+      "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3",
+      "run_id": 46665468469,
+      "job_id": 142706083083,
+      "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+      "source_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+      "state": "FAIL_PREFLIGHT",
+      "stage_a": [
+        0,
+        19
+      ],
+      "backend": [
+        0,
+        53
+      ],
+      "not_reached": 72,
+      "application_archive_uses": 0,
+      "application_gets": 0,
+      "retained_prior_pins": {
+        "planner": [
+          14,
+          14
+        ],
+        "sqlite": [
+          12,
+          12
+        ],
+        "frontend": [
+          4,
+          4
+        ]
+      },
+      "promoted": false,
+      "acceptance_credit": 0
+    },
+    "intelligence_workstream": {
+      "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+      "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927",
+      "scope": "Provisional operational milestone tracker, not official acceptance or execution authority",
+      "milestones": [
+        3,
+        5
+      ],
+      "proposed_optimisation": "PLANNING_ONLY"
     }
   },
   "operation": {
     "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "4e78ea371789ac5144167b40f69e6e75c59fa374",
     "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
     "prior_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
@@ -3476,7 +3573,7 @@
     ],
     "expected_evidence": "One fresh attempt, 19 admission + 53 selected backend tests; exact safe failure witness if refused; retained prior frontend/planner/SQLite evidence only on unchanged pins.",
     "recovery": "Reconcile exact binding and provider before any new action. No retry; disarm on terminal outcome.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
     "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
     "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
@@ -3494,8 +3591,17 @@
     "activation_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
     "run_id": 46665468469,
     "job_id": 142706083083,
-    "provider_status": "in_progress",
-    "provider_updated_at": "2026-12-01T14:16:23Z"
+    "provider_status": "completed",
+    "provider_updated_at": "2026-12-01T14:19:57Z",
+    "outcome": "FAIL_APT_DIRECT_ARCHIVE_CURL_28_BEFORE_72_CHECKS_CONSUMED_DISARMED",
+    "receipt": {
+      "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+      "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
+    },
+    "disarmed_workflow": {
+      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "blob_sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3522,35 +3628,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-        "state": "ISSUED",
-        "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
-          "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
-        },
-        "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
-        "candidate_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
-        "binding": {
-          "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
-          "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
-        },
-        "reserved_operation": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-        "reconcile_before_retry": true,
-        "activation_parent": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
-        "workflow": {
-          "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-          "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
-        },
-        "activation_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
-        "run_id": 46665468469,
-        "job_id": 142706083083
       }
     ],
-    "consumed_disarmed_count": 122,
+    "consumed_disarmed_count": 123,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3571,30 +3651,30 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+      "id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
       "state": "CONSUMED_DISARMED",
-      "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
-      "source_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+      "source_sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+      "source_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
       "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-      "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+      "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
-        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+        "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+        "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
       },
       "workflow": {
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
+        "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
       },
-      "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-      "activation_parent": "ce980b90c3457e7dfe46eafa523e18d494274a19",
-      "run_id": 46661771261,
-      "job_id": 142692967590,
+      "activation_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
+      "activation_parent": "d7bedde823f5bf41b43a0a2215e3d3d46ea5473b",
+      "run_id": 46665468469,
+      "job_id": 142706083083,
       "attempt": 1,
-      "outcome": "FAIL_OWNED_HTTP_5_OF_6_FRONTEND_PASS_FIXTURE_DEFECT_IDENTIFIED_CONSUMED_DISARMED",
+      "outcome": "FAIL_APT_DIRECT_ARCHIVE_CURL_28_BEFORE_72_CHECKS_CONSUMED_DISARMED",
       "receipt": {
-        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
-        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+        "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
       },
       "disarmed_workflow": {
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
@@ -3933,22 +4013,7 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46665468469,
-      "sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
-      "status": "IN_PROGRESS",
-      "scope": "Finite correction of fresh owned HTTP report schema fixture and bounded synthetic failure observability, followed by one fresh targeted hosted synthetic validation of the six owned HTTP tests and 47 not-reached regressions plus 19 dependency admission checks. R0, exact reviewed same-job Python inputs only; no blind replay, product implementation change, native/model/CPU, browser/npm, installer, paid resources, retry or acceptance/phase changes. Preserve exact earlier frontend and planner/SQLite evidence on unchanged pins.",
-      "job_id": 142706083083,
-      "attempt": 1,
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
-      },
-      "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
-      "provider_updated_at": "2026-12-01T14:16:23Z"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -4273,6 +4338,10 @@
       {
         "sha": "9bac0e2068efb58920dded211901a15b16205c8a",
         "scope": "Failed targeted persistent autonomous validation candidate; five owned HTTP pass, one failure, frontend pass; no promotion."
+      },
+      {
+        "sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+        "scope": "Corrected fixture and bounded failure witness; held because hosted validation failed before application checks."
       }
     ]
   },
@@ -4299,7 +4368,8 @@
     "Hybrid full-app scoped backend validation passed 30/30 with 19/19 environment admission on exact Linux source. New HTTP cases 2/2; no full backend suite, actual owned desktop/native/physical, native model, multi-step or release qualification. Original acceptance holds remain.",
     "Autonomous multi-step candidate 14/14 isolated generated-fixture tests; three quoted-grammar objective families, transient evidence, host callbacks not independent custody/admission, no durable journal/resume/actual owned route or full backend regression. All original acceptance gates unchanged.",
     "Persistent autonomous integration candidate: 26/26 isolated local tests, real disposable SQLite but host/schema doubles; actual owned supervisor, complete backend, report export, UI build and full restart/lease behaviour not verified. No native/physical or acceptance advancement.",
-    "Persistent autonomous hosted validation run 46661771261 failed test_owned_http_completion_and_report_exclusion, no exact assertion exposed. Fresh owned fixture omits reports.init(); concrete test setup defect, likely cause but not proven first failure. 47 subsequent checks not reached. Prior product baseline retained, all acceptance gates unchanged."
+    "Persistent autonomous hosted validation run 46661771261 failed test_owned_http_completion_and_report_exclusion, no exact assertion exposed. Fresh owned fixture omits reports.init(); concrete test setup defect, likely cause but not proven first failure. 47 subsequent checks not reached. Prior product baseline retained, all acceptance gates unchanged.",
+    "Corrective run 46665468469 failed at direct official signed-index package body transfer, curl exit 28; exact corrected fixture and 53 backend cases not executed. No application archive acquisition; prior source evidence retained only at unchanged pins. No promotion or acceptance credit."
   ],
   "context": {
     "protocol": {
@@ -4449,6 +4519,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+        "blob_sha": "9ea720dc0ac556e3149314e3d56f42c76a135ac3"
+      },
+      {
+        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+        "blob_sha": "fd379cd16d80cf73e25102a9da11baed6f17d927"
+      },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
         "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"

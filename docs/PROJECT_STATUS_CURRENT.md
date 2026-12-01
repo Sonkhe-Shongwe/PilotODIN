@@ -1,6 +1,6 @@
 # PilotODIN 1.0 | Current project status
 
-**Current local AI direction (1 December):** [hardware-aware local intelligence specification](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md). Latest LIA-2 [native diagnostic](./P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json): startup/batch verification passed; 0/2 completed exact-output grades, long-context timeout; B not run. Generic-only CPU backend verified in isolated QA staging; optimise hardware path first subject to fresh authority. Liquid remains unqualified, Qwen baseline pinned; no physical R03.3/R03.4 credit or successor mapping. Model-free fallback is not generative acceptance.
+**Current intelligence direction (1 December):** [Hybrid/autonomous workstream tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) is the concise development evidence index. Hybrid product baseline 4a6ba50 verified in targeted hosted regression; persistent investigation candidate c3878a1 held. Corrective run 46665468469 failed dependency preflight before application tests; [receipt](./P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json). Native CSI-4 quality failed (2/8 compact plans), CPU/native parked, model-free fallback is not generative acceptance. [Architecture](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) and live state own respective scope.
 
 **CURRENT | Official acceptance scorecard.** The [P4 engineering scorecard](#p4-engineering-scorecard) is the authoritative earned acceptance record. The [live operational state](../CONTINUATION_STATE.json) owns source progress and next action; the [legacy handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) is a compatibility route. [current documentation audit](./DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md) · [prior halt-preservation audit](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#14-live-documentation-audit-and-halt-preservation-30-november-2026) · [Pre-audit scorecard and chronology](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/bd7c1639c3b98ae93e0d83b8170e189dc042b365/docs/PROJECT_STATUS_CURRENT.md). Historical material is not current instruction.
 
@@ -8,7 +8,7 @@
 
 ## Phase ledger
 
-**Progress policy:** P0–P3 scoped development closures are not full production/release passes; P5–P8 are later and held. Official P4 engineering score = 14/20 (70%); source package delivery = 15/17 (88.2%); C5 8/8 scoped; D 0/2. These are distinct denominators; no weighted overall project percentage or LIA percentage is defensible. Do not add research findings, source tests, historical scope or partial model observations to official acceptance. [Audit](./DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md).
+**Progress policy:** P0–P3 scoped development closures are not full production/release passes; P5–P8 are later and held. Official P4 engineering score = 14/20 (70%); source package delivery = 15/17 (88.2%); C5 8/8 scoped; D 0/2. [Hybrid/autonomous workstream](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) uses a separate provisional 3/5 (60%) milestone count. Distinct denominators; no weighted overall project or LIA percentage. Do not add research findings, source tests, historical scope or partial model observations to official acceptance.
 
 | Phase | Current disposition |
 | --- | --- |
@@ -16,7 +16,7 @@
 | P1 · Data, projects and workspace reliability | Bounded development closed. [Closure register](./P1_CLOSURE_REGISTER_2026-10-28.md) |
 | P2 · Deliver and reporting | Bounded development closed. End-user Unicode PDF and associated font-distribution approval remain deferred. [Closure record](./P2_DEVELOPMENT_CLOSURE_2026-11-06.md) |
 | P3 · Deterministic semantic context | Bounded development closed. [Closure record](./P3_DEVELOPMENT_CLOSURE_2026-11-09.md) |
-| P4 · Target Intelligence | ACTIVE, execution held. A/B/C source closed; D 0/2 held. LIA-1 scoped QA source work complete; LIA-2 incomplete with actual partial observations, candidate unqualified. Hardware execution review is the next owner decision; no preparation, native operation, integration or phase advancement authorised. [Live state](../CONTINUATION_STATE.json) owns routing. |
+| P4 · Target Intelligence | ACTIVE, further execution held. A/B/C source closed; D 0/2 held. Hybrid/autonomous workstream 3/5 at scoped milestone level (provisional tracker); corrected persistent candidate awaiting qualifying validation, no promotion. Native/CPU parked. [Live state](../CONTINUATION_STATE.json) owns routing; [workstream](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) owns concise evidence inventory. |
 | P5 · Durable execution and resource coordination | Later phase, unauthorised. Earlier implementation slices are recorded in history. |
 | P6 · Master Analyst and Master Scientist | Later phase. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) |
 | P7 · Autonomous ODIN and orchestration | Later phase. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) |
