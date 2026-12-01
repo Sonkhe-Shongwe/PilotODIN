@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Hybrid backend terminal receipt](docs/P4_HYBRID_BACKEND_RESULT_46651037780.json): exact source 4a6ba50 passed 49/49 (19 admission + 30 backend, including both new full-app HTTP tests). One-use run 46651037780 consumed/disarmed; no retry. Next proposed bounded autonomous multi-step analytical reasoning source package requires explicit resumption; CPU/native parked, all acceptance/release/phase holds unchanged.
+**Current routing:** [Owner-authorised autonomous multi-step source package](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source) prepared; prior 49/49 hosted hybrid backend validation retained. No new CI/native/model/CPU, installer, live product activation or acceptance changes.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

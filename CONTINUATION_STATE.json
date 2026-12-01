@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "parent_sha": "4e1b5852e9d17a05b4163a0e013d596837ee0de7",
-    "previous_snapshot_sha": "4e1b5852e9d17a05b4163a0e013d596837ee0de7",
-    "scope": "Exact hosted hybrid backend validation passed; terminal receipt, grant consumption and disarm.",
-    "state": "RECONCILED"
+    "operation_id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
+    "parent_sha": "c7690076ec45b074529bee394239968d63de4454",
+    "previous_snapshot_sha": "c7690076ec45b074529bee394239968d63de4454",
+    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -164,16 +164,21 @@
     }
   },
   "task": {
-    "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "status": "BLOCKED",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
-    "blocker": "Finite one-use hosted validation completed; next autonomous multi-step architecture package requires explicit owner resumption under owner-directed halt. No native/CPU work.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Propose one bounded autonomous multi-step analytical reasoning source implementation package within P4 using existing verified registry and trusted version/approval/resource fences, generated data, no native model/CI or phase change without applicable authority.",
+    "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
+    "status": "PREPARED",
+    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
+    "blocker": null,
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Implement bounded deterministic decomposition of supported read-only objectives and verified evidence coverage using existing registry; verify generated fixtures.",
     "after": [
-      "Review and test finite multi-step source candidate after explicit authority."
+      "Host/journal integration review separately gated."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
+        "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
+      },
       {
         "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
         "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
@@ -695,7 +700,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Completed finite hybrid product integration and one-use hosted regression. No broader architecture, new CI/native/model, CPU, installer or phase advance without applicable explicit resumption.",
+      "current_scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -715,7 +720,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HYBRID_BACKEND_VALIDATION_PASS_CONSUMED_DISARMED_MULTI_STEP_OWNER_DECISION_CPU_PARKED",
+      "current_disposition": "AUTONOMOUS_MULTISTEP_SOURCE_EXPLICITLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3309,57 +3314,26 @@
     }
   },
   "operation": {
-    "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
-    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+    "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "c7690076ec45b074529bee394239968d63de4454",
+    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
     "intended_paths": [
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/P4_HYBRID_BACKEND_ONE_USE_DRAFT_2026-12-01.yml.txt",
-      "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+      "backend/autonomous_analysis.py",
+      "tests/test_p4_autonomous_analysis.py",
+      "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
       "CONTINUATION_STATE.json",
-      "AGENTS.md",
-      ".github/workflows/c5-staged-pipeline-regression-once.yml"
+      "AGENTS.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
-      "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+      "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
+      "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
     },
-    "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
-    "candidate_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
-    "candidate_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
-    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
-    "binding": {
-      "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
-      "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
-    },
-    "approval_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "expected_evidence": "One attempt-1 terminal provider job; exact 19 stage-A and 30 backend test identities with collection/execution parity, bounded receipts and cleanup; otherwise stop on refusal.",
-    "recovery": "Inspect exact live branch, workflow and provider run before action; no replay. On terminal outcome consume grant, restore exact disarmed workflow, record receipt and limitations.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "activation_parent": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
-    "workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
-    },
-    "activation_message": "ci(p4): one approved hybrid backend regression [P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201]",
-    "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
-    "run_id": 46651037780,
-    "job_id": 142654970071,
-    "provider_status": "completed",
-    "provider_updated_at": "2026-12-01T13:07:56Z",
-    "outcome": "PASS_49_OF_49_19_ADMISSION_30_BACKEND_CONSUMED_DISARMED",
-    "receipt": {
-      "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
-      "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
-    },
-    "disarmed_workflow": {
-      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-      "blob_sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
-    }
+    "expected_evidence": "Exact source candidate, generated-fixture numerical, objective coverage and refusal tests; host integration separately held.",
+    "recovery": "Reconcile exact source and test results, publish non-force checkpoint; no CI/native replay or product route activation.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4114,6 +4088,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
+        "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
