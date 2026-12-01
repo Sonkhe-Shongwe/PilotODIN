@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "parent_sha": "06ce8e05277b701b369b9a9d931ad87b41b4066e",
-    "previous_snapshot_sha": "06ce8e05277b701b369b9a9d931ad87b41b4066e",
-    "scope": "Persistent autonomous integration candidate, 26/26 isolated synthetic tests, full app/owned/UI validation pending.",
-    "state": "RECONCILED"
+    "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+    "parent_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
+    "previous_snapshot_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -164,16 +164,21 @@
     }
   },
   "task": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "status": "BLOCKED",
-    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
-    "blocker": "Exact persistent owned integration source candidate locally tested against disposable SQLite and registry fixtures; full application owned supervisor, resource, report and frontend regression not run. Hosted dependency acquisition/activation requires applicable finite authority.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Consolidated targeted hosted synthetic validation of exact persistent autonomous candidate with actual owned supervisor, journal, resume/cancel/stale/resource gates, report exclusion, existing manual/model mock regression and frontend typecheck. No model/native inference, CPU, installer or release. Review exact inputs and reconcile one-use run before promotion.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+    "status": "PREPARED",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+    "blocker": null,
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Prepare exact owned-route generated regression tests, reviewed bounded one-use workflow, then execute if admissible.",
     "after": [
-      "Promote exact integration source only on qualifying verified evidence."
+      "Reconcile result and disarm; source promotion only on verified pass."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+      },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
         "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
@@ -713,7 +718,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite persistent integration source work completed; no hosted activation, promotion or native/model/CPU/installer/acceptance/phase change without applicable scope.",
+      "current_scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -733,7 +738,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_AUTONOMOUS_INTEGRATION_SOURCE_VERIFIED_FULL_APP_HELD_CPU_PARKED",
+      "current_disposition": "PERSISTENT_AUTONOMOUS_VALIDATION_EXPLICITLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3392,39 +3397,30 @@
     }
   },
   "operation": {
-    "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
-    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+    "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
+    "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
     "intended_paths": [
-      "backend/autonomous_analysis.py",
-      "backend/persistent_analysis.py",
-      "backend/autonomy.py",
-      "backend/reports.py",
-      "frontend/src/InvestigationCanvas.tsx",
-      "tests/test_p4_autonomous_analysis.py",
-      "tests/test_p4_persistent_analysis.py",
-      "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "tests/test_p4_persistent_owned_http.py",
+      "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_DRAFT_2026-12-01.yml.txt",
+      "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
       "CONTINUATION_STATE.json",
-      "AGENTS.md"
+      "AGENTS.md",
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
-      "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
+      "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+      "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
     },
-    "expected_evidence": "Exact candidate and synthetic SQLite journal verification, explicit limits on full-app proof.",
-    "recovery": "Reconcile exact candidate and test evidence; no replay or unapproved hosted activation; non-force checkpoint.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
-    "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
-    "source_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
-    "receipt": {
-      "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
-      "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
-    },
-    "outcome": "PERSISTENT_AUTONOMOUS_INTEGRATION_SOURCE_26_OF_26_PASS_FULL_APP_VALIDATION_HELD"
+    "expected_evidence": "Exact single attempt-1 terminal receipt and test identity parity, frontend witness and settlement. Promote exact source only after success.",
+    "recovery": "Reconcile live branch, exact activation, run/job and evidence before any write; no retry. Disarm on terminal outcome.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4189,6 +4185,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",

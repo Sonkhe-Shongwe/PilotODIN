@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Persistent autonomous integration receipt](docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md): exact detached candidate 3774b5f, 26/26 isolated tests (14 planner + 12 SQLite journal). Existing owned supervisor and evidence canvas source wired, report type excluded pending rendering; full application, actual DATA leases and UI validation held. Prior 49/49 hosted evidence retained only for previous product. No native/model/CPU/installer or phase/acceptance change.
+**Current routing:** [Owner-authorised one-use persistent autonomous validation](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-one-persistent-autonomous-validation) prepared. Prior candidate 3774b5f; targeted synthetic owned HTTP, backend and frontend compilation, promotion only on verified pass. No native/model/CPU/installer, retry or acceptance changes.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
