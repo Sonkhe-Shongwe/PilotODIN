@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-    "parent_sha": "4bd259ae7bc7ba82c4e01219779078eb414d78a8",
-    "previous_snapshot_sha": "4bd259ae7bc7ba82c4e01219779078eb414d78a8",
-    "scope": "Write-ahead: approved exact synthetic-only one-use job, marker not yet published",
-    "state": "PREPARED"
+    "parent_sha": "36379b5598dbb35761f7a06b4bc3bf3043e93b48",
+    "previous_snapshot_sha": "36379b5598dbb35761f7a06b4bc3bf3043e93b48",
+    "scope": "Issue approved single source-only job by exact marker; reconcile before any retry",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
     "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Activate only the exact approved one-use synthetic marker at verified prepared HEAD; reconcile the one job; no native execution.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Observe exact activation run and terminal job; no retry; disarm after reconciliation.",
     "after": [
       "Verify exact original-module synthetic check, then separately approve any native acquisition/execution.",
       "LIA-3/4/5, Package D and phase advancement held."
@@ -4051,7 +4051,7 @@
   },
   "operation": {
     "id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "4bd259ae7bc7ba82c4e01219779078eb414d78a8",
     "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
     "intended_paths": [
@@ -4080,7 +4080,8 @@
     "expected_evidence": "Exact activation commit, single run attempt 1, one terminal job, 19/19 pin/compile and original-module synthetic test log, disarm and zero acceptance credit.",
     "recovery": "Inspect exact marker, workflow, branch and run before any action; no replay or retries. Disarm once terminal outcome known.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-STAGE-COMPILE-AND-SOURCE-VERIFY-PROPOSAL-20261201"
+    "prior_operation": "P4-LIA2-STAGE-COMPILE-AND-SOURCE-VERIFY-PROPOSAL-20261201",
+    "activation_parent": "36379b5598dbb35761f7a06b4bc3bf3043e93b48"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4110,7 +4111,7 @@
       },
       {
         "id": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
         "source_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
         "scope": "One source-only standard public ubuntu-24.04 job attempt 1, five minutes, 19 source pins/compile and single original-module synthetic check; no retries/native/acquisition.",
@@ -4127,7 +4128,8 @@
           "path": "qa/p4_research/LIA2_ORIGINAL_SOURCE_ONE_USE_20261201.txt",
           "blob_sha": "9128f322143e2562aee268740ff17b5aa854451d"
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true,
+        "activation_parent": "36379b5598dbb35761f7a06b4bc3bf3043e93b48"
       }
     ],
     "consumed_disarmed_count": 112,
