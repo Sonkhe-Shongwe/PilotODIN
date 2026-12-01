@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "parent_sha": "0d9dea3163143d2c0254bd0d04dc2ef5c39655ac",
-    "previous_snapshot_sha": "0d9dea3163143d2c0254bd0d04dc2ef5c39655ac",
-    "scope": "Bounded autonomous multi-step source candidate; 14/14 isolated tests, no product activation.",
-    "state": "RECONCILED"
+    "operation_id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
+    "parent_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
+    "previous_snapshot_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
+    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -164,16 +164,21 @@
     }
   },
   "task": {
-    "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "status": "BLOCKED",
-    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
-    "blocker": "Finite source package complete; trusted host DATA admission, frame custody, durable journal and live route integration remain unverified and require distinct applicable product integration authority.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Integrate bounded deterministic multi-step plans into existing persistent autonomy/investigations journal and owned DATA resource/version/approval fences under explicit scoped product integration authority; preserve existing model and manual routes. Test actual durable receipts, resume, cancellation, stale and route behavior. No native/CPU or phase advance.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
+    "status": "PREPARED",
+    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
+    "blocker": null,
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Integrate bounded deterministic plans with existing owned supervisor and durable investigation journal, test synthetic persistence and refusal boundaries.",
     "after": [
-      "Host/journal integration candidate and exact regression under applicable authority."
+      "Reconcile scoped evidence; full product regression before promotion."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
+        "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
+      },
       {
         "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
         "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
@@ -704,7 +709,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite source package completed; no host/product integration or hosted/native/CPU/installer, acceptance or phase advance without applicable authority.",
+      "current_scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -724,7 +729,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "AUTONOMOUS_MULTISTEP_SOURCE_VERIFIED_INTEGRATION_HELD_CPU_PARKED",
+      "current_disposition": "PERSISTENT_AUTONOMOUS_INTEGRATION_EXPLICITLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3344,34 +3349,31 @@
     }
   },
   "operation": {
-    "id": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "c7690076ec45b074529bee394239968d63de4454",
-    "scope": "Finite deterministic autonomous objective decomposition and evidence coverage source package within P4; reuse verified_answers, existing host-version/resource boundaries; generated fixtures, R0, no new CI, model/native, CPU, installer, product route activation or acceptance/phase changes.",
+    "id": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
+    "state": "PREPARED",
+    "starting_sha": "323e854e1d45f1bd094e94d03a8834c48fb02178",
+    "scope": "Finite source integration of explicit deterministic investigation mode into existing owned supervisor and journal, synthetic SQLite tests at R0; preserve existing manual/model routes, resource and version gates, data integrity; no native/model inference, CPU, installer, new hosted activation, release or acceptance changes. Keep unverified source detached until integrated regression.",
     "intended_paths": [
       "backend/autonomous_analysis.py",
+      "backend/persistent_analysis.py",
+      "backend/autonomy.py",
+      "backend/reports.py",
+      "frontend/src/InvestigationCanvas.tsx",
       "tests/test_p4_autonomous_analysis.py",
-      "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
+      "tests/test_p4_persistent_analysis.py",
+      "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
       "CONTINUATION_STATE.json",
       "AGENTS.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",
-      "anchor": "1-december-2026--owner-authorises-autonomous-multi-step-analytical-intelligence-source"
+      "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
+      "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
     },
-    "expected_evidence": "Exact source candidate, generated-fixture numerical, objective coverage and refusal tests; host integration separately held.",
-    "recovery": "Reconcile exact source and test results, publish non-force checkpoint; no CI/native replay or product route activation.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
-    "candidate_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
-    "candidate_tree": "e69b6b7577dc098045329d2db5eb9e36e4ebd673",
-    "source_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
-    "receipt": {
-      "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
-      "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11"
-    },
-    "outcome": "AUTONOMOUS_MULTISTEP_SOURCE_14_OF_14_PASS_HOST_JOURNAL_INTEGRATION_HELD"
+    "expected_evidence": "Exact candidate and synthetic SQLite journal verification, explicit limits on full-app proof.",
+    "recovery": "Reconcile exact candidate and test evidence; no replay or unapproved hosted activation; non-force checkpoint.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-AUTONOMOUS-MULTISTEP-SOURCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4131,6 +4133,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "a449421960586f582c61fa4d3a811c1c917a87d8",
+        "anchor": "1-december-2026--owner-authorises-persistent-autonomous-investigation-integration"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "10c570fc4610b6e192cfeef6d30f810160b28765",

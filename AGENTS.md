@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Autonomous multi-step source receipt](docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md): exact detached candidate 9910ed4, 14/14 scoped isolated tests, three bounded objective families, zero model calls. Host/journal and product route integration held; existing 49/49 hosted hybrid backend evidence retained. CPU/native/installer parked, no new CI or acceptance/phase changes.
+**Current routing:** [Owner-authorised persistent autonomous investigation integration](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-persistent-autonomous-investigation-integration) prepared. Explicit deterministic mode, existing owned journal and DATA boundaries; no new hosted/native/model/CPU/installer or acceptance changes.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
