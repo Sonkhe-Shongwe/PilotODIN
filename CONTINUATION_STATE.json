@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-LIA2-HOST-BINDING-20261201",
-    "parent_sha": "e2f3b38c60213df892938f6d4b631ef589eebf56",
-    "previous_snapshot_sha": "e2f3b38c60213df892938f6d4b631ef589eebf56",
-    "scope": "Dormant LIA-2 host source and 19/19 scoped synthetic tests; original-module integration check held outstanding.",
+    "operation_id": "P4-LIA2-STAGE-COMPILE-AND-SOURCE-VERIFY-PROPOSAL-20261201",
+    "parent_sha": "aaf4a0134f9808a04d08ff088f5e186cfe374dec",
+    "previous_snapshot_sha": "aaf4a0134f9808a04d08ff088f5e186cfe374dec",
+    "scope": "Exact staging compile passed; finite one-job source-only verification proposal held",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
-      "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
+      "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
+      "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
     }
   },
   "product": {
@@ -147,16 +147,20 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "READY",
-    "scope": "LIA-2 host binding implemented, scoped synthetic tests pass; finish exact original-module integration verification under existing source-only authority.",
-    "blocker": "Original-module integration test and staging compile not run in isolated container; source transfer unavailable through direct raw host. Native acquisition/execution remains separately held.",
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Run committed OriginalScorerTests.test_original_matrix with exact pinned original modules and compile staging projection using authorised source-only synthetic verification; no new native acquisition or CI activation. Then present exact reviewed finite native execution proposal for separate owner decision.",
+    "status": "BLOCKED",
+    "scope": "LIA-2 host source prepared; exact staging compilation passed; one original-module synthetic integration test remains",
+    "blocker": "Exact original evaluator modules cannot be transferred directly into isolated runtime; separate owner decision for finite source-only hosted verification or verified owner-local execution.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner decision on one source-only standard hosted synthetic verification job under exact proposal; no native acquisition/execution or activation under current grant. After actual passing original-module check, present separate exact bounded native profiling proposal.",
     "after": [
-      "Native acquisition/execution requires fresh exact separate authority and workflow binding; original strict acceptance unchanged.",
+      "Verify exact original-module synthetic check, then separately approve any native acquisition/execution.",
       "LIA-3/4/5, Package D and phase advancement held."
     ],
     "read": [
+      {
+        "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
+        "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
+      },
       {
         "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
         "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
@@ -173,10 +177,6 @@
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
         "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
-      },
-      {
-        "path": "AGENTS.md",
-        "blob_sha": "b6ec95361bf72ee91661305161e08ab3894dafa9"
       },
       {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
@@ -1198,7 +1198,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "LIA-2 dormant host source implemented; exact-source integration verification only remains authorised. Native acquisition/execution, integration and unrelated holds unchanged.",
+      "current_scope": "LIA-2 local staging compile complete; hosted synthetic activation held for separate owner decision; native acquisition/execution and unrelated holds unchanged.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -1218,7 +1218,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "LIA2_HOST_SOURCE_IMPLEMENTED_ORIGINAL_MODULE_CHECK_OUTSTANDING_NATIVE_HELD",
+      "current_disposition": "LIA2_STAGE_COMPILE_PASS_ORIGINAL_MODULE_SYNTHETIC_AUTHORITY_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3802,7 +3802,7 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "LIA2_HOST_SOURCE_IMPLEMENTED_ORIGINAL_MODULE_CHECK_OUTSTANDING",
+        "state": "LIA2_STAGE_COMPILE_PASS_ORIGINAL_MODULE_SYNTHETIC_AUTHORITY_HELD",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
           "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
@@ -3826,7 +3826,7 @@
             "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
           }
         ],
-        "next": "Run committed OriginalScorerTests.test_original_matrix with exact pinned original modules and compile staging projection using authorised source-only synthetic verification; no new native acquisition or CI activation. Then present exact reviewed finite native execution proposal for separate owner decision.",
+        "next": "Owner decision on one source-only standard hosted synthetic verification job under exact proposal; no native acquisition/execution or activation under current grant. After actual passing original-module check, present separate exact bounded native profiling proposal.",
         "credit": 0,
         "lia1": {
           "state": "SCOPED_SOURCE_COMPLETE",
@@ -3898,7 +3898,7 @@
           "credit": 0
         },
         "lia2": {
-          "state": "CORE_SOURCE_VERIFIED_HOST_BINDING_OUTSTANDING",
+          "state": "CORE_AND_HOST_SOURCE_PREPARED_FINAL_SYNTHETIC_CHECK_HELD",
           "source_sha": "16b6b4ba03b58602fe8cd47883dcd58674f1a22b",
           "source_tree": "8b43af1f7d446f8855ae6a2e1b1849b25cde6bbe",
           "parent": "2e4c79f3dd844a43305b6fa82573d91a0ad3b81e",
@@ -3972,7 +3972,7 @@
           "omp_num_threads": 2,
           "omp_thread_limit": 4,
           "upstream_source_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
-          "native_binding": "DORMANT_SOURCE_IMPLEMENTED_SCOPED_SYNTHETIC_PASS_ORIGINAL_MODULE_CHECK_OUTSTANDING",
+          "native_binding": "DORMANT_SOURCE_IMPLEMENTED_STAGE_COMPILE_PASS_ORIGINAL_MODULE_CHECK_OUTSTANDING",
           "native": "NOT_EXECUTED",
           "artifact_acquisition": "NOT_EXECUTED",
           "execution_authorised": false,
@@ -3996,7 +3996,7 @@
               2,
               2
             ],
-            "stage_compile": "NOT_RUN",
+            "stage_compile": "PASS_EXACT_BLOB",
             "synthetic": [
               19,
               19
@@ -4005,7 +4005,7 @@
               7,
               7
             ],
-            "original_module_integration": "NOT_RUN_SOURCE_TRANSFER_BLOCKED",
+            "original_module_integration": "NOT_RUN_FINITE_HOSTED_SOURCE_ONLY_PROPOSAL_HELD",
             "receipt": {
               "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
               "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
@@ -4020,22 +4020,41 @@
             "allow_b_after_inactivity": false,
             "native": "NOT_EXECUTED",
             "artifact_acquisition": "NOT_EXECUTED",
-            "credit": 0
+            "credit": 0,
+            "stage_compile_blob": "7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220",
+            "final_verification": {
+              "receipt": {
+                "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
+                "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
+              },
+              "local_stage_compile": [
+                1,
+                1
+              ],
+              "prior_scoped_synthetic": [
+                19,
+                19
+              ],
+              "proposed_source_pins": 19,
+              "proposed_jobs": 1,
+              "runner": "ubuntu-24.04",
+              "max_minutes": 5,
+              "activation_authorised": false,
+              "native": false,
+              "credit": 0
+            }
           }
         }
       }
     }
   },
   "operation": {
-    "id": "P4-LIA2-HOST-BINDING-20261201",
+    "id": "P4-LIA2-STAGE-COMPILE-AND-SOURCE-VERIFY-PROPOSAL-20261201",
     "state": "RECONCILED",
-    "starting_sha": "88ea88c73b806289c5058383f8932db517cdff9e",
-    "scope": "Exact detached LIA-2 source-only host/acquisition binding and integrated synthetic verification; no native execution",
+    "starting_sha": "aaf4a0134f9808a04d08ff088f5e186cfe374dec",
+    "scope": "Exact staging source recovery/compile and documentation-only synthetic verification proposal",
     "intended_paths": [
-      "qa/p4_research/liquid_profile_driver.py",
-      "qa/p4_research/liquid_profile_stage.py",
-      "tests/test_liquid_profile_driver.py",
-      "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
+      "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
     "authority_ref": {
@@ -4043,17 +4062,17 @@
       "blob_sha": "c1b7a01244d5cfb1077bb311bd1bc54695fe923d",
       "anchor": "1-december-2026--owner-authorises-finite-lia-2-source-only-preparation"
     },
-    "expected_evidence": "Dormant binding, bounded staging/worker/settlement, original scorer integration tests, exact source identities, no native or CI",
-    "recovery": "Inspect candidate and live branch before retry. Preserve strict source and all consumed approvals; no activation or acquisition.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-LIA2-PROFILING-SOURCE-20261201",
     "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
     "candidate_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
     "candidate_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
-    "outcome": "LIA2_HOST_SOURCE_IMPLEMENTED_SCOPED_TESTS_PASS_ORIGINAL_MODULE_CHECK_OUTSTANDING_NATIVE_HELD",
+    "expected_evidence": "Exact staging blob and local compile, documented finite original-module verification scope",
+    "recovery": "Do not activate without distinct owner authority. Preserve existing holds and do not replay prior jobs.",
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-LIA2-HOST-BINDING-20261201",
+    "outcome": "LIA2_STAGE_COMPILE_PASS_ORIGINAL_MODULE_SYNTHETIC_PROPOSAL_HELD",
     "receipt": {
-      "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
-      "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
+      "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
+      "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
     }
   },
   "authority": {
@@ -4811,6 +4830,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_LIA2_FINAL_SOURCE_VERIFICATION_2026-12-01.md",
+        "blob_sha": "8ea3c2fd4f8210f43dead01617d1c5e36dc78af0"
+      },
       {
         "path": "docs/P4_LIA2_HOST_BINDING_2026-12-01.md",
         "blob_sha": "50ff02cf19dbe4c2be2c3900541e01d42e9e371c"
