@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "parent_sha": "c2c28099db53eac4462cf976b6360682eb2f6393",
-    "previous_snapshot_sha": "c2c28099db53eac4462cf976b6360682eb2f6393",
-    "scope": "Verified bounded hybrid analytical intelligence source candidate and generated-fixture numerical checks; product integration held.",
-    "state": "RECONCILED"
+    "operation_id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
+    "parent_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
+    "previous_snapshot_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
+    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -142,17 +142,21 @@
     }
   },
   "task": {
-    "id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "status": "BLOCKED",
-    "scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
-    "blocker": "First bounded hybrid QA slice verified; actual host policy/snapshot custody, live backend route integration and broader regression not yet established. Wider integration and native execution not activated by finite source authority.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review scoped deterministic-first integration into the existing verified local answer path and obtain distinct product-integration authority before promotion; no native model run or CPU optimisation. Preserve all existing local answer capabilities and acceptance gates.",
+    "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
+    "status": "PREPARED",
+    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
+    "blocker": null,
+    "next_action_kind": "IMPLEMENT",
+    "next_action": "Integrate deterministic intent grammar into existing verified local-answer registry and test existing and new query contracts, including real HTTP test source where executable.",
     "after": [
-      "Scoped source integration candidate with real backend route regression, subject to separate applicable authority.",
-      "Native/physical and release gates remain separate."
+      "Broader route validation as needed; no new native or phase authority."
     ],
     "read": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
+        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
+      },
       {
         "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
         "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
@@ -652,7 +656,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Finite hybrid source package completed; no native execution, CPU route reopening, product integration/promotion, acceptance or phase advance without applicable authority.",
+      "current_scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -672,7 +676,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HYBRID_BOUNDED_SOURCE_VERIFIED_INTEGRATION_HELD_CPU_PARKED",
+      "current_disposition": "HYBRID_PRODUCT_INTEGRATION_EXPLICITLY_AUTHORISED_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -757,6 +761,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
         "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation"
+      },
+      "hybrid_product_integration_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
+        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
       }
     },
     "documentation_audit": {
@@ -3192,34 +3201,26 @@
     }
   },
   "operation": {
-    "id": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "96d90a81763a46584fbe47e3415b83cf88773d78",
-    "scope": "One consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4, reuse verified_answers and existing compact contract principles; no native/model/CI acquisition, execution, product route activation, installer, phase or acceptance changes.",
+    "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
+    "state": "PREPARED",
+    "starting_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
+    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
     "intended_paths": [
-      "qa/p4_research/hybrid_analytical.py",
-      "tests/test_hybrid_analytical.py",
-      "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
+      "backend/verified_answers.py",
+      "tests/test_p4_hybrid_integration.py",
+      "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
       "CONTINUATION_STATE.json",
       "AGENTS.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
-      "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation"
+      "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
+      "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
     },
-    "expected_evidence": "Exact isolated source and bounded generated-fixture test results; no native model or acceptance credit",
-    "recovery": "Reconcile exact candidate and tests; publish a non-force checkpoint, preserve failed results; no native activation or new diagnostic loop.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "candidate_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
-    "candidate_tree": "f9108fdfd9fc277005c52588fb5cb23520f3439e",
-    "source_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
-    "receipt": {
-      "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
-      "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d"
-    },
-    "outcome": "HYBRID_SCOPED_SOURCE_13_OF_13_LOCAL_TESTS_PASS_10_NUMERICAL_GOLDENS_PRODUCT_INTEGRATION_HELD"
+    "expected_evidence": "Exact source delta, synthetic analytical and request-path regression; report unavailable full integration separately.",
+    "recovery": "Reconcile exact candidate and test evidence; non-force expected-HEAD publication only; no native or approval replay.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3975,6 +3976,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
+        "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "0fac820d92e9c9f8bad865d48963705bd904adfe",
