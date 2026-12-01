@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-PILLOW-INPUT-RESUME-20261201`. [Owner recovery PASS](./WSL_V21_PILLOW_INPUT_RECOVERY_RESULT_2026-12-01.json), setuptools retained and five archives/two Git fetches unused. Worker `tools/wsl_pillow_inputs_resume.py`, blob `f8f36475aef4c51f5b348e1268ee529098fd0e66`. Native toolchain PASS retained; bridge 4/6.
+**Prepared, not executed:** `P4-WSL-V21-PILLOW-ADMISSION-REVIEW-20261201`. [Pillow input staging PASS](./WSL_V21_PILLOW_INPUT_RESUME_RESULT_2026-12-01.json), all six archives and two exact source checkouts. Read-only review worker `tools/wsl_pillow_admission_review.py`, blob `85af4fadbc2d191555384a7733499c9f4067fb73`. Bridge 4/6; official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -74,9 +74,13 @@ One owner-invoked nonroot private WSL staging of five existing pinned builder wh
 
 Owner-invoked read-only reconciliation of exact existing Pillow input staging journal, verify original hash-pinned bodies and markers, distinguish exact root distribution metadata from nested bundled metadata, determine unused transfers and source checkout state; no network, new package writes, install, sudo, native build or replay. Original recursive METADATA selection likely counted bundled distributions; exact owner archive not yet inspected. Corrected primary-root rule passed seven generated ZIP cases in container, not the complete recovery worker. No metadata or licence admission from tests alone. [STOP evidence](./WSL_V21_PILLOW_INPUT_STAGING_STOP_2026-12-01.json). Preserve existing archive bodies, all markers and original source trees. No additional acquisition until recovery proves custody and unused budget and applicable authority is bound.
 
-## Unused Pillow inputs continuation (current)
+## Unused Pillow inputs continuation (complete; historical preparation)
 
 Resume proven unused portion of original exact Pillow input staging under existing consolidated owner authority. Revalidate retained setuptools body, markers, primary metadata and 19 notice candidates; reuse pip and packaging; acquire only four remaining pinned builder wheels and one pinned vcpkg executable, plus two previously unstarted exact Git fetches. No replay or overwrite of original body, no installation, build, sudo, hosted job, redistribution or acceptance change. Maximum six remaining archive HTTP requests including one redirect; 17,028,232 new body bytes, two logical Git fetches, fresh bounded 1800-second continuation window with original 180-second body and 240-second Git command limits, 8 GiB floor. Original aggregate body/request caps unchanged; Git transfer bytes not independently capped. Preserve original journal and reserve one continuation before network; stop on any drift or failure. [Reconciled owner receipt](./WSL_V21_PILLOW_INPUT_RECOVERY_RESULT_2026-12-01.json). Original metadata failure confirmed by 12 nested metadata entries, exact primary metadata and archive hash verified. New parser inventories primary and vendored notice candidates; notices are not yet admitted. Static narrow continuation review; actual owner syntax preflight and execution pending. No new acceptance credit.
+
+## Pillow input terminal result and admission review (current)
+
+[Owner terminal receipt](./WSL_V21_PILLOW_INPUT_RESUME_RESULT_2026-12-01.json): six staged bodies, 10,584,606 bytes cumulative, five new bodies 9,708,343 bytes, two pinned sources, 26 notice candidates including two Python source files. All acquisition grants consumed; no reacquisition. Read-only owner-local Pillow builder admission evidence review: reverify exact six staged bodies and two reused wheels, primary/vendored metadata and notice candidate hashes versus private completion receipt; collect bounded licence declarations and notice openings, distinguish Python source from licence text; verify two exact clean source checkouts, upstream licence blobs, Brotli 1.2.1 and 13 native root port manifests. No network, acquired executable execution, install, build, sudo, redistribution or acceptance credit. Full notice texts retained inside wheel archives; declared licences/openings are not complete licence admission; native transitive graph still outstanding. Pinned upstream Pillow MIT-CMU, vcpkg MIT and vcpkg-tool MIT licence texts located via exact source refs, third-party tool NOTICE located (not fully reviewed). Static new review script; owner syntax preflight and execution pending. No independent host inspection.
 
 ## Clipboard convention
 
