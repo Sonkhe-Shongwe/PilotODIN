@@ -5,14 +5,14 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-COMPACT-STRUCTURED-INTELLIGENCE-CONSOLIDATED-SOURCE-20261201",
-    "parent_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
-    "previous_snapshot_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
-    "scope": "Isolated compact one-step QA source and synthetic verified calculations; no CI/native or acceptance change",
+    "operation_id": "P4-CSI4-COMPACT-QUALITY-SCREEN-PREPARATION-20261201",
+    "parent_sha": "0c17f70de87e8f89ab65c1154e8d1698cc536c1e",
+    "previous_snapshot_sha": "0c17f70de87e8f89ab65c1154e8d1698cc536c1e",
+    "scope": "Frozen compact quality corpus, generic-only detached disarmed source and selected synthetic verification",
     "state": "RECONCILED",
     "receipt": {
-      "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
-      "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
+      "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+      "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
     }
   },
   "product": {
@@ -146,17 +146,30 @@
     }
   },
   "task": {
-    "id": "P4-COMPACT-PLANNER-QUALITY-SCREEN-REVIEW",
+    "id": "P4-CSI4-EXACT-EXECUTION-READINESS-DECISION",
     "status": "BLOCKED",
-    "scope": "Scoped LIA-3 compact one-step QA source and deterministic adapter implemented, 10/10 selected methods including eight generated golden calculations passed; actual model quality/latency and full host integration not established. CPU A/B remains parked.",
-    "blocker": "Actual compact model proposal quality/token/latency and native admission unverified; full real backend dependency/route regression, independent policy/snapshot/lease and durable multi-step controller held. Fresh scoped quality-screen review and separate execution authority needed; no CI/native permitted.",
+    "scope": "CSI-4 frozen eight-case compact plan quality screen and generic-only disarmed source implemented; exact V2/compact synthetic methods 8/8 passed, actual model quality not measured. CPU A/B stays parked.",
+    "blocker": "No native/CI authority. Full CSI-4 driver runtime integration regression, exact fresh one-use activation/workflow and rights/host admission not established; prior two-config LIA-2 fixtures do not prove new one-worker path. Do not claim full readiness or actual quality.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review one finite compact structured planner quality screen using existing generic-only runtime/harness if admissible, preserve strict/improved/held-out native screens, freeze separate compact corpus and exact scoring/rights/host/source/call limits; no acquisition, CI/native, model selection or integration without applicable approval. CPU route remains parked; stop if inadmissible, no repeated diagnostics.",
+    "next_action": "One finite exact activation-readiness review only, including scoped driver regression and precise workflow/rights/source admission, before separate explicit native/CI authority. If inadmissible stop; no diagnostic loops, no CPU reopening, model change, acquisition or unapproved execution. Preserve frozen eight-case screen and original benchmarks.",
     "after": [
-      "After scoped quality evidence, decide model suitability and remaining LIA-3 controller/qualification work.",
-      "Then approved integration and representative physical proof under unchanged gates."
+      "If admitted and separately authorised, one generic-only CSI-4 quality screen and terminal receipt; no retries.",
+      "Owner decision on actual model suitability, LIA-3 remaining controller and qualification; unchanged original and physical gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+        "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
+      },
+      {
+        "path": "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
+        "blob_sha": "e1de4d240555d41a650efe3474dad19970f6e118"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
+      },
       {
         "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
         "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
@@ -608,7 +621,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner authorised finite compact structured intelligence QA source/synthetic batch; completed and reconciled. CPU A/B remains parked; native, CI, acquisition, owner access, product integration and phase advance held.",
+      "current_scope": "Owner authorised finite CSI-4 quality source/synthetic preparation, completed and reconciled. CPU A/B parked. Actual model, CI/native, acquisition, integration and phase authority held; exact fresh decision required.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -628,7 +641,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "COMPACT_ONE_STEP_QA_SOURCE_VERIFIED_ACTUAL_QUALITY_HELD_CPU_PARKED",
+      "current_disposition": "CSI4_QUALITY_SOURCE_PREPARED_DISARMED_ACTUAL_QUALITY_HELD_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -693,6 +706,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
         "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
+      },
+      "csi4_quality_preparation_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
       }
     },
     "documentation_audit": {
@@ -2948,33 +2966,94 @@
       "full_regression": "NOT_RUN",
       "product_integration": "NOT_AUTHORISED",
       "acceptance_credit": 0
+    },
+    "csi4_quality_preparation": {
+      "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+      "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302",
+      "binding": {
+        "path": "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
+        "blob_sha": "e1de4d240555d41a650efe3474dad19970f6e118"
+      },
+      "source_candidate": "b03fa2dc5f4b7df98c6dc755ca97db9abe300f28",
+      "source_tree": "7840b8681a4d8a1f2d06b81cbc92dbfecfb98d80",
+      "historical_generic_base": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+      "source_blobs": {
+        "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+        "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+        "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+        "qa/p4_research/liquid_host.py": "ba3cb7219744c30ecbadeed934b90a8136407137",
+        "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+        "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+        "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+        "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+        "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+        "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+        "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+        "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+        "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+        "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "qa/p4_research/liquid_profile.py": "4216722199c5424fceee28f0b93f25f783f4f718",
+        "tests/test_liquid_profile.py": "3a88aeb9c2a08e2199ef4e2730c855ab2dfc15c4",
+        "qa/p4_research/liquid_profile_driver.py": "2729fd9fa29f530445ad9265ced8c2904832b40b",
+        "qa/p4_research/liquid_profile_stage.py": "7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220",
+        "tests/test_liquid_profile_driver.py": "347805ab14ddf3771f1b847155b3a5bb7f73e034",
+        "qa/p4_research/compact_planner.py": "7387714af64d9b37f16430eaf878b2bfe3bc08ee",
+        "qa/p4_research/compact_quality.py": "901af1f909961bda4d007fb09fdae19bbb6f6412",
+        "tests/test_compact_quality.py": "90c7785e20debd9a358bf908caf161f2ad7eb08b"
+      },
+      "corpus_sha256": "9c1d2abdc0d5092f863b139534b28284213ddadc3ac77b44dd757f7b42e83096",
+      "case_count": 8,
+      "synthetic_methods": [
+        8,
+        8
+      ],
+      "fixture_exact": [
+        8,
+        8
+      ],
+      "canonical_request_bytes": [
+        1836,
+        1840,
+        1412,
+        1413,
+        1835,
+        1411,
+        1412,
+        1838
+      ],
+      "actual_model_quality": "NOT_EVALUATED",
+      "driver_runtime_integration": "NOT_RUN",
+      "native": "NOT_RUN",
+      "ci": "NOT_RUN",
+      "execution": "DISARMED",
+      "acceptance_credit": 0
     }
   },
   "operation": {
-    "id": "P4-COMPACT-STRUCTURED-INTELLIGENCE-CONSOLIDATED-SOURCE-20261201",
+    "id": "P4-CSI4-COMPACT-QUALITY-SCREEN-PREPARATION-20261201",
     "state": "RECONCILED",
-    "starting_sha": "d1047079b6dcd1016c88c50c0e659770682db2c4",
-    "scope": "One consolidated compact structured intelligence QA source implementation and synthetic testing; no CI/native",
+    "starting_sha": "0c17f70de87e8f89ab65c1154e8d1698cc536c1e",
+    "scope": "One consolidated CSI-4 source preparation and synthetic verification, no execution",
     "intended_paths": [
       "AGENTS.md",
       "CONTINUATION_STATE.json",
-      "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
-      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md"
+      "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+      "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
-      "anchor": "1-december-2026--owner-authorises-consolidated-compact-structured-intelligence-source"
+      "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
+      "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
     },
-    "expected_evidence": "Exact detached source and tests, verified deterministic calculation reuse, measured serialized request and test evidence, explicit actual-model/integration limitations",
-    "recovery": "Read live head, exact candidate and receipt; no CPU reopening, acquisition, execution or prior approval replay.",
+    "expected_evidence": "Exact disarmed generic candidate, eight case and canonical request identities, source compile/synthetic quality evidence, preserved holds",
+    "recovery": "Read exact live state and frozen candidate/receipt; no native/CI or acquisition, no prior approval replay or CPU reopening.",
     "reconcile_before_retry": false,
-    "prior_operation": "P4-CPU-AB-FINAL-CONSOLIDATED-PREPARATION-20261201",
-    "outcome": "COMPACT_ONE_STEP_QA_SOURCE_IMPLEMENTED_10_OF_10_METHODS_8_OF_8_GOLDENS_ACTUAL_QUALITY_HELD",
+    "prior_operation": "P4-COMPACT-STRUCTURED-INTELLIGENCE-CONSOLIDATED-SOURCE-20261201",
+    "outcome": "CSI4_EIGHT_CASE_SOURCE_FROZEN_8_OF_8_SELECTED_SYNTHETIC_METHODS_PASS_ACTIVATION_HELD",
     "receipt": {
-      "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
-      "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
+      "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+      "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
     }
   },
   "authority": {
@@ -3683,6 +3762,10 @@
       {
         "sha": "c790c8d08683f4e32f85235281801996fa133268",
         "scope": "Scoped LIA-3 compact one-step QA source; exact V2 and verified deterministic adapter, 10/10 selected methods including 8 generated golden calculations, no model execution or integration"
+      },
+      {
+        "sha": "b03fa2dc5f4b7df98c6dc755ca97db9abe300f28",
+        "scope": "CSI-4 generic-only compact plan quality source; 8 frozen case/request pins and 8/8 selected synthetic methods, no actual native inference or CI; disarmed, full driver integration held"
       }
     ]
   },
@@ -3700,13 +3783,19 @@
     "CPU A/B readiness: narrow cross-profile token-count defect corrected; 19/19 limited synthetic checks. Exact PowerShell installed executable/dependency rights and probe lifecycle/output admission, actual CPU/OS and remaining integration verification held; no native authority.",
     "PowerShell exact package inventory verified; actual host installed match, probe bounded lifetime/output/settlement, integrated tests and separate activation authority remain held. No further speculative package acquisition; finite prepare or park CPU route.",
     "Final CPU A/B finite preparation terminal PARKED: 37 selected synthetic tests passed; original scorer integration not run, actual installed probe/rights/Windows ABI/capabilities unverified. No performance evidence or acceptance credit. No further CPU diagnostics/downloads/activation solicitation under explicit stop rule.",
-    "Compact planner QA source passed 10 selected tests and 8 generated golden calculations with supplied model proposals, not actual model quality or full backend integration. Host scope/policy/lease, durable multi-step evidence and actual native/physical gates remain held. CPU route parked."
+    "Compact planner QA source passed 10 selected tests and 8 generated golden calculations with supplied model proposals, not actual model quality or full backend integration. Host scope/policy/lease, durable multi-step evidence and actual native/physical gates remain held. CPU route parked.",
+    "CSI-4 exact compact quality screen synthetic 8/8 with supplied responses only. Actual proposal quality, tokens, latency/memory and full driver/host/rights activation remain unverified; CPU parked, no native authority."
   ],
   "context": {
     "protocol": {
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "7a6fec2087a76cb1913580753b622f3647045003",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-csi-4-quality-evaluation-preparation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "8ff4df666ea8f01987a02f22c9a87b74a902b6dd",
@@ -3800,6 +3889,14 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_CSI4_COMPACT_QUALITY_PREPARATION_2026-12-01.md",
+        "blob_sha": "2860cbb57cf8125c0cb172be709de5cebf6f0302"
+      },
+      {
+        "path": "docs/P4_CSI4_DISARMED_QUALITY_BINDING_2026-12-01.json",
+        "blob_sha": "e1de4d240555d41a650efe3474dad19970f6e118"
+      },
       {
         "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
         "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e"
