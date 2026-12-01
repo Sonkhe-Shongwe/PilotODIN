@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   compact-quality:
-    if: ${{ github.event_name == 'push' && github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.run_attempt == '1' }}
+    if: ${{ false }} # Consumed by terminal CSI-4 run 46636161240 attempt 1; never replay.
     runs-on: windows-2025
     timeout-minutes: 30
     steps:

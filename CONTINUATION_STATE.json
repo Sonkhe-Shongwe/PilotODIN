@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "parent_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
-    "previous_snapshot_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
-    "scope": "Exact CSI-4 activation observed; pending single job, no retry",
-    "state": "ISSUED"
+    "parent_sha": "0adb351066a1319ed558486bb2f3284eb291864e",
+    "previous_snapshot_sha": "0adb351066a1319ed558486bb2f3284eb291864e",
+    "scope": "Terminal CSI-4 native quality reconciliation and exact one-use workflow disarm; no retry or acceptance credit.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,16 +143,19 @@
   },
   "task": {
     "id": "P4-CSI4-NATIVE-QUALITY-ONCE",
-    "status": "VERIFYING",
+    "status": "BLOCKED",
     "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact pending run 46636161240 attempt 1, job 142603092091; inspect terminal log receipt, no replay/retry; disarm after terminal observation.",
+    "blocker": "CSI-4 native compact planning target failed: 2/8 exact (4 semantic mismatches, 2 schema/policy refusals); one-use authority consumed. CPU route parked; no retry, preparation, integration or phase advance authorised.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Stop after terminal reconciliation. Await explicit owner direction on local-intelligence quality versus alternative architecture; generic continuation does not resume execution or preparation.",
     "after": [
-      "One terminal actual quality receipt if separately authorised and admitted.",
-      "Owner decision based on actual quality or stop; original acceptance gates unchanged."
+      "Owner decision on the actual compact quality result or stop. Original acceptance gates unchanged."
     ],
     "read": [
+      {
+        "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+        "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
@@ -639,7 +642,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
+      "current_scope": "Terminal reconciliation only; no further diagnostics, preparation, execution, integration or phase advancement without distinct explicit owner direction.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -659,7 +662,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "CSI4_NATIVE_ONCE_EXPLICITLY_AUTHORISED_CPU_PARKED",
+      "current_disposition": "CSI4_TERMINAL_TARGET_FAILED_CONSUMED_DISARMED_CPU_PARKED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3112,11 +3115,35 @@
       "prospective_active_workflow_blob": "411dff39cd8a39970f2e870b35ecd80b67097131",
       "prospective_marker_blob": "ba4475e216fa61fc9f2d0717a6f2780221e181ae",
       "acceptance_credit": 0
+    },
+    "csi4_native_result": {
+      "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+      "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c",
+      "run_id": 46636161240,
+      "job_id": 142603092091,
+      "attempt": 1,
+      "exact": [
+        2,
+        8
+      ],
+      "synthetic": [
+        17,
+        17
+      ],
+      "source_binding": [
+        23,
+        23
+      ],
+      "status": "CSI4_COMPLETE_TARGET_NOT_MET",
+      "settlement": "OWNED_JOB_ZERO_LEADER_EXIT_HANDLES_CLOSED_LISTENER_ABSENT",
+      "scratch_disposal": "OBSERVED_REMOVED",
+      "tool_executions": 0,
+      "acceptance_credit": 0
     }
   },
   "operation": {
     "id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "a3099b4e5c7ed60923063d2f805c14198017cb50",
     "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
     "intended_paths": [
@@ -3145,14 +3172,23 @@
     },
     "expected_evidence": "Exact one activation, terminal attempt 1 job, bounded CSI4 receipt or provider refusal, no retry, consume and disarm",
     "recovery": "Inspect live HEAD, marker, workflow and provider run/job before action; no replay. Reconcile terminal outcome and disarm.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "prior_operation": "P4-CSI4-FINAL-EXECUTION-READINESS-20261201",
     "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
     "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
     "run_id": 46636161240,
     "job_id": 142603092091,
-    "provider_status": "in_progress",
-    "provider_updated_at": "2026-12-01T11:24:45Z"
+    "provider_status": "completed",
+    "provider_updated_at": "2026-12-01T11:27:50Z",
+    "outcome": "CSI4_COMPLETE_2_OF_8_EXACT_TARGET_NOT_MET_SETTLED_DISPOSED_CONSUMED_DISARMED",
+    "receipt": {
+      "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+      "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
+    },
+    "disarmed_workflow": {
+      "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+      "blob_sha": "fb7c5e252932bddb25fa2a9149571a93bac4771e"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3179,35 +3215,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-        "state": "ISSUED",
-        "source_sha": "78a0ec56c251ae2939ef2b030ad797c88c3e3537",
-        "source_tree": "54304660747ff066413b143338f4363a5f1a5de2",
-        "bound_driver_blob": "d5a108f5e969eac50abe348307a2403ee9f9f4f5",
-        "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
-          "anchor": "1-december-2026--owner-authorises-one-exact-csi-4-native-quality-evaluation"
-        },
-        "workflow": {
-          "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
-          "blob_sha": "411dff39cd8a39970f2e870b35ecd80b67097131"
-        },
-        "marker": {
-          "path": "qa/p4_research/CSI4_COMPACT_QUALITY_ONE_USE_20261201.txt",
-          "blob_sha": "ba4475e216fa61fc9f2d0717a6f2780221e181ae"
-        },
-        "reconcile_before_retry": true,
-        "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
-        "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
-        "run_id": 46636161240,
-        "job_id": 142603092091
       }
     ],
-    "consumed_disarmed_count": 119,
+    "consumed_disarmed_count": 120,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3228,34 +3238,38 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
+      "id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
       "state": "CONSUMED_DISARMED",
-      "scope": "One exact trace-verbosity native exploratory Windows standard public job attempt 1; all prior finite limits unchanged; exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
+      "source_sha": "78a0ec56c251ae2939ef2b030ad797c88c3e3537",
+      "source_tree": "54304660747ff066413b143338f4363a5f1a5de2",
+      "bound_driver_blob": "d5a108f5e969eac50abe348307a2403ee9f9f4f5",
+      "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "2c5150209d17bcbc385c879dda95ff19e9861bb9",
-        "anchor": "1-december-2026--owner-authorises-one-trace-verbosity-lia-2-native-exploratory-experiment"
+        "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
+        "anchor": "1-december-2026--owner-authorises-one-exact-csi-4-native-quality-evaluation"
       },
-      "receipt": {
-        "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
-        "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
-      },
-      "outcome": "TRACE_STARTUP_VERIFIED_2_SCORE_FAILURES_1_TIMEOUT_SETTLED_DISPOSED_CONSUMED_DISARMED",
-      "run_id": 46598964913,
-      "job_id": 142475047380,
-      "activation_sha": "b35952bdb40432878c4a30a50656947e8123ea24",
-      "source_sha": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
       "workflow": {
-        "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
-        "blob_sha": "e1ce39c31038684ff254ae8b57b3bb74d88a4d35"
-      },
-      "disarmed_workflow": {
-        "path": ".github/workflows/p4-lia2-trace-native-profile-once.yml",
-        "blob_sha": "d56f112a48a7452763ca1d0ca1734a87e9c71bd6"
+        "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+        "blob_sha": "411dff39cd8a39970f2e870b35ecd80b67097131"
       },
       "marker": {
-        "path": "qa/p4_research/LIA2_TRACE_NATIVE_PROFILE_ONE_USE_20261201.txt",
-        "blob_sha": "80db1d2b04bf07c8f202572914b278c5f0645434"
+        "path": "qa/p4_research/CSI4_COMPACT_QUALITY_ONE_USE_20261201.txt",
+        "blob_sha": "ba4475e216fa61fc9f2d0717a6f2780221e181ae"
+      },
+      "reconcile_before_retry": false,
+      "activation_parent": "e0c95cc660cf63bb477d9ae49111e54f4772ed97",
+      "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+      "run_id": 46636161240,
+      "job_id": 142603092091,
+      "outcome": "CSI4_COMPLETE_2_OF_8_EXACT_TARGET_NOT_MET_SETTLED_DISPOSED_CONSUMED_DISARMED",
+      "receipt": {
+        "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+        "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
+      },
+      "disarmed_workflow": {
+        "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+        "blob_sha": "fb7c5e252932bddb25fa2a9149571a93bac4771e"
       }
     },
     "paired_reconciliation": {
@@ -3589,22 +3603,7 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46636161240,
-      "sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
-      "status": "IN_PROGRESS",
-      "scope": "One exact CSI-4 generic-only compact plan evaluation, public standard Windows job attempt 1; conditional exact metadata/runtime/model acquisition, no retry or additional diagnostic loop; R0, all existing limits and holds unchanged.",
-      "job_id": 142603092091,
-      "attempt": 1,
-      "workflow": {
-        "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
-        "blob_sha": "411dff39cd8a39970f2e870b35ecd80b67097131"
-      },
-      "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
-      "provider_updated_at": "2026-12-01T11:24:45Z"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -3928,7 +3927,8 @@
     "Final CPU A/B finite preparation terminal PARKED: 37 selected synthetic tests passed; original scorer integration not run, actual installed probe/rights/Windows ABI/capabilities unverified. No performance evidence or acceptance credit. No further CPU diagnostics/downloads/activation solicitation under explicit stop rule.",
     "Compact planner QA source passed 10 selected tests and 8 generated golden calculations with supplied model proposals, not actual model quality or full backend integration. Host scope/policy/lease, durable multi-step evidence and actual native/physical gates remain held. CPU route parked.",
     "CSI-4 exact compact quality screen synthetic 8/8 with supplied responses only. Actual proposal quality, tokens, latency/memory and full driver/host/rights activation remain unverified; CPU parked, no native authority.",
-    "Final CSI-4 selected real-driver/transport synthetic integration passed; actual model accuracy, actual host/publisher metadata and independent egress/physical acceptance unverified. Exact proposed workflow disabled in docs, separate one-use owner rights/R0 and live activation checks held. No further preparation cycle."
+    "Final CSI-4 selected real-driver/transport synthetic integration passed; actual model accuracy, actual host/publisher metadata and independent egress/physical acceptance unverified. Exact proposed workflow disabled in docs, separate one-use owner rights/R0 and live activation checks held. No further preparation cycle.",
+    "CSI-4 terminal actual native compact quality: exact 2/8, four semantic mismatches, two schema/policy refusals; all eight completed, 17/17 synthetic, source binding 23/23. No actual tool executions or acceptance credit. Owned settlement and scratch disposal observed; independent egress/settlement, physical 8 GB and production/redistribution not evaluated. One-use consumed; no retry or new preparation."
   ],
   "context": {
     "protocol": {
@@ -4043,6 +4043,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json",
+        "blob_sha": "9cb27ccb955a9970ad91fe9671c1e7430d2b370c"
+      },
       {
         "path": "docs/P4_CSI4_FINAL_READINESS_2026-12-01.md",
         "blob_sha": "b48646dbc67f62e6cc1a15ef52f283be72aa3a64"
