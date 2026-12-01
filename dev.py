@@ -108,6 +108,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
     commands.add_parser('update', help='Fast-forward the clean active checkout')
+    commands.add_parser('validate', help='Run or reconcile the approved local development bridge task')
     commands.add_parser('start', help='Launch the existing prepared Windows preview')
     commands.add_parser('status', help='Show source and corrected Pillow cache status')
     commands.add_parser('c5-stage-a', help='Run isolated owner-local Windows Stage A validation')
@@ -121,7 +122,9 @@ def main():
     sync = commands.add_parser('sync-pillow', help='Recover only the pinned Pillow wheels; no install')
     sync.add_argument('--archive-dir', type=Path, help='Reuse existing exact publisher ZIPs without network')
     args = parser.parse_args()
-    if args.command == 'update':
+    if args.command == 'validate':
+        return subprocess.call([sys.executable, '-I', '-B', '-u', str(ROOT / 'tools' / 'dev_bridge.py')], cwd=ROOT)
+    elif args.command == 'update':
         update()
     elif args.command == 'start':
         return subprocess.call([sys.executable, str(ROOT / 'tools' / 'live_dev.py')], cwd=ROOT)

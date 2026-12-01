@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-DEV-BRIDGE-V1-20261201",
-    "parent_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
-    "previous_snapshot_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
-    "scope": "Write-ahead for owner-approved development bridge and one dedicated synthetic receipt issue; existing local operation remains prepared.",
-    "state": "PREPARED"
+    "parent_sha": "ddd6d6ed0186d4214b8ba507440de5482663ea9a",
+    "previous_snapshot_sha": "ddd6d6ed0186d4214b8ba507440de5482663ea9a",
+    "scope": "Implemented Development Bridge v1 and verified exact offline controls; issue #16 created, no owner execution or application/acceptance change. Original local validation operation remains PREPARED.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -170,14 +170,26 @@
     "id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
     "status": "BLOCKED",
     "scope": "One owner-invoked isolated Windows synthetic development attempt on exact corrected candidate using existing reviewed C5 graph and archive/notice/metadata/native dependency checks; retain previous Stage A 19/19 as historical; run original 53 selected nodes. No dependency acquisition or installation, no hosted run, no native product/model/CPU/installer, real projects, phase/acceptance changes or promotion. R0 target; no repeat after marker.",
-    "blocker": "Owner-local execution and bounded receipt not available in this session. Existing local C5 environment and exact candidate must pass all checks; no substitution for Linux acceptance.",
+    "blocker": "Development bridge source verified, but actual owner Windows invocation, existing C5 admission, 53-test result and GitHub receipt round trip remain unverified.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Owner invokes the prepared local runner once from a clean active checkout after exact candidate fetch if missing; reconcile bounded terminal output and group/admission receipts. No retry, hosted activation or promotion before receipt and separate disposition.",
+    "next_action": "Owner pulls reviewed bridge checkpoint in the clean active repository and double-clicks PilotODIN_Dev.bat once (normal privileges). Inspect GitHub issue #16 for exact owner receipt on next continuation. If absent, reconcile fixed terminal code or uncertain journal; never directly rerun original validation.",
     "after": [
-      "Review actual owner-local 53-node result and any exact failure witness; preserve previous Linux failures and historical Stage A evidence.",
-      "Determine admissible qualifying Linux validation and promotion disposition only under applicable fresh authority; no native/model/CPU/installer or phase changes."
+      "Reconcile exact source-bound synthetic receipt from issue #16; review any failure and preserve existing owner-local attempt and prior Linux evidence.",
+      "Determine admissible Linux validation and promotion only under applicable fresh authority; no native/model/CPU/installer, phase or acceptance changes."
     ],
     "read": [
+      {
+        "path": "docs/DEV_BRIDGE_CURRENT.md",
+        "blob_sha": "d2549d5a6cf6fd21920ae0bc454975d5494fee51"
+      },
+      {
+        "path": "tools/dev_bridge.py",
+        "blob_sha": "fc93d9052f942408ead4faab3631f4a86eb01907"
+      },
+      {
+        "path": "tools/test_dev_bridge.py",
+        "blob_sha": "88ab61964860fd7085a6df914fd1487eb11d9898"
+      },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
         "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
@@ -185,10 +197,6 @@
       {
         "path": "tools/p4_persistent_local.py",
         "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
-      },
-      {
-        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99"
       },
       {
         "path": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
@@ -219,6 +227,10 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
         "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
+      },
+      {
+        "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
+        "blob_sha": "c36ab7b4aa850e83a1fc56388c5c9732ccde93d3"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -579,7 +591,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Owner-local persistent validation preparation only; one owner-invoked isolated Windows synthetic attempt under narrow scope, no agent device access or hosted retry, native/model/CPU, installer, acceptance, promotion or phase advance.",
+      "current_scope": "Owner-local exact persistent validation through approved Development Bridge v1 only. No new hosted retry, agent device access, native/model/CPU, installer, acceptance, promotion or phase advance.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -599,7 +611,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "OWNER_LOCAL_PERSISTENT_VALIDATION_PREPARED_AWAIT_RECEIPT",
+      "current_disposition": "DEV_BRIDGE_SOURCE_VERIFIED_AWAIT_OWNER_ROUND_TRIP",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3549,7 +3561,7 @@
     },
     "intelligence_workstream": {
       "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-      "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99",
+      "blob_sha": "c36ab7b4aa850e83a1fc56388c5c9732ccde93d3",
       "scope": "Provisional operational milestone tracker, not official acceptance or execution authority",
       "milestones": [
         3,
@@ -3601,14 +3613,51 @@
       "attempt": 1
     },
     "dev_bridge": {
-      "status": "PREPARED",
+      "status": "SOURCE_VERIFIED_PENDING_ROUND_TRIP",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
         "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
       },
       "issue_marker": "PILOTODIN-DEV-BRIDGE-V1",
-      "scope": "Implement owner-invoked Local-GitHub Development Bridge v1 at R0. One dedicated public synthetic evidence issue; fixed first adapter for already approved exact persistent candidate; safe source fetch/fast-forward only, exact allowlist, local journal, sanitised receipts, no arbitrary remote commands or automatic test retry. No token creation, native/product/model/CPU, dependency acquisition, OS change, hosted run, acceptance, promotion or phase advance."
+      "scope": "Implement owner-invoked Local-GitHub Development Bridge v1 at R0. One dedicated public synthetic evidence issue; fixed first adapter for already approved exact persistent candidate; safe source fetch/fast-forward only, exact allowlist, local journal, sanitised receipts, no arbitrary remote commands or automatic test retry. No token creation, native/product/model/CPU, dependency acquisition, OS change, hosted run, acceptance, promotion or phase advance.",
+      "issue": 16,
+      "issue_id": 6723531784,
+      "issue_url": "https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16",
+      "bridge": {
+        "path": "tools/dev_bridge.py",
+        "blob_sha": "fc93d9052f942408ead4faab3631f4a86eb01907"
+      },
+      "tests": {
+        "path": "tools/test_dev_bridge.py",
+        "blob_sha": "88ab61964860fd7085a6df914fd1487eb11d9898"
+      },
+      "launcher": {
+        "path": "PilotODIN_Dev.bat",
+        "blob_sha": "df90535e2a2b5f41798ca2f757398f95417df576"
+      },
+      "entry": {
+        "path": "dev.py",
+        "blob_sha": "9ba5de7a85c3a618b62de108e525ba7586d2f940"
+      },
+      "receipt": {
+        "path": "docs/DEV_BRIDGE_CURRENT.md",
+        "blob_sha": "d2549d5a6cf6fd21920ae0bc454975d5494fee51"
+      },
+      "operation_id": "P4-DEV-BRIDGE-V1-20261201",
+      "verification": {
+        "python_syntax": "PASS",
+        "generated_offline_controls": [
+          22,
+          22
+        ],
+        "exact_git_blobs": true,
+        "windows_runtime": "NOT_RUN",
+        "live_publication": "NOT_TESTED",
+        "validation_comments": 0
+      },
+      "recovery": "Inspect exact marker in issue #16 and journal disposition. No replay after candidate fetch reservation, attempt or uncertain POST. Owner invocation only; no raw data or automatic code updates.",
+      "scope_limit": "First exact 53-node adapter only; no additional P4 scope or acceptance."
     }
   },
   "operation": {
@@ -4071,32 +4120,7 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "P4-DEV-BRIDGE-V1-20261201",
-      "state": "PREPARED",
-      "starting_sha": "7419652af9ef6f4dbc77921bc9832402acb99be2",
-      "scope": "Implement owner-invoked Local-GitHub Development Bridge v1 at R0. One dedicated public synthetic evidence issue; fixed first adapter for already approved exact persistent candidate; safe source fetch/fast-forward only, exact allowlist, local journal, sanitised receipts, no arbitrary remote commands or automatic test retry. No token creation, native/product/model/CPU, dependency acquisition, OS change, hosted run, acceptance, promotion or phase advance.",
-      "authority_ref": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
-        "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
-      },
-      "intended_paths": [
-        "tools/dev_bridge.py",
-        "tools/test_dev_bridge.py",
-        "dev.py",
-        "PilotODIN_Dev.bat",
-        "docs/DEV_BRIDGE_CURRENT.md",
-        "CONTINUATION_STATE.json",
-        "AGENTS.md",
-        "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
-      ],
-      "expected_evidence": "Dedicated issue marker PILOTODIN-DEV-BRIDGE-V1; exact source and offline generated checks, no owner or live transport execution.",
-      "recovery": "Inspect issue list by exact marker/title before any create/retry; preserve primary local validation grant and no new run. Reconcile branch expected HEAD.",
-      "reconcile_before_retry": true
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -4612,6 +4636,10 @@
     ],
     "evidence": [
       {
+        "path": "docs/DEV_BRIDGE_CURRENT.md",
+        "blob_sha": "d2549d5a6cf6fd21920ae0bc454975d5494fee51"
+      },
+      {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_VALIDATION_2026-12-01.md",
         "blob_sha": "53ffad891c0cc125c0a783ea5bc77d3f57c364a7"
       },
@@ -4621,7 +4649,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "446d209d952c89f575559c5c5db61cda19eb1d99"
+        "blob_sha": "c36ab7b4aa850e83a1fc56388c5c9732ccde93d3"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
