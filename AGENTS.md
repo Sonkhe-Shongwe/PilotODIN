@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [Exact one-use persistent autonomous validation](docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json) prepared: 9bac0e2 and da35086; 19 admission + 79 backend and four frontend witness checks. No native/model/browser/CPU/installer, retry or acceptance changes. Promote only on qualifying exact pass.
+**Current routing:** [Persistent autonomous failure receipt](docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json): exact run 46661771261 failed one owned HTTP test (5/6; frontend 4/4, admission 19/19, planner 14/14, SQLite 12/12). Missing report initializer in fixture identified, exact assertion suppressed. 47 checks not reached; no promotion. Grant consumed/disarmed; finite correction and bounded observability require applicable authority. CPU/native parked.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

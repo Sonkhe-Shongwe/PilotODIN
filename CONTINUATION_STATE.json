@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "parent_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-    "previous_snapshot_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-    "scope": "Exact one-use persistent autonomous validation observed; single pending job, no retry; conditional source promotion on verified pass",
-    "state": "ISSUED"
+    "parent_sha": "17a4e38bbca7498e9f08b81b807ca156327b0657",
+    "previous_snapshot_sha": "17a4e38bbca7498e9f08b81b807ca156327b0657",
+    "scope": "Reconcile failed one-use persistent autonomous validation; exact failing node, fixture diagnosis, no promotion, disarm.",
+    "state": "RECONCILED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -165,15 +165,19 @@
   },
   "task": {
     "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "status": "IN_PROGRESS",
+    "status": "BLOCKED",
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
-    "blocker": null,
-    "next_action_kind": "RECONCILE",
-    "next_action": "Inspect exact provider run 46661771261 job 142692967590 attempt 1. On terminal result reconcile receipts, consume grant and restore original disarmed workflow. Promote exact candidate only on qualifying pass and trigger review; no retry.",
+    "blocker": "One-use validation failed one of six owned HTTP tests; exact assertion not emitted. Confirmed missing report schema initializer in fresh test fixture; remaining 47 checks not reached. No promotion or retry authorised.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Propose finite correction of report fixture schema initialization and bounded synthetic failure observability, then review targeted validation of failing/remaining cases under applicable distinct authority. Preserve source, prior passing evidence and original gates; no blind rerun.",
     "after": [
-      "Reconcile result and disarm; source promotion only on verified pass."
+      "Review exact source correction and evidence before any new hosted attempt."
     ],
     "read": [
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+      },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
         "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
@@ -722,7 +726,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
+      "current_scope": "Terminal reconciliation only completed; no new correction, CI retry, native/model/CPU, promotion, installer, acceptance or phase advance without applicable explicit authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -742,7 +746,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "PERSISTENT_AUTONOMOUS_VALIDATION_EXPLICITLY_AUTHORISED",
+      "current_disposition": "PERSISTENT_AUTONOMOUS_VALIDATION_FAILED_CONSUMED_DISARMED_FIXTURE_CORRECTION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3398,11 +3402,45 @@
       "frontend": "NOT_RUN",
       "acceptance_credit": 0,
       "model_calls": 0
+    },
+    "persistent_autonomous_validation": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b",
+      "run_id": 46661771261,
+      "job_id": 142692967590,
+      "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+      "source_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+      "state": "FAIL",
+      "stage_a": [
+        19,
+        19
+      ],
+      "planner": [
+        14,
+        14
+      ],
+      "sqlite": [
+        12,
+        12
+      ],
+      "owned_http": [
+        5,
+        6
+      ],
+      "frontend": [
+        4,
+        4
+      ],
+      "not_reached": 47,
+      "observed_passed": 54,
+      "planned": 102,
+      "promoted": false,
+      "acceptance_credit": 0
     }
   },
   "operation": {
     "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "253bb6b04dc2509cdd5e814174e8d072ec5b6d0d",
     "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
     "candidate_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
@@ -3423,7 +3461,7 @@
     },
     "expected_evidence": "Exact one attempt: 19 admission + 79 selected backend tests and four frontend witness checks, bounded settlement, then conditional promotion.",
     "recovery": "Verify exact provider run and terminal receipt; no retry; disarm and promote only on qualifying pass.",
-    "reconcile_before_retry": true,
+    "reconcile_before_retry": false,
     "prior_operation": "P4-PERSISTENT-AUTONOMOUS-INTEGRATION-20261201",
     "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
     "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
@@ -3442,8 +3480,17 @@
     "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
     "run_id": 46661771261,
     "job_id": 142692967590,
-    "provider_status": "in_progress",
-    "provider_updated_at": "2026-12-01T13:56:38Z"
+    "provider_status": "completed",
+    "provider_updated_at": "2026-12-01T14:07:12Z",
+    "outcome": "FAIL_OWNED_HTTP_5_OF_6_FRONTEND_PASS_FIXTURE_DEFECT_IDENTIFIED_CONSUMED_DISARMED",
+    "receipt": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+    },
+    "disarmed_workflow": {
+      "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+      "blob_sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3470,35 +3517,9 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
-      },
-      {
-        "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-        "state": "ISSUED",
-        "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
-        "owner_authority_ref": {
-          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-          "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
-          "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
-        },
-        "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
-        "candidate_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
-        "binding": {
-          "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
-          "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
-        },
-        "reserved_operation": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-        "reconcile_before_retry": true,
-        "activation_parent": "ce980b90c3457e7dfe46eafa523e18d494274a19",
-        "workflow": {
-          "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-          "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
-        },
-        "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-        "run_id": 46661771261,
-        "job_id": 142692967590
       }
     ],
-    "consumed_disarmed_count": 121,
+    "consumed_disarmed_count": 122,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3519,30 +3540,30 @@
     ],
     "guards": "103 consumed/disarmed grants unchanged; preflight draft held and no acquisition, activation, build, execution, integration, evidence-method or phase authority.",
     "last_consumed": {
-      "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+      "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
       "state": "CONSUMED_DISARMED",
-      "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
-      "source_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+      "source_sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+      "source_tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
       "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
-      "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+      "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
       "owner_authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
-        "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+        "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+        "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
       },
       "workflow": {
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "f67a756c6f325fa3181c6d20ddf56d411bb3c912"
+        "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
       },
-      "activation_sha": "dc0c8a927164a6071ef959d9fb01fbbb8e3d9c5e",
-      "activation_parent": "c27520fed5905adcc3e64b15fda4b55b24b5ced0",
-      "run_id": 46651037780,
-      "job_id": 142654970071,
+      "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+      "activation_parent": "ce980b90c3457e7dfe46eafa523e18d494274a19",
+      "run_id": 46661771261,
+      "job_id": 142692967590,
       "attempt": 1,
-      "outcome": "PASS_49_OF_49_19_ADMISSION_30_BACKEND_CONSUMED_DISARMED",
+      "outcome": "FAIL_OWNED_HTTP_5_OF_6_FRONTEND_PASS_FIXTURE_DEFECT_IDENTIFIED_CONSUMED_DISARMED",
       "receipt": {
-        "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
-        "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
       },
       "disarmed_workflow": {
         "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
@@ -3881,22 +3902,7 @@
       "retry_authorised": false
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 46661771261,
-      "sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
-      "status": "IN_PROGRESS",
-      "scope": "One standard public Ubuntu 24.04 attempt-1 hosted validation of persistent autonomous integration candidate 3774b5f plus generated owned-HTTP regression tests; reviewed same-job dependency inputs, Stage A admission, targeted backend and frontend offline install/typecheck/build; promotion only on verified passing evidence. No native inference, models, CPU, installer, browser acquisition, upload, paid resources, retry, acceptance or phase advance.",
-      "job_id": 142692967590,
-      "attempt": 1,
-      "workflow": {
-        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
-        "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
-      },
-      "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
-      "provider_updated_at": "2026-12-01T13:56:38Z"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -4217,6 +4223,10 @@
       {
         "sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
         "scope": "Explicit deterministic owned journal integration candidate, 26/26 isolated local tests; full application/UI/resource regression held, not promoted."
+      },
+      {
+        "sha": "9bac0e2068efb58920dded211901a15b16205c8a",
+        "scope": "Failed targeted persistent autonomous validation candidate; five owned HTTP pass, one failure, frontend pass; no promotion."
       }
     ]
   },
@@ -4242,7 +4252,8 @@
     "Hybrid product source integrated: 7/7 isolated registry and 5/5 isolated exact direct-handler tests passed. Two full-app methods compiled but not run; actual auth/storage/owned route and broader regression remain unproven. No general natural-language, multi-step controller or native model qualification; official score unchanged.",
     "Hybrid full-app scoped backend validation passed 30/30 with 19/19 environment admission on exact Linux source. New HTTP cases 2/2; no full backend suite, actual owned desktop/native/physical, native model, multi-step or release qualification. Original acceptance holds remain.",
     "Autonomous multi-step candidate 14/14 isolated generated-fixture tests; three quoted-grammar objective families, transient evidence, host callbacks not independent custody/admission, no durable journal/resume/actual owned route or full backend regression. All original acceptance gates unchanged.",
-    "Persistent autonomous integration candidate: 26/26 isolated local tests, real disposable SQLite but host/schema doubles; actual owned supervisor, complete backend, report export, UI build and full restart/lease behaviour not verified. No native/physical or acceptance advancement."
+    "Persistent autonomous integration candidate: 26/26 isolated local tests, real disposable SQLite but host/schema doubles; actual owned supervisor, complete backend, report export, UI build and full restart/lease behaviour not verified. No native/physical or acceptance advancement.",
+    "Persistent autonomous hosted validation run 46661771261 failed test_owned_http_completion_and_report_exclusion, no exact assertion exposed. Fresh owned fixture omits reports.init(); concrete test setup defect, likely cause but not proven first failure. 47 subsequent checks not reached. Prior product baseline retained, all acceptance gates unchanged."
   ],
   "context": {
     "protocol": {
@@ -4387,6 +4398,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+        "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+      },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
         "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848"
