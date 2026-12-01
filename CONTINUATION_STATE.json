@@ -6,10 +6,14 @@
   },
   "checkpoint": {
     "operation_id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
-    "parent_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
+    "parent_sha": "d922297046c81f911ce4a1300854b856183cfc09",
     "previous_snapshot_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
-    "scope": "Write-ahead documentation-only hardware-aware local AI directive and progress reconciliation",
-    "state": "PREPARED"
+    "scope": "Hardware-aware local AI documentation consolidation and progress reconciliation; no product/acceptance/authority change",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+    }
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -114,7 +118,7 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
+        "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
         "anchor": "p4-engineering-scorecard"
       }
     },
@@ -142,34 +146,47 @@
     }
   },
   "task": {
-    "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "PREPARED",
-    "scope": "Documentation and state-only consolidation; no new execution or acceptance change",
-    "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Complete documentation-only audit and publish reconciled active navigation; no product engineering or execution.",
+    "id": "P4-LOCAL-INTELLIGENCE-HARDWARE-AWARE-REVIEW",
+    "status": "BLOCKED",
+    "scope": "Hardware-aware local intelligence design documented; LIA-1 scoped complete; LIA-2 incomplete and model unqualified; source-only hardware review awaits owner direction.",
+    "blocker": "Fresh explicit owner authority for a bounded source-only hardware execution and exact backend packaging review, or owner decision to park. No verified compatible optimised backend or measured speed benefit; no integration or execution authority.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Owner decision whether to authorise a bounded source-only hardware execution and exact CPU backend packaging review, then separately consider finite same-model performance and compact structured quality evaluation. No native execution, acquisition, CI, candidate preparation, model selection or integration inferred.",
     "after": [
-      "Preserve exact strict benchmark, partial evidence, existing resource/safety/rights gates.",
-      "LIA-3/4/5, Package D and phase advancement remain held."
+      "After expressly approved hardware review, propose separately bounded same-model generic versus compatible optimised runtime comparison under preserved controls.",
+      "After actual performance evidence, consider separately scoped compact structured planner quality and qualification; LIA-3/4/5, Package D and phase advancement remain held."
     ],
     "read": [
       {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
-        "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
+        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
+        "blob_sha": "594f1c171f7628a75fbf5772b84dd9e7e154ba37"
+      },
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+        "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
       },
       {
         "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
         "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
       },
       {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
+        "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
+      },
+      {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "ebf219672567c07ae44b14dbbf814ed4cc8b765e",
+        "blob_sha": "93e2bd1f53ce26852a4889c36500b15ee93ae650",
         "anchor": "p4-engineering-scorecard"
       },
       {
-        "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+        "blob_sha": "e60a04819bbe6f7be3be0edd886f17609358f8bd",
+        "anchor": "1-december--hardware-aware-local-intelligence-direction"
+      },
+      {
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -530,7 +547,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Explicit documentation audit only, engineering/native and unrelated holds preserved.",
+      "current_scope": "Owner documentation-only request completed. All engineering, acquisition, CI/native, model selection, integration, D/P5/P8 and unrelated holds unchanged. Generic next cannot resume.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -550,7 +567,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HARDWARE_AWARE_DOCUMENTATION_AUDIT_ONLY",
+      "current_disposition": "HARDWARE_AWARE_DESIGN_DOCUMENTED_OWNER_DECISION_HELD",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -593,8 +610,8 @@
       }
     },
     "documentation_audit": {
-      "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-      "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
     },
     "reusable_dependency_preparation": {
       "status": "C5_CLOSED_NO_UPLOAD_ROUTE_DEFER_REUSE",
@@ -1050,20 +1067,21 @@
         "base_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
         "files": [
           {
-            "path": "ggml/src/ggml-backend-reg.cpp",
             "preimage": "e5959467071d583131ecebe462a9b4155cc04f2c",
-            "expected_postimage": "5a9b790737e3d1cd91efda718690e97e5f417852"
+            "expected_postimage": "5a9b790737e3d1cd91efda718690e97e5f417852",
+            "upstream_path": "ggml/src/ggml-backend-reg.cpp"
           },
           {
-            "path": "ggml/src/ggml-backend-dl.cpp",
             "preimage": "a65cf009055283d8b0b583326452d66c62908aed",
-            "expected_postimage": "4e8bf4e589b47a4d857df19432de2eb50230ae7a"
+            "expected_postimage": "4e8bf4e589b47a4d857df19432de2eb50230ae7a",
+            "upstream_path": "ggml/src/ggml-backend-dl.cpp"
           }
         ],
         "validation": "Exact unique text anchors, nonoverlapping edits, reverse reconstruction and unified hunk reconstruction; no git apply, compiler or tests run. Expected postimage Git object identities computed via connector, not observed applied checkout.",
         "net_added_lines": 38,
         "licence": "Upstream MIT, preserve exact upstream copyright/permission notice",
-        "adopted": false
+        "adopted": false,
+        "upstream_repository": "ggml-org/llama.cpp"
       },
       "runner": {
         "status": "PUBLIC_REPOSITORY_STANDARD_COMPUTE_R0_ELIGIBLE_CANDIDATE_ONLY",
@@ -1563,11 +1581,11 @@
       "finalisation": "SCRATCH_DISPOSAL_PERMISSION_ERROR_GGML_BASE_DLL_WINERROR_5"
     },
     "universal_local_ai_v2": {
-      "state": "DESIGN_ONLY_DOCUMENTED",
+      "state": "HARDWARE_AWARE_DESIGN_DOCUMENTED",
       "directive": {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "e9512cbca31fd83e5570777cff7fdd52e91b5abe",
-        "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
+        "blob_sha": "e60a04819bbe6f7be3be0edd886f17609358f8bd",
+        "anchor": "1-december--hardware-aware-local-intelligence-direction"
       },
       "authority": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -1575,8 +1593,8 @@
         "anchor": "30-november-2026--universal-local-ai-v2-documentation-direction-and-preserved-authority"
       },
       "audit": {
-        "path": "docs/DOCUMENTATION_AUDIT_UNIVERSAL_AI_V2_2026-11-30.md",
-        "blob_sha": "01fc0deac04a9d42093d1309841dec1fed6dfe3f"
+        "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+        "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
       },
       "prior_terminal": {
         "path": "docs/P4_DEV_AI_01_QUALITY_RESULT_46491455587.json",
@@ -2037,14 +2055,14 @@
         }
       },
       "local_intelligence_architecture": {
-        "state": "LIA2_TRACE_NATIVE_PARTIAL_QUALITY_LATENCY_UNQUALIFIED_OWNER_DECISION",
+        "state": "HARDWARE_AWARE_DESIGN_DOCUMENTED_OWNER_DECISION_HELD",
         "spec": {
           "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-          "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+          "blob_sha": "594f1c171f7628a75fbf5772b84dd9e7e154ba37"
         },
         "audit": {
-          "path": "docs/DOCUMENTATION_AUDIT_LOCAL_INTELLIGENCE_ARCHITECTURE_2026-11-30.md",
-          "blob_sha": "640b56380ec5166e37bd96370c4fd359a17a58ac"
+          "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+          "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
         },
         "authority": {
           "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -2061,7 +2079,7 @@
             "blob_sha": "13fd9d98806c7c535c497af1174c9a006e728da3"
           }
         ],
-        "next": "Recommend park Liquid as unqualified default. Owner decision whether to park or permit distinct finite source-only compact schema-constrained quality diagnostic proposal. No automatic retry, acquisition, native execution, integration, acceptance change or phase advance.",
+        "next": "Owner decision whether to authorise a bounded source-only hardware execution and exact CPU backend packaging review, then separately consider finite same-model performance and compact structured quality evaluation. No native execution, acquisition, CI, candidate preparation, model selection or integration inferred.",
         "credit": 0,
         "lia1": {
           "state": "SCOPED_SOURCE_COMPLETE",
@@ -2567,13 +2585,34 @@
             "allow_b_after_inactivity": false,
             "credit": 0
           }
+        },
+        "hardware_aware_direction": {
+          "state": "DESIGN_DOCUMENTED_NO_EXECUTION_AUTHORITY",
+          "generic_qa_backend_confirmed": "ggml-cpu-x64.dll",
+          "latest_native": {
+            "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
+            "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
+          },
+          "review": "OWNER_DECISION_HELD",
+          "performance": "HELD",
+          "compact_planner_quality": "HELD",
+          "qualification": "HELD",
+          "integration": "HELD",
+          "optimised_backend_verified": false,
+          "measured_optimised_gain": null,
+          "credit": 0,
+          "authority": {
+            "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+            "blob_sha": "75812f8d73d8643086abe5d36dc886a389f15ed9",
+            "anchor": "1-december-2026--hardware-aware-local-intelligence-documentation-direction"
+          }
         }
       }
     }
   },
   "operation": {
     "id": "DOC-AUDIT-HARDWARE-AWARE-LOCAL-INTELLIGENCE-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "279baf3511b04a7024b346cebbfb6ed84065f056",
     "scope": "Documentation and state-only consolidation; no new execution or acceptance change",
     "intended_paths": [
@@ -2599,8 +2638,13 @@
     },
     "expected_evidence": "Exact documentation-only tree delta, prior evidence preserved, original scorecard arithmetic and scope, state validation, no CI/native/acquisition",
     "recovery": "Reconcile exact prepared HEAD, planned document paths, immutable parent and final outcome before further publication. Never infer engineering or execution authority.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-LIA2-TRACE-NATIVE-PROFILE-ONCE-20261201",
+    "outcome": "DOCUMENTATION_DIRECTION_CONSOLIDATED_PROGRESS_RECALCULATED_NO_NEW_ACCEPTANCE_OR_EXECUTION",
+    "receipt": {
+      "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+      "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+    }
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3278,7 +3322,7 @@
     "Dependency readiness scoped only to exact reviewed synthetic use; private pinned APT keyring gate passed with original host keyring mode 0777; no independent host attestation, production lock cutover, general redistribution or release qualification. Preserve ReportLab/Pillow/PDFium use conditions and guards; HDP held, no execution.",
     "Integrated C5 baseline ccf1cb777d990fc11af763a0e7732531852ed757 exact source projection, scoped development acceptance only; prior afcb3d6 and c5f4bd8 retained, detached and owner-local work preserved, no native/production acceptance.",
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
-    "R03.3/R03.4 physical 8 GB bundled offline inference and coexistence open; Granite failed strict; Liquid 1.2B native loading/four exact-parity responses observed, long-context timeout and semantic grades absent; Liquid 350M untested; all unqualified, explicit successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
+    "R03.3/R03.4 physical 8 GB bundled offline inference/coexistence open; Granite failed strict; latest Liquid LIA-2 startup actual batch verified, 0/2 exact-output grades, 1030-token timeout; generic-only QA CPU backend, compatible optimised backend/performance and improved structured planner quality unverified. All candidates unqualified, original Qwen successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
     "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain."
   ],
   "context": {
@@ -3330,23 +3374,23 @@
     "knowledge": [
       {
         "path": "docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md",
-        "blob_sha": "ae8ee03d68a50296aa2f9b7782a75dbe3ceffef0"
+        "blob_sha": "594f1c171f7628a75fbf5772b84dd9e7e154ba37"
       },
       {
         "path": "docs/DOCUMENTATION_INDEX.md",
-        "blob_sha": "f3c7ad05db0e07581d493b051343983e6d0d420f"
+        "blob_sha": "1dff5c91f1cb2759b5137e34e7ba1e4d71b12efd"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_ARCHITECTURE_REVIEW_AND_REMEDIATION_2026-11-24.md"
       },
       {
         "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-        "blob_sha": "dd22f5af7a387826dedc7c06939c6cca824227c0"
+        "blob_sha": "ec6cee153c2d6e12acd232d306cd902005706375"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "53d695bca803c5d19679770a99f90e50b190217a",
-        "anchor": "30-november--universal-local-ai-v2-intelligence-per-memory"
+        "blob_sha": "e60a04819bbe6f7be3be0edd886f17609358f8bd",
+        "anchor": "1-december--hardware-aware-local-intelligence-direction"
       },
       {
         "path": "docs/P4_DLA_V2_LIQUID_1_2B.PROPOSED.json",
@@ -3354,6 +3398,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md",
+        "blob_sha": "35347a2a72093959b7093fcc0630c87f0355cae3"
+      },
       {
         "path": "docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json",
         "blob_sha": "ae09725de67f187c8f75499753d802951a0e718a"
@@ -3421,7 +3469,7 @@
       "commit": "279baf3511b04a7024b346cebbfb6ed84065f056",
       "path": "CONTINUATION_STATE.json",
       "blob_sha": "d9b184edbe9c873364a7deb8e2ebc68e3ec867a9",
-      "scope": "Exact full pre-audit state, including all superseded task fields, historical read/governance/evidence references and all original approval/candidate/operation metadata. Recover historical values from this immutable ancestor. No reactivation.",
+      "scope": "Exact full pre-audit state, including all superseded task fields, historical read/governance/evidence references and all original approval/candidate/operation metadata. Recover historical values from this immutable ancestor. No reactivation. Two prior b10344 overlay source refs retain exact values as external upstream_path metadata; original record preserved.",
       "prior": {
         "commit": "ee2c7f27380901194d8ddb2ee860c130c7ddc150",
         "path": "CONTINUATION_STATE.json",

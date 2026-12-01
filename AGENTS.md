@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** C5 closed in scoped development/source evidence. [Local Intelligence Architecture and Performance Specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) extends Universal Local AI V2. Read live state for the current owner hold and next decision. No generic next overrides a halt; this document audit does not authorise preparation, acquisition, native execution, Package D, CI, integration or phase advancement. Historical C5 and Liquid evidence remains available, not a repeatable work queue.
+**Current routing:** [Hardware-aware local intelligence specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md); [latest native diagnostic](docs/P4_LIA2_TRACE_NATIVE_PROFILE_RESULT_46598964913.json); [documentation audit](docs/DOCUMENTATION_AUDIT_HARDWARE_AWARE_LOCAL_INTELLIGENCE_2026-12-01.md). LIA-1 scoped source complete; LIA-2 actual startup/batches verified, two exact-score failures and long-context timeout, B not run. Generic-only CPU staging confirmed; hardware execution review is the next owner decision. No candidate preparation, acquisition, execution, integration or phase advancement authorised. All historical preparation and consumed experiments are not work orders. Read live state for authority and halt; no generic next resumes engineering.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
