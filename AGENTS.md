@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Current routing:** [CSI-4 terminal native quality receipt](docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json); native compact quality 2/8 exact (target 8/8 not met), synthetic 17/17 and exact source pins 23/23. Owned settlement and scratch disposal observed. One-use run 46636161240 attempt 1 consumed and disarmed; no retry, no additional diagnostic or preparation loop. CPU route PARKED under owner stop rule. [Local intelligence specification](docs/PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) and earlier evidence remain intact. No product integration, acceptance advancement or phase advance. Read live state; explicit owner direction required for further engineering. Generic next does not resume.
+**Current routing:** Owner explicitly authorised one consolidated deterministic-first hybrid analytical intelligence source and generated-fixture validation package within P4 ([authority](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation)). [CSI-4 terminal native quality receipt](docs/P4_CSI4_NATIVE_QUALITY_RESULT_46636161240.json) remains 2/8 exact, consumed/disarmed; CPU route parked. No new model/native/CI acquisition or execution, product activation, acceptance changes or phase advance. Read live state for exact operation; no generic expansion.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
