@@ -1,0 +1,79 @@
+{
+  "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+  "source": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+  "tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "draft": {
+    "path": "docs/P4_HYBRID_BACKEND_ONE_USE_DRAFT_2026-12-01.yml.txt",
+    "blob_sha": "185225ce6cebd7fe489a6c7a9a15c49e07ae2228"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+    "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+  },
+  "workflow": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "original_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+    "activation_message": "ci(p4): one approved hybrid backend regression [P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201]",
+    "placeholder": "__PREPARED_PARENT__"
+  },
+  "exact_test_nodes": {
+    "tests/test_p4_hybrid_integration.py": [
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_summary_operations",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_rates_preserve_denominator",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_grouped_missingness_and_blank_group",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_follow_up_scope",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_unsupported_ambiguous_and_foreign",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_quoted_labels_are_data_not_instructions",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_existing_routes_retained",
+      "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_new_wording_and_provider_bypass",
+      "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_version_and_project_followup_isolation"
+    ],
+    "tests/test_p4_r03_verified_answers.py": [
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_discloses_bounded_column_coverage",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_complete_and_empty_coverage",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_five_benchmark_answers_are_computed_through_the_api",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_unknown_column_and_label_do_not_invent_a_rate_or_count",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_grouped_missingness_and_denominators_on_owner_smoke_csv",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_follow_up_changes_only_one_filter_for_the_same_version",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_held_out_schema_paraphrases_and_ambiguous_short_names",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_training_status_uses_execution_evidence_and_current_project_version",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_explicit_model_requests_keep_provider_routing",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_offline_model_deferral_preserves_the_verified_filtered_answer",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_fallback_preserves_investigations_and_unrecognised_questions",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_context_keeps_its_findings_when_quality_advances",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_candidate_floor_requires_the_isolated_desktop_profile",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_records_distinct_preflight_and_generation_observations",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_wide_prompt_keeps_question_and_metrics_without_cloud_continuation",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_local_transports_receive_complete_json_and_keep_local_prediction",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_saved_evaluation_only_sends_approved_aggregates",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_unfittable_required_context_uses_verified_fallback",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_individual_prediction_stays_local",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_hybrid_local_failure_never_sends_cloud_context",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_consent_and_local_mode_still_gate_cloud_transport"
+    ]
+  },
+  "stage_a": 19,
+  "limits": {
+    "jobs": 1,
+    "attempt": 1,
+    "runner": "ubuntu-24.04",
+    "minutes": 100,
+    "application_archive_uses": 50,
+    "application_gets": 47,
+    "application_accepted_bytes": 165099497,
+    "builder_gets": 10,
+    "builder_bytes": 38532016,
+    "builder_git_fetches": 2,
+    "chrome_gets": 0,
+    "uploads": 0,
+    "retries": 0
+  },
+  "prior_review": {
+    "path": "docs/C5_PUBLIC_REDISTRIBUTION_REVIEW_2026-11-30.json",
+    "blob_sha": "1472647b6bd6d79d186fa484ccdab54fc8eddbd9"
+  },
+  "limitations": "Exact historical harness reused with narrowed Python-only selector/transport scope. Provider image/tool availability and source-build inputs conditional. No public dependency upload or historical settlement waiver."
+}

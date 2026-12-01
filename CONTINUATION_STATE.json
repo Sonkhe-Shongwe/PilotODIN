@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "parent_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
-    "previous_snapshot_sha": "767e14f09a32c478765bd0f6c647c417032394d3",
-    "scope": "Promoted exact deterministic-first registry integration source; scoped synthetic tests passed, full app regression held.",
-    "state": "RECONCILED"
+    "operation_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+    "parent_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
+    "previous_snapshot_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -155,16 +155,25 @@
     }
   },
   "task": {
-    "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "status": "BLOCKED",
-    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
-    "blocker": "Complete exact backend checkout and approved dependencies unavailable to local isolated test environment; two compiled full-app HTTP methods and existing full regression not executed. Native and CPU routes remain parked.",
-    "next_action_kind": "MISSING_ACCESS",
-    "next_action": "Run the actual HybridHTTPTests and existing verified-answer regression on the pinned integrated product source in the established disposable full-backend test profile. No owner data, new model/native execution, paid CI, or unapproved hosted activation.",
+    "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+    "status": "PREPARED",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+    "blocker": null,
+    "next_action_kind": "EXECUTE",
+    "next_action": "Activate one exact approved hosted regression if all mandatory admission checks pass; reconcile actual outcome and disarm.",
     "after": [
-      "Reconcile actual full application results before broader integration or acceptance claims."
+      "No retry; stop on material refusal or failed validation."
     ],
     "read": [
+      {
+        "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+        "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+      },
       {
         "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
         "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
@@ -673,7 +682,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Exact finite hybrid source integration and generated-fixture validation; full app regression requires pinned disposable backend environment. No native/model/CPU/installer, acceptance or phase advancement.",
+      "current_scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -693,7 +702,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HYBRID_PRODUCT_REGISTRY_SOURCE_PROMOTED_FULL_APP_VALIDATION_PENDING_CPU_PARKED",
+      "current_disposition": "HYBRID_BACKEND_ONE_USE_EXPLICITLY_AUTHORISED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3248,34 +3257,37 @@
     }
   },
   "operation": {
-    "id": "P4-HYBRID-PRODUCT-INTEGRATION-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "aae4d2684ea19744ad1b5bbf6c50438c13a7efa6",
-    "scope": "Consolidated deterministic-first Ask ODIN product source integration and synthetic verification at R0. Preserve legacy local analytics, explicit model routing, consent/version and data boundaries. No native inference, model acquisition, CPU reopening, installer, paid CI or phase/acceptance changes.",
+    "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+    "state": "PREPARED",
+    "starting_sha": "df81f607fc4b94a8bf6e68f1e346083585682837",
+    "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
     "intended_paths": [
-      "backend/verified_answers.py",
-      "tests/test_p4_hybrid_integration.py",
-      "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "docs/P4_HYBRID_BACKEND_ONE_USE_DRAFT_2026-12-01.yml.txt",
+      "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
       "CONTINUATION_STATE.json",
-      "AGENTS.md"
+      "AGENTS.md",
+      ".github/workflows/c5-staged-pipeline-regression-once.yml"
     ],
     "authority_ref": {
       "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-      "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
-      "anchor": "1-december-2026--owner-authorises-consolidated-hybrid-product-integration"
+      "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+      "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
     },
-    "expected_evidence": "Exact source delta, synthetic analytical and request-path regression; report unavailable full integration separately.",
-    "recovery": "Reconcile exact candidate and test evidence; non-force expected-HEAD publication only; no native or approval replay.",
-    "reconcile_before_retry": false,
-    "prior_operation": "P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201",
     "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
     "candidate_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
     "candidate_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
-    "receipt": {
-      "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
-      "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa"
+    "harness_sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "binding": {
+      "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+      "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
     },
-    "outcome": "HYBRID_PRODUCT_SOURCE_INTEGRATED_7_REGISTRY_AND_5_ISOLATED_HANDLER_TESTS_PASS_FULL_APP_REGRESSION_PENDING"
+    "approval_id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+    "expected_evidence": "One attempt-1 terminal provider job; exact 19 stage-A and 30 backend test identities with collection/execution parity, bounded receipts and cleanup; otherwise stop on refusal.",
+    "recovery": "Inspect exact live branch, workflow and provider run before action; no replay. On terminal outcome consume grant, restore exact disarmed workflow, record receipt and limitations.",
+    "reconcile_before_retry": true,
+    "prior_operation": "P4-HYBRID-PRODUCT-INTEGRATION-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -3302,6 +3314,24 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+        "state": "APPROVED",
+        "scope": "One standard public Ubuntu 24.04 attempt-1 same-job hosted backend validation: exact integrated target 4a6ba50, exact reviewed C5 direct-package harness da35086a, pinned internal-use dependency acquisition/setup including reviewed Pillow upstream dependency build; existing Stage A admission plus two exact regression modules only, no browser, model/native product, installer, upload, retry, paid resources or acceptance changes.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+          "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+        },
+        "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+        "candidate_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
+        "binding": {
+          "path": "docs/P4_HYBRID_BACKEND_ONE_USE_BINDING_2026-12-01.json",
+          "blob_sha": "76ffb5bc5752ce565b643d5d7d0160724602a363"
+        },
+        "reserved_operation": "P4-HYBRID-BACKEND-VALIDATION-ONCE-20261201",
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 120,
@@ -4032,6 +4062,11 @@
       "path": "docs/continuation/PROTOCOL.md"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "d1b0ed504368e157eb480cc5daae22cc8c7e9a79",
+        "anchor": "1-december-2026--owner-authorises-one-consolidated-hybrid-backend-validation"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "6a389c2daea3dfb829f291afe823b0b6962a6449",
