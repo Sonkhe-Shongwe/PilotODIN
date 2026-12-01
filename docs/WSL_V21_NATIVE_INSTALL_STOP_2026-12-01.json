@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-NATIVE-INSTALL-20261201",
+  "source_commit": "fbfabf6ddce1fa658c39d17c13b2d9f479ccf9f6",
+  "script_blob": "9fd860d1152422f84ce4da6ffca549fff1806e9a",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "STOP_RECONCILIATION_REQUIRED",
+  "protected_simulation": "PASS",
+  "apt_install": "FAILED",
+  "apt_exit": "UNKNOWN_NONZERO",
+  "owner_output": [
+    "Starting the one approved Ubuntu-24.04 native toolchain transaction; sudo may request your password.",
+    "Exact protected simulation passed; starting approved offline APT transaction.",
+    "APT_INSTALL_FAILED",
+    "ROOT_WORKER_STOP"
+  ],
+  "installed_inventory": "UNKNOWN",
+  "preinstall_hook": "UNKNOWN",
+  "toolchain_smoke": "NOT_REACHED",
+  "replay": "PROHIBITED",
+  "limitation": "APT output redirected to protected local journal. No independently verified install delta or exact cause. Do not repair, delete stage, rerun, or change package scope.",
+  "official_credit": 0,
+  "source_credit": 0
+}

@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**Prepared, not executed:** `P4-WSL-V21-NATIVE-INSTALL-20261201`. [Local-only solver PASS](./WSL_V21_LOCAL_ONLY_SIMULATION_RESULT_2026-12-01.json), exact 60 package events, 57 new/3 upgrades/0 removals. Worker `tools/wsl_native_install_v21.py`, blob `9fd860d1152422f84ce4da6ffca549fff1806e9a`. Existing scoped sudo authority, no new download. WSL 3/6; official 14/20 and source 15/17 unchanged.
+**STOP; reconciliation required:** `P4-WSL-V21-NATIVE-INSTALL-20261201`. [Owner stop receipt](./WSL_V21_NATIVE_INSTALL_STOP_2026-12-01.json). Protected simulation passed; actual APT nonzero. Exact error, hook state and installed inventory delta unknown. Read-only recovery `tools/wsl_native_install_reconcile.py`, blob `730f6c2ce8d422f2ed51f5c351c321dc5c4b0406`; no install replay or repair. WSL 3/6; P4 official 14/20 and source 15/17 unchanged.
 
 ## Actual owner-reported prerequisites
 
@@ -46,13 +46,13 @@ Existing reviewed harness da35086aedade7c6d8be7c1872ebe9c84613c773: manifest ea4
 
 Exact script blob c7a2ff11e22b02742df42d279c178f6d2bef2178; exact test blob 30a9c6b00f802792de5f6b5afed14680fbc0fd6a. Ten generated offline Python controls executed in isolated Linux container, 10/10 passed: successful download and verified reuse, short body and no replay, excess body, wrong digest, bad cache, redirect scope, path escape, symlink, source identity and unsafe directory. Subsequent owner terminal receipt reports successful WSL staging of all exact archive bodies; no independent filesystem inspection. Actual reviewed graph count, size, publisher host and use decisions independently inspected via GitHub connector. Source/runtime/environment scope and existing bridge v1 untouched. Runtime-only installation now reconciled above; native archive identities reconciled; exact transaction simulation and installation remain unverified.
 
-## Protected installation (current)
+## Protected installation (attempted; STOP)
 
 One owner-invoked scoped sudo exact offline Ubuntu-24.04 installation of 60 reviewed local package bodies (57 new, three exact upgrades, zero removals). Protected root-owned staging, original notice and hash binding, exact APT simulation, preinstall path-set and baseline guard, durable journal, actual inventory delta, unprivileged compiler and tool smoke checks. No new package acquisition, other distributions, model/native product/installer, hosted runs or acceptance changes.
 
 Static exact source and signed plan comparison; previous pure guard/stage checks retained. Exact new wrapper could not be copied into agent container for syntax execution (network unavailable); owner command compiles source before invoking. No actual APT hook or privileged execution yet; fail closed, preserve root-owned journal; no replay.
 
-Journal reservation precedes root staging and issued marker precedes APT; protected local-only configuration and preinstall hook guard the exact transaction. Root worker receives reviewed source via stdin with no root imports from checkout; APT package maintainer scripts remain allowed under the exact approval. No independent network sandbox or independent host attestation. Keep all root journal files and owner cache. On STOP do not retry or run repair commands until reconciled. Owner runs guarded fast-forward, exact blob/HEAD and syntax checks, execution, clipboard in one PowerShell block. No new approval needed for the unchanged package scope.
+Journal reservation precedes root staging and issued marker precedes APT; protected local-only configuration and preinstall hook guard the exact transaction. Root worker receives reviewed source via stdin with no root imports from checkout; APT package maintainer scripts remain allowed under the exact approval. No independent network sandbox or independent host attestation. Keep all root journal files and owner cache. On STOP do not retry or run repair commands until reconciled. Owner runs guarded fast-forward, exact blob/HEAD and syntax checks, execution, clipboard in one PowerShell block. Original installation authority was exercised; do not reuse. Read-only recovery only; owner syntax preflight, exact pinned worker, bounded APT errors and inventory comparison. Privileged journal read is confined to this existing transaction; no mutation or repair.
 
 ## Clipboard convention
 
