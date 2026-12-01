@@ -6,10 +6,14 @@
   },
   "checkpoint": {
     "operation_id": "P4-B12864-STATIC-CPU-EVIDENCE-20261201",
-    "parent_sha": "6ee3412a2256569aa99e5669f08da782df21c146",
+    "parent_sha": "08426d7c07fc133c3395c4889af0629156c9692f",
     "previous_snapshot_sha": "6ee3412a2256569aa99e5669f08da782df21c146",
-    "scope": "Write-ahead one bounded static archive intake",
-    "state": "PREPARED"
+    "scope": "Terminal static intake DNS block; retained host evidence assessed; no source/acceptance change",
+    "state": "RECONCILED",
+    "receipt": {
+      "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+      "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+    }
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -142,17 +146,21 @@
     }
   },
   "task": {
-    "id": "P4-CPU-BACKEND-EXACT-EVIDENCE-INTAKE",
-    "status": "PREPARED",
-    "scope": "Owner authorised one static archive inspection and retained CPU evidence intake only.",
-    "blocker": "No exact retained optimized DLL member digest/import closure or verified CPU/OS capability. Fresh explicit bounded static evidence intake authority or existing independently verifiable evidence required; separate native authorization after admission.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Execute the exact one-attempt static intake and reconcile; no replay on interruption.",
+    "id": "P4-CPU-BACKEND-EVIDENCE-SUPPLY",
+    "status": "BLOCKED",
+    "scope": "One authorized archive intake attempted, DNS blocked before HTTP/bytes; retained host evidence lacks CPU/OS vector-state compatibility. No retry. Exact optimized member and host compatibility held.",
+    "blocker": "No acquired pinned archive or independent optimized member/import/notice inventory; no verified execution-host CPU/OS vector state. Supply existing exact evidence or choose a different explicitly scoped route; no repeated identical transfer.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Await existing owner-supplied pinned archive bytes or independently verified exact member evidence and target-host capability evidence. Static inspection of new inputs only within applicable authorization; no repeat download, CI or launch inferred.",
     "after": [
-      "After exact member, rights and host capability evidence, separately authorize finite same-model generic versus compatible optimized comparison under preserved controls.",
-      "After measured performance, consider compact structured planner quality and qualification; Package D, physical acceptance and phase advancement held."
+      "If exact member/rights and CPU/OS evidence obtained, separately review exact same-model generic versus compatible optimized comparison.",
+      "Then compact structured planner evaluation, qualification and physical integration under existing gates."
     ],
     "read": [
+      {
+        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
@@ -552,7 +560,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "One exact static b12864 archive inspection and retained CPU evidence intake expressly authorised; all other restrictions remain.",
+      "current_scope": "One static evidence intake attempted and consumed; no further acquisition or host access, native/CI, preparation, integration or phase authority.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -572,7 +580,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "HARDWARE_SOURCE_REVIEW_COMPLETE_EXACT_EVIDENCE_INTAKE_HELD",
+      "current_disposition": "B12864_STATIC_INTAKE_CONSUMED_DNS_BLOCKED_AWAIT_EXISTING_EVIDENCE",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -617,6 +625,11 @@
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "f0ea653419ce420897ae6c6832f8a87f5f9b9889",
         "anchor": "1-december-2026--owner-authorises-bounded-hardware-cpu-backend-source-review"
+      },
+      "static_intake_authority": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
+        "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
       }
     },
     "documentation_audit": {
@@ -2623,11 +2636,34 @@
       "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
       "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f",
       "scope": "Source-only review complete; optimized binary admission, OS compatibility and performance not evaluated."
+    },
+    "b12864_static_cpu_evidence": {
+      "id": "P4-B12864-STATIC-CPU-EVIDENCE-20261201",
+      "state": "CONSUMED_DISARMED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
+        "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
+      },
+      "receipt": {
+        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+      },
+      "attempts": 1,
+      "requests": 1,
+      "received_bytes": 0,
+      "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES_HOST_CAPABILITY_UNVERIFIED",
+      "retry_authorised": false,
+      "write_ahead": "08426d7c07fc133c3395c4889af0629156c9692f",
+      "observed_sha256": null,
+      "members_verified": false,
+      "host_compatibility": "NOT_ESTABLISHED",
+      "archive_retained": false
     }
   },
   "operation": {
     "id": "P4-B12864-STATIC-CPU-EVIDENCE-20261201",
-    "state": "PREPARED",
+    "state": "RECONCILED",
     "starting_sha": "6ee3412a2256569aa99e5669f08da782df21c146",
     "scope": "One exact static archive acquisition/inspection; retained CPU evidence only; no model/native/CI",
     "intended_paths": [
@@ -2643,8 +2679,14 @@
     },
     "expected_evidence": "Exact archive size/hash, bounded member inventory, Haswell PE import closure and notices if acquired; retained CPU/OS evidence or precise blocker; terminal receipt and no new CI",
     "recovery": "Before any repeat inspect branch and terminal receipt; single acquisition only, unknown or attempted scope consumed; no retry.",
-    "reconcile_before_retry": true,
-    "prior_operation": "P4-HARDWARE-CPU-BACKEND-SOURCE-REVIEW-20261201"
+    "reconcile_before_retry": false,
+    "prior_operation": "P4-HARDWARE-CPU-BACKEND-SOURCE-REVIEW-20261201",
+    "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES_HOST_CAPABILITY_UNVERIFIED",
+    "receipt": {
+      "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+      "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+    },
+    "write_ahead": "08426d7c07fc133c3395c4889af0629156c9692f"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -2673,7 +2715,7 @@
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
       }
     ],
-    "consumed_disarmed_count": 118,
+    "consumed_disarmed_count": 119,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -3035,6 +3077,24 @@
         "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
         "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
       }
+    },
+    "b12864_static_cpu_evidence": {
+      "id": "P4-B12864-STATIC-CPU-EVIDENCE-20261201",
+      "state": "CONSUMED_DISARMED",
+      "authority_ref": {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "09895b468c2f788e5b7d38dc1a6127f0e1229e1d",
+        "anchor": "1-december-2026--owner-authorises-one-b12864-static-cpu-evidence-intake"
+      },
+      "receipt": {
+        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+      },
+      "attempts": 1,
+      "requests": 1,
+      "received_bytes": 0,
+      "outcome": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES_HOST_CAPABILITY_UNVERIFIED",
+      "retry_authorised": false
     }
   },
   "pending_runs": [],
@@ -3324,7 +3384,8 @@
     "G2 native filesystem/network and coverage failures retained, physical destination/handle proof unresolved; G3/G4 pending. D1/D2, production-equivalent profile, bundled engine, IPC, DPAPI, network, durability and settlement remain required; D0/2.",
     "R03.3/R03.4 physical 8 GB bundled offline inference/coexistence open; Granite failed strict; latest Liquid LIA-2 startup actual batch verified, 0/2 exact-output grades, 1030-token timeout; generic-only QA CPU backend, compatible optimised backend/performance and improved structured planner quality unverified. All candidates unqualified, original Qwen successor mapping required. Gate C unverified. R06 original app-data 74 differences, writer unknown, prospective preservation open; no owner-local access.",
     "Owner-held master/amendments normative; source recovery 1d033ce not current/full history backup. Root licence/notice/security decision remains open. P5 unauthorised, installer frozen, release not certified. All historic risks and approvals recoverable from immutable pre-audit and earlier archive chain.",
-    "Hardware source review complete: pinned release build intends x64 variants; selected archive receipt retained generic closure only. Haswell conditional first option; exact optimized member and OS compatibility unavailable. Dynamic loader and independent evidence/security holds unchanged."
+    "Hardware source review complete: pinned release build intends x64 variants; selected archive receipt retained generic closure only. Haswell conditional first option; exact optimized member and OS compatibility unavailable. Dynamic loader and independent evidence/security holds unchanged.",
+    "b12864 one bounded static acquisition failed DNS before HTTP/bytes; no retry. Retained actual hosted run log lacks CPU/OS compatibility evidence. Exact optimized member/rights and host compatibility remain unverified; no additional acceptance."
   ],
   "context": {
     "protocol": {
@@ -3409,6 +3470,10 @@
       }
     ],
     "evidence": [
+      {
+        "path": "docs/P4_B12864_STATIC_CPU_EVIDENCE_2026-12-01.md",
+        "blob_sha": "a23bc91826cf65089de21696a64c5b77cf7c4cbd"
+      },
       {
         "path": "docs/P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md",
         "blob_sha": "b5540f43500617b9888c79bd72af77956eef295f"
