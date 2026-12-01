@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
+  "previous_operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201",
+  "preparation_base": "a136321d48203eaa2fda9d9bfde5a234d82bcd38",
+  "previous_failure": {
+    "path": "docs/WSL_V2_NATIVE_ARCHIVES_STOP_2026-12-01.json",
+    "blob_sha": "f67c5f385dad28fa900b1908cb05c136a97ec648"
+  },
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_CUSTODY_RECONCILIATION",
+  "owner_result": {
+    "marker_exists": false,
+    "receipt_exists": false,
+    "archive_directory_exists": false,
+    "dpkg_exit": 1,
+    "dpkg_output": ""
+  },
+  "disposition": "ZERO_TRANSFER_PRE_MARKER_FAILURE_OWNER_REPORTED",
+  "diagnostic_qualification": "Original parser defect reproduced in Linux container but exact owner failure remains unidentified. autoconf-archive query itself was exit 1/empty and correctly handled by original parser. Source requires marker and directory before first network request, both reported absent. No independent host access.",
+  "corrected_script": {
+    "path": "tools/wsl_native_archives_r1.py",
+    "blob_sha": "7f32ba39215795cf92ea154a34cd1a995e7cf306"
+  },
+  "verification": {
+    "parser_regression": {
+      "passed": 12,
+      "total": 12,
+      "scope": "Extracted identical parser function tested in Linux container; installed, missing, empty version, malformed rows and epoch syntax."
+    },
+    "real_dpkg_query_checks": [
+      "installed libc6: parsed installed version",
+      "not-installed autoconf-archive: empty version parsed as absent",
+      "nonexistent synthetic package: exit 1 empty parsed as absent"
+    ],
+    "synthetic_deb_fields": "dpkg-deb generated fixture emitted expected Package, Version, Architecture fields",
+    "source_review": "Embedded 60 package rows byte-identical; parser self-tests before local/network effects; old/new markers and work checked; stage/package/exception diagnostics; no raw paths or credentials. Full acquisition and exact revised module execution not independently tested."
+  },
+  "bounds_unchanged": true,
+  "official_credit": 0,
+  "source_credit": 0
+}
