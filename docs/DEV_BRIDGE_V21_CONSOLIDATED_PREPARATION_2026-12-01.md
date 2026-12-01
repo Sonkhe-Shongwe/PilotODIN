@@ -38,3 +38,7 @@ The known retained five match 5,171,736 bytes; original locales partial 4,063,19
 ## Final recovery readiness
 
 [Readiness receipt](./WSL_V21_RECOVERY_READINESS_2026-12-01.json): all 60 embedded rows match signed plan. Stop preparatory iteration: obtain one bounded recovery decision (55 bodies, 110 requests, 172,543,812 expected body bytes; one transient retry per body, one-hour session/two-hour marker, known-state resume only), then bind exact wrapper. No per-package approvals or repeated approval of unchanged installation scope. No new tests, transfers or acceptance credit. Uncertain journal, missing versions, integrity/licence drift remain genuine blockers; installer and live publisher not yet operational.
+
+## Bounded recovery activation
+
+Owner explicitly approved the final scope in the governing phase policy. The exact unchanged integrated wrapper blob 23db5abd81453e9d193335978bdc7e717fd2e376 is reserved under P4-WSL-V21-NATIVE-RECOVERY-20261201; previous readiness records remain historical. No further preparation gate for recovery; invoke from owner-local PowerShell. No downloads observed yet. Privileged installation and live publication are not activated.

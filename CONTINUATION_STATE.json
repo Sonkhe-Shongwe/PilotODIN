@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
-    "parent_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
-    "previous_snapshot_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
-    "scope": "Exact source and prior evidence readiness review; no activation or acceptance change.",
-    "state": "RECONCILED"
+    "operation_id": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+    "parent_sha": "5f239f4d3cb124cf07d850f1c3516fd1253b01a5",
+    "previous_snapshot_sha": "5f239f4d3cb124cf07d850f1c3516fd1253b01a5",
+    "scope": "Record explicit bounded recovery approval and reserve exact unchanged wrapper for owner-local execution.",
+    "state": "PREPARED"
   },
   "product": {
     "sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
@@ -167,12 +167,12 @@
     }
   },
   "task": {
-    "id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
-    "status": "BLOCKED",
-    "scope": "One bounded recovery decision and exact activation.",
-    "blocker": "Explicit bounded recovery authority required; actual notices and exact offline installer binding outstanding.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit consolidated 55-body recovery approval (110 requests, 172543812 expected body bytes, one transient retry per body, known-state checkpoint resume); bind exact reviewed wrapper and issue one owner-local command.",
+    "id": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+    "status": "PREPARED",
+    "scope": "Owner-invoked nonroot Ubuntu-24.04 WSL2 recovery of 55 exact signed-plan bodies, reuse five verified bodies, preserve original partial and receipts. Exact existing wrapper, pinned archive.ubuntu.com HTTPS URLs, one known transient retry per remaining body, no redirect/substitution, maximum 110 requests and 172543812 package-body bytes (application limits; protocol overhead excluded), 86271906 normal bytes, 180s per transfer, one-hour session and two-hour durable marker window. Resume known journal states only; no uncertain replay. Verify all 60 sizes/hashes/identities and inventory notices. No sudo/install/publication/hosted execution, other system changes, paid resources, product/model/installer execution or acceptance changes.",
+    "blocker": "Owner-local recovery result and applicable notices outstanding.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Owner invokes exact reserved wrapper; reconcile complete PASS_ARCHIVES_STAGED_NOTICE_REVIEW_PENDING or STOP receipt, then review applicable notices and prepare exact offline installation.",
     "after": [
       "Bind exact private native build inputs and WSL-specific Pillow build/locked application installation, preserving original admission predicates.",
       "Implement Linux execution/receipt adapter and separately bind 19 admission and 53 backend synthetic validation nodes; no promotion without qualifying evidence."
@@ -180,11 +180,20 @@
     "read": [
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
+        "blob_sha": "ffa272149e4034582377e66f114b9d7d6d2cff4b"
       },
       {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
+        "blob_sha": "86e50a8fab28fe9586bc0912565d1d323ea49a82"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "36f6dc426142f5d221e86651ea5f567ed4b2a6da",
+        "anchor": "1-december-2026--owner-authorises-bounded-development-bridge-v21-recovery"
+      },
+      {
+        "path": "tools/wsl_native_recovery_v21.DRAFT.py",
+        "blob_sha": "23db5abd81453e9d193335978bdc7e717fd2e376"
       },
       {
         "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
@@ -231,17 +240,8 @@
         "blob_sha": "d18c32ccd0c33666fcaf2ec7cf355760d1f70013"
       },
       {
-        "path": "tools/wsl_native_recovery_v21.DRAFT.py",
-        "blob_sha": "23db5abd81453e9d193335978bdc7e717fd2e376"
-      },
-      {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_CUSTODY_2026-12-01.json",
         "blob_sha": "054a98b7547f33c5c5a3003fd95429e90902d6cb"
-      },
-      {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "d0edd9a9fec9a8d247bd4b88b48ea141c5c6543b",
-        "anchor": "1-december-2026--owner-authorises-exact-ubuntu-2404-native-toolchain-transaction"
       },
       {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_STOP_2026-12-01.json",
@@ -298,7 +298,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "ca016af05ea9a1cd73b96a36ce18d15dedbb2342"
+        "blob_sha": "520e39b2ddadc5e59eca3d252ef97c6461784fab"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -659,7 +659,7 @@
         "start_line": 2142,
         "end_line": 2144
       },
-      "current_scope": "Consolidated source preparation complete for archive recovery; explicit bounded authority required. No activation or scope change.",
+      "current_scope": "Explicit bounded v2.1 recovery authority; exact wrapper reserved for owner invocation only. No privilege, publication, hosted replay or acceptance expansion.",
       "fixture_isolation_authority": {
         "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
         "blob_sha": "f9675160ae303a56a4fbf16c55e5bd4c208dede0",
@@ -679,7 +679,7 @@
         "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
         "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
       },
-      "current_disposition": "V21_RECOVERY_READY_AWAIT_BOUNDED_AUTHORITY",
+      "current_disposition": "V21_NATIVE_RECOVERY_PREPARED",
       "package_d_resumption_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "04bb423d66774b72e5818e85cea5e74ec11c814d",
@@ -3784,7 +3784,7 @@
       }
     },
     "wsl_bridge_v2": {
-      "status": "V21_RECOVERY_READY_AWAIT_BOUNDED_AUTHORITY",
+      "status": "V21_NATIVE_RECOVERY_PREPARED",
       "authority_ref": {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
@@ -3792,7 +3792,7 @@
       },
       "doc": {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
+        "blob_sha": "ffa272149e4034582377e66f114b9d7d6d2cff4b"
       },
       "script": {
         "path": "tools/wsl_bootstrap.py",
@@ -3866,7 +3866,7 @@
         ],
         "native_toolchain": "OWNER_APPROVED_EXACT_TRANSACTION_AWAIT_ARCHIVES",
         "native_plan": "PASS_OWNER_REPORTED_METADATA_ONLY",
-        "native_archives": "R1_PARTIAL_RECONCILED_5_OF_60",
+        "native_archives": "V21_RECOVERY_PREPARED",
         "recovery_core": [
           12,
           12
@@ -3883,7 +3883,7 @@
           11,
           11
         ],
-        "recovery_readiness": "EXACT_PLAN_MATCH_60_OF_60"
+        "recovery_readiness": "EXACT_PLAN_MATCH_60_OF_60_AUTHORISED"
       },
       "milestones": [
         3,
@@ -4040,7 +4040,7 @@
       "v21": {
         "design": {
           "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-          "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
+          "blob_sha": "86e50a8fab28fe9586bc0912565d1d323ea49a82"
         },
         "core": {
           "path": "tools/wsl_transfer_core.py",
@@ -4058,9 +4058,13 @@
           12,
           12
         ],
-        "wrapper": "REVIEWED_SYNTHETIC_8_OF_8_AWAIT_ACTIVATION",
+        "wrapper": "EXACT_TESTED_SOURCE_RESERVED",
         "publication": "SYNTHETIC_STATE_MACHINE_ONLY_NO_LIVE_TARGET",
-        "recovery_authority": "NOT_GRANTED",
+        "recovery_authority": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "36f6dc426142f5d221e86651ea5f567ed4b2a6da",
+          "anchor": "1-december-2026--owner-authorises-bounded-development-bridge-v21-recovery"
+        },
         "execution": "NOT_EXECUTED",
         "wrapper_tests": {
           "path": "tools/test_wsl_native_recovery_v21.py",
@@ -4118,25 +4122,27 @@
     }
   },
   "operation": {
-    "id": "P4-WSL-V21-RECOVERY-READINESS-20261201",
-    "state": "RECONCILED",
-    "starting_sha": "0f430e3a57ee9cfedbad091deffbb9ec58741617",
-    "scope": "Exact recovery source and prior evidence review only.",
+    "id": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+    "state": "PREPARED",
+    "starting_sha": "5f239f4d3cb124cf07d850f1c3516fd1253b01a5",
+    "scope": "Owner-invoked nonroot Ubuntu-24.04 WSL2 recovery of 55 exact signed-plan bodies, reuse five verified bodies, preserve original partial and receipts. Exact existing wrapper, pinned archive.ubuntu.com HTTPS URLs, one known transient retry per remaining body, no redirect/substitution, maximum 110 requests and 172543812 package-body bytes (application limits; protocol overhead excluded), 86271906 normal bytes, 180s per transfer, one-hour session and two-hour durable marker window. Resume known journal states only; no uncertain replay. Verify all 60 sizes/hashes/identities and inventory notices. No sudo/install/publication/hosted execution, other system changes, paid resources, product/model/installer execution or acceptance changes.",
+    "authority_ref": {
+      "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+      "blob_sha": "36f6dc426142f5d221e86651ea5f567ed4b2a6da",
+      "anchor": "1-december-2026--owner-authorises-bounded-development-bridge-v21-recovery"
+    },
     "intended_paths": [
-      "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
+      "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
       "AGENTS.md",
       "docs/DEV_BRIDGE_WSL_CURRENT.md",
       "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
       "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
       "CONTINUATION_STATE.json"
     ],
-    "expected_evidence": "60 matching rows, 55 remaining bodies, 86271906 bytes, unchanged prior checks.",
-    "outcome": "EXACT_RECOVERY_READY_AWAIT_OWNER_DECISION",
-    "receipt": {
-      "path": "docs/WSL_V21_RECOVERY_READINESS_2026-12-01.json",
-      "blob_sha": "561fb98d764ffb81bf93c89b90cf4e6757c35a3c"
-    },
-    "reconcile_before_retry": false
+    "expected_evidence": "Complete fixed PASS_ARCHIVES_STAGED_NOTICE_REVIEW_PENDING with 60 exact bodies and notice inventories or bounded STOP stage/package; no installation.",
+    "recovery": "Preserve all artifacts; known-state journal resume only inside original two-hour window and same cumulative bounds. Reconcile uncertain transfer or terminal result before replacement.",
+    "reconcile_before_retry": true,
+    "approval_id": "P4-WSL-V21-NATIVE-RECOVERY-20261201"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4163,6 +4169,26 @@
           "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
         },
         "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a"
+      },
+      {
+        "id": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+        "state": "APPROVED",
+        "scope": "Owner-invoked nonroot Ubuntu-24.04 WSL2 recovery of 55 exact signed-plan bodies, reuse five verified bodies, preserve original partial and receipts. Exact existing wrapper, pinned archive.ubuntu.com HTTPS URLs, one known transient retry per remaining body, no redirect/substitution, maximum 110 requests and 172543812 package-body bytes (application limits; protocol overhead excluded), 86271906 normal bytes, 180s per transfer, one-hour session and two-hour durable marker window. Resume known journal states only; no uncertain replay. Verify all 60 sizes/hashes/identities and inventory notices. No sudo/install/publication/hosted execution, other system changes, paid resources, product/model/installer execution or acceptance changes.",
+        "owner_authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "36f6dc426142f5d221e86651ea5f567ed4b2a6da",
+          "anchor": "1-december-2026--owner-authorises-bounded-development-bridge-v21-recovery"
+        },
+        "source_sha": "5f239f4d3cb124cf07d850f1c3516fd1253b01a5",
+        "source_sha_scope": "Exact unchanged wrapper blob bound",
+        "script": {
+          "path": "tools/wsl_native_recovery_v21.DRAFT.py",
+          "blob_sha": "23db5abd81453e9d193335978bdc7e717fd2e376"
+        },
+        "reserved_operation": "P4-WSL-V21-NATIVE-RECOVERY-20261201",
+        "reconcile_before_retry": true,
+        "owner_invoked_only": true,
+        "attempt": 1
       }
     ],
     "consumed_disarmed_count": 127,
@@ -5186,7 +5212,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_V21_CONSOLIDATED_PREPARATION_2026-12-01.md",
-        "blob_sha": "8735df33559d5d542ac711c095f6d69428fa43da"
+        "blob_sha": "86e50a8fab28fe9586bc0912565d1d323ea49a82"
       },
       {
         "path": "docs/WSL_V2_NATIVE_ARCHIVES_R1_CUSTODY_2026-12-01.json",
@@ -5234,7 +5260,7 @@
       },
       {
         "path": "docs/DEV_BRIDGE_WSL_CURRENT.md",
-        "blob_sha": "b6f30e3da794a71bf54f320866fa6d0922bf64ca"
+        "blob_sha": "ffa272149e4034582377e66f114b9d7d6d2cff4b"
       },
       {
         "path": "docs/P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json",
@@ -5254,7 +5280,7 @@
       },
       {
         "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
-        "blob_sha": "ca016af05ea9a1cd73b96a36ce18d15dedbb2342"
+        "blob_sha": "520e39b2ddadc5e59eca3d252ef97c6461784fab"
       },
       {
         "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
