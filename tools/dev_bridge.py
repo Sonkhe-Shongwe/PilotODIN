@@ -389,7 +389,8 @@ def main():
     need(os.name=='nt' and not os.environ.get('GITHUB_ACTIONS') and len(sys.argv)==1,'OWNER_WINDOWS_ONLY')
     import ctypes
     import msvcrt
-    need(not ctypes.windll.shell32.IsUserAnAdmin(),'STANDARD_USER_REQUIRED')
+    # Owner accepts the existing invoking token; never request elevation.
+    print('Bridge privileges:', 'Administrator' if ctypes.windll.shell32.IsUserAnAdmin() else 'Standard user', flush=True)
     git,gh=shutil.which('git'),shutil.which('gh')
     need(git and gh,'GIT_AND_AUTHENTICATED_GH_REQUIRED')
     local=Path(os.environ['LOCALAPPDATA'])

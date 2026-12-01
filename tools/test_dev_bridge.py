@@ -256,6 +256,18 @@ class Controls(unittest.TestCase):
             self.assertEqual(check.call_count,2)
         self.assertIn(('merge','--ff-only','--no-overwrite-ignore','new'),calls)
 
+    def test_existing_admin_and_standard_tokens_reach_same_preflight(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        for elevated, label in ((True, 'Administrator'), (False, 'Standard user')):
+            shell = SimpleNamespace(IsUserAnAdmin=Mock(return_value=elevated))
+            ctypes = SimpleNamespace(windll=SimpleNamespace(shell32=shell))
+            with self.subTest(elevated=elevated), patch.dict(b.sys.modules, {'ctypes':ctypes,'msvcrt':SimpleNamespace()}), patch.object(b.os,'name','nt'), patch.dict(b.os.environ,{},clear=True), patch.object(b.sys,'argv',['bridge']), patch.object(b.shutil,'which',return_value=None), patch('builtins.print') as output:
+                with self.assertRaisesRegex(b.Stop,'GIT_AND_AUTHENTICATED_GH_REQUIRED'):
+                    b.main()
+                output.assert_called_once_with('Bridge privileges:',label,flush=True)
+                shell.IsUserAnAdmin.assert_called_once_with()
+
     def test_secret_environment_removed(self):
         with patch.dict(b.os.environ,{'PILOTODIN_BRIDGE_TOKEN':'secret','GH_TOKEN':'secret','GITHUB_TOKEN':'secret','GIT_CONFIG_COUNT':'1','PYTEST_ADDOPTS':'bad'}):
             e=b.git_env()

@@ -2,12 +2,12 @@
 
 Owner approved implementation on 1 December 2026. [Governing policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-approves-local-github-development-bridge-v1). Internal development utility only, not customer product functionality, a remote shell, native acceptance, or a release. R0 additional service/software target.
 
-**Status:** source implementation and 22/22 generated offline standard-library controls passed, exact Git blobs verified. Dedicated [public synthetic receipt issue #16](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16) created, no validation comment posted. Actual owner Windows process, Git synchronisation, GitHub CLI authentication/POST and end-to-end receipt delivery remain unverified. No new P4 source/official check or workstream milestone earned.
+**Status:** source implementation and 23/23 generated offline standard-library controls passed, exact Git blobs verified. Dedicated [public synthetic receipt issue #16](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16) created, no validation comment posted. Actual owner Windows process, Git synchronisation, GitHub CLI authentication/POST and end-to-end receipt delivery remain unverified. No new P4 source/official check or workstream milestone earned.
 
 ## Owner: one-time bootstrap and ordinary invocation
 
 1. In GitHub Desktop select the existing PilotODIN repository (Downloads/Github Projects/PilotODIN) and active feature/live-dev-workspace-20261023 branch. Preserve changes, pull the reviewed bridge checkpoint. Do not discard work or use the other workspace.
-2. With normal, non-administrator privileges double-click **PilotODIN_Dev.bat** in the repository, or from PowerShell in that checkout execute:
+2. Using your existing Administrator PowerShell (or standard privileges), double-click **PilotODIN_Dev.bat** in the repository, or from PowerShell in that checkout execute:
 
 ```powershell
 py -3 -I -B -u dev.py validate
@@ -21,7 +21,7 @@ Git, Python and GitHub CLI (gh) must already be available. Existing authenticate
 
 One adapter in v1: P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201, c3878a1de50d985345991e05ff0c4bd289506de1 / tree 65e529e6cb63b18afd31593574a170c7c9ce339c, attempt 1. Exact original runner blob 84fa229374fbc7cfd5953d673b30d87fc0c54408, original binding blob 59cca2148167d6a9b5f2cb1e20a574252d2ef8c5, both existing C5 helper blobs. No arbitrary commands/manifests from issue comments or state. Check live branch, origin, clean checkout and exact source, state and grant. Fetch active branch; refuse divergence/local-ahead; automatic fast-forward is limited to fixed routing-document paths. If new executable code or other paths change, require a reviewed GitHub Desktop pull rather than silently executing new code. One exact candidate fetch if absent, reserve before fetch, refuse blind replay on uncertain fetch. No force push, reset, stash, deletion, dependency acquisition or installation.
 
-The existing local validation runner remains byte-identical, revalidates the original reviewed Windows archive/metadata/notice/native dependency graph and prior historical 19/19 Stage A receipt, then exact 53 nodes in six groups. It creates its own detached worktree and isolated synthetic fixture homes. The bridge uses a restricted runner environment; test subprocesses retain the existing clean environment. This is path/config isolation, not an OS sandbox. Normal privileges required, credentials not passed via the bridge token environment to Git/test children. Existing user credentials at the OS level are not independently isolated.
+The existing local validation runner remains byte-identical, revalidates the original reviewed Windows archive/metadata/notice/native dependency graph and prior historical 19/19 Stage A receipt, then exact 53 nodes in six groups. It creates its own detached worktree and isolated synthetic fixture homes. The bridge uses a restricted runner environment; test subprocesses retain the existing clean environment. This is path/config isolation, not an OS sandbox. Existing Administrator or standard token allowed under the owner amendment; no additional elevation requested. Elevated execution increases potential impact; credentials not passed via the bridge token environment to Git/test children. Existing user credentials at the OS level are not independently isolated.
 
 ## Local journal and publication
 
@@ -31,7 +31,9 @@ Before one POST, verify owner GitHub identity and bound issue ID/marker/state, r
 
 ## Verification record
 
-Linux isolated standard-library generated fixtures: `python -B -m unittest -v test_dev_bridge.py` from directory containing bridge and test module: **22/22** passed, no real GitHub calls, Windows process, C5 dependencies or owner data. Exact bridge blob fc93d9052f942408ead4faab3631f4a86eb01907, tests blob 88ab61964860fd7085a6df914fd1487eb11d9898. Coverage: valid/refused binding and authority, complete/recovered pass, incomplete/invalid/partial failure, public field/failure scope, journal transitions, successful duplicate lookup, lost POST, refusal/no blind replay, GET failure recovery, wrong owner/issue, conflicting marker, capacity refusal, candidate fetch reservation, document-only sync and code/divergence refusal, credential environment removal. The Windows file lock, real Git/GH commands and launcher require the actual owner invocation.
+Linux isolated standard-library generated fixtures: `python -B -m unittest -v test_dev_bridge.py` from directory containing bridge and test module: **23/23** passed, no real GitHub calls, Windows process, C5 dependencies or owner data. Exact bridge blob 2aa70436e1c3a9c5115ebae7868484921a17a931, tests blob d2b5299883d5ec81bdcb7b9ba690b9c878041749. Coverage: valid/refused binding and authority, complete/recovered pass, incomplete/invalid/partial failure, public field/failure scope, journal transitions, successful duplicate lookup, lost POST, refusal/no blind replay, GET failure recovery, wrong owner/issue, conflicting marker, capacity refusal, candidate fetch reservation, document-only sync and code/divergence refusal, credential environment removal, and mocked elevated/standard token parity reaching the same dependency preflight. The Windows file lock, real Git/GH commands and launcher require the actual owner invocation.
+
+The owner-reported initial STANDARD_USER_REQUIRED refusal occurred before journal creation or test execution. Corrected source accepts the existing invoking privilege level and reports it locally; the original single test attempt remains unconsumed by that refusal. No changes to the pinned runner or task scope. See the [owner token amendment](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-allows-existing-administrator-token-for-development-bridge).
 
 ## Engineering intake
 
