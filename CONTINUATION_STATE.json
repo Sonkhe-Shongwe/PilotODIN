@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-    "parent_sha": "b8b0ac6acaff51b4a35280b94f491372d0961fd7",
-    "previous_snapshot_sha": "b8b0ac6acaff51b4a35280b94f491372d0961fd7",
-    "scope": "Write-ahead: exact native exploratory binding approved; marker not yet published",
-    "state": "PREPARED"
+    "parent_sha": "1b1fa9ec9ab5937192749adabfffe2b798538e5f",
+    "previous_snapshot_sha": "1b1fa9ec9ab5937192749adabfffe2b798538e5f",
+    "scope": "Issue approved single native exploratory job by exact marker; reconcile before further action",
+    "state": "ISSUED"
   },
   "product": {
     "sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
@@ -143,11 +143,11 @@
   },
   "task": {
     "id": "P4-LOCAL-INTELLIGENCE-ARCHITECTURE-LIA2",
-    "status": "PREPARED",
+    "status": "IN_PROGRESS",
     "scope": "One exact finite native exploratory job attempt 1 on standard public Windows 2025 x64, 30 min outer/24 min internal, max 2 sequential launches/6 generations, exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
     "blocker": null,
-    "next_action_kind": "ENGINEERING",
-    "next_action": "Activate only exact approved native profile marker from prepared HEAD; reconcile one job; no retries.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Observe exact activation run and terminal job; no retries; disarm after reconciliation.",
     "after": [
       "Native exploratory evidence is not strict or physical acceptance; LIA-3/4/5 remain held pending separate applicable authority.",
       "Package D and phase advancement remain held."
@@ -4077,7 +4077,7 @@
   },
   "operation": {
     "id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "b8b0ac6acaff51b4a35280b94f491372d0961fd7",
     "scope": "One exact finite native exploratory job attempt 1 on standard public Windows 2025 x64, 30 min outer/24 min internal, max 2 sequential launches/6 generations, exact pinned acquisition, no B after A timeout, no retries/integration/phase advance.",
     "intended_paths": [
@@ -4107,7 +4107,8 @@
     "expected_evidence": "One exact activation SHA, one attempt 1 terminal job, bounded redacted profile receipt/actual failure, no retry, disarm and zero acceptance credit.",
     "recovery": "Inspect actual marker/workflow/live HEAD and provider run/job before action; no replay; reconcile and disarm after terminal observation.",
     "reconcile_before_retry": true,
-    "prior_operation": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201"
+    "prior_operation": "P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201",
+    "activation_parent": "1b1fa9ec9ab5937192749adabfffe2b798538e5f"
   },
   "authority": {
     "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access.",
@@ -4137,7 +4138,7 @@
       },
       {
         "id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
-        "state": "APPROVED",
+        "state": "ISSUED",
         "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
         "source_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
         "bound_driver_blob": "9c2bb7128d452d5ebbea77680f3a81786afd89fc",
@@ -4155,7 +4156,8 @@
           "path": "qa/p4_research/LIA2_NATIVE_PROFILE_ONE_USE_20261201.txt",
           "blob_sha": "2881c60a348dc463a5a56761fee1afcd14aee9de"
         },
-        "reconcile_before_retry": false
+        "reconcile_before_retry": true,
+        "activation_parent": "1b1fa9ec9ab5937192749adabfffe2b798538e5f"
       }
     ],
     "consumed_disarmed_count": 113,
