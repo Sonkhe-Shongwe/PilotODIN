@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-CONTROLLER-PREPARATION-20261202",
+  "parent": "6bcba600927e98608d948bd85bdcc08233fa1209",
+  "status": "HELD_CONTROLLER_HELPERS_TESTED_NO_ACTIVATION",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_controller.py",
+    "blob_sha": "98f9ef0b6a2b0bf86380fabe72d85454ead242d1"
+  },
+  "tests": {
+    "path": "tools/test_wsl_pillow_wheel_controller.py",
+    "blob_sha": "9cd3178740635dffa68126bf539c4dc50d959030"
+  },
+  "verification": {
+    "environment": "Isolated Linux assistant container, generated temporary fixtures only; no WSL, repository product, native libraries or acquired dependencies executed.",
+    "syntax": "PASS",
+    "passed": 10,
+    "total": 10,
+    "cases": [
+      "projection content/independent inode",
+      "existing projection refusal",
+      "file hash drift refusal",
+      "nonprivate directory refusal",
+      "command success and replay refusal",
+      "exact command binding refusal",
+      "nonzero exit record",
+      "timeout and process-group termination",
+      "capped output",
+      "archive/lock predicate call order and original profile preservation"
+    ],
+    "exact_tested_source_blobs_match": true,
+    "limitations": "Projection planner and original archive/lock validators were injected fixture doubles for orchestration tests; actual pinned integration not tested. RLIMIT_FSIZE caps all child-created files, not just logs. Process control is not a network/filesystem sandbox. Real WSL directory layout, pkg-config relocation, source checkout and builder custody, stage lock, whole-operation disk floor, descendant cleanup and local activation binding remain open."
+  },
+  "implemented": [
+    "Copy verified include/lib projection with independent inodes and SHA256 revalidation; preserve original native prefix",
+    "Exclusive durable command intent and exit records; exact caller-bound command tuples, process-group timeout and file-size cap",
+    "Original archive and lock predicate integration interface with copied manifest/disposition and exact one-hash substitution"
+  ],
+  "licence": {
+    "status": "HELD_UNRESOLVED",
+    "review": "Exact macro publisher package still declares null; further source search corroborates pinned submodule reference, not permission for two macros. No new licence conclusion. Projection alone does not prove derivative-code exclusion.",
+    "sources": [
+      "https://vcpkg.io/en/package/xcb-util-m4.html",
+      "https://freedesktop-sdk.gitlab.io/documentation/reference/api-reference/fdsdk/elements/components/xcb-util.html",
+      "https://miroslav.suchy.cz/fedora/spdx-reports/xcb-util-xrm.html"
+    ]
+  },
+  "next": "Finish actual fixed local orchestration and source/builder/manifest custody, exercise original exact predicates in synthetic integration, resolve applicable macro rights or explicitly scoped permissible alternative, then review one owner-invoked operation. No execution now.",
+  "workflow_review": "Nine relevant trigger definitions inspected; target-ranking full push path list checked for new exact paths and broad path patterns. No matching reviewed workflow; not exhaustive of every workflow.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}
