@@ -54,3 +54,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Compiled XCB scope review](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_REVIEW_2026-12-02.json): compiled libxcb notice exact upstream match; proposed private compiled-input scope awaits owner decision and applicable rights review. No activation, dependency substitution or new acceptance credit.
+
+
+[Owner compiled XCB scope decision](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json): owner selected existing private compiled inputs conditionally. No macro clearance or execution permission inferred; complete exact applicable-use and activation binding. No milestone advancement.
