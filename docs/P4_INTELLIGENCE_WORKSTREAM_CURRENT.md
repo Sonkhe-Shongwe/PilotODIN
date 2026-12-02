@@ -57,3 +57,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Owner compiled XCB scope decision](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json): owner selected existing private compiled inputs conditionally. No macro clearance or execution permission inferred; complete exact applicable-use and activation binding. No milestone advancement.
+
+
+[Exact wheel activation binding](./WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json): exact one-use private wheel/application operation prepared under scoped authority; historical macro rights unresolved. No milestone credit pending actual result.

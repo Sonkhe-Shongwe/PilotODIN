@@ -1,9 +1,8 @@
-"""Held, fixed WSL Pillow build/application sequence.
+"""Exact one-use WSL Pillow build/application sequence.
 
-No execution authority. The only entry point refuses before reading or
-writing owner-local inputs. Future activation requires a reviewed source
-change with exact authority, applicable rights and an operation binding.
-Never spoof hosted runner flags or replay the native build.
+Owner-invoked only under the pinned conditional compiled-input scope.
+Historical macro sources remain excluded and unresolved. No hosted runner
+spoofing, native rebuild, redistribution or acceptance substitution.
 """
 import fcntl
 import hashlib
@@ -20,11 +19,15 @@ import subprocess
 import sys
 import time
 import types
+import zipfile
 
 P = pathlib.Path
 ROOT = P(__file__).resolve().parents[1]
 OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
+ACTIVE_STAGE = "preflight"
+ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json","a230701afc6865c34a26e60140893f3d38b9b124")
+EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
     "controller": ("tools/wsl_pillow_wheel_controller.py","98f9ef0b6a2b0bf86380fabe72d85454ead242d1"),
@@ -99,6 +102,9 @@ class Run:
     def run(self,label,argv,cwd,env,seconds):
         need(label.isascii() and label.isidentifier() and cwd.resolve()==cwd and
              cwd.is_relative_to(self.root),"COMMAND_SCOPE")
+        global ACTIVE_STAGE
+        ACTIVE_STAGE=label
+        print(json.dumps({"operation":OP,"stage":label,"status":"START"},sort_keys=True),flush=True)
         argv=tuple(map(str,argv))
         need(P(argv[0]).is_absolute(),"COMMAND_EXECUTABLE")
         end=time.monotonic()+min(seconds,self.budget())
@@ -119,6 +125,7 @@ class Run:
                     stream.flush()
                     os.fsync(stream.fileno())
                 self.record(self.logs/(label+".exit.json"),{"exit":code,"failure":failed})
+        print(json.dumps({"operation":OP,"stage":label,"status":"PASS"},sort_keys=True),flush=True)
         return out.read_bytes()
 
 
@@ -144,6 +151,7 @@ def source_copy(src,dst,runner,env,read,expected,review):
     for name,mode,digest in entries:
         runner.budget()
         rel=P(name)
+        need(rel.name.lower() not in EXCLUDED and rel.suffix.lower()!=".m4","MACRO_IN_SOURCE")
         raw=read(src/rel,64*1024**2,True)
         total+=len(raw)
         need(total<=512*1024**2 and blob(raw)==digest,"SOURCE_MEMBER_PIN")
@@ -161,7 +169,7 @@ def make_venv(label,root,runtime,pip,pip_row,runner,env,stage):
     venv=root/"venv"
     runner.run(label+"_venv",[exe,"-I","-B","-m","venv","--without-pip","--copies",venv],root,env,90)
     python=venv/"bin/python"
-    need(python.resolve()==python and python.is_file(),"VENV_PYTHON")
+    need(python.resolve().is_relative_to(venv) and python.is_file(),"VENV_PYTHON")
     def inventory(tag):
         data=runner.run(label+"_"+tag,[python,"-I","-B","-c",INVENTORY,venv,runtime],root,env,30)
         return json.loads(data)
@@ -176,9 +184,32 @@ def make_venv(label,root,runtime,pip,pip_row,runner,env,stage):
     return python,inventory
 
 
+def wheel_members_no_macros(path):
+    st=path.lstat()
+    need(stat.S_ISREG(st.st_mode) and not path.is_symlink() and st.st_nlink==1
+         and 0<st.st_size<=36607512,"RAW_WHEEL_CUSTODY")
+    with zipfile.ZipFile(path) as z:
+        entries=z.infolist()
+        names=[i.filename for i in entries]
+        need(0<len(names)<=30000 and len(set(names))==len(names)
+             and sum(i.file_size for i in entries)<=512*1024**2,"RAW_WHEEL_BOUNDS")
+        for name in names:
+            rel=P(name)
+            need(not rel.is_absolute() and ".." not in rel.parts and chr(92) not in name
+                 and rel.name.lower() not in EXCLUDED and rel.suffix.lower()!=".m4",
+                 "RAW_WHEEL_MEMBER")
+
+
 def execute():
-    # Permanent hold in this source snapshot. No input/config/env can clear it.
-    need(not HELD,"HELD_NO_LICENCE_OR_EXECUTION_BINDING")
+    need(not HELD and len(sys.argv)==1,"EXECUTION_BINDING")
+    admission=json.loads(pinned(ACTIVATION))
+    need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_SCOPED_WHEEL_OPERATION"
+         and admission["prospective_disposition"]["status"]=="REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY"
+         and admission["prospective_disposition"]["historical_macro_status"]=="UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION",
+         "SCOPE_DISPOSITION")
+    decision=admission["conditional_owner_decision"]
+    need(json.loads(pinned((decision["path"],decision["blob_sha"])))["status"]==
+         "OWNER_APPROVED_CONDITIONAL_PRIVATE_COMPILED_INPUT_ROUTE_EXECUTION_HELD","OWNER_SCOPE_PIN")
     need(os.getuid()!=0 and os.environ.get("WSL_DISTRO_NAME")=="Ubuntu-24.04"
          and platform.machine()=="x86_64" and "microsoft-standard-wsl2" in platform.release().lower(),"WSL_SCOPE")
     need(re.search(r'^VERSION_ID="?24\.04"?$',P("/etc/os-release").read_text(),re.M),"NOBLE")
@@ -259,7 +290,9 @@ def execute():
             raw=rd.read(a,4*1024**2,True)
             need(raw==rd.read(b,4*1024**2,True),"NOTICE_BODY")
             return raw
+        need(len(notice_rows)==36 and sum(bool(x["bytes"]) for x in notice_rows)==35,"NOTICE_INVENTORY_PIN")
         notice=prep.assemble_notice((source/"LICENSE").read_bytes(),notice_rows,read_notice)
+        need(sha(read_notice("libxcb"))=="c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd","XCB_COPYING_PIN")
         (source/"LICENSE").write_bytes(notice)
         house=scratch/"builder-house"
         expected={}
@@ -294,10 +327,12 @@ def execute():
         runner.run("pillow_build",prep.build_arguments(builder_py,scratch/"raw-wheel"),source,build_env,1200)
         wheels=list((scratch/"raw-wheel").iterdir())
         need(len(wheels)==1 and re.fullmatch(r"pillow-13\.1\.0\.dev0-cp311-cp311-linux_x86_64\.whl",wheels[0].name),"RAW_WHEEL")
+        wheel_members_no_macros(wheels[0])
         runner.run("pillow_repair",prep.repair_arguments(builder_py,scratch/"repaired",wheels[0]),scratch,build_env,300)
         wheels=list((scratch/"repaired").iterdir())
         need(len(wheels)==1,"REPAIRED_WHEEL_COUNT")
         wheel=wheels[0]
+        wheel_members_no_macros(wheel)
         measured=prep.verify_repaired_wheel(wheel,notice)
         new_lock,new_profile,new_review=ctl.bind_wheel(wheel,measured,original_lock,profile,reviewed,prep,ops,stage)
         runtime_lock=scratch/"application.lock"
@@ -324,6 +359,8 @@ def execute():
              serial.installed_witness(installed,serial.HELPER_PATCHED)[0]==before,"ORIGINAL_DRIFT")
         serial.verify_cache(native/"downloads")
         result={"operation":OP,"status":"WHEEL_AND_LOCKED_PYTHON_GRAPH_PASS",
+                "scope":"PRIVATE_COMPILED_INPUTS_ONLY","macro_members_selected":0,
+                "historical_macro_rights":"UNRESOLVED","scope_receipt_blob":ACTIVATION[1],
                 "wheel":measured,"application_packages":len(new_profile["wheels"]),
                 "pillow_runtime":"PASS","original_native_preserved":True,
                 "linux_validation":"NOT_EXECUTED","acceptance_credit":0}
@@ -332,4 +369,12 @@ def execute():
 
 
 if __name__=="__main__":
-    raise SystemExit("HELD_SOURCE_ONLY: exact applicable rights and execution binding required")
+    try:
+        execute()
+    except BaseException as exc:
+        reason=str(exc)
+        print(json.dumps({"operation":OP,"status":"STOP","stage":ACTIVE_STAGE,
+                          "reason":reason if re.fullmatch(r"[A-Z0-9_]+",reason) else type(exc).__name__,
+                          "recovery":"PRESERVE_PRIVATE_JOURNAL_NO_REPLAY","acceptance_credit":0},
+                         sort_keys=True),flush=True)
+        sys.exit(1)

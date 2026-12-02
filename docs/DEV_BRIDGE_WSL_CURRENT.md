@@ -135,3 +135,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### Owner-approved conditional private compiled-library route
 
 [Owner compiled XCB scope decision](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json): owner selected the existing compiled-library route subject to applicable licensing requirements, exclusion of unresolved macros from later execution and distribution, retained notices/security/acceptance/R0. Pinned Pillow custom backend delegates to setuptools; reviewed setup selects native compiler/pkg-config, no direct macro generation invocation identified. Existing projection and wheel-member guards support technical exclusion, not proof of historical non-use. Direct exact upstream macro raw source remained inaccessible. No new licence grant inferred; final applicable-use disposition and exact local activation binding held. Do not solicit the same route approval again or repeat general diagnostics.
+
+
+### Exact private wheel/application operation (prepared)
+
+[Exact wheel activation binding](./WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json): one owner-local nonroot invocation of `tools/wsl_pillow_wheel_orchestration.py` (blob `cbf783694ee337c39d115cb9222834714f687071`), based on conditional owner authority and prospective compiled-library use review. Pinned scope, source/projection and wheel macro exclusion, full notice preservation and original predicates retained; historical macro rights unresolved, no redistribution. Fresh private builder/app, no dependency acquisition or native rebuild. No actual execution yet. Guard current branch/HEAD/worker blob, syntax preflight, invoke once, reconcile PASS/STOP; preserve all local journals. Prior fixture counts do not establish runtime acceptance.
