@@ -160,3 +160,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### Retained-builder continuation stopped during Pillow build
 
 [Continuation STOP result](./WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json): owner terminal reports seven stage passes, including retained builder publisher payload/RECORD, corrected root inventory and pip check. Original metadata defect resolved; Pillow build issued and STOP COMMAND_FAILED, stderr 11964 bytes with generic missing-file indicator. Exact cause unconfirmed, no repair or app install reached. Preserve both private journals and partial source/build artifacts, disarm continuation worker, read only existing build stderr/stdout/exit receipt. No replay, reinstall, native rebuild or new acquisition. No milestone credit.
+
+
+### Confirmed compiler invocation failure
+
+[Confirmed compiler failure](./WSL_V21_PILLOW_COMPILER_CAUSE_2026-12-02.json): exact missing `clang` executable at first `Mode.c` compile; no raw wheel or repair. Prior native package and C/C++ smoke receipts support existing GCC 13.3.0 route; pinned setuptools honors compiler/linker/archiver environment overrides. Held new `tools/wsl_pillow_wheel_gcc_continuation.py` (blob `afa9674868f91b9d1a6c157f9b1ffd4e79a2c43e`) reuses retained verified builder, preserves both failed journals, binds existing reviewed GCC/G++/binutils without modifying runtime, preserves flags and verifies actual backend compile/archive/link including Python.h before Pillow. Assistant GCC 14 synthetic observed-flags compile/archive/link passed, not owner GCC13 or entire pipeline. Separate owner approval and exact binding required, no replay or acquisition.

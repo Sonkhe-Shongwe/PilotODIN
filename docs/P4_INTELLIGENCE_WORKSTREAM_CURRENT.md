@@ -72,3 +72,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Continuation STOP result](./WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json): retained builder verification passed in actual owner-reported execution; Pillow build STOP, exact cause pending existing logs; no milestone advancement or replay.
+
+
+[Confirmed compiler failure](./WSL_V21_PILLOW_COMPILER_CAUSE_2026-12-02.json): retained builder verified; exact Clang invocation failure confirmed. Existing GCC route prepared held, no milestone credit pending actual execution.
