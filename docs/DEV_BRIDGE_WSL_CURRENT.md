@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**STOP; read-only custody review prepared:** [Serial STOP](./WSL_V21_PILLOW_NATIVE_SERIAL_STOP_2026-12-02.json), FILE_CUSTODY; exact path/marker state unknown. Worker `tools/wsl_pillow_native_serial_custody_review.py`, blob `e32114351a946f81a27999492ce6efe0a2a089f3`. Bridge 4/6.
+**Prepared, not executed:** corrected serial worker `tools/wsl_pillow_native_serial_v2.py` blob `ca6a576e137d046087079bf58ca374e91dc6e2cc`; [custody review PASS](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json), 314 checked, one exact helper hardlink refusal, no serial reservation/issue. Same unspent approval, 11 retained/29 pending. Bridge 4/6.
 
 ## Actual owner-reported prerequisites
 
@@ -108,9 +108,13 @@ Static review of all 35 distinct pinned portfile recipes and four tool recipe bl
 
 [Fresh owner authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#2-december-2026--owner-approves-one-serial-native-build-continuation). [Preparation](./WSL_V21_PILLOW_NATIVE_SERIAL_PREPARATION_2026-12-02.json). One fresh owner-invoked nonroot serial continuation of remaining 29 exact native entries; retain all 11 completed package versions/features and installed file content except specifically authorised Meson helper argument addition, preserve prior journal and compiler logs in separate private snapshot, verify 32 original database update hashes and 11 existing archive bodies by pinned SHA512 and sizes, verify original registry/tool/manifest/triplet/recipe identities. Exact dry-run remaining set, no rebuild/removal; local installed helper original blob 0351f271a4d5f78c6f21aeea3eed72785ecbaaed -> 3789069b71dd7a95990befe89bbe98bc3cbaba96 (Ninja -j1), vcpkg concurrency 1 and CMAKE_BUILD_PARALLEL_LEVEL=1, no optimization/features/version changes. Existing private workspace reused for absolute build paths, separate continuation journal; only remaining pinned recipe acquisition, no intentional verified-cache reacquisition. Native graph postcheck 40/40 and original file witness/cache comparison, notice inventory before Pillow wheel. 7200-second fresh batch cap including 180s dry-run, 12 GiB initial/8 GiB operating free-space floor, 64 MiB command log cap, no independent transport-byte cap or network sandbox; standard vcpkg tool selection, no new OS/system Python/Windows/WSL configuration changes, sudo, hosted, model/native product, application install, redistribution, promotion or acceptance. No blind replay. Generated serial-plan parser controls 6/6; full worker not run. Original helper ABI metadata remains original, local helper adaptation separately recorded; no hosted equivalence. No new acceptance credit.
 
-## Serial custody review (current)
+## Serial custody review (complete; historical preparation)
 
 [Owner STOP receipt](./WSL_V21_PILLOW_NATIVE_SERIAL_STOP_2026-12-02.json). Read-only independent custody review of exact serial worker inputs, original 32 journal records, 11 cache bodies and installed listfiles, installed Meson helper and fixed build-evidence snapshot candidates. Report path and specific file-type/owner/link-count/write-mode/size/resolution predicates and relevant blob matches; recheck prior database/cache/completed-file witnesses and continuation journal markers. No repair, chmod, unlink, build, patch, network, subprocess or replay; preserve all original evidence. Review exact failure and determine whether approved attempt issued before deciding on correction. Original raw() strict predicate failed without reporting path; legitimate hardlinks are a possibility, not a verified cause. No security relaxation or build authority inferred. Static new diagnostic only, runtime pending.
+
+## Corrected exact serial continuation (current)
+
+[Owner read-only custody reconciliation](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json). One fault: pinned installed Meson helper 3191 bytes, owner mode 0600, two links; all other 313 checks pass, original database/cache PASS, no continuation directory or markers, original HarfBuzz log unchanged. Original one-use continuation has not been issued. Correct only this exact helper's read guard, verify two links, expected hash and size with nofollow/fstat/inode recheck, preserve original bytes in journal, atomically replace path with pinned 3195-byte one-link helper, verify remaining old inode content/link count. Existing general raw custody predicate unchanged. Six isolated fixture controls passed, not full worker test. No permissions/OS/config changes, no new build grant; same exact 29 pending and 11 retained scope and prior execution/resource bounds. No replay on failure.
 
 ## Clipboard convention
 
