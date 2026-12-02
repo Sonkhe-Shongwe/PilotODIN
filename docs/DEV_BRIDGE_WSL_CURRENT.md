@@ -11,6 +11,8 @@
 
 - Exact hosted build and binding sources recovered at commit `da35086aedade7c6d8be7c1872ebe9c84613c773`, blobs `98d729380921cc7381ff290c5859bd11bc1c0d1d` and `2a2c8627fe06bca8d7990bfb8095b37af0699dc8`. [Wheel source preparation](./WSL_V21_PILLOW_WHEEL_SOURCE_PREPARATION_2026-12-02.json): held source-only preparation primitives at `tools/wsl_pillow_wheel_preparation.py` (blob `eeedbadd5cc8dc8189d1da33d0dd849485421fb0`), include/lib projection inventory, original build/repair command settings, notice and wheel checks, exact lock hash substitution. No activation path. [Wheel controller preparation](./WSL_V21_PILLOW_WHEEL_CONTROLLER_PREPARATION_2026-12-02.json): private projection materializer, one-use bounded command journal and archive/lock integration interface implemented, exact tested blobs matched, 10/10 isolated Linux fixtures PASS. Original predicates used as fixture doubles; actual pinned integration, source/builder custody, stage lock/disk bounds, pkg-config relocation and scoped macro licence disposition remain held. Never spoof hosted flags.
 
+- [Consolidated readiness preparation](./WSL_V21_PILLOW_WHEEL_READINESS_PREPARATION_2026-12-02.json): owner-local read-only `tools/wsl_pillow_wheel_readiness.py`, blob `4cc32bf577bf2eae668b73a5b4713c2c6b78d095`. One report combines actual original 49 staged archives/lock predicates, 7 builder archives/metadata, exact native graph/projection and retained configure/macro evidence. Pinned libxcb recipe adds the shared aclocal path but mirrored configure.ac and reviewed patch do not directly call the disputed macros. No licence inference. No build, installation or replay. Guard current HEAD and worker identity before invoking.
+
 
 ## Milestones and evidence
 
