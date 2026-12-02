@@ -4,7 +4,7 @@ Owner-approved setup on 1 December 2026. See [governing policy](./PHASE_FOCUS_AN
 
 ## Current action (1 December 2026)
 
-**STOP; independent diagnostic v2 prepared:** [First recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json), missing path unknown. Worker `tools/wsl_pillow_native_diagnostic_v2.py`, blob `c7046a93300b6c3154cca62480a6e4996ff07cd7`. Native HarfBuzz cause unresolved; no replay. Bridge 4/6.
+**Reconciled STOP; owner decision required:** [Native diagnostic result](./WSL_V21_PILLOW_NATIVE_DIAGNOSTIC_RESULT_2026-12-02.json). 11/40 complete, 29 remaining, HarfBuzz compiler killed; memory pressure likely but not proven. Serial continuation proposed; original operation consumed. Bridge 4/6.
 
 ## Actual owner-reported prerequisites
 
@@ -96,9 +96,13 @@ Static review of all 35 distinct pinned portfile recipes and four tool recipe bl
 
 [Owner failure receipt](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json). HarfBuzz configured successfully; Ninja install returned 1. Underlying compiler failure not yet visible, 11 earlier package positions observed but actual installed graph not verified. Read-only reconciliation of exact failed private native build: verify reserved/issued/preflight/exit markers and prior 40-entry graph; enumerate actual installed package/triplet core versions and features, incomplete and anomalous statuses, remaining entries and top-level cache file sizes. Extract bounded relevant HarfBuzz compiler/Ninja diagnostic lines from fixed build logs; current memory, swap, cgroup counters and disk space for context only, not historical OOM proof. No downloads, compiler invocation, package install, sudo, modification or replay. Preserve original journal and all staged sources/builder/native outputs; require exact corrective scope and authority before additional build. Static recovery worker only; owner syntax and runtime pending.
 
-## Native build independent diagnostic v2 (current)
+## Native build independent diagnostic v2 (complete; historical preparation)
 
 [First recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json). FileNotFoundError without path; no replay or download. Read-only independent probes of existing private native build journal, fixed HarfBuzz compiler output and stderr, exact package database and numeric update journal, cache listing, current memory/swap/cgroup and disk. Report missing paths individually and retain available diagnostics even when other probes fail. No subprocess execution, network, package install, native build, repair, sudo or modification. In-memory reconstruction of status/update records is provisional and must be reviewed before any resume. Preserve all original evidence and no replay. Pinned vcpkg source uses status updates during install; missing compacted status is a possibility, not a verified cause. Static review only; no runtime or tests claimed. Original native operation UNKNOWN.
+
+## Native partial reconciliation and serial continuation proposal (current)
+
+[Owner diagnostic result](./WSL_V21_PILLOW_NATIVE_DIAGNOSTIC_RESULT_2026-12-02.json). HarfBuzz compiler killed at `hb-ot-layout.cc.o`, 3.73 GiB RAM and 1 GiB swap; current counters do not prove OOM. Missing compacted database explained by 32 numbered records; 11 exact completed entries, 29 pending, no incomplete/anomalous status. Eleven top-level cached files inventoried by size only. Pinned Meson helper blob `0351f271a4d5f78c6f21aeea3eed72785ecbaaed` calls Ninja without explicit `-j`; propose exact one-token argument addition `-j1` (candidate blob `3789069b71dd7a95990befe89bbe98bc3cbaba96`, not activated). Original one-use native build consumed; partial journal reconciled to 11 exact completed entries and 29 pending. Propose one new bounded private continuation of only remaining 29, same exact 40-entry graph, preserve original journals/logs and installed outputs, verify cached source/tool bodies, allow only remaining pinned recipe acquisitions, no redownload of verified bodies. Explicitly limit Meson Ninja command to -j1 by narrow local installed helper adaptation after exact original blob verification and preservation, set vcpkg concurrency 1; no registry changes, version/features/optimization change, sudo, Windows/WSL configuration change, system Python, hosted run or acceptance credit. Require explicit fresh owner approval before implementation/activation of continuation; single attempt, reconcile any STOP. Execution bound to be reviewed before invocation; original native notices review remains held.
 
 ## Clipboard convention
 
