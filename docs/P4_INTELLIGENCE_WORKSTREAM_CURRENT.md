@@ -72,3 +72,6 @@ Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a4
 
 
 [Serial continuation prepared](./WSL_V21_PILLOW_NATIVE_SERIAL_PREPARATION_2026-12-02.json) under fresh exact owner authority, 11 retained and 29 pending, no native build result yet. Bridge 4/6 and acceptance/source unchanged.
+
+
+[Serial continuation STOP](./WSL_V21_PILLOW_NATIVE_SERIAL_STOP_2026-12-02.json): FILE_CUSTODY. Exact path-level read-only review prepared; no replay. Bridge 4/6 and official/source unchanged.
