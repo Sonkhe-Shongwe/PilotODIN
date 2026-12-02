@@ -7,11 +7,11 @@
 <a name="current-action-1-december-2026"></a>
 <a name="corrected-exact-serial-continuation-current"></a>
 
-**PREPARED; no corrected-worker outcome received.** The last reconciled owner diagnostic proves that the first serial worker stopped before reservation or build. The approved single continuation is still bound to **29 remaining entries**, preserving **11/40 completed**. The corrected worker is `tools/wsl_pillow_native_serial_v2.py`, blob `ca6a576e137d046087079bf58ca374e91dc6e2cc`. [Exact custody result](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json) and [owner authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#2-december-2026--owner-approves-one-serial-native-build-continuation).
+**Native command PASS; post-build verification outstanding; approval consumed.** [Owner-reported exit receipt](./WSL_V21_PILLOW_NATIVE_SERIAL_EXIT_RESULT_2026-12-02.json): reserved/issued markers present, preflight exit 0 in 1s, native exit 0 in 1476s, successful vcpkg terminal message; complete.json absent. Do not infer why final receipt is missing or that all 40 graph entries and custody/notice predicates are verified. Do not rerun. The previous 11/40 exact graph evidence is retained; command reports remaining 29 installed successfully.
 
-- Do not infer a clean local checkout or that the corrected worker has not subsequently run. Reconcile any owner result and markers first; never replay a reserved/issued/unknown operation.
-- When the owner resumes the prepared operation, issue one guarded Administrator PowerShell block with current live HEAD, the exact script blob, repository/branch/clean-tree checks, `git pull --ff-only origin feature/live-dev-workspace-20261023`, syntax preflight, non-root `wsl.exe -d Ubuntu-24.04` invocation and bounded output to clipboard. The audit changes the HEAD pin, not the executable blob or approval. Old commands with earlier HEAD pins will refuse.
-- No new approval is inferred. The last established zero-issue refusal did not consume the approved continuation; this is not authority to retry a subsequent failure.
+- Recover existing post-build evidence read-only, using exact pinned worker predicates, separately report plan, graph, original completed-file witness, cache, helper, private snapshot and notice inventory; isolate failures rather than stop at first failed check. No write, build, install, download, sudo or new approval. If the exact status or notices do not pass, review actual evidence before deciding on recovery. Preserve journals and private bytes.
+- Corrected worker remains `tools/wsl_pillow_native_serial_v2.py`, blob `ca6a576e137d046087079bf58ca374e91dc6e2cc`. Prior [custody result](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json) is historical. Previous execution commands are retired.
+
 
 ## Milestones and evidence
 
@@ -21,7 +21,7 @@
 | 2 | Runtime provenance and applicable notices | PASS private use: [attestation](./WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json), [notices](./WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json); 59 paths/29 distinct contents |
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
-| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph 11/40; no Pillow wheel or full application installation |
+| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native command exit 0; exact 40-entry graph/custody/notices pending; no Pillow wheel or full application installation |
 | 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: adapter/publication not operational, held 19 admission + 53 backend nodes not executed in WSL |
 
 Bridge **4/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
@@ -38,7 +38,7 @@ Owner-reported dedicated Ubuntu-24.04 WSL2 (24.04.5 Noble, x86_64, UID 1000, sys
 | pillow-inputs-20261201 | Six builder bodies + two pinned Git checkouts; complete marker |
 | pillow-builder-plan-20261202 | Isolated seven-package venv, original 40-entry plan, five supplemental notice files |
 | pillow-native-build-20261202 | Partial native registry/downloads/install/buildtrees, original HarfBuzz failure and 32 numbered DB records |
-| pillow-native-serial-20261202 | Reserved name for approved corrected continuation; absent at last custody diagnostic; preserve if subsequently created |
+| pillow-native-serial-20261202 | Existing reserved/issued/preflight/native exit markers; completion record absent; preserve, no replay |
 
 Root-owned native install journals under `/var/tmp/pilotodin-wsl-native-install-20261201` and `/var/tmp/pilotodin-wsl-native-install-file-only-20261201` remain historical, not replayable. Preserve the private `stage.lock`.
 
@@ -62,7 +62,7 @@ Expected stages: original evidence preserved, serial preflight 29/29 with 11 ret
 
 ## Remaining within consolidated scope
 
-1. Reconcile corrected serial outcome; verify actual 40-package core/features and original completed files/caches. Review actual emitted notices, including absent/empty compatibility/helper cases and xcb-util-m4; no automatic waiver. Preserve original port sources, patches and notices. Private internal use is not public redistribution clearance.
+1. Recover existing serial post-build evidence; verify actual 40-package core/features and original completed files/caches. Review actual emitted notices, including absent/empty compatibility/helper cases and xcb-util-m4; no automatic waiver. Preserve original port sources, patches and notices. Private internal use is not public redistribution clearance.
 2. Bind local Pillow wheel build using exact staged source, native prefix and original hosted verifier predicates; no spoofed hosted flags. Keep pinned dynamic triplet, FreeType/Brotli binding and required Pillow codec/features; review output wheel metadata, licence/notice and loader/Brotli witnesses, substitute only exact reviewed Pillow hash in local lock, install locked app graph offline. Original hosted source harness `da35086aedade7c6d8be7c1872ebe9c84613c773`, manifest `ea4de3f3123bba0f952b76327a3ab8f3d6d8e206`, disposition `b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754`, lock `736a27560eccd492d817ccf26c56d3f0836c6ee4`. Read actual pinned sources and full historical runbook before implementing, not a summary substitution.
 3. Bind WSL fixed operation allowlist, durable receipts and review exact publication target before use. Issue 16 is Windows-only unless explicitly extended; no credential transfer into WSL. Separate authority/evidence binding for held candidate `c3878a1de50d985345991e05ff0c4bd289506de1`, tree `65e529e6cb63b18afd31593574a170c7c9ce339c`, exact 19 admission + 53 backend nodes. Windows 53/53 receipt consumed, Linux not tested; no hosted/native/physical/release equivalence or promotion.
  
