@@ -33,3 +33,9 @@
 ## 7. Migration prompt
 
 [Preserved original section](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b9864b70fb9bb5a72d0f79c37f15b94100722192/docs/TAB_MIGRATION_HANDOFF_CURRENT.md#7-migration-prompt). Current task/approval/status: [state](../CONTINUATION_STATE.json).
+
+**Current reusable migration prompt (documentation route, not authority):**
+
+> Continue PilotODIN on Sonkhe-Shongwe/PilotODIN, branch feature/live-dev-workspace-20261023. Verify live HEAD; read AGENTS.md and CONTINUATION_STATE.json at that exact commit. Reconcile pending/unknown operations, owner-local receipts, active approvals and unpublished work before executing anything. Read only the active task.read sources and recover archived historical details by exact snapshot locator when required. Preserve original requirements, owner approvals, security, licensing, data, R0 and separate official/source/workstream evidence. Do not replay consumed attempts, assume local cleanliness, trigger hosted work, or advance phases without authority. Continue the highest-priority authorised task only after reconciliation. For an owner-local operation, bind exact current HEAD and script blob in one guarded PowerShell block; retain bounded terminal output and clipboard capture.
+
+The [current documentation audit](./DOCUMENTATION_AUDIT_CONTINUITY_2026-12-02.md) records the audit snapshot and limitations. The prepared serial worker is not a migration command: retrieve the current state and any newer owner result before deciding the next action.

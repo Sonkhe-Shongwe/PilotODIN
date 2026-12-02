@@ -2,7 +2,7 @@
 
 Owner agreed to the proposed redesign ("lets do it"), following the discussion of avoidable manual gates and brittle batch acquisition. Interpret as engineering preparation only; no implicit expansion of transfer, privilege, publication, hosted evidence or acceptance authority. Prior explicit exact 60-package Ubuntu-24.04 installation approval retained. This is a bounded extension of the existing bridge, not a replacement project or general remote command runner.
 
-**Current status:** Recovery consumed PASS 60/60; 30 notice texts hash-verified, APT exit 100. [Current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns next action. Historical preparation sections below are not execution instructions.
+**Current status (2 December):** Package A PASS, B partial, C/D not complete. Exact Ubuntu toolchain installed and verified, builder 7/7, native graph 11/40. Corrected serial worker prepared under existing unspent approval at last reconciliation. [Current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns next action; historical preparation below is not executable guidance.
 
 ## Objective and operating contract
 
@@ -12,18 +12,18 @@ One reviewed owner-invoked workflow per substantial package, with durable per-op
 
 | Package | Completion gate | Current position |
 |---|---|---|
-| A Native environment | All 60 exact bodies + applicable notices; unchanged solver and baseline; one scoped offline APT install; before/after inventory; all tool identities and smoke checks | 60/60 acquired; 30 notice texts hash-verified; APT diagnostic pending after exit 100; no installation |
-| B Python environment | Existing pinned runtime and 49 archives reused; exact reviewed Pillow/vcpkg/Brotli input graph and nine features; local adapter preserves original hosted guards; offline locked venv and admission predicates | Runtime and empty venv verified owner-local; remaining source/build transport closure and WSL adaptation not bound |
-| C Bridge execution and publication | Fixed manifest, finite operation allowlist, exact source pins, private durable state, no blind replay; sanitised WSL receipt publication on reviewed target, idempotent lookup | Recovery wrapper owner-local PASS; 42/42 recorded synthetic checks; privileged launcher and live publisher outstanding |
+| A Native environment | All 60 exact bodies + applicable notices; unchanged solver and baseline; one scoped offline APT install; before/after inventory; all tool identities and smoke checks | PASS: 60/60 acquired, 30 notice texts hash-verified, exact file-only APT installation PASS (57 new, 3 upgrades, 0 removals); 16 tools/2 macros/2 compiler checks |
+| B Python environment | Existing pinned runtime and 49 archives reused; exact reviewed Pillow/vcpkg/Brotli input graph and nine features; local adapter preserves original hosted guards; offline locked venv and admission predicates | Partial: runtime and 49 archives ready; six builder bodies and 2 sources staged, private builder 7/7; native 11/40; corrected serial continuation prepared; Pillow wheel/locked app outstanding |
+| C Bridge execution and publication | Fixed manifest, finite operation allowlist, exact source pins, private durable state, no blind replay; sanitised WSL receipt publication on reviewed target, idempotent lookup | Recovery wrapper and exact native transaction owner-local PASS; 42/42 recorded synthetic helper checks; WSL validation adapter and live publisher outstanding |
 | D Linux validation | Exact held candidate and 19 admission/53 backend nodes, synthetic-only; separate owner-local receipts, no hosted substitution or promotion | Not executed |
 
 Build the smallest necessary controller alongside A and B, not a separate platform before they can progress. Bundle safe automatic stages, stop only for actual scope/notice/integrity/privilege/acceptance gates. Do not ask owner to reapprove unchanged exact package transaction. No blanket authority for future unknown network or privileged operations.
 
-## Implemented recovery source
+## Implemented recovery source (historical)
 
 - tools/wsl_transfer_core.py, blob e744692699cc40d1578fb5b600176e42043df55d: durable attempt and result records, bounded standard curl, exact size and hash, exclusive destination, known transient code allowlist, two requests max per new package, reuse verified bodies, refusal of unknown transfer state.
 - tools/test_wsl_transfer_core.py, blob d18c32ccd0c33666fcaf2ec7cf355760d1f70013: 12/12 synthetic tests executed on Linux container, exact tested blobs independently matched by Git hash-object. Fake transfer tests cover success, reuse, corrupt existing file, transient recovery, exhausted retry, hash mismatch, HTTP failure, interruption, known resume, completed transfer recovery, path escape and symlink refusal. Not a live network or WSL test.
-- tools/wsl_native_recovery_v21.DRAFT.py, blob 23db5abd81453e9d193335978bdc7e717fd2e376: self-contained draft with exact original 60 rows, original R1 notice inspector and parser, byte-identical tested core, original five body and partial custody recheck, fresh private recovery destination, all 60 baseline versions, per-package notice receipts, one-hour session/two-hour durable wall-clock window. 8/8 offline integrated synthetic fault-injection tests, exact wrapper blob independently matched. NOT an executable grant; real owner-local execution outstanding. No manual invocation until review and exact activation.
+- tools/wsl_native_recovery_v21.DRAFT.py, blob 23db5abd81453e9d193335978bdc7e717fd2e376: self-contained draft with exact original 60 rows, original R1 notice inspector and parser, byte-identical tested core, original five body and partial custody recheck, fresh private recovery destination, all 60 baseline versions, per-package notice receipts, one-hour session/two-hour durable wall-clock window. 8/8 offline integrated synthetic fault-injection tests, exact wrapper blob independently matched. Historical draft only; later exact recovery executed and consumed. No manual replay.
 
 ## Historical: Recovery bounds and remaining gates
 

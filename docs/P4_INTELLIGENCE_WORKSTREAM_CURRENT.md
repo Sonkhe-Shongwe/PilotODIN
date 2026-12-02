@@ -1,6 +1,6 @@
 # P4 | Intelligence workstream and progress
 
-**As of 1 December 2026.** Compact operational dashboard; not an acceptance scorecard, new phase, or execution authority. [Live state](../CONTINUATION_STATE.json) is the routing/recovery authority; [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) owns permissions. [Official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance. Do not load historical journals as current work orders.
+**As of 2 December 2026.** Compact operational dashboard; not an acceptance scorecard, new phase, or execution authority. [Live state](../CONTINUATION_STATE.json) is the routing/recovery authority; [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) owns permissions. [Official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance. Do not load historical journals as current work orders.
 
 ## Progress
 
@@ -27,7 +27,7 @@ Prior planner, SQLite and frontend checks (14+12+4) remain scoped evidence on un
 
 - Held c3878a1: Windows fresh admission and 53/53 selected tests PASS; historical Stage A 19/19 retained separately. [Receipt](./P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json). Single attempt consumed.
 - Hosted corrective run 46665468469: curl 28 during signed-APT direct archive transfer, 72 checks not reached. Consumed/disarmed, no replay. [Failure receipt](./P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json).
-- [WSL v2.1 runbook](./DEV_BRIDGE_WSL_CURRENT.md): 3/6 milestones; private CPython 3.11.18 and empty venv ready, 49 non-Pillow archives staged. [Signed 60-package plan](./WSL_V2_NATIVE_PLAN_RESULT_2026-12-01.json), [recovery PASS](./WSL_V21_NATIVE_RECOVERY_RESULT_2026-12-01.json) (91,443,642 bytes) and [notice/solver receipt](./WSL_V21_NATIVE_NOTICE_SIMULATION_RESULT_2026-12-01.json): 30 notice texts hash-verified; APT exit 100. [Both diagnostic modes STOP](./WSL_V21_APT_DIAGNOSTIC_RESULT_2026-12-01.json), exit 100 archive availability; [Local-only exact simulation PASS 60/60](./WSL_V21_LOCAL_ONLY_SIMULATION_RESULT_2026-12-01.json); [Protected install STOP](./WSL_V21_NATIVE_INSTALL_STOP_2026-12-01.json): simulation passed, actual APT refused by hook exit 71. [Recovery](./WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json) confirms zero mutation and clean dpkg. [File-only correction prepared](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_PREPARATION_2026-12-01.json) under fresh owner approval; actual install not executed. No replay or repair. Prior failures and consumed grants retained in dated receipts. Pillow, locked environment, Linux adapter and validation outstanding; no hosted substitution.
+- [WSL v2.1 runbook](./DEV_BRIDGE_WSL_CURRENT.md): 4/6; runtime and exact Ubuntu toolchain installed and verified; builder staging 6/6 bodies and 2/2 source checkouts, private builder packages 7/7. [Native plan](./WSL_V21_PILLOW_BUILDER_PLAN_RESULT_2026-12-02.json) 40 entries; [partial build reconciliation](./WSL_V21_PILLOW_NATIVE_DIAGNOSTIC_RESULT_2026-12-02.json) 11 complete, 29 pending. HarfBuzz compiler killed; memory pressure likely, not proven. [Custody diagnostic](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json) confirms original serial preflight refusal at exact two-link helper with valid hash, zero issue. Corrected serial worker PREPARED under the same unspent approval at last reconciliation; no corrected-worker outcome received. Pillow/app lock, Linux execution/publication and candidate validation outstanding. No hosted substitution, no score change.
 - Promotion held. Six official checks R02.5, R02.6, R03.3, R03.4, R06.1, R06.2 open. Gate C, N12, D, owner signoff, physical 8 GB and final release obligations unchanged. Native/model/CPU parked. [Live state](../CONTINUATION_STATE.json) owns next action and scoped approvals.
 
 ## Proposed analytical engine optimisation (planning only)
@@ -47,34 +47,7 @@ Finish targeted validation/promotion, then address remaining P4 acceptance and f
 
 Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a44f087a74c95. Current routing text in status, roadmap and architecture supersedes stale hardware-first/compact-quality-next wording. Historical technical bodies, native failures and scorecard criteria/points retained; previous exact text remains available at that commit. Migration handoff already routes to live state and historical session handoff already declares itself an archive; left unchanged. Product verification metadata normalised to the existing continuation validator contract from the exact successful hosted receipt (tested source vs separate activation SHA). No source edits, new CI, dependency acquisition or phase change.
 
+### WSL evidence routing
 
-### 1 December WSL update
-
-[Corrected native toolchain PASS](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json), exact 60-package delta and toolchain smoke verification. Bridge 4/6, official and source scores unchanged; [Pillow builder input staging](./WSL_V21_PILLOW_INPUT_STAGING_PREPARATION_2026-12-01.json) stopped at WHEEL_METADATA; [owner recovery PASS](./WSL_V21_PILLOW_INPUT_RECOVERY_RESULT_2026-12-01.json), one verified retained archive, five unused and two unused Git fetches. Unused-only continuation prepared; no reacquisition or build. All prior install attempts consumed. No Linux candidate validation or promotion yet.
-
-
-[All Pillow inputs staged](./WSL_V21_PILLOW_INPUT_RESUME_RESULT_2026-12-01.json): 6/6 bodies, 2/2 checkouts. Read-only builder admission review prepared; no install/build. Bridge remains 4/6, acceptance and source scores unchanged.
-
-
-[Builder review PASS](./WSL_V21_PILLOW_ADMISSION_REVIEW_RESULT_2026-12-02.json). Isolated exact seven-package builder venv and native dry-run plan prepared; no compilation or app install yet. Bridge remains 4/6; no acceptance credit.
-
-
-[Builder environment and native plan PASS](./WSL_V21_PILLOW_BUILDER_PLAN_RESULT_2026-12-02.json): seven installed private builder packages, 40 exact native package/triplet entries, 35 distinct ports. Bounded private native build prepared, not executed. Bridge 4/6, official/source/workstream unchanged.
-
-
-[Native build STOP](./WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json): exact preflight 40/40, HarfBuzz failure at 12/40. Read-only reconciliation prepared; no replay. Bridge 4/6, official/source scores unchanged.
-
-
-[Native recovery STOP](./WSL_V21_PILLOW_NATIVE_RECOVERY_STOP_2026-12-02.json): FileNotFoundError, no replay/download. Independent read-only diagnostic v2 prepared; HarfBuzz cause and partial graph unresolved. No score change.
-
-
-[Native diagnostic reconciliation](./WSL_V21_PILLOW_NATIVE_DIAGNOSTIC_RESULT_2026-12-02.json): 11/40 exact entries complete; HarfBuzz compiler killed, likely memory pressure; 29 pending. Original attempt consumed, fresh exact serial continuation approval required. No acceptance/source/bridge credit change.
-
-
-[Serial continuation prepared](./WSL_V21_PILLOW_NATIVE_SERIAL_PREPARATION_2026-12-02.json) under fresh exact owner authority, 11 retained and 29 pending, no native build result yet. Bridge 4/6 and acceptance/source unchanged.
-
-
-[Serial continuation STOP](./WSL_V21_PILLOW_NATIVE_SERIAL_STOP_2026-12-02.json): FILE_CUSTODY. Exact path-level read-only review prepared; no replay. Bridge 4/6 and official/source unchanged.
-
-
-[Serial custody review PASS](./WSL_V21_PILLOW_NATIVE_SERIAL_CUSTODY_RESULT_2026-12-02.json): exact helper hardlink false refusal, no continuation issue. Corrected source bound under same unspent authority; scores unchanged.
+The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones and recovery. The [exact prior tracker chronology](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md#1-december-wsl-update) is preserved, including every staged/failed/reconciled action; it is historical and not an execution queue. [Current documentation audit](./DOCUMENTATION_AUDIT_CONTINUITY_2026-12-02.md) records the cleanup.
+<a name="1-december-wsl-update"></a>

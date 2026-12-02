@@ -2,7 +2,7 @@
 
 **Naming clarification:** historical Build D.1 branding patch is not P4 Package D1 production-equivalent desktop verification. Follow [current state](CONTINUATION_STATE.json) and [Package D1 requirements](docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md); no permission to touch the owner's installation or original data.
 
-> **Historical Build D.1 patch guide.** Use the [session handoff](docs/SESSION_HANDOFF_CURRENT.md) and [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) before changing any existing installation.
+> **Historical Build D.1 patch guide.** Use the [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json) and [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) before changing any existing installation.
 
 This is a targeted correction for the Build D Unified Studio source. It does **not** change your dataset files, project database, model files or AI provider configuration.
 
