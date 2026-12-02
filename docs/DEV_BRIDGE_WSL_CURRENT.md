@@ -150,3 +150,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### Confirmed builder inventory regression
 
 [Confirmed inventory regression](./WSL_V21_PILLOW_BUILDER_INVENTORY_CAUSE_2026-12-02.json): RuntimeError: metadata identity; setuptools 13 broad versus one root candidate, all 7 exact primary versions/hashes match; Pillow build not started. Restored previous root-only filter for builder/app. Held continuation `tools/wsl_pillow_wheel_continuation.py` (blob `7ad9fb49b93b05a193d9c64c597641166748a40b`) preserves failed journal, verifies existing builder archive/RECORD/payload custody, uses new scratch for remaining build and application. No builder reinstall, native rebuild, downloads or automatic replay. Five synthetic filter checks passed; whole continuation untested. Requires separate owner approval and exact activation binding.
+
+
+### One corrected retained-builder continuation (prepared)
+
+[Retained-builder continuation binding](./WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json): exact owner approval recorded. Worker `tools/wsl_pillow_wheel_continuation.py` (blob `d7d714730ad5fe76862ad471eb696af76b9c29e7`). Original operation disarmed; new distinct private journal, exact prior STOP evidence, root-only inventory, original verified native/source/notice/lock predicates, retained builder full archive/installed payload/RECORD checks before execution. Six synthetic helper fixtures passed; full continuation not executed. No fallback reinstall, new acquisition, native replay or redistribution. Bounded safe command indicators; preserve full private logs. Invoke once after guarded clean pull and syntax preflight; reconcile terminal evidence before further work.

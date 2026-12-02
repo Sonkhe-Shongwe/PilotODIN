@@ -1,4 +1,4 @@
-"""Held WSL Pillow continuation from the confirmed inventory failure.
+"""Exact one-use WSL Pillow continuation from the confirmed inventory failure.
 
 Owner-invoked only under the pinned conditional compiled-input scope.
 Historical macro sources remain excluded and unresolved. No hosted runner
@@ -27,9 +27,9 @@ P = pathlib.Path
 ROOT = P(__file__).resolve().parents[1]
 OP = "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202"
 PREVIOUS_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
 ACTIVE_STAGE = "preflight"
-ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json","a230701afc6865c34a26e60140893f3d38b9b124")
+ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json","873b03185470a2ed8f669a62adc7de4b56c41c60")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
@@ -122,6 +122,12 @@ class Run:
             except BaseException as exc:
                 reason=str(exc)
                 failed=reason if re.fullmatch(r"[A-Z0-9_]+",reason) else type(exc).__name__
+                e.flush()
+                with err.open("rb") as diagnostic:
+                    diagnostic.seek(max(0,err.stat().st_size-16384))
+                    tail=diagnostic.read(16384).decode("utf-8","replace")
+                known=("metadata identity","metadata origin","environment origin","RequiredDependencyException","fatal error:","cannot find","undefined reference","No such file or directory","ModuleNotFoundError","ResolutionImpossible","GLIBC_","not a supported wheel","Permission denied","Killed")
+                print(json.dumps({"operation":OP,"stage":label,"status":"COMMAND_DIAGNOSTIC","stderr_bytes":err.stat().st_size,"known_indicators":[item for item in known if item in tail]},sort_keys=True),flush=True)
                 raise
             finally:
                 for stream in (o,e):
@@ -231,7 +237,7 @@ def verify_retained_builder(venv,runtime,house,expected,read):
                 if member.is_dir(): continue
                 rel=P(member.filename)
                 need(not rel.is_absolute() and ".." not in rel.parts and member.file_size<=64*1024**2,"BUILDER_WHEEL_MEMBER")
-                if rel.name=="RECORD" and rel.parent.name.endswith(".dist-info"): continue
+                if len(rel.parts)==2 and rel.name=="RECORD" and rel.parent.name.endswith(".dist-info"): continue
                 parts=rel.parts
                 if parts[0].endswith(".data"):
                     need(len(parts)>2,"BUILDER_DATA_PATH")
@@ -266,13 +272,20 @@ def wheel_members_no_macros(path):
 
 
 def execute():
-    # Held until a new exact continuation decision and activation receipt are bound.
     need(not HELD and len(sys.argv)==1,"EXECUTION_BINDING")
     admission=json.loads(pinned(ACTIVATION))
-    need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_SCOPED_WHEEL_OPERATION"
+    need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_RETAINED_BUILDER_CONTINUATION"
          and admission["prospective_disposition"]["status"]=="REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY"
          and admission["prospective_disposition"]["historical_macro_status"]=="UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION",
          "SCOPE_DISPOSITION")
+    auth=admission["authority_ref"]
+    policy=pinned((auth["path"],auth["blob_sha"]))
+    need(admission["owner_instruction"].encode() in policy,"CONTINUATION_AUTHORITY")
+    cause=admission["cause"]
+    prior_cause=json.loads(pinned((cause["path"],cause["blob_sha"])))
+    need(prior_cause["status"]=="CAUSE_CONFIRMED_CORRECTION_PREPARED_HELD" and
+         prior_cause["result"]["pillow_build_started"] is False and
+         len(prior_cause["result"]["packages"])==7,"CAUSE_BINDING")
     decision=admission["conditional_owner_decision"]
     need(json.loads(pinned((decision["path"],decision["blob_sha"])))["status"]==
          "OWNER_APPROVED_CONDITIONAL_PRIVATE_COMPILED_INPUT_ROUTE_EXECUTION_HELD","OWNER_SCOPE_PIN")
@@ -398,7 +411,11 @@ def execute():
         builder_py=venv/"bin/python"
         need(builder_py.is_file() and builder_py.resolve().is_relative_to(venv),"BUILDER_PYTHON")
         need(rd.read(prior/"builder"/"builder.lock",65536,True)=="".join(n+"=="+v+" --hash=sha256:"+d+"\n" for n,v,d in sorted(build_rows)).encode(),"BUILDER_LOCK")
+        global ACTIVE_STAGE
+        ACTIVE_STAGE="retained_builder_payload"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         verify_retained_builder(venv,runtime,house,expected,rd.read)
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"PASS"},sort_keys=True),flush=True)
         items=json.loads(runner.run("retained_builder_inventory",[builder_py,"-I","-B","-c",INVENTORY,venv,runtime],scratch,env,30))
         actual={builder.norm(n):(v,d) for n,v,d in items}
         need(len(items)==len(actual) and actual==expected,"BUILDER_GRAPH")
@@ -441,6 +458,7 @@ def execute():
         result={"operation":OP,"status":"WHEEL_AND_LOCKED_PYTHON_GRAPH_PASS",
                 "scope":"PRIVATE_COMPILED_INPUTS_ONLY","macro_members_selected":0,
                 "historical_macro_rights":"UNRESOLVED","scope_receipt_blob":ACTIVATION[1],
+                "retained_builder_payload":"PASS","builder_reinstalled":False,
                 "wheel":measured,"application_packages":len(new_profile["wheels"]),
                 "pillow_runtime":"PASS","original_native_preserved":True,
                 "linux_validation":"NOT_EXECUTED","acceptance_credit":0}

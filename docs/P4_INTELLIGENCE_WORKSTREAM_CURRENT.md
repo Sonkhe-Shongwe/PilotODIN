@@ -66,3 +66,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Confirmed inventory regression](./WSL_V21_PILLOW_BUILDER_INVENTORY_CAUSE_2026-12-02.json): confirmed metadata-filter defect, 7/7 primary identities match; held correction and retained-builder continuation prepared. Await new scope approval, no credit or replay.
+
+
+[Retained-builder continuation binding](./WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json): one approved retained-builder continuation prepared, six synthetic integrity checks PASS; no execution or milestone credit pending actual receipt.
