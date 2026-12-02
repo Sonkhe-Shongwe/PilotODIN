@@ -60,3 +60,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Exact wheel activation binding](./WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json): exact one-use private wheel/application operation prepared under scoped authority; historical macro rights unresolved. No milestone credit pending actual result.
+
+
+[Wheel operation STOP result](./WSL_V21_PILLOW_WHEEL_APP_STOP_RESULT_2026-12-02.json): one-use operation consumed STOP before Pillow compilation, 10/11 command passes. Preserve successful builder and scratch; recover exact failed-stage evidence. No milestone advancement or replay.

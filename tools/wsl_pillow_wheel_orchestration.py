@@ -24,7 +24,7 @@ import zipfile
 P = pathlib.Path
 ROOT = P(__file__).resolve().parents[1]
 OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = False
+HELD = True
 ACTIVE_STAGE = "preflight"
 ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json","a230701afc6865c34a26e60140893f3d38b9b124")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}

@@ -140,3 +140,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### Exact private wheel/application operation (prepared)
 
 [Exact wheel activation binding](./WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json): one owner-local nonroot invocation of `tools/wsl_pillow_wheel_orchestration.py` (blob `cbf783694ee337c39d115cb9222834714f687071`), based on conditional owner authority and prospective compiled-library use review. Pinned scope, source/projection and wheel macro exclusion, full notice preservation and original predicates retained; historical macro rights unresolved, no redistribution. Fresh private builder/app, no dependency acquisition or native rebuild. No actual execution yet. Guard current branch/HEAD/worker blob, syntax preflight, invoke once, reconcile PASS/STOP; preserve all local journals. Prior fixture counts do not establish runtime acceptance.
+
+
+### Wheel/application operation stopped (consumed)
+
+[Wheel operation STOP result](./WSL_V21_PILLOW_WHEEL_APP_STOP_RESULT_2026-12-02.json): owner terminal 10/11 attempted commands PASS, STOP COMMAND_FAILED at builder_full_inventory. No Pillow compile/repair or application installation reached. Exact exception not yet observed; new broad metadata candidate filter can count nested vendored dist-info unlike earlier successful anchored root-only inventory. Preserve original private scratch and journal; recover only failed-stage stderr/exit and root metadata/RECORD counts, then prepare scoped continuation from verified completed artifacts. Worker disarmed by HELD=True; no replay, no fresh acquisition or acceptance credit.
