@@ -28,6 +28,7 @@ HELD = True
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
     "controller": ("tools/wsl_pillow_wheel_controller.py","98f9ef0b6a2b0bf86380fabe72d85454ead242d1"),
+    "review": ("tools/wsl_pillow_wheel_review.py","c8c03112c44b3565c048e55ab58dbb8e72cf705b"),
 }
 NOTICE = ("docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json","9a85cca099f41b07d869879d22f2f47f12126397")
 READINESS = ("docs/WSL_V21_PILLOW_WHEEL_READINESS_RESULT_2026-12-02.json","1314b93229dd73ddae8cbcefd1b598986554ff14")
@@ -79,7 +80,8 @@ def module(key):
 
 class Run:
     """Fixed orchestration calls only; private bounded stdout/stderr and receipts."""
-    def __init__(self, root, write):
+    def __init__(self, root, write, review):
+        self.review=review
         self.root=root
         self.write=write
         self.deadline=time.monotonic()+3240
@@ -106,26 +108,11 @@ class Run:
         failed=None
         code=None
         with out.open("xb") as o,err.open("xb") as e:
-            proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,
-                                  stdout=o,stderr=e,start_new_session=True)
             try:
-                while proc.poll() is None:
-                    self.budget()
-                    need(time.monotonic()<end and out.stat().st_size+err.stat().st_size<cap,"COMMAND_LIMIT")
-                    time.sleep(.1)
-                code=proc.returncode
-                try:
-                    os.killpg(proc.pid,0)
-                except ProcessLookupError:
-                    pass
-                else:
-                    raise ValueError("PROCESS_GROUP_REMAINS")
-                need(code==0 and out.stat().st_size+err.stat().st_size<cap,"COMMAND_FAILED_OR_CAPPED")
+                code=self.review.bounded_command(argv,cwd,env,o,e,cap,end,self.budget)
             except BaseException as exc:
-                failed=type(exc).__name__
-                try: os.killpg(proc.pid,signal.SIGKILL)
-                except ProcessLookupError: pass
-                code=proc.wait(timeout=10)
+                reason=str(exc)
+                failed=reason if re.fullmatch(r"[A-Z0-9_]+",reason) else type(exc).__name__
                 raise
             finally:
                 for stream in (o,e):
@@ -143,23 +130,20 @@ def copy_body(src,dst,digest,read,cap):
     need(sha(dst.read_bytes())==digest,"COPY_OUTPUT_HASH")
 
 
-def source_copy(src,dst,runner,env,read,expected):
+def source_copy(src,dst,runner,env,read,expected,review):
     dst.mkdir(mode=0o700)
     git=["/usr/bin/git","-c","core.hooksPath=/dev/null","-c","core.fsmonitor=false","-C",str(src)]
     need(runner.run("source_head",git+["rev-parse","HEAD"],dst,env,30).decode().strip()==expected["commit"],"SOURCE_HEAD")
     need(not runner.run("source_clean",git+["status","--porcelain","--untracked-files=all"],dst,env,30),"SOURCE_DIRTY")
     tree=runner.run("source_tree",git+["ls-tree","-r","-z","HEAD"],dst,env,30)
     need(sha(tree)==expected["tree_listing_sha256"],"SOURCE_TREE")
-    lines=tree.rstrip(b"\0").split(b"\0")
-    need(len(lines)==expected["tracked_entries"]==1819,"SOURCE_COUNT")
+    need(expected["tracked_entries"]==1819,"SOURCE_COUNT")
+    entries=review.tree_entries(tree,1819)
+    need(len(entries)==1818,"SOURCE_BLOB_COUNT")
     total=0
-    for line in lines:
+    for name,mode,digest in entries:
         runner.budget()
-        meta,name=line.split(b"\t",1)
-        mode,kind,digest=meta.decode("ascii").split()
-        rel=P(name.decode("utf-8"))
-        need(kind=="blob" and mode in ("100644","100755") and not rel.is_absolute()
-             and ".." not in rel.parts and ".git" not in rel.parts,"SOURCE_MEMBER")
+        rel=P(name)
         raw=read(src/rel,64*1024**2,True)
         total+=len(raw)
         need(total<=512*1024**2 and blob(raw)==digest,"SOURCE_MEMBER_PIN")
@@ -200,14 +184,14 @@ def execute():
     need(re.search(r'^VERSION_ID="?24\.04"?$',P("/etc/os-release").read_text(),re.M),"NOBLE")
     os.umask(0o077)
     sys.dont_write_bytecode=True
-    rd,ctl=module("readiness"),module("controller")
+    rd,ctl,review=module("readiness"),module("controller"),module("review")
     serial,prep,boot,builder=(rd.module(k) for k in ("serial","prep","bootstrap","builder"))
     home=P(pwd.getpwuid(os.getuid()).pw_dir)
     need(home.resolve()==home and re.fullmatch(r"/home/[A-Za-z0-9_.-]+",str(home)),"HOME")
     base=ctl.private(home/"PilotODIN-DevBridge-v2")
     native=ctl.private(base/"pillow-native-build-20261202")
     inputs=ctl.private(base/"pillow-inputs-20261201")
-    runtime=ctl.private(base/"runtime-cp31118-20261124"/"python")
+    runtime=review.runtime_root(base,ctl.private)
     installed=ctl.private(native/"installed")
     prefix=installed/"pilotodin-x64-linux"
     journal=ctl.private(base/"pillow-native-serial-20261202")
@@ -252,7 +236,7 @@ def execute():
         need(not os.path.lexists(scratch),"ATTEMPT_EXISTS_NO_REPLAY")
         scratch.mkdir(mode=0o700)
         ctl.write_once(scratch/"reserved.json",json.dumps({"operation":OP,"projection_sha256":ready["native_projection"]["result"]["plan_sha256"]}).encode())
-        runner=Run(scratch,ctl.write_once)
+        runner=Run(scratch,ctl.write_once,review)
         for n in ("home","tmp","builder-house","app-house","raw-wheel","repaired"):
             (scratch/n).mkdir(mode=0o700)
         env={"PATH":"/usr/bin:/bin","HOME":str(scratch/"home"),"TMPDIR":str(scratch/"tmp"),
@@ -264,7 +248,7 @@ def execute():
         identity=json.loads(runner.run("runtime_identity",[exe,"-I","-B","-c",
             "import sys,sysconfig,platform,json;print(json.dumps([list(sys.version_info[:3]),platform.machine(),sysconfig.get_config_var('SOABI'),sys.prefix]))"],scratch,env,30))
         need(identity==[[3,11,18],"x86_64","cpython-311-x86_64-linux-gnu",str(runtime)],"RUNTIME_IDENTITY")
-        source=source_copy(inputs/"pillow",scratch/"source",runner,env,rd.read,ready["source_checkout"]["result"])
+        source=source_copy(inputs/"pillow",scratch/"source",runner,env,rd.read,ready["source_checkout"]["result"],review)
         projection=ctl.materialize(prefix,scratch,prep)
         need(prep.native_projection_plan(projection)==projected,"PROJECTED_IDENTITY")
         def read_notice(name):
