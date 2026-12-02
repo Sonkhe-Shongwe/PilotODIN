@@ -125,3 +125,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 - [Exact serial continuation (attempted; STOP)](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/DEV_BRIDGE_WSL_CURRENT.md#exact-serial-continuation-attempted-stop)
 <a name="serial-custody-review-complete-historical-preparation"></a>
 - [Serial custody review (complete; historical preparation)](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/DEV_BRIDGE_WSL_CURRENT.md#serial-custody-review-complete-historical-preparation)
+
+
+### Compiled XCB scope decision (pending)
+
+[Compiled XCB scope review](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_REVIEW_2026-12-02.json): exact libxcb 1.17.0 upstream COPYING matches retained 1337-byte SHA-256 notice. Related retained notices and recipes reviewed; upstream byte-identity not independently established for other XCB ports. Two historical macro licence scopes remain unconfirmed; no retrospective clearance. Recommend narrowly scoped prospective private compiled-library use conditional on applicable rights and exact execution boundary, no disputed macro copying/execution/distribution. Owner decision required; approval cannot create third-party rights. Alternative signed Noble prebuilt XCB 1.15 differs from pinned 1.17 and is unapproved planning only. No new acquisitions, native rebuild, generic readiness scans or activation. No milestone credit.

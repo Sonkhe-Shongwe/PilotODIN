@@ -51,3 +51,6 @@ Focused documentation audit at pre-audit live HEAD a0547b060c17cd18193b66e15f5a4
 
 The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones and recovery. The [exact prior tracker chronology](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md#1-december-wsl-update) is preserved, including every staged/failed/reconciled action; it is historical and not an execution queue. [Current documentation audit](./DOCUMENTATION_AUDIT_CONTINUITY_2026-12-02.md) records the cleanup.
 <a name="1-december-wsl-update"></a>
+
+
+[Compiled XCB scope review](./WSL_V21_PILLOW_COMPILED_XCB_SCOPE_REVIEW_2026-12-02.json): compiled libxcb notice exact upstream match; proposed private compiled-input scope awaits owner decision and applicable rights review. No activation, dependency substitution or new acceptance credit.
