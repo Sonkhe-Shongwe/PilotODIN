@@ -145,3 +145,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### Wheel/application operation stopped (consumed)
 
 [Wheel operation STOP result](./WSL_V21_PILLOW_WHEEL_APP_STOP_RESULT_2026-12-02.json): owner terminal 10/11 attempted commands PASS, STOP COMMAND_FAILED at builder_full_inventory. No Pillow compile/repair or application installation reached. Exact exception not yet observed; new broad metadata candidate filter can count nested vendored dist-info unlike earlier successful anchored root-only inventory. Preserve original private scratch and journal; recover only failed-stage stderr/exit and root metadata/RECORD counts, then prepare scoped continuation from verified completed artifacts. Worker disarmed by HELD=True; no replay, no fresh acquisition or acceptance credit.
+
+
+### Confirmed builder inventory regression
+
+[Confirmed inventory regression](./WSL_V21_PILLOW_BUILDER_INVENTORY_CAUSE_2026-12-02.json): RuntimeError: metadata identity; setuptools 13 broad versus one root candidate, all 7 exact primary versions/hashes match; Pillow build not started. Restored previous root-only filter for builder/app. Held continuation `tools/wsl_pillow_wheel_continuation.py` (blob `7ad9fb49b93b05a193d9c64c597641166748a40b`) preserves failed journal, verifies existing builder archive/RECORD/payload custody, uses new scratch for remaining build and application. No builder reinstall, native rebuild, downloads or automatic replay. Five synthetic filter checks passed; whole continuation untested. Requires separate owner approval and exact activation binding.
