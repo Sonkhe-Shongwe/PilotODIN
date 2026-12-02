@@ -69,3 +69,6 @@ The [current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns active milestones an
 
 
 [Retained-builder continuation binding](./WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json): one approved retained-builder continuation prepared, six synthetic integrity checks PASS; no execution or milestone credit pending actual receipt.
+
+
+[Continuation STOP result](./WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json): retained builder verification passed in actual owner-reported execution; Pillow build STOP, exact cause pending existing logs; no milestone advancement or replay.

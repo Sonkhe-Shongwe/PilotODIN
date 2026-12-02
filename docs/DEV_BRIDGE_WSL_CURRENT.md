@@ -155,3 +155,8 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### One corrected retained-builder continuation (prepared)
 
 [Retained-builder continuation binding](./WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json): exact owner approval recorded. Worker `tools/wsl_pillow_wheel_continuation.py` (blob `d7d714730ad5fe76862ad471eb696af76b9c29e7`). Original operation disarmed; new distinct private journal, exact prior STOP evidence, root-only inventory, original verified native/source/notice/lock predicates, retained builder full archive/installed payload/RECORD checks before execution. Six synthetic helper fixtures passed; full continuation not executed. No fallback reinstall, new acquisition, native replay or redistribution. Bounded safe command indicators; preserve full private logs. Invoke once after guarded clean pull and syntax preflight; reconcile terminal evidence before further work.
+
+
+### Retained-builder continuation stopped during Pillow build
+
+[Continuation STOP result](./WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json): owner terminal reports seven stage passes, including retained builder publisher payload/RECORD, corrected root inventory and pip check. Original metadata defect resolved; Pillow build issued and STOP COMMAND_FAILED, stderr 11964 bytes with generic missing-file indicator. Exact cause unconfirmed, no repair or app install reached. Preserve both private journals and partial source/build artifacts, disarm continuation worker, read only existing build stderr/stdout/exit receipt. No replay, reinstall, native rebuild or new acquisition. No milestone credit.
