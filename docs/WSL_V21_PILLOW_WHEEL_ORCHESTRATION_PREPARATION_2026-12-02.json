@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-ORCHESTRATION-PREPARATION-20261202",
+  "parent": "2df7ec5e9d1bcf6a9e363b97770f044714ab9ec5",
+  "status": "HELD_FIXED_PIPELINE_SOURCE_UNTESTED",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_orchestration.py",
+    "blob_sha": "db69caf3b41c67d2d7bf4ed839c4fa4db4bdc87a"
+  },
+  "inputs": {
+    "readiness_result": "1314b93229dd73ddae8cbcefd1b598986554ff14",
+    "native_notice_result": "9a85cca099f41b07d869879d22f2f47f12126397",
+    "hosted_feature_probe_source": "2a2c8627fe06bca8d7990bfb8095b37af0699dc8",
+    "controller": "98f9ef0b6a2b0bf86380fabe72d85454ead242d1",
+    "preparation": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0"
+  },
+  "implemented": [
+    "Fixed nonroot WSL-only staged workflow; permanent source hold and no CLI activation",
+    "Exact original graph, original witness/cache, staged verifier tree/49 archive/lock predicates, source tree and projection pins",
+    "Private exclusive stage lock, fresh journal, durable per-command receipts and bounded process control",
+    "Tracked source-only copy with per-Git-blob verification, fresh native projection, original target notices",
+    "Fresh offline seven-package builder, exact pinned archive and metadata graph",
+    "Required Pillow build, auditwheel repair, original wheel notice/Brotli and hash-only lock binding",
+    "Fresh offline application venv; original resolution and inventory predicates, exact original hosted Pillow runtime probe; original native recheck"
+  ],
+  "proposed_bounds": {
+    "seconds": 3240,
+    "initial_guest_free_gib": 12,
+    "operating_guest_free_gib": 8,
+    "command_output_bytes": 67108864,
+    "parallelism": 1,
+    "additional_acquisition": 0,
+    "scope": "Internal synthetic development, no redistribution, native rebuild, owner data, system changes or hosted/acceptance execution."
+  },
+  "limitations": [
+    "Static preparation only; no syntax/fixture/integration execution of this new orchestrator; previous 10 tests cover helper module only.",
+    "Held licence: two macro files lack explicit licence. Three historical aclocal markers and no selected configure markers support technical scope reduction but not complete legal clearance. No waiver.",
+    "Review actual source tree mode/size constraints, runtime directory custody, pip graph resolver, fresh venv interpreter behavior, notice alias custody, wheel filename/metadata and runner error recovery before activation.",
+    "Cooperative disk/time polling and process-group control do not provide independent network/filesystem sandbox or host Windows physical disk guarantee; initial checks outside runner budget and potential output overshoot require review.",
+    "Original archive and lock predicates retained; Pillow runtime probe copied exactly from held original, not executed; no ReportLab/PDFium or Linux acceptance execution. No product promotion."
+  ],
+  "next": "Do not repeat generic readiness. Review and fixture-test held fixed pipeline, resolve scoped compiled-input rights (or owner-approved compliant alternative), bind one exact local execution with applicable authority. No actual build yet.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}
