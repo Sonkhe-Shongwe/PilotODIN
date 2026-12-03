@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O1-BASELINE-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O1_EXECUTION",
+  "status": "DISARMED_PREFLIGHT_STOP_NO_REPLAY",
   "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
     "blob_sha": "fc38d99467fef704a05fb115af8db4171cb5f4d2",
@@ -48,5 +48,11 @@
   "recovery": "One invocation, stop on any failed gate, uncertain fetch or execution; preserve reservation, all logs and scratch. No replay.",
   "acceptance_credit": 0,
   "source_credit": 0,
-  "R0": true
+  "R0": true,
+  "historical_issued_commit": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+  "receipt": {
+    "path": "docs/P4_O1_PREFLIGHT_RECONCILIATION_2026-12-03.json",
+    "blob_sha": "170ae4514d239c39bc08ccacdf20fa9dcda27705"
+  },
+  "execution_authority": "RETIRED_NO_REPLACEMENT_AUTHORITY"
 }
