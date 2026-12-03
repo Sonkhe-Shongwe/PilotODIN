@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, matched performance failed, consumed/disarmed; owner deferred without promotion. O4 design review completed, no-go implementation recommended; owner disposition pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, matched performance failed, consumed/disarmed; owner deferred without promotion. O4 design review completed, owner deferred without implementation. O5 documentary consolidation completed, performance qualification not earned; bounded investigation concluded at 1/5. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -195,6 +195,10 @@ Owner deferred O2 without promotion and approved bounded O3 preparation against 
 ## 3 December | O4 controlled reuse design review
 
 [Exact bounded review](./P4_O4_CONTROLLED_ANALYTICAL_REUSE_DESIGN_REVIEW_2026-12-03.md). O3 owner-deferred, O2 unchanged. Reviewed integrated cfdeb69 only. Materialisation consumes roughly 74–90% of six 100k arm-A median latency ratios; compilation <0.08%. Existing independent DATA leases, source verification, immutable lineage, independent facts and per-step atomic publication prohibit raw cross-lease cache. No demonstrated valuable safe plan/aggregate reuse; receipt-derived denominator shortcut would weaken independent coverage. Conditional same-lease multi-step topology would require distinct architectural authority and fresh resource/permission/lifecycle/source fences, not ordinary cache implementation. Recommend no-go O4 under current contract, separate owner decision on O4 deferral and O5 documentation-only consolidation. No source changes, candidate, tests, benchmark, qualification credit or phase advance. R0 target; optimisation 1/5, official 14/20, source 15/17.
+
+## 3 December | O5 documentary consolidation and bounded investigation disposition
+
+[Consolidated evidence](./P4_O5_OPTIMISATION_EVIDENCE_CONSOLIDATION_2026-12-03.md). Owner deferred O4 without implementation. O1 only qualified; O2/O3 failed performance despite scoped correctness; both owner-deferred and disarmed. O5 documentary consolidation complete, no combined performance qualification or new credit. Historical totals 540 investigations, 72 fallback calls, 183 correctness test executions and 73 subtest executions, not distinct coverage. No optimisation promoted. Exact integrated cfdeb69 unchanged; all 85 detached candidates and safeguards preserved. Official P4 14/20, source 15/17, optimisation 1/5, R0 target. Six remaining official checks require separate owner direction; recommend bounded read-only prioritisation/evidence-readiness review, not automatic resumption.
 
 ## Sequence after this workstream
 
