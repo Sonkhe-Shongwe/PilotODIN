@@ -27,9 +27,9 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 102 distinct planned checks: historical hosted 14 planner + 12 SQLite + 4 frontend (offline install, lock identity, typecheck, build); current WSL 19 admission + 53 backend. Windows 53/53 corroborates, not double-counted. [Windows result](./P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json), [WSL result](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json), [owner-accepted reconciliation](./P4_PERSISTENT_COMBINED_EVIDENCE_REVIEW_2026-12-03.json). Historical hosted [initial failure](./P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json) and [corrective preflight failure](./P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json) remain failures. No claim of terminal hosted 102/102, fresh promoted-commit test, browser rendering, native inference, production or physical acceptance. WSL 6/6; no replay. Exact nine paths integrated, 146 workflows and 81 detached references preserved. No new CI observed at promotion reconciliation.
 
-## Proposed analytical engine optimisation (planning only)
+## Proposed analytical engine optimisation (held preparation, no execution)
 
-O1 baseline preparation is the next task. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 baseline preparation is complete; exact execution approval and activation remain held. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -67,6 +67,14 @@ Reuse assets, not old execution approvals:
 - O2 only if measurement shows materialisation/replay dominates: investigate eliminating unnecessary copies inside the existing DATA stage on a privately owned frame, preserving source validation, version checks and original immutability. No frame retained across lease release. O3 only if calculation dominates: use existing grouped/vectorised operations; preserve exact receipt arithmetic and ordering. O4 only if compilation/scan reuse demonstrably matters: bounded metadata/validated aggregate reuse with exact project/version/lease/permission invalidation, no cross-lease raw cache. O5 same-case baseline/candidate comparison and separate promotion decision. No second engine, dependencies, native/model/CPU, installer or phase change. Provisional 30% median latency / 20% peak memory aspirations remain unmeasured; confirm or revise after baseline. No extra acceptance rows.
 
 Next owner decision: authorise the finite O1 measurement-only preparation above (or decline); actual execution remains separately bound and reviewed. No benchmark, tests, dependency transfer or product change occurred in this planning checkpoint. O1–O5 remains proposed, no optimisation milestone or official/source credit awarded. R0 target, no billing attestation.
+
+### 3 December | O1 held measurement candidate prepared
+
+Owner approved one preparation-only batch in [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-approves-bounded-o1-measurement-only-preparation). [Exact held binding](./P4_O1_MEASUREMENT_BINDING_2026-12-03.json) pins detached candidate [d2b788ff](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb), tree `766e26e308c4fa0d8968e33a75b263bdebea0f72`, worker/controller identities, original 2,017 product blobs unchanged, two QA additions only. 146 workflows unchanged. Initial draft 437d95a8 preserved, not eligible for activation. No source promotion.
+
+The proposed batch retains six generated fixture profiles, three objectives, 90 measured and 18 warm-up runs, 45-minute limit, current 60-second investigation deadline. Independent scalar fixture oracle checks ordered facts, exact receipt digest, committed journal, scope/version, original checksum and lease exit; actual guest resource admission used. Timings and sampled RSS are scoped estimates, not physical Windows evidence; journal read/validation and residual including publication are distinct, not a direct commit timer. No transformed-version control or new regression suite included. No dependencies acquired, no installation, no benchmark, no syntax compiler or regression execution. Retained WSL app, prior archive/native custody checks and original licensing restrictions bound; prior one-use workers remain consumed. No public publication of local data or logs.
+
+**Next:** explicit review/approval of exact one-use O1 execution scope, including activation-only controller projection, source-object availability, syntax preflight and fresh read-only WSL admission. Controller is hard-held; no owner-local command issued. Any subsequent activation must be recorded and separately verified before invocation. O1–O5 remains 0/5 measured, official and source scores unchanged.
 
 ## Sequence after this workstream
 
