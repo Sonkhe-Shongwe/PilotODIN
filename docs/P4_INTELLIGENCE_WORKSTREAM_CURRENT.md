@@ -27,9 +27,9 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 102 distinct planned checks: historical hosted 14 planner + 12 SQLite + 4 frontend (offline install, lock identity, typecheck, build); current WSL 19 admission + 53 backend. Windows 53/53 corroborates, not double-counted. [Windows result](./P4_PERSISTENT_OWNER_LOCAL_RESULT_7316251023.json), [WSL result](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json), [owner-accepted reconciliation](./P4_PERSISTENT_COMBINED_EVIDENCE_REVIEW_2026-12-03.json). Historical hosted [initial failure](./P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json) and [corrective preflight failure](./P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json) remain failures. No claim of terminal hosted 102/102, fresh promoted-commit test, browser rendering, native inference, production or physical acceptance. WSL 6/6; no replay. Exact nine paths integrated, 146 workflows and 81 detached references preserved. No new CI observed at promotion reconciliation.
 
-## Proposed analytical engine optimisation (one-use O1 activation, outcome pending)
+## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 baseline preparation is complete; one exact owner-local execution activation is issued, result pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner disposition pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -163,6 +163,10 @@ O2 correctness gate passed, measured benefit pending. No product promotion, new 
 ## 3 December | O2 matched A/B invocation issued
 
 [Exact activation](./P4_O2_AB_EXECUTION_ACTIVATION_2026-12-03.json), [execution review](./P4_O2_AB_EXECUTION_REVIEW_2026-12-03.json), [one-use launcher](../tools/o2_ab_run_once.ps1). Owner approved one 216-investigation / 36-fallback-call matched comparison, 2700s controller cap and proposed screens. Static gate and activation-only projection; fresh owner-local WSL admission and syntax required, no missing-source fetch, no automatic replay. Bounded terminal results and private receipts pending; no new acceptance, source, optimisation or expenditure credit. Official 14/20, source 15/17, optimisation 1/5.
+
+## 3 December | O2 matched A/B terminal reconciliation
+
+[Owner-reported result and independent screening arithmetic](./P4_O2_AB_EXECUTION_RESULT_2026-12-03.json). 216/216 investigations and 36/36 fallback calls, all 26 stages, 18 paired cells with exact fact and counter parity, terminal exit 0; private full receipt digest retained, not independently retrieved. Wide geometric-mean median ratio 0.82453969 (17.55% reduction), 15/18 medians improved. **Qualification FAIL:** 10k×50 missingness +23.07%; CRLF fallback +10.85% (0.205ms above permitted delta); 100k×8 cumulative RSS +13.34% (one shared profile metric), group and denominator sampled RSS +13.62%/+13.37%. Largest measured max 3.583s to 2.932s; 10k×50 missingness max +46.11%. Minimum reported guest available 2.838 GiB. Residual thermal/load/order and allocator variation not causally resolved. No threshold relaxation, replay or promotion. Exact activation/controller/gate/launcher disarmed; held source and evidence preserved. Recommend defer O2, consider O3 only on separate owner decision. Optimisation 1/5; official 14/20, source 15/17. R0 target.
 
 ## Sequence after this workstream
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O2-AB-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O2_AB",
+  "status": "CONSUMED_DISARMED_O2_AB_QUALIFICATION_FAILED",
   "owner_instruction": "I approve one exact O2 matched A/B performance comparison under binding cca8642ef98eb56358ed40ae39110f265b1c2ce0, including 216 investigations, 36 fallback preflight calls, the 2700-second controller cap and the proposed screening rules. Preserve all security, licensing, resource and data protections. Maintain R0. No automatic replay, promotion or phase advancement.",
   "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -57,5 +57,10 @@
   "no_replay": true,
   "no_promotion": true,
   "no_phase_advance": true,
-  "additional_expenditure_target_zar": 0
+  "additional_expenditure_target_zar": 0,
+  "historical_issued_head": "a1698ee2afcb80ea3272cce7e0382fd9773062ea",
+  "result": {
+    "path": "docs/P4_O2_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "bf562b988cc0ed71671888c2386f58d457f2fbe1"
+  }
 }
