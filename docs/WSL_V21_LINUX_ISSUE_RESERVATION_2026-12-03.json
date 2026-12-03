@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-ISSUE",
+  "validation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "status": "ISSUE_CREATION_RESERVED_ONE_POST",
+  "repository": "Sonkhe-Shongwe/PilotODIN",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "391d662c48824553877097dfded8b6a30841c1ed",
+    "anchor": "3-december-2026--owner-approves-final-wsl-validation-and-receipt-publication"
+  },
+  "title": "PilotODIN WSL Development Bridge | Synthetic validation receipt",
+  "body": "<!-- PILOTODIN-WSL-V21-LINUX-RECEIPTS -->\n\nDedicated evidence channel for one bounded owner-local WSL synthetic validation of the held PilotODIN candidate. Only the fixed-schema success summary is permitted. This is not hosted, release or official acceptance evidence. No credentials, private data, raw logs or dependency artifacts.",
+  "previous_listing": {
+    "count": 16,
+    "matching": 0
+  },
+  "recovery": "If response is absent or uncertain, lookup exact marker and title; no duplicate creation. No validation or publication execution until exact separate binding."
+}
