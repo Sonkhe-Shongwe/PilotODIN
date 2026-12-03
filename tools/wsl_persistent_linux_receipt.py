@@ -27,7 +27,7 @@ def need(ok, code):
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
-def receipt_body(r):
+def receipt_body(r, expected_worker=None):
     keys = {"schema","operation","attempt","source","tree","harness","harness_tree","binding","worker","wheel_sha256","status","admission","groups","backend","receipt_sha256","scope","promotion","acceptance_credit"}
     need(type(r) is dict and set(r)==keys,"RECEIPT_FIELDS")
     need(r["schema"]==r["attempt"]==1 and type(r["schema"]) is int and type(r["attempt"]) is int
@@ -37,6 +37,8 @@ def receipt_body(r):
          and type(r["acceptance_credit"]) is int and r["acceptance_credit"]==0,"RECEIPT_SCOPE")
     need(type(r["worker"]) is str and re.fullmatch("[0-9a-f]{40}",r["worker"])
          and type(r["receipt_sha256"]) is str and re.fullmatch("[0-9a-f]{64}",r["receipt_sha256"]),"RECEIPT_HASH")
+    if expected_worker is not None:
+        need(r["worker"]==expected_worker,"WORKER_PIN")
     need(r["status"]=="PASS" and type(r["admission"]) is int and r["admission"]==19
          and type(r["groups"]) is list and all(type(n) is int for n in r["groups"]) and r["groups"]==GROUPS
          and type(r["backend"]) is int and r["backend"]==53,"RECEIPT_COUNTS")
@@ -44,10 +46,10 @@ def receipt_body(r):
 
 class Journal:
     """Private Windows-side journal. Compatible with original publish() state machine."""
-    def __init__(self,path,receipt):
+    def __init__(self,path,receipt,expected_worker):
+        body=receipt_body(receipt,expected_worker)
         self.db=sqlite3.connect(path,timeout=5)
         self.db.execute("PRAGMA synchronous=FULL")
-        body=receipt_body(receipt)
         with self.db:
             self.db.execute("CREATE TABLE IF NOT EXISTS publication (id INTEGER PRIMARY KEY CHECK(id=1), state TEXT, body TEXT, comment INTEGER)")
             self.db.execute("INSERT OR IGNORE INTO publication VALUES (1,'READY',?,NULL)",(body,))

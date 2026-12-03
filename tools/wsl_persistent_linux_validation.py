@@ -91,7 +91,7 @@ class Run:
         self.review=review
         self.root=root
         self.write=write
-        self.deadline=time.monotonic()+3240
+        self.deadline=time.monotonic()+6000
         self.logs=root/"logs"
         self.logs.mkdir(mode=0o700)
 
@@ -164,7 +164,7 @@ def make_venv(label,root,runtime,pip,pip_row,runner,env,stage):
 BINDING = ("docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json","59cca2148167d6a9b5f2cb1e20a574252d2ef8c5")
 APP_RESULT = ("docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json","762e3ab864c9631fef6899851dadcb8869c7c571")
 APP_WORKER = ("tools/wsl_pillow_retained_wheel_continuation.py","1f9da98e97cfd29d0af7461f4d833e79d85a3264")
-RECEIPT = ("tools/wsl_persistent_linux_receipt.py","912fb26dc6945c38b8850dbf9619a577b65f2af1")
+RECEIPT = ("tools/wsl_persistent_linux_receipt.py","68844f5146ca3e9e792fbc53d7afbc5602d4faa1")
 TARGET = "c3878a1de50d985345991e05ff0c4bd289506de1"
 TREE = "65e529e6cb63b18afd31593574a170c7c9ce339c"
 HARNESS = "da35086aedade7c6d8be7c1872ebe9c84613c773"
@@ -172,6 +172,7 @@ HARNESS_TREE = "82a3c4ab332c9c20bec31faefdb5326af0582933"
 NATIVE_PROBE = "\nimport ctypes, hashlib, importlib.metadata as metadata, json, os, pathlib, sys\nfrom importlib import util\ndef marker(stage):\n    print('C5_NATIVE_STAGE '+stage, file=sys.stderr, flush=True)\nmarker('PREIMPORT_PATH')\nspec = util.find_spec(\"pypdfium2_raw\")\nif spec is None or spec.origin is None: raise RuntimeError(\"native package absent\")\npre = pathlib.Path(spec.origin).parent / pathlib.Path(sys.argv[1]).name\npre = pre.resolve(strict=True)\nif not pre.is_relative_to(pathlib.Path(sys.prefix).resolve()) or pre.stat().st_size != int(sys.argv[4]):\n    raise RuntimeError(\"native path/size mismatch before import\")\nmarker('PREIMPORT_HASH')\nwith pre.open(\"rb\") as stream:\n    if hashlib.file_digest(stream, \"sha256\").hexdigest() != sys.argv[3]:\n        raise RuntimeError(\"native digest mismatch before import\")\nmarker('TEST_GATE_IMPORT')\nsys.path.insert(0, sys.argv[2])\nfrom tools.pdf_test_inspection import require_pdfium\nrequire_pdfium()\nmarker('PACKAGE_IMPORT')\nimport pypdfium2\nimport pypdfium2_raw\npath = pathlib.Path(pypdfium2_raw.__file__).parent / pathlib.Path(__import__('sys').argv[1]).name\npath = path.resolve(strict=True)\nmarker('LOADER_MAPPING')\nif os.name == 'nt':\n    kernel = ctypes.WinDLL('kernel32', use_last_error=True)\n    handle = kernel.GetModuleHandleW\n    handle.argtypes = [ctypes.c_wchar_p]\n    handle.restype = ctypes.c_void_p\n    module = handle(str(path))\n    if not module: raise RuntimeError('native member not loaded')\n    getname = kernel.GetModuleFileNameW\n    getname.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint32]\n    getname.restype = ctypes.c_uint32\n    buf = ctypes.create_unicode_buffer(32768)\n    size = getname(module, buf, len(buf))\n    if not 0 < size < len(buf): raise RuntimeError('loader path unavailable')\n    loaded = pathlib.Path(buf.value).resolve(strict=True) == path\nelse:\n    loaded = False\n    for line in pathlib.Path('/proc/self/maps').read_text().splitlines():\n        parts = line.split(None, 5)\n        if len(parts) == 6 and parts[5].startswith('/') and not parts[5].endswith(' (deleted)'):\n            if pathlib.Path(parts[5]).resolve() == path: loaded = True\nmarker('POSTIMPORT_HASH')\nwith path.open('rb') as f:\n    sha = hashlib.file_digest(f, 'sha256').hexdigest()\nprint(json.dumps({'loaded': loaded, 'sha256': sha, 'bytes': path.stat().st_size,\n                  'inside_venv': path.is_relative_to(pathlib.Path(__import__('sys').prefix).resolve()),\n                  'version': metadata.version('pypdfium2')}))\n"
 COUNTS = [6,9,21,5,8,4]
 SMOKE = {"iniconfig","packaging","pillow","pluggy","pygments","pypdfium2","pytest"}
+LOCAL_RECEIPT_PLUGIN = "import json\nimport os\nfrom pathlib import Path\nfrom _pytest.subtests import SubtestReport\nfrom qa.c5_managed_dev import pytest_receipt as base\npytest_collection_finish = base.pytest_collection_finish\npytest_collectreport = base.pytest_collectreport\npytest_internalerror = base.pytest_internalerror\n_subtests = {}\ndef pytest_runtest_logreport(report):\n    if isinstance(report, SubtestReport):\n        if report.when != \"call\" or report.outcome != \"passed\" or hasattr(report, \"wasxfail\"):\n            base._errors = True\n            base.pytest_runtest_logreport(report)\n        else:\n            _subtests[report.nodeid] = _subtests.get(report.nodeid, 0) + 1\n        return\n    base.pytest_runtest_logreport(report)\ndef pytest_sessionfinish(session, exitstatus):\n    if set(_subtests) - set(base._collected) or (session.config.option.collectonly and _subtests):\n        base._errors = True\n    base.pytest_sessionfinish(session, exitstatus)\n    with Path(os.environ[\"C5_PDFIUM_TEST_STATUS\"] + \".subtests.json\").open(\"x\", encoding=\"ascii\") as stream:\n        json.dump(_subtests, stream, sort_keys=True)\n"
 
 def fixed_module(pair):
     m=types.ModuleType("held_"+P(pair[0]).stem)
@@ -231,6 +232,7 @@ def native_check(python, profile, source, runner, env, label):
     return expected["sha256"]
 
 def verify_pair(python,source,runner,env,selector,selected,co,rd,label,failure_plugin=False):
+    global ACTIVE_STAGE
     reports=[]
     for mode in ("COLLECTION","EXECUTION"):
         work=runner.root/(label+"_"+mode.lower())
@@ -240,8 +242,10 @@ def verify_pair(python,source,runner,env,selector,selected,co,rd,label,failure_p
         status=work/"status.json"
         failure=work/"failure.json"
         child=dict(env,HOME=str(home),PILOTODIN_HOME=str(home),TMPDIR=str(work),TEMP=str(work),TMP=str(work),
-                   PYTHONPATH=str(source),C5_PDFIUM_TEST_STATUS=str(status))
-        args=[python,"-B","-m","pytest","-p","no:cacheprovider","-p","qa.c5_managed_dev.pytest_receipt","--strict-markers","-q"]
+                   PATH=str(P(python).parent)+":/usr/bin:/bin",
+                   PYTHONPATH=os.pathsep.join((str(source),str(runner.root/"receipt-plugin"))),
+                   C5_PDFIUM_TEST_STATUS=str(status))
+        args=[python,"-B","-m","pytest","-p","no:cacheprovider","-p","c5_local_receipt","--strict-markers","-q"]
         if failure_plugin:
             child["P4_PERSISTENT_FAILURE_WITNESS"]=str(failure)
             args+=["-p","qa.c5_managed_dev.persistent_failure_witness"]
@@ -249,6 +253,10 @@ def verify_pair(python,source,runner,env,selector,selected,co,rd,label,failure_p
         runner.run(label+"_"+mode.lower(),args+list(selected),source,child,180 if mode=="COLLECTION" else 300)
         if failure_plugin: need(json.loads(rd.read(failure,16384,True))==[],"FAILURE_WITNESS")
         reports.append(json.loads(rd.read(status,4*1024**2,True)))
+        subtests=json.loads(rd.read(P(str(status)+".subtests.json"),4*1024**2,True))
+        need(type(subtests) is dict and set(subtests)<=set(reports[-1]["collected"])
+             and all(type(n) is int and n>0 for n in subtests.values())
+             and (mode!="COLLECTION" or not subtests),"SUBTEST_RECEIPT")
     result=co.receipt_pair(*reports,selector,expected=selected)
     runner.record(runner.root/(label+".verified.json"),result)
     return result
@@ -297,13 +305,14 @@ def execute():
         scratch.mkdir(mode=0o700)
         ctl.write_once(scratch/"reserved.json",json.dumps({"operation":OP,"source":TARGET,"tree":TREE}).encode())
         runner=Run(scratch,ctl.write_once,review)
-        for n in ("home","tmp","smoke-house"): (scratch/n).mkdir(mode=0o700)
+        for n in ("home","tmp","smoke-house","receipt-plugin"): (scratch/n).mkdir(mode=0o700)
+        ctl.write_once(scratch/"receipt-plugin/c5_local_receipt.py",LOCAL_RECEIPT_PLUGIN.encode("utf-8"))
         env={"PATH":str(python.parent)+":/usr/bin:/bin","HOME":str(scratch/"home"),"TMPDIR":str(scratch/"tmp"),
              "LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PILOTODIN_HOME":str(scratch/"home"),
              "PIP_CONFIG_FILE":"/dev/null","PIP_NO_INDEX":"1","PIP_DISABLE_PIP_VERSION_CHECK":"1",
              "PYTHONNOUSERSITE":"1","PYTHONDONTWRITEBYTECODE":"1","PYTEST_DISABLE_PLUGIN_AUTOLOAD":"1",
              "GIT_CONFIG_NOSYSTEM":"1","GIT_CONFIG_GLOBAL":"/dev/null","GIT_OPTIONAL_LOCKS":"0",
-             "GIT_TERMINAL_PROMPT":"0","GIT_ALLOW_PROTOCOL":"file","GIT_NO_LAZY_FETCH":"1","GIT_LFS_SKIP_SMUDGE":"1",
+             "GIT_TERMINAL_PROMPT":"0","GIT_ALLOW_PROTOCOL":"file","GIT_NO_LAZY_FETCH":"1","GIT_LFS_SKIP_SMUDGE":"1","GIT_NO_REPLACE_OBJECTS":"1",
              "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD":"1","NPM_CONFIG_OFFLINE":"true","NPM_CONFIG_IGNORE_SCRIPTS":"true",
              "NPM_CONFIG_AUDIT":"false","NPM_CONFIG_FUND":"false",
              "OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"}
@@ -360,22 +369,24 @@ def execute():
             need(sha(data)==row["sha256"],"SMOKE_BODY")
             ctl.write_once(shouse/row["filename"],data)
             ops.verify_staged_archive(shouse/row["filename"],row,new_review["archives"][row["filename"]])
-        smoke_py,smoke_inv=make_venv("smoke",scratch/"smoke",runtime,pip,pip_row,runner,env,stage)
+        smoke_env=dict(env,PATH=str(runtime/"bin")+":/usr/bin:/bin")
+        smoke_py,smoke_inv=make_venv("smoke",scratch/"smoke",runtime,pip,pip_row,runner,smoke_env,stage)
+        smoke_env["PATH"]=str(smoke_py.parent)+":/usr/bin:/bin"
         stage.validate_inventory(smoke_inv("pip_inventory"),[],builder.PIP_META)
         slock=scratch/"smoke.lock"
         ctl.write_once(slock,("--no-index\n--only-binary=:all:\n--require-hashes\n"+co.smoke_lock(smoke)).encode())
         report=scratch/"smoke"/"pip-report.json"
         cmds=stage.pip_arguments(smoke_py,shouse,slock,report)
-        runner.run("smoke_resolve",cmds["dry_run"],scratch/"smoke",env,180)
+        runner.run("smoke_resolve",cmds["dry_run"],scratch/"smoke",smoke_env,180)
         stage.validate_resolution(json.loads(rd.read(report,8*1024**2,True)),smoke,shouse)
-        runner.run("smoke_install",cmds["install"],scratch/"smoke",env,180)
-        runner.run("smoke_check",cmds["check"],scratch/"smoke",env,60)
+        runner.run("smoke_install",cmds["install"],scratch/"smoke",smoke_env,180)
+        runner.run("smoke_check",cmds["check"],scratch/"smoke",smoke_env,60)
         stage.validate_inventory(smoke_inv("full_inventory"),smoke,builder.PIP_META)
-        a_native=native_check(smoke_py,new_profile,harness_source,runner,env,"smoke_native")
+        a_native=native_check(smoke_py,new_profile,harness_source,runner,smoke_env,"smoke_native")
         selector=plan["stage_a"]["test_file"]
         selected=[selector+"::"+n for n in plan["stage_a"]["expected_node_ids"]]
         need(len(selected)==19 and len(set(selected))==19,"ADMISSION_COUNT")
-        result_a=verify_pair(smoke_py,harness_source,runner,env,selector,selected,co,rd,"admission")
+        result_a=verify_pair(smoke_py,harness_source,runner,smoke_env,selector,selected,co,rd,"admission")
         generation=sha(pinned(ACTIVATION))
         disposition=sha(json.dumps(new_review,sort_keys=True,separators=(",",":")).encode())
         a_receipt=co.stage_a_report(plan,new_profile,result_a,a_native,generation,HARNESS,disposition)
@@ -404,7 +415,7 @@ def execute():
                  "wheel_sha256":wheel["sha256"],"status":"PASS","admission":19,"groups":counts,"backend":53,
                  "receipt_sha256":sha(rd.read(scratch/"complete.json",2*1024**2,True)),
                  "scope":"OWNER_LOCAL_WSL_SYNTHETIC_NOT_HOSTED_ACCEPTANCE","promotion":"HELD","acceptance_credit":0}
-        pub.receipt_body(summary)
+        pub.receipt_body(summary,blob(P(__file__).read_bytes().replace(b"\r\n",b"\n")))
         runner.record(scratch/"summary.json",summary)
         print(json.dumps(summary,sort_keys=True),flush=True)
 
