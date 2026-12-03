@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; held matched performance package prepared, execution decision pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; exact matched performance invocation issued, owner-local evidence pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -183,6 +183,10 @@ Owner deferred O2 without promotion and approved bounded O3 preparation against 
 ## 3 December | O3 matched A/B performance preparation
 
 [Held exact measurement binding](./P4_O3_AB_MEASUREMENT_BINDING_2026-12-03.json). Original integrated cfdeb69 vs validated detached cc7cd54, not O2. Same O1/O2 independent generated fixture/oracle, timing instrumentation, 18 paired cells, 216 investigations (180 measured, 36 warmups), 36 unchanged preflight controls (30 measured, 6 warmups), alternating arm order and existing 2700s cap. Original custody and aggregation unchanged. Proposed primary: geometric mean of two 100k missingness registry median B/A ratios <=0.85; each target registry and end-to-end median no worse than A. O1 registry share 12.6% narrow/4.8% wide, so prospective target is inclusive registry, not 15% total. All 18 end-to-end medians <=1.10*A, unchanged fallback and sampled/cumulative RSS bounds; report maxima and investigate anomalies. No direct grouped-kernel timing or SLA. Existing O2 failure evidence unchanged. Held controller, no activation or execution, fresh exact gate/launcher/receipt screen required only on distinct owner execution authority. No new acceptance credit; optimisation 1/5, official 14/20, source 15/17. R0 target.
+
+## 3 December | O3 matched A/B one-use invocation issued
+
+[Activation](./P4_O3_AB_EXECUTION_ACTIVATION_2026-12-03.json), [static review](./P4_O3_AB_EXECUTION_REVIEW_2026-12-03.json), [launcher](../tools/o3_ab_run_once.ps1). Exact owner approval under binding 5112ecbce3872a2f5ef337796ee340e37ecfca90; 216 investigations, 36 fallback controls and 2700s cap. Source retrieval prohibited; original and candidate objects must be present. Exact activation-only controller change; new O3 receipt gate screens registry target geometry and each end-to-end target, all-cell latency, fallback and RSS, with separate headroom/tail/order/custody review. No auto promotion, replay or phase advance. No runtime result claimed; R0 target; optimisation 1/5, official 14/20, source 15/17.
 
 ## Sequence after this workstream
 

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-AB-20261203",
+  "status": "APPROVED_SINGLE_OWNER_LOCAL_O3_AB",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "70cad685c76ad59e0aba4a0102fe2425f4ab263a",
+    "anchor": "3-december-2026--owner-approves-one-exact-o3-matched-ab-performance-comparison"
+  },
+  "owner_instruction": "Approve one exact O3 matched A/B performance comparison under binding 5112ecbce3872a2f5ef337796ee340e37ecfca90, comprising 216 investigations, 36 fallback controls, the proposed O3 screening rules and the 2700-second controller cap. Preserve all security, licensing, resource and data protections. Maintain R0. No automatic replay, promotion or phase advancement.",
+  "binding": {
+    "path": "docs/P4_O3_AB_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "5112ecbce3872a2f5ef337796ee340e37ecfca90"
+  },
+  "held_controller": {
+    "path": "tools/o3_ab_held_controller.py",
+    "blob_sha": "00d785cf4bec74069fd5cd939587eb1be02a374d"
+  },
+  "worker": {
+    "path": "tools/o3_ab_held_worker.py",
+    "blob_sha": "d56211ce5813ce34e5e6abfdc7dad87c22389c68"
+  },
+  "fallback_worker": {
+    "path": "tools/o3_ab_held_fallback.py",
+    "blob_sha": "0e728987dbe5ea1158252e7da216f19cfc7f95e0"
+  },
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "validation_receipt": {
+    "path": "docs/P4_O3_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "ebd7074f673cb3c0699461127e859556d0357e71"
+  },
+  "o2_result": {
+    "path": "docs/P4_O2_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "bf562b988cc0ed71671888c2386f58d457f2fbe1"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "candidate_tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "attempt": 1,
+  "max_seconds": 2700,
+  "max_runs": 216,
+  "fallback_calls": 36,
+  "screening_rules": {
+    "status": "PROPOSED_FOR_EXACT_EXECUTION_APPROVAL_NOT_EXISTING_OFFICIAL_ACCEPTANCE",
+    "mandatory": "All 216 investigations, 36 fallback controls, exact source/admission/preservation, independent scalar facts/evidence, matched fixtures, counters and all receipts; no refusal, missing stage, zero/invalid target timing or uncertain custody. No automatic qualification if incomplete or inconclusive.",
+    "primary": {
+      "metric": "registry_ns",
+      "aggregation": "geometric_mean_of_two_B_over_A_median_ratios",
+      "cells": [
+        {
+          "rows": 100000,
+          "width": 8,
+          "groups": 2,
+          "objective": "missingness_association"
+        },
+        {
+          "rows": 100000,
+          "width": 50,
+          "groups": 24,
+          "objective": "missingness_association"
+        }
+      ],
+      "max_geometric_mean_ratio": 0.85,
+      "each_target_registry_median_ratio_max": 1,
+      "each_target_end_to_end_median_ratio_max": 1,
+      "rationale": "O3 changes only grouped missingness; O1 registry share was 12.6% at 100k x 8 and 4.8% at 100k x 50 for missingness association. A 15% reduction in registry time is a meaningful prospective targeted screening target; demanding a 15% total speedup from this scope is not justified. Registry timing is inclusive of all investigation registry calls, not an isolated _group_stats microbenchmark. End-to-end median must not worsen on either target. Report all six missingness cells and measured maxima, no causal single-function attribution."
+    },
+    "latency": {
+      "all_18_median_ratio_max": 1.1,
+      "report_measured_maxima": true,
+      "tail_policy": "Material tail regression or load/order/headroom anomaly requires review, potentially inconclusive, not an SLA or silent pass."
+    },
+    "fallback": {
+      "relative_allowance": 0.1,
+      "absolute_allowance_ns": 2000000,
+      "rule": "Each B median <= A median + max(0.10*A median, 2ms). Same 3 unchanged preflight variants retained as negative controls, report maxima."
+    },
+    "memory": {
+      "relative_allowance": 0.1,
+      "absolute_allowance_bytes": 5242880,
+      "rule": "Each paired cell sampled peak RSS and cumulative profile RSS separately, B <= A + max(0.10*A, 5 MiB); shared cumulative profile value is not three independent samples. Preserve counter discrepancies and review actual available guest memory."
+    },
+    "resource_floors": "Unchanged 2 GiB guest headroom, original DATA gate per investigation/preflight, 12 GiB initial/8 GiB remaining disk, 2700s controller cap. No relaxed bound.",
+    "disposition": "Qualification scoped O3 only if all prospective gates pass with credible matched evidence. Otherwise hold/defer/reject or separately authorised targeted review. No automatic replay, threshold change, promotion, O2 reconsideration, O4/O5 closure or phase advance. Original 30% latency/20% RSS aspirations remain separate. Historical O2 screens and failure disposition unchanged."
+  },
+  "source_fetch": "NOT_AUTHORISED_IF_MISSING_STOP",
+  "no_replay": true,
+  "no_promotion": true,
+  "no_phase_advance": true
+}
