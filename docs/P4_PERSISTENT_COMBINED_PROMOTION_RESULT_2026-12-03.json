@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "operation": "P4-PERSISTENT-CANDIDATE-PROMOTION-20261203",
+  "status": "VERIFIED_SCOPED_DEVELOPMENT_PROMOTION_CLOSED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "5ada2ee7051a7346fcf254bacf093f2f4f397965",
+    "anchor": "3-december-2026--owner-accepts-combined-persistent-intelligence-evidence-and-exact-development-promotion"
+  },
+  "combined_evidence": {
+    "path": "docs/P4_PERSISTENT_COMBINED_EVIDENCE_REVIEW_2026-12-03.json",
+    "blob_sha": "827d66d9d05bab10e85458ef2c8695503e6d0b49"
+  },
+  "source_candidate": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "candidate_tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "previous_product": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
+  "prepared_parent": "16dd989587912ddb55bf2a11ea4d3f0920486df7",
+  "promoted_sha": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "promoted_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "verified_live_head": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "delta": [
+    {
+      "path": "backend/autonomous_analysis.py",
+      "before": null,
+      "after": "28686df95aa597bd3490211610d9d2801ab01484",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/autonomy.py",
+      "before": "69575b203ce8ef2e2457b789ff161c949b9616c9",
+      "after": "ac0483a7d0b0fe0362fb6b741f39020f45d7a1b9",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/persistent_analysis.py",
+      "before": null,
+      "after": "d8d3b5c0fd763ef4f2cd17b077293974bef7a017",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/reports.py",
+      "before": "03300afc0d5714e9c75a95c0d579a506218960c0",
+      "after": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/src/InvestigationCanvas.tsx",
+      "before": "2f893955f8f6aca6db6a56dec30e7d009fdcc8b9",
+      "after": "fb68f2db33ec92df3c499af1f0d077819e3b7c27",
+      "mode": "100644"
+    },
+    {
+      "path": "qa/c5_managed_dev/persistent_failure_witness.py",
+      "before": null,
+      "after": "a942f53793747313efdc38e65152b7e96486e324",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_p4_autonomous_analysis.py",
+      "before": null,
+      "after": "c53af457f403b93388b1d4c5035e26422d07ba8e",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_p4_persistent_analysis.py",
+      "before": null,
+      "after": "9097d8212b24e9b6a4357c838f2de6879ed653a4",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_p4_persistent_owned_http.py",
+      "before": null,
+      "after": "f6a9bc271abd015ded2266a68fe5d15eed6d04ac",
+      "mode": "100644"
+    }
+  ],
+  "verification": {
+    "exact_paths": 9,
+    "added": 6,
+    "modified": 3,
+    "deleted": 0,
+    "conflicts": 0,
+    "all_other_parent_paths_preserved": 2008,
+    "workflow_paths_preserved": 146,
+    "detached_refs_preserved": 81,
+    "source_pins": 16,
+    "prospective_runtime_test_qa_workflow_identity": true,
+    "actual_tree_matches_exact_overlay": true,
+    "push_runs_observed": 0,
+    "pull_request_runs_observed": 0,
+    "commit_skip_ci": true,
+    "additional_tests": 0,
+    "additional_dependency_acquisition": 0
+  },
+  "evidence_scope": "Owner accepted combined 102 distinct scoped synthetic development checks; Windows backend 53 corroboration not counted twice; historical hosted failures remain failures. No full terminal hosted pass or browser rendering, native, physical, production, official or release qualification.",
+  "licensing": "Historical macro rights unresolved; prior private compiled-input restrictions unchanged; no redistribution of dependency binaries.",
+  "credit": {
+    "intelligence": [
+      5,
+      5
+    ],
+    "intelligence_delta": 1,
+    "official": 0,
+    "source": 0,
+    "bridge": 0
+  },
+  "limitations": [
+    "No new test run at promoted SHA; source identity and prior scoped evidence only. Push/PR run readback is point-in-time, not a guarantee about future events. No full individual YAML inspection of all 146 workflows; known matching jobs reviewed, exact workflow bytes preserved and established skip-ci applied.",
+    "R0 target maintained by no new CI dispatch or paid resource request; billing not independently audited. No owner-local pull or execution performed."
+  ]
+}
