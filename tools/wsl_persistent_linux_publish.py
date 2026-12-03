@@ -11,7 +11,7 @@ import types
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-HELD=False
+HELD=True
 ACTIVATION=("docs/WSL_V21_LINUX_PUBLICATION_BINDING_2026-12-03.json","6b217079e63c0fa5249bad6fc8738512b34f6343")
 OP="P4-WSL-V21-LINUX-VALIDATION-20261203"
 PINS={
