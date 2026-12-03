@@ -1,4 +1,4 @@
-"""Held GCC-bound WSL Pillow correction from the confirmed compiler failure.
+"""One-use GCC-bound WSL Pillow correction from the confirmed compiler failure.
 
 Owner-invoked only under the pinned conditional compiled-input scope.
 Historical macro sources remain excluded and unresolved. No hosted runner
@@ -28,9 +28,9 @@ ROOT = P(__file__).resolve().parents[1]
 OP = "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202"
 FAILED_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202"
 PREVIOUS_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
 ACTIVE_STAGE = "preflight"
-ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json","873b03185470a2ed8f669a62adc7de4b56c41c60")
+ACTIVATION = ("docs/WSL_V21_PILLOW_WHEEL_GCC_BINDING_2026-12-03.json","fb63ce6976b148ea29c9fa2db93924785e12a13b")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
@@ -334,7 +334,7 @@ def wheel_members_no_macros(path):
 def execute():
     need(not HELD and len(sys.argv)==1,"EXECUTION_BINDING")
     admission=json.loads(pinned(ACTIVATION))
-    need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_RETAINED_BUILDER_CONTINUATION"
+    need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_GCC_CONTINUATION"
          and admission["prospective_disposition"]["status"]=="REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY"
          and admission["prospective_disposition"]["historical_macro_status"]=="UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION",
          "SCOPE_DISPOSITION")
@@ -346,6 +346,13 @@ def execute():
     need(prior_cause["status"]=="CAUSE_CONFIRMED_CORRECTION_PREPARED_HELD" and
          prior_cause["result"]["pillow_build_started"] is False and
          len(prior_cause["result"]["packages"])==7,"CAUSE_BINDING")
+    gcc_cause=admission["compiler_cause"]
+    compiler_failure=json.loads(pinned((gcc_cause["path"],gcc_cause["blob_sha"])))
+    need(compiler_failure["status"]=="CAUSE_CONFIRMED_GCC_CORRECTION_PREPARED_HELD" and
+         compiler_failure["result"]["raw_wheels"]==[] and
+         compiler_failure["result"]["repair_started"] is False and
+         "No such file or directory: 'clang'" in compiler_failure["result"]["stderr_terminal_excerpt"],
+         "COMPILER_CAUSE_BINDING")
     decision=admission["conditional_owner_decision"]
     need(json.loads(pinned((decision["path"],decision["blob_sha"])))["status"]==
          "OWNER_APPROVED_CONDITIONAL_PRIVATE_COMPILED_INPUT_ROUTE_EXECUTION_HELD","OWNER_SCOPE_PIN")
