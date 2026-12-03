@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203",
+  "status": "OWNER_REPORTED_PREFLIGHT_STOP_LOCAL_CUSTODY_RECONCILIATION_PENDING",
+  "issued_head": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+  "activation": {
+    "path": "docs/P4_O1_EXECUTION_ACTIVATION_2026-12-03.json",
+    "blob_sha": "5bbba3ad7cef14e59a81a815a73a2f1e478d2437"
+  },
+  "controller": {
+    "path": "tools/o1_active_controller.py",
+    "blob_sha": "c533cfa5a3fce31b8f439cdb5763af378707ebeb"
+  },
+  "gate": {
+    "path": "tools/o1_local_gate.py",
+    "blob_sha": "8b77ecf19fa95ae79d131f309944c73a7001571d"
+  },
+  "launcher": {
+    "path": "tools/o1_run_once.ps1",
+    "blob_sha": "a23b3c02955ce56ef873cd49d9399a8aa2068b69"
+  },
+  "owner_output": [
+    "{\"disposition\":\"PRESERVE_NO_REPLAY\",\"operation\":\"P4-O1-BASELINE-20261203\",\"reason\":\"DIRTY_CHECKOUT\",\"status\":\"STOP\"}",
+    "PREFLIGHT_EXIT_CODE=1",
+    "O1_STOP=PREFLIGHT_BINDING"
+  ],
+  "analysis": {
+    "primary": "WSL scope() invokes git status --porcelain --untracked-files=all under GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, GIT_OPTIONAL_LOCKS=0 and other restricted environment; nonempty stdout triggers DIRTY_CHECKOUT.",
+    "secondary": "ReadPreflight validates candidate/head before branching on STOP; STOP omits those fields, producing PREFLIGHT_BINDING. Not a second source or benchmark failure.",
+    "sequence": "Windows CleanCheckout, pin checks, absence of Windows stage path, initial WSL ReadPreflight precede marker creation, source fetch and launch. Report implies these later stages were not reached on this invocation.",
+    "uncertainty": "No direct owner-local observation, marker absence not independently confirmed; actual changed-file categories unknown. Windows versus WSL differences in Git config, filemode, EOL or genuine changes are hypotheses only.",
+    "diagnostic": "Read-only Windows status and WSL restricted Git status counts, selected effective filemode/autocrlf/eol configuration, command-scoped filemode=false and autocrlf=true comparisons only; tracked/index/untracked categories and exact marker existence. No paths, contents, edits, fetch, sync or benchmark. Inspect original issued HEAD 6fc3fe4f before pulling any new checkpoint."
+  },
+  "execution": "NO_BENCHMARK_REPORTED; NO_REPLAY; NO_REPLACEMENT_AUTHORITY",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      0,
+      5
+    ]
+  },
+  "recovery": "Preserve all local work and journals. Verify local checkout and reservation evidence through bounded read-only report, then reconcile and disarm original activation; new explicit authority required for any corrected owner-local invocation. No cleanup/reset/stash or Git configuration changes."
+}

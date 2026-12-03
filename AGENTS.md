@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Start:** verify live HEAD, read [CONTINUATION_STATE.json](CONTINUATION_STATE.json), then only the active task.read list. Intelligence 5/5 scoped and WSL 6/6 closed. O1 exact one-use owner-local activation issued; reconcile terminal output before any further work. No replay or live product source edits. [Official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance; [intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) owns scoped milestones and proposed O1–O5. [Promotion receipt](docs/P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json).
+**Start:** verify live HEAD, read [CONTINUATION_STATE.json](CONTINUATION_STATE.json), then only the active task.read list. Intelligence 5/5 scoped and WSL 6/6 closed. O1 preflight STOP reported; read-only local custody/checkout diagnostic and reconciliation only. No replay, replacement or live product source edits. [Official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns earned acceptance; [intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) owns scoped milestones and proposed O1–O5. [Promotion receipt](docs/P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json).
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 
