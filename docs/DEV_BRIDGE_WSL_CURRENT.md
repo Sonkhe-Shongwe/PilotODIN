@@ -1,6 +1,6 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current disposition: 3 December 2026.** Owner approved exact harness-only retrieval and single fresh R1 19+53 validation with original 6000s limit, retained app and dependency scope; existing issue #17 one sanitised PASS comment. R1 worker, publisher and one enclosing PowerShell wrapper bound. Write-once Windows invocation marker before fetch or validation, exact source/syntax checks before and after any missing-harness fetch, native custody before/after, explicit failure gates before publication. Prior attempt consumed/disarmed, prior journals preserved. No acquisition beyond approved missing source, no replay, new issue, promotion or credit. Await owner-local invocation; actual syntax/integration and fetch unverified. [R1 binding](./WSL_V21_LINUX_VALIDATION_BINDING_R1_2026-12-03.json). Earlier entries below are historical.
+**Current disposition: 3 December 2026.** WSL bridge 6/6 scoped private synthetic development complete. R1 exact harness-only fetch PASS, both source trees verified (1669/1872 files), 19/19 admission and 53/53 backend PASS, original native preservation required by exact issued worker, existing app reused. Authenticated exact owner PASS receipt independently read back at issue #17 comment 7373260855, one comment only. Both exits 0. R1 source retrieval/validation/publication consumed, worker/publisher/wrapper disarmed, no replay. Historical macro rights unresolved, private compiled inputs only. Hosted failures remain, no evidence-method substitution, no promotion or official/source credit. Next bounded read-only qualifying combined-evidence and candidate-delta review; separate owner disposition needed before promotion. [R1 PASS receipt](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json). Earlier entries below are historical.
 
 ## Historical preparation (2 December 2026)
 
@@ -25,9 +25,9 @@
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
 | 5 | Pillow source-built wheel and locked application environment | PASS private use: [Retained-wheel application result](./WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json), 49/49 application packages plus pip, required runtime and preservation checks PASS |
-| 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: 21/21 helper checks PASS; owner-approved exact one-use binding and dedicated issue ready; full syntax preflight, local 19+53 validation and authenticated receipt outstanding |
+| 6 | Linux bridge execution/receipt preparation and exact validation | PASS: [R1 result](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json), 19+53/72; [authenticated receipt](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/17#issuecomment-7373260855) |
 
-Bridge **5/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
+Bridge **6/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
 
 ## Exact environment and custody
 
@@ -67,7 +67,7 @@ Expected stages: original evidence preserved, serial preflight 29/29 with 11 ret
 
 1. Exact native graph and notice inventory verified; resolve the two xcb-util-m4 macro licence scope and exclude from wheel execution/output where technically verified, without deleting native files or waiving original rights requirements.
 2. Bind local Pillow wheel build using exact staged source, native prefix and original hosted verifier predicates; no spoofed hosted flags. Keep pinned dynamic triplet, FreeType/Brotli binding and required Pillow codec/features; review output wheel metadata, licence/notice and loader/Brotli witnesses, substitute only exact reviewed Pillow hash in local lock, install locked app graph offline. Original hosted source harness `da35086aedade7c6d8be7c1872ebe9c84613c773`, manifest `ea4de3f3123bba0f952b76327a3ab8f3d6d8e206`, disposition `b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754`, lock `736a27560eccd492d817ccf26c56d3f0836c6ee4`. Read actual pinned sources and full historical runbook before implementing, not a summary substitution.
-3. CURRENT REMAINING TASK: Bind WSL fixed operation allowlist, durable receipts and review exact publication target before use. Issue 16 is Windows-only unless explicitly extended; no credential transfer into WSL. Separate authority/evidence binding for held candidate `c3878a1de50d985345991e05ff0c4bd289506de1`, tree `65e529e6cb63b18afd31593574a170c7c9ce339c`, exact 19 admission + 53 backend nodes. Windows 53/53 receipt consumed, Linux not tested; no hosted/native/physical/release equivalence or promotion.
+3. CLOSED (historical task): Linux bridge exact validation and receipt completed by R1. No further validation run or publication permitted under consumed authority.
  
 ## Clipboard convention
 
@@ -214,3 +214,7 @@ Owner diagnostic confirms exact original argv, accessible repository, missing lo
 ### Owner-approved R1 correction (prepared)
 
 Owner approved exact harness-only retrieval and single fresh R1 19+53 validation with original 6000s limit, retained app and dependency scope; existing issue #17 one sanitised PASS comment. R1 worker, publisher and one enclosing PowerShell wrapper bound. Write-once Windows invocation marker before fetch or validation, exact source/syntax checks before and after any missing-harness fetch, native custody before/after, explicit failure gates before publication. Prior attempt consumed/disarmed, prior journals preserved. No acquisition beyond approved missing source, no replay, new issue, promotion or credit. Await owner-local invocation; actual syntax/integration and fetch unverified. [Publication binding](./WSL_V21_LINUX_PUBLICATION_BINDING_R1_2026-12-03.json). [Guarded wrapper](../tools/wsl_persistent_linux_run_r1.ps1). Owner invokes exact pinned scriptblock after reviewed branch sync. No direct owner-local access; Windows marker is write-once and deliberately refuses restart after uncertain fetch or worker invocation.
+
+### R1 closure (3 December 2026)
+
+WSL bridge 6/6 scoped private synthetic development complete. R1 exact harness-only fetch PASS, both source trees verified (1669/1872 files), 19/19 admission and 53/53 backend PASS, original native preservation required by exact issued worker, existing app reused. Authenticated exact owner PASS receipt independently read back at issue #17 comment 7373260855, one comment only. Both exits 0. R1 source retrieval/validation/publication consumed, worker/publisher/wrapper disarmed, no replay. Historical macro rights unresolved, private compiled inputs only. Hosted failures remain, no evidence-method substitution, no promotion or official/source credit. Next bounded read-only qualifying combined-evidence and candidate-delta review; separate owner disposition needed before promotion. [Exact reconciled receipt](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json). No new hosted CI or acceptance claim.
