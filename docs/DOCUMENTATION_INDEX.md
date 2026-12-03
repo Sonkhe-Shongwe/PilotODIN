@@ -1,6 +1,6 @@
 # PilotODIN | Documentation index
 
-**Current route (3 December 2026):** [live state](../CONTINUATION_STATE.json) owns routing. Bounded optimisation concluded at 1/5 qualified; [six-check review](./P4_REMAINING_ACCEPTANCE_PRIORITISATION_2026-12-03.md) completed, [R06.1 disposition](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-approves-r061-documentation-only-historical-incident-disposition) recorded; speculative search closed, acceptance OPEN. WSL completed; all previous bridge operations consumed. [Latest memory-continuity audit](./DOCUMENTATION_AUDIT_MEMORY_CONTINUITY_2026-12-03.md) is documentary only.
+**Current route:** [live state](../CONTINUATION_STATE.json) owns routing; [Audit-driven delivery reforms](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-authorises-audit-driven-delivery-reforms). Read only the active task list and relevant authority.
 
 **CURRENT START:** [AGENTS](../AGENTS.md) and [machine-readable state](../CONTINUATION_STATE.json). [Continuation v2 contract](./continuation/PROTOCOL.md) controls startup, operational ownership and checkpointing. The legacy handoff/journal are compatibility routes; full pre-migration contents are retained at [immutable snapshot b9864b7](https://github.com/Sonkhe-Shongwe/PilotODIN/tree/b9864b70fb9bb5a72d0f79c37f15b94100722192). All historic evidence and substantive governance remain available.
 
@@ -8,7 +8,7 @@
 
 ## Current authoritative route, in reading order
 
-**Current position (3 December 2026):** P4 active; C5 8/8 scoped, source 15/17 (A/B/C complete, D 0/2 held), official 14/20. Intelligence 5/5 scoped and WSL 6/6 closed. [Integrated candidate](./P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json) at cfdeb69; owner-accepted 102-check combined evidence, not a hosted terminal pass. Bounded O1–O5 investigation administratively concluded (1/5 qualified); O2/O3 deferred without promotion, O4 deferred without implementation, O5 documentary only. Six-check P4 prioritisation completed; R06.1 documentary disposition complete; historical FAIL/UNKNOWN and acceptance OPEN retained. Low-memory feasibility is a prospective read-only review option, not a resumption or changed admission floor. G2 blocked, G3/G4 pending, all four machine profiles BLOCKED; model/CPU/native work parked, P5 unauthorised, installer frozen, release uncertified. [Live state](../CONTINUATION_STATE.json) owns routing; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns official credit.
+**Current position:** [official status](./PROJECT_STATUS_CURRENT.md#phase-ledger), [live state](../CONTINUATION_STATE.json), [product directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md). This index is discovery only, not another live status or approval register.
 
 | Purpose | Canonical record |
 | --- | --- |
