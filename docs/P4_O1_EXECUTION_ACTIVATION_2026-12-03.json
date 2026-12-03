@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O1-BASELINE-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O1_EXECUTION",
+  "status": "DISARMED_COMPLETED_REPLACEMENT_NO_REPLAY",
   "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
     "blob_sha": "1bbceb07e9b7cabe79eb01c690ff9c5e2751c4af",
@@ -61,5 +61,11 @@
       "blob_sha": "170ae4514d239c39bc08ccacdf20fa9dcda27705"
     },
     "zero_benchmark_owner_evidence": true
-  }
+  },
+  "historical_issued_commit": "ef49933eda040b6834f96836938736b82a630b3c",
+  "receipt": {
+    "path": "docs/P4_O1_REPLACEMENT_COMPLETION_RECOVERY_2026-12-03.json",
+    "blob_sha": "b63339603f550b72be69ba28d80bdaec31c5183b"
+  },
+  "execution_authority": "CONSUMED_NO_REPLAY_METRICS_RECOVERY_ONLY"
 }
