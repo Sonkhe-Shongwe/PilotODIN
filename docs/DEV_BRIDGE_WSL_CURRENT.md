@@ -1,6 +1,6 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current as of the 2 December 2026 documentation audit.** Live state owns the next operation and permission status; the [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation) owns authority. This is isolated development infrastructure, not product/native/hosted acceptance or a release.
+**Current disposition: 3 December 2026.** GCC continuation consumed STOP after 15 stage PASS, including compiler smoke, Pillow build and repair. Rejected repaired-wheel filename; actual filename and tags not reported. Preserve all three journals and wheel bodies, no replay, rebuild, rename or install. Inspect existing wheel identity and tags read-only, then reconcile before any separately authorised continuation. [GCC STOP receipt](./WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json). Earlier entries below are historical. Live state owns the next operation and permission status; the [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation) owns authority. This is isolated development infrastructure, not product/native/hosted acceptance or a release.
 
 ## Current action (2 December 2026)
 
@@ -24,7 +24,7 @@
 | 2 | Runtime provenance and applicable notices | PASS private use: [attestation](./WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json), [notices](./WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json); 59 paths/29 distinct contents |
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
-| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notice inventory 40/40 PASS; scoped macro licence disposition pending; no Pillow wheel or full application installation |
+| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; repaired wheel filename validation STOP, app not installed |
 | 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: adapter/publication not operational, held 19 admission + 53 backend nodes not executed in WSL |
 
 Bridge **4/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
@@ -170,3 +170,7 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### One approved GCC-bound continuation (prepared)
 
 [GCC continuation binding](./WSL_V21_PILLOW_WHEEL_GCC_BINDING_2026-12-03.json): exact owner approval recorded 3 December. Worker `tools/wsl_pillow_wheel_gcc_continuation.py` (blob `3deee8a919c6bcce0d22de691dd273b31f1a08cd`), stable operation ID retained. Both failed operations remain disarmed; verify prior journals and retained builder, existing GCC 13/G++ 13 package/custody/version and actual setuptools C/Python.h/C++/archive/shared-link smoke. Preserve interpreter flags and all original native/notice/lock/runtime predicates. No runtime edits, acquisition, reinstall, native rebuild or redistribution. Static activation review only; owner syntax preflight and actual execution needed. Invoke once, reconcile PASS/STOP, no milestone credit in advance.
+
+### GCC continuation consumed (3 December 2026)
+
+GCC continuation consumed STOP after 15 stage PASS, including compiler smoke, Pillow build and repair. Rejected repaired-wheel filename; actual filename and tags not reported. Preserve all three journals and wheel bodies, no replay, rebuild, rename or install. Inspect existing wheel identity and tags read-only, then reconcile before any separately authorised continuation. [Terminal receipt](./WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json). Historical macro restrictions unchanged. No credit or new execution authority.
