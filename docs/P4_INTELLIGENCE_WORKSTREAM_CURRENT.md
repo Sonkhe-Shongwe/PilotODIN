@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; performance preparation decision pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; held matched performance package prepared, execution decision pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -179,6 +179,10 @@ Owner deferred O2 without promotion and approved bounded O3 preparation against 
 ## 3 December | O3 correctness terminal reconciliation
 
 [Owner-reported result and independent digest reconstruction](./P4_O3_VALIDATION_RESULT_2026-12-03.json). Exact candidate cc7cd54, one authorised candidate fetch consumed, fresh retained syntax PASS, 18/18 stages, zero controller and launcher exits. **47/47 top-level tests, 49/49 subtests** (9/16 grouped parity, 6/9 verified analytics, 32/24 persistent analytics). All three exact selector collection digests independently reproduced; complete receipt SHA-256 reconstructed from supplied projection matches d4aa8a50c30cd8bcdff8dd046c8981e7019e65cc2ddee3210ea9b4afc6c92c02. Five preservation witnesses present, retained wheel identity matches; local gate reports receipt parity. Raw private files not independently retrieved, synthetic WSL scope only. One-use activation/controller/gate/launcher disarmed, original environment and all detached candidates preserved. No benchmark, speed or RSS improvement claim, promotion or new acceptance credit. Optimisation 1/5; official 14/20, source 15/17. Recommend bounded matched O3 performance preparation against unchanged integrated baseline only on separate owner approval; O2 remains deferred. R0 target.
+
+## 3 December | O3 matched A/B performance preparation
+
+[Held exact measurement binding](./P4_O3_AB_MEASUREMENT_BINDING_2026-12-03.json). Original integrated cfdeb69 vs validated detached cc7cd54, not O2. Same O1/O2 independent generated fixture/oracle, timing instrumentation, 18 paired cells, 216 investigations (180 measured, 36 warmups), 36 unchanged preflight controls (30 measured, 6 warmups), alternating arm order and existing 2700s cap. Original custody and aggregation unchanged. Proposed primary: geometric mean of two 100k missingness registry median B/A ratios <=0.85; each target registry and end-to-end median no worse than A. O1 registry share 12.6% narrow/4.8% wide, so prospective target is inclusive registry, not 15% total. All 18 end-to-end medians <=1.10*A, unchanged fallback and sampled/cumulative RSS bounds; report maxima and investigate anomalies. No direct grouped-kernel timing or SLA. Existing O2 failure evidence unchanged. Held controller, no activation or execution, fresh exact gate/launcher/receipt screen required only on distinct owner execution authority. No new acceptance credit; optimisation 1/5, official 14/20, source 15/17. R0 target.
 
 ## Sequence after this workstream
 
