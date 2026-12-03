@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O2-VALIDATION-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O2_VALIDATION",
+  "status": "DISARMED_O2_VALIDATION_PASS_NO_REPLAY",
   "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
   "candidate_tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
   "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
@@ -45,5 +45,11 @@
   "scope": "One exact owner-local validation-only invocation with fresh admission and preservation; no replay or benchmark.",
   "watchdog": "Controller soft deadline 2640 seconds, hard supervision at 2700; asynchronous alarm unwinds existing bounded-command child cleanup. Timeout is terminal STOP; preserve records; no assumption of child settlement or preservation if hard timeout.",
   "retrieval": "Exact missing candidate/product source commit IDs only; no dependencies or implicit fetch.",
-  "recovery": "No replay; preserve all journals; bounded terminal receipt and failure stage/test identity; no promotion or additional execution."
+  "recovery": "No replay; preserve all journals; bounded terminal receipt and failure stage/test identity; no promotion or additional execution.",
+  "historical_issued_commit": "202caa2810dd69777396e77498318232ed789171",
+  "receipt": {
+    "path": "docs/P4_O2_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "f4f795328816f4db216a581b33804d2b657d8002"
+  },
+  "execution_authority": "CONSUMED_NO_REPLAY"
 }
