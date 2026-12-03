@@ -1,8 +1,8 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current disposition: 3 December 2026.** Owner approved one exact retained-wheel continuation (3 December); repaired SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes, both internal manylinux 2.38/2.39 tags. New worker prepared for one owner-local invocation, no build/repair, rename, acquisition or builder execution/reinstall. All three prior attempts remain consumed/disarmed. 13/13 synthetic ZIP helper fixtures PASS (copied helper bodies); full worker syntax and WSL execution untested. Await PASS/STOP, no replay or milestone credit. [Binding](./WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json). Earlier entries below are historical.
+**Current disposition: 3 December 2026.** Retained-wheel continuation PASS owner-reported 15/15 stages, 49 locked application packages plus pip, Pillow runtime/Brotli/FreeType and original native/wheel preservation. Exact repaired wheel SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567. Consumed/disarmed; preserve private app, original wheels and all journals; no rebuild or replay. Bridge milestone 5 closed (5/6); next fixed Linux adapter and reviewed receipt-publication preparation for exact c3878a1 candidate 19 admission + 53 backend tests. No execution or publication authority inferred, no Issue 16 reuse without explicit extension, no promotion or acceptance substitution. [PASS receipt](./WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json). Earlier preparation entries below are historical.
 
-## Current action (2 December 2026)
+## Historical preparation (2 December 2026)
 
 <a name="current-action-1-december-2026"></a>
 <a name="corrected-exact-serial-continuation-current"></a>
@@ -24,10 +24,10 @@
 | 2 | Runtime provenance and applicable notices | PASS private use: [attestation](./WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json), [notices](./WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json); 59 paths/29 distinct contents |
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
-| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; filename-order defect confirmed, one approved retained-wheel recovery prepared, app not installed |
+| 5 | Pillow source-built wheel and locked application environment | PASS private use: [Retained-wheel application result](./WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json), 49/49 application packages plus pip, required runtime and preservation checks PASS |
 | 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: adapter/publication not operational, held 19 admission + 53 backend nodes not executed in WSL |
 
-Bridge **4/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
+Bridge **5/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
 
 ## Exact environment and custody
 
@@ -63,11 +63,11 @@ The consumed operation was limited to the then-pending 29 package/triplet entrie
 
 Expected stages: original evidence preserved, serial preflight 29/29 with 11 retained, original hardlink preserved, Ninja patch PASS, native compile, exact 40-entry graph and notice inventory. STOP means preserve both journals, collect bounded actual error path and installed/cache status before any correction. Do not run vcpkg update, clean, general repair, or change permissions.
 
-## Remaining within consolidated scope
+## Historical dependencies and remaining consolidated scope
 
 1. Exact native graph and notice inventory verified; resolve the two xcb-util-m4 macro licence scope and exclude from wheel execution/output where technically verified, without deleting native files or waiving original rights requirements.
 2. Bind local Pillow wheel build using exact staged source, native prefix and original hosted verifier predicates; no spoofed hosted flags. Keep pinned dynamic triplet, FreeType/Brotli binding and required Pillow codec/features; review output wheel metadata, licence/notice and loader/Brotli witnesses, substitute only exact reviewed Pillow hash in local lock, install locked app graph offline. Original hosted source harness `da35086aedade7c6d8be7c1872ebe9c84613c773`, manifest `ea4de3f3123bba0f952b76327a3ab8f3d6d8e206`, disposition `b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754`, lock `736a27560eccd492d817ccf26c56d3f0836c6ee4`. Read actual pinned sources and full historical runbook before implementing, not a summary substitution.
-3. Bind WSL fixed operation allowlist, durable receipts and review exact publication target before use. Issue 16 is Windows-only unless explicitly extended; no credential transfer into WSL. Separate authority/evidence binding for held candidate `c3878a1de50d985345991e05ff0c4bd289506de1`, tree `65e529e6cb63b18afd31593574a170c7c9ce339c`, exact 19 admission + 53 backend nodes. Windows 53/53 receipt consumed, Linux not tested; no hosted/native/physical/release equivalence or promotion.
+3. CURRENT REMAINING TASK: Bind WSL fixed operation allowlist, durable receipts and review exact publication target before use. Issue 16 is Windows-only unless explicitly extended; no credential transfer into WSL. Separate authority/evidence binding for held candidate `c3878a1de50d985345991e05ff0c4bd289506de1`, tree `65e529e6cb63b18afd31593574a170c7c9ce339c`, exact 19 admission + 53 backend nodes. Windows 53/53 receipt consumed, Linux not tested; no hosted/native/physical/release equivalence or promotion.
  
 ## Clipboard convention
 
@@ -182,3 +182,7 @@ GCC operation consumed; 15 stage PASS including build/repair. Owner inspection c
 ### One approved retained-wheel continuation (prepared)
 
 Owner approved one exact retained-wheel continuation (3 December); repaired SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes, both internal manylinux 2.38/2.39 tags. New worker prepared for one owner-local invocation, no build/repair, rename, acquisition or builder execution/reinstall. All three prior attempts remain consumed/disarmed. 13/13 synthetic ZIP helper fixtures PASS (copied helper bodies); full worker syntax and WSL execution untested. Await PASS/STOP, no replay or milestone credit. Worker `tools/wsl_pillow_retained_wheel_continuation.py` blob `eaf335f70a31a95b919ef1ed4a31b184801a5685`; [exact binding](./WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json). New private journal is reserved before remaining custody checks; no replay. Original preparation and earlier disarmed worker unchanged.
+
+### Retained-wheel continuation consumed PASS (3 December 2026)
+
+Retained-wheel continuation PASS owner-reported 15/15 stages, 49 locked application packages plus pip, Pillow runtime/Brotli/FreeType and original native/wheel preservation. Exact repaired wheel SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567. Consumed/disarmed; preserve private app, original wheels and all journals; no rebuild or replay. Bridge milestone 5 closed (5/6); next fixed Linux adapter and reviewed receipt-publication preparation for exact c3878a1 candidate 19 admission + 53 backend tests. No execution or publication authority inferred, no Issue 16 reuse without explicit extension, no promotion or acceptance substitution. [Terminal receipt](./WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json). Private installed environment: `~/PilotODIN-DevBridge-v2/pillow-wheel-retained-app-20261203/app/venv`; preserve it. Existing bridge publication state machine tested only synthetically. No new execution or external publication before exact reviewed binding and applicable authority.
