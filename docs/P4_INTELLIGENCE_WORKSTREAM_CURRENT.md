@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; exact matched performance invocation issued, owner-local evidence pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; matched performance completed, qualification failed, consumed/disarmed; owner disposition pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -187,6 +187,10 @@ Owner deferred O2 without promotion and approved bounded O3 preparation against 
 ## 3 December | O3 matched A/B one-use invocation issued
 
 [Activation](./P4_O3_AB_EXECUTION_ACTIVATION_2026-12-03.json), [static review](./P4_O3_AB_EXECUTION_REVIEW_2026-12-03.json), [launcher](../tools/o3_ab_run_once.ps1). Exact owner approval under binding 5112ecbce3872a2f5ef337796ee340e37ecfca90; 216 investigations, 36 fallback controls and 2700s cap. Source retrieval prohibited; original and candidate objects must be present. Exact activation-only controller change; new O3 receipt gate screens registry target geometry and each end-to-end target, all-cell latency, fallback and RSS, with separate headroom/tail/order/custody review. No auto promotion, replay or phase advance. No runtime result claimed; R0 target; optimisation 1/5, official 14/20, source 15/17.
+
+## 3 December | O3 matched A/B terminal reconciliation
+
+[Bounded terminal evidence and reviewed screens](./P4_O3_AB_EXECUTION_RESULT_2026-12-03.json). Exact cfdeb69 versus cc7cd54; 26/26 stages, 216 investigations and 36 fallback controls complete, 18/18 fact/counter parity, before/after preservation PASS. Reconstructed complete receipt digest matches 9fb47efb513b5ab30951960798e37a57045d518808a4a24fa81511c92ddabb93; private raw files not independently retrieved. Registry geometric ratio 1.0248970923 (2.49% slower vs required 15% improvement), both targets registry slower; narrow target total +4.19%; 10k wide missingness +14.78% and 100k wide denominator +12.42% median failures. 100k narrow cumulative RSS +16.96% and sampled peaks +13.27%, +28.97%, +16.77%; shared cumulative profile value not three independent samples. Fallback passes. 10/18 medians faster, largest maxima 3.155 to 4.471s. Guest headroom above floor; residual order/cache/thermal/allocator effects prevent causal attribution. Four of five performance screens failed; no promotion, replay, new credit or automatic O4. One-use activation, controller, gate and launcher disarmed. Recommend owner defer O3, then separately consider bounded O4 design review with exact lifecycle/invalidation guards. R0 target, optimisation 1/5, official 14/20, source 15/17.
 
 ## Sequence after this workstream
 

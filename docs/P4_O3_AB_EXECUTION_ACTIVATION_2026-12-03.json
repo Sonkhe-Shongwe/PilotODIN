@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O3-AB-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O3_AB",
+  "status": "CONSUMED_DISARMED_O3_AB_QUALIFICATION_FAILED",
   "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
     "blob_sha": "70cad685c76ad59e0aba4a0102fe2425f4ab263a",
@@ -87,8 +87,15 @@
     "resource_floors": "Unchanged 2 GiB guest headroom, original DATA gate per investigation/preflight, 12 GiB initial/8 GiB remaining disk, 2700s controller cap. No relaxed bound.",
     "disposition": "Qualification scoped O3 only if all prospective gates pass with credible matched evidence. Otherwise hold/defer/reject or separately authorised targeted review. No automatic replay, threshold change, promotion, O2 reconsideration, O4/O5 closure or phase advance. Original 30% latency/20% RSS aspirations remain separate. Historical O2 screens and failure disposition unchanged."
   },
-  "source_fetch": "NOT_AUTHORISED_IF_MISSING_STOP",
+  "source_fetch": "NOT_AUTHORISED_NO_REPLAY",
   "no_replay": true,
   "no_promotion": true,
-  "no_phase_advance": true
+  "no_phase_advance": true,
+  "issued_head": "0029debac78fa9c9ff5c4b47a09145a6896f74d9",
+  "receipt": {
+    "path": "docs/P4_O3_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "66e2008ea05b835ea290ec50e9801215874473e2"
+  },
+  "permitted_command": "NONE",
+  "terminal": "COMPLETE_QUALIFICATION_FAILED_NO_REPLAY"
 }
