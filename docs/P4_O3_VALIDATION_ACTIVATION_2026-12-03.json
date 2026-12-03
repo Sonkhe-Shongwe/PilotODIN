@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-VALIDATION-20261203",
+  "status": "APPROVED_SINGLE_OWNER_LOCAL_O3_VALIDATION",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d2f949c727f5a00a9cdc8b10269dcd54beeb00be",
+    "anchor": "3-december-2026--owner-approves-one-exact-o3-correctness-validation"
+  },
+  "owner_instruction": "I approve one exact O3 correctness validation under binding b8f08ebabfcb370dd5c53e28ba437ff85568cb11, comprising 47 top-level tests, 49 expected subtests and the 2700-second controller cap. Authorise one exact source-only candidate retrieval if missing. Preserve all existing security, resource, licensing and data protections. Maintain R0. No benchmark, automatic replay, promotion or phase advancement.",
+  "binding": {
+    "path": "docs/P4_O3_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "b8f08ebabfcb370dd5c53e28ba437ff85568cb11"
+  },
+  "held_controller": {
+    "path": "tools/o3_held_validation_controller.py",
+    "blob_sha": "14dd007809f44a73944d0da3098e5a8968a7f5c0"
+  },
+  "worker": {
+    "path": "tools/o3_held_validation_worker.py",
+    "blob_sha": "aa9a8d6ff8bb7d33dd4995bbc542c2206ecc9184"
+  },
+  "selector": {
+    "path": "docs/P4_O3_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "886397d664b4f90a30e737d357d73ea5bb5386f1"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "candidate_tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "attempt": 1,
+  "max_seconds": 2700,
+  "counts": {
+    "grouped_missingness_parity": 9,
+    "verified_analytics": 6,
+    "persistent_analytics": 32
+  },
+  "expected_subtests": {
+    "grouped_missingness_parity": 16,
+    "verified_analytics": 9,
+    "persistent_analytics": 24
+  },
+  "benchmark_runs": 0,
+  "source_fetch": "ONE_EXACT_CANDIDATE_ONLY_IF_MISSING_AFTER_WINDOWS_RESERVATION",
+  "reserved_paths": {
+    "windows": "PilotODIN-DevBridge-v2/o3-validation-invocation-20261203",
+    "wsl_launch": "PilotODIN-DevBridge-v2/o3-validation-launch-20261203",
+    "wsl_batch": "PilotODIN-DevBridge-v2/o3-validation-20261203"
+  },
+  "no_replay": true,
+  "no_promotion": true,
+  "no_phase_advance": true
+}

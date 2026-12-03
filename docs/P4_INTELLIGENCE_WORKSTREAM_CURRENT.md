@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner disposition pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact correctness invocation issued; owner-local evidence pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -171,6 +171,10 @@ O2 correctness gate passed, measured benefit pending. No product promotion, new 
 ## 3 December | O3 detached source and held correctness qualification
 
 Owner deferred O2 without promotion and approved bounded O3 preparation against original integrated product cfdeb69. [Preparation receipt](./P4_O3_GROUPED_MISSINGNESS_PREPARATION_2026-12-03.json), [held correctness binding](./P4_O3_VALIDATION_BINDING_2026-12-03.json), [candidate](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/cc7cd542cfbcf78a0754349ed97047cd3b76f84d). Only backend/verified_answers.py and new generated parity tests changed. Grouped missingness aggregates boolean flags by original resolved labels; numeric, denominator, journal, lease and resource semantics unchanged by design. Exact two-path diff and frozen legacy oracle reviewed. Held new controller/worker use unchanged O1 custody function and 47 explicit test nodes (9 new parity, 6 local API, 32 persistent/autonomous); 49 expected subtests by source inspection, 2700s cap, no collection or tests executed. Fresh one-use activation, gate, launcher, syntax and environment checks required on distinct owner approval; no automatic source retrieval, benchmark or promotion. No runtime correctness/speed/RSS claim. Optimisation 1/5; official 14/20, source 15/17. R0 target. O2 candidate and failed results retained.
+
+## 3 December | O3 one-use correctness validation issued
+
+[Exact activation](./P4_O3_VALIDATION_ACTIVATION_2026-12-03.json), [static execution review](./P4_O3_VALIDATION_EXECUTION_REVIEW_2026-12-03.json), [one-use launcher](../tools/o3_run_once.ps1). Owner approved binding b8f08ebabfcb370dd5c53e28ba437ff85568cb11 with 47 exact test nodes, 49 expected subtests, 2700-second cap and one exact candidate-only source retrieval if missing after reservation. Baseline must be present. Controller activation-only projection, existing environment custody and fresh syntax/collection required. No benchmark, CI, replay, promotion or phase advance. Owner-local terminal evidence pending; R0 target. Optimisation 1/5, official 14/20, source 15/17. No runtime result claimed.
 
 ## Sequence after this workstream
 
