@@ -131,6 +131,21 @@ Measured O1 inclusive parse/preflight bottleneck motivates a narrow immutable AS
 
 No compiler, test collection/execution, benchmark, owner-local invocation, dependency action or CI. Benefit and semantic parity remain unmeasured; complex CSV and fallback overhead not quantified. O2 is prepared, not accepted; O1–O5 1/5, official 14/20, source 15/17. Distinct owner approval and exact held validation-only binding required before tests; later same-case performance comparison separately authorised. No promotion, replay or phase advance; R0 target.
 
+### 3 December | O2 held validation preparation complete
+
+Owner approved [validation-only preparation](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-approves-bounded-o2-validation-only-preparation). [Held exact validation binding](./P4_O2_VALIDATION_BINDING_2026-12-03.json) for unchanged candidate `2d97de5a09d8926f18d6df090403a219e39d679c`, tree `e806a8d39d23df8506db4fcf2724e2e0f70b7ee1`. [Exact selectors](./P4_O2_VALIDATION_SELECTORS_2026-12-03.json) pin all eight test modules and function/class IDs with parameter multiplicities. [Held controller](../tools/o2_held_validation_controller.py) `11535c6b2f73ba09d626949fcf87f1d900244865`; [receipt worker](../tools/o2_held_validation_worker.py) `5ec81c52eff77ed8c6e87e747bc0505d90f2ccaf`. Candidate and promoted product unchanged; all 146 workflow files unchanged. No activation issued.
+
+| Group | Source-derived test cases |
+| --- | ---: |
+| Import and CSV/XLSX parity (44 new, 29 CF-01, 2 CF-02) | 75 |
+| Quality transactions (22 commit, 7 preview) | 29 |
+| Autonomous and persistent analytical (14 autonomous, 12 persistent, 6 owned HTTP) | 32 |
+| Total | 136 |
+
+24 expected unittest subtest reports counted separately. Three isolated collection-only groups first, then three isolated execution groups with exact node-ID digest parity, successful setup/call/teardown, no skips/xfail/deselection/errors, fail fast. Existing original tests and guards unchanged. Fresh retained WSL admission/preservation using exact O1 custody function and pinned disarmed R1 helpers, private synthetic homes, Python network guards, no acquisition/reinstall, 12/8 GiB disk floors, 2 GiB guest headroom, 2700s batch and bounded child/log limits. Future exact launcher/gate must preserve primary STOP, canonical Git source and command-scoped line-ending status normalization, write-once reservations, fresh syntax, and outer timeout. No old entrypoint replay. Static review confirms O1 fixture generator is ASCII/LF and eligible for O2 fast path, not a measured benefit.
+
+Preparation only: no compiler, collection, test execution, benchmark, CI, product promotion or phase advance. Runtime parity, actual collection/subtest counts and fresh owner-local environment still unverified; separate explicit exact execution authority required. O1–O5 remains 1/5, official 14/20, source 15/17. R0 target.
+
 ## Sequence after this workstream
 
 P4 still has six open official checks (R02.5, R02.6, R03.3, R03.4, R06.1, R06.2), D 0/2, G2 blocked, G3/G4 pending, N12 and Gate C unverified, physical 8 GB/native/model/CPU and release obligations held. After bounded optimisation disposition, return to remaining P4 requirements; no P5 or later phase advancement without explicit approval. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md) and [architecture](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) retain the original sequence.
