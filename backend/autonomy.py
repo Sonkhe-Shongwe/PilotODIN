@@ -18,9 +18,9 @@ from typing import Any, Callable
 import pandas as pd
 
 try:
-    from . import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle
+    from . import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
 except ImportError:
-    import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle
+    import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
 
 MAX_STEPS = 8
 MAX_REASON = 240
@@ -318,6 +318,7 @@ def _owned_finish_step(run_id, sid, state, outcome, reason):
 
 def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None, *, retain_thread=False):
     acquired=False
+    deterministic_deadline=time.monotonic()+persistent_analysis.MAX_SECONDS
 
     def terminal(status, *, reason=None, error=None):
         _set(run_id,status,reason=reason,error=error,
@@ -343,6 +344,15 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
                 return
             elif state['stale']:
                 _set(run_id,'stale',reason='Dataset version has changed',only=('running',));return
+            # Explicit mode is persisted in the first journal proposal, not inferred
+            # from model output. Only the owned DATA supervisor may advance it.
+            if persistent_analysis.selected(state):
+                if stages is None:
+                    terminal('needs_review',reason='Deterministic investigation requires owned DATA admission');return
+                if not stages.data(persistent_analysis.advance,run_id,storage=storage,
+                                   quality=quality,lifecycle=project_lifecycle,deadline=deterministic_deadline):
+                    return
+                continue
             # Crash recovery: an earlier process might have inserted evidence but
             # exited before it recorded the journal receipt. Never skip or
             # blindly repeat that step. The tool's execution key deduplicates.
@@ -456,6 +466,8 @@ def start(investigation_id: str, *, max_steps: int=5, planner: Planner|None=None
     inv=investigations.load(investigation_id)
     if not inv:raise KeyError('Investigation not found')
     if inv['stale']:raise RuntimeError('Dataset version changed; create a new investigation')
+    if persistent_analysis.requested(inv['objective']):
+        raise RuntimeError('Deterministic investigation requires the owned investigation supervisor')
     if _write_request(inv['objective']):
         # Fail closed: even a weak local model cannot interpret a change request as read-only.
         raise PermissionError('This objective requests a data change. Review and approve it in Quality first.')
@@ -488,6 +500,8 @@ def resume(investigation_id: str, *, planner: Planner|None=None)->dict:
     run=for_investigation(investigation_id)
     if not run:raise KeyError('Autonomous investigation not found')
     if run['stale']:raise RuntimeError('Dataset version changed; this run cannot resume')
+    if persistent_analysis.selected(run):
+        raise RuntimeError('Deterministic investigation requires the owned investigation supervisor')
     if run['status'] not in ('interrupted','failed','needs_review'):
         raise RuntimeError('Only interrupted or review-required runs can resume')
     # A journalled step can be reconciled without starting inference.
@@ -541,6 +555,16 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5):
         raise LaunchRefused("Data changes require explicit Quality approval")
     if quality.current_version(inv['project_id']) != inv['dataset_version']:
         raise LaunchRefused("Dataset version changed; create a new investigation")
+    deterministic=persistent_analysis.requested(objective)
+    first=None
+    if deterministic and not resume:
+        try:
+            frame,version=quality.current_data(inv['project_id'])
+            if version!=inv['dataset_version']:
+                raise LaunchRefused("Dataset version changed before planning")
+            first=persistent_analysis.prepare(objective,frame)
+        except ValueError as exc:
+            raise LaunchRefused("Unsupported deterministic objective: "+str(exc)[:120]) from exc
     ident=storage.uid()
     now=storage.now()
     with storage.connect() as con:
@@ -551,12 +575,13 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5):
             raise LaunchRefused(str(exc)) from exc
         # Recheck immutable investigation identity and version under the writer
         # transaction; no version check or queue claim is delegated to the UI.
-        current=con.execute("SELECT i.project_id,i.dataset_version,q.current_version "
+        current=con.execute("SELECT i.project_id,i.dataset_version,i.objective,q.current_version "
                             "FROM investigations_v1 i JOIN quality_state q ON q.project_id=i.project_id "
                             "WHERE i.id=?",(investigation_id,)).fetchone()
         if (current is None or current['project_id'] != inv['project_id']
                 or current['dataset_version'] != inv['dataset_version']
-                or current['current_version'] != inv['dataset_version']):
+                or current['current_version'] != inv['dataset_version']
+                or current['objective'] != objective):
             raise LaunchRefused("Dataset version changed before launch")
         old=con.execute("SELECT id,status,dataset_version,project_id FROM odin_runs "
                         "WHERE investigation_id=?",(investigation_id,)).fetchone()
@@ -566,6 +591,13 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5):
                     or old['project_id'] != inv['project_id']):
                 raise LaunchRefused("Only interrupted or review-required runs can resume")
             ident=old['id']
+            marker=con.execute("SELECT proposal FROM odin_run_steps WHERE run_id=? AND ordinal=0",(ident,)).fetchone()
+            try:
+                persisted=bool(marker and json.loads(marker['proposal']).get('tool')==persistent_analysis.TOOL)
+            except (ValueError,AttributeError,TypeError) as exc:
+                raise LaunchRefused("Investigation mode journal is invalid") from exc
+            if persisted != deterministic:
+                raise LaunchRefused("Investigation mode cannot change on resume")
             changed=con.execute("UPDATE odin_runs SET status='queued',last_error=NULL,"
                                 "stop_reason=NULL,updated_at=? WHERE id=? AND status=?",
                                 (now,ident,old['status']))
@@ -577,6 +609,10 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5):
             con.execute('INSERT INTO odin_runs VALUES (?,?,?,?,?,?,?,?,?,?)',
                         (ident,investigation_id,inv['project_id'],inv['dataset_version'],
                          'queued',max_steps,None,None,now,now))
+            if first is not None:
+                con.execute('INSERT INTO odin_run_steps VALUES (?,?,?,?,?,?,?,?)',
+                            (ident+':0',ident,0,'run_tool',json.dumps(first,separators=(',',':')),
+                             'proposed',None,now))
     return ident
 
 

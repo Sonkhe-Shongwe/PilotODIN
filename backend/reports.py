@@ -397,7 +397,7 @@ def _collect(con: sqlite3.Connection, pid: str, title: str, narrative: str, evid
     placeholders = ','.join('?' for _ in evidence_ids)
     rows = con.execute(f'''SELECT e.*, i.project_id, i.objective
         FROM evidence_v1 e JOIN investigations_v1 i ON e.investigation_id=i.id
-        WHERE e.id IN ({placeholders}) AND i.project_id=? AND e.status='completed' ''',
+        WHERE e.id IN ({placeholders}) AND i.project_id=? AND e.status='completed' AND e.operation!='verified_analysis' ''',
         (*evidence_ids, pid)).fetchall()
     lookup = {}
     for row in rows:
@@ -505,7 +505,7 @@ def evidence_options(project_id: str):
     with storage.connect() as con:
         rows=con.execute("""SELECT e.id, e.operation, e.params, e.dataset_version,
             e.created_at, i.objective FROM evidence_v1 e JOIN investigations_v1 i
-            ON i.id=e.investigation_id WHERE i.project_id=? AND e.status='completed'
+            ON i.id=e.investigation_id WHERE i.project_id=? AND e.status='completed' AND e.operation!='verified_analysis'
             ORDER BY e.created_at DESC,e.rowid DESC LIMIT 100""",(project_id,)).fetchall()
         snapshots=con.execute("""SELECT * FROM explore_snapshots_v1
             WHERE project_id=?
