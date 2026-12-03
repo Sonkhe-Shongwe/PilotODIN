@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-VALIDATION-20261203",
+  "preparation_operation": "P4-O3-GROUPED-MISSINGNESS-PREPARATION-20261203",
+  "status": "HELD_O3_VALIDATION_PREPARED_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "80fd97d22ff0fe07b53367096e8eb144fe6fc99d",
+    "anchor": "3-december-2026--owner-defers-o2-and-authorises-bounded-o3-preparation"
+  },
+  "preparation_head": "5f2a960bae466d7c9955df62c09dc6cad747c9cd",
+  "preparation_receipt": {
+    "path": "docs/P4_O3_GROUPED_MISSINGNESS_PREPARATION_2026-12-03.json",
+    "blob_sha": "5a9dc1ea7d6baa2c8f081a25718fabd9b7d5215c"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "candidate_tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "candidate_files": 2018,
+  "selector": {
+    "path": "docs/P4_O3_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "886397d664b4f90a30e737d357d73ea5bb5386f1"
+  },
+  "worker": {
+    "path": "tools/o3_held_validation_worker.py",
+    "blob_sha": "aa9a8d6ff8bb7d33dd4995bbc542c2206ecc9184"
+  },
+  "controller": {
+    "path": "tools/o3_held_validation_controller.py",
+    "blob_sha": "14dd007809f44a73944d0da3098e5a8968a7f5c0"
+  },
+  "counts": {
+    "grouped_missingness_parity": 9,
+    "verified_analytics": 6,
+    "persistent_analytics": 32
+  },
+  "expected_subtests": {
+    "grouped_missingness_parity": 16,
+    "verified_analytics": 9,
+    "persistent_analytics": 24
+  },
+  "expected_total": 47,
+  "attempt": 1,
+  "max_seconds": 2700,
+  "phase_caps_seconds": {
+    "collection_per_group": 180,
+    "execution_per_group": 300
+  },
+  "scope": {
+    "grouped_missingness_parity": "9 new methods, 16 expected subtests by static inspection; differential baseline oracle, scalar expected facts, edge cases, source frame and evidence parity.",
+    "verified_analytics": "6 explicit generated-data local API methods, 9 expected subtests; missingness overview, unknown labels/columns, grouped missingness and denominators, follow-up version scope, held-out schema paraphrases. No model routing tests selected.",
+    "persistent_analytics": "14 autonomous, 12 persistent journal and 6 owned HTTP tests; 24 unittest subtest reports expected by static source review, separate from 136 top-level items. Exact source-derived counts; no runtime collection yet.",
+    "collection": "Exact explicit node IDs (all multiplicity one), three isolated collection-only groups before execution; exact unique node IDs and collection digest; fail closed on extra or missing nodes, deselection, skips, xfail, setup/call/teardown failures, subtest mismatch, or nonzero exit. Static source-derived counts, not runtime collection evidence.",
+    "privacy": "Generated synthetic data only, six fresh private homes and temp directories, pytest cache/autoload disabled, isolated Python and explicit source root. Python IPv4/IPv6 socket and DNS guards; in-process ASGI only. Existing synthetic consent/inference refusals preserved. Socket guards are not independent OS-level isolation evidence. No benchmark, performance measurement, model inference, native product run, CI, owner data or publish of private logs."
+  },
+  "environment": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID 1000",
+    "runtime": "CPython 3.11.18",
+    "app": "pillow-wheel-retained-app-20261203/app/venv",
+    "pytest": "9.2.0 from retained exact lock",
+    "prior_app": {
+      "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json",
+      "blob_sha": "762e3ab864c9631fef6899851dadcb8869c7c571"
+    },
+    "prior_o1_custody": {
+      "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+      "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+    },
+    "retained_wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+    "packages": 49,
+    "extra_pip": true,
+    "stage_lock": "Existing private stage.lock exact 1 newline, exclusive nonblocking custody; new scratch only, preserve old O1 and prior journals.",
+    "resource_bounds": "12 GiB initial and 8 GiB remaining disk floor, 2 GiB actual guest MemAvailable before admission and each collection/execution stage, bounded subprocess groups and 64 MiB per-command logs, 2700-second controller batch budget; subprocess deadlines capped by remaining batch. Future launcher review must enforce outer timeout for non-subprocess custody and report preservation on timeout. Synthetic resource fixture assumptions unchanged; not physical memory validation.",
+    "custody": "Exact O1 custody function copied unchanged from held controller blob dda697938c506bedcba8781eb869110f6370837d; pinned R1 helper definitions and Run/snapshot/native checks only, no former execute/main/make_venv/verify_pair/publisher. Fresh retained terminal, original native graph/cache/projection, reviewed verifier pins, repaired wheel/notice/lock/archive/resolver identities, inventory, pip check, loaded native/Pillow feature check before, original preservation after. No new package acquisition, installation, dependency replacement or redistribution.",
+    "licensing": "Historical macro rights unresolved, private retained compiled use only; notices and original inputs preserved.",
+    "helpers": {
+      "tools/wsl_persistent_linux_validation_r1.py": "e17a3586c4dea609eaa04d3745035cd4de4f749a",
+      "tools/wsl_pillow_wheel_readiness.py": "4cc32bf577bf2eae668b73a5b4713c2c6b78d095",
+      "tools/wsl_pillow_wheel_controller.py": "98f9ef0b6a2b0bf86380fabe72d85454ead242d1",
+      "tools/wsl_pillow_wheel_review.py": "c8c03112c44b3565c048e55ab58dbb8e72cf705b",
+      "tools/wsl_pillow_native_serial_v2.py": "ca6a576e137d046087079bf58ca374e91dc6e2cc",
+      "tools/wsl_pillow_wheel_preparation.py": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0",
+      "tools/wsl_bootstrap.py": "c7a2ff11e22b02742df42d279c178f6d2bef2178",
+      "tools/wsl_pillow_builder_plan.py": "84561f145d1f361aa4df28fa82d0bf5002cea270"
+    }
+  },
+  "activation": {
+    "held": true,
+    "constants": {
+      "HELD": true,
+      "ACTIVATION": null
+    },
+    "required": "Distinct owner authority for exact invocation; review activation-only projection, fresh one-use gate/launcher and outer watchdog, exact HEAD/blob checks, fresh WSL syntax and admission, canonical private source view and Git context, exact source tree and inventory. Missing detached source requires separate explicit retrieval authority. No replay, acquisition or old launcher execution.",
+    "permitted_command": "NOT_ISSUED",
+    "reserved_paths": {
+      "windows": "PilotODIN-DevBridge-v2/o3-validation-invocation-20261203",
+      "wsl_launch": "PilotODIN-DevBridge-v2/o3-validation-launch-20261203",
+      "wsl_batch": "PilotODIN-DevBridge-v2/o3-validation-20261203"
+    },
+    "receipt": "Private write-once issued/exit records, per-group collection and execution receipts, preservation, complete receipt; bounded sanitized counts, collection and receipt digests only, failure stage and safe relative test identity if available. Return complete terminal evidence through owner-local clipboard; no private logs or automatic posting."
+  },
+  "static_review": {
+    "exact_two_path_delta": true,
+    "prior_custody_function_unchanged": true,
+    "worker_explicit_node_selection": true,
+    "held_controller_no_activation": true,
+    "expected_top_level": 47,
+    "expected_subtests": 49,
+    "limitations": "No syntax check, collection, actual testing, benchmark, owner-local inspection or CI performed. New worker explicit node selection and report/subtest counts must be verified in fresh admission and collection. Fresh gate/launcher and outer watchdog not yet implemented or reviewed. No inference, promotion, performance claim or official credit."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  },
+  "disposition": "Held correctness validation preparation only, no execution, R0."
+}
