@@ -28,9 +28,9 @@ OP = "P4-WSL-V21-LINUX-VALIDATION-20261203-R1"
 GCC_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202"
 FAILED_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202"
 PREVIOUS_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
 ACTIVE_STAGE = "preflight"
-ACTIVATION = None
+ACTIVATION = ("docs/WSL_V21_LINUX_VALIDATION_BINDING_R1_2026-12-03.json", "16e9db62f0be17b87c33cfe1ae1883296d9e86ca")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
@@ -322,6 +322,22 @@ def execute():
         hp=snapshot(runner,"harness",HARNESS,HARNESS_TREE,1669,harness_source,env)
         cp=snapshot(runner,"candidate",TARGET,TREE,1872,candidate,env)
         need(all(cp.get(k,(None,None))[1]==v for k,v in binding["source_pins"].items()),"CANDIDATE_PINS")
+        # Preserve the original compiled-native graph under the existing stage lock.
+        ACTIVE_STAGE="native_custody_before"
+        native=ctl.private(base/"pillow-native-build-20261202")
+        installed=ctl.private(native/"installed")
+        prefix=installed/"pilotodin-x64-linux"
+        journal=ctl.private(base/"pillow-native-serial-20261202")
+        ready=json.loads(pinned(READINESS))["results"]
+        status=serial.raw(installed/"vcpkg/status",8*1024**2)
+        prep.verify_native_status(status,serial.parse_status)
+        need(json.loads(serial.raw(journal/"native-exit.json",65536))["exit"]==0,"SERIAL_EXIT")
+        before=json.loads(serial.raw(journal/"original-installed-witness.json",8*1024**2))
+        need(serial.installed_witness(installed,serial.HELPER_PATCHED)[0]==before,"ORIGINAL_FILES")
+        serial.verify_cache(native/"downloads")
+        projected=prep.native_projection_plan(prefix)
+        need(len(projected)==740 and sha(json.dumps(projected).encode())==ready["native_projection"]["result"]["plan_sha256"],"PROJECTION_PIN")
+        ACTIVE_STAGE="retained_app_custody"
         pinned_dir=ctl.private(base/"reviewed-inputs")
         files=set(boot.PINS)|{"qa/__init__.py","qa/c5_managed_dev/__init__.py"}
         dirs={str(p) for n in files for p in P(n).parents if p!=P(".")}
@@ -408,6 +424,11 @@ def execute():
         need(native_check(python,new_profile,candidate,runner,env,"app_native_after")==a_native,"NATIVE_CHANGED")
         need(sha(rd.read(original,128*1024**2,True))==wheel["sha256"]
              and rd.read(app/"application.lock",2*1024**2,True)==new_lock,"RETAINED_APP_DRIFT")
+        ACTIVE_STAGE="native_custody_after"
+        need(prep.native_projection_plan(prefix)==projected and
+             serial.raw(installed/"vcpkg/status",8*1024**2)==status and
+             serial.installed_witness(installed,serial.HELPER_PATCHED)[0]==before,"ORIGINAL_DRIFT")
+        serial.verify_cache(native/"downloads")
         details={"operation":OP,"admission":a_receipt,"backend":results,"wheel_sha256":wheel["sha256"],"status":"PASS"}
         runner.record(scratch/"complete.json",details)
         summary={"schema":1,"operation":OP,"attempt":1,"source":TARGET,"tree":TREE,"harness":HARNESS,"harness_tree":HARNESS_TREE,

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-R1",
+  "status": "APPROVED_ONE_WSL_PASS_RECEIPT_PUBLICATION",
+  "parent": "8234d401512853fef534eea0bddff1e00e1c6d6e",
+  "owner_instruction": "I approve one targeted retrieval of the missing harness commit da35086a, followed by one corrected WSL validation covering the original 19 admission and 53 backend tests, subject to successful source and syntax preflight. Retain the 100-minute validation limit, reuse existing dependencies and Issue #17, and permit one sanitised success receipt. Preserve all prior journals and original acceptance requirements. No new dependency acquisition, recompilation, promotion or replay. Maintain R0.",
+  "authority_ref": {
+    "blob_sha": "11326c244583cc5b5b4f957303de7675b9ef3405",
+    "anchor": "3-december-2026--owner-approves-one-targeted-harness-retrieval-and-corrected-wsl-r1-validation",
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+  },
+  "preparation": {
+    "path": "docs/WSL_V21_LINUX_GIT_OBJECT_RECOVERY_R1_2026-12-03.json",
+    "blob_sha": "814f3a69d8d004075bb1fd93b56518b16bc4a41a"
+  },
+  "target": {
+    "number": 17,
+    "id": 6764119549
+  },
+  "issued_worker": {
+    "path": "tools/wsl_persistent_linux_validation_r1.py",
+    "blob_sha": "89839ac8b2b39f58973115ab6326d3e909ab9008"
+  },
+  "validation_binding": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_BINDING_R1_2026-12-03.json",
+    "blob_sha": "16e9db62f0be17b87c33cfe1ae1883296d9e86ca"
+  },
+  "scope": "Existing issue 17 only, single fixed-schema R1 PASS comment from Windows authenticated owner. No raw logs or private data. No replay or uncertain POST retry.",
+  "acceptance_credit": 0
+}

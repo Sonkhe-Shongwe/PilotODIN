@@ -11,8 +11,8 @@ import types
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-HELD=True
-ACTIVATION=None
+HELD=False
+ACTIVATION=("docs/WSL_V21_LINUX_PUBLICATION_BINDING_R1_2026-12-03.json","7c5a2a7386ad6038d4aaadba2c75d79c6d027824")
 OP="P4-WSL-V21-LINUX-VALIDATION-20261203-R1"
 PINS={
     "receipt":("tools/wsl_persistent_linux_receipt_r1.py","28140697d9a4701d03945b466bcd5c77be023853"),
