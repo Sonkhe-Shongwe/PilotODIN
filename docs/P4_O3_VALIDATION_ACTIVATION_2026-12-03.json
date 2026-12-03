@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "operation": "P4-O3-VALIDATION-20261203",
-  "status": "APPROVED_SINGLE_OWNER_LOCAL_O3_VALIDATION",
+  "status": "CONSUMED_DISARMED_O3_CORRECTNESS_PASS",
   "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
     "blob_sha": "d2f949c727f5a00a9cdc8b10269dcd54beeb00be",
@@ -41,7 +41,7 @@
     "persistent_analytics": 24
   },
   "benchmark_runs": 0,
-  "source_fetch": "ONE_EXACT_CANDIDATE_ONLY_IF_MISSING_AFTER_WINDOWS_RESERVATION",
+  "source_fetch": "CONSUMED_NO_REPLAY",
   "reserved_paths": {
     "windows": "PilotODIN-DevBridge-v2/o3-validation-invocation-20261203",
     "wsl_launch": "PilotODIN-DevBridge-v2/o3-validation-launch-20261203",
@@ -49,5 +49,12 @@
   },
   "no_replay": true,
   "no_promotion": true,
-  "no_phase_advance": true
+  "no_phase_advance": true,
+  "issued_head": "2d0930df70195cb952511f39f7e1766d2d8b9739",
+  "receipt": {
+    "path": "docs/P4_O3_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "ebd7074f673cb3c0699461127e859556d0357e71"
+  },
+  "permitted_command": "NONE",
+  "terminal": "PASS_OWNER_REPORTED_NO_REPLAY"
 }

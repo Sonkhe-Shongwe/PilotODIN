@@ -29,7 +29,7 @@ Prior 14/12/4 unchanged-pin hosted evidence plus WSL 19/53 and Windows 53 corrob
 
 ## Proposed analytical engine optimisation (O1 complete, O2 qualification failed)
 
-O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact correctness invocation issued; owner-local evidence pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
+O1 scoped baseline accepted; O2 matched A/B completed, three screening requirements failed, execution consumed and disarmed; owner deferred without promotion. O3 exact scoped correctness passed, consumed/disarmed; performance preparation decision pending. The proposed O1–O5 workstream is not a new phase, acceptance row or execution grant.
 
 | Milestone | Definition of proposed work |
 | --- | --- |
@@ -175,6 +175,10 @@ Owner deferred O2 without promotion and approved bounded O3 preparation against 
 ## 3 December | O3 one-use correctness validation issued
 
 [Exact activation](./P4_O3_VALIDATION_ACTIVATION_2026-12-03.json), [static execution review](./P4_O3_VALIDATION_EXECUTION_REVIEW_2026-12-03.json), [one-use launcher](../tools/o3_run_once.ps1). Owner approved binding b8f08ebabfcb370dd5c53e28ba437ff85568cb11 with 47 exact test nodes, 49 expected subtests, 2700-second cap and one exact candidate-only source retrieval if missing after reservation. Baseline must be present. Controller activation-only projection, existing environment custody and fresh syntax/collection required. No benchmark, CI, replay, promotion or phase advance. Owner-local terminal evidence pending; R0 target. Optimisation 1/5, official 14/20, source 15/17. No runtime result claimed.
+
+## 3 December | O3 correctness terminal reconciliation
+
+[Owner-reported result and independent digest reconstruction](./P4_O3_VALIDATION_RESULT_2026-12-03.json). Exact candidate cc7cd54, one authorised candidate fetch consumed, fresh retained syntax PASS, 18/18 stages, zero controller and launcher exits. **47/47 top-level tests, 49/49 subtests** (9/16 grouped parity, 6/9 verified analytics, 32/24 persistent analytics). All three exact selector collection digests independently reproduced; complete receipt SHA-256 reconstructed from supplied projection matches d4aa8a50c30cd8bcdff8dd046c8981e7019e65cc2ddee3210ea9b4afc6c92c02. Five preservation witnesses present, retained wheel identity matches; local gate reports receipt parity. Raw private files not independently retrieved, synthetic WSL scope only. One-use activation/controller/gate/launcher disarmed, original environment and all detached candidates preserved. No benchmark, speed or RSS improvement claim, promotion or new acceptance credit. Optimisation 1/5; official 14/20, source 15/17. Recommend bounded matched O3 performance preparation against unchanged integrated baseline only on separate owner approval; O2 remains deferred. R0 target.
 
 ## Sequence after this workstream
 
