@@ -1,6 +1,6 @@
 # PilotODIN | Agent entry point (continuation v2)
 
-**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Owner approved one exact WSL 19+53 validation and one dedicated receipt issue/one PASS comment. Issue creation reserved; reconcile exact target before binding execution. No local invocation yet. [Reservation](docs/WSL_V21_LINUX_ISSUE_RESERVATION_2026-12-03.json). Bridge 5/6, no acceptance or promotion credit.
+**Start:** verify live HEAD and read [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Owner approved one exact nonroot WSL 19+53 validation with retained app and fresh offline smoke venv; 6000s cap, no new dependency acquisition. Dedicated issue #17 (ID 6764119549) created and read back; issue 16 untouched. Exact worker and separate Windows-only one-PASS publisher bound. Await one owner-local invocation after exact HEAD, source pins, syntax and local Git object preflight. No replay, hosted substitution, promotion or credit; uncertain POST lookup only. [Validation binding](docs/WSL_V21_LINUX_VALIDATION_BINDING_2026-12-03.json). [WSL runbook](docs/DEV_BRIDGE_WSL_CURRENT.md): bridge 5/6. [Intelligence tracker](docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) distinguish progress.
 
 Repository Sonkhe-Shongwe/PilotODIN. Active branch `feature/live-dev-workspace-20261023`, never default main by assumption.
 

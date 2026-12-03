@@ -1,6 +1,6 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current disposition: 3 December 2026.** Bridge 5/6. Held exact Linux adapter and Windows-only publisher revised; 21/21 generated helper fixtures PASS (14 receipt/state machine and 7 exact snapshot function). Worker-pin/subtest/PATH corrections; original 19+53 scope preserved, 6000s proposed batch cap. Full worker/launcher syntax and end-to-end owner-local integration outstanding, no live publication target. Await one exact owner approval for synthetic validation and dedicated issue/one PASS publication, no replay/acquisition/promotion. [Review receipt](./WSL_V21_LINUX_VALIDATION_REVIEW_2026-12-03.json). Earlier entries below are historical.
+**Current disposition: 3 December 2026.** Owner approved one exact nonroot WSL 19+53 validation with retained app and fresh offline smoke venv; 6000s cap, no new dependency acquisition. Dedicated issue #17 (ID 6764119549) created and read back; issue 16 untouched. Exact worker and separate Windows-only one-PASS publisher bound. Await one owner-local invocation after exact HEAD, source pins, syntax and local Git object preflight. No replay, hosted substitution, promotion or credit; uncertain POST lookup only. [Validation binding](./WSL_V21_LINUX_VALIDATION_BINDING_2026-12-03.json). Earlier entries below are historical.
 
 ## Historical preparation (2 December 2026)
 
@@ -25,7 +25,7 @@
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
 | 5 | Pillow source-built wheel and locked application environment | PASS private use: [Retained-wheel application result](./WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json), 49/49 application packages plus pip, required runtime and preservation checks PASS |
-| 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: 21/21 helper checks PASS, held adapter/publisher; exact execution/publication binding, full syntax preflight and 19+53 checks outstanding |
+| 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: 21/21 helper checks PASS; owner-approved exact one-use binding and dedicated issue ready; full syntax preflight, local 19+53 validation and authenticated receipt outstanding |
 
 Bridge **5/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
 
@@ -194,3 +194,7 @@ Bridge 5/6; fixed held Linux adapter and PASS receipt schema prepared for exact 
 ### Final Linux adapter review (held)
 
 Bridge 5/6. Held exact Linux adapter and Windows-only publisher revised; 21/21 generated helper fixtures PASS (14 receipt/state machine and 7 exact snapshot function). Worker-pin/subtest/PATH corrections; original 19+53 scope preserved, 6000s proposed batch cap. Full worker/launcher syntax and end-to-end owner-local integration outstanding, no live publication target. Await one exact owner approval for synthetic validation and dedicated issue/one PASS publication, no replay/acquisition/promotion. [Review and proposed scope](./WSL_V21_LINUX_VALIDATION_REVIEW_2026-12-03.json). No new public issue, owner-local execution or POST authorised by this record.
+
+### Approved one-use Linux validation (prepared)
+
+Owner approved one exact nonroot WSL 19+53 validation with retained app and fresh offline smoke venv; 6000s cap, no new dependency acquisition. Dedicated issue #17 (ID 6764119549) created and read back; issue 16 untouched. Exact worker and separate Windows-only one-PASS publisher bound. Await one owner-local invocation after exact HEAD, source pins, syntax and local Git object preflight. No replay, hosted substitution, promotion or credit; uncertain POST lookup only. [Issue creation receipt](./WSL_V21_LINUX_ISSUE_RESULT_2026-12-03.json). [Separate publication binding](./WSL_V21_LINUX_PUBLICATION_BINDING_2026-12-03.json). Full worker and publisher syntax and actual WSL integration remain unverified. No direct owner-local access. R0 target retained; no billing attestation.

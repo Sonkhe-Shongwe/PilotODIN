@@ -28,9 +28,9 @@ OP = "P4-WSL-V21-LINUX-VALIDATION-20261203"
 GCC_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202"
 FAILED_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202"
 PREVIOUS_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
 ACTIVE_STAGE = "preflight"
-ACTIVATION = None
+ACTIVATION = ("docs/WSL_V21_LINUX_VALIDATION_BINDING_2026-12-03.json", "6c34cd68e56463c651a9c981e66335f68298a52e")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
