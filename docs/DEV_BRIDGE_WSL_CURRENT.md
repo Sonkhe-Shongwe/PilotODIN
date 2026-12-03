@@ -1,6 +1,6 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current disposition: 3 December 2026.** GCC continuation consumed STOP after 15 stage PASS, including compiler smoke, Pillow build and repair. Rejected repaired-wheel filename; actual filename and tags not reported. Preserve all three journals and wheel bodies, no replay, rebuild, rename or install. Inspect existing wheel identity and tags read-only, then reconcile before any separately authorised continuation. [GCC STOP receipt](./WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json). Earlier entries below are historical. Live state owns the next operation and permission status; the [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation) owns authority. This is isolated development infrastructure, not product/native/hosted acceptance or a release.
+**Current disposition: 3 December 2026.** GCC operation consumed; 15 stage PASS including build/repair. Owner inspection confirms exact repaired wheel SHA-256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes; filename orders 2.38 before 2.39, both exact internal tags match. Filename-order defect confirmed. Held retained-wheel recovery source prepared; no build/repair, rename, acquisition or reinstall; separate exact approval and activation required. Full wheel/app validation and runtime outstanding. [Cause receipt](./WSL_V21_PILLOW_RETAINED_WHEEL_CAUSE_2026-12-03.json). Earlier entries below are historical.
 
 ## Current action (2 December 2026)
 
@@ -24,7 +24,7 @@
 | 2 | Runtime provenance and applicable notices | PASS private use: [attestation](./WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json), [notices](./WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json); 59 paths/29 distinct contents |
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
-| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; repaired wheel filename validation STOP, app not installed |
+| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; filename-order defect confirmed, retained wheel recovery held, app not installed |
 | 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: adapter/publication not operational, held 19 admission + 53 backend nodes not executed in WSL |
 
 Bridge **4/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
@@ -174,3 +174,7 @@ All original sections, detailed source/transport bounds, failed preparations, ap
 ### GCC continuation consumed (3 December 2026)
 
 GCC continuation consumed STOP after 15 stage PASS, including compiler smoke, Pillow build and repair. Rejected repaired-wheel filename; actual filename and tags not reported. Preserve all three journals and wheel bodies, no replay, rebuild, rename or install. Inspect existing wheel identity and tags read-only, then reconcile before any separately authorised continuation. [Terminal receipt](./WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json). Historical macro restrictions unchanged. No credit or new execution authority.
+
+### Retained wheel recovery (held)
+
+GCC operation consumed; 15 stage PASS including build/repair. Owner inspection confirms exact repaired wheel SHA-256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes; filename orders 2.38 before 2.39, both exact internal tags match. Filename-order defect confirmed. Held retained-wheel recovery source prepared; no build/repair, rename, acquisition or reinstall; separate exact approval and activation required. Full wheel/app validation and runtime outstanding. [Held source](../tools/wsl_pillow_retained_wheel_continuation.py), blob `8f228fd7cc680347afb95e5a6b22906d85e975db`. Static transformation/review only; full syntax, fixture and execution validation not performed in this session. Original preparation/worker pins unchanged. Owner-local use requires separate exact approval; no new milestone credit.
