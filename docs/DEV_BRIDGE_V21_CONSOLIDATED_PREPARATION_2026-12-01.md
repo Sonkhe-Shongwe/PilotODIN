@@ -2,7 +2,7 @@
 
 Owner agreed to the proposed redesign ("lets do it"), following the discussion of avoidable manual gates and brittle batch acquisition. Interpret as engineering preparation only; no implicit expansion of transfer, privilege, publication, hosted evidence or acceptance authority. Prior explicit exact 60-package Ubuntu-24.04 installation approval retained. This is a bounded extension of the existing bridge, not a replacement project or general remote command runner.
 
-**Current status (2 December):** Package A PASS, B partial, C/D not complete. Exact Ubuntu toolchain installed and verified, builder 7/7, native graph 11/40. Corrected serial worker prepared under existing unspent approval at last reconciliation. [Current WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md) owns next action; historical preparation below is not executable guidance.
+**Historical preparation; closure 3 December:** all six bridge milestones completed under exact subsequent owner grants. See [R1 result](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json) and [current WSL custody](./DEV_BRIDGE_WSL_CURRENT.md). The preparation design below is retained for history, not an active work order or execution authority.
 
 ## Objective and operating contract
 
