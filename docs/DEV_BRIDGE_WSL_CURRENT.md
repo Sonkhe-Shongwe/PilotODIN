@@ -1,6 +1,6 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
-**Current disposition: 3 December 2026.** GCC operation consumed; 15 stage PASS including build/repair. Owner inspection confirms exact repaired wheel SHA-256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes; filename orders 2.38 before 2.39, both exact internal tags match. Filename-order defect confirmed. Held retained-wheel recovery source prepared; no build/repair, rename, acquisition or reinstall; separate exact approval and activation required. Full wheel/app validation and runtime outstanding. [Cause receipt](./WSL_V21_PILLOW_RETAINED_WHEEL_CAUSE_2026-12-03.json). Earlier entries below are historical.
+**Current disposition: 3 December 2026.** Owner approved one exact retained-wheel continuation (3 December); repaired SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes, both internal manylinux 2.38/2.39 tags. New worker prepared for one owner-local invocation, no build/repair, rename, acquisition or builder execution/reinstall. All three prior attempts remain consumed/disarmed. 13/13 synthetic ZIP helper fixtures PASS (copied helper bodies); full worker syntax and WSL execution untested. Await PASS/STOP, no replay or milestone credit. [Binding](./WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json). Earlier entries below are historical.
 
 ## Current action (2 December 2026)
 
@@ -24,7 +24,7 @@
 | 2 | Runtime provenance and applicable notices | PASS private use: [attestation](./WSL_V2_RUNTIME_PROVENANCE_RESULT_2026-12-01.json), [notices](./WSL_V2_RUNTIME_NOTICE_REVIEW_2026-12-01.json); 59 paths/29 distinct contents |
 | 3 | Isolated CPython runtime | PASS: [runtime 3.11.18 and empty venv](./WSL_V2_RUNTIME_INSTALL_RESULT_2026-12-01.json) |
 | 4 | Exact Ubuntu native toolchain | PASS: [60 packages, 16 tools, 2 macro and 2 compiler probes](./WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json); 57 new, 3 upgrades, 0 removals/other changes |
-| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; filename-order defect confirmed, retained wheel recovery held, app not installed |
+| 5 | Pillow source-built wheel and locked application environment | OPEN: builder 7/7, native graph and notices 40/40 PASS; GCC smoke/build/repair PASS; filename-order defect confirmed, one approved retained-wheel recovery prepared, app not installed |
 | 6 | Linux bridge execution/receipt preparation and exact validation | OPEN: adapter/publication not operational, held 19 admission + 53 backend nodes not executed in WSL |
 
 Bridge **4/6**. Official P4 14/20; source 15/17; intelligence 3/5. No bridge substep earns an official acceptance point. Do not add a milestone for each corrective operation.
@@ -178,3 +178,7 @@ GCC continuation consumed STOP after 15 stage PASS, including compiler smoke, Pi
 ### Retained wheel recovery (held)
 
 GCC operation consumed; 15 stage PASS including build/repair. Owner inspection confirms exact repaired wheel SHA-256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes; filename orders 2.38 before 2.39, both exact internal tags match. Filename-order defect confirmed. Held retained-wheel recovery source prepared; no build/repair, rename, acquisition or reinstall; separate exact approval and activation required. Full wheel/app validation and runtime outstanding. [Held source](../tools/wsl_pillow_retained_wheel_continuation.py), blob `8f228fd7cc680347afb95e5a6b22906d85e975db`. Static transformation/review only; full syntax, fixture and execution validation not performed in this session. Original preparation/worker pins unchanged. Owner-local use requires separate exact approval; no new milestone credit.
+
+### One approved retained-wheel continuation (prepared)
+
+Owner approved one exact retained-wheel continuation (3 December); repaired SHA256 5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567, 9,938,031 bytes, both internal manylinux 2.38/2.39 tags. New worker prepared for one owner-local invocation, no build/repair, rename, acquisition or builder execution/reinstall. All three prior attempts remain consumed/disarmed. 13/13 synthetic ZIP helper fixtures PASS (copied helper bodies); full worker syntax and WSL execution untested. Await PASS/STOP, no replay or milestone credit. Worker `tools/wsl_pillow_retained_wheel_continuation.py` blob `eaf335f70a31a95b919ef1ed4a31b184801a5685`; [exact binding](./WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json). New private journal is reserved before remaining custody checks; no replay. Original preparation and earlier disarmed worker unchanged.

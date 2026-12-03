@@ -1,5 +1,5 @@
-"""Held retained-wheel recovery. Source preparation only; no activation grant.
-No compilation, repair, builder reinstall, acquisition or redistribution.
+"""One-use owner-invoked retained-wheel continuation under exact approval.
+No compilation, repair, builder execution/reinstall, acquisition or redistribution.
 """
 import fcntl
 import hashlib
@@ -26,9 +26,9 @@ OP = "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203"
 GCC_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202"
 FAILED_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202"
 PREVIOUS_OP = "P4-WSL-V21-PILLOW-WHEEL-APP-20261202"
-HELD = True
+HELD = False
 ACTIVE_STAGE = "preflight"
-ACTIVATION = None
+ACTIVATION = ("docs/WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json", "60f0f6830e61f040ececdae79153da116f26bb67")
 EXCLUDED = {"ax_compare_version.m4", "xcb_util_common.m4", "xcb_util_m4_with_include_path.m4"}
 PINS = {
     "readiness": ("tools/wsl_pillow_wheel_readiness.py","4cc32bf577bf2eae668b73a5b4713c2c6b78d095"),
@@ -252,12 +252,20 @@ def verify_repaired_wheel(path, expected_notice):
 
 
 def execute():
+    global ACTIVE_STAGE
     need(not HELD and ACTIVATION is not None and len(sys.argv)==1, "EXECUTION_BINDING")
     admission=json.loads(pinned(ACTIVATION))
     need(admission["operation"]==OP and admission["status"]=="PREPARED_SINGLE_OWNER_LOCAL_RETAINED_WHEEL_CONTINUATION", "EXECUTION_BINDING")
     auth=admission["authority_ref"]
     need(admission["owner_instruction"].encode() in pinned((auth["path"],auth["blob_sha"])), "CONTINUATION_AUTHORITY")
     need(admission["cause"]=={"path":CAUSE[0],"blob_sha":CAUSE[1]}, "CAUSE_BINDING")
+    decision=admission["conditional_owner_decision"]
+    need(json.loads(pinned((decision["path"],decision["blob_sha"])))["status"]==
+         "OWNER_APPROVED_CONDITIONAL_PRIVATE_COMPILED_INPUT_ROUTE_EXECUTION_HELD","OWNER_SCOPE_PIN")
+    previous=admission["previous_gcc_binding"]
+    gcc=json.loads(pinned((previous["path"],previous["blob_sha"])))
+    need(gcc["operation"]==GCC_OP and gcc["prospective_disposition"]["status"]=="REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY"
+         and gcc["prospective_disposition"]["historical_macro_status"]=="UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION","COMPILED_SCOPE")
     evidence=json.loads(pinned(CAUSE))
     need(evidence["status"]=="CAUSE_CONFIRMED_TAG_ORDER_RETAINED_WHEEL_NOT_YET_ADMITTED", "CAUSE_BINDING")
     raw_row, repaired_row=evidence["observed"]
@@ -285,6 +293,13 @@ def execute():
     with lock.open("rb") as guard:
         fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
         need(shutil.disk_usage(base).free>=12*1024**3,"INITIAL_DISK_FLOOR")
+        scratch=base/"pillow-wheel-retained-app-20261203"
+        need(not os.path.lexists(scratch),"ATTEMPT_EXISTS_NO_REPLAY")
+        scratch.mkdir(mode=0o700)
+        ctl.write_once(scratch/"reserved.json",json.dumps({"operation":OP,"wheel_sha256":repaired_row["sha256"]}).encode())
+        runner=Run(scratch,ctl.write_once,review)
+        ACTIVE_STAGE="native_and_archive_custody"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         status=serial.raw(installed/"vcpkg/status",8*1024**2)
         prep.verify_native_status(status,serial.parse_status)
         need(json.loads(serial.raw(journal/"native-exit.json",65536))["exit"]==0,"SERIAL_EXIT")
@@ -315,6 +330,9 @@ def execute():
         for row in rows:
             boot.verify_body(base/"archives"/row["filename"],row)
             ops.verify_staged_archive(base/"archives"/row["filename"],row,reviewed["archives"][row["filename"]])
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"PASS"},sort_keys=True),flush=True)
+        ACTIVE_STAGE="prior_journal_custody"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         prior=ctl.private(base/"pillow-wheel-app-20261202")
         prior_logs=ctl.private(prior/"logs")
         reservation=json.loads(rd.read(prior/"reserved.json",65536,True))
@@ -351,6 +369,9 @@ def execute():
                  json.loads(rd.read(retained_logs/(label+".exit.json"),65536,True))=={"exit":0,"failure":None},"GCC_STAGE")
         need(not (retained/"complete.json").exists() and not (retained/"app").exists() and
              not any((retained_logs/(x+".issued.json")).exists() for x in ("app_venv","app_install")),"GCC_APP_STATE")
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"PASS"},sort_keys=True),flush=True)
+        ACTIVE_STAGE="retained_wheel_validation"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         raw=retained_body(ctl.private(retained/"raw-wheel"),raw_row,rd.read)
         wheel=retained_body(ctl.private(retained/"repaired"),repaired_row,rd.read)
         need(prep.native_projection_plan(retained/"native")==projected,"RETAINED_PROJECTION")
@@ -369,11 +390,6 @@ def execute():
         measured=verify_repaired_wheel(wheel,notice)
         need(all(measured[k]==repaired_row[k] for k in ("filename","bytes","sha256")),"RETAINED_WHEEL_RECEIPT")
         print(json.dumps({"operation":OP,"stage":"retained_wheel_validation","status":"PASS"},sort_keys=True),flush=True)
-        scratch=base/"pillow-wheel-retained-app-20261203"
-        need(not os.path.lexists(scratch),"ATTEMPT_EXISTS_NO_REPLAY")
-        scratch.mkdir(mode=0o700)
-        ctl.write_once(scratch/"reserved.json",json.dumps({"operation":OP,"wheel_sha256":measured["sha256"]}).encode())
-        runner=Run(scratch,ctl.write_once,review)
         for n in ("home","tmp","app-house"):
             (scratch/n).mkdir(mode=0o700)
         env={"PATH":"/usr/bin:/bin","HOME":str(scratch/"home"),"TMPDIR":str(scratch/"tmp"),
@@ -388,6 +404,8 @@ def execute():
         pip_row=profile["pip"]
         pip=base/"archives"/pip_row["filename"]
         stage.file_digest(pip,pip_row)
+        ACTIVE_STAGE="wheel_admission_and_lock"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         new_lock,new_profile,new_review=ctl.bind_wheel(wheel,measured,original_lock,profile,reviewed,prep,ops,stage)
         runtime_lock=scratch/"application.lock"
         ctl.write_once(runtime_lock,new_lock)
@@ -397,23 +415,28 @@ def execute():
             dst=app_house/row["filename"]
             copy_body(src,dst,row["sha256"],rd.read,128*1024**2)
             ops.verify_staged_archive(dst,row,new_review["archives"][row["filename"]])
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"PASS"},sort_keys=True),flush=True)
         app_py,app_inv=make_venv("app",scratch/"app",runtime,pip,pip_row,runner,env,stage)
         stage.validate_inventory(app_inv("pip_inventory"),[],builder.PIP_META)
         report=scratch/"app"/"pip-report.json"
         commands=stage.pip_arguments(app_py,app_house,runtime_lock,report)
         runner.run("app_resolve",commands["dry_run"],scratch/"app",env,180)
+        ACTIVE_STAGE="app_resolution_identity"
         stage.validate_resolution(json.loads(rd.read(report,8*1024**2,True)),new_profile["wheels"],app_house)
         runner.run("app_install",commands["install"],scratch/"app",env,180)
         runner.run("app_check",commands["check"],scratch/"app",env,60)
         stage.validate_inventory(app_inv("full_inventory"),new_profile["wheels"],builder.PIP_META)
         out=runner.run("pillow_runtime",[app_py,"-I","-B","-c",FEATURE_PROBE],scratch/"app",env,60)
         need(out.decode().strip()=="C5_SOURCE_PILLOW_FEATURES_AND_BROTLI_OK","PILLOW_RUNTIME")
+        ACTIVE_STAGE="final_native_and_wheel_preservation"
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"START"},sort_keys=True),flush=True)
         need(prep.native_projection_plan(prefix)==projected and
              serial.raw(installed/"vcpkg/status",8*1024**2)==status and
              serial.installed_witness(installed,serial.HELPER_PATCHED)[0]==before,"ORIGINAL_DRIFT")
         serial.verify_cache(native/"downloads")
         need(retained_body(ctl.private(retained/"raw-wheel"),raw_row,rd.read)==raw and
              retained_body(ctl.private(retained/"repaired"),repaired_row,rd.read)==wheel,"RETAINED_WHEEL_DRIFT")
+        print(json.dumps({"operation":OP,"stage":ACTIVE_STAGE,"status":"PASS"},sort_keys=True),flush=True)
         result={"operation":OP,"status":"WHEEL_AND_LOCKED_PYTHON_GRAPH_PASS",
                 "scope":"PRIVATE_COMPILED_INPUTS_ONLY","historical_macro_rights":"UNRESOLVED",
                 "wheel":measured,"retained_wheel_reused":True,"build_repeated":False,
