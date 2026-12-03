@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203",
+  "status": "APPROVED_SINGLE_OWNER_LOCAL_O1_EXECUTION",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "fc38d99467fef704a05fb115af8db4171cb5f4d2",
+    "anchor": "3-december-2026--owner-approves-one-exact-o1-baseline-execution"
+  },
+  "owner_instruction": "I approve one owner-local O1 benchmark execution against detached candidate d2b788ff, according to the published exact measurement binding. Authorise the reviewed activation-only controller projection, guarded launcher and exact source-only retrieval if required. Retain the 45-minute limit, 108-investigation maximum, fresh syntax and environment admission, all security, licensing and acceptance requirements. No dependency acquisition, reinstallation, CI, replay or product promotion. Maintain R0.",
+  "held_binding": {
+    "path": "docs/P4_O1_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "391d77b43c4e83e103160fc09287bc83adfb321b"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "candidate_tree": "766e26e308c4fa0d8968e33a75b263bdebea0f72",
+  "candidate_files": 2019,
+  "worker_file": "qa/o1_measurement/held_o1_baseline.py",
+  "worker_blob": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad",
+  "controller_file": "qa/o1_measurement/held_o1_controller.py",
+  "controller_blob": "dda697938c506bedcba8781eb869110f6370837d",
+  "attempt": 1,
+  "max_runs": 108,
+  "max_seconds": 2700,
+  "activation_projection": {
+    "path": "tools/o1_active_controller.py",
+    "changes": [
+      "HELD = True -> HELD = False",
+      "ACTIVATION = None -> exact activation path and blob SHA"
+    ],
+    "other_changes": 0
+  },
+  "source_retrieval": {
+    "allowed": "Only exact missing candidate and/or product commit in one Windows Git fetch after confirmed missing object witness and write-once reservation; no tracking-ref update, tags, submodules, lazy fetch, maintenance or FETCH_HEAD write. No fetch on corrupt/incomplete present tree."
+  },
+  "local_scope": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID 1000",
+    "stage": "o1-baseline-20261203",
+    "launcher_stage": "o1-launch-20261203",
+    "windows_reservation": "PilotODIN-DevBridge-v2/o1-baseline-invocation-20261203",
+    "fresh_syntax": "Compile exact held worker and activated controller under retained CPython 3.11.18 without importing product or writing bytecode; repeat source preflight after optional fetch.",
+    "canonical_source_view": "Private view of exact activation and 8 pinned helper blobs read from Git objects, .git read-only pointer to verified ordinary checkout; no owner checkout alteration or credentials transfer. Existing controller verifies both complete source trees and retained WSL environment before workload."
+  },
+  "output": "Sanitised bounded local terminal summary and aggregate metrics derived from digest-bound private complete/profile receipts; no GitHub publication, raw rows, private paths or logs.",
+  "recovery": "One invocation, stop on any failed gate, uncertain fetch or execution; preserve reservation, all logs and scratch. No replay.",
+  "acceptance_credit": 0,
+  "source_credit": 0,
+  "R0": true
+}
