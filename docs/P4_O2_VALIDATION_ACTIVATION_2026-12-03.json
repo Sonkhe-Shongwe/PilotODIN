@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-VALIDATION-20261203",
+  "status": "APPROVED_SINGLE_OWNER_LOCAL_O2_VALIDATION",
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "candidate_tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "binding": {
+    "path": "docs/P4_O2_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "f6a54f7e9234cbf6397ce59876b93022199a26e3"
+  },
+  "selector": {
+    "path": "docs/P4_O2_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "a51213e98498e4913a33920133bba63360974455"
+  },
+  "worker": {
+    "path": "tools/o2_held_validation_worker.py",
+    "blob_sha": "5ec81c52eff77ed8c6e87e747bc0505d90f2ccaf"
+  },
+  "held_controller": {
+    "path": "tools/o2_held_validation_controller.py",
+    "blob_sha": "11535c6b2f73ba09d626949fcf87f1d900244865"
+  },
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "f231222110d3d6fc4be10e17ec5c0290916eb44d",
+    "anchor": "3-december-2026--owner-approves-one-exact-o2-validation-invocation"
+  },
+  "owner_instruction": "I approve one exact owner-local O2 validation-only invocation against unchanged detached candidate 2d97de5a, according to the published validation binding. Authorise the reviewed activation-only projection, guarded launcher and exact source-only retrieval if required. Retain the 45-minute limit, 136 test cases, 24 expected subtests, fresh syntax and environment admission, security, licensing and preservation requirements. No dependency acquisition, reinstallation, benchmark execution, CI, replay or product promotion. Maintain R0.",
+  "attempt": 1,
+  "max_seconds": 2700,
+  "counts": {
+    "import_parity": 75,
+    "quality_transactions": 29,
+    "persistent_analytics": 32
+  },
+  "expected_subtests": {
+    "import_parity": 0,
+    "quality_transactions": 0,
+    "persistent_analytics": 24
+  },
+  "expected_total": 136,
+  "benchmark_runs": 0,
+  "scope": "One exact owner-local validation-only invocation with fresh admission and preservation; no replay or benchmark.",
+  "watchdog": "Controller soft deadline 2640 seconds, hard supervision at 2700; asynchronous alarm unwinds existing bounded-command child cleanup. Timeout is terminal STOP; preserve records; no assumption of child settlement or preservation if hard timeout.",
+  "retrieval": "Exact missing candidate/product source commit IDs only; no dependencies or implicit fetch.",
+  "recovery": "No replay; preserve all journals; bounded terminal receipt and failure stage/test identity; no promotion or additional execution."
+}
