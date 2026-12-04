@@ -59,12 +59,11 @@ function priorSnapshot(temp){
 let stage="entry",scratch=null,prior=null,temp=null;
 try{
  emit("OPERATION",OP);
- // Execution gate intentionally absent in this preparation. A later authorised binding is required.
+ // One owner-approved exact IPD-1 invocation.
  need(process.platform==="win32"&&process.arch==="x64"&&process.argv.length===6&&process.argv[2]==="--one-use"&&process.argv.slice(3).every(x=>/^[a-f0-9]{40}$/.test(x)),"OWNER_BINDING");
  const [expectedHead,workerBlob,witnessBlob]=process.argv.slice(3);
  stage="authority";
- // This file is deliberately disarmed until a separate approved binding changes this exact literal.
- need(false,"IPD1_EXECUTION_NOT_AUTHORISED");
+ need(workerBlob==="9db15856d22f492f159b360e88c1700ffd792a14"&&witnessBlob==="720d2f3ebc96cef43a333155f4d43a6be90bd8ab","IPD1_EXECUTION_BINDING");
  stage="repository";
  need(same(gitText(["rev-parse","--show-toplevel"]),ROOT),"REPOSITORY_ROOT");
  need(/^(https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)Sonkhe-Shongwe\/PilotODIN(?:\.git)?$/i.test(gitText(["remote","get-url","origin"])),"REPOSITORY_ORIGIN");

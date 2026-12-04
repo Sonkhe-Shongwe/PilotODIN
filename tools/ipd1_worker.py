@@ -148,8 +148,8 @@ def prior_snapshot(base):
         out.append((str(i),sha(regular(q,CAP))))
     return out
 def main():
-    # Preparation only: the distinct execution binding must arm this gate too.
-    need(False,"IPD1_EXECUTION_NOT_AUTHORISED")
+    # One exact approved IPD-1 owner invocation; exclusive marker prevents replay.
+    need(len(sys.argv)==3 and sys.argv[2]=="720d2f3ebc96cef43a333155f4d43a6be90bd8ab","IPD1_EXECUTION_BINDING")
     need(len(sys.argv)==3 and os.getuid()!=0 and platform.system()=="Linux","WORKER_ARGUMENTS")
     win=P(sys.argv[1]).resolve(strict=True)
     need(win.name=="PilotODIN-IPD-1-20261204","WINDOWS_SCRATCH")
