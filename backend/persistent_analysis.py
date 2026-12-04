@@ -16,6 +16,7 @@ except ImportError:
 PREFIX = 'Deterministic: '
 TOOL = 'verified_analysis'
 TOOL_VERSION = 'verified-analysis.v1'
+EXPANDED_TOOL_VERSION = 'verified-analysis.v2'
 MAX_PLAN_BYTES = 16384
 MAX_SECONDS = 60
 
@@ -24,12 +25,21 @@ def requested(objective):
     return isinstance(objective, str) and objective.startswith(PREFIX)
 
 
+def tool_version(plan):
+    return EXPANDED_TOOL_VERSION if plan.kind in aa.EXPANDED_KINDS else TOOL_VERSION
+
+
 def proposal(plan, objective, ordinal):
     step = plan.steps[ordinal]
-    return {'intent':'run_tool','tool':TOOL,
+    p = {'intent':'run_tool','tool':TOOL,
             'columns':[c for c in (step.measure,step.group_by) if c is not None],
             'reason':'Execute a verified deterministic analytical step.',
             'objective':objective,'plan':json.loads(aa.canonical(asdict(plan))), 'ordinal':ordinal}
+    # v1 journal proposals must remain byte/shape compatible. Only new kinds
+    # bind the expanded receipt version in their persisted plan.
+    if plan.kind in aa.EXPANDED_KINDS:
+        p['tool_version'] = EXPANDED_TOOL_VERSION
+    return p
 
 
 def prepare(objective, frame):
@@ -93,7 +103,7 @@ def _prior(con, row, plan, journal, scope):
         aa.require(s['status']=='completed' and isinstance(s['evidence_id'],str),'JOURNAL_STATUS')
         e=con.execute('SELECT * FROM evidence_v1 WHERE id=?',(s['evidence_id'],)).fetchone()
         aa.require(e is not None and e['investigation_id']==row['investigation_id'] and
-                   e['operation']==TOOL and e['tool_version']==TOOL_VERSION and e['status']=='completed' and
+                   e['operation']==TOOL and e['tool_version']==tool_version(plan) and e['status']=='completed' and
                    e['dataset_version']==scope.version and e['execution_key']==s['id'] and
                    len(e['params'].encode())<=MAX_PLAN_BYTES and json.loads(e['params'])==asdict(plan.steps[n]) and
                    len(e['result'].encode())<=aa.MAX_RESULT_BYTES,'RECEIPT_SCOPE')
@@ -136,7 +146,7 @@ def advance(run_id, *, storage, quality, lifecycle, deadline, clock=time.monoton
         aa.require(n<len(plan.steps) and n<row['max_steps'],'STEP_BUDGET')
         if clock()>=deadline:return _stop(storage,run_id,'DEADLINE')
         step=plan.steps[n]
-        result=aa.checked(step,verified_answers.answer(frame,scope.version,scope.project_id,step.question))
+        result=aa.checked(step,aa.execute_step(frame,scope,step))
         item=_payload(scope,plan,n,result)
         all_evidence=[*prior,item]
         aa.require(len(aa.canonical(all_evidence))<=aa.MAX_RESULT_BYTES,'EVIDENCE_LIMIT')
@@ -157,7 +167,7 @@ def advance(run_id, *, storage, quality, lifecycle, deadline, clock=time.monoton
             con.execute('''INSERT INTO evidence_v1
                 (id,investigation_id,operation,params,result,dataset_version,tool_version,status,created_at,execution_key)
                 VALUES (?,?,?,?,?,?,?,?,?,?)''',(eid,row['investigation_id'],TOOL,aa.canonical(asdict(step)).decode(),
-                aa.canonical(item).decode(),scope.version,TOOL_VERSION,'completed',now,sid))
+                aa.canonical(item).decode(),scope.version,tool_version(plan),'completed',now,sid))
             changed=con.execute("UPDATE odin_run_steps SET status='completed',evidence_id=? WHERE id=? AND status='proposed'",(eid,sid))
             aa.require(changed.rowcount==1,'STEP_OWNERSHIP')
             con.execute("UPDATE investigations_v1 SET status='needs_review',updated_at=? WHERE id=?",(now,row['investigation_id']))

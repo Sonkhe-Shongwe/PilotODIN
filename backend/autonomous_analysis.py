@@ -12,9 +12,9 @@ import re
 
 import pandas as pd
 try:
-    from . import verified_answers
+    from . import analytics, verified_answers
 except ImportError:
-    import verified_answers
+    import analytics, verified_answers
 
 MAX_STEPS = 8
 MAX_RESULT_BYTES = 65536
@@ -23,6 +23,9 @@ MISSING = re.compile(rf'investigate (?:whether|if) missing {FIELD} values are as
 COMPARE = re.compile(rf'investigate (?:the )?(median|mean|average|sum|total|min|minimum|max|maximum) of {FIELD} across {FIELD} groups', re.I)
 RATE = re.compile(rf'investigate (?:the )?(?:rate|percentage) of {FIELD} = {FIELD} using both all and labelled rows', re.I)
 ALIASES = {'average':'mean','total':'sum','minimum':'min','maximum':'max'}
+DISTRIBUTION = re.compile(rf'investigate (?:the )?numeric distribution of {FIELD}', re.I)
+RELATIONSHIP = re.compile(rf'investigate (pearson|spearman) correlation between {FIELD} and {FIELD}', re.I)
+EXPANDED_KINDS = frozenset({'numeric_distribution', 'pairwise_relationship'})
 
 
 class Refused(ValueError):
@@ -48,6 +51,12 @@ class Step:
     group_by: str | None = None
     label: str | None = None
     denominator: str | None = None
+
+
+@dataclass(frozen=True)
+class RelationshipStep(Step):
+    # New plan type only. Do not add fields to v1 Step/asdict receipts.
+    method: str = ''
 
 
 @dataclass(frozen=True)
@@ -86,7 +95,57 @@ def compile_objective(objective, frame):
             Step('missingness',f'Why are values missing in "{measure}"?',measure),
             Step('rate',f'Percentage of all rows with "{measure}" = "{label}"',measure,label=label,denominator='all_rows'),
             Step('rate',f'Percentage of labelled "{measure}" equal "{label}"',measure,label=label,denominator='labelled')))
+    match = DISTRIBUTION.fullmatch(q)
+    if match:
+        measure = match[1]
+        require(measure in frame and _numeric(frame, measure), 'NUMERIC_MEASURE')
+        return Plan('numeric_distribution', (overview,
+            Step('numeric_distribution', q, measure)))
+    match = RELATIONSHIP.fullmatch(q)
+    if match:
+        method, measure, other = match.groups()
+        require(measure in frame and other in frame and measure != other, 'COLUMN_SCOPE')
+        require(all(_numeric(frame, c) and not c.lower().endswith(('id','key','code','number'))
+                    for c in (measure, other)), 'CORRELATION_FIELDS')
+        return Plan('pairwise_relationship', (overview,
+            RelationshipStep('pairwise_correlation', q, measure, other, method=method.lower())))
     raise Refused('CLARIFY_OR_UNSUPPORTED')
+
+
+def _numeric(frame, column):
+    return pd.api.types.is_numeric_dtype(frame[column]) and not pd.api.types.is_bool_dtype(frame[column])
+
+
+def execute_step(frame, scope, step):
+    """Reuse existing registry/calculators on the caller-owned DATA frame."""
+    if step.operation == 'numeric_distribution':
+        require(step.measure in frame and _numeric(frame, step.measure), 'NUMERIC_MEASURE')
+        raw = analytics.investigate(frame, scope.version, 'numeric_distribution', step.measure)
+        require(raw.get('operation') == step.operation and raw.get('version') == scope.version
+                and raw.get('column') == step.measure, 'DISTRIBUTION_SCOPE')
+        n = raw['count']
+        require(count(n) and 0 < n <= len(frame), 'DISTRIBUTION_COUNT')
+        return {'analysis': {'operation': step.operation, 'measure': step.measure},
+                'facts': {**{k: raw[k] for k in ('min','q1','median','q3','max','mean','outliers_by_iqr')},
+                          'matching_rows': len(frame), 'usable_rows': n, 'excluded_rows': len(frame)-n}}
+    if step.operation == 'pairwise_correlation':
+        require(isinstance(step, RelationshipStep) and step.method in ('pearson','spearman')
+                and step.measure != step.group_by and all(c in frame and _numeric(frame, c)
+                and not c.lower().endswith(('id','key','code','number'))
+                for c in (step.measure,step.group_by)), 'CORRELATION_FIELDS')
+        columns = [step.measure, step.group_by]
+        raw = analytics.correlation(frame[columns], scope.version, step.method)
+        require(raw.get('version') == scope.version and raw.get('method') == step.method
+                and raw.get('columns') == columns, 'CORRELATION_SCOPE')
+        cells = [c for c in raw['cells'] if c['x'] == columns[0] and c['y'] == columns[1]]
+        require(len(cells) == 1, 'CORRELATION_CELL')
+        n, r = cells[0]['n'], cells[0]['r']
+        require(count(n) and n <= len(frame), 'CORRELATION_COUNT')
+        return {'analysis': {'operation': step.operation, 'measure': step.measure,
+                             'group_by': step.group_by, 'method': step.method},
+                'facts': {'r': r, 'matching_rows': len(frame), 'usable_pairs': n,
+                          'excluded_rows': len(frame)-n}}
+    return verified_answers.answer(frame, scope.version, scope.project_id, step.question)
 
 
 def canonical(value):
@@ -119,6 +178,26 @@ def checked(step, result):
     if step.operation == 'overview':
         require(a=={'operation':'overview'} and set(f)=={'rows','columns','missing_cells','exact_duplicate_rows'} and
                 all(count(v) for v in f.values()) and f['exact_duplicate_rows']<=f['rows'] and f['missing_cells']<=f['rows']*f['columns'], 'OVERVIEW_FACTS')
+    elif step.operation == 'numeric_distribution':
+        require(a=={'operation':step.operation,'measure':step.measure}
+                and set(f)=={'min','q1','median','q3','max','mean','outliers_by_iqr',
+                             'matching_rows','usable_rows','excluded_rows'}, 'DISTRIBUTION_FACTS')
+        require(all(count(f[k]) for k in ('matching_rows','usable_rows','excluded_rows','outliers_by_iqr'))
+                and 0<f['usable_rows']<=f['matching_rows']
+                and f['usable_rows']+f['excluded_rows']==f['matching_rows']
+                and f['outliers_by_iqr']<=f['usable_rows']
+                and all(number(f[k]) for k in ('min','q1','median','q3','max','mean'))
+                and f['min']<=f['q1']<=f['median']<=f['q3']<=f['max']
+                and f['min']<=f['mean']<=f['max'], 'DISTRIBUTION_VALUES')
+    elif step.operation == 'pairwise_correlation':
+        require(isinstance(step, RelationshipStep) and a=={'operation':step.operation,
+                'measure':step.measure,'group_by':step.group_by,'method':step.method}
+                and step.method in ('pearson','spearman')
+                and set(f)=={'r','matching_rows','usable_pairs','excluded_rows'}
+                and all(count(f[k]) for k in ('matching_rows','usable_pairs','excluded_rows'))
+                and f['usable_pairs']+f['excluded_rows']==f['matching_rows']
+                and (f['r'] is None or (f['usable_pairs']>=3 and number(f['r']) and -1<=f['r']<=1)),
+                'CORRELATION_FACTS')
     else:
         expected={'operation':step.operation,'measure':step.measure,'group_by':step.group_by,
                   'filter_column':step.measure if step.operation=='rate' else None,
@@ -152,7 +231,9 @@ def coverage(plan, evidence):
     require(len(evidence)==len(plan.steps),'INCOMPLETE')
     facts=[e['facts'] for e in evidence]
     rows=facts[0]['rows']
-    if plan.kind=='denominator_comparison':
+    if plan.kind in EXPANDED_KINDS:
+        require(len(facts)==2 and facts[1]['matching_rows']==rows, 'ROW_COVERAGE')
+    elif plan.kind=='denominator_comparison':
         missing,all_rows,labelled=facts[1:]
         require(missing['missing_rows']<=rows and all_rows['denominator']==rows and
                 labelled['denominator']==rows-missing['missing_rows'] and all_rows['positives']==labelled['positives'], 'DENOMINATOR_COVERAGE')
@@ -202,7 +283,7 @@ def investigate(frame, scope, objective, *, current, admitted, cancelled, before
         if stop: return stopped(stop)
         if ordinal>=max_steps: return stopped('STEP_BUDGET')
         try:
-            receipt=checked(step,verified_answers.answer(frame,scope.version,scope.project_id,step.question))
+            receipt=checked(step,execute_step(frame,scope,step))
             payload={'scope':asdict(scope),'objective_kind':kind,'ordinal':ordinal,**receipt}
             raw=canonical(payload)
             item={**payload,'evidence_id':hashlib.sha256(raw).hexdigest()}
