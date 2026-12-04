@@ -79,7 +79,7 @@ def report_ready_product(product):
     return product
 
 
-def test_owned_http_completion_and_report_exclusion(report_ready_product,monkeypatch):
+def test_owned_http_completion_and_verified_report_admission(report_ready_product,monkeypatch):
     client,c,owner,_=report_ready_product
     pid,inv=create(client)
     original=Path(storage.get_project(pid)['dataset_path'])
@@ -108,10 +108,26 @@ def test_owned_http_completion_and_report_exclusion(report_ready_product,monkeyp
     assert original.read_bytes()==before and quality.current_version(pid)==0
     options=client.get(f'/api/projects/{pid}/report-evidence')
     assert options.status_code==200,options.text
-    assert not set(by_id).intersection(x['id'] for x in options.json())
-    bad=next(iter(by_id))
-    assert client.get(f'/api/projects/{pid}/report-evidence/{bad}/preview').status_code==403
-    assert client.post(f'/api/projects/{pid}/reports',json={'title':'Generated','narrative':'','evidence_ids':[bad]}).status_code==403
+    assert set(by_id) <= {x['id'] for x in options.json()}
+    good=run['steps'][-1]['evidence_id']
+    assert client.get(f'/api/projects/{pid}/report-evidence/{good}/preview').status_code==200
+    saved=client.post(f'/api/projects/{pid}/reports',json={'title':'Generated verified','narrative':'','evidence_ids':[good]})
+    assert saved.status_code==201,saved.text
+    frozen=saved.json()
+    assert frozen['evidence'][0]['result']['data'][0]['Percentage (%)']==100
+    bad=run['steps'][0]['evidence_id']
+    with storage.connect() as con:
+        original_result=con.execute('SELECT result FROM evidence_v1 WHERE id=?',(bad,)).fetchone()[0]
+        con.execute('UPDATE evidence_v1 SET result=? WHERE id=?',('{}',bad))
+    try:
+        assert client.get(f'/api/projects/{pid}/report-evidence/{bad}/preview').status_code==403
+        assert client.post(f'/api/projects/{pid}/reports',json={'title':'Generated','narrative':'','evidence_ids':[bad]}).status_code==403
+        assert client.get(f'/api/projects/{pid}/report-evidence/{good}/preview').status_code==403
+        reread=client.get(f"/api/reports/{frozen['id']}").json()
+        assert reread['content_sha256']==frozen['content_sha256'] and reread['evidence']==frozen['evidence']
+    finally:
+        with storage.connect() as con:
+            con.execute('UPDATE evidence_v1 SET result=? WHERE id=?',(original_result,bad))
     manual=client.post(f'/api/investigations/{inv}/runs',json={'operation':'overview','params':{},'expected_version':0})
     assert manual.status_code==200,manual.text
     manual_id=next(a['id'] for a in manual.json()['artifacts'] if a['operation']=='overview')

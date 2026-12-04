@@ -401,7 +401,7 @@ export function ReportWorkspace({projectId,availableEvidence=[],defaultTitle='In
    setSelected(ids=>{const from=ids.indexOf(id);const to=from+by;if(from<0||to<0||to>=ids.length)return ids;
      const ordered=[...ids];[ordered[from],ordered[to]]=[ordered[to],ordered[from]];return ordered;});
  }
- const availableMap=new Map<string,EvidenceOption>([...projectEvidence,...availableEvidence].map(e=>[e.id,e] as const));
+ const availableMap=new Map<string,EvidenceOption>([...projectEvidence,...availableEvidence.filter(e=>e.operation!=='verified_analysis')].map(e=>[e.id,e] as const));
  const options=[...availableMap.values()].slice(0,150);
  const savedIds=opened?.evidence.map(e=>e.id)??[];
  const hasDraftChanges=!!opened&&(title!==opened.title||narrative!==opened.narrative||selected.length!==savedIds.length||selected.some((id,index)=>id!==savedIds[index]));

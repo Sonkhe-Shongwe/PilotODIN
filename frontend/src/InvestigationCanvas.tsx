@@ -142,7 +142,7 @@ function VerifiedFacts({artifact}:{artifact:CanvasArtifact}){
   {op==='pairwise_correlation'&&<p>Pairwise complete observations only. An unavailable coefficient is not zero; insufficient pairs, constant values or an undefined calculation can prevent a result. Correlation is not causation or prediction.</p>}
   {op==='numeric_distribution'&&<p>Missing and non-finite values are excluded. Statistical outliers are not necessarily errors and have not been removed.</p>}
   {op==='missingness'&&<p>Missingness alone cannot identify its cause.</p>}
-  <p>Descriptive step evidence only; review the investigation status for completeness. Report export remains unsupported for this evidence type.</p>
+  <p>Descriptive step evidence only; review the investigation status for completeness. Eligible completed steps can be selected in Report after backend receipt verification; unsupported or unverified evidence stays excluded.</p>
   <details><summary>Original evidence JSON</summary><pre className="ud-evidence-details">{JSON.stringify(r.facts,null,2)}</pre></details>
  </>;
 }

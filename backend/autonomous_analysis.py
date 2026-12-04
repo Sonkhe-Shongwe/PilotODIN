@@ -69,12 +69,18 @@ def compile_objective(objective, frame):
     require(type(objective) is str and 0 < len(objective) <= 900, 'OBJECTIVE_LIMIT')
     require(isinstance(frame, pd.DataFrame) and 0 < len(frame.columns) <= 100 and
             frame.columns.is_unique and all(type(c) is str and 0 < len(c) <= 200 for c in frame.columns), 'SCHEMA')
+    return _objective_plan(objective, lambda c: c in frame, lambda c: _numeric(frame,c))
+
+
+def _objective_plan(objective, has_column, numeric):
+    """Shared grammar; only compile_objective admits live dataset types."""
+    require(type(objective) is str and 0 < len(objective) <= 900, 'OBJECTIVE_LIMIT')
     q = objective.strip().rstrip('?.').strip()
     overview = Step('overview','What is the dataset overview?')
     match = MISSING.fullmatch(q)
     if match:
         measure, group = match.groups()
-        require(measure in frame and group in frame and measure != group, 'COLUMN_SCOPE')
+        require(has_column(measure) and has_column(group) and measure != group, 'COLUMN_SCOPE')
         return Plan('missingness_association', (overview,
             Step('missingness',f'Why are values missing in "{measure}"?',measure),
             Step('grouped_missingness',f'Compare missing values for "{measure}" by "{group}"',measure,group)))
@@ -82,15 +88,15 @@ def compile_objective(objective, frame):
     if match:
         op, measure, group = match.groups()
         op = ALIASES.get(op.lower(),op.lower())
-        require(measure in frame and group in frame and measure != group, 'COLUMN_SCOPE')
-        require(pd.api.types.is_numeric_dtype(frame[measure]) and not pd.api.types.is_bool_dtype(frame[measure]), 'NUMERIC_MEASURE')
+        require(has_column(measure) and has_column(group) and measure != group, 'COLUMN_SCOPE')
+        require(numeric(measure), 'NUMERIC_MEASURE')
         return Plan('group_comparison',(overview,
             Step(op,f'{op} of "{measure}"',measure),
             Step(op,f'{op} of "{measure}" by "{group}"',measure,group)))
     match = RATE.fullmatch(q)
     if match:
         measure,label=match.groups()
-        require(measure in frame,'COLUMN_SCOPE')
+        require(has_column(measure),'COLUMN_SCOPE')
         return Plan('denominator_comparison',(overview,
             Step('missingness',f'Why are values missing in "{measure}"?',measure),
             Step('rate',f'Percentage of all rows with "{measure}" = "{label}"',measure,label=label,denominator='all_rows'),
@@ -98,14 +104,14 @@ def compile_objective(objective, frame):
     match = DISTRIBUTION.fullmatch(q)
     if match:
         measure = match[1]
-        require(measure in frame and _numeric(frame, measure), 'NUMERIC_MEASURE')
+        require(has_column(measure) and numeric(measure), 'NUMERIC_MEASURE')
         return Plan('numeric_distribution', (overview,
             Step('numeric_distribution', q, measure)))
     match = RELATIONSHIP.fullmatch(q)
     if match:
         method, measure, other = match.groups()
-        require(measure in frame and other in frame and measure != other, 'COLUMN_SCOPE')
-        require(all(_numeric(frame, c) and not c.lower().endswith(('id','key','code','number'))
+        require(has_column(measure) and has_column(other) and measure != other, 'COLUMN_SCOPE')
+        require(all(numeric(c) and not c.lower().endswith(('id','key','code','number'))
                     for c in (measure, other)), 'CORRELATION_FIELDS')
         return Plan('pairwise_relationship', (overview,
             RelationshipStep('pairwise_correlation', q, measure, other, method=method.lower())))

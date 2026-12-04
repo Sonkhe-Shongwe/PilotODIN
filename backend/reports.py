@@ -21,9 +21,9 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable, KeepTogether, CondPageBreak
 
 try:
-    from . import quality, storage, report_charts, project_lifecycle
+    from . import quality, storage, report_charts, project_lifecycle, dai_report_evidence
 except ImportError:
-    import quality, storage, report_charts, project_lifecycle
+    import quality, storage, report_charts, project_lifecycle, dai_report_evidence
 
 MAX_EVIDENCE = 15
 MAX_SNAPSHOT = 130_000
@@ -408,6 +408,16 @@ def _collect(con: sqlite3.Connection, pid: str, title: str, narrative: str, evid
             'result':json.loads(row['result']), 'tool_version':row['tool_version'],
             'computed_at':row['created_at']
         }
+    verified_ids = con.execute(f'''SELECT e.id FROM evidence_v1 e
+        JOIN investigations_v1 i ON e.investigation_id=i.id
+        WHERE e.id IN ({placeholders}) AND i.project_id=? AND e.operation='verified_analysis' ''',
+        (*evidence_ids,pid)).fetchall()
+    for row in verified_ids:
+        try:
+            art=dai_report_evidence.project(con,pid,row['id'])
+        except (ValueError,TypeError,KeyError,OverflowError,RecursionError) as exc:
+            raise ReportError('Evidence is missing, unverified or belongs to another project',403) from exc
+        lookup[row['id']]=art
     saved_rows = con.execute(f'''SELECT * FROM explore_snapshots_v1
         WHERE id IN ({placeholders}) AND project_id=?''',(*evidence_ids,pid)).fetchall()
     for row in saved_rows:
@@ -503,10 +513,23 @@ def evidence_options(project_id: str):
         raise ReportError('Project does not exist',404)
     current=quality.current_version(project_id)
     with storage.connect() as con:
+        con.execute('BEGIN')
         rows=con.execute("""SELECT e.id, e.operation, e.params, e.dataset_version,
             e.created_at, i.objective FROM evidence_v1 e JOIN investigations_v1 i
             ON i.id=e.investigation_id WHERE i.project_id=? AND e.status='completed' AND e.operation!='verified_analysis'
             ORDER BY e.created_at DESC,e.rowid DESC LIMIT 100""",(project_id,)).fetchall()
+        verified_ids=con.execute("""SELECT e.id FROM evidence_v1 e JOIN investigations_v1 i
+            ON i.id=e.investigation_id WHERE i.project_id=? AND e.operation='verified_analysis'
+            AND e.status='completed' ORDER BY e.created_at DESC,e.rowid DESC LIMIT 100""",(project_id,)).fetchall()
+        verified=[]
+        for row in verified_ids:
+            try:
+                art=dai_report_evidence.project(con,project_id,row['id'])
+                if len(json.dumps(art,ensure_ascii=False,allow_nan=False).encode('utf-8'))>MAX_SNAPSHOT:
+                    continue
+            except (ValueError,TypeError,KeyError,OverflowError,RecursionError):
+                continue
+            verified.append(art)
         snapshots=con.execute("""SELECT * FROM explore_snapshots_v1
             WHERE project_id=?
             ORDER BY created_at DESC,rowid DESC LIMIT 50""",(project_id,)).fetchall()
@@ -521,6 +544,12 @@ def evidence_options(project_id: str):
     options=[{'id':r['id'],'operation':r['operation'],'params':json.loads(r['params']),
               'version':r['dataset_version'],'stale':r['dataset_version']!=current,
               'objective':r['objective'],'created_at':r['created_at'],'source':'investigation'} for r in rows]
+    for art in verified:
+        options.append({'id':art['id'],'operation':art['operation'],'params':{
+            'operation':art['params']['operation'],'coverage':art['result']['summary']['Investigation coverage'],
+            'measure':art['params'].get('measure'),'step':art['result']['summary']['Step number']},
+            'version':art['dataset_version'],'stale':art['dataset_version']!=current,
+            'objective':art['objective'],'created_at':art['computed_at'],'source':'verified_deterministic'})
     # Only offer snapshots that can *actually* become verified report exhibits.
     # Old result-only snapshots stay readable in Explore, but their settings
     # were never cryptographically bound to the computed values.
@@ -579,6 +608,7 @@ def evidence_preview(project_id: str, evidence_id: str):
     if storage.get_project(project_id) is None:
         raise ReportError('Project does not exist', 404)
     with storage.connect() as con:
+        con.execute('BEGIN')
         canonical, _ = _collect(con, project_id, 'Evidence preview', '', [evidence_id])
     artifact = json.loads(canonical)['evidence'][0]
     result = artifact.get('result', {})
@@ -714,6 +744,8 @@ def _exhibit_with_disclosure(artifact: dict):
             table_rows=[[_display_value(row.get("label")),_display_value(row.get("value"))] for row in group_data[:50]]
         else:
             keys=list(group_data[0])[:5]
+            if operation=='verified_analysis' and 'Group' in keys:
+                keys=['Group',*[k for k in keys if k!='Group']]
             table_head=[_display_label(k) for k in keys]
             table_rows=[[_display_value(row.get(k)) for k in keys] for row in group_data[:40] if isinstance(row,dict)]
     elif isinstance(result.get("findings"),list):
