@@ -1,8 +1,8 @@
 # PilotODIN | Package B durable data integrity implementation specification
 
-**CURRENT | Live reference.** Consult the [current handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) for changing source status and next action, and the [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) for acceptance. [Continuation protocol](./CONTINUATION_PROTOCOL_CURRENT.md). Historical evidence below is not a current work order.
+**Technical reference; scoped source closed.** Current source status and next action belong only to [live state](../CONTINUATION_STATE.json), acceptance to [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), recovery to [continuation v2](./continuation/PROTOCOL.md). The original technical contract and historical evidence remain; no work or execution authority follows from this reference.
 
-Current work: [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md). Latest engineering receipts: [B5 evidence ledger](./PILOTODIN_PACKAGE_B5_EVIDENCE_2026-11-24.md). [Documentation audit](./DOCUMENTATION_AUDIT_B5_CONTINUITY_2026-11-24.md). **Package B SOURCE CLOSED.** [Closure audit](./DOCUMENTATION_AUDIT_PACKAGE_B_SOURCE_CLOSURE_2026-11-24.md); final exact evidence in B5 ledger; not physical acceptance.
+Historical compatibility navigation: [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md). Latest engineering receipts: [B5 evidence ledger](./PILOTODIN_PACKAGE_B5_EVIDENCE_2026-11-24.md). [Documentation audit](./DOCUMENTATION_AUDIT_B5_CONTINUITY_2026-11-24.md). **Package B SOURCE CLOSED.** [Closure audit](./DOCUMENTATION_AUDIT_PACKAGE_B_SOURCE_CLOSURE_2026-11-24.md); final exact evidence in B5 ledger; not physical acceptance.
 
 [Current compact migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) | [Migration audit](./DOCUMENTATION_AUDIT_B4_MIGRATION_2026-11-24.md) | [Complete prior document and dated receipts at immutable source](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/39b8e5f8286f6b17122ddd0f9d1e72f31d87ff44/docs/PILOTODIN_PACKAGE_B_DURABLE_DATA_INTEGRITY_SPEC_2026-11-24.md). Historical records below are not competing instructions.
 

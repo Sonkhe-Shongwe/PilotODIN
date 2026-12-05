@@ -3,7 +3,29 @@ import {readFileSync, realpathSync, statSync} from "node:fs";
 import {dirname, resolve, relative, isAbsolute} from "node:path";
 import {fileURLToPath} from "node:url";
 
-function validateState(s,scoreText,hasPath){
+// Exact live Git fingerprints are checked only when the caller supplies a
+// trusted, complete tree at the observed HEAD. Historical refs are intentionally
+// excluded; their pinned bytes must be recovered at their historical identity.
+function validateLiveReferences(s,blobForPath){
+  const errors=[];
+  const refs=[
+    ...(s.task?.read??[]),
+    s.context?.protocol,
+    s.phase?.official_score_projection?.owner,
+    s.task?.delivery_reform?.directive,
+    s.task?.delivery_reform?.roadmap,
+    s.task?.documentation_audit
+  ];
+  for(const ref of refs){
+    if(!ref||typeof ref.path!=="string"||!(/^[0-9a-f]{40}$/).test(ref.blob_sha??"")){
+      errors.push("Missing or malformed live reference");continue;
+    }
+    if(blobForPath(ref.path)!==ref.blob_sha)errors.push("Live fingerprint mismatch: "+ref.path);
+  }
+  return errors;
+}
+
+function validateState(s,scoreText,hasPath,blobForPath){
   const errors=[];
   const need=(ok,msg)=>{if(!ok)errors.push(msg)};
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
@@ -69,6 +91,7 @@ function validateState(s,scoreText,hasPath){
     }
     walk(s);
     for(const path of s.context.archive.paths)need(safePath(path)&&hasPath(path),"Missing compatibility path: "+path);
+    if(typeof blobForPath==="function")errors.push(...validateLiveReferences(s,blobForPath));
   }catch(e){errors.push("Malformed state structure: "+String(e.message))}
   return errors;
 }
@@ -89,11 +112,11 @@ function recoveryDecision(o){
   return "MANUAL_REVIEW";
 }
 
-function selfTests(s,scoreText,hasPath){
+function selfTests(s,scoreText,hasPath,blobForPath){
   const results=[];
   const clone=x=>JSON.parse(JSON.stringify(x));
   const check=(label,ok)=>results.push({label,pass:!!ok});
-  check("migrated state validates",validateState(s,scoreText,hasPath).length===0);
+  check("migrated state validates",validateState(s,scoreText,hasPath,blobForPath).length===0);
   // The integrated baseline can have no qualifying CI records. Seed an
   // independent, valid synthetic record only for negative run-ID tests.
   const runFixture=clone(s);
@@ -121,6 +144,23 @@ function selfTests(s,scoreText,hasPath){
     ["terminal CI listed pending",x=>x.pending_runs.push({run_id:123,sha:x.product.sha,status:"SUCCESS",scope:"fixture"})]
   ];
   for(const [label,mutate,useRunFixture] of mutations){const v=clone(useRunFixture?runFixture:s);mutate(v);check(label,validateState(v,scoreText,hasPath).length>0)}
+  // Connector/tree-backed checks are separate from filesystem-only CLI checks.
+  if(typeof blobForPath==="function"){
+    const stale=x=>{x.blob_sha="0".repeat(40)};
+    const checks=[
+      ["stale active task pin",x=>stale(x.task.read[0])],
+      ["stale live protocol pin",x=>stale(x.context.protocol)],
+      ["stale scorecard fingerprint",x=>stale(x.phase.official_score_projection.owner)],
+      ["stale current directive pin",x=>stale(x.task.delivery_reform.directive)],
+      ["stale current roadmap pin",x=>stale(x.task.delivery_reform.roadmap)],
+      ["stale current audit pin",x=>stale(x.task.documentation_audit)]
+    ];
+    check("exact live references validate",validateLiveReferences(s,blobForPath).length===0);
+    for(const [label,mutate] of checks){
+      const fixture=clone(s);mutate(fixture);
+      check(label,validateLiveReferences(fixture,blobForPath).length>0);
+    }
+  }
   const scenarios=[
     [{operation:"PREPARED",expectedParentMatches:true},"RESUME_PREPARED"],
     [{matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"],
@@ -139,7 +179,7 @@ function selfTests(s,scoreText,hasPath){
   return results;
 }
 
-export {validateState, recoveryDecision, selfTests};
+export {validateState, validateLiveReferences, recoveryDecision, selfTests};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
@@ -151,7 +191,7 @@ function main(){
   const score=read("docs/PROJECT_STATUS_CURRENT.md",2097152);
   const errors=validateState(s,score,exists);
   if(errors.length){console.error(errors.join("\n"));process.exitCode=1;return}
-  console.log("STATE_STRUCTURE_OK (not live Git/CI, approval or acceptance proof)");
+  console.log("STATE_STRUCTURE_OK (filesystem-only; exact Git fingerprints require a trusted HEAD tree; not CI, approval or acceptance proof)");
   if(args[0]==="--self-test"){const results=selfTests(s,score,exists);for(const r of results)console.log((r.pass?"PASS ":"FAIL ")+r.label);console.log(results.filter(r=>r.pass).length+"/"+results.length+" pure checks");if(results.some(r=>!r.pass))process.exitCode=1}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{main()}catch(e){console.error("CONTINUATION_VALIDATION_FAILED: "+e.message);process.exitCode=1}}

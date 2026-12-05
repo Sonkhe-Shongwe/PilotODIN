@@ -92,3 +92,60 @@ Comparable provisional re-assessment (same baseline 0–4 rubric, not inflated t
 | Weighted score | 55% | 77.5% | At least 90% in every dimension remains a target, not achieved |
 
 Keep this assessment scoped; 4/4 is required by the adopted rubric to exceed 90%. Do not change scales or grant credit merely because new documents exist. Do not turn document health into a blocker on product work beyond material continuity defects; apply remaining checks alongside authorised delivery. The cloud-first engineering directive remains adopted; no workflow dispatch or automatic scheduling, no application code changes, no new spend or acceptance credit. The M1 correction is still held pending explicit scoped resumption.
+
+
+## Round 3 | Source, evidence and recovery reconciliation
+
+Owner requested continued documentation health improvement. Reviewed live parent `1f2f12a39a44fe454e0da33676c12258b8b5082b` and original master attachments; documentation/validator only, no application code, dependency, workflow activation, owner-device operation or acceptance change.
+
+### Source and evidence checks
+
+- Current Live Dev source confirms the recorded failure: launcher selects backend.server_entry:owned_app (runner blob 7f730fdba29d8d4d561042c270fe596903a36268); factory blob 096a3dd850db944ea57f2fd44c2854bbd3247e69 wraps legacy main.app; main blob 910a00f927c24d8a75c8d57100997c9beb1fd2f9 and autonomy blob ac0483a7d0b0fe0362fb6b741f39020f45d7a1b9 confirm the missing owned supervisor and separate owned inference policy conflict. resource_session blob a3379f85993a73f2960430396a67e0c053277721 confirms route/lifetime differences. All nine issued M1 launcher/dependency source pins still match. No new source execution.
+- Reopened manual M1 result and integration review, DAI-3 validation/promotion, IPD-1 R3 and dependency-repair receipts. Available owner screenshots corroborate five startup stages/READY, six rows/four fields/two missing/91.7% completeness, saved v0 investigation and supervisor refusal; zero evidence before run; duplicates/report/export/restart remain unverified. Screenshot SHA-256 identifiers (owner-held images, not uploaded to GitHub): startup d85c574d4cf0ff1f805ca53684e9538a008cbb78e3a7150b2dacb7013f8301f8; profile 2834a10c14443773ce8170b13ff479b6a29eaa08db80ecb3aa90760ff7f47a79; investigation 377545689e0794043a9d8d1cdd70da89ac75a1f05038394ce4459d4855470c18; refusal 14a4860f6974e23ea500f6a0c9506b86878ee962d26cced9660e170a26eb38b8. Separately inspected attached synthetic CSV SHA-256 4034c56c5cfe8aa97cdf0cff69ac462552f717cd858a742c7469429030b5ac61 (matches the recorded IPD-1 fixture hash); not an independent runtime byte-readback. Repair remains owner-reported metadata result, not independent installed-file inspection.
+- Exact recursive tree comparison against integrated product `2ffb55d74973ba49357744a3fab4c84053622deb`: all 737 existing backend/frontend/tests/src-tauri/workflow paths match (591 source/test paths plus 146 workflow paths); four retained fixture additions (backend/m1_demo_contract.py, backend/m1_live_dev.py, frontend/scripts/m1-live-dev.mjs, tests/test_m1_demo_contract.py). Those additions are pre-existing, not a new product promotion or executable grant. Product baseline, official 14/20 and source 15/17 remain unchanged.
+- Direct GitHub run metadata and artifact listings reviewed:
+
+| Run | Provider conclusion | Artifact listing count |
+| --- | --- | ---: |
+| 46651037780 | success | 0 |
+| 46661771261 | failure | 0 |
+| 46665468469 | failure | 0 |
+| 46437622460 | failure | 0 |
+| 46427483652 | failure | 0 |
+| 44838416004 | failure | 0 |
+| 45342345634 | failure | 0 |
+| 43427707718 | success | 0 |
+| 43439284563 | success | 0 |
+
+All terminal attempt 1; provider failures remain failures. Empty artifact listings do not prove that original artifacts were never produced, deleted, or are absent from private custody. No raw artifact bodies independently retrieved. Owner-reported and scoped composite passes do not rewrite provider conclusions. Current evidence integrity cannot receive full credit.
+
+- Five individually reviewed workflow provider registrations report active: live-dev-smoke (394377707), live-dev-backend-tests (395010626), frontend-compile (393236463), build-e-verification (393218260), c5-functional-source-regression-once (434130216). The last has literal false job guard at feature-branch HEAD despite provider active registration. The bulk workflows endpoint was not allowed by the connector; do not infer actual enabled/trigger scope for other definitions. No workflows edited or activated; existing directive and R0/billing review requirements remain.
+
+### Requirement trace and active-document consistency
+
+Reopened all three provided original DOCX files, including the 22 October master, earlier experience blueprint and 24 October status/roadmap. Existing roadmap now covers all 18 numbered master sections and both appendices with maintained navigation, delivery boundaries, 34 E/W scenario IDs and J1–J4. Original full wording and REQUIRED/TARGET/EXISTING/MEASURED/OPEN GATE/EXCLUDED distinctions remain normative. Separately owner-held 27 November Rev 1.1 amendment/Rev 2.0/recovery guide are evidenced by prior receipt but their exact bytes were not available here. Do not award comprehensive requirements or amendment verification. Prior rationalisation proposal remains an immutable dated proposal; later owner decision adopted A1–A4/A6, deferred A5, R03.3 model-neutral only; original thresholds, outcomes and points unchanged. Older Package A/B status headers and 3 December intelligence status now explicitly dated or historical; current DAI integration and M1 refusal clearly routed. No technical contract, historical test outcome or owner acceptance changed. State halt wording aligned with its actual current_scope, old wording recoverable; current knowledge pins refreshed.
+
+### Continuation and custody
+
+Verified 14 previous chained state snapshots by exact commit/blob, 55 explicitly named archived fields, separate original compaction snapshot and all six pre-migration documents. All 90 detached commit objects remained preserved (full 90/90 retrieval was demonstrated in round 2). This is not a durable full-history or binary backup guarantee. Compacted 30 explicitly consumed terminal authority records only (no uncertain/reconcile-before-retry true record), retaining status, no-replay marker and exact historical pointer. All 39 round-3 archived fields resolve in prior state `da19f4640f7c98feb8e1e0d9da56b5777d895f87` at parent; product, phase, current operation, unresolved risks, pending lists, all detached refs, active restricted authority, forbidden/guard/ordinary/preparation policy, consumed count and latest M1/repair records preserved. No change in approval or settlement. State reduced from 193,258 to 180510 bytes, initial baseline 254,330; compact startup projection measured 12,388 bytes before final audit pointer update (scope defined in protocol). Read the live state once and use scoped projection/section reads; all relevant exact approval/pin fields must still be inspected before execution. Cold connector reconstruction is not independent fresh-agent or owner-machine recovery.
+
+Existing read-only validator extended with optional trusted HEAD tree fingerprint checks; no network/subprocess/write behavior added, CLI still filesystem-only. Actual exact source pure validation passed, 38/38 pure self-tests passed (31 existing + exact live reference positive and six stale-pin negatives); 10 live reference occurrences across eight unique paths match. 542 relative link occurrences in 14 core/affected documents, including directory target, and 156 section-link occurrences checked across core and 17 additional target documents; zero missing. The current audit section is added in this checkpoint and its pin/anchor must be verified before publication. No comprehensive external-link audit, real Node filesystem command, new CI or actual independent session test.
+
+### Provisional health reassessment
+
+Same retained 0–4 scale, 4/4 only for demonstrated scope. Full credit for accuracy/consistency is limited to the current active outcome and reviewed governing/conditional records, not every historical document. Conciseness is assessed against the current measurable compact read budget, archive recovery and three successive state-size reductions, not every possible future task.
+
+| Dimension | Previous /4 | Round 3 /4 | Remaining limit |
+| --- | ---: | ---: | --- |
+| Accuracy/source alignment | 3 | 4 | Active supervisor/source/receipt claims matched; broader historical claims not certified |
+| Consistency | 3 | 4 | Active routing and reviewed conditional labels aligned, historical authority clearly separated |
+| Continuation readiness | 3 | 3 | Real Node filesystem CLI and independent fresh-agent recovery remain unverified |
+| Maintainability | 3 | 3 | Demonstrate ongoing maintenance at actual engineering checkpoints |
+| Evidence integrity | 3 | 3 | Raw owner-local evidence and hosted artifact bodies not accessible |
+| Requirements traceability | 3 | 3 | 20/20 original sections/appendices plus 34/34 scenarios and four journeys; later owner-held amendment bytes absent |
+| Discoverability | 4 | 4 | Reviewed local links, anchors and live pins verified |
+| Conciseness | 3 | 4 | Compact scoped startup and safely reduced state, all relevant safeguards retained |
+| Historical preservation | 3 | 3 | Current retrieval and archive chain proven; complete independent artifact/restore and long-term custody not proven |
+| Weighted total | 77.5% | 87.5% | All-dimensions >=90% not achieved |
+
+Retain limitations and avoid artificially inflating health or using it as a new product gate. The next engineering outcome is unchanged and held pending explicit scoped resumption. No new application, test, workflow, installer, dependency or model changes; validator is documentation tooling only. No dispatch or charge incurred by this audit.
