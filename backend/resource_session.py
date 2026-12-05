@@ -326,3 +326,171 @@ def compose_owned_desktop(bootstrap, build_server):
         build_app=lambda c,a:main.build_owned_app(c,a,insight),
         build_server=build_server,demand=demand)
     return session
+
+
+# Ordinary browser Live Dev only. Retain the legacy routes and their existing
+# controls; exclude legacy heavy work for the complete owned worker lifetime.
+# No native/model adapter, new runtime or client-provided mode is introduced.
+class _LiveDevBinding:
+    _PASSIVE = frozenset({
+        ("GET", "/api/health"),
+        ("GET", "/api/projects"),
+        ("GET", "/api/projects/{project_id}/investigations"),
+        ("GET", "/api/investigations/{investigation_id}"),
+        ("GET", "/api/investigations/{investigation_id}/autonomy"),
+        ("POST", "/api/investigations/{investigation_id}/autonomy/cancel"),
+        ("GET", "/api/resource/status"),
+        ("GET", "/api/ai/settings"),
+        ("GET", "/api/projects/deletion-capability"),
+    })
+    _HANDOFF = frozenset({
+        ("POST", "/api/investigations/{investigation_id}/autonomy/start"),
+        ("POST", "/api/investigations/{investigation_id}/autonomy/resume"),
+    })
+
+    def __init__(self, coordinator, owner, autonomy_module, storage):
+        import anyio
+        self.coordinator = coordinator
+        self.autonomy = owner
+        self._module = autonomy_module
+        self._storage = storage
+        self._lock = anyio.Lock()
+        self._legacy = 0
+        self._handoff = False
+        self._stopping = False
+
+    def _legacy_worker_busy(self):
+        # No new legacy handoff can enter during the async admission lock.
+        # Never hold the worker lock across database I/O.
+        with self._module._LOCK:
+            if self._module._ACTIVE:
+                return True
+        with self._storage.connect() as con:
+            return bool(con.execute("SELECT 1 FROM experiments WHERE status IN ('queued','running') LIMIT 1").fetchone()
+                        or con.execute("SELECT 1 FROM odin_runs WHERE status IN ('queued','waiting_for_resources','running') LIMIT 1").fetchone())
+
+    def route(self, key, original):
+        import anyio
+        from starlette.responses import JSONResponse
+        from .resource_autonomy import LaunchRefused
+
+        async def refuse(scope, receive, send, message):
+            await JSONResponse({"detail": message}, status_code=409,
+                               headers={"Cache-Control": "no-store"})(scope, receive, send)
+
+        async def dispatch(scope, receive, send):
+            if "pilotodin.owned_session" in scope:
+                raise RuntimeError("Duplicate Live Dev ownership")
+            if key in self._PASSIVE:
+                return await original(scope, receive, send)
+            mode = None
+            refusal = None
+            # Reaping may wait on the SQLite settlement witness. Do not hold
+            # the event loop in it or abandon it on client cancellation.
+            async with self._lock:
+                with anyio.CancelScope(shield=True):
+                    if self._stopping or self._handoff:
+                        refusal = "Investigation supervisor is busy or stopping"
+                    elif not await anyio.to_thread.run_sync(self.autonomy.reap) or self.coordinator.status()["active"]:
+                        refusal = "Finish or cancel the deterministic investigation before other work"
+                    else:
+                        deterministic = False
+                        if key in self._HANDOFF:
+                            try:
+                                deterministic = await anyio.to_thread.run_sync(
+                                    lambda: self._module.live_dev_deterministic(
+                                        scope["path_params"]["investigation_id"], resume=key[1].endswith("/resume")))
+                            except LaunchRefused as exc:
+                                refusal = str(exc)
+                        if refusal is None:
+                            if deterministic:
+                                if self._legacy or await anyio.to_thread.run_sync(self._legacy_worker_busy):
+                                    refusal = "Finish active workspace work before starting a deterministic investigation"
+                                else:
+                                    self._handoff = True
+                                    mode = "owned"
+                            else:
+                                self._legacy += 1
+                                mode = "legacy"
+            if refusal is not None:
+                return await refuse(scope, receive, send, refusal)
+            # Original full ASGI call includes background work and streaming
+            # finalizers. The owner remains active after a 202 until reaped.
+            try:
+                if mode == "owned":
+                    scope = dict(scope)
+                    scope["pilotodin.owned_session"] = self
+                await original(scope, receive, send)
+            finally:
+                with anyio.CancelScope(shield=True):
+                    async with self._lock:
+                        if mode == "owned":
+                            self._handoff = False
+                        else:
+                            self._legacy -= 1
+
+        return dispatch
+
+    async def shutdown(self):
+        import anyio
+        with anyio.CancelScope(shield=True):
+            async with self._lock:
+                self._stopping = True
+                self.autonomy.stop_admission()
+                self.coordinator.begin_shutdown()
+                if self._handoff or self._legacy:
+                    raise RuntimeError("Live Dev request settlement unknown")
+            if (not await anyio.to_thread.run_sync(lambda: self.autonomy.drain(5))
+                    or self.coordinator.status()["active"]):
+                raise RuntimeError("Live Dev deterministic worker settlement unknown")
+
+
+def bind_live_dev_routes(source, autonomy_module, storage, resource_policy):
+    """One deterministic supervisor per admitted ordinary serving lifetime."""
+    from contextlib import asynccontextmanager
+    from copy import copy
+    from fastapi import FastAPI
+    from fastapi.routing import APIRoute
+    from .resource_routes import ROUTES
+    from .resource_autonomy import AutonomyStages
+
+    def no_model(_):
+        raise RuntimeError("Live Dev deterministic supervisor cannot invoke a planner")
+
+    coordinator = Coordinator(lambda: resource_policy.read_policy()["mode"],
+                              lambda: resource_policy.memory_status()["available_bytes"])
+    owner = autonomy_module.OwnedAutonomy(AutonomyStages(coordinator, no_model), deterministic_only=True)
+    binding = _LiveDevBinding(coordinator, owner, autonomy_module, storage)
+    original_lifespan = source.router.lifespan_context
+
+    @asynccontextmanager
+    async def lifespan(application):
+        async with original_lifespan(application):
+            try:
+                yield
+            finally:
+                await binding.shutdown()
+
+    target = FastAPI(title=source.title, version=source.version, description=source.description,
+                     docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan,
+                     exception_handlers=dict(source.exception_handlers))
+    target.user_middleware = list(source.user_middleware)
+    observed = set()
+    for original in source.router.routes:
+        if not isinstance(original, APIRoute):
+            if original.path.startswith("/api/"):
+                raise RuntimeError("Unclassified Live Dev ASGI route")
+            target.router.routes.append(original)
+            continue
+        if len(original.methods) != 1:
+            raise RuntimeError("Unexpected Live Dev route methods")
+        key = (next(iter(original.methods)), original.path)
+        if key in observed or key not in ROUTES or original.endpoint.__name__ != ROUTES[key].endpoint:
+            raise RuntimeError("Live Dev route inventory changed")
+        observed.add(key)
+        route = copy(original)
+        route.app = binding.route(key, original.app)
+        target.router.routes.append(route)
+    if observed != set(ROUTES):
+        raise RuntimeError("Incomplete Live Dev route inventory")
+    return target

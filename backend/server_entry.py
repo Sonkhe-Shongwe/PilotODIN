@@ -219,4 +219,8 @@ def owned_app():
     os.environ["PILOTODIN_HOME"] = str(owned)
     configure_process_scratch(owned)
     from backend.main import app
+    if mode == "dev" and os.environ.get("PILOTODIN_HOSTED_NATIVE_AUTH") is None:
+        from backend import autonomy, storage, resource_policy
+        from backend.resource_session import bind_live_dev_routes
+        app = bind_live_dev_routes(app, autonomy, storage, resource_policy)
     return RequestGuard(app, trust)

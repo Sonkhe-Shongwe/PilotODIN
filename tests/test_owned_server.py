@@ -739,5 +739,270 @@ class C3RequestTrustTests(unittest.TestCase):
                 server_entry.owned_app()
 
 
+
+class M1OrdinaryLiveDevTests(unittest.TestCase):
+    def test_real_dev_factory_deterministic_journey_and_reopen(self):
+        # Fresh, disposable checkout-shaped source root: use the real factory,
+        # actual workspace admission and process lock, no owner workspace.
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            checkout = Path(tmp).resolve()
+            target = checkout / "backend"
+            target.mkdir()
+            for path in (ROOT / "backend").glob("*.py"):
+                shutil.copy2(path, target / path.name)
+            env = {k:v for k,v in os.environ.items()
+                   if not k.startswith("PILOTODIN_") and k not in ("PYTHONPATH", "PYTHONHOME")}
+            env.update(PILOTODIN_SERVER_MODE="dev",
+                       PILOTODIN_HOME=str(checkout / ".pilotodin-dev-data"),
+                       PILOTODIN_DEV_CAPABILITY="a"*64, PILOTODIN_DEV_PORT="8000",
+                       PILOTODIN_DEV_ORIGIN="http://127.0.0.1:5173")
+            common = r'''
+import json, threading, time
+from pathlib import Path
+from fastapi.testclient import TestClient
+from backend.server_entry import owned_app
+app=owned_app()
+from backend import autonomy, main, storage, quality, persistent_analysis as pa
+from backend.m1_demo_contract import RAW
+from backend.resource_admission import GIB
+main.resource_policy.memory_status=lambda: {"available_bytes":3*GIB}
+main.ai_provider.offline_inference_enabled=lambda:False
+def forbid(*args,**kwargs):
+    raise AssertionError("Model transport forbidden")
+autonomy.default_planner=forbid
+main.ai_provider.respond=forbid
+main.ai_provider._call_provider=forbid
+main.ai_provider._call_ollama=forbid
+autonomy.bundled_inference.generate=forbid
+def client():
+    return TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",50000),
+                      headers={"X-PilotODIN-Dev-Capability":"a"*64})
+def ok(r,code=200):
+    assert r.status_code==code,(r.status_code,r.text[:400])
+    return r.json()
+def route(inv,suffix=""):
+    return "/api/investigations/"+inv+"/autonomy"+suffix
+def create(c,pid,objective):
+    return ok(c.post("/api/projects/"+pid+"/investigations",json={"objective":objective}),201)["id"]
+def terminal(c,inv,expected):
+    deadline=time.monotonic()+15
+    while time.monotonic()<deadline:
+        run=ok(c.get(route(inv)))
+        if run and run["status"]==expected:
+            return run
+        if run and run["status"] in ("failed","needs_review","stale","ready_for_review","cancelled","interrupted"):
+            raise AssertionError(run)
+        time.sleep(.03)
+    raise AssertionError("run did not settle")
+def after_reap(c,path):
+    deadline=time.monotonic()+10
+    while time.monotonic()<deadline:
+        r=c.get(path)
+        if r.status_code!=409:
+            return r
+        time.sleep(.03)
+    raise AssertionError("owner not reaped")
+'''
+            # Only one lifespan per process, and an explicit missing-token probe.
+            first = common + r'''
+with client() as c:
+    from fastapi.testclient import TestClient
+    unauth=TestClient(app,base_url="http://127.0.0.1:8000",client=("127.0.0.1",50001))
+    try:
+        assert unauth.get("/api/projects").status_code==401
+    finally:
+        unauth.close()
+    assert ok(c.get("/api/projects/deletion-capability"))=={"available":True}
+    pid=ok(c.post("/api/projects",files={"file":("retail.csv",RAW,"text/csv")}),201)["id"]
+    source=Path(storage.get_project(pid)["dataset_path"])
+    assert source.read_bytes()==RAW and quality.current_version(pid)==0
+    model=create(c,pid,"Investigate sales")
+    assert c.post(route(model,"/start"),json={"max_steps":5}).status_code==409
+    assert ok(c.get(route(model))) is None
+    objective='Deterministic: Investigate the median of "Sales" across "Region" groups'
+    inv=create(c,pid,objective)
+    # A real legacy upload request owns its entire ASGI lifetime, not just
+    # its response headers. The deterministic handoff must refuse during it.
+    from concurrent.futures import ThreadPoolExecutor
+    import anyio
+    from starlette.datastructures import UploadFile as StarletteUploadFile
+    uploading,upload_release=threading.Event(),threading.Event()
+    read_upload=StarletteUploadFile.read
+    async def hold_upload(self,*args,**kwargs):
+        # Pause inside the actual admitted request without blocking its ASGI
+        # event loop. A synchronous Event.wait here invalidates concurrency.
+        if self.filename=="legacy.csv":
+            uploading.set()
+            assert await anyio.to_thread.run_sync(upload_release.wait,10), "legacy upload pause timeout"
+        return await read_upload(self,*args,**kwargs)
+    StarletteUploadFile.read=hold_upload
+    try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future=pool.submit(lambda: c.post("/api/projects",files={"file":("legacy.csv",RAW,"text/csv")}))
+            try:
+                assert uploading.wait(5), "legacy upload never reached admitted read"
+                assert not future.done(), "legacy upload settled before overlap"
+                conflict=c.post(route(inv,"/start"),json={"max_steps":5})
+                assert conflict.status_code==409,(conflict.status_code,conflict.text[:400])
+                assert not future.done(), "legacy upload settled before refusal"
+                assert ok(c.get(route(inv))) is None
+                assert not future.done(), "legacy upload settled before state check"
+            finally:
+                upload_release.set()
+            other=ok(future.result(timeout=15),201)["id"]
+    finally:
+        StarletteUploadFile.read=read_upload
+    entered,release=threading.Event(),threading.Event()
+    real=pa.advance
+    def pause(*args,**kwargs):
+        entered.set()
+        assert release.wait(10),"worker pause timeout"
+        return real(*args,**kwargs)
+    pa.advance=pause
+    try:
+        ok(c.post(route(inv,"/start"),json={"max_steps":5}),202)
+        assert entered.wait(5)
+        assert c.post(route(inv,"/start"),json={"max_steps":5}).status_code==409
+        assert c.post("/api/projects",files={"file":("blocked.csv",RAW,"text/csv")}).status_code==409
+        assert ok(c.get(route(inv)))["status"]=="running"
+        assert ok(c.post(route(inv,"/cancel")))["status"]=="cancelled"
+        assert ok(c.get("/api/investigations/"+inv))["artifacts"]==[]
+    finally:
+        release.set()
+        pa.advance=real
+    after_reap(c,"/api/projects/"+pid+"/deletion-impact?expected_revision=0").raise_for_status()
+    good=create(c,pid,objective)
+    ident=ok(c.post(route(good,"/start"),json={"max_steps":5}),202)["id"]
+    run=terminal(c,good,"ready_for_review")
+    assert run["id"]==ident and len(run["steps"])==3
+    artifacts=ok(c.get("/api/investigations/"+good))["artifacts"]
+    by_id={e["id"]:e for e in artifacts}
+    assert len(by_id)==3 and set(by_id)=={s["evidence_id"] for s in run["steps"]}
+    assert all(s["status"]=="completed" for s in run["steps"])
+    overall=by_id[run["steps"][1]["evidence_id"]]["result"]["facts"]
+    assert overall=={"value":300,"matching_rows":6,"usable_rows":5,"excluded_rows":1},overall
+    grouped=by_id[run["steps"][2]["evidence_id"]]["result"]["facts"]
+    assert {g["group"]:g["value"] for g in grouped["groups"]}=={"Gauteng":150,"Mpumalanga":350,"Limpopo":10000}
+    assert next(g for g in grouped["groups"] if g["group"]=="Limpopo")["excluded_rows"]==1
+    assert grouped["blank_group"]["value"] is None and grouped["blank_group"]["matching_rows"]==0
+    evidence=[s["evidence_id"] for s in run["steps"]]
+    after_reap(c,"/api/projects/"+pid+"/report-evidence").raise_for_status()
+    report=ok(c.post("/api/projects/"+pid+"/reports",json={"title":"Verified M1","narrative":"","evidence_ids":evidence}),201)
+    rid=report["id"]
+    assert report["revision"]==1
+    reread=ok(c.get("/api/reports/"+rid+"?revision=1"))
+    assert reread["content_sha256"]==report["content_sha256"]
+    assert reread["evidence"]==report["evidence"]
+    assert [e["id"] for e in report["evidence"]]==evidence
+    assert report["dataset_versions"]==[0]
+    assert report["evidence"][1]["result"]["summary"]["Result"]==300
+    rows=report["evidence"][2]["result"]["data"]
+    assert {row["Group"]:row["Result"] for row in rows}=={
+        "Value: Gauteng":150,"Value: Mpumalanga":350,"Value: Limpopo":10000,
+        "(Blank grouping value)":"Unavailable"}
+    import re, html
+    import pypdfium2
+    for kind in ("html","pdf"):
+        r=c.get("/api/reports/"+rid+"/export/"+kind+"?revision=1")
+        assert r.status_code==200,r.text[:200]
+        assert "_rev1."+kind in r.headers["Content-Disposition"]
+        assert r.content.startswith(b"%PDF" if kind=="pdf" else b"<!")
+        if kind=="html":
+            text=html.unescape(re.sub(r"<[^>]*>"," ",r.text))
+        else:
+            pdf=pypdfium2.PdfDocument(r.content)
+            pages=[]
+            try:
+                for index in range(len(pdf)):
+                    page=pdf[index]
+                    try:
+                        tp=page.get_textpage()
+                        try:
+                            pages.append(tp.get_text_range())
+                        finally:
+                            tp.close()
+                    finally:
+                        page.close()
+            finally:
+                pdf.close()
+            text=" ".join(pages)
+        flat=" ".join(text.split())
+        assert rid in re.sub(r"\s+","",flat) and report["content_sha256"] in re.sub(r"\s+","",flat)
+        assert "Revision 1" in flat and "Verified M1" in flat
+        assert re.search(r"\bResult\s+300(?:\.0+)?\b",flat), (kind,"overall result")
+        for label, value in (("Value: Gauteng",150),("Value: Mpumalanga",350),("Value: Limpopo",10000)):
+            # A grouped result must occur in its own displayed row, not
+            # merely anywhere in the document (hashes can contain digits).
+            tail=flat.split(label,1)
+            assert len(tail)==2,(kind,label)
+            row=re.split(r"Value: |\(Blank grouping value\)",tail[1],maxsplit=1)[0]
+            assert re.search(r"(?<![\d.])"+str(value)+r"(?:\.0+)?(?![\d.])",row),(kind,label)
+        assert re.search(r"\(Blank grouping value\).*?Unavailable",flat),(kind,"blank group")
+    # Deletion remains an actual existing isolated Live Dev feature.
+    # Delete only the extra generated legacy-upload project.
+    impact=ok(c.get("/api/projects/"+other+"/deletion-impact?expected_revision=0"))
+    assert impact["deletion_available"],impact
+    ok(c.post("/api/projects/delete",json={"confirmation":"DELETE","projects":[{
+        "id":other,"name":impact["name"],"expected_revision":impact["revision"],
+        "linked_sqlite_rows":impact["linked_sqlite_rows"]}]}))
+    assert storage.get_project(other) is None
+    assert source.read_bytes()==RAW and quality.current_version(pid)==0
+    assert not autonomy._ACTIVE
+    # Arrange shutdown during a real DATA advance. The admitted first
+    # callback may settle; the stopping coordinator must deny the next.
+    from backend.resource_admission import Coordinator
+    stopping=threading.Event()
+    advancing=threading.Event()
+    begin=Coordinator.begin_shutdown
+    def signal_shutdown(self):
+        begin(self)
+        stopping.set()
+    def wait_shutdown(*args,**kwargs):
+        advancing.set()
+        assert stopping.wait(10),"shutdown was not signalled"
+        return real(*args,**kwargs)
+    Coordinator.begin_shutdown=signal_shutdown
+    pa.advance=wait_shutdown
+    shutdown_inv=create(c,pid,objective)
+    shutdown_run=ok(c.post(route(shutdown_inv,"/start"),json={"max_steps":5}),202)["id"]
+    assert advancing.wait(5)
+# Genuine lifespan exit, bounded join and durable settlement.
+assert not autonomy._ACTIVE
+settled=autonomy.for_investigation(shutdown_inv)
+assert settled["id"]==shutdown_run and settled["status"]=="interrupted",settled
+assert [s["status"] for s in settled["steps"]]==["completed","proposed"]
+assert source.read_bytes()==RAW and quality.current_version(pid)==0
+Path("reopen-receipt.json").write_text(json.dumps({"pid":pid,"rid":rid,"sha":report["content_sha256"],
+    "inv":shutdown_inv,"run":shutdown_run,"first":settled["steps"][0]["evidence_id"]}))
+'''
+            second = common + r'''
+with client() as c:
+    receipt=json.loads(Path("reopen-receipt.json").read_text())
+    report=ok(c.get("/api/reports/"+receipt["rid"]+"?revision=1"))
+    assert report["content_sha256"]==receipt["sha"] and report["revision"]==1
+    assert quality.current_version(receipt["pid"])==0
+    assert Path(storage.get_project(receipt["pid"])["dataset_path"]).read_bytes()==RAW
+    assert not autonomy._ACTIVE
+    inv=receipt["inv"]
+    interrupted=ok(c.get(route(inv)))
+    assert interrupted["id"]==receipt["run"] and interrupted["status"]=="interrupted"
+    assert interrupted["steps"][0]["evidence_id"]==receipt["first"]
+    resumed=ok(c.post(route(inv,"/resume")),202)
+    assert resumed["id"]==receipt["run"]
+    final=terminal(c,inv,"ready_for_review")
+    assert len(final["steps"])==3 and final["steps"][0]["evidence_id"]==receipt["first"]
+    assert len({s["evidence_id"] for s in final["steps"]})==3
+    after_reap(c,"/api/projects/"+receipt["pid"]+"/report-evidence").raise_for_status()
+    assert not autonomy._ACTIVE
+    assert quality.current_version(receipt["pid"])==0
+    assert Path(storage.get_project(receipt["pid"])["dataset_path"]).read_bytes()==RAW
+'''
+            for stage, code in (("connected",first),("reopen",second)):
+                result=subprocess.run([sys.executable,"-B","-c",code],cwd=checkout,
+                                      env=env,capture_output=True,text=True,timeout=90)
+                self.assertEqual(result.returncode,0,stage+": "+result.stderr[-6000:])
+
+
 if __name__ == "__main__":
     unittest.main()

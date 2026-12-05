@@ -316,7 +316,7 @@ def _owned_finish_step(run_id, sid, state, outcome, reason):
         return True
 
 
-def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None, *, retain_thread=False):
+def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None, *, retain_thread=False, deterministic_only=False):
     acquired=False
     deterministic_deadline=time.monotonic()+persistent_analysis.MAX_SECONDS
 
@@ -346,7 +346,10 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
                 _set(run_id,'stale',reason='Dataset version has changed',only=('running',));return
             # Explicit mode is persisted in the first journal proposal, not inferred
             # from model output. Only the owned DATA supervisor may advance it.
-            if persistent_analysis.selected(state):
+            selected_deterministic = persistent_analysis.selected(state)
+            if deterministic_only and not selected_deterministic:
+                terminal('needs_review', reason='Deterministic mode journal is invalid');return
+            if selected_deterministic:
                 if stages is None:
                     terminal('needs_review',reason='Deterministic investigation requires owned DATA admission');return
                 if not stages.data(persistent_analysis.advance,run_id,storage=storage,
@@ -535,7 +538,39 @@ def _owned_identity(investigation_id):
         raise LaunchRefused("Invalid investigation identity")
 
 
-def _owned_prepare(investigation_id, *, resume, max_steps=5):
+def live_dev_deterministic(investigation_id, *, resume):
+    """Route selection from saved backend identity; never from client flags.
+
+    A deterministic journal cannot enter the legacy planner even if its saved
+    objective is inconsistent. The owned transaction rechecks the mode.
+    """
+    if not isinstance(investigation_id, str) or not re.fullmatch(r'[a-f0-9]{32}', investigation_id):
+        return False
+    with storage.connect() as con:
+        con.execute('BEGIN')
+        inv=con.execute("SELECT objective FROM investigations_v1 WHERE id=?", (investigation_id,)).fetchone()
+        if inv is None:
+            return False
+        requested=persistent_analysis.requested(inv['objective'])
+        if not resume or requested:
+            return requested
+        marker=con.execute("SELECT length(CAST(s.proposal AS BLOB)), s.proposal "
+                           "FROM odin_run_steps s JOIN odin_runs r ON r.id=s.run_id "
+                           "WHERE r.investigation_id=? AND s.ordinal=0", (investigation_id,)).fetchone()
+        if marker is None:
+            return False
+        if marker[0] is None or marker[0] > MAX_EVIDENCE_BYTES:
+            raise LaunchRefused("Investigation mode journal is invalid")
+        try:
+            proposal=json.loads(marker[1])
+            if not isinstance(proposal,dict):
+                raise ValueError("Invalid proposal")
+        except (TypeError,ValueError) as exc:
+            raise LaunchRefused("Investigation mode journal is invalid") from exc
+        return proposal.get('tool')==persistent_analysis.TOOL
+
+
+def _owned_prepare(investigation_id, *, resume, max_steps=5, deterministic_only=False):
     """Synchronous DATA stage. All known refusals precede the write."""
     _owned_identity(investigation_id)
     if not resume and (type(max_steps) is not int or not 1 <= max_steps <= MAX_STEPS):
@@ -556,6 +591,8 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5):
     if quality.current_version(inv['project_id']) != inv['dataset_version']:
         raise LaunchRefused("Dataset version changed; create a new investigation")
     deterministic=persistent_analysis.requested(objective)
+    if deterministic_only and not deterministic:
+        raise LaunchRefused("This supervisor admits deterministic objectives only")
     first=None
     if deterministic and not resume:
         try:
@@ -648,16 +685,21 @@ class OwnedAutonomy:
     The composition root must use one instance and prohibit legacy entrypoints
     at unified activation. No instance is registered here.
     """
-    def __init__(self, stages: AutonomyStages):
-        if not isinstance(stages,AutonomyStages):
-            raise TypeError("Trusted autonomy stages required")
+    def __init__(self, stages: AutonomyStages, *, deterministic_only=False):
+        if not isinstance(stages,AutonomyStages) or type(deterministic_only) is not bool:
+            raise TypeError("Trusted autonomy stages and mode required")
         self.stages=stages
+        self._deterministic_only=deterministic_only
         self._guard=threading.Lock()
         self._pending=False
         self._thread=None
         self._run_id=None
         self._blocked=False
         self._stopping=False
+
+    @property
+    def deterministic_only(self):
+        return self._deterministic_only
 
     def status(self):
         with self._guard:
@@ -713,7 +755,8 @@ class OwnedAutonomy:
 
         def prepare():
             try:
-                return _owned_prepare(investigation_id,resume=resume,max_steps=max_steps),None
+                return _owned_prepare(investigation_id,resume=resume,max_steps=max_steps,
+                                      deterministic_only=self.deterministic_only),None
             except LaunchRefused as exc:
                 # Known pre-publication refusal: no escaping heavy callback.
                 return None,str(exc)
@@ -773,7 +816,10 @@ class OwnedAutonomy:
             if (self._stopping or self._blocked or self._run_id != run_id
                     or self._thread is not threading.current_thread()):
                 return
-        _worker(run_id,_no_legacy_planner,self.stages,retain_thread=True)
+        if self.deterministic_only:
+            _worker(run_id,_no_legacy_planner,self.stages,retain_thread=True,deterministic_only=True)
+        else:
+            _worker(run_id,_no_legacy_planner,self.stages,retain_thread=True)
 
     def start(self, investigation_id, *, max_steps=5):
         return self._submit(investigation_id,resume=False,max_steps=max_steps)

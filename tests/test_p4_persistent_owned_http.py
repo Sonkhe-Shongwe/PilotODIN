@@ -245,3 +245,69 @@ def test_owned_budget_preserves_partial_and_no_silent_replay(product):
     assert state(client,inv)['id']==ident
     assert state(client,inv)['status']=='needs_review'
     assert artifacts(client,inv)==first and not c.status()['active']
+
+def test_explicit_deterministic_only_owner_does_not_require_model(product_composition,monkeypatch):
+    """The existing owned route contract, not the ordinary Live Dev factory."""
+    from backend.resource_autonomy import AutonomyStages
+
+    _,c,_,_=product_composition
+    def forbidden(*args,**kwargs):
+        pytest.fail('Deterministic-only owner reached inference')
+    owner=autonomy.OwnedAutonomy(AutonomyStages(c,forbidden),deterministic_only=True)
+    app=main.build_owned_app(c,owner,forbidden)
+    monkeypatch.setattr(main.ai_provider,'offline_inference_enabled',lambda:False)
+    with fixture_client(app) as client:
+        try:
+            _,other=create(client,'Investigate the outcome distribution')
+            assert client.post(route(other,'start'),json={'max_steps':5}).status_code==409
+            assert state(client,other) is None
+            monkeypatch.setattr(main.ai_provider,'offline_inference_enabled',lambda:True)
+            assert client.post(route(other,'start'),json={'max_steps':5}).status_code==409
+            assert state(client,other) is None
+            monkeypatch.setattr(main.ai_provider,'offline_inference_enabled',lambda:False)
+            pid,inv=create(client)
+            original=Path(storage.get_project(pid)['dataset_path'])
+            raw=original.read_bytes()
+            real=owner.stages.data
+            leases=[]
+            def staged(callback,*args,**kwargs):
+                result=real(callback,*args,**kwargs)
+                if callback is pa.advance and result and not leases:
+                    lease=c.try_acquire(Operation.TRAINING).lease
+                    assert lease is not None and c.start(lease)
+                    leases.append(lease)
+                return result
+            monkeypatch.setattr(owner.stages,'data',staged)
+            ident=start(client,inv)
+            try:
+                join(owner)
+                run=state(client,inv)
+                assert run['status']=='interrupted' and run['id']==ident,run
+                assert c.status()['operation']=='training' and c.status()['active']
+                assert [s['status'] for s in run['steps']]==['completed','proposed']
+                first_id=run['steps'][0]['evidence_id']
+                assert first_id
+                # Status is exempt; artifact reads require the DATA lane.
+                denied=client.get(f'/api/investigations/{inv}')
+                assert denied.status_code==503,denied.text
+                detail=denied.json()['detail']
+                assert detail['code']=='resource_busy' and detail['operation']=='data',detail
+                assert c.status()['operation']=='training'
+            finally:
+                for lease in leases:
+                    assert c.release(lease)
+            assert not c.status()['active']
+            first=artifacts(client,inv)
+            assert len(first)==1 and first[0]['id']==first_id
+            monkeypatch.setattr(owner.stages,'data',real)
+            resumed=client.post(route(inv,'resume'),json={})
+            assert resumed.status_code==202,resumed.text
+            join(owner)
+            run=state(client,inv)
+            assert run['id']==ident and run['status']=='ready_for_review'
+            assert len(run['steps'])==3
+            assert first[0] in artifacts(client,inv)
+            assert original.read_bytes()==raw and quality.current_version(pid)==0
+            assert not c.status()['active']
+        finally:
+            assert owner.drain(5)

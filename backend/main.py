@@ -1489,7 +1489,7 @@ def get_autonomous_run(investigation_id: str):
 def start_autonomous_run(investigation_id: str,body:AutonomousStartRequest,request:Request=None):
     owned = request.scope.get('pilotodin.owned_session') if request is not None else None
     if owned is not None:
-        if not ai_provider.offline_inference_enabled():
+        if not owned.autonomy.deterministic_only and not ai_provider.offline_inference_enabled():
             raise HTTPException(status_code=403,detail='Enable local inference before starting autonomy')
         try:
             return owned.autonomy.start(investigation_id,max_steps=body.max_steps)
@@ -1505,7 +1505,7 @@ def start_autonomous_run(investigation_id: str,body:AutonomousStartRequest,reque
 def resume_autonomous_run(investigation_id: str,request:Request=None):
     owned = request.scope.get('pilotodin.owned_session') if request is not None else None
     if owned is not None:
-        if not ai_provider.offline_inference_enabled():
+        if not owned.autonomy.deterministic_only and not ai_provider.offline_inference_enabled():
             raise HTTPException(status_code=403,detail='Enable local inference before resuming autonomy')
         try:
             return owned.autonomy.resume(investigation_id)
