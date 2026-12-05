@@ -202,3 +202,28 @@ The exact missing owner-held package is `PilotODIN_Master_Documentation_Consolid
 ### Disposition
 
 The remaining documentation health limitations are material external evidence and independent recovery rather than missing navigation. Original amendment bytes, raw hosted artifact bodies, owner-local evidence and independent full restore remain unavailable. Maintain provisional 87.5%; no artificial health increase. The next useful step is a consolidated health reassessment and closure/defer decision on remaining inaccessible evidence, not another broad audit or speculative optimisation. P4 source 15/17, official 14/20, M1 blocked, installer frozen and release uncertified unchanged.
+
+## Round 7 | Consolidated health disposition
+
+5 December 2026. Reviewed exact parent `58a7f151093d357a2fe77d3860f28f9f66e61c4e` in response to the owner's next documentation optimisation step. Bounded proactive improvement cycle administratively concluded at the evidence-limited score below; the owner's >=90% per-dimension target is not waived or achieved. No change to engineering authority, application, model, acceptance or release.
+
+**Verification:** 77/77 pure validator controls at the exact reviewed state and complete tree; zero structural/live-reference errors, 5/5 active read file fingerprints, 28/28 selected evidence/source pin occurrences (24 unique paths). Current M1 operation reconciled and consumed, zero pending operations/runs; 90 detached development references and structured 160 consumed/disarmed count preserved. Original three supplied DOCX identities independently recalculated in the available scratch environment and match 3/3. Attempted to retrieve the exact reviewed state for an independent Node filesystem CLI check; scratch environment has Node but DNS resolution of raw.githubusercontent.com failed before repository bytes were retrieved. No real CLI execution or owner-local access. Prior pure tests and connector recovery are not independent device/agent certification.
+
+Full reviewed state 182140 UTF-8 bytes (initial 254330), 37860 bytes below working target; compact startup projection 14963 bytes, 91.8% smaller than full state at reviewed parent. Round 5 already demonstrated 15/15 compaction snapshots and 94/94 declared archived-field occurrences; six older snapshots lacked explicit manifests. Round 6 established original identity and selected evidence pins. These prior results are retained, not newly rerun here.
+
+| Dimension | Weight | Rating /4 | Points | Disposition |
+| --- | ---: | ---: | ---: | --- |
+| Accuracy/source alignment | 20 | 4 | 20 | Maintain scoped source/receipt accuracy |
+| Consistency | 15 | 4 | 15 | Maintain authority, live pins and score projection |
+| Continuation readiness | 15 | 3 | 11.25 | Independent fresh-agent recovery and real Node CLI witness deferred |
+| Maintainability | 10 | 3 | 7.5 | Demonstrate at actual authorised engineering checkpoints |
+| Evidence integrity | 10 | 3 | 7.5 | Raw hosted and owner-local evidence unavailable |
+| Requirements traceability | 10 | 3 | 7.5 | Original 3/3 identities, 20/20 section map, 34/34 E/W scenarios and 4/4 journeys; later owner-held amendment package unavailable |
+| Discoverability | 10 | 4 | 10 | Maintain active navigation |
+| Conciseness/redundancy | 5 | 4 | 5 | Maintain compact startup and on-demand history |
+| Historical preservation | 5 | 3 | 3.75 | Complete independent restoration and durable artifact/object custody unverified |
+| Total | 100 | | 87.5 | 4/9 dimensions at target; five below |
+
+Same baseline rubric: 55 to 87.5 (+32.5 percentage points); no score inflation from repeated checks. **Operating disposition:** stop routine standalone optimisation of unchanged material. Reopen specific documentation work only on new material evidence, a concrete defect, or a meaningful authorised engineering checkpoint requiring maintenance. The missing 27 November archive name/hash is recorded in Round 6; retrieve privately when available and verify before use. Do not upload private source documents or infer missing evidence. Deferred documentation witnesses are not additional product gates. No new parallel ledger.
+
+Primary product outcome remains M1 supervisor integration, blocked pending explicit scoped resumption. Cloud-first engineering/local-first product validation directive retained, no CI activation grant or verified billing control inferred. P4 source 15/17, official 14/20, six gaps, C5 8/8, M0/E2, P5 hold, installer freeze and release uncertified unchanged. No CI dispatched, paid resource requested, product or workflow change; preserve unknown owner-local work and all exact authority records.
