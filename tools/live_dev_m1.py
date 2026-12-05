@@ -24,8 +24,8 @@ import threading
 import time
 import urllib.request
 
-EXECUTION_GRANTED = True
-BOUND_RUN_ID = "6d8459288ba4fe343eee34dbfc01fa0f"
+EXECUTION_GRANTED = False
+BOUND_RUN_ID = None
 PRODUCT = "2ffb55d74973ba49357744a3fab4c84053622deb"
 TREE = "f1c55d2b0213e0cf3811d3ff6a2f247748c112b1"
 CACHE_MANIFEST = "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a"

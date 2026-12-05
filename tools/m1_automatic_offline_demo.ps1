@@ -2,6 +2,7 @@ param(
     [Parameter(Mandatory=$true)][string]$ExpectedHead,
     [Parameter(Mandatory=$true)][string]$OperationId
 )
+throw 'M1_OPERATION_CONSUMED_DISARMED_NO_REPLAY'
 $ErrorActionPreference = 'Stop'
 $bound = '6d8459288ba4fe343eee34dbfc01fa0f'
 $branch = 'feature/live-dev-workspace-20261023'
