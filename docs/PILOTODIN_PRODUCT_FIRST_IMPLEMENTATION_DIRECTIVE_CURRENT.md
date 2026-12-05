@@ -1,6 +1,6 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
-**Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering remains suspended. [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
+**Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering remains suspended outside the [bounded manual-first functional validation route](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-manual-first-functional-validation). [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
 
 ## Active delivery discipline
 
@@ -16,6 +16,10 @@ Before implementation, establish a proportionate contract:
 Proportionality: small presentation change needs a brief behaviour check; ordinary analytical change a clear contract and focused regression; browser/ML/runtime integration material prerequisite and end-to-end controls; critical data/OS/security/release independently verified acceptance method and distinct authority. No mandatory document or separate owner approval for routine steps already within a bounded grant. Explore only material unknowns and stop when decision evidence is sufficient. Reuse existing frameworks and analytical tools; specialised QA requires a named unmet criterion. No rewrite or second analytical engine.
 
 Keep one active task, one scorecard, one roadmap, one receipt per meaningful package. Historical records are reference, recover exact pins before reuse. Prospectively record actual repeated refusals, owner interventions and elapsed source-to-demonstrated-outcome when evidence exists. No invented hours, savings or quotas. [Audit rationale](./PILOTODIN_PROJECT_DELIVERY_RESET_2026-12-05.md). [Recovery contract](./continuation/PROTOCOL.md).
+
+## Manual-first functional validation (5 December 2026)
+
+[Owner-adopted policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-manual-first-functional-validation): connected owner-guided visible use, then a separately scoped manual offline witness, representative performance observation, and rigorous independent formal acceptance. Reuse existing Live Dev; automated source/API/contract checks support rather than substitute for using the product. No automatic browser closure or network recovery for the connected demonstration. No relaxation of production data, security, offline, E2, original acceptance or installer requirements. Live state owns the current one-use scope; later stages are not execution grants.
 
 ## Historical architecture and delivery decisions
 
