@@ -11,9 +11,9 @@ import subprocess
 import sys
 
 BRANCH = "feature/live-dev-workspace-20261023"
-CANDIDATE = "31017df80872afebf277451bd3409638f51f291e"
-TREE = "657e6865bb0004a723e21bbb5a015f8fa1dc5d04"
-ATTEMPT = "M1-SOURCE-REGRESSION-20261205-D"
+CANDIDATE = "60595a6deb83e996e71c661febff526ab6c0be36"
+TREE = "4db2a1448031b7f4a1c496e461cb4c46153b23b2"
+ATTEMPT = "M1-SOURCE-REGRESSION-20261205-E"
 LOCK = "backend/locks/windows-x64-cp311-source-test.txt"
 LOCK_BLOB = "92303177614bf0fa659c51814298e293c4a9edf9"
 SCRIPT = "tools/m1_scoped_source_regression.py"
@@ -90,6 +90,11 @@ def main():
         previous_c = json.loads(prior_c.read_text(encoding="utf-8"))
         expected_c = json.loads("{\"operation\":\"M1-SOURCE-REGRESSION-20261205-C\",\"head\":\"86078000e4b40493e8d8823ceb2917b38cdfc014\",\"candidate\":\"53fce655f5f9e6226c2702b90ec8016e6206b86c\",\"status\":\"STOP\",\"stage\":\"FOCUSED_PYTEST\",\"acceptance_credit\":0,\"source_expected_bytes\":3746722,\"source_files_verified\":288,\"lock_entries\":49,\"lock_matches\":49,\"mismatch_names\":[],\"extra_names\":[],\"pip_check_exit\":0,\"compiled\":277,\"test_exit\":1,\"test_summary\":[\"1 failed in 17.42s\"],\"failed_test\":[\"FAILED tests/test_owned_server.py::M1OrdinaryLiveDevTests::test_real_dev_factory_deterministic_journey_and_reopen\"],\"reason\":\"FOCUSED_TESTS_FAILED\"}")
         require(previous_c == expected_c, "PREDECESSOR_C_RECEIPT_MISMATCH")
+        prior_d = stage.parent / "PilotODIN-M1-SOURCE-REGRESSION-20261205-D" / "receipt.json"
+        require(prior_d.is_file() and prior_d.stat().st_size < 16384, "PREDECESSOR_D_RECEIPT_MISSING")
+        previous_d = json.loads(prior_d.read_text(encoding="utf-8"))
+        expected_d = json.loads("{\"operation\":\"M1-SOURCE-REGRESSION-20261205-D\",\"head\":\"b8ead76246e0b1ee704dc66d0715fafb84302f55\",\"candidate\":\"31017df80872afebf277451bd3409638f51f291e\",\"status\":\"STOP\",\"stage\":\"FOCUSED_PYTEST\",\"acceptance_credit\":0,\"source_expected_bytes\":3747480,\"source_files_verified\":288,\"lock_entries\":49,\"lock_matches\":49,\"mismatch_names\":[],\"extra_names\":[],\"pip_check_exit\":0,\"compiled\":277,\"test_exit\":1,\"test_summary\":[\"1 failed, 7 passed in 18.82s\"],\"failed_test\":[\"FAILED tests/test_p4_persistent_owned_http.py::test_explicit_deterministic_only_owner_does_not_require_model\"],\"reason\":\"FOCUSED_TESTS_FAILED\"}")
+        require(previous_d == expected_d, "PREDECESSOR_D_RECEIPT_MISMATCH")
         require(os.name == "nt" and sys.version_info[:2] == (3,11) and struct.calcsize("P")==8,
                 "WINDOWS_X64_CP311_REQUIRED")
         venv = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5" / "venv"
