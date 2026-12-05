@@ -3,6 +3,7 @@ param(
     [Parameter(Mandatory=$true)][string]$OperationId
 )
 $ErrorActionPreference = 'Stop'
+throw 'RECOVERY_TRIAL_CONSUMED_DISARMED'
 $bound = '3184f778cab24e3034fca52b5b664710'
 $branch = 'feature/live-dev-workspace-20261023'
 $taskName = "PilotODIN-M1-Recovery-$bound"
