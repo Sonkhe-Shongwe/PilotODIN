@@ -10,6 +10,10 @@ Active: AGENTS, live state, directive active section, functional roadmap section
 
 **Live navigation.** One owner per fact; use the links below for discovery, not a mandatory work queue. Read the compact live task list; replace superseded pointers instead of accumulating chronology, and consolidate active risks. Preserve historical receipts in the ledger and immutable Git history.
 
+## Active documentation navigation and health
+
+Start with AGENTS, live state and its scoped task.read. The original master owns product requirements; the phase policy owns owner decisions; the product directive owns engineering policy; the roadmap owns requirement-to-milestone mapping; the scorecard owns formal acceptance; the continuation protocol owns recovery. The [health audit](./DOCUMENTATION_HEALTH_AUDIT_2026-12-05.md) owns measured documentation findings, not product progress. The [cloud-first directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#cloud-first-engineering-and-local-first-product-validation) owns verification tiers, not workflow activation. Dated receipts and the historical handoff/decision ledgers are evidence, not default reading. State compaction pointers identify exact historical fields for on-demand recovery.
+
 ## Current authoritative route, in reading order
 
 **Current position:** [official status](./PROJECT_STATUS_CURRENT.md#phase-ledger), [live state](../CONTINUATION_STATE.json), [product directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md). This index is discovery only, not another live status or approval register.

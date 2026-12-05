@@ -49,16 +49,16 @@ D1/D2, R02.5/R02.6/R03.3/R03.4/R06.1/R06.2, E2 and R01/Gate C retain exact origi
 | E-24 | Full import-to-report/restart without browser/dev dependencies, results recovered. | M1 subset/M7 full |
 | W01 | Pinned provenance, installer/sidecars/model/WebView2/licence/SBOM/hashes, no silent first-launch fetch. | M0 E2/M7 |
 | W02 | Offline clean install including controlled image requiring offline WebView2 payload. | M0 E2/M7 |
-| W03 | No dev runtimes/external Ollama; verified own packaged resources. | M0 E2/M6/M7 |
+| W03 | No dev runtimes/external Ollama; verified own packaged resources, not user cache; external Ollama stopped or absent. | M0 E2/M6/M7 |
 | W04 | Launch/close/relaunch, lazy owned children, reap, worker failure recovery, preserve data. | M0 D1/M4/M7 |
 | W05 | Authenticated loopback, invalid session/origin refused, typed permissions/version approvals. | M2/M5/M6/M7 |
-| W06 | Bounded real local investigation; independent numeric/provenance/task/termination and negative controls. | M5/M6/M7 |
-| W07 | Physical 8 GB idle/cold/warm/import/calculation/training/AI overlap, queue/responsiveness/cancel/continue and measured memory/commit/paging. | M0 E2/M4/M6/M7 |
-| W08 | Kill child/close app, checkpoint recovery, report and versioned/filtered data export parity, formula escaping, immutability and install/upgrade. | M2/M4/M7 |
+| W06 | Bounded real local investigation; independent numeric/provenance/task/follow-up/termination; stale data, rejection, interruption, invalid tools and prompt injection; no unintended approval write. | M5/M6/M7 |
+| W07 | Physical 8 GB idle/cold/warm/import/calculation/training/AI overlap, queue/responsiveness/cancel/continue; physical memory, commit, private bytes/working set, latency/timestamps and paging where practicable; no overlapping memory sums. | M0 E2/M4/M6/M7 |
+| W08 | Kill AI child/force-close app, checkpoint recovery, report revision parity and active/historical/filtered CSV/XLSX exports, formula escaping, original immutability; fresh install then upgrade without lost project files. | M2/M4/M7 |
 | W09 | 100%/125%, 1366x768, keyboard/screen reader, usable queued inference. | M1/M7 |
 | W10 | No external Ollama/network, missing model/binary, damaged checkpoint, explicit safe failure/no fabrication or lost investigation. | M0 E2/M4/M6/M7 |
 
-J1 import → M1/M2; J2 investigation → M1 deterministic subset/M5/M6 real model; J3 approved cleaning/export → M2; J4 model/report → M3. E0/E1 baseline/contracts → M0/M1/M2; E2 → M0; E3 runtime → M2/M4/M5/M6; E4 frontend/analytics → M1/M3/M5; E5 report/persistence/full journey → M1/M7; Build F → M7. All 24 E and ten W remain mandatory. Preserve existing Build D/D1 features and original feature inventory below, including Navigator branding, contextual layout, semantic review, evidence and permissions.
+J1 import → M1/M2; J2 investigation → M1 deterministic subset/M5/M6 real model; J3 approved cleaning/export → M2; J4 model/report → M3. E0/E1 baseline/contracts → M0/M1/M2; E2 → M0; E3 runtime → M2/M4/M5/M6; E4 frontend/analytics → M1/M3/M5; E5 report/persistence/full journey → M1/M7; Build F → M7. All 24 E and ten W remain mandatory. Trace reviewed against the owner-provided `PilotODIN_1.0_Master_Reconstruction_Blueprint.docx` (SHA-256 `6a5774fcc6b400b651cd6b4142a407617ed0bf72cc391798008ffde3ef96e094`), sections 4, 14, 16 and 17; all 34 scenario IDs and J1–J4 represented. The original document controls full wording and additional requirements; the crosswalk is not a replacement or pass claim. Preserve existing Build D/D1 features and original feature inventory below, including Navigator branding, contextual layout, semantic review, evidence and permissions.
 
 ## Original complexity-last context and feature inventory
 

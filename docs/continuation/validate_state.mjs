@@ -94,16 +94,24 @@ function selfTests(s,scoreText,hasPath){
   const clone=x=>JSON.parse(JSON.stringify(x));
   const check=(label,ok)=>results.push({label,pass:!!ok});
   check("migrated state validates",validateState(s,scoreText,hasPath).length===0);
+  // The integrated baseline can have no qualifying CI records. Seed an
+  // independent, valid synthetic record only for negative run-ID tests.
+  const runFixture=clone(s);
+  const occupied=new Set([...runFixture.product.verification,...runFixture.pending_runs].map(r=>r.run_id));
+  let fixtureId=1;while(occupied.has(fixtureId))fixtureId++;
+  runFixture.product.verification.push({run_id:fixtureId,sha:runFixture.product.sha,status:"SUCCESS",scope:"synthetic validator self-test only"});
+  check("synthetic run fixture validates",validateState(runFixture,scoreText,hasPath).length===0);
   const mutations=[
     ["unsupported schema",x=>x.schema_version=999],
     ["incorrect branch",x=>x.repository.branch="main"],
     ["malformed SHA",x=>x.product.sha="fake"],
-    ["CI wrong source",x=>x.product.verification[0].sha="0".repeat(40)],
-    ["duplicate CI run",x=>x.product.verification.push(x.product.verification[0])],
+    ["CI wrong source",x=>x.product.verification.at(-1).sha="0".repeat(40),true],
+    ["duplicate CI run",x=>x.product.verification.push(x.product.verification.at(-1)),true],
     ["inflated source total",x=>x.phase.source_progress.total[0]++],
     ["inflated official projection",x=>x.phase.official_score_projection.earned++],
     ["omitted open check",x=>x.phase.official_score_projection.open.pop()],
     ["blocked task without blocker",x=>{x.task.status="BLOCKED";x.task.blocker=""}],
+    ["blocked task invalid next-action kind",x=>{x.task.status="BLOCKED";x.task.blocker="fixture";x.task.next_action_kind="HOLD"}],
     ["unknown operation without reconciliation",x=>{x.operation.state="UNKNOWN";x.operation.reconcile_before_retry=false}],
     ["consumed approval active",x=>x.authority.restricted_active.push({id:"consumed",state:"CONSUMED"})],
     ["missing reference",x=>x.task.read.push({path:"docs/nonexistent-continued-test.md"})],
@@ -112,7 +120,7 @@ function selfTests(s,scoreText,hasPath){
     ["missing archive",x=>x.context.archive.commit=""],
     ["terminal CI listed pending",x=>x.pending_runs.push({run_id:123,sha:x.product.sha,status:"SUCCESS",scope:"fixture"})]
   ];
-  for(const [label,mutate] of mutations){const v=clone(s);mutate(v);check(label,validateState(v,scoreText,hasPath).length>0)}
+  for(const [label,mutate,useRunFixture] of mutations){const v=clone(useRunFixture?runFixture:s);mutate(v);check(label,validateState(v,scoreText,hasPath).length>0)}
   const scenarios=[
     [{operation:"PREPARED",expectedParentMatches:true},"RESUME_PREPARED"],
     [{matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"],
