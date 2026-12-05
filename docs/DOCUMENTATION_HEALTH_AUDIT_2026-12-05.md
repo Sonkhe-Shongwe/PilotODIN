@@ -177,3 +177,28 @@ Retain limitations and avoid artificially inflating health or using it as a new 
 - Requirements and evidence remain bounded: original master trace already mapped 20 sections/appendices, 34 E/W scenarios and four journeys. Exact owner-held later amendments, raw hosted/owner-local evidence and independent complete restore remain unavailable. This demonstrates repository field retrieval, not a full historical/binary backup or independent recovery. No repeat of unchanged product diagnostics. Maintain provisional 87.5% until remaining dimensions' demonstrated exit evidence is sufficient; P4 official 14/20, source 15/17, M1 blocked, installer frozen, release uncertified.
 
 **Round 5 readback correction:** corrected the stale count in the audit prose from 103 to the actual structured live count 160. No authority, guard, product, operation or acceptance record changed. Confirmed that all six legacy manifest declarations are absent, not empty lists.
+
+## Round 6 | Requirements provenance and evidence integrity
+
+5 December 2026. Owner requested the next documentation optimisation priority. Reviewed exact HEAD `be38614429884546050dd9b004c2e9aa70af7f14`, complete tracked tree, governing state and prior audit. Engineering halt remains; no source, model, dependency, workflow, owner-device or acceptance operation.
+
+### Normative document custody
+
+The three provided project attachments were reopened for exact byte identity. Their calculated SHA-256 values match the existing roadmap reference:
+- `PilotODIN_1.0_Master_Reconstruction_Blueprint.docx`: `6a5774fcc6b400b651cd6b4142a407617ed0bf72cc391798008ffde3ef96e094` (22 October normative master).
+- `PilotODIN_Blueprint.docx`: `a0a5b58c5a4259e785c4fccf0b72ec3210b9bf799a5f795db0b756431d1510bb` (experience design context).
+- `PilotODIN_1.0_Master_Status_Roadmap_and_Continuity_2026-10-24.docx`: `4bd328a3f2adc0f6fc555abb8a0dca31b99f3845f86509c8f18b585fdd53710c` (dated planning and evidence).
+
+The existing section/appendix, 34 E/W scenario and four-journey navigation remains authoritative as a crosswalk, not a replacement for full normative wording. No fresh paragraph-by-paragraph comparison or additional requirement acceptance claimed.
+
+The exact missing owner-held package is `PilotODIN_Master_Documentation_Consolidation_2026-11-27.zip`, SHA-256 `8e678220d63aa67e19c56020733484b793b55e935ccd47cae4bcd5ea88e62559`, recorded at [27 November recovery receipt](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint). The earlier receipt reports nine manifest-listed members and the controlled Rev 1.1 amendment, Rev 2.0 status and recovery guide; this is historical reported evidence, not fresh access to those bytes. Current project/library search and mounted file inspection did not surface the package. If provided privately, verify archive identity, manifest, exact member bytes and scope before comparing amendment text. Do not publish owner documents to GitHub or infer missing terms. No reason to repeat searches on unchanged inputs.
+
+### Current evidence integrity
+
+- Independently checked 28/28 exact selected reference occurrences (24 unique paths) against the complete reviewed tree: current product promotion/accepted/scoped evidence receipts, latest operation receipt/review/repair receipt, nine issued Live Dev source assets and current evidence navigation. Zero missing paths or mismatched fingerprints. This is a selected current checkpoint identity check, not verification of every historical receipt or actual runtime outcome.
+- Added pure `inspectPinnedEvidence` to existing continuation tooling with explicit trusted-tree input, occurrence/unique counts and classified malformed/missing/mismatched references. Historical identities must be checked at their own exact Git commit. No change to admission, product tests or acceptance.
+- Previous validator 69/69; revised 77/77 tree-backed pure checks, 70/70 filesystem-style pure checks using a tree path predicate. Real Node CLI remains unexecuted. Actual routine documentation transition guard and candidate tree/live pins checked before expected-HEAD publication. No CI dispatch or workflow edit; all existing workflow bytes unchanged. R0 additional paid resources requested, billing not independently verified.
+
+### Disposition
+
+The remaining documentation health limitations are material external evidence and independent recovery rather than missing navigation. Original amendment bytes, raw hosted artifact bodies, owner-local evidence and independent full restore remain unavailable. Maintain provisional 87.5%; no artificial health increase. The next useful step is a consolidated health reassessment and closure/defer decision on remaining inaccessible evidence, not another broad audit or speculative optimisation. P4 source 15/17, official 14/20, M1 blocked, installer frozen and release uncertified unchanged.

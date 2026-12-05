@@ -185,6 +185,31 @@ function validateRoutineDocumentationTransition(before,after){
   return errors;
 }
 
+// Verify explicitly selected references at one independently observed Git
+// snapshot. Historical references can intentionally differ at live HEAD;
+// callers must supply the tree of the intended historical commit instead.
+// Matching bytes is not evidence that a recorded test ran or passed.
+function inspectPinnedEvidence(refs,blobForPath){
+  if(!Array.isArray(refs)||refs.length===0||typeof blobForPath!=="function")
+    throw Error("Explicit nonempty evidence references and trusted tree required");
+  const errors=[],verified=[],unique=new Set();
+  for(const ref of refs){
+    const path=ref?.path;
+    if(typeof path!=="string"||!path||path.length>512||path.startsWith("/")||
+      path.includes("\\")||path.includes(":")||path.split("/").some(p=>!p||p==="."||p==="..")||
+      !/^[0-9a-f]{40}$/.test(ref?.blob_sha??"")){
+      errors.push({path:typeof path==="string"?path:null,status:"MALFORMED_REFERENCE"});continue;
+    }
+    unique.add(path);
+    const actual=blobForPath(path);
+    if(actual===undefined||actual===null){errors.push({path,status:"MISSING_PATH"});continue}
+    if(actual!==ref.blob_sha){errors.push({path,status:"BLOB_MISMATCH"});continue}
+    verified.push(path);
+  }
+  return {status:errors.length?"PIN_CHECK_FAILED":"PIN_IDENTITY_ONLY_NOT_RUNTIME_ACCEPTANCE",
+    occurrences:refs.length,unique_paths:unique.size,verified:verified.length,errors};
+}
+
 function recoveryDecision(o){
   if(!o.gitAvailable)return "STOP_UNVERIFIED";
   if(o.concurrentHead)return "INSPECT_CONFLICT";
@@ -311,6 +336,18 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     ["routine docs cannot change historical custody",x=>x.context.latest_compaction=null],
     ["routine docs cannot change operation",x=>x.operation.state="ISSUED"]
   ]){const changed=clone(s);change(changed);check(label,validateRoutineDocumentationTransition(s,changed).length>0)}
+  const pinA={path:"docs/evidence-a.md",blob_sha:"a".repeat(40)};
+  const pinB={path:"docs/evidence-b.md",blob_sha:"b".repeat(40)};
+  const pinTree=p=>({"docs/evidence-a.md":pinA.blob_sha,"docs/evidence-b.md":pinB.blob_sha})[p];
+  const pinResult=inspectPinnedEvidence([pinA,pinB,pinA],pinTree);
+  check("selected evidence identity and duplicate occurrences",pinResult.verified===3&&pinResult.unique_paths===2&&pinResult.occurrences===3&&pinResult.status==="PIN_IDENTITY_ONLY_NOT_RUNTIME_ACCEPTANCE");
+  check("selected evidence missing path classified",inspectPinnedEvidence([pinA],()=>undefined).errors[0].status==="MISSING_PATH");
+  check("selected evidence mismatch classified",inspectPinnedEvidence([pinA],()=>pinB.blob_sha).errors[0].status==="BLOB_MISMATCH");
+  check("selected evidence unsafe path refused",inspectPinnedEvidence([{...pinA,path:"../private"}],pinTree).errors[0].status==="MALFORMED_REFERENCE");
+  check("selected evidence malformed hash refused",inspectPinnedEvidence([{...pinA,blob_sha:"fake"}],pinTree).errors[0].status==="MALFORMED_REFERENCE");
+  check("selected evidence empty manifest refused",rejects(()=>inspectPinnedEvidence([],pinTree)));
+  check("selected evidence no trusted lookup refused",rejects(()=>inspectPinnedEvidence([pinA])));
+  check("selected evidence historical mismatch cannot pass",inspectPinnedEvidence([pinA,pinB],p=>p===pinA.path?pinA.blob_sha:"0".repeat(40)).verified===1);
   const scenarios=[
     [{operation:"PREPARED",expectedParentMatches:true},"RESUME_PREPARED"],
     [{matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"],
@@ -334,7 +371,7 @@ function selfTests(s,scoreText,hasPath,blobForPath){
   return results;
 }
 
-export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition};
+export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition, inspectPinnedEvidence};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
