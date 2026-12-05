@@ -11,9 +11,9 @@ import subprocess
 import sys
 
 BRANCH = "feature/live-dev-workspace-20261023"
-CANDIDATE = "53fce655f5f9e6226c2702b90ec8016e6206b86c"
-TREE = "174cf6399ecfa133a992713f820ed4d08548273b"
-ATTEMPT = "M1-SOURCE-REGRESSION-20261205-C"
+CANDIDATE = "31017df80872afebf277451bd3409638f51f291e"
+TREE = "657e6865bb0004a723e21bbb5a015f8fa1dc5d04"
+ATTEMPT = "M1-SOURCE-REGRESSION-20261205-D"
 LOCK = "backend/locks/windows-x64-cp311-source-test.txt"
 LOCK_BLOB = "92303177614bf0fa659c51814298e293c4a9edf9"
 SCRIPT = "tools/m1_scoped_source_regression.py"
@@ -82,9 +82,14 @@ def main():
         require(all(old.get(k) == v for k, v in {
             "operation": "M1-SOURCE-REGRESSION-20261205-B",
             "head": "0c2cc8da363df4189411b32dd3ea7ddb96bf91f7",
-            "candidate": CANDIDATE, "status": "STOP", "stage": "SOURCE",
+            "candidate": "53fce655f5f9e6226c2702b90ec8016e6206b86c", "status": "STOP", "stage": "SOURCE",
             "reason": "SOURCE_BLOB_MISMATCH", "acceptance_credit": 0
         }.items()), "PREDECESSOR_B_RECEIPT_MISMATCH")
+        prior_c = stage.parent / "PilotODIN-M1-SOURCE-REGRESSION-20261205-C" / "receipt.json"
+        require(prior_c.is_file() and prior_c.stat().st_size < 16384, "PREDECESSOR_C_RECEIPT_MISSING")
+        previous_c = json.loads(prior_c.read_text(encoding="utf-8"))
+        expected_c = json.loads("{\"operation\":\"M1-SOURCE-REGRESSION-20261205-C\",\"head\":\"86078000e4b40493e8d8823ceb2917b38cdfc014\",\"candidate\":\"53fce655f5f9e6226c2702b90ec8016e6206b86c\",\"status\":\"STOP\",\"stage\":\"FOCUSED_PYTEST\",\"acceptance_credit\":0,\"source_expected_bytes\":3746722,\"source_files_verified\":288,\"lock_entries\":49,\"lock_matches\":49,\"mismatch_names\":[],\"extra_names\":[],\"pip_check_exit\":0,\"compiled\":277,\"test_exit\":1,\"test_summary\":[\"1 failed in 17.42s\"],\"failed_test\":[\"FAILED tests/test_owned_server.py::M1OrdinaryLiveDevTests::test_real_dev_factory_deterministic_journey_and_reopen\"],\"reason\":\"FOCUSED_TESTS_FAILED\"}")
+        require(previous_c == expected_c, "PREDECESSOR_C_RECEIPT_MISMATCH")
         require(os.name == "nt" and sys.version_info[:2] == (3,11) and struct.calcsize("P")==8,
                 "WINDOWS_X64_CP311_REQUIRED")
         venv = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5" / "venv"
