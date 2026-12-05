@@ -96,6 +96,29 @@ function validateState(s,scoreText,hasPath,blobForPath){
   return errors;
 }
 
+// Compact read-only startup view. Never use this as a substitute for exact
+// authority, historical source/evidence or unpublished-work inspection.
+function startupProjection(s){
+  const t=s.task,h=t.owner_directed_halt,a=s.authority,p=s.product;
+  const archive=s.context.latest_compaction;
+  return {
+    projection:"STARTUP_ONLY_NOT_EXECUTION_AUTHORITY",
+    schema_version:s.schema_version,repository:s.repository,checkpoint:s.checkpoint,
+    product:{sha:p.sha,scope:p.scope,verification:p.verification,source_candidate:p.source_candidate,
+      accepted_evidence:p.accepted_evidence,scoped_verification:p.scoped_verification},
+    phase:s.phase,
+    task:{id:t.id,status:t.status,scope:t.scope,blocker:t.blocker,
+      next_action_kind:t.next_action_kind,next_action:t.next_action,after:t.after,read:t.read,
+      owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
+    operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
+    authority:{restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
+      forbidden:a.forbidden,guards:a.guards,consumed_disarmed_count:a.consumed_disarmed_count},
+    remaining_risks:s.remaining_risks,
+    unpublished:{owner_local:s.unpublished.owner_local,detached_count:s.unpublished.detached.length},
+    context:{protocol:s.context.protocol,latest_compaction:archive?{commit:archive.commit,path:archive.path,blob_sha:archive.blob_sha}:null}
+  };
+}
+
 function recoveryDecision(o){
   if(!o.gitAvailable)return "STOP_UNVERIFIED";
   if(o.concurrentHead)return "INSPECT_CONFLICT";
@@ -105,6 +128,9 @@ function recoveryDecision(o){
   if(o.pendingRun)return "RECONCILE_PENDING";
   if(o.failedRun)return "RECORD_FAILURE";
   if(o.localUnknown)return "PRESERVE_LOCAL_UNKNOWN";
+  // Reconciliation and custody remain possible during a hold; selection,
+  // preparation and execution do not. Caller resolves the exact live scope.
+  if(o.halted)return "HOLD_OWNER_HALT";
   if(o.requiresApproval&&!o.approved)return "AWAIT_APPROVAL";
   if(o.sourcePass&&!o.nativeAcceptanceRequiredComplete)return "KEEP_SCOPE_OPEN";
   if(o.task==="CLOSED")return "SELECT_NEXT";
@@ -161,6 +187,30 @@ function selfTests(s,scoreText,hasPath,blobForPath){
       check(label,validateLiveReferences(fixture,blobForPath).length>0);
     }
   }
+  const startup=startupProjection(s);
+  check("startup preserves current task, halt, phase and custody",
+    JSON.stringify(startup.phase)===JSON.stringify(s.phase)&&
+    startup.task.status===s.task.status&&startup.task.next_action===s.task.next_action&&
+    startup.task.owner_directed_halt?.current_scope===s.task.owner_directed_halt?.current_scope&&
+    startup.unpublished.owner_local===s.unpublished.owner_local&&startup.unpublished.detached_count===s.unpublished.detached.length);
+  check("startup preserves exact active authority and operation",
+    JSON.stringify(startup.authority.restricted_active)===JSON.stringify(s.authority.restricted_active)&&
+    JSON.stringify(startup.authority.forbidden)===JSON.stringify(s.authority.forbidden)&&
+    JSON.stringify(startup.operation)===JSON.stringify(s.operation)&&
+    JSON.stringify(startup.task.read)===JSON.stringify(s.task.read));
+  check("startup excludes recursive baseline and detached detail",
+    !("previous_integrated_baseline" in startup.product)&&!("detached" in startup.unpublished)&&
+    !("consumed_history" in startup.authority)&&startup.projection==="STARTUP_ONLY_NOT_EXECUTION_AUTHORITY");
+  const uncertainFixture=clone(s);
+  uncertainFixture.operation.state="UNKNOWN";
+  uncertainFixture.operation.reconcile_before_retry=true;
+  uncertainFixture.pending_operations.push({id:"synthetic-pending",state:"UNKNOWN",reconcile_before_retry:true});
+  uncertainFixture.pending_runs.push({run_id:987654,status:"UNKNOWN"});
+  const uncertainView=startupProjection(uncertainFixture);
+  check("startup does not hide uncertain or pending work",
+    JSON.stringify(uncertainView.operation)===JSON.stringify(uncertainFixture.operation)&&
+    JSON.stringify(uncertainView.pending_operations)===JSON.stringify(uncertainFixture.pending_operations)&&
+    JSON.stringify(uncertainView.pending_runs)===JSON.stringify(uncertainFixture.pending_runs));
   const scenarios=[
     [{operation:"PREPARED",expectedParentMatches:true},"RESUME_PREPARED"],
     [{matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"],
@@ -173,24 +223,30 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     [{localUnknown:true},"PRESERVE_LOCAL_UNKNOWN"],
     [{task:"CLOSED"},"SELECT_NEXT"],
     [{sourcePass:true,nativeAcceptanceRequiredComplete:false},"KEEP_SCOPE_OPEN"],
-    [{gitAvailable:false},"STOP_UNVERIFIED"]
+    [{gitAvailable:false},"STOP_UNVERIFIED"],
+    [{halted:true,task:"CLOSED"},"HOLD_OWNER_HALT"],
+    [{halted:true,operation:"PREPARED",expectedParentMatches:true},"HOLD_OWNER_HALT"],
+    [{halted:true,pendingRun:true},"RECONCILE_PENDING"],
+    [{halted:true,operation:"UNKNOWN"},"INSPECT_BEFORE_RETRY"],
+    [{halted:true,matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"]
   ];
   for(const [o,expected] of scenarios)check(expected,recoveryDecision({gitAvailable:true,...o})===expected);
   return results;
 }
 
-export {validateState, validateLiveReferences, recoveryDecision, selfTests};
+export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
   const local=p=>{const f=realpathSync(resolve(root,p));const rel=relative(root,f);if(rel===".."||rel.startsWith("../")||rel.startsWith("..\\")||isAbsolute(rel)||!statSync(f).isFile())throw Error("outside repository or not a regular file");return f};
   const read=(p,cap)=>{const f=local(p);if(statSync(f).size>cap)throw Error("file bound exceeded");return readFileSync(f,"utf8")};
   const exists=p=>{try{local(p);return true}catch{return false}};
-  const args=process.argv.slice(2);if(args.length>1||args.length===1&&args[0]!=="--self-test")throw Error("usage: node docs/continuation/validate_state.mjs [--self-test]");
+  const args=process.argv.slice(2);if(args.length>1||args.length===1&&!["--self-test","--startup"].includes(args[0]))throw Error("usage: node docs/continuation/validate_state.mjs [--self-test|--startup]");
   const s=JSON.parse(read("CONTINUATION_STATE.json",262144));
   const score=read("docs/PROJECT_STATUS_CURRENT.md",2097152);
   const errors=validateState(s,score,exists);
   if(errors.length){console.error(errors.join("\n"));process.exitCode=1;return}
+  if(args[0]==="--startup"){console.log(JSON.stringify(startupProjection(s)));return}
   console.log("STATE_STRUCTURE_OK (filesystem-only; exact Git fingerprints require a trusted HEAD tree; not CI, approval or acceptance proof)");
   if(args[0]==="--self-test"){const results=selfTests(s,score,exists);for(const r of results)console.log((r.pass?"PASS ":"FAIL ")+r.label);console.log(results.filter(r=>r.pass).length+"/"+results.length+" pure checks");if(results.some(r=>!r.pass))process.exitCode=1}
 }
