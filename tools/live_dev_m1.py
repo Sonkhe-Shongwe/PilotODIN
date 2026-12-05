@@ -25,14 +25,14 @@ import threading
 import time
 import urllib.request
 
-EXECUTION_GRANTED = True
-BOUND_RUN_ID = "e2a1ccac662531b81f55a9d085620f00"
+EXECUTION_GRANTED = False
+BOUND_RUN_ID = None
 PRODUCT = "2ffb55d74973ba49357744a3fab4c84053622deb"
 TREE = "f1c55d2b0213e0cf3811d3ff6a2f247748c112b1"
 CACHE_MANIFEST = "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a"
 NODE_SHA = "ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c"
 PY_SHA = "e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff"
-EDGE_BINDING = {"root":"ProgramFiles(x86)","version":"158.0.4370.45","exe_sha256":"7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f","core_sha256":"3044a78c1082a84842adc9ce5e6976653b78de79feae08293cf9a2b800b36934"}
+EDGE_BINDING = None  # exact observed installation pins required before execution
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAYS = {
     "backend/m1_demo_contract.py": "9b96d3fbb409e60a17e0f248b5e0db3ed497b9e9",
@@ -536,7 +536,7 @@ def main():
                 cwd=stage,env=browser_env,stdin=subprocess.DEVNULL,stdout=br,stderr=subprocess.STDOUT)
             print("PRIVATE_PROFILE_EXPECTED="+str(paths["profile"]/"Default"),flush=True)
             print("EDGE_VERSION_EXPECTED="+EDGE_BINDING["version"],flush=True)
-            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. If Edge shows existing personal data or asks to import, stop; do not proceed. Stay offline. Type PROFILE_VERIFIED or stop.",
+            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. Stay offline. Type PROFILE_VERIFIED or stop.",
                        "PROFILE_VERIFIED",90,(backend,vite),browser)
             require_offline(system,stage,env)
             stage_marker("M1_VISIBLE_JOURNEY")
