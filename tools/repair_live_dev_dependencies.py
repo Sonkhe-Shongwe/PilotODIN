@@ -39,6 +39,7 @@ def checked(args, cwd=ROOT, env=None, timeout=180):
 
 def main():
     global attempt
+    raise RuntimeError("REPAIR_CONSUMED_DISARMED_NO_REPLAY")
     need(os.name == "nt" and len(sys.argv) == 3 and sys.argv[2] == TOKEN, "EXACT_INVOCATION")
     def git(*args):
         return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, timeout=30).strip()
