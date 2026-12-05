@@ -9,7 +9,7 @@ Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHAS
 | Milestone | Demonstrable outcome | Trace and current boundary |
 | --- | --- | --- |
 | M0 Baseline and feasibility | Establish contract, E2 viability and D/G2 evidence-method feasibility; return material blockers for owner decision. | E0–E2; P4 active, strategic decision pending. |
-| M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; IPD-1 API only, GUI/restart unproved. |
+| M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; IPD-1 API scoped; connected M1 GUI startup/import/profile/investigation creation witnessed, deterministic execution blocked by missing owned supervisor; report/export/restart/offline unproved. |
 | M2 Trusted data lifecycle | Preview/approve/reject, stale/replay refusal, one versioned change, restore, explicit formula-safe exports, project isolation. | P1/P2/A/B/C source scoped; native safety unproved. |
 | M3 Predictive modelling | Explicit target selection/abstain, leakage-safe split/train/evaluate, compatible predict, saved model/report. | P0/P4; R01/Gate C unverified; P4 closure/signoff before P5. |
 | M4 Durable execution | Queue, progress, resource admission, cancel, checkpoints, restart reconciliation. | P5 held; partial existing slices not closure. |

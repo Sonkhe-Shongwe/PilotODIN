@@ -1,6 +1,6 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
-**Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering remains suspended outside the [bounded manual-first functional validation route](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-manual-first-functional-validation). [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
+**Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering is held; the prior bounded manual-first operation is consumed. [Cloud-first direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-cloud-first-engineering-and-documentation-health) applies to future authorised work. [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
 
 ## Active delivery discipline
 
@@ -20,6 +20,22 @@ Keep one active task, one scorecard, one roadmap, one receipt per meaningful pac
 ## Manual-first functional validation (5 December 2026)
 
 [Owner-adopted policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-manual-first-functional-validation): connected owner-guided visible use, then a separately scoped manual offline witness, representative performance observation, and rigorous independent formal acceptance. Reuse existing Live Dev; automated source/API/contract checks support rather than substitute for using the product. No automatic browser closure or network recovery for the connected demonstration. No relaxation of production data, security, offline, E2, original acceptance or installer requirements. Live state owns the current one-use scope; later stages are not execution grants.
+
+## Cloud-first engineering and local-first product validation
+
+**Adopted 5 December 2026.** [Owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-cloud-first-engineering-and-documentation-health). Prefer GitHub Actions for authorised synthetic engineering verification; owner evaluates functioning product, not routine regression discovery. Local manual UX, physical offline and 8 GB performance/coexistence, real bundled AI and original native/production acceptance remain separate. No hosted substitution.
+
+| Tier | Scope | Target, not measured |
+| --- | --- | --- |
+| 1 Fast | Changed/affected syntax, unit/contract, typecheck and documentation health | 2–5 minutes |
+| 2 Integration | Exact actual Live Dev serving composition; authenticated synthetic API, deterministic analytics, reports and relevant browser/regression | 5–15 minutes |
+| 3 Milestone | Selective wider affected tests and separately authorised acceptance support, not every edit | Approved bounded contract |
+
+Reuse/consolidate existing workflows and tests rather than proliferate one-use definitions. Review exact triggers, branch/source, actions/toolchain/dependency identities, provenance/rights and reviewed input scope; lock-preserving setup, no broad upgrade, no owner data or secrets. Standard runners, minimal permissions, bounded timeout and artifacts, no paid runner or uncontrolled fan-out. Verify included allowance and effective spending stop before dispatch; no billable overage or plan purchase; billing not presumed verified. Initially explicit scoped dispatch; automatic push/PR triggers need separate scope and cost review. Cancel superseded owned jobs only with authority and reconcile. No blind rerun: record first decisive stage, expected/actual, native exit, bounded redacted logs and exact source. No promotion without qualifying exact evidence. No hosted PASS grants formal credit.
+
+First intended M1 package (held): connect existing owned supervisor to ordinary Live Dev, distinguish deterministic from model enablement, preserve unrelated routes and trust, DATA leases, cancellation, stale/busy/refusal, shutdown/reload. Test the same composition, exact six-row median/report journey and preservation before owner handoff. Reuse reviewed C5 inputs and existing tests; no new engine, installer, model or broad harness. No dispatch or implementation authority here.
+
+Documentation health: one owner per fact; validate schema, score projection, exact active blob/heading pins, links and authority/operation consistency; semantic review against source. Reuse `node docs/continuation/validate_state.mjs --self-test` or connector equivalent; integrate lightweight checks in approved Tier 1 later, not another expensive workflow. Keep state below existing cap (working target <=220,000 UTF-8 bytes; not product gate), archive only closed history with exact commit/blob/JSON pointers; preserve active/uncertain authority, original requirements, evidence, detached custody. No new audit ledger per routine edit. [Audit](./DOCUMENTATION_HEALTH_AUDIT_2026-12-05.md).
 
 ## Historical architecture and delivery decisions
 

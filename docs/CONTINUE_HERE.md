@@ -6,7 +6,7 @@
 
 **Current position (5 December 2026):** engineering suspended. [Live state](../CONTINUATION_STATE.json) owns next action, [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. No command or historical next step below is current authority.
 
-Read [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then the scoped task.read list. [WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md), [intelligence tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [current audit](./DOCUMENTATION_AUDIT_CONTINUITY_2026-12-03.md) provide compact current context; [Package D1](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remain held. [Previous exact navigation](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/CONTINUE_HERE.md).
+Read [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then the scoped task.read list. [WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md), [intelligence tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [current documentation health audit](./DOCUMENTATION_HEALTH_AUDIT_2026-12-05.md) provide compact current context; [Package D1](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remain held. [Previous exact navigation](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/CONTINUE_HERE.md).
 
 ## Historical continuation records (superseded instructions)
 

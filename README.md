@@ -4,6 +4,8 @@ Local-first Windows data investigation, analytics and predictive modelling. Reac
 
 **Development suspended; not release certification.** P4 is the active formal phase. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [contract-first directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap). P5 unauthorised; installer frozen.
 
+**Engineering verification:** [cloud-first directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#cloud-first-engineering-and-local-first-product-validation) and [documentation health audit](docs/DOCUMENTATION_HEALTH_AUDIT_2026-12-05.md). Policy adopted; CI activation held.
+
 ## Start here
 
 | Need | Canonical document |
