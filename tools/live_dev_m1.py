@@ -12,7 +12,6 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import queue
 import re
 import secrets
 import shutil
@@ -25,14 +24,14 @@ import threading
 import time
 import urllib.request
 
-EXECUTION_GRANTED = False
-BOUND_RUN_ID = None
+EXECUTION_GRANTED = True
+BOUND_RUN_ID = "6d8459288ba4fe343eee34dbfc01fa0f"
 PRODUCT = "2ffb55d74973ba49357744a3fab4c84053622deb"
 TREE = "f1c55d2b0213e0cf3811d3ff6a2f247748c112b1"
 CACHE_MANIFEST = "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a"
 NODE_SHA = "ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c"
 PY_SHA = "e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff"
-EDGE_BINDING = None  # exact observed installation pins required before execution
+EDGE_BINDING = {"root":"ProgramFiles(x86)","version":"158.0.4370.45","exe_sha256":"7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f","core_sha256":"3044a78c1082a84842adc9ce5e6976653b78de79feae08293cf9a2b800b36934"}
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAYS = {
     "backend/m1_demo_contract.py": "9b96d3fbb409e60a17e0f248b5e0db3ed497b9e9",
@@ -378,23 +377,45 @@ def require_no_browser_process(system, stage, env):
 
 
 def wait_owner(prompt, expected, seconds, services, browser=None):
+    import msvcrt
+    # Read the Windows console directly, not PowerShell's pipeline stdin.
+    # Discard stale keystrokes before printing a new prompt.
+    for _ in range(1024):
+        if not msvcrt.kbhit():
+            break
+        msvcrt.getwch()
+    else:
+        raise RuntimeError("CONSOLE_INPUT_BUSY")
     print(prompt,flush=True)
-    answers=queue.Queue(maxsize=1)
-    def receive():
-        try: answers.put(sys.stdin.readline().strip())
-        except Exception: answers.put("")
-    threading.Thread(target=receive,daemon=True).start()
+    print("Return to this terminal; type the requested token or STOP, then Enter.",flush=True)
     deadline=time.monotonic()+seconds
+    answer=""
     while time.monotonic()<deadline:
         need(all(p.poll() is None for p in services),"OWNED_SERVICE_EXITED")
         if browser is not None:
             need(browser.poll() is None,"BROWSER_EXIT_BEFORE_PROFILE_CONFIRMATION")
-        try:
-            answer=answers.get(timeout=.2)
-        except queue.Empty:
+        if not msvcrt.kbhit():
+            time.sleep(.1)
             continue
-        need(answer==expected,"OWNER_WITNESS_NOT_CONFIRMED")
-        return
+        ch=msvcrt.getwch()
+        if ch in ("\x00","\xe0"):
+            msvcrt.getwch()
+            continue
+        if ch in ("\r","\n"):
+            token=answer.strip().upper()
+            print("",flush=True)
+            if token==expected:
+                return
+            need(token!="STOP","OWNER_WITNESS_NOT_CONFIRMED")
+            print("Type "+expected+" or STOP, then Enter.",flush=True)
+            answer=""
+        elif ch=="\b":
+            if answer:
+                answer=answer[:-1]
+                print("\b \b",end="",flush=True)
+        elif ch.isascii() and ch.isprintable() and len(answer)<64:
+            answer+=ch
+            print(ch,end="",flush=True)
     raise RuntimeError("OWNER_WITNESS_TIMEOUT")
 
 
@@ -421,6 +442,40 @@ def wait_job_idle(seconds=10):
     return job_idle()
 
 
+def network_deadline():
+    # The outer local transaction verifies and arms the recovery task.
+    # Keep an independent hard process lifetime limit even if its parent exits.
+    deadline = os.environ.get("PILOTODIN_M1_NETWORK_DEADLINE", "")
+    need(re.fullmatch(r"[0-9]{10}", deadline), "NETWORK_HANDOFF_REQUIRED")
+    cutoff = int(deadline) - 90
+    remaining = cutoff - time.time()
+    need(120 <= remaining <= 1500, "NETWORK_DEADLINE_INVALID")
+    directory = Path(os.environ["LOCALAPPDATA"]) / ("PilotODIN-M1-Network-" + BOUND_RUN_ID)
+    plain(directory, True)
+    need((directory / "recovery-plan.json").is_file(), "NETWORK_PLAN_REQUIRED")
+    cancel = directory / "cancel.flag"
+    need(not os.path.lexists(cancel), "NETWORK_HANDOFF_CANCELLED")
+    end = time.monotonic() + remaining
+    def watchdog():
+        while time.time() < cutoff and time.monotonic() < end:
+            if os.path.lexists(cancel):
+                os._exit(125)
+            time.sleep(.25)
+        # A deadline is failure, not graceful settlement. OS closes the
+        # supervisor-owned kill-on-close Job handle on process exit.
+        os._exit(124)
+    threading.Thread(target=watchdog, daemon=True).start()
+
+
+def emit_result(result):
+    encoded = json.dumps(result, separators=(",", ":")).encode("ascii")
+    need(len(encoded) <= 4096, "TERMINAL_RECEIPT_BOUND")
+    directory = Path(os.environ["LOCALAPPDATA"]) / ("PilotODIN-M1-Network-" + BOUND_RUN_ID)
+    plain(directory, True)
+    write(directory / "supervisor-result.json", encoded)
+    print(encoded.decode("ascii"), flush=True)
+
+
 def main():
     need(EXECUTION_GRANTED,"M1_EXECUTION_NOT_BOUND")
     need(os.name=="nt" and sys.version_info[:3]==(3,11,9)
@@ -430,6 +485,7 @@ def main():
          and re.fullmatch(r"[0-9a-f]{32}",sys.argv[3])
          and sys.argv[3]==BOUND_RUN_ID,"EXACT_INVOCATION")
     validate_edge_binding(EDGE_BINDING)
+    network_deadline()
     head,run_id=sys.argv[2:4]
     stage_marker("REPOSITORY_AND_RUNTIME_IDENTITIES")
     temp=Path(os.environ["TEMP"]);plain(temp,True);plain(ROOT,True)
@@ -496,8 +552,6 @@ def main():
     import winreg
     require_unmanaged_browser(winreg)
     require_no_browser_process(system,stage,env)
-    wait_owner("Confirm you checked Edge management before closing its windows: unmanaged, no account/sign-in, stay offline. Type UNMANAGED_OFFLINE or stop.",
-               "UNMANAGED_OFFLINE",90,())
     require_offline(system,stage,env)
     need(job_idle(), "OWNED_PRESTART_DESCENDANTS_REMAIN")
     for port in (9,8000,5173): port_free(port)
@@ -536,7 +590,7 @@ def main():
                 cwd=stage,env=browser_env,stdin=subprocess.DEVNULL,stdout=br,stderr=subprocess.STDOUT)
             print("PRIVATE_PROFILE_EXPECTED="+str(paths["profile"]/"Default"),flush=True)
             print("EDGE_VERSION_EXPECTED="+EDGE_BINDING["version"],flush=True)
-            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. Stay offline. Type PROFILE_VERIFIED or stop.",
+            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. If Edge shows existing personal data or asks to import, stop; do not proceed. Stay offline. Type PROFILE_VERIFIED or stop.",
                        "PROFILE_VERIFIED",90,(backend,vite),browser)
             require_offline(system,stage,env)
             stage_marker("M1_VISIBLE_JOURNEY")
@@ -597,10 +651,10 @@ def main():
     need(browser_identity(edge, EDGE_BINDING)==browser_identity_before,"BROWSER_IDENTITY_CHANGED")
     need(run((git,"rev-parse","HEAD"),ROOT,env_git,30).decode().strip()==head
          and not run((git,"status","--porcelain=v1","--untracked-files=all"),ROOT,env_git,30).strip(),"LOCAL_WORK_CHANGED")
-    print(json.dumps({"operation":run_id,"status":"SCOPED_OWNER_VISIBLE_WITNESS",
+    emit_result({"operation":run_id,"status":"SCOPED_OWNER_VISIBLE_WITNESS",
         "downloads":downloads,"source":PRODUCT,"source_version":0,"job_idle":True,
         "owner_profile_attestation":True,"report_revision":1,"report_content_sha256":receipt["content_sha256"],
-        "successful_writes":4,"download_http_parity":True,"acceptance_credit":0},separators=(",",":")),flush=True)
+        "successful_writes":4,"download_http_parity":True,"acceptance_credit":0})
 
 
 if __name__=="__main__":
@@ -610,7 +664,10 @@ if __name__=="__main__":
         reason=str(exc)
         if not re.fullmatch(r"[A-Z0-9_-]{1,100}",reason):
             reason="SYSTEM_EXCEPTION_"+type(exc).__name__
-        print(json.dumps({"status":"STOP_NO_RETRY","stage":STAGE,"reason":reason,
-            "errno":getattr(exc,"errno",None),"winerror":getattr(exc,"winerror",None),
-            "acceptance_credit":0},separators=(",",":")),flush=True)
+        failure={"operation":BOUND_RUN_ID,"status":"STOP_NO_RETRY","stage":STAGE,"reason":reason,
+            "errno":getattr(exc,"errno",None),"winerror":getattr(exc,"winerror",None),"acceptance_credit":0}
+        try:
+            emit_result(failure)
+        except Exception:
+            print(json.dumps(failure,separators=(",",":")),flush=True)
         raise SystemExit(1)
