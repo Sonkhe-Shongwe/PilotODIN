@@ -1,11 +1,25 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
-**Current position:** [live state](../CONTINUATION_STATE.json) owns routing; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns official credit. Option B approved within existing scope. [Audit-driven delivery reforms](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-authorises-audit-driven-delivery-reforms). Original offline/physical 8 GB, security, integrity and release obligations remain; no later phase or new execution authority.
-
+**Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering remains suspended. [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
 
 ## Active delivery discipline
 
-Follow the reform entry above. DAI-1/2/3 scoped validation and approved development integration are complete; see [DAI-3 integration result](./P4_DAI_3_DEVELOPMENT_PROMOTION_RESULT_2026-12-04.md) and [DAI-1/2 integration result](./P4_DAI_DEVELOPMENT_PROMOTION_RESULT_2026-12-04.md). The live state routes the next owner decision on a demonstrable integrated user outcome or a materially supported original acceptance prerequisite. No validation replay, new execution authority or parallel maintenance scope. User outcome → bounded source → admitted focused validation → reviewed integration → demonstrable journey. Reuse existing infrastructure and independent checks; consolidate related proposals only within applicable authority. Maintain fixed original acceptance backlog; parked investigations require material new evidence. One concise batch receipt and no duplicated live status. Historical directions below are not work orders.
+One functional user outcome and one coherent package. Preserve original requirements, phase, evidence method, privacy/security, offline 8 GB feasibility, rights, R0 and installer freeze. A tool failure does not automatically become the next project task.
+
+Before implementation, establish a proportionate contract:
+- Outcome and original requirement trace; precise expected behaviour, numeric semantics, boundary/invalid inputs and refusal/error responses. For division, decide quotient/remainder or decimal precision and rounding before coding; independent expected results for zero, negatives and recurring fractions.
+- Material dependency chain, verified facts vs assumptions, supported environment, approval, resource bounds and recovery. Resolve the critical unknown before costly integration.
+- Independent expected results, positive/negative controls, smallest reuse-first change, evidence and stop condition. Verify narrow prerequisites first.
+- Actual result and decisive first-failure receipt: stage, expected/actual, classified error and underlying native/numeric code if available, bounded input identity and settlement. No credentials or unrelated private data. Stop and reconcile. A further attempt needs a supported causal explanation or materially different viable route and applicable authority. Repeated failure without new material evidence means park.
+- Demonstrate integrated outcome at exact scope. Distinguish functional delivery, integrated source, formal acceptance and release readiness; no blended percentage or accumulated check counts as completion.
+
+Proportionality: small presentation change needs a brief behaviour check; ordinary analytical change a clear contract and focused regression; browser/ML/runtime integration material prerequisite and end-to-end controls; critical data/OS/security/release independently verified acceptance method and distinct authority. No mandatory document or separate owner approval for routine steps already within a bounded grant. Explore only material unknowns and stop when decision evidence is sufficient. Reuse existing frameworks and analytical tools; specialised QA requires a named unmet criterion. No rewrite or second analytical engine.
+
+Keep one active task, one scorecard, one roadmap, one receipt per meaningful package. Historical records are reference, recover exact pins before reuse. Prospectively record actual repeated refusals, owner interventions and elapsed source-to-demonstrated-outcome when evidence exists. No invented hours, savings or quotas. [Audit rationale](./PILOTODIN_PROJECT_DELIVERY_RESET_2026-12-05.md). [Recovery contract](./continuation/PROTOCOL.md).
+
+## Historical architecture and delivery decisions
+
+Below is retained context, not an active work queue. Original approved architecture and substantive constraints remain binding unless explicitly superseded. No consumed or expired authority revived. [Previous exact directive](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/e430d2b6e1f8035292f8d0e0c9e2bd3223c64422/docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md).
 
 **Historical 1 December source review (parked):** [CPU backend review](./P4_HARDWARE_CPU_BACKEND_SOURCE_REVIEW_2026-12-01.md) confirmed x64 variant build intent and generic-only QA staging. Missing retained optimized member identity/imports and OS capability evidence remain limitations. Haswell conditional only; later owner stop supersedes the previous static intake/native comparison proposal. Do not resume from this historical review.
 

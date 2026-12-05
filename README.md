@@ -2,7 +2,7 @@
 
 Local-first Windows data investigation, analytics and predictive modelling. React/TypeScript, FastAPI/SQLite and Tauri support a versioned analytical workspace, reports and the planned bundled local ODIN assistant.
 
-**Development, not release certification.** P4 Target Intelligence is active; P0–P3 have scoped development closure records. P5 is unauthorised and the installer remains frozen until approved release.
+**Development suspended; not release certification.** P4 is the active formal phase. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [contract-first directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap). P5 unauthorised; installer frozen.
 
 ## Start here
 
@@ -18,7 +18,7 @@ Local-first Windows data investigation, analytics and predictive modelling. Reac
 
 ## Current engineering position
 
-See the [official phase ledger and scorecard](docs/PROJECT_STATUS_CURRENT.md#phase-ledger) and [live operational state](CONTINUATION_STATE.json) for current progress and pending work. [Audit-driven delivery reforms](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-authorises-audit-driven-delivery-reforms) govern product-first delivery; original requirements and restricted-operation approvals remain unchanged. Historical results, licensing limits, open native/physical gates and custody are indexed in [documentation](docs/DOCUMENTATION_INDEX.md).
+See the [official phase ledger and scorecard](docs/PROJECT_STATUS_CURRENT.md#phase-ledger) and [live operational state](CONTINUATION_STATE.json) for current progress and pending work. [Contract-first governance](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery) governs product-first delivery; original requirements and restricted-operation approvals remain unchanged. Historical results, licensing limits, open native/physical gates and custody are indexed in [documentation](docs/DOCUMENTATION_INDEX.md).
 
 ## Boundaries and recovery
 

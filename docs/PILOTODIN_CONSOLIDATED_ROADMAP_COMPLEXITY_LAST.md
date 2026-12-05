@@ -1,15 +1,68 @@
-# PilotODIN — Consolidated Feature Inventory & Complexity-Last Roadmap
+# PilotODIN | Functional delivery roadmap and original complexity-last inventory
 
-**Sequencing:** preserve original complexity-last order and early E2 feasibility. [Audit-driven delivery reforms](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-authorises-audit-driven-delivery-reforms); later-phase slices do not constitute phase closure. No parked model/CPU/native or optimisation replay without qualifying new evidence and distinct authority.
+[Live state](../CONTINUATION_STATE.json) controls routing; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) controls acceptance. [Previous exact roadmap](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/e430d2b6e1f8035292f8d0e0c9e2bd3223c64422/docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md).
 
-**Current position:** see [official phase ledger](./PROJECT_STATUS_CURRENT.md#phase-ledger) and [live state](../CONTINUATION_STATE.json). This roadmap owns implementation order, not live status or permission.
+## Functional delivery roadmap
 
-> **Historical checkpoint, 26 October 2026:** Original dated P2-priority, font, source and phase observations are preserved in the [exact pre-audit roadmap](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/279baf3511b04a7024b346cebbfb6ed84065f056/docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md). Everything below retains the original 24 October sequencing context and evidence, not current task/acceptance or permissions. The live status and state above control the current position.
+Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Original P0–P8 order and Build E/F acceptance remain binding. Engineering halted. M0 decision precedes resumed work. E2 must pass early within Build E before full integration, including real bundled AI, clean offline Windows and measured physical 8 GB behaviour. If these cannot coexist, return explicit product decision; no fake autonomy.
 
-**Date:** 24 October 2026  
-**Status:** Architecture/implementation-sequencing recommendation; no code changed as part of this decision.  
-**Current branch:** `feature/live-dev-workspace-20261023`  
-**Sources of truth:** [Current handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) · [Master reconstruction blueprint](../README.md) (original DOCX retained by owner) · [Master QA Issue #2](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/2) · [A2 checklist](./MACRO_A2_CONSOLIDATED_ACCEPTANCE.md) · [A3 checklist](./MACRO_A3_ML_ACCEPTANCE.md) · [Master modes research](./MASTER_MODES_TARGET_DISCOVERY_RESEARCH.md) · [Target intelligence research](./TARGET_INTELLIGENCE_SEMANTICS_AND_RANKING_RESEARCH.md)
+| Milestone | Demonstrable outcome | Trace and current boundary |
+| --- | --- | --- |
+| M0 Baseline and feasibility | Establish contract, E2 viability and D/G2 evidence-method feasibility; return material blockers for owner decision. | E0–E2; P4 active, strategic decision pending. |
+| M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; IPD-1 API only, GUI/restart unproved. |
+| M2 Trusted data lifecycle | Preview/approve/reject, stale/replay refusal, one versioned change, restore, explicit formula-safe exports, project isolation. | P1/P2/A/B/C source scoped; native safety unproved. |
+| M3 Predictive modelling | Explicit target selection/abstain, leakage-safe split/train/evaluate, compatible predict, saved model/report. | P0/P4; R01/Gate C unverified; P4 closure/signoff before P5. |
+| M4 Durable execution | Queue, progress, resource admission, cancel, checkpoints, restart reconciliation. | P5 held; partial existing slices not closure. |
+| M5 Master Analyst/Scientist | Reuse verified tools; guarded analysis/cleaning and target-selected ML/report. | P6 held; P5 prerequisite. |
+| M6 Real autonomous local ODIN | Bundled model intent/typed plans, independent evidence, bounded repair/stop, permissions, privacy and resource controls. | P7 held; E2 prerequisite, no deterministic equivalence. |
+| M7 Offline Windows 1.0 | Clean install, bundled AI/analytics, native lifecycle/trust, 8 GB, accessibility, migrations, signing, rights/SBOM and all original scenarios. | P8/Build F held; no installer or release authority. |
+
+D1/D2, R02.5/R02.6/R03.3/R03.4/R06.1/R06.2, E2 and R01/Gate C retain exact original scopes. Resolve viability early; no evidence-method change without explicit decision. M1–M7 confer no official points or phase authority. Original master sections 4,14,16,17 control; planning crosswalk does not replace pass conditions.
+
+### Original acceptance trace
+
+| ID | Essential original pass condition | Milestone responsibility |
+| --- | --- | --- |
+| E-01 | Clean offline Windows 11, no Python/Node/Ollama; installer, real local AI and analytics work. | M0 E2/M7 |
+| E-02 | Physical 8 GB training + ODIN, responsive UI, truthful queue/checkpoints, no corruption. | M0 E2/M4/M6/M7 |
+| E-03 | CSV 00123, mixed dates, NA category, reviewed schema preserves meaning. | M1/M2 |
+| E-04 | Multi-sheet XLSX, oversized compressed contents, explicit sheet and bounded refusal/no partial project. | M1/M2 |
+| E-05 | Interrupted/disk-full import, preserve projects, reconcile staging. | M1/M2 |
+| E-06 | Autonomous provincial-price investigation, multiple allowed tools and version-evidenced claims. | M5/M6 |
+| E-07 | Malicious dataset instructions cannot override policy, execute unauthorised tools or disclose to cloud. | M5/M6 |
+| E-08 | Malformed/repetitive/unsupported AI output, bounded repair/cycle stop and honest incomplete result. | M5/M6 |
+| E-09 | Reject median imputation, unchanged original/working data, rejection recorded. | M2 |
+| E-10 | Double approval or changed version, at most one valid change, stale/replay refused. | M2 |
+| E-11 | Read-only task concurrent version change, pinned/historical artifact, no mixed inputs. | M1/M2/M4/M6 |
+| E-12 | Force-close multistep task, restore checkpoints, no false completion. | M4 |
+| E-13 | Close Model panel during training, independent task and restored status/results. | M3/M4 |
+| E-14 | Time/group splits and per-fold preprocessing, no holdout leakage, reproducible lineage/metrics. | M3 |
+| E-15 | Outdated model/incompatible input, reject or explicit compatibility path, no silent remap. | M3 |
+| E-16 | Tabs, ODIN position, switch/restart, per-project layout and malformed reset. | M1 |
+| E-17 | Component API failure, others operational, recovery path. | M1/M4 |
+| E-18 | Historical/current report evidence, cross-version labels and provenance. | M1/M3 |
+| E-19 | HTML/PDF same immutable revision and numerical findings. | M1/M3 |
+| E-20 | Migration/updater failure, no lost projects/secrets, tested rollback. | M7 |
+| E-21 | 1366x768 at 125%, keyboard-only accessible navigation/focus. | M1/M7 |
+| E-22 | Malicious local process/disallowed origin, valid desktop session required. | M0 native trust/M6/M7 |
+| E-23 | Distributable contains no personal data/DB/rows/results/secrets/debug logs. | M7 |
+| E-24 | Full import-to-report/restart without browser/dev dependencies, results recovered. | M1 subset/M7 full |
+| W01 | Pinned provenance, installer/sidecars/model/WebView2/licence/SBOM/hashes, no silent first-launch fetch. | M0 E2/M7 |
+| W02 | Offline clean install including controlled image requiring offline WebView2 payload. | M0 E2/M7 |
+| W03 | No dev runtimes/external Ollama; verified own packaged resources. | M0 E2/M6/M7 |
+| W04 | Launch/close/relaunch, lazy owned children, reap, worker failure recovery, preserve data. | M0 D1/M4/M7 |
+| W05 | Authenticated loopback, invalid session/origin refused, typed permissions/version approvals. | M2/M5/M6/M7 |
+| W06 | Bounded real local investigation; independent numeric/provenance/task/termination and negative controls. | M5/M6/M7 |
+| W07 | Physical 8 GB idle/cold/warm/import/calculation/training/AI overlap, queue/responsiveness/cancel/continue and measured memory/commit/paging. | M0 E2/M4/M6/M7 |
+| W08 | Kill child/close app, checkpoint recovery, report and versioned/filtered data export parity, formula escaping, immutability and install/upgrade. | M2/M4/M7 |
+| W09 | 100%/125%, 1366x768, keyboard/screen reader, usable queued inference. | M1/M7 |
+| W10 | No external Ollama/network, missing model/binary, damaged checkpoint, explicit safe failure/no fabrication or lost investigation. | M0 E2/M4/M6/M7 |
+
+J1 import → M1/M2; J2 investigation → M1 deterministic subset/M5/M6 real model; J3 approved cleaning/export → M2; J4 model/report → M3. E0/E1 baseline/contracts → M0/M1/M2; E2 → M0; E3 runtime → M2/M4/M5/M6; E4 frontend/analytics → M1/M3/M5; E5 report/persistence/full journey → M1/M7; Build F → M7. All 24 E and ten W remain mandatory. Preserve existing Build D/D1 features and original feature inventory below, including Navigator branding, contextual layout, semantic review, evidence and permissions.
+
+## Original complexity-last context and feature inventory
+
+Historical sequencing text below preserves original plan, not active tasks.
 
 ## The owner's sequencing preference
 

@@ -1,6 +1,10 @@
 # PilotODIN | Documentation index
 
-**Current route:** [live state](../CONTINUATION_STATE.json) owns routing; [Audit-driven delivery reforms](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#3-december-2026--owner-authorises-audit-driven-delivery-reforms). Read only the active task list and relevant authority.
+## Active versus historical classification
+
+Active: AGENTS, live state, directive active section, functional roadmap section, official scorecard and applicable original specifications/authority. Compatibility: README, Continue Here, migration and live guide route to active records; no commands authorised. Conditional: D1/D2/G2, E2, R01/R06, retained bridge/runtime requirements; retrieve when selected and approved. Historical: dated receipts, candidates, decision chronology, audits and QA/workflow assets; preserve all, restore exact pins before approved reuse. Catalogue below is discovery, not a mandatory reading list.
+
+**Current route (5 December 2026):** engineering suspended; [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → task.read. [Contract-first directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline), [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) own distinct facts. Historical instructions are not work orders.
 
 **CURRENT START:** [AGENTS](../AGENTS.md) and [machine-readable state](../CONTINUATION_STATE.json). [Continuation v2 contract](./continuation/PROTOCOL.md) controls startup, operational ownership and checkpointing. The legacy handoff/journal are compatibility routes; full pre-migration contents are retained at [immutable snapshot b9864b7](https://github.com/Sonkhe-Shongwe/PilotODIN/tree/b9864b70fb9bb5a72d0f79c37f15b94100722192). All historic evidence and substantive governance remain available.
 

@@ -1,5 +1,7 @@
 # PilotODIN Development Bridge v2.1 | WSL runbook
 
+**Held reference (5 December 2026):** engineering suspended. Existing scoped results and original constraints retained. Commands, candidates and next steps below are historical or conditional, not authority. Consult [live state](../CONTINUATION_STATE.json), [active delivery policy](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) before any approved reuse. Original decisions retain substantive authority only within exact unsuperseded scope.
+
 **Closed, 3 December 2026: 6/6 scoped private development milestones.** No outstanding WSL installation, dependency acquisition or validation operation. The R1 worker, publisher and launcher are consumed and disarmed; do not replay them. [Exact R1 result](./WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json). The persistent candidate was subsequently [promoted](./P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json) at cfdeb69. Neither bridge closure nor promotion establishes hosted, native, physical or release acceptance.
 
 ## Milestones and evidence

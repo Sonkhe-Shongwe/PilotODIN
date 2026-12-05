@@ -1,5 +1,7 @@
 # Continuation v2 | Recovery and ownership contract
 
+**5 December adoption:** [contract-first policy](../PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](../PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) govern planning/reporting. All recovery invariants below remain binding; halt supersedes engineering routes. No new permission or acceptance inferred.
+
 Adopted for repository continuity only, under owner request 26 November 2026. No product, acceptance, evidence-method, phase or restricted-operation authority changes. The original v1 protocol remains accessible at its existing path and immutable pre-migration snapshot; v2 supersedes its startup reading order and live-state ownership only. All substantive safeguards remain binding.
 
 ## Ownership

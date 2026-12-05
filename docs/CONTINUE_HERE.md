@@ -1,10 +1,10 @@
 # PilotODIN | Continue development
 
-**Compatibility route, 3 December 2026.** Read live state at verified HEAD. Intelligence and WSL complete; optimisation baseline planning only, no execution or source changes.
+**Compatibility route only:** engineering suspended; follow AGENTS and live state.
 
 **CURRENT START:** [AGENTS](../AGENTS.md) and [machine-readable state](../CONTINUATION_STATE.json). [Continuation v2 contract](./continuation/PROTOCOL.md) controls startup, operational ownership and checkpointing. The legacy handoff/journal are compatibility routes; full pre-migration contents are retained at [immutable snapshot b9864b7](https://github.com/Sonkhe-Shongwe/PilotODIN/tree/b9864b70fb9bb5a72d0f79c37f15b94100722192). All historic evidence and substantive governance remain available.
 
-**Current position (3 December 2026):** P4 active; C5 8/8 scoped, source 15/17 (A/B/C complete, D 0/2 held), official 14/20. Intelligence 5/5 scoped and WSL 6/6 closed. [Integrated candidate](./P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json) at cfdeb69; owner-accepted 102-check combined evidence, not a hosted terminal pass. Next bounded analytical-engine optimisation planning only. G2 blocked, G3/G4 pending, all four machine profiles BLOCKED; model/CPU/native work parked, P5 unauthorised, installer frozen, release uncertified. [Live state](../CONTINUATION_STATE.json) owns routing; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns official credit.
+**Current position (5 December 2026):** engineering suspended. [Live state](../CONTINUATION_STATE.json) owns next action, [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. No command or historical next step below is current authority.
 
 Read [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then the scoped task.read list. [WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md), [intelligence tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [current audit](./DOCUMENTATION_AUDIT_CONTINUITY_2026-12-03.md) provide compact current context; [Package D1](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remain held. [Previous exact navigation](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/CONTINUE_HERE.md).
 

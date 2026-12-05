@@ -1,5 +1,7 @@
 # PilotODIN | Engineering decision index and cross-cutting decisions
 
+**Held reference (5 December 2026):** engineering suspended. Existing scoped results and original constraints retained. Commands, candidates and next steps below are historical or conditional, not authority. Consult [live state](../CONTINUATION_STATE.json), [active delivery policy](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) before any approved reuse. Original decisions retain substantive authority only within exact unsuperseded scope.
+
 This is an index of decisions, not a parallel requirements document. The Master Reconstruction Blueprint and explicit owner decisions remain normative. The relevant specification owns technical contracts; the phase policy owns permissions; the live operational state owns next work (CONT-D02; the legacy handoff is now a compatibility route).
 
 ## Existing controlling decisions

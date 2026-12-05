@@ -1,5 +1,7 @@
 # P4 | Intelligence workstream and progress
 
+**Held reference (5 December 2026):** engineering suspended. Existing scoped results and original constraints retained. Commands, candidates and next steps below are historical or conditional, not authority. Consult [live state](../CONTINUATION_STATE.json), [active delivery policy](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) before any approved reuse. Original decisions retain substantive authority only within exact unsuperseded scope.
+
 **3 December 2026: CLOSED, scoped development, 5/5.** Product source [cfdeb69](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/cfdeb69fb1b29cad2e543deb03a7e4a086b808ad). [Promotion receipt](./P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json). Current action belongs to [live state](../CONTINUATION_STATE.json); permissions belong to [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md); earned acceptance belongs to [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard).
 
 ## Progress

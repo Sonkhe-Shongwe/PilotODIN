@@ -1,5 +1,7 @@
 # PilotODIN | Project-wide audit and functional delivery reset
 
+**Disposition update (5 December 2026):** owner adopted the contract-first methodology and functional roadmap as planning/reporting overlay. [Remediation receipt](./PILOTODIN_GOVERNANCE_DOCUMENTATION_REMEDIATION_2026-12-05.md). Original audit below preserved as-issued, not active routing. Halt remains active.
+
 **5 December 2026 | Decision status: development suspended; proposed delivery strategy and milestone roadmap for owner review.**
 
 Audit baseline b913c6e99ffcd9ede85626b417ca66cd1e27f7f5; tree ecd68c8afa62a37f242173976aaf6affd13cb7cb; prior state 21cc97bc0b24baabacd98540af4e2b27140347f8. Integrated product 2ffb55d74973ba49357744a3fab4c84053622deb / tree f1c55d2b0213e0cf3811d3ff6a2f247748c112b1. [Owner halt and audit authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-suspends-corrective-work-and-orders-project-wide-delivery-audit). Preserve all code, QA, workflows, receipts, original data, private caches and 87 detached references; owner-local unpublished work is uninspected. No new build, test, download, local diagnostic or model/installer operation. R0 additional expenditure target; no billing audit. No approval of changed acceptance, phase sequence or evidence method inferred from this document.
