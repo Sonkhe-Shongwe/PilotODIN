@@ -119,6 +119,72 @@ function startupProjection(s){
   };
 }
 
+// Historical lookup is read-only. The caller must fetch the exact Git
+// commit/path and supply its observed blob identity, not copy the expected
+// identity into an unverified response. No historical value is live authority.
+function historicalState(ref,observed){
+  const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
+  if(!ref||!sha(ref.commit)||!sha(ref.blob_sha)||ref.path!=="CONTINUATION_STATE.json")
+    throw Error("Invalid historical state reference");
+  if(!observed||observed.commit!==ref.commit||observed.path!==ref.path||observed.blob_sha!==ref.blob_sha||
+      typeof observed.content!=="string"||observed.content.length>262144)
+    throw Error("Historical snapshot identity or input bound mismatch");
+  const snapshot=JSON.parse(observed.content);
+  if(!snapshot||snapshot.schema_version!==2||snapshot.repository?.name!=="Sonkhe-Shongwe/PilotODIN"||
+      snapshot.repository?.branch!=="feature/live-dev-workspace-20261023")
+    throw Error("Historical state repository/schema mismatch");
+  return snapshot;
+}
+function readHistoricalPointer(snapshot,pointer){
+  if(typeof pointer!=="string"||!pointer.startsWith("/")||pointer.length>2048||/~(?![01])/u.test(pointer))
+    throw Error("Invalid JSON pointer");
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  let value=snapshot;
+  for(const part of pointer.slice(1).split("/")){
+    const k=part.replace(/~1/g,"/").replace(/~0/g,"~");
+    if(value===null||typeof value!=="object"||!own(value,k)||
+      (Array.isArray(value)&&(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=value.length)))
+      throw Error("Missing historical JSON pointer: "+pointer);
+    value=value[k];
+  }
+  return value;
+}
+function inspectCompactionSnapshot(ref,observed){
+  const snapshot=historicalState(ref,observed);
+  const declared=Object.prototype.hasOwnProperty.call(ref,"archived_fields");
+  const fields=declared?ref.archived_fields:[];
+  if(!Array.isArray(fields)||new Set(fields).size!==fields.length)throw Error("Invalid archive manifest");
+  for(const pointer of fields)readHistoricalPointer(snapshot,pointer);
+  return {status:"HISTORICAL_ONLY_NOT_EXECUTION_AUTHORITY",manifest_declared:declared,
+    verified_fields:fields.length,next:snapshot.context?.latest_compaction??null};
+}
+function recoverHistoricalField(ref,observed,pointer){
+  const bound=ref?.json_pointer===pointer||(Array.isArray(ref?.archived_fields)&&ref.archived_fields.includes(pointer));
+  if(!bound)throw Error("Pointer is not declared by this exact historical reference");
+  const value=readHistoricalPointer(historicalState(ref,observed),pointer);
+  return {status:"HISTORICAL_ONLY_NOT_EXECUTION_AUTHORITY",commit:ref.commit,blob_sha:ref.blob_sha,pointer,value};
+}
+
+// Advisory comparison for ordinary non-compacting documentation checkpoints.
+// This does not replace the scope/authority review or apply to approved
+// history compaction, engineering changes or acceptance decisions.
+function validateRoutineDocumentationTransition(before,after){
+  const errors=[];
+  const sorted=x=>Array.isArray(x)?x.map(sorted):x&&typeof x==="object"?
+    Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])):x;
+  const same=(a,b)=>JSON.stringify(sorted(a))===JSON.stringify(sorted(b));
+  const omitted=(o,keys)=>Object.fromEntries(Object.entries(o??{}).filter(([k])=>!keys.includes(k)));
+  const protectedTop=o=>omitted(o,["checkpoint","task","context"]);
+  if(!same(protectedTop(before),protectedTop(after)))errors.push("Protected top-level records changed");
+  if(!same(omitted(before.task,["read","documentation_audit"]),omitted(after.task,["read","documentation_audit"])))
+    errors.push("Substantive task or halt changed");
+  if(!same(omitted(before.context,["protocol","evidence","knowledge"]),omitted(after.context,["protocol","evidence","knowledge"])))
+    errors.push("Historical custody or governance changed");
+  if(before.checkpoint.operation_id!==after.checkpoint.operation_id||before.checkpoint.state!==after.checkpoint.state)
+    errors.push("Checkpoint operation or state changed");
+  return errors;
+}
+
 function recoveryDecision(o){
   if(!o.gitAvailable)return "STOP_UNVERIFIED";
   if(o.concurrentHead)return "INSPECT_CONFLICT";
@@ -211,6 +277,40 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     JSON.stringify(uncertainView.operation)===JSON.stringify(uncertainFixture.operation)&&
     JSON.stringify(uncertainView.pending_operations)===JSON.stringify(uncertainFixture.pending_operations)&&
     JSON.stringify(uncertainView.pending_runs)===JSON.stringify(uncertainFixture.pending_runs));
+  const historicalFixture=clone(s);
+  historicalFixture.fixture={"slash/key":{"tilde~key":[null,false,0]}};
+  const historicalRef={commit:"1".repeat(40),blob_sha:"2".repeat(40),path:"CONTINUATION_STATE.json",
+    archived_fields:["/fixture/slash~1key/tilde~0key/0","/fixture/slash~1key/tilde~0key/1","/fixture/slash~1key/tilde~0key/2"]};
+  const historicalObserved={commit:historicalRef.commit,blob_sha:historicalRef.blob_sha,path:historicalRef.path,content:JSON.stringify(historicalFixture)};
+  const rejects=f=>{try{f();return false}catch{return true}};
+  check("historical manifest and null/false/zero resolve",
+    inspectCompactionSnapshot(historicalRef,historicalObserved).verified_fields===3&&
+    historicalRef.archived_fields.every((p,i)=>Object.is(recoverHistoricalField(historicalRef,historicalObserved,p).value,[null,false,0][i])));
+  check("historical output explicitly non-authoritative",
+    recoverHistoricalField(historicalRef,historicalObserved,historicalRef.archived_fields[0]).status==="HISTORICAL_ONLY_NOT_EXECUTION_AUTHORITY");
+  check("historical exact standalone pointer",recoverHistoricalField({...historicalRef,archived_fields:undefined,json_pointer:"/task/id"},historicalObserved,"/task/id").value===s.task.id);
+  check("historical wrong commit refused",rejects(()=>inspectCompactionSnapshot(historicalRef,{...historicalObserved,commit:"3".repeat(40)})));
+  check("historical wrong blob refused",rejects(()=>inspectCompactionSnapshot(historicalRef,{...historicalObserved,blob_sha:"3".repeat(40)})));
+  check("historical wrong path refused",rejects(()=>inspectCompactionSnapshot(historicalRef,{...historicalObserved,path:"other.json"})));
+  check("historical undeclared pointer refused",rejects(()=>recoverHistoricalField(historicalRef,historicalObserved,"/task/id")));
+  check("historical invalid pointer escape refused",rejects(()=>inspectCompactionSnapshot({...historicalRef,archived_fields:["/fixture/~2"]},historicalObserved)));
+  check("historical inherited property refused",rejects(()=>inspectCompactionSnapshot({...historicalRef,archived_fields:["/fixture/toString"]},historicalObserved)));
+  check("historical noncanonical array index refused",rejects(()=>inspectCompactionSnapshot({...historicalRef,archived_fields:["/fixture/slash~1key/tilde~0key/01"]},historicalObserved)));
+  check("historical missing pointer refused",rejects(()=>inspectCompactionSnapshot({...historicalRef,archived_fields:["/not-present"]},historicalObserved)));
+  check("historical duplicate manifest refused",rejects(()=>inspectCompactionSnapshot({...historicalRef,archived_fields:["/task/id","/task/id"]},historicalObserved)));
+  check("historical missing manifest distinguished",inspectCompactionSnapshot({commit:historicalRef.commit,blob_sha:historicalRef.blob_sha,path:historicalRef.path},historicalObserved).manifest_declared===false);
+  check("historical malformed JSON refused",rejects(()=>inspectCompactionSnapshot(historicalRef,{...historicalObserved,content:"{"})));
+  const docEdit=clone(s);docEdit.checkpoint.scope="synthetic documentation-only change";
+  check("routine documentation edit preserves protected records",validateRoutineDocumentationTransition(s,docEdit).length===0);
+  for(const [label,change] of [
+    ["routine docs cannot change score",x=>x.phase.official_score_projection.earned++],
+    ["routine docs cannot clear halt",x=>x.task.owner_directed_halt.status="READY"],
+    ["routine docs cannot delete detached work",x=>x.unpublished.detached.push({sha:"0".repeat(40)})],
+    ["routine docs cannot alter authority",x=>x.authority.forbidden=[]],
+    ["routine docs cannot remove pending operations",x=>x.pending_operations.push({id:"synthetic"})],
+    ["routine docs cannot change historical custody",x=>x.context.latest_compaction=null],
+    ["routine docs cannot change operation",x=>x.operation.state="ISSUED"]
+  ]){const changed=clone(s);change(changed);check(label,validateRoutineDocumentationTransition(s,changed).length>0)}
   const scenarios=[
     [{operation:"PREPARED",expectedParentMatches:true},"RESUME_PREPARED"],
     [{matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"],
@@ -234,7 +334,7 @@ function selfTests(s,scoreText,hasPath,blobForPath){
   return results;
 }
 
-export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection};
+export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
