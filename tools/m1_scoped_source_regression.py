@@ -14,7 +14,7 @@ import tarfile
 BRANCH = "feature/live-dev-workspace-20261023"
 CANDIDATE = "53fce655f5f9e6226c2702b90ec8016e6206b86c"
 TREE = "174cf6399ecfa133a992713f820ed4d08548273b"
-ATTEMPT = "M1-SOURCE-REGRESSION-20261205-A"
+ATTEMPT = "M1-SOURCE-REGRESSION-20261205-B"
 LOCK = "backend/locks/windows-x64-cp311-source-test.txt"
 LOCK_BLOB = "92303177614bf0fa659c51814298e293c4a9edf9"
 SCRIPT = "tools/m1_scoped_source_regression.py"
