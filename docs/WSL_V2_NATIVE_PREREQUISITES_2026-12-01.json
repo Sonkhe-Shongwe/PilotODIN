@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V2-NATIVE-PLAN-20261201",
+  "base_sha": "3186636b0f2045e2a1345dfa1e5aa145dfccf8f2",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_PREREQUISITE_INVENTORY",
+  "available": [
+    "perl",
+    "git",
+    "curl",
+    "patch"
+  ],
+  "available_count": 4,
+  "missing": [
+    "cc",
+    "c++",
+    "make",
+    "cmake",
+    "ninja",
+    "pkg-config",
+    "aclocal",
+    "autoreconf",
+    "libtoolize",
+    "nasm",
+    "zip",
+    "unzip",
+    "m4",
+    "bison",
+    "flex",
+    "gperf"
+  ],
+  "missing_count": 16,
+  "libtool_macro": false,
+  "autoconf_macro": false,
+  "ubuntu_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+  "free_disk_gib": 953.94,
+  "physical_disk_free": "Not remeasured; prior owner reported 160.76 GB C drive free before staging",
+  "disposition": "NATIVE_TOOLCHAIN_ABSENT_METADATA_PLAN_PREPARED",
+  "roots": [
+    "gcc",
+    "g++",
+    "libc6-dev",
+    "make",
+    "cmake",
+    "ninja-build",
+    "pkg-config",
+    "autoconf",
+    "automake",
+    "libtool",
+    "libtool-bin",
+    "nasm=2.16.01-1build1",
+    "zip",
+    "unzip",
+    "m4",
+    "bison",
+    "flex",
+    "gperf",
+    "autoconf-archive=20220903-3"
+  ],
+  "script": {
+    "path": "tools/wsl_native_plan.py",
+    "blob_sha": "3bf602da4b0933a123e0089062ce3f81aa6c71af"
+  },
+  "validation": "Static source review only; actual Ubuntu APT execution and solver parser not tested in this session.",
+  "limitations": [
+    "Presence inventory only, no independent local filesystem or tool identity verification.",
+    "Authenticated solver proposal is not native toolchain admission; review every exact package, notices, private compiler/sysroot/runtime feasibility and existing-version changes before any package acquisition.",
+    "Preserve hosted guard and private-only scope. No global apt install, no sudo, no package download in this stage."
+  ],
+  "official_credit": 0,
+  "source_credit": 0
+}

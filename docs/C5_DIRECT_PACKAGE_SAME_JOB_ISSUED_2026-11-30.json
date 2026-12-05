@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "operation": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
+  "write_ahead": {
+    "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
+  },
+  "activation": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+  "activation_parent": "28bea206b94d21883efc19cea94cff7790bce7a1",
+  "workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8",
+  "draft": {
+    "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
+    "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
+  },
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+  "candidate_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+  "run_id": 46437622460,
+  "job_id": 141913749795,
+  "attempt": 1,
+  "observed_status": "in_progress",
+  "observed_conclusion": null,
+  "job_status": "in_progress",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-30T14:19:14Z",
+      "completed_at": "2026-11-30T14:19:14Z"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2,
+      "started_at": "2026-11-30T14:19:14Z",
+      "completed_at": "2026-11-30T14:19:16Z"
+    },
+    {
+      "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3,
+      "started_at": "2026-11-30T14:19:16Z",
+      "completed_at": "2026-11-30T14:19:17Z"
+    },
+    {
+      "name": "Verify locked inputs and run targeted combined-source checks",
+      "status": "in_progress",
+      "conclusion": null,
+      "number": 4,
+      "started_at": "2026-11-30T14:19:17Z",
+      "completed_at": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null,
+      "number": 7,
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "status": "pending",
+      "conclusion": null,
+      "number": 8,
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
+    "anchor": "30-november-2026--owner-approves-one-direct-package-same-job-targeted-attempt"
+  },
+  "prior_settlement": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
+  "scope": "Single approved job issued; approval reserved/consumed, no replay, diagnostics, uploads or promotion. Terminal reconciliation and disarm only."
+}

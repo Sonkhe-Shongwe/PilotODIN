@@ -1,0 +1,2588 @@
+{
+  "schema": 1,
+  "status": "DISARMED_CONSOLIDATED_READINESS_DECISION_NOT_USE_DISPOSITION",
+  "meaning": "READY = no separate identity investigation proposed; does not imply use clearance. CORRECT = exact remaining pre-use or staged condition. BLOCKED = concrete unresolved material decision. No row may be installed or consumed until existing reviewed use gate is satisfied. This is not the REVIEWED.json execution disposition.",
+  "base_candidate": "c3b838fd9ffc943627974c48be35889c9530db92",
+  "manifest_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb",
+  "evidence": {
+    "s1": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+    "s2": "b4c6e8df4da63b20bc648546e42ba633ddf0fd74",
+    "reportlab": "c58ec5881c9f8f65230f1d735c466c440e236b41",
+    "pdfium": "f131fa92f3a20420b3c422a944c8be960c560d73",
+    "pillow": "9b11e0fa63dba3114c8960284cb27aedf2f9b898",
+    "managed": "ae5ab9cb9a249ea4e2107b07357ecd67628bec9c",
+    "font": "docs/C5_FONT_USE_EVIDENCE_2026-11-27.md"
+  },
+  "selection": {
+    "reportlab": {
+      "status": "OWNER_SELECTED_SYNTHETIC_ONLY_PREUSE_PROOF_PENDING",
+      "selected": "5.1.2 exact previously inspected wheel; generated-only applicability verification and remaining scoped preparation approved 29 November",
+      "preferred_for_product": "independently pinned corrected official 5.1.3 release wheel; no product adoption",
+      "limits": "No acquisition/install/functional execution authority; retain primary BSD notice and applicable font notices, no encryption or commercial font embedding, fixed escaped text, controlled fresh homes, no user cache/config or arbitrary source."
+    },
+    "browser": {
+      "status": "CORRECT_DISARMED_CONDITIONAL_ROUTE_IMPLEMENTED",
+      "selected": "158.0.8127.88-1 Linux with Playwright 1.65.1",
+      "route": "MANAGED_OR_AUTHENTICATED_STANDARD_INSTALL",
+      "bounds": {
+        "status": "APPROVED_SCOPE_NOT_ACTIVATION_BOUND",
+        "max_gets": 4,
+        "max_bytes": 155231488,
+        "host": "dl.google.com",
+        "route": "exact separately reviewed authenticated Chrome input route only, not implicit installation permission"
+      },
+      "retained_exact_identity": {
+        "run_id": 46058183125,
+        "job_id": 140705700363,
+        "source": "9d35fe7f223d459a3c9fd8b17f37838aedf849a4",
+        "image": "20261122.23.1",
+        "package": "158.0.8127.88-1",
+        "deb_bytes": 152741120,
+        "deb_sha256": "a656b2db00a8cb7f13a1d754f6aad91f84014906452c6dfb7f3ead93035da03b",
+        "executable": "/opt/google/chrome/chrome",
+        "executable_sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
+        "credits_sha256": "859e6c3a537a2139c2df44245e5ce0c71258aca6003cba357dd61b778a2fe72f",
+        "credits_bytes": 5559007,
+        "scope": "HISTORICAL_BASIC_SMOKE_NOT_CURRENT_INSTALL"
+      },
+      "implementation": {
+        "historical_run": 46058183125,
+        "deb_sha256": "a656b2db00a8cb7f13a1d754f6aad91f84014906452c6dfb7f3ead93035da03b",
+        "executable_sha256": "4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
+        "credits_sha256": "859e6c3a537a2139c2df44245e5ce0c71258aca6003cba357dd61b778a2fe72f",
+        "source_test": "NOT_EXECUTED",
+        "scope": "Reuse exact publisher signature and package checks, separate four-GET counters, existing offline npm graph, embedded credits before existing browser fixtures. All activation and use gates remain disarmed."
+      }
+    },
+    "tools": {
+      "status": "CORRECT",
+      "windows": "CPython 3.11.9, exact reviewed security and curl identity required",
+      "linux": "CPython 3.11.18, exact reviewed identity",
+      "common": "Node 22.23.5/npm 10.9.9/Rust 1.100.0/pip 26.3; reviewed managed identity checks",
+      "scope": "no standalone tool run or arbitrary upgrade"
+    }
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-cp311-source-test",
+      "runner": "windows-2022",
+      "python": "3.11.9",
+      "node": "22.23.5",
+      "npm": "10.9.9",
+      "rust": "1.100.0",
+      "lock_blob": "92303177614bf0fa659c51814298e293c4a9edf9",
+      "application_bounds": {
+        "archive_uses": 86,
+        "body_bytes": 145477582,
+        "requests": 87,
+        "publisher_response_max_bytes": 65536
+      },
+      "archives": [
+        {
+          "filename": "pip-26.3-py3-none-any.whl",
+          "bytes": 1950951,
+          "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained pip 26.3 exact wheel and metadata SHA256 ad63a8564cd158c8de9e6a912e92776b4abc56cfa2d8286ef4c35bfb9cb9e439, prior exact notice review; offline bootstrap only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+          "bytes": 5286,
+          "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+          "metadata_sha256": "7b36072110a2525e9689d3acf2d2e88876cfe231a44512ceb584ca06267c0276",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "annotated_types-0.8.0-py3-none-any.whl",
+          "bytes": 13427,
+          "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+          "metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "anyio-4.16.0-py3-none-any.whl",
+          "bytes": 134521,
+          "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+          "metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "bytes": 127913,
+          "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+          "metadata_sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl",
+          "bytes": 212879,
+          "sha256": "cd5422fd4f8a7859846c9289e310dd95c0d1890c31819667942753e510f88f69",
+          "metadata_sha256": "9e9b0a56383dbb8f94d19b096d1971b6c50b8019c12dcbcd89069f34bcc799d5",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "MIT source and retained Linux native/notice evidence; confirm applicable platform-specific native terms only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "click-8.5.1-py3-none-any.whl",
+          "bytes": 126163,
+          "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+          "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+          "bytes": 22399,
+          "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+          "metadata_sha256": "29419274b4938274ce7d4f3f8fc392aa7033a0be25bfbf185e846e797c5c8c9e",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "colorama-0.4.6-py2.py3-none-any.whl",
+          "bytes": 25335,
+          "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+          "metadata_sha256": "7baed29eb50c3b29bdb33ff84e3177bf1bc05784f7685ecdcaa4471c7dd810cc",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "bytes": 18059,
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "metadata_sha256": "0e97d7ea909ed0fbe03d88bc8b6f58677cee1b07bd3353ce361cd2405915204e",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained exact notice evidence and reviewed publisher terms, generated XML only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 3,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "fastapi-0.165.0-py3-none-any.whl",
+          "bytes": 159475,
+          "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+          "metadata_sha256": "db3959068d80abd178a31cc99ce9398d38abad7960d95458b7dde2c82b37cb9d",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "h11-0.16.0-py3-none-any.whl",
+          "bytes": 37515,
+          "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+          "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpcore-1.0.9-py3-none-any.whl",
+          "bytes": 78784,
+          "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+          "metadata_sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpcore2-2.16.2-py3-none-any.whl",
+          "bytes": 85551,
+          "sha256": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+          "metadata_sha256": "e4d540d65e346c24d66fb268a60ac769260667aca77f0261a5e8dd864ac3a51d",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httptools-0.9.0-cp311-cp311-win_amd64.whl",
+          "bytes": 92421,
+          "sha256": "c4fa57d3c31889722f64bfa785545a5e603a893b6f29ac1a41bfa830abeaefd5",
+          "metadata_sha256": "623cd71bd31f5a87a9aa677a49ae85785c60ee456ee76d5493ac867ad1a3f97e",
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained URL vs message parser scope and exact release pins; confirm actual wheel composition and only generated loopback HTTP, no TLS re-entry or untrusted inbound requests.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpx-0.28.1-py3-none-any.whl",
+          "bytes": 73517,
+          "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+          "metadata_sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpx2-2.16.2-py3-none-any.whl",
+          "bytes": 97893,
+          "sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+          "metadata_sha256": "5d8b261ace858b47c77fa37baaa8a9c3e75ea58e1eb7a5cc08947c95218fa221",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "idna-3.20-py3-none-any.whl",
+          "bytes": 69583,
+          "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+          "metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "iniconfig-2.3.1-py3-none-any.whl",
+          "bytes": 7552,
+          "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+          "metadata_sha256": "47c2c35d936f5c649d8074c6464719a42966a67b5cebad01e3e5784cf090cfb6",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "joblib-1.6.0-py3-none-any.whl",
+          "bytes": 306115,
+          "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+          "metadata_sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "narwhals-2.29.0-py3-none-any.whl",
+          "bytes": 501718,
+          "sha256": "1c69b3dc30240f6e848c5a673cafc86affa44184ecce721e25b7194663ad10dc",
+          "metadata_sha256": "10f6c4c5a017640f6c8406f5833adea64a4929f93fd737e877ca6c08f5f851c2",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+          "bytes": 12608406,
+          "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+          "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+          "declared_license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+          "planning_status": "BLOCKED",
+          "reason": "CVE-2021-4048 source-level affected range resolved: retained publisher source pins OpenBLAS 0.3.31.188.0, above 0.3.18. Actual selected platform wheel component linkage, applicable GCC runtime terms and notices still held; no binary patch proof.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "retained_windows_component_receipt": "625edd6e45b969c11577ede0e9510402d52b8bac"
+        },
+        {
+          "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "bytes": 250910,
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "metadata_sha256": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+          "bytes": 60335,
+          "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+          "metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "packaging-26.4-py3-none-any.whl",
+          "bytes": 140049,
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+          "declared_license": "Apache-2.0 OR BSD-2-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pandas-2.3.3-cp311-cp311-win_amd64.whl",
+          "bytes": 11348702,
+          "sha256": "f086f6fe114e19d92014a1966f43a3e62285109afe874f067f5abbdcbb10e59c",
+          "metadata_sha256": "243674e606b51e70e5858596c7bfc9b58875d531d56577927c0a9944693f6c2f",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "BSD source and retained Linux wheel notice facts; applicable vendored native terms only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+          "bytes": 7323162,
+          "sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+          "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
+          "declared_license": "MIT-CMU",
+          "planning_status": "CORRECT",
+          "reason": "Corrected 13.1.0.dev0 independently inspected and exact hashes bound; one controlled publisher redirect, verify actual bytes. Confirm component terms/security incl libimagequant applicability; no redistribution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pluggy-1.7.0-py3-none-any.whl",
+          "bytes": 27082,
+          "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+          "metadata_sha256": "20ac8237e37f1d6e7e75500cd663015177ba80c1a1a595ff6bae18a539ff8a2c",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pydantic-2.14.4-py3-none-any.whl",
+          "bytes": 494865,
+          "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+          "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pydantic_core-2.50.5-cp311-cp311-win_amd64.whl",
+          "bytes": 2271411,
+          "sha256": "d4ebf349b1b60049e80df5d9ea6725b1b7e434a7d006474b0f664fa72a6b3c75",
+          "metadata_sha256": "c8f389fc4f222a4eafa68f1c82b9c21cf522a80a26dc6bb4d49f05632a3f9abe",
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "MIT and retained Linux native/notice facts; actual applicable bundled Rust terms only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pygments-2.21.0-py3-none-any.whl",
+          "bytes": 1250147,
+          "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+          "metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+          "declared_license": "BSD-2-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pypdfium2-5.15.2-py3-none-win_amd64.whl",
+          "bytes": 4187589,
+          "sha256": "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd",
+          "metadata_sha256": "e0ce0a92c2cd69ceff1ef581fa19f83a59e9fbbc68b3f71463fabc0077e69650",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Both publisher builds and exact wheel subjects matched; generated-only inspection path and notices retained. Final scoped use disposition must affirm no real PDFs and existing guards, no product/redistribution permission.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pytest-9.2.0-py3-none-any.whl",
+          "bytes": 411776,
+          "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+          "metadata_sha256": "006823d1759e40b4546ff4296945eda3f0692e799f724bb235edd0512d42eead",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+          "bytes": 92853,
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "metadata_sha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+          "bytes": 23266,
+          "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+          "metadata_sha256": "87cfee6042412d48df1100ea7822684988c3f2b79de7a250f4717f4df3026d6f",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_multipart-0.0.34-py3-none-any.whl",
+          "bytes": 32585,
+          "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+          "metadata_sha256": "7ae5098b90f36f21872617324c84a25d7d8b44426810d0e3edcd16bea35bff31",
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pytz-2026.6-py2.py3-none-any.whl",
+          "bytes": 506321,
+          "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+          "metadata_sha256": "25de974e5d389a44fdedb89074f9ce19de3c7ab685b682e9a945d1ab36fc60a5",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pyyaml-6.0.4-cp311-cp311-win_amd64.whl",
+          "bytes": 161819,
+          "sha256": "0db75f402e99c25239003a499c214a61947b4ef5312af34711d4c63e5c179318",
+          "metadata_sha256": "585dbe99cc34d718ad3bf7ac539e8f5624b427d4f2e69a2a3943fdee53881aa5",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Fixed libyaml 0.2.6 source ancestry established; confirm actual applicable wheel build/version and safe generated YAML paths.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "reportlab-5.1.2-py3-none-any.whl",
+          "bytes": 2017267,
+          "sha256": "8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e",
+          "metadata_sha256": "eb775502b027d98dfb2d6592270bfa2b8b45597f53c7db56d575ca5bd71d52b0",
+          "declared_license": null,
+          "planning_status": "BLOCKED",
+          "reason": "Exact 5.1.2 source includes security paths changed by publisher 5.1.3; no exact corrected wheel observed; choose corrected wheel or specifically evidenced synthetic-only 5.1.2 with no untrusted markup/cache or third-party font reproduction. Prior source/licence 8/8 matches; no approval or unrestricted use.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl",
+          "bytes": 8329877,
+          "sha256": "220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412",
+          "metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "BLOCKED",
+          "reason": "Internal-use scope distinguished from redistribution; retained Linux libgomp member/notice and publisher GCC exception evidence. Actual platform-specific applicable runtime terms and security still held; no broad compiler-runtime clearance.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "retained_windows_component_receipt": "625edd6e45b969c11577ede0e9510402d52b8bac"
+        },
+        {
+          "filename": "scipy-1.17.1-cp311-cp311-win_amd64.whl",
+          "bytes": 36607512,
+          "sha256": "d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff",
+          "metadata_sha256": "3a61ac02d145c9ca53f53d3f6f58d09017727a317731d0af02909730d4403e32",
+          "declared_license": null,
+          "planning_status": "BLOCKED",
+          "reason": "CVE-2021-4048 source-level affected range resolved: exact source pins OpenBLAS 0.3.30.0.8 and Windows build helper confirms that requirements file; Linux build source retained. Actual wheel component linkage and applicable runtime terms/notices still held.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "starlette-1.10.0-py3-none-any.whl",
+          "bytes": 80571,
+          "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+          "metadata_sha256": "82f72dde2c5c3c55d45d9461adce5e30973481f7f3e10b59e497bbc5b8abf598",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+          "bytes": 32091,
+          "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+          "metadata_sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "truststore-0.10.5-py3-none-any.whl",
+          "bytes": 19017,
+          "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+          "metadata_sha256": "1fd496f290853214e630d96f7163d2dd916f84ebe634b58aa827d6853e8f8610",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "bytes": 45571,
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+          "declared_license": "PSF-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+          "bytes": 14874,
+          "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+          "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+          "bytes": 348210,
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "metadata_sha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained exact notice evidence, Apache and IANA data/source distinctions reviewed; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "uvicorn-0.54.0-py3-none-any.whl",
+          "bytes": 87427,
+          "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+          "metadata_sha256": "9399e5ddda3d26e842d6fb5420c38b0857aac568d53badbdc224b3a21339efa8",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+          "bytes": 290643,
+          "sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+          "metadata_sha256": "3b30e7c9377f43cb59b408185ae7707ec55d5b746395bdaa32a45819ea49d78b",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "MIT source and retained Linux native/notice facts; applicable bundled Rust terms only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "websockets-17.4-cp311-cp311-win_amd64.whl",
+          "bytes": 219556,
+          "sha256": "e4beaef2f4796558e738e15ca0b8802e35f419a9fa374a978e41706f43c48b26",
+          "metadata_sha256": "0f4dbbb04b659eb336bddd7ca16901e19f9252011c1f9fe03d3002b39cf8d653",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "CORRECT",
+          "reason": "BSD-3-Clause and retained Linux native/notice facts; generated loopback scope and applicable native terms.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@esbuild__win32-x64-0.25.12.tgz",
+          "bytes": 4484984,
+          "sha512": "6a5242d2e099a5316b48bd020838dc8257815cf9c2ac40214c120ba5e029eccfce160a2ab407ad7c1cd7d31334d0c52c5553e956394fb8c6d112a9d90976939c",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@fontsource-variable__inter-5.3.0.tgz",
+          "bytes": 1885281,
+          "sha512": "3aea4be3cbdae093687dbf7bc3a358785f52ed6fe41cd28cd04afc0de9b99ea8b88de38bad5243a04f2d644a673099ad92f35b0751083cfc0771d905e9bd6850",
+          "metadata_sha256": null,
+          "declared_license": "OFL-1.1",
+          "planning_status": "READY",
+          "reason": "Exact OFL identity and retained S1 notice facts, original fonts only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@fontsource-variable__manrope-5.2.8.tgz",
+          "bytes": 82525,
+          "sha512": "9dcf653ae091cfbdd41e7a2f0c4d9bc1751d82113648439cec08a2d2a19edc22f2134dd6d5aed59d8e59e9eb9189aa6229b0a4192f9e5db637b3f92f59e19e4b",
+          "metadata_sha256": null,
+          "declared_license": "OFL-1.1",
+          "planning_status": "READY",
+          "reason": "Exact OFL identity and retained S1 notice facts, original fonts only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@playwright__test-1.65.1.tgz",
+          "bytes": 8742,
+          "sha512": "cbe3422119b62ef638b255155af1a1d67ba327c445fe1122b08b2ada6b543e07500b82fbd356eae61646321ae97978c00afc2f3bdb63e5d26a86f33a4cff656f",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@rollup__rollup-win32-x64-gnu-4.65.0.tgz",
+          "bytes": 926666,
+          "sha512": "5df2981561c83ece073ce0c832c185d482a54b71f57b75a89146488299a7e3eb8d9d90659d10c31c4ca53726b36d05f084c299adeebc3a3b5161b2aa6f9fa3f3",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@rollup__rollup-win32-x64-msvc-4.65.0.tgz",
+          "bytes": 1020868,
+          "sha512": "c0f5a2fbe2b806cd554785e284e85f1a2e08197e82b9bec595ead37fc5f6bfed81b431dd7604aa5825f0183fa1db201ee3f9e2221343c0096d8a8382fb012881",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__api-2.12.4.tgz",
+          "bytes": 139611,
+          "sha512": "a5599f8acfb8cd3f07d10869df13d9c7d26eee4a73bc0eabaff3d224fcaec1fbee71343cb15b7ad4d614f4a3242bbd3750595869d1668ca0381e1c9b3ad37482",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__cli-2.12.4.tgz",
+          "bytes": 101354,
+          "sha512": "248f5b1dfb9d4912629063ab8db5c49ba463cf3be62ae2dcf898b1075344f21373424365082202de94c44b7bb2a6447d9711ebb1bc737274b0848d88c4142987",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__cli-win32-x64-msvc-2.12.4.tgz",
+          "bytes": 7991602,
+          "sha512": "0c9843782aa32c334c598172ed94bc71f7801d7d912b445b40c2e20376cc5559174432783416221eb886aac521b2bf621b8d5a4dbf9d2469053e63f0d605b057",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__estree-1.0.9.tgz",
+          "bytes": 5930,
+          "sha512": "1a174f832d5e978fc898fd395f4e54c38730dbf33ddc10949a712f599352b650b310a304e05924f98a680393a21cd426a12ec269f6fc5dadcfc9af26d50af37a",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__react-19.3.0.tgz",
+          "bytes": 77822,
+          "sha512": "374ac50ae1fd628c46f7f9bad65f4c7e924a7e62ce554d1e9bb8a9233e9346049292f45e2c1f6f2fce4607ecabf01b3995eaa9be0f7a252c05e194b5b38be242",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__react-dom-19.3.0.tgz",
+          "bytes": 8185,
+          "sha512": "648edb538da66575ca1e7fea34b130d88adb888354ed7e7ebdf81d8b10479023696165e32a07d0fcffaec866f90a338b07d51c9d37a0debca542d5768729b8e1",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "csstype-3.2.3.tgz",
+          "bytes": 138324,
+          "sha512": "cf51c629c632db103c00641fc2b9f43c0cbe3c1ed7fc64a3dd45495bda8aca7e37c566be825e675e6538aaa2cc4735952c50bc2aeb145fc4ffd240a2398a4021",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "esbuild-0.25.12.tgz",
+          "bytes": 30947,
+          "sha512": "6db3c1618aed65b92de8eb3a1624cb093171beae2db7724a6a5975bd1c2c840ddf755cedb0b01ab45699a1b864042f3f06b3deb686b4a24b18a0a5e81b8af226",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "fdir-6.5.0.tgz",
+          "bytes": 9742,
+          "sha512": "b486d8b596ee70eb340511aa3c992c84951874bf920c7edd54cf208f2f84469dd60148cb105244fb4da46a7c87b708d63a7c2b298062c0098cd29e242c90275e",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "lucide-react-0.468.0.tgz",
+          "bytes": 2739588,
+          "sha512": "ea4a184619ccd8dd0619921d5f349e88dc20bafd60b7f1408d93a23e5efaae8062df12845dae1699fa71810c134cbe0a8a95e379fae77f7a15e08b18862e0914",
+          "metadata_sha256": null,
+          "declared_license": "ISC",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "nanoid-3.3.20.tgz",
+          "bytes": 5721,
+          "sha512": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "picocolors-1.1.1.tgz",
+          "bytes": 2625,
+          "sha512": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454",
+          "metadata_sha256": null,
+          "declared_license": "ISC",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "picomatch-4.0.7.tgz",
+          "bytes": 24326,
+          "sha512": "a9c26ef3c436216a89b030f9dbd24a31dc069bf76f2275b81ef427470887f49b62849bf318eb1c0ed1c4df1d6904a794393cac43c91598b9c9da426eef285c18",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "playwright-1.65.1.tgz",
+          "bytes": 909830,
+          "sha256": "e2ebec5abb40f511c7a4442e83042fd8a4e654c3367e120b76e94a61a8f91e01",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "playwright-core-1.65.1.tgz",
+          "bytes": 3232772,
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "postcss-8.5.31.tgz",
+          "bytes": 52955,
+          "sha512": "6146d6602804af09cc01592352761af8a94c0731a91f0888b7f0c4edfd06df702e5f62c7f5471393a2a05b1777cd153ea4ddeefc2f9797712730b3381de6bb4a",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "react-19.3.1.tgz",
+          "bytes": 26394,
+          "sha512": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "react-dom-19.3.1.tgz",
+          "bytes": 1410652,
+          "sha512": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "rollup-4.65.0.tgz",
+          "bytes": 594176,
+          "sha512": "4150af4144c60cde894708b78d51826371f86931ef8bdad7d0bca804c90652f761fd9e8ee750b370bcfce415996930831a197ac921aa619b3ec48d6398fa8673",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "scheduler-0.28.0.tgz",
+          "bytes": 10011,
+          "sha512": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "source-map-js-1.2.2.tgz",
+          "bytes": 36349,
+          "sha512": "2868fff18e37c77e5a6550edb7e27898ad61a0b18750b3187d290e0c93508cd0c2de85b53ea3e8c4cc28d292d4b1633f5041b338dfcdc5e1f2c047cd5cd3f757",
+          "metadata_sha256": null,
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "tinyglobby-0.2.17.tgz",
+          "bytes": 7873,
+          "sha512": "c1747f758a5ca8a99f5a911d66388a24ec023459dd0f40cc9eb5bf7188d51adb449017d581c2c51e836b963e3b9a339589cf72c8dbbae5a96c805e0d4324dada",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typescript-5.9.3.tgz",
+          "bytes": 4377468,
+          "sha512": "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "vite-6.4.5.tgz",
+          "bytes": 635617,
+          "sha512": "e1e9f08c57e2e08c2d121d30fa33f3a4b54e15088f1e69b33f17075d03b212eaf8ee8eaed23139ef70e61a98c0fbb8ab5e830b611643e596855049de4b769b3e",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "NotoSans[wdth,wght].ttf",
+          "bytes": 2049096,
+          "git_blob_sha1": "75575046c015ff623a848096a15779867ba71453",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+          "expected_sha256_scope": "PINNED_SOURCE_BYTES_VERIFIED_RUN_46198930869"
+        },
+        {
+          "filename": "NotoSans-OFL.txt",
+          "bytes": 4396,
+          "git_blob_sha1": "6843f31878c9945e1e71e1baa275546b4eefead8",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT_RECOMPUTED_20261129"
+        },
+        {
+          "filename": "NotoSansSC[wght].ttf",
+          "bytes": 17772300,
+          "git_blob_sha1": "fb0637bafbcd804fe32152370a1225990745b4bc",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+          "expected_sha256_scope": "HISTORICAL_OWNER_EVIDENCE"
+        },
+        {
+          "filename": "NotoSansSC-OFL.txt",
+          "bytes": 4388,
+          "git_blob_sha1": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT"
+        },
+        {
+          "filename": "NotoSansSymbols2-Regular.ttf",
+          "bytes": 1233128,
+          "git_blob_sha1": "caf89dd0e60e23ac39ce18da823095959d409437",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21",
+          "expected_sha256_scope": "HISTORICAL_OWNER_EVIDENCE"
+        },
+        {
+          "filename": "NotoSansSymbols2-OFL.txt",
+          "bytes": 4383,
+          "git_blob_sha1": "7c95767f5c669c448148e7e6c8fc4ee2c85128b1",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-cp311-source-test",
+      "runner": "ubuntu-24.04",
+      "python": "3.11.18",
+      "node": "22.23.5",
+      "npm": "10.9.9",
+      "rust": "1.100.0",
+      "lock_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+      "application_bounds": {
+        "archive_uses": 86,
+        "body_bytes": 157137297,
+        "requests": 87,
+        "publisher_response_max_bytes": 65536
+      },
+      "archives": [
+        {
+          "filename": "pip-26.3-py3-none-any.whl",
+          "bytes": 1950951,
+          "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained pip 26.3 exact wheel and metadata SHA256 ad63a8564cd158c8de9e6a912e92776b4abc56cfa2d8286ef4c35bfb9cb9e439, prior exact notice review; offline bootstrap only.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+          "bytes": 5286,
+          "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+          "metadata_sha256": "7b36072110a2525e9689d3acf2d2e88876cfe231a44512ceb584ca06267c0276",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "annotated_types-0.8.0-py3-none-any.whl",
+          "bytes": 13427,
+          "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+          "metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "anyio-4.16.0-py3-none-any.whl",
+          "bytes": 134521,
+          "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+          "metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "bytes": 127913,
+          "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+          "metadata_sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "bytes": 263382,
+          "sha256": "2a6f937e0b70133d1f826d0a253331b6fe1a4c874808cc12e16f2fb8177042f4",
+          "metadata_sha256": "e2670ffc491022ebfae4daab957be0b54fdde29dabbdfea1e104c58d664f98e3",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "MIT source and retained Linux native/notice evidence; confirm applicable platform-specific native terms only.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 2
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "click-8.5.1-py3-none-any.whl",
+          "bytes": 126163,
+          "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+          "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+          "bytes": 22399,
+          "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+          "metadata_sha256": "29419274b4938274ce7d4f3f8fc392aa7033a0be25bfbf185e846e797c5c8c9e",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+          "bytes": 18059,
+          "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+          "metadata_sha256": "0e97d7ea909ed0fbe03d88bc8b6f58677cee1b07bd3353ce361cd2405915204e",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained exact notice evidence and reviewed publisher terms, generated XML only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 3,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "fastapi-0.165.0-py3-none-any.whl",
+          "bytes": 159475,
+          "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+          "metadata_sha256": "db3959068d80abd178a31cc99ce9398d38abad7960d95458b7dde2c82b37cb9d",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "h11-0.16.0-py3-none-any.whl",
+          "bytes": 37515,
+          "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+          "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpcore-1.0.9-py3-none-any.whl",
+          "bytes": 78784,
+          "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+          "metadata_sha256": "fe2d4fda6199128978779e0cf27f3c045c531863fcdd987eacc74f3a18d41c21",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpcore2-2.16.2-py3-none-any.whl",
+          "bytes": 85551,
+          "sha256": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+          "metadata_sha256": "e4d540d65e346c24d66fb268a60ac769260667aca77f0261a5e8dd864ac3a51d",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "bytes": 499139,
+          "sha256": "b68fb053b37c258a473ab67f4965c3b439500dc160fe364667035a6833eaf50a",
+          "metadata_sha256": "8a743396f45465204e2b44b43cb57ec4a343c423f52604bbaf1777fd438698c9",
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained URL vs message parser scope and exact release pins; confirm actual wheel composition and only generated loopback HTTP, no TLS re-entry or untrusted inbound requests.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 3,
+            "native_members": 2
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "httpx-0.28.1-py3-none-any.whl",
+          "bytes": 73517,
+          "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+          "metadata_sha256": "febb9b0f8f3e80d57c8199c304f35c4336e8581d1d18d7983c92766b82793b25",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "httpx2-2.16.2-py3-none-any.whl",
+          "bytes": 97893,
+          "sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+          "metadata_sha256": "5d8b261ace858b47c77fa37baaa8a9c3e75ea58e1eb7a5cc08947c95218fa221",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "idna-3.20-py3-none-any.whl",
+          "bytes": 69583,
+          "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+          "metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "iniconfig-2.3.1-py3-none-any.whl",
+          "bytes": 7552,
+          "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+          "metadata_sha256": "47c2c35d936f5c649d8074c6464719a42966a67b5cebad01e3e5784cf090cfb6",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "joblib-1.6.0-py3-none-any.whl",
+          "bytes": 306115,
+          "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+          "metadata_sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "narwhals-2.29.0-py3-none-any.whl",
+          "bytes": 501718,
+          "sha256": "1c69b3dc30240f6e848c5a673cafc86affa44184ecce721e25b7194663ad10dc",
+          "metadata_sha256": "10f6c4c5a017640f6c8406f5833adea64a4929f93fd737e877ca6c08f5f851c2",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 16918164,
+          "sha256": "89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93",
+          "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+          "declared_license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+          "planning_status": "BLOCKED",
+          "reason": "CVE-2021-4048 source-level affected range resolved: retained publisher source pins OpenBLAS 0.3.31.188.0, above 0.3.18. Actual selected platform wheel component linkage, applicable GCC runtime terms and notices still held; no binary patch proof.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 20,
+            "native_members": 24
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+          "bytes": 250910,
+          "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+          "metadata_sha256": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+          "bytes": 60335,
+          "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+          "metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "packaging-26.4-py3-none-any.whl",
+          "bytes": 140049,
+          "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+          "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+          "declared_license": "Apache-2.0 OR BSD-2-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pandas-2.3.3-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 12789281,
+          "sha256": "b98560e98cb334799c0b07ca7967ac361a47326e9b4e5a7dfb5ab2b1c9d35a1b",
+          "metadata_sha256": "40ee953dc7ca155840b639a1881ff84578075187fce0ac20eeda55a7fa0d9a90",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "BSD source and retained Linux wheel notice facts; applicable vendored native terms only.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 44
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 7577621,
+          "sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
+          "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
+          "declared_license": "MIT-CMU",
+          "planning_status": "CORRECT",
+          "reason": "Corrected 13.1.0.dev0 independently inspected and exact hashes bound; one controlled publisher redirect, verify actual bytes. Confirm component terms/security incl libimagequant applicability; no redistribution.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pluggy-1.7.0-py3-none-any.whl",
+          "bytes": 27082,
+          "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+          "metadata_sha256": "20ac8237e37f1d6e7e75500cd663015177ba80c1a1a595ff6bae18a539ff8a2c",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pydantic-2.14.4-py3-none-any.whl",
+          "bytes": 494865,
+          "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+          "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "bytes": 2257712,
+          "sha256": "488319076ec92908b91fc6265ce761f1d78748f69f85518564fd16bf333e1b70",
+          "metadata_sha256": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "MIT and retained Linux native/notice facts; actual applicable bundled Rust terms only.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "pygments-2.21.0-py3-none-any.whl",
+          "bytes": 1250147,
+          "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+          "metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+          "declared_license": "BSD-2-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pypdfium2-5.15.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "bytes": 4020833,
+          "sha256": "dc31aea5b0fb9fefc9b537a65f4113980b2c40798445736a7e6565bc85161e37",
+          "metadata_sha256": "1f88bdc8babca4068e383b787780ae9f7794e36f7930a66d7e29bd566eb7ddf8",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Both publisher builds and exact wheel subjects matched; generated-only inspection path and notices retained. Final scoped use disposition must affirm no real PDFs and existing guards, no product/redistribution permission.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pytest-9.2.0-py3-none-any.whl",
+          "bytes": 411776,
+          "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+          "metadata_sha256": "006823d1759e40b4546ff4296945eda3f0692e799f724bb235edd0512d42eead",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+          "bytes": 92853,
+          "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+          "metadata_sha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+          "bytes": 23266,
+          "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+          "metadata_sha256": "87cfee6042412d48df1100ea7822684988c3f2b79de7a250f4717f4df3026d6f",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "python_multipart-0.0.34-py3-none-any.whl",
+          "bytes": 32585,
+          "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+          "metadata_sha256": "7ae5098b90f36f21872617324c84a25d7d8b44426810d0e3edcd16bea35bff31",
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pytz-2026.6-py2.py3-none-any.whl",
+          "bytes": 506321,
+          "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+          "metadata_sha256": "25de974e5d389a44fdedb89074f9ce19de3c7ab685b682e9a945d1ab36fc60a5",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Legacy or platform-specific metadata: reconcile applicable primary terms and any material actual native issue from retained evidence before use; no repeat identity acquisition.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 828016,
+          "sha256": "622aa875fa6533f25fedcffe23079357d65a690d462200afed5d8e9d0e01ebee",
+          "metadata_sha256": "ad52ca347a4edcd0d4e10b51cd2e6e7107842313fa10c9206a70ce44ed65a760",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Fixed libyaml 0.2.6 source ancestry established; confirm actual applicable wheel build/version and safe generated YAML paths.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "reportlab-5.1.2-py3-none-any.whl",
+          "bytes": 2017267,
+          "sha256": "8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e",
+          "metadata_sha256": "eb775502b027d98dfb2d6592270bfa2b8b45597f53c7db56d575ca5bd71d52b0",
+          "declared_license": null,
+          "planning_status": "BLOCKED",
+          "reason": "Exact 5.1.2 source includes security paths changed by publisher 5.1.3; no exact corrected wheel observed; choose corrected wheel or specifically evidenced synthetic-only 5.1.2 with no untrusted markup/cache or third-party font reproduction. Prior source/licence 8/8 matches; no approval or unrestricted use.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 9315422,
+          "sha256": "52a0703bbc07ad27f560fa63fa68e4c54dd735bfbbf65b4dd3c225dc7547b6df",
+          "metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "BLOCKED",
+          "reason": "Internal-use scope distinguished from redistribution; retained Linux libgomp member/notice and publisher GCC exception evidence. Actual platform-specific applicable runtime terms and security still held; no broad compiler-runtime clearance.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 4,
+            "native_members": 70
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 35349300,
+          "sha256": "43af8d1f3bea642559019edfe64e9b11192a8978efbd1539d7bc2aaa23d92de4",
+          "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+          "declared_license": null,
+          "planning_status": "BLOCKED",
+          "reason": "CVE-2021-4048 source-level affected range resolved: exact source pins OpenBLAS 0.3.30.0.8 and Windows build helper confirms that requirements file; Linux build source retained. Actual wheel component linkage and applicable runtime terms/notices still held.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 5,
+            "native_members": 114
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "starlette-1.10.0-py3-none-any.whl",
+          "bytes": 80571,
+          "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+          "metadata_sha256": "82f72dde2c5c3c55d45d9461adce5e30973481f7f3e10b59e497bbc5b8abf598",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+          "bytes": 32091,
+          "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+          "metadata_sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "truststore-0.10.5-py3-none-any.whl",
+          "bytes": 19017,
+          "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+          "metadata_sha256": "1fd496f290853214e630d96f7163d2dd916f84ebe634b58aa827d6853e8f8610",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+          "bytes": 45571,
+          "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+          "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+          "declared_license": "PSF-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+          "bytes": 14874,
+          "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+          "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+          "bytes": 348210,
+          "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+          "metadata_sha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8",
+          "declared_license": null,
+          "planning_status": "READY",
+          "reason": "Retained exact notice evidence, Apache and IANA data/source distinctions reviewed; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "uvicorn-0.54.0-py3-none-any.whl",
+          "bytes": 87427,
+          "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+          "metadata_sha256": "9399e5ddda3d26e842d6fb5420c38b0857aac568d53badbdc224b3a21339efa8",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "bytes": 3956355,
+          "sha256": "ab17b3a8aa754be0de0e397f7b95f13b14e56f077a4c6ae295e3d4afd199b325",
+          "metadata_sha256": "fe11a50198ffd4d9f1cb20922dc638ad459d5e63e6c615b0c1c69448d3362977",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Fixed libuv source ancestry established, confirm actual wheel component and applicable notices before use.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "bytes": 458353,
+          "sha256": "b5768b49e426fd5b550b012c866db347cdf15c398ef98dc557b6e6b72fa74cd1",
+          "metadata_sha256": "1fba87d08d66f10f7515e4817abd4ac7f27abf3300cb33b7ad3f79762987a502",
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "MIT source and retained Linux native/notice facts; applicable bundled Rust terms only.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+          "bytes": 226041,
+          "sha256": "cebad8f4796248b91fc2168515e507e5cb6b663a32befd09f3b1e7920acdcb1a",
+          "metadata_sha256": "09b83a3c9da174e7f309c9052c45c06907b8011be1f22bdf58b4a1e26221d669",
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "CORRECT",
+          "reason": "BSD-3-Clause and retained Linux native/notice facts; generated loopback scope and applicable native terms.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@esbuild__linux-x64-0.25.12.tgz",
+          "bytes": 4395720,
+          "sha512": "baa64c4cbaffcd1fde7788c81a7c122e468798f8ce8c9be79ba4d5562b406b4f122d2f59d1533cc08471ee059b241e7f279e18b883089c3aae5b262f40b66483",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 0,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@fontsource-variable__inter-5.3.0.tgz",
+          "bytes": 1885281,
+          "sha512": "3aea4be3cbdae093687dbf7bc3a358785f52ed6fe41cd28cd04afc0de9b99ea8b88de38bad5243a04f2d644a673099ad92f35b0751083cfc0771d905e9bd6850",
+          "metadata_sha256": null,
+          "declared_license": "OFL-1.1",
+          "planning_status": "READY",
+          "reason": "Exact OFL identity and retained S1 notice facts, original fonts only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@fontsource-variable__manrope-5.2.8.tgz",
+          "bytes": 82525,
+          "sha512": "9dcf653ae091cfbdd41e7a2f0c4d9bc1751d82113648439cec08a2d2a19edc22f2134dd6d5aed59d8e59e9eb9189aa6229b0a4192f9e5db637b3f92f59e19e4b",
+          "metadata_sha256": null,
+          "declared_license": "OFL-1.1",
+          "planning_status": "READY",
+          "reason": "Exact OFL identity and retained S1 notice facts, original fonts only; retain notices.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@napi-rs__lzma-linux-x64-gnu-1.5.1.tgz",
+          "bytes": 637261,
+          "sha512": "a135c42216b84acb97753038232b248f4929771db255776177be5cdafdf11ab1c57d532c6e14cf654fe730f2f8b162a8e290479b76ae70b6aa1a517af7a753c9",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 0,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@playwright__test-1.65.1.tgz",
+          "bytes": 8742,
+          "sha512": "cbe3422119b62ef638b255155af1a1d67ba327c445fe1122b08b2ada6b543e07500b82fbd356eae61646321ae97978c00afc2f3bdb63e5d26a86f33a4cff656f",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@rollup__rollup-linux-x64-gnu-4.65.0.tgz",
+          "bytes": 953228,
+          "sha512": "184c5d0f5e563efbbfc7f76b10b8d56a6eef5fc12c3e0bd330e6bf8892ffa7fe26fe83aacdb6fb257660f1f5d1e21957b60fec176cf24d9ddb474004b4432585",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 0,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__api-2.12.4.tgz",
+          "bytes": 139611,
+          "sha512": "a5599f8acfb8cd3f07d10869df13d9c7d26eee4a73bc0eabaff3d224fcaec1fbee71343cb15b7ad4d614f4a3242bbd3750595869d1668ca0381e1c9b3ad37482",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__cli-2.12.4.tgz",
+          "bytes": 101354,
+          "sha512": "248f5b1dfb9d4912629063ab8db5c49ba463cf3be62ae2dcf898b1075344f21373424365082202de94c44b7bb2a6447d9711ebb1bc737274b0848d88c4142987",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 2,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@tauri-apps__cli-linux-x64-gnu-2.12.4.tgz",
+          "bytes": 9317319,
+          "sha512": "b4dcd949aefd6759d1a47c44a50dfc96c005a4a945958be85f38d357e951467ff349fdf0add502df09cb72ad9711a75c84fbb8b6d2b4ce2be1633afe5c60f5f5",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0 OR MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 0,
+            "native_members": 1
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__estree-1.0.9.tgz",
+          "bytes": 5930,
+          "sha512": "1a174f832d5e978fc898fd395f4e54c38730dbf33ddc10949a712f599352b650b310a304e05924f98a680393a21cd426a12ec269f6fc5dadcfc9af26d50af37a",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__react-19.3.0.tgz",
+          "bytes": 77822,
+          "sha512": "374ac50ae1fd628c46f7f9bad65f4c7e924a7e62ce554d1e9bb8a9233e9346049292f45e2c1f6f2fce4607ecabf01b3995eaa9be0f7a252c05e194b5b38be242",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "@types__react-dom-19.3.0.tgz",
+          "bytes": 8185,
+          "sha512": "648edb538da66575ca1e7fea34b130d88adb888354ed7e7ebdf81d8b10479023696165e32a07d0fcffaec866f90a338b07d51c9d37a0debca542d5768729b8e1",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "csstype-3.2.3.tgz",
+          "bytes": 138324,
+          "sha512": "cf51c629c632db103c00641fc2b9f43c0cbe3c1ed7fc64a3dd45495bda8aca7e37c566be825e675e6538aaa2cc4735952c50bc2aeb145fc4ffd240a2398a4021",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "esbuild-0.25.12.tgz",
+          "bytes": 30947,
+          "sha512": "6db3c1618aed65b92de8eb3a1624cb093171beae2db7724a6a5975bd1c2c840ddf755cedb0b01ab45699a1b864042f3f06b3deb686b4a24b18a0a5e81b8af226",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "fdir-6.5.0.tgz",
+          "bytes": 9742,
+          "sha512": "b486d8b596ee70eb340511aa3c992c84951874bf920c7edd54cf208f2f84469dd60148cb105244fb4da46a7c87b708d63a7c2b298062c0098cd29e242c90275e",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "lucide-react-0.468.0.tgz",
+          "bytes": 2739588,
+          "sha512": "ea4a184619ccd8dd0619921d5f349e88dc20bafd60b7f1408d93a23e5efaae8062df12845dae1699fa71810c134cbe0a8a95e379fae77f7a15e08b18862e0914",
+          "metadata_sha256": null,
+          "declared_license": "ISC",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "nanoid-3.3.20.tgz",
+          "bytes": 5721,
+          "sha512": "b8a760d86dc63422909fd6f260ea716c6aab4f67c63b9291b7927ff1bde9a24f2b4faab119617a871332262118b407fe155c98b83f6145a0ea5f9b8f15827865",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "picocolors-1.1.1.tgz",
+          "bytes": 2625,
+          "sha512": "c5c787dac9e1b5be4cf658aa0ec984c39ea57b7efa993664117fe311bfd1c4d1727a036e97b78db250973fd1438ff2dcbb45fc284c8c71e3f69eda5a1eb0c454",
+          "metadata_sha256": null,
+          "declared_license": "ISC",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "picomatch-4.0.7.tgz",
+          "bytes": 24326,
+          "sha512": "a9c26ef3c436216a89b030f9dbd24a31dc069bf76f2275b81ef427470887f49b62849bf318eb1c0ed1c4df1d6904a794393cac43c91598b9c9da426eef285c18",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "playwright-1.65.1.tgz",
+          "bytes": 909830,
+          "sha256": "e2ebec5abb40f511c7a4442e83042fd8a4e654c3367e120b76e94a61a8f91e01",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "playwright-core-1.65.1.tgz",
+          "bytes": 3232772,
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Exact locked 1.65.1 archive identity and Apache terms; retain notices, no browser download/fallback. Browser route separately blocked.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "postcss-8.5.31.tgz",
+          "bytes": 52955,
+          "sha512": "6146d6602804af09cc01592352761af8a94c0731a91f0888b7f0c4edfd06df702e5f62c7f5471393a2a05b1777cd153ea4ddeefc2f9797712730b3381de6bb4a",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "react-19.3.1.tgz",
+          "bytes": 26394,
+          "sha512": "40d85676dee7ae05565901b9f10b86b004778efdc76dee266f8bf3ef0d9cb271dabdc89926075ad423cd6a5745e9e571bfdd2e7778d45e92a51cbebd80edfccb",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "react-dom-19.3.1.tgz",
+          "bytes": 1410652,
+          "sha512": "6346c0473e77961102d4d302012b34fe3f9f681ff3aaddd1f21a6f8357bcfbad59549e142f451d0b87016d77d931c22e86b7e07882d32def9978109abd03ed29",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "rollup-4.65.0.tgz",
+          "bytes": 594176,
+          "sha512": "4150af4144c60cde894708b78d51826371f86931ef8bdad7d0bca804c90652f761fd9e8ee750b370bcfce415996930831a197ac921aa619b3ec48d6398fa8673",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "CORRECT",
+          "reason": "Retained source/platform evidence; confirm material native component/notice and exact loader compatibility only. No lifecycle scripts, cross-build or Tauri desktop execution.",
+          "retained_s1_facts": {
+            "receipt_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+            "notices": 1,
+            "native_members": 0
+          },
+          "use_authorised": false
+        },
+        {
+          "filename": "scheduler-0.28.0.tgz",
+          "bytes": 10011,
+          "sha512": "8eea2b7c2988908c3cb53fa9e415d29ba3c98d017fc9c11898acb3511088b7f45a64884bf8fba56d0f58bb6cf51dd3890dda834e5c40d7ec4a0661d726c73303",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "source-map-js-1.2.2.tgz",
+          "bytes": 36349,
+          "sha512": "2868fff18e37c77e5a6550edb7e27898ad61a0b18750b3187d290e0c93508cd0c2de85b53ea3e8c4cc28d292d4b1633f5041b338dfcdc5e1f2c047cd5cd3f757",
+          "metadata_sha256": null,
+          "declared_license": "BSD-3-Clause",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "tinyglobby-0.2.17.tgz",
+          "bytes": 7873,
+          "sha512": "c1747f758a5ca8a99f5a911d66388a24ec023459dd0f40cc9eb5bf7188d51adb449017d581c2c51e836b963e3b9a339589cf72c8dbbae5a96c805e0d4324dada",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "typescript-5.9.3.tgz",
+          "bytes": 4377468,
+          "sha512": "8e5d6f6733c38a72ebf5e52ddc9feded5e8580d130f508ef04f772b33f4a7d00c3e357d0ac2d98e2f290762694a454f86d795bd511e12e9a7cc2d9ba3394e04b",
+          "metadata_sha256": null,
+          "declared_license": "Apache-2.0",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "vite-6.4.5.tgz",
+          "bytes": 635617,
+          "sha512": "e1e9f08c57e2e08c2d121d30fa33f3a4b54e15088f1e69b33f17075d03b212eaf8ee8eaed23139ef70e61a98c0fbb8ab5e830b611643e596855049de4b769b3e",
+          "metadata_sha256": null,
+          "declared_license": "MIT",
+          "planning_status": "READY",
+          "reason": "Declared ordinary licence and exact existing graph pin; standard staged integrity and applicable notice confirmation only, no new standalone research absent specific adverse evidence.",
+          "retained_s1_facts": null,
+          "use_authorised": false
+        },
+        {
+          "filename": "NotoSans[wdth,wght].ttf",
+          "bytes": 2049096,
+          "git_blob_sha1": "75575046c015ff623a848096a15779867ba71453",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+          "expected_sha256_scope": "PINNED_SOURCE_BYTES_VERIFIED_RUN_46198930869"
+        },
+        {
+          "filename": "NotoSans-OFL.txt",
+          "bytes": 4396,
+          "git_blob_sha1": "6843f31878c9945e1e71e1baa275546b4eefead8",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT_RECOMPUTED_20261129"
+        },
+        {
+          "filename": "NotoSansSC[wght].ttf",
+          "bytes": 17772300,
+          "git_blob_sha1": "fb0637bafbcd804fe32152370a1225990745b4bc",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+          "expected_sha256_scope": "HISTORICAL_OWNER_EVIDENCE"
+        },
+        {
+          "filename": "NotoSansSC-OFL.txt",
+          "bytes": 4388,
+          "git_blob_sha1": "1c9f43281b8f216c5461fe9ac729afbade7724e4",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT"
+        },
+        {
+          "filename": "NotoSansSymbols2-Regular.ttf",
+          "bytes": 1233128,
+          "git_blob_sha1": "caf89dd0e60e23ac39ce18da823095959d409437",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "7d5fb73b7ca67a6798101741f5d280a3d016a56a197afcd4199dbb57b4b82a21",
+          "expected_sha256_scope": "HISTORICAL_OWNER_EVIDENCE"
+        },
+        {
+          "filename": "NotoSansSymbols2-OFL.txt",
+          "bytes": 4383,
+          "git_blob_sha1": "7c95767f5c669c448148e7e6c8fc4ee2c85128b1",
+          "metadata_sha256": null,
+          "declared_license": null,
+          "planning_status": "CORRECT",
+          "reason": "Expected six source/historical SHA256 references are now valid and bound; verify staged actual bytes and retain exact complete matching OFL notices before generated-only use.",
+          "retained_s1_facts": null,
+          "use_authorised": false,
+          "expected_sha256_reference": "b118dd41337806a5d4797052c77caf3bd096aed783e5eb21b4d11154351e1ac0",
+          "expected_sha256_scope": "PINNED_SOURCE_TEXT"
+        }
+      ]
+    }
+  ],
+  "application_bounds": {
+    "max_gets": 178,
+    "max_body_bytes": 457977439,
+    "retries": 0,
+    "redirects": 2,
+    "hosts": [
+      "files.pythonhosted.org",
+      "registry.npmjs.org",
+      "raw.githubusercontent.com",
+      "pypi.anaconda.org",
+      "binstar-cio-packages-prod.s3.amazonaws.com"
+    ],
+    "scope": "PROPOSED ONLY: 172 archive uses, 174 base GETs including two Pillow publisher redirects; separate 131072 discarded publisher body cap and held optional browser envelope. No GETs granted.",
+    "base_archive_gets": 174,
+    "base_archive_body_bytes": 302614879,
+    "optional_browser": {
+      "status": "HELD_NOT_AUTHORISED",
+      "max_gets": 4,
+      "max_bytes": 155231488,
+      "host": "dl.google.com",
+      "route": "exact separately reviewed authenticated Chrome input route only, not implicit installation permission"
+    },
+    "publisher_response_max_bytes": 131072
+  },
+  "execution": {
+    "windows_first": true,
+    "linux_after_matching_windows_receipt": true,
+    "job_minutes_each": 45,
+    "retries": 0,
+    "stage_a_expected": 19,
+    "stage_b_regular": 10,
+    "stage_b_contract": 3,
+    "stage_b_selected": 6,
+    "existing_final_regressions": true,
+    "active_grants": 0,
+    "approved_gets": 0,
+    "approved_jobs": 0,
+    "source_tests_executed": false,
+    "execution_enabled": false
+  },
+  "stop": "Do not issue activation until remaining specific pre-use obligations resolved, exact reviewed disposition and source pins bound, and owner grants one exact consolidated execution. No additional acceptance rows, no standalone inspection/repeated polling, no blanket legal/security clearance.",
+  "base_source": "b8dd9c5d9533f91764476fe308bce0c7ba5a07ba",
+  "policy_target": "bb46e49035f3853e4b1a0045d45c3a984a232064",
+  "source_binding_note": "Exact bb46e49 target reconciled against immutable reviewed candidate. 38 allowed source/test/config paths and 22 QA/policy/evidence paths differ, all other tracked blob identities unchanged. This readiness JSON update is not activation or source integration.",
+  "source_binding": {
+    "status": "EXACT_TARGET_OVERLAY_RECONCILED_STATIC_ONLY",
+    "target": "bb46e49035f3853e4b1a0045d45c3a984a232064",
+    "target_tree": "38272d8aae881294327594549b2ad7cd9c14c640",
+    "reviewed_candidate": "1fe7e5f6b85bccf0c14722eaf182c72ee4a67a43",
+    "reviewed_candidate_tree": "b5e69afbbbc8178f7dcba26cebbda229ad570626",
+    "changed_source_paths": [
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "target_blob": "2d4601fc3103afc34df25a2b4f24646a959c1f6e",
+        "candidate_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "target_blob": "6dba467333bd1111d4375aa10f268c0cb360cb2f",
+        "candidate_blob": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "backend/requirements-test.txt",
+        "target_blob": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+        "candidate_blob": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "backend/requirements.txt",
+        "target_blob": "30d347462aa29b4db9c7308079f231185f4c1703",
+        "candidate_blob": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+        "scope": "owner-approved isolated ReportLab pin"
+      },
+      {
+        "path": "frontend/e2e/c5-managed-browser.ts",
+        "target_blob": null,
+        "candidate_blob": "88f7f870eaaacd98b36e38ff81da04cd15cd533c",
+        "scope": "retained managed browser fixture/config"
+      },
+      {
+        "path": "frontend/e2e/isolated-workspace.spec.ts",
+        "target_blob": "2fa1013b88a39590912c9259475974ae5b859d3e",
+        "candidate_blob": "d15f8c8ff239cabf6069883e8e68ba2dbbe148d0",
+        "scope": "retained mounted synthetic version regressions"
+      },
+      {
+        "path": "frontend/e2e/p4-real-http-review-queue.spec.ts",
+        "target_blob": "dd1174426693464974eee42221d3ca4deaf790be",
+        "candidate_blob": "0994b1a59e064e192bd5c17fef2d52089153837a",
+        "scope": "retained managed browser fixture/config"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "target_blob": "845bc92192a1b77432f4d472c7a056f47ca3a3a7",
+        "candidate_blob": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "scope": "retained Playwright 1.65.1 projection"
+      },
+      {
+        "path": "frontend/package.json",
+        "target_blob": "fbb17a9f2e53eecb812498f02196fa7638f85299",
+        "candidate_blob": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+        "scope": "retained Playwright 1.65.1 projection"
+      },
+      {
+        "path": "frontend/playwright.c5-intercepted.config.ts",
+        "target_blob": null,
+        "candidate_blob": "6da41377f8eb11b90ced888724f79ac2c4fa285c",
+        "scope": "retained managed browser fixture/config"
+      },
+      {
+        "path": "frontend/playwright.c5-p1-real-http.config.ts",
+        "target_blob": null,
+        "candidate_blob": "a8dcff48207b614af9250fb04e3b41f017941f5a",
+        "scope": "retained managed browser fixture/config"
+      },
+      {
+        "path": "frontend/playwright.c5-p4-real-http.config.ts",
+        "target_blob": null,
+        "candidate_blob": "6aa8676b86c346fd8010fa9f76be4250f32a4774",
+        "scope": "retained managed browser fixture/config"
+      },
+      {
+        "path": "tests/c5_pdfium_fixture_helpers.py",
+        "target_blob": null,
+        "candidate_blob": "15b6e000fb182034fdf174da8d3070bd9bf6a522",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_a4_frozen_chart_visuals.py",
+        "target_blob": "9a0985a8399e63dc40cc72af23922a1e6d83a266",
+        "candidate_blob": "81a95ae4eb6c37090ed0e804d6b04d93710da6a1",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_a4_mixed_report_pagination.py",
+        "target_blob": "d625a9a9c741763b3771d2f5ca6cb5fc46c73b1e",
+        "candidate_blob": "277197913198e28f8f316b2180c9503c3d7adfab",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_a4_model_evidence_reports.py",
+        "target_blob": "a36162934b614d38a3ccf82ae2e862295cbbad60",
+        "candidate_blob": "3e31d69d857345f0dc20180ec7aea8a618043156",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_a4_quality_audit_reporting.py",
+        "target_blob": "8d14c9d5db4dd360e1c540479ec0869e500d5ef6",
+        "candidate_blob": "df77bde462dc8c570e5997479bfe06aeae4aabef",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_build_e_persistent_reports.py",
+        "target_blob": "c422bcd47b46bb1429853afd63f20a8aa3f95f53",
+        "candidate_blob": "6c882cf1e43fb33ce0c698abcc52d91af5a4eb61",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_c5_build_input_preflight.py",
+        "target_blob": "4742dc31bddc8442de4daeb11c59db3ae2ffcf9a",
+        "candidate_blob": "2348471d93b889463bae54164b4210a304e80bc1",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_c5_pdfium_inspection_equivalence.py",
+        "target_blob": null,
+        "candidate_blob": "60fd899c00d04a8dd434579fda3d9adf2b867a24",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_explore_to_report_evidence.py",
+        "target_blob": "3de36cb073b397e269b9daa5ccf626206547f278",
+        "candidate_blob": "761a24a96f73dd66d3f08ceafad836f2145dc60b",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_pagination.py",
+        "target_blob": "fd873c6c923dc739b818241be0e976a393ff9c56",
+        "candidate_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_visual_source.py",
+        "target_blob": "6b7bb7bb9a2442cb009073917f8c79b436baf82b",
+        "candidate_blob": "5b97f8e333f32c7c9fde1903760d8ebdb8b5098e",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_mixed_report_devqa.py",
+        "target_blob": "008931842b97084fc8709353ba1831b327a03994",
+        "candidate_blob": "df6bde27c953cb5f11133fbb53605c6f53af1bd1",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_pdf_export_route_integration.py",
+        "target_blob": "205e6c96bc4c4ddafd9dae3d4e7ff0d8f9915aad",
+        "candidate_blob": "d3b065f16fc6c3b740c0c37c22d15c15e5036b2b",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_pdf_unicode_context_devqa.py",
+        "target_blob": "28b9a78a2dd0e289b1f25d28bb18cd0bce2a2f21",
+        "candidate_blob": "068429367bd2568cf6e7cf9dd44de7b4af1c72e1",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_p2_report_display_disclosure.py",
+        "target_blob": "16c1a3c2d0547816dc043c92e85091e2a8ac52c5",
+        "candidate_blob": "446160845dda426303466472373c09d4ea7b5513",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tests/test_report_exhibit_render.py",
+        "target_blob": "6fe1555034a9da2bf8548d5a200beee46ac7a2f6",
+        "candidate_blob": "0e9a14b6f8583dcf79851b4ffd3f8af471fef3fe",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/Run_P2_Legacy_PDF_Visual_Local.py",
+        "target_blob": "e9f90e752892c1e9a0c6ddd616304c46db5fb5c1",
+        "candidate_blob": "8714956d7c99178afee6456a8b6c5920cc6aa019",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/build_input_preflight.py",
+        "target_blob": "144c451658058f932b0aede55cf9afa9c2d1adfe",
+        "candidate_blob": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_actual_unicode_report_devqa.py",
+        "target_blob": "6a96a1c222de88f0f97bf5e85f29fe99c51ff3bb",
+        "candidate_blob": "9c99a49f93356ff1b587bb07e1223967cee08c93",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_mixed_report_devqa.py",
+        "target_blob": "b140dc92e1b7ed78c30210eda4bfebb8229c20a8",
+        "candidate_blob": "d71043ac5eadd8b8e874e8d8aa77c72586625bb8",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_pdf_cmap_scoped_devqa.py",
+        "target_blob": "0aab5a6a3f0ab82f9b3b9f1956fc63cafa43fe01",
+        "candidate_blob": "4e8399a1c28fe0495c56222ccb0a9b7193402a15",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_pdf_font_coverage_probe.py",
+        "target_blob": "d4e3a5cbf8435a6d8a1298b651f29ab17a889cba",
+        "candidate_blob": "3815eebaa14c205b5898277cc64526aae1f23189",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_pdf_tounicode_research.py",
+        "target_blob": "9db83d0de0f20b5be74e15adcd83c33a362f2568",
+        "candidate_blob": "e2da1edb1d1ea1716c69807345c2ee1a4e7864b0",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_pdf_unicode_context_devqa.py",
+        "target_blob": "d221b40e568622f9e4c140539a458b99dbcc8333",
+        "candidate_blob": "50c1196bb9c258f3bbee94ef040c79f3497812f5",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/p2_pdf_visual_devqa.py",
+        "target_blob": "3db6fba192eb66589eeb92366bd21ac47123f308",
+        "candidate_blob": "38ac832758f8a0265ecacb36a8e386d5040a1722",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      },
+      {
+        "path": "tools/pdf_test_inspection.py",
+        "target_blob": null,
+        "candidate_blob": "dd0130a1e66f34f4a9d043486cbe323b4a4712c3",
+        "scope": "retained PDFium/S2/Pillow source-test overlay"
+      }
+    ],
+    "other_changed_paths": [
+      {
+        "path": "contracts/build_input_policy_v1.json",
+        "target_blob": "2b3a73865c85972df1cfcee8dce564b15add0d3f",
+        "candidate_blob": "4199163f024864b4507c9f04133e7b08751bdefe"
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_S1_RECEIPT_46174130791.json",
+        "target_blob": null,
+        "candidate_blob": "02ce4c6d821bae913691d0a5501fe516df2fd908"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "target_blob": null,
+        "candidate_blob": "57a5e14cee32ce0dcb4605d0b2dab3c7e1e67cf1"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+        "target_blob": null,
+        "candidate_blob": "c900f181e0f4673d64dd2956d2e9e7cfe31849fb"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
+        "target_blob": null,
+        "candidate_blob": "02ab23183bf013dd6b8753dc25dfc622c5a37d37"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
+        "target_blob": null,
+        "candidate_blob": "524c9c9608b6d7e0d39adefd952beca4c9518cc2"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
+        "target_blob": null,
+        "candidate_blob": "d34f87e3a21cb03d47d446c91f737c1c89dac6e5"
+      },
+      {
+        "path": "qa/c5_managed_dev/final_witnesses.py",
+        "target_blob": "68d5a2c723af728bc8bb296e3f50572126786e49",
+        "candidate_blob": "5882a7779701c346ece9c5bea5f523567d7d64eb"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_driver.py",
+        "target_blob": null,
+        "candidate_blob": "e180faa465e7dff46788352cbe6d3d01510caec3"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_regression.py",
+        "target_blob": null,
+        "candidate_blob": "a25f15d21cae7dd163cb5be9986094a6edf7b15f"
+      },
+      {
+        "path": "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "target_blob": null,
+        "candidate_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4"
+      },
+      {
+        "path": "qa/c5_managed_dev/profile_operations.py",
+        "target_blob": "1501e6ccff918c7ad907c903d03554d5b2a69f61",
+        "candidate_blob": "e8af53e2f37b7425b416762f2f85663a2367025d"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_functional_driver.py",
+        "target_blob": null,
+        "candidate_blob": "68feef80c15af9d6bb51a4b71a434bd6bf9eddc1"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_python_stage.py",
+        "target_blob": "8fbd96221305da12acf157a84a79f1bfdb380088",
+        "candidate_blob": "2d2548b08a841ee7f0e56d54733a5e4df49a63b5"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_coordinator.py",
+        "target_blob": "9e9c00b63ef042be5542f023919cef7944f40183",
+        "candidate_blob": "45d3910cdcc723e02ae2c601e1f33d27274bf3f3"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_witnesses.py",
+        "target_blob": "427d8fd43c961e362d3f65e1fa470f41b05b946b",
+        "candidate_blob": "84790b9612244fbef4ff01dabeeae253bfa16e95"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_coordinator.py",
+        "target_blob": "e847920061d8ce3d7b696dc5c837ab93fe8a1db8",
+        "candidate_blob": "f494515445c3f72834cb278605efb0eaf1546085"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_witnesses.py",
+        "target_blob": "23aa61aee49cecf154e41f859d81e290e15a0dfd",
+        "candidate_blob": "ab1130ecc6631dc4a5f79b4e890b5fc9c3468f33"
+      },
+      {
+        "path": "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "target_blob": null,
+        "candidate_blob": "92303177614bf0fa659c51814298e293c4a9edf9"
+      },
+      {
+        "path": "qa/c5_metadata/graph_review.py",
+        "target_blob": "ec10e3b773c808090a361c99a98915e0d94d9cce",
+        "candidate_blob": "88571eb9773b313e7ea8612589807bd1b58ce270"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_20261125.txt",
+        "target_blob": null,
+        "candidate_blob": "30d347462aa29b4db9c7308079f231185f4c1703"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_test_20261125.txt",
+        "target_blob": null,
+        "candidate_blob": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8"
+      }
+    ],
+    "unchanged_outside_list": true,
+    "workflow_changes": 0,
+    "activation_binding": "HELD; exact execution checkout and reviewed disposition must be bound separately. No source adoption or product runtime claim."
+  },
+  "numerical_disposition": {
+    "status": "SPECIFIC_ADVISORY_SOURCE_SCOPE_RESOLVED_ACTUAL_USE_HELD",
+    "advisory": "CVE-2021-4048",
+    "publisher": "https://github.com/OpenMathLib/OpenBLAS/security",
+    "affected": "OpenBLAS before 0.3.18",
+    "corroboration": "https://security-tracker.debian.org/tracker/CVE-2021-4048",
+    "numpy_source": {
+      "repo": "numpy/numpy-release",
+      "ref": "8ad4d02966922b711ac946d044f87ae6ebb071ff",
+      "blob": "4a69b20f70735ebfeddff1b2514784e01b38e7e9",
+      "pin": "scipy-openblas32/64==0.3.31.188.0"
+    },
+    "scipy_source": {
+      "repo": "scipy/scipy",
+      "ref": "527eb7fd7953a1de068f94bf8b322f249b9405ae",
+      "blob": "71982c03aba9d1e5c26d2eff0ca2cba050a72dc2",
+      "pin": "scipy-openblas32==0.3.30.0.8",
+      "windows_builder_blob": "165655100008ed9bb0544d47ab95548729baefa5"
+    },
+    "licence_scope": "GNU GPL FAQ internal copies/use is distinct from distribution; retain complete applicable publisher notices, no dependency redistribution, no blanket third-party licence clearance. GCC exception applies only where granted. https://www.gnu.org/licenses/gpl-faq.html ; https://www.gnu.org/licenses/gcc-exception-3.1-faq.html",
+    "remaining": "Actual exact wheel composition/version and applicable runtime licence/notice evidence must support use before install. Known source pins above affected range, not binary patch proof. No general security clearance or removal of actual graph verification.",
+    "retained_linux_component_summary": "S1 actual member facts: NumPy bundled OpenBLAS64, libgfortran, libquadmath; SciPy bundled OpenBLAS, two libgfortran and two libquadmath members; scikit-learn bundled libgomp. Main notice members retained as hashes; exact applicable terms/linkage and Windows composition still held."
+  },
+  "reportlab_applicability": {
+    "status": "SOURCE_REVIEW_AND_DISARMED_GUARD_PREPARED_NOT_CLEARED",
+    "upstream": "7e07a101aedbefd7dfc8a0f4d63aa9e481c093c5",
+    "settings_blob": "d60e6262cb1e3d19cbea70e250ade9c5ee1bc0ab",
+    "publisher_fixes": [
+      "251a03b75c0d01a0ce2cd15dc21a7c0078a2882f",
+      "5f9ff5bba94fe186882ec9c741a9639bc6ef8253"
+    ],
+    "source_findings": [
+      "Publisher default toColorCanUse=rl_extended_literal_eval, not rl_safe_eval; static product renderer uses fixed HexColor and escaped paragraph text; Unicode markup uses bounded validated font names.",
+      "Publisher default std14Embed=False; ordinary SimpleDocTemplate constructor has no encryption argument; no use of removed FontFinder found in inspected selected report modules and fixed helpers, not proof across transitive dependencies.",
+      "Existing managed environment creates fresh HOME/USERPROFILE/APPDATA/TMP; new Stage B pre-use check refuses external/local/home config and unexpected installed settings before ReportLab import. No actual command run."
+    ],
+    "remaining": "Actual staged configuration guard, complete scoped call-path/notice/use review and exact approval before consuming the wheel. Do not claim product/security clearance or acceptance."
+  },
+  "execution_refactor": {
+    "status": "DISARMED_PENDING_EXACT_USE_DECISIONS",
+    "approach": "Verify compatible tools before transfer. Stage each exact input once and validate archive/metadata/required notice before corresponding standard pip/npm installation or font use. Held decisions never permit consumption. Keep original Stage A then B, original selectors, Windows then Linux, and all resource caps.",
+    "remaining": "Complete exact applicable security/licence decisions and tool/browser binding; no blanket approval or automatic interpretation of notice keywords."
+  }
+}

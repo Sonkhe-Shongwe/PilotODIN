@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
+  "state": "PREPARED",
+  "starting_head": "9a27d18f544d16af0c276a210f6a4962188aa0bc",
+  "starting_tree": "df6fc70ec57a08afa0c6b27c705c8de38b94c558",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
+    "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
+  },
+  "draft": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED.DRAFT.yml",
+    "blob_sha": "148d7cf8b0fc3148388f13c8d56dd2e1c84ab4ee"
+  },
+  "prior_zero_job_failure": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_RESULT_46471422383.json",
+    "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
+  },
+  "original_failure": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_RESULT_46469501435.json",
+    "blob_sha": "6efbffd5067e19022aad32ca477c009d99d8e3dc"
+  },
+  "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+  "scope": {
+    "repository_public": true,
+    "runner": "windows-2025-vs2026",
+    "jobs": 1,
+    "timeout_minutes": 5,
+    "script_seconds": 180,
+    "observations": 23,
+    "max_rows": 24,
+    "max_file_bytes": 268435456,
+    "max_total_bytes": 1073741824,
+    "max_receipt_bytes": 24576,
+    "checkout": 0,
+    "acquisitions": 0,
+    "installs": 0,
+    "compiles": 0,
+    "runtime_launches": 0,
+    "script_network": 0,
+    "uploads": 0,
+    "retries": 0,
+    "paid_resources": 0
+  },
+  "activation": {
+    "workflow_path": ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml",
+    "commit_message": "ci(p4): observe repaired Windows toolchain preflight once [P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130]",
+    "write_ahead_parent": "RESULTING_WRITE_AHEAD_COMMIT",
+    "attempt": 1,
+    "transformation": "Previously successful folded if: >- scalar; exact one-use guard, preserve corrected observation step byte-identically.",
+    "mandatory_prepublication_validation": "Full exact workflow parse with existing local YAML parser, duplicate-key rejection, exact parsed trigger/job/guard/step comparison, candidate Git blob identity verified before publication."
+  },
+  "review": {
+    "existing_workflows": 137,
+    "identical_to_previously_trigger_reviewed_inventory": true,
+    "other_matching_triggers": 0,
+    "head_runs": 0,
+    "queued_branch_runs": 0,
+    "in_progress_branch_runs": 0
+  },
+  "expected": "One provider run/job attempt 1; reconcile actual bounded receipt, remove exact new workflow; no admission or acceptance credit.",
+  "recovery": "Inspect actual head, activation, run and job before any action. No replay. If uncertain retain grant as potentially consumed; disarm safely with expected HEAD."
+}

@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_GCC_CONTINUATION",
+  "parent": "abdd6f241298398f2914ff9b20bc6e672e703485",
+  "owner_instruction": "I approve one corrected Pillow continuation using the existing GCC 13 and G++ 13 toolchain and verified retained builder. Preserve both failed operations, all dependencies, licensing, security and acceptance requirements. No additional acquisition, builder reinstallation or native dependency rebuild. Maintain R0.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "6cde275e9a006f4cfdc4823d09700e600ceeeb18",
+    "anchor": "3-december-2026--owner-approves-one-gcc-bound-pillow-continuation"
+  },
+  "conditional_owner_decision": {
+    "path": "docs/WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json",
+    "blob_sha": "863b4386691363bc9de3ba2eef46df74f7edc27c"
+  },
+  "prospective_disposition": {
+    "status": "REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY",
+    "basis": "Existing exact libxcb 1.17.0 COPYING byte identity, retained applicable XCB-family and other native notices and exact pinned native graph; XCB macro package is build tooling, not a compiled runtime dependency. Reviewed pinned Pillow backend/setup uses setuptools, compiler and pkg-config; exact source tree has 1818 regular blobs, one excluded known gitlink and no .m4 files. Existing 740-entry projection is restricted to include/lib and rejects held macro names and .m4 files. The approved prospective scope is separately supported by compiled-library permissions and actual exclusion of unresolved sources, not an assertion of permission for historical macro material. No redistribution; preserve and verify exact full retained notices before build. Historical aclocal marker uncertainty remains open and is not retrospectively resolved. This is a bounded engineering applicable-use disposition, not independent legal certification or proof that no historical generated derivative exists. Stop if any excluded file or unexpected input appears.",
+    "notices": {
+      "path": "docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json",
+      "blob_sha": "9a85cca099f41b07d869879d22f2f47f12126397"
+    },
+    "readiness": {
+      "path": "docs/WSL_V21_PILLOW_WHEEL_READINESS_RESULT_2026-12-02.json",
+      "blob_sha": "1314b93229dd73ddae8cbcefd1b598986554ff14"
+    },
+    "references": [
+      "https://www.gnu.org/licenses/autoconf-exception-3.0.html",
+      "https://github.com/gitlab-freedesktop-mirrors/libxcb/blob/libxcb-1.17.0/COPYING"
+    ],
+    "historical_macro_status": "UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION"
+  },
+  "previous_binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json",
+    "blob_sha": "873b03185470a2ed8f669a62adc7de4b56c41c60"
+  },
+  "previous_stop": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json",
+    "blob_sha": "260b7c56308416e21b1d67fc4f71f674fd79e915"
+  },
+  "cause": {
+    "path": "docs/WSL_V21_PILLOW_BUILDER_INVENTORY_CAUSE_2026-12-02.json",
+    "blob_sha": "5d6e988c620d51b25a4df2911bd69b186732d86a"
+  },
+  "compiler_cause": {
+    "path": "docs/WSL_V21_PILLOW_COMPILER_CAUSE_2026-12-02.json",
+    "blob_sha": "ba1c4a6fd826cec250ea73079ca9c8a36efb66d2"
+  },
+  "scope": "One new owner-invoked nonroot Ubuntu-24.04 private Pillow wheel/application continuation using existing GCC 13.3.0 and G++ 13.3.0, GNU ar/ranlib, exact prior retained seven-package builder after integrity verification, and existing compiled-native graph. Preserve both consumed failed journals and partial artifacts. Bind compiler, shared linker and archiver in new private build environment only, preserving interpreter flags, exact package/version/custody checks and actual setuptools C/Python.h/C++/archive/shared-link smoke before Pillow. No changes to runtime sysconfig, no fallback compiler installation, builder reinstallation, native dependency rebuild, acquisition, sudo or system changes. Fresh private source/projection/scratch and app venv, root-only inventory, original wheel/notice/lock/admission/feature/Brotli/FreeType and original native preservation checks. Historical macro exclusion, no redistribution, owner data, product/model/installer execution, hosted substitution, phase or acceptance advancement. Serial compilation, 3240-second command budget, 12/8 GiB guest disk floors, 64 MiB combined per-command logs; one invocation, stop on failure, no replay. R0.",
+  "expected_evidence": "Existing GCC/G++ package and version identity, actual setuptools backend compiler/archive/shared-link smoke PASS, retained builder and pinned source/native/notice evidence, one Pillow wheel build/repair, locked offline app inventory, original runtime features and native preservation. Bounded stage/STOP receipt.",
+  "recovery": "Never replay either failed operation or this new invocation. Preserve all three journals and partial artifacts. Stop on compiler or other predicate failure; no automatic fallback or reinstall. Reconcile exact evidence before further work.",
+  "verification": {
+    "method": "Exact held-source static inspection and binding changes; prior compiler cause receipt documents assistant GCC14 observed-flags C compile/archive/link, not owner GCC13. Actual setuptools v84.2.1 upstream configure_system honors CC/CXX/LDSHARED/LDCXXSHARED/AR/RANLIB.",
+    "limitations": "No whole-worker syntax or execution test in assistant environment; owner command syntax preflight and actual compiler smoke required. CPython configuration values and native dependency link compatibility remain unobserved until local execution. No guarantee of wheel repair or app runtime. No new legal clearance or independent sandbox; prior historical macro restrictions unchanged."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

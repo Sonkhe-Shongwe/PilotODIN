@@ -1,0 +1,1871 @@
+{
+  "schema": 1,
+  "operation": "C5-MATCHED-PROFILE-RECONCILIATION-20261130",
+  "owner_decision": "I approve the narrow platform-specific runtime disposition reconciliation for the existing matching Windows and Linux C5 terminal receipts. Preserve all original per-platform predicates, dependency integrity, security guards and eight C5 criteria. Proceed with authorised reconciliation and final integration preparation without additional CI or phase advancement.",
+  "scope": "Existing two matching-source synthetic hosted development receipts only. No new runtime/CI. Original final_eligible historical common-hash requirement remains false; explicit owner exception uses two independently derived hashes. All original per-platform predicates unchanged.",
+  "source": {
+    "commit": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+    "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
+    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+    "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+    "reviewed_disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+    "reviewed_disposition_sha256": "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf",
+    "original_witness_blob": "1b50dc2665f99e3f93c86b2b8581de36dfc8465f",
+    "regression_blob": "941d7043def9fa702a828fc9ac203139a7175f87",
+    "profile_operations_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+    "pillow_source_build_blob": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+    "pillow_source": "35a4496add72b26df649238d84a5be55a0b264ef",
+    "vcpkg_source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+  },
+  "method": "Connector-side read-only equivalent of original stage_a_eligible, terminal_profile, functional_regression.verify_result, and relevant disposition/read_plan predicates. SHA-256 recomputed from exact reviewed bytes and Python sorted JSON serialization of each reconstructed Pillow row. Original Python functions not executed in local environment. Exact stored receipt text matched original job log terminal JSON. No changed predicates in historical witness.",
+  "profiles": [
+    {
+      "profile": "windows-x64-cp311-source-test",
+      "run_id": 46396016483,
+      "job_id": 141770085666,
+      "receipt": {
+        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
+        "blob_sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b"
+      },
+      "wheel": {
+        "name": "pillow",
+        "version": "13.1.0.dev0",
+        "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+        "bytes": 8443623,
+        "sha256": "8f6d64b0036db8609b1c002d177f95cb4ab4b43dbad31bbba77bf11329d8711d",
+        "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
+        "url": "file:///same-job-source-build/pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+        "license_expression": "MIT-CMU",
+        "license_files": [
+          "LICENSE"
+        ],
+        "transport": "PILLOW_SAME_JOB_SOURCE_BUILD"
+      },
+      "notice_sha256": "058b3d1b2bc16832066eb1d7d47922a51f1f5761f8664be5c436226b4cdc746d",
+      "original_pillow_bytes": 7323162,
+      "runtime_disposition_sha256": "d48a02522d44f1b57313d0a2e58371759e41383ce218de1a434fbb6cf072b85a",
+      "native_pdfium_sha256": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29",
+      "direct_bytes": 136063420,
+      "body_bytes": 146598043,
+      "functional_groups": 8,
+      "source": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "base_disposition_sha256": "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf",
+      "archive_uses": 86,
+      "direct_gets": 83,
+      "publisher_response_bytes": 0,
+      "stage_a": 19,
+      "stage_b_groups": 23,
+      "stage_b_records": 118,
+      "cleanup": "OWNED_SCRATCH_REMOVED",
+      "terminal_predicates": "PASS"
+    },
+    {
+      "profile": "linux-x64-cp311-source-test",
+      "run_id": 46391137913,
+      "job_id": 141753584318,
+      "receipt": {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "blob_sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a"
+      },
+      "wheel": {
+        "name": "pillow",
+        "version": "13.1.0.dev0",
+        "filename": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl",
+        "bytes": 9939870,
+        "sha256": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
+        "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
+        "url": "file:///same-job-source-build/pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl",
+        "license_expression": "MIT-CMU",
+        "license_files": [
+          "LICENSE"
+        ],
+        "transport": "PILLOW_SAME_JOB_SOURCE_BUILD"
+      },
+      "notice_sha256": "d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+      "original_pillow_bytes": 7577621,
+      "runtime_disposition_sha256": "3ab60eb6be878a272353d2cd0a2df8a7ae928e2c0c31873519449d676645d416",
+      "native_pdfium_sha256": "c76dc0f7839644bfa7c3e3107a6068df714e339c861bb7d4519907b821d427f9",
+      "direct_bytes": 147468676,
+      "body_bytes": 159499546,
+      "functional_groups": 15,
+      "source": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+      "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+      "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000",
+      "base_disposition_sha256": "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf",
+      "archive_uses": 86,
+      "direct_gets": 83,
+      "publisher_response_bytes": 0,
+      "stage_a": 19,
+      "stage_b_groups": 23,
+      "stage_b_records": 118,
+      "cleanup": "OWNED_SCRATCH_REMOVED",
+      "terminal_predicates": "PASS"
+    }
+  ],
+  "paired": {
+    "result": "PASS_OWNER_APPROVED_EXACT_PROFILE_MAPPING",
+    "original_common_runtime_hash_predicate": false,
+    "stage_a_nodes_identical": true,
+    "stage_b_groups_and_nodes_identical": true,
+    "matching_source_tree_generation_and_reviewed_base": true,
+    "all_original_per_profile_terminal_predicates": "PASS",
+    "new_ci_runs": 0,
+    "phase_advance": false
+  },
+  "integration_preparation": {
+    "live_head": "0e0d425af504d8a1922a0c0969d4c3395df87001",
+    "merge_base": "5c490f1f7a7ea1ba77441b25113be37678fbe09c",
+    "candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "disposition": "INVENTORIED_NOT_APPLIED",
+    "counts": {
+      "candidate_only_changes": 87,
+      "overlap": 2,
+      "already_identical": 2,
+      "live_only_changes": 84
+    },
+    "candidate_only_changes": [
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "base": {
+          "sha": "2d4601fc3103afc34df25a2b4f24646a959c1f6e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "2d4601fc3103afc34df25a2b4f24646a959c1f6e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "base": {
+          "sha": "6dba467333bd1111d4375aa10f268c0cb360cb2f",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "6dba467333bd1111d4375aa10f268c0cb360cb2f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/requirements-test.txt",
+        "base": {
+          "sha": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/requirements.txt",
+        "base": {
+          "sha": "30d347462aa29b4db9c7308079f231185f4c1703",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "30d347462aa29b4db9c7308079f231185f4c1703",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/resource_routes.py",
+        "base": {
+          "sha": "c70c3b7080f2fa3c83cb53fb3d219fc441b0930c",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "8a4206b107992b963d05a32fee55454a71d5f2de",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "c70c3b7080f2fa3c83cb53fb3d219fc441b0930c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/verified_answers.py",
+        "base": {
+          "sha": "f19878b8289d77f780dd895b524964389d37e549",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "f19878b8289d77f780dd895b524964389d37e549",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "contracts/build_input_policy_v1.json",
+        "base": {
+          "sha": "2b3a73865c85972df1cfcee8dce564b15add0d3f",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "4199163f024864b4507c9f04133e7b08751bdefe",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "2b3a73865c85972df1cfcee8dce564b15add0d3f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/e2e/isolated-workspace.spec.ts",
+        "base": {
+          "sha": "4b97b975f235242676968da046c28f8e407e41e2",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "d15f8c8ff239cabf6069883e8e68ba2dbbe148d0",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "4b97b975f235242676968da046c28f8e407e41e2",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/e2e/p4-real-http-review-queue.spec.ts",
+        "base": {
+          "sha": "dd1174426693464974eee42221d3ca4deaf790be",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "0994b1a59e064e192bd5c17fef2d52089153837a",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "dd1174426693464974eee42221d3ca4deaf790be",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "base": {
+          "sha": "845bc92192a1b77432f4d472c7a056f47ca3a3a7",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "5ee5736f9672e117c981b97446376cfb907d27c6",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "845bc92192a1b77432f4d472c7a056f47ca3a3a7",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/package.json",
+        "base": {
+          "sha": "fbb17a9f2e53eecb812498f02196fa7638f85299",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "fbb17a9f2e53eecb812498f02196fa7638f85299",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/AIWorkspace.tsx",
+        "base": {
+          "sha": "7765e9b52932a324cbc17fba169c1951c185e3f4",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "dea25bba10c02db6a36a448ee1698839fb7ede00",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "7765e9b52932a324cbc17fba169c1951c185e3f4",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/AssistantWorkspace.tsx",
+        "base": {
+          "sha": "bf879c09d4cc524b3561a5d003be7e9b70ad1891",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "0ed34062364385c749287342ba408f7942c85696",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "bf879c09d4cc524b3561a5d003be7e9b70ad1891",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/ExploreWorkspace.tsx",
+        "base": {
+          "sha": "d9f8f278548f1c15240fa19c6766ad76250e6253",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "4b71f8b53421ac2710dfca5987042ad8c3c3a59e",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "d9f8f278548f1c15240fa19c6766ad76250e6253",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/tests/desktop-ai-boundaries.test.cjs",
+        "base": {
+          "sha": "ed67729d05a0f0041f9f06df82d00681c4259dcf",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "3fb0b5cf82ab2797311abfee360731aedfdefc8f",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "ed67729d05a0f0041f9f06df82d00681c4259dcf",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/tests/linked-analytics-filters.test.cjs",
+        "base": {
+          "sha": "ce597dafffdaeb0a35d35bb78cc81cbdf214efd0",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "e9d7d5e2e7f49fefef8c375c589731c0afac49c7",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "ce597dafffdaeb0a35d35bb78cc81cbdf214efd0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/final_witnesses.py",
+        "base": {
+          "sha": "68d5a2c723af728bc8bb296e3f50572126786e49",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "5882a7779701c346ece9c5bea5f523567d7d64eb",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "68d5a2c723af728bc8bb296e3f50572126786e49",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/profile_operations.py",
+        "base": {
+          "sha": "1501e6ccff918c7ad907c903d03554d5b2a69f61",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "1501e6ccff918c7ad907c903d03554d5b2a69f61",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/pytest_receipt.py",
+        "base": {
+          "sha": "99c4b02e1242dcccfa32f241deeb7a315c090c89",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "d3b77f92b26805753abd903f4e02cf6041f5f264",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "99c4b02e1242dcccfa32f241deeb7a315c090c89",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/python_stage.py",
+        "base": {
+          "sha": "7c7b31dcedfb43892c6117bfbc7f497241fd91c9",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "98449dd6526613e0470be8f6651f106f0e958381",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "7c7b31dcedfb43892c6117bfbc7f497241fd91c9",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/test_python_stage.py",
+        "base": {
+          "sha": "8fbd96221305da12acf157a84a79f1bfdb380088",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "478b125abd9453a6f287f10b3241c9612baf5497",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "8fbd96221305da12acf157a84a79f1bfdb380088",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_coordinator.py",
+        "base": {
+          "sha": "9e9c00b63ef042be5542f023919cef7944f40183",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "e08613c454a16115a8228205e39ccdd73897f22a",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "9e9c00b63ef042be5542f023919cef7944f40183",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_witnesses.py",
+        "base": {
+          "sha": "427d8fd43c961e362d3f65e1fa470f41b05b946b",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "8e8bf5d7ecd9f36c0287cb93a48637a1e5a3d347",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "427d8fd43c961e362d3f65e1fa470f41b05b946b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_coordinator.py",
+        "base": {
+          "sha": "e847920061d8ce3d7b696dc5c837ab93fe8a1db8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "88d49fc371ed28a09f274befd6bce64bab4e814a",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "e847920061d8ce3d7b696dc5c837ab93fe8a1db8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_witnesses.py",
+        "base": {
+          "sha": "23aa61aee49cecf154e41f859d81e290e15a0dfd",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "1b50dc2665f99e3f93c86b2b8581de36dfc8465f",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "23aa61aee49cecf154e41f859d81e290e15a0dfd",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "qa/c5_metadata/graph_review.py",
+        "base": {
+          "sha": "ec10e3b773c808090a361c99a98915e0d94d9cce",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "88571eb9773b313e7ea8612589807bd1b58ce270",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "ec10e3b773c808090a361c99a98915e0d94d9cce",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_a4_frozen_chart_visuals.py",
+        "base": {
+          "sha": "9a0985a8399e63dc40cc72af23922a1e6d83a266",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "81a95ae4eb6c37090ed0e804d6b04d93710da6a1",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "9a0985a8399e63dc40cc72af23922a1e6d83a266",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_a4_mixed_report_pagination.py",
+        "base": {
+          "sha": "d625a9a9c741763b3771d2f5ca6cb5fc46c73b1e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "277197913198e28f8f316b2180c9503c3d7adfab",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "d625a9a9c741763b3771d2f5ca6cb5fc46c73b1e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_a4_model_evidence_reports.py",
+        "base": {
+          "sha": "a36162934b614d38a3ccf82ae2e862295cbbad60",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "3e31d69d857345f0dc20180ec7aea8a618043156",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "a36162934b614d38a3ccf82ae2e862295cbbad60",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_a4_quality_audit_reporting.py",
+        "base": {
+          "sha": "8d14c9d5db4dd360e1c540479ec0869e500d5ef6",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "df77bde462dc8c570e5997479bfe06aeae4aabef",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "8d14c9d5db4dd360e1c540479ec0869e500d5ef6",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_build_e_persistent_reports.py",
+        "base": {
+          "sha": "c422bcd47b46bb1429853afd63f20a8aa3f95f53",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "6c882cf1e43fb33ce0c698abcc52d91af5a4eb61",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "c422bcd47b46bb1429853afd63f20a8aa3f95f53",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_c1_product_integration.py",
+        "base": {
+          "sha": "f02eb7c8860814fc50391924f56bf5b680d61d7e",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "f02eb7c8860814fc50391924f56bf5b680d61d7e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_c4_cloud_intent.py",
+        "base": {
+          "sha": "cd5b77dbe19107d2133037edb2ca66fdc2947af5",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "f0d95be8ecf21b6a1ba7ef7a0df2295bc1e56802",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "cd5b77dbe19107d2133037edb2ca66fdc2947af5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_c5_build_input_preflight.py",
+        "base": {
+          "sha": "4742dc31bddc8442de4daeb11c59db3ae2ffcf9a",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "2348471d93b889463bae54164b4210a304e80bc1",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "4742dc31bddc8442de4daeb11c59db3ae2ffcf9a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_explore_linked_filters.py",
+        "base": {
+          "sha": "f568b02c1be3b4b33a75a9ce299161f658669d67",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "028dd75d7d1f8d8faf3be10e2d6f24272ffa7b3b",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "f568b02c1be3b4b33a75a9ce299161f658669d67",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_explore_to_report_evidence.py",
+        "base": {
+          "sha": "3de36cb073b397e269b9daa5ccf626206547f278",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "761a24a96f73dd66d3f08ceafad836f2145dc60b",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "3de36cb073b397e269b9daa5ccf626206547f278",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_pagination.py",
+        "base": {
+          "sha": "fd873c6c923dc739b818241be0e976a393ff9c56",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "2a0c947e422f2041c4137c493f96d8ce1391147c",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "fd873c6c923dc739b818241be0e976a393ff9c56",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_visual_source.py",
+        "base": {
+          "sha": "6b7bb7bb9a2442cb009073917f8c79b436baf82b",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "5b97f8e333f32c7c9fde1903760d8ebdb8b5098e",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "6b7bb7bb9a2442cb009073917f8c79b436baf82b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_mixed_report_devqa.py",
+        "base": {
+          "sha": "008931842b97084fc8709353ba1831b327a03994",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "df6bde27c953cb5f11133fbb53605c6f53af1bd1",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "008931842b97084fc8709353ba1831b327a03994",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_pdf_export_route_integration.py",
+        "base": {
+          "sha": "205e6c96bc4c4ddafd9dae3d4e7ff0d8f9915aad",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "d3b065f16fc6c3b740c0c37c22d15c15e5036b2b",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "205e6c96bc4c4ddafd9dae3d4e7ff0d8f9915aad",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_pdf_unicode_context_devqa.py",
+        "base": {
+          "sha": "28b9a78a2dd0e289b1f25d28bb18cd0bce2a2f21",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "068429367bd2568cf6e7cf9dd44de7b4af1c72e1",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "28b9a78a2dd0e289b1f25d28bb18cd0bce2a2f21",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p2_report_display_disclosure.py",
+        "base": {
+          "sha": "16c1a3c2d0547816dc043c92e85091e2a8ac52c5",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "446160845dda426303466472373c09d4ea7b5513",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "16c1a3c2d0547816dc043c92e85091e2a8ac52c5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p4_r03_verified_answers.py",
+        "base": {
+          "sha": "1a5bef990f4cac3bd8377da8562b087e3ac2f49a",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "9ec51bd667f9ca363cc7369c48e6232f26c3a947",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "1a5bef990f4cac3bd8377da8562b087e3ac2f49a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_report_exhibit_render.py",
+        "base": {
+          "sha": "6fe1555034a9da2bf8548d5a200beee46ac7a2f6",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "0e9a14b6f8583dcf79851b4ffd3f8af471fef3fe",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "6fe1555034a9da2bf8548d5a200beee46ac7a2f6",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/Run_P2_Legacy_PDF_Visual_Local.py",
+        "base": {
+          "sha": "e9f90e752892c1e9a0c6ddd616304c46db5fb5c1",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "8714956d7c99178afee6456a8b6c5920cc6aa019",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "e9f90e752892c1e9a0c6ddd616304c46db5fb5c1",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/build_input_preflight.py",
+        "base": {
+          "sha": "144c451658058f932b0aede55cf9afa9c2d1adfe",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "144c451658058f932b0aede55cf9afa9c2d1adfe",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_actual_unicode_report_devqa.py",
+        "base": {
+          "sha": "6a96a1c222de88f0f97bf5e85f29fe99c51ff3bb",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "9c99a49f93356ff1b587bb07e1223967cee08c93",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "6a96a1c222de88f0f97bf5e85f29fe99c51ff3bb",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_mixed_report_devqa.py",
+        "base": {
+          "sha": "b140dc92e1b7ed78c30210eda4bfebb8229c20a8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "d71043ac5eadd8b8e874e8d8aa77c72586625bb8",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "b140dc92e1b7ed78c30210eda4bfebb8229c20a8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_pdf_cmap_scoped_devqa.py",
+        "base": {
+          "sha": "0aab5a6a3f0ab82f9b3b9f1956fc63cafa43fe01",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "4e8399a1c28fe0495c56222ccb0a9b7193402a15",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "0aab5a6a3f0ab82f9b3b9f1956fc63cafa43fe01",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_pdf_font_coverage_probe.py",
+        "base": {
+          "sha": "d4e3a5cbf8435a6d8a1298b651f29ab17a889cba",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "3815eebaa14c205b5898277cc64526aae1f23189",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "d4e3a5cbf8435a6d8a1298b651f29ab17a889cba",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_pdf_tounicode_research.py",
+        "base": {
+          "sha": "9db83d0de0f20b5be74e15adcd83c33a362f2568",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "e2da1edb1d1ea1716c69807345c2ee1a4e7864b0",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "9db83d0de0f20b5be74e15adcd83c33a362f2568",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_pdf_unicode_context_devqa.py",
+        "base": {
+          "sha": "d221b40e568622f9e4c140539a458b99dbcc8333",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "50c1196bb9c258f3bbee94ef040c79f3497812f5",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "d221b40e568622f9e4c140539a458b99dbcc8333",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/p2_pdf_visual_devqa.py",
+        "base": {
+          "sha": "3db6fba192eb66589eeb92366bd21ac47123f308",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "38ac832758f8a0265ecacb36a8e386d5040a1722",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "3db6fba192eb66589eeb92366bd21ac47123f308",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".gitattributes",
+        "base": null,
+        "candidate": {
+          "sha": "9f4836e6addd0cec3a9e0500a51f6c16533e7e0d",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "frontend/e2e/c5-managed-browser.ts",
+        "base": null,
+        "candidate": {
+          "sha": "88f7f870eaaacd98b36e38ff81da04cd15cd533c",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "frontend/playwright.c5-intercepted.config.ts",
+        "base": null,
+        "candidate": {
+          "sha": "6da41377f8eb11b90ced888724f79ac2c4fa285c",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "frontend/playwright.c5-p1-real-http.config.ts",
+        "base": null,
+        "candidate": {
+          "sha": "a8dcff48207b614af9250fb04e3b41f017941f5a",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "frontend/playwright.c5-p4-real-http.config.ts",
+        "base": null,
+        "candidate": {
+          "sha": "6aa8676b86c346fd8010fa9f76be4250f32a4774",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_credits.cjs",
+        "base": null,
+        "candidate": {
+          "sha": "ee24d39ea66ef1e7be8290d6fb83f9259edce592",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_route.py",
+        "base": null,
+        "candidate": {
+          "sha": "53a335622ab2c53c94e802502b1d2da479600ab6",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "base": null,
+        "candidate": {
+          "sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+        "base": null,
+        "candidate": {
+          "sha": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+        "base": null,
+        "candidate": {
+          "sha": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
+        "base": null,
+        "candidate": {
+          "sha": "02ab23183bf013dd6b8753dc25dfc622c5a37d37",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
+        "base": null,
+        "candidate": {
+          "sha": "524c9c9608b6d7e0d39adefd952beca4c9518cc2",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
+        "base": null,
+        "candidate": {
+          "sha": "d34f87e3a21cb03d47d446c91f737c1c89dac6e5",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_driver.py",
+        "base": null,
+        "candidate": {
+          "sha": "6af93d6ec9982165d1001d201eb61806a21e07f1",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_regression.py",
+        "base": null,
+        "candidate": {
+          "sha": "941d7043def9fa702a828fc9ac203139a7175f87",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/hybrid_controls.py",
+        "base": null,
+        "candidate": {
+          "sha": "c067cf8c8d674e43ee298b98862e64b6b1cecc1a",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
+        "base": null,
+        "candidate": {
+          "sha": "7964e603508aa4d9be23c3e0b660ec1c03c1d9fd",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py",
+        "base": null,
+        "candidate": {
+          "sha": "3a890b94c3d51f57709984d6dd2770b5bc3a077e",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
+        "base": null,
+        "candidate": {
+          "sha": "53805ece0fe0a75f25ade64fb3089e0019bdd1ed",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "base": null,
+        "candidate": {
+          "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/linux_build_preflight.py",
+        "base": null,
+        "candidate": {
+          "sha": "f3a82d4e73d3dd8f671d3012b5c9b1b085139570",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/notice_policy.py",
+        "base": null,
+        "candidate": {
+          "sha": "ad012e1b2fe5c1e10ede0385d9b1cf0e56bf01be",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_binding.py",
+        "base": null,
+        "candidate": {
+          "sha": "c2a8ee63a1498bb71cac86dc156d4b3c00fe598c",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/readiness_macro.py",
+        "base": null,
+        "candidate": {
+          "sha": "e8b1b7021717d2670eef52c5cc3a67643c97c2eb",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/test_browser_fixture_isolation.py",
+        "base": null,
+        "candidate": {
+          "sha": "512ae169e8f697ee0c5121063007e177385206ff",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/test_functional_driver.py",
+        "base": null,
+        "candidate": {
+          "sha": "d344520396db38479df5bebab8a93199a498ca14",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/test_hybrid_controls.py",
+        "base": null,
+        "candidate": {
+          "sha": "a8a7ad183a2b124b5b455e56f4de7489f107eeca",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "base": null,
+        "candidate": {
+          "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_20261125.txt",
+        "base": null,
+        "candidate": {
+          "sha": "30d347462aa29b4db9c7308079f231185f4c1703",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_test_20261125.txt",
+        "base": null,
+        "candidate": {
+          "sha": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "tests/c5_pdfium_fixture_helpers.py",
+        "base": null,
+        "candidate": {
+          "sha": "15b6e000fb182034fdf174da8d3070bd9bf6a522",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "tests/test_c5_pdfium_inspection_equivalence.py",
+        "base": null,
+        "candidate": {
+          "sha": "60fd899c00d04a8dd434579fda3d9adf2b867a24",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "tools/pdf_legacy_table_geometry.py",
+        "base": null,
+        "candidate": {
+          "sha": "000f80ff2a43500944895d0b396dbb64f968beaf",
+          "mode": "100644"
+        },
+        "live": null
+      },
+      {
+        "path": "tools/pdf_test_inspection.py",
+        "base": null,
+        "candidate": {
+          "sha": "d8a516c40ae2bb2c2b624d5b2881dfc6e58aefc3",
+          "mode": "100644"
+        },
+        "live": null
+      }
+    ],
+    "overlaps": [
+      {
+        "path": "backend/main.py",
+        "base": {
+          "sha": "4990c06b7946d1215f30684e39788195e2d44ed8",
+          "mode": "100644"
+        },
+        "candidate": {
+          "sha": "f89886651fc6d1c48e7e20d9c1353a50e90d1589",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "b1095fb6a93ee5d57ff74bdf2c9d28e9cc32d1be",
+          "mode": "100644"
+        },
+        "plan": "Apply exact tested Explore bootstrap/local-version-fence additive hunks onto live source, retain project deletion imports, middleware, recovery and endpoints. Separate integrated validation required."
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_build.py",
+        "base": null,
+        "candidate": {
+          "sha": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+          "mode": "100644"
+        },
+        "live": {
+          "sha": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
+          "mode": "100644"
+        },
+        "plan": "Candidate corrected zlib import alias, bounded Git pack cleanup, source-build timing and compatibility fixes; compare live-only prior helper, preserve safeguards; no execution authority."
+      }
+    ],
+    "already_identical": [
+      {
+        "path": "docs/C5_DEV_VM_01_S1_RECEIPT_46174130791.json",
+        "identity": {
+          "sha": "02ce4c6d821bae913691d0a5501fe516df2fd908",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_READINESS_MACRO_RECEIPT_46212249429.json",
+        "identity": {
+          "sha": "1fe97945e49cb4d5c4ab057b364221e35f6cb4cb",
+          "mode": "100644"
+        }
+      }
+    ],
+    "preserve_live_only": [
+      {
+        "path": "AGENTS.md",
+        "live": {
+          "sha": "7647693d26105dbc650ccedaafead34696719a14",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "CONTINUATION_STATE.json",
+        "live": {
+          "sha": "ccafe0d16c2018b43584d7d41852d49d4cf20271",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "README.md",
+        "live": {
+          "sha": "cbb2c879404d497773c8d351737819e7b910e975",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/maintenance_backup.py",
+        "live": {
+          "sha": "362fbf7cf9f6ace1660e85360a9a3d6744774bb9",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/project_delete_impact.py",
+        "live": {
+          "sha": "dfb0c88b9371389b89eacdecf92dc2f0e9976eb4",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_COMPLETION_PLAN_2026-11-27.md",
+        "live": {
+          "sha": "97cae185b39cab9e18f368fd204bd41ba5ba8326",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/CONTINUE_HERE.md",
+        "live": {
+          "sha": "c3a108769ba5a1712d96b16eb6f49c1d17af7751",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md",
+        "live": {
+          "sha": "f372a73347757f36bb107d85af7dda287916c042",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/DOCUMENTATION_INDEX.md",
+        "live": {
+          "sha": "2988bfe02632555e4da10bbafd55ba416700b6e0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+        "live": {
+          "sha": "79167cf5cdd3f3b5127f1a79ca5da771b5946655",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "live": {
+          "sha": "e1e4bd42d3088ed3aa79e38411c5056fdd951687",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
+        "live": {
+          "sha": "3ebf3cdd19d61706cdb68599f1539da03b10cd13",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
+        "live": {
+          "sha": "22a9e92effd8b95207db5889ad739d24ca7a2a22",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PILOTODIN_PACKAGE_C_RESOURCE_TRUST_SPEC_2026-11-24.md",
+        "live": {
+          "sha": "48a9b54b57d6b54878521f661ed3a4e7a7fa13c8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+        "live": {
+          "sha": "7f4fa28ef5a55d45ea7ea5aae2cdbe79b4040b07",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/PROJECT_STATUS_CURRENT.md",
+        "live": {
+          "sha": "06f47f97e63a169f2ad0501384221c2b418ac84d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/SESSION_HANDOFF_CURRENT.md",
+        "live": {
+          "sha": "119259981bdb715a80c7d978a6e6a7a4bb6ee58f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/continuation/PROTOCOL.md",
+        "live": {
+          "sha": "35b6603476c3600409d56f67140efa947b4a5003",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/e2e/p1-real-http-project-management.spec.ts",
+        "live": {
+          "sha": "18d733e7a9ebc16f77510df385cf2532a204b630",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/ProjectManager.tsx",
+        "live": {
+          "sha": "34bd34063e0af6bd50112c8933252b33820a19fb",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/UnifiedShell.tsx",
+        "live": {
+          "sha": "73766da6f829e8242b3299e9b4d21ea98d212881",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/src/project-manager.css",
+        "live": {
+          "sha": "f22834abf180136e7886081d27e65e7396e047b8",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "frontend/tests/project-manager.test.cjs",
+        "live": {
+          "sha": "5d70731a656301f0b4a51b0b342585be36082892",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tests/test_p1_project_lifecycle.py",
+        "live": {
+          "sha": "a7e08145f8662057a4a6430976beee0e70835ab0",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-dev-vm-01-four-missing-inputs-once.yml",
+        "live": {
+          "sha": "1496473743ec5d76532795844d01071dd946dc27",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-dev-vm-01-s1-once.yml",
+        "live": {
+          "sha": "44302d1a96f7a568f5f3595fed4d29fa2753283d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-dev-vm-01-s2-corrected-static-once.yml",
+        "live": {
+          "sha": "5a4ab3a206b97d40d030ea30913652638c90454a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-dev-vm-01-s2-static-once.yml",
+        "live": {
+          "sha": "f5f5d7e5c8b8bf628763adf7d66cea3177debaed",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-dev-vm-01-scipy-standard-pe-once.yml",
+        "live": {
+          "sha": "387e57b34193a02d19e28cfb5cafb10af9a362c6",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-functional-source-regression-once.yml",
+        "live": {
+          "sha": "248be7212d3f6e3ad6883b22453682d391d88e57",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+        "live": {
+          "sha": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "backend/project_deletion.py",
+        "live": {
+          "sha": "3237a1fd0b41a4bed04c3d58ee23d83c43685ee3",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "dev.py",
+        "live": {
+          "sha": "34d384a61f1a8ba785a94d1eb8965f3db431e126",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_BE030_GEOMETRY_DIAGNOSTIC_RECEIPT_46236260867.json",
+        "live": {
+          "sha": "0947ed96a22e0f1093794831c5f9bb45da917ca6",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "06cebd788f209b56aa1f3f4ad14f79f5c5c1ca54",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_CONSOLIDATED_GEOMETRY_FUNCTIONAL_RECEIPT_46239897930.json",
+        "live": {
+          "sha": "b49ddc9a8b15ea8c88c6e66aa8ce8b6b89515632",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_CURL_FRAMING_REGRESSION_46215622759.json",
+        "live": {
+          "sha": "13579a086f2dcb75b64d9663cb7adbbd1def732a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_FOUR_INPUT_RECEIPT_46198930869.json",
+        "live": {
+          "sha": "625edd6e45b969c11577ede0e9510402d52b8bac",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_S2_CORRECTED_RECEIPT_46186791961.json",
+        "live": {
+          "sha": "b4c6e8df4da63b20bc648546e42ba633ddf0fd74",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_DEV_VM_01_SCIPY_STANDARD_RECEIPT_46199386708.json",
+        "live": {
+          "sha": "a3d13ae0f2dfc8991dca579448bef5adf626769d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "5483f482d7d5e2a8fb7a9e5d5bb0f0b04eb7fc0f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CORRECTED_RECEIPT_46214219746.json",
+        "live": {
+          "sha": "9d255b7c757df74e71448bf110de0eee4f3a5d21",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CURL_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "47dadcca6d9b9616249a9ca005915ab5e768f466",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_CURL_CORRECTED_RECEIPT_46216261478.json",
+        "live": {
+          "sha": "47d6bcef4b5589657034f6ea0f6307efa1b47fb9",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_EXECUTION_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "065a8a697063cbbe47e2662c63923dc996ed4d1c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_FIRST_RECEIPT_46213317538.json",
+        "live": {
+          "sha": "11ab37c4062932464f07f33ec54f229c4f02b342",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_FULL_TREE_RECEIPT_46215303015.json",
+        "live": {
+          "sha": "eedd86c411fa7449bf3a0db42f2309737b5d2e1c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "002b8e3dea9906ded274fa00cc282a4f9cafa27d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PAGINATION_DIAGNOSTICS_RECEIPT_46219917233.json",
+        "live": {
+          "sha": "95cb095b6a76bc390476a67d25e0fb236beeea9d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PDFIUM_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "c9d432efa33e89f48bb871af8eb9cde6811fd312",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PDFIUM_BOUND_RECEIPT_46218189736.json",
+        "live": {
+          "sha": "fc50d8f79b6c93e11c86fe8f383dfd9bb42d0654",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "143e0f1a33df147840f9b3a50acd920955634223",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_FUNCTIONAL_PILLOW_CORRECTED_RECEIPT_46217337729.json",
+        "live": {
+          "sha": "303c62ad4b993302a503e3b6519acd3d7cadb01b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HDP_INITIAL_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "48be1a6e594446ed23aee4e35ed02ed704e4f3f7",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
+        "live": {
+          "sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_CONSOLIDATED_REPLACEMENT_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "e864f78f17297e2b4c04286ca6ab1ad25ae5df93",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_INTERCEPTED_BROWSER_DIAGNOSTIC_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "6f4371381430313b081179fefd526d6b542d02d3",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_INTERCEPTED_BROWSER_DIAGNOSTIC_CORRECTED_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "5916286e49c53ff341d25a89b82ba065740be80e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_INTERCEPTED_ENVIRONMENT_DIAGNOSTIC_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "c1cb3520288689b30d1c9264c64d6e10b30c718f",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_APT_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "124e111d773ddbabc62fbc705cab5d481c536ace",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_CORRECTED_CONSOLIDATED_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "f51db89994173c01897f6fdf84e1d6183334ab3c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_ENVIRONMENT_FINAL_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "f2995791a1aa75f682f4cef2774e43600994e62c",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_FOCUSED_FINAL_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "3e889148ad07e526a77b8e3fe05002e71d00b9b2",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_LINUX_FUNCTIONAL_RECEIPT_46391137913.json",
+        "live": {
+          "sha": "8731f29ea96a0a9016e0291747ec793c4f27fa8a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_PREFLIGHT_CONSOLIDATED_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "5b06f615ad0e7307961aae75298c304c0502857e",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46305990891.json",
+        "live": {
+          "sha": "716e946af6419337279343d4d49d4a705b030e27",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_WINDOWS_FUNCTIONAL_RECEIPT_46396016483.json",
+        "live": {
+          "sha": "05ef9e21e2b749964f0912e9c61359fbb50fd56b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HOSTED_WINDOWS_MATCHED_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "3745dcbcff859623ba7fe83ad56c2adfff1956e5",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
+        "live": {
+          "sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "a5762ecccfbc95b8e852fbccb3a7f60ef0bd8f84",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_LEGACY_GEOMETRY_DIAGNOSTIC_IMPORT_CORRECTED_BOUND_DRAFT_2026-11-29.yml",
+        "live": {
+          "sha": "185be2e946812a731c3b3259c37923b79d0c72c9",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_P1_P4_TRANSITION_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "b790290765898eb26a16f6f01275c91961d1931b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_P4_TARGETED_DIAGNOSTIC_BOUND_DRAFT_2026-11-30.yml",
+        "live": {
+          "sha": "e55074b3f85a008acd190215a284cb4cacd81724",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_PAGINATION_DIAGNOSTICS_REGRESSION_46219508473.json",
+        "live": {
+          "sha": "4e2945603b7c9efbe0a6353bd1d17e117b666bac",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_PDFIUM_BINDING_REGRESSION_46217739730.json",
+        "live": {
+          "sha": "24e4bbc73157606fc463ff106c3d7dc62c43d24a",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_PILLOW_STATUS_REGRESSION_46216984154.json",
+        "live": {
+          "sha": "3346b73effb31b93e2df56709feac1a6333675ce",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "docs/C5_WINDOWS_BOOTSTRAP_ISOLATION_46214429371.json",
+        "live": {
+          "sha": "553f1f81dcbc8ec6aec532c95b533223a7fa4b46",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_final_inputs.py",
+        "live": {
+          "sha": "14511e34074e7f9df69fa473101b87173da48cda",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_frontend_postbuild.py",
+        "live": {
+          "sha": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_local_final_regression.py",
+        "live": {
+          "sha": "b8e688e09a806604b253e1c1d5245f503bb3ab3d",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_local_font.py",
+        "live": {
+          "sha": "62a189f39a3965b8724407462f1a90c3248fe6ed",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_local_frontend.py",
+        "live": {
+          "sha": "36930ccc5924aaf4f5fc63cdd2c777c1356aee47",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_local_stage_a.py",
+        "live": {
+          "sha": "7c4478584967970acf3761c1d2a4e7af00adf87b",
+          "mode": "100644"
+        }
+      },
+      {
+        "path": "tools/c5_local_stage_b.py",
+        "live": {
+          "sha": "0936922325b1f9454474e558ac44cbc41b9510d4",
+          "mode": "100644"
+        }
+      }
+    ],
+    "final_gate": "Keep all four profiles BLOCKED and workflows disarmed. Preserve live project deletion and later local QA files. Exact combined tree not runtime tested by either receipt; no closure or credit until authorised integration and final guards verified."
+  }
+}

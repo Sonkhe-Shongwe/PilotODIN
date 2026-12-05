@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "operation": "C5-CORRECTED-PROMOTION-AND-CLOSURE-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+    "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
+  },
+  "write_ahead": {
+    "path": "docs/C5_CORRECTED_PROMOTION_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "7163678123b2344dd929038788ba1640161daaf8"
+  },
+  "source": {
+    "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "promoted": "ccf1cb777d990fc11af763a0e7732531852ed757",
+    "promoted_tree": "8daf069f42559febdb0d78d74a93314fc91bbf58",
+    "promotion_parent": "aa1e0e158fe9782a6d80c91235fc05e947330a4f",
+    "method": "Exact blob/mode projection of 90 candidate source/QA paths onto latest live tree; all non-documentation paths match candidate byte identities; all non-planned live paths preserved; no merge conflict, no force push.",
+    "modified": 56,
+    "added": 34,
+    "deleted": 0,
+    "workflows_preserved": 137,
+    "live_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+  },
+  "evidence": {
+    "matched_profile": {
+      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+    },
+    "targeted": {
+      "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+    },
+    "provider_run_id": 46437622460,
+    "provider_conclusion": "failure",
+    "accepted_method": "Exact owner-approved narrow control-flow and log evidence; 396 targeted passing assertions, 22/22 reviewed pins; no complete final JSON fabricated.",
+    "earlier_scoped_evidence_retained": true
+  },
+  "checklist": {
+    "rows": [
+      {
+        "id": 1,
+        "state": "VERIFIED",
+        "scope": "Exact npm/Cargo lock and manifest identities retained; final candidate pin audit matches integrated source."
+      },
+      {
+        "id": 2,
+        "state": "VERIFIED_SCOPED",
+        "scope": "164 final build-input guard tests passed; exact original policy/preflight/guard identities; four machine profiles remain BLOCKED."
+      },
+      {
+        "id": 3,
+        "state": "COMPLETE_REVIEW_ONLY",
+        "scope": "Prior three reviewed projection/graph evidence retained."
+      },
+      {
+        "id": 4,
+        "state": "VERIFIED_DEFINITION_ONLY",
+        "scope": "All three reviewed Python locks exact; not machine admission or production cutover."
+      },
+      {
+        "id": 5,
+        "state": "VERIFIED_SCOPED",
+        "scope": "Original exact matched Windows/Linux toolchain/browser development evidence retained."
+      },
+      {
+        "id": 6,
+        "state": "VERIFIED_SCOPED",
+        "scope": "Matched profile locked offline inputs, compatible installed graph, applicable internal-use rights and verification retained; fresh integrated Linux admission and budgets observed."
+      },
+      {
+        "id": 7,
+        "state": "VERIFIED_SCOPED",
+        "scope": "Original paired synthetic functional readiness and fresh exact targeted corrected-source evidence retained."
+      },
+      {
+        "id": 8,
+        "state": "CLOSED_SCOPED",
+        "scope": "Exact paired evidence plus accepted targeted corrected-source regression and final guard/pin checks; exact non-documentation tree integrated and verified, no mandatory C5 scoped facts open."
+      }
+    ],
+    "earned": 8,
+    "total": 8,
+    "scope": "C5 development/source only, no broad native or production acceptance."
+  },
+  "remaining_allocation": {
+    "D": "Actual native sidecar/freezer, Rust/MSVC/SDK/linker/redist, runtime/model/server/DLL and WebView2 as consumed; native storage/egress/resources/lifecycle/8GB/G2 and physical gates remain.",
+    "P8": "Release-only installer/bundler/NSIS/WebView2 payload, distribution-wide licensing/SBOM/notices, exact release manifest and clean installation/release acceptance."
+  },
+  "progress": {
+    "before": {
+      "C": [
+        4,
+        5
+      ],
+      "total": [
+        14,
+        17
+      ],
+      "c5": [
+        7,
+        8
+      ]
+    },
+    "after": {
+      "C": [
+        5,
+        5
+      ],
+      "total": [
+        15,
+        17
+      ],
+      "c5": [
+        8,
+        8
+      ]
+    },
+    "official_P4": [
+      14,
+      20
+    ],
+    "phase": "P4",
+    "D": [
+      0,
+      2
+    ],
+    "phase_advanced": false,
+    "installer_frozen": true,
+    "release_certified": false
+  },
+  "limitations": [
+    "Provider run 46437622460 remains failure (TERMINAL_CAP), full JSON absent; accepted exact substitute evidence only. Current cleanup evidenced by control flow, historical 46427483652 settlement unresolved.",
+    "No CI at new promoted SHA; evidence transferred by exact non-documentation identity, not claimed as new CI success.",
+    "Successful direct-package harness remains detached; exact approved candidate QA files promoted, not the later execution-only harness. Future receipt format/acquisition improvement deferred.",
+    "No owner-local inspection or changes; owner unpublished work preserved in recorded references. No native, physical, production, release or redistribution acceptance."
+  ],
+  "new_ci_runs": 0,
+  "owner_local_changes": 0,
+  "public_binary_uploads": 0
+}

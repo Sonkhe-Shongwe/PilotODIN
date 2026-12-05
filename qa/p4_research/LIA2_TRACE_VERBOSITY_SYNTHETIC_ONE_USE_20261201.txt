@@ -1,0 +1,5 @@
+P4-LIA2-TRACE-VERBOSITY-SYNTHETIC-ONCE-20261201
+source=8a2e0d2c5247f28d64256fd80983371d0f5b53d1
+tree=71a8b5c6d22e51fee8deabab3eb3d5d3719fb2e5
+attempt=1
+standard public Linux; 22 source-only tests; five minutes; no native or artifact acquisition

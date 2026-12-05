@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-COMPILED-XCB-SCOPE-DECISION-20261202",
+  "parent": "999ed1eedab667b3579d781a898532ad6539b08d",
+  "status": "OWNER_APPROVED_CONDITIONAL_PRIVATE_COMPILED_INPUT_ROUTE_EXECUTION_HELD",
+  "owner_instruction": "I approve the narrowly scoped private use of the existing compiled libraries, subject to applicable licensing requirements. Exclude the unresolved macro files from subsequent execution and distribution. Preserve existing dependencies, notices, security, acceptance requirements and the R0 target.",
+  "prior_review": {
+    "path": "docs/WSL_V21_PILLOW_COMPILED_XCB_SCOPE_REVIEW_2026-12-02.json",
+    "blob_sha": "4eb6118ed75a337956beabc946ccee4519e613c5"
+  },
+  "technical_review": {
+    "pillow_source_commit": "35a4496add72b26df649238d84a5be55a0b264ef",
+    "setup_blob": "c65b2caf12a367a7bd49c2d3f12427b9fc2fbca6",
+    "custom_backend_blob": "44ec6efe5c676687c254b75077f1166415164c07",
+    "preparation_blob": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0",
+    "findings": "Pinned custom build backend delegates to setuptools, passes configuration to setup.py; Linux setup uses compiler and pkg-config, no direct aclocal/autoconf invocation identified. vcpkg describes xcb-util-m4 as shared build-configuration macros, not a runtime library. Retained projected inputs contain 740 entries with zero selected .m4 files; 97 pkg-config entries contained no exact original absolute prefix. Existing build environment selects projected include/lib/pkg-config roots and no inherited ACLOCAL or original source search path; existing wheel member check rejects .m4 and known held names. These are scoped source/input observations, not a sandbox, historical non-use proof or actual runtime trace.",
+    "sources": [
+      "https://vcpkg.io/en/package/xcb-util-m4.html",
+      "https://github.com/python-pillow/Pillow/blob/35a4496add72b26df649238d84a5be55a0b264ef/_custom_build/backend.py",
+      "https://github.com/python-pillow/Pillow/blob/35a4496add72b26df649238d84a5be55a0b264ef/setup.py"
+    ],
+    "unavailable": [
+      "Direct exact GitLab raw macro URLs remained inaccessible; no explicit grant obtained for those files."
+    ]
+  },
+  "rights": {
+    "compiled_input": "Exact libxcb COPYING match and retained applicable notice inventory support separate prospective compiled-library use review; no blanket legal certification. Preserve all original notices and source material. Do not infer a licence from empty copyright marker or owner's approval.",
+    "historical_macros": "HISTORICAL_SCOPE_UNRESOLVED_NO_USE_OR_DISTRIBUTION_GRANTED",
+    "disposition": "Engineering route approved conditionally; final applicable-use disposition must be recorded against exact selected compiled inputs and retained notices before activation. If evidence is insufficient, retain hold; no repeated broad scans or automatic dependency replacement."
+  },
+  "authority": {
+    "scope": "Private synthetic development only. No new macro source copying, processing, execution or distribution; no public redistribution, native rebuild, downloads, system changes, owner data, product/model/installer execution, promotion or acceptance substitution. Existing consolidated WSL preparation decision remains bounded. This owner instruction selects route, not an unconditional execution grant.",
+    "execution": "NOT_AUTHORISED_FOR_INVOCATION",
+    "native_serial": "CONSUMED_NO_REPLAY"
+  },
+  "next": "Complete exact prospective compiled-input use disposition and fixed local operation binding; review only material unresolved execution defects. Do not request the same engineering route approval again. No new generic readiness or fixture cycle. If the conditional rights gate cannot be satisfied, state the precise external blocker rather than activate or loop.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

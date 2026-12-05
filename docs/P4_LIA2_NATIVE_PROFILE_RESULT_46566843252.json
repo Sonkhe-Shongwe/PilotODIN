@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "operation_id": "P4-LIA2-NATIVE-PROFILE-ONCE-20261201",
+  "date": "2026-12-01",
+  "activation_sha": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
+  "prepared_parent": "1b1fa9ec9ab5937192749adabfffe2b798538e5f",
+  "source_sha": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+  "source_tree": "ba40fbf1c7259090ca2867f42b5d46f23a26e5df",
+  "bound_driver_blob": "9c2bb7128d452d5ebbea77680f3a81786afd89fc",
+  "owner_authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "df67df779436d16ecde5ee49366c9e113bd0b2b0",
+    "anchor": "1-december-2026--owner-authorises-one-lia-2-native-exploratory-performance-experiment"
+  },
+  "workflow": {
+    "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
+    "blob_sha": "eb845f000d4033cabd1e0b7539e0e062fe967461"
+  },
+  "marker": {
+    "path": "qa/p4_research/LIA2_NATIVE_PROFILE_ONE_USE_20261201.txt",
+    "blob_sha": "2881c60a348dc463a5a56761fee1afcd14aee9de"
+  },
+  "disarmed_workflow": {
+    "path": ".github/workflows/p4-lia2-native-profile-one-use.yml",
+    "blob_sha": "8ff3b0848410bec259a92378de832241670f5d23"
+  },
+  "provider": {
+    "run_id": 46566843252,
+    "job_id": 142367828843,
+    "attempt": 1,
+    "run_status": "completed",
+    "run_conclusion": "failure",
+    "job_status": "completed",
+    "job_conclusion": "failure",
+    "created_at": "2026-12-01T03:12:47Z",
+    "updated_at": "2026-12-01T03:13:26Z",
+    "runner_requested": "windows-2025",
+    "runner_observed": "windows-2025-vs2026",
+    "image_version": "20261123.321.1",
+    "python": "3.12.10",
+    "artifact_count": 0,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Checkout exact isolated source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify source and execute one bounded exploratory comparison",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Checkout exact isolated source",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "source_binding_output": [
+      "2026-12-01T03:13:00.1308714Z LIA2_NATIVE_SOURCE_BINDING=19/19",
+      "2026-12-01T03:13:00.1311312Z LIA2_NATIVE_BOUND_DRIVER=9c2bb7128d452d5ebbea77680f3a81786afd89fc",
+      "2026-12-01T03:13:00.1311835Z LIA2_STRICT_DISARM_AND_NO_B_AFTER_TIMEOUT=CONFIRMED",
+      "2026-12-01T03:13:00.1312210Z CPYTHON_VERSION=3.12.10"
+    ],
+    "receipt_timestamp": "2026-12-01T03:13:23.0960579Z",
+    "exit_code": 1
+  },
+  "driver_receipt": {
+    "acceptance_credit": 0,
+    "archive_members": 52,
+    "artifact_bytes": 756316438,
+    "attempt": "1",
+    "cache_policy": "DISABLED_BY_EXPLORATORY_FLAG_FRESH_WORKER_FIXED_ORDER",
+    "configs": {
+      "A": {
+        "available_before_launch": 14305177600,
+        "prompt_threads": 2,
+        "records": {},
+        "status": "INCOMPLETE",
+        "threads": 2
+      },
+      "B": {
+        "prompt_threads": 4,
+        "records": {},
+        "status": "NOT_RUN",
+        "threads": 2
+      }
+    },
+    "counts": {
+      "A": {
+        "auth": 0,
+        "generate": 0,
+        "health": 1,
+        "template": 0,
+        "tokenize": 0
+      },
+      "B": {
+        "auth": 0,
+        "generate": 0,
+        "health": 0,
+        "template": 0,
+        "tokenize": 0
+      }
+    },
+    "disposal_attempts": 1,
+    "distribution_rights": "NOT_EVALUATED",
+    "download_hosts": [
+      "huggingface.co",
+      "huggingface.co",
+      "huggingface.co",
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "huggingface.co",
+      "us.aws.cdn.hf.co"
+    ],
+    "failure": "STARTUP_BATCH_UNVERIFIED",
+    "head": "80b1ec9a833792dd513adb4e0220d1ab6309e466",
+    "http_status": 200,
+    "independent_no_egress": "NOT_EVALUATED",
+    "independent_settlement": "NOT_EVALUATED",
+    "launches": [
+      "A"
+    ],
+    "logical_cpus": 4,
+    "metadata_bytes": 16156,
+    "model_metadata": {
+      "notices": {
+        "LICENSE": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"
+      },
+      "pointer": "MATCH",
+      "revision": "012803cf70d6cdcf698f0c65fa8f9b7175128770",
+      "rights_scope": "BOUND_PRIVATE_DEV_ONLY"
+    },
+    "native_launches": 1,
+    "observed_modules": [
+      "advapi32.dll",
+      "apphelp.dll",
+      "bcryptprimitives.dll",
+      "crypt32.dll",
+      "cryptbase.dll",
+      "ggml-base.dll",
+      "ggml-cpu-x64.dll",
+      "ggml.dll",
+      "kernel.appcore.dll",
+      "kernel32.dll",
+      "kernelbase.dll",
+      "libomp.dll",
+      "llama-common.dll",
+      "llama-server-impl.dll",
+      "llama-server.exe",
+      "llama.dll",
+      "msvcp140.dll",
+      "msvcrt.dll",
+      "mswsock.dll",
+      "mtmd.dll",
+      "ntdll.dll",
+      "psapi.dll",
+      "rpcrt4.dll",
+      "sechost.dll",
+      "ucrtbase.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "ws2_32.dll"
+    ],
+    "omp": {
+      "OMP_NUM_THREADS": "2",
+      "OMP_THREAD_LIMIT": "4"
+    },
+    "production_acceptance": "NOT_EVALUATED",
+    "requests": 7,
+    "run_id": "46566843252",
+    "runtime_inventory": {
+      "ggml-base.dll": {
+        "bytes": 855040,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "8f0f386f70095ed97cf70d3f88335167c0aeb3931520e49050e5efb4db8a0943"
+      },
+      "ggml-cpu-x64.dll": {
+        "bytes": 968192,
+        "imports": [
+          "advapi32.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "559253c272e34fbdcb3c44bfd6f43e76f53ae2bad2bb0f9219dd5cca558bad41"
+      },
+      "ggml.dll": {
+        "bytes": 78848,
+        "imports": [
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "a6e0298f56cb878e509302905a121c87ed53014089a1f73de7a8eff22673fa9b"
+      },
+      "libomp.dll": {
+        "bytes": 856064,
+        "imports": [
+          "kernel32.dll",
+          "psapi.dll"
+        ],
+        "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+      },
+      "llama-common.dll": {
+        "bytes": 8788992,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "a7bbcaddcc4ff84e723f4ef15ef94421b2ea953355cf369e8b3d497d950f7549"
+      },
+      "llama-server-impl.dll": {
+        "bytes": 9997824,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama-common.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "mtmd.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "68cc60ab30cc38825940c1ba4b94021f058358beb51c806459a2803e4b20ba8e"
+      },
+      "llama-server.exe": {
+        "bytes": 10240,
+        "imports": [
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kernel32.dll",
+          "llama-server-impl.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "b19e12d274271e9d9aa0a868dcb19167e9a9fffe1e7cdede76051ba82ecdbb13"
+      },
+      "llama.dll": {
+        "bytes": 4262400,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll"
+        ],
+        "sha256": "8556b8318948352b073382fe96a2ca595d404e97b67179be6e49c6635e58d580"
+      },
+      "mtmd.dll": {
+        "bytes": 3053056,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "606343b45c38ac1d7df995433262de0bbf68c91bf77f121cf3729ed20bc1cd2a"
+      }
+    },
+    "runtime_use_rights": "PRIVATE_DEV_ONLY_REVIEWED_MIT_APACHE_BORINGSSL_AND_LLVM_NOTICE_HOST_CRT_NO_REDISTRIBUTION",
+    "schema": 1,
+    "scope": "EXPLORATORY_ONLY",
+    "scratch_disposal": "OBSERVED_REMOVED",
+    "stage": "comparison",
+    "status": "INCOMPLETE_OR_BLOCKED",
+    "topology": {
+      "affinity_cpus": 4,
+      "architecture": "x64",
+      "logical_cpus": 4,
+      "reviewed": true
+    },
+    "workers": {
+      "A": {
+        "settlement": "OWNED_JOB_ZERO_LEADER_EXIT_HANDLES_CLOSED_LISTENER_ABSENT",
+        "status": "LAUNCH_ATTEMPTED"
+      }
+    }
+  },
+  "assessment": {
+    "outcome": "NATIVE_STARTUP_BATCH_EVIDENCE_GATE_FAILED_NO_GENERATIONS",
+    "source_binding": "19/19",
+    "strict_driver_disarm_confirmed": true,
+    "artifact_acquisition": "EXACT_BODY_TOTAL_AND_METADATA_NOTICE_GATES_PASSED",
+    "model_qualification": "NOT_EVALUATED",
+    "generations": 0,
+    "semantic_grades": 0,
+    "configuration_A": "INCOMPLETE_BEFORE_AUTH_AND_GENERATION",
+    "configuration_B": "NOT_RUN",
+    "observed_owned_settlement": true,
+    "observed_scratch_disposal": true,
+    "independent_settlement": "NOT_EVALUATED",
+    "actual_batch": "UNVERIFIED",
+    "actual_model_latency": "UNOBSERVED",
+    "actual_worker_memory": "UNOBSERVED",
+    "source_review": {
+      "finding": "Source-supported likely parser mismatch: upstream server calls common_init before argument parsing; common_init enables prefix and timestamps, logger prints timestamp and I before info messages including in file output, while exact profiling parser anchors bare llama_context at start of line. The source supports a concrete format defect; actual private startup log was not retained, so exact observed cause (prefix, duplicate/absent lines, or numeric mismatch) cannot be proven. No batch values inferred.",
+      "upstream_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+      "refs": [
+        {
+          "path": "tools/server/server.cpp",
+          "blob_sha": "8b9b73db7cdd19039bda1b76f194111e60fc42e5",
+          "lines": [
+            873,
+            879
+          ]
+        },
+        {
+          "path": "common/common.cpp",
+          "blob_sha": "b009d460d697246bb5c5e74125f4f3507e60fdc9",
+          "lines": [
+            406,
+            415
+          ]
+        },
+        {
+          "path": "common/log.cpp",
+          "blob_sha": "25f12684e7a7d67382e8b1e760f895b796124549",
+          "lines": [
+            104,
+            145
+          ]
+        },
+        {
+          "path": "src/llama-context.cpp",
+          "blob_sha": "35308bf3eb300660f35e40bbd1fc797c7417159e",
+          "lines": [
+            443,
+            446
+          ]
+        },
+        {
+          "path": "common/arg.cpp",
+          "blob_sha": "7b9db4263b73dc455332ac2ba998d6eeec630aab",
+          "lines": [
+            4037,
+            4051
+          ]
+        }
+      ],
+      "candidate_parser_blob": "91b8c74e65eb7e984d50c3a1a8ff0f9240d29f24"
+    },
+    "next_decision": "Park native profiling pending owner decision. If owner elects to continue, prepare a bounded source-only correction of startup logging format and redacted diagnostic differentiation without weakening numeric/cardinality checks, verify source-backed fixtures and exact synthetic tests; no native retry or artifact reacquisition without a separate fresh explicit approval. Do not claim the model failed quality or latency.",
+    "cost": "Standard public runner, no paid resource requested, expected R0 additional runner charge; private account billing not inspected.",
+    "nonblocking_warning": "Pinned checkout action Node.js 20 deprecation; provider forced Node.js 24; checkout succeeded.",
+    "acceptance_credit": 0,
+    "official_p4": [
+      14,
+      20
+    ],
+    "product_source": [
+      15,
+      17
+    ],
+    "c5": [
+      8,
+      8
+    ],
+    "package_d": [
+      0,
+      2
+    ]
+  }
+}

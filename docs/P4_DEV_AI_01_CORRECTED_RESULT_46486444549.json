@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
+  "state": "RECONCILED",
+  "outcome": "SOURCE_18_OF_18_RUNTIME_VERIFIED_MODEL_REDIRECT_REFUSED_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
+    "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DEV_AI_01_CORRECTED_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "c60aa8cb1341ed3c533f631351238b50ce4e6049"
+  },
+  "prior_terminal_receipt": {
+    "path": "docs/P4_DEV_AI_01_RESULT_46482391657.json",
+    "blob_sha": "9fdbd5ae4aaa08a93b6524dbf08c501b6abd05e0"
+  },
+  "qa": {
+    "commit": "ba18c6d06e6bda4611e8a25d8413ad9dcdf7c5fe",
+    "tree": "9239f77f9fcc2e078c5f765e0fea003c5b558e09",
+    "script_blob": "8f84bf60b55dc92e1ff7896566f7705ff92f484c",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+    "fixture_blob": "ff99e74592bbfc24869928b558e7bf8a862d107c"
+  },
+  "activation": {
+    "commit": "02dad7c04ea5426472511817db99b0501f03ecab",
+    "tree": "a4edf21ee5fe5bdd570742db0a6666d6b41de12d",
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "workflow_blob": "404cb55c4e57e4a9ecd19d4944e6aab4892cfe38",
+    "prepublication_yaml_validation": {
+      "parser": "PyYAML 6.0.3",
+      "duplicate_keys_rejected": true,
+      "bytes": 1748,
+      "exact_parsed_trigger_guard_job_steps": true,
+      "blob_match": true
+    },
+    "trigger_review": "All 137 existing workflow path/blob pairs identical to prior exact path trigger review."
+  },
+  "provider": {
+    "run_id": 46486444549,
+    "job_id": 142087167502,
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "runner_label": "windows-2025-vs2026",
+    "started_at": "2026-11-30T18:38:09Z",
+    "completed_at": "2026-11-30T18:38:23Z",
+    "job_seconds": 14,
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact QA source and generated fixtures",
+        "conclusion": "success"
+      },
+      {
+        "name": "Bounded acquisition and evaluation",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "artifact_count": 0,
+    "head_associated_run_count": 1
+  },
+  "tests": {
+    "stage1": {
+      "ran": 6,
+      "passed": 6
+    },
+    "worker_comparison": {
+      "ran": 12,
+      "passed": 12
+    },
+    "total": 18,
+    "passed": 18
+  },
+  "observed_receipt": {
+    "archive_members": 52,
+    "artifact_bytes": 25421270,
+    "attempt": "1",
+    "distribution_rights": "NOT_EVALUATED",
+    "failure": "HTTP_DESTINATION",
+    "head": "02dad7c04ea5426472511817db99b0501f03ecab",
+    "http_status": 200,
+    "independent_no_egress": "NOT_EVALUATED",
+    "independent_settlement": "NOT_EVALUATED",
+    "metadata_bytes": 12160,
+    "model_metadata": {
+      "card_sha256": "75d68af87cd83b86e5d6f3a53e78ae06af20323db8cfdddc248d3f9ea34de0c5",
+      "license": "Apache-2.0",
+      "notices": {},
+      "pointer": "MATCH",
+      "revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
+      "use_scope": "private synthetic evaluation; no redistribution"
+    },
+    "native_launches": 0,
+    "production_acceptance": "NOT_EVALUATED",
+    "requests": 6,
+    "run_id": "46486444549",
+    "runtime_inventory": {
+      "ggml-base.dll": {
+        "bytes": 855040,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "8f0f386f70095ed97cf70d3f88335167c0aeb3931520e49050e5efb4db8a0943"
+      },
+      "ggml-cpu-x64.dll": {
+        "bytes": 968192,
+        "imports": [
+          "advapi32.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "559253c272e34fbdcb3c44bfd6f43e76f53ae2bad2bb0f9219dd5cca558bad41"
+      },
+      "ggml.dll": {
+        "bytes": 78848,
+        "imports": [
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "a6e0298f56cb878e509302905a121c87ed53014089a1f73de7a8eff22673fa9b"
+      },
+      "libomp.dll": {
+        "bytes": 856064,
+        "imports": [
+          "kernel32.dll",
+          "psapi.dll"
+        ],
+        "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+      },
+      "llama-common.dll": {
+        "bytes": 8788992,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "a7bbcaddcc4ff84e723f4ef15ef94421b2ea953355cf369e8b3d497d950f7549"
+      },
+      "llama-server-impl.dll": {
+        "bytes": 9997824,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama-common.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "mtmd.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "68cc60ab30cc38825940c1ba4b94021f058358beb51c806459a2803e4b20ba8e"
+      },
+      "llama-server.exe": {
+        "bytes": 10240,
+        "imports": [
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kernel32.dll",
+          "llama-server-impl.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "b19e12d274271e9d9aa0a868dcb19167e9a9fffe1e7cdede76051ba82ecdbb13"
+      },
+      "llama.dll": {
+        "bytes": 4262400,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll"
+        ],
+        "sha256": "8556b8318948352b073382fe96a2ca595d404e97b67179be6e49c6635e58d580"
+      },
+      "mtmd.dll": {
+        "bytes": 3053056,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "606343b45c38ac1d7df995433262de0bbf68c91bf77f121cf3729ed20bc1cd2a"
+      }
+    },
+    "runtime_use_rights": "PRIVATE_DEV_ONLY_REVIEWED_MIT_APACHE_BORINGSSL_AND_LLVM_NOTICE_HOST_CRT_NO_REDISTRIBUTION",
+    "schema": 1,
+    "scope": "DEV_AI_01_DEVELOPMENT_ONLY",
+    "stage": "model_acquisition",
+    "status": "BLOCKED"
+  },
+  "qualification": {
+    "runtime": "Exact pinned archive digest and size verified by gate before static selection; 52 members; 9 selected PE files observed; OpenMP notice hash gate passed; development-only, not production admission.",
+    "model": "Immutable revision pointer and card declaration matched; no model body acquired or verified; model transfer destination guard refused.",
+    "failure": "HTTP_DESTINATION at model_acquisition. Exact rejected URL/hostname not recorded. Guard can refuse scheme, hostname, port, userinfo or fragment; do not infer which condition failed. Likely redirect endpoint mismatch; investigate only bounded official redirect metadata without logging credentials or signed URLs, no wildcard relaxation.",
+    "native_launches": 0,
+    "quality_cases_executed": 0,
+    "independent_settlement": "NOT_EVALUATED",
+    "physical_acceptance": "NOT_EVALUATED",
+    "new_credit": 0
+  },
+  "scope": {
+    "retries": 0,
+    "additional_paid_resources_requested": 0,
+    "production_acceptance": "NOT_EVALUATED",
+    "no_independent_billing_statement": true
+  },
+  "disarm": {
+    "action": "Remove exact activation workflow in same expected-HEAD terminal checkpoint",
+    "replay_authorised": false
+  },
+  "next": "One-use grant consumed. Resolve exact publisher redirect endpoint with bounded metadata only and preserve HTTPS, exact model digest, size and redirect caps. Do not repeat source or runtime investigations; no automatic retry."
+}

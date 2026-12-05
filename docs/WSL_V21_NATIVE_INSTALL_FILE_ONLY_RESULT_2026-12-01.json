@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-NATIVE-INSTALL-FILE-ONLY-20261201",
+  "source_commit": "ad200d27983e4ce60095c7e7017b266cc64873d8",
+  "script_blob": "f18076e9d48c9db45fa09cfce8abe499eee5e46b",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "PASS_OWNER_LOCAL",
+  "transaction": {
+    "packages": 60,
+    "new_packages": 57,
+    "upgrades": 3,
+    "removals": 0,
+    "other_installed_package_changes": 0,
+    "protected_simulation": "PASS",
+    "preinstall_hook": "PASS",
+    "dpkg_audit": "PASS",
+    "installation": "PERFORMED",
+    "status": "PACKAGE_TRANSACTION_PASS"
+  },
+  "toolchain": {
+    "tool_probes": 16,
+    "macro_checks": 2,
+    "compiler_smoke": 2,
+    "status": "PASS"
+  },
+  "scope": "Exact reviewed native transaction and unprivileged smoke probes; no independent host inspection, independent network measurement, application installation, Pillow build or Linux backend validation.",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "baf02d712bd430e427ae34faa46ad8fcd5d4603f",
+    "anchor": "1-december-2026--owner-approves-one-corrected-file-only-native-installation"
+  },
+  "previous_failure": {
+    "path": "docs/WSL_V21_NATIVE_INSTALL_RECONCILIATION_2026-12-01.json",
+    "blob_sha": "1135a94257f7c9c037c6458554b6861d028fdd32"
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_milestones": [
+    4,
+    6
+  ]
+}

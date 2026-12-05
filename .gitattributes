@@ -1,0 +1,4 @@
+# Preserve canonical Git bytes for exact C5 QA manifest pins on Windows.
+# Only these test/config inputs are affected; no dependency or product assets.
+qa/c5_managed_dev/*.json text eol=lf
+tools/p2_pdf_font_candidates.json text eol=lf

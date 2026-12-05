@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-INPUT-RECOVERY-20261201",
+  "source_commit": "37ef1d4ca477ac0a226b84e58c7977ed55f6f1ab",
+  "script_blob": "f58a3e369c5962f837454f6622ab7a1d03dfb4c8",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_TERMINAL_OUTPUT",
+  "status": "RECONCILED_READ_ONLY",
+  "setuptools": {
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "bytes": 876263,
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+    "primary_metadata": "setuptools-84.2.1.dist-info/METADATA",
+    "nested_metadata_count": 12,
+    "notice_candidates": 19,
+    "metadata_status": "PASS",
+    "markers": {
+      "body": true,
+      "started": true,
+      "verified": true,
+      "partial": false
+    },
+    "redirects": 0
+  },
+  "unused_archives": [
+    "pybind11",
+    "auditwheel",
+    "pyelftools",
+    "patchelf",
+    "vcpkg"
+  ],
+  "unused_sources": [
+    "pillow",
+    "vcpkg-source"
+  ],
+  "all_unused_markers_absent": true,
+  "reused_cached_wheels": 2,
+  "safe_unused_transfer_scope": true,
+  "complete_marker": false,
+  "network_requests": 0,
+  "installation": "NOT_PERFORMED",
+  "original_transfer_replay": "PROHIBITED",
+  "official_credit": 0,
+  "source_credit": 0
+}

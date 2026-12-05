@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-READINESS-20261202",
+  "status": "PREPARED_READ_ONLY_NO_WHEEL_EXECUTION",
+  "parent": "52eb8fb3f3c30de555fced7547f07915183a5e4a",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_readiness.py",
+    "blob_sha": "4cc32bf577bf2eae668b73a5b4713c2c6b78d095"
+  },
+  "scope": "One owner-invoked nonroot read-only readiness check of existing Ubuntu-24.04 WSL2 private inputs; pinned standard-library source imports, fixed local Git queries, exact native status, include/lib projection plan, 7 builder archives/metadata, 49 staged archive and original lock predicates, retained configure evidence for libxcb/libxau/libxdmcp/xcb-proto. No installation, build, network, private input writes, owner data access, licence waiver or acceptance. 600s cooperative deadline, 30s per Git query; no independent sandbox or hard aggregate timeout. No native replay.",
+  "findings": {
+    "registry": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "libxcb_manifest": "fda2d4fb37410ec637a6669071c7bee0059d9934",
+    "libxcb_portfile": "81956238a1b620565e47e74991bedd6995776277",
+    "configure_patch": "30151c0e80c418cdb9b7ca5dd7739c009587f4b8",
+    "upstream_configure_ac": "4e6f028f43c0a90fa58fab6d1a5d7b9d9f5d923a",
+    "upstream_reference": "https://github.com/gitlab-freedesktop-mirrors/libxcb/blob/libxcb-1.17.0/configure.ac",
+    "conclusion": "Pinned libxcb recipe declares xcb-util-m4 dependency and shared aclocal directory during AUTORECONF, but exact mirrored upstream configure.ac and reviewed configure.patch do not directly invoke disputed macros. Not proof of historical expansion or licence rights. Actual retained file evidence required. No blanket licence inference."
+  },
+  "verification": "Static review only; no fixture test, owner-local execution or native build claimed. Original predicates called on actual staged inputs upon owner invocation. Full installed builder file integrity, actual projection relocation, fixed build/application orchestration and licence scope remain open. Missing or ambiguous historical sources are explicitly reported; successful inventory does not mean licence admission. Prior publication preparation refused stale base tree during validator check; no ref update, corrected current tree bound.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

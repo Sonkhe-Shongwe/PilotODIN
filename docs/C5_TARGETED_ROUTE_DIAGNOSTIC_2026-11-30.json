@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "operation": "C5-FOCUSED-ROUTE-DIAGNOSTIC-20261130",
+  "owner_request": "okay lets do that",
+  "scope": "Focused isolated assistant-container diagnostic in response to owner request; no CI, no owner-device/owner workspace, no package acquisition, no product modification, no promotion; not an acceptance run.",
+  "source": {
+    "candidate": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
+    "prior_failure": {
+      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
+      "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
+    },
+    "main_blob": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+    "resource_session_blob": "60a04399e6f68eb4699969e822a3c5ac4d7c55eb",
+    "resource_routes_blob": "8a4206b107992b963d05a32fee55454a71d5f2de",
+    "project_deletion_blob": "3237a1fd0b41a4bed04c3d58ee23d83c43685ee3",
+    "cloud_blob": "f0d95be8ecf21b6a1ba7ef7a0df2295bc1e56802",
+    "c1_fixture_blob": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b"
+  },
+  "method": {
+    "runtime": {
+      "python": "3.13.5",
+      "fastapi": "0.128.2",
+      "starlette": "0.50.0"
+    },
+    "extraction": "Exact source inventory guard block from bind_product_routes and 79 route rows extracted via connector, transcribed into disposable script and independently compared FNV-1a fingerprints; same guard body compiled and executed with actual FastAPI APIRoute instances and inert named synthetic endpoint handlers. Extracted enabled() evaluated with synthetic mode/path values. No whole product import, actual endpoint call, deletion, provider call or locked hosted environment. FNV is a transcription check, not a cryptographic identity; actual immutable Git blob identities above.",
+    "route_rows_fnv1a": "3169b1f7",
+    "guard_fnv1a": "bdc810"
+  },
+  "observed": {
+    "cases": [
+      {
+        "case": "Original baseline 77",
+        "outcome": "ACCEPTED:77",
+        "expected_matched": true
+      },
+      {
+        "case": "Combined 79 vs 77",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Only GET classified",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Only POST classified",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Both provisional classifications",
+        "outcome": "ACCEPTED:79",
+        "expected_matched": true
+      },
+      {
+        "case": "Unexpected route",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Duplicate route",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Wrong endpoint identity",
+        "outcome": "RuntimeError: Product resource route inventory changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Declared route absent",
+        "outcome": "RuntimeError: Incomplete product resource route inventory",
+        "expected_matched": true
+      },
+      {
+        "case": "Wrong upload identity",
+        "outcome": "RuntimeError: Upload publication endpoint identity changed",
+        "expected_matched": true
+      },
+      {
+        "case": "Unexpected API ASGI mount",
+        "outcome": "RuntimeError: Unclassified product ASGI route",
+        "expected_matched": true
+      },
+      {
+        "case": "dev isolated path",
+        "outcome": true,
+        "expected_matched": true
+      },
+      {
+        "case": "dev other path",
+        "outcome": false,
+        "expected_matched": true
+      },
+      {
+        "case": "desktop isolated path",
+        "outcome": false,
+        "expected_matched": true
+      },
+      {
+        "case": "hosted-fixture isolated path",
+        "outcome": false,
+        "expected_matched": true
+      },
+      {
+        "case": "local-devqa isolated path",
+        "outcome": false,
+        "expected_matched": true
+      },
+      {
+        "case": "unset mode isolated path",
+        "outcome": false,
+        "expected_matched": true
+      }
+    ],
+    "primary_checks": 17,
+    "all_expected": true,
+    "failed_fixture_node_ids": 58,
+    "failed_fixture_node_ids_requiring_product_composition": 58
+  },
+  "secondary": {
+    "confirmed_stale_assertions": [
+      {
+        "file": "tests/test_c1_product_integration.py",
+        "line": 350,
+        "source": "assert observed == set(ROUTES) and len(observed) == 77",
+        "original": "PASS",
+        "proposed": "AssertionError"
+      },
+      {
+        "file": "tests/test_c1_product_integration.py",
+        "line": 391,
+        "source": "assert len(ROUTES) == 77",
+        "original": "PASS",
+        "proposed": "AssertionError"
+      }
+    ],
+    "method": "Executed exact assertions separately against original 77 and provisional 79 entry sets. Both fail after adding two missing plans. Update explicit expected count and retain exact set plus route-wide authentication/refusal checks; do not delete or loosen them.",
+    "additional_runtime_defects": "Not ruled out; no actual corrected application or 58 cloud cases rerun."
+  },
+  "disposition": "Isolated deterministic route guard reproduction confirmed. Proposed two classifications allow guard only, do not certify resource lifetime or actual composition. Secondary hard-coded count defect found. Recommended corrected detached candidate includes both endpoint classifications with non-dev refusal and C1/C3 security inventory tests, exact negative checks and full remaining affected tests. Explicit new source preparation approval as appropriate; separate exact CI execution approval mandatory. No C5 row credit."
+}

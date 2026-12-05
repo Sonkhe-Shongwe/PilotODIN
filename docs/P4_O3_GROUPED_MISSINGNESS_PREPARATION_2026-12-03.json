@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-GROUPED-MISSINGNESS-PREPARATION-20261203",
+  "status": "O3_DETACHED_PREPARED_STATIC_ONLY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "80fd97d22ff0fe07b53367096e8eb144fe6fc99d",
+    "anchor": "3-december-2026--owner-defers-o2-and-authorises-bounded-o3-preparation"
+  },
+  "preparation_head": "5f2a960bae466d7c9955df62c09dc6cad747c9cd",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "o2_disposition": "OWNER_DEFERRED_NO_PROMOTION",
+  "o2_result": {
+    "path": "docs/P4_O2_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "bf562b988cc0ed71671888c2386f58d457f2fbe1"
+  },
+  "source_delta": {
+    "modified": {
+      "candidate_path": "backend/verified_answers.py",
+      "baseline_blob": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79",
+      "candidate_blob": "2370dc544354e55a2e1898d6665bdd86989a7bdd",
+      "additions": 19,
+      "deletions": 10
+    },
+    "added": {
+      "candidate_path": "tests/test_p4_o3_grouped_missingness_parity.py",
+      "blob_sha": "84ec2a0875288238fbc126f2d113e2f83431b19a",
+      "lines": 196
+    }
+  },
+  "design": "Replace named group value iteration with boolean missing mask group size/sum, preserving original label resolver, 24-category bound, group ordering, blank-group behavior, Python rounding, refusal, numeric summary and other registry operations. No cache or cross-call state.",
+  "review": {
+    "parent_exact": true,
+    "two_path_delta_exact": true,
+    "only_group_stats_body_changed": true,
+    "root_tree_differences": [
+      "backend",
+      "tests"
+    ],
+    "workflow_tree_unchanged": "05ad56f4c6a0a6c244cd417c7a9481fc4946b6ae",
+    "live_product_backend_tests_unchanged": true,
+    "selector_and_test_methods_static": true,
+    "prior_persistent_selector_pins_unchanged": true,
+    "owner_local_unknown_preserved": true,
+    "limitation": "No syntax compilation, runtime collection, tests, benchmark, acquisition or CI executed. Boolean grouping may incur memory or latency regressions; exact parity and performance not established. Existing label resolver cost remains; scope only grouped missingness."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  },
+  "next": "Exact one-use held correctness qualification proposal, separate owner authority required before activation and execution. No performance or promotion authority."
+}

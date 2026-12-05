@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203",
+  "preparation_operation": "P4-O1-MEASUREMENT-PREPARATION-20261203",
+  "status": "HELD_EXACT_CANDIDATE_PREPARED_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "4d79d2fb4015d80c9211ae11026fc0551b8d0128",
+    "anchor": "3-december-2026--owner-approves-bounded-o1-measurement-only-preparation"
+  },
+  "preparation_head": "e78aa71bd6b15bfb3978199e9deb92cc5f1804b0",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "candidate_tree": "766e26e308c4fa0d8968e33a75b263bdebea0f72",
+  "candidate_files": 2019,
+  "worker_file": "qa/o1_measurement/held_o1_baseline.py",
+  "worker_blob": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad",
+  "controller_file": "qa/o1_measurement/held_o1_controller.py",
+  "controller_blob": "dda697938c506bedcba8781eb869110f6370837d",
+  "superseded_preparation_draft": {
+    "sha": "437d95a842e7d3a6f1c591bd5f02f5035bfb19d8",
+    "scope": "Unexecuted initial detached draft; preserved, not eligible for activation."
+  },
+  "attempt": 1,
+  "max_runs": 108,
+  "max_seconds": 2700,
+  "workload": {
+    "rows": [
+      1000,
+      10000,
+      100000
+    ],
+    "profiles": [
+      {
+        "columns": 8,
+        "nonblank_groups": 2
+      },
+      {
+        "columns": 50,
+        "nonblank_groups": 24
+      }
+    ],
+    "objectives": [
+      "missingness_association",
+      "group_comparison",
+      "denominator_comparison"
+    ],
+    "warmups_per_cell": 1,
+    "measured_per_cell": 5,
+    "fixture_seed": 20261203,
+    "fixture_seed_formula": "20261203 + rows*100 + width",
+    "measured": 90,
+    "warmups": 18,
+    "existing_run_deadline_seconds": 60,
+    "join_timeout_seconds": 65,
+    "scope": "Six fresh isolated processes; one generated CSV per profile, one independent scalar oracle, repeat three objectives using fresh investigations. Import and receipt validation outside investigation timer. No transformed-version history control, no extra regression suite, no 1m rows."
+  },
+  "environment": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID 1000",
+    "runtime": "CPython 3.11.18",
+    "retained_app": "pillow-wheel-retained-app-20261203/app/venv",
+    "retained_wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+    "retained_packages": 49,
+    "extra_pip": true,
+    "dependency_acquisition": 0,
+    "installations": 0,
+    "private_compiled_scope": true,
+    "licensing": "Historical macro rights unresolved; private retained use only. Preserve notices, no redistribution.",
+    "prior_environment_receipt": {
+      "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json",
+      "blob_sha": "762e3ab864c9631fef6899851dadcb8869c7c571"
+    },
+    "prior_admission_receipt": {
+      "path": "docs/WSL_V21_LINUX_VALIDATION_R1_RESULT_2026-12-03.json",
+      "blob_sha": "da1c6a96a63b10917a0fbed5b997ef57a48cf530"
+    },
+    "disarmed_helper_source": {
+      "path": "tools/wsl_persistent_linux_validation_r1.py",
+      "blob_sha": "e17a3586c4dea609eaa04d3745035cd4de4f749a"
+    },
+    "fresh_checks": "Exact retained terminal, original native graph/cache/projection, reviewed verifier pins, wheel/notice/lock/archive and resolver identity, installed root metadata inventory, pip check, native loader and Pillow feature check; before/after retention checks. Only helper definitions reused, never old execute/venv/test/publisher paths. No full installed-body hash attestation."
+  },
+  "measurements": {
+    "independent_parity": "Every result requires expected ordered analysis and facts, exact scoped canonical SHA-256, committed journal/receipt IDs, version 0, ready_for_review and OBJECTIVE_COVERAGE_VERIFIED, idle DATA lane, original checksum, no training. Actual resource headroom, not fixture's synthetic 3GiB. Synthetic offline consent only; model/provider calls and socket connections fail.",
+    "latency": "Monotonic ns from start HTTP to actual owner worker join/reap; instrumentation records inclusive named call sites and phase-scoped timings. Five-run median/max per cell. Journal validation/read timing and remaining advance overhead including publication, not isolated SQLite commit timing.",
+    "memory": "20ms sampled per-run process RSS with count; cumulative child ru_maxrss separate, includes imports/generation/import. Sampled RSS may miss short peaks. WSL guest memory estimate is not physical Windows acceptance.",
+    "counts": "Observed calls to materialisation, source read, parse, replay, replay-action copy site, compile, registry, overview, group labels, finite numeric, label matching and journal checks; not physical scan/allocator counts. Version 0 expected no replayed actions. No transformed-history copy performance conclusion.",
+    "outputs": "Private write-once per-run/profile and final JSON receipts and fixture hashes; one bounded sanitised local summary. No GitHub receipt POST, raw rows, private paths, credentials or logs.",
+    "stop": "One run, stage.lock exclusive, fresh scratch marker, no replay; fail on any integrity, parity, policy, deadline, resource or unexpected refusal, preserve partial and original journals, no relaxed retries; 12/8 GiB disk floors and inherited 64MiB per-command output cap."
+  },
+  "activation": {
+    "status": "HELD",
+    "held_controller_constants": {
+      "HELD": true,
+      "ACTIVATION": null
+    },
+    "required_before_execution": [
+      "Explicit owner approval of this exact finite execution scope and separately reviewed one-use activation.",
+      "Verify live branch HEAD, clean owner-local checkout and exact reviewed source identities; preserve local work.",
+      "Review exact activation-only projection replacing HELD and ACTIVATION constants in controller, no worker/product change; pin approved binding, launcher and controller blob in a write-ahead operation.",
+      "Local candidate and product Git objects must exist and match full tree; if absent stop unless separate explicit exact source-only retrieval grant (no dependency acquisition). No automatic fetch, old launcher replay or CI.",
+      "Static Python compile/syntax preflight of exact worker and controller before any workload; preparation did not run a compiler, Python import, regression or benchmark.",
+      "Fresh read-only WSL admission/custody, exact source projection, one-use scratch, no owner data; no execution if any failure."
+    ],
+    "permitted_owner_local_command": "NOT_ISSUED",
+    "approval_consumed": false
+  },
+  "static_review": {
+    "exact_tree_diff": "Two added QA files; 2017 original blobs and modes identical, 146 workflow blobs unchanged, recursive tree not truncated.",
+    "scope_and_guards_reviewed": true,
+    "syntax_compiler": "NOT_EXECUTED",
+    "runtime_tests": 0,
+    "benchmarks": 0,
+    "ci_runs_observed": 0,
+    "live_product_changes": 0,
+    "known_limitations": [
+      "Not runtime-validated; initial syntax/entrypoint validation and exact activation wrapper remain pending before benchmark.",
+      "Potential existing checkout/source/archive or retained environment admission refusal must stop, not trigger repair.",
+      "Version-zero fixtures do not measure transformation-history copying; O2 history work requires separate applicable evidence.",
+      "No explicit new negative regression execution in this batch; existing refusal tests remain unchanged and O5 requires later exact scope.",
+      "No native or physical 8GB, hosted, release or official acceptance substitution; no billing attestation."
+    ]
+  },
+  "credit": {
+    "optimisation": [
+      0,
+      5
+    ],
+    "official": 0,
+    "source": 0,
+    "bridge": 0
+  },
+  "recovery": "Preserve draft and held candidate, no execution or duplicate preparation. Reconcile exact Git state and any uncertain activation before retry. No invocation exists at this checkpoint. R0 target."
+}

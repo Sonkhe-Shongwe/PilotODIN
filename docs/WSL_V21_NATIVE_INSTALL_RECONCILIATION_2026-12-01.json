@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-NATIVE-INSTALL-20261201",
+  "source_commit": "5cb9bb1d707c12e068858656ef117597ad488675",
+  "recovery_script_blob": "730f6c2ce8d422f2ed51f5c351c321dc5c4b0406",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_RECOVERY_AND_AGENT_SYNTHETIC_REPRODUCTION",
+  "status": "TERMINAL_REFUSAL_BEFORE_MUTATION_RECONCILED",
+  "owner_result": {
+    "apt_exit": 100,
+    "hook_exit": 71,
+    "protected_simulation": "PASS",
+    "baseline_unchanged": true,
+    "approved_installed_version_changes": 0,
+    "other_installed_version_changes": 0,
+    "dpkg_audit_clean": true,
+    "planned_dirty": [],
+    "other_dirty_count": 0,
+    "exact_expected_installed_inventory": false,
+    "markers": {
+      "issued": true,
+      "apt_exit": true,
+      "hook_passed": false,
+      "complete": false
+    },
+    "installation_replayed": false
+  },
+  "source_finding": "Hook exit 71 means input size/count/uniqueness/exact path set mismatch, before baseline check or marker creation. Exact owner hook input was not captured.",
+  "container_reproduction": {
+    "environment": "isolated Linux container APT 3.0.3, not Ubuntu Noble owner host",
+    "fixture": "Two generated empty deb packages, one Pre-Depends on the other. Empty source/index and synthetic status/cache, fake dpkg refuses every invocation; actual preinstall hook intentionally refuses. No actual installation.",
+    "checks": [
+      {
+        "mode": "--no-download",
+        "hook_input_bytes": 0,
+        "hook_exit": 71,
+        "apt_exit": 100
+      },
+      {
+        "mode": "--download",
+        "hook_input_bytes": 110,
+        "hook_paths": 2,
+        "apt_exit": 100,
+        "hook_exit": 71,
+        "reason": "intentional refusal of capture-only hook"
+      },
+      {
+        "mode": "file-only method directory (only file executable symlink), no --no-download",
+        "hook_paths": 2,
+        "exact_path_set": "PASS",
+        "hook_exit": 73,
+        "apt_exit": 100,
+        "reason": "intentional refusal after exact guard success",
+        "fake_dpkg_invoked": false,
+        "synthetic_status_bytes": 0
+      }
+    ],
+    "conclusion": "Strong causal reproduction of empty hook input with --no-download; exact owner input not directly observed. APT local file acquisition permits original full path-set guard in generated fixture; no remote method present. Native Noble behavior and full corrected launcher unverified."
+  },
+  "disposition": "Original privileged attempt consumed, no replay. Proposed one fresh exact scope installation with local-file-only APT method directory, empty repositories/indexes, protected staged archive hashes, exact solver/guard and inventory checks. Changed acquisition configuration and new privileged attempt require owner approval before activation. No package acquisition, repair, unrelated changes or acceptance credit.",
+  "official_credit": 0,
+  "source_credit": 0
+}
