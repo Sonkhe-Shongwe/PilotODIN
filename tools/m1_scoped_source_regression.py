@@ -9,12 +9,11 @@ import re
 import struct
 import subprocess
 import sys
-import tarfile
 
 BRANCH = "feature/live-dev-workspace-20261023"
 CANDIDATE = "53fce655f5f9e6226c2702b90ec8016e6206b86c"
 TREE = "174cf6399ecfa133a992713f820ed4d08548273b"
-ATTEMPT = "M1-SOURCE-REGRESSION-20261205-B"
+ATTEMPT = "M1-SOURCE-REGRESSION-20261205-C"
 LOCK = "backend/locks/windows-x64-cp311-source-test.txt"
 LOCK_BLOB = "92303177614bf0fa659c51814298e293c4a9edf9"
 SCRIPT = "tools/m1_scoped_source_regression.py"
@@ -37,6 +36,31 @@ def line(*args):
 def canon(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
+def decode_raw_blobs(entries, output):
+    stream = io.BytesIO(output)
+    for name, (sha, size) in entries.items():
+        header = stream.readline(128)
+        expected = f"{sha} blob {size}\n".encode("ascii")
+        require(header == expected, "RAW_BLOB_HEADER_MISMATCH")
+        data = stream.read(size)
+        require(len(data) == size and stream.read(1) == b"\n", "RAW_BLOB_FRAME_MISMATCH")
+        require(blob(data) == sha, "SOURCE_BLOB_MISMATCH")
+        yield name, data
+    require(stream.read(1) == b"", "RAW_BLOB_TRAILING_DATA")
+
+
+def raw_blob_output(entries):
+    request = b"".join(sha.encode("ascii") + b"\n" for sha, _ in entries.values())
+    expected_size = sum(len(f"{sha} blob {size}\n".encode("ascii")) + size + 1
+                        for sha, size in entries.values())
+    require(expected_size < 12 * 1024 * 1024, "RAW_BLOB_BATCH_LIMIT")
+    result = subprocess.run(["git", "cat-file", "--batch"], input=request,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90)
+    require(result.returncode == 0, "GIT_CAT_FILE")
+    require(len(result.stdout) == expected_size, "RAW_BLOB_BATCH_LENGTH_MISMATCH")
+    return result.stdout
+
+
 def main():
     expected = sys.argv[1]
     require(bool(re.fullmatch("[a-f0-9]{40}", expected)), "HEAD_FORMAT")
@@ -50,6 +74,17 @@ def main():
                "status": "STOP", "stage": "IDENTITY", "acceptance_credit": 0}
     code = 1
     try:
+        prior_a = stage.parent / "PilotODIN-M1-SOURCE-REGRESSION-20261205-A"
+        prior_b = stage.parent / "PilotODIN-M1-SOURCE-REGRESSION-20261205-B" / "receipt.json"
+        require(not os.path.lexists(prior_a), "PREDECESSOR_A_MARKER_PRESENT")
+        require(prior_b.is_file() and prior_b.stat().st_size < 16384, "PREDECESSOR_B_RECEIPT_MISSING")
+        old = json.loads(prior_b.read_text(encoding="utf-8"))
+        require(all(old.get(k) == v for k, v in {
+            "operation": "M1-SOURCE-REGRESSION-20261205-B",
+            "head": "0c2cc8da363df4189411b32dd3ea7ddb96bf91f7",
+            "candidate": CANDIDATE, "status": "STOP", "stage": "SOURCE",
+            "reason": "SOURCE_BLOB_MISMATCH", "acceptance_credit": 0
+        }.items()), "PREDECESSOR_B_RECEIPT_MISMATCH")
         require(os.name == "nt" and sys.version_info[:2] == (3,11) and struct.calcsize("P")==8,
                 "WINDOWS_X64_CP311_REQUIRED")
         venv = Path(os.environ["LOCALAPPDATA"]) / "PilotODIN-C5" / "venv"
@@ -77,39 +112,39 @@ def main():
         git("fetch","--no-tags","--no-write-fetch-head","origin",CANDIDATE)
         require(line("rev-parse",CANDIDATE+"^{tree}")==TREE, "CANDIDATE_TREE_MISMATCH")
         entries = {}
-        for item in git("ls-tree","-r","-z",CANDIDATE,"--","backend","tests").split(b"\0"):
+        for item in git("ls-tree","-r","-l","-z",CANDIDATE,"--","backend","tests").split(b"\0"):
             if not item:
                 continue
             meta,name = item.split(b"\t",1)
-            mode,kind,sha = meta.decode("ascii").split()
+            mode,kind,sha,size_text = meta.decode("ascii").split()
             name=name.decode("utf-8")
             path=PurePosixPath(name)
             require(mode in ("100644","100755") and kind=="blob", "NONREGULAR_SOURCE")
             require(not path.is_absolute() and ".." not in path.parts and "\\" not in name
                     and ":" not in name and path.parts[0] in ("backend","tests"), "UNSAFE_SOURCE_PATH")
-            entries[name]=sha
+            size=int(size_text)
+            require(0 <= size < 8 * 1024 * 1024 and re.fullmatch(r"[a-f0-9]{40}", sha), "RAW_BLOB_SIZE_OR_SHA")
+            require(name not in entries, "DUPLICATE_SOURCE_PATH")
+            entries[name]=(sha,size)
         require(len(entries)==288 and len({x.casefold() for x in entries})==288, "SOURCE_INVENTORY_MISMATCH")
         source=stage/"source"
         source.mkdir()
-        archive=git("archive","--format=tar",CANDIDATE,"backend","tests")
-        require(len(archive)<12*1024*1024,"ARCHIVE_LIMIT")
-        seen=set()
-        with tarfile.open(fileobj=io.BytesIO(archive),mode="r:") as tar:
-            for member in tar:
-                if member.isdir():
-                    continue
-                name=member.name
-                require(member.isfile() and name in entries and name not in seen
-                        and member.size<8*1024*1024,"ARCHIVE_MEMBER")
-                data=tar.extractfile(member).read()
-                require(blob(data)==entries[name],"SOURCE_BLOB_MISMATCH")
-                target=source.joinpath(*PurePosixPath(name).parts)
-                target.parent.mkdir(parents=True,exist_ok=True)
-                with target.open("xb") as output:
-                    output.write(data)
-                seen.add(name)
-        require(seen==set(entries),"SOURCE_INCOMPLETE")
-        receipt["source_files_verified"]=len(seen)
+        receipt["source_expected_bytes"]=sum(size for _,size in entries.values())
+        receipt["source_files_verified"]=0
+        output=raw_blob_output(entries)
+        names=list(entries)
+        decoded=decode_raw_blobs(entries,output)
+        for name in names:
+            receipt["source_next_path"]=name
+            actual_name,data=next(decoded)
+            require(actual_name==name, "SOURCE_ORDER_MISMATCH")
+            target=source.joinpath(*PurePosixPath(name).parts)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            with target.open("xb") as f:
+                f.write(data)
+            receipt["source_files_verified"]+=1
+        require(next(decoded,None) is None, "SOURCE_INCOMPLETE")
+        receipt.pop("source_next_path",None)
         receipt["stage"]="ENVIRONMENT"
         raw=(source/LOCK).read_bytes()
         require(blob(raw)==LOCK_BLOB,"LOCK_BLOB_MISMATCH")
