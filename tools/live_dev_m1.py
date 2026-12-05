@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import queue
 import re
 import secrets
 import shutil
@@ -20,17 +21,18 @@ import stat
 import struct
 import subprocess
 import sys
+import threading
 import time
 import urllib.request
 
-EXECUTION_GRANTED = True
-BOUND_RUN_ID = "0d7a57b509aa0e827cd841258dfff476"
+EXECUTION_GRANTED = False
+BOUND_RUN_ID = None
 PRODUCT = "2ffb55d74973ba49357744a3fab4c84053622deb"
 TREE = "f1c55d2b0213e0cf3811d3ff6a2f247748c112b1"
 CACHE_MANIFEST = "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a"
 NODE_SHA = "ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c"
 PY_SHA = "e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff"
-EDGE_BINDING = {"root":"ProgramFiles(x86)","version":"158.0.4370.45","exe_sha256":"7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f","core_sha256":"3044a78c1082a84842adc9ce5e6976653b78de79feae08293cf9a2b800b36934"}
+EDGE_BINDING = None  # exact observed installation pins required before execution
 ROOT = Path(__file__).resolve().parents[1]
 OVERLAYS = {
     "backend/m1_demo_contract.py": "9b96d3fbb409e60a17e0f248b5e0db3ed497b9e9",
@@ -376,45 +378,23 @@ def require_no_browser_process(system, stage, env):
 
 
 def wait_owner(prompt, expected, seconds, services, browser=None):
-    import msvcrt
-    # Read the Windows console directly, not PowerShell's pipeline stdin.
-    # Discard stale keystrokes before printing a new prompt.
-    for _ in range(1024):
-        if not msvcrt.kbhit():
-            break
-        msvcrt.getwch()
-    else:
-        raise RuntimeError("CONSOLE_INPUT_BUSY")
     print(prompt,flush=True)
-    print("Return to this terminal; type the requested token or STOP, then Enter.",flush=True)
+    answers=queue.Queue(maxsize=1)
+    def receive():
+        try: answers.put(sys.stdin.readline().strip())
+        except Exception: answers.put("")
+    threading.Thread(target=receive,daemon=True).start()
     deadline=time.monotonic()+seconds
-    answer=""
     while time.monotonic()<deadline:
         need(all(p.poll() is None for p in services),"OWNED_SERVICE_EXITED")
         if browser is not None:
             need(browser.poll() is None,"BROWSER_EXIT_BEFORE_PROFILE_CONFIRMATION")
-        if not msvcrt.kbhit():
-            time.sleep(.1)
+        try:
+            answer=answers.get(timeout=.2)
+        except queue.Empty:
             continue
-        ch=msvcrt.getwch()
-        if ch in ("\x00","\xe0"):
-            msvcrt.getwch()
-            continue
-        if ch in ("\r","\n"):
-            token=answer.strip().upper()
-            print("",flush=True)
-            if token==expected:
-                return
-            need(token!="STOP","OWNER_WITNESS_NOT_CONFIRMED")
-            print("Type "+expected+" or STOP, then Enter.",flush=True)
-            answer=""
-        elif ch=="\b":
-            if answer:
-                answer=answer[:-1]
-                print("\b \b",end="",flush=True)
-        elif ch.isascii() and ch.isprintable() and len(answer)<64:
-            answer+=ch
-            print(ch,end="",flush=True)
+        need(answer==expected,"OWNER_WITNESS_NOT_CONFIRMED")
+        return
     raise RuntimeError("OWNER_WITNESS_TIMEOUT")
 
 
@@ -516,6 +496,8 @@ def main():
     import winreg
     require_unmanaged_browser(winreg)
     require_no_browser_process(system,stage,env)
+    wait_owner("Confirm you checked Edge management before closing its windows: unmanaged, no account/sign-in, stay offline. Type UNMANAGED_OFFLINE or stop.",
+               "UNMANAGED_OFFLINE",90,())
     require_offline(system,stage,env)
     need(job_idle(), "OWNED_PRESTART_DESCENDANTS_REMAIN")
     for port in (9,8000,5173): port_free(port)
@@ -554,7 +536,7 @@ def main():
                 cwd=stage,env=browser_env,stdin=subprocess.DEVNULL,stdout=br,stderr=subprocess.STDOUT)
             print("PRIVATE_PROFILE_EXPECTED="+str(paths["profile"]/"Default"),flush=True)
             print("EDGE_VERSION_EXPECTED="+EDGE_BINDING["version"],flush=True)
-            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. If Edge shows existing personal data or asks to import, stop; do not proceed. Stay offline. Type PROFILE_VERIFIED or stop.",
+            wait_owner("In this newly opened Edge only, inspect edge://version and edge://management. Confirm the pinned version, exact PRIVATE_PROFILE_EXPECTED and unmanaged status. Do not import or sign in. Stay offline. Type PROFILE_VERIFIED or stop.",
                        "PROFILE_VERIFIED",90,(backend,vite),browser)
             require_offline(system,stage,env)
             stage_marker("M1_VISIBLE_JOURNEY")
