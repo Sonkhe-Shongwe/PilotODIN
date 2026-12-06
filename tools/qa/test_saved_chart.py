@@ -15,27 +15,62 @@ CSV = b'RecordID,Region,Revenue\n0001,West,120\n0002,East,240\n0003,West,180\n'
 
 
 class ChartParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
+    """Locate SVG in HTML but preserve original XML bytes-as-text."""
+    def __init__(self, document):
+        super().__init__(convert_charrefs=False)
+        self.document = document
+        self.line_starts = [0] + [i + 1 for i, ch in enumerate(document) if ch == '\n']
         self.svg = []
         self.current = None
 
+    def source_offset(self):
+        line, column = self.getpos()
+        return self.line_starts[line - 1] + column
+
     def handle_starttag(self, tag, attrs):
         if tag == 'svg':
-            self.current = []
-        if self.current is not None:
-            self.current.append(self.get_starttag_text())
+            assert self.current is None, 'Unexpected nested SVG'
+            self.current = self.source_offset()
 
     def handle_endtag(self, tag):
-        if self.current is not None:
-            self.current.append('</' + tag + '>')
-            if tag == 'svg':
-                self.svg.append(''.join(self.current))
-                self.current = None
+        if tag == 'svg' and self.current is not None:
+            end = self.document.index('>', self.source_offset()) + 1
+            self.svg.append(self.document[self.current:end])
+            self.current = None
 
-    def handle_data(self, data):
-        if self.current is not None:
-            self.current.append(data)
+
+def extract_svgs(document):
+    parser = ChartParser(document)
+    parser.feed(document)
+    parser.close()
+    assert parser.current is None, 'Unclosed SVG'
+    return parser.svg
+
+
+def test_svg_extractor_preserves_production_markup():
+    from backend.report_charts import html_chart
+    import pytest
+
+    spec = {'type': 'bar', 'x': 'Region', 'y': 'Revenue',
+            'aggregation': 'median', 'note': '',
+            'data': [{'label': 'East', 'value': 240.0},
+                     {'label': 'West & <B>', 'value': 150.0}]}
+    document = html_chart(spec)
+    original = document[document.index('<svg '):document.index('</svg>') + 6]
+    assert extract_svgs('<html>\n' + document + '\n</html>') == [original]
+    svg = ET.fromstring(original)
+    assert svg.find('title').text == 'Median of Revenue by Region'
+    assert {node.find('title').text for node in svg.findall('rect')
+            if node.find('title') is not None} == {'East: 240', 'West & <B>: 150'}
+    assert extract_svgs(document + '\n' + document) == [original, original]
+    malformed = original.replace('/>', '/></rect>', 1)
+    assert malformed != original and extract_svgs(malformed) == [malformed]
+    with pytest.raises(ET.ParseError):
+        ET.fromstring(extract_svgs(malformed)[0])
+    with pytest.raises(AssertionError, match='Unclosed SVG'):
+        extract_svgs(original[:-6])
+    with pytest.raises(AssertionError, match='nested SVG'):
+        extract_svgs('<svg>' + original + '</svg>')
 
 
 def test_saved_explore_chart_report_integrity():
@@ -80,10 +115,9 @@ def test_saved_explore_chart_report_integrity():
     assert visual['x'] == 'Region' and visual['y'] == 'Revenue'
     assert len(visual['data']) == 2
     assert {p['label']: p['value'] for p in visual['data']} == EXPECTED
-    parser = ChartParser()
-    parser.feed(html.decode('utf-8'))
-    assert len(parser.svg) == 1
-    svg = ET.fromstring(parser.svg[0])
+    svgs = extract_svgs(html.decode('utf-8'))
+    assert len(svgs) == 1
+    svg = ET.fromstring(svgs[0])
     assert svg.find('title').text == 'Median of Revenue by Region'
     assert {node.find('title').text for node in svg.findall('rect') if node.find('title') is not None} == {
         'East: 240', 'West: 150'}
