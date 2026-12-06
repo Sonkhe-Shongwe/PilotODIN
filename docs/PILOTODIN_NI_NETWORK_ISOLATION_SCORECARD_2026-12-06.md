@@ -344,3 +344,35 @@ Ten controls in standard and local-only phases: HTTP fetch, cross-origin WebSock
 Actual scratch verification: final exact validator function Git blob b7eb8b8ce8fbca255e7d4f7aa04d97cc4e8f912c copied, hash-matched and compiled: 13/13 positive and negative fixture checks (two positive phase inventories, missing sink hit, failed standard WS, failed base, restricted unexpected arrival, missing event, report-only, wrong directive, base changed, missing case, local settings false, non-boolean loaded). Final exact browser JS 4e127c4252e82bdcb731b9a3775e878f55dc9d69 and Vite wrapper e1eb63716b8a8780b8d7d8440b19ba4d534b85d6 copied/hash-matched, Node v22.16.0 syntax 2/2 PASS. Sink fragment 57832fd84b7e9e3f870a05920c922016bfa8c03c copied/hash-matched, compiled and tested with Linux-only bind adaptation (Windows exclusive socket option not executable here): eight inert HTTP resource controls, raw valid WS handshake/close-frame, unmatched path 404, exact counters, thread shutdown, 12/12 PASS. PNG also decoded 1x1 in scratch; do not add score. 27/27 harness checks only, not actual browser/Windows product tests. Final generated runner reviewed but not fully compiled/executed; candidate/dependency environment absent in scratch. Intermediate JS edit syntax error before creation corrected; final pin verified. Browser resource loading/event behavior, exact cache font availability and real report creation/preview remain execution-dependent. No guarantee all browsers expose required controls; STOP rather than reduce criterion. If any required control fails, keep raw receipts/logs and no replay. Terminal bounded 600s per owner-evidence wait, 60s HMR, first failure/unknown reconciliation; actual timeout not future promise. Verify owned descendant settlement, port release, original checkout clean; no kill unknown process. On interrupted/failure run preserve temporary files and stop; owner closes test tabs only. No independent OS proof.
 
 Score 25/100 unchanged; maximum +6 only after evidence reconciliation, visual screenshot and actual required criteria. Prior C result 341 cumulative successful product/pure test executions, 14 earlier harness checks, now 27 separate harness checks. P4 15/17 source and 14/20 official, NI-B and all other holds unchanged. One issued D operation only; no promotion or ordinary launcher. Zero observed push runs on prior HEAD, unchanged workflow files, [skip ci]. R0 additional paid resources requested, billing and full validator uninspected.
+
+
+## NI-A ordinary-browser witness D reconciled preflight STOP (6 December 2026)
+
+Exact owner-reported terminal receipt:
+```json
+{
+  "operation": "NI-A-BROWSER-SYNTHETIC-20261206-D",
+  "head": "afdf8efb666c2498e68a59316d981b04553c4b16",
+  "candidate": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
+  "status": "STOP",
+  "stage": "PREFLIGHT",
+  "acceptance_credit": 0,
+  "checks": [],
+  "source_files_verified": 343,
+  "source_expected_bytes": 3188127,
+  "cache_manifest_sha256": "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a",
+  "cache_files_verified": 4334,
+  "cache_bytes_verified": 122453052,
+  "lock_matches": 49,
+  "available_memory_mib": 732,
+  "reason": "MEMORY_HEADROOM"
+}
+```
+```text
+EXIT_CODE=1
+```
+Issued HEAD afdf8efb666c2498e68a59316d981b04553c4b16; candidate 65b1893a920e9e4dd4db4bfea82aaa073606f326; runner 51d87b1ddd311bd769b4f2464922525c53aaa80b. Receipt matches issued source/cache bounds. Exact runner sequence shows the owned Job attachment and pip check precede the memory check, and ports, sink, browser probe assets, backend and Vite launch and report creation follow it. The memory check rejected 732 MiB available against the mandatory 768 MiB floor (36 MiB shortfall). No test services or browser controls reached according to the receipt and bound control flow; no independent inspection of local processes, logs, memory or settlement. No evidence of product/browser failure, nor runtime coexistence success. 343 source blobs, 4334 cache files and 49 package metadata matches retained as owner-reported admission evidence. Exit 1, no acceptance credit. D terminal and one-use authority consumed, preserve exclusive attempt marker, source/cache copy and receipt; no replay or deletion. No threshold relaxation or resource termination.
+
+Next dependency is adequate memory headroom with the ordinary existing browser available. Owner can save work and close only voluntarily chosen unused tabs/applications, or use a normal restart after saving work if practical; no forced process termination, Windows policy changes, installs, cache deletion, or disconnection. Read-only memory observation (e.g. PowerShell Get-CimInstance Win32_OperatingSystem FreePhysicalMemory in KiB divided by 1024, or Task Manager Available) may establish readiness; aim for at least 1024 MiB, preferably 1536 MiB, as planning margin, not new mandatory gate or guarantee. Preserve the existing 768 MiB preflight and each-phase floor. If sustained margin is unavailable, park browser witness and reassess feasibility rather than repeat unsuccessful operations. D one-use grant retired, no replacement activation issued. A fresh exact one-use browser operation requires distinct owner authority after readiness; no generic next reactivation, no replay of historic automated profile or untrusted CfT paths. NI-A source/synthetic authority otherwise unchanged; no NI-B, ordinary launcher, promotion, CI, M2 replay or unrelated engineering.
+
+NI stays 25/100; NI-02 15/15, NI-03 4/10, 4/8 synthetic scenarios; 341 previous product/pure test executions and 41 harness-only checks unchanged. P4 source 15/17 and official 14/20 unchanged. Documentation-only reconciliation, no product or workflow changes; prior issued HEAD zero observed push-associated runs; no additional paid resources requested, billing uninspected, full state validator not run.
