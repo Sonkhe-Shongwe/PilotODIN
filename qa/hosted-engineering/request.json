@@ -1,6 +1,8 @@
 {
   "schema": 1,
-  "kind": "BOOTSTRAP_PUSH_RECEIPT",
-  "request_id": "SHEA-BOOTSTRAP-20261206",
-  "scope": "NO_PRODUCT_EXECUTION_NO_ACQUISITION"
+  "kind": "MANAGED_INPUT_PREFLIGHT",
+  "request_id": "SHEA-NI-A-MANAGED-INPUT-PREFLIGHT-20261206",
+  "catalogue_blob": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
+  "source": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
+  "scope": "HASH_ONLY_NO_PACKAGE_ACQUISITION_OR_EXECUTION"
 }

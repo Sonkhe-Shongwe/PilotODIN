@@ -8,12 +8,12 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  bootstrap:
+  inventory:
     if: ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Verify supported push activation and receipt
+      - name: Observe exact managed input identities without executing them
         shell: bash
         run: |
           set -euo pipefail
@@ -22,4 +22,23 @@ jobs:
           test "$RUNNER_ARCH" = X64
           test "$GITHUB_REF_NAME" = qa/standing-hosted-engineering
           test "$GITHUB_RUN_ATTEMPT" = 1
-          printf 'SHEA_BOOTSTRAP_PASS sha=%s run=%s attempt=%s runner=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_ENVIRONMENT"
+          printf 'SHEA_INVENTORY image=%s catalogue=a273be4fe8e9e042c69e9258e472265c6f48dd0d sha=%s run=%s\n' "${ImageVersion:-UNKNOWN}" "$GITHUB_SHA" "$GITHUB_RUN_ID"
+          inspect() {
+            local name="$1" path="$2" expected="$3" actual result
+            if [[ ! -f "$path" ]]; then
+              printf 'SHEA_INPUT %s MISSING\n' "$name"
+              return 0
+            fi
+            actual="$(sha256sum -- "$path")"
+            actual="${actual%% *}"
+            result=MISMATCH
+            if [[ "$actual" == "$expected" ]]; then result=MATCH; fi
+            printf 'SHEA_INPUT %s %s %s\n' "$name" "$result" "$actual"
+          }
+          inspect interpreter '/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11' 'f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044'
+          inspect node '/opt/hostedtoolcache/node/22.23.5/x64/bin/node' '2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd'
+          inspect npm_cli '/opt/hostedtoolcache/node/22.23.5/x64/lib/node_modules/npm/bin/npm-cli.js' '8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7'
+          inspect git '/usr/bin/git' '08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801'
+          inspect curl '/usr/bin/curl' '1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60'
+          inspect browser '/opt/google/chrome/chrome' '4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998'
+          printf 'SHEA_INVENTORY_COMPLETE\n'
