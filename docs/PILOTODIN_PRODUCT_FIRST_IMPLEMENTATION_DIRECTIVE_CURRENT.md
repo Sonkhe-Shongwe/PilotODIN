@@ -2,6 +2,8 @@
 
 **Effective 5 December 2026:** [owner-approved governance](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Engineering is held; the prior bounded manual-first operation is consumed. [Cloud-first direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-cloud-first-engineering-and-documentation-health) applies to future authorised work. [Live state](../CONTINUATION_STATE.json) owns next action; [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance.
 
+**6 December 2026 amendment:** [Engineering Sandbox](./PILOTODIN_ENGINEERING_SANDBOX.md#standing-bounded-engineering-authority) is the owner-adopted routine engineering workflow. It supersedes per-test/one-use bindings for authorised ordinary sandbox source and synthetic testing, not restricted execution, integration, spending, or formal acceptance. Live state records exact active scope. Preserve earlier policies and evidence as historical context.
+
 ## Active delivery discipline
 
 One functional user outcome and one coherent package. Preserve original requirements, phase, evidence method, privacy/security, offline 8 GB feasibility, rights, R0 and installer freeze. A tool failure does not automatically become the next project task.
