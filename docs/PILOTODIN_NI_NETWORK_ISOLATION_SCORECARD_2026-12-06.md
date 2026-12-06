@@ -12,12 +12,12 @@ Keep ordinary host connectivity (including ChatGPT) while PilotODIN can perform 
 | --- | ---: | --- | ---: |
 | NI-01 Research and architecture | 10 | Repository networking architecture reviewed (2); isolation methods evaluated (2); risks/failure conditions identified (2); Windows isolation feasibility established (2); final architecture adopted (2) | 6 |
 | NI-02 Backend network enforcement | 15 | Runtime local-only policy (5); cloud transport/provider guards (5); backend regression and refusal tests (5) | 15 |
-| NI-03 Frontend network protection | 10 | Restrictive CSP (4); local API/WebSocket compatibility (3); external resource refusal tests (3) | 4 |
+| NI-03 Frontend network protection | 10 | Restrictive CSP (4); local API/WebSocket compatibility (3); external resource refusal tests (3) | 7 |
 | NI-04 Windows network isolation | 25 | Exclusive process/user identity (5); scoped IPv4/IPv6 enforcement (5); DNS/UDP/proxy boundaries (5); unaffected host connectivity (5); independent OS enforcement evidence (5) | 0 |
 | NI-05 Launcher and lifecycle | 15 | Integrated local-only launch option (5); safe shutdown/interruption recovery (5); repeatable startup without stale restrictions (5) | 0 |
 | NI-06 Independent verification | 15 | Automated engineering regression (5); negative and failure-condition tests (5); Windows enforcement verification (5) | 0 |
 | NI-07 Functional acceptance | 10 | Complete M2-style analytical journey (5); report exports, settlement and evidence reconciliation (5) | 0 |
-| Total | 100 | 24 individual criteria | 25 |
+| Total | 100 | 24 individual criteria | 28 |
 
 Initial adoption snapshot: research 6/10 provisional, NI 0/100. Current read-only evidence reconciliation below earns 6/100 research-only points, NI-01 6/10. Source implementation, automated verification, Windows functional verification, integration and acceptance remain 0%; delta +6 research points. Scorecard adoption is not final architecture adoption. No points for merely drafting or implementing unverified code; record specified, implemented, executed, verified, integrated and accepted separately. Award each criterion only for evidence at its named scope, record exact source/evidence and limitations, do not count the same result twice as independent verification. Reassess invalidated points. NI-04 enforcement evidence concerns the enforcement primitive; NI-06 concerns independent integrated and failure-path verification. NI-07 is a separate product journey, not formal P4 credit. Report previous/current score, delta, evidence, failures, next dependency. Do not convert estimated effort into earned progress or make NI percentages arbitrary product release gates.
 
@@ -387,3 +387,188 @@ Owner provided a PowerShell screenshot showing rounded available physical memory
 New runner tools/ni_a_browser_witness_e.py blob 23a75ba9b84e3e10780a4c66f64d3367241a18b0; exact reverse comparison to D runner 51d87b1ddd311bd769b4f2464922525c53aaa80b proves only operation ID and script path changed. Both 768 MiB preflight and per-phase checks retained, no alteration to product, probe or service code. Previous 27 harness checks applicable to unchanged harness logic, not rerun; D reached only preflight and actual browser behavior remains untested. E exclusive directory TEMP/PilotODIN-NI-A-BROWSER-SYNTHETIC-20261206-E. Preserve D marker/logs/cache copy, never replay D. Before E command, keep only ChatGPT and PowerShell and voluntarily selected essential applications open, close unused tabs, save work, keep internet connected; stop any existing owned PilotODIN test services normally if running, no unknown process kill. Open private browser window only when runner instructs. Bootstrap checks available RAM before Python invocation: if below recommended 1536 MiB, do not start the runner or consume attempt; no new runtime criterion, only conservative pre-admission margin. Recheck after sync immediately before invoking runner if possible. Fresh observation does not guarantee later headroom. All existing exact repository identity, expected HEAD, raw script hash, no local divergence and one-use checks remain. Receipt/native exit and cropped synthetic report preview/local-only settings screenshots as D contract. No acquisition, installs, browser automation, trust changes, model/provider transmission, ordinary launcher, CI, promotion, OS/firewall changes, NI-B, M2 replay or unrelated engineering. If E stops, reconcile and park if insufficient memory, no replay.
 
 NI score unchanged 25/100, NI-02 15/15, NI-03 4/10, prior 341 test executions and 41 harness checks retained. No new product or harness test executed. R0 additional paid resources requested; billing not independently checked. Full state validator not run; expected-HEAD checkpoint only [skip ci], no workflow changes. D terminal receipt and authority preserved by exact parent state reference.
+
+
+## NI-A ordinary-browser witness E terminal STOP with earned browser refusal evidence (6 December 2026)
+
+Owner-returned terminal receipt (normalized JSON, same values) and native shell exit:
+```json
+{
+  "operation": "NI-A-BROWSER-SYNTHETIC-20261206-E",
+  "head": "3265dfda59f52d4d5479763a178959bbb9a7c915",
+  "candidate": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
+  "status": "STOP",
+  "stage": "BROWSER_LOCAL_ONLY",
+  "acceptance_credit": 0,
+  "checks": [
+    "B01_STANDARD",
+    "B02_RESTRICTED",
+    "B03_BROWSER_API_AND_HMR"
+  ],
+  "source_files_verified": 343,
+  "source_expected_bytes": 3188127,
+  "cache_manifest_sha256": "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a",
+  "cache_files_verified": 4334,
+  "cache_bytes_verified": 122453052,
+  "lock_matches": 49,
+  "available_memory_mib": 2256,
+  "standard_controls": {
+    "browser": "Chrome 158.0.0.0",
+    "cases": {
+      "fetch": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "ws": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "script": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "style": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "image": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "frame": {
+        "loaded": null,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "font": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "form": {
+        "loaded": null,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "object": {
+        "loaded": null,
+        "enforced_events": 0,
+        "sink_hits": 1
+      },
+      "base": {
+        "loaded": true,
+        "enforced_events": 0,
+        "sink_hits": 0
+      }
+    }
+  },
+  "synthetic_report": {
+    "project": "a8b7c667f226419685a7817607b9212f",
+    "id": "982a63fe528241c1bd6fdf2e03bc06a5",
+    "title": "NI Browser Synthetic Report",
+    "revision": 1,
+    "content_sha256": "e8d2a7103623d53a6bd4debd438556d61cac268827c939f5bf1d8bc7a99f76b9",
+    "html_sha256": "1ce88b75ebd8536f6a8ed1f535deb9d6b75214e5c85efa35fc40012983f4fcba",
+    "evidence": "f81b5ca31e87431ba25fc673f308bd85"
+  },
+  "local_only_controls": {
+    "browser": "Chrome 158.0.0.0",
+    "cases": {
+      "fetch": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "ws": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "script": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "style": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "image": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "frame": {
+        "loaded": null,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "font": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "form": {
+        "loaded": null,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "object": {
+        "loaded": null,
+        "enforced_events": 1,
+        "sink_hits": 0
+      },
+      "base": {
+        "loaded": false,
+        "enforced_events": 1,
+        "sink_hits": 0
+      }
+    }
+  },
+  "reason": "OWNER_BROWSER_STOP",
+  "sink_counts": {
+    "standard": {
+      "fetch": 1,
+      "ws": 1,
+      "script": 1,
+      "style": 1,
+      "image": 1,
+      "frame": 1,
+      "font": 1,
+      "form": 1,
+      "object": 1,
+      "base": 0
+    },
+    "local-only": {
+      "fetch": 0,
+      "ws": 0,
+      "script": 0,
+      "style": 0,
+      "image": 0,
+      "frame": 0,
+      "font": 0,
+      "form": 0,
+      "object": 0,
+      "base": 0
+    }
+  },
+  "sink_unexpected": []
+}
+```
+```text
+EXIT_CODE=1
+```
+
+Issued HEAD 3265dfda59f52d4d5479763a178959bbb9a7c915, runner 23a75ba9b84e3e10780a4c66f64d3367241a18b0, candidate 65b1893a920e9e4dd4db4bfea82aaa073606f326, tree 1ac3cd5f164a21a28b66c580b53a86914c569c4f. Exact source/cache/lock receipt bounds match issued identity. Owner-reported pre-admission terminal screenshot 2398 MiB and runner preflight 2256 MiB; both prior 1536 MiB planning and 768 MiB floor met. No memory stop. Standard controls complete (9 positive network arrivals, base changed without network). Restricted 10/10 controls each one enforced security policy violation, zero corresponding sink hits, base unchanged, final sink counts unchanged, no unexpected sink observations. Real browser same-origin health/settings and Vite scratch-module update completed (B03 marker). Chrome reduced UA 158.0.0.0, not independent binary version verification. All 10 controls established at named cross-origin loopback scope; no real internet destination, OS isolation or physical offline claim.
+
+Graphical evidence reviewed in conversation; preserve screenshots with owner, do not publish raw browser bookmarks/addresses or other private content. SHA256 of supplied mounted screenshot bytes computed: 056cfae3fd9e6f8b19019226e2d3c4a54e1959d42c3914135b0bc14f53f58453 (actual rendered NI Browser Synthetic Report, revision 1, matching synthetic report ID and literal escaped text <safe> & evidence); 5d4cdd254e53c2c282a14c26a2e66a19ccb486b96909780b786222371abca448 (rendered verified-local Compare evidence table, median, not sampled/truncated, bar type, dataset v0; actual chart drawing not shown); d6982c4053973417bb6e1d629d0615196794b6beaa284d4ccb5a20f0c762338d (exact Application local-only mode (OS isolation not verified) notice, stored preferences and credentials preserved statement); 24d36183f6120c6242d2856c1322b92b9a02fcfc0fbc9e7b5e926ddb2575b069 (terminal controls/HMR progressed to owner report instructions). Screenshot content observed, underlying execution owner-reported. No raw screenshot publication. Actual app tab WebSocket Network 101 not separately captured; HMR callback proved scratch module's actual update.
+
+Terminal STOP OWNER_BROWSER_STOP is explicit wait_evidence stop-marker existence path; browser's main().catch renders a Stop witness button that writes a stop marker. Neither actual trigger/error text, owner click sequence nor stop/finish marker chronology is established by receipt. Do not blame owner or infer product defect, reload, timeout, successful finish or full settlement. Runner finally blocks attempt owned service settlement and sink shutdown, but final report re-fetch/hash check, normal marker checks, Job descendant count and final port/checkout checks not reached as terminal PASS. Exact persisted artifact integrity and current listeners may be inspected read-only from retained E directory; no relaunch, report writes, repair, cache deletion, new browser execution or retroactive PASS. An independently observed later port absence is not original complete descendant settlement.
+
+Earn NI-03 external resource refusal criterion +3 (B01/B02 complete and final sink counts independently scoped to criterion), NI-03 7/10, NI overall 28/100 (previous 25, delta +3). Do not award local API/WebSocket compatibility remaining +3 yet: HMR/API and real rendered preview/notice have substantial positive evidence, but chart visual and post-preview preservation/final checks incomplete under contract. B03 recorded as completed runner marker at scratch HMR/browser API scope, B04 visual partially verified (no actual chart visual, post-preview integrity missing), B05 not completed. A05 partial, A06 partial, 4/8 full synthetic scenarios unchanged. E entire operation STOP, not full PASS, no extra credit for regression repetitions, NI-05/06/07/OS/P4 none. NI-02 15/15, P4 source 15/17 official 14/20 unchanged. D retired, E consumed terminal STOP, preserve evidence and no replay. No replacement activation issued. Next: bounded read-only recovery of E's phase stop/finish/HMR markers, service settlement markers, current listener counts and immutable synthetic report snapshot SHA256/revision count via SQLite read-only URI at source/.pilotodin-dev-data/pilotodin.sqlite3 (exact backend/storage.py and backend/reports.py schema). No raw logs, capability, private data or process IDs need be returned; if DB sidecar exists or identity/path unsafe, stop DB check. No inference of original live HTML hash or all descendant settlement from later disk observation. If needed, assess exact residual acceptance dependency, not repeat all browser controls. Any new execution needs separately applicable authority. No source changes, CI or promotion. Prior HEAD zero observed push-associated runs; [skip ci], R0 additional paid resources requested, billing and full state validator uninspected.
