@@ -11,13 +11,13 @@ Keep ordinary host connectivity (including ChatGPT) while PilotODIN can perform 
 | Package | Weight | Independently evidenced criteria (points) | Earned |
 | --- | ---: | --- | ---: |
 | NI-01 Research and architecture | 10 | Repository networking architecture reviewed (2); isolation methods evaluated (2); risks/failure conditions identified (2); Windows isolation feasibility established (2); final architecture adopted (2) | 6 |
-| NI-02 Backend network enforcement | 15 | Runtime local-only policy (5); cloud transport/provider guards (5); backend regression and refusal tests (5) | 0 |
+| NI-02 Backend network enforcement | 15 | Runtime local-only policy (5); cloud transport/provider guards (5); backend regression and refusal tests (5) | 10 |
 | NI-03 Frontend network protection | 10 | Restrictive CSP (4); local API/WebSocket compatibility (3); external resource refusal tests (3) | 0 |
 | NI-04 Windows network isolation | 25 | Exclusive process/user identity (5); scoped IPv4/IPv6 enforcement (5); DNS/UDP/proxy boundaries (5); unaffected host connectivity (5); independent OS enforcement evidence (5) | 0 |
 | NI-05 Launcher and lifecycle | 15 | Integrated local-only launch option (5); safe shutdown/interruption recovery (5); repeatable startup without stale restrictions (5) | 0 |
 | NI-06 Independent verification | 15 | Automated engineering regression (5); negative and failure-condition tests (5); Windows enforcement verification (5) | 0 |
 | NI-07 Functional acceptance | 10 | Complete M2-style analytical journey (5); report exports, settlement and evidence reconciliation (5) | 0 |
-| Total | 100 | 24 individual criteria | 6 |
+| Total | 100 | 24 individual criteria | 16 |
 
 Initial adoption snapshot: research 6/10 provisional, NI 0/100. Current read-only evidence reconciliation below earns 6/100 research-only points, NI-01 6/10. Source implementation, automated verification, Windows functional verification, integration and acceptance remain 0%; delta +6 research points. Scorecard adoption is not final architecture adoption. No points for merely drafting or implementing unverified code; record specified, implemented, executed, verified, integrated and accepted separately. Award each criterion only for evidence at its named scope, record exact source/evidence and limitations, do not count the same result twice as independent verification. Reassess invalidated points. NI-04 enforcement evidence concerns the enforcement primitive; NI-06 concerns independent integrated and failure-path verification. NI-07 is a separate product journey, not formal P4 credit. Report previous/current score, delta, evidence, failures, next dependency. Do not convert estimated effort into earned progress or make NI percentages arbitrary product release gates.
 
@@ -136,3 +136,41 @@ Reuse the retained M1 raw Git blob runner design (tools/m1_scoped_source_regress
 - tests/test_c4_cloud_intent.py, tests/test_c4_ai_settings.py, tests/test_c4_settings_http.py, tests/test_c1_product_integration.py.
 
 Stop at first failure, no automatic replay. On timeout/interruption/missing receipt classify UNKNOWN, preserve scratch and reconcile. Native exit 0 and all tests passed without skips required; receipt.json, pip-check.log and pytest.log retained; no personal paths/credentials pasted in chat. Source verification is not browser/OS proof. Previous 26/26 pure tests and 6/100 research score unchanged; no new score prior to terminal evidence. Actual Vite/HMR/browser CSP and report preview, ordinary graphical investigation and settlement remain unexecuted. The new runner is static-reviewed from the retained script and exact candidate inputs; full runner syntax/runtime not independently exercised on owner Windows. Prior HEAD has zero observed push-associated runs; unchanged 146 workflow definitions, no activation marker, skip-ci checkpoint. No additional paid resources requested, billing not verified; no full state validator run. No broad resumption. 
+
+
+## NI-A backend synthetic regression A reconciled PASS (6 December 2026)
+
+Owner returned the following exact terminal runner receipt. Outer PowerShell EXIT_CODE line was not separately supplied; receipt reports terminal PASS and native pytest exit 0. Record as owner-reported scoped synthetic PASS, not independently observed Windows execution. No replay to recover the omitted outer line. Original binding preserved at bebc6eda26a19253c522941d9034a7f882df0964; runner 38000bbfccce2a6d42d1290f5fb18f087624f66a.
+
+```json
+{
+  "operation": "NI-A-SYNTHETIC-20261206-A",
+  "head": "bebc6eda26a19253c522941d9034a7f882df0964",
+  "candidate": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
+  "status": "NI_BACKEND_SYNTHETIC_PASS",
+  "stage": "FOCUSED_PYTEST",
+  "acceptance_credit": 0,
+  "source_expected_bytes": 3770550,
+  "source_files_verified": 292,
+  "lock_entries": 49,
+  "lock_matches": 49,
+  "mismatch_names": [],
+  "extra_names": [],
+  "pip_check_exit": 0,
+  "compiled": 281,
+  "supplemental_test_blob": "11ab8f0e8b25df75568a94c51273da3c840eda36",
+  "test_exit": 0,
+  "test_summary": [
+    "260 passed in 24.50s"
+  ],
+  "failed_test": []
+}
+```
+
+Independent read-only reconciliation: issued HEAD, operation and candidate match. Candidate tree 1ac3cd5f164a21a28b66c580b53a86914c569c4f complete recursive inventory: 292 admitted regular blobs, 3,770,550 bytes, 281 Python files, exact lock blob 92303177614bf0fa659c51814298e293c4a9edf9. Extracted supplementary witness literal from exact runner, independently recomputed Git SHA-1 (self-test abc passed): 11ab8f0e8b25df75568a94c51273da3c840eda36, 2,388 ASCII bytes, matches receipt. Owner reports 49/49 installed version metadata matches, no extras, pip check 0, 281 compiled, 260 passed in 24.50s, no failures/skips. Prior 17 Python mocked/parser + 9 Node pure tests remain distinct: cumulative 286 successful executions, not 286 unique product tests. No claim of installed-byte provenance, independent device inspection, continuous egress monitoring, physical/offline acceptance or actual paired browser serving. Attempt A terminal and retired; keep all receipts/logs and marker, no replay.
+
+### Earned NI delivery delta
+
+NI-02 cloud transport/provider guards (5/5): candidate direct provider/worker transport refusal and all named-provider admission/consent tests passed under restricted fixture; credential/prompt/worker/opener sentinels and source-reviewed permit/HTTPS checks support the scoped backend guard criterion. NI-02 backend regression/refusal tests (5/5): 260/260 focused suite incl guarded ASGI legacy/owned unauthenticated 401 and authenticated 403, read-only settings/keys, passive status, normal consent/auth/credential/product regression. No double counting these tests for NI-06. NI-02 runtime local-only policy (0/5) still needs actual paired worker immutable-mode capture and mismatch/refusal evidence (in-process fixture monkeypatches SESSION_MODE). A02 and A04 complete at synthetic scope. A03 partial: direct transport/worker and normal revision regression passed, direct restricted permit check not separately exercised. A01 partial, A05 partial, A06 backend authentication passed but frontend origin/capability/fixture regression pending; A07/A08 not run. Complete NI-A scenarios 2/8. NI-01 6/10, NI-02 10/15, other packages 0; previous overall 6/100, current 16/100, delta +10. This is the NI workstream's verified candidate-level scoped score; no integration or formal P4 credit. NI-03 header unit tests alone not sufficient for actual CSP enforcement. P4 15/17 source, 14/20 official, C5 and release/installer unchanged.
+
+Next coherent objective: prepare the bounded, no-install paired Vite/browser synthetic verification using retained reviewed frontend dependencies/browser inputs, exact candidate source and a disposable workspace. Include actual immutable session readiness/mismatch checks and a direct restricted permit negative check where feasible, actual CSP negative browser evidence (not DNS failure), local API/HMR/report preview, existing auth/fixture compatibility. No ordinary product launch, CI activation, acquisition or promotion; no additional source/synthetic verification approval required inside existing scope. If retained frontend/browser inputs unavailable, stop at exact missing prerequisite, no install or substitution. NI-B, physical witness and other holds remain. Documentation-only reconciliation, previous issued HEAD zero observed push-associated runs, unchanged workflows, [skip ci], no paid resources requested (billing uninspected); full state validator not run.
