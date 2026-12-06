@@ -1,0 +1,25 @@
+name: Standing hosted engineering
+on:
+  push:
+    branches: [qa/standing-hosted-engineering]
+    paths: ['qa/hosted-engineering/request.json']
+permissions: {}
+concurrency:
+  group: pilotodin-standing-hosted-engineering
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    if: ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Verify supported push activation and receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$GITHUB_REF_NAME" = qa/standing-hosted-engineering
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          printf 'SHEA_BOOTSTRAP_PASS sha=%s run=%s attempt=%s runner=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$RUNNER_ENVIRONMENT"
