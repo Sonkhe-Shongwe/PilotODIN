@@ -4,12 +4,12 @@
 
 ## Functional delivery roadmap
 
-Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Original P0–P8 order and Build E/F acceptance remain binding. Engineering halted. M0 decision precedes resumed work. E2 must pass early within Build E before full integration, including real bundled AI, clean offline Windows and measured physical 8 GB behaviour. If these cannot coexist, return explicit product decision; no fake autonomy.
+Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Original P0–P8 order and Build E/F acceptance remain binding. Project-wide engineering held except exact live-state NI-A standing scope. M0 feasibility/acceptance exits remain blocked; scoped development does not bypass them. E2 must pass early within Build E before full integration, including real bundled AI, clean offline Windows and measured physical 8 GB behaviour. If these cannot coexist, return explicit product decision; no fake autonomy.
 
 | Milestone | Demonstrable outcome | Trace and current boundary |
 | --- | --- | --- |
 | M0 Baseline and feasibility | Establish contract, E2 viability and D/G2 evidence-method feasibility; return material blockers for owner decision. | E0–E2; P4 active, strategic decision pending. |
-| M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; IPD-1 API scoped; connected M1 GUI startup/import/profile/investigation creation witnessed, deterministic execution blocked by missing owned supervisor; report/export/restart/offline unproved. |
+| M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; [connected M1 witness](./PILOTODIN_M1_CONNECTED_MANUAL_DEMONSTRATION_RESULT_2026-12-06.md) 9/9 scoped, report HTML/PDF 44/44 analytical rows. Reopen, independently verified original bytes, full lifecycle and physical offline remain open; M1 not formally closed. |
 | M2 Trusted data lifecycle | Preview/approve/reject, stale/replay refusal, one versioned change, restore, explicit formula-safe exports, project isolation. | P1/P2/A/B/C source scoped; native safety unproved. |
 | M3 Predictive modelling | Explicit target selection/abstain, leakage-safe split/train/evaluate, compatible predict, saved model/report. | P0/P4; R01/Gate C unverified; P4 closure/signoff before P5. |
 | M4 Durable execution | Queue, progress, resource admission, cancel, checkpoints, restart reconciliation. | P5 held; partial existing slices not closure. |
@@ -17,7 +17,7 @@ Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHAS
 | M6 Real autonomous local ODIN | Bundled model intent/typed plans, independent evidence, bounded repair/stop, permissions, privacy and resource controls. | P7 held; E2 prerequisite, no deterministic equivalence. |
 | M7 Offline Windows 1.0 | Clean install, bundled AI/analytics, native lifecycle/trust, 8 GB, accessibility, migrations, signing, rights/SBOM and all original scenarios. | P8/Build F held; no installer or release authority. |
 
-D1/D2, R02.5/R02.6/R03.3/R03.4/R06.1/R06.2, E2 and R01/Gate C retain exact original scopes. Resolve viability early; no evidence-method change without explicit decision. M1–M7 confer no official points or phase authority. Original master sections 4,14,16,17 control; planning crosswalk does not replace pass conditions.
+**Active dependency:** [NI-A](./PILOTODIN_NI_NETWORK_ISOLATION_SCORECARD_2026-12-06.md) 28/100, NI-03 7/10; [hosted witness contract](./PILOTODIN_ES_NI_A_HOSTED_WITNESS_CONTRACT_2026-12-06.md) and [SHEA input evidence](./PILOTODIN_SHEA_NI_A_MANAGED_INPUT_PREFLIGHT_RESULT_2026-12-06.md) route the remaining real paired Live Dev/browser witness. NI-A remains detached, not M2 or full network acceptance. No routine owner-local testing. D1/D2, R02.5/R02.6/R03.3/R03.4/R06.1/R06.2, E2 and R01/Gate C retain exact original scopes. Resolve viability early; no evidence-method change without explicit decision. M1–M7 confer no official points or phase authority. Original master sections 4,14,16,17 control; planning crosswalk does not replace pass conditions.
 
 ### Original acceptance trace
 

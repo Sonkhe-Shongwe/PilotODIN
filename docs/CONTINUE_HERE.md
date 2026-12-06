@@ -1,12 +1,12 @@
 # PilotODIN | Continue development
 
-**Compatibility route only:** engineering suspended; follow AGENTS and live state.
+**Compatibility route only:** follow AGENTS and live state; standing NI-A engineering is the narrow exception to the project-wide hold.
 
 **CURRENT START:** [AGENTS](../AGENTS.md) and [machine-readable state](../CONTINUATION_STATE.json). [Continuation v2 contract](./continuation/PROTOCOL.md) controls startup, operational ownership and checkpointing. The legacy handoff/journal are compatibility routes; full pre-migration contents are retained at [immutable snapshot b9864b7](https://github.com/Sonkhe-Shongwe/PilotODIN/tree/b9864b70fb9bb5a72d0f79c37f15b94100722192). All historic evidence and substantive governance remain available.
 
-**Current position (5 December 2026):** engineering suspended. [Live state](../CONTINUATION_STATE.json) owns next action, [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. No command or historical next step below is current authority.
+**Current position:** [SHEA](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) and [hosted evidence](./PILOTODIN_SHEA_NI_A_MANAGED_INPUT_PREFLIGHT_RESULT_2026-12-06.md); live state owns next action. [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) own distinct progress. No historical command is current authority.
 
-Read [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then the scoped task.read list. [WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md), [intelligence tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [current documentation health audit](./DOCUMENTATION_HEALTH_AUDIT_2026-12-05.md) provide compact current context; [Package D1](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remain held. [Previous exact navigation](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/CONTINUE_HERE.md).
+Read [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then the scoped task.read list. [WSL runbook](./DEV_BRIDGE_WSL_CURRENT.md), [intelligence tracker](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md) and [current documentation health audit](./DOCUMENTATION_HEALTH_AUDIT_2026-12-06.md) provide compact current context; [Package D1](./P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md) and [D2/G2 decision](./P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md) remain held. [Previous exact navigation](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/1d0084152062f850921ad03627b797b6f7ca975e/docs/CONTINUE_HERE.md).
 
 ## Historical continuation records (superseded instructions)
 

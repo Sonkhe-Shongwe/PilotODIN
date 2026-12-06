@@ -90,6 +90,13 @@ function validateState(s,scoreText,hasPath,blobForPath){
       Object.values(x).forEach(walk);
     }
     walk(s);
+    // Active detached NI-A paths are not expected in the integrated tree.
+    // Exact remote tree verification remains the caller's responsibility.
+    if(s.task.ni_a_candidate){
+      const ni=s.task.ni_a_candidate;
+      need(sha(ni.sha)&&sha(ni.tree)&&Array.isArray(ni.source_assets),"Invalid detached NI-A identity");
+      for(const r of ni.source_assets??[])need(!('path' in r)&&safePath(r.upstream_path)&&r.repository===s.repository.name&&r.revision===ni.sha&&sha(r.blob_sha),"Invalid detached NI-A source reference");
+    }
     for(const path of s.context.archive.paths)need(safePath(path)&&hasPath(path),"Missing compatibility path: "+path);
     if(typeof blobForPath==="function")errors.push(...validateLiveReferences(s,blobForPath));
   }catch(e){errors.push("Malformed state structure: "+String(e.message))}
@@ -112,7 +119,8 @@ function startupProjection(s){
       owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
     operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
     authority:{restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
-      forbidden:a.forbidden,guards:a.guards,consumed_disarmed_count:a.consumed_disarmed_count},
+      forbidden:a.forbidden,guards:a.guards,consumed_disarmed_count:a.consumed_disarmed_count,
+      engineering_sandbox:a.engineering_sandbox??null,standing_hosted_engineering:a.standing_hosted_engineering??null},
     remaining_risks:s.remaining_risks,
     unpublished:{owner_local:s.unpublished.owner_local,detached_count:s.unpublished.detached.length},
     context:{protocol:s.context.protocol,latest_compaction:archive?{commit:archive.commit,path:archive.path,blob_sha:archive.blob_sha}:null}
@@ -289,6 +297,15 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     JSON.stringify(startup.authority.forbidden)===JSON.stringify(s.authority.forbidden)&&
     JSON.stringify(startup.operation)===JSON.stringify(s.operation)&&
     JSON.stringify(startup.task.read)===JSON.stringify(s.task.read));
+  check("startup preserves standing sandbox and hosted authority",
+    JSON.stringify(startup.authority.engineering_sandbox)===JSON.stringify(s.authority.engineering_sandbox??null)&&
+    JSON.stringify(startup.authority.standing_hosted_engineering)===JSON.stringify(s.authority.standing_hosted_engineering??null));
+  if(s.task.ni_a_candidate?.source_assets?.length){
+    const wrong=clone(s);wrong.task.ni_a_candidate.source_assets[0].revision="0".repeat(40);
+    check("detached NI-A wrong revision refused",validateState(wrong,scoreText,hasPath).some(x=>x.includes("Invalid detached NI-A source reference")));
+    const mixed=clone(s);mixed.task.ni_a_candidate.source_assets[0].path=mixed.task.ni_a_candidate.source_assets[0].upstream_path;
+    check("detached NI-A live-path masquerade refused",validateState(mixed,scoreText,hasPath).some(x=>x.includes("Invalid detached NI-A source reference")));
+  }
   check("startup excludes recursive baseline and detached detail",
     !("previous_integrated_baseline" in startup.product)&&!("detached" in startup.unpublished)&&
     !("consumed_history" in startup.authority)&&startup.projection==="STARTUP_ONLY_NOT_EXECUTION_AUTHORITY");

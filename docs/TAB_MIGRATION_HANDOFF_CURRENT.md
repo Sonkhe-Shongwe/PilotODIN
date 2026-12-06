@@ -1,6 +1,6 @@
 # PilotODIN | Migration handoff compatibility route
 
-**Current position (5 December 2026):** engineering suspended. [Live state](../CONTINUATION_STATE.json) owns next action, [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery view and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. No command or historical next step below is current authority.
+**Current position:** remain in ChatGPT/GitHub. [SHEA](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) adopted; active task, exact scope and pipeline readiness in [live state](../CONTINUATION_STATE.json). [Roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns delivery and [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. Historical commands are not authority.
 
 **Compatibility route only, effective continuation v2.** Read [live operational state](../CONTINUATION_STATE.json) at verified branch HEAD and [AGENTS](../AGENTS.md). The former content is preserved byte-for-byte at [immutable v1 snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b9864b70fb9bb5a72d0f79c37f15b94100722192/docs/TAB_MIGRATION_HANDOFF_CURRENT.md). The old record is historical, not current authority. For detailed recovery rules see [v2 contract](./continuation/PROTOCOL.md).
 
