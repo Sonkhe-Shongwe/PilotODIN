@@ -11,13 +11,13 @@ Keep ordinary host connectivity (including ChatGPT) while PilotODIN can perform 
 | Package | Weight | Independently evidenced criteria (points) | Earned |
 | --- | ---: | --- | ---: |
 | NI-01 Research and architecture | 10 | Repository networking architecture reviewed (2); isolation methods evaluated (2); risks/failure conditions identified (2); Windows isolation feasibility established (2); final architecture adopted (2) | 6 |
-| NI-02 Backend network enforcement | 15 | Runtime local-only policy (5); cloud transport/provider guards (5); backend regression and refusal tests (5) | 10 |
-| NI-03 Frontend network protection | 10 | Restrictive CSP (4); local API/WebSocket compatibility (3); external resource refusal tests (3) | 0 |
+| NI-02 Backend network enforcement | 15 | Runtime local-only policy (5); cloud transport/provider guards (5); backend regression and refusal tests (5) | 15 |
+| NI-03 Frontend network protection | 10 | Restrictive CSP (4); local API/WebSocket compatibility (3); external resource refusal tests (3) | 4 |
 | NI-04 Windows network isolation | 25 | Exclusive process/user identity (5); scoped IPv4/IPv6 enforcement (5); DNS/UDP/proxy boundaries (5); unaffected host connectivity (5); independent OS enforcement evidence (5) | 0 |
 | NI-05 Launcher and lifecycle | 15 | Integrated local-only launch option (5); safe shutdown/interruption recovery (5); repeatable startup without stale restrictions (5) | 0 |
 | NI-06 Independent verification | 15 | Automated engineering regression (5); negative and failure-condition tests (5); Windows enforcement verification (5) | 0 |
 | NI-07 Functional acceptance | 10 | Complete M2-style analytical journey (5); report exports, settlement and evidence reconciliation (5) | 0 |
-| Total | 100 | 24 individual criteria | 16 |
+| Total | 100 | 24 individual criteria | 25 |
 
 Initial adoption snapshot: research 6/10 provisional, NI 0/100. Current read-only evidence reconciliation below earns 6/100 research-only points, NI-01 6/10. Source implementation, automated verification, Windows functional verification, integration and acceptance remain 0%; delta +6 research points. Scorecard adoption is not final architecture adoption. No points for merely drafting or implementing unverified code; record specified, implemented, executed, verified, integrated and accepted separately. Award each criterion only for evidence at its named scope, record exact source/evidence and limitations, do not count the same result twice as independent verification. Reassess invalidated points. NI-04 enforcement evidence concerns the enforcement primitive; NI-06 concerns independent integrated and failure-path verification. NI-07 is a separate product journey, not formal P4 credit. Report previous/current score, delta, evidence, failures, next dependency. Do not convert estimated effort into earned progress or make NI percentages arbitrary product release gates.
 
@@ -213,3 +213,94 @@ Reconcile B as owner-reported terminal STOP, consumed for retry purposes, never 
 Corrective action within existing targeted synthetic authority: new operation NI-A-PAIRED-SYNTHETIC-20261206-C, new runner tools/ni_a_paired_synthetic_c.py blob c678cf79c3d09556e15de53a459fa0122cc66308, original B runner untouched. Exact reversal comparison proves only operation/path identifiers, new summary/logging helper and Node stage changed from B. Explicit --test-reporter=tap, strict one-of-each tests/pass/fail/cancelled/skipped/todo footer counts, positive test count, all pass, no skipped/cancelled/todo, exact NI policy count 9; native exit must be zero. Write both streams before validation (also partial streams on timeout); return suite identity, version, exit, stream sizes, stdout SHA256, counts and status where available, not private logs. B's outputs/attempt directory must be preserved. Correction tested with copied exact parser/helper logic in scratch Linux Node v22.16.0: 10 parser fixture checks (TAP success, spec rejection despite exit zero, skipped, todo, failure, cancellation, CRLF, duplicate, zero-test and missing footer); 4 real Node helper checks with synthetic files (9 pass, wrong count, native fail and skip with both log files and digest verified). 14/14 harness-only checks passed, not product test executions. Original default reporter in scratch Node was TAP, so actual owner reporter remains unknown. One preparatory edit failed anchor matching; another generated an unintended JS substitution expansion, caught by size/structure checks and discarded before commit. Final exact reversal checked. No full runner Windows execution or full state validator observed.
 
 Issue C once, fresh exclusive TEMP/PilotODIN-NI-A-PAIRED-SYNTHETIC-20261206-C directory, same candidate 65b1893a920e9e4dd4db4bfea82aaa073606f326, tree 1ac3cd5f164a21a28b66c580b53a86914c569c4f; same source/cache/lock bounds, same existing Python/Node inputs, paired standard/local-only synthetic HTTP, CSP header, readiness, auth, restricted permit, intercepted-fixture and owned settlement checks as B. Revalidate inputs to detect changes, never reuse B activation or overwrite logs/cache. Expected NI_PAIRED_SYNTHETIC_PASS plus outer native exit 0 and complete checks; terminal STOP/UNKNOWN on failure/interruption, no replay. No browser launch, actual CSP enforcement, WebSocket handshake, rendered preview, OS/firewall/account changes, trust-policy changes, install, provider/model transmission, ordinary launcher, promotion or CI. Browser blocker remains. NI 16/100 (NI-02 10/15), 2/8 NI-A complete at synthetic scope, previous 286 successful product/pure executions distinct from 14 harness controls. P4 source 15/17, official 14/20 unchanged. No paid resources requested; billing uninspected. B issued HEAD had zero observed push-associated runs; workflows unchanged, skip-ci. This checkpoint reconciles B and writes ahead the distinct corrected C binding.
+
+
+## NI-A corrected paired attempt C reconciled PASS (6 December 2026)
+
+Owner returned exact terminal receipt and separate native shell EXIT_CODE=0. Binding HEAD 75542e261714a376f31c405a500464cf09660eb7, candidate 65b1893a920e9e4dd4db4bfea82aaa073606f326, tree 1ac3cd5f164a21a28b66c580b53a86914c569c4f, runner c678cf79c3d09556e15de53a459fa0122cc66308.
+
+```json
+{
+  "operation": "NI-A-PAIRED-SYNTHETIC-20261206-C",
+  "head": "75542e261714a376f31c405a500464cf09660eb7",
+  "candidate": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
+  "status": "NI_PAIRED_SYNTHETIC_PASS",
+  "stage": "SETTLEMENT",
+  "acceptance_credit": 0,
+  "checks": [
+    "TYPESCRIPT",
+    "FRONTEND_STATIC_REGRESSIONS",
+    "INVALID_VITE_REFUSED",
+    "REAL_STANDARD_PAIR",
+    "REAL_LOCAL_ONLY_PAIR",
+    "INTERCEPTED_FIXTURE"
+  ],
+  "source_files_verified": 343,
+  "source_expected_bytes": 3188127,
+  "cache_manifest_sha256": "e3c1516b82ef67919c75cb117c9c38853b55a92ad38a2af6b81aff312cdf7d7a",
+  "cache_files_verified": 4334,
+  "cache_bytes_verified": 122453052,
+  "lock_matches": 49,
+  "node_version": "v24.22.0",
+  "node_suites": [
+    {
+      "suite": "ni-local-only-policy.test.mjs",
+      "reporter": "tap",
+      "exit": 0,
+      "stdout_bytes": 1141,
+      "stderr_bytes": 0,
+      "stdout_sha256": "64c135d26094c94b7d980ed16dfc983948d1f17faecada87e3abb9c76647a82a",
+      "status": "PASS",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "desktop-ai-boundaries.test.cjs",
+      "reporter": "tap",
+      "exit": 0,
+      "stdout_bytes": 9541,
+      "stderr_bytes": 0,
+      "stdout_sha256": "4ac2f89f1ebcc6ad8ff91a25a44d62762e22ba008c7e2832c8866444b7eb8add",
+      "status": "PASS",
+      "tests": 40,
+      "pass": 40,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "suite": "p2-saved-report-html-preview.test.cjs",
+      "reporter": "tap",
+      "exit": 0,
+      "stdout_bytes": 1405,
+      "stderr_bytes": 0,
+      "stdout_sha256": "25d731c5591910c14ba8a94b76b853a89947ba67c0dd8ee52285353e7db7f384",
+      "status": "PASS",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "descendants_settled": true,
+  "browser_launched": false
+}
+```
+```text
+EXIT_CODE=0
+```
+
+Independent connector reconciliation: matching live issued identity and runner, complete tree inventory 343 regular blobs, 3,188,127 bytes, lock frontend/package-lock.json 5ee5736f9672e117c981b97446376cfb907d27c6. Expected retained package manifest and 4,334 file/122,453,052-byte bounds match receipt. 49 Python metadata matches and pip check/TypeScript exit zero by successful runner path. Node v24.22.0, explicit TAP 9+40+6=55/55, no failures/cancelled/skipped/todo or stderr bytes; stdout digest formats valid, raw logs not independently accessed or rehashed. Exact test blobs 70f5a7eb1ff69b618caabbb9ff84ca5443af39ba, 3fb0b5cf82ab2797311abfee360731aedfdefc8f and 9df972e4e91a2f37f0bdcb3123f9bfcb8138856a. Six expected check markers, descendants settled, no browser, native outer 0. Previous 286 successful product/pure test executions plus 55 = 341 cumulative executions including repeated tests, not unique cases. 14 harness checks separate. C terminal, preserve B/C private logs and attempt directories, never replay. C resolves summary blocker, not exact historical B reporter format.
+
+### Earned criteria and contract status
+
+NI-02 runtime local-only policy +5: actual isolated worker immutable capture, factory refuses changed mode, real standard/local-only backend/frontdoor readiness and opposite-mode refusal, passive status, named provider refusal and direct restricted permit negative. NI-02 now 15/15. NI-03 restrictive CSP +4: actual paired Vite HTTP response exact expected policy in restricted mode, no policy in standard/intercepted fixture, local main/client assets served, no capability in inspected assets. Served policy only, NOT browser enforcement. Local API/WebSocket compatibility (3) and external resource refusal tests (3) remain open; HMR handshake/rendered report preview not demonstrated. NI-05 no credit: helper and synthetic supervisor normal settlement verified, actual launcher integration/repeat/recovery not demonstrated. NI-06 no credit, avoid double counting; integrated/failure-path scope outstanding. NI-01 6/10, other packages unchanged. Previous NI 16/100, current 25/100, delta +9. A01 passed at synthetic configuration/pair/readiness scope (not full batch/PowerShell launch); A02/A04 previously passed; A03 now passed at scoped permit/consent regression level. A05 partial (header/local HTTP, no browser), A06 partial (backend/actual frontdoor auth, intercepted fixture, hosted runtime and additional browser-side controls not independently exercised), A07/A08 pending. Complete synthetic scenarios 4/8. No integration, OS isolation, physical offline or P4 acceptance credit.
+
+Next objective: review feasibility and prepare minimal independently observable owner-guided ordinary installed browser synthetic witness in disposable candidate workspace at R0, if safe bounded contract and applicable distinct authority established. Proposed route, not execution grant. Avoid historically refused automated Chrome profiles, unadmitted CfT binaries, acquisition, trust-policy relaxation or CI. Precise negative CSP controls, HMR and report preview; actual browser/user actions, ordinary launcher/promotion require distinct applicable scope. No redundant synthetic replay. NI-B held; full NI architecture not adopted, M2 retired. No product source/workflow changes; P4 source 15/17 official 14/20 unchanged. Prior HEAD zero observed push-associated runs. Documentation-only expected-HEAD checkpoint [skip ci], no paid resources requested; billing/full repository validator not checked. Owner-reported execution reconciled against binding/source, not independently witnessed. Initial checkpoint construction stopped before commit on unavailable TextEncoder helper; corrected with conservative byte-length bound and rechecked HEAD, no branch update occurred in failed construction.
