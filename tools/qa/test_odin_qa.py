@@ -93,6 +93,33 @@ class Sandbox(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'identifier'):
             qa.find_run(self.root, '../owner-data')
 
+    def test_junit_hostname_does_not_spawn_windows_metadata_child(self):
+        import xml.etree.ElementTree as ET
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            probe = root / 'test_probe.py'
+            probe.write_text(
+                "import subprocess, socket, pytest\n"
+                "def test_guard():\n"
+                "    with pytest.raises(RuntimeError, match='QA child execution refused'):\n"
+                "        subprocess.Popen(['never-execute'])\n"
+                "    with pytest.raises(RuntimeError, match='QA external DNS refused'):\n"
+                "        socket.getaddrinfo('example.invalid', 80)\n", encoding='utf-8')
+            # Simulate Windows platform.node falling back to a shell.
+            prefix = ("import platform, subprocess\n"
+                      "platform.node = lambda: subprocess.check_output(['never-execute'])\n")
+            report = root / 'junit.xml'
+            proc = subprocess.run(
+                [os.sys.executable, '-I', '-B', '-c', prefix + qa.CHILD, '-q',
+                 '-p', 'no:cacheprovider', '--junitxml', str(report), str(probe)],
+                cwd=root, env={**os.environ, 'PYTEST_DISABLE_PLUGIN_AUTOLOAD': '1'},
+                capture_output=True, timeout=60)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            suite = ET.parse(report).find('testsuite')
+            self.assertEqual(suite.get('hostname'), 'pilotodin-synthetic-qa')
+            self.assertEqual(suite.get('tests'), '1')
+            self.assertEqual(suite.get('failures'), '0')
+
     def test_guard_refuses_external_socket(self):
         child = qa.CHILD.split('sys.path.insert', 1)[0] + '\nimport socket\nsocket.getaddrinfo("example.invalid", 80)\n'
         proc = subprocess.run([os.sys.executable, '-I', '-B', '-c', child], capture_output=True)

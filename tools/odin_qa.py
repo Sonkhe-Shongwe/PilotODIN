@@ -201,6 +201,10 @@ def guard(event, args):
     if event in ('socket.getaddrinfo', 'socket.gethostbyname', 'socket.gethostbyaddr') and args[0] not in ('localhost', '127.0.0.1', '::1', None):
         raise RuntimeError('QA external DNS refused')
 sys.addaudithook(guard)
+# JUnit needs only a label, not Windows machine discovery (which may spawn cmd.exe).
+# Use a synthetic hostname without permitting any child execution.
+import platform
+platform.node = lambda: 'pilotodin-synthetic-qa'
 sys.path.insert(0, os.getcwd())
 import pytest
 raise SystemExit(pytest.main(sys.argv[1:]))
