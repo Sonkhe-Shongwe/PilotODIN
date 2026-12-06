@@ -572,3 +572,56 @@ Graphical evidence reviewed in conversation; preserve screenshots with owner, do
 Terminal STOP OWNER_BROWSER_STOP is explicit wait_evidence stop-marker existence path; browser's main().catch renders a Stop witness button that writes a stop marker. Neither actual trigger/error text, owner click sequence nor stop/finish marker chronology is established by receipt. Do not blame owner or infer product defect, reload, timeout, successful finish or full settlement. Runner finally blocks attempt owned service settlement and sink shutdown, but final report re-fetch/hash check, normal marker checks, Job descendant count and final port/checkout checks not reached as terminal PASS. Exact persisted artifact integrity and current listeners may be inspected read-only from retained E directory; no relaunch, report writes, repair, cache deletion, new browser execution or retroactive PASS. An independently observed later port absence is not original complete descendant settlement.
 
 Earn NI-03 external resource refusal criterion +3 (B01/B02 complete and final sink counts independently scoped to criterion), NI-03 7/10, NI overall 28/100 (previous 25, delta +3). Do not award local API/WebSocket compatibility remaining +3 yet: HMR/API and real rendered preview/notice have substantial positive evidence, but chart visual and post-preview preservation/final checks incomplete under contract. B03 recorded as completed runner marker at scratch HMR/browser API scope, B04 visual partially verified (no actual chart visual, post-preview integrity missing), B05 not completed. A05 partial, A06 partial, 4/8 full synthetic scenarios unchanged. E entire operation STOP, not full PASS, no extra credit for regression repetitions, NI-05/06/07/OS/P4 none. NI-02 15/15, P4 source 15/17 official 14/20 unchanged. D retired, E consumed terminal STOP, preserve evidence and no replay. No replacement activation issued. Next: bounded read-only recovery of E's phase stop/finish/HMR markers, service settlement markers, current listener counts and immutable synthetic report snapshot SHA256/revision count via SQLite read-only URI at source/.pilotodin-dev-data/pilotodin.sqlite3 (exact backend/storage.py and backend/reports.py schema). No raw logs, capability, private data or process IDs need be returned; if DB sidecar exists or identity/path unsafe, stop DB check. No inference of original live HTML hash or all descendant settlement from later disk observation. If needed, assess exact residual acceptance dependency, not repeat all browser controls. Any new execution needs separately applicable authority. No source changes, CI or promotion. Prior HEAD zero observed push-associated runs; [skip ci], R0 additional paid resources requested, billing and full state validator uninspected.
+
+
+## NI-A E read-only evidence recovery reconciled (6 December 2026)
+
+Parent 28a93111045af69d173eb9b43a591a4b7163ea9c; E terminal receipt and one-use authority remain unchanged, consumed and never replayed. Owner supplied the following bounded recovery receipt (whitespace normalized; integer timestamps preserved as received):
+```json
+{
+  "operation": "NI-A-E-READ-ONLY-RECOVERY",
+  "status": "READ_ONLY_RECOVERY_COMPLETE",
+  "listeners": [
+    {"listeners": 0, "port": 8000},
+    {"listeners": 0, "port": 5173},
+    {"listeners": 0, "port": 5189}
+  ],
+  "markers": {
+    "standard-controls": {"exists": true, "phase_matches": true, "mtime_ns": 1796564541789162600, "done": null, "stopped": null, "updated": null},
+    "standard-hmr": {"exists": false},
+    "standard-finish": {"exists": true, "phase_matches": true, "mtime_ns": 1796564564082346400, "done": true, "stopped": null, "updated": null},
+    "standard-stop": {"exists": false},
+    "local-only-controls": {"exists": true, "phase_matches": true, "mtime_ns": 1796564627113482100, "done": null, "stopped": null, "updated": null},
+    "local-only-hmr": {"exists": true, "phase_matches": true, "mtime_ns": 1796564628472188700, "done": null, "stopped": null, "updated": true},
+    "local-only-finish": {"exists": false},
+    "local-only-stop": {"exists": true, "phase_matches": true, "mtime_ns": 1796564832942297100, "done": null, "stopped": true, "updated": null}
+  },
+  "service_logs": {
+    "standard-backend": {"exists": true, "settlement_marker": true},
+    "standard-vite": {"exists": true, "settlement_marker": true},
+    "local-only-backend": {"exists": true, "settlement_marker": true},
+    "local-only-vite": {"exists": true, "settlement_marker": true}
+  },
+  "report": {
+    "revision_count": 1,
+    "project_matches": true,
+    "revision_matches": true,
+    "title_matches": true,
+    "snapshot_project_matches": true,
+    "stored_hash_matches": true,
+    "recomputed_hash_matches": true,
+    "snapshot_sha256": "e8d2a7103623d53a6bd4debd438556d61cac268827c939f5bf1d8bc7a99f76b9"
+  },
+  "original_status": "STOP",
+  "original_reason": "OWNER_BROWSER_STOP"
+}
+```
+```text
+EXIT_CODE=0
+```
+
+The read-only handoff used retained attempt files, queried listeners, checked regular non-reparse paths and stable file metadata, refused database sidecars, opened the exact disposable SQLite database via mode=ro&immutable=1 and query_only, and compared project/revision/title/snapshot provenance and stored/recomputed SHA-256. No server or browser activation, data repair, report write, package installation or deletion. Owner reports six identity/hash booleans true, exactly one revision and unchanged original snapshot SHA-256 matching the bound E receipt. Report snapshot integrity recovered at persisted artifact scope; the original live HTML re-fetch/hash comparison was not executed, nor is regenerated HTML evidence supplied. Four normal service settlement markers reported present across both backend/Vite pairs; all three ports (8000, 5173, 5189) zero listeners at recovery observation. This is strong later evidence of service shutdown, not independent original Windows Job descendant-count proof or proof no other process remains. No raw local files or process inspection by agent.
+
+Marker order: standard controls then finish; no standard stop; restricted controls then HMR, no restricted finish, explicit restricted stop 204.470 seconds after HMR marker. Exact mtime values are file metadata, not proof of who clicked or why an error/stop action occurred. The stop-marker path is now corroborated; triggering browser error or owner interaction remains unknown. E remains terminal STOP exit 1, distinct from recovery exit 0. Previous actual report preview and restriction notice screenshots retained; report chart itself not visible. No repeated browser-control run required.
+
+NI remains 28/100, NI-02 15/15, NI-03 7/10, full NI-A scenarios 4/8. Saved revision integrity gap closed; local API and HMR plus real preview text/table/style verified at scoped level. Remaining +3 local compatibility criterion retained unearned because actual chart rendering/complete preview compatibility and original live HTML equality not fully evidenced; actual app WS Network 101 not separately captured. B05 partial: four shutdown markers and later listener absence, original Job descendant and final preservation check not observed. Do not retroactively award full operation PASS or add new criteria. Next coherent objective is review a minimal residual preview/HTML and lifecycle evidence route using retained candidate and existing successful browser evidence, within authorised preparation/read-only scope; no standalone repeat of the ten controls, no browser activation or integration without applicable distinct authority. If a new witness is materially needed, consolidate only residual evidence with the next separately authorised operation where feasible, preserve advance resource preparation. NI-B, ordinary launcher, promotion, CI, M2 replay and unrelated holds remain. P4 15/17 source, 14/20 official unchanged. No new activation. R0 additional paid resources requested; billing and full state validator not checked. Prior HEAD zero observed push-associated runs; documentation-only [skip ci] checkpoint.
