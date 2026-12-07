@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  a07_pure:
+  a08_pure:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '63a8f4e8250e2cf45913e6b54935183bf1cc0fa2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A07 pure preservation helper controls [SHEA-NI-A-A07-PREFLIGHT-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '3349bba32e2358d46e2e634f491da41a50c46c15' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A08 pure lifecycle monitor controls [SHEA-NI-A-A08-PREFLIGHT-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Exact A07 pure helper and disposable preservation lease
+      - name: Exact A08 pure monitor and generated capture controls
         shell: bash
         run: |
           set -euo pipefail
@@ -35,69 +35,50 @@ jobs:
           verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
           verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
           verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          scratch="$RUNNER_TEMP/shea-a07-pure"
+          scratch="$RUNNER_TEMP/shea-a08-pure"
           test ! -e "$scratch" && test ! -L "$scratch"
           mkdir -m 700 "$scratch"
           "$git" -C "$scratch" init --quiet
           "$git" -C "$scratch" config --local core.autocrlf false
-          /usr/bin/timeout 90s "$git" -C "$scratch" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 11292da8923b726729455b0aef9ae6b3d65b7e2d
+          /usr/bin/timeout 90s "$git" -C "$scratch" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 477f2420c736a697c893858091b6cdc70ef02a08
           "$git" -C "$scratch" checkout --quiet --detach FETCH_HEAD
-          test "$("$git" -C "$scratch" rev-parse HEAD)" = '11292da8923b726729455b0aef9ae6b3d65b7e2d'
-          test "$("$git" -C "$scratch" rev-parse 'HEAD^{tree}')" = '72f08777a0a8f036792d6e40d1d520b420d4f87f'
+          test "$("$git" -C "$scratch" rev-parse HEAD)" = '477f2420c736a697c893858091b6cdc70ef02a08'
+          test "$("$git" -C "$scratch" rev-parse 'HEAD^{tree}')" = 'ce1ae19c6fff453734fe93d9136933d15430417e'
           test -z "$("$git" -C "$scratch" status --porcelain --untracked-files=all --ignored)"
           cd "$scratch"
+          test "$("$git" hash-object --no-filters tools/ni_a_a08_lifecycle.py)" = '3793ae0f5ebcaf34fcefc5364665876406db3450'
+          test "$("$git" hash-object --no-filters tools/live_dev.py)" = '2122f4669f09522077944799f7a2cdb5b9453301'
           test "$("$git" hash-object --no-filters tools/ni_a_a07_connected.py)" = 'b6d39c893fc0c8edd3b20dcf862f8a591fa22708'
-          test "$("$git" hash-object --no-filters docs/fixtures/PilotODIN_M2_logistics.csv)" = 'f6eeaaa759d0d2ba9f037dffaf228ef2a17d8542'
-          test "$("$git" hash-object --no-filters backend/workspace_boundary.py)" = '8a2eacbf262fb2346e96c66b68e80dd035221870'
-          "$python" -I -B -c 'import pathlib; p=pathlib.Path("tools/ni_a_a07_connected.py"); compile(p.read_bytes(),str(p),"exec")'
+          "$python" -I -B -c 'import pathlib; p=pathlib.Path("tools/ni_a_a08_lifecycle.py"); compile(p.read_bytes(),str(p),"exec")'
+          "$python" -I -B tools/ni_a_a08_lifecycle.py --self-test
+          mkdir -m 700 "$scratch/generated"
           "$python" -I -B - <<'PY'
-          import hashlib, pathlib, sqlite3, subprocess
-          pkg="libsqlite3-0:amd64"
-          ver=subprocess.check_output(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Version}",pkg],text=True).strip()
-          assert ver=="3.45.1-1ubuntu2.11"
-          verified=subprocess.run(["/usr/bin/dpkg","-V",pkg],capture_output=True,check=True)
-          assert not verified.stdout and not verified.stderr
-          libs={pathlib.Path(line.split()[-1]).resolve() for line in pathlib.Path("/proc/self/maps").read_text().splitlines() if "/libsqlite3.so." in line}
-          assert len(libs)==1 and sqlite3.sqlite_version=="3.45.1"
-          library=next(iter(libs))
-          assert hashlib.sha256(library.read_bytes()).hexdigest()=="cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
-          owner=subprocess.check_output(["/usr/bin/dpkg-query","-S",str(library)],text=True)
-          assert owner.startswith(pkg+":")
-          print("A07_SQLITE_GENERATED_ONLY_PIN_PASS")
-          PY
-          "$python" -I -B tools/ni_a_a07_connected.py --self-test
-          "$python" -I -B - <<'PY'
-          import pathlib, tempfile, sqlite3, runpy, sys, hashlib
-          sys.path.insert(0,str(pathlib.Path.cwd()))
-          from backend.workspace_boundary import existing_maintenance_workspace, WorkspaceBoundaryError
-          qa=runpy.run_path("tools/ni_a_a07_connected.py")
-          with tempfile.TemporaryDirectory(dir=pathlib.Path.cwd().parent) as tmp:
-              home=pathlib.Path(tmp).resolve()
-              (home/".pilotodin-engine.lock").touch()
-              (home/"datasets").mkdir()
-              (home/"datasets"/"sample.csv").write_bytes(b"synthetic")
-              db=home/"pilotodin.sqlite3"
-              con=sqlite3.connect(db)
-              con.execute("CREATE TABLE projects (id TEXT, name TEXT)")
-              con.execute("INSERT INTO projects VALUES ('archived','unchanged')")
-              con.commit();con.close()
-              original=hashlib.sha256(db.read_bytes()).hexdigest()
-              before=qa["snapshot"](home)
-              after=qa["snapshot"](home,before)
-              assert before["files"]==after["files"] and not after["added"] and before["rows"]==1
-              assert hashlib.sha256(db.read_bytes()).hexdigest()==original
-              with existing_maintenance_workspace(str(home)):
-                  try: qa["snapshot"](home)
-                  except WorkspaceBoundaryError: pass
-                  else: raise AssertionError("BUSY_LEASE_ACCEPTED")
-              con=sqlite3.connect(db)
-              con.execute("UPDATE projects SET name='changed'")
-              con.commit();con.close()
-              try: qa["snapshot"](home,before)
-              except ValueError as e: assert str(e)=="PREEXISTING_DATABASE_ROW_CHANGED"
-              else: raise AssertionError("ROW_CHANGE_ACCEPTED")
-          print("A07_LEASE_SNAPSHOT_CONTROLS_PASS 3")
+          import pathlib,runpy,sys,os,collections
+          root=pathlib.Path.cwd()
+          q=runpy.run_path("tools/ni_a_a08_lifecycle.py")
+          launch=runpy.run_path("tools/live_dev.py")
+          mode=launch["requested_network_mode"]
+          assert mode(["--local-only"],{})=="local-only" and mode([],{})=="standard"
+          try: mode(["--local-only"],{"PILOTODIN_NETWORK_MODE":"standard"})
+          except RuntimeError as e: assert str(e)=="Inherited network mode conflicts with explicit launcher selection"
+          else: raise AssertionError("CONFLICT_ACCEPTED")
+          env=dict(os.environ)
+          env.update(TEMP=str(root/"generated"),TMP=str(root/"generated"),TMPDIR=str(root/"generated"))
+          c=q["Capture"]([sys.executable,"-I","-B","-c","print('CONTROL')"],root,env,root/"generated"/"normal.log")
+          assert c.p.wait(timeout=10)==0 and c.finish().strip()=="CONTROL"
+          c=q["Capture"]([sys.executable,"-I","-B","-c","print('x'*70000)"],root,env,root/"generated"/"bounded.log")
+          assert c.p.wait(timeout=10)==0
+          try: c.finish()
+          except ValueError as e: assert str(e)=="LAUNCH_LOG_BOUND_OR_ERROR"
+          else: raise AssertionError("OVERFLOW_ACCEPTED")
+          assert (root/"generated"/"bounded.log").stat().st_size==65536
+          a={"schema":[("table","x","x","CREATE TABLE x(a)")],"counts":{"x":collections.Counter({"a":2,"b":1})},"files":{"x":(1,"c"),"y":(2,"d")},"dirs":{"d","e"},"rows":3}
+          b={**a,"counts":{"x":collections.Counter({"b":1,"a":2})},"files":{"y":(2,"d"),"x":(1,"c")}}
+          assert q["manifest"](a)==q["manifest"](b)
+          b["counts"]["x"]["a"]=3
+          assert q["manifest"](a)!=q["manifest"](b)
+          print("A08_GENERATED_CONTROLS_PASS 4")
           PY
           cd "$RUNNER_TEMP"
-          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"shea-a07-pure"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
-          echo A07_PURE_PREFLIGHT_COMPLETE OWNED_SCRATCH_REMOVED
+          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"shea-a08-pure"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
+          echo A08_PURE_PREFLIGHT_COMPLETE OWNED_SCRATCH_REMOVED
