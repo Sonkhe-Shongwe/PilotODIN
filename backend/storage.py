@@ -765,6 +765,7 @@ def _model_publication_context(con, eid):
 def model_training_source(eid, pid, config):
     """Capture recorded source provenance before loading training data."""
     with connect() as con:
+        con.execute("BEGIN IMMEDIATE")
         project_id, persisted, digest = _model_publication_context(con, eid)
         if project_id != pid or model_publication.config_digest(config) != model_publication.config_digest(persisted):
             raise artifact_publication.PublicationError("Model training provenance changed")
