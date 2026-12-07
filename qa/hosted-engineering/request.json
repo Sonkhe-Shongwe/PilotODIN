@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "id": "NI-B-B0-20261207",
-  "parent": "c16a9ce2a510bb3f8162a16dd69556f2a440474c",
-  "scope": "One non-mutating hosted Windows inventory; no checkout, downloads, account/rule/security changes, product activation or external probes; no acceptance",
+  "id": "NI-B-B1-20261207",
+  "parent": "c40c3a87af35642403782814719a81414db7f5a8",
+  "scope": "One B1 pre-mutation admission and owned loopback positive calibration; no mutation branch because controlled peer/negative/DNS coverage not admitted. No full primitive execution or acceptance.",
   "runner": "windows-2022",
   "minutes": 5,
   "attempt": 1
