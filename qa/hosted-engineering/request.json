@@ -1,9 +1,18 @@
 {
   "schema": 1,
-  "id": "NI-B-B1-20261207",
-  "parent": "c40c3a87af35642403782814719a81414db7f5a8",
-  "scope": "One B1 pre-mutation admission and owned loopback positive calibration; no mutation branch because controlled peer/negative/DNS coverage not admitted. No full primitive execution or acceptance.",
-  "runner": "windows-2022",
-  "minutes": 5,
-  "attempt": 1
+  "id": "M2-TRUSTED-LIFECYCLE-20261207",
+  "parent": "e877c2b026353ba02f55acca5097f4ebc96f2cc5",
+  "product": "500c197559dd8caceb278ac6250e085ba55c2113",
+  "product_tree": "09595c8ce9cea43724ff5f3042751fe13b820fe9",
+  "qa": "a825fdfa4e280611d92e6b0fa7cef0ef7fdbf1da",
+  "qa_tree": "69189e7f9aecce2e8e4f14720abb029e3ae54345",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "controller": "8ba6eda54f5e03e6251a489d4c4650e4101825ed",
+  "witness": "2e02b1c0c0314c764277adc8e2c6238db93a14b4",
+  "catalogue": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
+  "scope": "Exact seven-case M2 connected synthetic lifecycle, same retained admission inputs, no product source changes, normal settlement and independent CSV/XLSX/DB verification.",
+  "minutes": 25,
+  "attempt": 1,
+  "image": "20261129.29.1"
 }

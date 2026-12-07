@@ -8,114 +8,76 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  ni_b_b1:
+  m2_lifecycle:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'c40c3a87af35642403782814719a81414db7f5a8' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded NI-B B1 pre-mutation admission [NI-B-B1-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: windows-2022
-    timeout-minutes: 5
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'e877c2b026353ba02f55acca5097f4ebc96f2cc5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded M2 trusted lifecycle [M2-TRUSTED-LIFECYCLE-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SHEA_SCOPE: 'M2-TRUSTED-LIFECYCLE-20261207'
     steps:
-      - name: B1 admission and owned local positive calibration
-        shell: powershell
+      - name: Exact M2 trusted lifecycle, fresh admission and independent verification
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF_NAME -cne 'qa/standing-hosted-engineering') { throw 'Runner admission refused' }
-          function Emit($name, $value) { Write-Output ('B1 ' + $name + ' ' + (ConvertTo-Json -InputObject $value -Depth 6 -Compress)) }
-          function Profiles {
-            @(Get-NetFirewallProfile -PolicyStore ActiveStore | Sort-Object Name | ForEach-Object {
-              @{name=[string]$_.Name; enabled=[string]$_.Enabled; in_action=[string]$_.DefaultInboundAction; out_action=[string]$_.DefaultOutboundAction; local_merge=[string]$_.AllowLocalFirewallRules}
-            })
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF_NAME" = qa/standing-hosted-engineering
+          test "$(id -u)" != 0
+          test "${ImageVersion:-UNKNOWN}" = '20261129.29.1'
+          unset GH_TOKEN GITHUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
+          export PATH=/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/node/22.23.5/x64/bin:/usr/local/bin:/usr/bin:/bin
+          python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
+          node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
+          git=/usr/bin/git
+          verify() { printf '%s  %s\n' "$2" "$1" | /usr/bin/sha256sum --check --status; }
+          verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
+          verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
+          verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
+          export SHEA_T2_DEADLINE="$("$python" -I -B -c 'import time; print(time.monotonic()+1320)')"
+          for name in shea-ni-a-source shea-ni-a-harness shea-ni-a-qa shea-ni-a-work ni06-generated; do
+            test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
+          done
+          echo "SHEA_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion scope=$SHEA_SCOPE"
+          checkout() {
+            local dir="$RUNNER_TEMP/$1" commit="$2" tree="$3"
+            mkdir -m 700 "$dir"
+            "$git" -C "$dir" init --quiet
+            "$git" -C "$dir" config --local core.autocrlf false
+            /usr/bin/timeout 90s "$git" -C "$dir" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$commit"
+            "$git" -C "$dir" checkout --quiet --detach FETCH_HEAD
+            test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
+            test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
+            test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
+            echo "SHEA_CHECKOUT $1 $commit $tree"
           }
-          function Audit($guid) {
-            $output=@(& "$env:SystemRoot\System32\auditpol.exe" /get /subcategory:$guid /r 2>&1)
-            $exitCode=$LASTEXITCODE
-            $rows=@($output | ConvertFrom-Csv)
-            $values=@($rows | ForEach-Object { $_.'Inclusion Setting' } | Where-Object { $_ -in @('Success','Failure','Success and Failure','No Auditing') })
-            @{exit_code=$exitCode; recognized=($values.Count -eq 1); setting=if($values.Count -eq 1){[string]$values[0]}else{'UNAVAILABLE'}}
-          }
-          $auditGuids=@{connection='{0CCE9226-69AE-11D9-BED3-505054503030}'; packet_drop='{0CCE9225-69AE-11D9-BED3-505054503030}'; process_creation='{0CCE922B-69AE-11D9-BED3-505054503030}'}
-          $before=Profiles
-          $auditBefore=@{}
-          foreach($key in $auditGuids.Keys){ $auditBefore[$key]=Audit $auditGuids[$key] }
-          Emit 'IDENTITY' @{run=$env:GITHUB_RUN_ID; sha=$env:GITHUB_SHA; attempt=$env:GITHUB_RUN_ATTEMPT; image=$env:ImageVersion; scope='NI-B-B1-20261207'}
-          Emit 'AUDIT' $auditBefore
-          Emit 'PROFILES' $before
-          $providerNames=@('Microsoft-Windows-Kernel-Process','Microsoft-Windows-TCPIP','Microsoft-Windows-DNS-Client','Microsoft-Windows-WFP')
-          $providers=@(foreach($name in $providerNames){
-            try { $null=Get-WinEvent -ListProvider $name -ErrorAction Stop; @{name=$name; registered=$true} }
-            catch { @{name=$name; registered=$false} }
-          })
-          Emit 'PROVIDERS' @{providers=$providers; pktmon_present=(Test-Path -LiteralPath "$env:SystemRoot\System32\pktmon.exe"); no_capture_started=$true}
-          $flows=[System.Collections.Generic.List[object]]::new()
-          $calibrationStart=[DateTime]::UtcNow
-          foreach($family in @('IPv4','IPv6')){
-            $ip=if($family -eq 'IPv4'){[Net.IPAddress]::Loopback}else{[Net.IPAddress]::IPv6Loopback}
-            foreach($kind in @('TCP','UDP')){
-              $listener=$null; $client=$null; $accepted=$null; $server=$null
-              $sourcePort=0; $targetPort=0; $received=$false; $errorType=$null
-              $nonce=[Guid]::NewGuid().ToByteArray()
-              try{
-                if($kind -eq 'TCP'){
-                  $listener=[Net.Sockets.TcpListener]::new($ip,0); $listener.Start()
-                  $targetPort=$listener.LocalEndpoint.Port
-                  $client=[Net.Sockets.TcpClient]::new($ip.AddressFamily)
-                  $connect=$client.ConnectAsync($ip,$targetPort)
-                  if(-not $connect.Wait(2500)){throw 'TCP connect timeout'}
-                  $sourcePort=$client.Client.LocalEndPoint.Port
-                  if(-not $listener.Pending()){throw 'TCP accept missing'}
-                  $accepted=$listener.AcceptTcpClient()
-                  $accepted.ReceiveTimeout=2000; $client.SendTimeout=2000
-                  $client.GetStream().Write($nonce,0,$nonce.Length)
-                  $buffer=New-Object byte[] 16; $offset=0
-                  while($offset -lt 16){$n=$accepted.GetStream().Read($buffer,$offset,16-$offset);if($n -le 0){break};$offset+=$n}
-                  $received=($offset -eq 16 -and [Convert]::ToBase64String($buffer) -ceq [Convert]::ToBase64String($nonce))
-                }else{
-                  $server=[Net.Sockets.UdpClient]::new([Net.IPEndPoint]::new($ip,0))
-                  $server.Client.ReceiveTimeout=2000
-                  $targetPort=$server.Client.LocalEndPoint.Port
-                  $client=[Net.Sockets.UdpClient]::new([Net.IPEndPoint]::new($ip,0))
-                  $sourcePort=$client.Client.LocalEndPoint.Port
-                  $null=$client.Send($nonce,$nonce.Length,[Net.IPEndPoint]::new($ip,$targetPort))
-                  $peer=[Net.IPEndPoint]::new($ip,0)
-                  $buffer=$server.Receive([ref]$peer)
-                  $received=($peer.Port -eq $sourcePort -and [Convert]::ToBase64String($buffer) -ceq [Convert]::ToBase64String($nonce))
-                }
-              }catch{$errorType=$_.Exception.GetType().Name}
-              finally{
-                if($accepted){$accepted.Dispose()}
-                if($client){$client.Dispose()}
-                if($server){$server.Dispose()}
-                if($listener){$listener.Stop()}
-              }
-              $flows.Add(@{family=$family; protocol=$kind; src=$sourcePort; dst=$targetPort; received=$received; error_type=$errorType; closed=$true; matched_wfp=0})
-            }
-          }
-          # Independently query the existing Security channel for exact PID/protocol/port tuples.
-          # No audit settings changed. Absence is unverified, never a denial.
-          $eventQueryStatus='OBSERVED'
-          try{
-            Start-Sleep -Seconds 2
-            $events=@(Get-WinEvent -FilterHashtable @{LogName='Security';Id=5156;StartTime=$calibrationStart.ToLocalTime()} -MaxEvents 512 -ErrorAction Stop)
-            if($events.Count -ge 512){$eventQueryStatus='BOUNDED_CAP_REACHED'}
-            foreach($event in $events){
-              $xml=[xml]$event.ToXml(); $fields=@{}
-              foreach($d in $xml.Event.EventData.Data){$fields[[string]$d.Name]=[string]$d.'#text'}
-              $p=0L
-              if($fields.ProcessID -match '^0x[0-9a-fA-F]+$'){$p=[Convert]::ToInt64($fields.ProcessID.Substring(2),16)}
-              else{$null=[long]::TryParse($fields.ProcessID,[ref]$p)}
-              if($p -ne $PID){continue}
-              foreach($flow in $flows){
-                $proto=if($flow.protocol -eq 'TCP'){'6'}else{'17'}
-                if($flow.src -gt 0 -and $flow.dst -gt 0 -and $fields.Protocol -eq $proto -and $fields.SourcePort -eq [string]$flow.src -and $fields.DestPort -eq [string]$flow.dst){$flow.matched_wfp++}
-              }
-            }
-          }catch{$eventQueryStatus='UNAVAILABLE_OR_NO_MATCHING_EVENTS'}
-          foreach($flow in $flows){Emit 'LOCAL_POSITIVE' @{family=$flow.family;protocol=$flow.protocol;peer_nonce_received=$flow.received;matched_wfp=$flow.matched_wfp;owned_sockets_closed=$flow.closed;error_type=$flow.error_type}}
-          Emit 'WFP_QUERY' @{status=$eventQueryStatus;max_events=512;raw_events_exported=$false;loss_free_not_established=$true}
-          $after=Profiles
-          $auditAfter=@{};foreach($key in $auditGuids.Keys){$auditAfter[$key]=Audit $auditGuids[$key]}
-          $profileSame=((ConvertTo-Json -InputObject $before -Depth 5 -Compress) -ceq (ConvertTo-Json -InputObject $after -Depth 5 -Compress))
-          $auditSame=$true;foreach($key in $auditGuids.Keys){if($auditBefore[$key].setting -cne $auditAfter[$key].setting -or $auditBefore[$key].exit_code -ne $auditAfter[$key].exit_code){$auditSame=$false}}
-          Emit 'SETTLEMENT' @{profiles_equal=$profileSame; audit_observations_equal=$auditSame; sockets_closed=@($flows | Where-Object {$_.closed}).Count; account_created=$false; firewall_modified=$false; audit_policy_changed=$false; product_launched=$false; dependency_acquired=$false; external_probe=$false}
-          if(-not $profileSame -or -not $auditSame){throw 'Observed policy drift; no mutation issued'}
-          Emit 'ADMISSION' @{status='BLOCKED_BEFORE_MUTATION';reasons=@('NO_ADMITTED_CONTROLLED_NON_LOOPBACK_PEER','NO_ADMITTED_QUIC_PEER','NO_ADMITTED_DELEGATED_DNS_PEER_AND_ATTRIBUTION','NO_CALIBRATED_NEGATIVE_OR_LIFETIME_COVERAGE');local_positive_scope_only=$true;primitive_executed=$false;acceptance_credit=0}
-          Write-Output 'NI_B_B1_ADMISSION_TERMINAL_BLOCKED_NO_MUTATION'
+          checkout shea-ni-a-source 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
+          checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
+          checkout shea-ni-a-qa a825fdfa4e280611d92e6b0fa7cef0ef7fdbf1da 69189e7f9aecce2e8e4f14720abb029e3ae54345
+          q="$RUNNER_TEMP/shea-ni-a-qa"
+          code="$q/qa/hosted_engineering"
+          catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
+          blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
+          blob "$code/m2_controller.py" 8ba6eda54f5e03e6251a489d4c4650e4101825ed
+          blob "$code/m2_lifecycle.py" 2e02b1c0c0314c764277adc8e2c6238db93a14b4
+          blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
+          blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
+          blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m2_controller.py" "$code/m2_lifecycle.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
+          (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
+          # Reuse the retained, exact NI-06 generated settlement/admission controls; no old activation.
+          blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
+          mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
+          generated="$("$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated")"
+          printf '%s\n' "$generated"
+          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_SETTLEMENT_CONTROLS_PASS 10')" = 1
+          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
+          "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/m2_lifecycle.py" | "$node" --input-type=module --check
+          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
+          echo M2_GENERATED_PREFLIGHT_PASS
+          "$python" -B "$code/m2_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m2_lifecycle.py"
+          test ! -e "$RUNNER_TEMP/shea-ni-a-work"
+          echo M2_ACTIVATION_COMPLETE
