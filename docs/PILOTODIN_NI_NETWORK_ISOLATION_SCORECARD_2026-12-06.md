@@ -6,7 +6,11 @@
 
 Keep ordinary host connectivity (including ChatGPT) while PilotODIN can perform local deterministic work without external services. Distinguish application-controlled local-only functionality, independently evidenced OS-enforced isolation and original physically disconnected offline product acceptance. Research candidate: session network policy with cloud admission refusal before transport; restrictive frontend CSP compatible with loopback API and Vite WebSocket; independently verified scoped Windows enforcement only if exclusive process/user identity is feasible. Existing default browser opening, Python redirectors/reload children, shared Node executables, IPv4/IPv6, UDP, DNS and local proxies/relays, failure recovery and unrelated application access need explicit coverage. Dedicated user identity is a candidate, not an adopted implementation. No global firewall policy changes, security weakening, dependency acquisition, installer changes or modification of saved credentials/data. R0 additional expenditure target.
 
-## Weighted checklist (100 points)
+## Current earned position (7 December 2026)
+
+NI-A 8/8, NI **56/100**, P4 official 14/20 and source 15/17. [A08 reconciliation](./PILOTODIN_NI_A_A08_CONNECTED_RESULT_2026-12-07.md) and [closure audit](./DOCUMENTATION_HEALTH_NI_A_CLOSURE_AUDIT_2026-12-07.md). NI-01 6/10, NI-02 15/15, NI-03 10/10, NI-04 0/25, NI-05 15/15, NI-06 0/15, NI-07 10/10. Remaining 44 points: NI-01 feasibility/architecture, NI-04 five enforcement criteria, NI-06 independent regression/negative/Windows verification. No duplicate credit or OS/physical/release qualification. The table below is historical; dated evidence reconciliations control earned points.
+
+## Weighted checklist (100 points) — historical snapshot
 
 | Package | Weight | Independently evidenced criteria (points) | Earned |
 | --- | ---: | --- | ---: |
