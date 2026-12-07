@@ -4,7 +4,7 @@ Local-first Windows data investigation, analytics and predictive modelling. Reac
 
 **P4 development restricted to the active authorised capability; not release certification.** P4 is the active formal phase. Read [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [contract-first directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#active-delivery-discipline) and [functional roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap). P5 unauthorised; installer frozen.
 
-**Engineering verification:** [SHEA](docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) and [current hosted evidence](docs/PILOTODIN_SHEA_NI_A_MANAGED_INPUT_PREFLIGHT_RESULT_2026-12-06.md); routine GitHub Actions activation and log retrieval demonstrated, full product pipeline pending. [Documentation health](docs/DOCUMENTATION_HEALTH_AUDIT_2026-12-06.md).
+**Engineering verification:** [SHEA](docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) bounds routine NI-A hosted engineering. NI-A application-level scope complete; [actual NI-06 R/F verification](docs/PILOTODIN_NI_06_T2_R2_RESULT_47822867453.md) passed all ten cases and final settlement. [NI scorecard](docs/PILOTODIN_NI_NETWORK_ISOLATION_SCORECARD_2026-12-06.md) 66/100; Windows OS enforcement and physical/native requirements remain held. [Documentation health](docs/DOCUMENTATION_HEALTH_FULL_AUDIT_2026-12-07.md).
 
 ## Start here
 
