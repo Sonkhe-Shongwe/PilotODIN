@@ -10,11 +10,11 @@ concurrency:
 jobs:
   m3_graphical:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '213a5fd254e16314b55673ebbae6d876862a0e86' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M3-G graphical synthetic witness [M3-G-R2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '06ee85a0ac141acc0402a3ae7525a9a99f8c0ffe' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M3-G graphical synthetic witness [M3-G-R3-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'M3-G-R2-20261207'
+      SHEA_SCOPE: 'M3-G-R3-20261207'
     steps:
       - name: Exact M3-G sandboxed graphical synthetic verification
         shell: bash
@@ -56,14 +56,14 @@ jobs:
           }
           checkout shea-ni-a-source 649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9 67d78883f8dcf7261ab0af6e09b3a2599edcb57e
           checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa 439c6b671a0433ffba1bc161e02b7d3acf60bd4b 4c5084b4f8a0d5d0c6ce36f027c077820213b002
+          checkout shea-ni-a-qa 4467cedddd6b2da38d2bff8e31ab49d3790e7016 fb3e97893a3bdeb6a22c6e2d2129a5be79b7428d
           q="$RUNNER_TEMP/shea-ni-a-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/m3g_controller.py" 36411d21aee48a41190bd4e6a75fb9f786b9ae0d
-          blob "$code/m3g_lifecycle.py" 486bd6ae12cf942ff9944b0c3d7000b933cf5faf
-          blob "$code/m3g_graphical.cjs" 8f95a88c6f868a4298a844a62323ade4fbc54a1a
+          blob "$code/m3g_controller.py" fe192f665bb9383a50325cde79a6dfe701e08c3d
+          blob "$code/m3g_lifecycle.py" c38d8139b18d5e90a54f5647a88588942a015b7a
+          blob "$code/m3g_graphical.cjs" c74869bd51351947f5c1aa56c59cc9f33fa881ff
           blob "$code/m3_consolidated_lifecycle.py" a06488ea01a6f29ff1f8fc823d059fba321c6415
           blob "$RUNNER_TEMP/shea-ni-a-source/backend/storage.py" 61049e07ef7bf424c4804f48114b6b5ca8e10081
           blob "$code/m3_synthetic_fixtures.json" 7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256

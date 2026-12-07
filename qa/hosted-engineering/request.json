@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "operation": "M3-G-R2-20261207",
+  "operation": "M3-G-R3-20261207",
   "source_sha": "649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9",
   "source_tree": "67d78883f8dcf7261ab0af6e09b3a2599edcb57e",
-  "qa_sha": "439c6b671a0433ffba1bc161e02b7d3acf60bd4b",
-  "qa_tree": "4c5084b4f8a0d5d0c6ce36f027c077820213b002",
+  "qa_sha": "4467cedddd6b2da38d2bff8e31ab49d3790e7016",
+  "qa_tree": "fb3e97893a3bdeb6a22c6e2d2129a5be79b7428d",
   "catalogue": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
   "fixture": "7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256",
   "attempt": 1,
   "fit_limit": 1,
-  "scope": "Generated graphical target-review-to-evaluation only, no model-provider calls or owner data. R0.",
-  "control_parent": "213a5fd254e16314b55673ebbae6d876862a0e86"
+  "scope": "One corrective generated graphical target-review-to-evaluation witness, no model-provider calls or owner data. R0.",
+  "control_parent": "06ee85a0ac141acc0402a3ae7525a9a99f8c0ffe"
 }
