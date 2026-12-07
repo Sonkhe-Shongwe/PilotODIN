@@ -6,6 +6,8 @@
 
 > IMPORTANT: This document records the user's product direction and the research discussion, not proof that new autonomous features exist. Keep the existing manual Expert workflows working. Don't start implementation until an execution design, test conditions and placement in the release roadmap have been reviewed.
 
+**7 December status clarification:** Historical proposal below is not current implementation inventory. Scoped target review/abstention exist; [M3 integrated](./PILOTODIN_M3_SOURCE_INTEGRATION_RESULT_2026-12-07.md) establishes manual predictive modelling scope, not automated Master modes. M5/P6 and M6/P7 held. [Specialised analytical intelligence and efficiency proposal](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md#specialised-analytical-intelligence-and-efficiency-proposal-7-december-2026) extends existing V2 and Resource-Aware Mode; compact knowledge/context, verified tools, independent held-out analytical goldens and conditional lawful R0 tuning feasibility. Design only: no model selection/acquisition/training, threshold changes, runtime, integration or phase authority. Preserve explicit target choice, verified tools and consent.
+
 ## Why these discoveries matter
 
 The project is evolving from a **collection of powerful manual analytical tools** into an **expert-workflow assistant that can perform substantial analytical work automatically**.

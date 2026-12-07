@@ -10,8 +10,8 @@ Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHAS
 | --- | --- | --- |
 | M0 Baseline and feasibility | Establish contract, E2 viability and D/G2 evidence-method feasibility; return material blockers for owner decision. | E0–E2; P4 active, strategic decision pending. |
 | M1 Deterministic analytical journey | CSV/XLSX import, Quality, Explore, investigation, evidence, report/export/reopen, unchanged original. | Existing P0–P3/P4 scopes; [connected M1 witness](./PILOTODIN_M1_CONNECTED_MANUAL_DEMONSTRATION_RESULT_2026-12-06.md) 9/9 scoped, report HTML/PDF 44/44 analytical rows. Reopen, independently verified original bytes, full lifecycle and physical offline remain open; M1 not formally closed. |
-| M2 Trusted data lifecycle | Preview/approve/reject, stale/replay refusal, one versioned change, restore, explicit formula-safe exports, project isolation. | P1/P2/A/B/C source scoped; native safety unproved. |
-| M3 Predictive modelling | Explicit target selection/abstain, leakage-safe split/train/evaluate, compatible predict, saved model/report. | P0/P4; R01/Gate C unverified; P4 closure/signoff before P5. |
+| M2 Trusted data lifecycle | Preview/approve/reject, stale/replay refusal, one versioned change, restore, explicit formula-safe exports, project isolation. | [M2 actual result](./PILOTODIN_M2_TRUSTED_LIFECYCLE_RESULT_47832997348.md) 7/7 connected synthetic cases; GUI/native/physical/offline and remaining contract gaps not closed. |
+| M3 Predictive modelling | Explicit target selection/abstain, leakage-safe split/train/evaluate, compatible predict, saved model/report. | [M3 integrated result](./PILOTODIN_M3_SOURCE_INTEGRATION_RESULT_2026-12-07.md) 8/8, audits 2/2, integration 1/1; scoped runtime equivalence 732/732. No fresh integrated runtime, GUI/physical proof or Gate C; P4 closure/signoff before P5. |
 | M4 Durable execution | Queue, progress, resource admission, cancel, checkpoints, restart reconciliation. | P5 held; partial existing slices not closure. |
 | M5 Master Analyst/Scientist | Reuse verified tools; guarded analysis/cleaning and target-selected ML/report. | P6 held; P5 prerequisite. |
 | M6 Real autonomous local ODIN | Bundled model intent/typed plans, independent evidence, bounded repair/stop, permissions, privacy and resource controls. | P7 held; E2 prerequisite, no deterministic equivalence. |
@@ -91,9 +91,11 @@ The navigation table covers all 18 numbered master sections and both appendices.
 
 The 24 October planning extension adds semantic grain and context, target ranking by decision relevance and modelling readiness, explicit target choice and abstention, leakage/identifier/sensitive-purpose screening, Master Analyst consent and Master Scientist split-aware pipelines. See [Master modes and target discovery research](./MASTER_MODES_TARGET_DISCOVERY_RESEARCH.md). Its original P-series sequencing is retained in this roadmap; later adopted process changes (terminal-first/cloud-first, early E2 and M1 scoped witness) do not cancel original obligations. The 5 December acceptance rationalisation document is a proposal-stage receipt; the [subsequent owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-acceptance-contract-reforms) adopted A1–A4 and A6, deferred A5, with model-neutral R03.3 mapping only and no new acceptance credit.
 
+**Current strategic dependency:** M0/E2 remains blocked; keep NI-B/G2, D1, R06 historical/prospective and Gate C distinct. Do not repeat completed M2/M3 or parked LIA/CPU/G2/NI-B routes. [Specialised analytical intelligence and efficiency proposal](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md#specialised-analytical-intelligence-and-efficiency-proposal-7-december-2026) extends existing V2 and Resource-Aware Mode; compact knowledge/context, verified tools, independent held-out analytical goldens and conditional lawful R0 tuning feasibility. Design only: no model selection/acquisition/training, threshold changes, runtime, integration or phase authority.
+
 ## Original complexity-last context and feature inventory
 
-Historical sequencing text below preserves original plan, not active tasks.
+Historical sequencing and evidence snapshot below preserve original plan, not current tasks or source status. Earlier research-only target-discovery and pending A3 status descriptions are superseded by scoped current evidence above, not their remaining acceptance requirements.
 
 ## The owner's sequencing preference
 

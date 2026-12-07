@@ -4,6 +4,10 @@
 
 **3 December 2026: CLOSED, scoped development, 5/5.** Product source [cfdeb69](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/cfdeb69fb1b29cad2e543deb03a7e4a086b808ad). [Promotion receipt](./P4_PERSISTENT_COMBINED_PROMOTION_RESULT_2026-12-03.json). Current action belongs to [live state](../CONTINUATION_STATE.json); permissions belong to [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md); earned acceptance belongs to [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard).
 
+**7 December update:** **Current (7 December 2026):** integrated development product `649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9`. [M3 integration](./PILOTODIN_M3_SOURCE_INTEGRATION_RESULT_2026-12-07.md) 8/8 functional, 2/2 independent audits, 1/1 source integration; 732/732 reviewed runtime identities, no fresh integrated execution. [M2](./PILOTODIN_M2_TRUSTED_LIFECYCLE_RESULT_47832997348.md) 7/7 scoped, M1 9/9 scoped. NI-A 8/8, NI 66/100; NI-B B1 blocked before mutation. P4 source 15/17, official 14/20; D 0/2, E2 blocked, Gate C unverified, P5 held, installer frozen. [Live state](../CONTINUATION_STATE.json) controls authority; [audit](./DOCUMENTATION_HEALTH_M3_AND_INTELLIGENCE_AUDIT_2026-12-07.md).
+
+[Specialised analytical intelligence and efficiency proposal](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md#specialised-analytical-intelligence-and-efficiency-proposal-7-december-2026) extends existing V2 and Resource-Aware Mode; compact knowledge/context, verified tools, independent held-out analytical goldens and conditional lawful R0 tuning feasibility. Design only: no model selection/acquisition/training, threshold changes, runtime, integration or phase authority. Existing hybrid/autonomous 5/5 is historical scoped milestone tracking, not real AI qualification. No restarted O1–O5 or model/CPU trials.
+
 ## Progress
 
 | Measure | Result | Meaning |
