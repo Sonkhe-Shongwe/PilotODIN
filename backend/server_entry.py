@@ -190,6 +190,9 @@ def owned_app():
                                       hosted_native_trust_from_environ,
                                       local_report_chain_trust_from_environ,
                                       local_fixed_qa_trust_from_environ)
+    from backend.network_policy import parse_network_mode, SESSION_MODE
+    if parse_network_mode(os.environ) != SESSION_MODE:
+        raise WorkspaceBoundaryError("Network mode changed before serving")
     mode = os.environ.get("PILOTODIN_SERVER_MODE")
     trust = None
     if os.environ.get("PILOTODIN_HOSTED_NATIVE_AUTH") is not None:

@@ -24,9 +24,9 @@ from ctypes import wintypes
 from typing import Protocol
 
 try:
-    from . import storage, bundled_inference, resource_policy, settings_storage
+    from . import storage, bundled_inference, resource_policy, settings_storage, network_policy
 except ImportError:
-    import storage, bundled_inference, resource_policy, settings_storage
+    import storage, bundled_inference, resource_policy, settings_storage, network_policy
 
 PROVIDERS = ('gemini', 'groq', 'openrouter')
 MODELS = {
@@ -167,6 +167,18 @@ def config_status()->dict:
     with _lock:
         cfg=_read_config()
         warning=None
+        if network_policy.local_only():
+            return {**cfg, 'cloud_enabled':False, 'share_aggregates':False,
+                    'intelligence_mode':'local', 'network_mode':'local-only',
+                    'network_mode_note':network_policy.LOCAL_ONLY_REASON,
+                    'providers':[{'id':p,'connected':False,'verified':False,
+                                  'health':{'status':'policy_blocked'},
+                                  'routine_model':MODELS[p]['routine'],'deep_model':MODELS[p]['deep']}
+                                 for p in PROVIDERS],
+                    'cloud_consent_witness':_cloud_consent_witness_locked(),
+                    'local_ai':{**_local_health,'model':cfg['local_model']},
+                    'secret_storage':'windows_dpapi' if _persistent_secrets() else 'session_only',
+                    'privacy_note':network_policy.LOCAL_ONLY_REASON}
         try:
             available=_stored_keys()
         except (ValueError, OSError):
@@ -196,6 +208,8 @@ def update_settings(*,cloud_enabled:bool,share_aggregates:bool,auto_insights:boo
                     preferred_provider:str='auto',workspace_preferences:dict|None=None,
                     intelligence_mode:str='hybrid',local_model:str='qwen3:1.7b',
                     local_model_enabled:bool=True,local_timeout_seconds:int=60)->dict:
+    if network_policy.local_only():
+        raise ValueError(network_policy.LOCAL_ONLY_REASON)
     cfg=settings_storage.validate_ai({
         'cloud_enabled':cloud_enabled,'share_aggregates':share_aggregates,
         'auto_insights':auto_insights,'provider_order':provider_order,'timeout_seconds':timeout_seconds,
@@ -221,6 +235,8 @@ def update_settings(*,cloud_enabled:bool,share_aggregates:bool,auto_insights:boo
 
 def set_key(provider:str,key:str|None=None,remove:bool=False)->dict:
     global _last_background_check, _consent_revision, _keys_inhibited
+    if network_policy.local_only():
+        raise ValueError(network_policy.LOCAL_ONLY_REASON)
     if type(provider) is not str or provider not in PROVIDERS:
         raise ValueError('Unknown AI provider')
     if type(remove) is not bool or (remove and key is not None):
@@ -301,6 +317,7 @@ class _CloudHTTPSConnection(http.client.HTTPSConnection):
         self._cloud_current = current
 
     def _check(self):
+        network_policy.require_cloud_allowed()
         _cloud_remaining(self._cloud_deadline)
         if self._cloud_current() is not True:
             raise RuntimeError("Cloud request no longer authorized")
@@ -341,6 +358,7 @@ class _CloudHTTPSHandler(urllib.request.HTTPSHandler):
         self._current = current
 
     def https_open(self, request):
+        network_policy.require_cloud_allowed()
         if request.full_url != self._destination:
             raise RuntimeError("Unsupported cloud destination")
 
@@ -443,6 +461,7 @@ def _cloud_answer(provider, value):
 
 
 def _call_provider(provider:str,model:str,system:str,user:str,key:str,timeout:int,*,strict=False,still_authorized=None)->str:
+    network_policy.require_cloud_allowed()
     # Keep the historical keyword for fixture compatibility, but there is
     # no longer a non-strict transport path.
     if strict is not True or not callable(still_authorized):
@@ -1036,7 +1055,7 @@ def verify_connected(background_cache_seconds:int=900)->dict:
 # Shared by the legacy and owned compositions. Saved consent is permission,
 # not a command to dispatch; HTTP admission separately requires current intent.
 def _owned_consent(provider):
-    if provider not in PROVIDERS:
+    if network_policy.local_only() or provider not in PROVIDERS:
         return None
     try:
         with _lock:
@@ -1092,7 +1111,7 @@ def _cloud_admission(expected_revision=None):
     global _cloud_slot
     with _lock:
         ticket = None
-        if (_cloud_slot is None and
+        if (not network_policy.local_only() and _cloud_slot is None and
                 (expected_revision is None or cloud_consent_current(expected_revision))):
             ticket = {"revision": _consent_revision, "dispatched": False,
                       "cancelled": False, "worker_active": False, "owner_done": False,
@@ -1146,7 +1165,7 @@ class _CloudPermit:
         self.deadline = time.monotonic() + consent[1]
 
     def _check(self, *, dispatch):
-        if time.monotonic() >= self.deadline:
+        if network_policy.local_only() or time.monotonic() >= self.deadline:
             return False
         try:
             if self.context_current() is not True:
@@ -1178,6 +1197,7 @@ def _run_cloud_transport(ticket,provider,consent,current,model,system,user):
     I/O and caller ownership have both finished. A late answer is discarded.
     """
     global _cloud_slot
+    network_policy.require_cloud_allowed()
     permit = _CloudPermit(ticket,provider,consent,current)
     done = Event()
     outcome = {}
@@ -1252,6 +1272,9 @@ def owned_cloud_insight(context,task,question,local_answer,deep,selected_provide
                         continuation_text=None,*,still_current=lambda:True,expected_revision=None):
     """One explicit destination and one bounded shared cloud operation."""
     fallback=local_rules_result(local_answer,reason="Explicit cloud consent or provider unavailable")
+    if network_policy.local_only():
+        fallback['reason']=network_policy.LOCAL_ONLY_REASON
+        return fallback
     if selected_provider not in PROVIDERS:
         return fallback
     # The router may select a downstream model/provider dynamically. Until
@@ -1319,6 +1342,8 @@ def owned_cloud_insight(context,task,question,local_answer,deep,selected_provide
 
 def owned_provider_status():
     """Passive status only; no startup or verify-connected network probe."""
+    if network_policy.local_only():
+        return {'status':'policy_blocked','providers':[{'provider':p,'status':'policy_blocked'} for p in PROVIDERS]}
     with _lock:
         return {"status":"cached","providers":[{"provider":p,**_health.get(p,{"status":"unverified"})}
                 for p in PROVIDERS]}
@@ -1327,6 +1352,8 @@ def owned_provider_status():
 def owned_test_connection(provider, *, expected_revision=None):
     if provider not in PROVIDERS:
         raise ValueError("Unknown AI provider")
+    if network_policy.local_only():
+        return {'provider':provider,'status':'policy_blocked','reason':network_policy.LOCAL_ONLY_REASON}
     with _cloud_admission(expected_revision) as ticket:
         if ticket is None:
             status = ("unavailable" if expected_revision is not None and

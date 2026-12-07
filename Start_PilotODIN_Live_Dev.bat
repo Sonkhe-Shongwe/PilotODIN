@@ -9,7 +9,7 @@ echo  This starts a safe, isolated development preview, not an installer.
 echo.
 where py >nul 2>&1
 if not errorlevel 1 (
-  py -3 "%~dp0tools\live_dev.py"
+  py -3 "%~dp0tools\live_dev.py" %*
 ) else (
   where python >nul 2>&1
   if errorlevel 1 (
@@ -17,7 +17,7 @@ if not errorlevel 1 (
     pause
     exit /b 1
   )
-  python "%~dp0tools\live_dev.py"
+  python "%~dp0tools\live_dev.py" %*
 )
 if errorlevel 1 (
   echo.

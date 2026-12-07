@@ -170,7 +170,12 @@ def df_for(p, expected_version: int | None = None):
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok","mode":"local_with_opt_in_cloud","cloud_ai":ai_provider.config_status()["cloud_enabled"]}
+    if ai_provider.network_policy.local_only():
+        return {"status":"ok","mode":"application_local_only","cloud_ai":False,"network_mode":"local-only"}
+    result={"status":"ok","mode":"local_with_opt_in_cloud","cloud_ai":ai_provider.config_status()["cloud_enabled"]}
+    if ai_provider.network_policy.EXPLICIT_MODE:
+        result["network_mode"]="standard"
+    return result
 
 
 @app.get("/api/projects")
@@ -1251,6 +1256,9 @@ def _settings_mutation_error(exc):
 @app.put('/api/ai/settings')
 def save_ai_settings(body:AISettingsRequest,request:Request):
     _local_request(request)
+    if ai_provider.network_policy.local_only():
+        raise HTTPException(status_code=403,detail=ai_provider.network_policy.LOCAL_ONLY_REASON,
+                            headers={"Cache-Control":"no-store"})
     try:return ai_provider.update_settings(**body.model_dump())
     except ValueError:raise HTTPException(status_code=422,detail='Invalid AI settings') from None
     except OSError as exc:raise _settings_mutation_error(exc) from None
@@ -1259,6 +1267,9 @@ def save_ai_settings(body:AISettingsRequest,request:Request):
 @app.put('/api/ai/key')
 def save_ai_key(body:AIKeyRequest,request:Request):
     _local_request(request)
+    if ai_provider.network_policy.local_only():
+        raise HTTPException(status_code=403,detail=ai_provider.network_policy.LOCAL_ONLY_REASON,
+                            headers={"Cache-Control":"no-store"})
     try:return ai_provider.set_key(body.provider,body.key,body.remove)
     except ValueError:raise HTTPException(status_code=422,detail='Invalid credential operation') from None
     except OSError as exc:raise _settings_mutation_error(exc) from None
@@ -1307,6 +1318,9 @@ def _require_local_insight_version(project_id, body, snapshot_version=None):
 @app.post('/api/projects/{project_id}/ai/insight')
 def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
     _local_request(request)
+    if ai_provider.network_policy.local_only() and body.selected_provider in ai_provider.PROVIDERS:
+        raise HTTPException(status_code=403,detail=ai_provider.network_policy.LOCAL_ONLY_REASON,
+                            headers={"Cache-Control":"no-store"})
     # Bind observed saved consent before either composition prepares project
     # data. Compare under the settings lock; never accept a client revision as
     # authoritative. Older explicit API clients may omit the witness.
@@ -1399,6 +1413,8 @@ def test_ai_provider(provider:str,request:Request,body:AIConnectionRequest|None=
     _local_request(request)
     if provider not in ai_provider.PROVIDERS:
         raise HTTPException(status_code=422,detail='Unknown AI provider')
+    if ai_provider.network_policy.local_only():
+        return {'provider':provider,'status':'policy_blocked','reason':ai_provider.network_policy.LOCAL_ONLY_REASON}
     if body is None or body.cloud_intent is not True:
         return {'provider':provider,'status':'explicit_intent_required'}
     revision=ai_provider.resolve_cloud_consent_revision(body.cloud_consent_witness)

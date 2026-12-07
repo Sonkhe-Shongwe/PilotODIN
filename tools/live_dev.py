@@ -5,7 +5,9 @@ The installed Tauri application's data directory is never read or modified.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
+import json
 import os
 import re
 import shutil
@@ -98,7 +100,7 @@ def is_listening(port: int) -> bool:
         return False
 
 
-def is_healthy(url: str, capability: str | None = None) -> bool:
+def is_healthy(url: str, capability: str | None = None, network_mode: str | None = None) -> bool:
     if capability is not None and url != API_URL:
         raise ValueError("Private capability is limited to backend readiness")
     headers = {"X-PilotODIN-Dev-Capability": capability} if capability is not None else {}
@@ -109,16 +111,34 @@ def is_healthy(url: str, capability: str | None = None) -> bool:
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
     try:
         with opener.open(urllib.request.Request(url, headers=headers), timeout=1.2) as response:
-            return response.status == 200
-    except (OSError, urllib.error.URLError):
+            if response.status != 200:
+                return False
+            if network_mode is None:
+                return True
+            if url == API_URL:
+                value=json.loads(response.read(4096))
+                return (value.get('network_mode') == network_mode and
+                        (network_mode != 'local-only' or value.get('cloud_ai') is False))
+            if url != PREVIEW_URL or response.headers.get('X-PilotODIN-Network-Mode') != network_mode:
+                return False
+            if network_mode != 'local-only':
+                return not response.headers.get('Content-Security-Policy')
+            csp=response.headers.get('Content-Security-Policy','')
+            expected=("default-src 'none'", "script-src 'self'",
+                      "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
+                      "font-src 'self'", "connect-src 'self' ws://127.0.0.1:5173",
+                      "frame-src 'self'", "object-src 'none'", "base-uri 'none'",
+                      "form-action 'none'", "frame-ancestors 'none'")
+            return csp == '; '.join(expected)
+    except (OSError, urllib.error.URLError, ValueError, AttributeError):
         return False
 
 
-def wait_for(label: str, url: str, *, seconds: int = 60, capability: str | None = None) -> None:
+def wait_for(label: str, url: str, *, seconds: int = 60, capability: str | None = None, network_mode: str | None = None) -> None:
     started = time.monotonic()
     last_notice = -1
     while time.monotonic() - started < seconds:
-        if is_healthy(url, capability):
+        if is_healthy(url, capability, network_mode):
             print(f"    {label}: ready after {round(time.monotonic() - started)} seconds.", flush=True)
             return
         elapsed = int(time.monotonic() - started)
@@ -129,7 +149,17 @@ def wait_for(label: str, url: str, *, seconds: int = 60, capability: str | None 
     raise RuntimeError(f"{label} did not become ready within {seconds}s. Check its PowerShell window for errors.")
 
 
+def requested_network_mode(argv, environ):
+    parser=argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument('--local-only',action='store_true')
+    mode='local-only' if parser.parse_args(argv).local_only else 'standard'
+    if environ.get('PILOTODIN_NETWORK_MODE', mode) != mode:
+        raise RuntimeError('Inherited network mode conflicts with explicit launcher selection')
+    return mode
+
+
 def main() -> int:
+    network_mode=requested_network_mode(sys.argv[1:],os.environ)
     if os.name != "nt":
         print("This one-click launcher is for Windows. See docs/LIVE_DEVELOPMENT.md.")
         return 2
@@ -178,19 +208,28 @@ def main() -> int:
     env.update(PILOTODIN_SERVER_MODE="dev", PILOTODIN_DESKTOP_ALLOW_DEV="0",
                PILOTODIN_DEV_CAPABILITY=capability, PILOTODIN_DEV_PORT="8000",
                PILOTODIN_DEV_ORIGIN=PREVIEW_URL.rstrip("/"),
-               VITE_PILOTODIN_AUTH_DEV="1")
+               VITE_PILOTODIN_AUTH_DEV="1", PILOTODIN_NETWORK_MODE=network_mode)
     powershell = shutil.which("powershell.exe") or "powershell.exe"
-    for path in ("run_live_backend.ps1", "run_live_frontend.ps1"):
-        script = ROOT / "tools" / path
-        subprocess.Popen(
-            [powershell, "-NoLogo", "-NoExit", "-ExecutionPolicy", "Bypass", "-File", str(script)],
-            cwd=ROOT,
-            env=env,
-            creationflags=subprocess.CREATE_NEW_CONSOLE,
-        )
-    announce(5, "Waiting for real HTTP readiness checks")
-    wait_for("Python analytics", API_URL, capability=capability)
-    wait_for("Vite UI", PREVIEW_URL)
+    children=[]
+    try:
+        for path in ("run_live_backend.ps1", "run_live_frontend.ps1"):
+            script = ROOT / "tools" / path
+            children.append(subprocess.Popen(
+                [powershell, "-NoLogo", "-NoExit", "-ExecutionPolicy", "Bypass", "-File", str(script)],
+                cwd=ROOT,
+                env=env,
+                creationflags=subprocess.CREATE_NEW_CONSOLE,
+            ))
+        announce(5, "Waiting for real HTTP readiness and matching network policy")
+        wait_for("Python analytics", API_URL, capability=capability, network_mode=network_mode)
+        wait_for("Vite UI", PREVIEW_URL, network_mode=network_mode)
+        if any(child.poll() is not None for child in children):
+            raise RuntimeError("Owned launch console exited before readiness")
+    except BaseException:
+        for child in children:
+            print(f"Owned console PID {child.pid}: {'running' if child.poll() is None else 'exited'}; close only owned consoles and confirm settlement before retry.",flush=True)
+        raise
+    print("Network mode: " + ("Application local-only mode (OS isolation not verified)" if network_mode=="local-only" else "Standard"))
     print("\nREADY: " + PREVIEW_URL)
     print("DATA:  " + str(DEV_HOME))
     print("Edit frontend/src for instant style/layout updates; edit backend for auto-restart.")
