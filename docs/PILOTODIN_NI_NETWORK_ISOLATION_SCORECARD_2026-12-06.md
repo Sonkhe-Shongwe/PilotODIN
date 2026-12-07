@@ -8,7 +8,7 @@ Keep ordinary host connectivity (including ChatGPT) while PilotODIN can perform 
 
 ## Current earned position (7 December 2026)
 
-NI-A 8/8, NI **56/100**, P4 official 14/20 and source 15/17. [A08 reconciliation](./PILOTODIN_NI_A_A08_CONNECTED_RESULT_2026-12-07.md) and [closure audit](./DOCUMENTATION_HEALTH_NI_A_CLOSURE_AUDIT_2026-12-07.md). NI-01 6/10, NI-02 15/15, NI-03 10/10, NI-04 0/25, NI-05 15/15, NI-06 0/15, NI-07 10/10. Remaining 44 points: NI-01 feasibility/architecture, NI-04 five enforcement criteria, NI-06 independent regression/negative/Windows verification. No duplicate credit or OS/physical/release qualification. The table below is historical; dated evidence reconciliations control earned points.
+NI-A 8/8, NI **66/100**, P4 official 14/20 and source 15/17. [A08 reconciliation](./PILOTODIN_NI_A_A08_CONNECTED_RESULT_2026-12-07.md) and [closure audit](./DOCUMENTATION_HEALTH_NI_A_CLOSURE_AUDIT_2026-12-07.md). NI-01 6/10, NI-02 15/15, NI-03 10/10, NI-04 0/25, NI-05 15/15, NI-06 10/15, NI-07 10/10. Remaining 34 points: NI-01 Windows feasibility/final architecture (4), NI-04 five enforcement criteria (25), NI-06 independent Windows verification (5). [NI-06 corrected terminal result](./PILOTODIN_NI_06_T2_R2_RESULT_47822867453.md). No duplicate credit or OS/physical/release qualification. The table below is historical; dated evidence reconciliations control earned points.
 
 ## Weighted checklist (100 points) — historical snapshot
 
@@ -692,3 +692,8 @@ Corrective route: reuse documented candidate API /api/projects/{project_id}/expl
 ## NI-A A08 lifecycle and scoped completion (7 December 2026)
 
 [Exact A08 result](./PILOTODIN_NI_A_A08_CONNECTED_RESULT_2026-12-07.md): actual owner Windows receipt, integrated source 500c197559dd8caceb278ac6250e085ba55c2113. Conflict exit 1 expected/no READY, local-only/standard exit 0, correct actual policies and two owned listeners per positive session; final Job active=1 monitor only, monitor exit=0, zero limit terminations, free ports, lease and 33 rows/2 files/3 directories preserved after all three. A08 complete at adopted mismatch/normal settlement/relaunch scope; NI-A 8/8. NI-05 +10 to 15/15; NI-07 +5 to 10/10 using distinct A07 report/export/recovery and actual A08 settlement on identical source, not retrospective A07 original descendant proof or reconstructed delta. NI-01 6/10, NI-02 15/15, NI-03 10/10, NI-04 0/25, NI-05 15/15, NI-06 0/15, NI-07 10/10 = **56/100** (previous 41, +15). No duplicate NI-06 credit, mid-start crash, OS/physical/native or official P4 qualification. P4 14/20 official, 15/17 source. Grant consumed/disarmed; no replay. Next read-only closure/requirements/continuity audit and next decision; no automatic NI-B or phase advance. Preserve workspace-only custody and deferred UX.
+
+
+## NI-06 independent regression and failure-condition closure (7 December 2026)
+
+[Exact corrected terminal PASS](./PILOTODIN_NI_06_T2_R2_RESULT_47822867453.md), run 47822867453/job 146641574786, integrated source 500c197559dd8caceb278ac6250e085ba55c2113. R1–R5 and F1–F5 all passed, five owned shutdowns, original fixture and logical manifest preserved, 39 generated controls and fresh runtime admission passed, scratch removed. Award NI-06 +10 (10/15); overall NI **66/100** (previous 56). Windows enforcement independent verification 0/5, NI-04 0/25 and final feasibility/architecture 4 points remain. No duplicate credit or P4, native/physical, installer or release acceptance. Prior FAIL retained, one-use approval consumed.
