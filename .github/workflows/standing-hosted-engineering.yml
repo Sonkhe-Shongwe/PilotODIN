@@ -8,15 +8,15 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  ni06_t2:
+  ni06_t2_r2:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '109d2595129716a111069ba06eff8d4d400f84b9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): approved NI-06 T2 full-stack verification [NI06-RF-T2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '69a670c7a25d5eb84b5037159a344ffcee9c18dc' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): approved NI-06 T2 settlement-corrected retest [NI06-RF-T2-R2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'NI06-RF-T2-20261207'
+      SHEA_SCOPE: 'NI06-RF-T2-R2-20261207'
     steps:
-      - name: Exact NI-06 T2 source, fresh private build and independent R/F witness
+      - name: Exact NI-06 T2 R2 settlement controls, fresh admission and independent R/F witness
         shell: bash
         run: |
           set -euo pipefail
@@ -56,20 +56,23 @@ jobs:
           }
           checkout shea-ni-a-source 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
           checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa c6b92a7aa5b9d3c0cc4c45dcdf8de7d130e94058 953e763094df7290eca6ca9abea2bfb6f2838acc
+          checkout shea-ni-a-qa 310cce2a47dea9d24b269bbb8584c56ca84840ef f203f270450437c7a64267f2835287be02a6af2b
           q="$RUNNER_TEMP/shea-ni-a-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/ni06_t2_controller.py" bade9277a234c4af8db172c531db09392ecdd2f7
-          blob "$code/ni06_integrated.py" ccd01941471a03359bedcf4fb468f491e9d75194
+          blob "$code/ni06_t2_controller.py" 6d960bec4e6815c7a7a1744a511dd4c41bf4469c
+          blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
           "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/ni06_t2_controller.py" "$code/ni06_integrated.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
           (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
           mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
-          "$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated"
+          generated="$("$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated")"
+          printf '%s\n' "$generated"
+          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_SETTLEMENT_CONTROLS_PASS 10')" = 1
+          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
           "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/ni06_integrated.py" | "$node" --input-type=module --check
           "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
           echo NI06_T2_GENERATED_PREFLIGHT_PASS
