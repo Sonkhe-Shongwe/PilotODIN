@@ -8,15 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  ni-a:
+  a06:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '42b390abaaea580bdbfecb5e4ed41bfaf61dc107' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): approved extended NI-A same-job build [SHEA-NI-A-SAME-JOB-BUILD-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '33906126b93c604cb79990ac74b440d633464b86' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A06 hosted fixture compatibility [SHEA-NI-A-A06-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
-    env:
-      SHEA_SCOPE: 'SHEA-NI-A-SAME-JOB-BUILD-20261207'
+    timeout-minutes: 25
     steps:
-      - name: Exact source, managed runtime, private same-job build and live report witness
+      - name: Exact integrated A06 hosted fixture boundary
         shell: bash
         run: |
           set -euo pipefail
@@ -28,7 +26,7 @@ jobs:
           test "$(id -u)" != 0
           test "${ImageVersion:-UNKNOWN}" = '20261129.29.1'
           unset GH_TOKEN GITHUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
-          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
           export PATH=/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/node/22.23.5/x64/bin:/usr/local/bin:/usr/bin:/bin
           python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
           node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
@@ -37,12 +35,14 @@ jobs:
           verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
           verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
           verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          for name in shea-ni-a-source shea-ni-a-harness shea-ni-a-qa shea-ni-a-work; do
+          for name in shea-a06-work shea-a06-harness shea-a06-qa; do
             test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
           done
-          echo "SHEA_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion scope=$SHEA_SCOPE"
+          scratch="$RUNNER_TEMP/shea-a06-work"
+          mkdir -m 700 "$scratch"
+          echo "A06_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion"
           checkout() {
-            local dir="$RUNNER_TEMP/$1" commit="$2" tree="$3"
+            local dir="$1" commit="$2" tree="$3"
             mkdir -m 700 "$dir"
             "$git" -C "$dir" init --quiet
             "$git" -C "$dir" config --local core.autocrlf false
@@ -51,27 +51,16 @@ jobs:
             test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
             test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
             test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
-            echo "SHEA_CHECKOUT $1 $commit $tree"
+            echo "A06_CHECKOUT $commit $tree"
           }
-          checkout shea-ni-a-source 65b1893a920e9e4dd4db4bfea82aaa073606f326 1ac3cd5f164a21a28b66c580b53a86914c569c4f
-          checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa 2c386c71cfbc3641a1bd2124dd68602bf1afa78e 4321fe2fd8a8403e9ccb734da157127083ea2d14
-          q="$RUNNER_TEMP/shea-ni-a-qa"
-          code="$q/qa/hosted_engineering"
-          catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
-          fixture="$q/tools/qa/test_saved_chart.py"
-          blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/shea_ni_a_same_job.py" 35b81e44edb7088aac3da64f7db2e89bab015284
-          blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
-          blob "$code/shea_report_witness.cjs" 7706f1963b4c450245872f918876c81467609d92
-          blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
-          blob "$code/test_shea_report_witness.cjs" d1e111378eebe77e2164990df7144cee1f70e7de
-          blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          blob "$fixture" b2c38ddaa45afdac007d519f4587f33e2276de9f
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/shea_ni_a_same_job.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
-          (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
-          "$node" --test "$code/test_shea_report_witness.cjs"
-          echo SHEA_PURE_PREFLIGHT_PASS
-          "$python" -B "$code/shea_ni_a_same_job.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$fixture"
-          test ! -e "$RUNNER_TEMP/shea-ni-a-work"
-          echo SHEA_ACTIVATION_COMPLETE
+          checkout "$scratch/app" 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
+          checkout "$RUNNER_TEMP/shea-a06-harness" da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
+          checkout "$RUNNER_TEMP/shea-a06-qa" 87b27b11408d854efdd154d2fe29272649ed6588 4ef9febf432be83902f864349c7a774da3450a02
+          code="$RUNNER_TEMP/shea-a06-qa/qa/hosted_engineering"
+          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.py")" = '578e6fffe52d38ebfefef3e5aa2781b28999937e'
+          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.mjs")" = 'c249a94336560fa8d8c680a7bfa58f0e94ed4ff7'
+          "$python" -I -B -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec")' "$code/shea_ni_a_a06.py"
+          "$node" --check "$code/shea_ni_a_a06.mjs"
+          "$python" -B "$code/shea_ni_a_a06.py" "$scratch" "$RUNNER_TEMP/shea-a06-harness" "$RUNNER_TEMP/shea-a06-qa"
+          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); assert r.is_absolute(); p=r/"shea-a06-work"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
+          echo A06_ACTIVATION_COMPLETE OWNED_SCRATCH_REMOVED
