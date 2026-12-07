@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "id": "SHEA-NI-A-A06-20261207",
+  "id": "SHEA-NI-A-A06-R2-20261207",
   "source": "500c197559dd8caceb278ac6250e085ba55c2113",
   "tree": "09595c8ce9cea43724ff5f3042751fe13b820fe9",
-  "qa": "87b27b11408d854efdd154d2fe29272649ed6588",
-  "qaTree": "4ef9febf432be83902f864349c7a774da3450a02",
-  "parent": "33906126b93c604cb79990ac74b440d633464b86",
-  "scope": "Actual hosted fixture Vite/request guard with inert route; 30 exact reviewed npm packages only; no Python packages/browser/model/desktop/full factory.",
+  "qa": "9e17a6baf60b6541e23701796cce2a67ce442a36",
+  "qaTree": "3dac7e59d3ea15c13b044b9bb42ea4e8905fe59d",
+  "parent": "4474c5da15480264387f2fd7ed24fddbfae01258",
+  "scope": "Corrected A06 QA observability only; original eight HTTP expectations; compile and independent 22 marker-filter controls; unchanged exact 30 reviewed npm inputs, actual hosted Vite/RequestGuard inert route. No browser/native/full factory.",
   "minutes": 25,
   "image": "20261129.29.1",
   "attempt": 1
