@@ -8,74 +8,69 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  ni06_t2_r2:
+  ni_b_b0:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '69a670c7a25d5eb84b5037159a344ffcee9c18dc' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): approved NI-06 T2 settlement-corrected retest [NI06-RF-T2-R2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      SHEA_SCOPE: 'NI06-RF-T2-R2-20261207'
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'c16a9ce2a510bb3f8162a16dd69556f2a440474c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded NI-B B0 read-only Windows preflight [NI-B-B0-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: windows-2022
+    timeout-minutes: 5
     steps:
-      - name: Exact NI-06 T2 R2 settlement controls, fresh admission and independent R/F witness
-        shell: bash
+      - name: Read-only Windows feasibility inventory
+        shell: powershell
         run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          test "$RUNNER_OS" = Linux
-          test "$RUNNER_ARCH" = X64
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$GITHUB_REF_NAME" = qa/standing-hosted-engineering
-          test "$(id -u)" != 0
-          test "${ImageVersion:-UNKNOWN}" = '20261129.29.1'
-          unset GH_TOKEN GITHUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
-          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
-          export PATH=/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/node/22.23.5/x64/bin:/usr/local/bin:/usr/bin:/bin
-          python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
-          node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
-          git=/usr/bin/git
-          verify() { printf '%s  %s\n' "$2" "$1" | /usr/bin/sha256sum --check --status; }
-          verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
-          verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
-          verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          export SHEA_T2_DEADLINE="$("$python" -I -B -c 'import time; print(time.monotonic()+1320)')"
-          for name in shea-ni-a-source shea-ni-a-harness shea-ni-a-qa shea-ni-a-work ni06-generated; do
-            test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
-          done
-          echo "SHEA_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion scope=$SHEA_SCOPE"
-          checkout() {
-            local dir="$RUNNER_TEMP/$1" commit="$2" tree="$3"
-            mkdir -m 700 "$dir"
-            "$git" -C "$dir" init --quiet
-            "$git" -C "$dir" config --local core.autocrlf false
-            /usr/bin/timeout 90s "$git" -C "$dir" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$commit"
-            "$git" -C "$dir" checkout --quiet --detach FETCH_HEAD
-            test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
-            test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
-            test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
-            echo "SHEA_CHECKOUT $1 $commit $tree"
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REF_NAME -cne 'qa/standing-hosted-engineering') { throw 'Runner admission refused' }
+          function Emit($name, $value) {
+            Write-Output ('B0 ' + $name + ' ' + (ConvertTo-Json -InputObject $value -Depth 5 -Compress))
           }
-          checkout shea-ni-a-source 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
-          checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa 310cce2a47dea9d24b269bbb8584c56ca84840ef f203f270450437c7a64267f2835287be02a6af2b
-          q="$RUNNER_TEMP/shea-ni-a-qa"
-          code="$q/qa/hosted_engineering"
-          catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
-          blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/ni06_t2_controller.py" 6d960bec4e6815c7a7a1744a511dd4c41bf4469c
-          blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
-          blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
-          blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
-          blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/ni06_t2_controller.py" "$code/ni06_integrated.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
-          (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
-          mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
-          generated="$("$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated")"
-          printf '%s\n' "$generated"
-          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_SETTLEMENT_CONTROLS_PASS 10')" = 1
-          test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
-          "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/ni06_integrated.py" | "$node" --input-type=module --check
-          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
-          echo NI06_T2_GENERATED_PREFLIGHT_PASS
-          "$python" -B "$code/ni06_t2_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/ni06_integrated.py"
-          test ! -e "$RUNNER_TEMP/shea-ni-a-work"
-          echo NI06_T2_ACTIVATION_COMPLETE
+          function Observe($name, [scriptblock]$query) {
+            try { Emit $name @{status='OBSERVED'; value=(& $query)} }
+            catch { Emit $name @{status='UNAVAILABLE'; error_type=$_.Exception.GetType().Name} }
+          }
+          Emit 'IDENTITY' @{scope='NI-B-B0-20261207'; sha=$env:GITHUB_SHA; run=$env:GITHUB_RUN_ID; image=$env:ImageVersion; image_os=$env:ImageOS; attempt=$env:GITHUB_RUN_ATTEMPT}
+          Observe 'PLATFORM' {
+            $os=Get-CimInstance Win32_OperatingSystem
+            $cs=Get-CimInstance Win32_ComputerSystem
+            @{caption=$os.Caption; build=$os.BuildNumber; version=$os.Version; architecture=$os.OSArchitecture; ram_bytes=[long]$cs.TotalPhysicalMemory; available_kib=[long]$os.FreePhysicalMemory; logical_processors=$cs.NumberOfLogicalProcessors}
+          }
+          Observe 'TOKEN' {
+            $id=[Security.Principal.WindowsIdentity]::GetCurrent()
+            $p=[Security.Principal.WindowsPrincipal]::new($id)
+            @{admin_role=$p.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator); authenticated=$id.IsAuthenticated; system=$id.IsSystem; sid_present=($null -ne $id.User); account_count=@(Get-LocalUser).Count; enabled_non_builtin_candidates=@(Get-LocalUser | Where-Object { $_.Enabled -and $_.SID.Value -notmatch '-(500|501|503|504)$' }).Count}
+          }
+          Observe 'FIREWALL_CMDLETS' {
+            $cmd=Get-Command New-NetFirewallRule -ErrorAction Stop
+            @{local_user=$cmd.Parameters.ContainsKey('LocalUser'); program=$cmd.Parameters.ContainsKey('Program'); remote_address=$cmd.Parameters.ContainsKey('RemoteAddress'); remote_port=$cmd.Parameters.ContainsKey('RemotePort'); protocol=$cmd.Parameters.ContainsKey('Protocol'); policy_store=$cmd.Parameters.ContainsKey('PolicyStore'); active_profile_query=($null -ne (Get-Command Get-NetFirewallProfile))}
+          }
+          function Profiles {
+            @(Get-NetFirewallProfile -PolicyStore ActiveStore | Sort-Object Name | ForEach-Object {
+              @{name=[string]$_.Name; enabled=[string]$_.Enabled; default_inbound=[string]$_.DefaultInboundAction; default_outbound=[string]$_.DefaultOutboundAction; allow_local_rules=[string]$_.AllowLocalFirewallRules; allow_local_ipsec=[string]$_.AllowLocalIPsecRules}
+            })
+          }
+          Observe 'PROFILES_BEFORE' { Profiles }
+          Observe 'SERVICES' {
+            @(Get-Service -Name BFE,MpsSvc,Dnscache | Sort-Object Name | ForEach-Object { @{name=$_.Name; status=[string]$_.Status; start_type=[string]$_.StartType} })
+          }
+          Observe 'ACTIVE_RULES' {
+            $rules=@(Get-NetFirewallRule -PolicyStore ActiveStore -Enabled True)
+            @{count=$rules.Count; outbound_block_count=@($rules | Where-Object {$_.Direction -eq 'Outbound' -and $_.Action -eq 'Block'}).Count}
+          }
+          Observe 'TELEMETRY' {
+            $names=@('Security','Microsoft-Windows-Sysmon/Operational','Microsoft-Windows-DNS-Client/Operational','Microsoft-Windows-Windows Firewall With Advanced Security/Firewall')
+            @(foreach($n in $names) {
+              try { $log=Get-WinEvent -ListLog $n -ErrorAction Stop; @{channel=$n; available=$true; enabled=$log.IsEnabled} }
+              catch { @{channel=$n; available=$false} }
+            })
+          }
+          Observe 'RUNTIME_PRESENCE' {
+            $edge=Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'
+            $chrome=Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe'
+            $wv=Join-Path ${env:ProgramFiles(x86)} 'Microsoft\EdgeWebView\Application'
+            @{python_command=($null -ne (Get-Command python.exe -ErrorAction SilentlyContinue)); node_command=($null -ne (Get-Command node.exe -ErrorAction SilentlyContinue)); edge_present=(Test-Path -LiteralPath $edge -PathType Leaf); chrome_present=(Test-Path -LiteralPath $chrome -PathType Leaf); webview_directory_present=(Test-Path -LiteralPath $wv -PathType Container)}
+          }
+          Observe 'LOOPBACK' {
+            $l=@(Get-NetTCPConnection -State Listen)
+            @{ipv4_loopback_listeners=@($l | Where-Object {$_.LocalAddress -eq '127.0.0.1'}).Count; ipv6_loopback_listeners=@($l | Where-Object {$_.LocalAddress -eq '::1'}).Count; candidate_ports_busy=@($l | Where-Object {$_.LocalPort -in 5173,8000}).Count; proxy_env_present=([bool]($env:HTTP_PROXY -or $env:HTTPS_PROXY -or $env:ALL_PROXY))}
+          }
+          Observe 'PROFILES_AFTER' { Profiles }
+          Emit 'BOUNDARY' @{account_created=$false; firewall_modified=$false; audit_policy_changed=$false; product_launched=$false; dependency_acquired=$false; external_probe=$false; dedicated_identity_tested=$false; delegated_dns_tested=$false; loopback_relay_tested=$false; physical_acceptance=$false}
+          Write-Output 'NI_B_B0_INVENTORY_COMPLETE_NOT_ENFORCEMENT'
