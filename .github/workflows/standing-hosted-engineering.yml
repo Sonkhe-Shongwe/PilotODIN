@@ -8,15 +8,15 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m3_consolidated:
+  m3_graphical:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'da05166c1db574820b4d365e2977430828e78302' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: consolidated M3 functional verification [M3-CONSOLIDATED-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '213a5fd254e16314b55673ebbae6d876862a0e86' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M3-G graphical synthetic witness [M3-G-R2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'M3-CONSOLIDATED-20261207'
+      SHEA_SCOPE: 'M3-G-R2-20261207'
     steps:
-      - name: Exact M3 consolidated synthetic functional verification
+      - name: Exact M3-G sandboxed graphical synthetic verification
         shell: bash
         run: |
           set -euo pipefail
@@ -54,30 +54,27 @@ jobs:
             test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
             echo "SHEA_CHECKOUT $1 $commit $tree"
           }
-          checkout shea-ni-a-source 0e39cde9ed6db6e025a9df7dc890d59fcf87771e b55e2e66fb5e51b3a1a7130517add60e44e75214
+          checkout shea-ni-a-source 649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9 67d78883f8dcf7261ab0af6e09b3a2599edcb57e
           checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa 62786d42a599f40ab719d29e428e3b6ed121e27d b99d85b7fd5a75b858ffc0072d80c879f42a8b3a
+          checkout shea-ni-a-qa 439c6b671a0433ffba1bc161e02b7d3acf60bd4b 4c5084b4f8a0d5d0c6ce36f027c077820213b002
           q="$RUNNER_TEMP/shea-ni-a-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/m3_consolidated_controller.py" 4a08f796462506cbba36a7f55a58bc62cf266b8f
+          blob "$code/m3g_controller.py" 36411d21aee48a41190bd4e6a75fb9f786b9ae0d
+          blob "$code/m3g_lifecycle.py" 486bd6ae12cf942ff9944b0c3d7000b933cf5faf
+          blob "$code/m3g_graphical.cjs" 8f95a88c6f868a4298a844a62323ade4fbc54a1a
           blob "$code/m3_consolidated_lifecycle.py" a06488ea01a6f29ff1f8fc823d059fba321c6415
-          blob "$code/test_m3_txn_regression.py" be36a48dcbba8affcacff168be7400a27f9a7019
           blob "$RUNNER_TEMP/shea-ni-a-source/backend/storage.py" 61049e07ef7bf424c4804f48114b6b5ca8e10081
           blob "$code/m3_synthetic_fixtures.json" 7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256
-          blob "$code/m3_r2_diagnostics.py" c28fc880948ab88dfb2d510c8079deee0c0b3218
-          blob "$code/test_m3_r2_diagnostics.py" e18b5519937a4e307d856ee5a7a350a14ae6b7ca
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m3_consolidated_controller.py" "$code/m3_consolidated_lifecycle.py" "$code/m3_r2_diagnostics.py" "$code/test_m3_r2_diagnostics.py" "$code/shea_admission.py" "$code/test_shea_admission.py" "$code/test_m3_txn_regression.py" "$RUNNER_TEMP/shea-ni-a-source/backend/storage.py"
-          echo M3_TXN_COMPILE_PASS_8
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m3g_controller.py" "$code/m3g_lifecycle.py" "$code/m3_consolidated_lifecycle.py" "$code/shea_admission.py"
+          "$node" --check "$code/m3g_graphical.cjs"
           (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
-          (cd "$code" && "$python" -B -m unittest -q test_m3_r2_diagnostics.py)
-          echo M3_TXN_DIAGNOSTIC_UNIT_TESTS_PASS_12
-          echo M3_PRIOR_DIRECT_REGRESSION_10_OF_10_RETAINED_NOT_REEXECUTED
-          # Reuse the retained, exact NI-06 generated settlement/admission controls; no old activation.
+          echo M3G_SOURCE_PREFLIGHT_PASS
+          # Retained generated settlement/admission controls, not prior activation.
           blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
           mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
           generated="$("$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated")"
@@ -86,7 +83,7 @@ jobs:
           test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
           "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
           "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/m3_consolidated_lifecycle.py" | "$node" --input-type=module --check
-          echo M3_TXN_GENERATED_PREFLIGHT_PASS
-          "$python" -B "$code/m3_consolidated_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m3_consolidated_lifecycle.py"
+          echo M3G_GENERATED_PREFLIGHT_PASS
+          "$python" -B "$code/m3g_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m3g_lifecycle.py"
           test ! -e "$RUNNER_TEMP/shea-ni-a-work"
-          echo M3_TXN_ACTIVATION_COMPLETE
+          echo M3G_ACTIVATION_COMPLETE
