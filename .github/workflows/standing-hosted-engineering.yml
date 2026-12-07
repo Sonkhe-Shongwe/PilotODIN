@@ -8,13 +8,15 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  ni06_readiness:
+  ni06_t2:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'e24f1dd071bc5799a7345bd63bda25aefd71ee79' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): NI-06 generated readiness controls [NI06-RF-PREFLIGHT-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '109d2595129716a111069ba06eff8d4d400f84b9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): approved NI-06 T2 full-stack verification [NI06-RF-T2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 25
+    env:
+      SHEA_SCOPE: 'NI06-RF-T2-20261207'
     steps:
-      - name: Exact NI-06 generated readiness and catalogue checks
+      - name: Exact NI-06 T2 source, fresh private build and independent R/F witness
         shell: bash
         run: |
           set -euo pipefail
@@ -26,7 +28,7 @@ jobs:
           test "$(id -u)" != 0
           test "${ImageVersion:-UNKNOWN}" = '20261129.29.1'
           unset GH_TOKEN GITHUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
-          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
           export PATH=/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/node/22.23.5/x64/bin:/usr/local/bin:/usr/bin:/bin
           python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
           node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
@@ -35,61 +37,42 @@ jobs:
           verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
           verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
           verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          verify /usr/bin/curl 1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60
-          verify /opt/hostedtoolcache/node/22.23.5/x64/lib/node_modules/npm/bin/npm-cli.js 8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7
-          scratch="$RUNNER_TEMP/ni06-readiness"
-          test ! -e "$scratch" && test ! -L "$scratch"
-          mkdir -m 700 "$scratch"
-          "$git" -C "$scratch" init --quiet
-          "$git" -C "$scratch" config --local core.autocrlf false
-          /usr/bin/timeout 90s "$git" -C "$scratch" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 0ce8e3d6daf03d18fc062a3c3ae586a1a27e4675
-          "$git" -C "$scratch" checkout --quiet --detach FETCH_HEAD
-          test "$("$git" -C "$scratch" rev-parse HEAD)" = '0ce8e3d6daf03d18fc062a3c3ae586a1a27e4675'
-          test "$("$git" -C "$scratch" rev-parse 'HEAD^{tree}')" = 'dc4575e9a9a7e398b3780ce7be1ff0571cbafec7'
-          test -z "$("$git" -C "$scratch" status --porcelain --untracked-files=all --ignored)"
-          cd "$scratch"
-          test "$("$git" hash-object --no-filters qa/hosted_engineering/ni06_integrated.py)" = '322979a78daece6812ec0fd4df1961109e6f0be7'
-          test "$("$git" hash-object --no-filters docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json)" = 'a273be4fe8e9e042c69e9258e472265c6f48dd0d'
-          test "$("$git" hash-object --no-filters backend/locks/linux-x64-cp311-source-test.txt)" = '736a27560eccd492d817ccf26c56d3f0836c6ee4'
-          test "$("$git" hash-object --no-filters frontend/package-lock.json)" = '5ee5736f9672e117c981b97446376cfb907d27c6'
-          mkdir -m 700 "$scratch/generated"
-          "$python" -I -B -c 'import pathlib; p=pathlib.Path("qa/hosted_engineering/ni06_integrated.py"); compile(p.read_bytes(),str(p),"exec")'
-          "$python" -I -B qa/hosted_engineering/ni06_integrated.py --self-test "$scratch/generated"
-          "$python" -I -B -c 'import ast,pathlib; t=ast.parse(pathlib.Path("qa/hosted_engineering/ni06_integrated.py").read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' | "$node" --input-type=module --check
-          "$python" -I -B - <<'PY'
-          import hashlib,json,pathlib,re,sqlite3,sys
-          root=pathlib.Path.cwd()
-          cat=json.loads((root/"docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json").read_bytes())
-          lock=(root/"backend/locks/linux-x64-cp311-source-test.txt").read_text()
-          npm=json.loads((root/"frontend/package-lock.json").read_bytes())["packages"]
-          wheels=[x for x in cat["packages"] if x["kind"]=="wheel"]
-          js=[x for x in cat["packages"] if x["kind"]=="npm"]
-          pip=[x for x in cat["packages"] if x["kind"]=="pip"]
-          assert len(wheels)==49 and len(js)==30 and len(pip)==1
-          expected={}
-          for line in lock.splitlines():
-              if not re.match(r"^[A-Za-z]",line):continue
-              m=re.fullmatch(r"([a-zA-Z0-9_.-]+)(?:\[[a-zA-Z0-9_,.-]+\])?==(\S+) --hash=sha256:([a-f0-9]{64})",line.strip())
-              assert m
-              name=re.sub(r"[-_.]+","-",m[1]).lower()
-              assert name not in expected
-              expected[name]=(m[2],m[3])
-          actual={re.sub(r"[-_.]+","-",x["name"]).lower():(x["version"],x["sha256"]) for x in wheels}
-          assert expected==actual and len(actual)==49
-          assert all(npm[x["id"]]["integrity"]==x["integrity"] and npm[x["id"]]["resolved"]==x["url"] for x in js)
-          assert all(all(x["review"][k]=="REVIEWED" for k in ("use","security","licence_use")) for x in cat["packages"])
-          assert sum(x["bytes"] for x in cat["packages"])==136069606
-          assert next(x for x in wheels if x["name"]=="pillow")["sha256"]=="1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d"
-          print("NI06_CATALOGUE_DEFINITIONS_MATCH 49 30 1 136069606")
-          print("NI06_MANAGED_INPUTS_MATCH 5")
-          assert sys.version_info[:3]==(3,11,18)
-          with sqlite3.connect(":memory:") as c: assert c.execute("select 1").fetchone()==(1,)
-          libs=sorted({line.split()[-1] for line in pathlib.Path("/proc/self/maps").read_text().splitlines() if "/libsqlite3.so." in line and line.split()[-1].startswith("/")})
-          assert len(libs)==1
-          lib=pathlib.Path(libs[0])
-          print("NI06_SQLITE_OBSERVED",sqlite3.sqlite_version,hashlib.sha256(lib.read_bytes()).hexdigest(),"GENERATED_ONLY")
-          print("NI06_PILLOW_BYTES_NOT_ADMITTED")
-          PY
-          cd "$RUNNER_TEMP"
-          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-readiness"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
-          echo NI06_READINESS_COMPLETE OWNED_SCRATCH_REMOVED NO_FULL_STACK
+          export SHEA_T2_DEADLINE="$("$python" -I -B -c 'import time; print(time.monotonic()+1320)')"
+          for name in shea-ni-a-source shea-ni-a-harness shea-ni-a-qa shea-ni-a-work ni06-generated; do
+            test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
+          done
+          echo "SHEA_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion scope=$SHEA_SCOPE"
+          checkout() {
+            local dir="$RUNNER_TEMP/$1" commit="$2" tree="$3"
+            mkdir -m 700 "$dir"
+            "$git" -C "$dir" init --quiet
+            "$git" -C "$dir" config --local core.autocrlf false
+            /usr/bin/timeout 90s "$git" -C "$dir" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$commit"
+            "$git" -C "$dir" checkout --quiet --detach FETCH_HEAD
+            test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
+            test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
+            test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
+            echo "SHEA_CHECKOUT $1 $commit $tree"
+          }
+          checkout shea-ni-a-source 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
+          checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
+          checkout shea-ni-a-qa c6b92a7aa5b9d3c0cc4c45dcdf8de7d130e94058 953e763094df7290eca6ca9abea2bfb6f2838acc
+          q="$RUNNER_TEMP/shea-ni-a-qa"
+          code="$q/qa/hosted_engineering"
+          catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
+          blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
+          blob "$code/ni06_t2_controller.py" bade9277a234c4af8db172c531db09392ecdd2f7
+          blob "$code/ni06_integrated.py" ccd01941471a03359bedcf4fb468f491e9d75194
+          blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
+          blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
+          blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/ni06_t2_controller.py" "$code/ni06_integrated.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
+          (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
+          mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
+          "$python" -I -B "$code/ni06_integrated.py" --self-test "$RUNNER_TEMP/ni06-generated"
+          "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/ni06_integrated.py" | "$node" --input-type=module --check
+          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
+          echo NI06_T2_GENERATED_PREFLIGHT_PASS
+          "$python" -B "$code/ni06_t2_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/ni06_integrated.py"
+          test ! -e "$RUNNER_TEMP/shea-ni-a-work"
+          echo NI06_T2_ACTIVATION_COMPLETE
