@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "id": "SHEA-NI-A-A06-R2-20261207",
+  "id": "SHEA-NI-A-A06-R3-20261207",
   "source": "500c197559dd8caceb278ac6250e085ba55c2113",
   "tree": "09595c8ce9cea43724ff5f3042751fe13b820fe9",
-  "qa": "9e17a6baf60b6541e23701796cce2a67ce442a36",
-  "qaTree": "3dac7e59d3ea15c13b044b9bb42ea4e8905fe59d",
-  "parent": "4474c5da15480264387f2fd7ed24fddbfae01258",
-  "scope": "Corrected A06 QA observability only; original eight HTTP expectations; compile and independent 22 marker-filter controls; unchanged exact 30 reviewed npm inputs, actual hosted Vite/RequestGuard inert route. No browser/native/full factory.",
+  "qa": "85a3f5b2fb491a2a3c9eaf8f15f35551b88abf8e",
+  "qaTree": "3f9e983cc4b9a771b508074c9f8ec6a6fc9ba5be",
+  "parent": "ba76afd24a26ecb9e452f34ac4c5e8d69cfabf13",
+  "scope": "A06 targeted bounded Vite request-idle and shutdown correction; original eight HTTP expectations; compile, 26 marker and three timer controls; unchanged exact 30 reviewed npm inputs; no browser/native/full factory.",
   "minutes": 25,
   "image": "20261129.29.1",
   "attempt": 1

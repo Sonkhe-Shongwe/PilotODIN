@@ -10,7 +10,7 @@ concurrency:
 jobs:
   a06:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '4474c5da15480264387f2fd7ed24fddbfae01258' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A06 corrected diagnostic witness [SHEA-NI-A-A06-R2-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'ba76afd24a26ecb9e452f34ac4c5e8d69cfabf13' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A06 bounded shutdown witness [SHEA-NI-A-A06-R3-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -55,10 +55,10 @@ jobs:
           }
           checkout "$scratch/app" 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
           checkout "$RUNNER_TEMP/shea-a06-harness" da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout "$RUNNER_TEMP/shea-a06-qa" 9e17a6baf60b6541e23701796cce2a67ce442a36 3dac7e59d3ea15c13b044b9bb42ea4e8905fe59d
+          checkout "$RUNNER_TEMP/shea-a06-qa" 85a3f5b2fb491a2a3c9eaf8f15f35551b88abf8e 3f9e983cc4b9a771b508074c9f8ec6a6fc9ba5be
           code="$RUNNER_TEMP/shea-a06-qa/qa/hosted_engineering"
-          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.py")" = 'f77845ba5ea61efae23a231348932c24cfc1e367'
-          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.mjs")" = 'af7d505f0e884dc30544bff17ce26ea1ffbc0d7f'
+          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.py")" = 'a739b51e20fbdb7d60c9f10d939d2e8144925e6c'
+          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.mjs")" = 'bcb60a2503059f64ab1ecdb051c069343c47129d'
           "$python" -I -B -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec")' "$code/shea_ni_a_a06.py"
           "$node" --check "$code/shea_ni_a_a06.mjs"
           "$python" -I -B - "$code/shea_ni_a_a06.py" <<'PY'
@@ -67,13 +67,26 @@ jobs:
           patterns = [n.value for n in ast.walk(source) if isinstance(n, ast.Constant) and isinstance(n.value, bytes) and n.value.startswith(b'A06_(?:STAGE')]
           assert len(patterns) == 2
           failure = next(p for p in patterns if b'FAILURE' in p)
-          success = next(p for p in patterns if b'HOSTED_FRONTDOOR_PASS' in p)
-          positives = [(failure,b'A06_STAGE VITE_LISTEN'),(failure,b'A06_FAILURE MAIN_TSX ASSERTION'),(failure,b'A06_HTTP_STATUS MAIN_TSX 500'),(success,b'A06_HOSTED_FRONTDOOR_PASS 8'),(success,b'A06_VITE_SETTLED'),(success,b'A06_HTTP_STATUS VALID_MARKER 200')]
+          success = next(p for p in patterns if b'FAILURE' not in p)
+          positives = [(failure,b'A06_STAGE VITE_LISTEN'),(failure,b'A06_FAILURE MAIN_TSX ASSERTION'),(failure,b'A06_HTTP_STATUS MAIN_TSX 500'),(success,b'A06_HOSTED_FRONTDOOR_PASS 8'),(success,b'A06_VITE_SETTLED'),(success,b'A06_HTTP_STATUS VALID_MARKER 200'),(failure,b'A06_HOSTED_FRONTDOOR_PASS 8'),(failure,b'A06_VITE_REQUEST_IDLE_PASS'),(success,b'A06_VITE_REQUEST_IDLE_PASS'),(failure,b'A06_VITE_SETTLED')]
           negatives = [b'Traceback (most recent call last):',b'A06_STAGE /private/path',b'A06_FAILURE MAIN_TSX arbitrary message',b'A06_HTTP_STATUS MAIN_TSX 500 payload',b'A06_STAGE '+b'A'*64,b'A06_STAGE X\x1b[0m',b'A06_STAGE X\rsecret',b'Error: capability='+b'a'*64]
           assert all(re.fullmatch(p,v) for p,v in positives)
           assert all(not re.fullmatch(p,v) for p in patterns for v in negatives)
-          print('A06_MARKER_FILTER_CONTROLS_PASS 22')
+          print('A06_MARKER_FILTER_CONTROLS_PASS 26')
           PY
+          "$node" --input-type=module - "$code/shea_ni_a_a06.mjs" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import vm from 'node:vm';
+          const src=readFileSync(process.argv[2],'utf8');
+          const start=src.indexOf('async function bounded('), end=src.indexOf('const failure=',start);
+          assert.ok(start>=0 && end>start);
+          const bounded=vm.runInNewContext(src.slice(start,end)+';bounded',{setTimeout,clearTimeout,Promise,Error});
+          assert.equal(await bounded(Promise.resolve(42),100),42);
+          await assert.rejects(bounded(Promise.reject(Error('TEST_REJECT')),100),/TEST_REJECT/);
+          await assert.rejects(bounded(new Promise(()=>{}),20),/QA_DEADLINE/);
+          console.log('A06_BOUNDED_TIMER_CONTROLS_PASS 3');
+          JS
           "$python" -B "$code/shea_ni_a_a06.py" "$scratch" "$RUNNER_TEMP/shea-a06-harness" "$RUNNER_TEMP/shea-a06-qa"
           "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); assert r.is_absolute(); p=r/"shea-a06-work"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
           echo A06_ACTIVATION_COMPLETE OWNED_SCRATCH_REMOVED
