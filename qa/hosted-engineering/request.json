@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "operation": "M3-G-R3-20261207",
+  "operation": "M2-G-20261207",
   "source_sha": "649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9",
   "source_tree": "67d78883f8dcf7261ab0af6e09b3a2599edcb57e",
-  "qa_sha": "4467cedddd6b2da38d2bff8e31ab49d3790e7016",
-  "qa_tree": "fb3e97893a3bdeb6a22c6e2d2129a5be79b7428d",
+  "qa_sha": "f2f20f892f01968640253b455266a9d8470104dd",
+  "qa_tree": "07bc6df9ca045b9a9ed1d0668efca3337c80b08b",
   "catalogue": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
-  "fixture": "7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256",
+  "fixture": "5fbfbefcd178f56f91c0a8a6f5022385e08bcdd23a329863ed71d3c0e6c492ee",
   "attempt": 1,
-  "fit_limit": 1,
-  "scope": "One corrective generated graphical target-review-to-evaluation witness, no model-provider calls or owner data. R0.",
-  "control_parent": "06ee85a0ac141acc0402a3ae7525a9a99f8c0ffe"
+  "fit_limit": 0,
+  "scope": "One synthetic graphical M2 quality preview/cancel/one correction/restore with independent custody; no model-provider calls, fits, or owner data. R0.",
+  "control_parent": "1999763dda81413c21c9ced9d11ce65e22626a5e"
 }
