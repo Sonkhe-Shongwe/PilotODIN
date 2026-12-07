@@ -4,6 +4,8 @@
 
 ## Functional delivery roadmap
 
+**PR-1 adopted 7 December 2026:** [owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#7-december-2026--owner-adopts-pr-1-directive-and-phase-rationalisation) adopts [exact PR1-A–F](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/ea88b05cfb7d401452e9ea2036760fee8469fc61/docs/PILOTODIN_DIRECTIVE_PHASE_RATIONALISATION_PROPOSED_2026-12-07.md) as governance and design only. Keep P0–P8 and original exit criteria; separate functional/source delivery from system-wide assurance without moving binding gates; retire obsolete routes, preserve evidence and require material reentry; specialise resource-efficient ODIN under original offline 8 GB/R0 and unchanged admission floors; consolidate native verification without weakening proof. A5 conditional procedure only: R06.1 remains OPEN/blocking, STRICT FAIL/UNKNOWN, 0/5; separate actual exception only after prospective safety passes and owner acceptance. No execution, acquisition, source change, credit, phase or release. Live state controls scope.
+
 Adopted 5 December 2026 as planning/reporting view only. [Owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery). Original P0–P8 order and Build E/F acceptance remain binding. Project-wide engineering held except exact live-state NI-A standing scope. M0 feasibility/acceptance exits remain blocked; scoped development does not bypass them. E2 must pass early within Build E before full integration, including real bundled AI, clean offline Windows and measured physical 8 GB behaviour. If these cannot coexist, return explicit product decision; no fake autonomy.
 
 | Milestone | Demonstrable outcome | Trace and current boundary |
