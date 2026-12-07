@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  a06:
+  a07_pure:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'ba76afd24a26ecb9e452f34ac4c5e8d69cfabf13' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A06 bounded shutdown witness [SHEA-NI-A-A06-R3-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '63a8f4e8250e2cf45913e6b54935183bf1cc0fa2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(shea): A07 pure preservation helper controls [SHEA-NI-A-A07-PREFLIGHT-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
-      - name: Exact integrated A06 hosted fixture boundary
+      - name: Exact A07 pure helper and disposable preservation lease
         shell: bash
         run: |
           set -euo pipefail
@@ -35,58 +35,69 @@ jobs:
           verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
           verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
           verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          for name in shea-a06-work shea-a06-harness shea-a06-qa; do
-            test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
-          done
-          scratch="$RUNNER_TEMP/shea-a06-work"
+          scratch="$RUNNER_TEMP/shea-a07-pure"
+          test ! -e "$scratch" && test ! -L "$scratch"
           mkdir -m 700 "$scratch"
-          echo "A06_ACTIVATION sha=$GITHUB_SHA run=$GITHUB_RUN_ID image=$ImageVersion"
-          checkout() {
-            local dir="$1" commit="$2" tree="$3"
-            mkdir -m 700 "$dir"
-            "$git" -C "$dir" init --quiet
-            "$git" -C "$dir" config --local core.autocrlf false
-            /usr/bin/timeout 90s "$git" -C "$dir" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$commit"
-            "$git" -C "$dir" checkout --quiet --detach FETCH_HEAD
-            test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
-            test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
-            test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
-            echo "A06_CHECKOUT $commit $tree"
-          }
-          checkout "$scratch/app" 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
-          checkout "$RUNNER_TEMP/shea-a06-harness" da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout "$RUNNER_TEMP/shea-a06-qa" 85a3f5b2fb491a2a3c9eaf8f15f35551b88abf8e 3f9e983cc4b9a771b508074c9f8ec6a6fc9ba5be
-          code="$RUNNER_TEMP/shea-a06-qa/qa/hosted_engineering"
-          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.py")" = 'a739b51e20fbdb7d60c9f10d939d2e8144925e6c'
-          test "$("$git" hash-object --no-filters "$code/shea_ni_a_a06.mjs")" = 'bcb60a2503059f64ab1ecdb051c069343c47129d'
-          "$python" -I -B -c 'import pathlib,sys; compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],"exec")' "$code/shea_ni_a_a06.py"
-          "$node" --check "$code/shea_ni_a_a06.mjs"
-          "$python" -I -B - "$code/shea_ni_a_a06.py" <<'PY'
-          import ast, pathlib, re, sys
-          source = ast.parse(pathlib.Path(sys.argv[1]).read_bytes())
-          patterns = [n.value for n in ast.walk(source) if isinstance(n, ast.Constant) and isinstance(n.value, bytes) and n.value.startswith(b'A06_(?:STAGE')]
-          assert len(patterns) == 2
-          failure = next(p for p in patterns if b'FAILURE' in p)
-          success = next(p for p in patterns if b'FAILURE' not in p)
-          positives = [(failure,b'A06_STAGE VITE_LISTEN'),(failure,b'A06_FAILURE MAIN_TSX ASSERTION'),(failure,b'A06_HTTP_STATUS MAIN_TSX 500'),(success,b'A06_HOSTED_FRONTDOOR_PASS 8'),(success,b'A06_VITE_SETTLED'),(success,b'A06_HTTP_STATUS VALID_MARKER 200'),(failure,b'A06_HOSTED_FRONTDOOR_PASS 8'),(failure,b'A06_VITE_REQUEST_IDLE_PASS'),(success,b'A06_VITE_REQUEST_IDLE_PASS'),(failure,b'A06_VITE_SETTLED')]
-          negatives = [b'Traceback (most recent call last):',b'A06_STAGE /private/path',b'A06_FAILURE MAIN_TSX arbitrary message',b'A06_HTTP_STATUS MAIN_TSX 500 payload',b'A06_STAGE '+b'A'*64,b'A06_STAGE X\x1b[0m',b'A06_STAGE X\rsecret',b'Error: capability='+b'a'*64]
-          assert all(re.fullmatch(p,v) for p,v in positives)
-          assert all(not re.fullmatch(p,v) for p in patterns for v in negatives)
-          print('A06_MARKER_FILTER_CONTROLS_PASS 26')
+          "$git" -C "$scratch" init --quiet
+          "$git" -C "$scratch" config --local core.autocrlf false
+          /usr/bin/timeout 90s "$git" -C "$scratch" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 11292da8923b726729455b0aef9ae6b3d65b7e2d
+          "$git" -C "$scratch" checkout --quiet --detach FETCH_HEAD
+          test "$("$git" -C "$scratch" rev-parse HEAD)" = '11292da8923b726729455b0aef9ae6b3d65b7e2d'
+          test "$("$git" -C "$scratch" rev-parse 'HEAD^{tree}')" = '72f08777a0a8f036792d6e40d1d520b420d4f87f'
+          test -z "$("$git" -C "$scratch" status --porcelain --untracked-files=all --ignored)"
+          cd "$scratch"
+          test "$("$git" hash-object --no-filters tools/ni_a_a07_connected.py)" = 'b6d39c893fc0c8edd3b20dcf862f8a591fa22708'
+          test "$("$git" hash-object --no-filters docs/fixtures/PilotODIN_M2_logistics.csv)" = 'f6eeaaa759d0d2ba9f037dffaf228ef2a17d8542'
+          test "$("$git" hash-object --no-filters backend/workspace_boundary.py)" = '8a2eacbf262fb2346e96c66b68e80dd035221870'
+          "$python" -I -B -c 'import pathlib; p=pathlib.Path("tools/ni_a_a07_connected.py"); compile(p.read_bytes(),str(p),"exec")'
+          "$python" -I -B - <<'PY'
+          import hashlib, pathlib, sqlite3, subprocess
+          pkg="libsqlite3-0:amd64"
+          ver=subprocess.check_output(["/usr/bin/dpkg-query","-W","-f="+chr(36)+"{Version}",pkg],text=True).strip()
+          assert ver=="3.45.1-1ubuntu2.11"
+          verified=subprocess.run(["/usr/bin/dpkg","-V",pkg],capture_output=True,check=True)
+          assert not verified.stdout and not verified.stderr
+          libs={pathlib.Path(line.split()[-1]).resolve() for line in pathlib.Path("/proc/self/maps").read_text().splitlines() if "/libsqlite3.so." in line}
+          assert len(libs)==1 and sqlite3.sqlite_version=="3.45.1"
+          library=next(iter(libs))
+          assert hashlib.sha256(library.read_bytes()).hexdigest()=="cd3e4e63e95dad04bbfb8e4ad5cc632eda97a8ed61bef8ab7fb945a5bf3e722a"
+          owner=subprocess.check_output(["/usr/bin/dpkg-query","-S",str(library)],text=True)
+          assert owner.startswith(pkg+":")
+          print("A07_SQLITE_GENERATED_ONLY_PIN_PASS")
           PY
-          "$node" --input-type=module - "$code/shea_ni_a_a06.mjs" <<'JS'
-          import assert from 'node:assert/strict';
-          import {readFileSync} from 'node:fs';
-          import vm from 'node:vm';
-          const src=readFileSync(process.argv[2],'utf8');
-          const start=src.indexOf('async function bounded('), end=src.indexOf('const failure=',start);
-          assert.ok(start>=0 && end>start);
-          const bounded=vm.runInNewContext(src.slice(start,end)+';bounded',{setTimeout,clearTimeout,Promise,Error});
-          assert.equal(await bounded(Promise.resolve(42),100),42);
-          await assert.rejects(bounded(Promise.reject(Error('TEST_REJECT')),100),/TEST_REJECT/);
-          await assert.rejects(bounded(new Promise(()=>{}),20),/QA_DEADLINE/);
-          console.log('A06_BOUNDED_TIMER_CONTROLS_PASS 3');
-          JS
-          "$python" -B "$code/shea_ni_a_a06.py" "$scratch" "$RUNNER_TEMP/shea-a06-harness" "$RUNNER_TEMP/shea-a06-qa"
-          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); assert r.is_absolute(); p=r/"shea-a06-work"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
-          echo A06_ACTIVATION_COMPLETE OWNED_SCRATCH_REMOVED
+          "$python" -I -B tools/ni_a_a07_connected.py --self-test
+          "$python" -I -B - <<'PY'
+          import pathlib, tempfile, sqlite3, runpy, sys, hashlib
+          sys.path.insert(0,str(pathlib.Path.cwd()))
+          from backend.workspace_boundary import existing_maintenance_workspace, WorkspaceBoundaryError
+          qa=runpy.run_path("tools/ni_a_a07_connected.py")
+          with tempfile.TemporaryDirectory(dir=pathlib.Path.cwd().parent) as tmp:
+              home=pathlib.Path(tmp).resolve()
+              (home/".pilotodin-engine.lock").touch()
+              (home/"datasets").mkdir()
+              (home/"datasets"/"sample.csv").write_bytes(b"synthetic")
+              db=home/"pilotodin.sqlite3"
+              con=sqlite3.connect(db)
+              con.execute("CREATE TABLE projects (id TEXT, name TEXT)")
+              con.execute("INSERT INTO projects VALUES ('archived','unchanged')")
+              con.commit();con.close()
+              original=hashlib.sha256(db.read_bytes()).hexdigest()
+              before=qa["snapshot"](home)
+              after=qa["snapshot"](home,before)
+              assert before["files"]==after["files"] and not after["added"] and before["rows"]==1
+              assert hashlib.sha256(db.read_bytes()).hexdigest()==original
+              with existing_maintenance_workspace(str(home)):
+                  try: qa["snapshot"](home)
+                  except WorkspaceBoundaryError: pass
+                  else: raise AssertionError("BUSY_LEASE_ACCEPTED")
+              con=sqlite3.connect(db)
+              con.execute("UPDATE projects SET name='changed'")
+              con.commit();con.close()
+              try: qa["snapshot"](home,before)
+              except ValueError as e: assert str(e)=="PREEXISTING_DATABASE_ROW_CHANGED"
+              else: raise AssertionError("ROW_CHANGE_ACCEPTED")
+          print("A07_LEASE_SNAPSHOT_CONTROLS_PASS 3")
+          PY
+          cd "$RUNNER_TEMP"
+          "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"shea-a07-pure"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
+          echo A07_PURE_PREFLIGHT_COMPLETE OWNED_SCRATCH_REMOVED

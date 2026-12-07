@@ -1,13 +1,12 @@
 {
   "schema": 1,
-  "id": "SHEA-NI-A-A06-R3-20261207",
-  "source": "500c197559dd8caceb278ac6250e085ba55c2113",
-  "tree": "09595c8ce9cea43724ff5f3042751fe13b820fe9",
-  "qa": "85a3f5b2fb491a2a3c9eaf8f15f35551b88abf8e",
-  "qaTree": "3f9e983cc4b9a771b508074c9f8ec6a6fc9ba5be",
-  "parent": "ba76afd24a26ecb9e452f34ac4c5e8d69cfabf13",
-  "scope": "A06 targeted bounded Vite request-idle and shutdown correction; original eight HTTP expectations; compile, 26 marker and three timer controls; unchanged exact 30 reviewed npm inputs; no browser/native/full factory.",
-  "minutes": 25,
+  "id": "SHEA-NI-A-A07-PREFLIGHT-20261207",
+  "source": "11292da8923b726729455b0aef9ae6b3d65b7e2d",
+  "tree": "72f08777a0a8f036792d6e40d1d520b420d4f87f",
+  "parent": "63a8f4e8250e2cf45913e6b54935183bf1cc0fa2",
+  "helper": "b6d39c893fc0c8edd3b20dcf862f8a591fa22708",
+  "scope": "Pure standard-library A07 helper compile, generated 15 controls and three disposable existing-lease/read-only snapshot controls. No product launch, dependency acquisition or owner data.",
+  "minutes": 5,
   "image": "20261129.29.1",
   "attempt": 1
 }
