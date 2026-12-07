@@ -8,15 +8,15 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m3_lifecycle:
+  m3_r2_lifecycle:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '4bb3bdcd4af9539a3dd73fbf71a027830875406d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded M3 predictive modelling [M3-PREDICTIVE-MODELLING-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '896d39f90337467a62c589c3483ca497ce0a32ad' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded M3 R2 diagnostic-first verification [M3-R2-DIAGNOSTIC-FIRST-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'M3-PREDICTIVE-MODELLING-20261207'
+      SHEA_SCOPE: 'M3-R2-DIAGNOSTIC-FIRST-20261207'
     steps:
-      - name: Exact M3 synthetic modelling, fresh admission and independent verification
+      - name: Exact M3 R2 diagnostic-first synthetic verification
         shell: bash
         run: |
           set -euo pipefail
@@ -56,19 +56,24 @@ jobs:
           }
           checkout shea-ni-a-source 500c197559dd8caceb278ac6250e085ba55c2113 09595c8ce9cea43724ff5f3042751fe13b820fe9
           checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa a70d1299a328da3c67b9a36ce570dc98b212b60b 1365ea4d4ab0ac361a4ccd448468290c0d41af05
+          checkout shea-ni-a-qa d8ddeaf8489d72b72986449f6792bf5b5d998bc6 3f452d96074a42115a50a2d0b2e337cc9eb374e1
           q="$RUNNER_TEMP/shea-ni-a-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/m3_controller.py" 09b1a659a048ec61ae1198e4b1111fe18bb5a07f
-          blob "$code/m3_lifecycle.py" 0aa4f9869c84b0039015c42881aadcd6caa5f741
+          blob "$code/m3_r2_controller.py" e4a386d25dccdc50f73d635d19b7664081eb68af
+          blob "$code/m3_r2_lifecycle.py" c4a5aafeeee2a5fa2b502c8e0a0c0e3811050160
           blob "$code/m3_synthetic_fixtures.json" 7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256
+          blob "$code/m3_r2_diagnostics.py" c28fc880948ab88dfb2d510c8079deee0c0b3218
+          blob "$code/test_m3_r2_diagnostics.py" e18b5519937a4e307d856ee5a7a350a14ae6b7ca
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m3_controller.py" "$code/m3_lifecycle.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m3_r2_controller.py" "$code/m3_r2_lifecycle.py" "$code/m3_r2_diagnostics.py" "$code/test_m3_r2_diagnostics.py" "$code/shea_admission.py" "$code/test_shea_admission.py"
+          echo M3_R2_COMPILE_PASS_6
           (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
+          (cd "$code" && "$python" -B -m unittest -q test_m3_r2_diagnostics.py)
+          echo M3_R2_DIAGNOSTIC_UNIT_TESTS_PASS_12
           # Reuse the retained, exact NI-06 generated settlement/admission controls; no old activation.
           blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
           mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
@@ -76,9 +81,9 @@ jobs:
           printf '%s\n' "$generated"
           test "$(printf '%s\n' "$generated" | grep -cx 'NI06_SETTLEMENT_CONTROLS_PASS 10')" = 1
           test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
-          "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/m3_lifecycle.py" | "$node" --input-type=module --check
+          "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/m3_r2_lifecycle.py" | "$node" --input-type=module --check
           "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
-          echo M3_GENERATED_PREFLIGHT_PASS
-          "$python" -B "$code/m3_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m3_lifecycle.py"
+          echo M3_R2_GENERATED_PREFLIGHT_PASS
+          "$python" -B "$code/m3_r2_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m3_r2_lifecycle.py"
           test ! -e "$RUNNER_TEMP/shea-ni-a-work"
-          echo M3_ACTIVATION_COMPLETE
+          echo M3_R2_ACTIVATION_COMPLETE
