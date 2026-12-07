@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "id": "SHEA-NI-A-A08-PREFLIGHT-20261207",
-  "source": "477f2420c736a697c893858091b6cdc70ef02a08",
-  "tree": "ce1ae19c6fff453734fe93d9136933d15430417e",
-  "parent": "3349bba32e2358d46e2e634f491da41a50c46c15",
-  "helper": "3793ae0f5ebcaf34fcefc5364665876406db3450",
-  "scope": "Compile exact QA-only monitor, 12 pure parser/mode/ABI/preservation controls and four generated capture/launcher-selection/manifest controls; no Windows execution, product launch, dependencies or owner data.",
+  "id": "NI06-RF-PREFLIGHT-20261207",
+  "source": "0ce8e3d6daf03d18fc062a3c3ae586a1a27e4675",
+  "tree": "dc4575e9a9a7e398b3780ce7be1ff0571cbafec7",
+  "parent": "e24f1dd071bc5799a7345bd63bda25aefd71ee79",
+  "helper": "322979a78daece6812ec0fd4df1961109e6f0be7",
+  "scope": "Compile disarmed runner and JS, 24 generated controls, current image/managed tools and historical catalogue definition identity; no acquisition, product activation or acceptance.",
   "minutes": 5,
   "image": "20261129.29.1",
   "attempt": 1
