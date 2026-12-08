@@ -1,8 +1,8 @@
 {
-  "operation_id": "P4-M01-03-CPU-VECTOR-R1-20261208",
-  "development_head": "f9b3c3dfcde577e142c5b0ea4fd887128351cb4a",
-  "control_parent": "2d2c009876e487d8bb39e0863821d730fe78df94",
-  "scope": "Single owner-authorised static AVX/AVX2/FMA/F16C CPU profile alternative, exact D1 request, no original development/heldout/tools",
+  "operation_id": "P4-M01-03-CPU-VECTOR-R2-20261208",
+  "development_head": "e5d6ca2bd72f7a050844b6df330935d83cfdafa7",
+  "control_parent": "87902e47a685c251f6c77dac8993e9d608b2c12d",
+  "scope": "HELD preparation only until fresh owner approval. Same exact static vector profile and D1 request; correct reviewed archive-member closure only.",
   "source_candidate": "a3878243428fa9c559ea9a78f67551c66cf9982d",
   "r2_workflow": "69f0dc53bb5881b929bcdb0d90ab8ab14da9bcdb",
   "inputs": [
@@ -110,8 +110,8 @@
     "improved": 0
   },
   "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution",
-  "r1_workflow": "c27d5532ac5827bcb2e68f0ce7ad70ed59592975",
-  "correction": "CPU-gated vector kernels; identical D1 request hash/render/IDs; one generation only; original 60s and 2/2 settings unchanged; no retry.",
+  "r1_workflow": "8bc2b91b1c05f5c6a4543ea599ee04465951f7ba",
+  "correction": "Exact 18 family profile-specific link manifest, single tiled-kernel.cpp.obj addition verified against pinned upstream source and MIT notice; no waiver; exact tiled compiler flags, all original gates unchanged.",
   "upstream_slot_observability": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "server_context_blob": "7a234a6f543891de06fc01987baae963968334d5",
@@ -133,5 +133,18 @@
     "promptTokens": 253,
     "elapsedSeconds": 60.1068132,
     "diagnosticRun": 48090094765
+  },
+  "vector_link_delta": {
+    "archive": "ggml/src/ggml-cpu.a",
+    "baselineMembers": 10,
+    "expectedMembers": 11,
+    "added": [
+      "tiled-kernel.cpp.obj"
+    ],
+    "removed": [],
+    "source": "ggml/src/ggml-cpu/tiled/tiled-kernel.cpp",
+    "sourceBlob": "5819ac07ca31932c68b5117354817598a8e08009",
+    "licenseBlob": "e7dca554bcb802f98408383a864404e3aa4eacca",
+    "r1Run": 48096338700
   }
 }
