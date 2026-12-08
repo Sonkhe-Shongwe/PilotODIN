@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '727211590735f7be31816bf96ec31e9cc5cabdb5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build scalar tools [P4-M01-NATIVE-BUILD-R3-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '5145b2ff7800c5473952898499423bda33378ca2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build R4 verified harness [P4-M01-NATIVE-BUILD-R4-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -30,7 +30,7 @@ jobs:
           Require ($env:RUNNER_ENVIRONMENT -eq 'github-hosted' -and $env:RUNNER_OS -eq 'Windows' -and $env:RUNNER_ARCH -eq 'X64' -and $env:GITHUB_RUN_ATTEMPT -eq '1') 'HOST_PROFILE'
           foreach($n in @('DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH','GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','HUGGING_FACE_HUB_TOKEN','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','SSH_AUTH_SOCK')) { Remove-Item "Env:$n" -ErrorAction SilentlyContinue }
           $stage='host'
-          $docker=(Get-Command docker.exe -CommandType Application -ErrorAction Stop).Source
+          $docker=[string](Get-Command docker.exe -CommandType Application -ErrorAction Stop|Select-Object -First 1).Source
           $os=Get-CimInstance Win32_OperatingSystem
           $edition=[string]$os.Caption
           $licenses=@(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND LicenseStatus=1" | Where-Object { $_.Name -like 'Windows*' })
@@ -77,6 +77,7 @@ jobs:
           try{
             $stage='build_script'
             $code=@'
+          param([switch]$FixtureOnly)
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
           function Require([bool]$ok,[string]$why){if(!$ok){throw $why}}
@@ -93,6 +94,69 @@ jobs:
             Emit 'M01_BUILD_ISOLATION' @{when=$when;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}
             Require ($ips.Count -eq 0 -and $routes.Count -eq 0) 'OFFLINE_INTERVAL'
           }
+          function UnitEvidence([string]$json,[string]$sourceRoot){
+            # Separate assignment intentionally avoids legacy pipeline array wrapping.
+            $parsed=ConvertFrom-Json -InputObject $json -ErrorAction Stop
+            $type=if($null -eq $parsed){'null'}else{$parsed.GetType().FullName}
+            $rows=0;$reg=0;$dl=0;$bad=0;$invalid=0
+            $regPath=[IO.Path]::GetFullPath((Join-Path $sourceRoot 'ggml\src\ggml-backend-reg.cpp'))
+            $dlPath=[IO.Path]::GetFullPath((Join-Path $sourceRoot 'ggml\src\ggml-backend-dl.cpp'))
+            foreach($row in $parsed){
+              $rows++
+              if($null -eq $row -or $row.file -isnot [string] -or $row.command -isnot [string]){$invalid++;continue}
+              $path=$row.file.Replace('/','\')
+              if(-not [IO.Path]::IsPathRooted($path)){
+                if($row.directory -isnot [string]){$invalid++;continue}
+                $path=Join-Path ($row.directory.Replace('/','\')) $path
+              }
+              $path=[IO.Path]::GetFullPath($path)
+              if($path -ieq $regPath){$reg++}
+              elseif($path -ieq $dlPath){$dl++}
+              else{continue}
+              if($row.command -match '\bGGML_BACKEND_DL\b' -or $row.command -match '-march=native' -or $row.command -notmatch '(?:^|\s)"?-march=x86-64"?(?:\s|$)'){$bad++}
+            }
+            return [pscustomobject]@{rawType=$type;rows=$rows;reg=$reg;dl=$dl;badDefinitions=$bad;invalidRows=$invalid;valid=($reg -eq 1 -and $dl -eq 1 -and $bad -eq 0 -and $invalid -eq 0)}
+          }
+          function PEImports([string]$txt){
+            $names=[System.Collections.Generic.List[string]]::new()
+            foreach($m in [regex]::Matches($txt,'(?im)^\s*Name:\s+([^\s]+\.dll)\s*$')){$names.Add($m.Groups[1].Value.ToLowerInvariant())}
+            return ($names.ToArray()|Sort-Object -Unique)
+          }
+          function UnexpectedImports([string[]]$names){
+            foreach($name in $names){if($name -match '^(ggml|llama|libomp|libgcc|libstdc|libc\+\+|libunwind|libwinpthread|msvcp\d|vcruntime\d|msvcr\d)'){$name}}
+          }
+          function HarnessFixtures {
+            $src='C:\m01\src'
+            $a=@{file='C:/m01/src/ggml/src/ggml-backend-reg.cpp';command='clang++ -march=x86-64 -c reg.cpp'}
+            $b=@{file='ggml/src/ggml-backend-dl.cpp';directory='C:/m01/src';command='clang++ -march=x86-64 -c dl.cpp'}
+            $other=@{file='C:/m01/src/common/other.cpp';command='clang++ -march=x86-64 -c other.cpp'}
+            $wrong=@{file='C:/m01/src/other/ggml-backend-dl.cpp';command='clang++ -march=x86-64 -c wrong.cpp'}
+            $dynamic=@{file=$b.file;directory=$b.directory;command='clang++ -march=x86-64 -D"GGML_BACKEND_DL" -c dl.cpp'}
+            $native=@{file=$b.file;directory=$b.directory;command='clang++ -march=x86-64 -march=native -c dl.cpp'}
+            $missingArch=@{file=$b.file;directory=$b.directory;command='clang++ -c dl.cpp'}
+            $cases=@(
+              @{id='valid';rows=@($a,$b,$other);reg=1;dl=1;bad=0;valid=$true},
+              @{id='missing';rows=@($a,$other);reg=1;dl=0;bad=0;valid=$false},
+              @{id='duplicate';rows=@($a,$b,$b);reg=1;dl=2;bad=0;valid=$false},
+              @{id='wrong_path';rows=@($a,$wrong);reg=1;dl=0;bad=0;valid=$false},
+              @{id='dynamic';rows=@($a,$dynamic);reg=1;dl=1;bad=1;valid=$false},
+              @{id='native';rows=@($a,$native);reg=1;dl=1;bad=1;valid=$false},
+              @{id='missing_arch';rows=@($a,$missingArch);reg=1;dl=1;bad=1;valid=$false},
+              @{id='empty';rows=@();reg=0;dl=0;bad=0;valid=$false}
+            )
+            foreach($case in $cases){
+              $json=ConvertTo-Json -InputObject $case.rows -Depth 5 -Compress
+              $e=UnitEvidence $json $src
+              Require ($e.reg -eq $case.reg -and $e.dl -eq $case.dl -and $e.badDefinitions -eq $case.bad -and $e.valid -eq $case.valid -and $e.rows -eq $case.rows.Count) ('HARNESS_FIXTURE_'+$case.id)
+            }
+            $peText="Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)`nImport {`n  Name: KERNEL32.dll`n}`nImport {`n  Name: libc++.dll`n}"
+            $names=@(PEImports $peText)
+            $badNames=@(UnexpectedImports $names)
+            Require ($names.Count -eq 2 -and $names -contains 'kernel32.dll' -and $badNames.Count -eq 1 -and $badNames[0] -eq 'libc++.dll') 'HARNESS_PE_FIXTURE'
+            Emit 'M01_HARNESS_FIXTURES' @{passed=9;total=9;psVersion=$PSVersionTable.PSVersion.ToString();fixtureOnly=[bool]$FixtureOnly}
+          }
+          HarnessFixtures
+          if($FixtureOnly){exit 0}
           $stage='offline_pre'
           Offline 'before'
           $root='C:\m01'
@@ -161,17 +225,18 @@ jobs:
             'LLAMA_LLGUIDANCE=OFF'
           )
           $stage='configure'
-          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64','-DCMAKE_CXX_FLAGS=-march=x86-64','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
+          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64','-DCMAKE_CXX_FLAGS=-march=x86-64','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
           foreach($o in $opts){$args+=('-D'+$o)}
           Run $cmake $args
           $stage='configuration_verify'
           $cache=Get-Content -LiteralPath (Join-Path $build 'CMakeCache.txt') -Raw
           foreach($o in $opts){$k,$v=$o.Split('=',2);Require ($cache -match ('(?m)^'+[regex]::Escape($k)+':BOOL='+[regex]::Escape($v)+'\r?$')) ('CACHE_'+$k)}
-          $cmds=@(Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw|ConvertFrom-Json)
-          $patchCmd=@($cmds|Where-Object {$_.file -match 'ggml-backend-(reg|dl)\.cpp$'})
-          Require ($patchCmd.Count -eq 2) 'PATCH_COMPILE_UNITS'
-          foreach($c in $patchCmd){Require ($c.command -notmatch '(?:-D|/D)GGML_BACKEND_DL(?:=|\s|$)' -and $c.command -notmatch '-march=native' -and $c.command -match '-march=x86-64') 'STATIC_COMPILE_DEFINITIONS'}
-          Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=$patchCmd.Count;cpu='x86-64 generic';static=$true;openmp=$false;dynamicBackend=$false}
+          $e=UnitEvidence (Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw) $src
+          Emit 'M01_COMPILE_DATABASE' @{psVersion=$PSVersionTable.PSVersion.ToString();rawType=$e.rawType;rows=$e.rows;reg=$e.reg;dl=$e.dl;badDefinitions=$e.badDefinitions;invalidRows=$e.invalidRows}
+          Require ($e.reg -eq 1 -and $e.dl -eq 1 -and $e.invalidRows -eq 0) 'PATCH_COMPILE_UNITS'
+          Require ($e.badDefinitions -eq 0 -and $e.valid) 'STATIC_COMPILE_DEFINITIONS'
+          Require ($cache -match '(?m)^CMAKE_EXE_LINKER_FLAGS:STRING=-static\r?$') 'STATIC_EXECUTABLE_LINK_FLAGS'
+          Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=($e.reg+$e.dl);cpu='x86-64 generic';static=$true;staticExecutableLink=$true;openmp=$false;dynamicBackend=$false}
           $stage='build_server'
           $sw=[Diagnostics.Stopwatch]::StartNew()
           Run $cmake @('--build',$build,'--target','llama-server','--parallel','2')
@@ -184,10 +249,11 @@ jobs:
           Require ($rc -eq 0) 'PE_READ'
           $txt=$pe -join [Environment]::NewLine
           Require ($txt -match 'IMAGE_FILE_MACHINE_AMD64') 'PE_NOT_X64'
-          $imports=@([regex]::Matches($txt,'(?im)^\s*Name:\s+([^\s]+\.dll)\s*$')|ForEach-Object {$_.Groups[1].Value.ToLowerInvariant()}|Sort-Object -Unique)
+          $imports=@(PEImports $txt)
           Require ($imports.Count -gt 0) 'PE_IMPORTS_EMPTY'
           Emit 'M01_RUNTIME_PE' @{machine='AMD64';bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();imports=$imports;compileSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
-          $unexpected=@($imports|Where-Object {$_ -match '^(ggml|llama|libomp|libgcc|libstdc|libc\+\+|libunwind|libwinpthread|msvcp\d|vcruntime\d|msvcr\d)'})
+          $unexpected=@(UnexpectedImports $imports)
+          Emit 'M01_PE_IMPORT_DISPOSITION' @{importCount=$imports.Count;unexpected=$unexpected}
           Require ($unexpected.Count -eq 0) 'UNEXPECTED_DYNAMIC_RUNTIME'
           $stage='version_no_model'
           Run $exe @('--version')
@@ -201,6 +267,12 @@ jobs:
             Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
             $scriptFile=Join-Path $root 'build.ps1'
             [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
+            $stage='legacy_fixture_preflight'
+            $legacy=[string](Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')
+            Require (Test-Path -LiteralPath $legacy -PathType Leaf) 'LEGACY_POWERSHELL_MISSING'
+            & $legacy -NoProfile -NonInteractive -File $scriptFile -FixtureOnly
+            $fixtureExit=$LASTEXITCODE
+            Require ($fixtureExit -eq 0) 'LEGACY_FIXTURE_PREFLIGHT'
             $stage='host_tools'
             $curl=[string](Join-Path $env:SystemRoot 'System32\curl.exe')
             $tar=[string](Join-Path $env:SystemRoot 'System32\tar.exe')
