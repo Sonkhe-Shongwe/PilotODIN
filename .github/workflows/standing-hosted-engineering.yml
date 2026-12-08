@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '521676dfb2a80e1d7b84a394e2f25b080efc15ae' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build R5 Windows API target [P4-M01-NATIVE-BUILD-R5-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'f4c6cf90147941e5c85b5a635b8196aeb38ef79b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 isolated link evidence and clean version [P4-M01-B4-LINK-R1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -155,6 +155,100 @@ jobs:
             Require ($names.Count -eq 2 -and $names -contains 'kernel32.dll' -and $badNames.Count -eq 1 -and $badNames[0] -eq 'libc++.dll') 'HARNESS_PE_FIXTURE'
             Emit 'M01_HARNESS_FIXTURES' @{passed=9;total=9;psVersion=$PSVersionTable.PSVersion.ToString();fixtureOnly=[bool]$FixtureOnly}
           }
+          function CaptureLink([string]$exe,[string[]]$a,[string]$label,[string]$cwd){
+            $log=Join-Path $root ($label+'.stdout.txt')
+            $err=Join-Path $root ($label+'.stderr.txt')
+            $p=Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $cwd -RedirectStandardOutput $log -RedirectStandardError $err -PassThru -Wait -NoNewWindow
+            $rc=$p.ExitCode
+            $p.Dispose()
+            $size=(Get-Item -LiteralPath $log).Length+(Get-Item -LiteralPath $err).Length
+            Emit 'M01_B4_NATIVE_EXIT' @{stage=$label;exit=$rc;logBytes=$size}
+            Require ($size -le 16777216) 'LINK_LOG_BOUND'
+            $lines=@(Get-Content -LiteralPath $log)+@(Get-Content -LiteralPath $err)
+            if($rc -ne 0){
+              $tail=(@($lines|Select-Object -Last 12) -join ' ').Replace($root,'<scratch>')
+              Emit 'M01_B4_NATIVE_FAILURE' @{stage=$label;exit=$rc;detail=$tail.Substring(0,[Math]::Min(2000,$tail.Length))}
+              throw ('NATIVE_'+$label)
+            }
+            return $lines
+          }
+          function LinkedMembers([string[]]$lines){
+            foreach($line in $lines){
+              if($line -match '(?i)(?:^|\s)Loaded\s+(.+?)\(([^()]+)\)\s+for\s+'){
+                [pscustomobject]@{archive=$Matches[1].Trim('"');member=$Matches[2]}
+              }
+            }
+          }
+          function ArchiveClass([string]$path,[string]$buildRoot,[string]$toolRoot){
+            try{
+              $p=$path.Replace('/','\')
+              if(![IO.Path]::IsPathRooted($p)){$p=Join-Path $buildRoot $p}
+              $p=[IO.Path]::GetFullPath($p)
+              foreach($entry in @(@{root=$buildRoot;kind='build'},@{root=$toolRoot;kind='toolchain'})){
+                $prefix=$entry.root.TrimEnd('\')+'\'
+                if($p.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $p -PathType Leaf)){
+                  return [pscustomobject]@{kind=$entry.kind;path=$p;relative=$p.Substring($prefix.Length).Replace('\','/')}
+                }
+              }
+            }catch{}
+            return [pscustomobject]@{kind='unresolved';path='';relative=(Split-Path $path -Leaf)}
+          }
+          function LinkControl {
+            $stage='link_control'
+            $dir=Join-Path $root 'link-control'
+            $null=New-Item -ItemType Directory -Path $dir
+            $a=Join-Path $dir 'helper.c';$b=Join-Path $dir 'main.c'
+            $obj=Join-Path $dir 'helper.obj';$main=Join-Path $dir 'main.obj'
+            $archive=Join-Path $dir 'libhelper.a';$probe=Join-Path $dir 'probe.exe';$map=Join-Path $dir 'probe.map'
+            [IO.File]::WriteAllText($a,'int m01_helper(void){return 42;}')
+            [IO.File]::WriteAllText($b,'extern int m01_helper(void); int main(void){return m01_helper()==42?0:17;}')
+            $ar=Join-Path $tc 'bin\llvm-ar.exe'
+            Require (Test-Path -LiteralPath $ar -PathType Leaf) 'AR_NOT_PRESENT'
+            Run $cc @('-c',$a,'-o',$obj)
+            Run $cc @('-c',$b,'-o',$main)
+            Run $ar @('rcs',$archive,$obj)
+            $lines=@(CaptureLink $cc @('-static','-Wl,--verbose',('-Wl,-Map,'+$map.Replace('\','/')),$main,$archive,'-o',$probe) 'link_control' $dir)
+            $rows=@(LinkedMembers $lines)
+            $hit=@($rows|Where-Object {($_.archive.Replace('\','/') -match '(^|/)libhelper\.a$') -and $_.member -eq 'helper.obj'})
+            Require ($hit.Count -ge 1 -and (Test-Path -LiteralPath $map -PathType Leaf)) 'LINK_CONTROL_ARCHIVE_MAP'
+            Require ((Get-Content -LiteralPath $map -Raw) -match 'm01_helper') 'LINK_CONTROL_SYMBOL'
+            $good=ArchiveClass $archive $dir $tc
+            $bad=ArchiveClass 'C:\outside-m01\unknown.a' $dir $tc
+            Require ($good.kind -eq 'build' -and $bad.kind -eq 'unresolved' -and @(LinkedMembers @('not a loaded archive')).Count -eq 0) 'LINK_CONTROL_NEGATIVE'
+            Run $probe @()
+            Emit 'M01_B4_LINK_CONTROL' @{archiveMember=$true;mapSymbol=$true;nativeExit=0;unknownRefused=$true;nonRecordRefused=$true;arSha256=(Get-FileHash -LiteralPath $ar -Algorithm SHA256).Hash.ToLowerInvariant()}
+          }
+          function CleanVersion([string]$exe){
+            $runtime=Join-Path $root 'runtime-only'
+            $null=New-Item -ItemType Directory -Path $runtime
+            $child=Join-Path $runtime 'llama-server.exe'
+            Copy-Item -LiteralPath $exe -Destination $child
+            $sha=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+            Require ((Get-FileHash -LiteralPath $child -Algorithm SHA256).Hash.ToLowerInvariant() -eq $sha) 'RUNTIME_COPY_IDENTITY'
+            Require (@(Get-ChildItem -LiteralPath $runtime -Force).Count -eq 1) 'RUNTIME_DIR_CONTENTS'
+            $si=[Diagnostics.ProcessStartInfo]::new()
+            $si.FileName=$child;$si.Arguments='--version';$si.WorkingDirectory=$runtime
+            $si.UseShellExecute=$false;$si.CreateNoWindow=$true
+            $si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true
+            $si.EnvironmentVariables.Clear()
+            foreach($item in @(@{k='SystemRoot';v='C:\Windows'},@{k='WINDIR';v='C:\Windows'},@{k='PATH';v='C:\Windows\System32;C:\Windows'},@{k='TEMP';v=$runtime},@{k='TMP';v=$runtime})){$si.EnvironmentVariables[$item.k]=$item.v}
+            $proc=[Diagnostics.Process]::new();$proc.StartInfo=$si
+            $started=$false
+            try{
+              $started=$proc.Start()
+              Require $started 'CLEAN_VERSION_START'
+              $stdout=$proc.StandardOutput.ReadToEndAsync();$stderr=$proc.StandardError.ReadToEndAsync()
+              if(!$proc.WaitForExit(30000)){ $proc.Kill();$proc.WaitForExit();throw 'CLEAN_VERSION_TIMEOUT' }
+              $proc.WaitForExit()
+              $body=$stdout.GetAwaiter().GetResult()+' '+$stderr.GetAwaiter().GetResult()
+              $ok=($body -match '12864' -and $body -match '2924a0e26b10f75e3f970443d5fca204cea4cae1')
+              Emit 'M01_B4_CLEAN_VERSION' @{sha256=$sha;exit=$proc.ExitCode;versionMatched=$ok;toolchainPath=$false;environmentKeys=$si.EnvironmentVariables.Count;moduleInventory=$false}
+              Require ($proc.ExitCode -eq 0 -and $ok) 'CLEAN_VERSION_ORACLE'
+            }finally{
+              if($started -and !$proc.HasExited){$proc.Kill();$proc.WaitForExit()}
+              $proc.Dispose()
+            }
+          }
           HarnessFixtures
           if($FixtureOnly){exit 0}
           $stage='offline_pre'
@@ -182,6 +276,7 @@ jobs:
           $rc=$LASTEXITCODE
           Require ($rc -eq 0 -and ($out -join '') -eq 'M01_NATIVE_SMOKE_OK') 'SMOKE_ORACLE'
           Emit 'M01_NATIVE_SMOKE' @{exit=$rc;expectedMatched=$true;sha256=(Get-FileHash $smokeExe -Algorithm SHA256).Hash.ToLowerInvariant()}
+          LinkControl
           $stage='windows_api_preflight'
           $targetFlags=@('-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00')
           $headerProbe=Join-Path $root 'windows-header-probe.cpp'
@@ -276,7 +371,7 @@ jobs:
             'LLAMA_LLGUIDANCE=OFF'
           )
           $stage='configure'
-          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_CXX_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
+          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_CXX_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static -Wl,--verbose,-Map,C:/m01/llama-server.map','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
           foreach($o in $opts){$args+=('-D'+$o)}
           Run $cmake $args
           $stage='configuration_verify'
@@ -286,7 +381,7 @@ jobs:
           Emit 'M01_COMPILE_DATABASE' @{psVersion=$PSVersionTable.PSVersion.ToString();rawType=$e.rawType;rows=$e.rows;reg=$e.reg;dl=$e.dl;badDefinitions=$e.badDefinitions;invalidRows=$e.invalidRows}
           Require ($e.reg -eq 1 -and $e.dl -eq 1 -and $e.invalidRows -eq 0) 'PATCH_COMPILE_UNITS'
           Require ($e.badDefinitions -eq 0 -and $e.valid) 'STATIC_COMPILE_DEFINITIONS'
-          Require ($cache -match '(?m)^CMAKE_EXE_LINKER_FLAGS:STRING=-static\r?$') 'STATIC_EXECUTABLE_LINK_FLAGS'
+          Require ($cache -match '(?m)^CMAKE_EXE_LINKER_FLAGS:STRING=-static -Wl,--verbose,-Map,C:/m01/llama-server\.map\r?$') 'STATIC_EXECUTABLE_LINK_FLAGS'
           Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=($e.reg+$e.dl);cpu='x86-64 generic';static=$true;staticExecutableLink=$true;openmp=$false;dynamicBackend=$false}
           $stage='windows_api_configuration'
           $database=ConvertFrom-Json -InputObject (Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw) -ErrorAction Stop
@@ -312,8 +407,30 @@ jobs:
           Run $cmake @('--build',$build,'--target','cpp-httplib','--parallel','2')
           Emit 'M01_CPPHTTPLIB_FIRST_PASS' @{compiled=$true;elapsedSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
           $stage='build_server'
-          Run $cmake @('--build',$build,'--target','llama-server','--parallel','2')
+          $commands=@(& $ninja '-C' $build '-t' 'commands' 'llama-server')
+          $cmdExit=$LASTEXITCODE
+          Require ($cmdExit -eq 0 -and $commands.Count -gt 0) 'NINJA_COMMANDS'
+          $final=[string]$commands[-1]
+          Require ($final -match 'llama-server\.exe' -and $final -match '--verbose' -and $final -match 'llama-server\.map' -and $final -match '(?:^|\s)-static(?:\s|$)') 'FINAL_LINK_COMMAND'
+          $finalBytes=[Text.Encoding]::UTF8.GetBytes($final)
+          $hasher=[Security.Cryptography.SHA256]::Create()
+          try{$finalSha=([BitConverter]::ToString($hasher.ComputeHash($finalBytes))).Replace('-','').ToLowerInvariant()}finally{$hasher.Dispose()}
+          Require ($final.Length -le 16000) 'FINAL_LINK_COMMAND_BOUND'
+          Emit 'M01_B4_FINAL_LINK_COMMAND' @{sha256=$finalSha;characters=$final.Length;command=$final.Replace($root,'<scratch>')}
+          $buildLines=@(CaptureLink $cmake @('--build',$build,'--target','llama-server','--parallel','2') 'build_server' $build)
           $sw.Stop()
+          $map=Join-Path $root 'llama-server.map'
+          Require ((Test-Path -LiteralPath $map -PathType Leaf) -and (Get-Item -LiteralPath $map).Length -gt 0) 'FINAL_LINK_MAP'
+          $rows=@(LinkedMembers $buildLines)
+          Require ($rows.Count -gt 0 -and $rows.Count -le 10000) 'FINAL_LINK_MEMBERS'
+          $unresolved=0
+          foreach($group in @($rows|Group-Object archive)){
+            $loc=ArchiveClass $group.Name $build $tc
+            $members=@($group.Group|ForEach-Object {$_.member}|Sort-Object -Unique)
+            if($loc.kind -eq 'unresolved'){$unresolved++;$hash=$null}else{$hash=(Get-FileHash -LiteralPath $loc.path -Algorithm SHA256).Hash.ToLowerInvariant()}
+            Emit 'M01_B4_LINK_ARCHIVE' @{kind=$loc.kind;relative=$loc.relative;sha256=$hash;memberCount=$members.Count;members=$members}
+          }
+          Emit 'M01_B4_LINK_EVIDENCE' @{memberRecords=$rows.Count;archives=@($rows|Group-Object archive).Count;unresolved=$unresolved;mapBytes=(Get-Item -LiteralPath $map).Length;mapSha256=(Get-FileHash -LiteralPath $map -Algorithm SHA256).Hash.ToLowerInvariant();completeNoticeClosure=$false}
           $stage='pe_inspect'
           $exe=Join-Path $build 'bin\llama-server.exe'
           Require (Test-Path -LiteralPath $exe -PathType Leaf) 'SERVER_OUTPUT_MISSING'
@@ -330,9 +447,11 @@ jobs:
           Require ($unexpected.Count -eq 0) 'UNEXPECTED_DYNAMIC_RUNTIME'
           $stage='version_no_model'
           Run $exe @('--version')
+          $stage='clean_version'
+          CleanVersion $exe
           $stage='offline_post'
           Offline 'after'
-          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile and version only'}
+          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile, actual link evidence and clean no-model version; no module inventory'}
           exit 0
           '@
             $tokens=$null;$errors=$null
@@ -550,6 +669,21 @@ jobs:
             $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
             $notices=@((Join-Path $tc 'LICENSE.TXT'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64.txt'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64-runtime.txt'),(Join-Path $src 'LICENSE'))
             foreach($p in $notices){Require (Test-Path -LiteralPath $p -PathType Leaf) 'NOTICE_MISSING';Require ((Get-Item -LiteralPath $p).Length -gt 0) 'NOTICE_EMPTY';Emit 'M01_NOTICE' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
+            $sourceNotices=@(
+              @{path='vendor/cpp-httplib/LICENSE';blob='3e5ed359a2bb16f52c383745c25f14bb7a81c9e4'},
+              @{path='vendor/nlohmann/json.hpp';blob='8547911c08984414c680fc2b775b87de63cc9499'},
+              @{path='vendor/hash/xxhash/LICENSE';blob='e4c5da7234eca7baad9a46f0b144e49ccad2e500'},
+              @{path='vendor/hash/rotate-bits/LICENSE.md';blob='4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92'},
+              @{path='vendor/hash/sha1/sha1.c';blob='4d84340d43e625f90011c39d7694a48aa539d80a'},
+              @{path='vendor/hash/sha256/LICENSE';blob='950b19483ab03709fc810c59a76c24666b99dab2'},
+              @{path='vendor/miniaudio/miniaudio.h';blob='b8f61372d97c88b54b97227a5d1d60902726b8e4'},
+              @{path='vendor/stb/stb_image.h';blob='9e65b834cfd7e34d9f8f8bd81d1c5e6eae128fc7'},
+              @{path='vendor/sheredom/subprocess.h';blob='67420c10356bcdad03b89d04700a598ac0c768df'}
+            )
+            foreach($n in $sourceNotices){$p=Join-Path $src $n.path;Require ((Capture $git @('-C',$src,'hash-object',$n.path)) -eq $n.blob) 'SOURCE_NOTICE_IDENTITY';Emit 'M01_B4_SOURCE_NOTICE' @{relative=$n.path;blob=$n.blob;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $p).Length}}
+            $toolNotices=@(Get-ChildItem -LiteralPath $tc -Recurse -File|Where-Object {$_.Name -match '^(LICENSE|COPYING|NOTICE)([._-]|$)'})
+            Require ($toolNotices.Count -ge 4 -and $toolNotices.Count -le 500) 'TOOL_NOTICE_INVENTORY_BOUND'
+            foreach($p in $toolNotices){Emit 'M01_B4_TOOL_NOTICE' @{relative=$p.FullName.Substring($tc.Length+1).Replace('\','/');bytes=$p.Length;sha256=(Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}}
             $stage='build_container_create'
             $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
             $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
@@ -580,5 +714,5 @@ jobs:
             Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
             Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_NATIVE_BUILD_SCOPED_PASS'
+          Write-Host 'M01_B4_EVIDENCE_COLLECTION_COMPLETE'
           exit 0

@@ -1,14 +1,14 @@
 {
-  "operation": "P4-M01-NATIVE-BUILD-R5-20261208",
-  "parent": "521676dfb2a80e1d7b84a394e2f25b080efc15ae",
-  "message": "ci: M01 isolated native build R5 Windows API target [P4-M01-NATIVE-BUILD-R5-20261208]",
+  "operation": "P4-M01-B4-LINK-R1-20261208",
+  "parent": "f4c6cf90147941e5c85b5a635b8196aeb38ef79b",
+  "message": "ci: M01 B4 isolated link evidence and clean version [P4-M01-B4-LINK-R1-20261208]",
   "attempt": 1,
   "runner": "windows-2022",
   "maximum_minutes": 30,
-  "scope": "exact publisher assets and git source, pre/post overlay identity, isolated representative C++ compile and actual llama-server static build, PE inspection and version only, owned cleanup, no model or upload",
+  "scope": "R5 exact pinned source/build inputs and original 39 flags; actual pinned archive control, final link map and archive-member evidence, complete candidate notice identities, PE and fresh output identity, clean explicit environment no-model version, owned settlement; no model/upload/production qualification",
   "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
   "overlay": "8905b1a233cbd01cd31bec30b39e67cc09c49a71",
-  "prior_run": 48049714395,
+  "prior_run": 48051445318,
   "flags": [
     "BUILD_SHARED_LIBS=OFF",
     "GGML_STATIC=ON",
@@ -50,5 +50,5 @@
     "LLAMA_OPENSSL=OFF",
     "LLAMA_LLGUIDANCE=OFF"
   ],
-  "correction": "Explicit Windows 10 API target macros for original Windows 11 profile, default/corrected preprocessor receipts, actual CreateFile2 file-read witness, compile command target flags for 3 exact units, cpp-httplib first then same-job full server build"
+  "correction": "Add verbose final link and map (not --trace), actual archive control, bounded evidence, full selected source/tool notice inventory and clean runtime copy version"
 }
