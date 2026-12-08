@@ -1,18 +1,14 @@
 {
-  "operation": "SAI-S2-A5-20261208",
-  "scope": "one model-only static metadata inspection",
-  "source": "f86e482c7bb58360e598cb10c046714856b1ac1c",
-  "pins": {
-    "sai_s2_a2_model_only.py": "5ca70fcaac8825c6f89e4e1edcc2de61f9c52795",
-    "sai_s2_a1_static.py": "59e7051587a5353f81f9a29dac1ec50b49a3bf47"
-  },
-  "model": {
-    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
-    "bytes": 1282439264,
-    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-  },
-  "run_attempt": 1,
-  "runtime_acquisition": false,
-  "model_loading": false,
-  "inference": false
+  "operation": "P4-01-METADATA-20261208",
+  "scope": "publisher metadata only; no payload",
+  "revision": "8d4744f9e13072f4920c326350fa81eedb74eae9",
+  "parent": "4c5fb8387492d75b1686f556891182eacd7cf838",
+  "message": "ci: P4-01 publisher metadata only [P4-01-METADATA-20261208]",
+  "attempt": 1,
+  "max_requests": 2,
+  "max_response_bytes": 65537,
+  "deadline_seconds": 45,
+  "runner": "ubuntu-24.04",
+  "image": "20261129.29.1",
+  "python_sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044"
 }
