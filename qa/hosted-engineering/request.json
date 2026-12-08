@@ -1,13 +1,18 @@
 {
-  "operation": "SAI-S2-A4-20261208",
-  "scope": "one no-model generated-only hosted witness",
+  "operation": "SAI-S2-A5-20261208",
+  "scope": "one model-only static metadata inspection",
   "source": "f86e482c7bb58360e598cb10c046714856b1ac1c",
   "pins": {
-    "sai_s2_a2_model_only.py": "48cc132127f235a2607de5d213ff7dee7af7e5bb",
-    "sai_s2_a1_static.py": "59e7051587a5353f81f9a29dac1ec50b49a3bf47",
-    "test_sai_s2_a2_model_only.py": "d16cb137b22d17b879b540af3fbc1db7e966ad59"
+    "sai_s2_a2_model_only.py": "5ca70fcaac8825c6f89e4e1edcc2de61f9c52795",
+    "sai_s2_a1_static.py": "59e7051587a5353f81f9a29dac1ec50b49a3bf47"
+  },
+  "model": {
+    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+    "bytes": 1282439264,
+    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
   },
   "run_attempt": 1,
-  "model_acquisition": false,
-  "network_artifact_acquisition": false
+  "runtime_acquisition": false,
+  "model_loading": false,
+  "inference": false
 }
