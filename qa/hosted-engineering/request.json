@@ -1,9 +1,9 @@
 {
-  "operation_id": "P4-M01-03-CPU-VECTOR-R2-20261208",
-  "development_head": "e5d6ca2bd72f7a050844b6df330935d83cfdafa7",
-  "control_parent": "87902e47a685c251f6c77dac8993e9d608b2c12d",
-  "scope": "HELD preparation only until fresh owner approval. Same exact static vector profile and D1 request; correct reviewed archive-member closure only.",
-  "source_candidate": "a3878243428fa9c559ea9a78f67551c66cf9982d",
+  "operation_id": "P4-M01-03-VECTOR-QUALITY-20261208",
+  "development_head": "39589a0ed4f3de95179908db13eab0c2349f0ddb",
+  "control_parent": "11ed9aaab1ce2ed679f2aa1985f6fbc5acc6674c",
+  "scope": "Owner-authorised original strict9/improved9 accelerated development quality; actual S1 byte/token admission; no diagnostic regeneration, blind holdout, tool execution or promotion",
+  "source_candidate": "bfa1f5ef676ce329fb9194cf6a0a1c987806de3c",
   "r2_workflow": "69f0dc53bb5881b929bcdb0d90ab8ab14da9bcdb",
   "inputs": [
     {
@@ -62,15 +62,15 @@
     },
     {
       "n": "host-controller.py",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-vector-r1.py",
-      "r": "a3878243428fa9c559ea9a78f67551c66cf9982d",
-      "h": "a6beeab5c87a48c278b65f1c9180c3ae799761e7"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-vector-quality.py",
+      "r": "bfa1f5ef676ce329fb9194cf6a0a1c987806de3c",
+      "h": "fbcbe8b75ce63a6eed9807214daf51e0ad63fb43"
     },
     {
       "n": "isolated-http-bridge.ps1",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge-vector-r1.ps1",
-      "r": "a3878243428fa9c559ea9a78f67551c66cf9982d",
-      "h": "009ae5aa5fdebd196eb1e4bbc74274c62828454f"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge-vector-quality.ps1",
+      "r": "bfa1f5ef676ce329fb9194cf6a0a1c987806de3c",
+      "h": "02ff24f9ef52b93949baac1a6269bba2c43f6733"
     },
     {
       "n": "cpu-vector-gate.cpp",
@@ -84,9 +84,9 @@
     "job_minutes": 30,
     "internal_seconds": 1440,
     "settlement_reserve_seconds": 60,
-    "bridge_requests": 5,
+    "bridge_requests": 160,
     "original_parity_calls": 34,
-    "generation": 1,
+    "generation": 18,
     "hard_generation_seconds": 60,
     "context": 2048,
     "prompt_tokens": 1920,
@@ -102,16 +102,12 @@
     "model_body_attempts": 1,
     "no_range_resume": true,
     "model_acquisition_before_toolchain": true,
-    "host_diagnostic_seconds": 300,
-    "bridge_diagnostic_seconds": 250,
-    "slot_sample_interval_ms": 5000,
-    "slot_sample_timeout_ms": 1200,
-    "strict": 0,
-    "improved": 0
+    "strict": 9,
+    "improved": 9
   },
   "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution",
   "r1_workflow": "8bc2b91b1c05f5c6a4543ea599ee04465951f7ba",
-  "correction": "Exact 18 family profile-specific link manifest, single tiled-kernel.cpp.obj addition verified against pinned upstream source and MIT notice; no waiver; exact tiled compiler flags, all original gates unchanged.",
+  "correction": "Exact vector R2 build, CPU gate, archive and lifecycle; prior original controller/scorer reused, no D1 replay; bounded timeout receipt and explicit graded accounting; same original limits.",
   "upstream_slot_observability": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "server_context_blob": "7a234a6f543891de06fc01987baae963968334d5",
@@ -146,5 +142,9 @@
     "sourceBlob": "5819ac07ca31932c68b5117354817598a8e08009",
     "licenseBlob": "e7dca554bcb802f98408383a864404e3aa4eacca",
     "r1Run": 48096338700
-  }
+  },
+  "source_candidate_tree": "5bda591564719974cb07cd93c1ea118df7095641",
+  "prior_vector_workflow": "4e575652771d721cb781bad5b1d9463035009bc1",
+  "prior_vector_run": 48099390696,
+  "prior_grammar_receipt": "ac96fe0add75af5e86a56439c8d6ba96958ec8de"
 }
