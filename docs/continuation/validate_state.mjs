@@ -11,6 +11,7 @@ function validateLiveReferences(s,blobForPath){
   const refs=[
     ...(s.task?.read??[]),
     s.context?.protocol,
+    s.context?.phase_accountability?.policy,
     s.phase?.official_score_projection?.owner,
     s.task?.delivery_reform?.directive,
     s.task?.delivery_reform?.roadmap,
@@ -47,6 +48,9 @@ function validateState(s,scoreText,hasPath,blobForPath){
       runIds.add(run.run_id);
     }
     need(/^P[0-8]$/.test(s.phase.active)&&typeof s.phase.next_phase_authorized==="boolean"&&typeof s.phase.installer_frozen==="boolean"&&typeof s.phase.release_certified==="boolean","Invalid phase state");
+    const accountability=s.context?.phase_accountability;
+    need(object(accountability)&&accountability.phase===s.phase.active&&object(accountability.policy)&&
+      text(accountability.policy.path)&&sha(accountability.policy.blob_sha),"Missing or mismatched phase accountability reference");
     const p=s.phase.source_progress;
     need(["A","B","C","D","total"].every(k=>pair(p[k])),"Invalid source progress");
     need(p.total[0]===p.A[0]+p.B[0]+p.C[0]+p.D[0]&&p.total[1]===p.A[1]+p.B[1]+p.C[1]+p.D[1],"Source progress total mismatch");
@@ -123,7 +127,7 @@ function startupProjection(s){
       engineering_sandbox:a.engineering_sandbox??null,standing_hosted_engineering:a.standing_hosted_engineering??null},
     remaining_risks:s.remaining_risks,
     unpublished:{owner_local:s.unpublished.owner_local,detached_count:s.unpublished.detached.length},
-    context:{protocol:s.context.protocol,latest_compaction:archive?{commit:archive.commit,path:archive.path,blob_sha:archive.blob_sha}:null}
+    context:{protocol:s.context.protocol,phase_accountability:s.context.phase_accountability??null,latest_compaction:archive?{commit:archive.commit,path:archive.path,blob_sha:archive.blob_sha}:null}
   };
 }
 
@@ -252,6 +256,9 @@ function selfTests(s,scoreText,hasPath,blobForPath){
   const mutations=[
     ["unsupported schema",x=>x.schema_version=999],
     ["incorrect branch",x=>x.repository.branch="main"],
+    ["missing phase accountability",x=>delete x.context.phase_accountability],
+    ["accountability wrong phase",x=>x.context.phase_accountability.phase=x.phase.active==="P8"?"P0":"P8"],
+    ["accountability malformed pin",x=>x.context.phase_accountability.policy.blob_sha="invalid"],
     ["malformed SHA",x=>x.product.sha="fake"],
     ["CI wrong source",x=>x.product.verification.at(-1).sha="0".repeat(40),true],
     ["duplicate CI run",x=>x.product.verification.push(x.product.verification.at(-1)),true],
@@ -275,6 +282,7 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     const checks=[
       ["stale active task pin",x=>stale(x.task.read[0])],
       ["stale live protocol pin",x=>stale(x.context.protocol)],
+      ["stale accountability policy pin",x=>stale(x.context.phase_accountability.policy)],
       ["stale scorecard fingerprint",x=>stale(x.phase.official_score_projection.owner)],
       ["stale current directive pin",x=>stale(x.task.delivery_reform.directive)],
       ["stale current roadmap pin",x=>stale(x.task.delivery_reform.roadmap)],
@@ -287,6 +295,11 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     }
   }
   const startup=startupProjection(s);
+  check("startup preserves phase accountability reference",
+    JSON.stringify(startup.context.phase_accountability)===JSON.stringify(s.context.phase_accountability));
+  const futureTask=clone(s);futureTask.task.read=futureTask.task.read.filter(r=>r.path!==s.context.phase_accountability.policy.path);
+  check("accountability survives task reading-list turnover",
+    JSON.stringify(startupProjection(futureTask).context.phase_accountability)===JSON.stringify(s.context.phase_accountability));
   check("startup preserves current task, halt, phase and custody",
     JSON.stringify(startup.phase)===JSON.stringify(s.phase)&&
     startup.task.status===s.task.status&&startup.task.next_action===s.task.next_action&&
@@ -351,7 +364,8 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     ["routine docs cannot alter authority",x=>x.authority.forbidden=[]],
     ["routine docs cannot remove pending operations",x=>x.pending_operations.push({id:"synthetic"})],
     ["routine docs cannot change historical custody",x=>x.context.latest_compaction=null],
-    ["routine docs cannot change operation",x=>x.operation.state="ISSUED"]
+    ["routine docs cannot change operation",x=>x.operation.state=x.operation.state==="ISSUED"?"UNKNOWN":"ISSUED"],
+    ["routine docs cannot change phase accountability",x=>delete x.context.phase_accountability]
   ]){const changed=clone(s);change(changed);check(label,validateRoutineDocumentationTransition(s,changed).length>0)}
   const pinA={path:"docs/evidence-a.md",blob_sha:"a".repeat(40)};
   const pinB={path:"docs/evidence-b.md",blob_sha:"b".repeat(40)};
