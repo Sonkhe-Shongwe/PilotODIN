@@ -1,9 +1,9 @@
 {
-  "operation_id": "P4-M01-03-INFERENCE-D1-20261208",
-  "development_head": "99a2bbcd9dba8e6c0bcfee5483bd79ab663662f3",
-  "control_parent": "b04556d87877f3596cc978880513aecddb8a9c64",
-  "scope": "One bounded generation timeout diagnostic: exact reconstructed R2 request, then shorter same-grammar control only if idle confirmed; no original quality/heldout/tools",
-  "source_candidate": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
+  "operation_id": "P4-M01-03-CPU-VECTOR-R1-20261208",
+  "development_head": "f9b3c3dfcde577e142c5b0ea4fd887128351cb4a",
+  "control_parent": "2d2c009876e487d8bb39e0863821d730fe78df94",
+  "scope": "Single owner-authorised static AVX/AVX2/FMA/F16C CPU profile alternative, exact D1 request, no original development/heldout/tools",
+  "source_candidate": "a3878243428fa9c559ea9a78f67551c66cf9982d",
   "r2_workflow": "69f0dc53bb5881b929bcdb0d90ab8ab14da9bcdb",
   "inputs": [
     {
@@ -62,15 +62,21 @@
     },
     {
       "n": "host-controller.py",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-d1.py",
-      "r": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
-      "h": "25a105870d8207098a1631b1f533b2cf8f09421c"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-vector-r1.py",
+      "r": "a3878243428fa9c559ea9a78f67551c66cf9982d",
+      "h": "a6beeab5c87a48c278b65f1c9180c3ae799761e7"
     },
     {
       "n": "isolated-http-bridge.ps1",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge-d1.ps1",
-      "r": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
-      "h": "73bac6bffb418700b5dff540cf289bab840464ff"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge-vector-r1.ps1",
+      "r": "a3878243428fa9c559ea9a78f67551c66cf9982d",
+      "h": "009ae5aa5fdebd196eb1e4bbc74274c62828454f"
+    },
+    {
+      "n": "cpu-vector-gate.cpp",
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/cpu-vector-gate.cpp",
+      "r": "a3878243428fa9c559ea9a78f67551c66cf9982d",
+      "h": "205265ca194187b9deb34cf0dad8b0aaa684d248"
     }
   ],
   "limits": {
@@ -78,9 +84,9 @@
     "job_minutes": 30,
     "internal_seconds": 1440,
     "settlement_reserve_seconds": 60,
-    "bridge_requests": 12,
+    "bridge_requests": 5,
     "original_parity_calls": 34,
-    "generation": 2,
+    "generation": 1,
     "hard_generation_seconds": 60,
     "context": 2048,
     "prompt_tokens": 1920,
@@ -105,12 +111,27 @@
   },
   "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution",
   "r1_workflow": "c27d5532ac5827bcb2e68f0ce7ad70ed59592975",
-  "correction": "Preserve acquisition-first, exact model/build/runtime profile and original 60s nonstream deadline; sample read-only /slots and process counters every ~5 seconds, record timeout before raising. No retry.",
+  "correction": "CPU-gated vector kernels; identical D1 request hash/render/IDs; one generation only; original 60s and 2/2 settings unchanged; no retry.",
   "upstream_slot_observability": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "server_context_blob": "7a234a6f543891de06fc01987baae963968334d5",
     "common_h_blob": "aa454944c98bd82f722f3b9ab231138016ff6638",
     "server_task_blob": "54c4ae5f684faba9f2c95dbe0b21d11167e9489c",
     "scope": "GET /slots, default enabled; task queue high priority, samples may time out during computation, selected numeric/boolean fields only"
+  },
+  "d1_workflow": "d90e616b27c547b0e34699815f5abfacd0f7fa84",
+  "profile": {
+    "GGML_AVX": true,
+    "GGML_AVX2": true,
+    "GGML_FMA": true,
+    "GGML_F16C": true,
+    "GGML_NATIVE": false,
+    "GGML_BACKEND_DL": false
+  },
+  "baseline": {
+    "requestSha": "ddd3d6fafdad851f793feac6a9707a1a507b409c0677b7973fe2c6e750be2706",
+    "promptTokens": 253,
+    "elapsedSeconds": 60.1068132,
+    "diagnosticRun": 48090094765
   }
 }
