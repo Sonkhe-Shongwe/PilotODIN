@@ -2,6 +2,8 @@
 
 **Current (8 December 2026):** integrated development product `649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9`. [M3 integration](./PILOTODIN_M3_SOURCE_INTEGRATION_RESULT_2026-12-07.md) 8/8 functional, 2/2 independent audits, 1/1 source integration; 732/732 reviewed runtime identities, no fresh integrated execution. [M2](./PILOTODIN_M2_TRUSTED_LIFECYCLE_RESULT_47832997348.md) 7/7 scoped, M1 9/9 scoped. NI-A 8/8, NI 66/100; NI-B B1 blocked before mutation. P4 source 15/17, official 14/20; D 0/2, E2 blocked, Gate C unverified, P5 held, installer frozen. [Live state](../CONTINUATION_STATE.json) controls authority; [latest focused documentation audit](./DOCUMENTATION_HEALTH_MACRO_CONTINUITY_2026-12-08.md).
 
+**M01 owner grant:** [8 December runtime source and host route](./PILOTODIN_M01_RUNTIME_SOURCE_AND_HOST_ROUTE_2026-12-08.md). Exact two-file b12864 static loader overlay prepared and reversible source checks passed; actual Windows runtime build/qualification remains open, 02 0/4 and 03 0/4. Live state owns active bounded macro authority; no new official/source credit.
+
 **PR-1 governance adopted:** [owner decision](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#7-december-2026--owner-adopts-pr-1-directive-and-phase-rationalisation). Separate scoped functional/source delivery from system-wide assurance. All 20 scorecard rows and six open requirements unchanged. R06.1 historical exception procedure is conditional only; actual exception not granted, 0/5 and blocking. No score, phase or release change.
 
 Previous exact status: [6 December route](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/ff9324b6838b3def38cd0399ea0782baef61debb/docs/PROJECT_STATUS_CURRENT.md).
