@@ -1,0 +1,12 @@
+test_01_native_thread_refusal (__main__.Checks.test_01_native_thread_refusal) ... ok
+test_02_single_task_contract (__main__.Checks.test_02_single_task_contract) ... ok
+test_03_unknown_task_contract (__main__.Checks.test_03_unknown_task_contract) ... ok
+test_04_wrong_task (__main__.Checks.test_04_wrong_task) ... ok
+test_05_interrupt_during_fork_return (__main__.Checks.test_05_interrupt_during_fork_return) ... ok
+test_06_interrupt_during_reap_return (__main__.Checks.test_06_interrupt_during_reap_return) ... ok
+test_07_socket_refusal (__main__.Checks.test_07_socket_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
