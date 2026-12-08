@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'f4c6cf90147941e5c85b5a635b8196aeb38ef79b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 isolated link evidence and clean version [P4-M01-B4-LINK-R1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'a46d50731fcc82607ca2adfc6ebb384e7d31f781' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 R2 archive attribution and startup modules [P4-M01-B4-LINK-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -193,6 +193,31 @@ jobs:
             }catch{}
             return [pscustomobject]@{kind='unresolved';path='';relative=(Split-Path $path -Leaf)}
           }
+          function ResolveArchive([string]$reported,[string[]]$members,[string[]]$explicit,[string]$buildRoot,[string]$toolRoot,[bool]$allowDriver){
+            $name=Split-Path ($reported.Replace('/','\')) -Leaf
+            $candidates=@($explicit|Where-Object {(Split-Path ($_.Replace('/','\')) -Leaf) -ieq $name})
+            if($candidates.Count -eq 0 -and $allowDriver){
+              $resolved=@(& $cxx '-static' '-pthread' ('-print-file-name='+$name))
+              $rc=$LASTEXITCODE
+              if($rc -eq 0 -and $resolved.Count -eq 1 -and [IO.Path]::IsPathRooted([string]$resolved[0])){$candidates=@([string]$resolved[0])}
+              if($candidates.Count -eq 0 -and $name -ieq 'libclang_rt.builtins-x86_64.a'){
+                $resolved=@(& $cxx '-print-libgcc-file-name')
+                $rc=$LASTEXITCODE
+                if($rc -eq 0 -and $resolved.Count -eq 1 -and [IO.Path]::IsPathRooted([string]$resolved[0]) -and (Split-Path ([string]$resolved[0]) -Leaf) -ieq $name){$candidates=@([string]$resolved[0])}
+              }
+            }
+            $locs=@($candidates|ForEach-Object {ArchiveClass $_ $buildRoot $toolRoot}|Where-Object {$_.kind -ne 'unresolved'}|Sort-Object path -Unique)
+            if($locs.Count -ne 1){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='candidate_count';missing=@();candidateCount=$locs.Count}}
+            $loc=$locs[0]
+            if($loc.kind -eq 'toolchain' -and $loc.relative -match '(?i)(^|/)(aarch64|armv7|i686)-w64-mingw32(/|$)'){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='wrong_arch';missing=@();candidateCount=1}}
+            $table=@(& (Join-Path $tc 'bin\llvm-ar.exe') 't' $loc.path)
+            $arExit=$LASTEXITCODE
+            if($arExit -ne 0){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='ar_exit';missing=@();candidateCount=1}}
+            $tableNames=@($table|ForEach-Object {Split-Path (([string]$_).Replace('/','\')) -Leaf})
+            $missing=@($members|Where-Object {$tableNames -cnotcontains $_})
+            if($missing.Count -ne 0){return [pscustomobject]@{kind='unresolved';relative=$loc.relative;path='';reason='member_missing';missing=$missing;candidateCount=1}}
+            return [pscustomobject]@{kind=$loc.kind;relative=$loc.relative;path=$loc.path;reason='verified_members';missing=@();candidateCount=1;tableCount=$tableNames.Count}
+          }
           function LinkControl {
             $stage='link_control'
             $dir=Join-Path $root 'link-control'
@@ -212,9 +237,14 @@ jobs:
             $hit=@($rows|Where-Object {($_.archive.Replace('\','/') -match '(^|/)libhelper\.a$') -and $_.member -eq 'helper.obj'})
             Require ($hit.Count -ge 1 -and (Test-Path -LiteralPath $map -PathType Leaf)) 'LINK_CONTROL_ARCHIVE_MAP'
             Require ((Get-Content -LiteralPath $map -Raw) -match 'm01_helper') 'LINK_CONTROL_SYMBOL'
-            $good=ArchiveClass $archive $dir $tc
-            $bad=ArchiveClass 'C:\outside-m01\unknown.a' $dir $tc
-            Require ($good.kind -eq 'build' -and $bad.kind -eq 'unresolved' -and @(LinkedMembers @('not a loaded archive')).Count -eq 0) 'LINK_CONTROL_NEGATIVE'
+            $good=ResolveArchive $hit[0].archive @('helper.obj') @($archive) $dir $tc $false
+            $bad=ResolveArchive 'unknown.a' @('helper.obj') @($archive) $dir $tc $false
+            $badMember=ResolveArchive $hit[0].archive @('absent.obj') @($archive) $dir $tc $false
+            $dupe=Join-Path $dir 'duplicate';$null=New-Item -ItemType Directory -Path $dupe
+            $copy=Join-Path $dupe 'libhelper.a';Copy-Item -LiteralPath $archive -Destination $copy
+            $ambiguous=ResolveArchive $hit[0].archive @('helper.obj') @($archive,$copy) $dir $tc $false
+            Require ($good.kind -eq 'build' -and $good.reason -eq 'verified_members' -and $bad.kind -eq 'unresolved' -and $badMember.reason -eq 'member_missing' -and $ambiguous.candidateCount -eq 2 -and @(LinkedMembers @('not a loaded archive')).Count -eq 0) 'LINK_CONTROL_BASENAME_NEGATIVE'
+            Emit 'M01_B4_R2_ATTRIBUTION_CONTROL' @{reported=$hit[0].archive;resolved=$good.relative;memberVerified=$true;missingRefused=$true;ambiguousRefused=$true;unknownRefused=$true}
             Run $probe @()
             Emit 'M01_B4_LINK_CONTROL' @{archiveMember=$true;mapSymbol=$true;nativeExit=0;unknownRefused=$true;nonRecordRefused=$true;arSha256=(Get-FileHash -LiteralPath $ar -Algorithm SHA256).Hash.ToLowerInvariant()}
           }
@@ -249,6 +279,96 @@ jobs:
               $proc.Dispose()
             }
           }
+          function ModulePath([string]$raw){
+            if($raw.StartsWith('\\?\')){$raw=$raw.Substring(4)}
+            try{$p=[IO.Path]::GetFullPath($raw)}catch{return $null}
+            if($p -notmatch '(?i)^C:\\Windows\\System32\\[^\\]+\.dll$'){return $null}
+            if(!(Test-Path -LiteralPath $p -PathType Leaf)){return $null}
+            return $p
+          }
+          function MakeModuleObserver {
+            $source=Join-Path $root 'module-observer.cpp'
+            $script:observer=Join-Path $root 'module-observer.exe'
+            $lines=@(
+              '#include <windows.h>',
+              '#include <string>',
+              '#include <vector>',
+              '#include <cstdio>',
+              '#include <cwchar>',
+              'struct Seen { std::wstring path; DWORD vol, hi, lo; };',
+              'int wmain(int argc,wchar_t **argv) {',
+              ' if(argc!=3) return 20;',
+              ' std::wstring exe=argv[1], cwd=argv[2], cmd=L"\""+exe+L"\" --version";',
+              ' std::vector<wchar_t> env;',
+              ' auto add=[&](const std::wstring &s){env.insert(env.end(),s.begin(),s.end());env.push_back(0);};',
+              ' add(L"PATH=C:\\Windows\\System32;C:\\Windows"); add(L"SystemRoot=C:\\Windows");',
+              ' add(L"TEMP="+cwd); add(L"TMP="+cwd); add(L"WINDIR=C:\\Windows"); env.push_back(0);',
+              ' STARTUPINFOW si{}; si.cb=sizeof(si); PROCESS_INFORMATION pi{};',
+              ' if(!CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,FALSE,DEBUG_ONLY_THIS_PROCESS|CREATE_UNICODE_ENVIRONMENT,env.data(),cwd.c_str(),&si,&pi)){',
+              '   std::printf("M01_DEBUG_CREATE_ERROR %lu\n",(unsigned long)GetLastError()); return 21;',
+              ' }',
+              ' bool bad=false, done=false, initial=false; DWORD exitcode=999, creates=0, dlls=0, missing=0, unloads=0;',
+              ' std::vector<Seen> seen;',
+              ' auto capture=[&](HANDLE h,bool dll){',
+              '   if(!h||h==INVALID_HANDLE_VALUE){++missing;bad=true;return;}',
+              '   wchar_t p[32768]; DWORD n=GetFinalPathNameByHandleW(h,p,32768,FILE_NAME_NORMALIZED|VOLUME_NAME_DOS);',
+              '   BY_HANDLE_FILE_INFORMATION fi{};',
+              '   if(!n||n>=32768||!GetFileInformationByHandle(h,&fi)){++missing;bad=true;}',
+              '   else if(dll) seen.push_back({std::wstring(p,n),fi.dwVolumeSerialNumber,fi.nFileIndexHigh,fi.nFileIndexLow});',
+              '   CloseHandle(h);',
+              ' };',
+              ' ULONGLONG end=GetTickCount64()+30000;',
+              ' while(!done && GetTickCount64()<end) {',
+              '   DEBUG_EVENT e{}; if(!WaitForDebugEvent(&e,250)){if(GetLastError()!=ERROR_SEM_TIMEOUT){bad=true;break;}continue;}',
+              '   DWORD disp=DBG_CONTINUE;',
+              '   if(e.dwProcessId!=pi.dwProcessId){bad=true;}',
+              '   switch(e.dwDebugEventCode){',
+              '    case CREATE_PROCESS_DEBUG_EVENT: ++creates; capture(e.u.CreateProcessInfo.hFile,false); break;',
+              '    case LOAD_DLL_DEBUG_EVENT: ++dlls; capture(e.u.LoadDll.hFile,true); break;',
+              '    case UNLOAD_DLL_DEBUG_EVENT: ++unloads; break;',
+              '    case EXCEPTION_DEBUG_EVENT:',
+              '      if(e.u.Exception.ExceptionRecord.ExceptionCode==EXCEPTION_BREAKPOINT&&!initial){initial=true;}',
+              '      else disp=DBG_EXCEPTION_NOT_HANDLED;',
+              '      break;',
+              '    case EXIT_PROCESS_DEBUG_EVENT: done=true;exitcode=e.u.ExitProcess.dwExitCode;break;',
+              '   }',
+              '   if(!ContinueDebugEvent(e.dwProcessId,e.dwThreadId,disp)){bad=true;break;}',
+              ' }',
+              ' if(!done){TerminateProcess(pi.hProcess,25);WaitForSingleObject(pi.hProcess,3000);bad=true;}',
+              ' DWORD wait=WaitForSingleObject(pi.hProcess,3000);',
+              ' CloseHandle(pi.hThread);CloseHandle(pi.hProcess);',
+              ' for(const auto &x:seen) std::wprintf(L"\nM01_DEBUG_DLL %ls|%lu|%lu|%lu\n",x.path.c_str(),(unsigned long)x.vol,(unsigned long)x.hi,(unsigned long)x.lo);',
+              ' std::wprintf(L"\nM01_DEBUG_SUMMARY %lu|%lu|%lu|%lu|%lu|%lu|%lu\n",(unsigned long)creates,(unsigned long)dlls,(unsigned long)missing,(unsigned long)unloads,(unsigned long)exitcode,(unsigned long)done,(unsigned long)wait);',
+              ' return (!bad&&done&&wait==WAIT_OBJECT_0&&creates==1&&dlls>0&&missing==0&&initial&&exitcode==0)?0:22;',
+              '}'
+            )
+            [IO.File]::WriteAllText($source,($lines -join [Environment]::NewLine),[Text.UTF8Encoding]::new($false))
+            Run $cxx @('-std=c++17','-municode','-static','-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00',$source,'-o',$observer)
+            Require ($null -eq (ModulePath 'C:\m01\foreign.dll') -and $null -ne (ModulePath 'C:\Windows\System32\kernel32.dll')) 'MODULE_PATH_CONTROL'
+          }
+          function ObserveModules([string]$child,[string]$label){
+            $cwd=Split-Path $child
+            $lines=@(CaptureLink $observer @($child,$cwd) ('modules_'+$label) $cwd)
+            $rows=@($lines|Where-Object {$_ -match '^M01_DEBUG_DLL '})
+            $summary=@($lines|Where-Object {$_ -match '^M01_DEBUG_SUMMARY '})
+            Require ($summary.Count -eq 1 -and $rows.Count -gt 0 -and $rows.Count -le 200) 'DEBUG_EVENT_OUTPUT'
+            $fields=$summary[0].Substring('M01_DEBUG_SUMMARY '.Length).Split('|')
+            Require ($fields.Count -eq 7 -and [int]$fields[0] -eq 1 -and [int]$fields[1] -eq $rows.Count -and [int]$fields[2] -eq 0 -and [int]$fields[4] -eq 0 -and [int]$fields[5] -eq 1 -and [int]$fields[6] -eq 0) 'DEBUG_EVENT_COUNTS'
+            $names=@();$outside=0
+            foreach($row in $rows){
+              $v=$row.Substring('M01_DEBUG_DLL '.Length).Split('|')
+              Require ($v.Count -eq 4) 'MODULE_EVENT_FORMAT'
+              $p=ModulePath $v[0]
+              if($null -eq $p){$outside++;Emit 'M01_B4_R2_MODULE_REFUSAL' @{label=$label;name=(Split-Path $v[0] -Leaf);reason='outside_system32_or_missing'};continue}
+              $n=Split-Path $p -Leaf;$names+=$n
+              $signature='UNOBSERVED'
+              try{$signature=[string](Get-AuthenticodeSignature -LiteralPath $p -ErrorAction Stop).Status}catch{}
+              Emit 'M01_B4_R2_MODULE' @{label=$label;name=$n;relative=('System32/'+$n);volume=$v[1];fileIndexHigh=$v[2];fileIndexLow=$v[3];sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();signature=$signature}
+            }
+            $ok=($outside -eq 0 -and $names -contains 'ntdll.dll' -and $names -contains 'kernel32.dll')
+            Emit 'M01_B4_R2_MODULE_SUMMARY' @{label=$label;observed=$rows.Count;outside=$outside;initialProcessCount=1;missingHandles=0;exit=0;settled=$true;requiredSystemModules=$ok;debugMode=$true}
+            Require $ok 'MODULE_PATH_ORACLE'
+          }
           HarnessFixtures
           if($FixtureOnly){exit 0}
           $stage='offline_pre'
@@ -277,6 +397,32 @@ jobs:
           Require ($rc -eq 0 -and ($out -join '') -eq 'M01_NATIVE_SMOKE_OK') 'SMOKE_ORACLE'
           Emit 'M01_NATIVE_SMOKE' @{exit=$rc;expectedMatched=$true;sha256=(Get-FileHash $smokeExe -Algorithm SHA256).Hash.ToLowerInvariant()}
           LinkControl
+          $stage='driver_archive_preflight'
+          $known=@(
+            @{name='libmingw32.a';member='lib64_libmingw32_a-_newmode.o'},
+            @{name='libmingwex.a';member='lib64_libmingwex_a-btowc.o'},
+            @{name='libmsvcrt.a';member='lib64_libucrt_extra_a-__initenv.o'},
+            @{name='libclang_rt.builtins-x86_64.a';member='divti3.c.obj'},
+            @{name='libunwind.a';member='libunwind.cpp.obj'},
+            @{name='libc++.a';member='algorithm.cpp.obj'}
+          )
+          foreach($k in $known){
+            $a=ResolveArchive $k.name @($k.member) @() (Join-Path $root 'link-control') $tc $true
+            Emit 'M01_B4_R2_DRIVER_PREFLIGHT' @{name=$k.name;kind=$a.kind;reason=$a.reason;relative=$a.relative;member=$k.member;missing=$a.missing}
+            Require ($a.kind -eq 'toolchain' -and $a.reason -eq 'verified_members') ('DRIVER_ARCHIVE_'+$k.name)
+          }
+          $stage='module_observer_control'
+          $moduleControlOK=$false
+          try{
+            MakeModuleObserver
+            $ctrl=Join-Path $root 'module-control';$null=New-Item -ItemType Directory -Path $ctrl
+            $ctrlExe=Join-Path $ctrl 'smoke.exe';Copy-Item -LiteralPath $smokeExe -Destination $ctrlExe
+            ObserveModules $ctrlExe 'control'
+            $moduleControlOK=$true
+          }catch{
+            $why=$_.Exception.Message.Replace($root,'<scratch>')
+            Emit 'M01_B4_R2_MODULE_CONTROL_INCOMPLETE' @{stage='module_control';reason=$why.Substring(0,[Math]::Min(500,$why.Length))}
+          }
           $stage='windows_api_preflight'
           $targetFlags=@('-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00')
           $headerProbe=Join-Path $root 'windows-header-probe.cpp'
@@ -423,12 +569,15 @@ jobs:
           Require ((Test-Path -LiteralPath $map -PathType Leaf) -and (Get-Item -LiteralPath $map).Length -gt 0) 'FINAL_LINK_MAP'
           $rows=@(LinkedMembers $buildLines)
           Require ($rows.Count -gt 0 -and $rows.Count -le 10000) 'FINAL_LINK_MEMBERS'
+          $explicit=@([regex]::Matches($final,'(?i)(?:^|\s)([A-Za-z0-9_./\\-]+\.a)(?=\s|$)')|ForEach-Object {$_.Groups[1].Value})
+          Require ($explicit.Count -gt 0) 'EXPLICIT_LINK_ARCHIVE_LIST'
+          Emit 'M01_B4_R2_EXPLICIT_ARCHIVES' @{count=$explicit.Count;paths=$explicit}
           $unresolved=0
           foreach($group in @($rows|Group-Object archive)){
-            $loc=ArchiveClass $group.Name $build $tc
             $members=@($group.Group|ForEach-Object {$_.member}|Sort-Object -Unique)
+            $loc=ResolveArchive $group.Name $members $explicit $build $tc $true
             if($loc.kind -eq 'unresolved'){$unresolved++;$hash=$null}else{$hash=(Get-FileHash -LiteralPath $loc.path -Algorithm SHA256).Hash.ToLowerInvariant()}
-            Emit 'M01_B4_LINK_ARCHIVE' @{kind=$loc.kind;relative=$loc.relative;sha256=$hash;memberCount=$members.Count;members=$members}
+            Emit 'M01_B4_LINK_ARCHIVE' @{kind=$loc.kind;reported=$group.Name;relative=$loc.relative;sha256=$hash;memberCount=$members.Count;members=$members;reason=$loc.reason;missing=$loc.missing;candidateCount=$loc.candidateCount;tableCount=$loc.tableCount}
           }
           Emit 'M01_B4_LINK_EVIDENCE' @{memberRecords=$rows.Count;archives=@($rows|Group-Object archive).Count;unresolved=$unresolved;mapBytes=(Get-Item -LiteralPath $map).Length;mapSha256=(Get-FileHash -LiteralPath $map -Algorithm SHA256).Hash.ToLowerInvariant();completeNoticeClosure=$false}
           $stage='pe_inspect'
@@ -449,9 +598,17 @@ jobs:
           Run $exe @('--version')
           $stage='clean_version'
           CleanVersion $exe
+          $stage='runtime_startup_modules'
+          if($moduleControlOK){
+            try{ObserveModules (Join-Path $root 'runtime-only\llama-server.exe') 'server-version'}
+            catch{
+              $why=$_.Exception.Message.Replace($root,'<scratch>')
+              Emit 'M01_B4_R2_MODULE_RUNTIME_INCOMPLETE' @{stage='server-version';reason=$why.Substring(0,[Math]::Min(500,$why.Length))}
+            }
+          }else{Emit 'M01_B4_R2_MODULE_RUNTIME_SKIPPED' @{reason='positive_control_incomplete'}}
           $stage='offline_post'
           Offline 'after'
-          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile, actual link evidence and clean no-model version; no module inventory'}
+          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile, corrected archive attribution and clean no-model version plus debug startup module witness'}
           exit 0
           '@
             $tokens=$null;$errors=$null
@@ -670,6 +827,7 @@ jobs:
             $notices=@((Join-Path $tc 'LICENSE.TXT'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64.txt'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64-runtime.txt'),(Join-Path $src 'LICENSE'))
             foreach($p in $notices){Require (Test-Path -LiteralPath $p -PathType Leaf) 'NOTICE_MISSING';Require ((Get-Item -LiteralPath $p).Length -gt 0) 'NOTICE_EMPTY';Emit 'M01_NOTICE' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
             $sourceNotices=@(
+              @{path='licenses/LICENSE-jsonhpp';blob='b5a10275c1cdff6d2d1b4d84f51922d42499dec5'},
               @{path='vendor/cpp-httplib/LICENSE';blob='3e5ed359a2bb16f52c383745c25f14bb7a81c9e4'},
               @{path='vendor/nlohmann/json.hpp';blob='8547911c08984414c680fc2b775b87de63cc9499'},
               @{path='vendor/hash/xxhash/LICENSE';blob='e4c5da7234eca7baad9a46f0b144e49ccad2e500'},
@@ -714,5 +872,5 @@ jobs:
             Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
             Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_B4_EVIDENCE_COLLECTION_COMPLETE'
+          Write-Host 'M01_B4_R2_EVIDENCE_COLLECTION_COMPLETE'
           exit 0

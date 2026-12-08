@@ -1,14 +1,14 @@
 {
-  "operation": "P4-M01-B4-LINK-R1-20261208",
-  "parent": "f4c6cf90147941e5c85b5a635b8196aeb38ef79b",
-  "message": "ci: M01 B4 isolated link evidence and clean version [P4-M01-B4-LINK-R1-20261208]",
+  "operation": "P4-M01-B4-LINK-R2-20261208",
+  "parent": "a46d50731fcc82607ca2adfc6ebb384e7d31f781",
+  "message": "ci: M01 B4 R2 archive attribution and startup modules [P4-M01-B4-LINK-R2-20261208]",
   "attempt": 1,
   "runner": "windows-2022",
   "maximum_minutes": 30,
-  "scope": "R5 exact pinned source/build inputs and original 39 flags; actual pinned archive control, final link map and archive-member evidence, complete candidate notice identities, PE and fresh output identity, clean explicit environment no-model version, owned settlement; no model/upload/production qualification",
+  "scope": "R1 exact build; correct emitted archive basename attribution via explicit Ninja archive paths or selected compiler driver lookup, actual member table checks; clean version plus independently observed debug startup module paths/file identity in isolated same job; no model or upload",
   "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
   "overlay": "8905b1a233cbd01cd31bec30b39e67cc09c49a71",
-  "prior_run": 48051445318,
+  "prior_run": 48054804290,
   "flags": [
     "BUILD_SHARED_LIBS=OFF",
     "GGML_STATIC=ON",
@@ -50,5 +50,5 @@
     "LLAMA_OPENSSL=OFF",
     "LLAMA_LLGUIDANCE=OFF"
   ],
-  "correction": "Add verbose final link and map (not --trace), actual archive control, bounded evidence, full selected source/tool notice inventory and clean runtime copy version"
+  "correction": "R1 all 18 paths unresolved; upstream COFF toString deliberately strips parent/member paths. Match emitted name and actual archive members, reject ambiguity, observe version startup DLLs with bounded debug event witness and positive control. Preflight all six previously observed compiler archive families using representative members before costly build; module-control failure does not invalidate independent link evidence, but skips dependent module observation."
 }
