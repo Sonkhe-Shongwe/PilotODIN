@@ -1,12 +1,11 @@
 {
-  "operation": "P4-M01-B4-MODULE-D1-20261208",
-  "parent": "f81f493693f844eea9b7888209886c15af7e65cd",
-  "message": "ci: M01 B4 bounded module and notice diagnostic [P4-M01-B4-MODULE-D1-20261208]",
+  "operation": "P4-M01-B4-MODULE-R1-20261208",
+  "parent": "f664053540f0ac809f169069a0554c1fd9bfeb9d",
+  "message": "ci: M01 B4 native mapped identity correction [P4-M01-B4-MODULE-R1-20261208]",
   "runner": "windows-2022",
   "maximum_minutes": 12,
   "attempt": 1,
-  "scope": "Bounded inert-child module observer diagnostic; exact approved LLVM-MinGW and CMake inputs, exact pinned llama source tree solely for notices and offline empty UI generator; no llama-server compilation, model, artifact upload, owner device or promotion.",
-  "prior_run": 48056901543,
-  "prior_evidence": "f327ca0ba99c80dd159c106074f0da80ad949d00",
-  "expected": "Distinguish absent event handle, failed path/info APIs, mapped-address path, module query, reopened identity; explicit independent version.dll load/release control; zero unresolved and conflict only if actual observed; source UI generator empty; startup object/notice evidence; settlement. Diagnostic collection completion not equivalent to control pass. Preserve GetLastError immediately for file-information API and report DOS-conversion and reopen error statuses separately."
+  "scope": "One causal correction of mapped native identity control using exact admitted LLVM-MinGW input only; independent non-executable image mapping or NT path equality, candidate file identity, wrong-candidate negative, known version DLL load/unload, owned child only. No server build, model, upload or production change.",
+  "prior_run": 48059915111,
+  "prior_evidence": "480ed9d1d1c8bc0fdbb2c60fbabf41ebc4d0ae52"
 }

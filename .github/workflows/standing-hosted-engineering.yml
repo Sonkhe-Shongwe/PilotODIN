@@ -10,11 +10,11 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'f81f493693f844eea9b7888209886c15af7e65cd' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 bounded module and notice diagnostic [P4-M01-B4-MODULE-D1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'f664053540f0ac809f169069a0554c1fd9bfeb9d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 native mapped identity correction [P4-M01-B4-MODULE-R1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 12
     steps:
-      - name: M01 bounded inert module and notice diagnostic
+      - name: M01 mapped native identity correction
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -98,30 +98,11 @@ jobs:
           $root='C:\m01'
           $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
           $cxx=Join-Path $tc 'bin\x86_64-w64-mingw32-clang++.exe'
-          $cmake=Join-Path $root 'cmake\cmake-4.2.0-windows-x86_64\bin\cmake.exe'
-          $src=Join-Path $root 'src'
-          $env:PATH=(Join-Path $tc 'bin')+';'+(Split-Path $cmake -Parent)+';C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0'
+          $env:PATH=(Join-Path $tc 'bin')+';C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0'
           $env:TEMP=Join-Path $root 'tmp';$env:TMP=$env:TEMP
           $null=New-Item -ItemType Directory -Path $env:TEMP
           $stage='offline_pre'
           Offline 'before'
-          $stage='ui_empty_generation'
-          $ui=Join-Path $root 'ui-diagnostic'
-          $null=New-Item -ItemType Directory -Path $ui
-          Require (!(Test-Path -LiteralPath (Join-Path $src 'ui\apps\chat\dist\index.html'))) 'SOURCE_UI_ASSET_PRESENT'
-          Run $cmake @('-DUI_SOURCE_DIR=C:/m01/src/ui/apps/chat','-DUI_BINARY_DIR=C:/m01/ui-diagnostic','-DLLAMA_SOURCE_DIR=C:/m01/src','-DLLAMA_BUILD_NUMBER=12864','-DHF_BUCKET=ggml-org/llama-ui','-DHF_VERSION=','-DHF_ENABLED=OFF','-DBUILD_UI=OFF','-DLLAMA_UI_GZIP=ON','-DLLAMA_UI_HUGGING_FACE=OFF','-P','C:/m01/src/scripts/ui-assets.cmake')
-          $uiCpp=Join-Path $ui 'ui.cpp';$uiH=Join-Path $ui 'ui.h'
-          $uiText=Get-Content -LiteralPath $uiCpp -Raw;$header=Get-Content -LiteralPath $uiH -Raw
-          $empty=($uiText -notmatch 'static const unsigned char asset_\d+' -and !(Test-Path -LiteralPath (Join-Path $ui 'dist\index.html')))
-          Emit 'M01_DIAG_UI' @{empty=$empty;generatedCppSha=(Get-FileHash -LiteralPath $uiCpp -Algorithm SHA256).Hash.ToLowerInvariant();generatedHeaderSha=(Get-FileHash -LiteralPath $uiH -Algorithm SHA256).Hash.ToLowerInvariant();sourceDistAbsent=$true;npm=$false;hf=$false;cppBytes=(Get-Item -LiteralPath $uiCpp).Length;headerBytes=(Get-Item -LiteralPath $uiH).Length}
-          Require $empty 'UI_GENERATOR_NONEMPTY'
-          $stage='driver_startup_objects'
-          foreach($n in @('crt2.o','crtbegin.o','crtend.o')){
-            $r=@(& $cxx '-static' ('-print-file-name='+$n));$rc=$LASTEXITCODE
-            $found=($rc -eq 0 -and $r.Count -eq 1 -and [IO.Path]::IsPathRooted([string]$r[0]) -and (Test-Path -LiteralPath ([string]$r[0]) -PathType Leaf))
-            if($found){$p=[IO.Path]::GetFullPath(([string]$r[0]).Replace('/','\'));Require ($p.StartsWith($tc+'\',[StringComparison]::OrdinalIgnoreCase)) 'DRIVER_STARTUP_OUTSIDE';Emit 'M01_DIAG_STARTUP_OBJECT' @{name=$n;relative=$p.Substring($tc.Length+1).Replace('\','/');sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
-            else{Emit 'M01_DIAG_STARTUP_OBJECT_UNRESOLVED' @{name=$n;exit=$rc}}
-          }
           $stage='observer_compile'
           $observer=Join-Path $root 'module-observer.cpp';$observerExe=Join-Path $root 'module-observer.exe'
           $controlDir=Join-Path $root 'module-control';$null=New-Item -ItemType Directory -Path $controlDir
@@ -168,7 +149,34 @@ jobs:
               ' if(GetFileInformationByHandle(h,&fi)){o.info=true;o.volume=fi.dwVolumeSerialNumber;o.hi=fi.nFileIndexHigh;o.lo=fi.nFileIndexLow;}else{o.infoError=GetLastError();}',
               ' return o;',
               '}',
-              'struct Row { bool dll; uintptr_t base; int handleState; Obs handle; DWORD infoError, mappedError, moduleError, reopenError; std::wstring mapped, module, chosen, mappedLeaf, moduleLeaf; Obs reopened; bool conflict; };',
+              'struct NativeProof { std::wstring candidate, mapped, nt; DWORD openError=0,mapError=0,viewError=0,queryError=0,ntError=0; bool matched=false; };',
+              'static bool equalPath(const std::wstring &a,const std::wstring &b){return !a.empty()&&!b.empty()&&_wcsicmp(a.c_str(),b.c_str())==0;}',
+              'static NativeProof verifyNative(const std::wstring &observed,const std::wstring &candidate){',
+              ' NativeProof x;x.candidate=candidate;',
+              ' if(observed.empty()||candidate.empty())return x;',
+              ' HANDLE h=CreateFileW(candidate.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);',
+              ' if(h==INVALID_HANDLE_VALUE){x.openError=GetLastError();return x;}',
+              ' wchar_t p[32768];DWORD n=GetFinalPathNameByHandleW(h,p,32768,FILE_NAME_NORMALIZED|VOLUME_NAME_NT);',
+              ' if(n&&n<32768)x.nt.assign(p,n);else x.ntError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();',
+              ' HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READONLY|SEC_IMAGE_NO_EXECUTE,0,0,nullptr);',
+              ' if(!m)x.mapError=GetLastError();',
+              ' else{',
+              '  void *v=MapViewOfFile(m,FILE_MAP_READ,0,0,0);',
+              '  if(!v)x.viewError=GetLastError();',
+              '  else{n=GetMappedFileNameW(GetCurrentProcess(),v,p,32768);if(n&&n<32768)x.mapped.assign(p,n);else x.queryError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();UnmapViewOfFile(v);}',
+              '  CloseHandle(m);',
+              ' }',
+              ' CloseHandle(h);',
+              ' x.matched=equalPath(observed,x.mapped)||equalPath(observed,x.nt);',
+              ' return x;',
+              '}',
+              'static std::wstring candidateFor(const std::wstring &mapped,const std::wstring &exe,bool dll){',
+              ' if(!dll)return exe;',
+              ' std::wstring n=leaf(mapped);',
+              ' if(n.size()<5||_wcsicmp(n.c_str()+n.size()-4,L".dll")!=0||n.find_first_not_of(L"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.")!=std::wstring::npos)return L"";',
+              ' return L"C:\\Windows\\System32\\"+n;',
+              '}',
+              'struct Row { bool dll; uintptr_t base; int handleState; Obs handle; DWORD infoError, mappedError, moduleError, reopenError; std::wstring mapped, module, chosen; Obs reopened; NativeProof proof; bool conflict; };',
               'int wmain(int argc,wchar_t **argv) {',
               ' if(argc!=3) return 20;',
               ' std::wstring exe=argv[1],cwd=argv[2],cmd=L"\""+exe+L"\"";',
@@ -194,7 +202,10 @@ jobs:
               '  std::wstring a=dos(r.handle.path),b=dos(r.mapped),c=dos(r.module);',
               '  auto disagree=[](const std::wstring &x,const std::wstring &y){return !x.empty()&&!y.empty()&&_wcsicmp(x.c_str(),y.c_str())!=0;};',
               '  r.conflict=disagree(a,b)||disagree(a,c)||disagree(b,c);',
+              'r.proof=verifyNative(r.mapped,candidateFor(r.mapped,exe,dll));',
               '  r.chosen=!a.empty()?a:(!b.empty()?b:c);',
+              '  if(r.chosen.empty()&&r.proof.matched)r.chosen=r.proof.candidate;',
+              '  if(r.proof.matched&&disagree(r.chosen,r.proof.candidate))r.conflict=true;',
               '  if(!r.chosen.empty()){',
               '   HANDLE file=CreateFileW(r.chosen.c_str(),FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);',
               '   if(file==INVALID_HANDLE_VALUE)r.reopenError=GetLastError();',
@@ -222,17 +233,19 @@ jobs:
               ' if(!done){TerminateProcess(pi.hProcess,25);WaitForSingleObject(pi.hProcess,3000);bad=true;}',
               ' DWORD wait=WaitForSingleObject(pi.hProcess,3000);',
               ' CloseHandle(pi.hThread);CloseHandle(pi.hProcess);',
-              ' unsigned resolved=0,missing=0,conflicts=0,system=0,identities=0;bool nt=false,k32=false,ver=false,versionUnload=false;',
+              'unsigned resolved=0,missing=0,conflicts=0,system=0,identities=0,nativeMatches=0;bool nt=false,k32=false,ver=false,versionUnload=false,negative=false,exeIdentity=false;',
+              ' for(auto base:unloaded)std::wprintf(L"\nM01_NATIVE_UNLOAD %llx\n",(unsigned long long)base);',
               ' for(const auto &r:rows){',
               '  bool trusted=!systemPath(r.chosen).empty();',
               '  bool id=r.reopened.info&&!r.reopened.path.empty()&&!r.chosen.empty()&&_wcsicmp(dos(r.reopened.path).c_str(),r.chosen.c_str())==0;',
               '  bool fileMatch=!r.handle.info||!id||(r.handle.volume==r.reopened.volume&&r.handle.hi==r.reopened.hi&&r.handle.lo==r.reopened.lo);',
+              'if(!r.dll)exeIdentity=id&&fileMatch&&equalPath(r.chosen,exe);',
               '  if(r.dll){',
               '   if(r.chosen.empty())++missing;else ++resolved;',
               '   if(r.conflict||!fileMatch)++conflicts;',
-              '   if(trusted)++system;if(id&&fileMatch)++identities;',
+              'if(trusted)++system;if(id&&fileMatch)++identities;if(r.proof.matched)++nativeMatches;',
               '   std::wstring name=leaf(r.chosen);',
-              '   if(trusted&&_wcsicmp(name.c_str(),L"ntdll.dll")==0)nt=true;',
+              'if(trusted&&_wcsicmp(name.c_str(),L"ntdll.dll")==0){nt=true;auto wrong=verifyNative(r.mapped,L"C:\\Windows\\System32\\kernel32.dll");negative=!wrong.matched&&(!wrong.mapped.empty()||!wrong.nt.empty());}',
               '   if(trusted&&_wcsicmp(name.c_str(),L"kernel32.dll")==0)k32=true;',
               '   if(trusted&&_wcsicmp(name.c_str(),L"version.dll")==0){ver=true;for(auto x:unloaded)if(x==r.base)versionUnload=true;}',
               '  }',
@@ -241,8 +254,10 @@ jobs:
               '   (unsigned long)r.mappedError,(unsigned long)r.moduleError,(unsigned long)r.reopenError,(int)trusted,(int)id,(int)(r.conflict||!fileMatch),',
               '   leaf(r.handle.path).c_str(),leaf(r.mapped).c_str(),leaf(r.module).c_str(),(unsigned long)r.reopened.volume,(unsigned long)r.reopened.hi,(unsigned long)r.reopened.lo);',
               '  std::wprintf(L"\nM01_DIAG_PATH_STATUS %llx|%d|%d|%d|%lu|%lu\n",(unsigned long long)r.base,(int)!dos(r.handle.path).empty(),(int)!dos(r.mapped).empty(),(int)!dos(r.module).empty(),(unsigned long)r.reopened.error,(unsigned long)r.reopened.infoError);',
+              'std::wprintf(L"\nM01_NATIVE_PROOF %llx|%d|%lu|%lu|%lu|%lu|%lu|%.1024ls|%.1024ls|%.1024ls\n",(unsigned long long)r.base,(int)r.proof.matched,(unsigned long)r.proof.openError,(unsigned long)r.proof.mapError,(unsigned long)r.proof.viewError,(unsigned long)r.proof.queryError,(unsigned long)r.proof.ntError,r.mapped.c_str(),r.proof.mapped.c_str(),r.proof.nt.c_str());',
               ' }',
-              ' bool ok=!bad&&done&&wait==WAIT_OBJECT_0&&creates==1&&dlls>0&&initial&&exitcode==0&&missing==0&&conflicts==0&&system==dlls&&identities==dlls&&nt&&k32&&ver&&versionUnload;',
+              'bool ok=!bad&&done&&wait==WAIT_OBJECT_0&&creates==1&&dlls>0&&initial&&exitcode==0&&missing==0&&conflicts==0&&system==dlls&&identities==dlls&&nt&&k32&&ver&&versionUnload&&negative&&exeIdentity;',
+              ' std::wprintf(L"\nM01_NATIVE_PROOF_SUMMARY %u|%d|%d\n",nativeMatches,(int)negative,(int)exeIdentity);',
               ' std::wprintf(L"\nM01_DIAG_SUMMARY %lu|%lu|%u|%u|%u|%u|%u|%lu|%lu|%d|%d|%d|%d|%d|%d|%lu\n",',
               '  (unsigned long)creates,(unsigned long)dlls,resolved,missing,conflicts,system,identities,(unsigned long)unloads,(unsigned long)exitcode,(int)done,(int)initial,(int)nt,(int)k32,(int)ver,(int)versionUnload,(unsigned long)wait);',
               ' return ok?0:22;',
@@ -298,40 +313,6 @@ jobs:
             [IO.File]::WriteAllText($env:GIT_CONFIG_GLOBAL,'',[Text.UTF8Encoding]::new($false))
             $env:GIT_LFS_SKIP_SMUDGE='1'
             Asset 'llvm' 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip' 190692164 '89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158' 'llvm'
-            Asset 'cmake' 'https://github.com/Kitware/CMake/releases/download/v4.2.0/cmake-4.2.0-windows-x86_64.zip' 50377806 'cf35a516c4f5f4646b301e51c8e24b168cc012c3b1453b8f675303b54eb0ef45' 'cmake'
-            $stage='source_fetch'
-            $src=Join-Path $root 'src'
-            $null=New-Item -ItemType Directory -Path $src
-            $null=Capture $git @('-C',$src,'init','--quiet')
-            $null=Capture $git @('-C',$src,'config','core.autocrlf','false')
-            $null=Capture $git @('-C',$src,'config','core.longpaths','true')
-            $rev='2924a0e26b10f75e3f970443d5fca204cea4cae1'
-            $null=Capture $git @('-C',$src,'-c','credential.helper=','fetch','--depth=1','--no-tags','--no-recurse-submodules','https://github.com/ggml-org/llama.cpp.git',$rev)
-            $null=Capture $git @('-C',$src,'checkout','--detach','--quiet','FETCH_HEAD')
-            $actual=Capture $git @('-C',$src,'rev-parse','HEAD')
-            $tree=Capture $git @('-C',$src,'rev-parse','HEAD^{tree}')
-            Require ($actual -eq $rev -and $tree -eq 'd3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7') 'SOURCE_IDENTITY'
-            Emit 'M01_DIAG_SOURCE' @{commit=$actual;tree=$tree}
-            $stage='notices'
-            $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
-            $notices=@((Join-Path $tc 'LICENSE.TXT'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64.txt'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64-runtime.txt'),(Join-Path $src 'LICENSE'))
-            foreach($p in $notices){Require (Test-Path -LiteralPath $p -PathType Leaf) 'NOTICE_MISSING';Require ((Get-Item -LiteralPath $p).Length -gt 0) 'NOTICE_EMPTY';Emit 'M01_NOTICE' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
-            $sourceNotices=@(
-              @{path='licenses/LICENSE-jsonhpp';blob='b5a10275c1cdff6d2d1b4d84f51922d42499dec5'},
-              @{path='vendor/cpp-httplib/LICENSE';blob='3e5ed359a2bb16f52c383745c25f14bb7a81c9e4'},
-              @{path='vendor/nlohmann/json.hpp';blob='8547911c08984414c680fc2b775b87de63cc9499'},
-              @{path='vendor/hash/xxhash/LICENSE';blob='e4c5da7234eca7baad9a46f0b144e49ccad2e500'},
-              @{path='vendor/hash/rotate-bits/LICENSE.md';blob='4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92'},
-              @{path='vendor/hash/sha1/sha1.c';blob='4d84340d43e625f90011c39d7694a48aa539d80a'},
-              @{path='vendor/hash/sha256/LICENSE';blob='950b19483ab03709fc810c59a76c24666b99dab2'},
-              @{path='vendor/miniaudio/miniaudio.h';blob='b8f61372d97c88b54b97227a5d1d60902726b8e4'},
-              @{path='vendor/stb/stb_image.h';blob='9e65b834cfd7e34d9f8f8bd81d1c5e6eae128fc7'},
-              @{path='vendor/sheredom/subprocess.h';blob='67420c10356bcdad03b89d04700a598ac0c768df'}
-            )
-            foreach($n in $sourceNotices){$p=Join-Path $src $n.path;Require ((Capture $git @('-C',$src,'hash-object',$n.path)) -eq $n.blob) 'SOURCE_NOTICE_IDENTITY';Emit 'M01_B4_SOURCE_NOTICE' @{relative=$n.path;blob=$n.blob;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $p).Length}}
-            $toolNotices=@(Get-ChildItem -LiteralPath $tc -Recurse -File|Where-Object {$_.Name -match '^(LICENSE|COPYING|NOTICE)([._-]|$)'})
-            Require ($toolNotices.Count -ge 4 -and $toolNotices.Count -le 500) 'TOOL_NOTICE_INVENTORY_BOUND'
-            foreach($p in $toolNotices){Emit 'M01_B4_TOOL_NOTICE' @{relative=$p.FullName.Substring($tc.Length+1).Replace('\','/');bytes=$p.Length;sha256=(Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}}
             $stage='build_container_create'
             $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
             $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
@@ -358,5 +339,5 @@ jobs:
             Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
             Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_DIAG_COLLECTION_COMPLETE'
+          Write-Host 'M01_NATIVE_CORRECTION_COLLECTION_COMPLETE'
           exit 0
