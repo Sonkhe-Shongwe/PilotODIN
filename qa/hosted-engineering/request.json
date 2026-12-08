@@ -1,14 +1,15 @@
 {
   "schema": 1,
-  "operation": "M2-G-20261207",
-  "source_sha": "649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9",
-  "source_tree": "67d78883f8dcf7261ab0af6e09b3a2599edcb57e",
-  "qa_sha": "f2f20f892f01968640253b455266a9d8470104dd",
-  "qa_tree": "07bc6df9ca045b9a9ed1d0668efca3337c80b08b",
+  "operation": "E09-G-R2-20261208",
+  "source_sha": "a817ae33ecfbeda2147375aa9dfb909938fa893c",
+  "source_tree": "bda23d3c966854867f6cbf12264705a2b9e38902",
+  "qa_sha": "04c43ed3075bd4804e86e188085848640d6c67d8",
+  "qa_tree": "c0b7de04acdc5f7bbe7affcea5cc91475111dbb9",
   "catalogue": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
   "fixture": "5fbfbefcd178f56f91c0a8a6f5022385e08bcdd23a329863ed71d3c0e6c492ee",
   "attempt": 1,
   "fit_limit": 0,
-  "scope": "One synthetic graphical M2 quality preview/cancel/one correction/restore with independent custody; no model-provider calls, fits, or owner data. R0.",
-  "control_parent": "1999763dda81413c21c9ced9d11ce65e22626a5e"
+  "scope": "Corrected one-use E09-G activation; exact retained graphical recorded rejection and four negative receipt probes. No fit, LLM or owner data. R0.",
+  "control_parent": "b2d6095ab12401b7b081392af6c17eb5c09dcbf3",
+  "runtime_scope": "E09-G-20261208"
 }
