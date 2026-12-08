@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '5145b2ff7800c5473952898499423bda33378ca2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build R4 verified harness [P4-M01-NATIVE-BUILD-R4-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '521676dfb2a80e1d7b84a394e2f25b080efc15ae' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build R5 Windows API target [P4-M01-NATIVE-BUILD-R5-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -182,6 +182,57 @@ jobs:
           $rc=$LASTEXITCODE
           Require ($rc -eq 0 -and ($out -join '') -eq 'M01_NATIVE_SMOKE_OK') 'SMOKE_ORACLE'
           Emit 'M01_NATIVE_SMOKE' @{exit=$rc;expectedMatched=$true;sha256=(Get-FileHash $smokeExe -Algorithm SHA256).Hash.ToLowerInvariant()}
+          $stage='windows_api_preflight'
+          $targetFlags=@('-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00')
+          $headerProbe=Join-Path $root 'windows-header-probe.cpp'
+          [IO.File]::WriteAllText($headerProbe,'#include <windows.h>' + [Environment]::NewLine,[Text.UTF8Encoding]::new($false))
+          foreach($mode in @('default','explicit')){
+            $macroArgs=@('-march=x86-64','-dM','-E','-x','c++')
+            if($mode -eq 'explicit'){$macroArgs+=$targetFlags}
+            $macroArgs+=$headerProbe
+            $macroOut=@(& $cxx @macroArgs)
+            $rc=$LASTEXITCODE
+            Require ($rc -eq 0) 'WINDOWS_MACRO_PREPROCESS'
+            $values=@{}
+            foreach($line in $macroOut){
+              if($line -match '^#define (_WIN32_WINNT|WINVER|NTDDI_VERSION) (.+)$'){$values[$Matches[1]]=$Matches[2]}
+            }
+            Emit 'M01_WINDOWS_API_MACROS' @{mode=$mode;win32=$values['_WIN32_WINNT'];winver=$values['WINVER'];ntddi=$values['NTDDI_VERSION'];exit=$rc}
+            Require ($values.ContainsKey('_WIN32_WINNT') -and $values.ContainsKey('WINVER')) 'WINDOWS_MACROS_MISSING'
+            if($mode -eq 'explicit'){
+              Require ($values['_WIN32_WINNT'] -ieq '0x0A00' -and $values['WINVER'] -ieq '0x0A00') 'WINDOWS_TARGET_MACROS'
+            }
+          }
+          $apiSource=Join-Path $root 'windows-api-probe.cpp'
+          $apiExe=Join-Path $root 'windows-api-probe.exe'
+          $apiData=Join-Path $root 'windows-api-probe.txt'
+          [IO.File]::WriteAllText($apiData,'ODIN',[Text.UTF8Encoding]::new($false))
+          $apiCode=@(
+            '#include <windows.h>',
+            '#include <cstdio>',
+            '#if _WIN32_WINNT != 0x0A00 || WINVER != 0x0A00',
+            '#error unexpected Windows target',
+            '#endif',
+            'int main() {',
+            '  CREATEFILE2_EXTENDED_PARAMETERS p{};',
+            '  p.dwSize = sizeof(p);',
+            '  HANDLE h = ::CreateFile2(L"C:\\m01\\windows-api-probe.txt", GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, &p);',
+            '  if (h == INVALID_HANDLE_VALUE) { std::fprintf(stderr, "CreateFile2 error %lu\n", (unsigned long)GetLastError()); return 10; }',
+            '  char data[4]{}; DWORD count = 0;',
+            '  BOOL read = ReadFile(h, data, sizeof(data), &count, nullptr);',
+            '  BOOL closed = CloseHandle(h);',
+            '  if (!read || !closed || count != 4 || data[0] != 79 || data[1] != 68 || data[2] != 73 || data[3] != 78) return 11;',
+            '  std::puts("M01_CREATEFILE2_OK"); return 0;',
+            '}'
+          ) -join [Environment]::NewLine
+          [IO.File]::WriteAllText($apiSource,$apiCode,[Text.UTF8Encoding]::new($false))
+          $stage='windows_api_compile'
+          Run $cxx (@('-std=c++17','-march=x86-64','-static')+$targetFlags+@($apiSource,'-o',$apiExe))
+          $stage='windows_api_run'
+          $apiOut=@(& $apiExe)
+          $rc=$LASTEXITCODE
+          Emit 'M01_WINDOWS_API_WITNESS' @{exit=$rc;expectedMatched=(($apiOut -join '') -eq 'M01_CREATEFILE2_OK');sha256=(Get-FileHash -LiteralPath $apiExe -Algorithm SHA256).Hash.ToLowerInvariant()}
+          Require ($rc -eq 0 -and ($apiOut -join '') -eq 'M01_CREATEFILE2_OK') 'CREATEFILE2_ORACLE'
           $src=Join-Path $root 'src';$build=Join-Path $root 'build'
           $opts=@(
             'BUILD_SHARED_LIBS=OFF',
@@ -225,7 +276,7 @@ jobs:
             'LLAMA_LLGUIDANCE=OFF'
           )
           $stage='configure'
-          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64','-DCMAKE_CXX_FLAGS=-march=x86-64','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
+          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_CXX_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
           foreach($o in $opts){$args+=('-D'+$o)}
           Run $cmake $args
           $stage='configuration_verify'
@@ -237,8 +288,30 @@ jobs:
           Require ($e.badDefinitions -eq 0 -and $e.valid) 'STATIC_COMPILE_DEFINITIONS'
           Require ($cache -match '(?m)^CMAKE_EXE_LINKER_FLAGS:STRING=-static\r?$') 'STATIC_EXECUTABLE_LINK_FLAGS'
           Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=($e.reg+$e.dl);cpu='x86-64 generic';static=$true;staticExecutableLink=$true;openmp=$false;dynamicBackend=$false}
-          $stage='build_server'
+          $stage='windows_api_configuration'
+          $database=ConvertFrom-Json -InputObject (Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw) -ErrorAction Stop
+          $expectedUnits=@('ggml/src/ggml-backend-reg.cpp','ggml/src/ggml-backend-dl.cpp','vendor/cpp-httplib/httplib.cpp')
+          $hits=@{};$badTarget=0
+          foreach($rel in $expectedUnits){$hits[$rel]=0}
+          foreach($row in $database){
+            $path=$row.file.Replace('/','\')
+            if(-not [IO.Path]::IsPathRooted($path)){$path=Join-Path ($row.directory.Replace('/','\')) $path}
+            $path=[IO.Path]::GetFullPath($path)
+            foreach($rel in $expectedUnits){
+              if($path -ine [IO.Path]::GetFullPath((Join-Path $src ($rel.Replace('/','\'))))){continue}
+              $hits[$rel]++
+              $targetOK=($row.command -match '(?:^|\s)"?-D_WIN32_WINNT=0x0A00"?(?:\s|$)' -and $row.command -match '(?:^|\s)"?-DWINVER=0x0A00"?(?:\s|$)')
+              if(-not $targetOK){$badTarget++}
+              Emit 'M01_WINDOWS_API_UNIT' @{unit=$rel;targetFlags=$targetOK}
+            }
+          }
+          Emit 'M01_WINDOWS_API_CONFIG' @{hits=$hits;badTarget=$badTarget}
+          Require ($badTarget -eq 0 -and @($expectedUnits|Where-Object {$hits[$_] -ne 1}).Count -eq 0) 'WINDOWS_API_UNIT_FLAGS'
           $sw=[Diagnostics.Stopwatch]::StartNew()
+          $stage='build_cpp_httplib_first'
+          Run $cmake @('--build',$build,'--target','cpp-httplib','--parallel','2')
+          Emit 'M01_CPPHTTPLIB_FIRST_PASS' @{compiled=$true;elapsedSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
+          $stage='build_server'
           Run $cmake @('--build',$build,'--target','llama-server','--parallel','2')
           $sw.Stop()
           $stage='pe_inspect'

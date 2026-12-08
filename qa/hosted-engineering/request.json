@@ -1,14 +1,14 @@
 {
-  "operation": "P4-M01-NATIVE-BUILD-R4-20261208",
-  "parent": "5145b2ff7800c5473952898499423bda33378ca2",
-  "message": "ci: M01 isolated native build R4 verified harness [P4-M01-NATIVE-BUILD-R4-20261208]",
+  "operation": "P4-M01-NATIVE-BUILD-R5-20261208",
+  "parent": "521676dfb2a80e1d7b84a394e2f25b080efc15ae",
+  "message": "ci: M01 isolated native build R5 Windows API target [P4-M01-NATIVE-BUILD-R5-20261208]",
   "attempt": 1,
   "runner": "windows-2022",
   "maximum_minutes": 30,
   "scope": "exact publisher assets and git source, pre/post overlay identity, isolated representative C++ compile and actual llama-server static build, PE inspection and version only, owned cleanup, no model or upload",
   "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
   "overlay": "8905b1a233cbd01cd31bec30b39e67cc09c49a71",
-  "prior_run": 48048001647,
+  "prior_run": 48049714395,
   "flags": [
     "BUILD_SHARED_LIBS=OFF",
     "GGML_STATIC=ON",
@@ -50,5 +50,5 @@
     "LLAMA_OPENSSL=OFF",
     "LLAMA_LLGUIDANCE=OFF"
   ],
-  "correction": "Legacy JSON separate assignment and explicit per-file enumeration; 9 fixture checks on host legacy interpreter before acquisition and in container; explicit global static executable link flag; PE parser fixture; bounded actual diagnostics."
+  "correction": "Explicit Windows 10 API target macros for original Windows 11 profile, default/corrected preprocessor receipts, actual CreateFile2 file-read witness, compile command target flags for 3 exact units, cpp-httplib first then same-job full server build"
 }
