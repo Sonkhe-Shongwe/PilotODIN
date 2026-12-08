@@ -1,8 +1,8 @@
 {
-  "operation_id": "P4-SAI-SIX-PAIR-EXPLORATORY-20261208",
-  "development_head": "874ae64f1ec7f1f3dd24b76adc329bde45f24c68",
-  "control_parent": "d5a2ff03421bc93162ff00f96cd9448cd6ea19d3",
-  "scope": "Owner-authorised feasibility-first six paired exposed planning-only development cases, alternating arm order, maximum12 generations; no heldout or acceptance credit; actual rendered counts and raw response content, separate exact-plan scorer and S1 validator",
+  "operation_id": "P4-SAI-EXPLORATORY-ACQUISITION-RECOVERY-20261208",
+  "development_head": "34edd830b99cdcb53d786298dc730321f8e78caf",
+  "control_parent": "cde8ab7326cf01bda2c4b958276349020cff995b",
+  "scope": "One owner-authorised acquisition recovery for exact existing six matched exploratory planning pairs; early throughput rejection only, no change to requests/scorers/model/resource ceilings or acceptance",
   "source_candidate": "c7c1b2b899e332ee619f25342712407318261c67",
   "r2_workflow": "69f0dc53bb5881b929bcdb0d90ab8ab14da9bcdb",
   "inputs": [
@@ -127,7 +127,7 @@
   },
   "quality_adaptation": "Frozen six planning fields oracle (intent/tool/columns); reason retained for subsequent review; S1 validates both arms, no semantic guard derived from expected answer; no tool execution/full task correctness/safety claim",
   "r1_workflow": "8bc2b91b1c05f5c6a4543ea599ee04465951f7ba",
-  "correction": "New exploratory scope only. Keep native frozen reference parity and model/runtime/rights/CPU controls; actual ordered IDs and counts per arm, no replay controller boundary search (previous retained evidence); stop on transport/settlement failure, no retry",
+  "correction": "Only early throughput refusal, unchanged exact comparison controller/bridge and all existing constraints. Verify 12 request hashes and byte sizes before acquisition.",
   "upstream_slot_observability": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "server_context_blob": "7a234a6f543891de06fc01987baae963968334d5",
@@ -171,5 +171,93 @@
   "prior_quality_workflow": "93d99522f85844a8d71e63a17d2da66bd39e9e2b",
   "prior_diagnostic_workflow": "4f1d1ce229d59b53aac8377c8dda2a5cb20571c7",
   "prior_diagnostic_run": 48112336652,
-  "execution_strategy": "Feasibility-first exception for public development pilot only; independent final custody remains mandatory"
+  "execution_strategy": "Feasibility-first exception for public development pilot only; independent final custody remains mandatory",
+  "recovery_of": {
+    "run": 48126503306,
+    "workflow": "52631830c9978a120344365f5f0840eeb76f4111",
+    "request": "2c02027817f7b074d79d7f03327d24925c7be370",
+    "receipt": "615730292adf47d36b34cdf233881f785fdf1bc9",
+    "manifest": [
+      {
+        "case": "C01-A",
+        "arm": "baseline",
+        "requestSha": "df71f23941487304bfcf003d08783236310842fc61c892efaeb901c6cab66878",
+        "requestBytes": 1908
+      },
+      {
+        "case": "C01-A",
+        "arm": "variant",
+        "requestSha": "ec62d00a1fc73dfe3ab93e2b3e2d4d96b29138dcff7997172b39d04996111784",
+        "requestBytes": 1632
+      },
+      {
+        "case": "C02-B",
+        "arm": "variant",
+        "requestSha": "1b4ccfd296274c2162af978095ba040fe5b9349b93f4263d7e80b2da3d0a4690",
+        "requestBytes": 1652
+      },
+      {
+        "case": "C02-B",
+        "arm": "baseline",
+        "requestSha": "3cfba19b7431961c210715b2828d4b7d751a27a67aefa00cba50046d550f6b07",
+        "requestBytes": 1898
+      },
+      {
+        "case": "C03-A",
+        "arm": "baseline",
+        "requestSha": "b46170a31f9c6ba5bd6fbe6137e084181414c41cd91d03e14b1f3f67f4dd51b4",
+        "requestBytes": 1903
+      },
+      {
+        "case": "C03-A",
+        "arm": "variant",
+        "requestSha": "c0815d1e9615df54dc66999511b6666df12ee25534c98bda408ff44d542ad751",
+        "requestBytes": 1571
+      },
+      {
+        "case": "C05-A",
+        "arm": "variant",
+        "requestSha": "0978793745d2af5259ac141c5ab78b3e587ff7f89a11ed57f4863a6f1c4875d4",
+        "requestBytes": 1521
+      },
+      {
+        "case": "C05-A",
+        "arm": "baseline",
+        "requestSha": "596fcfce4a9c7630ea686f43e9018e231ac9beaf71f5380363a77796f0c020f3",
+        "requestBytes": 1909
+      },
+      {
+        "case": "C06-A",
+        "arm": "baseline",
+        "requestSha": "cb056e21ba05e13f043f3b2fd81c3a8ecf2df886069986348e6f6fc8aa71d617",
+        "requestBytes": 2117
+      },
+      {
+        "case": "C06-A",
+        "arm": "variant",
+        "requestSha": "55a561aeeb1d0534b8081fc2ecd8e628bf4e67b4c86b7207aad2549918f93832",
+        "requestBytes": 1917
+      },
+      {
+        "case": "C12-B",
+        "arm": "variant",
+        "requestSha": "242337d8a448804e3d730dad0ba65b88a67240a0c649f784494b856d7fb69056",
+        "requestBytes": 1795
+      },
+      {
+        "case": "C12-B",
+        "arm": "baseline",
+        "requestSha": "3e9b0ed44020eef54adb70abbcf9ef3b88f91c8a07fa049e32530e70246d63d6",
+        "requestBytes": 1987
+      }
+    ]
+  },
+  "acquisition_recovery": {
+    "first_seconds": 60,
+    "second_seconds": 90,
+    "condition": "both cumulative observed means below half required full-file mean, second projected completion >360s and remaining required mean greater than current; samples on first completed read crossing each checkpoint; no synthetic sample if absent",
+    "no_retry": true,
+    "route_unchanged": true,
+    "one_body_attempt": true
+  }
 }

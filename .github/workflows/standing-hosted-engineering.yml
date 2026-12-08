@@ -10,11 +10,11 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'd5a2ff03421bc93162ff00f96cd9448cd6ea19d3' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: SAI six matched planning pairs [P4-SAI-SIX-PAIR-EXPLORATORY-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'cde8ab7326cf01bda2c4b958276349020cff995b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: bounded SAI acquisition recovery [P4-SAI-EXPLORATORY-ACQUISITION-RECOVERY-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - name: M01 accelerated eight-failure response diagnosis
+      - name: SAI six-pair bounded acquisition recovery
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -1079,6 +1079,15 @@ jobs:
             $sourceCheck=Capture $python @('-I','-B',$hostScript,$root,'--source-check')
             Require ($sourceCheck -match '(?m)^M01_P03_SOURCE_CHECK ' -and $sourceCheck -match '"controllerSynthetic":true' -and $sourceCheck -match '"bridgeFileRoundtrip":true') 'P03_SOURCE_INVENTORY'
             Write-Host $sourceCheck
+            $manifestLine=@($sourceCheck -split '\r?\n'|Where-Object {$_ -match '^M01_P03_SOURCE_CHECK '})
+            Require ($manifestLine.Count -eq 1) 'P03_RECOVERY_MANIFEST_LINE'
+            $actualManifest=($manifestLine[0].Substring('M01_P03_SOURCE_CHECK '.Length)|ConvertFrom-Json).manifest
+            $priorManifest=ConvertFrom-Json '[{"case":"C01-A","arm":"baseline","requestSha":"df71f23941487304bfcf003d08783236310842fc61c892efaeb901c6cab66878","requestBytes":1908},{"case":"C01-A","arm":"variant","requestSha":"ec62d00a1fc73dfe3ab93e2b3e2d4d96b29138dcff7997172b39d04996111784","requestBytes":1632},{"case":"C02-B","arm":"variant","requestSha":"1b4ccfd296274c2162af978095ba040fe5b9349b93f4263d7e80b2da3d0a4690","requestBytes":1652},{"case":"C02-B","arm":"baseline","requestSha":"3cfba19b7431961c210715b2828d4b7d751a27a67aefa00cba50046d550f6b07","requestBytes":1898},{"case":"C03-A","arm":"baseline","requestSha":"b46170a31f9c6ba5bd6fbe6137e084181414c41cd91d03e14b1f3f67f4dd51b4","requestBytes":1903},{"case":"C03-A","arm":"variant","requestSha":"c0815d1e9615df54dc66999511b6666df12ee25534c98bda408ff44d542ad751","requestBytes":1571},{"case":"C05-A","arm":"variant","requestSha":"0978793745d2af5259ac141c5ab78b3e587ff7f89a11ed57f4863a6f1c4875d4","requestBytes":1521},{"case":"C05-A","arm":"baseline","requestSha":"596fcfce4a9c7630ea686f43e9018e231ac9beaf71f5380363a77796f0c020f3","requestBytes":1909},{"case":"C06-A","arm":"baseline","requestSha":"cb056e21ba05e13f043f3b2fd81c3a8ecf2df886069986348e6f6fc8aa71d617","requestBytes":2117},{"case":"C06-A","arm":"variant","requestSha":"55a561aeeb1d0534b8081fc2ecd8e628bf4e67b4c86b7207aad2549918f93832","requestBytes":1917},{"case":"C12-B","arm":"variant","requestSha":"242337d8a448804e3d730dad0ba65b88a67240a0c649f784494b856d7fb69056","requestBytes":1795},{"case":"C12-B","arm":"baseline","requestSha":"3e9b0ed44020eef54adb70abbcf9ef3b88f91c8a07fa049e32530e70246d63d6","requestBytes":1987}]'
+            Require (@($actualManifest).Count -eq 12 -and @($priorManifest).Count -eq 12) 'P03_RECOVERY_MANIFEST_COUNT'
+            for($i=0;$i -lt 12;$i++){
+              Require ($actualManifest[$i].case -ceq $priorManifest[$i].case -and $actualManifest[$i].arm -ceq $priorManifest[$i].arm -and $actualManifest[$i].requestSha -ceq $priorManifest[$i].requestSha -and $actualManifest[$i].requestBytes -eq $priorManifest[$i].requestBytes) 'P03_RECOVERY_REQUEST_DRIFT'
+            }
+            Emit 'M01_P03_RECOVERY_REQUEST_IDENTITY' @{matched=12;priorRun=48126503306;unchanged=$true}
             Require ($sourceCheck -match '"pairs":6' -and $sourceCheck -match '"arms":12' -and $sourceCheck -match '"checks":24') 'P03_EXPLORATORY_SOURCE_CHECK'
             Emit 'M01_P03_QUALITY_SOURCE' @{pins=14;hostPython=$true;bridgeParser=$true;originalScorersUnchanged=$true;exploratory=$true;candidate='c7c1b2b899e332ee619f25342712407318261c67'}
             $stage='p03_client_stage'
@@ -1089,6 +1098,23 @@ jobs:
             $pt=$null;$pe=$null;$null=[Management.Automation.Language.Parser]::ParseFile($clientPath,[ref]$pt,[ref]$pe)
             Require (@($pe).Count -eq 0) 'P03_CLIENT_HOST_PARSE'
             Emit 'M01_P03_CLIENT_SOURCE' @{blob='aac065043df1c59c31d854a34b1a8f12f7696253';reference='a371ebe35689bb07eb618c6e754cd57add39d292';hostParser=$true}
+            # Fixed 60s/90s cumulative observations; no change to transfer deadline or route.
+            function P03RateSample([long]$bytes,[long]$expected,[double]$seconds){
+              Require ($expected -gt 0 -and $seconds -gt 0 -and $seconds -lt 360 -and $bytes -ge 0 -and $bytes -le $expected) 'P03_RATE_SAMPLE_DOMAIN'
+              $mean=$bytes/$seconds
+              $required=$expected/360.0
+              $remaining=($expected-$bytes)/(360.0-$seconds)
+              return @{observedBytes=$bytes;elapsedSeconds=$seconds;meanBytesPerSecond=$mean;requiredFullMean=$required;requiredRemainingMean=$remaining;belowHalf=($mean -lt $required/2.0);projectedOverDeadline=($mean -lt $required)}
+            }
+            function P03EarlyReject($first,$second){
+              return ($null -ne $first -and $null -ne $second -and $first.belowHalf -and $second.belowHalf -and $second.projectedOverDeadline -and $second.meanBytesPerSecond -lt $second.requiredRemainingMean)
+            }
+            $slow60=P03RateSample 77170400 1282439264 60.015
+            $slow90=P03RateSample 116426464 1282439264 90.031
+            $fast60=P03RateSample 250000000 1282439264 60.0
+            $fast90=P03RateSample 400000000 1282439264 90.0
+            Require ((P03EarlyReject $slow60 $slow90) -and !(P03EarlyReject $slow60 $fast90) -and !(P03EarlyReject $fast60 $slow90) -and !(P03EarlyReject $null $slow90)) 'P03_RATE_POLICY_FIXTURE'
+            Emit 'M01_P03_RATE_POLICY_SOURCE_CHECK' @{synthetic=$true;checks=4;deadlineSeconds=360;firstSeconds=60;secondSeconds=90;halfRequiredMean=$true}
             function P03Fetch([string]$url,[string]$dest,[long]$cap,[long]$exact){
               Require (!(Test-Path -LiteralPath $dest)) 'P03_DEST_EXISTS'
               $hosts=@('huggingface.co','cas-bridge.xethub.hf.co','cdn-lfs-us-1.hf.co','cdn-lfs-eu-1.hf.co','us.aws.cdn.hf.co','us.gcp.cdn.hf.co')
@@ -1100,7 +1126,7 @@ jobs:
               $http=[Net.Http.HttpClient]::new($handler);$http.Timeout=[Threading.Timeout]::InfiniteTimeSpan
               $cts=[Threading.CancellationTokenSource]::new($limit)
               $u=[uri]$url;$res=$null;$srcStream=$null;$dstStream=$null;$count=[long]0;$requests=0
-              $clock=[Diagnostics.Stopwatch]::StartNew();$lastProgress=0;$lastHost='none';$status=0;$phase='headers';$idleExpired=$false
+              $clock=[Diagnostics.Stopwatch]::StartNew();$lastProgress=0;$lastHost='none';$status=0;$phase='headers';$idleExpired=$false;$rate60=$null;$rate90=$null;$earlyRejected=$false
               try{
                 while($true){
                   Require ($requests -lt 4 -and $u.Scheme -ceq 'https' -and $u.Port -eq 443 -and $hosts -contains $u.IdnHost -and !$u.UserInfo -and !$u.Fragment) 'P03_TRANSPORT_DESTINATION'
@@ -1133,6 +1159,22 @@ jobs:
                   try{$n=$srcStream.ReadAsync($buffer,0,[int][Math]::Min($buffer.Length,$cap-$count+1),$readCts.Token).GetAwaiter().GetResult()}catch{$idleExpired=$readCts.IsCancellationRequested -and !$cts.IsCancellationRequested;throw}finally{$readCts.Dispose()}
                   if($n -eq 0){break};Require ($count+$n -le $cap) 'P03_BODY_CAP'
                   $dstStream.Write($buffer,0,$n);$count+=$n
+                  if($exact -gt 0 -and $count -lt $exact){
+                    $elapsed=$clock.Elapsed.TotalSeconds
+                    if($null -eq $rate60 -and $elapsed -ge 60 -and $elapsed -lt 90){
+                      $rate60=P03RateSample $count $exact $elapsed
+                      Emit 'M01_P03_THROUGHPUT_SAMPLE' (@{checkpoint=60;input=$label;host=$lastHost}+$rate60)
+                    }
+                    if($null -eq $rate90 -and $elapsed -ge 90 -and $elapsed -lt 360){
+                      $rate90=P03RateSample $count $exact $elapsed
+                      Emit 'M01_P03_THROUGHPUT_SAMPLE' (@{checkpoint=90;input=$label;host=$lastHost}+$rate90)
+                      if(P03EarlyReject $rate60 $rate90){
+                        $earlyRejected=$true
+                        Emit 'M01_P03_EARLY_THROUGHPUT_REJECT' @{input=$label;host=$lastHost;first=$rate60;second=$rate90;deadlineSeconds=360;noRetry=$true}
+                        throw 'P03_EARLY_THROUGHPUT_REJECTED'
+                      }
+                    }
+                  }
                   if($clock.ElapsedMilliseconds-$lastProgress -ge 15000){
                     $lastProgress=$clock.ElapsedMilliseconds
                     Emit 'M01_P03_TRANSFER_PROGRESS' @{input=$label;host=$lastHost;bytes=$count;expected=$exact;elapsedMs=$lastProgress;bytesPerSecond=[long]($count/[Math]::Max(0.001,$clock.Elapsed.TotalSeconds))}
@@ -1143,7 +1185,7 @@ jobs:
                 Emit 'M01_P03_TRANSFER_COMPLETE' @{input=$label;host=$lastHost;bytes=$count;elapsedMs=$clock.ElapsedMilliseconds;requests=$requests;bytesPerSecond=[long]($count/[Math]::Max(0.001,$clock.Elapsed.TotalSeconds))}
                 return @{bytes=$count;requests=$requests;redirects=($requests-1)}
               }catch{
-                Emit 'M01_P03_TRANSFER_FAILURE' @{input=$label;phase=$phase;host=$lastHost;status=$status;bytes=$count;expected=$exact;elapsedMs=$clock.ElapsedMilliseconds;requests=$requests;wholeDeadline=$cts.IsCancellationRequested;idleDeadline=$idleExpired;exceptionType=$_.Exception.GetType().Name}
+                Emit 'M01_P03_TRANSFER_FAILURE' @{input=$label;phase=$phase;host=$lastHost;status=$status;bytes=$count;expected=$exact;elapsedMs=$clock.ElapsedMilliseconds;requests=$requests;wholeDeadline=$cts.IsCancellationRequested;idleDeadline=$idleExpired;earlyThroughputRejected=$earlyRejected;exceptionType=$_.Exception.GetType().Name}
                 throw 'P03_TRANSFER_FAILED'
               }finally{
                 if($null -ne $dstStream){$dstStream.Dispose()};if($null -ne $srcStream){$srcStream.Dispose()};if($null -ne $res){$res.Dispose()};$cts.Dispose();$http.Dispose();$handler.Dispose()
