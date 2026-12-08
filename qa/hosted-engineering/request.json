@@ -1,30 +1,16 @@
 {
-  "operation_id": "P4-M01-03-PARITY-R1-20261208",
-  "scope": "M01 03.1/03.2 fresh qualified model-backed runtime read-only parity witness",
-  "development_head": "290c41d6742416528c5dff4bf06d6b6821a262ac",
-  "control_parent": "aac2c9ae92bf538e25a02ecff501331d230bd46a",
-  "previous_runtime_workflow": "b8f035b2d1c661b9891d998970d2eb37027238e9",
-  "client_base_blob": "3521812de596ec910fdf22c21b455d54c6a7bc7c",
-  "client_blob": "aac065043df1c59c31d854a34b1a8f12f7696253",
-  "frozen_reference_blob": "a371ebe35689bb07eb618c6e754cd57add39d292",
-  "model": {
-    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
-    "bytes": 1282439264,
-    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-  },
-  "limits": {
-    "standard_public_runner": "windows-2022",
-    "timeout_minutes": 30,
-    "model_request_count": 4,
-    "model_transport_seconds": 240,
-    "context": 2048,
-    "parallel": 1,
-    "threads": 2,
-    "read_only_calls": 34,
-    "generation": false,
-    "no_artifact_upload": true,
-    "no_cache": true,
-    "no_owner_device": true
-  },
-  "expected": "M01_P03_SCOPED_PARITY plus actual module/settlement receipts and terminal provider outcome"
+  "operation_id": "P4-M01-03-STOP-D1-20261208",
+  "development_head": "2cb680d79e81ec4a7c3544554d2117a7fec018d0",
+  "control_parent": "4bdc1ed7c8d9b50c2f5df0ed9f3927b15e776746",
+  "scope": "single bounded unknown-cause inert diagnostic for R1 console CTRL_BREAK failure; no model or runtime source acquisition",
+  "r1_workflow": "5493543dd0e5fe15c950e6112553903e0e4d3b21",
+  "toolchain_asset": 823083224,
+  "toolchain_sha256": "89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158",
+  "modes": [
+    "baseline",
+    "fresh",
+    "dedicated"
+  ],
+  "timeout_minutes": 12,
+  "expected": "actual child handler receipt, exit0, debug settlement; otherwise bounded diagnosis, no automatic correction"
 }

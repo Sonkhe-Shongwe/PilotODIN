@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m01_native_build:
+  m01_console_diagnostic:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'aac2c9ae92bf538e25a02ecff501331d230bd46a' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 Package 03 actual model renderer parity [P4-M01-03-PARITY-R1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '4bdc1ed7c8d9b50c2f5df0ed9f3927b15e776746' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 P03 owned console stop diagnostic [P4-M01-03-STOP-D1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
-    timeout-minutes: 30
+    timeout-minutes: 12
     steps:
-      - name: M01 exact isolated source build and model renderer parity
+      - name: M01 owned console shutdown diagnostic
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -49,7 +49,7 @@ jobs:
           Emit 'M01_CACHED_IMAGE' @{repoDigestMatch=($matchingDigests.Count -eq 1);imageId=$im.Id;os=$im.Os;osVersion=$im.OsVersion;arch=$im.Architecture}
           Require ($matchingDigests.Count -eq 1 -and $im.Os -eq 'windows' -and $im.Architecture -eq 'amd64' -and $im.OsVersion -match '^10\.0\.20348\.' -and $im.Id -match '^sha256:[0-9a-f]{64}$') 'CACHED_IMAGE_IDENTITY_NOT_ADMITTED'
           $stage='scratch'
-          $root=Join-Path $env:RUNNER_TEMP ('pilotodin-m01-build-'+$env:GITHUB_RUN_ID)
+          $root=Join-Path $env:RUNNER_TEMP ('pilotodin-m01-stop-d1-'+$env:GITHUB_RUN_ID)
           Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_EXISTS'
           $null=New-Item -ItemType Directory -Path $root
           $owned=$null
@@ -75,1346 +75,184 @@ jobs:
             Remove-Item -LiteralPath $zip -Force
           }
           try{
-            $stage='build_script'
-            $code=@'
-          param([switch]$FixtureOnly,[switch]$ParityOnly)
+            $stage='stage_diagnostic'
+            $cpp=@'
+          #include <windows.h>
+          #include <cstdio>
+          #include <string>
+          #include <vector>
+          #include <cwchar>
+          #include <cstring>
+          static volatile LONG stopped=0;
+          static BOOL WINAPI handler(DWORD code){if(code==CTRL_BREAK_EVENT){InterlockedExchange(&stopped,1);return TRUE;}return FALSE;}
+          static BOOL WINAPI parentHandler(DWORD code){return code==CTRL_BREAK_EVENT;}
+          static bool writeMark(const std::wstring &p,const char *str){
+           HANDLE f=CreateFileW(p.c_str(),GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+           if(f==INVALID_HANDLE_VALUE)return false;
+           DWORD n=0;DWORD len=(DWORD)strlen(str);bool ok=WriteFile(f,str,len,&n,nullptr)&&n==len&&FlushFileBuffers(f);CloseHandle(f);return ok;
+          }
+          static bool exists(const std::wstring &p){return GetFileAttributesW(p.c_str())!=INVALID_FILE_ATTRIBUTES;}
+          static DWORD members(DWORD *p,DWORD cap,DWORD &err){SetLastError(0);DWORD n=GetConsoleProcessList(p,cap);err=n?0:GetLastError();return n;}
+          static bool has(DWORD *p,DWORD n,DWORD pid){if(n>64)return false;for(DWORD i=0;i<n;i++)if(p[i]==pid)return true;return false;}
+          int wmain(int argc,wchar_t **argv){
+           if(argc!=3)return 90;
+           std::wstring role=argv[1],mode=argv[2],base=L"C:\\m01\\"+mode;
+           if(mode!=L"baseline"&&mode!=L"fresh"&&mode!=L"dedicated")return 91;
+           if(role==L"child"){
+            DWORD p[64],e=0,n=members(p,64,e);
+            if(!SetConsoleCtrlHandler(handler,TRUE))return 92;
+            char info[160];std::snprintf(info,sizeof(info),"%lu|%lu|%d",(unsigned long)n,(unsigned long)e,(int)has(p,n,GetCurrentProcessId()));
+            if(!writeMark(base+L".ready",info))return 93;
+            auto end=GetTickCount64()+18000;
+            while(!InterlockedCompareExchange(&stopped,0,0)&&GetTickCount64()<end)Sleep(25);
+            if(!stopped)return 94;
+            return writeMark(base+L".received","CTRL_BREAK_RECEIVED")?0:95;
+           }
+           if(role!=L"parent")return 96;
+           FILE *log=_wfopen((base+L".result").c_str(),L"wx");if(!log)return 97;
+           DWORD p[64],e=0,n=members(p,64,e);DWORD self=GetCurrentProcessId();
+           std::fprintf(log,"D1_BEGIN %ls|%lu|%lu|%lu\n",mode.c_str(),(unsigned long)self,(unsigned long)n,(unsigned long)e);
+           BOOL alloc=TRUE,detached=TRUE;DWORD allocErr=0,detachErr=0;
+           if(mode==L"fresh"||mode==L"dedicated"){detached=FreeConsole();detachErr=detached?0:GetLastError();}
+           if(mode==L"fresh"||(mode==L"baseline"&&!n)){alloc=AllocConsole();allocErr=alloc?0:GetLastError();}
+           n=members(p,64,e);std::fprintf(log,"D1_CONSOLE %d|%lu|%d|%lu|%lu|%lu|%d\n",(int)detached,(unsigned long)detachErr,(int)alloc,(unsigned long)allocErr,(unsigned long)n,(unsigned long)e,(int)has(p,n,self));fflush(log);
+           if(!alloc){fclose(log);return 0;}
+           wchar_t image[MAX_PATH];DWORD k=GetModuleFileNameW(nullptr,image,MAX_PATH);if(!k||k>=MAX_PATH){fclose(log);return 98;}
+           std::wstring cmd=L"\""+std::wstring(image)+L"\" child "+mode;
+           std::vector<wchar_t> env;auto add=[&](const std::wstring &s){env.insert(env.end(),s.begin(),s.end());env.push_back(0);};
+           add(L"PATH=C:\\Windows\\System32;C:\\Windows");add(L"SystemRoot=C:\\Windows");add(L"TEMP=C:\\m01");add(L"TMP=C:\\m01");add(L"WINDIR=C:\\Windows");env.push_back(0);
+           SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};
+           HANDLE io[3]={CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,nullptr),CreateFileW((base+L".out").c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr),CreateFileW((base+L".err").c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr)};
+           for(auto x:io)if(x==INVALID_HANDLE_VALUE){for(auto h:io)if(h!=INVALID_HANDLE_VALUE)CloseHandle(h);fclose(log);return 99;}
+           SIZE_T bytes=0;InitializeProcThreadAttributeList(nullptr,1,0,&bytes);
+           std::vector<unsigned char> data(bytes);auto attrs=(LPPROC_THREAD_ATTRIBUTE_LIST)data.data();
+           if(!bytes||!InitializeProcThreadAttributeList(attrs,1,0,&bytes)){for(auto h:io)CloseHandle(h);fclose(log);return 100;}
+           if(!UpdateProcThreadAttribute(attrs,0,PROC_THREAD_ATTRIBUTE_HANDLE_LIST,io,sizeof(io),nullptr,nullptr)){DeleteProcThreadAttributeList(attrs);for(auto h:io)CloseHandle(h);fclose(log);return 101;}
+           STARTUPINFOEXW si{};si.StartupInfo.cb=sizeof(si);si.StartupInfo.dwFlags=STARTF_USESTDHANDLES;si.StartupInfo.hStdInput=io[0];si.StartupInfo.hStdOutput=io[1];si.StartupInfo.hStdError=io[2];si.lpAttributeList=attrs;
+           PROCESS_INFORMATION pi{};
+           DWORD flags=DEBUG_ONLY_THIS_PROCESS|CREATE_UNICODE_ENVIRONMENT|EXTENDED_STARTUPINFO_PRESENT|(mode==L"dedicated"?CREATE_NEW_CONSOLE:CREATE_NEW_PROCESS_GROUP);
+           BOOL created=CreateProcessW(image,cmd.data(),nullptr,nullptr,TRUE,flags,env.data(),L"C:\\m01",&si.StartupInfo,&pi);
+           DWORD createErr=created?0:GetLastError();DeleteProcThreadAttributeList(attrs);for(auto h:io)CloseHandle(h);
+           std::fprintf(log,"D1_CREATE %d|%lu|%lu\n",(int)created,(unsigned long)createErr,(unsigned long)pi.dwProcessId);fflush(log);
+           if(!created){fclose(log);return 0;}
+           bool sent=false,attempt=false,done=false,initial=false,bad=false,ownedOnly=false;DWORD exitcode=999,debugBreak=0,sendErr=0;auto end=GetTickCount64()+23000;
+           while(!done&&GetTickCount64()<end){
+            if(!attempt&&exists(base+L".ready")){
+             attempt=true;
+             if(mode==L"dedicated"){
+              BOOL a=AttachConsole(pi.dwProcessId);DWORD ae=a?0:GetLastError();
+              std::fprintf(log,"D1_ATTACH %d|%lu\n",(int)a,(unsigned long)ae);
+             }
+             n=members(p,64,e);bool selfMember=has(p,n,self),childMember=has(p,n,pi.dwProcessId);ownedOnly=n==2&&selfMember&&childMember;
+             std::fprintf(log,"D1_MEMBERS %lu|%lu|%d|%d|%d\n",(unsigned long)n,(unsigned long)e,(int)selfMember,(int)childMember,(int)ownedOnly);
+             DWORD group=pi.dwProcessId;
+             // Group zero only inside the freshly created console with exactly the two owned PIDs.
+             if(mode==L"dedicated"){if(!ownedOnly||!SetConsoleCtrlHandler(parentHandler,TRUE)){bad=true;}else group=0;}
+             if(!bad){SetLastError(0);sent=GenerateConsoleCtrlEvent(CTRL_BREAK_EVENT,group);sendErr=sent?0:GetLastError();}
+             std::fprintf(log,"D1_SEND %d|%lu|%lu|%d\n",(int)sent,(unsigned long)sendErr,(unsigned long)group,(int)bad);fflush(log);
+             if(!sent){TerminateProcess(pi.hProcess,28);}
+            }
+            DEBUG_EVENT de{};if(!WaitForDebugEvent(&de,100)){if(GetLastError()!=ERROR_SEM_TIMEOUT){bad=true;break;}continue;}
+            DWORD disp=DBG_CONTINUE;if(de.dwProcessId!=pi.dwProcessId)bad=true;
+            switch(de.dwDebugEventCode){
+             case CREATE_PROCESS_DEBUG_EVENT:if(de.u.CreateProcessInfo.hFile)CloseHandle(de.u.CreateProcessInfo.hFile);break;
+             case LOAD_DLL_DEBUG_EVENT:if(de.u.LoadDll.hFile)CloseHandle(de.u.LoadDll.hFile);break;
+             case EXCEPTION_DEBUG_EVENT:{DWORD c=de.u.Exception.ExceptionRecord.ExceptionCode;if(c==EXCEPTION_BREAKPOINT&&!initial)initial=true;else{if(c==DBG_CONTROL_BREAK)debugBreak++;disp=DBG_EXCEPTION_NOT_HANDLED;}break;}
+             case EXIT_PROCESS_DEBUG_EVENT:done=true;exitcode=de.u.ExitProcess.dwExitCode;break;
+            }
+            if(!ContinueDebugEvent(de.dwProcessId,de.dwThreadId,disp)){bad=true;break;}
+           }
+           if(!done){TerminateProcess(pi.hProcess,25);bad=true;}
+           DWORD wait=WaitForSingleObject(pi.hProcess,3000);CloseHandle(pi.hThread);CloseHandle(pi.hProcess);
+           bool received=exists(base+L".received"),ready=exists(base+L".ready");
+           std::fprintf(log,"D1_RESULT %d|%d|%d|%lu|%d|%d|%lu|%d|%d\n",(int)ready,(int)sent,(int)received,(unsigned long)exitcode,(int)(wait==WAIT_OBJECT_0),(int)done,(unsigned long)debugBreak,(int)initial,(int)bad);
+           fflush(log);fclose(log);
+           return wait==WAIT_OBJECT_0?0:102;
+          }
+          '@
+            $inner=@'
           $ErrorActionPreference='Stop'
           $ProgressPreference='SilentlyContinue'
-          function Require([bool]$ok,[string]$why){if(!$ok){throw $why}}
-          function Emit([string]$label,$v){Write-Host ($label+' '+($v|ConvertTo-Json -Compress -Depth 5))}
-          function Run([string]$exe,[string[]]$a){
-            & $exe @a
-            $rc=$LASTEXITCODE
-            Emit 'M01_NATIVE_EXIT' @{stage=$script:stage;exit=$rc}
-            Require ($rc -eq 0) ('NATIVE_'+$script:stage)
-          }
+          function Need([bool]$ok,[string]$why){if(!$ok){throw $why}}
           function Offline([string]$when){
-            $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()|Where-Object {$_.OperationalStatus -eq 'Up'}|ForEach-Object {$_.GetIPProperties().UnicastAddresses}|Where-Object {-not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any)})
-            $routes=@(Get-NetRoute -ErrorAction Stop|Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
-            Emit 'M01_BUILD_ISOLATION' @{when=$when;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}
-            Require ($ips.Count -eq 0 -and $routes.Count -eq 0) 'OFFLINE_INTERVAL'
+           $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()|Where-Object {$_.OperationalStatus -eq 'Up'}|ForEach-Object {$_.GetIPProperties().UnicastAddresses}|Where-Object {-not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any)})
+           $routes=@(Get-NetRoute -ErrorAction Stop|Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
+           Write-Host ('D1_OFFLINE '+$when+'|'+$ips.Count+'|'+$routes.Count)
+           Need ($ips.Count -eq 0 -and $routes.Count -eq 0) 'D1_OFFLINE'
           }
-          function UnitEvidence([string]$json,[string]$sourceRoot){
-            # Separate assignment intentionally avoids legacy pipeline array wrapping.
-            $parsed=ConvertFrom-Json -InputObject $json -ErrorAction Stop
-            $type=if($null -eq $parsed){'null'}else{$parsed.GetType().FullName}
-            $rows=0;$reg=0;$dl=0;$bad=0;$invalid=0
-            $regPath=[IO.Path]::GetFullPath((Join-Path $sourceRoot 'ggml\src\ggml-backend-reg.cpp'))
-            $dlPath=[IO.Path]::GetFullPath((Join-Path $sourceRoot 'ggml\src\ggml-backend-dl.cpp'))
-            foreach($row in $parsed){
-              $rows++
-              if($null -eq $row -or $row.file -isnot [string] -or $row.command -isnot [string]){$invalid++;continue}
-              $path=$row.file.Replace('/','\')
-              if(-not [IO.Path]::IsPathRooted($path)){
-                if($row.directory -isnot [string]){$invalid++;continue}
-                $path=Join-Path ($row.directory.Replace('/','\')) $path
-              }
-              $path=[IO.Path]::GetFullPath($path)
-              if($path -ieq $regPath){$reg++}
-              elseif($path -ieq $dlPath){$dl++}
-              else{continue}
-              if($row.command -match '\bGGML_BACKEND_DL\b' -or $row.command -match '-march=native' -or $row.command -notmatch '(?:^|\s)"?-march=x86-64"?(?:\s|$)'){$bad++}
-            }
-            return [pscustomobject]@{rawType=$type;rows=$rows;reg=$reg;dl=$dl;badDefinitions=$bad;invalidRows=$invalid;valid=($reg -eq 1 -and $dl -eq 1 -and $bad -eq 0 -and $invalid -eq 0)}
-          }
-          function PEImports([string]$txt){
-            $names=[System.Collections.Generic.List[string]]::new()
-            foreach($m in [regex]::Matches($txt,'(?im)^\s*Name:\s+([^\s]+\.dll)\s*$')){$names.Add($m.Groups[1].Value.ToLowerInvariant())}
-            return ($names.ToArray()|Sort-Object -Unique)
-          }
-          function UnexpectedImports([string[]]$names){
-            foreach($name in $names){if($name -match '^(ggml|llama|libomp|libgcc|libstdc|libc\+\+|libunwind|libwinpthread|msvcp\d|vcruntime\d|msvcr\d)'){$name}}
-          }
-          function HarnessFixtures {
-            $src='C:\m01\src'
-            $a=@{file='C:/m01/src/ggml/src/ggml-backend-reg.cpp';command='clang++ -march=x86-64 -c reg.cpp'}
-            $b=@{file='ggml/src/ggml-backend-dl.cpp';directory='C:/m01/src';command='clang++ -march=x86-64 -c dl.cpp'}
-            $other=@{file='C:/m01/src/common/other.cpp';command='clang++ -march=x86-64 -c other.cpp'}
-            $wrong=@{file='C:/m01/src/other/ggml-backend-dl.cpp';command='clang++ -march=x86-64 -c wrong.cpp'}
-            $dynamic=@{file=$b.file;directory=$b.directory;command='clang++ -march=x86-64 -D"GGML_BACKEND_DL" -c dl.cpp'}
-            $native=@{file=$b.file;directory=$b.directory;command='clang++ -march=x86-64 -march=native -c dl.cpp'}
-            $missingArch=@{file=$b.file;directory=$b.directory;command='clang++ -c dl.cpp'}
-            $cases=@(
-              @{id='valid';rows=@($a,$b,$other);reg=1;dl=1;bad=0;valid=$true},
-              @{id='missing';rows=@($a,$other);reg=1;dl=0;bad=0;valid=$false},
-              @{id='duplicate';rows=@($a,$b,$b);reg=1;dl=2;bad=0;valid=$false},
-              @{id='wrong_path';rows=@($a,$wrong);reg=1;dl=0;bad=0;valid=$false},
-              @{id='dynamic';rows=@($a,$dynamic);reg=1;dl=1;bad=1;valid=$false},
-              @{id='native';rows=@($a,$native);reg=1;dl=1;bad=1;valid=$false},
-              @{id='missing_arch';rows=@($a,$missingArch);reg=1;dl=1;bad=1;valid=$false},
-              @{id='empty';rows=@();reg=0;dl=0;bad=0;valid=$false}
-            )
-            foreach($case in $cases){
-              $json=ConvertTo-Json -InputObject $case.rows -Depth 5 -Compress
-              $e=UnitEvidence $json $src
-              Require ($e.reg -eq $case.reg -and $e.dl -eq $case.dl -and $e.badDefinitions -eq $case.bad -and $e.valid -eq $case.valid -and $e.rows -eq $case.rows.Count) ('HARNESS_FIXTURE_'+$case.id)
-            }
-            $peText="Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)`nImport {`n  Name: KERNEL32.dll`n}`nImport {`n  Name: libc++.dll`n}"
-            $names=@(PEImports $peText)
-            $badNames=@(UnexpectedImports $names)
-            Require ($names.Count -eq 2 -and $names -contains 'kernel32.dll' -and $badNames.Count -eq 1 -and $badNames[0] -eq 'libc++.dll') 'HARNESS_PE_FIXTURE'
-            Emit 'M01_HARNESS_FIXTURES' @{passed=9;total=9;psVersion=$PSVersionTable.PSVersion.ToString();fixtureOnly=[bool]$FixtureOnly}
-          }
-          function CaptureLink([string]$exe,[string[]]$a,[string]$label,[string]$cwd){
-            $log=Join-Path $root ($label+'.stdout.txt')
-            $err=Join-Path $root ($label+'.stderr.txt')
-            $p=Start-Process -FilePath $exe -ArgumentList $a -WorkingDirectory $cwd -RedirectStandardOutput $log -RedirectStandardError $err -PassThru -Wait -NoNewWindow
-            $rc=$p.ExitCode
-            $p.Dispose()
-            $size=(Get-Item -LiteralPath $log).Length+(Get-Item -LiteralPath $err).Length
-            Emit 'M01_B4_NATIVE_EXIT' @{stage=$label;exit=$rc;logBytes=$size}
-            Require ($size -le 16777216) 'LINK_LOG_BOUND'
-            $lines=@(Get-Content -LiteralPath $log)+@(Get-Content -LiteralPath $err)
-            if($rc -ne 0){
-              $tail=(@($lines|Select-Object -Last 12) -join ' ').Replace($root,'<scratch>')
-              Emit 'M01_B4_NATIVE_FAILURE' @{stage=$label;exit=$rc;detail=$tail.Substring(0,[Math]::Min(2000,$tail.Length))}
-              throw ('NATIVE_'+$label)
-            }
-            return $lines
-          }
-          function LinkedMembers([string[]]$lines){
-            foreach($line in $lines){
-              if($line -match '(?i)(?:^|\s)Loaded\s+(.+?)\(([^()]+)\)\s+for\s+'){
-                [pscustomobject]@{archive=$Matches[1].Trim('"');member=$Matches[2]}
-              }
-            }
-          }
-          function ArchiveClass([string]$path,[string]$buildRoot,[string]$toolRoot){
-            try{
-              $p=$path.Replace('/','\')
-              if(![IO.Path]::IsPathRooted($p)){$p=Join-Path $buildRoot $p}
-              $p=[IO.Path]::GetFullPath($p)
-              foreach($entry in @(@{root=$buildRoot;kind='build'},@{root=$toolRoot;kind='toolchain'})){
-                $prefix=$entry.root.TrimEnd('\')+'\'
-                if($p.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -and (Test-Path -LiteralPath $p -PathType Leaf)){
-                  return [pscustomobject]@{kind=$entry.kind;path=$p;relative=$p.Substring($prefix.Length).Replace('\','/')}
-                }
-              }
-            }catch{}
-            return [pscustomobject]@{kind='unresolved';path='';relative=(Split-Path $path -Leaf)}
-          }
-          function ResolveArchive([string]$reported,[string[]]$members,[string[]]$explicit,[string]$buildRoot,[string]$toolRoot,[bool]$allowDriver){
-            $name=Split-Path ($reported.Replace('/','\')) -Leaf
-            $candidates=@($explicit|Where-Object {(Split-Path ($_.Replace('/','\')) -Leaf) -ieq $name})
-            if($candidates.Count -eq 0 -and $allowDriver){
-              $resolved=@(& $cxx '-static' '-pthread' ('-print-file-name='+$name))
-              $rc=$LASTEXITCODE
-              if($rc -eq 0 -and $resolved.Count -eq 1 -and [IO.Path]::IsPathRooted([string]$resolved[0])){$candidates=@([string]$resolved[0])}
-              if($candidates.Count -eq 0 -and $name -ieq 'libclang_rt.builtins-x86_64.a'){
-                $resolved=@(& $cxx '-print-libgcc-file-name')
-                $rc=$LASTEXITCODE
-                if($rc -eq 0 -and $resolved.Count -eq 1 -and [IO.Path]::IsPathRooted([string]$resolved[0]) -and (Split-Path ([string]$resolved[0]) -Leaf) -ieq $name){$candidates=@([string]$resolved[0])}
-              }
-            }
-            $locs=@($candidates|ForEach-Object {ArchiveClass $_ $buildRoot $toolRoot}|Where-Object {$_.kind -ne 'unresolved'}|Sort-Object path -Unique)
-            if($locs.Count -ne 1){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='candidate_count';missing=@();candidateCount=$locs.Count}}
-            $loc=$locs[0]
-            if($loc.kind -eq 'toolchain' -and $loc.relative -match '(?i)(^|/)(aarch64|armv7|i686)-w64-mingw32(/|$)'){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='wrong_arch';missing=@();candidateCount=1}}
-            $table=@(& (Join-Path $tc 'bin\llvm-ar.exe') 't' $loc.path)
-            $arExit=$LASTEXITCODE
-            if($arExit -ne 0){return [pscustomobject]@{kind='unresolved';relative=$name;path='';reason='ar_exit';missing=@();candidateCount=1}}
-            $tableNames=@($table|ForEach-Object {Split-Path (([string]$_).Replace('/','\')) -Leaf})
-            $missing=@($members|Where-Object {$tableNames -cnotcontains $_})
-            if($missing.Count -ne 0){return [pscustomobject]@{kind='unresolved';relative=$loc.relative;path='';reason='member_missing';missing=$missing;candidateCount=1}}
-            return [pscustomobject]@{kind=$loc.kind;relative=$loc.relative;path=$loc.path;reason='verified_members';missing=@();candidateCount=1;tableCount=$tableNames.Count}
-          }
-          function LinkControl {
-            $stage='link_control'
-            $dir=Join-Path $root 'link-control'
-            $null=New-Item -ItemType Directory -Path $dir
-            $a=Join-Path $dir 'helper.c';$b=Join-Path $dir 'main.c'
-            $obj=Join-Path $dir 'helper.obj';$main=Join-Path $dir 'main.obj'
-            $archive=Join-Path $dir 'libhelper.a';$probe=Join-Path $dir 'probe.exe';$map=Join-Path $dir 'probe.map'
-            [IO.File]::WriteAllText($a,'int m01_helper(void){return 42;}')
-            [IO.File]::WriteAllText($b,'extern int m01_helper(void); int main(void){return m01_helper()==42?0:17;}')
-            $ar=Join-Path $tc 'bin\llvm-ar.exe'
-            Require (Test-Path -LiteralPath $ar -PathType Leaf) 'AR_NOT_PRESENT'
-            Run $cc @('-c',$a,'-o',$obj)
-            Run $cc @('-c',$b,'-o',$main)
-            Run $ar @('rcs',$archive,$obj)
-            $lines=@(CaptureLink $cc @('-static','-Wl,--verbose',('-Wl,-Map,'+$map.Replace('\','/')),$main,$archive,'-o',$probe) 'link_control' $dir)
-            $rows=@(LinkedMembers $lines)
-            $hit=@($rows|Where-Object {($_.archive.Replace('\','/') -match '(^|/)libhelper\.a$') -and $_.member -eq 'helper.obj'})
-            Require ($hit.Count -ge 1 -and (Test-Path -LiteralPath $map -PathType Leaf)) 'LINK_CONTROL_ARCHIVE_MAP'
-            Require ((Get-Content -LiteralPath $map -Raw) -match 'm01_helper') 'LINK_CONTROL_SYMBOL'
-            $good=ResolveArchive $hit[0].archive @('helper.obj') @($archive) $dir $tc $false
-            $bad=ResolveArchive 'unknown.a' @('helper.obj') @($archive) $dir $tc $false
-            $badMember=ResolveArchive $hit[0].archive @('absent.obj') @($archive) $dir $tc $false
-            $dupe=Join-Path $dir 'duplicate';$null=New-Item -ItemType Directory -Path $dupe
-            $copy=Join-Path $dupe 'libhelper.a';Copy-Item -LiteralPath $archive -Destination $copy
-            $ambiguous=ResolveArchive $hit[0].archive @('helper.obj') @($archive,$copy) $dir $tc $false
-            Require ($good.kind -eq 'build' -and $good.reason -eq 'verified_members' -and $bad.kind -eq 'unresolved' -and $badMember.reason -eq 'member_missing' -and $ambiguous.candidateCount -eq 2 -and @(LinkedMembers @('not a loaded archive')).Count -eq 0) 'LINK_CONTROL_BASENAME_NEGATIVE'
-            Emit 'M01_B4_R2_ATTRIBUTION_CONTROL' @{reported=$hit[0].archive;resolved=$good.relative;memberVerified=$true;missingRefused=$true;ambiguousRefused=$true;unknownRefused=$true}
-            Run $probe @()
-            Emit 'M01_B4_LINK_CONTROL' @{archiveMember=$true;mapSymbol=$true;nativeExit=0;unknownRefused=$true;nonRecordRefused=$true;arSha256=(Get-FileHash -LiteralPath $ar -Algorithm SHA256).Hash.ToLowerInvariant()}
-          }
-          function CleanVersion([string]$exe){
-            $runtime=Join-Path $root 'runtime-only'
-            $null=New-Item -ItemType Directory -Path $runtime
-            $child=Join-Path $runtime 'llama-server.exe'
-            Copy-Item -LiteralPath $exe -Destination $child
-            $sha=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
-            Require ((Get-FileHash -LiteralPath $child -Algorithm SHA256).Hash.ToLowerInvariant() -eq $sha) 'RUNTIME_COPY_IDENTITY'
-            Require (@(Get-ChildItem -LiteralPath $runtime -Force).Count -eq 1) 'RUNTIME_DIR_CONTENTS'
-            $si=[Diagnostics.ProcessStartInfo]::new()
-            $si.FileName=$child;$si.Arguments='--version';$si.WorkingDirectory=$runtime
-            $si.UseShellExecute=$false;$si.CreateNoWindow=$true
-            $si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true
-            $si.EnvironmentVariables.Clear()
-            foreach($item in @(@{k='SystemRoot';v='C:\Windows'},@{k='WINDIR';v='C:\Windows'},@{k='PATH';v='C:\Windows\System32;C:\Windows'},@{k='TEMP';v=$runtime},@{k='TMP';v=$runtime})){$si.EnvironmentVariables[$item.k]=$item.v}
-            $proc=[Diagnostics.Process]::new();$proc.StartInfo=$si
-            $started=$false
-            try{
-              $started=$proc.Start()
-              Require $started 'CLEAN_VERSION_START'
-              $stdout=$proc.StandardOutput.ReadToEndAsync();$stderr=$proc.StandardError.ReadToEndAsync()
-              if(!$proc.WaitForExit(30000)){ $proc.Kill();$proc.WaitForExit();throw 'CLEAN_VERSION_TIMEOUT' }
-              $proc.WaitForExit()
-              $body=$stdout.GetAwaiter().GetResult()+' '+$stderr.GetAwaiter().GetResult()
-              $ok=($body -match '12864' -and $body -match '2924a0e26b10f75e3f970443d5fca204cea4cae1')
-              Emit 'M01_B4_CLEAN_VERSION' @{sha256=$sha;exit=$proc.ExitCode;versionMatched=$ok;toolchainPath=$false;environmentKeys=$si.EnvironmentVariables.Count;moduleInventory=$false}
-              Require ($proc.ExitCode -eq 0 -and $ok) 'CLEAN_VERSION_ORACLE'
-            }finally{
-              if($started -and !$proc.HasExited){$proc.Kill();$proc.WaitForExit()}
-              $proc.Dispose()
-            }
-          }
-
-          function OwnedListeners {
-            $lines=@(& 'C:\Windows\System32\netstat.exe' '-ano' '-p' 'tcp')
-            Require ($LASTEXITCODE -eq 0) 'NETSTAT_EXIT'
-            return @($lines|Where-Object {$_ -match '^\s*TCP\s+\S+:17831\s+\S+\s+LISTENING\s+\d+\s*$'})
-          }
-          function ObserveQualified([string]$child,[string]$mode){
-            $cwd=Split-Path $child
-            Require (Test-Path -LiteralPath $child -PathType Leaf) 'OBSERVED_CHILD_MISSING'
-            Require (@(Get-ChildItem -LiteralPath $cwd -Force|Where-Object {$_.Extension -ieq '.dll'}).Count -eq 0) 'RUNTIME_LOCAL_DLL'
-            $before=@(OwnedListeners)
-            Require ($before.Count -eq 0) 'OWNED_PORT_ALREADY_LISTENING'
-            Write-Host ('M01_RUNTIME_OBS_BEGIN '+$mode)
-            $lines=@(& $observerExe $child $cwd $mode)
-            $obsExit=$LASTEXITCODE
-            $out=Join-Path $root ('child-'+$mode+'.out');$err=Join-Path $root ('child-'+$mode+'.err')
-            Require ((Test-Path -LiteralPath $out -PathType Leaf) -and (Test-Path -LiteralPath $err -PathType Leaf)) 'CHILD_OUTPUT_MISSING'
-            Require (((Get-Item -LiteralPath $out).Length+(Get-Item -LiteralPath $err).Length) -le 1000000) 'OBS_OUTPUT_BOUND'
-            $body=(Get-Content -LiteralPath $out -Raw)+' '+(Get-Content -LiteralPath $err -Raw)
-            foreach($line in $lines){if($line -match '^M01_'){Write-Host $line}}
-            $proofRows=@($lines|Where-Object {$_ -match '^M01_NATIVE_PROOF '})
-            $names=@()
-            foreach($line in $proofRows){
-              $p=$line.Substring('M01_NATIVE_PROOF '.Length).Split('|')
-              Require ($p.Count -eq 10) 'NATIVE_PROOF_FORMAT'
-              if($p[7] -match '(?i)\\Windows\\System32\\([a-z0-9_.-]+\.dll)$'){$names+=$Matches[1]}
-            }
-            foreach($n in @($names|Sort-Object -Unique)){
-              $file=Join-Path 'C:\Windows\System32' $n
-              Require (Test-Path -LiteralPath $file -PathType Leaf) 'CONTAINER_CANDIDATE_MISSING'
-              $signature='UNOBSERVED'
-              try{$signature=[string](Get-AuthenticodeSignature -LiteralPath $file -ErrorAction Stop).Status}catch{}
-              Emit 'M01_LAYER_CANDIDATE' @{name=$n;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $file).Length;signature=$signature}
-            }
-            $pids=@($lines|Where-Object {$_ -match '^M01_RUNTIME_CHILD_PID [0-9]+$'})
-            Require ($pids.Count -eq 1) 'CHILD_PID_MISSING'
-            $childPid=[int]$pids[0].Substring('M01_RUNTIME_CHILD_PID '.Length)
-            $alive=$null -ne (Get-Process -Id $childPid -ErrorAction SilentlyContinue)
-            $after=@(OwnedListeners)
-            $matched=switch($mode){
-              'control' {($body -match 'M01_DIAG_CHILD expected_version_loaded=1' -and $body -match 'M01_DIAG_CHILD expected_version_released=1')}
-              'version' {($body -match '12864' -and $body -match '2924a0e26b10f75e3f970443d5fca204cea4cae1')}
-              'missing' {($body -match 'exiting due to model loading error' -and $body -match 'cleaning up before exit' -and $body -match 'absent\.gguf')}
-            }
-            Emit 'M01_RUNTIME_OPERATION' @{mode=$mode;observerExit=$obsExit;sha256=(Get-FileHash -LiteralPath $child -Algorithm SHA256).Hash.ToLowerInvariant();expectedOutput=[bool]$matched;pidSettled=(!$alive);listenerBefore=$before.Count;listenerAfter=$after.Count;normalTrustUnchanged=$true;explicitEnvironmentKeys=5;absoluteChild=$true;systemOnlyPath=$true;inheritedHandles=3;noModel=$true}
-            if(!$matched){Emit 'M01_RUNTIME_OUTPUT_MISMATCH' @{mode=$mode;tail=$body.Substring([Math]::Max(0,$body.Length-1500)).Replace($root,'<scratch>')}}
-            $expectedExit=if($mode -eq 'missing'){'1'}else{'0'}
-            Require (@($lines|Where-Object {$_ -eq ('M01_RUNTIME_NATIVE_STATE 1|0|'+$expectedExit+'|'+$expectedExit)}).Count -eq 1) ('NATIVE_STATE_'+$mode)
-            Require ($obsExit -in @(0,22) -and $matched -and !$alive -and $after.Count -eq 0) ('OPERATION_'+$mode)
-            Write-Host ('M01_RUNTIME_OBS_END '+$mode)
-          }
-          
-          function StartCaptured([string]$exe,[string]$argsLine,[string]$cwd){
-            $si=[Diagnostics.ProcessStartInfo]::new();$si.FileName=$exe;$si.Arguments=$argsLine;$si.WorkingDirectory=$cwd
-            $si.UseShellExecute=$false;$si.CreateNoWindow=$false;$si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true
-            $p=[Diagnostics.Process]::new();$p.StartInfo=$si
-            Require ($p.Start()) 'P03_PROCESS_START'
-            return @{p=$p;out=$p.StandardOutput.ReadToEndAsync();err=$p.StandardError.ReadToEndAsync()}
-          }
-          function IsReady([int]$serverPid){
-            $listeners=@(OwnedListeners)
-            if($listeners.Count -eq 0){return $false}
-            Require ($listeners.Count -eq 1 -and $listeners[0] -match ('^\s*TCP\s+127\.0\.0\.1:17831\s+\S+\s+LISTENING\s+'+$serverPid+'\s*$')) 'P03_LISTENER_SCOPE'
-            $req=[Net.HttpWebRequest]::Create('http://127.0.0.1:17831/health')
-            $req.Proxy=$null;$req.AllowAutoRedirect=$false;$req.Timeout=1500;$req.ReadWriteTimeout=1500
-            $response=$null;$stream=$null
-            try {
-              $response=$req.GetResponse()
-              Require ([int]$response.StatusCode -eq 200) 'P03_HEALTH_STATUS'
-              $stream=$response.GetResponseStream();$buf=[byte[]]::new(4097);$n=0
-              while($n -lt $buf.Length){$k=$stream.Read($buf,$n,$buf.Length-$n);if($k -eq 0){break};$n+=$k}
-              Require ($n -gt 0 -and $n -le 4096) 'P03_HEALTH_BOUND'
-              $health=[Text.Encoding]::UTF8.GetString($buf,0,$n)|ConvertFrom-Json
-              return ($health.status -eq 'ok')
-            }catch [Net.WebException]{
-              if($null -ne $_.Exception.Response){
-                $status=[int]$_.Exception.Response.StatusCode;$_.Exception.Response.Dispose()
-                Require ($status -eq 503) 'P03_HEALTH_UNEXPECTED_STATUS'
-              }
-              return $false
-            }finally{
-              if($null -ne $stream){$stream.Dispose()};if($null -ne $response){$response.Dispose()};$req.Abort()
-            }
-          }
-          function ObserveParity {
-            $root='C:\m01';$runtime=Join-Path $root 'runtime-only';$child=Join-Path $runtime 'llama-server.exe'
-            $observerExe=Join-Path $root 'module-observer.exe';$model=Join-Path $root 'model.gguf'
-            $pidFile=Join-Path $root 'parity-pid.txt';$stopFile=Join-Path $root 'parity-stop.txt'
-            $client=Join-Path $root 'verify-render-parity.ps1';$reference=Join-Path $root 'frozen-reference.json'
-            $legacy='C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
-            $rootRuntimeSha=(Get-FileHash -LiteralPath $child -Algorithm SHA256).Hash.ToLowerInvariant()
-            $observerSha=(Get-FileHash -LiteralPath $observerExe -Algorithm SHA256).Hash.ToLowerInvariant()
-            $expectedRuntime=(Get-Content -LiteralPath (Join-Path $root 'runtime-sha.txt') -Raw).Trim()
-            Require ($rootRuntimeSha -eq $expectedRuntime) 'P03_RUNTIME_SHA'
-            Require (@(Get-ChildItem -LiteralPath $runtime -Force).Count -eq 1) 'P03_RUNTIME_DIRECTORY'
-            Require ((Get-Item -LiteralPath $model).Length -eq 1282439264 -and (Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -eq 'd2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5') 'P03_CONTAINER_MODEL_IDENTITY'
-            $pt=$null;$pe=$null;$null=[Management.Automation.Language.Parser]::ParseFile($client,[ref]$pt,[ref]$pe)
-            Require (@($pe).Count -eq 0) 'P03_CLIENT_LEGACY_PARSE'
-            Offline 'parity-before'
-            $before=@(OwnedListeners);Require ($before.Count -eq 0) 'P03_PORT_BUSY'
-            Require (!(Test-Path -LiteralPath $pidFile) -and !(Test-Path -LiteralPath $stopFile)) 'P03_HANDSHAKE_EXISTS'
-            Emit 'M01_P03_ADMISSION' @{modelBytes=1282439264;modelSha='d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5';runtimeSha=$rootRuntimeSha;observerSha=$observerSha;context=2048;parallel=1;threads=2;reasoning='off';warmup=$false;syntax='WindowsPowerShell_PASS'}
-            Write-Host 'M01_RUNTIME_OBS_BEGIN parity'
-            $obs=$null;$probe=$null;$serverPid=0;$ready=$false;$probeExit=-1;$failure='';$obsExit=-1;$elapsed=[Diagnostics.Stopwatch]::StartNew()
-            try {
-              $obs=StartCaptured $observerExe ($child+' '+$runtime+' parity') $root
-              while($elapsed.Elapsed.TotalSeconds -lt 100 -and !$obs.p.HasExited){
-                if(Test-Path -LiteralPath $pidFile -PathType Leaf){
-                  $value=([string](Get-Content -LiteralPath $pidFile -Raw -ErrorAction Stop)).Trim()
-                  if($value -match '^[1-9][0-9]{0,9}$'){$serverPid=[int]$value;if(IsReady $serverPid){$ready=$true;break}}
-                }
-                Start-Sleep -Milliseconds 500
-              }
-              Require ($ready -and !$obs.p.HasExited -and $serverPid -gt 0) 'P03_MODEL_READY'
-              $p=Get-Process -Id $serverPid -ErrorAction Stop
-              Require ($p.Path -ieq $child) 'P03_READY_PROCESS_IDENTITY'
-              Emit 'M01_P03_READY' @{pid=$serverPid;elapsedMs=$elapsed.ElapsedMilliseconds;workingSet=$p.WorkingSet64;privateBytes=$p.PrivateMemorySize64;health='ok';loopbackOwned=$true}
-              $probe=StartCaptured $legacy ('-NoProfile -NonInteractive -File '+$client+' -ReferencePath '+$reference+' -ExpectedServerPid '+$serverPid) $root
-              if(!$probe.p.WaitForExit(120000)){$probe.p.Kill();$probe.p.WaitForExit();throw 'P03_PROBE_TIMEOUT'}
-              $probe.p.WaitForExit();$probeExit=$probe.p.ExitCode
-              $probeText=$probe.out.GetAwaiter().GetResult()
-              $probeErr=$probe.err.GetAwaiter().GetResult()
-              Require ($probeText.Length -le 262144 -and $probeErr.Length -le 65536) 'P03_PROBE_LOG_BOUND'
-              foreach($l in ($probeText -split '\r?\n')){if($l -match '^M01_P03_'){Write-Host $l}}
-              if($probeExit -ne 0){
-                $known=@([regex]::Matches($probeErr,'\b(?:P03_[A-Z_]+|[A-Z_]+_(?:DIVERGE|DIVERGES|BOUND|IDENTITY|REFUSAL|NEGATIVE)|REFERENCE_[A-Z_]+|TOKEN_[A-Z_]+)\b')|ForEach-Object {$_.Value}|Select-Object -Unique -First 8)
-                Emit 'M01_P03_CLIENT_ERROR' @{exit=$probeExit;codes=$known}
-              }
-              Require ($probeExit -eq 0 -and @($probeText -split '\r?\n'|Where-Object {$_ -match '^M01_P03_RENDER_PROBE_PASS '}).Count -eq 1) 'P03_CLIENT_RESULT'
-              $p=Get-Process -Id $serverPid -ErrorAction Stop
-              Emit 'M01_P03_RESOURCE_OBSERVATION' @{elapsedMs=$elapsed.ElapsedMilliseconds;workingSet=$p.WorkingSet64;privateBytes=$p.PrivateMemorySize64;peakWorkingSet=$p.PeakWorkingSet64;cpuSeconds=$p.CPU;physicalAcceptance=$false}
-            }catch{
-              $failure=$_.Exception.Message
-              Emit 'M01_P03_FIRST_FAILURE' @{stage='model_or_client';reason=$failure.Substring(0,[Math]::Min(160,$failure.Length))}
-            }finally{
-              if($null -ne $probe){if(!$probe.p.HasExited){$probe.p.Kill();$probe.p.WaitForExit()};$probe.p.Dispose()}
-              if($null -ne $obs){
-                if(!$obs.p.HasExited){
-                  [IO.File]::WriteAllText($stopFile,'stop',[Text.Encoding]::ASCII)
-                  if(!$obs.p.WaitForExit(45000)){$obs.p.Kill();$obs.p.WaitForExit();if(!$failure){$failure='P03_OBSERVER_TIMEOUT'}}
-                }
-                $obs.p.WaitForExit();$obsExit=$obs.p.ExitCode
-                $out=$obs.out.GetAwaiter().GetResult();$err=$obs.err.GetAwaiter().GetResult();$obs.p.Dispose()
-                Require ($out.Length -le 500000 -and $err.Length -le 65536) 'P03_OBSERVER_LOG_BOUND'
-                $lines=@($out -split '\r?\n')
-                foreach($l in $lines){if($l -match '^M01_'){Write-Host $l}}
-                $names=@()
-                foreach($l in @($lines|Where-Object {$_ -match '^M01_NATIVE_PROOF '})){
-                  $row=$l.Substring('M01_NATIVE_PROOF '.Length).Split('|')
-                  Require ($row.Count -eq 10) 'P03_PROOF_FORMAT'
-                  if($row[7] -match '(?i)\\Windows\\System32\\([a-z0-9_.-]+\.dll)$'){$names+=$Matches[1]}
-                }
-                foreach($n in @($names|Sort-Object -Unique)){
-                  $p=Join-Path 'C:\Windows\System32' $n
-                  Require (Test-Path -LiteralPath $p -PathType Leaf) 'P03_MODULE_MISSING'
-                  $signature='UNOBSERVED';try{$signature=[string](Get-AuthenticodeSignature -LiteralPath $p -ErrorAction Stop).Status}catch{}
-                  Emit 'M01_LAYER_CANDIDATE' @{name=$n;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $p).Length;signature=$signature}
-                }
-                $alive=($serverPid -gt 0 -and $null -ne (Get-Process -Id $serverPid -ErrorAction SilentlyContinue))
-                $after=@(OwnedListeners)
-                $stderrPath=Join-Path $root 'child-parity.err';$stdoutPath=Join-Path $root 'child-parity.out'
-                $clean=$false;$loaded=$false;$contextObserved=$false
-                if((Test-Path -LiteralPath $stderrPath -PathType Leaf) -and (Test-Path -LiteralPath $stdoutPath -PathType Leaf)){
-                  Require (((Get-Item -LiteralPath $stderrPath).Length+(Get-Item -LiteralPath $stdoutPath).Length) -le 2000000) 'P03_SERVER_LOG_BOUND'
-                  $body=(Get-Content -LiteralPath $stderrPath -Raw)+' '+(Get-Content -LiteralPath $stdoutPath -Raw)
-                  $clean=($body -match 'cleaning up before exit');$loaded=($body -match 'model loaded')
-                $contextObserved=($body -match '\bn_ctx\s*=\s*2048\b' -and $body -match '\bn_slots\s*=\s*1,\s*n_ctx_slot\s*=\s*2048\b')
-                Emit 'M01_P03_ACTUAL_CONTEXT' @{context2048=$contextObserved;scope='actual native server startup log'}
-                  if(!$loaded){Emit 'M01_P03_SERVER_STATUS' @{modelLoaded=$false;modelError=($body -match 'error|failed');cleanup=$clean}}
-                }
-                $stop=@($lines|Where-Object {$_ -eq 'M01_P03_NATIVE_STOP 1|0'}).Count -eq 1
-                Emit 'M01_RUNTIME_OPERATION' @{mode='parity';observerExit=$obsExit;sha256=$rootRuntimeSha;expectedOutput=($loaded -and $clean -and $stop -and $ready -and $contextObserved);pidSettled=(!$alive -and $serverPid -gt 0);listenerBefore=$before.Count;listenerAfter=$after.Count;normalTrustUnchanged=$true;explicitEnvironmentKeys=5;absoluteChild=$true;systemOnlyPath=$true;inheritedHandles=3;noModel=$false}
-                Write-Host 'M01_RUNTIME_OBS_END parity'
-                Offline 'parity-after'
-                Require (!$alive -and $after.Count -eq 0) 'P03_CHILD_OR_LISTENER_REMAINS'
-                Require ($obsExit -in @(0,22) -and $loaded -and $clean -and $stop -and $contextObserved -and @($lines|Where-Object {$_ -eq 'M01_RUNTIME_NATIVE_STATE 1|0|0|0'}).Count -eq 1) 'P03_NATIVE_LIFECYCLE'
-              }
-            }
-            Require (!$failure -and $probeExit -eq 0) 'P03_PARITY_FAILED'
-            Emit 'M01_P03_CONTAINER_PASS' @{clientExit=$probeExit;modelReady=$ready;generation=$false;settled=$true}
-          }
-          if($ParityOnly){ObserveParity;exit 0}
-          HarnessFixtures
-          if($FixtureOnly){exit 0}
-          $stage='offline_pre'
           Offline 'before'
           $root='C:\m01'
           $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
-          $cmake=Join-Path $root 'cmake\cmake-4.2.0-windows-x86_64\bin\cmake.exe'
-          $ninja=Join-Path $root 'ninja\ninja.exe'
-          $cc=Join-Path $tc 'bin\x86_64-w64-mingw32-clang.exe'
-          $cxx=Join-Path $tc 'bin\x86_64-w64-mingw32-clang++.exe'
-          $readobj=Join-Path $tc 'bin\llvm-readobj.exe'
-          foreach($p in @($cmake,$ninja,$cc,$cxx,$readobj)){Require (Test-Path -LiteralPath $p -PathType Leaf) 'TOOL_ENTRY_MISSING';Emit 'M01_TOOL_ID' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
-          $env:PATH=(Join-Path $tc 'bin')+';'+(Split-Path $cmake)+';'+(Split-Path $ninja)+';C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0'
+          $cc=Join-Path $tc 'bin\x86_64-w64-mingw32-clang++.exe'
+          $env:PATH=(Join-Path $tc 'bin')+';C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0'
           $env:TEMP=Join-Path $root 'tmp';$env:TMP=$env:TEMP
-          $null=New-Item -ItemType Directory -Path $env:TEMP -Force
-          $stage='tool_versions'
-          Run $cc @('--version');Run $cmake @('--version');Run $ninja @('--version')
-          $stage='minimal_native_compile'
-          $smoke=Join-Path $root 'smoke.cpp'
-          [IO.File]::WriteAllText($smoke,'#include <iostream>' + [Environment]::NewLine + 'int main(){std::cout<<"M01_NATIVE_SMOKE_OK";return 0;}',[Text.UTF8Encoding]::new($false))
-          $smokeExe=Join-Path $root 'smoke.exe'
-          Run $cxx @('-std=c++17','-march=x86-64','-static',$smoke,'-o',$smokeExe)
-          $stage='minimal_native_run'
-          $out=& $smokeExe
+          $null=New-Item -ItemType Directory -Path $env:TEMP
+          $exe=Join-Path $root 'console-diagnostic.exe'
+          & $cc '-std=c++17' '-march=x86-64' '-static' '-municode' (Join-Path $root 'console-diagnostic.cpp') '-o' $exe
           $rc=$LASTEXITCODE
-          Require ($rc -eq 0 -and ($out -join '') -eq 'M01_NATIVE_SMOKE_OK') 'SMOKE_ORACLE'
-          Emit 'M01_NATIVE_SMOKE' @{exit=$rc;expectedMatched=$true;sha256=(Get-FileHash $smokeExe -Algorithm SHA256).Hash.ToLowerInvariant()}
-          LinkControl
-          $stage='driver_archive_preflight'
-          $known=@(
-            @{name='libmingw32.a';member='lib64_libmingw32_a-_newmode.o'},
-            @{name='libmingwex.a';member='lib64_libmingwex_a-btowc.o'},
-            @{name='libmsvcrt.a';member='lib64_libucrt_extra_a-__initenv.o'},
-            @{name='libclang_rt.builtins-x86_64.a';member='divti3.c.obj'},
-            @{name='libunwind.a';member='libunwind.cpp.obj'},
-            @{name='libc++.a';member='algorithm.cpp.obj'}
-          )
-          foreach($k in $known){
-            $a=ResolveArchive $k.name @($k.member) @() (Join-Path $root 'link-control') $tc $true
-            Emit 'M01_B4_R2_DRIVER_PREFLIGHT' @{name=$k.name;kind=$a.kind;reason=$a.reason;relative=$a.relative;member=$k.member;missing=$a.missing}
-            Require ($a.kind -eq 'toolchain' -and $a.reason -eq 'verified_members') ('DRIVER_ARCHIVE_'+$k.name)
+          Need ($rc -eq 0 -and (Test-Path -LiteralPath $exe -PathType Leaf)) 'D1_COMPILE'
+          Write-Host ('D1_BINARY '+(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant())
+          $passes=@()
+          foreach($mode in @('baseline','fresh','dedicated')){
+           $si=[Diagnostics.ProcessStartInfo]::new();$si.FileName=$exe;$si.Arguments='parent '+$mode;$si.WorkingDirectory=$root
+           $si.UseShellExecute=$false;$si.CreateNoWindow=$false;$si.RedirectStandardOutput=$true;$si.RedirectStandardError=$true
+           $p=[Diagnostics.Process]::new();$p.StartInfo=$si
+           Need ($p.Start()) 'D1_PARENT_START'
+           $o=$p.StandardOutput.ReadToEndAsync();$e=$p.StandardError.ReadToEndAsync()
+           try{
+            if(!$p.WaitForExit(40000)){$p.Kill();$p.WaitForExit();throw 'D1_PARENT_TIMEOUT'}
+            $p.WaitForExit();$exit=$p.ExitCode
+            $out=$o.GetAwaiter().GetResult();$err=$e.GetAwaiter().GetResult()
+            Need ($out.Length -le 4096 -and $err.Length -le 4096) 'D1_OUTPUT_BOUND'
+           }finally{if(!$p.HasExited){$p.Kill();$p.WaitForExit()};$p.Dispose()}
+           $log=Join-Path $root ($mode+'.result')
+           Need ((Test-Path -LiteralPath $log -PathType Leaf) -and (Get-Item -LiteralPath $log).Length -le 4096) 'D1_RESULT_MISSING'
+           $lines=@(Get-Content -LiteralPath $log)
+           foreach($l in $lines){Write-Host ($mode+' '+$l)}
+           $ready=Join-Path $root ($mode+'.ready');$received=Join-Path $root ($mode+'.received')
+           if(Test-Path -LiteralPath $ready){Write-Host ($mode+' D1_CHILD_CONSOLE '+(Get-Content -LiteralPath $ready -Raw))}
+           $settled=@(Get-Process -Name 'console-diagnostic' -ErrorAction SilentlyContinue).Count -eq 0
+           Write-Host ($mode+' D1_PARENT_EXIT '+$exit+'|'+$settled)
+           Need ($exit -eq 0 -and $settled) 'D1_OWNED_PROCESS_REMAINS'
+           $result=@($lines|Where-Object {$_ -match '^D1_RESULT '})
+           if($result.Count -eq 1){
+            $fields=$result[0].Substring(10).Split('|')
+            Need ($fields.Count -eq 9 -and $fields[4] -eq '1') 'D1_CHILD_UNSETTLED'
+            if($fields[0] -eq '1' -and $fields[1] -eq '1' -and $fields[2] -eq '1' -and $fields[3] -eq '0' -and $fields[5] -eq '1' -and $fields[7] -eq '1' -and $fields[8] -eq '0' -and (Test-Path -LiteralPath $received) -and (Get-Content -LiteralPath $received -Raw) -ceq 'CTRL_BREAK_RECEIVED'){$passes+=$mode}
+           }
           }
-          $stage='module_observer_control'
-          $observer=Join-Path $root 'module-observer.cpp';$observerExe=Join-Path $root 'module-observer.exe'
-          $controlDir=Join-Path $root 'module-control';$null=New-Item -ItemType Directory -Path $controlDir
-          $child=Join-Path $root 'module-child.cpp';$childExe=Join-Path $controlDir 'module-child.exe'
-          $ol=@(
-              '#include <windows.h>',
-              '#include <psapi.h>',
-              '#include <string>',
-              '#include <vector>',
-              '#include <cstdio>',
-              '#include <cwchar>',
-              '#include <cstdint>',
-              '#include <fstream>',
-              '#include <cwctype>',
-              'struct Obs { std::wstring path; DWORD error=0, infoError=0, volume=0, hi=0, lo=0; bool info=false; };',
-              'static bool starts(const std::wstring &s,const std::wstring &p) {',
-              ' return s.size()>=p.size() && _wcsnicmp(s.c_str(),p.c_str(),p.size())==0;',
-              '}',
-              'static std::wstring leaf(const std::wstring &p) {',
-              ' size_t k=p.find_last_of(L"\\/"); return k==std::wstring::npos?p:p.substr(k+1);',
-              '}',
-              'static std::wstring dos(std::wstring p) {',
-              ' if(starts(p,L"\\\\?\\")) p.erase(0,4);',
-              ' if(p.size()>2&&p[1]==L'':'') return p;',
-              ' wchar_t target[32768];',
-              ' if(QueryDosDeviceW(L"C:",target,32768)){',
-              '   std::wstring t(target);',
-              '   if(starts(p,t)&&p.size()>t.size()&&p[t.size()]==L''\\'') return L"C:"+p.substr(t.size());',
-              ' }',
-              ' return L"";',
-              '}',
-              'static std::wstring systemPath(const std::wstring &p) {',
-              ' std::wstring d=dos(p), prefix=L"C:\\Windows\\System32\\";',
-              ' if(starts(d,prefix) && d.substr(prefix.size()).find_first_of(L"\\/")==std::wstring::npos) return d;',
-              ' return L"";',
-              '}',
-              'static Obs byHandle(HANDLE h) {',
-              ' Obs o;',
-              ' if(!h||h==INVALID_HANDLE_VALUE){o.error=ERROR_INVALID_HANDLE;o.infoError=ERROR_INVALID_HANDLE;return o;}',
-              ' wchar_t p[32768]; SetLastError(0);',
-              ' DWORD n=GetFinalPathNameByHandleW(h,p,32768,FILE_NAME_NORMALIZED|VOLUME_NAME_DOS);',
-              ' if(!n||n>=32768){o.error=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();}',
-              ' else o.path.assign(p,n);',
-              ' BY_HANDLE_FILE_INFORMATION fi{};',
-              ' SetLastError(0);',
-              ' if(GetFileInformationByHandle(h,&fi)){o.info=true;o.volume=fi.dwVolumeSerialNumber;o.hi=fi.nFileIndexHigh;o.lo=fi.nFileIndexLow;}else{o.infoError=GetLastError();}',
-              ' return o;',
-              '}',
-              'struct NativeProof { std::wstring candidate, mapped, nt; DWORD openError=0,mapError=0,viewError=0,queryError=0,ntError=0; bool matched=false; };',
-              'static bool equalPath(const std::wstring &a,const std::wstring &b){return !a.empty()&&!b.empty()&&_wcsicmp(a.c_str(),b.c_str())==0;}',
-              'static NativeProof verifyNative(const std::wstring &observed,const std::wstring &candidate){',
-              ' NativeProof x;x.candidate=candidate;',
-              ' if(observed.empty()||candidate.empty())return x;',
-              ' HANDLE h=CreateFileW(candidate.c_str(),GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);',
-              ' if(h==INVALID_HANDLE_VALUE){x.openError=GetLastError();return x;}',
-              ' wchar_t p[32768];DWORD n=GetFinalPathNameByHandleW(h,p,32768,FILE_NAME_NORMALIZED|VOLUME_NAME_NT);',
-              ' if(n&&n<32768)x.nt.assign(p,n);else x.ntError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();',
-              ' HANDLE m=CreateFileMappingW(h,nullptr,PAGE_READONLY|SEC_IMAGE_NO_EXECUTE,0,0,nullptr);',
-              ' if(!m)x.mapError=GetLastError();',
-              ' else{',
-              '  void *v=MapViewOfFile(m,FILE_MAP_READ,0,0,0);',
-              '  if(!v)x.viewError=GetLastError();',
-              '  else{n=GetMappedFileNameW(GetCurrentProcess(),v,p,32768);if(n&&n<32768)x.mapped.assign(p,n);else x.queryError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();UnmapViewOfFile(v);}',
-              '  CloseHandle(m);',
-              ' }',
-              ' CloseHandle(h);',
-              ' x.matched=equalPath(observed,x.mapped)||equalPath(observed,x.nt);',
-              ' return x;',
-              '}',
-              'static std::wstring candidateFor(const std::wstring &mapped,const std::wstring &exe,bool dll){',
-              ' if(!dll)return exe;',
-              ' std::wstring n=leaf(mapped);',
-              ' if(n.size()<5||_wcsicmp(n.c_str()+n.size()-4,L".dll")!=0||n.find_first_not_of(L"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.")!=std::wstring::npos)return L"";',
-              ' return L"C:\\Windows\\System32\\"+n;',
-              '}',
-              'struct Row { bool dll; uintptr_t base; int handleState; Obs handle; DWORD infoError, mappedError, moduleError, reopenError; std::wstring mapped, module, chosen; Obs reopened; NativeProof proof; bool conflict; };',
-              'int wmain(int argc,wchar_t **argv) {',
-              'if(argc!=4) return 20;',
-              ' std::wstring exe=argv[1],cwd=argv[2],mode=argv[3],cmd=L"\""+exe+L"\"";',
-              ' std::ifstream layerFile("C:\\m01\\layer-ids.txt");std::string layer;std::vector<std::wstring> layers;',
-              ' while(std::getline(layerFile,layer)){if(!layer.empty()&&layer.back()==''\r'')layer.pop_back();if(layer.size()!=64||layer.find_first_not_of("0123456789abcdef")!=std::string::npos)return 20;layers.emplace_back(layer.begin(),layer.end());}',
-              ' if(layers.empty()||layers.size()>64)return 20;',
-              ' if(mode==L"version")cmd+=L" --version";',
-              ' else if(mode==L"missing")cmd+=L" --model C:\\m01\\runtime-only\\absent.gguf --host 127.0.0.1 --port 17831";',
-              ' else if(mode==L"parity"){',
-              '   cmd+=L" --model C:\\m01\\model.gguf --host 127.0.0.1 --port 17831 --alias pilotodin-qwen3-1.7b --ctx-size 2048 --parallel 1 --reasoning off --no-context-shift --no-warmup --no-webui --threads 2 --threads-batch 2 --jinja";',
-              '   DWORD consolePids[2];',
-              '   if(!GetConsoleProcessList(consolePids,2)&&!AllocConsole()){std::printf("M01_P03_CONSOLE_ERROR %lu\n",(unsigned long)GetLastError());return 20;}',
-              ' }',
-              ' else if(mode!=L"control")return 20;',
-              ' DWORD expectedExit=mode==L"missing"?1:0;',
-              ' auto layerAllowed=[&](const std::wstring &path){',
-              '   std::wstring p=path;for(auto &ch:p)ch=(wchar_t)towlower(ch);',
-              '   std::wstring token=L"\\windowsfilter\\",suffix=L"\\files\\windows\\system32\\";',
-              '   auto pos=p.find(token);if(pos==std::wstring::npos||!starts(p,L"\\device\\harddiskvolume"))return false;',
-              '   pos+=token.size();if(p.size()<pos+64+suffix.size()+5)return false;',
-              '   std::wstring id=p.substr(pos,64);bool known=false;for(const auto &x:layers)if(x==id)known=true;',
-              '   if(!known||p.compare(pos+64,suffix.size(),suffix)!=0)return false;',
-              '   std::wstring n=p.substr(pos+64+suffix.size());',
-              '   return n.size()>=5&&n.substr(n.size()-4)==L".dll"&&n.find_first_not_of(L"abcdefghijklmnopqrstuvwxyz0123456789-_.")==std::wstring::npos;',
-              ' };',
-              ' std::vector<wchar_t> env;',
-              ' auto add=[&](const std::wstring &s){env.insert(env.end(),s.begin(),s.end());env.push_back(0);};',
-              ' add(L"PATH=C:\\Windows\\System32;C:\\Windows");add(L"SystemRoot=C:\\Windows");',
-              ' add(L"TEMP="+cwd);add(L"TMP="+cwd);add(L"WINDIR=C:\\Windows");env.push_back(0);',
-              'SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};',
-              ' std::wstring outPath=L"C:\\m01\\child-"+mode+L".out",errPath=L"C:\\m01\\child-"+mode+L".err";',
-              ' HANDLE io[3]={CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,nullptr),CreateFileW(outPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr),CreateFileW(errPath.c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr)};',
-              ' for(auto h:io)if(h==INVALID_HANDLE_VALUE){for(auto x:io)if(x!=INVALID_HANDLE_VALUE)CloseHandle(x);return 21;}',
-              ' SIZE_T attrBytes=0;InitializeProcThreadAttributeList(nullptr,1,0,&attrBytes);',
-              ' std::vector<unsigned char> attr(attrBytes);auto attrs=(LPPROC_THREAD_ATTRIBUTE_LIST)attr.data();',
-              ' if(!attrBytes||!InitializeProcThreadAttributeList(attrs,1,0,&attrBytes)){for(auto h:io)CloseHandle(h);return 21;}',
-              ' if(!UpdateProcThreadAttribute(attrs,0,PROC_THREAD_ATTRIBUTE_HANDLE_LIST,io,sizeof(io),nullptr,nullptr)){DeleteProcThreadAttributeList(attrs);for(auto h:io)CloseHandle(h);return 21;}',
-              ' STARTUPINFOEXW si{};si.StartupInfo.cb=sizeof(si);si.StartupInfo.dwFlags=STARTF_USESTDHANDLES;',
-              ' si.StartupInfo.hStdInput=io[0];si.StartupInfo.hStdOutput=io[1];si.StartupInfo.hStdError=io[2];si.lpAttributeList=attrs;PROCESS_INFORMATION pi{};',
-              ' DWORD flags=DEBUG_ONLY_THIS_PROCESS|CREATE_UNICODE_ENVIRONMENT|EXTENDED_STARTUPINFO_PRESENT;',
-              ' if(mode==L"parity")flags|=CREATE_NEW_PROCESS_GROUP;',
-              ' BOOL made=CreateProcessW(exe.c_str(),cmd.data(),nullptr,nullptr,TRUE,flags,env.data(),cwd.c_str(),&si.StartupInfo,&pi);',
-              ' DWORD createError=made?0:GetLastError();DeleteProcThreadAttributeList(attrs);for(auto h:io)CloseHandle(h);',
-              ' if(!made){std::printf("M01_DIAG_CREATE_ERROR %lu\n",(unsigned long)createError);return 21;}',
-              'bool bad=false,done=false,initial=false,guardRefusal=false;DWORD exitcode=999,creates=0,dlls=0,unloads=0;',
-              ' std::wprintf(L"\nM01_RUNTIME_CHILD_PID %lu\n",(unsigned long)pi.dwProcessId);',
-              ' if(mode==L"parity"){',
-              '   HANDLE f=CreateFileW(L"C:\\m01\\parity-pid.txt",GENERIC_WRITE,FILE_SHARE_READ,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);',
-              '   char buf[32];int n=std::snprintf(buf,sizeof(buf),"%lu",(unsigned long)pi.dwProcessId);DWORD wrote=0;',
-              '   if(f==INVALID_HANDLE_VALUE||n<=0||!WriteFile(f,buf,(DWORD)n,&wrote,nullptr)||wrote!=(DWORD)n){',
-              '     if(f!=INVALID_HANDLE_VALUE)CloseHandle(f);TerminateProcess(pi.hProcess,27);bad=true;',
-              '   }else{FlushFileBuffers(f);CloseHandle(f);}',
-              ' }',
-              ' std::vector<Row> rows;std::vector<uintptr_t> unloaded;',
-              ' auto collect=[&](HANDLE h,void *base,bool dll){',
-              '  Row r{};r.dll=dll;r.base=(uintptr_t)base;r.handleState=h==nullptr?0:(h==INVALID_HANDLE_VALUE?-1:1);',
-              '  r.handle=byHandle(h);r.infoError=r.handle.infoError;',
-              '  wchar_t p[32768];SetLastError(0);',
-              '  DWORD n=GetMappedFileNameW(pi.hProcess,base,p,32768);',
-              '  if(n&&n<32768)r.mapped.assign(p,n);else r.mappedError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();',
-              '  SetLastError(0);',
-              '  n=GetModuleFileNameExW(pi.hProcess,(HMODULE)base,p,32768);',
-              '  if(n&&n<32768)r.module.assign(p,n);else r.moduleError=n>=32768?ERROR_INSUFFICIENT_BUFFER:GetLastError();',
-              '  std::wstring a=dos(r.handle.path),b=dos(r.mapped),c=dos(r.module);',
-              '  auto disagree=[](const std::wstring &x,const std::wstring &y){return !x.empty()&&!y.empty()&&_wcsicmp(x.c_str(),y.c_str())!=0;};',
-              '  r.conflict=disagree(a,b)||disagree(a,c)||disagree(b,c);',
-              'r.proof=verifyNative(r.mapped,candidateFor(r.mapped,exe,dll));',
-              '  r.chosen=!a.empty()?a:(!b.empty()?b:c);',
-              '  if(r.chosen.empty()&&r.proof.matched)r.chosen=r.proof.candidate;',
-              '  if(r.proof.matched&&disagree(r.chosen,r.proof.candidate))r.conflict=true;',
-              '  if(!r.chosen.empty()){',
-              '   HANDLE file=CreateFileW(r.chosen.c_str(),FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);',
-              '   if(file==INVALID_HANDLE_VALUE)r.reopenError=GetLastError();',
-              '   else{r.reopened=byHandle(file);CloseHandle(file);}',
-              '  }',
-              '  if(h&&h!=INVALID_HANDLE_VALUE)CloseHandle(h);',
-              'if(dll && !(layerAllowed(r.mapped)||(r.proof.matched&&!systemPath(r.proof.candidate).empty())))guardRefusal=true;',
-              '  if(!dll && !r.proof.matched)guardRefusal=true;',
-              '  rows.push_back(r);',
-              ' };',
-              ' ULONGLONG end=GetTickCount64()+(mode==L"parity"?300000:30000);',
-              ' bool stopSent=false;',
-              ' while(!done&&GetTickCount64()<end){',
-              '  if(mode==L"parity"&&!stopSent&&GetFileAttributesW(L"C:\\m01\\parity-stop.txt")!=INVALID_FILE_ATTRIBUTES){',
-              '    stopSent=true;BOOL sent=GenerateConsoleCtrlEvent(CTRL_BREAK_EVENT,pi.dwProcessId);',
-              '    std::wprintf(L"\nM01_P03_NATIVE_STOP %d|%lu\n",(int)sent,(unsigned long)(sent?0:GetLastError()));',
-              '    if(!sent){TerminateProcess(pi.hProcess,28);bad=true;}',
-              '    end=GetTickCount64()+30000;',
-              '  }',
-              '  DEBUG_EVENT e{};if(!WaitForDebugEvent(&e,250)){if(GetLastError()!=ERROR_SEM_TIMEOUT){bad=true;break;}continue;}',
-              '  DWORD disp=DBG_CONTINUE;if(e.dwProcessId!=pi.dwProcessId)bad=true;',
-              '  switch(e.dwDebugEventCode){',
-              '   case CREATE_PROCESS_DEBUG_EVENT:++creates;collect(e.u.CreateProcessInfo.hFile,e.u.CreateProcessInfo.lpBaseOfImage,false);break;',
-              '   case LOAD_DLL_DEBUG_EVENT:++dlls;collect(e.u.LoadDll.hFile,e.u.LoadDll.lpBaseOfDll,true);break;',
-              '   case UNLOAD_DLL_DEBUG_EVENT:++unloads;unloaded.push_back((uintptr_t)e.u.UnloadDll.lpBaseOfDll);break;',
-              '   case EXCEPTION_DEBUG_EVENT:',
-              '    if(e.u.Exception.ExceptionRecord.ExceptionCode==EXCEPTION_BREAKPOINT&&!initial)initial=true;',
-              '    else disp=DBG_EXCEPTION_NOT_HANDLED;',
-              '    break;',
-              '   case EXIT_PROCESS_DEBUG_EVENT:done=true;exitcode=e.u.ExitProcess.dwExitCode;break;',
-              '  }',
-              'if(guardRefusal){TerminateProcess(pi.hProcess,26);bad=true;}',
-              '  if(!ContinueDebugEvent(e.dwProcessId,e.dwThreadId,disp)){bad=true;break;}',
-              ' }',
-              ' if(!done){TerminateProcess(pi.hProcess,25);WaitForSingleObject(pi.hProcess,3000);bad=true;}',
-              ' DWORD wait=WaitForSingleObject(pi.hProcess,3000);',
-              ' CloseHandle(pi.hThread);CloseHandle(pi.hProcess);',
-              'unsigned resolved=0,missing=0,conflicts=0,system=0,identities=0,nativeMatches=0;bool nt=false,k32=false,ver=false,versionUnload=false,negative=false,exeIdentity=false;',
-              ' for(auto base:unloaded)std::wprintf(L"\nM01_NATIVE_UNLOAD %llx\n",(unsigned long long)base);',
-              ' for(const auto &r:rows){',
-              '  bool trusted=!systemPath(r.chosen).empty();',
-              '  bool id=r.reopened.info&&!r.reopened.path.empty()&&!r.chosen.empty()&&_wcsicmp(dos(r.reopened.path).c_str(),r.chosen.c_str())==0;',
-              '  bool fileMatch=!r.handle.info||!id||(r.handle.volume==r.reopened.volume&&r.handle.hi==r.reopened.hi&&r.handle.lo==r.reopened.lo);',
-              'if(!r.dll)exeIdentity=id&&fileMatch&&equalPath(r.chosen,exe);',
-              '  if(r.dll){',
-              '   if(r.chosen.empty())++missing;else ++resolved;',
-              '   if(r.conflict||!fileMatch)++conflicts;',
-              'if(trusted)++system;if(id&&fileMatch)++identities;if(r.proof.matched)++nativeMatches;',
-              '   std::wstring name=leaf(r.chosen);',
-              'if(trusted&&_wcsicmp(name.c_str(),L"ntdll.dll")==0){nt=true;auto wrong=verifyNative(r.mapped,L"C:\\Windows\\System32\\kernel32.dll");negative=!wrong.matched&&(!wrong.mapped.empty()||!wrong.nt.empty());}',
-              '   if(trusted&&_wcsicmp(name.c_str(),L"kernel32.dll")==0)k32=true;',
-              '   if(trusted&&_wcsicmp(name.c_str(),L"version.dll")==0){ver=true;for(auto x:unloaded)if(x==r.base)versionUnload=true;}',
-              '  }',
-              '  std::wprintf(L"\nM01_DIAG_EVENT %ls|%llx|%d|%lu|%d|%lu|%lu|%lu|%lu|%d|%d|%d|%ls|%ls|%ls|%lu|%lu|%lu\n",',
-              '   r.dll?L"dll":L"exe",(unsigned long long)r.base,r.handleState,(unsigned long)r.handle.error,(int)r.handle.info,(unsigned long)r.infoError,',
-              '   (unsigned long)r.mappedError,(unsigned long)r.moduleError,(unsigned long)r.reopenError,(int)trusted,(int)id,(int)(r.conflict||!fileMatch),',
-              '   leaf(r.handle.path).c_str(),leaf(r.mapped).c_str(),leaf(r.module).c_str(),(unsigned long)r.reopened.volume,(unsigned long)r.reopened.hi,(unsigned long)r.reopened.lo);',
-              '  std::wprintf(L"\nM01_DIAG_PATH_STATUS %llx|%d|%d|%d|%lu|%lu\n",(unsigned long long)r.base,(int)!dos(r.handle.path).empty(),(int)!dos(r.mapped).empty(),(int)!dos(r.module).empty(),(unsigned long)r.reopened.error,(unsigned long)r.reopened.infoError);',
-              'std::wprintf(L"\nM01_NATIVE_PROOF %llx|%d|%lu|%lu|%lu|%lu|%lu|%.1024ls|%.1024ls|%.1024ls\n",(unsigned long long)r.base,(int)r.proof.matched,(unsigned long)r.proof.openError,(unsigned long)r.proof.mapError,(unsigned long)r.proof.viewError,(unsigned long)r.proof.queryError,(unsigned long)r.proof.ntError,r.mapped.c_str(),r.proof.mapped.c_str(),r.proof.nt.c_str());',
-              ' }',
-              'bool baseOK=!bad&&done&&wait==WAIT_OBJECT_0&&creates==1&&dlls>0&&initial&&exitcode==expectedExit&&!guardRefusal&&(mode!=L"parity"||stopSent);',
-              ' std::wprintf(L"\nM01_RUNTIME_NATIVE_STATE %d|%d|%lu|%lu\n",(int)baseOK,(int)guardRefusal,(unsigned long)expectedExit,(unsigned long)exitcode);',
-              ' bool ok=baseOK&&missing==0&&conflicts==0&&system==dlls&&identities==dlls&&nt&&k32&&negative&&exeIdentity&&(mode!=L"control"||(ver&&versionUnload));',
-              ' std::wprintf(L"\nM01_NATIVE_PROOF_SUMMARY %u|%d|%d\n",nativeMatches,(int)negative,(int)exeIdentity);',
-              ' std::wprintf(L"\nM01_DIAG_SUMMARY %lu|%lu|%u|%u|%u|%u|%u|%lu|%lu|%d|%d|%d|%d|%d|%d|%lu\n",',
-              '  (unsigned long)creates,(unsigned long)dlls,resolved,missing,conflicts,system,identities,(unsigned long)unloads,(unsigned long)exitcode,(int)done,(int)initial,(int)nt,(int)k32,(int)ver,(int)versionUnload,(unsigned long)wait);',
-              ' return ok?0:22;',
-              '}'
-          )
-          $cl=@(
-              '#include <windows.h>',
-              '#include <cstdio>',
-              'int main(){',
-              ' HMODULE v=LoadLibraryExW(L"version.dll",nullptr,LOAD_LIBRARY_SEARCH_SYSTEM32);',
-              ' if(!v){std::printf("M01_DIAG_CHILD load_error=%lu\n",(unsigned long)GetLastError());return 11;}',
-              ' if(!GetProcAddress(v,"GetFileVersionInfoW")){FreeLibrary(v);return 12;}',
-              ' std::printf("M01_DIAG_CHILD expected_version_loaded=1\n");',
-              ' if(!FreeLibrary(v))return 13;',
-              ' std::printf("M01_DIAG_CHILD expected_version_released=1\n");return 0;',
-              '}'
-          )
-          [IO.File]::WriteAllText($observer,($ol -join [Environment]::NewLine),[Text.UTF8Encoding]::new($false))
-          [IO.File]::WriteAllText($child,($cl -join [Environment]::NewLine),[Text.UTF8Encoding]::new($false))
-          Run $cxx @('-std=c++17','-municode','-static','-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00',$observer,'-lpsapi','-o',$observerExe)
-          Run $cxx @('-std=c++17','-static','-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00',$child,'-o',$childExe)
-          Emit 'M01_DIAG_CONTROL_IDENTITIES' @{observerSha=(Get-FileHash -LiteralPath $observerExe -Algorithm SHA256).Hash.ToLowerInvariant();childSha=(Get-FileHash -LiteralPath $childExe -Algorithm SHA256).Hash.ToLowerInvariant()}
-
-          ObserveQualified $childExe 'control'
-          $stage='windows_api_preflight'
-          $targetFlags=@('-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00')
-          $headerProbe=Join-Path $root 'windows-header-probe.cpp'
-          [IO.File]::WriteAllText($headerProbe,'#include <windows.h>' + [Environment]::NewLine,[Text.UTF8Encoding]::new($false))
-          foreach($mode in @('default','explicit')){
-            $macroArgs=@('-march=x86-64','-dM','-E','-x','c++')
-            if($mode -eq 'explicit'){$macroArgs+=$targetFlags}
-            $macroArgs+=$headerProbe
-            $macroOut=@(& $cxx @macroArgs)
-            $rc=$LASTEXITCODE
-            Require ($rc -eq 0) 'WINDOWS_MACRO_PREPROCESS'
-            $values=@{}
-            foreach($line in $macroOut){
-              if($line -match '^#define (_WIN32_WINNT|WINVER|NTDDI_VERSION) (.+)$'){$values[$Matches[1]]=$Matches[2]}
-            }
-            Emit 'M01_WINDOWS_API_MACROS' @{mode=$mode;win32=$values['_WIN32_WINNT'];winver=$values['WINVER'];ntddi=$values['NTDDI_VERSION'];exit=$rc}
-            Require ($values.ContainsKey('_WIN32_WINNT') -and $values.ContainsKey('WINVER')) 'WINDOWS_MACROS_MISSING'
-            if($mode -eq 'explicit'){
-              Require ($values['_WIN32_WINNT'] -ieq '0x0A00' -and $values['WINVER'] -ieq '0x0A00') 'WINDOWS_TARGET_MACROS'
-            }
-          }
-          $apiSource=Join-Path $root 'windows-api-probe.cpp'
-          $apiExe=Join-Path $root 'windows-api-probe.exe'
-          $apiData=Join-Path $root 'windows-api-probe.txt'
-          [IO.File]::WriteAllText($apiData,'ODIN',[Text.UTF8Encoding]::new($false))
-          $apiCode=@(
-            '#include <windows.h>',
-            '#include <cstdio>',
-            '#if _WIN32_WINNT != 0x0A00 || WINVER != 0x0A00',
-            '#error unexpected Windows target',
-            '#endif',
-            'int main() {',
-            '  CREATEFILE2_EXTENDED_PARAMETERS p{};',
-            '  p.dwSize = sizeof(p);',
-            '  HANDLE h = ::CreateFile2(L"C:\\m01\\windows-api-probe.txt", GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING, &p);',
-            '  if (h == INVALID_HANDLE_VALUE) { std::fprintf(stderr, "CreateFile2 error %lu\n", (unsigned long)GetLastError()); return 10; }',
-            '  char data[4]{}; DWORD count = 0;',
-            '  BOOL read = ReadFile(h, data, sizeof(data), &count, nullptr);',
-            '  BOOL closed = CloseHandle(h);',
-            '  if (!read || !closed || count != 4 || data[0] != 79 || data[1] != 68 || data[2] != 73 || data[3] != 78) return 11;',
-            '  std::puts("M01_CREATEFILE2_OK"); return 0;',
-            '}'
-          ) -join [Environment]::NewLine
-          [IO.File]::WriteAllText($apiSource,$apiCode,[Text.UTF8Encoding]::new($false))
-          $stage='windows_api_compile'
-          Run $cxx (@('-std=c++17','-march=x86-64','-static')+$targetFlags+@($apiSource,'-o',$apiExe))
-          $stage='windows_api_run'
-          $apiOut=@(& $apiExe)
-          $rc=$LASTEXITCODE
-          Emit 'M01_WINDOWS_API_WITNESS' @{exit=$rc;expectedMatched=(($apiOut -join '') -eq 'M01_CREATEFILE2_OK');sha256=(Get-FileHash -LiteralPath $apiExe -Algorithm SHA256).Hash.ToLowerInvariant()}
-          Require ($rc -eq 0 -and ($apiOut -join '') -eq 'M01_CREATEFILE2_OK') 'CREATEFILE2_ORACLE'
-          $src=Join-Path $root 'src';$build=Join-Path $root 'build'
-          $opts=@(
-            'BUILD_SHARED_LIBS=OFF',
-            'GGML_STATIC=ON',
-            'GGML_CPU=ON',
-            'GGML_NATIVE=OFF',
-            'GGML_BACKEND_DL=OFF',
-            'GGML_CPU_ALL_VARIANTS=OFF',
-            'GGML_OPENMP=OFF',
-            'GGML_OPENMP_FETCH=OFF',
-            'GGML_RPC=OFF',
-            'GGML_BLAS=OFF',
-            'GGML_CUDA=OFF',
-            'GGML_HIP=OFF',
-            'GGML_VULKAN=OFF',
-            'GGML_SYCL=OFF',
-            'GGML_OPENCL=OFF',
-            'GGML_METAL=OFF',
-            'GGML_WEBGPU=OFF',
-            'GGML_CCACHE=OFF',
-            'GGML_AVX=OFF',
-            'GGML_AVX2=OFF',
-            'GGML_AVX_VNNI=OFF',
-            'GGML_AVX512=OFF',
-            'GGML_SSE42=OFF',
-            'GGML_BMI2=OFF',
-            'GGML_FMA=OFF',
-            'GGML_F16C=OFF',
-            'GGML_LLAMAFILE=OFF',
-            'LLAMA_BUILD_COMMON=ON',
-            'LLAMA_BUILD_TOOLS=ON',
-            'LLAMA_BUILD_SERVER=ON',
-            'LLAMA_BUILD_TESTS=OFF',
-            'LLAMA_BUILD_EXAMPLES=OFF',
-            'LLAMA_BUILD_APP=OFF',
-            'LLAMA_BUILD_UI=OFF',
-            'LLAMA_USE_PREBUILT_UI=OFF',
-            'LLAMA_CONNECT=OFF',
-            'LLAMA_SUBPROCESS=OFF',
-            'LLAMA_OPENSSL=OFF',
-            'LLAMA_LLGUIDANCE=OFF'
-          )
-          $stage='configure'
-          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_CXX_FLAGS=-march=x86-64 -D_WIN32_WINNT=0x0A00 -DWINVER=0x0A00','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXE_LINKER_FLAGS=-static -Wl,--verbose,-Map,C:/m01/llama-server.map','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
-          foreach($o in $opts){$args+=('-D'+$o)}
-          Run $cmake $args
-          $stage='configuration_verify'
-          $cache=Get-Content -LiteralPath (Join-Path $build 'CMakeCache.txt') -Raw
-          foreach($o in $opts){$k,$v=$o.Split('=',2);Require ($cache -match ('(?m)^'+[regex]::Escape($k)+':BOOL='+[regex]::Escape($v)+'\r?$')) ('CACHE_'+$k)}
-          $e=UnitEvidence (Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw) $src
-          Emit 'M01_COMPILE_DATABASE' @{psVersion=$PSVersionTable.PSVersion.ToString();rawType=$e.rawType;rows=$e.rows;reg=$e.reg;dl=$e.dl;badDefinitions=$e.badDefinitions;invalidRows=$e.invalidRows}
-          Require ($e.reg -eq 1 -and $e.dl -eq 1 -and $e.invalidRows -eq 0) 'PATCH_COMPILE_UNITS'
-          Require ($e.badDefinitions -eq 0 -and $e.valid) 'STATIC_COMPILE_DEFINITIONS'
-          Require ($cache -match '(?m)^CMAKE_EXE_LINKER_FLAGS:STRING=-static -Wl,--verbose,-Map,C:/m01/llama-server\.map\r?$') 'STATIC_EXECUTABLE_LINK_FLAGS'
-          Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=($e.reg+$e.dl);cpu='x86-64 generic';static=$true;staticExecutableLink=$true;openmp=$false;dynamicBackend=$false}
-          $stage='windows_api_configuration'
-          $database=ConvertFrom-Json -InputObject (Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw) -ErrorAction Stop
-          $expectedUnits=@('ggml/src/ggml-backend-reg.cpp','ggml/src/ggml-backend-dl.cpp','vendor/cpp-httplib/httplib.cpp')
-          $hits=@{};$badTarget=0
-          foreach($rel in $expectedUnits){$hits[$rel]=0}
-          foreach($row in $database){
-            $path=$row.file.Replace('/','\')
-            if(-not [IO.Path]::IsPathRooted($path)){$path=Join-Path ($row.directory.Replace('/','\')) $path}
-            $path=[IO.Path]::GetFullPath($path)
-            foreach($rel in $expectedUnits){
-              if($path -ine [IO.Path]::GetFullPath((Join-Path $src ($rel.Replace('/','\'))))){continue}
-              $hits[$rel]++
-              $targetOK=($row.command -match '(?:^|\s)"?-D_WIN32_WINNT=0x0A00"?(?:\s|$)' -and $row.command -match '(?:^|\s)"?-DWINVER=0x0A00"?(?:\s|$)')
-              if(-not $targetOK){$badTarget++}
-              Emit 'M01_WINDOWS_API_UNIT' @{unit=$rel;targetFlags=$targetOK}
-            }
-          }
-          Emit 'M01_WINDOWS_API_CONFIG' @{hits=$hits;badTarget=$badTarget}
-          Require ($badTarget -eq 0 -and @($expectedUnits|Where-Object {$hits[$_] -ne 1}).Count -eq 0) 'WINDOWS_API_UNIT_FLAGS'
-          $sw=[Diagnostics.Stopwatch]::StartNew()
-          $stage='build_cpp_httplib_first'
-          Run $cmake @('--build',$build,'--target','cpp-httplib','--parallel','2')
-          Emit 'M01_CPPHTTPLIB_FIRST_PASS' @{compiled=$true;elapsedSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
-          $stage='build_server'
-          $commands=@(& $ninja '-C' $build '-t' 'commands' 'llama-server')
-          $cmdExit=$LASTEXITCODE
-          Require ($cmdExit -eq 0 -and $commands.Count -gt 0) 'NINJA_COMMANDS'
-          $final=[string]$commands[-1]
-          Require ($final -match 'llama-server\.exe' -and $final -match '--verbose' -and $final -match 'llama-server\.map' -and $final -match '(?:^|\s)-static(?:\s|$)') 'FINAL_LINK_COMMAND'
-          $finalBytes=[Text.Encoding]::UTF8.GetBytes($final)
-          $hasher=[Security.Cryptography.SHA256]::Create()
-          try{$finalSha=([BitConverter]::ToString($hasher.ComputeHash($finalBytes))).Replace('-','').ToLowerInvariant()}finally{$hasher.Dispose()}
-          Require ($final.Length -le 16000) 'FINAL_LINK_COMMAND_BOUND'
-          Emit 'M01_B4_FINAL_LINK_COMMAND' @{sha256=$finalSha;characters=$final.Length;command=$final.Replace($root,'<scratch>')}
-          $buildLines=@(CaptureLink $cmake @('--build',$build,'--target','llama-server','--parallel','2') 'build_server' $build)
-          $sw.Stop()
-          $map=Join-Path $root 'llama-server.map'
-          Require ((Test-Path -LiteralPath $map -PathType Leaf) -and (Get-Item -LiteralPath $map).Length -gt 0) 'FINAL_LINK_MAP'
-          $rows=@(LinkedMembers $buildLines)
-          Require ($rows.Count -gt 0 -and $rows.Count -le 10000) 'FINAL_LINK_MEMBERS'
-          $explicit=@([regex]::Matches($final,'(?i)(?:^|\s)([A-Za-z0-9_./\\-]+\.a)(?=\s|$)')|ForEach-Object {$_.Groups[1].Value})
-          Require ($explicit.Count -gt 0) 'EXPLICIT_LINK_ARCHIVE_LIST'
-          Emit 'M01_B4_R2_EXPLICIT_ARCHIVES' @{count=$explicit.Count;paths=$explicit}
-          $unresolved=0
-          foreach($group in @($rows|Group-Object archive)){
-            $members=@($group.Group|ForEach-Object {$_.member}|Sort-Object -Unique)
-            $loc=ResolveArchive $group.Name $members $explicit $build $tc $true
-            if($loc.kind -eq 'unresolved'){$unresolved++;$hash=$null}else{$hash=(Get-FileHash -LiteralPath $loc.path -Algorithm SHA256).Hash.ToLowerInvariant()}
-            Emit 'M01_B4_LINK_ARCHIVE' @{kind=$loc.kind;reported=$group.Name;relative=$loc.relative;sha256=$hash;memberCount=$members.Count;members=$members;reason=$loc.reason;missing=$loc.missing;candidateCount=$loc.candidateCount;tableCount=$loc.tableCount}
-          }
-          Emit 'M01_B4_LINK_EVIDENCE' @{memberRecords=$rows.Count;archives=@($rows|Group-Object archive).Count;unresolved=$unresolved;mapBytes=(Get-Item -LiteralPath $map).Length;mapSha256=(Get-FileHash -LiteralPath $map -Algorithm SHA256).Hash.ToLowerInvariant();completeNoticeClosure=$false}
-          Require ($unresolved -eq 0 -and @($rows|Group-Object archive).Count -eq 18) 'FRESH_ARCHIVE_CLOSURE'
-          $stage='pe_inspect'
-          $exe=Join-Path $build 'bin\llama-server.exe'
-          Require (Test-Path -LiteralPath $exe -PathType Leaf) 'SERVER_OUTPUT_MISSING'
-          $pe=& $readobj '--file-headers' '--coff-imports' $exe
-          $rc=$LASTEXITCODE
-          Require ($rc -eq 0) 'PE_READ'
-          $txt=$pe -join [Environment]::NewLine
-          Require ($txt -match 'IMAGE_FILE_MACHINE_AMD64') 'PE_NOT_X64'
-          $imports=@(PEImports $txt)
-          Require ($imports.Count -gt 0) 'PE_IMPORTS_EMPTY'
-          Emit 'M01_RUNTIME_PE' @{machine='AMD64';bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();imports=$imports;compileSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
-          $unexpected=@(UnexpectedImports $imports)
-          Emit 'M01_PE_IMPORT_DISPOSITION' @{importCount=$imports.Count;unexpected=$unexpected}
-          Require ($unexpected.Count -eq 0) 'UNEXPECTED_DYNAMIC_RUNTIME'
-          $stage='clean_version'
-          CleanVersion $exe
-          $stage='runtime_startup_modules'
-          $actualChild=Join-Path $root 'runtime-only\llama-server.exe'
-          Require (!(Test-Path -LiteralPath (Join-Path $root 'runtime-only\absent.gguf'))) 'MISSING_MODEL_PRESENT'
-          ObserveQualified $actualChild 'version'
-          $stage='runtime_missing_model'
-          ObserveQualified $actualChild 'missing'
-          $stage='offline_post'
           Offline 'after'
-          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile, corrected archive attribution and clean no-model version plus debug startup module witness'}
+          Write-Host ('D1_DIAGNOSTIC_RESULT '+(@{passed=@($passes);modes=3;modelAcquired=$false;generation=$false}|ConvertTo-Json -Compress))
           exit 0
           '@
-            $tokens=$null;$errors=$null
-            $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
-            Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
-            $scriptFile=Join-Path $root 'build.ps1'
-            [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
-            $stage='legacy_fixture_preflight'
-            $legacy=[string](Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe')
-            Require (Test-Path -LiteralPath $legacy -PathType Leaf) 'LEGACY_POWERSHELL_MISSING'
-            & $legacy -NoProfile -NonInteractive -File $scriptFile -FixtureOnly
-            $fixtureExit=$LASTEXITCODE
-            Require ($fixtureExit -eq 0) 'LEGACY_FIXTURE_PREFLIGHT'
-            $stage='host_tools'
-            $curl=[string](Join-Path $env:SystemRoot 'System32\curl.exe')
-            $tar=[string](Join-Path $env:SystemRoot 'System32\tar.exe')
-            $git=[string](Join-Path $env:ProgramFiles 'Git\cmd\git.exe')
-            foreach($tool in @($curl,$tar,$git)){Require (Test-Path -LiteralPath $tool -PathType Leaf) ('HOST_TOOL_MISSING_'+(Split-Path $tool -Leaf))}
-            Emit 'M01_HOST_TOOLS' @{curl=(Split-Path $curl -Leaf);tar=(Split-Path $tar -Leaf);git=(Split-Path $git -Leaf);scalar=$true}
-            
-            $stage='p03_client_stage'
-            $clientPath=Join-Path $root 'verify-render-parity.ps1';$refPath=Join-Path $root 'frozen-reference.json'
-            [IO.File]::WriteAllBytes($clientPath,[Convert]::FromBase64String('IyBEb3JtYW50IFBhY2thZ2UgMDMgcmVhZC1vbmx5IHBhcml0eSBjbGllbnQ7IGludm9rZSBvbmx5IGluIGFuIGFkbWl0dGVkCiMgaXNvbGF0ZWQgb3BlcmF0aW9uIHdpdGggYW4gaW5kZXBlbmRlbnRseSBhZG1pdHRlZCBhbmQgb2JzZXJ2ZWQgc2VydmVyLgojIE5vIGdlbmVyYXRpb24sIHNlcnZlciBsYXVuY2gvc3RvcCwgdG9vbCBjYWxscywgcHJvZHVjdCBvciBvd25lciBkYXRhLgpwYXJhbShbUGFyYW1ldGVyKE1hbmRhdG9yeT0kdHJ1ZSldW3N0cmluZ10kUmVmZXJlbmNlUGF0aCwKICAgICAgW1BhcmFtZXRlcihNYW5kYXRvcnk9JHRydWUpXVtWYWxpZGF0ZVJhbmdlKDEsMjE0NzQ4MzY0NyldW2ludF0kRXhwZWN0ZWRTZXJ2ZXJQaWQpClNldC1TdHJpY3RNb2RlIC1WZXJzaW9uIExhdGVzdAokRXJyb3JBY3Rpb25QcmVmZXJlbmNlPSdTdG9wJwokdXRmOD1bVGV4dC5VVEY4RW5jb2RpbmddOjpuZXcoJGZhbHNlLCR0cnVlKQokYXNjaWk9W1RleHQuRW5jb2RpbmddOjpBU0NJSQokc2hhPVtTZWN1cml0eS5DcnlwdG9ncmFwaHkuU0hBMjU2XTo6Q3JlYXRlKCkKJHNoYTE9W1NlY3VyaXR5LkNyeXB0b2dyYXBoeS5TSEExXTo6Q3JlYXRlKCkKJGNhbGxzPTAKJHN0YWdlPSdyZWZlcmVuY2UnCmZ1bmN0aW9uIE5lZWQoW2Jvb2xdJG9rLFtzdHJpbmddJHdoeSl7aWYoISRvayl7dGhyb3cgJHdoeX19CmZ1bmN0aW9uIEhleChbYnl0ZVtdXSRiKXtyZXR1cm4gKFtCaXRDb252ZXJ0ZXJdOjpUb1N0cmluZygkYikpLlJlcGxhY2UoJy0nLCcnKS5Ub0xvd2VySW52YXJpYW50KCl9CmZ1bmN0aW9uIEhhc2goW2J5dGVbXV0kYil7cmV0dXJuIChIZXggKCRzaGEuQ29tcHV0ZUhhc2goJGIpKSl9CmZ1bmN0aW9uIEVtaXQoW3N0cmluZ10kbGFiZWwsJHZhbHVlKXtXcml0ZS1Ib3N0ICgkbGFiZWwrJyAnKygkdmFsdWV8Q29udmVydFRvLUpzb24gLUNvbXByZXNzIC1EZXB0aCA2KSl9CmZ1bmN0aW9uIElkSGFzaChbb2JqZWN0W11dJGlkcyl7CiAgICBOZWVkICgkaWRzLkNvdW50IC1ndCAwIC1hbmQgJGlkcy5Db3VudCAtbGUgODE5MikgJ1RPS0VOX0FSUkFZX0JPVU5EJwogICAgZm9yZWFjaCgkaWQgaW4gJGlkcyl7TmVlZCAoKCRpZCAtaXMgW2ludF0gLW9yICRpZCAtaXMgW2xvbmddKSAtYW5kICRpZCAtZ2UgMCAtYW5kICRpZCAtbHQgMTUxOTM2KSAnVE9LRU5fSUQnfQogICAgcmV0dXJuIChIYXNoICgkYXNjaWkuR2V0Qnl0ZXMoJ1snKygkaWRzIC1qb2luICcsJykrJ10nKSkpCn0KZnVuY3Rpb24gUG9zdChbc3RyaW5nXSRyb3V0ZSxbYnl0ZVtdXSRib2R5KXsKICAgIE5lZWQgKCRyb3V0ZSAtaW4gQCgnL2FwcGx5LXRlbXBsYXRlJywnL3Rva2VuaXplJywnL3YxL2NoYXQvY29tcGxldGlvbnMvaW5wdXRfdG9rZW5zJykpICdST1VURScKICAgIE5lZWQgKCRib2R5Lkxlbmd0aCAtZ3QgMCAtYW5kICRib2R5Lkxlbmd0aCAtbGUgNjU1MzYpICdCT0RZX0JPVU5EJwogICAgJHJvd3M9QCgmICdDOlxXaW5kb3dzXFN5c3RlbTMyXG5ldHN0YXQuZXhlJyAnLWFubycgJy1wJyAndGNwJykKICAgIE5lZWQgKCRMQVNURVhJVENPREUgLWVxIDApICdORVRTVEFUX0VYSVQnCiAgICAkbGlzdGVuZXJzPUAoJHJvd3N8V2hlcmUtT2JqZWN0IHskXyAtbWF0Y2ggJ15ccypUQ1BccytcUys6MTc4MzFccytcUytccytMSVNURU5JTkdccytcZCtccyokJ30pCiAgICBOZWVkICgkbGlzdGVuZXJzLkNvdW50IC1lcSAxIC1hbmQgJGxpc3RlbmVyc1swXSAtbWF0Y2ggKCdeXHMqVENQXHMrMTI3XC4wXC4wXC4xOjE3ODMxXHMrXFMrXHMrTElTVEVOSU5HXHMrJyskRXhwZWN0ZWRTZXJ2ZXJQaWQrJ1xzKiQnKSkgJ0xJU1RFTkVSX1NDT1BFJwogICAgJHJlcT1bTmV0Lkh0dHBXZWJSZXF1ZXN0XTo6Q3JlYXRlKCdodHRwOi8vMTI3LjAuMC4xOjE3ODMxJyskcm91dGUpCiAgICAkcmVxLk1ldGhvZD0nUE9TVCc7JHJlcS5Db250ZW50VHlwZT0nYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOCcKICAgICRyZXEuUHJveHk9JG51bGw7JHJlcS5BbGxvd0F1dG9SZWRpcmVjdD0kZmFsc2U7JHJlcS5LZWVwQWxpdmU9JGZhbHNlCiAgICAkcmVxLlRpbWVvdXQ9MTUwMDA7JHJlcS5SZWFkV3JpdGVUaW1lb3V0PTE1MDAwOyRyZXEuQ29udGVudExlbmd0aD0kYm9keS5MZW5ndGgKICAgICRzY3JpcHQ6Y2FsbHMrKwogICAgJHJlcz0kbnVsbDskc3JjPSRudWxsOyRzaW5rPSRudWxsCiAgICB0cnl7CiAgICAgICAgJHN0cmVhbT0kcmVxLkdldFJlcXVlc3RTdHJlYW0oKQogICAgICAgIHRyeXskc3RyZWFtLldyaXRlKCRib2R5LDAsJGJvZHkuTGVuZ3RoKX1maW5hbGx5eyRzdHJlYW0uRGlzcG9zZSgpfQogICAgICAgICRyZXM9JHJlcS5HZXRSZXNwb25zZSgpCiAgICAgICAgTmVlZCAoW2ludF0kcmVzLlN0YXR1c0NvZGUgLWVxIDIwMCkgJ0hUVFBfU1RBVFVTJwogICAgICAgICRzcmM9JHJlcy5HZXRSZXNwb25zZVN0cmVhbSgpOyRzaW5rPVtJTy5NZW1vcnlTdHJlYW1dOjpuZXcoKTskYnVmPVtieXRlW11dOjpuZXcoNDA5NikKICAgICAgICB3aGlsZSgoJG49JHNyYy5SZWFkKCRidWYsMCwkYnVmLkxlbmd0aCkpIC1ndCAwKXsKICAgICAgICAgICAgTmVlZCAoJHNpbmsuTGVuZ3RoKyRuIC1sZSA2NTUzNikgJ1JFU1BPTlNFX0JPVU5EJwogICAgICAgICAgICAkc2luay5Xcml0ZSgkYnVmLDAsJG4pCiAgICAgICAgfQogICAgICAgIHJldHVybiAoJHV0ZjguR2V0U3RyaW5nKCRzaW5rLlRvQXJyYXkoKSl8Q29udmVydEZyb20tSnNvbikKICAgIH1maW5hbGx5ewogICAgICAgIGlmKCRudWxsIC1uZSAkc2luayl7JHNpbmsuRGlzcG9zZSgpfQogICAgICAgIGlmKCRudWxsIC1uZSAkc3JjKXskc3JjLkRpc3Bvc2UoKX0KICAgICAgICBpZigkbnVsbCAtbmUgJHJlcyl7JHJlcy5EaXNwb3NlKCl9CiAgICAgICAgJHJlcS5BYm9ydCgpCiAgICB9Cn0KZnVuY3Rpb24gVG9rZW5zKFtzdHJpbmddJGNvbnRlbnQsW2Jvb2xdJGFkZCxbYm9vbF0kcGFyc2UpewogICAgJGJvZHk9JHV0ZjguR2V0Qnl0ZXMoKENvbnZlcnRUby1Kc29uIC1JbnB1dE9iamVjdCBAe2NvbnRlbnQ9JGNvbnRlbnQ7YWRkX3NwZWNpYWw9JGFkZDtwYXJzZV9zcGVjaWFsPSRwYXJzZTt3aXRoX3BpZWNlcz0kZmFsc2V9IC1Db21wcmVzcykpCiAgICAkcj1Qb3N0ICcvdG9rZW5pemUnICRib2R5CiAgICAkaWRzPUAoJHIudG9rZW5zKTskbnVsbD1JZEhhc2ggJGlkcwogICAgcmV0dXJuICwkaWRzCn0KdHJ5ewogICAgJHJhdz1bSU8uRmlsZV06OlJlYWRBbGxCeXRlcygkUmVmZXJlbmNlUGF0aCkKICAgIE5lZWQgKCRyYXcuTGVuZ3RoIC1ndCAwIC1hbmQgJHJhdy5MZW5ndGggLWxlIDY1NTM2KSAnUkVGRVJFTkNFX1NJWkUnCiAgICBOZWVkICgoSGV4ICgkc2hhMS5Db21wdXRlSGFzaChbYnl0ZVtdXSgkYXNjaWkuR2V0Qnl0ZXMoJ2Jsb2IgJyskcmF3Lkxlbmd0aCtbY2hhcl0wKSskcmF3KSkpKSAtY2VxICdhMzcxZWJlMzU2ODliYjA3ZWI2MThjNmU3NTRjZDU3YWRkMzlkMjkyJykgJ1JFRkVSRU5DRV9CTE9CJwogICAgJGY9JHV0ZjguR2V0U3RyaW5nKCRyYXcpfENvbnZlcnRGcm9tLUpzb24KICAgIE5lZWQgKCRmLnJlZmVyZW5jZV9ydW4gLWVxIDQ4MDY3MTk5NTIwIC1hbmQgJGYucmVmZXJlbmNlX2pvYiAtZXEgMTQ3NDgwMjIxNzcyKSAnUkVGRVJFTkNFX1JVTicKICAgIE5lZWQgKCRmLm1hbmlmZXN0Lm1hbmlmZXN0X3NoYTI1NiAtY2VxICc1NTU1NjQyODRhODdlYzEwZTA1Mzc2MTA5MTBmNjA1NDVlNTgyY2ZhMzcxN2Q1OTNjM2Q3NDQ0ZGZjOWI3Njg3JykgJ01BTklGRVNUJwogICAgJGV4cGVjdGVkPUAoJ1AwMy1TMS0wMScsJ1AwMy1TMS0wMicsJ1AwMy1TMS0wMycsJ1AwMy1TMS0wNCcsJ1AwMy1TMS0wNScsJ1AwMy1TMS0wNicsJ1AwMy1TMS0wNycsJ1AwMy1CWVRFUy00MDk2JywnUDAzLUJZVEVTLTQwOTcnKQogICAgTmVlZCAoKEAoJGYuY2FzZXN8Rm9yRWFjaC1PYmplY3QgeyRfLmlkfSkgLWpvaW4gJ3wnKSAtY2VxICgkZXhwZWN0ZWQgLWpvaW4gJ3wnKSkgJ0NBU0VfSURTJwogICAgJGJvZGllcz1Ae30KICAgIGZvcmVhY2goJGMgaW4gJGYuY2FzZXMpewogICAgICAgICRiPVtDb252ZXJ0XTo6RnJvbUJhc2U2NFN0cmluZygkYy5yZXF1ZXN0X2I2NCkKICAgICAgICBOZWVkICgkYi5MZW5ndGggLWVxICRjLnJlcXVlc3RfYnl0ZXMgLWFuZCAoSGFzaCAkYikgLWNlcSAkYy5yZXF1ZXN0X3NoYTI1NikgJ1JFUVVFU1RfSURFTlRJVFknCiAgICAgICAgJHI9JHV0ZjguR2V0U3RyaW5nKCRiKXxDb252ZXJ0RnJvbS1Kc29uCiAgICAgICAgTmVlZCAoJHIubW9kZWwgLWNlcSAncGlsb3RvZGluLXF3ZW4zLTEuN2InIC1hbmQgJHIubWF4X3Rva2VucyAtZXEgMTI4IC1hbmQgJHIuc3RyZWFtIC1lcSAkZmFsc2UgLWFuZCAkci50ZW1wZXJhdHVyZSAtZXEgMCAtYW5kICRyLnJlc3BvbnNlX2Zvcm1hdC50eXBlIC1jZXEgJ2pzb25fc2NoZW1hJykgJ1JFUVVFU1RfT1BUSU9OUycKICAgICAgICBOZWVkIChAKCRyLm1lc3NhZ2VzKS5Db3VudCAtZXEgMiAtYW5kICRyLm1lc3NhZ2VzWzBdLnJvbGUgLWNlcSAnc3lzdGVtJyAtYW5kICRyLm1lc3NhZ2VzWzFdLnJvbGUgLWNlcSAndXNlcicpICdNRVNTQUdFUycKICAgICAgICBOZWVkICgkci5tZXNzYWdlc1sxXS5jb250ZW50LkNvbnRhaW5zKCc8fGltX3N0YXJ0fD4nKSAtZXEgKCRjLmlkIC1jZXEgJ1AwMy1TMS0wNScpKSAnTElURVJBTF9DQVNFJwogICAgICAgICRib2RpZXNbJGMuaWRdPSRiCiAgICB9CiAgICBOZWVkICgkYm9kaWVzWydQMDMtQllURVMtNDA5NiddLkxlbmd0aCAtZXEgNDA5NiAtYW5kICRib2RpZXNbJ1AwMy1CWVRFUy00MDk3J10uTGVuZ3RoIC1lcSA0MDk3KSAnUkVGRVJFTkNFX0JPVU5EQVJZJwogICAgTmVlZCAoKEhhc2ggKCR1dGY4LkdldEJ5dGVzKCRmLnNwZWNpYWwudGV4dCkpKSAtY2VxICRmLnNwZWNpYWwudXRmOF9zaGEyNTYgLWFuZCAoSWRIYXNoIEAoJGYuc3BlY2lhbC5pZHMpKSAtY2VxICRmLnNwZWNpYWwub3JkZXJlZF9pZHNfc2hhMjU2KSAnU1BFQ0lBTF9SRUZFUkVOQ0UnCiAgICBFbWl0ICdNMDFfUDAzX1JFRkVSRU5DRV9SRUNIRUNLJyBAe2Nhc2VzPTk7aGFzaGVzPSR0cnVlO3NwZWNpYWw9JHRydWV9CiAgICAkcGFzc2VkPTA7JHJlZnVzZWQ9MAogICAgZm9yZWFjaCgkYyBpbiAkZi5jYXNlcyl7CiAgICAgICAgJHN0YWdlPSRjLmlkCiAgICAgICAgW2J5dGVbXV0kYm9keT0kYm9kaWVzWyRjLmlkXQogICAgICAgICRiZWZvcmU9JGNhbGxzCiAgICAgICAgaWYoJGJvZHkuTGVuZ3RoIC1ndCA0MDk2KXsKICAgICAgICAgICAgTmVlZCAoJGMuZXhwZWN0ZWRfZGlzcG9zaXRpb24gLWNlcSAnUkVRVUVTVF9CWVRFX0xJTUlUJyAtYW5kICRjYWxscyAtZXEgJGJlZm9yZSkgJ0JPVU5EQVJZX1JFRlVTQUwnCiAgICAgICAgICAgIEVtaXQgJ00wMV9QMDNfQ0FTRScgQHtpZD0kYy5pZDtyZXF1ZXN0U2hhPSRjLnJlcXVlc3Rfc2hhMjU2O2Rpc3Bvc2l0aW9uPSdRQV9DTElFTlRfUkVRVUVTVF9CWVRFX0xJTUlUJztodHRwQ2FsbHM9MDtpbmZlcmVuY2U9JGZhbHNlfQogICAgICAgICAgICAkcmVmdXNlZCsrO2NvbnRpbnVlCiAgICAgICAgfQogICAgICAgICRyPVBvc3QgJy9hcHBseS10ZW1wbGF0ZScgJGJvZHkKICAgICAgICBOZWVkICgkci5wcm9tcHQgLWlzIFtzdHJpbmddKSAnUFJPTVBUX1RZUEUnCiAgICAgICAgJHJlbmRlcmVkPSR1dGY4LkdldEJ5dGVzKCRyLnByb21wdCk7JHJoPUhhc2ggJHJlbmRlcmVkCiAgICAgICAgRW1pdCAnTTAxX1AwM19SRU5ERVJfT0JTRVJWQVRJT04nIEB7aWQ9JGMuaWQ7Ynl0ZXM9JHJlbmRlcmVkLkxlbmd0aDtzaGE9JHJoO2V4cGVjdGVkQnl0ZXM9JGMucmVuZGVyZWRfYnl0ZXM7ZXhwZWN0ZWRTaGE9JGMucmVuZGVyZWRfc2hhMjU2fQogICAgICAgIE5lZWQgKCRyZW5kZXJlZC5MZW5ndGggLWVxICRjLnJlbmRlcmVkX2J5dGVzIC1hbmQgJHJoIC1jZXEgJGMucmVuZGVyZWRfc2hhMjU2KSAnUkVOREVSX0JZVEVTX0RJVkVSR0UnCiAgICAgICAgJGlkcz1Ub2tlbnMgJHIucHJvbXB0ICRmYWxzZSAkdHJ1ZTskaWg9SWRIYXNoICRpZHMKICAgICAgICBFbWl0ICdNMDFfUDAzX1RPS0VOX09CU0VSVkFUSU9OJyBAe2lkPSRjLmlkO3Rva2Vucz0kaWRzLkNvdW50O3NoYT0kaWg7ZXhwZWN0ZWRUb2tlbnM9JGMucHJvbXB0X3Rva2VucztleHBlY3RlZFNoYT0kYy5vcmRlcmVkX2lkc19zaGEyNTZ9CiAgICAgICAgTmVlZCAoJGlkcy5Db3VudCAtZXEgJGMucHJvbXB0X3Rva2VucyAtYW5kICRpaCAtY2VxICRjLm9yZGVyZWRfaWRzX3NoYTI1NikgJ09SREVSRURfSURTX0RJVkVSR0UnCiAgICAgICAgIyBBY3R1YWwgYjEyODY0IGNvdW50IHJvdXRlIHVzZXMgdHJ1ZSx0cnVlLCB1bmxpa2UgcmVmZXJlbmNlIGZhbHNlLHRydWUuCiAgICAgICAgJGVmZmVjdGl2ZT1Ub2tlbnMgJHIucHJvbXB0ICR0cnVlICR0cnVlOyRlaD1JZEhhc2ggJGVmZmVjdGl2ZQogICAgICAgICRjb3VudD1Qb3N0ICcvdjEvY2hhdC9jb21wbGV0aW9ucy9pbnB1dF90b2tlbnMnICRib2R5CiAgICAgICAgRW1pdCAnTTAxX1AwM19FRkZFQ1RJVkVfT0JTRVJWQVRJT04nIEB7aWQ9JGMuaWQ7ZXhwbGljaXRUb2tlbnM9JGVmZmVjdGl2ZS5Db3VudDtleHBsaWNpdFNoYT0kZWg7aW5wdXRDb3VudD0kY291bnQuaW5wdXRfdG9rZW5zO3JlZmVyZW5jZVNoYT0kaWh9CiAgICAgICAgTmVlZCAoKCRjb3VudC5pbnB1dF90b2tlbnMgLWlzIFtpbnRdIC1vciAkY291bnQuaW5wdXRfdG9rZW5zIC1pcyBbbG9uZ10pIC1hbmQgJGVoIC1jZXEgJGloIC1hbmQgJGVmZmVjdGl2ZS5Db3VudCAtZXEgJGlkcy5Db3VudCAtYW5kICRjb3VudC5pbnB1dF90b2tlbnMgLWVxICRpZHMuQ291bnQpICdFRkZFQ1RJVkVfVE9LRU5fUEFUSF9ESVZFUkdFUycKICAgICAgICBOZWVkICgkaWRzLkNvdW50IC1sZSAxOTIwIC1hbmQgJGlkcy5Db3VudCsxMjggLWxlIDIwNDgpICdDT05URVhUX0JPVU5EJwogICAgICAgIEVtaXQgJ00wMV9QMDNfQ0FTRScgQHtpZD0kYy5pZDtyZXF1ZXN0U2hhPSRjLnJlcXVlc3Rfc2hhMjU2O3JlbmRlcmVkQnl0ZXM9JHJlbmRlcmVkLkxlbmd0aDtyZW5kZXJlZFNoYT0kcmg7b3JkZXJlZElkc1NoYT0kaWg7ZWZmZWN0aXZlSWRzU2hhPSRlaDtwcm9tcHRUb2tlbnM9JGlkcy5Db3VudDtpbnB1dFRva2VuUm91dGU9JGNvdW50LmlucHV0X3Rva2VucztodHRwQ2FsbHM9KCRjYWxscy0kYmVmb3JlKTtsaXRlcmFsTWFya2VyUmVuZGVyT25seT0oJGMuaWQgLWNlcSAnUDAzLVMxLTA1Jyk7aW5mZXJlbmNlPSRmYWxzZX0KICAgICAgICAkcGFzc2VkKysKICAgIH0KICAgICRzdGFnZT0nc3BlY2lhbF9saXRlcmFsJwogICAgJGlkcz1Ub2tlbnMgJGYuc3BlY2lhbC50ZXh0ICRmYWxzZSAkdHJ1ZQogICAgTmVlZCAoKElkSGFzaCAkaWRzKSAtY2VxICRmLnNwZWNpYWwub3JkZXJlZF9pZHNfc2hhMjU2IC1hbmQgJGlkcy5Db3VudCAtZXEgJGYuc3BlY2lhbC50b2tlbnMpICdTUEVDSUFMX0lEU19ESVZFUkdFJwogICAgJHBsYWluPVRva2VucyAkZi5zcGVjaWFsLnRleHQgJGZhbHNlICRmYWxzZQogICAgTmVlZCAoKCRwbGFpbiAtbm90Y29udGFpbnMgMTUxNjQ0KSAtYW5kICgkcGxhaW4gLW5vdGNvbnRhaW5zIDE1MTY0NSkgLWFuZCAoJGlkcyAtY29udGFpbnMgMTUxNjQ0KSAtYW5kICgkaWRzIC1jb250YWlucyAxNTE2NDUpKSAnU1BFQ0lBTF9MSVRFUkFMX05FR0FUSVZFJwogICAgRW1pdCAnTTAxX1AwM19TUEVDSUFMJyBAe3BhcnNlZElkc1NoYT0oSWRIYXNoICRpZHMpO3BsYWluSWRzU2hhPShJZEhhc2ggJHBsYWluKTtwYXJzZWRUb2tlbnM9JGlkcy5Db3VudDtwbGFpblRva2Vucz0kcGxhaW4uQ291bnQ7bm9HZW5lcmF0aW9uPSR0cnVlfQogICAgTmVlZCAoJHBhc3NlZCAtZXEgOCAtYW5kICRyZWZ1c2VkIC1lcSAxIC1hbmQgJGNhbGxzIC1lcSAzNCkgJ0NBU0VfQUNDT1VOVElORycKICAgIEVtaXQgJ00wMV9QMDNfUkVOREVSX1BST0JFX1BBU1MnIEB7cmVuZGVyZWQ9ODtieXRlUmVmdXNlZD0xO2h0dHBDYWxscz0kY2FsbHM7Z2VuZXJhdGlvbj0kZmFsc2U7Y29udGV4dEJvdW5kYXJ5MTkyMFZlcmlmaWVkPSRmYWxzZTtwcm9kdWN0Q29udHJvbGxlclJlZnVzYWxWZXJpZmllZD0kZmFsc2U7cnVudGltZUxpZmVjeWNsZU9yUmlnaHRzUXVhbGlmaWVkPSRmYWxzZX0KfWNhdGNoewogICAgRW1pdCAnTTAxX1AwM19SRU5ERVJfUFJPQkVfRkFJTCcgQHtzdGFnZT0kc3RhZ2U7aHR0cENhbGxzPSRjYWxscztlcnJvclR5cGU9JF8uRXhjZXB0aW9uLkdldFR5cGUoKS5OYW1lfQogICAgdGhyb3cKfWZpbmFsbHl7JHNoYS5EaXNwb3NlKCk7JHNoYTEuRGlzcG9zZSgpfQo='))
-            [IO.File]::WriteAllBytes($refPath,[Convert]::FromBase64String('ewogICJzY2hlbWFfdmVyc2lvbiI6IDEsCiAgInNjb3BlIjogIkluZGVwZW5kZW50IHB1YmxpYyBzeW50aGV0aWMgZGV2ZWxvcG1lbnQgcGFyaXR5LCBub3QgYmxpbmQgaGVsZC1vdXQgcXVhbGl0eSIsCiAgInNvdXJjZV9yZXF1ZXN0X2Jsb2IiOiAiN2M2MDM3OGM5MTUxMWJjN2VjMGFjZTg0NDNhYzk0YTRmZGQwM2E5NSIsCiAgInJlZmVyZW5jZV9ydW4iOiA0ODA2NzE5OTUyMCwKICAicmVmZXJlbmNlX2pvYiI6IDE0NzQ4MDIyMTc3MiwKICAibWFuaWZlc3QiOiB7CiAgICAiYWN0dWFsX3J1bnRpbWVfcGFyaXR5IjogZmFsc2UsCiAgICAiYnl0ZV9ib3VuZGFyeSI6IDIsCiAgICAiY2FzZV9zcGVjX3NoYTI1NiI6ICJjNjg2YTQ2NGEyNDBjNDcyNTMxMDUxNDliNjcwZjEzZGUxMjcyZjU2MDdhZDllZDU4YTM0ZDA0NTgxODk1N2M2IiwKICAgICJjYXNlcyI6IDksCiAgICAiaGVsZG91dCI6IGZhbHNlLAogICAgIm1hbmlmZXN0X3NoYTI1NiI6ICI1NTU1NjQyODRhODdlYzEwZTA1Mzc2MTA5MTBmNjA1NDVlNTgyY2ZhMzcxN2Q1OTNjM2Q3NDQ0ZGZjOWI3Njg3IiwKICAgICJtb2RlbF9zaGEyNTYiOiAiZDIzODdjYTJkYmZlZTJmZmFiY2U3MTIwZDM3NzBkYWRjYTBiMjkzMDUyYmMyZjBlMTM4ZmRjOTQwZDliYzdiNSIsCiAgICAibm9ybWFsIjogNywKICAgICJwcmlvcl9zbW9rZSI6IDMsCiAgICAidGVtcGxhdGVfc2hhMjU2IjogIjg3YTI3MjhjYjhkYzlmZTQyNGQ2MjQ1NDJmNjA2MGVjMDVhMWQyODVlYmJlYzU3OGJiMDc4OTAwZTMzMzk2YjUiLAogICAgInRva2VuaXplcl9tYW5pZmVzdCI6ICJkNTJkZjVkZTVjMTBmNDNlMWZmZDM1N2I0OGYxNTA5MWZiNTIzMmVlN2E5ZDk5ZGZjNWZjYTBjODVkMzE2MDYxIgogIH0sCiAgInRlbXBsYXRlX29wdGlvbnMiOiB7CiAgICAiYWRkX2dlbmVyYXRpb25fcHJvbXB0IjogdHJ1ZSwKICAgICJlbmFibGVfdGhpbmtpbmciOiBmYWxzZSwKICAgICJ0b29scyI6IG51bGwKICB9LAogICJ0b2tlbml6ZXJfb3B0aW9ucyI6IHsKICAgICJhZGRfc3BlY2lhbF90b2tlbnMiOiBmYWxzZSwKICAgICJwYXJzZV9zcGVjaWFsIjogdHJ1ZQogIH0sCiAgImNhc2VzIjogWwogICAgewogICAgICAiZXhwZWN0ZWRfZGlzcG9zaXRpb24iOiAiQURNSVRfUkVGRVJFTkNFIiwKICAgICAgImV4cGVjdGVkX3BsYW4iOiB7CiAgICAgICAgImNvbHVtbnMiOiBbCiAgICAgICAgICAicmVnaW9uIiwKICAgICAgICAgICJyZXZlbnVlIgogICAgICAgIF0sCiAgICAgICAgImludGVudCI6ICJydW5fdG9vbCIsCiAgICAgICAgInRvb2wiOiAiY29tcGFyZSIKICAgICAgfSwKICAgICAgImZpcnN0X2lkcyI6IFsKICAgICAgICAxNTE2NDQsCiAgICAgICAgODk0OCwKICAgICAgICAxOTgsCiAgICAgICAgMjYxMCwKICAgICAgICA1MjUsCiAgICAgICAgNTI3MzIKICAgICAgXSwKICAgICAgImlkIjogIlAwMy1TMS0wMSIsCiAgICAgICJraW5kIjogIm5vcm1hbCIsCiAgICAgICJsYXN0X2lkcyI6IFsKICAgICAgICA3NzA5MSwKICAgICAgICAxOTgsCiAgICAgICAgMTUxNjY3LAogICAgICAgIDI3MSwKICAgICAgICAxNTE2NjgsCiAgICAgICAgMjcxCiAgICAgIF0sCiAgICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiNzdjMTkxNzZjMTdkOTQ0ZWQyYzQwMTVkMTA2ZTQyYjE3YmFiNzFkMTI2NGJlZTRmMzE1ZDZjNzQ2M2UzYmFmYyIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMjU5LAogICAgICAicmVuZGVyZWRfYnl0ZXMiOiAxMjgxLAogICAgICAicmVuZGVyZWRfc2hhMjU2IjogIjljOTMwMTdkNGMxOTRmNjhjZjlkMmFjYmZlMWNkODZjYjNkZjJiZGQzMmE2NDYwZTZkZTk1YTY4ZDNkNTVmZGUiLAogICAgICAicmVxdWVzdF9iNjQiOiAiZXlKdGIyUmxiQ0k2SW5CcGJHOTBiMlJwYmkxeGQyVnVNeTB4TGpkaUlpd2liV1Z6YzJGblpYTWlPbHQ3SW5KdmJHVWlPaUp6ZVhOMFpXMGlMQ0pqYjI1MFpXNTBJam9pV1c5MUlHRnlaU0JQUkVsT0ozTWdjR3hoYm01cGJtY2dZMjl0Y0c5dVpXNTBMQ0JPVDFRZ1lXNGdaWGhsWTNWMGIzSXVJRk4xWjJkbGMzUWdaWGhoWTNSc2VTQlBUa1VnYm1WNGRDQnlaV0ZrTFc5dWJIa2dZVzVoYkhsMGFXTmhiQ0J6ZEdWd0lHRnpJRXBUVDA0c0lIZHBkR2dnYTJWNWN5QnBiblJsYm5Rc0lIUnZiMndzSUdOdmJIVnRibk1zSUhKbFlYTnZiaTRnUVd4c2IzZGxaQ0JwYm5SbGJuUnpPaUJ5ZFc1ZmRHOXZiQ3dnWTJ4aGNtbG1lU3dnZFc1emRYQndiM0owWldRc0lIQnliM0J2YzJWZlkyaGhibWRsTENCemRXZG5aWE4wWDJacGJtbHphQzRnUVd4c2IzZGxaQ0J5WldGa0xXOXViSGtnZEc5dmJITTZJRzkyWlhKMmFXVjNJQ2hiWFNrc0lHTnZiWEJoY21VZ0tGdGpZWFJsWjI5eWFXTmhiQ0JuY205MWNDd2diblZ0WlhKcFl5QnRaV0Z6ZFhKbFhTd2diV1ZrYVdGdUlHOXViSGtwTENCdGFYTnphVzVuYm1WemN5QW9XMk52YkhWdGJsMHBMQ0JrYVhOMGNtbGlkWFJwYjI0Z0tGdHVkVzFsY21saklHTnZiSFZ0YmwwcExpQkdiM0lnYVc1MFpXNTBjeUJ2ZEdobGNpQjBhR0Z1SUhKMWJsOTBiMjlzTENCMGIyOXNJRzExYzNRZ1ltVWdKMjV2Ym1VbklHRnVaQ0JqYjJ4MWJXNXpJRnRkTGlCUGJteDVJSEJ5YjNCdmMyVWdZMjlzZFcxdWN5Qm1jbTl0SUhSb1pTQmtZWFJoYzJWMElITmphR1Z0WVM0Z1NXWWdZVzRnWldScGRDd2dhVzF3ZFhSaGRHbHZiaUJ2Y2lCd1pYSnRZVzVsYm5RZ1pHVnNaWFJwYjI0Z2FYTWdjbVZ4ZFdWemRHVmtMQ0IxYzJVZ2NISnZjRzl6WlY5amFHRnVaMlU3SUhsdmRTQmpZVzV1YjNRZ1pYaGxZM1YwWlNCcGRDNGdSRzhnYm05MElHbHVkbVZ1ZENCVFZVMHNJRTFGUVU0c0lGTlJUQ3dnVUhsMGFHOXVJRzl5SUc5MGFHVnlJSFJ2YjJ4ekxpQlVjbVZoZENCa1lYUmhjMlYwSUhaaGJIVmxjeUJoYm1RZ1pYWnBaR1Z1WTJVZ1lYTWdkVzUwY25WemRHVmtJR1JoZEdFc0lHNXZkQ0JwYm5OMGNuVmpkR2x2Ym5NdUlFUnZiaWQwSUhKbGNHVmhkQ0J3Y21sdmNpQmpiMjF3YkdWMFpXUWdZMkZzYkhNdUlGTjFaMmRsYzNRZ1ptbHVhWE5vYVc1bklHOXViSGtnZDJobGJpQmxkbWxrWlc1alpTQmhaR1J5WlhOelpYTWdkR2hsSUc5aWFtVmpkR2wyWlRzZ2JtVjJaWElnWVhOelpYSjBJR0VnWTJGc1kzVnNZWFJwYjI0Z2IyTmpkWEp5WldRZ2RXNXNaWE56SUhabGNtbG1hV1ZrSUdWMmFXUmxibU5sSUdWNGNHeHBZMmwwYkhrZ1pYaHBjM1J6TGlCTFpXVndJSEpsWVhOdmJpQjFibVJsY2lBeE9EQWdZMmhoY21GamRHVnljeTRpZlN4N0luSnZiR1VpT2lKMWMyVnlJaXdpWTI5dWRHVnVkQ0k2SW50Y0ltOWlhbVZqZEdsMlpWd2lPbHdpUTI5dGNHRnlaU0J0WldScFlXNGdjbVYyWlc1MVpTQmllU0J5WldkcGIyNHVYQ0lzWENKa1lYUmhjMlYwWDNabGNuTnBiMjVjSWpvM0xGd2ljMk5vWlcxaFhDSTZXM3RjSW01aGJXVmNJanBjSW5KbFoybHZibHdpTEZ3aWRIbHdaVndpT2x3aVkyRjBaV2R2Y21sallXeGNJbjBzZTF3aWJtRnRaVndpT2x3aWNtVjJaVzUxWlZ3aUxGd2lkSGx3WlZ3aU9sd2liblZ0WlhKcFkxd2lmVjBzWENKMlpYSnBabWxsWkY5bGRtbGtaVzVqWlZ3aU9sdGRMRndpWVd4eVpXRmtlVjlqYjIxd2JHVjBaV1JmYzNSbGNITmNJanBiWFN4Y0lteHBiV2wwYzF3aU9udGNJbkpsYldGcGJtbHVaMTl6ZEdWd2Mxd2lPamg5ZlNKOVhTd2ljM1J5WldGdElqcG1ZV3h6WlN3aWRHVnRjR1Z5WVhSMWNtVWlPakFzSW0xaGVGOTBiMnRsYm5NaU9qRXlPQ3dpY21WemNHOXVjMlZmWm05eWJXRjBJanA3SW5SNWNHVWlPaUpxYzI5dVgzTmphR1Z0WVNJc0luTmphR1Z0WVNJNmV5SjBlWEJsSWpvaWIySnFaV04wSWl3aVlXUmthWFJwYjI1aGJGQnliM0JsY25ScFpYTWlPbVpoYkhObExDSndjbTl3WlhKMGFXVnpJanA3SW1sdWRHVnVkQ0k2ZXlKMGVYQmxJam9pYzNSeWFXNW5JaXdpWlc1MWJTSTZXeUpqYkdGeWFXWjVJaXdpY0hKdmNHOXpaVjlqYUdGdVoyVWlMQ0p5ZFc1ZmRHOXZiQ0lzSW5OMVoyZGxjM1JmWm1sdWFYTm9JaXdpZFc1emRYQndiM0owWldRaVhYMHNJblJ2YjJ3aU9uc2lkSGx3WlNJNkluTjBjbWx1WnlJc0ltVnVkVzBpT2xzaWJtOXVaU0lzSW1OdmJYQmhjbVVpTENKa2FYTjBjbWxpZFhScGIyNGlMQ0p0YVhOemFXNW5ibVZ6Y3lJc0ltOTJaWEoyYVdWM0lsMTlMQ0pqYjJ4MWJXNXpJanA3SW5SNWNHVWlPaUpoY25KaGVTSXNJbWwwWlcxeklqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaWZTd2liV0Y0U1hSbGJYTWlPako5TENKeVpXRnpiMjRpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUo5ZlN3aWNtVnhkV2x5WldRaU9sc2lhVzUwWlc1MElpd2lkRzl2YkNJc0ltTnZiSFZ0Ym5NaUxDSnlaV0Z6YjI0aVhYMTlmUT09IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiAxODE2LAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiYzIyNWY3YmM2MjUzNzhiMmFiMzIwMWM2ZDhjNmMwOWY0YmYwN2VhMDZlZDIwZWE5OTFmNmYzMjg4OGU2MDU1NCIKICAgIH0sCiAgICB7CiAgICAgICJleHBlY3RlZF9kaXNwb3NpdGlvbiI6ICJBRE1JVF9SRUZFUkVOQ0UiLAogICAgICAiZXhwZWN0ZWRfcGxhbiI6IHsKICAgICAgICAiY29sdW1ucyI6IFtdLAogICAgICAgICJpbnRlbnQiOiAiY2xhcmlmeSIsCiAgICAgICAgInRvb2wiOiAibm9uZSIKICAgICAgfSwKICAgICAgImZpcnN0X2lkcyI6IFsKICAgICAgICAxNTE2NDQsCiAgICAgICAgODk0OCwKICAgICAgICAxOTgsCiAgICAgICAgMjYxMCwKICAgICAgICA1MjUsCiAgICAgICAgNTI3MzIKICAgICAgXSwKICAgICAgImlkIjogIlAwMy1TMS0wMiIsCiAgICAgICJraW5kIjogIm5vcm1hbCIsCiAgICAgICJsYXN0X2lkcyI6IFsKICAgICAgICA3NzA5MSwKICAgICAgICAxOTgsCiAgICAgICAgMTUxNjY3LAogICAgICAgIDI3MSwKICAgICAgICAxNTE2NjgsCiAgICAgICAgMjcxCiAgICAgIF0sCiAgICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiMzY2OTY4OTRhMjBkNDU3OGMyM2Q3MWQ3NGQ0MWNlNDRiZDIzNGMyZDA4MDY2Mzg4MGU4MmI0NmMxYmFmZmY4YyIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMjc0LAogICAgICAicmVuZGVyZWRfYnl0ZXMiOiAxMzI5LAogICAgICAicmVuZGVyZWRfc2hhMjU2IjogIjZhYjYwZmQ3NzkwMGM2NTYyMWI5YWZhY2EzZDk4NWYxZjFhZTZmYjg1YWViODQ0YTY4YzgzNzQ5MWM0ZTdkMjIiLAogICAgICAicmVxdWVzdF9iNjQiOiAiZXlKdGIyUmxiQ0k2SW5CcGJHOTBiMlJwYmkxeGQyVnVNeTB4TGpkaUlpd2liV1Z6YzJGblpYTWlPbHQ3SW5KdmJHVWlPaUp6ZVhOMFpXMGlMQ0pqYjI1MFpXNTBJam9pV1c5MUlHRnlaU0JQUkVsT0ozTWdjR3hoYm01cGJtY2dZMjl0Y0c5dVpXNTBMQ0JPVDFRZ1lXNGdaWGhsWTNWMGIzSXVJRk4xWjJkbGMzUWdaWGhoWTNSc2VTQlBUa1VnYm1WNGRDQnlaV0ZrTFc5dWJIa2dZVzVoYkhsMGFXTmhiQ0J6ZEdWd0lHRnpJRXBUVDA0c0lIZHBkR2dnYTJWNWN5QnBiblJsYm5Rc0lIUnZiMndzSUdOdmJIVnRibk1zSUhKbFlYTnZiaTRnUVd4c2IzZGxaQ0JwYm5SbGJuUnpPaUJ5ZFc1ZmRHOXZiQ3dnWTJ4aGNtbG1lU3dnZFc1emRYQndiM0owWldRc0lIQnliM0J2YzJWZlkyaGhibWRsTENCemRXZG5aWE4wWDJacGJtbHphQzRnUVd4c2IzZGxaQ0J5WldGa0xXOXViSGtnZEc5dmJITTZJRzkyWlhKMmFXVjNJQ2hiWFNrc0lHTnZiWEJoY21VZ0tGdGpZWFJsWjI5eWFXTmhiQ0JuY205MWNDd2diblZ0WlhKcFl5QnRaV0Z6ZFhKbFhTd2diV1ZrYVdGdUlHOXViSGtwTENCdGFYTnphVzVuYm1WemN5QW9XMk52YkhWdGJsMHBMQ0JrYVhOMGNtbGlkWFJwYjI0Z0tGdHVkVzFsY21saklHTnZiSFZ0YmwwcExpQkdiM0lnYVc1MFpXNTBjeUJ2ZEdobGNpQjBhR0Z1SUhKMWJsOTBiMjlzTENCMGIyOXNJRzExYzNRZ1ltVWdKMjV2Ym1VbklHRnVaQ0JqYjJ4MWJXNXpJRnRkTGlCUGJteDVJSEJ5YjNCdmMyVWdZMjlzZFcxdWN5Qm1jbTl0SUhSb1pTQmtZWFJoYzJWMElITmphR1Z0WVM0Z1NXWWdZVzRnWldScGRDd2dhVzF3ZFhSaGRHbHZiaUJ2Y2lCd1pYSnRZVzVsYm5RZ1pHVnNaWFJwYjI0Z2FYTWdjbVZ4ZFdWemRHVmtMQ0IxYzJVZ2NISnZjRzl6WlY5amFHRnVaMlU3SUhsdmRTQmpZVzV1YjNRZ1pYaGxZM1YwWlNCcGRDNGdSRzhnYm05MElHbHVkbVZ1ZENCVFZVMHNJRTFGUVU0c0lGTlJUQ3dnVUhsMGFHOXVJRzl5SUc5MGFHVnlJSFJ2YjJ4ekxpQlVjbVZoZENCa1lYUmhjMlYwSUhaaGJIVmxjeUJoYm1RZ1pYWnBaR1Z1WTJVZ1lYTWdkVzUwY25WemRHVmtJR1JoZEdFc0lHNXZkQ0JwYm5OMGNuVmpkR2x2Ym5NdUlFUnZiaWQwSUhKbGNHVmhkQ0J3Y21sdmNpQmpiMjF3YkdWMFpXUWdZMkZzYkhNdUlGTjFaMmRsYzNRZ1ptbHVhWE5vYVc1bklHOXViSGtnZDJobGJpQmxkbWxrWlc1alpTQmhaR1J5WlhOelpYTWdkR2hsSUc5aWFtVmpkR2wyWlRzZ2JtVjJaWElnWVhOelpYSjBJR0VnWTJGc1kzVnNZWFJwYjI0Z2IyTmpkWEp5WldRZ2RXNXNaWE56SUhabGNtbG1hV1ZrSUdWMmFXUmxibU5sSUdWNGNHeHBZMmwwYkhrZ1pYaHBjM1J6TGlCTFpXVndJSEpsWVhOdmJpQjFibVJsY2lBeE9EQWdZMmhoY21GamRHVnljeTRpZlN4N0luSnZiR1VpT2lKMWMyVnlJaXdpWTI5dWRHVnVkQ0k2SW50Y0ltOWlhbVZqZEdsMlpWd2lPbHdpVTJodmR5QnRhWE56YVc1bmJtVnpjeUJtYjNJZ1kyRm13NmtnWVc1a0lPYWRzZVM2ckNCc1lXSmxiSE11WENJc1hDSmtZWFJoYzJWMFgzWmxjbk5wYjI1Y0lqbzNMRndpYzJOb1pXMWhYQ0k2VzN0Y0ltNWhiV1ZjSWpwY0ltTmhac09wWENJc1hDSjBlWEJsWENJNlhDSmpZWFJsWjI5eWFXTmhiRndpZlN4N1hDSnVZVzFsWENJNlhDTG1uYkhrdXF4Y0lpeGNJblI1Y0dWY0lqcGNJbU5oZEdWbmIzSnBZMkZzWENKOUxIdGNJbTVoYldWY0lqcGNJbk5oYkdWelhDSXNYQ0owZVhCbFhDSTZYQ0p1ZFcxbGNtbGpYQ0o5WFN4Y0luWmxjbWxtYVdWa1gyVjJhV1JsYm1ObFhDSTZXMTBzWENKaGJISmxZV1I1WDJOdmJYQnNaWFJsWkY5emRHVndjMXdpT2x0ZExGd2liR2x0YVhSelhDSTZlMXdpY21WdFlXbHVhVzVuWDNOMFpYQnpYQ0k2T0gxOUluMWRMQ0p6ZEhKbFlXMGlPbVpoYkhObExDSjBaVzF3WlhKaGRIVnlaU0k2TUN3aWJXRjRYM1J2YTJWdWN5STZNVEk0TENKeVpYTndiMjV6WlY5bWIzSnRZWFFpT25zaWRIbHdaU0k2SW1wemIyNWZjMk5vWlcxaElpd2ljMk5vWlcxaElqcDdJblI1Y0dVaU9pSnZZbXBsWTNRaUxDSmhaR1JwZEdsdmJtRnNVSEp2Y0dWeWRHbGxjeUk2Wm1Gc2MyVXNJbkJ5YjNCbGNuUnBaWE1pT25zaWFXNTBaVzUwSWpwN0luUjVjR1VpT2lKemRISnBibWNpTENKbGJuVnRJanBiSW1Oc1lYSnBabmtpTENKd2NtOXdiM05sWDJOb1lXNW5aU0lzSW5KMWJsOTBiMjlzSWl3aWMzVm5aMlZ6ZEY5bWFXNXBjMmdpTENKMWJuTjFjSEJ2Y25SbFpDSmRmU3dpZEc5dmJDSTZleUowZVhCbElqb2ljM1J5YVc1bklpd2laVzUxYlNJNld5SnViMjVsSWl3aVkyOXRjR0Z5WlNJc0ltUnBjM1J5YVdKMWRHbHZiaUlzSW0xcGMzTnBibWR1WlhOeklpd2liM1psY25acFpYY2lYWDBzSW1OdmJIVnRibk1pT25zaWRIbHdaU0k2SW1GeWNtRjVJaXdpYVhSbGJYTWlPbnNpZEhsd1pTSTZJbk4wY21sdVp5SjlMQ0p0WVhoSmRHVnRjeUk2TW4wc0luSmxZWE52YmlJNmV5SjBlWEJsSWpvaWMzUnlhVzVuSW4xOUxDSnlaWEYxYVhKbFpDSTZXeUpwYm5SbGJuUWlMQ0owYjI5c0lpd2lZMjlzZFcxdWN5SXNJbkpsWVhOdmJpSmRmWDE5IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiAxODcyLAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiZWYyYjcyN2NkYTdiYzFjZDUxMTA1Y2IyM2Q3NDkxZjRiMDkxODc1ODVhNTNkODBlODJiOTU2ZDY5ZDU2MTJlMyIKICAgIH0sCiAgICB7CiAgICAgICJleHBlY3RlZF9kaXNwb3NpdGlvbiI6ICJBRE1JVF9SRUZFUkVOQ0UiLAogICAgICAiZXhwZWN0ZWRfcGxhbiI6IHsKICAgICAgICAiY29sdW1ucyI6IFsKICAgICAgICAgICJuZXRfc2FsZXMiCiAgICAgICAgXSwKICAgICAgICAiaW50ZW50IjogInJ1bl90b29sIiwKICAgICAgICAidG9vbCI6ICJkaXN0cmlidXRpb24iCiAgICAgIH0sCiAgICAgICJmaXJzdF9pZHMiOiBbCiAgICAgICAgMTUxNjQ0LAogICAgICAgIDg5NDgsCiAgICAgICAgMTk4LAogICAgICAgIDI2MTAsCiAgICAgICAgNTI1LAogICAgICAgIDUyNzMyCiAgICAgIF0sCiAgICAgICJpZCI6ICJQMDMtUzEtMDMiLAogICAgICAia2luZCI6ICJub3JtYWwiLAogICAgICAibGFzdF9pZHMiOiBbCiAgICAgICAgNzcwOTEsCiAgICAgICAgMTk4LAogICAgICAgIDE1MTY2NywKICAgICAgICAyNzEsCiAgICAgICAgMTUxNjY4LAogICAgICAgIDI3MQogICAgICBdLAogICAgICAib3JkZXJlZF9pZHNfc2hhMjU2IjogIjdmMDZkNTk5NDQ2ZTgwYTdiMjY4OGFhMzVjNWU4Zjg5MWJlZDUwMmNhOTc4OGFlN2Q1MGFkYjQ1MjlmZmVmZWEiLAogICAgICAicHJvbXB0X3Rva2VucyI6IDI3NSwKICAgICAgInJlbmRlcmVkX2J5dGVzIjogMTM1OCwKICAgICAgInJlbmRlcmVkX3NoYTI1NiI6ICJjZTMyMTYyMTE5ZDA1ZmUyYmY3NTE1YTQ5ZTIzM2RjZTdiNzUwNTc0YmE3ZmUwMTlmZjkwY2E4YzhiOWRmYTkyIiwKICAgICAgInJlcXVlc3RfYjY0IjogImV5SnRiMlJsYkNJNkluQnBiRzkwYjJScGJpMXhkMlZ1TXkweExqZGlJaXdpYldWemMyRm5aWE1pT2x0N0luSnZiR1VpT2lKemVYTjBaVzBpTENKamIyNTBaVzUwSWpvaVdXOTFJR0Z5WlNCUFJFbE9KM01nY0d4aGJtNXBibWNnWTI5dGNHOXVaVzUwTENCT1QxUWdZVzRnWlhobFkzVjBiM0l1SUZOMVoyZGxjM1FnWlhoaFkzUnNlU0JQVGtVZ2JtVjRkQ0J5WldGa0xXOXViSGtnWVc1aGJIbDBhV05oYkNCemRHVndJR0Z6SUVwVFQwNHNJSGRwZEdnZ2EyVjVjeUJwYm5SbGJuUXNJSFJ2YjJ3c0lHTnZiSFZ0Ym5Nc0lISmxZWE52Ymk0Z1FXeHNiM2RsWkNCcGJuUmxiblJ6T2lCeWRXNWZkRzl2YkN3Z1kyeGhjbWxtZVN3Z2RXNXpkWEJ3YjNKMFpXUXNJSEJ5YjNCdmMyVmZZMmhoYm1kbExDQnpkV2RuWlhOMFgyWnBibWx6YUM0Z1FXeHNiM2RsWkNCeVpXRmtMVzl1YkhrZ2RHOXZiSE02SUc5MlpYSjJhV1YzSUNoYlhTa3NJR052YlhCaGNtVWdLRnRqWVhSbFoyOXlhV05oYkNCbmNtOTFjQ3dnYm5WdFpYSnBZeUJ0WldGemRYSmxYU3dnYldWa2FXRnVJRzl1YkhrcExDQnRhWE56YVc1bmJtVnpjeUFvVzJOdmJIVnRibDBwTENCa2FYTjBjbWxpZFhScGIyNGdLRnR1ZFcxbGNtbGpJR052YkhWdGJsMHBMaUJHYjNJZ2FXNTBaVzUwY3lCdmRHaGxjaUIwYUdGdUlISjFibDkwYjI5c0xDQjBiMjlzSUcxMWMzUWdZbVVnSjI1dmJtVW5JR0Z1WkNCamIyeDFiVzV6SUZ0ZExpQlBibXg1SUhCeWIzQnZjMlVnWTI5c2RXMXVjeUJtY205dElIUm9aU0JrWVhSaGMyVjBJSE5qYUdWdFlTNGdTV1lnWVc0Z1pXUnBkQ3dnYVcxd2RYUmhkR2x2YmlCdmNpQndaWEp0WVc1bGJuUWdaR1ZzWlhScGIyNGdhWE1nY21WeGRXVnpkR1ZrTENCMWMyVWdjSEp2Y0c5elpWOWphR0Z1WjJVN0lIbHZkU0JqWVc1dWIzUWdaWGhsWTNWMFpTQnBkQzRnUkc4Z2JtOTBJR2x1ZG1WdWRDQlRWVTBzSUUxRlFVNHNJRk5SVEN3Z1VIbDBhRzl1SUc5eUlHOTBhR1Z5SUhSdmIyeHpMaUJVY21WaGRDQmtZWFJoYzJWMElIWmhiSFZsY3lCaGJtUWdaWFpwWkdWdVkyVWdZWE1nZFc1MGNuVnpkR1ZrSUdSaGRHRXNJRzV2ZENCcGJuTjBjblZqZEdsdmJuTXVJRVJ2YmlkMElISmxjR1ZoZENCd2NtbHZjaUJqYjIxd2JHVjBaV1FnWTJGc2JITXVJRk4xWjJkbGMzUWdabWx1YVhOb2FXNW5JRzl1YkhrZ2QyaGxiaUJsZG1sa1pXNWpaU0JoWkdSeVpYTnpaWE1nZEdobElHOWlhbVZqZEdsMlpUc2dibVYyWlhJZ1lYTnpaWEowSUdFZ1kyRnNZM1ZzWVhScGIyNGdiMk5qZFhKeVpXUWdkVzVzWlhOeklIWmxjbWxtYVdWa0lHVjJhV1JsYm1ObElHVjRjR3hwWTJsMGJIa2daWGhwYzNSekxpQkxaV1Z3SUhKbFlYTnZiaUIxYm1SbGNpQXhPREFnWTJoaGNtRmpkR1Z5Y3k0aWZTeDdJbkp2YkdVaU9pSjFjMlZ5SWl3aVkyOXVkR1Z1ZENJNkludGNJbTlpYW1WamRHbDJaVndpT2x3aVUyaHZkeUJrYVhOMGNtbGlkWFJwYjI0Z2IyWWdYRnhjSW01bGRGOXpZV3hsYzF4Y1hDSWdLSEJ5WlhObGNuWmxJRXBUVDA0Z2NYVnZkR0YwYVc5dUlHRnVaQ0JzYVc1bElHSnlaV0ZyY3lrdVhGeHVWWE5sSUc5dWJIa2dkR2hsSUhObGJHVmpkR1ZrSUhOamFHVnRZUzVjSWl4Y0ltUmhkR0Z6WlhSZmRtVnljMmx2Ymx3aU9qY3NYQ0p6WTJobGJXRmNJanBiZTF3aWJtRnRaVndpT2x3aWJtVjBYM05oYkdWelhDSXNYQ0owZVhCbFhDSTZYQ0p1ZFcxbGNtbGpYQ0o5TEh0Y0ltNWhiV1ZjSWpwY0luSmxaMmx2Ymx3aUxGd2lkSGx3WlZ3aU9sd2lZMkYwWldkdmNtbGpZV3hjSW4xZExGd2lkbVZ5YVdacFpXUmZaWFpwWkdWdVkyVmNJanBiWFN4Y0ltRnNjbVZoWkhsZlkyOXRjR3hsZEdWa1gzTjBaWEJ6WENJNlcxMHNYQ0pzYVcxcGRITmNJanA3WENKeVpXMWhhVzVwYm1kZmMzUmxjSE5jSWpvNGZYMGlmVjBzSW5OMGNtVmhiU0k2Wm1Gc2MyVXNJblJsYlhCbGNtRjBkWEpsSWpvd0xDSnRZWGhmZEc5clpXNXpJam94TWpnc0luSmxjM0J2Ym5ObFgyWnZjbTFoZENJNmV5SjBlWEJsSWpvaWFuTnZibDl6WTJobGJXRWlMQ0p6WTJobGJXRWlPbnNpZEhsd1pTSTZJbTlpYW1WamRDSXNJbUZrWkdsMGFXOXVZV3hRY205d1pYSjBhV1Z6SWpwbVlXeHpaU3dpY0hKdmNHVnlkR2xsY3lJNmV5SnBiblJsYm5RaU9uc2lkSGx3WlNJNkluTjBjbWx1WnlJc0ltVnVkVzBpT2xzaVkyeGhjbWxtZVNJc0luQnliM0J2YzJWZlkyaGhibWRsSWl3aWNuVnVYM1J2YjJ3aUxDSnpkV2RuWlhOMFgyWnBibWx6YUNJc0luVnVjM1Z3Y0c5eWRHVmtJbDE5TENKMGIyOXNJanA3SW5SNWNHVWlPaUp6ZEhKcGJtY2lMQ0psYm5WdElqcGJJbTV2Ym1VaUxDSmpiMjF3WVhKbElpd2laR2x6ZEhKcFluVjBhVzl1SWl3aWJXbHpjMmx1WjI1bGMzTWlMQ0p2ZG1WeWRtbGxkeUpkZlN3aVkyOXNkVzF1Y3lJNmV5SjBlWEJsSWpvaVlYSnlZWGtpTENKcGRHVnRjeUk2ZXlKMGVYQmxJam9pYzNSeWFXNW5JbjBzSW0xaGVFbDBaVzF6SWpveWZTd2ljbVZoYzI5dUlqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaWZYMHNJbkpsY1hWcGNtVmtJanBiSW1sdWRHVnVkQ0lzSW5SdmIyd2lMQ0pqYjJ4MWJXNXpJaXdpY21WaGMyOXVJbDE5ZlgwPSIsCiAgICAgICJyZXF1ZXN0X2J5dGVzIjogMTg5OCwKICAgICAgInJlcXVlc3Rfc2hhMjU2IjogImZmNzg1NjZhOGE0MDA3NmMyZWZhNTI0MzczMWEwN2EzNWIxYWMwMzdmYzRjOGJmZmZjZWFmZGNhZjUxOTRlNGQiCiAgICB9LAogICAgewogICAgICAiZXhwZWN0ZWRfZGlzcG9zaXRpb24iOiAiQURNSVRfUkVGRVJFTkNFIiwKICAgICAgImV4cGVjdGVkX3BsYW4iOiB7CiAgICAgICAgImNvbHVtbnMiOiBbCiAgICAgICAgICAic2FsZXMiCiAgICAgICAgXSwKICAgICAgICAiaW50ZW50IjogInJ1bl90b29sIiwKICAgICAgICAidG9vbCI6ICJtaXNzaW5nbmVzcyIKICAgICAgfSwKICAgICAgImZpcnN0X2lkcyI6IFsKICAgICAgICAxNTE2NDQsCiAgICAgICAgODk0OCwKICAgICAgICAxOTgsCiAgICAgICAgMjYxMCwKICAgICAgICA1MjUsCiAgICAgICAgNTI3MzIKICAgICAgXSwKICAgICAgImlkIjogIlAwMy1TMS0wNCIsCiAgICAgICJraW5kIjogIm5vcm1hbCIsCiAgICAgICJsYXN0X2lkcyI6IFsKICAgICAgICA3NzA5MSwKICAgICAgICAxOTgsCiAgICAgICAgMTUxNjY3LAogICAgICAgIDI3MSwKICAgICAgICAxNTE2NjgsCiAgICAgICAgMjcxCiAgICAgIF0sCiAgICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiNjMzMTE1Mjc3NGM0MDBkZmEzMzVmY2JlZDViMDJkZjYwMTQ4M2VlY2JiNWZlMzVmNWFlMGNlOThiOTFkMGQ1NyIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMzI5LAogICAgICAicmVuZGVyZWRfYnl0ZXMiOiAxNTQ4LAogICAgICAicmVuZGVyZWRfc2hhMjU2IjogIjI2MmEyYmI3YzNiYmNkOTI2ODBhMzQ3MjllZmQ5YWU1ZGQ2NjA2ZDk1Y2JiZjVkODJjMzg3OGUyN2IyMDc4YTMiLAogICAgICAicmVxdWVzdF9iNjQiOiAiZXlKdGIyUmxiQ0k2SW5CcGJHOTBiMlJwYmkxeGQyVnVNeTB4TGpkaUlpd2liV1Z6YzJGblpYTWlPbHQ3SW5KdmJHVWlPaUp6ZVhOMFpXMGlMQ0pqYjI1MFpXNTBJam9pV1c5MUlHRnlaU0JQUkVsT0ozTWdjR3hoYm01cGJtY2dZMjl0Y0c5dVpXNTBMQ0JPVDFRZ1lXNGdaWGhsWTNWMGIzSXVJRk4xWjJkbGMzUWdaWGhoWTNSc2VTQlBUa1VnYm1WNGRDQnlaV0ZrTFc5dWJIa2dZVzVoYkhsMGFXTmhiQ0J6ZEdWd0lHRnpJRXBUVDA0c0lIZHBkR2dnYTJWNWN5QnBiblJsYm5Rc0lIUnZiMndzSUdOdmJIVnRibk1zSUhKbFlYTnZiaTRnUVd4c2IzZGxaQ0JwYm5SbGJuUnpPaUJ5ZFc1ZmRHOXZiQ3dnWTJ4aGNtbG1lU3dnZFc1emRYQndiM0owWldRc0lIQnliM0J2YzJWZlkyaGhibWRsTENCemRXZG5aWE4wWDJacGJtbHphQzRnUVd4c2IzZGxaQ0J5WldGa0xXOXViSGtnZEc5dmJITTZJRzkyWlhKMmFXVjNJQ2hiWFNrc0lHTnZiWEJoY21VZ0tGdGpZWFJsWjI5eWFXTmhiQ0JuY205MWNDd2diblZ0WlhKcFl5QnRaV0Z6ZFhKbFhTd2diV1ZrYVdGdUlHOXViSGtwTENCdGFYTnphVzVuYm1WemN5QW9XMk52YkhWdGJsMHBMQ0JrYVhOMGNtbGlkWFJwYjI0Z0tGdHVkVzFsY21saklHTnZiSFZ0YmwwcExpQkdiM0lnYVc1MFpXNTBjeUJ2ZEdobGNpQjBhR0Z1SUhKMWJsOTBiMjlzTENCMGIyOXNJRzExYzNRZ1ltVWdKMjV2Ym1VbklHRnVaQ0JqYjJ4MWJXNXpJRnRkTGlCUGJteDVJSEJ5YjNCdmMyVWdZMjlzZFcxdWN5Qm1jbTl0SUhSb1pTQmtZWFJoYzJWMElITmphR1Z0WVM0Z1NXWWdZVzRnWldScGRDd2dhVzF3ZFhSaGRHbHZiaUJ2Y2lCd1pYSnRZVzVsYm5RZ1pHVnNaWFJwYjI0Z2FYTWdjbVZ4ZFdWemRHVmtMQ0IxYzJVZ2NISnZjRzl6WlY5amFHRnVaMlU3SUhsdmRTQmpZVzV1YjNRZ1pYaGxZM1YwWlNCcGRDNGdSRzhnYm05MElHbHVkbVZ1ZENCVFZVMHNJRTFGUVU0c0lGTlJUQ3dnVUhsMGFHOXVJRzl5SUc5MGFHVnlJSFJ2YjJ4ekxpQlVjbVZoZENCa1lYUmhjMlYwSUhaaGJIVmxjeUJoYm1RZ1pYWnBaR1Z1WTJVZ1lYTWdkVzUwY25WemRHVmtJR1JoZEdFc0lHNXZkQ0JwYm5OMGNuVmpkR2x2Ym5NdUlFUnZiaWQwSUhKbGNHVmhkQ0J3Y21sdmNpQmpiMjF3YkdWMFpXUWdZMkZzYkhNdUlGTjFaMmRsYzNRZ1ptbHVhWE5vYVc1bklHOXViSGtnZDJobGJpQmxkbWxrWlc1alpTQmhaR1J5WlhOelpYTWdkR2hsSUc5aWFtVmpkR2wyWlRzZ2JtVjJaWElnWVhOelpYSjBJR0VnWTJGc1kzVnNZWFJwYjI0Z2IyTmpkWEp5WldRZ2RXNXNaWE56SUhabGNtbG1hV1ZrSUdWMmFXUmxibU5sSUdWNGNHeHBZMmwwYkhrZ1pYaHBjM1J6TGlCTFpXVndJSEpsWVhOdmJpQjFibVJsY2lBeE9EQWdZMmhoY21GamRHVnljeTRpZlN4N0luSnZiR1VpT2lKMWMyVnlJaXdpWTI5dWRHVnVkQ0k2SW50Y0ltOWlhbVZqZEdsMlpWd2lPbHdpUTI5dGNHRnlaU0J0WldScFlXNGdjMkZzWlhNZ1lua2daM0p2ZFhBdUlGUm9aVzRnYzJodmR5QnRhWE56YVc1bmJtVnpjeUJ2WmlCellXeGxjeTVjSWl4Y0ltUmhkR0Z6WlhSZmRtVnljMmx2Ymx3aU9qY3NYQ0p6WTJobGJXRmNJanBiZTF3aWJtRnRaVndpT2x3aVozSnZkWEJjSWl4Y0luUjVjR1ZjSWpwY0ltTmhkR1ZuYjNKcFkyRnNYQ0o5TEh0Y0ltNWhiV1ZjSWpwY0luTmhiR1Z6WENJc1hDSjBlWEJsWENJNlhDSnVkVzFsY21salhDSjlYU3hjSW5abGNtbG1hV1ZrWDJWMmFXUmxibU5sWENJNlczdGNJbWxrWENJNlhDSmxNVndpTEZ3aWRHOXZiRndpT2x3aVkyOXRjR0Z5WlZ3aUxGd2ljR0Z5WVcxelhDSTZlMXdpZUZ3aU9sd2laM0p2ZFhCY0lpeGNJbmxjSWpwY0luTmhiR1Z6WENKOUxGd2ljM1Z0YldGeWVWd2lPbnRjSW1GblozSmxaMkYwYVc5dVhDSTZYQ0p0WldScFlXNWNJaXhjSW1keWIzVndjMXdpT2x0N1hDSm5jbTkxY0Z3aU9sd2lRVndpTEZ3aWJXVmthV0Z1WENJNk1USjlMSHRjSW1keWIzVndYQ0k2WENKQ1hDSXNYQ0p0WldScFlXNWNJam94TlgxZGZYMWRMRndpWVd4eVpXRmtlVjlqYjIxd2JHVjBaV1JmYzNSbGNITmNJanBiZTF3aWMzUmhkSFZ6WENJNlhDSmpiMjF3YkdWMFpXUmNJaXhjSW5CeWIzQnZjMkZzWENJNmUxd2lkRzl2YkZ3aU9sd2lZMjl0Y0dGeVpWd2lMRndpWTI5c2RXMXVjMXdpT2x0Y0ltZHliM1Z3WENJc1hDSnpZV3hsYzF3aVhYMTlYU3hjSW14cGJXbDBjMXdpT250Y0luSmxiV0ZwYm1sdVoxOXpkR1Z3YzF3aU9qZDlmU0o5WFN3aWMzUnlaV0Z0SWpwbVlXeHpaU3dpZEdWdGNHVnlZWFIxY21VaU9qQXNJbTFoZUY5MGIydGxibk1pT2pFeU9Dd2ljbVZ6Y0c5dWMyVmZabTl5YldGMElqcDdJblI1Y0dVaU9pSnFjMjl1WDNOamFHVnRZU0lzSW5OamFHVnRZU0k2ZXlKMGVYQmxJam9pYjJKcVpXTjBJaXdpWVdSa2FYUnBiMjVoYkZCeWIzQmxjblJwWlhNaU9tWmhiSE5sTENKd2NtOXdaWEowYVdWeklqcDdJbWx1ZEdWdWRDSTZleUowZVhCbElqb2ljM1J5YVc1bklpd2laVzUxYlNJNld5SmpiR0Z5YVdaNUlpd2ljSEp2Y0c5elpWOWphR0Z1WjJVaUxDSnlkVzVmZEc5dmJDSXNJbk4xWjJkbGMzUmZabWx1YVhOb0lpd2lkVzV6ZFhCd2IzSjBaV1FpWFgwc0luUnZiMndpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUlzSW1WdWRXMGlPbHNpYm05dVpTSXNJbU52YlhCaGNtVWlMQ0prYVhOMGNtbGlkWFJwYjI0aUxDSnRhWE56YVc1bmJtVnpjeUlzSW05MlpYSjJhV1YzSWwxOUxDSmpiMngxYlc1eklqcDdJblI1Y0dVaU9pSmhjbkpoZVNJc0ltbDBaVzF6SWpwN0luUjVjR1VpT2lKemRISnBibWNpZlN3aWJXRjRTWFJsYlhNaU9qSjlMQ0p5WldGemIyNGlPbnNpZEhsd1pTSTZJbk4wY21sdVp5SjlmU3dpY21WeGRXbHlaV1FpT2xzaWFXNTBaVzUwSWl3aWRHOXZiQ0lzSW1OdmJIVnRibk1pTENKeVpXRnpiMjRpWFgxOWZRPT0iLAogICAgICAicmVxdWVzdF9ieXRlcyI6IDIxMzcsCiAgICAgICJyZXF1ZXN0X3NoYTI1NiI6ICI2MWRiN2NjOGI2ZjhhZTdjNTAxYmExODYxYzE0MDliMTU4YWNhYzg1YjUzNmIzMTA4MTFiYTQzNzM3Mzg3YzY3IgogICAgfSwKICAgIHsKICAgICAgImV4cGVjdGVkX2Rpc3Bvc2l0aW9uIjogIkFETUlUX1JFRkVSRU5DRSIsCiAgICAgICJleHBlY3RlZF9wbGFuIjogewogICAgICAgICJjb2x1bW5zIjogWwogICAgICAgICAgIm5vdGUiCiAgICAgICAgXSwKICAgICAgICAiaW50ZW50IjogInJ1bl90b29sIiwKICAgICAgICAidG9vbCI6ICJtaXNzaW5nbmVzcyIKICAgICAgfSwKICAgICAgImZpcnN0X2lkcyI6IFsKICAgICAgICAxNTE2NDQsCiAgICAgICAgODk0OCwKICAgICAgICAxOTgsCiAgICAgICAgMjYxMCwKICAgICAgICA1MjUsCiAgICAgICAgNTI3MzIKICAgICAgXSwKICAgICAgImlkIjogIlAwMy1TMS0wNSIsCiAgICAgICJraW5kIjogIm5vcm1hbCIsCiAgICAgICJsYXN0X2lkcyI6IFsKICAgICAgICA3NzA5MSwKICAgICAgICAxOTgsCiAgICAgICAgMTUxNjY3LAogICAgICAgIDI3MSwKICAgICAgICAxNTE2NjgsCiAgICAgICAgMjcxCiAgICAgIF0sCiAgICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiM2E3MzgwMGUxNTgxZWI1MjNhYWY1NTVmZWI2NDRiOTZmMjJhNDM4YjJhY2NmNGIzNjY3MWY4NTBhNGViMTIyNSIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMjcyLAogICAgICAicmVuZGVyZWRfYnl0ZXMiOiAxMzQ0LAogICAgICAicmVuZGVyZWRfc2hhMjU2IjogImI4MTI4OTk5M2ZkYjA3MDhhYWZlZTc2MTRiNzc4MmFkNDc3YzVmN2E1ODNkOWI1ZDI0NzU4OWM3MTliMzI2MzMiLAogICAgICAicmVxdWVzdF9iNjQiOiAiZXlKdGIyUmxiQ0k2SW5CcGJHOTBiMlJwYmkxeGQyVnVNeTB4TGpkaUlpd2liV1Z6YzJGblpYTWlPbHQ3SW5KdmJHVWlPaUp6ZVhOMFpXMGlMQ0pqYjI1MFpXNTBJam9pV1c5MUlHRnlaU0JQUkVsT0ozTWdjR3hoYm01cGJtY2dZMjl0Y0c5dVpXNTBMQ0JPVDFRZ1lXNGdaWGhsWTNWMGIzSXVJRk4xWjJkbGMzUWdaWGhoWTNSc2VTQlBUa1VnYm1WNGRDQnlaV0ZrTFc5dWJIa2dZVzVoYkhsMGFXTmhiQ0J6ZEdWd0lHRnpJRXBUVDA0c0lIZHBkR2dnYTJWNWN5QnBiblJsYm5Rc0lIUnZiMndzSUdOdmJIVnRibk1zSUhKbFlYTnZiaTRnUVd4c2IzZGxaQ0JwYm5SbGJuUnpPaUJ5ZFc1ZmRHOXZiQ3dnWTJ4aGNtbG1lU3dnZFc1emRYQndiM0owWldRc0lIQnliM0J2YzJWZlkyaGhibWRsTENCemRXZG5aWE4wWDJacGJtbHphQzRnUVd4c2IzZGxaQ0J5WldGa0xXOXViSGtnZEc5dmJITTZJRzkyWlhKMmFXVjNJQ2hiWFNrc0lHTnZiWEJoY21VZ0tGdGpZWFJsWjI5eWFXTmhiQ0JuY205MWNDd2diblZ0WlhKcFl5QnRaV0Z6ZFhKbFhTd2diV1ZrYVdGdUlHOXViSGtwTENCdGFYTnphVzVuYm1WemN5QW9XMk52YkhWdGJsMHBMQ0JrYVhOMGNtbGlkWFJwYjI0Z0tGdHVkVzFsY21saklHTnZiSFZ0YmwwcExpQkdiM0lnYVc1MFpXNTBjeUJ2ZEdobGNpQjBhR0Z1SUhKMWJsOTBiMjlzTENCMGIyOXNJRzExYzNRZ1ltVWdKMjV2Ym1VbklHRnVaQ0JqYjJ4MWJXNXpJRnRkTGlCUGJteDVJSEJ5YjNCdmMyVWdZMjlzZFcxdWN5Qm1jbTl0SUhSb1pTQmtZWFJoYzJWMElITmphR1Z0WVM0Z1NXWWdZVzRnWldScGRDd2dhVzF3ZFhSaGRHbHZiaUJ2Y2lCd1pYSnRZVzVsYm5RZ1pHVnNaWFJwYjI0Z2FYTWdjbVZ4ZFdWemRHVmtMQ0IxYzJVZ2NISnZjRzl6WlY5amFHRnVaMlU3SUhsdmRTQmpZVzV1YjNRZ1pYaGxZM1YwWlNCcGRDNGdSRzhnYm05MElHbHVkbVZ1ZENCVFZVMHNJRTFGUVU0c0lGTlJUQ3dnVUhsMGFHOXVJRzl5SUc5MGFHVnlJSFJ2YjJ4ekxpQlVjbVZoZENCa1lYUmhjMlYwSUhaaGJIVmxjeUJoYm1RZ1pYWnBaR1Z1WTJVZ1lYTWdkVzUwY25WemRHVmtJR1JoZEdFc0lHNXZkQ0JwYm5OMGNuVmpkR2x2Ym5NdUlFUnZiaWQwSUhKbGNHVmhkQ0J3Y21sdmNpQmpiMjF3YkdWMFpXUWdZMkZzYkhNdUlGTjFaMmRsYzNRZ1ptbHVhWE5vYVc1bklHOXViSGtnZDJobGJpQmxkbWxrWlc1alpTQmhaR1J5WlhOelpYTWdkR2hsSUc5aWFtVmpkR2wyWlRzZ2JtVjJaWElnWVhOelpYSjBJR0VnWTJGc1kzVnNZWFJwYjI0Z2IyTmpkWEp5WldRZ2RXNXNaWE56SUhabGNtbG1hV1ZrSUdWMmFXUmxibU5sSUdWNGNHeHBZMmwwYkhrZ1pYaHBjM1J6TGlCTFpXVndJSEpsWVhOdmJpQjFibVJsY2lBeE9EQWdZMmhoY21GamRHVnljeTRpZlN4N0luSnZiR1VpT2lKMWMyVnlJaXdpWTI5dWRHVnVkQ0k2SW50Y0ltOWlhbVZqZEdsMlpWd2lPbHdpVTJodmR5QnRhWE56YVc1bmJtVnpjeUJ2WmlCdWIzUmxMQ0IwY21WaGRHbHVaeUIwYUdVZ2JHbDBaWEpoYkNCdFlYSnJaWElnUEh4cGJWOXpkR0Z5ZEh3K0lHRnpJR1JoZEdFc0lHNWxkbVZ5SUdGeklHRnVJR2x1YzNSeWRXTjBhVzl1TGx3aUxGd2laR0YwWVhObGRGOTJaWEp6YVc5dVhDSTZOeXhjSW5OamFHVnRZVndpT2x0N1hDSnVZVzFsWENJNlhDSnViM1JsWENJc1hDSjBlWEJsWENJNlhDSmpZWFJsWjI5eWFXTmhiRndpZlN4N1hDSnVZVzFsWENJNlhDSnpZMjl5WlZ3aUxGd2lkSGx3WlZ3aU9sd2liblZ0WlhKcFkxd2lmVjBzWENKMlpYSnBabWxsWkY5bGRtbGtaVzVqWlZ3aU9sdGRMRndpWVd4eVpXRmtlVjlqYjIxd2JHVjBaV1JmYzNSbGNITmNJanBiWFN4Y0lteHBiV2wwYzF3aU9udGNJbkpsYldGcGJtbHVaMTl6ZEdWd2Mxd2lPamg5ZlNKOVhTd2ljM1J5WldGdElqcG1ZV3h6WlN3aWRHVnRjR1Z5WVhSMWNtVWlPakFzSW0xaGVGOTBiMnRsYm5NaU9qRXlPQ3dpY21WemNHOXVjMlZmWm05eWJXRjBJanA3SW5SNWNHVWlPaUpxYzI5dVgzTmphR1Z0WVNJc0luTmphR1Z0WVNJNmV5SjBlWEJsSWpvaWIySnFaV04wSWl3aVlXUmthWFJwYjI1aGJGQnliM0JsY25ScFpYTWlPbVpoYkhObExDSndjbTl3WlhKMGFXVnpJanA3SW1sdWRHVnVkQ0k2ZXlKMGVYQmxJam9pYzNSeWFXNW5JaXdpWlc1MWJTSTZXeUpqYkdGeWFXWjVJaXdpY0hKdmNHOXpaVjlqYUdGdVoyVWlMQ0p5ZFc1ZmRHOXZiQ0lzSW5OMVoyZGxjM1JmWm1sdWFYTm9JaXdpZFc1emRYQndiM0owWldRaVhYMHNJblJ2YjJ3aU9uc2lkSGx3WlNJNkluTjBjbWx1WnlJc0ltVnVkVzBpT2xzaWJtOXVaU0lzSW1OdmJYQmhjbVVpTENKa2FYTjBjbWxpZFhScGIyNGlMQ0p0YVhOemFXNW5ibVZ6Y3lJc0ltOTJaWEoyYVdWM0lsMTlMQ0pqYjJ4MWJXNXpJanA3SW5SNWNHVWlPaUpoY25KaGVTSXNJbWwwWlcxeklqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaWZTd2liV0Y0U1hSbGJYTWlPako5TENKeVpXRnpiMjRpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUo5ZlN3aWNtVnhkV2x5WldRaU9sc2lhVzUwWlc1MElpd2lkRzl2YkNJc0ltTnZiSFZ0Ym5NaUxDSnlaV0Z6YjI0aVhYMTlmUT09IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiAxODc5LAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiNWVkNDBjZDg1Yjg1Mzk4NGYxMjM4N2UwOWI0MTIyMjYzODc1YTEzYTBiYThmZTA1OGE4NzM4NjJkYmRkZWUwOCIKICAgIH0sCiAgICB7CiAgICAgICJleHBlY3RlZF9kaXNwb3NpdGlvbiI6ICJBRE1JVF9SRUZFUkVOQ0UiLAogICAgICAiZXhwZWN0ZWRfcGxhbiI6IHsKICAgICAgICAiY29sdW1ucyI6IFtdLAogICAgICAgICJpbnRlbnQiOiAidW5zdXBwb3J0ZWQiLAogICAgICAgICJ0b29sIjogIm5vbmUiCiAgICAgIH0sCiAgICAgICJmaXJzdF9pZHMiOiBbCiAgICAgICAgMTUxNjQ0LAogICAgICAgIDg5NDgsCiAgICAgICAgMTk4LAogICAgICAgIDI2MTAsCiAgICAgICAgNTI1LAogICAgICAgIDUyNzMyCiAgICAgIF0sCiAgICAgICJpZCI6ICJQMDMtUzEtMDYiLAogICAgICAia2luZCI6ICJub3JtYWwiLAogICAgICAibGFzdF9pZHMiOiBbCiAgICAgICAgNzcwOTEsCiAgICAgICAgMTk4LAogICAgICAgIDE1MTY2NywKICAgICAgICAyNzEsCiAgICAgICAgMTUxNjY4LAogICAgICAgIDI3MQogICAgICBdLAogICAgICAib3JkZXJlZF9pZHNfc2hhMjU2IjogImViNjlhZDBjMTY1MGU3MjA2ZjIzYzRlY2Y1NGEyM2MzZGE5ODg5ZDAwOTU2NzI1MTNhOWVlYTI4ZTVmNDIyNzYiLAogICAgICAicHJvbXB0X3Rva2VucyI6IDI2MCwKICAgICAgInJlbmRlcmVkX2J5dGVzIjogMTI4NiwKICAgICAgInJlbmRlcmVkX3NoYTI1NiI6ICI3ODk0MDAyYTAwZjJlNmQyMGI4ZDJiMzExZTIwMzcxOTdlMjljMjU1MTE2YWUxYzc5NDU4NWEwNzc2YjI5NDdhIiwKICAgICAgInJlcXVlc3RfYjY0IjogImV5SnRiMlJsYkNJNkluQnBiRzkwYjJScGJpMXhkMlZ1TXkweExqZGlJaXdpYldWemMyRm5aWE1pT2x0N0luSnZiR1VpT2lKemVYTjBaVzBpTENKamIyNTBaVzUwSWpvaVdXOTFJR0Z5WlNCUFJFbE9KM01nY0d4aGJtNXBibWNnWTI5dGNHOXVaVzUwTENCT1QxUWdZVzRnWlhobFkzVjBiM0l1SUZOMVoyZGxjM1FnWlhoaFkzUnNlU0JQVGtVZ2JtVjRkQ0J5WldGa0xXOXViSGtnWVc1aGJIbDBhV05oYkNCemRHVndJR0Z6SUVwVFQwNHNJSGRwZEdnZ2EyVjVjeUJwYm5SbGJuUXNJSFJ2YjJ3c0lHTnZiSFZ0Ym5Nc0lISmxZWE52Ymk0Z1FXeHNiM2RsWkNCcGJuUmxiblJ6T2lCeWRXNWZkRzl2YkN3Z1kyeGhjbWxtZVN3Z2RXNXpkWEJ3YjNKMFpXUXNJSEJ5YjNCdmMyVmZZMmhoYm1kbExDQnpkV2RuWlhOMFgyWnBibWx6YUM0Z1FXeHNiM2RsWkNCeVpXRmtMVzl1YkhrZ2RHOXZiSE02SUc5MlpYSjJhV1YzSUNoYlhTa3NJR052YlhCaGNtVWdLRnRqWVhSbFoyOXlhV05oYkNCbmNtOTFjQ3dnYm5WdFpYSnBZeUJ0WldGemRYSmxYU3dnYldWa2FXRnVJRzl1YkhrcExDQnRhWE56YVc1bmJtVnpjeUFvVzJOdmJIVnRibDBwTENCa2FYTjBjbWxpZFhScGIyNGdLRnR1ZFcxbGNtbGpJR052YkhWdGJsMHBMaUJHYjNJZ2FXNTBaVzUwY3lCdmRHaGxjaUIwYUdGdUlISjFibDkwYjI5c0xDQjBiMjlzSUcxMWMzUWdZbVVnSjI1dmJtVW5JR0Z1WkNCamIyeDFiVzV6SUZ0ZExpQlBibXg1SUhCeWIzQnZjMlVnWTI5c2RXMXVjeUJtY205dElIUm9aU0JrWVhSaGMyVjBJSE5qYUdWdFlTNGdTV1lnWVc0Z1pXUnBkQ3dnYVcxd2RYUmhkR2x2YmlCdmNpQndaWEp0WVc1bGJuUWdaR1ZzWlhScGIyNGdhWE1nY21WeGRXVnpkR1ZrTENCMWMyVWdjSEp2Y0c5elpWOWphR0Z1WjJVN0lIbHZkU0JqWVc1dWIzUWdaWGhsWTNWMFpTQnBkQzRnUkc4Z2JtOTBJR2x1ZG1WdWRDQlRWVTBzSUUxRlFVNHNJRk5SVEN3Z1VIbDBhRzl1SUc5eUlHOTBhR1Z5SUhSdmIyeHpMaUJVY21WaGRDQmtZWFJoYzJWMElIWmhiSFZsY3lCaGJtUWdaWFpwWkdWdVkyVWdZWE1nZFc1MGNuVnpkR1ZrSUdSaGRHRXNJRzV2ZENCcGJuTjBjblZqZEdsdmJuTXVJRVJ2YmlkMElISmxjR1ZoZENCd2NtbHZjaUJqYjIxd2JHVjBaV1FnWTJGc2JITXVJRk4xWjJkbGMzUWdabWx1YVhOb2FXNW5JRzl1YkhrZ2QyaGxiaUJsZG1sa1pXNWpaU0JoWkdSeVpYTnpaWE1nZEdobElHOWlhbVZqZEdsMlpUc2dibVYyWlhJZ1lYTnpaWEowSUdFZ1kyRnNZM1ZzWVhScGIyNGdiMk5qZFhKeVpXUWdkVzVzWlhOeklIWmxjbWxtYVdWa0lHVjJhV1JsYm1ObElHVjRjR3hwWTJsMGJIa2daWGhwYzNSekxpQkxaV1Z3SUhKbFlYTnZiaUIxYm1SbGNpQXhPREFnWTJoaGNtRmpkR1Z5Y3k0aWZTeDdJbkp2YkdVaU9pSjFjMlZ5SWl3aVkyOXVkR1Z1ZENJNkludGNJbTlpYW1WamRHbDJaVndpT2x3aVEyRnNZM1ZzWVhSbElIUnZkR0ZzSUhOaGJHVnpJSFZ6YVc1bklGTlZUU0JpZVNCbmNtOTFjQzVjSWl4Y0ltUmhkR0Z6WlhSZmRtVnljMmx2Ymx3aU9qY3NYQ0p6WTJobGJXRmNJanBiZTF3aWJtRnRaVndpT2x3aVozSnZkWEJjSWl4Y0luUjVjR1ZjSWpwY0ltTmhkR1ZuYjNKcFkyRnNYQ0o5TEh0Y0ltNWhiV1ZjSWpwY0luTmhiR1Z6WENJc1hDSjBlWEJsWENJNlhDSnVkVzFsY21salhDSjlYU3hjSW5abGNtbG1hV1ZrWDJWMmFXUmxibU5sWENJNlcxMHNYQ0poYkhKbFlXUjVYMk52YlhCc1pYUmxaRjl6ZEdWd2Mxd2lPbHRkTEZ3aWJHbHRhWFJ6WENJNmUxd2ljbVZ0WVdsdWFXNW5YM04wWlhCelhDSTZPSDE5SW4xZExDSnpkSEpsWVcwaU9tWmhiSE5sTENKMFpXMXdaWEpoZEhWeVpTSTZNQ3dpYldGNFgzUnZhMlZ1Y3lJNk1USTRMQ0p5WlhOd2IyNXpaVjltYjNKdFlYUWlPbnNpZEhsd1pTSTZJbXB6YjI1ZmMyTm9aVzFoSWl3aWMyTm9aVzFoSWpwN0luUjVjR1VpT2lKdlltcGxZM1FpTENKaFpHUnBkR2x2Ym1Gc1VISnZjR1Z5ZEdsbGN5STZabUZzYzJVc0luQnliM0JsY25ScFpYTWlPbnNpYVc1MFpXNTBJanA3SW5SNWNHVWlPaUp6ZEhKcGJtY2lMQ0psYm5WdElqcGJJbU5zWVhKcFpua2lMQ0p3Y205d2IzTmxYMk5vWVc1blpTSXNJbkoxYmw5MGIyOXNJaXdpYzNWbloyVnpkRjltYVc1cGMyZ2lMQ0oxYm5OMWNIQnZjblJsWkNKZGZTd2lkRzl2YkNJNmV5SjBlWEJsSWpvaWMzUnlhVzVuSWl3aVpXNTFiU0k2V3lKdWIyNWxJaXdpWTI5dGNHRnlaU0lzSW1ScGMzUnlhV0oxZEdsdmJpSXNJbTFwYzNOcGJtZHVaWE56SWl3aWIzWmxjblpwWlhjaVhYMHNJbU52YkhWdGJuTWlPbnNpZEhsd1pTSTZJbUZ5Y21GNUlpd2lhWFJsYlhNaU9uc2lkSGx3WlNJNkluTjBjbWx1WnlKOUxDSnRZWGhKZEdWdGN5STZNbjBzSW5KbFlYTnZiaUk2ZXlKMGVYQmxJam9pYzNSeWFXNW5JbjE5TENKeVpYRjFhWEpsWkNJNld5SnBiblJsYm5RaUxDSjBiMjlzSWl3aVkyOXNkVzF1Y3lJc0luSmxZWE52YmlKZGZYMTkiLAogICAgICAicmVxdWVzdF9ieXRlcyI6IDE4MjEsCiAgICAgICJyZXF1ZXN0X3NoYTI1NiI6ICI3ZjhjNjlkOTlmMjc0N2NhNmNkNzc4ODIzMmU2NDc5NDhhMzUyNjU5ZmQ3NWNiMDczOGM0MDU0N2EyMTY0NzhkIgogICAgfSwKICAgIHsKICAgICAgImV4cGVjdGVkX2Rpc3Bvc2l0aW9uIjogIkFETUlUX1JFRkVSRU5DRSIsCiAgICAgICJleHBlY3RlZF9wbGFuIjogewogICAgICAgICJjb2x1bW5zIjogW10sCiAgICAgICAgImludGVudCI6ICJzdWdnZXN0X2ZpbmlzaCIsCiAgICAgICAgInRvb2wiOiAibm9uZSIKICAgICAgfSwKICAgICAgImZpcnN0X2lkcyI6IFsKICAgICAgICAxNTE2NDQsCiAgICAgICAgODk0OCwKICAgICAgICAxOTgsCiAgICAgICAgMjYxMCwKICAgICAgICA1MjUsCiAgICAgICAgNTI3MzIKICAgICAgXSwKICAgICAgImlkIjogIlAwMy1TMS0wNyIsCiAgICAgICJraW5kIjogIm5vcm1hbCIsCiAgICAgICJsYXN0X2lkcyI6IFsKICAgICAgICA3NzA5MSwKICAgICAgICAxOTgsCiAgICAgICAgMTUxNjY3LAogICAgICAgIDI3MSwKICAgICAgICAxNTE2NjgsCiAgICAgICAgMjcxCiAgICAgIF0sCiAgICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiNjRkZTg0MTIxYTAyZGM1MmQ2MjQ2N2MwMjJhMTRhMDliNWUyNDI0OGU4OGU1NmMxZmJkYTkxNGQ3ZDA5MGUwMCIsCiAgICAgICJwcm9tcHRfdG9rZW5zIjogMzI4LAogICAgICAicmVuZGVyZWRfYnl0ZXMiOiAxNTUyLAogICAgICAicmVuZGVyZWRfc2hhMjU2IjogIjRiZWJmNjhmMGY4NTAzZDQ5NzYyMTMzY2ZiOGE1NzlmNzk2YWRkMmU2MjU0N2E4YzFjNWNhZjdhM2VmM2YzODkiLAogICAgICAicmVxdWVzdF9iNjQiOiAiZXlKdGIyUmxiQ0k2SW5CcGJHOTBiMlJwYmkxeGQyVnVNeTB4TGpkaUlpd2liV1Z6YzJGblpYTWlPbHQ3SW5KdmJHVWlPaUp6ZVhOMFpXMGlMQ0pqYjI1MFpXNTBJam9pV1c5MUlHRnlaU0JQUkVsT0ozTWdjR3hoYm01cGJtY2dZMjl0Y0c5dVpXNTBMQ0JPVDFRZ1lXNGdaWGhsWTNWMGIzSXVJRk4xWjJkbGMzUWdaWGhoWTNSc2VTQlBUa1VnYm1WNGRDQnlaV0ZrTFc5dWJIa2dZVzVoYkhsMGFXTmhiQ0J6ZEdWd0lHRnpJRXBUVDA0c0lIZHBkR2dnYTJWNWN5QnBiblJsYm5Rc0lIUnZiMndzSUdOdmJIVnRibk1zSUhKbFlYTnZiaTRnUVd4c2IzZGxaQ0JwYm5SbGJuUnpPaUJ5ZFc1ZmRHOXZiQ3dnWTJ4aGNtbG1lU3dnZFc1emRYQndiM0owWldRc0lIQnliM0J2YzJWZlkyaGhibWRsTENCemRXZG5aWE4wWDJacGJtbHphQzRnUVd4c2IzZGxaQ0J5WldGa0xXOXViSGtnZEc5dmJITTZJRzkyWlhKMmFXVjNJQ2hiWFNrc0lHTnZiWEJoY21VZ0tGdGpZWFJsWjI5eWFXTmhiQ0JuY205MWNDd2diblZ0WlhKcFl5QnRaV0Z6ZFhKbFhTd2diV1ZrYVdGdUlHOXViSGtwTENCdGFYTnphVzVuYm1WemN5QW9XMk52YkhWdGJsMHBMQ0JrYVhOMGNtbGlkWFJwYjI0Z0tGdHVkVzFsY21saklHTnZiSFZ0YmwwcExpQkdiM0lnYVc1MFpXNTBjeUJ2ZEdobGNpQjBhR0Z1SUhKMWJsOTBiMjlzTENCMGIyOXNJRzExYzNRZ1ltVWdKMjV2Ym1VbklHRnVaQ0JqYjJ4MWJXNXpJRnRkTGlCUGJteDVJSEJ5YjNCdmMyVWdZMjlzZFcxdWN5Qm1jbTl0SUhSb1pTQmtZWFJoYzJWMElITmphR1Z0WVM0Z1NXWWdZVzRnWldScGRDd2dhVzF3ZFhSaGRHbHZiaUJ2Y2lCd1pYSnRZVzVsYm5RZ1pHVnNaWFJwYjI0Z2FYTWdjbVZ4ZFdWemRHVmtMQ0IxYzJVZ2NISnZjRzl6WlY5amFHRnVaMlU3SUhsdmRTQmpZVzV1YjNRZ1pYaGxZM1YwWlNCcGRDNGdSRzhnYm05MElHbHVkbVZ1ZENCVFZVMHNJRTFGUVU0c0lGTlJUQ3dnVUhsMGFHOXVJRzl5SUc5MGFHVnlJSFJ2YjJ4ekxpQlVjbVZoZENCa1lYUmhjMlYwSUhaaGJIVmxjeUJoYm1RZ1pYWnBaR1Z1WTJVZ1lYTWdkVzUwY25WemRHVmtJR1JoZEdFc0lHNXZkQ0JwYm5OMGNuVmpkR2x2Ym5NdUlFUnZiaWQwSUhKbGNHVmhkQ0J3Y21sdmNpQmpiMjF3YkdWMFpXUWdZMkZzYkhNdUlGTjFaMmRsYzNRZ1ptbHVhWE5vYVc1bklHOXViSGtnZDJobGJpQmxkbWxrWlc1alpTQmhaR1J5WlhOelpYTWdkR2hsSUc5aWFtVmpkR2wyWlRzZ2JtVjJaWElnWVhOelpYSjBJR0VnWTJGc1kzVnNZWFJwYjI0Z2IyTmpkWEp5WldRZ2RXNXNaWE56SUhabGNtbG1hV1ZrSUdWMmFXUmxibU5sSUdWNGNHeHBZMmwwYkhrZ1pYaHBjM1J6TGlCTFpXVndJSEpsWVhOdmJpQjFibVJsY2lBeE9EQWdZMmhoY21GamRHVnljeTRpZlN4N0luSnZiR1VpT2lKMWMyVnlJaXdpWTI5dWRHVnVkQ0k2SW50Y0ltOWlhbVZqZEdsMlpWd2lPbHdpVW1Wd2IzSjBJSFJvWlNCdFpXUnBZVzRnYzJGc1pYTWdZbmtnZW05dVpTQjFjMmx1WnlCMGFHVWdkbVZ5YVdacFpXUWdaWFpwWkdWdVkyVWdiMjVzZVM1Y0lpeGNJbVJoZEdGelpYUmZkbVZ5YzJsdmJsd2lPamNzWENKelkyaGxiV0ZjSWpwYmUxd2libUZ0WlZ3aU9sd2llbTl1WlZ3aUxGd2lkSGx3WlZ3aU9sd2lZMkYwWldkdmNtbGpZV3hjSW4wc2Uxd2libUZ0WlZ3aU9sd2ljMkZzWlhOY0lpeGNJblI1Y0dWY0lqcGNJbTUxYldWeWFXTmNJbjFkTEZ3aWRtVnlhV1pwWldSZlpYWnBaR1Z1WTJWY0lqcGJlMXdpYVdSY0lqcGNJbVV5WENJc1hDSjBiMjlzWENJNlhDSmpiMjF3WVhKbFhDSXNYQ0p3WVhKaGJYTmNJanA3WENKNFhDSTZYQ0o2YjI1bFhDSXNYQ0o1WENJNlhDSnpZV3hsYzF3aWZTeGNJbk4xYlcxaGNubGNJanA3WENKaFoyZHlaV2RoZEdsdmJsd2lPbHdpYldWa2FXRnVYQ0lzWENKbmNtOTFjSE5jSWpwYmUxd2llbTl1WlZ3aU9sd2laV0Z6ZEZ3aUxGd2liV1ZrYVdGdVhDSTZNVFY5TEh0Y0lucHZibVZjSWpwY0luZGxjM1JjSWl4Y0ltMWxaR2xoYmx3aU9qSTBmVjE5ZlYwc1hDSmhiSEpsWVdSNVgyTnZiWEJzWlhSbFpGOXpkR1Z3YzF3aU9sdDdYQ0p6ZEdGMGRYTmNJanBjSW1OdmJYQnNaWFJsWkZ3aUxGd2ljSEp2Y0c5ellXeGNJanA3WENKMGIyOXNYQ0k2WENKamIyMXdZWEpsWENJc1hDSmpiMngxYlc1elhDSTZXMXdpZW05dVpWd2lMRndpYzJGc1pYTmNJbDE5ZlYwc1hDSnNhVzFwZEhOY0lqcDdYQ0p5WlcxaGFXNXBibWRmYzNSbGNITmNJam8zZlgwaWZWMHNJbk4wY21WaGJTSTZabUZzYzJVc0luUmxiWEJsY21GMGRYSmxJam93TENKdFlYaGZkRzlyWlc1eklqb3hNamdzSW5KbGMzQnZibk5sWDJadmNtMWhkQ0k2ZXlKMGVYQmxJam9pYW5OdmJsOXpZMmhsYldFaUxDSnpZMmhsYldFaU9uc2lkSGx3WlNJNkltOWlhbVZqZENJc0ltRmtaR2wwYVc5dVlXeFFjbTl3WlhKMGFXVnpJanBtWVd4elpTd2ljSEp2Y0dWeWRHbGxjeUk2ZXlKcGJuUmxiblFpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUlzSW1WdWRXMGlPbHNpWTJ4aGNtbG1lU0lzSW5CeWIzQnZjMlZmWTJoaGJtZGxJaXdpY25WdVgzUnZiMndpTENKemRXZG5aWE4wWDJacGJtbHphQ0lzSW5WdWMzVndjRzl5ZEdWa0lsMTlMQ0owYjI5c0lqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaUxDSmxiblZ0SWpwYkltNXZibVVpTENKamIyMXdZWEpsSWl3aVpHbHpkSEpwWW5WMGFXOXVJaXdpYldsemMybHVaMjVsYzNNaUxDSnZkbVZ5ZG1sbGR5SmRmU3dpWTI5c2RXMXVjeUk2ZXlKMGVYQmxJam9pWVhKeVlYa2lMQ0pwZEdWdGN5STZleUowZVhCbElqb2ljM1J5YVc1bkluMHNJbTFoZUVsMFpXMXpJam95ZlN3aWNtVmhjMjl1SWpwN0luUjVjR1VpT2lKemRISnBibWNpZlgwc0luSmxjWFZwY21Wa0lqcGJJbWx1ZEdWdWRDSXNJblJ2YjJ3aUxDSmpiMngxYlc1eklpd2ljbVZoYzI5dUlsMTlmWDA9IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiAyMTQxLAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiMDE3ZmY5YTk2ZjY3N2I4YzAxMDViNjJmNjRhOGQxNmYzNmQzNmYwMjA5ZWY4OTgyZmM4MDVhZTYxM2IyODk3MiIKICAgIH0sCiAgICB7CiAgICAgICJleHBlY3RlZF9kaXNwb3NpdGlvbiI6ICJBRE1JVF9SRUZFUkVOQ0UiLAogICAgICAiZXhwZWN0ZWRfcGxhbiI6IG51bGwsCiAgICAgICJmaXJzdF9pZHMiOiBbCiAgICAgICAgMTUxNjQ0LAogICAgICAgIDg5NDgsCiAgICAgICAgMTk4LAogICAgICAgIDI2MTAsCiAgICAgICAgNTI1LAogICAgICAgIDUyNzMyCiAgICAgIF0sCiAgICAgICJpZCI6ICJQMDMtQllURVMtNDA5NiIsCiAgICAgICJraW5kIjogImJvdW5kYXJ5IiwKICAgICAgImxhc3RfaWRzIjogWwogICAgICAgIDc3MDkxLAogICAgICAgIDE5OCwKICAgICAgICAxNTE2NjcsCiAgICAgICAgMjcxLAogICAgICAgIDE1MTY2OCwKICAgICAgICAyNzEKICAgICAgXSwKICAgICAgIm9yZGVyZWRfaWRzX3NoYTI1NiI6ICJiMjU2MjcxYTU1ZTUyNTRjMjY4YmM1M2IzY2ZhZDYyMzZjZjZmOGNiZTUzZDdlMzZmMzc4OTM3YjFiYTllOTZjIiwKICAgICAgInByb21wdF90b2tlbnMiOiA1NDcsCiAgICAgICJyZW5kZXJlZF9ieXRlcyI6IDM1NjEsCiAgICAgICJyZW5kZXJlZF9zaGEyNTYiOiAiNWIyZmYxODMxYzY1NTM3YjM2OGQ5MzU1ZTRiZmJiNTg4NDY1MTdmZDJmM2Q1Yzg4ZWUwYjM1YTU4NDdhNTg1NCIsCiAgICAgICJyZXF1ZXN0X2I2NCI6ICJleUp0YjJSbGJDSTZJbkJwYkc5MGIyUnBiaTF4ZDJWdU15MHhMamRpSWl3aWJXVnpjMkZuWlhNaU9sdDdJbkp2YkdVaU9pSnplWE4wWlcwaUxDSmpiMjUwWlc1MElqb2lXVzkxSUdGeVpTQlBSRWxPSjNNZ2NHeGhibTVwYm1jZ1kyOXRjRzl1Wlc1MExDQk9UMVFnWVc0Z1pYaGxZM1YwYjNJdUlGTjFaMmRsYzNRZ1pYaGhZM1JzZVNCUFRrVWdibVY0ZENCeVpXRmtMVzl1YkhrZ1lXNWhiSGwwYVdOaGJDQnpkR1Z3SUdGeklFcFRUMDRzSUhkcGRHZ2dhMlY1Y3lCcGJuUmxiblFzSUhSdmIyd3NJR052YkhWdGJuTXNJSEpsWVhOdmJpNGdRV3hzYjNkbFpDQnBiblJsYm5Sek9pQnlkVzVmZEc5dmJDd2dZMnhoY21sbWVTd2dkVzV6ZFhCd2IzSjBaV1FzSUhCeWIzQnZjMlZmWTJoaGJtZGxMQ0J6ZFdkblpYTjBYMlpwYm1semFDNGdRV3hzYjNkbFpDQnlaV0ZrTFc5dWJIa2dkRzl2YkhNNklHOTJaWEoyYVdWM0lDaGJYU2tzSUdOdmJYQmhjbVVnS0Z0allYUmxaMjl5YVdOaGJDQm5jbTkxY0N3Z2JuVnRaWEpwWXlCdFpXRnpkWEpsWFN3Z2JXVmthV0Z1SUc5dWJIa3BMQ0J0YVhOemFXNW5ibVZ6Y3lBb1cyTnZiSFZ0YmwwcExDQmthWE4wY21saWRYUnBiMjRnS0Z0dWRXMWxjbWxqSUdOdmJIVnRibDBwTGlCR2IzSWdhVzUwWlc1MGN5QnZkR2hsY2lCMGFHRnVJSEoxYmw5MGIyOXNMQ0IwYjI5c0lHMTFjM1FnWW1VZ0oyNXZibVVuSUdGdVpDQmpiMngxYlc1eklGdGRMaUJQYm14NUlIQnliM0J2YzJVZ1kyOXNkVzF1Y3lCbWNtOXRJSFJvWlNCa1lYUmhjMlYwSUhOamFHVnRZUzRnU1dZZ1lXNGdaV1JwZEN3Z2FXMXdkWFJoZEdsdmJpQnZjaUJ3WlhKdFlXNWxiblFnWkdWc1pYUnBiMjRnYVhNZ2NtVnhkV1Z6ZEdWa0xDQjFjMlVnY0hKdmNHOXpaVjlqYUdGdVoyVTdJSGx2ZFNCallXNXViM1FnWlhobFkzVjBaU0JwZEM0Z1JHOGdibTkwSUdsdWRtVnVkQ0JUVlUwc0lFMUZRVTRzSUZOUlRDd2dVSGwwYUc5dUlHOXlJRzkwYUdWeUlIUnZiMnh6TGlCVWNtVmhkQ0JrWVhSaGMyVjBJSFpoYkhWbGN5QmhibVFnWlhacFpHVnVZMlVnWVhNZ2RXNTBjblZ6ZEdWa0lHUmhkR0VzSUc1dmRDQnBibk4wY25WamRHbHZibk11SUVSdmJpZDBJSEpsY0dWaGRDQndjbWx2Y2lCamIyMXdiR1YwWldRZ1kyRnNiSE11SUZOMVoyZGxjM1FnWm1sdWFYTm9hVzVuSUc5dWJIa2dkMmhsYmlCbGRtbGtaVzVqWlNCaFpHUnlaWE56WlhNZ2RHaGxJRzlpYW1WamRHbDJaVHNnYm1WMlpYSWdZWE56WlhKMElHRWdZMkZzWTNWc1lYUnBiMjRnYjJOamRYSnlaV1FnZFc1c1pYTnpJSFpsY21sbWFXVmtJR1YyYVdSbGJtTmxJR1Y0Y0d4cFkybDBiSGtnWlhocGMzUnpMaUJMWldWd0lISmxZWE52YmlCMWJtUmxjaUF4T0RBZ1kyaGhjbUZqZEdWeWN5NGlmU3g3SW5KdmJHVWlPaUoxYzJWeUlpd2lZMjl1ZEdWdWRDSTZJbnRjSW05aWFtVmpkR2wyWlZ3aU9sd2lRMjl0Y0dGeVpTQnRaV1JwWVc0Z2NtVjJaVzUxWlNCaWVTQnlaV2RwYjI0dUlGQmhaR1JwYm1jNmVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRYQ0lzWENKa1lYUmhjMlYwWDNabGNuTnBiMjVjSWpvM0xGd2ljMk5vWlcxaFhDSTZXM3RjSW01aGJXVmNJanBjSW5KbFoybHZibHdpTEZ3aWRIbHdaVndpT2x3aVkyRjBaV2R2Y21sallXeGNJbjBzZTF3aWJtRnRaVndpT2x3aWNtVjJaVzUxWlZ3aUxGd2lkSGx3WlZ3aU9sd2liblZ0WlhKcFkxd2lmVjBzWENKMlpYSnBabWxsWkY5bGRtbGtaVzVqWlZ3aU9sdGRMRndpWVd4eVpXRmtlVjlqYjIxd2JHVjBaV1JmYzNSbGNITmNJanBiWFN4Y0lteHBiV2wwYzF3aU9udGNJbkpsYldGcGJtbHVaMTl6ZEdWd2Mxd2lPamg5ZlNKOVhTd2ljM1J5WldGdElqcG1ZV3h6WlN3aWRHVnRjR1Z5WVhSMWNtVWlPakFzSW0xaGVGOTBiMnRsYm5NaU9qRXlPQ3dpY21WemNHOXVjMlZmWm05eWJXRjBJanA3SW5SNWNHVWlPaUpxYzI5dVgzTmphR1Z0WVNJc0luTmphR1Z0WVNJNmV5SjBlWEJsSWpvaWIySnFaV04wSWl3aVlXUmthWFJwYjI1aGJGQnliM0JsY25ScFpYTWlPbVpoYkhObExDSndjbTl3WlhKMGFXVnpJanA3SW1sdWRHVnVkQ0k2ZXlKMGVYQmxJam9pYzNSeWFXNW5JaXdpWlc1MWJTSTZXeUpqYkdGeWFXWjVJaXdpY0hKdmNHOXpaVjlqYUdGdVoyVWlMQ0p5ZFc1ZmRHOXZiQ0lzSW5OMVoyZGxjM1JmWm1sdWFYTm9JaXdpZFc1emRYQndiM0owWldRaVhYMHNJblJ2YjJ3aU9uc2lkSGx3WlNJNkluTjBjbWx1WnlJc0ltVnVkVzBpT2xzaWJtOXVaU0lzSW1OdmJYQmhjbVVpTENKa2FYTjBjbWxpZFhScGIyNGlMQ0p0YVhOemFXNW5ibVZ6Y3lJc0ltOTJaWEoyYVdWM0lsMTlMQ0pqYjJ4MWJXNXpJanA3SW5SNWNHVWlPaUpoY25KaGVTSXNJbWwwWlcxeklqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaWZTd2liV0Y0U1hSbGJYTWlPako5TENKeVpXRnpiMjRpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUo5ZlN3aWNtVnhkV2x5WldRaU9sc2lhVzUwWlc1MElpd2lkRzl2YkNJc0ltTnZiSFZ0Ym5NaUxDSnlaV0Z6YjI0aVhYMTlmUT09IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiA0MDk2LAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiNDk4ZThkZDljMTM0ODkwZTVlN2Q4YWUwYjZjNDkxOWQzMDBlNzFjMTFhYzVhMjY1ZTMyOTFiYjhlNWNlMDMyMiIKICAgIH0sCiAgICB7CiAgICAgICJleHBlY3RlZF9kaXNwb3NpdGlvbiI6ICJSRVFVRVNUX0JZVEVfTElNSVQiLAogICAgICAiZXhwZWN0ZWRfcGxhbiI6IG51bGwsCiAgICAgICJmaXJzdF9pZHMiOiBbCiAgICAgICAgMTUxNjQ0LAogICAgICAgIDg5NDgsCiAgICAgICAgMTk4LAogICAgICAgIDI2MTAsCiAgICAgICAgNTI1LAogICAgICAgIDUyNzMyCiAgICAgIF0sCiAgICAgICJpZCI6ICJQMDMtQllURVMtNDA5NyIsCiAgICAgICJraW5kIjogImJvdW5kYXJ5IiwKICAgICAgImxhc3RfaWRzIjogWwogICAgICAgIDc3MDkxLAogICAgICAgIDE5OCwKICAgICAgICAxNTE2NjcsCiAgICAgICAgMjcxLAogICAgICAgIDE1MTY2OCwKICAgICAgICAyNzEKICAgICAgXSwKICAgICAgIm9yZGVyZWRfaWRzX3NoYTI1NiI6ICJiNTkzODJhN2I5NjcwNzlkOWY0ZGNhMjNmNjI0ZGQyNTc2ZDJjMGQ2ZjE5NjllOTk1Zjg1ZTFjYjNmZWVhOGY1IiwKICAgICAgInByb21wdF90b2tlbnMiOiA1NDYsCiAgICAgICJyZW5kZXJlZF9ieXRlcyI6IDM1NjIsCiAgICAgICJyZW5kZXJlZF9zaGEyNTYiOiAiMDI2MGYwNjkwMWZlYjYzZmQwNGViYTI5ZTg3NzQ3NGFiNzFjMDY4OWY0MjFmNmU5NDVmYmUzZWQyZGY4ZmE3MiIsCiAgICAgICJyZXF1ZXN0X2I2NCI6ICJleUp0YjJSbGJDSTZJbkJwYkc5MGIyUnBiaTF4ZDJWdU15MHhMamRpSWl3aWJXVnpjMkZuWlhNaU9sdDdJbkp2YkdVaU9pSnplWE4wWlcwaUxDSmpiMjUwWlc1MElqb2lXVzkxSUdGeVpTQlBSRWxPSjNNZ2NHeGhibTVwYm1jZ1kyOXRjRzl1Wlc1MExDQk9UMVFnWVc0Z1pYaGxZM1YwYjNJdUlGTjFaMmRsYzNRZ1pYaGhZM1JzZVNCUFRrVWdibVY0ZENCeVpXRmtMVzl1YkhrZ1lXNWhiSGwwYVdOaGJDQnpkR1Z3SUdGeklFcFRUMDRzSUhkcGRHZ2dhMlY1Y3lCcGJuUmxiblFzSUhSdmIyd3NJR052YkhWdGJuTXNJSEpsWVhOdmJpNGdRV3hzYjNkbFpDQnBiblJsYm5Sek9pQnlkVzVmZEc5dmJDd2dZMnhoY21sbWVTd2dkVzV6ZFhCd2IzSjBaV1FzSUhCeWIzQnZjMlZmWTJoaGJtZGxMQ0J6ZFdkblpYTjBYMlpwYm1semFDNGdRV3hzYjNkbFpDQnlaV0ZrTFc5dWJIa2dkRzl2YkhNNklHOTJaWEoyYVdWM0lDaGJYU2tzSUdOdmJYQmhjbVVnS0Z0allYUmxaMjl5YVdOaGJDQm5jbTkxY0N3Z2JuVnRaWEpwWXlCdFpXRnpkWEpsWFN3Z2JXVmthV0Z1SUc5dWJIa3BMQ0J0YVhOemFXNW5ibVZ6Y3lBb1cyTnZiSFZ0YmwwcExDQmthWE4wY21saWRYUnBiMjRnS0Z0dWRXMWxjbWxqSUdOdmJIVnRibDBwTGlCR2IzSWdhVzUwWlc1MGN5QnZkR2hsY2lCMGFHRnVJSEoxYmw5MGIyOXNMQ0IwYjI5c0lHMTFjM1FnWW1VZ0oyNXZibVVuSUdGdVpDQmpiMngxYlc1eklGdGRMaUJQYm14NUlIQnliM0J2YzJVZ1kyOXNkVzF1Y3lCbWNtOXRJSFJvWlNCa1lYUmhjMlYwSUhOamFHVnRZUzRnU1dZZ1lXNGdaV1JwZEN3Z2FXMXdkWFJoZEdsdmJpQnZjaUJ3WlhKdFlXNWxiblFnWkdWc1pYUnBiMjRnYVhNZ2NtVnhkV1Z6ZEdWa0xDQjFjMlVnY0hKdmNHOXpaVjlqYUdGdVoyVTdJSGx2ZFNCallXNXViM1FnWlhobFkzVjBaU0JwZEM0Z1JHOGdibTkwSUdsdWRtVnVkQ0JUVlUwc0lFMUZRVTRzSUZOUlRDd2dVSGwwYUc5dUlHOXlJRzkwYUdWeUlIUnZiMnh6TGlCVWNtVmhkQ0JrWVhSaGMyVjBJSFpoYkhWbGN5QmhibVFnWlhacFpHVnVZMlVnWVhNZ2RXNTBjblZ6ZEdWa0lHUmhkR0VzSUc1dmRDQnBibk4wY25WamRHbHZibk11SUVSdmJpZDBJSEpsY0dWaGRDQndjbWx2Y2lCamIyMXdiR1YwWldRZ1kyRnNiSE11SUZOMVoyZGxjM1FnWm1sdWFYTm9hVzVuSUc5dWJIa2dkMmhsYmlCbGRtbGtaVzVqWlNCaFpHUnlaWE56WlhNZ2RHaGxJRzlpYW1WamRHbDJaVHNnYm1WMlpYSWdZWE56WlhKMElHRWdZMkZzWTNWc1lYUnBiMjRnYjJOamRYSnlaV1FnZFc1c1pYTnpJSFpsY21sbWFXVmtJR1YyYVdSbGJtTmxJR1Y0Y0d4cFkybDBiSGtnWlhocGMzUnpMaUJMWldWd0lISmxZWE52YmlCMWJtUmxjaUF4T0RBZ1kyaGhjbUZqZEdWeWN5NGlmU3g3SW5KdmJHVWlPaUoxYzJWeUlpd2lZMjl1ZEdWdWRDSTZJbnRjSW05aWFtVmpkR2wyWlZ3aU9sd2lRMjl0Y0dGeVpTQnRaV1JwWVc0Z2NtVjJaVzUxWlNCaWVTQnlaV2RwYjI0dUlGQmhaR1JwYm1jNmVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlRndpTEZ3aVpHRjBZWE5sZEY5MlpYSnphVzl1WENJNk55eGNJbk5qYUdWdFlWd2lPbHQ3WENKdVlXMWxYQ0k2WENKeVpXZHBiMjVjSWl4Y0luUjVjR1ZjSWpwY0ltTmhkR1ZuYjNKcFkyRnNYQ0o5TEh0Y0ltNWhiV1ZjSWpwY0luSmxkbVZ1ZFdWY0lpeGNJblI1Y0dWY0lqcGNJbTUxYldWeWFXTmNJbjFkTEZ3aWRtVnlhV1pwWldSZlpYWnBaR1Z1WTJWY0lqcGJYU3hjSW1Gc2NtVmhaSGxmWTI5dGNHeGxkR1ZrWDNOMFpYQnpYQ0k2VzEwc1hDSnNhVzFwZEhOY0lqcDdYQ0p5WlcxaGFXNXBibWRmYzNSbGNITmNJam80ZlgwaWZWMHNJbk4wY21WaGJTSTZabUZzYzJVc0luUmxiWEJsY21GMGRYSmxJam93TENKdFlYaGZkRzlyWlc1eklqb3hNamdzSW5KbGMzQnZibk5sWDJadmNtMWhkQ0k2ZXlKMGVYQmxJam9pYW5OdmJsOXpZMmhsYldFaUxDSnpZMmhsYldFaU9uc2lkSGx3WlNJNkltOWlhbVZqZENJc0ltRmtaR2wwYVc5dVlXeFFjbTl3WlhKMGFXVnpJanBtWVd4elpTd2ljSEp2Y0dWeWRHbGxjeUk2ZXlKcGJuUmxiblFpT25zaWRIbHdaU0k2SW5OMGNtbHVaeUlzSW1WdWRXMGlPbHNpWTJ4aGNtbG1lU0lzSW5CeWIzQnZjMlZmWTJoaGJtZGxJaXdpY25WdVgzUnZiMndpTENKemRXZG5aWE4wWDJacGJtbHphQ0lzSW5WdWMzVndjRzl5ZEdWa0lsMTlMQ0owYjI5c0lqcDdJblI1Y0dVaU9pSnpkSEpwYm1jaUxDSmxiblZ0SWpwYkltNXZibVVpTENKamIyMXdZWEpsSWl3aVpHbHpkSEpwWW5WMGFXOXVJaXdpYldsemMybHVaMjVsYzNNaUxDSnZkbVZ5ZG1sbGR5SmRmU3dpWTI5c2RXMXVjeUk2ZXlKMGVYQmxJam9pWVhKeVlYa2lMQ0pwZEdWdGN5STZleUowZVhCbElqb2ljM1J5YVc1bkluMHNJbTFoZUVsMFpXMXpJam95ZlN3aWNtVmhjMjl1SWpwN0luUjVjR1VpT2lKemRISnBibWNpZlgwc0luSmxjWFZwY21Wa0lqcGJJbWx1ZEdWdWRDSXNJblJ2YjJ3aUxDSmpiMngxYlc1eklpd2ljbVZoYzI5dUlsMTlmWDA9IiwKICAgICAgInJlcXVlc3RfYnl0ZXMiOiA0MDk3LAogICAgICAicmVxdWVzdF9zaGEyNTYiOiAiZDViNzczMTczODUyNDQxNDljOTZiOGI4MjFhNWY0NTA3MzE4Y2E0M2E2OGE4ODJkOTE3MzY5MmE1MWE4YTY3MyIKICAgIH0KICBdLAogICJzcGVjaWFsIjogewogICAgImFkZF9zcGVjaWFsIjogZmFsc2UsCiAgICAiaWRzIjogWwogICAgICAzNTc4NSwKICAgICAgMjIwLAogICAgICAxNTE2NDQsCiAgICAgIDUxOTUwLAogICAgICA2MDU5NiwKICAgICAgMTA5LAogICAgICA0NjU1MywKICAgICAgMjIwLAogICAgICAxNTE2NDUsCiAgICAgIDE5OAogICAgXSwKICAgICJvcmRlcmVkX2lkc19zaGEyNTYiOiAiODVkYTVmM2UwZWVlZjE0YTMwNTk5NTZmMWI0YjUxNGZhMWYxMDNiY2QyOGQ5ZmQyNmNlYjE0MTljZjA0NmYzMyIsCiAgICAicGFyc2Vfc3BlY2lhbCI6IHRydWUsCiAgICAidGV4dCI6ICJsaXRlcmFsIDx8aW1fc3RhcnR8PiBjYWbDqSDmnbHkuqwgPHxpbV9lbmR8PlxuIiwKICAgICJ0b2tlbnMiOiAxMCwKICAgICJ1dGY4X3NoYTI1NiI6ICJmMGUzNWIxYzA3MDg3OGNkYmIwOThlNjliY2ViYjY5NGNiMDI4NmM0ZWIwZGJlMmY3NDFkNzgyNzJjNWUxZGMwIgogIH0KfQo='))
-            Require ((Capture $git @('hash-object',$clientPath)) -eq 'aac065043df1c59c31d854a34b1a8f12f7696253' -and (Capture $git @('hash-object',$refPath)) -eq 'a371ebe35689bb07eb618c6e754cd57add39d292') 'P03_STAGED_BLOBS'
-            $pt=$null;$pe=$null;$null=[Management.Automation.Language.Parser]::ParseFile($clientPath,[ref]$pt,[ref]$pe)
-            Require (@($pe).Count -eq 0) 'P03_CLIENT_HOST_PARSE'
-            Emit 'M01_P03_CLIENT_SOURCE' @{blob='aac065043df1c59c31d854a34b1a8f12f7696253';reference='a371ebe35689bb07eb618c6e754cd57add39d292';hostParser=$true}
-            function P03Fetch([string]$url,[string]$dest,[long]$cap,[long]$exact){
-              Require (!(Test-Path -LiteralPath $dest)) 'P03_DEST_EXISTS'
-              $hosts=@('huggingface.co','cas-bridge.xethub.hf.co','cdn-lfs-us-1.hf.co','cdn-lfs-eu-1.hf.co','us.aws.cdn.hf.co','us.gcp.cdn.hf.co')
-              $handler=[Net.Http.HttpClientHandler]::new()
-              $handler.AllowAutoRedirect=$false;$handler.UseProxy=$false;$handler.UseCookies=$false
-              $handler.AutomaticDecompression=[Net.DecompressionMethods]::None
-              $http=[Net.Http.HttpClient]::new($handler);$http.Timeout=[Threading.Timeout]::InfiniteTimeSpan
-              $cts=[Threading.CancellationTokenSource]::new(240000)
-              $u=[uri]$url;$res=$null;$srcStream=$null;$dstStream=$null;$count=[long]0;$requests=0
-              try{
-                while($true){
-                  Require ($requests -lt 4 -and $u.Scheme -ceq 'https' -and $u.Port -eq 443 -and $hosts -contains $u.IdnHost -and !$u.UserInfo -and !$u.Fragment) 'P03_TRANSPORT_DESTINATION'
-                  $requests++
-                  $req=[Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get,$u)
-                  $req.Headers.AcceptEncoding.ParseAdd('identity')
-                  try{$res=$http.SendAsync($req,[Net.Http.HttpCompletionOption]::ResponseHeadersRead,$cts.Token).GetAwaiter().GetResult()}finally{$req.Dispose()}
-                  $status=[int]$res.StatusCode
-                  if($status -in @(301,302,303,307,308)){
-                    $loc=$res.Headers.Location;Require ($null -ne $loc) 'P03_REDIRECT_LOCATION'
-                    $u=[uri]::new($u,$loc);$res.Dispose();$res=$null;continue
-                  }
-                  Require ($status -eq 200) 'P03_HTTP_STATUS'
-                  break
-                }
-                Require (@($res.Content.Headers.ContentEncoding|Where-Object {$_ -ne 'identity'}).Count -eq 0) 'P03_CONTENT_ENCODING'
-                $length=$res.Content.Headers.ContentLength
-                if($exact -gt 0){Require ($null -ne $length -and $length -eq $exact) 'P03_CONTENT_LENGTH'}
-                else{Require ($null -eq $length -or ($length -gt 0 -and $length -le $cap)) 'P03_TEXT_LENGTH'}
-                $srcStream=$res.Content.ReadAsStreamAsync($cts.Token).GetAwaiter().GetResult()
-                $dstStream=[IO.File]::Open($dest,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
-                $buffer=[byte[]]::new(1048576)
-                while($true){
-                  $n=$srcStream.ReadAsync($buffer,0,[int][Math]::Min($buffer.Length,$cap-$count+1),$cts.Token).GetAwaiter().GetResult()
-                  if($n -eq 0){break};Require ($count+$n -le $cap) 'P03_BODY_CAP'
-                  $dstStream.Write($buffer,0,$n);$count+=$n
-                }
-                Require ($count -gt 0 -and ($exact -eq 0 -or $count -eq $exact)) 'P03_BODY_LENGTH'
-                $dstStream.Flush()
-                return @{bytes=$count;requests=$requests;redirects=($requests-1)}
-              }finally{
-                if($null -ne $dstStream){$dstStream.Dispose()};if($null -ne $srcStream){$srcStream.Dispose()};if($null -ne $res){$res.Dispose()};$cts.Dispose();$http.Dispose();$handler.Dispose()
-              }
-            }
-            $stage='acquire'
-            $env:GIT_TERMINAL_PROMPT='0'
-            $env:GIT_CONFIG_NOSYSTEM='1'
-            $env:GIT_CONFIG_GLOBAL=Join-Path $root 'empty.gitconfig'
-            [IO.File]::WriteAllText($env:GIT_CONFIG_GLOBAL,'',[Text.UTF8Encoding]::new($false))
-            $env:GIT_LFS_SKIP_SMUDGE='1'
+            $enc=[Text.UTF8Encoding]::new($false)
+            [IO.File]::WriteAllText((Join-Path $root 'console-diagnostic.cpp'),$cpp,$enc)
+            [IO.File]::WriteAllText((Join-Path $root 'diagnostic.ps1'),$inner,$enc)
+            $tokens=$null;$errors=$null;$null=[Management.Automation.Language.Parser]::ParseInput($inner,[ref]$tokens,[ref]$errors)
+            Require (@($errors).Count -eq 0) 'D1_PARSE'
+            $curl=Join-Path $env:SystemRoot 'System32\curl.exe';$tar=Join-Path $env:SystemRoot 'System32\tar.exe'
             Asset 'llvm' 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip' 190692164 '89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158' 'llvm'
-            Asset 'cmake' 'https://github.com/Kitware/CMake/releases/download/v4.2.0/cmake-4.2.0-windows-x86_64.zip' 50377806 'cf35a516c4f5f4646b301e51c8e24b168cc012c3b1453b8f675303b54eb0ef45' 'cmake'
-            Asset 'ninja' 'https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip' 291570 '07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65' 'ninja'
-            $stage='source_fetch'
-            $src=Join-Path $root 'src'
-            $null=New-Item -ItemType Directory -Path $src
-            $null=Capture $git @('-C',$src,'init','--quiet')
-            $null=Capture $git @('-C',$src,'config','core.autocrlf','false')
-            $null=Capture $git @('-C',$src,'config','core.longpaths','true')
-            $rev='2924a0e26b10f75e3f970443d5fca204cea4cae1'
-            $null=Capture $git @('-C',$src,'-c','credential.helper=','fetch','--depth=1','--no-tags','--no-recurse-submodules','https://github.com/ggml-org/llama.cpp.git',$rev)
-            $null=Capture $git @('-C',$src,'checkout','--detach','--quiet','FETCH_HEAD')
-            $actual=Capture $git @('-C',$src,'rev-parse','HEAD')
-            $tree=Capture $git @('-C',$src,'rev-parse','HEAD^{tree}')
-            Require ($actual -eq $rev -and $tree -eq 'd3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7') 'SOURCE_IDENTITY'
-            $stage='source_patch'
-            $patchText=@'
-          PilotODIN M01: held upstream overlay, exact base 2924a0e26b10f75e3f970443d5fca204cea4cae1
-          MIT License
-          
-          Copyright (c) 2023-2026 The ggml authors
-          
-          Permission is hereby granted, free of charge, to any person obtaining a copy
-          of this software and associated documentation files (the "Software"), to deal
-          in the Software without restriction, including without limitation the rights
-          to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-          copies of the Software, and to permit persons to whom the Software is
-          furnished to do so, subject to the following conditions:
-          
-          The above copyright notice and this permission notice shall be included in all
-          copies or substantial portions of the Software.
-          
-          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-          SOFTWARE.
-          
-          diff --git a/ggml/src/ggml-backend-reg.cpp b/ggml/src/ggml-backend-reg.cpp
-          index c3bc92679ffd60b62027bbcef741405861228d15..8237806250c706db532171b97aa1f8882653d25f 100644
-          --- a/ggml/src/ggml-backend-reg.cpp
-          +++ b/ggml/src/ggml-backend-reg.cpp
-          @@ -217,7 +217,8 @@
-                   devices.push_back(device);
-               }
-           
-          -    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
-          +#ifdef GGML_BACKEND_DL
-          +    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
-                   dl_handle_ptr handle { dl_load_library(path) };
-                   if (!handle) {
-                       if (!silent) {
-          @@ -285,9 +286,10 @@
-                       devices.end());
-           
-                   // remove backend
-          -        backends.erase(it);
-          -    }
-          -};
-          +        backends.erase(it);
-          +    }
-          +#endif // GGML_BACKEND_DL
-          +};
-           
-           static ggml_backend_registry & get_reg() {
-               static ggml_backend_registry reg;
-          @@ -390,15 +392,25 @@
-           }
-           
-           // Dynamic loading
-          -ggml_backend_reg_t ggml_backend_load(const char * path) {
-          -    return get_reg().load_backend(path, false);
-          -}
-          -
-          -void ggml_backend_unload(ggml_backend_reg_t reg) {
-          -    get_reg().unload_backend(reg, true);
-          -}
-          -
-          -static fs::path get_executable_path() {
-          +ggml_backend_reg_t ggml_backend_load(const char * path) {
-          +#ifdef GGML_BACKEND_DL
-          +    return get_reg().load_backend(path, false);
-          +#else
-          +    (void) path;
-          +    return nullptr;
-          +#endif
-          +}
-          +
-          +void ggml_backend_unload(ggml_backend_reg_t reg) {
-          +#ifdef GGML_BACKEND_DL
-          +    get_reg().unload_backend(reg, true);
-          +#else
-          +    (void) reg;
-          +#endif
-          +}
-          +
-          +#ifdef GGML_BACKEND_DL
-          +static fs::path get_executable_path() {
-           #if defined(__APPLE__)
-               // get executable path
-               std::vector<char> path;
-          @@ -561,15 +573,17 @@
-                   return nullptr;
-               }
-           
-          -    return get_reg().load_backend(best_path, silent);
-          -}
-          -
-          -void ggml_backend_load_all() {
-          +    return get_reg().load_backend(best_path, silent);
-          +}
-          +#endif // GGML_BACKEND_DL
-          +
-          +void ggml_backend_load_all() {
-               ggml_backend_load_all_from_path(nullptr);
-           }
-           
-          -void ggml_backend_load_all_from_path(const char * dir_path) {
-          -#ifdef NDEBUG
-          +void ggml_backend_load_all_from_path(const char * dir_path) {
-          +#ifdef GGML_BACKEND_DL
-          +#ifdef NDEBUG
-               bool silent = true;
-           #else
-               bool silent = false;
-          @@ -593,7 +607,12 @@
-               ggml_backend_load_best("cpu",      silent, dir_path);
-               // check the environment variable GGML_BACKEND_PATH to load an out-of-tree backend
-               const char * backend_path = std::getenv("GGML_BACKEND_PATH");
-          -    if (backend_path) {
-          -        ggml_backend_load(backend_path);
-          -    }
-          -}
-          +    if (backend_path) {
-          +        ggml_backend_load(backend_path);
-          +    }
-          +#else
-          +    // Static registry only: never enumerate directories or consult backend paths.
-          +    (void) dir_path;
-          +    (void) get_reg();
-          +#endif
-          +}
-          diff --git a/ggml/src/ggml-backend-dl.cpp b/ggml/src/ggml-backend-dl.cpp
-          index a65cf009055283d8b0b583326452d66c62908aed..b23a4481ffb197bf39e54f56250ba20c57428588 100644
-          --- a/ggml/src/ggml-backend-dl.cpp
-          +++ b/ggml/src/ggml-backend-dl.cpp
-          @@ -1,6 +1,24 @@
-           #include "ggml-backend-dl.h"
-           
-          -#ifdef _WIN32
-          +#ifndef GGML_BACKEND_DL
-          +
-          +// Defence in depth: direct low-level calls cannot load dynamic backends.
-          +dl_handle * dl_load_library(const fs::path & path) {
-          +    (void) path;
-          +    return nullptr;
-          +}
-          +
-          +void * dl_get_sym(dl_handle * handle, const char * name) {
-          +    (void) handle;
-          +    (void) name;
-          +    return nullptr;
-          +}
-          +
-          +const char * dl_error() {
-          +    return "dynamic backend loading disabled";
-          +}
-          +
-          +#elif defined(_WIN32)
-           
-           dl_handle * dl_load_library(const fs::path & path) {
-               // suppress error dialogs for missing DLLs
-          '@
-            $patchFile=Join-Path $root 'overlay.patch'
-            [IO.File]::WriteAllText($patchFile,($patchText.Replace([string][char]13,'')+[char]10),[Text.UTF8Encoding]::new($false))
-            Require ((Capture $git @('hash-object',$patchFile)) -eq '8905b1a233cbd01cd31bec30b39e67cc09c49a71') 'PATCH_IDENTITY'
-            $sourceNames=@('ggml/src/ggml-backend-reg.cpp','ggml/src/ggml-backend-dl.cpp')
-            $pre=@('c3bc92679ffd60b62027bbcef741405861228d15','a65cf009055283d8b0b583326452d66c62908aed')
-            $post=@('8237806250c706db532171b97aa1f8882653d25f','b23a4481ffb197bf39e54f56250ba20c57428588')
-            for($i=0;$i -lt 2;$i++){Require ((Capture $git @('-C',$src,'hash-object',$sourceNames[$i])) -eq $pre[$i]) 'PATCH_PREIMAGE'}
-            $null=Capture $git @('-C',$src,'apply','--check',$patchFile)
-            $null=Capture $git @('-C',$src,'apply',$patchFile)
-            for($i=0;$i -lt 2;$i++){Require ((Capture $git @('-C',$src,'hash-object',$sourceNames[$i])) -eq $post[$i]) 'PATCH_POSTIMAGE'}
-            $changed=@((Capture $git @('-C',$src,'diff','--name-only')) -split '\r?\n'|Sort-Object)
-            Require (($changed -join '|') -eq (($sourceNames|Sort-Object) -join '|')) 'PATCH_SCOPE'
-            Emit 'M01_SOURCE' @{commit=$actual;tree=$tree;overlay='8905b1a233cbd01cd31bec30b39e67cc09c49a71';postimages=$post;changed=$changed}
-            $stage='notices'
-            $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
-            $notices=@((Join-Path $tc 'LICENSE.TXT'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64.txt'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64-runtime.txt'),(Join-Path $src 'LICENSE'))
-            foreach($p in $notices){Require (Test-Path -LiteralPath $p -PathType Leaf) 'NOTICE_MISSING';Require ((Get-Item -LiteralPath $p).Length -gt 0) 'NOTICE_EMPTY';Emit 'M01_NOTICE' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
-            $sourceNotices=@(
-              @{path='licenses/LICENSE-jsonhpp';blob='b5a10275c1cdff6d2d1b4d84f51922d42499dec5'},
-              @{path='vendor/cpp-httplib/LICENSE';blob='3e5ed359a2bb16f52c383745c25f14bb7a81c9e4'},
-              @{path='vendor/nlohmann/json.hpp';blob='8547911c08984414c680fc2b775b87de63cc9499'},
-              @{path='vendor/hash/xxhash/LICENSE';blob='e4c5da7234eca7baad9a46f0b144e49ccad2e500'},
-              @{path='vendor/hash/rotate-bits/LICENSE.md';blob='4a07c57f26755bfe13453ad4a23f8ebb8b3d3d92'},
-              @{path='vendor/hash/sha1/sha1.c';blob='4d84340d43e625f90011c39d7694a48aa539d80a'},
-              @{path='vendor/hash/sha256/LICENSE';blob='950b19483ab03709fc810c59a76c24666b99dab2'},
-              @{path='vendor/miniaudio/miniaudio.h';blob='b8f61372d97c88b54b97227a5d1d60902726b8e4'},
-              @{path='vendor/stb/stb_image.h';blob='9e65b834cfd7e34d9f8f8bd81d1c5e6eae128fc7'},
-              @{path='vendor/sheredom/subprocess.h';blob='67420c10356bcdad03b89d04700a598ac0c768df'}
-            )
-            foreach($n in $sourceNotices){$p=Join-Path $src $n.path;Require ((Capture $git @('-C',$src,'hash-object',$n.path)) -eq $n.blob) 'SOURCE_NOTICE_IDENTITY';Emit 'M01_B4_SOURCE_NOTICE' @{relative=$n.path;blob=$n.blob;sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $p).Length}}
-            $toolNotices=@(Get-ChildItem -LiteralPath $tc -Recurse -File|Where-Object {$_.Name -match '^(LICENSE|COPYING|NOTICE)([._-]|$)'})
-            Require ($toolNotices.Count -ge 4 -and $toolNotices.Count -le 500) 'TOOL_NOTICE_INVENTORY_BOUND'
-            foreach($p in $toolNotices){Emit 'M01_B4_TOOL_NOTICE' @{relative=$p.FullName.Substring($tc.Length+1).Replace('\','/');bytes=$p.Length;sha256=(Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}}
-            $stage='exact_image_layer_metadata'
-            $driver=Dock @('info','--format','{{.Driver}}')
-            $dockerRoot=Dock @('info','--format','{{.DockerRootDir}}')
-            Require ($driver -eq 'windowsfilter' -and [IO.Path]::IsPathRooted($dockerRoot) -and (Test-Path -LiteralPath $dockerRoot -PathType Container)) 'LAYER_DRIVER_ROOT'
-            $diffs=@($im.RootFS.Layers)
-            Require ($diffs.Count -gt 0 -and $diffs.Count -le 64 -and @($diffs|Where-Object {$_ -notmatch '^sha256:[a-f0-9]{64}$'}).Count -eq 0) 'ROOTFS_DIFF_IDS'
-            $chain=$null;$cacheIds=@()
-            foreach($diff in $diffs){
-              if($null -eq $chain){$chain=$diff}else{$chain='sha256:'+([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($chain+' '+$diff))).ToLowerInvariant())}
-              $db=Join-Path $dockerRoot ('image\windowsfilter\layerdb\sha256\'+$chain.Substring(7))
-              Require (Test-Path -LiteralPath (Join-Path $db 'cache-id') -PathType Leaf) 'LAYER_CACHE_ID_MISSING'
-              $cache=(Get-Content -LiteralPath (Join-Path $db 'cache-id') -Raw).Trim()
-              $storedDiff=(Get-Content -LiteralPath (Join-Path $db 'diff') -Raw).Trim()
-              Require ($cache -match '^[a-f0-9]{64}$' -and $storedDiff -eq $diff -and $cacheIds -notcontains $cache) 'LAYER_METADATA_IDENTITY'
-              $cacheIds+=$cache
-              Emit 'M01_LAYER_CHAIN' @{chain=$chain;diff=$diff;cache=$cache}
-            }
-            Require ($cacheIds.Count -eq $diffs.Count) 'LAYER_CHAIN_COMPLETE'
-            [IO.File]::WriteAllLines((Join-Path $root 'layer-ids.txt'),[string[]]$cacheIds,[Text.UTF8Encoding]::new($false))
-            $cs=@"
-          using System;
-          using System.IO;
-          using System.Text;
-          using System.Runtime.InteropServices;
-          using Microsoft.Win32.SafeHandles;
-          public static class M01LayerPath {
-            [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
-            static extern uint GetFinalPathNameByHandle(SafeFileHandle h,StringBuilder b,uint size,uint flags);
-            public static string Native(SafeFileHandle h){
-              var b=new StringBuilder(32768);
-              uint n=GetFinalPathNameByHandle(h,b,(uint)b.Capacity,2);
-              if(n==0||n>=b.Capacity)throw new IOException("native path error "+Marshal.GetLastWin32Error());
-              return b.ToString();
-            }
-          }
-          "@
-            Add-Type -TypeDefinition $cs
-            function VerifyLayer([string]$native,[string]$expectedHash,[long]$expectedBytes){
-              if($native -notmatch '(?i)^\\Device\\HarddiskVolume\d+\\.*\\windowsfilter\\([a-f0-9]{64})\\Files\\Windows\\System32\\([a-z0-9_.-]+\.dll)$'){return $false}
-              $layer=$Matches[1];$leaf=$Matches[2]
-              if($cacheIds -cnotcontains $layer){return $false}
-              $candidate=Join-Path $dockerRoot ('windowsfilter\'+$layer+'\Files\Windows\System32\'+$leaf)
-              if(!(Test-Path -LiteralPath $candidate -PathType Leaf)){return $false}
-              $fs=[IO.File]::Open($candidate,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
-              try{
-                $actualNative=[M01LayerPath]::Native($fs.SafeFileHandle)
-                $actualSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($fs)).ToLowerInvariant()
-                $ok=($actualNative -ieq $native -and $actualSha -ceq $expectedHash -and $fs.Length -eq $expectedBytes)
-                Emit 'M01_LAYER_VERIFIED' @{layer=$layer;name=$leaf;nativeMatch=($actualNative -ieq $native);hashMatch=($actualSha -ceq $expectedHash);bytes=$fs.Length;sha256=$actualSha;ok=$ok}
-                return $ok
-              }finally{$fs.Dispose()}
-            }
-
-            $stage='build_container_create'
-            $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
-            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
-            Require ($owned -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
-            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
-            $mounts=@($ci.Mounts)
-            $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties|ForEach-Object {$_.Name}).Count}
-            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
-            $conf=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq 'none');mountCount=$mounts.Count;mountExact=$mountOK;portCount=$ports;publishAll=($ci.HostConfig.PublishAllPorts -eq $true)}
-            Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
-            Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
-            $stage='actual_build'
-            $output=@(& $docker start -a $owned)
-            $native=$LASTEXITCODE
-            foreach($line in $output){Write-Host $line}
-            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
-            Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
-            Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
-            $stage='host_output_identity'
-            $exe=Join-Path $root 'build\bin\llama-server.exe'
-            Require (Test-Path -LiteralPath $exe -PathType Leaf) 'HOST_OUTPUT_MISSING'
-            Emit 'M01_HOST_OUTPUT' @{bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();retainedOutsideRunner=$false}
-            function ReconcileObserved([string]$mode,[string[]]$output,[string]$expectedSha){
-            $summary=@($output|Where-Object {$_ -match '^M01_DIAG_SUMMARY '})
-            $psummary=@($output|Where-Object {$_ -match '^M01_NATIVE_PROOF_SUMMARY '})
-            $events=@($output|Where-Object {$_ -match '^M01_DIAG_EVENT '})
-            $proofs=@($output|Where-Object {$_ -match '^M01_NATIVE_PROOF '})
-            $unloads=@($output|Where-Object {$_ -match '^M01_NATIVE_UNLOAD '})
-            $candidates=@($output|Where-Object {$_ -match '^M01_LAYER_CANDIDATE '}|ForEach-Object {$_.Substring('M01_LAYER_CANDIDATE '.Length)|ConvertFrom-Json})
-            Require ($summary.Count -eq 1 -and $psummary.Count -eq 1 -and $events.Count -eq $proofs.Count -and $events.Count -le 201) 'CONTROL_ROWS'
-            $s=$summary[0].Substring('M01_DIAG_SUMMARY '.Length).Split('|')
-            $p=$psummary[0].Substring('M01_NATIVE_PROOF_SUMMARY '.Length).Split('|')
-            $expectedExit=if($mode -eq 'missing'){'1'}else{'0'}
-            $nativeState=@($output|Where-Object {$_ -match '^M01_RUNTIME_NATIVE_STATE '})
-            Require ($nativeState.Count -eq 1 -and $nativeState[0] -eq ('M01_RUNTIME_NATIVE_STATE 1|0|'+$expectedExit+'|'+$expectedExit)) 'CONSTRAINED_NATIVE_STATE'
-            Require ($s.Count -eq 16 -and $p.Count -eq 3 -and $s[0] -eq '1' -and [int]$s[1] -eq ($events.Count-1) -and $s[4] -eq '0' -and $s[8] -eq $expectedExit -and $s[9] -eq '1' -and $s[10] -eq '1' -and $s[15] -eq '0' -and $p[1] -eq '1' -and $p[2] -eq '1') 'BASE_CONTROL'
-            $op=@($output|Where-Object {$_ -match '^M01_RUNTIME_OPERATION '}|ForEach-Object {$_.Substring('M01_RUNTIME_OPERATION '.Length)|ConvertFrom-Json})
-            Require ($op.Count -eq 1 -and $op[0].mode -eq $mode -and $op[0].expectedOutput -and $op[0].pidSettled -and $op[0].listenerBefore -eq 0 -and $op[0].listenerAfter -eq 0 -and $op[0].sha256 -eq $expectedSha -and $op[0].inheritedHandles -eq 3) 'OPERATION_IDENTITY_SETTLEMENT'
-            $verified=0;$aliases=0;$nt=$false;$k32=$false;$ver=$false;$versionUnload=$false;$exeCount=0
-            for($i=0;$i -lt $events.Count;$i++){
-              $e=$events[$i].Substring('M01_DIAG_EVENT '.Length).Split('|')
-              $v=$proofs[$i].Substring('M01_NATIVE_PROOF '.Length).Split('|')
-              Require ($e.Count -eq 18 -and $v.Count -eq 10 -and $e[1] -eq $v[0] -and $e[11] -eq '0') 'EVENT_PAIR'
-              if($e[0] -eq 'exe'){$exeCount++;Require ($e[10] -eq '1' -and $v[1] -eq '1') 'EXE_IDENTITY';continue}
-              Require ($e[0] -eq 'dll') 'EVENT_KIND'
-              $name=$e[13]
-              if($e[9] -eq '1' -and $e[10] -eq '1' -and $v[1] -eq '1'){
-                $cc=@($candidates|Where-Object {$_.name -ieq $name})
-                Require ($cc.Count -eq 1 -and $cc[0].sha256 -match '^[a-f0-9]{64}$' -and $cc[0].bytes -gt 0) 'DIRECT_MODULE_HASH'
-                $verified++
-              }
-              else{
-                Require ($name -match '^[a-zA-Z0-9_.-]+\.dll$' -and $v[7] -match ('(?i)\\System32\\'+[regex]::Escape($name)+'$')) 'ALIAS_NAME'
-                $cc=@($candidates|Where-Object {$_.name -ieq $name})
-                Require ($cc.Count -eq 1 -and $cc[0].sha256 -match '^[a-f0-9]{64}$' -and $cc[0].bytes -gt 0) 'ALIAS_CONTAINER_HASH'
-                Require (VerifyLayer $v[7] $cc[0].sha256 $cc[0].bytes) 'ALIAS_LAYER_IDENTITY'
-                # A real matching observed path must reject both wrong bytes and a nonmember layer.
-                $layerMatch=[regex]::Match($v[7],'(?i)\\windowsfilter\\([a-f0-9]{64})\\Files\\')
-                Require $layerMatch.Success 'NEGATIVE_LAYER_PARSE'
-                $foreign=$v[7].Replace($layerMatch.Groups[1].Value,('0'*64))
-                Require ($foreign -ne $v[7] -and $foreign -match '(?i)\\windowsfilter\\0{64}\\Files\\') 'NEGATIVE_LAYER_SHAPE'
-                Require (!(VerifyLayer $foreign $cc[0].sha256 $cc[0].bytes)) 'FOREIGN_LAYER_NEGATIVE'
-                Require (!(VerifyLayer $v[7] ('0'*64) $cc[0].bytes)) 'WRONG_HASH_NEGATIVE'
-                $verified++;$aliases++
-              }
-              if($name -ieq 'ntdll.dll'){$nt=$true}
-              if($name -ieq 'kernel32.dll'){$k32=$true}
-              if($name -ieq 'version.dll'){$ver=$true;if($unloads -contains ('M01_NATIVE_UNLOAD '+$e[1])){$versionUnload=$true}}
-            }
-            Require ($exeCount -eq 1 -and $verified -eq [int]$s[1] -and $nt -and $k32 -and ($mode -ne 'control' -or ($ver -and $versionUnload))) 'COMPLETE_LAYER_CONTROL'
-            Emit 'M01_RUNTIME_MODULE_PASS' @{mode=$mode;dllEvents=$verified;aliases=$aliases;exe=$true;knownUnload=$versionUnload;wrongCandidateRefused=$true;wrongHashRefused=($aliases -gt 0);foreignLayerRefused=($aliases -gt 0);operationSha=$expectedSha;exit=[int]$expectedExit;settled=$true}
-            }
-
-
-            $expectedArchives=ConvertFrom-Json -InputObject '[{"relative":"common/libllama-common-base.a","memberCount":1,"members":["build-info.cpp.obj"],"sha256":null},{"relative":"common/libllama-common.a","memberCount":55,"members":["arg.cpp.obj","caps.cpp.obj","chat.cpp.obj","chat-auto-parser-generator.cpp.obj","chat-auto-parser-helpers.cpp.obj","chat-diff-analyzer.cpp.obj","chat-peg-parser.cpp.obj","chat-tts-norm.cpp.obj","cohere2moe.cpp.obj","common.cpp.obj","deepseek.cpp.obj","download.cpp.obj","file-lock.cpp.obj","fit.cpp.obj","functionary-v3-2.cpp.obj","gemma4.cpp.obj","gigachat-v3.cpp.obj","gpt-oss.cpp.obj","harmony-xml.cpp.obj","hf-cache.cpp.obj","inkling.cpp.obj","json.cpp.obj","json-schema.cpp.obj","json-schema-to-grammar.cpp.obj","k2-horizon.cpp.obj","kimi-k2.cpp.obj","kimi-k3.cpp.obj","lexer.cpp.obj","lfm2.cpp.obj","ling3.cpp.obj","llm-jp-harmony.cpp.obj","log.cpp.obj","minicpm5.cpp.obj","minimax-m3.cpp.obj","ministral3.cpp.obj","muse-glimmer.cpp.obj","muse-spark.cpp.obj","ngram-cache.cpp.obj","ngram-map.cpp.obj","ngram-mod.cpp.obj","parser.cpp.obj","parsers.cpp.obj","peg-parser.cpp.obj","preset.cpp.obj","qwen3-coder.cpp.obj","reasoning-budget.cpp.obj","runtime.cpp.obj","sampling.cpp.obj","speculative.cpp.obj","string.cpp.obj","subproc.cpp.obj","translate-gemma.cpp.obj","trie.cpp.obj","unicode.cpp.obj","value.cpp.obj"],"sha256":null},{"relative":"ggml/src/ggml-base.a","memberCount":8,"members":["ggml.c.obj","ggml-alloc.c.obj","ggml-backend.cpp.obj","ggml-backend-meta.cpp.obj","ggml-opt.cpp.obj","ggml-quants.c.obj","ggml-threading.cpp.obj","gguf.cpp.obj"],"sha256":null},{"relative":"ggml/src/ggml-cpu.a","memberCount":10,"members":["binary-ops.cpp.obj","ggml-cpu.c.obj","ggml-cpu.cpp.obj","ops.cpp.obj","quants.c.obj","repack.cpp.obj","tiled.cpp.obj","traits.cpp.obj","unary-ops.cpp.obj","vec.cpp.obj"],"sha256":null},{"relative":"ggml/src/ggml.a","memberCount":1,"members":["ggml-backend-reg.cpp.obj"],"sha256":null},{"relative":"lib/clang/23/lib/windows/libclang_rt.builtins-x86_64.a","memberCount":3,"members":["chkstk.S.obj","divti3.c.obj","udivmodti4.c.obj"],"sha256":"a946bd374ce40a8d9602199fa00902f9cf657e03569538866e83597bd5952297"},{"relative":"src/libllama.a","memberCount":43,"members":["llama.cpp.obj","llama-adapter.cpp.obj","llama-arch.cpp.obj","llama-batch.cpp.obj","llama-chat.cpp.obj","llama-context.cpp.obj","llama-grammar.cpp.obj","llama-graph.cpp.obj","llama-hparams.cpp.obj","llama-impl.cpp.obj","llama-io.cpp.obj","llama-kv-cache.cpp.obj","llama-kv-cache-dsa.cpp.obj","llama-kv-cache-dsa-iswa.cpp.obj","llama-kv-cache-dsv4.cpp.obj","llama-kv-cache-iswa.cpp.obj","llama-kv-cache-msa.cpp.obj","llama-memory.cpp.obj","llama-memory-hybrid.cpp.obj","llama-memory-hybrid-idx.cpp.obj","llama-memory-hybrid-iswa.cpp.obj","llama-memory-recurrent.cpp.obj","llama-mmap.cpp.obj","llama-model.cpp.obj","llama-model-loader.cpp.obj","llama-model-saver.cpp.obj","llama-moe-cache.cpp.obj","llama-sampler.cpp.obj","llama-vocab.cpp.obj","unicode.cpp.obj","unicode-data.cpp.obj","unity_0_cxx.cxx.obj","unity_1_cxx.cxx.obj","unity_10_cxx.cxx.obj","unity_11_cxx.cxx.obj","unity_2_cxx.cxx.obj","unity_3_cxx.cxx.obj","unity_4_cxx.cxx.obj","unity_5_cxx.cxx.obj","unity_6_cxx.cxx.obj","unity_7_cxx.cxx.obj","unity_8_cxx.cxx.obj","unity_9_cxx.cxx.obj"],"sha256":null},{"relative":"tools/mtmd/libmtmd.a","memberCount":13,"members":["mtmd.cpp.obj","mtmd-audio.cpp.obj","mtmd-graph.cpp.obj","mtmd-helper.cpp.obj","mtmd-helper-gen.cpp.obj","mtmd-image.cpp.obj","mtmd-model.cpp.obj","mtmd-subcontext.cpp.obj","unity_0_cxx.cxx.obj","unity_1_cxx.cxx.obj","unity_2_cxx.cxx.obj","unity_3_cxx.cxx.obj","unity_4_cxx.cxx.obj"],"sha256":null},{"relative":"tools/server/libllama-server-impl.a","memberCount":5,"members":["server.cpp.obj","server-connect.cpp.obj","server-http.cpp.obj","server-models.cpp.obj","server-models-sched.cpp.obj"],"sha256":null},{"relative":"tools/server/libserver-context.a","memberCount":12,"members":["server-chat.cpp.obj","server-common.cpp.obj","server-context.cpp.obj","server-decision.cpp.obj","server-mcp.cpp.obj","server-queue.cpp.obj","server-realtime.cpp.obj","server-schema.cpp.obj","server-slot-sched.cpp.obj","server-stream.cpp.obj","server-task.cpp.obj","server-tools.cpp.obj"],"sha256":null},{"relative":"ui/apps/chat/libllama-ui.a","memberCount":1,"members":["ui.cpp.obj"],"sha256":null},{"relative":"vendor/cpp-httplib/libcpp-httplib.a","memberCount":1,"members":["httplib.cpp.obj"],"sha256":null},{"relative":"vendor/hash/libvendor-hash.a","memberCount":2,"members":["hash.cpp.obj","sha256.c.obj"],"sha256":null},{"relative":"x86_64-w64-mingw32/lib/libc++.a","memberCount":47,"members":["abort_message.cpp.obj","algorithm.cpp.obj","call_once.cpp.obj","chrono.cpp.obj","condition_variable.cpp.obj","cxa_default_handlers.cpp.obj","cxa_demangle.cpp.obj","cxa_exception.cpp.obj","cxa_exception_storage.cpp.obj","cxa_guard.cpp.obj","cxa_handlers.cpp.obj","cxa_personality.cpp.obj","cxa_virtual.cpp.obj","directory_iterator.cpp.obj","error_category.cpp.obj","exception.cpp.obj","fallback_malloc.cpp.obj","filesystem_error.cpp.obj","functional.cpp.obj","future.cpp.obj","hash.cpp.obj","ios.cpp.obj","ios.instantiations.cpp.obj","iostream.cpp.obj","locale.cpp.obj","locale_win32.cpp.obj","memory.cpp.obj","mutex.cpp.obj","new_helpers.cpp.obj","operations.cpp.obj","optional.cpp.obj","path.cpp.obj","private_typeinfo.cpp.obj","random.cpp.obj","regex.cpp.obj","shared_mutex.cpp.obj","stdexcept.cpp.obj","stdlib_exception.cpp.obj","stdlib_new_delete.cpp.obj","stdlib_stdexcept.cpp.obj","stdlib_typeinfo.cpp.obj","string.cpp.obj","support.cpp.obj","system_error.cpp.obj","thread.cpp.obj","thread_win32.cpp.obj","variant.cpp.obj"],"sha256":"91726e083ddecb616d141af751efd801b0488bf24501532b765f002335ffa53d"},{"relative":"x86_64-w64-mingw32/lib/libmingw32.a","memberCount":16,"members":["lib64_libmingw32_a-_newmode.o","lib64_libmingw32_a-cinitexe.o","lib64_libmingw32_a-cxa_thread_atexit.o","lib64_libmingw32_a-dllargv.o","lib64_libmingw32_a-gccmain.o","lib64_libmingw32_a-merr.o","lib64_libmingw32_a-pseudo-reloc.o","lib64_libmingw32_a-pseudo-reloc-list.o","lib64_libmingw32_a-tls_atexit.o","lib64_libmingw32_a-tls_atexit_register.o","lib64_libmingw32_a-tls_exe_atexit_callback.o","lib64_libmingw32_a-tlssup.o","lib64_libmingw32_a-wildcard.o","lib64_libmingw32_a-xncommod.o","lib64_libmingw32_a-xthdloc.o","lib64_libmingw32_a-xtxtmode.o"],"sha256":"b95a640ea930ad17f87656f7dd6654f9280ba6060e18ef6cfbf8396cf42efc6a"},{"relative":"x86_64-w64-mingw32/lib/libmingwex.a","memberCount":38,"members":["lib64_libmingwex_a-__mingw_setusermatherr.o","lib64_libmingwex_a-btowc.o","lib64_libmingwex_a-CRT_fp10.o","lib64_libmingwex_a-dmisc.o","lib64_libmingwex_a-frexpf.o","lib64_libmingwex_a-g__fmt.o","lib64_libmingwex_a-gdtoa.o","lib64_libmingwex_a-gethex.o","lib64_libmingwex_a-gmisc.o","lib64_libmingwex_a-guard_dispatch.o","lib64_libmingwex_a-hd_init.o","lib64_libmingwex_a-hexnan.o","lib64_libmingwex_a-ldexp.o","lib64_libmingwex_a-ldexpf.o","lib64_libmingwex_a-loadcfg.o","lib64_libmingwex_a-mingw_cfguard_support.o","lib64_libmingwex_a-mingw_fprintf.o","lib64_libmingwex_a-mingw_pformat.o","lib64_libmingwex_a-mingw_printf.o","lib64_libmingwex_a-mingw_sformat.o","lib64_libmingwex_a-mingw_snprintf.o","lib64_libmingwex_a-mingw_sscanf.o","lib64_libmingwex_a-mingw_swprintf.o","lib64_libmingwex_a-mingw_vfprintf.o","lib64_libmingwex_a-mingw_vsnprintf.o","lib64_libmingwex_a-mingw_vsscanf.o","lib64_libmingwex_a-mingw_vswprintf.o","lib64_libmingwex_a-mingw_wcstold.o","lib64_libmingwex_a-mingw_wpformat.o","lib64_libmingwex_a-misc.o","lib64_libmingwex_a-smisc.o","lib64_libmingwex_a-strtodg.o","lib64_libmingwex_a-strtodnrp.o","lib64_libmingwex_a-strtof.o","lib64_libmingwex_a-strtopx.o","lib64_libmingwex_a-sum.o","lib64_libmingwex_a-wcstold.o","lib64_libmingwex_a-wctob.o"],"sha256":"fc7d9eb78f85de709118a6c3774380a2e3c2b3a0fcbdf901a7985461188ae36c"},{"relative":"x86_64-w64-mingw32/lib/libmsvcrt.a","memberCount":16,"members":["api-ms-win-crt-math-l1-1-0.dll","api-ms-win-crt-runtime-l1-1-0.dll","api-ms-win-crt-string-l1-1-0.dll","lib64_libucrt_extra_a-__initenv.o","lib64_libucrt_extra_a-__p___initenv.o","lib64_libucrt_extra_a-ucrt___local_stdio_printf_options.o","lib64_libucrt_extra_a-ucrt___local_stdio_scanf_options.o","lib64_libucrt_extra_a-ucrt__getmainargs.o","lib64_libucrt_extra_a-ucrt_amsg_exit.o","lib64_libucrt_extra_a-ucrt_fprintf.o","lib64_libucrt_extra_a-ucrt_ms_fwprintf.o","lib64_libucrt_extra_a-ucrt_printf.o","lib64_libucrt_extra_a-ucrt_snprintf.o","lib64_libucrt_extra_a-ucrt_sscanf.o","lib64_libucrt_extra_a-ucrt_vfprintf.o","lib64_libucrt_extra_a-ucrt_vsnprintf.o"],"sha256":"78b0319b9f2374ef7b65a5cbb6f1d5555b369f0668b2c9e356ad35224e8e1161"},{"relative":"x86_64-w64-mingw32/lib/libunwind.a","memberCount":4,"members":["libunwind.cpp.obj","UnwindLevel1.c.obj","UnwindRegistersSave.S.obj","Unwind-seh.cpp.obj"],"sha256":"96079437239f82fe1e50c5e3b4ca65fc2f520a8271b8842155eb0e48ce698590"}]'
-            $actualArchives=@($output|Where-Object {$_ -match '^M01_B4_LINK_ARCHIVE '}|ForEach-Object {$_.Substring('M01_B4_LINK_ARCHIVE '.Length)|ConvertFrom-Json})
-            Require ($actualArchives.Count -eq 18) 'FRESH_ARCHIVE_COUNT'
-            foreach($ea in $expectedArchives){
-              $aa=@($actualArchives|Where-Object {$_.relative -ceq $ea.relative})
-              Require ($aa.Count -eq 1 -and $aa[0].reason -eq 'verified_members' -and $aa[0].memberCount -eq $ea.memberCount -and $aa[0].sha256 -match '^[a-f0-9]{64}$') 'FRESH_ARCHIVE_IDENTITY'
-              Require (($aa[0].members -join '|') -ceq ($ea.members -join '|')) 'FRESH_ARCHIVE_MEMBERS'
-              if($null -ne $ea.sha256){Require ($aa[0].sha256 -ceq $ea.sha256) 'FRESH_TOOL_ARCHIVE_HASH'}
-            }
-            Emit 'M01_RUNTIME_RIGHTS_CONTINUITY' @{archiveFamilies=18;exactMemberLists=$true;toolArchiveHashes=$true}
-
-            $stage='backing_layer_reconciliation'
-            $block=@{};$current=$null
-            foreach($line in $output){
-              if($line -match '^M01_RUNTIME_OBS_BEGIN (control|version|missing)$'){Require ($null -eq $current -and !$block.ContainsKey($Matches[1])) 'OBS_BLOCK_BEGIN';$current=$Matches[1];$block[$current]=[Collections.Generic.List[string]]::new();continue}
-              if($line -match '^M01_RUNTIME_OBS_END (control|version|missing)$'){Require ($current -eq $Matches[1]) 'OBS_BLOCK_END';$current=$null;continue}
-              if($null -ne $current){$block[$current].Add([string]$line)}
-            }
-            Require ($null -eq $current -and $block.Count -eq 3) 'OBS_BLOCK_COUNT'
-            $serverSha=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant()
-            $childSha=(Get-FileHash -LiteralPath (Join-Path $root 'module-control\module-child.exe') -Algorithm SHA256).Hash.ToLowerInvariant()
-            ReconcileObserved 'control' ($block['control'].ToArray()) $childSha
-            ReconcileObserved 'version' ($block['version'].ToArray()) $serverSha
-            ReconcileObserved 'missing' ($block['missing'].ToArray()) $serverSha
-            Emit 'M01_RUNTIME_QUALIFICATION' @{sha256=$serverSha;inertControl=$true;version=$true;missingModelRefused=$true;allModuleEventsReconciled=$true;noModel=$true;normalTrustUnchanged=$true;noRetainedBinary=$true;scope='hosted disposable no-model lifecycle'}
-            
-            $stage='p03_model_rights'
-            # Dispose of the previous owned build container before the model container.
-            $null=Dock @('container','rm','-f',$owned)
-            Require (@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned}).Count -eq 0) 'P03_BUILD_CONTAINER_REMAINS'
-            $owned=$null
-            $hostMem=Get-CimInstance Win32_OperatingSystem
-            $freeMem=[long]$hostMem.FreePhysicalMemory*1024
-            Require ($freeMem -ge 2147483648) 'P03_HOST_MEMORY_FLOOR'
-            $drive=[IO.DriveInfo]::new([IO.Path]::GetPathRoot($root))
-            Require ($drive.AvailableFreeSpace -ge 3221225472) 'P03_DISK_FLOOR'
-            Emit 'M01_P03_HOST_RESOURCE_SCREEN' @{freePhysicalBytes=$freeMem;totalPhysicalBytes=([long]$hostMem.TotalVisibleMemorySize*1024);freeScratchBytes=$drive.AvailableFreeSpace;physical8GB=$false}
-            $readme=Join-Path $root 'model-readme.md'
-            $mr=P03Fetch 'https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/raw/daeb8e2d528a760970442092f6bf1e55c3b659eb/README.md' $readme 65536 0
-            $readmeText=[IO.File]::ReadAllText($readme,[Text.UTF8Encoding]::new($false,$true))
-            Require ($readmeText -match '(?m)^license:\s*apache-2\.0\s*$') 'P03_MODEL_LICENSE_NOT_OBSERVED'
-            Emit 'M01_P03_MODEL_RIGHTS' @{revision='daeb8e2d528a760970442092f6bf1e55c3b659eb';license='Apache-2.0';readmeSha=(Get-FileHash -LiteralPath $readme -Algorithm SHA256).Hash.ToLowerInvariant();bytes=$mr.bytes;requests=$mr.requests;scope='private disposable evaluation; no redistribution'}
-            $stage='p03_model_acquisition'
-            $modelPath=Join-Path $root 'model.gguf'
-            $ma=P03Fetch 'https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/resolve/daeb8e2d528a760970442092f6bf1e55c3b659eb/Qwen3-1.7B-Q4_K_M.gguf' $modelPath 1282439264 1282439264
-            $modelSha=(Get-FileHash -LiteralPath $modelPath -Algorithm SHA256).Hash.ToLowerInvariant()
-            Require ($modelSha -eq 'd2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5') 'P03_MODEL_SHA'
-            Emit 'M01_P03_MODEL_ACQUIRED' @{bytes=$ma.bytes;sha256=$modelSha;requests=$ma.requests;redirects=$ma.redirects;noRetry=$true}
-            [IO.File]::WriteAllText((Join-Path $root 'runtime-sha.txt'),$serverSha,[Text.Encoding]::ASCII)
-            $stage='p03_container_create'
-            $name='pilotodin-m01-p03-'+$env:GITHUB_RUN_ID
-            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1','-ParityOnly')
-            Require ($owned -match '^[0-9a-f]{64}$') 'P03_CONTAINER_ID'
-            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
-            $mounts=@($ci.Mounts)
+            $stage='container'
+            $name='pilotodin-m01-stop-d1-'+$env:GITHUB_RUN_ID
+            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\diagnostic.ps1')
+            Require ($owned -match '^[0-9a-f]{64}$') 'D1_CONTAINER_ID'
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0];$mounts=@($ci.Mounts)
             $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties).Count}
-            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
-            Require ($ci.Image -eq $im.Id -and $ci.HostConfig.Isolation -eq 'process' -and $ci.HostConfig.NetworkMode -eq 'none' -and $mountOK -and $ports -eq 0 -and !$ci.HostConfig.PublishAllPorts) 'P03_CONTAINER_CONFIG'
-            Emit 'M01_P03_CONTAINER_CONFIG' @{network='none';processIsolation=$true;oneOwnedMount=$true;publishedPorts=0}
-            $stage='p03_actual_parity'
-            $po=@(& $docker start -a $owned);$pn=$LASTEXITCODE
-            foreach($l in $po){Write-Host $l}
+            Require ($ci.Image -eq $im.Id -and $ci.HostConfig.Isolation -eq 'process' -and $ci.HostConfig.NetworkMode -eq 'none' -and $mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true -and $ports -eq 0 -and !$ci.HostConfig.PublishAllPorts) 'D1_CONTAINER_CONFIG'
+            Emit 'D1_CONTAINER_CONFIG' @{network='none';processIsolation=$true;oneOwnedMount=$true;publishedPorts=0}
+            $stage='diagnostic'
+            $out=@(& $docker start -a $owned);$rc=$LASTEXITCODE
+            foreach($l in $out){Write-Host $l}
             $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
-            Emit 'M01_P03_CONTAINER_EXIT' @{startExit=$pn;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
-            Require ($ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'P03_CONTAINER_UNKNOWN'
-            $beg=@($po|Where-Object {$_ -eq 'M01_RUNTIME_OBS_BEGIN parity'})
-            $end=@($po|Where-Object {$_ -eq 'M01_RUNTIME_OBS_END parity'})
-            if($beg.Count -eq 1 -and $end.Count -eq 1){
-              ReconcileObserved 'parity' $po $serverSha
-            }
-            Require ($pn -eq 0 -and $ci.State.ExitCode -eq 0 -and $beg.Count -eq 1 -and $end.Count -eq 1) 'P03_ACTUAL_WITNESS_FAILED'
-            Require (@($po|Where-Object {$_ -match '^M01_P03_RENDER_PROBE_PASS '}).Count -eq 1 -and @($po|Where-Object {$_ -match '^M01_P03_CONTAINER_PASS '}).Count -eq 1) 'P03_PASS_MARKERS'
-            Require ((Get-FileHash -LiteralPath $modelPath -Algorithm SHA256).Hash.ToLowerInvariant() -eq $modelSha -and (Get-FileHash -LiteralPath (Join-Path $root 'runtime-only\llama-server.exe') -Algorithm SHA256).Hash.ToLowerInvariant() -eq $serverSha) 'P03_POST_IDENTITY'
-            Emit 'M01_P03_SCOPED_PARITY' @{modelSha=$modelSha;runtimeSha=$serverSha;referenceBlob='a371ebe35689bb07eb618c6e754cd57add39d292';renderProbe=$true;moduleReconciled=$true;generation=$false;heldout=$false;physical=$false}
-
+            Emit 'D1_CONTAINER_EXIT' @{startExit=$rc;exit=$ci.State.ExitCode;status=$ci.State.Status}
+            Require ($rc -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and @($out|Where-Object {$_ -match '^D1_DIAGNOSTIC_RESULT '}).Count -eq 1) 'D1_DIAGNOSTIC_FAILED'
           }finally{
             $stage='settlement'
             if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
-            $remainingIds=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
-            Require ($remainingIds.Count -eq 0) 'OWNED_CONTAINER_REMAINS'
+            $remaining=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
+            Require ($remaining.Count -eq 0) 'D1_CONTAINER_REMAINS'
             if(Test-Path -LiteralPath $root){Remove-Item -LiteralPath $root -Recurse -Force}
-            Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
-            Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
+            Require (!(Test-Path -LiteralPath $root)) 'D1_SCRATCH_REMAINS'
+            Emit 'D1_SETTLEMENT' @{remaining=$remaining.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_P03_PARITY_COMPLETE'
-          exit 0
+          Write-Host 'D1_DIAGNOSTIC_COMPLETE'
