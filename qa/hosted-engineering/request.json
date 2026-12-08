@@ -1,31 +1,95 @@
 {
-  "operation_id": "P4-M01-03-PARITY-R2-20261208",
-  "scope": "M01 03.1/03.2 actual model-backed parity R2 causal lifecycle correction; no generation",
-  "development_head": "0bad35d6366c22f8dd012e09bbffd7abb8f11491",
-  "control_parent": "553c742e219f41dd7266394ade3c05ae26b532c4",
-  "r1_workflow": "5493543dd0e5fe15c950e6112553903e0e4d3b21",
-  "d1_result": "f8af5f2ec11c78a6c82b839bce1bca039726da43",
-  "client_blob": "aac065043df1c59c31d854a34b1a8f12f7696253",
-  "frozen_reference_blob": "a371ebe35689bb07eb618c6e754cd57add39d292",
-  "model": {
-    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
-    "bytes": 1282439264,
-    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-  },
+  "operation_id": "P4-M01-03-ADMISSION-QUALITY-R1-20261208",
+  "development_head": "245dd36ac021cb9c6f59113aae8bb248bc55e585",
+  "control_parent": "49d5c98116c960a753362b10f64f88f61d5d3ad4",
+  "scope": "actual S1 boundary/controller and original strict9/improved9 development quality, one supplementary grammar proposal, no blind holdout or tool execution",
+  "source_candidate": "a4cebc3fafe278886c987ade52ae7dd518848240",
+  "r2_workflow": "b3128f128850ff3c075f6b9be13814f98cc85b6f",
+  "inputs": [
+    {
+      "n": "planner_context_contract.py",
+      "p": "backend/planner_context_contract.py",
+      "r": "77e39399425e513474942a8bb8285be7f7d3862b",
+      "h": "8076c6a82dd6c318fff0a184eddf64c6c930cddc"
+    },
+    {
+      "n": "resource_autonomy.py",
+      "p": "backend/resource_autonomy.py",
+      "r": "77e39399425e513474942a8bb8285be7f7d3862b",
+      "h": "5309559eb7164bb34780858d1f64e847d2fadefc"
+    },
+    {
+      "n": "autonomy_extract.py",
+      "p": "docs/evidence/sai_fc_1_s1_v_2026_12_07/backend/autonomy_extract.py",
+      "r": "245dd36ac021cb9c6f59113aae8bb248bc55e585",
+      "h": "784805b0e58bc8e04e6139fc4e7405da9f08ef57"
+    },
+    {
+      "n": "bundled_inference_extract.py",
+      "p": "docs/evidence/sai_fc_1_s1_v_2026_12_07/backend/bundled_inference_extract.py",
+      "r": "245dd36ac021cb9c6f59113aae8bb248bc55e585",
+      "h": "c29a0125da8f7564113366be3b75bd481aaaab0e"
+    },
+    {
+      "n": "liquid_harness.py",
+      "p": "qa/p4_research/liquid_harness.py",
+      "r": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "h": "821cd3e0ca5655ea90e423a2b4681420b72871b4"
+    },
+    {
+      "n": "dla_v2_contract.py",
+      "p": "qa/p4_research/dla_v2_contract.py",
+      "r": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "h": "696dc59e4a03b300edbbfbd9814dec4e12223409"
+    },
+    {
+      "n": "dla_stage1_contract.py",
+      "p": "qa/p4_research/dla_stage1_contract.py",
+      "r": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "h": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
+    },
+    {
+      "n": "offline_analytics_cases.py",
+      "p": "desktop/offline_analytics_cases.py",
+      "r": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "h": "4b2e3e7a2733b60506df5f2d252506e9eafd400f"
+    },
+    {
+      "n": "build_input_preflight.py",
+      "p": "tools/build_input_preflight.py",
+      "r": "8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef",
+      "h": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+    },
+    {
+      "n": "host-controller.py",
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller.py",
+      "r": "a4cebc3fafe278886c987ade52ae7dd518848240",
+      "h": "439f61762fd5f7f49f295f7504f7913bf839b604"
+    },
+    {
+      "n": "isolated-http-bridge.ps1",
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge.ps1",
+      "r": "a4cebc3fafe278886c987ade52ae7dd518848240",
+      "h": "2fa9c5e380119b3e893ddc2a60f0be027ab2b33d"
+    }
+  ],
   "limits": {
-    "standard_public_runner": "windows-2022",
-    "timeout_minutes": 30,
-    "model_request_count": 4,
-    "model_transport_seconds": 240,
+    "runner": "windows-2022",
+    "job_minutes": 30,
+    "internal_seconds": 1440,
+    "settlement_reserve_seconds": 60,
+    "bridge_requests": 160,
+    "original_parity_calls": 34,
+    "generation": 19,
+    "hard_generation_seconds": 60,
     "context": 2048,
-    "parallel": 1,
-    "threads": 2,
-    "parity_http_calls": 34,
-    "props_calls": 1,
-    "generation": false,
-    "no_artifact_upload": true,
-    "no_cache": true,
-    "no_owner_device": true
+    "prompt_tokens": 1920,
+    "output_tokens": 128,
+    "s1_request_bytes": 4096,
+    "minimum_available_memory_bytes": 2147483648,
+    "heldout": 0,
+    "no_owner_device": true,
+    "no_paid_resources": true
   },
-  "correction": "D1 fresh console + owned membership and targeted CTRL_BREAK; live /props context from actual metadata"
+  "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution"
 }
