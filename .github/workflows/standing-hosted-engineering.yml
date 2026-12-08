@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_peer_calibration:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '5d3ddc3fcaa1e253394622f4842755dc84f3ca7c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 peer calibration [P4-M01-PEER-CONTROL-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '6955293224a4efd31500b47082d31f6ee2339b2f' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 peer inspect correction [P4-M01-PEER-CONTROL-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 6
     steps:
@@ -48,6 +48,14 @@ jobs:
           $matchingDigests=@($im.RepoDigests|Where-Object {$_ -eq $expected})
           Emit 'M01_CACHED_IMAGE' @{repoDigestMatch=($matchingDigests.Count -eq 1);imageId=$im.Id;os=$im.Os;osVersion=$im.OsVersion;arch=$im.Architecture}
           Require ($matchingDigests.Count -eq 1 -and $im.Os -eq 'windows' -and $im.Architecture -eq 'amd64' -and $im.OsVersion -match '^10\.0\.20348\.' -and $im.Id -match '^sha256:[0-9a-f]{64}$') 'CACHED_IMAGE_IDENTITY_NOT_ADMITTED'
+          function BindingCount($value){
+            if($null -eq $value){return 0}
+            return @($value.PSObject.Properties | ForEach-Object {$_.Name}).Count
+          }
+          Require ((BindingCount ('{}'|ConvertFrom-Json)) -eq 0) 'EMPTY_MAP_FIXTURE'
+          Require ((BindingCount ('{"49321/tcp":[{"HostPort":"49321"}]}'|ConvertFrom-Json)) -eq 1) 'NONEMPTY_MAP_FIXTURE'
+          Require ((BindingCount $null) -eq 0) 'NULL_MAP_FIXTURE'
+          Write-Host 'M01_INSPECT_FIXTURES_PASS 3/3'
           $stage='peer_setup'
           $owned=[System.Collections.Generic.List[string]]::new()
           $base='pilotodin-m01-peer-'+$env:GITHUB_RUN_ID
@@ -59,7 +67,11 @@ jobs:
             Require ($id -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
             $owned.Add($id)
             $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
-            Require ($ci.Image -eq $im.Id -and $ci.HostConfig.Isolation -eq 'process' -and $ci.HostConfig.NetworkMode -eq $mode -and @($ci.Mounts).Count -eq 0 -and -not $ci.HostConfig.PublishAllPorts -and -not $ci.HostConfig.PortBindings) 'CONTAINER_CONFIG_MISMATCH'
+            $mountCount=if($null -eq $ci.Mounts){0}else{@($ci.Mounts).Count}
+            $portCount=BindingCount $ci.HostConfig.PortBindings
+            $checks=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq $mode);mountCount=$mountCount;publishAll=($ci.HostConfig.PublishAllPorts -eq $true);portCount=$portCount}
+            Emit 'M01_CONTAINER_CONFIG' $checks
+            Require ($checks.image -and $checks.isolation -and $checks.network -and $mountCount -eq 0 -and -not $checks.publishAll -and $portCount -eq 0) 'CONTAINER_CONFIG_MISMATCH'
             return $id
           }
           $serverCode=@'
@@ -76,7 +88,7 @@ jobs:
               try{
                 $c.ReceiveTimeout=3000;$c.SendTimeout=3000
                 $st=$c.GetStream()
-                $b=New-Object byte[] '__NONCE__'.Length
+                $expected='__NONCE__';$b=[byte[]]::new($expected.Length)
                 $n=0
                 while($n -lt $b.Length){$k=$st.Read($b,$n,$b.Length-$n);if($k -le 0){break};$n+=$k}
                 if($n -ne $b.Length -or [Text.Encoding]::ASCII.GetString($b) -ne '__NONCE__'){throw 'PEER_BAD_NONCE'}
@@ -86,6 +98,12 @@ jobs:
             }
           } finally{$l.Stop()}
           '@
+          function ParseProbe([string]$code){
+            $tokens=$null;$errors=$null
+            $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
+            Require (@($errors).Count -eq 0) 'PROBE_SYNTAX'
+          }
+          ParseProbe ($serverCode.Replace('__NONCE__',$nonce))
           try {
             $none=@((Dock @('network','inspect','none')|ConvertFrom-Json))[0]
             $nat=@((Dock @('network','inspect','nat')|ConvertFrom-Json))[0]
@@ -130,6 +148,7 @@ jobs:
           Write-Output ('M01_INSIDE '+(@{connected=$connected;echo=$echo;errorKind=$errorKind;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}|ConvertTo-Json -Compress))
           '@
             $clientCode=$clientCode.Replace('__IP__',$ip).Replace('__NONCE__',$nonce)
+            ParseProbe $clientCode
             function TestPeer([string]$mode,[string]$suffix,[bool]$expected){
               $script:stage='create_'+$suffix
               $id=CreateProbe ($base+'-'+$suffix) $mode $clientCode
