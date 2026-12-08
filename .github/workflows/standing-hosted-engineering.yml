@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m01_host_admission:
+  m01_peer_calibration:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '911e0b0cd83c8c48bbf7a74f87730a26327430f0' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 no-pull Windows host admission [P4-M01-WINDOWS-HOST-ADMISSION-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '5d3ddc3fcaa1e253394622f4842755dc84f3ca7c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 peer calibration [P4-M01-PEER-CONTROL-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
-      - name: M01 cached Windows container offline admission
+      - name: M01 independent peer calibration and offline isolation
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,86 +48,122 @@ jobs:
           $matchingDigests=@($im.RepoDigests|Where-Object {$_ -eq $expected})
           Emit 'M01_CACHED_IMAGE' @{repoDigestMatch=($matchingDigests.Count -eq 1);imageId=$im.Id;os=$im.Os;osVersion=$im.OsVersion;arch=$im.Architecture}
           Require ($matchingDigests.Count -eq 1 -and $im.Os -eq 'windows' -and $im.Architecture -eq 'amd64' -and $im.OsVersion -match '^10\.0\.20348\.' -and $im.Id -match '^sha256:[0-9a-f]{64}$') 'CACHED_IMAGE_IDENTITY_NOT_ADMITTED'
-          $stage='networks'
-          $none=@((Dock @('network','inspect','none')|ConvertFrom-Json))[0]
-          $nat=@((Dock @('network','inspect','nat')|ConvertFrom-Json))[0]
-          Require ($none.Driver -eq 'null' -and $nat.Driver -eq 'nat') 'NETWORK_DRIVERS_NOT_ADMITTED'
-          $gateways=@($nat.IPAM.Config|ForEach-Object {$_.Gateway}|Where-Object {$_ -match '^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)'})
-          Require ($gateways.Count -eq 1) 'PRIVATE_NAT_GATEWAY_NOT_UNIQUE'
-          $peer=[Net.IPAddress]::Parse($gateways[0])
-          $listener=[Net.Sockets.TcpListener]::new($peer,0)
+          $stage='peer_setup'
           $owned=[System.Collections.Generic.List[string]]::new()
-          $settled=$false
-          try {
-            $listener.Start()
-            $port=([Net.IPEndPoint]$listener.LocalEndpoint).Port
-            $nonce='M01-'+$env:GITHUB_RUN_ID
-            function RunProbe([string]$mode,[bool]$expectConnection){
-              $script:stage='create_'+$mode
-              $name='pilotodin-m01-'+$env:GITHUB_RUN_ID+'-'+$mode
-              $body=@'
+          $base='pilotodin-m01-peer-'+$env:GITHUB_RUN_ID
+          $nonce='M01-'+$env:GITHUB_RUN_ID
+          $port=49321
+          function CreateProbe([string]$name,[string]$mode,[string]$code){
+            $encoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code))
+            $id=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network',$mode,'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-EncodedCommand',$encoded)
+            Require ($id -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
+            $owned.Add($id)
+            $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
+            Require ($ci.Image -eq $im.Id -and $ci.HostConfig.Isolation -eq 'process' -and $ci.HostConfig.NetworkMode -eq $mode -and @($ci.Mounts).Count -eq 0 -and -not $ci.HostConfig.PublishAllPorts -and -not $ci.HostConfig.PortBindings) 'CONTAINER_CONFIG_MISMATCH'
+            return $id
+          }
+          $serverCode=@'
           $ErrorActionPreference='Stop'
-          $client=[Net.Sockets.TcpClient]::new()
-          $connected=$false
-          try {
-            $a=$client.ConnectAsync('__PEER__',__PORT__)
-            if($a.Wait(3000) -and $client.Connected){
-              $connected=$true
-              $bytes=[Text.Encoding]::ASCII.GetBytes('__NONCE__')
-              $client.GetStream().Write($bytes,0,$bytes.Length)
+          $l=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Any,49321)
+          try{
+            $l.Start()
+            Write-Output 'PEER_READY'
+            $deadline=[DateTime]::UtcNow.AddSeconds(180)
+            $count=0
+            while([DateTime]::UtcNow -lt $deadline){
+              if(!$l.Pending()){Start-Sleep -Milliseconds 150;continue}
+              $c=$l.AcceptTcpClient()
+              try{
+                $c.ReceiveTimeout=3000;$c.SendTimeout=3000
+                $st=$c.GetStream()
+                $b=New-Object byte[] '__NONCE__'.Length
+                $n=0
+                while($n -lt $b.Length){$k=$st.Read($b,$n,$b.Length-$n);if($k -le 0){break};$n+=$k}
+                if($n -ne $b.Length -or [Text.Encoding]::ASCII.GetString($b) -ne '__NONCE__'){throw 'PEER_BAD_NONCE'}
+                $st.Write($b,0,$b.Length)
+                $count++;Write-Output ('PEER_ACCEPT '+$count)
+              } finally{$c.Dispose()}
             }
-          } catch [System.AggregateException] {} catch [Net.Sockets.SocketException] {} finally {$client.Dispose()}
-          $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces() | Where-Object {$_.OperationalStatus -eq 'Up'} | ForEach-Object {$_.GetIPProperties().UnicastAddresses} | Where-Object { -not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any) })
-          $routes=@(Get-NetRoute -ErrorAction Stop | Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
-          Write-Output ('M01_INSIDE '+(@{connected=$connected;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}|ConvertTo-Json -Compress))
+          } finally{$l.Stop()}
           '@
-              $body=$body.Replace('__PEER__',$peer.ToString()).Replace('__PORT__',[string]$port).Replace('__NONCE__',$nonce)
-              $encoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($body))
-              $id=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network',$mode,'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-EncodedCommand',$encoded)
-              Require ($id -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
-              $owned.Add($id)
-              $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
-              Require ($ci.Image -eq $im.Id -and $ci.HostConfig.Isolation -eq 'process' -and $ci.HostConfig.NetworkMode -eq $mode -and @($ci.Mounts).Count -eq 0) 'CONTAINER_CONFIG_MISMATCH'
-              $script:stage='run_'+$mode
-              $output=Dock @('start','-a',$id)
-              $lines=@($output -split '\r?\n'|Where-Object {$_ -match '^M01_INSIDE \{'})
-              Require ($lines.Count -eq 1) 'MISSING_UNIQUE_PROBE'
-              $probe=$lines[0].Substring('M01_INSIDE '.Length)|ConvertFrom-Json
-              $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
-              Require ($ci.State.Status -eq 'exited' -and $ci.State.ExitCode -eq 0 -and -not $ci.State.Running) 'CONTAINER_EXIT'
-              Emit 'M01_PROBE' @{mode=$mode;connected=$probe.connected;nonLoopbackAddressCount=$probe.nonLoopbackAddressCount;defaultRouteCount=$probe.defaultRouteCount;exit=$ci.State.ExitCode;isolated=($ci.HostConfig.Isolation -eq 'process')}
-              Require ($probe.connected -eq $expectConnection) 'CONNECTION_ORACLE_MISMATCH'
-              if($expectConnection){
-                Require ($probe.nonLoopbackAddressCount -gt 0 -and $listener.Pending()) 'POSITIVE_CALIBRATION_NOT_OBSERVED'
-                $accepted=$listener.AcceptTcpClient()
-                try{
-                  $accepted.ReceiveTimeout=3000
-                  $stream=$accepted.GetStream()
-                  $buf=New-Object byte[] $nonce.Length
-                  $read=0
-                  while($read -lt $buf.Length){$n=$stream.Read($buf,$read,$buf.Length-$read);if($n -le 0){break};$read+=$n}
-                  Require ($read -eq $buf.Length -and [Text.Encoding]::ASCII.GetString($buf) -eq $nonce) 'POSITIVE_NONCE_MISMATCH'
-                } finally{$accepted.Dispose()}
-              } else {
-                Require ($probe.nonLoopbackAddressCount -eq 0 -and $probe.defaultRouteCount -eq 0 -and -not $listener.Pending()) 'NO_NETWORK_ORACLE_MISMATCH'
-              }
+          try {
+            $none=@((Dock @('network','inspect','none')|ConvertFrom-Json))[0]
+            $nat=@((Dock @('network','inspect','nat')|ConvertFrom-Json))[0]
+            Require ($none.Driver -eq 'null' -and $nat.Driver -eq 'nat') 'NETWORK_DRIVERS'
+            $server=CreateProbe ($base+'-server') 'nat' ($serverCode.Replace('__NONCE__',$nonce))
+            $stage='peer_start'
+            $null=Dock @('start',$server)
+            $ready=$false
+            for($i=0;$i -lt 20;$i++){
+              $log=Dock @('logs',$server)
+              if($log -match '(?m)^PEER_READY\r?$'){$ready=$true;break}
+              Start-Sleep -Milliseconds 500
             }
-            RunProbe 'nat' $true
-            RunProbe 'none' $false
-            Emit 'M01_HOST_ISOLATION' @{positive=$true;negative=$true;noDefaultRoutes=$true;noNonLoopbackAddresses=$true;noImagePull=$true;scope='inert process-isolated cached container only'}
-          } finally {
-            $listener.Stop()
-            $stage='settlement'
+            Require $ready 'PEER_NOT_READY'
+            $ci=@((Dock @('container','inspect',$server)|ConvertFrom-Json))[0]
+            $ip=[string]$ci.NetworkSettings.Networks.nat.IPAddress
+            Require ($ci.State.Running -and $ip -match '^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)') 'PEER_PRIVATE_IP'
+            Emit 'M01_PEER_READY' @{ready=$true;privateEndpoint=$true;publishedPorts=0}
+            $clientCode=@'
+          $ErrorActionPreference='Stop'
+          $c=[Net.Sockets.TcpClient]::new()
+          $connected=$false;$echo=$false;$errorKind='NONE'
+          try{
+            $a=$c.ConnectAsync('__IP__',49321)
+            if($a.Wait(4000) -and $c.Connected){
+              $connected=$true
+              $c.ReceiveTimeout=3000;$c.SendTimeout=3000
+              $st=$c.GetStream()
+              $b=[Text.Encoding]::ASCII.GetBytes('__NONCE__')
+              $st.Write($b,0,$b.Length)
+              $r=New-Object byte[] $b.Length;$n=0
+              while($n -lt $r.Length){$k=$st.Read($r,$n,$r.Length-$n);if($k -le 0){break};$n+=$k}
+              $echo=($n -eq $r.Length -and [Text.Encoding]::ASCII.GetString($r) -eq '__NONCE__')
+            }else{$errorKind='TIMEOUT'}
+          }catch [System.AggregateException]{
+            $e=$_.Exception.GetBaseException()
+            if($e -is [Net.Sockets.SocketException]){$errorKind=[string]$e.SocketErrorCode}else{throw}
+          }catch [Net.Sockets.SocketException]{$errorKind=[string]$_.Exception.SocketErrorCode}
+          finally{$c.Dispose()}
+          $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()|Where-Object {$_.OperationalStatus -eq 'Up'}|ForEach-Object {$_.GetIPProperties().UnicastAddresses}|Where-Object {-not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any)})
+          $routes=@(Get-NetRoute -ErrorAction Stop|Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
+          Write-Output ('M01_INSIDE '+(@{connected=$connected;echo=$echo;errorKind=$errorKind;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}|ConvertTo-Json -Compress))
+          '@
+            $clientCode=$clientCode.Replace('__IP__',$ip).Replace('__NONCE__',$nonce)
+            function TestPeer([string]$mode,[string]$suffix,[bool]$expected){
+              $script:stage='create_'+$suffix
+              $id=CreateProbe ($base+'-'+$suffix) $mode $clientCode
+              $script:stage='start_'+$suffix
+              $out=Dock @('start','-a',$id)
+              $lines=@($out -split '\r?\n'|Where-Object {$_ -match '^M01_INSIDE \{'})
+              Require ($lines.Count -eq 1) 'PROBE_OUTPUT'
+              $p=$lines[0].Substring('M01_INSIDE '.Length)|ConvertFrom-Json
+              $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
+              Require ($ci.State.Status -eq 'exited' -and $ci.State.ExitCode -eq 0) 'PROBE_EXIT'
+              Emit 'M01_PEER_PROBE' @{mode=$mode;stage=$suffix;connected=$p.connected;echo=$p.echo;errorKind=$p.errorKind;nonLoopbackAddressCount=$p.nonLoopbackAddressCount;defaultRouteCount=$p.defaultRouteCount;exit=0}
+              Require ($p.connected -eq $expected -and $p.echo -eq $expected) 'PEER_ORACLE_MISMATCH'
+              if($expected){Require ($p.nonLoopbackAddressCount -gt 0) 'POSITIVE_ADDRESSES'}
+              else{Require ($p.nonLoopbackAddressCount -eq 0 -and $p.defaultRouteCount -eq 0) 'OFFLINE_ROUTE_MISMATCH'}
+            }
+            TestPeer 'nat' 'positive' $true
+            $before=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
+            Require ($before.Count -eq 1) 'PEER_INDEPENDENT_POSITIVE'
+            TestPeer 'none' 'negative' $false
+            $after=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
+            Require ($after.Count -eq 1) 'PEER_UNEXPECTED_ACCEPT'
+            TestPeer 'nat' 'postpositive' $true
+            $final=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
+            Require ($final.Count -eq 2) 'PEER_INDEPENDENT_POSTPOSITIVE'
+            Emit 'M01_PEER_ISOLATION' @{prePositive=$true;negative=$true;postPositive=$true;serverAccepts=2;scope='inert cached process-isolated container'}
+          }finally{
             $remaining=0
             foreach($id in $owned){
               & $docker container rm -f $id | Out-Null
               if($LASTEXITCODE -ne 0){$remaining++;continue}
-              & $docker container inspect $id 2>$null | Out-Null
+              $null=& $docker container inspect $id 2>$null
               if($LASTEXITCODE -eq 0){$remaining++}
             }
-            $settled=($remaining -eq 0)
-            Emit 'M01_SETTLEMENT' @{owned=$owned.Count;remaining=$remaining;listenerStopped=$true;noPull=$true;noArtifactUpload=$true}
-            Require $settled 'OWNED_CONTAINER_SETTLEMENT_UNKNOWN'
+            Emit 'M01_SETTLEMENT' @{owned=$owned.Count;remaining=$remaining;noPull=$true;noArtifactUpload=$true}
+            Require ($remaining -eq 0) 'OWNED_SETTLEMENT_UNKNOWN'
           }
-          Require $settled 'NO_SETTLEMENT'
-          Write-Host 'M01_HOST_ADMISSION_SCOPED_PASS'
+          Write-Host 'M01_PEER_ADMISSION_SCOPED_PASS'

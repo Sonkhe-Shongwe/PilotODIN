@@ -1,15 +1,10 @@
 {
-  "operation": "P4-M01-WINDOWS-HOST-ADMISSION-20261208",
-  "scope": "M01 02.1 disposable no-pull host/container admission, no build/model/owner access/OS or global security changes",
-  "parent": "911e0b0cd83c8c48bbf7a74f87730a26327430f0",
-  "message": "ci: M01 no-pull Windows host admission [P4-M01-WINDOWS-HOST-ADMISSION-20261208]",
+  "operation": "P4-M01-PEER-CONTROL-20261208",
+  "parent": "5d3ddc3fcaa1e253394622f4842755dc84f3ca7c",
+  "message": "ci: M01 peer calibration [P4-M01-PEER-CONTROL-20261208]",
   "attempt": 1,
   "runner": "windows-2022",
-  "image": "mcr.microsoft.com/windows/servercore:ltsc2022",
-  "documented_digest": "sha256:f1a914079973258061ddbc95a9af579eab2ee252a6fddb254b1be5d769761acd",
-  "source_overlay": {
-    "path": "docs/PILOTODIN_M01_B12864_STATIC_BACKEND_HARDENING_2026-12-08.patch",
-    "blob_sha": "8905b1a233cbd01cd31bec30b39e67cc09c49a71"
-  },
-  "maximum_minutes": 5
+  "maximum_minutes": 6,
+  "scope": "distinct same-NAT peer TCP nonce echo positive/none negative/postpositive; no pull or acquisition or global settings changes",
+  "prior_run": 48038350022
 }
