@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  p401_metadata:
+  p401_equivalence:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '4c5fb8387492d75b1686f556891182eacd7cf838' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: P4-01 publisher metadata only [P4-01-METADATA-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '8e8cb77bc5c2ad8abbce5c36b7e4d43428c16723' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: P4-01 independent tokenizer equivalence [P4-01-EQUIVALENCE-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - name: P401 exact publisher metadata only
+      - name: P401 pinned asset and independent reference witness
         shell: bash
         run: |
           set -euo pipefail
@@ -22,103 +22,255 @@ jobs:
           test "$RUNNER_OS" = Linux
           test "$RUNNER_ARCH" = X64
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "${ImageVersion:-UNKNOWN}" = 20261129.29.1
-          test "$(id -u)" != 0
           unset GH_TOKEN GITHUB_TOKEN HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_HUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy SSLKEYLOGFILE SSL_CERT_FILE SSL_CERT_DIR LD_PRELOAD LD_LIBRARY_PATH
-          export PYTHONDONTWRITEBYTECODE=1
           umask 077
           python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
           printf '%s  %s\n' f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044 "$python" | /usr/bin/sha256sum --check --status
-          "$python" -I -B - <<'P401_PUBLISHER_METADATA'
-          import hashlib, http.client, json, os, re, signal, ssl, sys
-          PARENT = "4c5fb8387492d75b1686f556891182eacd7cf838"
-          MESSAGE = "ci: P4-01 publisher metadata only [P4-01-METADATA-20261208]"
-          REV = "8d4744f9e13072f4920c326350fa81eedb74eae9"
-          NAMES = ("added_tokens.json","config.json","generation_config.json","merges.txt","special_tokens_map.json","tokenizer.json","tokenizer_config.json","vocab.json")
-          ROUTES = ("/api/models/Qwen/Qwen3-1.7B/tree/" + REV, "/api/models/Qwen/Qwen3-1.7B/revision/" + REV + "?blobs=true")
-          CAP = 65536
-          stats = {"requests":0,"metadata_bytes":0,"closed":0}
-          def need(ok,code):
-              if not ok: raise ValueError(code)
-          def no_external(event,args):
-              if event.startswith(("subprocess.","ctypes.")) or event in ("os.system","os.exec","os.posix_spawn","os.fork"):
-                  raise ValueError("EXTERNAL_ACTION")
-          def alarm(*args):
-              raise ValueError("DEADLINE")
-          def oid(x,n):
-              return isinstance(x,str) and re.fullmatch("[0-9a-f]{"+str(n)+"}",x) is not None
-          def get(route):
-              need(route in ROUTES and stats["requests"]<2,"ROUTE")
-              c=http.client.HTTPSConnection("huggingface.co",443,timeout=12,context=ssl.create_default_context())
-              r=None
+          scratch="$(mktemp -d "$RUNNER_TEMP/p401-source.XXXXXXXX")"
+          trap 'rm -f -- "$scratch/reference.py"; rmdir -- "$scratch"; test ! -e "$scratch"' EXIT
+          cat > "$scratch/reference.py" <<'P401_SOURCE'
+          # Engineering-only independent reference. Historical mapping: ggml-org/llama.cpp d3bd719 (MIT); no converter execution.
+          import os, sys, json, hashlib, struct, pathlib, tempfile, subprocess, shutil, urllib.request, urllib.parse, zipfile, email, re, resource, time
+          P=pathlib.Path
+          ASSETS=json.loads(r'''{"added_tokens.json":{"bytes":707,"git_blob":"b54f9135e44c1e81047e8d05cb027af8bc039eed","lfs_sha256":null},"config.json":{"bytes":726,"git_blob":"044a86ecf7cb32238f3fae4184e55d354787edec","lfs_sha256":null},"generation_config.json":{"bytes":239,"git_blob":"20a8a9156fc8c3f25295ca067f61fdf120d517c5","lfs_sha256":null},"merges.txt":{"bytes":1671853,"git_blob":"31349551d90c7606f325fe0f11bbb8bd5fa0d7c7","lfs_sha256":null},"special_tokens_map.json":{"bytes":613,"git_blob":"ac23c0aaa2434523c494330aeb79c58395378103","lfs_sha256":null},"tokenizer.json":{"bytes":11422654,"git_blob":"cd71f61a15a522601badb3dc960d800d9cb3766c","lfs_sha256":"aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"},"tokenizer_config.json":{"bytes":9675,"git_blob":"68a67c7361ebd4d3902071af5eedb50db68115fe","lfs_sha256":null},"vocab.json":{"bytes":2776833,"git_blob":"4783fe10ac3adce15ac8f358ef5462739852c569","lfs_sha256":null}}''')
+          EXPECTED=json.loads(r'''{"tokenizer.chat_template":{"encoded_value_sha256":"311667d12d75cf559d747d19d73393607255d5add63c780c25b407a772b4f705","type":8},"tokenizer.ggml.add_bos_token":{"encoded_value_sha256":"e16ab60aa1eeb7074ca590e8a95bc4ce6264aa74f4f79359e580ede60b892bbe","type":7},"tokenizer.ggml.bos_token_id":{"encoded_value_sha256":"0428ddfd7c56d83be46c913a2c41edce49c3087e344c19ebf0ad42bedc99e0f7","type":4},"tokenizer.ggml.eos_token_id":{"encoded_value_sha256":"2dcd78369d013b23ca81d96ca6caf071005d25ff64d73bd03d3eec7638013881","type":4},"tokenizer.ggml.merges":{"count":151387,"element_type":8,"encoded_value_sha256":"2ff617ef6beefbb249e7980b0d7fd31eedede40d318b4f367342570684649bd7","type":9},"tokenizer.ggml.model":{"encoded_value_sha256":"35b5fa96b5f7fc8c0addda0366ee9029c0e3f4c0fb1b604032bc88054dc127a6","type":8},"tokenizer.ggml.padding_token_id":{"encoded_value_sha256":"0428ddfd7c56d83be46c913a2c41edce49c3087e344c19ebf0ad42bedc99e0f7","type":4},"tokenizer.ggml.pre":{"encoded_value_sha256":"990e4f305ba24d6340e5c629e476833c725021a877cda723fcf86969ec73d2b6","type":8},"tokenizer.ggml.token_type":{"count":151936,"element_type":5,"encoded_value_sha256":"8cd769bdc00bd0abbb5831bbae9eeb19f1aac2a39cfeabb3efb5fb0c8ac27e4b","type":9},"tokenizer.ggml.tokens":{"count":151936,"element_type":8,"encoded_value_sha256":"e57f98503c6876d5fcb2ba00b832101e87f617961e344456e1ccca9469eac3a8","type":9}}''')
+          REV="8d4744f9e13072f4920c326350fa81eedb74eae9"
+          EXPECTED_MANIFEST="d52df5de5c10f43e1ffd357b48f15091fb5232ee7a9d99dfc5fca0c85d316061"
+          EXPECTED_TEMPLATE="87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
+          ROOT_PACKAGES=["tokenizers==0.23.3","huggingface-hub==2.6.0","Jinja2==3.1.6"]
+          def emit(k,v): print(k+" "+json.dumps(v,sort_keys=True,separators=(",",":")),flush=True)
+          def require(ok,why):
+              if not ok: raise ValueError(why)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def canonical(v): return json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=True).encode()
+          def unique(pairs):
+              d={}
+              for k,v in pairs:
+                  require(k not in d,"DUPLICATE_JSON_KEY")
+                  d[k]=v
+              return d
+          def readjson(path):
+              return json.loads(path.read_text(encoding="utf-8"),object_pairs_hook=unique)
+          def check_uri(url):
+              u=urllib.parse.urlsplit(url)
+              require(u.scheme=="https" and not u.username and not u.password and u.port in (None,443) and u.hostname in {"huggingface.co","cas-bridge.xethub.hf.co","cdn-lfs.huggingface.co","cdn-lfs.hf.co","cdn-lfs-us-1.hf.co","cdn-lfs-eu-1.hf.co","pypi.org","files.pythonhosted.org"},"UNAPPROVED_URL")
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              max_redirections=3
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  check_uri(newurl)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def fetch(url,cap):
+              check_uri(url)
+              op=urllib.request.build_opener(urllib.request.ProxyHandler({}),Redirect())
+              with op.open(urllib.request.Request(url,headers={"Accept-Encoding":"identity","User-Agent":"PilotODIN-Engineering-Reference"}),timeout=25) as r:
+                  check_uri(r.geturl())
+                  require(r.status==200 and r.headers.get("Content-Encoding") in (None,"identity"),"HTTP_STATUS")
+                  data=r.read(cap+1)
+                  require(len(data)<=cap,"TRANSFER_CAP")
+                  return data
+          def run(cmd,env,timeout=150):
+              p=subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
+              if p.returncode:
+                  # Report stage and bounded diagnostic categories, not signed URLs or asset contents.
+                  out=p.stdout.decode("utf-8","replace")
+                  labels=[x for x in ["No matching distribution found","Could not find a version","ResolutionImpossible","ReadTimeout","SSLError","ConnectionError","No space left","ERROR:","Traceback"] if x in out]
+                  emit("P401_EQ_CHILD_FAILURE",{"exit":p.returncode,"categories":labels})
+                  raise ValueError("CHILD_FAILED")
+              return p.stdout
+          def stage_assets(root):
+              a=root/"assets";a.mkdir()
+              for name,v in sorted(ASSETS.items()):
+                  data=fetch("https://huggingface.co/Qwen/Qwen3-1.7B/resolve/"+REV+"/"+name,v["bytes"])
+                  require(len(data)==v["bytes"],"ASSET_SIZE")
+                  if v["lfs_sha256"]:
+                      require(sha(data)==v["lfs_sha256"],"ASSET_LFS_SHA256")
+                  else:
+                      require(hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==v["git_blob"],"ASSET_GIT_BLOB")
+                  data.decode("utf-8",errors="strict")
+                  (a/name).write_bytes(data)
+              emit("P401_EQ_ASSETS",{"count":len(ASSETS),"bytes":sum(x["bytes"] for x in ASSETS.values()),"identities_verified":True})
+              return a
+          def validate(a):
+              data=readjson(a/"tokenizer.json"); conf=readjson(a/"config.json"); tc=readjson(a/"tokenizer_config.json")
+              extra=readjson(a/"added_tokens.json"); sm=readjson(a/"special_tokens_map.json"); gc=readjson(a/"generation_config.json")
+              model=data["model"]; v=model["vocab"]; merges=model["merges"]
+              require(model["type"]=="BPE" and isinstance(v,dict) and 0<len(v)<=200000 and 0<len(merges)<=200000,"BPE_SHAPE")
+              require(model.get("continuing_subword_prefix") in (None,"") and model.get("dropout") in (None,0),"BPE_PREFIX_DROPOUT")
+              require(all(type(i) is int and 0<=i<200000 and isinstance(k,str) and k for k,i in v.items()) and len(set(v.values()))==len(v),"VOCAB_IDS")
+              n=conf["vocab_size"];require(type(n) is int and len(v)<=n<=200000 and max(v.values())<n,"VOCAB_SIZE")
+              maxlen=max(len(x.encode("utf-8")) for x in v)
+              pairs=[]
+              for merge in merges:
+                  pair=merge.split(" ") if isinstance(merge,str) else merge
+                  require(isinstance(pair,list) and len(pair)==2 and all(isinstance(x,str) and x in v for x in pair),"MERGE_MEMBERS")
+                  x,y=pair
+                  require(len(x.encode())+len(y.encode())<=maxlen and x+y in v,"MERGE_LENGTH_RESULT")
+                  pairs.append((x,y))
+              require(len(set(pairs))==len(pairs),"MERGE_DUPLICATE")
+              require(readjson(a/"vocab.json")==v,"VOCAB_FILE_MISMATCH")
+              txt=(a/"merges.txt").read_text(encoding="utf-8").splitlines()
+              if txt and txt[0].startswith("#"):txt=txt[1:]
+              require([tuple(x.strip().split()) for x in txt if x.strip()]==pairs,"MERGES_FILE_MISMATCH")
+              added=data["added_tokens"]; require(isinstance(added,list) and len(added)<10000,"ADDED_SHAPE")
+              ids=set(v.values()); seen=set(); contents=set()
+              for t in added:
+                  i=t["id"]; k=t["content"]
+                  require(type(i) is int and 0<=i<n and isinstance(k,str) and bool(k) and i not in seen and k not in contents,"ADDED_IDS")
+                  require(i not in ids or v.get(k)==i,"ADDED_CONFLICT")
+                  require(all(type(t.get(f)) is bool for f in ("special","normalized","single_word","lstrip","rstrip")),"ADDED_FLAGS")
+                  seen.add(i);contents.add(k)
+              require(isinstance(extra,dict) and all(any(t["content"]==k and t["id"]==i for t in added) for k,i in extra.items()),"ADDED_FILE")
+              require(isinstance(sm,dict) and isinstance(gc,dict) and isinstance(tc["chat_template"],str) and len(tc["chat_template"].encode())<65536,"CONFIG_SHAPE")
+              return data,conf,tc,pairs
+          def scalar(kind,v):
+              if kind==8:
+                  b=v.encode("utf-8"); return struct.pack("<Q",len(b))+b
+              if kind==7:
+                  require(type(v) is bool,"BOOL");return struct.pack("<?",v)
+              if kind==4:return struct.pack("<I",v)
+              if kind==5:return struct.pack("<i",v)
+              raise ValueError("TYPE")
+          def fingerprint(kind,v,sub=None):
+              h=hashlib.sha256();h.update(struct.pack("<I",kind));row={"type":kind}
+              if kind==9:
+                  h.update(struct.pack("<IQ",sub,len(v)))
+                  for x in v:h.update(scalar(sub,x))
+                  row.update(element_type=sub,count=len(v))
+              else:h.update(scalar(kind,v))
+              row["encoded_value_sha256"]=h.hexdigest();return row
+          def offline_audit(event,args):
+              if event.startswith("socket.") or event.startswith("subprocess.") or event in ("os.system","os.exec","os.posix_spawn","os.fork"):
+                  raise RuntimeError("OFFLINE_REFERENCE")
+          def looks_special(t):
+              return t in ("<pad>","<mask>","<2mass>","[@BOS@]") or (t.startswith("<|") and t.endswith("|>")) or (t.startswith("<｜") and t.endswith("｜>")) or (t.startswith("<unused") and t.endswith(">"))
+          def compute(a):
+              # No reference libraries imported until trusted pinned asset structure is checked.
+              data,conf,tc,pairs=validate(a)
+              emit("P401_EQ_STRUCTURE",{"validated":True,"vocab":len(data["model"]["vocab"]),"merges":len(pairs),"added":len(data["added_tokens"])})
+              sys.addaudithook(offline_audit)
+              import tokenizers
+              from tokenizers import Tokenizer
+              from jinja2.sandbox import ImmutableSandboxedEnvironment
+              from jinja2 import __version__ as jinja_version
+              require(tokenizers.__version__=="0.23.3" and jinja_version=="3.1.6","LIBRARY_VERSION")
+              tok=Tokenizer.from_file(str(a/"tokenizer.json"))
+              vocab=tok.get_vocab(with_added_tokens=True); rev={i:k for k,i in vocab.items()}
+              added=tok.get_added_tokens_decoder()
+              require(len(rev)==len(vocab) and max(rev)<conf["vocab_size"],"ENGINE_VOCAB")
+              # Historical upstream challenge and mapping, independent of expected A5 hashes.
+              chktxt = '\n \n\n \n\n\n \t \t\t \t\n  \n   \n    \n     \n🚀 (normal) 😶\u200d🌫️ (multiple emojis concatenated) ✅ 🦙🦙 3 33 333 3333 33333 333333 3333333 33333333 3.3 3..3 3...3 កាន់តែពិសេសអាច😁 ?我想在apple工作1314151天～ ------======= нещо на Български \'\'\'\'\'\'```````""""......!!!!!!?????? I\'ve been \'told he\'s there, \'RE you sure? \'M not sure I\'ll make it, \'D you like some tea? We\'Ve a\'lL'
+              chash=sha(str(tok.encode(chktxt,add_special_tokens=True).ids).encode())
+              pre={"e636dc30a262dcc0d8c323492e32ae2b70728f4df7dfe9737d9f920a282b8aea":"qwen2"}.get(chash)
+              require(pre is not None,"PRETOKENIZER_CHALLENGE_MISMATCH")
+              tokens=[];types=[]
+              for i in range(conf["vocab_size"]):
+                  if i not in rev: tokens.append("[PAD"+str(i)+"]");types.append(5);continue
+                  t=rev[i]
+                  if i in added:
+                      x=added[i]
+                      if not x.normalized:t=tok.decode(tok.encode(t,add_special_tokens=False).ids,skip_special_tokens=False)
+                      if x.special or looks_special(t): typ=3
+                      else:typ=4;t=t.replace("\u2581"," ")
+                  else:typ=1
+                  tokens.append(t);types.append(typ)
+              fields={}
+              def put(name,kind,v,sub=None):fields[name]=fingerprint(kind,v,sub)
+              def gg(name,kind,v,sub=None):put("tokenizer.ggml."+name,kind,v,sub)
+              gg("model",8,"gpt2");gg("pre",8,pre);gg("tokens",9,tokens,8);gg("token_type",9,types,5)
+              rawmerges=data["model"]["merges"]
+              ms=rawmerges if isinstance(rawmerges[0],str) else [" ".join(x.replace(" ","\u0120") for x in pair) for pair in rawmerges]
+              gg("merges",9,ms,8)
+              for k,ggk in [("bos","bos"),("eos","eos"),("unk","unknown"),("sep","separator"),("pad","padding"),("mask","mask")]:
+                  ent=tc.get(k+"_token"); val=ent.get("content") if isinstance(ent,dict) else ent
+                  i=next((t["id"] for t in data["added_tokens"] if t["content"]==val),None)
+                  if i is None:i=conf.get(k+"_token_id")
+                  if type(i) is int:gg(ggk+"_token_id",4,i)
+                  flag=tc.get("add_"+k+"_token")
+                  if type(flag) is bool and k in ("bos","eos"):gg("add_"+k+"_token",7,flag)
+              tmpl=tc["chat_template"];put("tokenizer.chat_template",8,tmpl)
+              manifest=sha(canonical(fields));raw=tmpl.encode("utf-8")
+              matches=sorted(k for k,v in EXPECTED.items() if fields.get(k)==v)
+              out={"fields":fields,"matches":matches,"matched_count":len(matches),"extra":sorted(set(fields)-set(EXPECTED)),"manifest":manifest,"template_bytes":len(raw),"template_sha256":sha(raw),"challenge_sha256":chash}
+              out["equivalent"]=len(matches)==10 and set(fields)==set(EXPECTED) and manifest==EXPECTED_MANIFEST and len(raw)==4116 and sha(raw)==EXPECTED_TEMPLATE
+              emit("P401_EQ_FINGERPRINTS",out)
+              require(out["equivalent"],"FINGERPRINT_MISMATCH")
+              # Smoke only: independent rendered bytes/IDs, not runtime parity.
+              env=ImmutableSandboxedEnvironment(trim_blocks=True,lstrip_blocks=True)
+              env.filters["tojson"]=lambda x,ensure_ascii=False,indent=None,separators=None,sort_keys=False:json.dumps(x,ensure_ascii=ensure_ascii,indent=indent,separators=separators,sort_keys=sort_keys)
+              def raise_exception(msg):raise ValueError("TEMPLATE_REFUSAL")
+              env.globals["raise_exception"]=raise_exception
+              template=env.from_string(tmpl)
+              cases=[]
+              for question in ["Summarise revenue by region.","Compare café sales and 東京 totals.",'Return JSON with "revenue": 12.']:
+                  rendered=template.render(messages=[{"role":"user","content":question}],add_generation_prompt=True,enable_thinking=False,tools=None,bos_token=tc.get("bos_token"),eos_token=tc.get("eos_token"))
+                  ids=tok.encode(rendered,add_special_tokens=False).ids
+                  require(question in rendered and 0<len(ids)<=1920 and all(type(i) is int and 0<=i<conf["vocab_size"] for i in ids),"REFERENCE_SMOKE")
+                  cases.append({"rendered_sha256":sha(rendered.encode()),"tokens":len(ids),"ordered_ids_sha256":sha(canonical(ids))})
+              emit("P401_EQ_REFERENCE",{"cases":cases,"smoke_pass":3,"runtime_parity":False,"tokenizers":tokenizers.__version__,"jinja":jinja_version})
+          def setup(root,env):
+              wh=root/"wheels";wh.mkdir()
+              ven=root/"venv"
+              run([sys.executable,"-m","venv",str(ven)],env,60)
+              vp=str(ven/"bin/python")
+              pip=[vp,"-m","pip","--isolated","--disable-pip-version-check","--no-cache-dir"]
+              run(pip+["download","--only-binary=:all:","--index-url","https://pypi.org/simple","--dest",str(wh),*ROOT_PACKAGES],env,150)
+              wheels=sorted(wh.glob("*.whl"));require(0<len(wheels)<=40 and sum(x.stat().st_size for x in wheels)<=128*1024*1024,"WHEEL_BOUNDS")
+              inventory=[]
+              for w in wheels:
+                  with zipfile.ZipFile(w) as z:
+                      ms=[n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
+                      require(len(ms)==1,"WHEEL_METADATA")
+                      meta=email.message_from_bytes(z.read(ms[0]))
+                      name=meta["Name"];version=meta["Version"]
+                      require(re.fullmatch(r"[A-Za-z0-9_.-]+",name) and re.fullmatch(r"[A-Za-z0-9_.+!-]+",version),"PACKAGE_ID")
+                      license_expr=meta.get("License-Expression") or meta.get("License") or ""
+                      classifiers=[v for v in meta.get_all("Classifier",[]) if v.startswith("License ::")]
+                      license_paths=[n for n in z.namelist() if ".dist-info/" in n and re.search(r"(license|notice|copying)",n,re.I)]
+                  body=w.read_bytes(); digest=sha(body)
+                  info=json.loads(fetch("https://pypi.org/pypi/"+name+"/"+version+"/json",2*1024*1024))
+                  exact=[x for x in info["urls"] if x["filename"]==w.name]
+                  require(len(exact)==1 and not exact[0]["yanked"] and exact[0]["size"]==len(body) and exact[0]["digests"]["sha256"]==digest,"WHEEL_PUBLISHER_ID")
+                  if name.lower()=="tokenizers":
+                      require(digest=="376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87","TOKENIZERS_PIN")
+                  inventory.append({"name":name,"version":version,"filename":w.name,"bytes":len(body),"sha256":digest,"license":license_expr[:180],"classifiers":classifiers,"notices":len(license_paths)})
+              emit("P401_EQ_WHEELS",{"packages":inventory,"total_bytes":sum(x["bytes"] for x in inventory)})
+              # Install exact inspected wheels offline; normal pip dependency check.
+              run(pip+["install","--no-index","--find-links",str(wh),"--only-binary=:all:",*ROOT_PACKAGES],env,90)
+              run(pip+["check"],env,30)
+              emit("P401_EQ_DEPENDENCIES",{"installed":True,"pip_check":True,"count":len(wheels)})
+              return vp
+          def main():
+              root=P(tempfile.mkdtemp(prefix="pilotodin-p401-",dir=os.environ["RUNNER_TEMP"])); settled=False;stage="HOST";code=2
+              env={k:v for k,v in os.environ.items() if k in ("PATH","LANG","LC_ALL","RUNNER_TEMP","SYSTEMROOT")}
+              env.update(HOME=str(root),TMPDIR=str(root),XDG_CACHE_HOME=str(root/"cache"),HF_HOME=str(root/"hf"),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",TOKENIZERS_PARALLELISM="false",PYTHONDONTWRITEBYTECODE="1",PIP_CONFIG_FILE=os.devnull)
               try:
-                  stats["requests"]+=1
-                  c.request("GET",route,headers={"Accept":"application/json","Accept-Encoding":"identity","Connection":"close","User-Agent":"PilotODIN-P4-metadata-review"})
-                  r=c.getresponse()
-                  need(r.status==200 and r.headers.get_content_type()=="application/json" and r.getheader("Content-Encoding") in (None,"identity"),"HTTP_METADATA")
-                  need(r.getheader("Link") is None,"PAGINATION_UNADMITTED")
-                  length=r.getheader("Content-Length")
-                  need(length is None or (length.isdecimal() and int(length)<=CAP),"LENGTH")
-                  body=r.read(CAP+1)
-                  stats["metadata_bytes"]+=len(body)
-                  need(len(body)<=CAP and (length is None or len(body)==int(length)),"BODY_CAP")
-                  return json.loads(body)
+                  require(os.getuid()!=0 and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1","HOST")
+                  require(os.environ.get("ImageVersion")=="20261129.29.1" and sha(P(sys.executable).read_bytes())=="f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044","HOST_IDENTITY")
+                  resource.setrlimit(resource.RLIMIT_FSIZE,(128*1024*1024,128*1024*1024))
+                  resource.setrlimit(resource.RLIMIT_AS,(4*1024**3,4*1024**3))
+                  emit("P401_EQ_HOST",{"image":os.environ["ImageVersion"],"python":sys.version.split()[0],"uid":os.getuid(),"ram_cap":4*1024**3,"file_cap":128*1024**2})
+                  stage="ASSETS";a=stage_assets(root)
+                  stage="STRUCTURE";validate(a)
+                  stage="DEPENDENCIES";vp=setup(root,env)
+                  stage="EQUIVALENCE"
+                  # Copy only reviewed script to private scratch; clean isolated env, no remote code or inference.
+                  script=root/"reference.py";shutil.copyfile(__file__,script)
+                  child=subprocess.run([vp,"-I","-B",str(script),"compute",str(a)],env=env,timeout=120)
+                  require(child.returncode==0,"REFERENCE_CHILD_FAILED")
+                  code=0;stage="COMPLETE"
+              except BaseException as e:
+                  label=str(e) if type(e) is ValueError and re.fullmatch("[A-Z0-9_]{1,64}",str(e)) else type(e).__name__
+                  emit("P401_EQ_STOP",{"stage":stage,"reason":label})
               finally:
-                  try:
-                      if r is not None: r.close()
-                  finally:
-                      c.close()
-                      stats["closed"]+=1
-          def extract(rows, namekey, oidkey):
-              need(isinstance(rows,list) and len(rows)<=128,"LIST")
-              out={}
-              for row in rows:
-                  need(isinstance(row,dict),"ROW")
-                  name=row.get(namekey)
-                  if name not in NAMES: continue
-                  need(name not in out and oid(row.get(oidkey),40) and type(row.get("size")) is int and 0<row["size"]<=20*1024*1024,"ASSET_IDENTITY")
-                  if namekey=="path": need(row.get("type")=="file","ASSET_TYPE")
-                  # LFS OID is a content SHA256, unlike ordinary Git blob SHA1.
-                  lfs=row.get("lfs")
-                  sha=None
-                  if lfs is not None:
-                      need(isinstance(lfs,dict),"LFS")
-                      sha=lfs.get("oid",lfs.get("sha256"))
-                      need(oid(sha,64) and lfs.get("size")==row["size"],"LFS_IDENTITY")
-                  out[name]={"git_blob":row[oidkey],"bytes":row["size"],"lfs_sha256":sha}
-              need(set(out)==set(NAMES),"MISSING_ASSETS")
-              return out
-          old=signal.getsignal(signal.SIGALRM)
-          result={"status":"BLOCKED"}
-          code=2
-          try:
-              sys.addaudithook(no_external)
-              need(os.getuid()!=0 and os.geteuid()==os.getuid() and os.listdir("/proc/self/task")==[str(os.getpid())],"HOST")
-              need(os.environ.get("ImageVersion")=="20261129.29.1" and os.environ.get("GITHUB_RUN_ATTEMPT")=="1" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted" and os.environ.get("GITHUB_REF")=="refs/heads/qa/standing-hosted-engineering","ENV")
-              with open(os.environ["GITHUB_EVENT_PATH"],"rb") as f: event=json.loads(f.read(2097153))
-              need(event["repository"]["full_name"]=="Sonkhe-Shongwe/PilotODIN" and event["repository"]["private"] is False and event["before"]==PARENT and event["after"]==os.environ["GITHUB_SHA"] and event["head_commit"]["id"]==event["after"] and event["head_commit"]["message"]==MESSAGE and event["forced"] is False and event["deleted"] is False,"EVENT")
-              need(hashlib.sha256(open(sys.executable,"rb").read()).hexdigest()=="f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044","PYTHON")
-              need(not open("/proc/self/task/"+str(os.getpid())+"/children").read().strip(),"CHILDREN")
-              print("P401_HOST "+json.dumps({"image":os.environ["ImageVersion"],"python":sys.version.split()[0],"uid":os.getuid(),"sha":os.environ["GITHUB_SHA"]},sort_keys=True),flush=True)
-              signal.signal(signal.SIGALRM,alarm)
-              signal.alarm(45)
-              t=extract(get(ROUTES[0]),"path","oid")
-              m=get(ROUTES[1])
-              need(isinstance(m,dict) and m.get("sha")==REV and m.get("id",m.get("modelId"))=="Qwen/Qwen3-1.7B","MODEL_REVISION")
-              u=extract(m.get("siblings"),"rfilename","blobId")
-              need(t==u,"METADATA_DISAGREE")
-              result={"status":"PUBLISHER_METADATA_MATCH","revision":REV,"assets":t,"asset_bytes":sum(v["bytes"] for v in t.values()),"actual_payload_hashes":False,"conversion_attested":False}
-              code=0
-          except BaseException as e:
-              reason=str(e) if type(e) is ValueError and re.fullmatch("[A-Z0-9_]{1,60}",str(e)) else type(e).__name__
-              result={"status":"BLOCKED","reason":reason}
-          finally:
-              signal.alarm(0)
-              signal.signal(signal.SIGALRM,old)
-              no_children=not open("/proc/self/task/"+str(os.getpid())+"/children").read().strip()
-              settled=stats["closed"]==stats["requests"] and no_children and signal.getsignal(signal.SIGALRM)==old
-              if not settled: result={"status":"BLOCKED","reason":"SETTLEMENT"}; code=2
-              result.update(stats=stats,settled=settled,children_absent=no_children,scratch_created=False,payload_requests=0,dependency_install=False,tokenization=False)
-              print("P401_RECEIPT "+json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
-          sys.exit(code)
-          P401_PUBLISHER_METADATA
+                  shutil.rmtree(root);settled=not root.exists()
+                  emit("P401_EQ_SETTLEMENT",{"stage":stage,"scratch_removed":settled,"model_weights":False,"inference":False,"integration":False,"exit":code if settled else 2})
+              return code if settled else 2
+          if __name__=="__main__":
+              if len(sys.argv)==3 and sys.argv[1]=="compute":
+                  try:compute(P(sys.argv[2]))
+                  except BaseException as e:
+                      label=str(e) if type(e) is ValueError and re.fullmatch("[A-Z0-9_]{1,64}",str(e)) else type(e).__name__
+                      emit("P401_EQ_STOP",{"stage":"COMPUTE","reason":label});sys.exit(2)
+              else:sys.exit(main())
+          P401_SOURCE
+          "$python" -I -B "$scratch/reference.py"

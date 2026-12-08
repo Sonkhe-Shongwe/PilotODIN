@@ -1,14 +1,17 @@
 {
-  "operation": "P4-01-METADATA-20261208",
-  "scope": "publisher metadata only; no payload",
+  "operation": "P4-01-EQUIVALENCE-20261208",
+  "scope": "8 pinned tokenizer assets; wheel-only standard HF/Jinja reference; independent ten-field comparison; no weights/inference/integration",
   "revision": "8d4744f9e13072f4920c326350fa81eedb74eae9",
-  "parent": "4c5fb8387492d75b1686f556891182eacd7cf838",
-  "message": "ci: P4-01 publisher metadata only [P4-01-METADATA-20261208]",
+  "asset_bytes": 15883300,
+  "parent": "8e8cb77bc5c2ad8abbce5c36b7e4d43428c16723",
+  "message": "ci: P4-01 independent tokenizer equivalence [P4-01-EQUIVALENCE-20261208]",
   "attempt": 1,
-  "max_requests": 2,
-  "max_response_bytes": 65537,
-  "deadline_seconds": 45,
   "runner": "ubuntu-24.04",
-  "image": "20261129.29.1",
-  "python_sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044"
+  "top_level": [
+    "tokenizers==0.23.3",
+    "huggingface-hub==2.6.0",
+    "Jinja2==3.1.6"
+  ],
+  "max_wheel_bytes": 134217728,
+  "timeout_minutes": 12
 }
