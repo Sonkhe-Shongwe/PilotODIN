@@ -1,14 +1,14 @@
 {
-  "operation": "P4-M01-NATIVE-BUILD-R2-20261208",
-  "parent": "652b9229f46819d37464acfde357108d93dd76c5",
-  "message": "ci: M01 isolated native build literal correction [P4-M01-NATIVE-BUILD-R2-20261208]",
+  "operation": "P4-M01-NATIVE-BUILD-R3-20261208",
+  "parent": "727211590735f7be31816bf96ec31e9cc5cabdb5",
+  "message": "ci: M01 isolated native build scalar tools [P4-M01-NATIVE-BUILD-R3-20261208]",
   "attempt": 1,
   "runner": "windows-2022",
   "maximum_minutes": 30,
   "scope": "exact publisher assets and git source, pre/post overlay identity, isolated representative C++ compile and actual llama-server static build, PE inspection and version only, owned cleanup, no model or upload",
   "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
   "overlay": "8905b1a233cbd01cd31bec30b39e67cc09c49a71",
-  "prior_run": 48046937525,
+  "prior_run": 48047554003,
   "flags": [
     "BUILD_SHARED_LIBS=OFF",
     "GGML_STATIC=ON",
@@ -50,5 +50,5 @@
     "LLAMA_OPENSSL=OFF",
     "LLAMA_LLGUIDANCE=OFF"
   ],
-  "correction": "Three exact duplicated literal-substitution suffixes removed; three regex anchors restored; early inner parse; exact patch and original 39 flags preserved"
+  "correction": "Explicit scalar System32 curl/tar and Program Files Git cmd paths, existence checks and host-tools marker; preserves original build and R2 literal corrections"
 }

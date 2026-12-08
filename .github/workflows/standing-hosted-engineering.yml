@@ -10,7 +10,7 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '652b9229f46819d37464acfde357108d93dd76c5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build literal correction [P4-M01-NATIVE-BUILD-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '727211590735f7be31816bf96ec31e9cc5cabdb5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build scalar tools [P4-M01-NATIVE-BUILD-R3-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
@@ -201,9 +201,13 @@ jobs:
             Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
             $scriptFile=Join-Path $root 'build.ps1'
             [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
-            $curl=(Get-Command curl.exe -CommandType Application).Source
-            $tar=(Get-Command tar.exe -CommandType Application).Source
-            $git=(Get-Command git.exe -CommandType Application).Source
+            $stage='host_tools'
+            $curl=[string](Join-Path $env:SystemRoot 'System32\curl.exe')
+            $tar=[string](Join-Path $env:SystemRoot 'System32\tar.exe')
+            $git=[string](Join-Path $env:ProgramFiles 'Git\cmd\git.exe')
+            foreach($tool in @($curl,$tar,$git)){Require (Test-Path -LiteralPath $tool -PathType Leaf) ('HOST_TOOL_MISSING_'+(Split-Path $tool -Leaf))}
+            Emit 'M01_HOST_TOOLS' @{curl=(Split-Path $curl -Leaf);tar=(Split-Path $tar -Leaf);git=(Split-Path $git -Leaf);scalar=$true}
+            $stage='acquire'
             $env:GIT_TERMINAL_PROMPT='0'
             $env:GIT_CONFIG_NOSYSTEM='1'
             $env:GIT_CONFIG_GLOBAL=Join-Path $root 'empty.gitconfig'
