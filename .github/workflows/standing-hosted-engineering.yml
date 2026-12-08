@@ -8,15 +8,15 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m2_graphical:
+  e09_graphical:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '1999763dda81413c21c9ced9d11ce65e22626a5e' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M2-G graphical synthetic witness [M2-G-20261207]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '81f0d088907add022a5b618031a477b72677b541' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: E09-G graphical synthetic witness [E09-G-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'M2-G-20261207'
+      SHEA_SCOPE: 'E09-G-20261208'
     steps:
-      - name: Exact M2-G sandboxed graphical synthetic verification
+      - name: Exact E09-G sandboxed graphical synthetic verification
         shell: bash
         run: |
           set -euo pipefail
@@ -54,26 +54,30 @@ jobs:
             test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
             echo "SHEA_CHECKOUT $1 $commit $tree"
           }
-          checkout shea-ni-a-source 649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9 67d78883f8dcf7261ab0af6e09b3a2599edcb57e
+          checkout shea-ni-a-source a817ae33ecfbeda2147375aa9dfb909938fa893c bda23d3c966854867f6cbf12264705a2b9e38902
           checkout shea-ni-a-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout shea-ni-a-qa f2f20f892f01968640253b455266a9d8470104dd 07bc6df9ca045b9a9ed1d0668efca3337c80b08b
+          checkout shea-ni-a-qa 04c43ed3075bd4804e86e188085848640d6c67d8 c0b7de04acdc5f7bbe7affcea5cc91475111dbb9
           q="$RUNNER_TEMP/shea-ni-a-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/m2g_controller.py" 54ab4d3f5ff138e68f913943b21873abbde3814c
-          blob "$code/m2g_lifecycle.py" 2048a2e6aa63faafa89f1b45d07299810e8a67f3
-          blob "$code/m2g_graphical.cjs" 2b647db59fdd0a10081cd068f624b3edd0313dfc
+          blob "$code/e09g_controller.py" 789bf2e8d5c4f3175b5b123e6cb4cbd07c081154
+          blob "$code/e09g_lifecycle.py" 418b9200b12ae2e331b23ac64549c8527b5c51c1
+          blob "$code/e09g_graphical.cjs" 10a6b0f9ba5da2a51d70bdade3a9a36d3e6ff7e3
           blob "$code/m3_consolidated_lifecycle.py" a06488ea01a6f29ff1f8fc823d059fba321c6415
           blob "$RUNNER_TEMP/shea-ni-a-source/backend/storage.py" 61049e07ef7bf424c4804f48114b6b5ca8e10081
+          blob "$RUNNER_TEMP/shea-ni-a-source/backend/quality_approvals.py" 7c2dbf68db4ceb0378e70c57ca46b68f6d14dab9
+          blob "$RUNNER_TEMP/shea-ni-a-source/backend/main.py" bd57c7bd96800d8df3f637a68fc42ec6e892f537
+          blob "$RUNNER_TEMP/shea-ni-a-source/frontend/src/QualityWorkspace.tsx" 8a6afdff62c58297af2523fc0699ad4f62babeb1
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$RUNNER_TEMP/shea-ni-a-source/backend/quality_approvals.py" "$RUNNER_TEMP/shea-ni-a-source/backend/main.py"
           blob "$code/m3_synthetic_fixtures.json" 7a7512e8eb1429dc55ca63f5e9ca9c356a4ad256
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$code/test_shea_admission.py" ebc228fd533aa0495280d1ff1d9413532d7fc335
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/m2g_controller.py" "$code/m2g_lifecycle.py" "$code/m3_consolidated_lifecycle.py" "$code/shea_admission.py"
-          "$node" --check "$code/m2g_graphical.cjs"
+          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/e09g_controller.py" "$code/e09g_lifecycle.py" "$code/m3_consolidated_lifecycle.py" "$code/shea_admission.py"
+          "$node" --check "$code/e09g_graphical.cjs"
           (cd "$code" && "$python" -B -m unittest -q test_shea_admission.py)
-          echo M2G_SOURCE_PREFLIGHT_PASS
+          echo E09G_SOURCE_PREFLIGHT_PASS
           # Retained generated settlement/admission controls, not prior activation.
           blob "$code/ni06_integrated.py" af138ccc16225282ce6b52c3bef0ead3308b06cb
           mkdir -m 700 "$RUNNER_TEMP/ni06-generated"
@@ -83,7 +87,7 @@ jobs:
           test "$(printf '%s\n' "$generated" | grep -cx 'NI06_GENERATED_CONTROLS_PASS 39')" = 1
           "$python" -I -B -c 'import os,pathlib,shutil; r=pathlib.Path(os.environ["RUNNER_TEMP"]); p=r/"ni06-generated"; assert p.resolve()==p and p.parent==r; shutil.rmtree(p); assert not p.exists()'
           "$python" -I -B -c 'import ast,pathlib,sys; t=ast.parse(pathlib.Path(sys.argv[1]).read_text()); x=[n.value for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id=="VITE_DRIVER" for a in n.targets)]; assert len(x)==1; print(ast.literal_eval(x[0]))' "$code/m3_consolidated_lifecycle.py" | "$node" --input-type=module --check
-          echo M2G_GENERATED_PREFLIGHT_PASS
-          "$python" -B "$code/m2g_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/m2g_lifecycle.py"
+          echo E09G_GENERATED_PREFLIGHT_PASS
+          "$python" -B "$code/e09g_controller.py" "$RUNNER_TEMP/shea-ni-a-source" "$RUNNER_TEMP/shea-ni-a-harness" "$RUNNER_TEMP/shea-ni-a-work" "$catalogue" "$code/e09g_lifecycle.py"
           test ! -e "$RUNNER_TEMP/shea-ni-a-work"
-          echo M2G_ACTIVATION_COMPLETE
+          echo E09G_ACTIVATION_COMPLETE

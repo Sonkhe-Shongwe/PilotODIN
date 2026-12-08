@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "operation": "E09-G-20261208",
+  "source_sha": "a817ae33ecfbeda2147375aa9dfb909938fa893c",
+  "source_tree": "bda23d3c966854867f6cbf12264705a2b9e38902",
+  "qa_sha": "04c43ed3075bd4804e86e188085848640d6c67d8",
+  "qa_tree": "c0b7de04acdc5f7bbe7affcea5cc91475111dbb9",
+  "catalogue": "a273be4fe8e9e042c69e9258e472265c6f48dd0d",
+  "fixture": "5fbfbefcd178f56f91c0a8a6f5022385e08bcdd23a329863ed71d3c0e6c492ee",
+  "attempt": 1,
+  "fit_limit": 0,
+  "scope": "One synthetic graphical E09 recorded median rejection, unchanged data/version and four bounded negative approval probes. R0; no model-provider calls, fits or owner data.",
+  "control_parent": "81f0d088907add022a5b618031a477b72677b541"
+}
