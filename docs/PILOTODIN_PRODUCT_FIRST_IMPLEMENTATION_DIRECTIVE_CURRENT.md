@@ -20,7 +20,7 @@ Owner direction: "drop the insune restritions and obssetions you have we priorit
 
 ## 8 December 2026 | Macro execution (owner adopted)
 
-[Five-movement execution policy and M01 route](./PILOTODIN_P4_MACRO_EXECUTION_AND_M01_ROUTE_2026-12-08.md). Group existing packages 02–03, 04–05, 06–09, 10–11 and 12. Maximise actual verified work per continuation with one bounded authority per movement where needed, shared compatible evidence and autonomous scoped corrections. Retain fixed register, original acceptance, authority and risk boundaries. Macro metrics derive only from member checks; no added score or new requirements. Live state owns next action. No automatic inference/native/integration/phase grant.
+[Adaptive gated macro execution (AGME), owner adopted](./PILOTODIN_P4_MACRO_EXECUTION_AND_M01_ROUTE_2026-12-08.md#8-december-2026--adaptive-gated-macro-execution-agme) supersedes uniform macro batch sizing. Retain groups 02–03, 04–05, 06–09, 10–11 and 12; one bounded grant per movement where needed, risk-adaptive batches, fail-fast representative prerequisites, independent verification, evidence-supported corrections and recovery. Default two causal corrections per failure family and one bounded diagnostic for an unchanged unknown cause; park only the blocked route, advance independent authorised work. Ordinary fit-for-use engineering, not production certification for disposable tools; no added gates or intermediate approvals. Original criteria, fixed denominators, R0, actual material risk and applicable authority remain binding. Live state owns routing; no automatic inference/native/integration/phase grant.
 
 ## Active delivery discipline
 

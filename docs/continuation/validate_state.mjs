@@ -120,6 +120,7 @@ function startupProjection(s){
     phase:s.phase,
     task:{id:t.id,status:t.status,scope:t.scope,blocker:t.blocker,
       next_action_kind:t.next_action_kind,next_action:t.next_action,after:t.after,read:t.read,
+      agme:t.p4_macro_execution?.execution_method??null,
       owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
     operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
     authority:{restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
@@ -239,6 +240,26 @@ function recoveryDecision(o){
   if(o.task==="CLOSED")return "SELECT_NEXT";
   if(o.operation==="PREPARED"&&o.expectedParentMatches)return "RESUME_PREPARED";
   return "MANUAL_REVIEW";
+}
+
+// Advisory only: caller supplies verified facts; no dispatch, authority or credit.
+function diagnosticDecision(f){
+  if(!f||typeof f!=="object"||Array.isArray(f))return "REVIEW_MISSING_FACTS";
+  if(f.gitAvailable!==true)return "RECONCILE_UNVERIFIED";
+  if(f.concurrentHead===true||f.pendingRun===true||f.restrictedUncertain===true||
+     ["PREPARED","ISSUED","UNKNOWN"].includes(f.operationState))return "RECONCILE_OPERATION";
+  if(f.operationState!=="RECONCILED"||f.terminalObserved!==true||f.settlementKnown!==true)return "RECONCILE_EVIDENCE";
+  if(f.authorityApplicable!==true)return "RESOLVE_AUTHORITY";
+  if(f.materialConstraint===true)return "PARK_MATERIAL_CONSTRAINT";
+  if(f.ownerDecisionRequired===true)return "OWNER_DECISION";
+  if(!["IMPLEMENTATION","CONTROL","DEPENDENCY","ENVIRONMENT","UNKNOWN"].includes(f.failureClass)||
+     !Number.isSafeInteger(f.corrections)||f.corrections<0||typeof f.diagnosticAttempted!=="boolean")return "REVIEW_MISSING_FACTS";
+  const distinct=f.materialNewEvidence===true&&f.distinctCorrectionJustified===true;
+  if(f.corrections>=2&&!distinct)return "PARK_RETRY_BUDGET";
+  if(f.causeSupported===true&&f.boundedCorrection===true)return "CORRECT_SCOPED";
+  if(f.alternativeFeasible===true&&distinct)return "TRY_DISTINCT_ROUTE";
+  if(f.diagnosticAttempted===false||distinct)return "DIAGNOSE_BOUNDED";
+  return "PARK_UNRESOLVED";
 }
 
 function selfTests(s,scoreText,hasPath,blobForPath){
@@ -399,10 +420,41 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     [{halted:true,matchingCommit:true,operation:"ISSUED"},"RECONCILE_EXISTING"]
   ];
   for(const [o,expected] of scenarios)check(expected,recoveryDecision({gitAvailable:true,...o})===expected);
+  const d={gitAvailable:true,operationState:"RECONCILED",terminalObserved:true,
+    settlementKnown:true,authorityApplicable:true,failureClass:"UNKNOWN",corrections:0,diagnosticAttempted:false};
+  const diagnostics=[
+    ["unknown first failure",{},"DIAGNOSE_BOUNDED"],
+    ["unknown repeated",{diagnosticAttempted:true},"PARK_UNRESOLVED"],
+    ["implementation defect",{failureClass:"IMPLEMENTATION",causeSupported:true,boundedCorrection:true},"CORRECT_SCOPED"],
+    ["control defect",{failureClass:"CONTROL",causeSupported:true,boundedCorrection:true},"CORRECT_SCOPED"],
+    ["distinct alternative",{failureClass:"ENVIRONMENT",materialNewEvidence:true,distinctCorrectionJustified:true,alternativeFeasible:true},"TRY_DISTINCT_ROUTE"],
+    ["retry cap",{corrections:2,causeSupported:true,boundedCorrection:true},"PARK_RETRY_BUDGET"],
+    ["new evidence beyond cap",{corrections:2,causeSupported:true,boundedCorrection:true,materialNewEvidence:true,distinctCorrectionJustified:true},"CORRECT_SCOPED"],
+    ["unsupported alternative",{diagnosticAttempted:true,alternativeFeasible:true},"PARK_UNRESOLVED"],
+    ["uncertain execution",{operationState:"UNKNOWN",causeSupported:true,boundedCorrection:true},"RECONCILE_OPERATION"],
+    ["pending job",{pendingRun:true},"RECONCILE_OPERATION"],
+    ["concurrent HEAD",{concurrentHead:true},"RECONCILE_OPERATION"],
+    ["uncertain authority",{restrictedUncertain:true},"RECONCILE_OPERATION"],
+    ["unknown settlement",{settlementKnown:false},"RECONCILE_EVIDENCE"],
+    ["unobserved terminal",{terminalObserved:false},"RECONCILE_EVIDENCE"],
+    ["unrecognized operation",{operationState:"OTHER"},"RECONCILE_EVIDENCE"],
+    ["missing scope",{authorityApplicable:false},"RESOLVE_AUTHORITY"],
+    ["material constraint",{materialConstraint:true},"PARK_MATERIAL_CONSTRAINT"],
+    ["owner decision",{ownerDecisionRequired:true},"OWNER_DECISION"],
+    ["Git unavailable",{gitAvailable:false},"RECONCILE_UNVERIFIED"],
+    ["invalid correction count",{corrections:-1},"REVIEW_MISSING_FACTS"]
+  ];
+  for(const [label,facts,expected] of diagnostics)check("AGME "+label,diagnosticDecision({...d,...facts})===expected);
+  check("AGME no fabricated facts",diagnosticDecision(null)==="REVIEW_MISSING_FACTS");
+  if(s.task.p4_macro_execution?.execution_method?.last_failure?.facts){
+    const f=s.task.p4_macro_execution.execution_method.last_failure;
+    check("AGME live diagnostic routing",diagnosticDecision(f.facts)===f.advisory);
+    check("AGME startup exposes diagnostic routing",startupProjection(s).task.agme?.last_failure?.advisory===f.advisory);
+  }
   return results;
 }
 
-export {validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition, inspectPinnedEvidence};
+export {diagnosticDecision, validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition, inspectPinnedEvidence};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
