@@ -1,10 +1,10 @@
 {
-  "operation_id": "P4-M01-03-ADMISSION-QUALITY-R2-20261208",
-  "development_head": "9ffd1c8d593ec3f4de4522c1b64c25e0542a2ce0",
-  "control_parent": "78cf47bafbb3c41e33b3882f6d3b0b81596c6e4b",
-  "scope": "actual S1 boundary/controller and original strict9/improved9 development quality, one supplementary grammar proposal, no blind holdout or tool execution",
-  "source_candidate": "457e68b295dd116c1dfb5255823d2211e321d127",
-  "r2_workflow": "b3128f128850ff3c075f6b9be13814f98cc85b6f",
+  "operation_id": "P4-M01-03-INFERENCE-D1-20261208",
+  "development_head": "99a2bbcd9dba8e6c0bcfee5483bd79ab663662f3",
+  "control_parent": "b04556d87877f3596cc978880513aecddb8a9c64",
+  "scope": "One bounded generation timeout diagnostic: exact reconstructed R2 request, then shorter same-grammar control only if idle confirmed; no original quality/heldout/tools",
+  "source_candidate": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
+  "r2_workflow": "69f0dc53bb5881b929bcdb0d90ab8ab14da9bcdb",
   "inputs": [
     {
       "n": "planner_context_contract.py",
@@ -62,15 +62,15 @@
     },
     {
       "n": "host-controller.py",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-r2.py",
-      "r": "457e68b295dd116c1dfb5255823d2211e321d127",
-      "h": "fb0cdb106a96c4981e5f9c81d93f25a5f2027894"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-d1.py",
+      "r": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
+      "h": "25a105870d8207098a1631b1f533b2cf8f09421c"
     },
     {
       "n": "isolated-http-bridge.ps1",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge.ps1",
-      "r": "a4cebc3fafe278886c987ade52ae7dd518848240",
-      "h": "2fa9c5e380119b3e893ddc2a60f0be027ab2b33d"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/isolated-http-bridge-d1.ps1",
+      "r": "c51db25aeae69cdaaf2810ab866a018ecbc6116f",
+      "h": "73bac6bffb418700b5dff540cf289bab840464ff"
     }
   ],
   "limits": {
@@ -78,9 +78,9 @@
     "job_minutes": 30,
     "internal_seconds": 1440,
     "settlement_reserve_seconds": 60,
-    "bridge_requests": 160,
+    "bridge_requests": 12,
     "original_parity_calls": 34,
-    "generation": 19,
+    "generation": 2,
     "hard_generation_seconds": 60,
     "context": 2048,
     "prompt_tokens": 1920,
@@ -95,9 +95,22 @@
     "rights_transport_seconds": 60,
     "model_body_attempts": 1,
     "no_range_resume": true,
-    "model_acquisition_before_toolchain": true
+    "model_acquisition_before_toolchain": true,
+    "host_diagnostic_seconds": 300,
+    "bridge_diagnostic_seconds": 250,
+    "slot_sample_interval_ms": 5000,
+    "slot_sample_timeout_ms": 1200,
+    "strict": 0,
+    "improved": 0
   },
   "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution",
   "r1_workflow": "c27d5532ac5827bcb2e68f0ce7ad70ed59592975",
-  "correction": "Acquisition-first exact body with per-read stall and total deadline diagnostics; separately owned unmounted acquisition staging; strengthened synthetic controller precheck and bounded candidate padding families; no automatic retry."
+  "correction": "Preserve acquisition-first, exact model/build/runtime profile and original 60s nonstream deadline; sample read-only /slots and process counters every ~5 seconds, record timeout before raising. No retry.",
+  "upstream_slot_observability": {
+    "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "server_context_blob": "7a234a6f543891de06fc01987baae963968334d5",
+    "common_h_blob": "aa454944c98bd82f722f3b9ab231138016ff6638",
+    "server_task_blob": "54c4ae5f684faba9f2c95dbe0b21d11167e9489c",
+    "scope": "GET /slots, default enabled; task queue high priority, samples may time out during computation, selected numeric/boolean fields only"
+  }
 }
