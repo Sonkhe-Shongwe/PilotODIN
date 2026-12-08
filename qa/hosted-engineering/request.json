@@ -1,9 +1,9 @@
 {
-  "operation_id": "P4-M01-03-ADMISSION-QUALITY-R1-20261208",
-  "development_head": "245dd36ac021cb9c6f59113aae8bb248bc55e585",
-  "control_parent": "49d5c98116c960a753362b10f64f88f61d5d3ad4",
+  "operation_id": "P4-M01-03-ADMISSION-QUALITY-R2-20261208",
+  "development_head": "9ffd1c8d593ec3f4de4522c1b64c25e0542a2ce0",
+  "control_parent": "78cf47bafbb3c41e33b3882f6d3b0b81596c6e4b",
   "scope": "actual S1 boundary/controller and original strict9/improved9 development quality, one supplementary grammar proposal, no blind holdout or tool execution",
-  "source_candidate": "a4cebc3fafe278886c987ade52ae7dd518848240",
+  "source_candidate": "457e68b295dd116c1dfb5255823d2211e321d127",
   "r2_workflow": "b3128f128850ff3c075f6b9be13814f98cc85b6f",
   "inputs": [
     {
@@ -62,9 +62,9 @@
     },
     {
       "n": "host-controller.py",
-      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller.py",
-      "r": "a4cebc3fafe278886c987ade52ae7dd518848240",
-      "h": "439f61762fd5f7f49f295f7504f7913bf839b604"
+      "p": "docs/evidence/m01_p03_admission_quality_2026_12_08/host-controller-r2.py",
+      "r": "457e68b295dd116c1dfb5255823d2211e321d127",
+      "h": "fb0cdb106a96c4981e5f9c81d93f25a5f2027894"
     },
     {
       "n": "isolated-http-bridge.ps1",
@@ -89,7 +89,15 @@
     "minimum_available_memory_bytes": 2147483648,
     "heldout": 0,
     "no_owner_device": true,
-    "no_paid_resources": true
+    "no_paid_resources": true,
+    "model_transport_seconds": 360,
+    "transfer_stall_seconds": 90,
+    "rights_transport_seconds": 60,
+    "model_body_attempts": 1,
+    "no_range_resume": true,
+    "model_acquisition_before_toolchain": true
   },
-  "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution"
+  "quality_adaptation": "exact original score_five, score_plans, score_answer, compare; original Liquid model binding selects existing Qwen profile; no threshold changes; public heldout labels excluded from request execution",
+  "r1_workflow": "c27d5532ac5827bcb2e68f0ce7ad70ed59592975",
+  "correction": "Acquisition-first exact body with per-read stall and total deadline diagnostics; separately owned unmounted acquisition staging; strengthened synthetic controller precheck and bounded candidate padding families; no automatic retry."
 }
