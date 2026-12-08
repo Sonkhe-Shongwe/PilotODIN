@@ -1,11 +1,11 @@
 {
-  "operation": "P4-M01-B4-MODULE-R1-20261208",
-  "parent": "f664053540f0ac809f169069a0554c1fd9bfeb9d",
-  "message": "ci: M01 B4 native mapped identity correction [P4-M01-B4-MODULE-R1-20261208]",
+  "operation": "P4-M01-B4-MODULE-R2-20261208",
+  "parent": "5b4357333f162b70ab6d1e488909e1d790f4af12",
+  "message": "ci: M01 B4 backing layer identity correction [P4-M01-B4-MODULE-R2-20261208]",
   "runner": "windows-2022",
   "maximum_minutes": 12,
   "attempt": 1,
-  "scope": "One causal correction of mapped native identity control using exact admitted LLVM-MinGW input only; independent non-executable image mapping or NT path equality, candidate file identity, wrong-candidate negative, known version DLL load/unload, owned child only. No server build, model, upload or production change.",
-  "prior_run": 48059915111,
-  "prior_evidence": "480ed9d1d1c8bc0fdbb2c60fbabf41ebc4d0ae52"
+  "scope": "Second causal inert-child observer correction. Exact cached image RootFS diffID chain/cache-id metadata; read-only exact image backing file native path and SHA256/size comparison with container System32 candidate. Refuse wrong hash and foreign layer. No server/model, no security or production change.",
+  "prior_run": 48062021507,
+  "prior_evidence": "89108cbe7b022aa796573e520eb314cce5d7ea23"
 }

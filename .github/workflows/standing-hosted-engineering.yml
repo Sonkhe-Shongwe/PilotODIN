@@ -10,11 +10,11 @@ concurrency:
 jobs:
   m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'f664053540f0ac809f169069a0554c1fd9bfeb9d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 native mapped identity correction [P4-M01-B4-MODULE-R1-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '5b4357333f162b70ab6d1e488909e1d790f4af12' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 B4 backing layer identity correction [P4-M01-B4-MODULE-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 12
     steps:
-      - name: M01 mapped native identity correction
+      - name: M01 backing layer identity correction
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -281,8 +281,21 @@ jobs:
           Run $cxx @('-std=c++17','-static','-D_WIN32_WINNT=0x0A00','-DWINVER=0x0A00',$child,'-o',$childExe)
           Emit 'M01_DIAG_CONTROL_IDENTITIES' @{observerSha=(Get-FileHash -LiteralPath $observerExe -Algorithm SHA256).Hash.ToLowerInvariant();childSha=(Get-FileHash -LiteralPath $childExe -Algorithm SHA256).Hash.ToLowerInvariant()}
           $stage='observer_control'
-          & $observerExe $childExe $controlDir
+          $obsLines=@(& $observerExe $childExe $controlDir)
           $obsExit=$LASTEXITCODE
+          foreach($line in $obsLines){Write-Host $line}
+          $proofRows=@($obsLines|Where-Object {$_ -match '^M01_NATIVE_PROOF '})
+          $names=@()
+          foreach($line in $proofRows){
+            $p=$line.Substring('M01_NATIVE_PROOF '.Length).Split('|')
+            Require ($p.Count -eq 10) 'NATIVE_PROOF_FORMAT'
+            if($p[7] -match '(?i)\\windowsfilter\\[a-f0-9]{64}\\Files\\Windows\\System32\\([a-z0-9_.-]+\.dll)$'){$names+=$Matches[1]}
+          }
+          foreach($n in @($names|Sort-Object -Unique)){
+            $file=Join-Path 'C:\Windows\System32' $n
+            Require (Test-Path -LiteralPath $file -PathType Leaf) 'CONTAINER_CANDIDATE_MISSING'
+            Emit 'M01_LAYER_CANDIDATE' @{name=$n;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant();bytes=(Get-Item -LiteralPath $file).Length}
+          }
           Emit 'M01_DIAG_CONTROL_EXIT' @{exit=$obsExit;scope='owned inert child only; no server/model'}
           $stage='offline_post'
           Offline 'after'
@@ -313,6 +326,59 @@ jobs:
             [IO.File]::WriteAllText($env:GIT_CONFIG_GLOBAL,'',[Text.UTF8Encoding]::new($false))
             $env:GIT_LFS_SKIP_SMUDGE='1'
             Asset 'llvm' 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip' 190692164 '89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158' 'llvm'
+
+            $stage='exact_image_layer_metadata'
+            $driver=Dock @('info','--format','{{.Driver}}')
+            $dockerRoot=Dock @('info','--format','{{.DockerRootDir}}')
+            Require ($driver -eq 'windowsfilter' -and [IO.Path]::IsPathRooted($dockerRoot) -and (Test-Path -LiteralPath $dockerRoot -PathType Container)) 'LAYER_DRIVER_ROOT'
+            $diffs=@($im.RootFS.Layers)
+            Require ($diffs.Count -gt 0 -and $diffs.Count -le 64 -and @($diffs|Where-Object {$_ -notmatch '^sha256:[a-f0-9]{64}$'}).Count -eq 0) 'ROOTFS_DIFF_IDS'
+            $chain=$null;$cacheIds=@()
+            foreach($diff in $diffs){
+              if($null -eq $chain){$chain=$diff}else{$chain='sha256:'+([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($chain+' '+$diff))).ToLowerInvariant())}
+              $db=Join-Path $dockerRoot ('image\windowsfilter\layerdb\sha256\'+$chain.Substring(7))
+              Require (Test-Path -LiteralPath (Join-Path $db 'cache-id') -PathType Leaf) 'LAYER_CACHE_ID_MISSING'
+              $cache=(Get-Content -LiteralPath (Join-Path $db 'cache-id') -Raw).Trim()
+              $storedDiff=(Get-Content -LiteralPath (Join-Path $db 'diff') -Raw).Trim()
+              Require ($cache -match '^[a-f0-9]{64}$' -and $storedDiff -eq $diff -and $cacheIds -notcontains $cache) 'LAYER_METADATA_IDENTITY'
+              $cacheIds+=$cache
+              Emit 'M01_LAYER_CHAIN' @{chain=$chain;diff=$diff;cache=$cache}
+            }
+            Require ($cacheIds.Count -eq $diffs.Count) 'LAYER_CHAIN_COMPLETE'
+            $cs=@"
+          using System;
+          using System.IO;
+          using System.Text;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+          public static class M01LayerPath {
+            [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+            static extern uint GetFinalPathNameByHandle(SafeFileHandle h,StringBuilder b,uint size,uint flags);
+            public static string Native(SafeFileHandle h){
+              var b=new StringBuilder(32768);
+              uint n=GetFinalPathNameByHandle(h,b,(uint)b.Capacity,2);
+              if(n==0||n>=b.Capacity)throw new IOException("native path error "+Marshal.GetLastWin32Error());
+              return b.ToString();
+            }
+          }
+          "@
+            Add-Type -TypeDefinition $cs
+            function VerifyLayer([string]$native,[string]$expectedHash,[long]$expectedBytes){
+              if($native -notmatch '(?i)^\\Device\\HarddiskVolume\d+\\.*\\windowsfilter\\([a-f0-9]{64})\\Files\\Windows\\System32\\([a-z0-9_.-]+\.dll)$'){return $false}
+              $layer=$Matches[1];$leaf=$Matches[2]
+              if($cacheIds -cnotcontains $layer){return $false}
+              $candidate=Join-Path $dockerRoot ('windowsfilter\'+$layer+'\Files\Windows\System32\'+$leaf)
+              if(!(Test-Path -LiteralPath $candidate -PathType Leaf)){return $false}
+              $fs=[IO.File]::Open($candidate,[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+              try{
+                $actualNative=[M01LayerPath]::Native($fs.SafeFileHandle)
+                $actualSha=[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($fs)).ToLowerInvariant()
+                $ok=($actualNative -ieq $native -and $actualSha -ceq $expectedHash -and $fs.Length -eq $expectedBytes)
+                Emit 'M01_LAYER_VERIFIED' @{layer=$layer;name=$leaf;nativeMatch=($actualNative -ieq $native);hashMatch=($actualSha -ceq $expectedHash);bytes=$fs.Length;sha256=$actualSha;ok=$ok}
+                return $ok
+              }finally{$fs.Dispose()}
+            }
+
             $stage='build_container_create'
             $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
             $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
@@ -325,11 +391,52 @@ jobs:
             Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
             Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
             $stage='actual_build'
-            & $docker start -a $owned
+            $output=@(& $docker start -a $owned)
             $native=$LASTEXITCODE
+            foreach($line in $output){Write-Host $line}
             $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
             Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
             Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
+
+            $stage='backing_layer_reconciliation'
+            $summary=@($output|Where-Object {$_ -match '^M01_DIAG_SUMMARY '})
+            $psummary=@($output|Where-Object {$_ -match '^M01_NATIVE_PROOF_SUMMARY '})
+            $events=@($output|Where-Object {$_ -match '^M01_DIAG_EVENT '})
+            $proofs=@($output|Where-Object {$_ -match '^M01_NATIVE_PROOF '})
+            $unloads=@($output|Where-Object {$_ -match '^M01_NATIVE_UNLOAD '})
+            $candidates=@($output|Where-Object {$_ -match '^M01_LAYER_CANDIDATE '}|ForEach-Object {$_.Substring('M01_LAYER_CANDIDATE '.Length)|ConvertFrom-Json})
+            Require ($summary.Count -eq 1 -and $psummary.Count -eq 1 -and $events.Count -eq $proofs.Count -and $events.Count -le 201) 'CONTROL_ROWS'
+            $s=$summary[0].Substring('M01_DIAG_SUMMARY '.Length).Split('|')
+            $p=$psummary[0].Substring('M01_NATIVE_PROOF_SUMMARY '.Length).Split('|')
+            Require ($s.Count -eq 16 -and $p.Count -eq 3 -and $s[0] -eq '1' -and [int]$s[1] -eq ($events.Count-1) -and $s[4] -eq '0' -and $s[8] -eq '0' -and $s[9] -eq '1' -and $s[10] -eq '1' -and $s[15] -eq '0' -and $p[1] -eq '1' -and $p[2] -eq '1') 'BASE_CONTROL'
+            Require (@($output|Where-Object {$_ -eq 'M01_DIAG_CHILD expected_version_loaded=1'}).Count -eq 1 -and @($output|Where-Object {$_ -eq 'M01_DIAG_CHILD expected_version_released=1'}).Count -eq 1) 'INDEPENDENT_CHILD'
+            $verified=0;$aliases=0;$nt=$false;$k32=$false;$ver=$false;$versionUnload=$false;$exeCount=0
+            for($i=0;$i -lt $events.Count;$i++){
+              $e=$events[$i].Substring('M01_DIAG_EVENT '.Length).Split('|')
+              $v=$proofs[$i].Substring('M01_NATIVE_PROOF '.Length).Split('|')
+              Require ($e.Count -eq 18 -and $v.Count -eq 10 -and $e[1] -eq $v[0] -and $e[11] -eq '0') 'EVENT_PAIR'
+              if($e[0] -eq 'exe'){$exeCount++;Require ($e[10] -eq '1' -and $v[1] -eq '1') 'EXE_IDENTITY';continue}
+              Require ($e[0] -eq 'dll') 'EVENT_KIND'
+              $name=$e[13]
+              if($e[9] -eq '1' -and $e[10] -eq '1' -and $v[1] -eq '1'){$verified++}
+              else{
+                Require ($name -match '^[a-zA-Z0-9_.-]+\.dll$' -and $v[7] -match ('(?i)\\System32\\'+[regex]::Escape($name)+'$')) 'ALIAS_NAME'
+                $cc=@($candidates|Where-Object {$_.name -ieq $name})
+                Require ($cc.Count -eq 1 -and $cc[0].sha256 -match '^[a-f0-9]{64}$' -and $cc[0].bytes -gt 0) 'ALIAS_CONTAINER_HASH'
+                Require (VerifyLayer $v[7] $cc[0].sha256 $cc[0].bytes) 'ALIAS_LAYER_IDENTITY'
+                # A real matching observed path must reject both wrong bytes and a nonmember layer.
+                $foreign=$v[7] -replace '(?i)(\\windowsfilter\\)[a-f0-9]{64}(\\Files\\)',('1'+('0'*64)+'2')
+                Require (!(VerifyLayer $foreign $cc[0].sha256 $cc[0].bytes)) 'FOREIGN_LAYER_NEGATIVE'
+                Require (!(VerifyLayer $v[7] ('0'*64) $cc[0].bytes)) 'WRONG_HASH_NEGATIVE'
+                $verified++;$aliases++
+              }
+              if($name -ieq 'ntdll.dll'){$nt=$true}
+              if($name -ieq 'kernel32.dll'){$k32=$true}
+              if($name -ieq 'version.dll'){$ver=$true;if($unloads -contains ('M01_NATIVE_UNLOAD '+$e[1])){$versionUnload=$true}}
+            }
+            Require ($exeCount -eq 1 -and $verified -eq [int]$s[1] -and $aliases -gt 0 -and $nt -and $k32 -and $ver -and $versionUnload) 'COMPLETE_LAYER_CONTROL'
+            Emit 'M01_LAYER_CONTROL_PASS' @{dllEvents=$verified;aliases=$aliases;exe=$true;knownUnload=$true;wrongCandidateRefused=$true;wrongHashRefused=$true;foreignLayerRefused=$true;observerOnly=$true}
+
           }finally{
             $stage='settlement'
             if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
@@ -339,5 +446,5 @@ jobs:
             Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
             Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_NATIVE_CORRECTION_COLLECTION_COMPLETE'
+          Write-Host 'M01_LAYER_CORRECTION_COMPLETE'
           exit 0
