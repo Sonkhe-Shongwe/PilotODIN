@@ -1,17 +1,16 @@
 {
-  "operation": "P4-01-EQUIVALENCE-20261208",
-  "scope": "8 pinned tokenizer assets; wheel-only standard HF/Jinja reference; independent ten-field comparison; no weights/inference/integration",
+  "operation": "P4-01-EQUIVALENCE-R2-20261208",
+  "scope": "Same owner-authorised equivalence; official HF Hub pinned file transport correction; no weights/inference/integration",
+  "parent": "2de7d2aa0799677e23ca74909d82070b82c15450",
+  "message": "ci: P4-01 official hub transport correction [P4-01-EQUIVALENCE-R2-20261208]",
+  "attempt": 1,
+  "prior_run": 48033525979,
+  "runner": "ubuntu-24.04",
   "revision": "8d4744f9e13072f4920c326350fa81eedb74eae9",
   "asset_bytes": 15883300,
-  "parent": "8e8cb77bc5c2ad8abbce5c36b7e4d43428c16723",
-  "message": "ci: P4-01 independent tokenizer equivalence [P4-01-EQUIVALENCE-20261208]",
-  "attempt": 1,
-  "runner": "ubuntu-24.04",
   "top_level": [
     "tokenizers==0.23.3",
     "huggingface-hub==2.6.0",
     "Jinja2==3.1.6"
-  ],
-  "max_wheel_bytes": 134217728,
-  "timeout_minutes": 12
+  ]
 }

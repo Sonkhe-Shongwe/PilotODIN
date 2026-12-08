@@ -10,7 +10,7 @@ concurrency:
 jobs:
   p401_equivalence:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '8e8cb77bc5c2ad8abbce5c36b7e4d43428c16723' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: P4-01 independent tokenizer equivalence [P4-01-EQUIVALENCE-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '2de7d2aa0799677e23ca74909d82070b82c15450' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: P4-01 official hub transport correction [P4-01-EQUIVALENCE-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -78,16 +78,16 @@ jobs:
                   raise ValueError("CHILD_FAILED")
               return p.stdout
           def stage_assets(root):
+              from huggingface_hub import hf_hub_download
               a=root/"assets";a.mkdir()
               for name,v in sorted(ASSETS.items()):
-                  data=fetch("https://huggingface.co/Qwen/Qwen3-1.7B/resolve/"+REV+"/"+name,v["bytes"])
-                  require(len(data)==v["bytes"],"ASSET_SIZE")
-                  if v["lfs_sha256"]:
-                      require(sha(data)==v["lfs_sha256"],"ASSET_LFS_SHA256")
-                  else:
-                      require(hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==v["git_blob"],"ASSET_GIT_BLOB")
+                  target=P(hf_hub_download(repo_id="Qwen/Qwen3-1.7B",filename=name,revision=REV,repo_type="model",local_dir=a,token=False,endpoint="https://huggingface.co",etag_timeout=20))
+                  require(target.resolve()==(a/name).resolve() and target.is_file() and not target.is_symlink(),"ASSET_PATH")
+                  require(target.stat().st_size==v["bytes"],"ASSET_SIZE")
+                  data=target.read_bytes()
+                  if v["lfs_sha256"]:require(sha(data)==v["lfs_sha256"],"ASSET_LFS_SHA256")
+                  else:require(hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest()==v["git_blob"],"ASSET_GIT_BLOB")
                   data.decode("utf-8",errors="strict")
-                  (a/name).write_bytes(data)
               emit("P401_EQ_ASSETS",{"count":len(ASSETS),"bytes":sum(x["bytes"] for x in ASSETS.values()),"identities_verified":True})
               return a
           def validate(a):
@@ -249,12 +249,15 @@ jobs:
                   resource.setrlimit(resource.RLIMIT_FSIZE,(128*1024*1024,128*1024*1024))
                   resource.setrlimit(resource.RLIMIT_AS,(4*1024**3,4*1024**3))
                   emit("P401_EQ_HOST",{"image":os.environ["ImageVersion"],"python":sys.version.split()[0],"uid":os.getuid(),"ram_cap":4*1024**3,"file_cap":128*1024**2})
-                  stage="ASSETS";a=stage_assets(root)
-                  stage="STRUCTURE";validate(a)
                   stage="DEPENDENCIES";vp=setup(root,env)
-                  stage="EQUIVALENCE"
-                  # Copy only reviewed script to private scratch; clean isolated env, no remote code or inference.
                   script=root/"reference.py";shutil.copyfile(__file__,script)
+                  stage="ASSETS"
+                  online=dict(env,HF_HUB_OFFLINE="0",TRANSFORMERS_OFFLINE="0",HF_HUB_DISABLE_XET="1",HF_HUB_DISABLE_IMPLICIT_TOKEN="1",HF_HUB_DISABLE_TELEMETRY="1",HF_HUB_DISABLE_PROGRESS_BARS="1",HF_HUB_ETAG_TIMEOUT="20",HF_HUB_DOWNLOAD_TIMEOUT="25")
+                  acquisition=subprocess.run([vp,"-I","-B",str(script),"acquire",str(root)],env=online,timeout=180)
+                  require(acquisition.returncode==0,"ASSET_CHILD_FAILED")
+                  a=root/"assets"
+                  stage="STRUCTURE";validate(a)
+                  stage="EQUIVALENCE"
                   child=subprocess.run([vp,"-I","-B",str(script),"compute",str(a)],env=env,timeout=120)
                   require(child.returncode==0,"REFERENCE_CHILD_FAILED")
                   code=0;stage="COMPLETE"
@@ -266,11 +269,13 @@ jobs:
                   emit("P401_EQ_SETTLEMENT",{"stage":stage,"scratch_removed":settled,"model_weights":False,"inference":False,"integration":False,"exit":code if settled else 2})
               return code if settled else 2
           if __name__=="__main__":
-              if len(sys.argv)==3 and sys.argv[1]=="compute":
-                  try:compute(P(sys.argv[2]))
+              if len(sys.argv)==3 and sys.argv[1] in ("compute","acquire"):
+                  try:
+                      if sys.argv[1]=="acquire":stage_assets(P(sys.argv[2]))
+                      else:compute(P(sys.argv[2]))
                   except BaseException as e:
                       label=str(e) if type(e) is ValueError and re.fullmatch("[A-Z0-9_]{1,64}",str(e)) else type(e).__name__
-                      emit("P401_EQ_STOP",{"stage":"COMPUTE","reason":label});sys.exit(2)
+                      emit("P401_EQ_STOP",{"stage":sys.argv[1].upper(),"reason":label});sys.exit(2)
               else:sys.exit(main())
           P401_SOURCE
           "$python" -I -B "$scratch/reference.py"
