@@ -1,0 +1,23 @@
+test_01_unknown_is_null (__main__.Checks.test_01_unknown_is_null) ... ok
+test_02_absence_is_not_explanation (__main__.Checks.test_02_absence_is_not_explanation) ... ok
+test_03_affirmative_evidence (__main__.Checks.test_03_affirmative_evidence) ... ok
+test_04_exact_category (__main__.Checks.test_04_exact_category) ... ok
+test_05_no_case_fold (__main__.Checks.test_05_no_case_fold) ... ok
+test_06_distinct_categories (__main__.Checks.test_06_distinct_categories) ... ok
+test_07_population_mismatch (__main__.Checks.test_07_population_mismatch) ... ok
+test_08_identifier_mismatch (__main__.Checks.test_08_identifier_mismatch) ... ok
+test_09_no_numeric_invention (__main__.Checks.test_09_no_numeric_invention) ... ok
+test_10_bool_not_int (__main__.Checks.test_10_bool_not_int) ... ok
+test_11_missing_field (__main__.Checks.test_11_missing_field) ... ok
+test_12_scope_drift (__main__.Checks.test_12_scope_drift) ... ok
+test_13_request_drift (__main__.Checks.test_13_request_drift) ... ok
+test_14_duplicate_binding (__main__.Checks.test_14_duplicate_binding) ... ok
+test_15_empty_binding (__main__.Checks.test_15_empty_binding) ... ok
+test_16_no_mutation_or_execution_grant (__main__.Checks.test_16_no_mutation_or_execution_grant) ... ok
+test_17_nonfinite (__main__.Checks.test_17_nonfinite) ... ok
+test_18_invalid_identity (__main__.Checks.test_18_invalid_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
