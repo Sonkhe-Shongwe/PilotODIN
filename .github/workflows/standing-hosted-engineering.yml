@@ -8,13 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  m01_peer_calibration:
+  m01_native_build:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '6955293224a4efd31500b47082d31f6ee2339b2f' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 peer inspect correction [P4-M01-PEER-CONTROL-R2-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '2f77c67c3c5c50f9303401e83bacd8d68d4b1abc' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: M01 isolated native build [P4-M01-NATIVE-BUILD-20261208]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
-    timeout-minutes: 6
+    timeout-minutes: 30
     steps:
-      - name: M01 independent peer calibration and offline isolation
+      - name: M01 exact isolated source and native runtime build
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,141 +48,505 @@ jobs:
           $matchingDigests=@($im.RepoDigests|Where-Object {$_ -eq $expected})
           Emit 'M01_CACHED_IMAGE' @{repoDigestMatch=($matchingDigests.Count -eq 1);imageId=$im.Id;os=$im.Os;osVersion=$im.OsVersion;arch=$im.Architecture}
           Require ($matchingDigests.Count -eq 1 -and $im.Os -eq 'windows' -and $im.Architecture -eq 'amd64' -and $im.OsVersion -match '^10\.0\.20348\.' -and $im.Id -match '^sha256:[0-9a-f]{64}$') 'CACHED_IMAGE_IDENTITY_NOT_ADMITTED'
-          function BindingCount($value){
-            if($null -eq $value){return 0}
-            return @($value.PSObject.Properties | ForEach-Object {$_.Name}).Count
+          $stage='scratch'
+          $root=Join-Path $env:RUNNER_TEMP ('pilotodin-m01-build-'+$env:GITHUB_RUN_ID)
+          Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_EXISTS'
+          $null=New-Item -ItemType Directory -Path $root
+          $owned=$null
+          $stage='acquire'
+          function Capture([string]$exe,[string[]]$a){
+            $v=& $exe @a 2>&1
+            $rc=$LASTEXITCODE
+            if($rc -ne 0){Emit 'M01_NATIVE_FAILURE' @{stage=$script:stage;exit=$rc;detail=(@($v|Select-Object -Last 8) -join ' ')};throw ('NATIVE_'+$script:stage)}
+            return ($v -join [Environment]::NewLine)
           }
-          Require ((BindingCount ('{}'|ConvertFrom-Json)) -eq 0) 'EMPTY_MAP_FIXTURE'
-          Require ((BindingCount ('{"49321/tcp":[{"HostPort":"49321"}]}'|ConvertFrom-Json)) -eq 1) 'NONEMPTY_MAP_FIXTURE'
-          Require ((BindingCount $null) -eq 0) 'NULL_MAP_FIXTURE'
-          Write-Host 'M01_INSPECT_FIXTURES_PASS 3/3'
-          $stage='peer_setup'
-          $owned=[System.Collections.Generic.List[string]]::new()
-          $base='pilotodin-m01-peer-'+$env:GITHUB_RUN_ID
-          $nonce='M01-'+$env:GITHUB_RUN_ID
-          $port=49321
-          function CreateProbe([string]$name,[string]$mode,[string]$code){
-            $encoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($code))
-            $id=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network',$mode,'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-EncodedCommand',$encoded)
-            Require ($id -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
-            $owned.Add($id)
-            $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
-            $mountCount=if($null -eq $ci.Mounts){0}else{@($ci.Mounts).Count}
-            $portCount=BindingCount $ci.HostConfig.PortBindings
-            $checks=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq $mode);mountCount=$mountCount;publishAll=($ci.HostConfig.PublishAllPorts -eq $true);portCount=$portCount}
-            Emit 'M01_CONTAINER_CONFIG' $checks
-            Require ($checks.image -and $checks.isolation -and $checks.network -and $mountCount -eq 0 -and -not $checks.publishAll -and $portCount -eq 0) 'CONTAINER_CONFIG_MISMATCH'
-            return $id
+          function Asset([string]$name,[string]$url,[long]$bytes,[string]$sha,[string]$destination){
+            $script:stage='acquire_'+$name
+            $zip=Join-Path $root ($name+'.zip')
+            $null=Capture $curl @('--fail','--location','--silent','--show-error','--max-time','240','--proto','=https','--proto-redir','=https','--output',$zip,$url)
+            $actual=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+            $size=(Get-Item -LiteralPath $zip).Length
+            Emit 'M01_ASSET' @{name=$name;bytes=$size;sha256=$actual}
+            Require ($actual -eq $sha -and $size -eq $bytes) 'ASSET_IDENTITY'
+            $dir=Join-Path $root $destination
+            $null=New-Item -ItemType Directory -Path $dir
+            $script:stage='extract_'+$name
+            $null=Capture $tar @('-xf',$zip,'-C',$dir)
+            Remove-Item -LiteralPath $zip -Force
           }
-          $serverCode=@'
-          $ErrorActionPreference='Stop'
-          $l=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Any,49321)
           try{
-            $l.Start()
-            Write-Output 'PEER_READY'
-            $deadline=[DateTime]::UtcNow.AddSeconds(180)
-            $count=0
-            while([DateTime]::UtcNow -lt $deadline){
-              if(!$l.Pending()){Start-Sleep -Milliseconds 150;continue}
-              $c=$l.AcceptTcpClient()
-              try{
-                $c.ReceiveTimeout=3000;$c.SendTimeout=3000
-                $st=$c.GetStream()
-                $expected='__NONCE__';$b=[byte[]]::new($expected.Length)
-                $n=0
-                while($n -lt $b.Length){$k=$st.Read($b,$n,$b.Length-$n);if($k -le 0){break};$n+=$k}
-                if($n -ne $b.Length -or [Text.Encoding]::ASCII.GetString($b) -ne '__NONCE__'){throw 'PEER_BAD_NONCE'}
-                $st.Write($b,0,$b.Length)
-                $count++;Write-Output ('PEER_ACCEPT '+$count)
-              } finally{$c.Dispose()}
-            }
-          } finally{$l.Stop()}
+            $curl=(Get-Command curl.exe -CommandType Application).Source
+            $tar=(Get-Command tar.exe -CommandType Application).Source
+            $git=(Get-Command git.exe -CommandType Application).Source
+            $env:GIT_TERMINAL_PROMPT='0'
+            $env:GIT_CONFIG_NOSYSTEM='1'
+            $env:GIT_CONFIG_GLOBAL=Join-Path $root 'empty.gitconfig'
+            [IO.File]::WriteAllText($env:GIT_CONFIG_GLOBAL,'',[Text.UTF8Encoding]::new($false))
+            $env:GIT_LFS_SKIP_SMUDGE='1'
+            Asset 'llvm' 'https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-x86_64.zip' 190692164 '89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158' 'llvm'
+            Asset 'cmake' 'https://github.com/Kitware/CMake/releases/download/v4.2.0/cmake-4.2.0-windows-x86_64.zip' 50377806 'cf35a516c4f5f4646b301e51c8e24b168cc012c3b1453b8f675303b54eb0ef45' 'cmake'
+            Asset 'ninja' 'https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip' 291570 '07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65' 'ninja'
+            $stage='source_fetch'
+            $src=Join-Path $root 'src'
+            $null=New-Item -ItemType Directory -Path $src
+            $null=Capture $git @('-C',$src,'init','--quiet')
+            $null=Capture $git @('-C',$src,'config','core.autocrlf','false')
+            $null=Capture $git @('-C',$src,'config','core.longpaths','true')
+            $rev='2924a0e26b10f75e3f970443d5fca204cea4cae1'
+            $null=Capture $git @('-C',$src,'-c','credential.helper=','fetch','--depth=1','--no-tags','--no-recurse-submodules','https://github.com/ggml-org/llama.cpp.git',$rev)
+            $null=Capture $git @('-C',$src,'checkout','--detach','--quiet','FETCH_HEAD')
+            $actual=Capture $git @('-C',$src,'rev-parse','HEAD')
+            $tree=Capture $git @('-C',$src,'rev-parse','HEAD^{tree}')
+            Require ($actual -eq $rev -and $tree -eq 'd3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7') 'SOURCE_IDENTITY'
+            $stage='source_patch'
+            $patchText=@'
+          PilotODIN M01: held upstream overlay, exact base 2924a0e26b10f75e3f970443d5fca204cea4cae1
+          MIT License
+          
+          Copyright (c) 2023-2026 The ggml authors
+          
+          Permission is hereby granted, free of charge, to any person obtaining a copy
+          of this software and associated documentation files (the "Software"), to deal
+          in the Software without restriction, including without limitation the rights
+          to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+          copies of the Software, and to permit persons to whom the Software is
+          furnished to do so, subject to the following conditions:
+          
+          The above copyright notice and this permission notice shall be included in all
+          copies or substantial portions of the Software.
+          
+          THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+          IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+          FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+          AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+          LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+          OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+          SOFTWARE.
+          
+          diff --git a/ggml/src/ggml-backend-reg.cpp b/ggml/src/ggml-backend-reg.cpp
+          index c3bc92679ffd60b62027bbcef741405861228d15..8237806250c706db532171b97aa1f8882653d25f 100644
+          --- a/ggml/src/ggml-backend-reg.cpp
+          +++ b/ggml/src/ggml-backend-reg.cpp
+          @@ -217,7 +217,8 @@
+                   devices.push_back(device);
+               }
+           
+          -    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
+          +#ifdef GGML_BACKEND_DL
+          +    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
+                   dl_handle_ptr handle { dl_load_library(path) };
+                   if (!handle) {
+                       if (!silent) {
+          @@ -285,9 +286,10 @@
+                       devices.end());
+           
+                   // remove backend
+          -        backends.erase(it);
+          -    }
+          -};
+          +        backends.erase(it);
+          +    }
+          +#endif // GGML_BACKEND_DL
+          +};
+           
+           static ggml_backend_registry & get_reg() {
+               static ggml_backend_registry reg;
+          @@ -390,15 +392,25 @@
+           }
+           
+           // Dynamic loading
+          -ggml_backend_reg_t ggml_backend_load(const char * path) {
+          -    return get_reg().load_backend(path, false);
+          -}
+          -
+          -void ggml_backend_unload(ggml_backend_reg_t reg) {
+          -    get_reg().unload_backend(reg, true);
+          -}
+          -
+          -static fs::path get_executable_path() {
+          +ggml_backend_reg_t ggml_backend_load(const char * path) {
+          +#ifdef GGML_BACKEND_DL
+          +    return get_reg().load_backend(path, false);
+          +#else
+          +    (void) path;
+          +    return nullptr;
+          +#endif
+          +}
+          +
+          +void ggml_backend_unload(ggml_backend_reg_t reg) {
+          +#ifdef GGML_BACKEND_DL
+          +    get_reg().unload_backend(reg, true);
+          +#else
+          +    (void) reg;
+          +#endif
+          +}
+          +
+          +#ifdef GGML_BACKEND_DL
+          +static fs::path get_executable_path() {
+           #if defined(__APPLE__)
+               // get executable path
+               std::vector<char> path;
+          @@ -561,15 +573,17 @@
+                   return nullptr;
+               }
+           
+          -    return get_reg().load_backend(best_path, silent);
+          -}
+          -
+          -void ggml_backend_load_all() {
+          +    return get_reg().load_backend(best_path, silent);
+          +}
+          +#endif // GGML_BACKEND_DL
+          +
+          +void ggml_backend_load_all() {
+               ggml_backend_load_all_from_path(nullptr);
+           }
+           
+          -void ggml_backend_load_all_from_path(const char * dir_path) {
+          -#ifdef NDEBUG
+          +void ggml_backend_load_all_from_path(const char * dir_path) {
+          +#ifdef GGML_BACKEND_DL
+          +#ifdef NDEBUG
+               bool silent = true;
+           #else
+               bool silent = false;
+          @@ -593,7 +607,12 @@
+               ggml_backend_load_best("cpu",      silent, dir_path);
+               // check the environment variable GGML_BACKEND_PATH to load an out-of-tree backend
+               const char * backend_path = std::getenv("GGML_BACKEND_PATH");
+          -    if (backend_path) {
+          -        ggml_backend_load(backend_path);
+          -    }
+          -}
+          +    if (backend_path) {
+          +        ggml_backend_load(backend_path);
+          +    }
+          +#else
+          +    // Static registry only: never enumerate directories or consult backend paths.
+          +    (void) dir_path;
+          +    (void) get_reg();
+          +#endif
+          +}
+          diff --git a/ggml/src/ggml-backend-dl.cpp b/ggml/src/ggml-backend-dl.cpp
+          index a65cf009055283d8b0b583326452d66c62908aed..b23a4481ffb197bf39e54f56250ba20c57428588 100644
+          --- a/ggml/src/ggml-backend-dl.cpp
+          +++ b/ggml/src/ggml-backend-dl.cpp
+          @@ -1,6 +1,24 @@
+           #include "ggml-backend-dl.h"
+           
+          -#ifdef _WIN32
+          +#ifndef GGML_BACKEND_DL
+          +
+          +// Defence in depth: direct low-level calls cannot load dynamic backends.
+          +dl_handle * dl_load_library(const fs::path & path) {
+          +    (void) path;
+          +    return nullptr;
+          +}
+          +
+          +void * dl_get_sym(dl_handle * handle, const char * name) {
+          +    (void) handle;
+          +    (void) name;
+          +    return nullptr;
+          +}
+          +
+          +const char * dl_error() {
+          +    return "dynamic backend loading disabled";
+          +}
+          +
+          +#elif defined(_WIN32)
+           
+           dl_handle * dl_load_library(const fs::path & path) {
+               // suppress error dialogs for missing DLLs
           '@
-          function ParseProbe([string]$code){
+            $patchFile=Join-Path $root 'overlay.patch'
+            [IO.File]::WriteAllText($patchFile,($patchText.Replace([string][char]13,'')+[char]10),[Text.UTF8Encoding]::new($false))
+            Require ((Capture $git @('hash-object',$patchFile)) -eq '8905b1a233cbd01cd31bec30b39e67cc09c49a71') 'PATCH_IDENTITY'
+            $sourceNames=@('ggml/src/ggml-backend-reg.cpp','ggml/src/ggml-backend-dl.cpp')
+            $pre=@('c3bc92679ffd60b62027bbcef741405861228d15','a65cf009055283d8b0b583326452d66c62908aed')
+            $post=@('8237806250c706db532171b97aa1f8882653d25f','b23a4481ffb197bf39e54f56250ba20c57428588')
+            for($i=0;$i -lt 2;$i++){Require ((Capture $git @('-C',$src,'hash-object',$sourceNames[$i])) -eq $pre[$i]) 'PATCH_PREIMAGE'}
+            $null=Capture $git @('-C',$src,'apply','--check',$patchFile)
+            $null=Capture $git @('-C',$src,'apply',$patchFile)
+            for($i=0;$i -lt 2;$i++){Require ((Capture $git @('-C',$src,'hash-object',$sourceNames[$i])) -eq $post[$i]) 'PATCH_POSTIMAGE'}
+            $changed=@((Capture $git @('-C',$src,'diff','--name-only')) -split '\r?\n'|Sort-Object)
+            Require (($changed -join '|') -eq (($sourceNames|Sort-Object) -join '|')) 'PATCH_SCOPE'
+            Emit 'M01_SOURCE' @{commit=$actual;tree=$tree;overlay='8905b1a233cbd01cd31bec30b39e67cc09c49a71';postimages=$post;changed=$changed}
+            $stage='notices'
+            $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
+            $notices=@((Join-Path $tc 'LICENSE.TXT'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64.txt'),(Join-Path $tc 'x86_64-w64-mingw32\share\mingw32\COPYING.MinGW-w64-runtime.txt'),(Join-Path $src 'LICENSE'))
+            foreach($p in $notices){Require (Test-Path -LiteralPath $p -PathType Leaf) 'NOTICE_MISSING';Require ((Get-Item -LiteralPath $p).Length -gt 0) 'NOTICE_EMPTY';Emit 'M01_NOTICE' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
+            $stage='build_script'
+            $code=@'
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          function Require([bool]$ok,[string]$why){if(!$ok){throw $why}}
+          function Emit([string]$label,$v){Write-Host ($label+' '+($v|ConvertTo-Json -Compress -Depth 5))}
+          function Run([string]$exe,[string[]]$a){
+            & $exe @a
+            $rc=$LASTEXITCODE
+            Emit 'M01_NATIVE_EXIT' @{stage=$script:stage;exit=$rc}
+            Require ($rc -eq 0) ('NATIVE_'+$script:stage)
+          }
+          function Offline([string]$when){
+            $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()|Where-Object {$_.OperationalStatus -eq 'Up'}|ForEach-Object {$_.GetIPProperties().UnicastAddresses}|Where-Object {-not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any)})
+            $routes=@(Get-NetRoute -ErrorAction Stop|Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
+            Emit 'M01_BUILD_ISOLATION' @{when=$when;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}
+            Require ($ips.Count -eq 0 -and $routes.Count -eq 0) 'OFFLINE_INTERVAL'
+          }
+          $stage='offline_pre'
+          Offline 'before'
+          $root='C:\m01'
+          $tc=Join-Path $root 'llvm\llvm-mingw-20261202-ucrt-x86_64'
+          $cmake=Join-Path $root 'cmake\cmake-4.2.0-windows-x86_64\bin\cmake.exe'
+          $ninja=Join-Path $root 'ninja\ninja.exe'
+          $cc=Join-Path $tc 'bin\x86_64-w64-mingw32-clang.exe'
+          $cxx=Join-Path $tc 'bin\x86_64-w64-mingw32-clang++.exe'
+          $readobj=Join-Path $tc 'bin\llvm-readobj.exe'
+          foreach($p in @($cmake,$ninja,$cc,$cxx,$readobj)){Require (Test-Path -LiteralPath $p -PathType Leaf) 'TOOL_ENTRY_MISSING';Emit 'M01_TOOL_ID' @{name=(Split-Path $p -Leaf);sha256=(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}}
+          $env:PATH=(Join-Path $tc 'bin')+';'+(Split-Path $cmake)+';'+(Split-Path $ninja)+';C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0'
+          $env:TEMP=Join-Path $root 'tmp';$env:TMP=$env:TEMP
+          $null=New-Item -ItemType Directory -Path $env:TEMP -Force
+          $stage='tool_versions'
+          Run $cc @('--version');Run $cmake @('--version');Run $ninja @('--version')
+          $stage='minimal_native_compile'
+          $smoke=Join-Path $root 'smoke.cpp'
+          [IO.File]::WriteAllText($smoke,'#include <iostream>' + [Environment]::NewLine + 'int main(){std::cout<<"M01_NATIVE_SMOKE_OK";return 0;}',[Text.UTF8Encoding]::new($false))
+          $smokeExe=Join-Path $root 'smoke.exe'
+          Run $cxx @('-std=c++17','-march=x86-64','-static',$smoke,'-o',$smokeExe)
+          $stage='minimal_native_run'
+          $out=& $smokeExe
+          $rc=$LASTEXITCODE
+          Require ($rc -eq 0 -and ($out -join '') -eq 'M01_NATIVE_SMOKE_OK') 'SMOKE_ORACLE'
+          Emit 'M01_NATIVE_SMOKE' @{exit=$rc;expectedMatched=$true;sha256=(Get-FileHash $smokeExe -Algorithm SHA256).Hash.ToLowerInvariant()}
+          $src=Join-Path $root 'src';$build=Join-Path $root 'build'
+          $opts=@(
+            'BUILD_SHARED_LIBS=OFF',
+            'GGML_STATIC=ON',
+            'GGML_CPU=ON',
+            'GGML_NATIVE=OFF',
+            'GGML_BACKEND_DL=OFF',
+            'GGML_CPU_ALL_VARIANTS=OFF',
+            'GGML_OPENMP=OFF',
+            'GGML_OPENMP_FETCH=OFF',
+            'GGML_RPC=OFF',
+            'GGML_BLAS=OFF',
+            'GGML_CUDA=OFF',
+            'GGML_HIP=OFF',
+            'GGML_VULKAN=OFF',
+            'GGML_SYCL=OFF',
+            'GGML_OPENCL=OFF',
+            'GGML_METAL=OFF',
+            'GGML_WEBGPU=OFF',
+            'GGML_CCACHE=OFF',
+            'GGML_AVX=OFF',
+            'GGML_AVX2=OFF',
+            'GGML_AVX_VNNI=OFF',
+            'GGML_AVX512=OFF',
+            'GGML_SSE42=OFF',
+            'GGML_BMI2=OFF',
+            'GGML_FMA=OFF',
+            'GGML_F16C=OFF',
+            'GGML_LLAMAFILE=OFF',
+            'LLAMA_BUILD_COMMON=ON',
+            'LLAMA_BUILD_TOOLS=ON',
+            'LLAMA_BUILD_SERVER=ON',
+            'LLAMA_BUILD_TESTS=OFF',
+            'LLAMA_BUILD_EXAMPLES=OFF',
+            'LLAMA_BUILD_APP=OFF',
+            'LLAMA_BUILD_UI=OFF',
+            'LLAMA_USE_PREBUILT_UI=OFF',
+            'LLAMA_CONNECT=OFF',
+            'LLAMA_SUBPROCESS=OFF',
+            'LLAMA_OPENSSL=OFF',
+            'LLAMA_LLGUIDANCE=OFF'
+          )
+          $stage='configure'
+          $args=@('-S',$src,'-B',$build,'-G','Ninja',"-DCMAKE_MAKE_PROGRAM=$ninja","-DCMAKE_C_COMPILER=$cc","-DCMAKE_CXX_COMPILER=$cxx",'-DCMAKE_C_FLAGS=-march=x86-64','-DCMAKE_CXX_FLAGS=-march=x86-64','-DCMAKE_BUILD_TYPE=Release','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON','-DLLAMA_BUILD_NUMBER=12864','-DLLAMA_BUILD_COMMIT=2924a0e26b10f75e3f970443d5fca204cea4cae1','-DFETCHCONTENT_FULLY_DISCONNECTED=ON')
+          foreach($o in $opts){$args+=('-D'+$o)}
+          Run $cmake $args
+          $stage='configuration_verify'
+          $cache=Get-Content -LiteralPath (Join-Path $build 'CMakeCache.txt') -Raw
+          foreach($o in $opts){$k,$v=$o.Split('=',2);Require ($cache -match ('(?m)^'+[regex]::Escape($k)+':BOOL='+[regex]::Escape($v)+'\r?
+          '@
             $tokens=$null;$errors=$null
             $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
-            Require (@($errors).Count -eq 0) 'PROBE_SYNTAX'
-          }
-          ParseProbe ($serverCode.Replace('__NONCE__',$nonce))
-          try {
-            $none=@((Dock @('network','inspect','none')|ConvertFrom-Json))[0]
-            $nat=@((Dock @('network','inspect','nat')|ConvertFrom-Json))[0]
-            Require ($none.Driver -eq 'null' -and $nat.Driver -eq 'nat') 'NETWORK_DRIVERS'
-            $server=CreateProbe ($base+'-server') 'nat' ($serverCode.Replace('__NONCE__',$nonce))
-            $stage='peer_start'
-            $null=Dock @('start',$server)
-            $ready=$false
-            for($i=0;$i -lt 20;$i++){
-              $log=Dock @('logs',$server)
-              if($log -match '(?m)^PEER_READY\r?$'){$ready=$true;break}
-              Start-Sleep -Milliseconds 500
-            }
-            Require $ready 'PEER_NOT_READY'
-            $ci=@((Dock @('container','inspect',$server)|ConvertFrom-Json))[0]
-            $ip=[string]$ci.NetworkSettings.Networks.nat.IPAddress
-            Require ($ci.State.Running -and $ip -match '^(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)') 'PEER_PRIVATE_IP'
-            Emit 'M01_PEER_READY' @{ready=$true;privateEndpoint=$true;publishedPorts=0}
-            $clientCode=@'
-          $ErrorActionPreference='Stop'
-          $c=[Net.Sockets.TcpClient]::new()
-          $connected=$false;$echo=$false;$errorKind='NONE'
-          try{
-            $a=$c.ConnectAsync('__IP__',49321)
-            if($a.Wait(4000) -and $c.Connected){
-              $connected=$true
-              $c.ReceiveTimeout=3000;$c.SendTimeout=3000
-              $st=$c.GetStream()
-              $b=[Text.Encoding]::ASCII.GetBytes('__NONCE__')
-              $st.Write($b,0,$b.Length)
-              $r=New-Object byte[] $b.Length;$n=0
-              while($n -lt $r.Length){$k=$st.Read($r,$n,$r.Length-$n);if($k -le 0){break};$n+=$k}
-              $echo=($n -eq $r.Length -and [Text.Encoding]::ASCII.GetString($r) -eq '__NONCE__')
-            }else{$errorKind='TIMEOUT'}
-          }catch [System.AggregateException]{
-            $e=$_.Exception.GetBaseException()
-            if($e -is [Net.Sockets.SocketException]){$errorKind=[string]$e.SocketErrorCode}else{throw}
-          }catch [Net.Sockets.SocketException]{$errorKind=[string]$_.Exception.SocketErrorCode}
-          finally{$c.Dispose()}
-          $ips=@([Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()|Where-Object {$_.OperationalStatus -eq 'Up'}|ForEach-Object {$_.GetIPProperties().UnicastAddresses}|Where-Object {-not [Net.IPAddress]::IsLoopback($_.Address) -and -not $_.Address.Equals([Net.IPAddress]::Any) -and -not $_.Address.Equals([Net.IPAddress]::IPv6Any)})
-          $routes=@(Get-NetRoute -ErrorAction Stop|Where-Object {$_.DestinationPrefix -in @('0.0.0.0/0','::/0')})
-          Write-Output ('M01_INSIDE '+(@{connected=$connected;echo=$echo;errorKind=$errorKind;nonLoopbackAddressCount=$ips.Count;defaultRouteCount=$routes.Count}|ConvertTo-Json -Compress))
-          '@
-            $clientCode=$clientCode.Replace('__IP__',$ip).Replace('__NONCE__',$nonce)
-            ParseProbe $clientCode
-            function TestPeer([string]$mode,[string]$suffix,[bool]$expected){
-              $script:stage='create_'+$suffix
-              $id=CreateProbe ($base+'-'+$suffix) $mode $clientCode
-              $script:stage='start_'+$suffix
-              $out=Dock @('start','-a',$id)
-              $lines=@($out -split '\r?\n'|Where-Object {$_ -match '^M01_INSIDE \{'})
-              Require ($lines.Count -eq 1) 'PROBE_OUTPUT'
-              $p=$lines[0].Substring('M01_INSIDE '.Length)|ConvertFrom-Json
-              $ci=@((Dock @('container','inspect',$id)|ConvertFrom-Json))[0]
-              Require ($ci.State.Status -eq 'exited' -and $ci.State.ExitCode -eq 0) 'PROBE_EXIT'
-              Emit 'M01_PEER_PROBE' @{mode=$mode;stage=$suffix;connected=$p.connected;echo=$p.echo;errorKind=$p.errorKind;nonLoopbackAddressCount=$p.nonLoopbackAddressCount;defaultRouteCount=$p.defaultRouteCount;exit=0}
-              Require ($p.connected -eq $expected -and $p.echo -eq $expected) 'PEER_ORACLE_MISMATCH'
-              if($expected){Require ($p.nonLoopbackAddressCount -gt 0) 'POSITIVE_ADDRESSES'}
-              else{Require ($p.nonLoopbackAddressCount -eq 0 -and $p.defaultRouteCount -eq 0) 'OFFLINE_ROUTE_MISMATCH'}
-            }
-            TestPeer 'nat' 'positive' $true
-            $before=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
-            Require ($before.Count -eq 1) 'PEER_INDEPENDENT_POSITIVE'
-            TestPeer 'none' 'negative' $false
-            $after=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
-            Require ($after.Count -eq 1) 'PEER_UNEXPECTED_ACCEPT'
-            TestPeer 'nat' 'postpositive' $true
-            $final=@((Dock @('logs',$server)) -split '\r?\n'|Where-Object {$_ -match '^PEER_ACCEPT \d+$'})
-            Require ($final.Count -eq 2) 'PEER_INDEPENDENT_POSTPOSITIVE'
-            Emit 'M01_PEER_ISOLATION' @{prePositive=$true;negative=$true;postPositive=$true;serverAccepts=2;scope='inert cached process-isolated container'}
+            Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
+            $scriptFile=Join-Path $root 'build.ps1'
+            [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
+            $stage='build_container_create'
+            $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
+            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
+            Require ($owned -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            $mounts=@($ci.Mounts)
+            $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties|ForEach-Object {$_.Name}).Count}
+            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
+            $conf=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq 'none');mountCount=$mounts.Count;mountExact=$mountOK;portCount=$ports;publishAll=($ci.HostConfig.PublishAllPorts -eq $true)}
+            Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
+            Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
+            $stage='actual_build'
+            & $docker start -a $owned
+            $native=$LASTEXITCODE
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
+            Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
+            $stage='host_output_identity'
+            $exe=Join-Path $root 'build\bin\llama-server.exe'
+            Require (Test-Path -LiteralPath $exe -PathType Leaf) 'HOST_OUTPUT_MISSING'
+            Emit 'M01_HOST_OUTPUT' @{bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();retainedOutsideRunner=$false}
           }finally{
-            $remaining=0
-            foreach($id in $owned){
-              & $docker container rm -f $id | Out-Null
-              if($LASTEXITCODE -ne 0){$remaining++;continue}
-              $null=& $docker container inspect $id 2>$null
-              if($LASTEXITCODE -eq 0){$remaining++}
-            }
-            Emit 'M01_SETTLEMENT' @{owned=$owned.Count;remaining=$remaining;noPull=$true;noArtifactUpload=$true}
-            Require ($remaining -eq 0) 'OWNED_SETTLEMENT_UNKNOWN'
+            $stage='settlement'
+            if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
+            $remainingIds=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
+            Require ($remainingIds.Count -eq 0) 'OWNED_CONTAINER_REMAINS'
+            if(Test-Path -LiteralPath $root){Remove-Item -LiteralPath $root -Recurse -Force}
+            Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
+            Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
           }
-          Write-Host 'M01_PEER_ADMISSION_SCOPED_PASS'
+          Write-Host 'M01_NATIVE_BUILD_SCOPED_PASS'
+          exit 0
+          )) ('CACHE_'+$k)}
+          $cmds=@(Get-Content -LiteralPath (Join-Path $build 'compile_commands.json') -Raw|ConvertFrom-Json)
+          $patchCmd=@($cmds|Where-Object {$_.file -match 'ggml-backend-(reg|dl)\.cpp
+          '@
+            $tokens=$null;$errors=$null
+            $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
+            Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
+            $scriptFile=Join-Path $root 'build.ps1'
+            [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
+            $stage='build_container_create'
+            $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
+            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
+            Require ($owned -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            $mounts=@($ci.Mounts)
+            $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties|ForEach-Object {$_.Name}).Count}
+            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
+            $conf=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq 'none');mountCount=$mounts.Count;mountExact=$mountOK;portCount=$ports;publishAll=($ci.HostConfig.PublishAllPorts -eq $true)}
+            Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
+            Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
+            $stage='actual_build'
+            & $docker start -a $owned
+            $native=$LASTEXITCODE
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
+            Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
+            $stage='host_output_identity'
+            $exe=Join-Path $root 'build\bin\llama-server.exe'
+            Require (Test-Path -LiteralPath $exe -PathType Leaf) 'HOST_OUTPUT_MISSING'
+            Emit 'M01_HOST_OUTPUT' @{bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();retainedOutsideRunner=$false}
+          }finally{
+            $stage='settlement'
+            if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
+            $remainingIds=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
+            Require ($remainingIds.Count -eq 0) 'OWNED_CONTAINER_REMAINS'
+            if(Test-Path -LiteralPath $root){Remove-Item -LiteralPath $root -Recurse -Force}
+            Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
+            Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
+          }
+          Write-Host 'M01_NATIVE_BUILD_SCOPED_PASS'
+          exit 0
+          })
+          Require ($patchCmd.Count -eq 2) 'PATCH_COMPILE_UNITS'
+          foreach($c in $patchCmd){Require ($c.command -notmatch '(?:-D|/D)GGML_BACKEND_DL(?:=|\s|$)' -and $c.command -notmatch '-march=native' -and $c.command -match '-march=x86-64') 'STATIC_COMPILE_DEFINITIONS'}
+          Emit 'M01_BUILD_CONFIG' @{requiredFlags=$opts.Count;patchedUnits=$patchCmd.Count;cpu='x86-64 generic';static=$true;openmp=$false;dynamicBackend=$false}
+          $stage='build_server'
+          $sw=[Diagnostics.Stopwatch]::StartNew()
+          Run $cmake @('--build',$build,'--target','llama-server','--parallel','2')
+          $sw.Stop()
+          $stage='pe_inspect'
+          $exe=Join-Path $build 'bin\llama-server.exe'
+          Require (Test-Path -LiteralPath $exe -PathType Leaf) 'SERVER_OUTPUT_MISSING'
+          $pe=& $readobj '--file-headers' '--coff-imports' $exe
+          $rc=$LASTEXITCODE
+          Require ($rc -eq 0) 'PE_READ'
+          $txt=$pe -join [Environment]::NewLine
+          Require ($txt -match 'IMAGE_FILE_MACHINE_AMD64') 'PE_NOT_X64'
+          $imports=@([regex]::Matches($txt,'(?im)^\s*Name:\s+([^\s]+\.dll)\s*
+          '@
+            $tokens=$null;$errors=$null
+            $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
+            Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
+            $scriptFile=Join-Path $root 'build.ps1'
+            [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
+            $stage='build_container_create'
+            $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
+            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
+            Require ($owned -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            $mounts=@($ci.Mounts)
+            $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties|ForEach-Object {$_.Name}).Count}
+            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
+            $conf=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq 'none');mountCount=$mounts.Count;mountExact=$mountOK;portCount=$ports;publishAll=($ci.HostConfig.PublishAllPorts -eq $true)}
+            Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
+            Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
+            $stage='actual_build'
+            & $docker start -a $owned
+            $native=$LASTEXITCODE
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
+            Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
+            $stage='host_output_identity'
+            $exe=Join-Path $root 'build\bin\llama-server.exe'
+            Require (Test-Path -LiteralPath $exe -PathType Leaf) 'HOST_OUTPUT_MISSING'
+            Emit 'M01_HOST_OUTPUT' @{bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();retainedOutsideRunner=$false}
+          }finally{
+            $stage='settlement'
+            if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
+            $remainingIds=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
+            Require ($remainingIds.Count -eq 0) 'OWNED_CONTAINER_REMAINS'
+            if(Test-Path -LiteralPath $root){Remove-Item -LiteralPath $root -Recurse -Force}
+            Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
+            Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
+          }
+          Write-Host 'M01_NATIVE_BUILD_SCOPED_PASS'
+          exit 0
+          )|ForEach-Object {$_.Groups[1].Value.ToLowerInvariant()}|Sort-Object -Unique)
+          Require ($imports.Count -gt 0) 'PE_IMPORTS_EMPTY'
+          Emit 'M01_RUNTIME_PE' @{machine='AMD64';bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();imports=$imports;compileSeconds=[math]::Round($sw.Elapsed.TotalSeconds,2)}
+          $unexpected=@($imports|Where-Object {$_ -match '^(ggml|llama|libomp|libgcc|libstdc|libc\+\+|libunwind|libwinpthread|msvcp\d|vcruntime\d|msvcr\d)'})
+          Require ($unexpected.Count -eq 0) 'UNEXPECTED_DYNAMIC_RUNTIME'
+          $stage='version_no_model'
+          Run $exe @('--version')
+          $stage='offline_post'
+          Offline 'after'
+          Emit 'M01_BUILD_SCOPED_PASS' @{serverBuilt=$true;peInspected=$true;noModel=$true;scope='disposable isolated compile and version only'}
+          exit 0
+          '@
+            $tokens=$null;$errors=$null
+            $null=[Management.Automation.Language.Parser]::ParseInput($code,[ref]$tokens,[ref]$errors)
+            Require (@($errors).Count -eq 0) 'BUILD_SCRIPT_PARSE'
+            $scriptFile=Join-Path $root 'build.ps1'
+            [IO.File]::WriteAllText($scriptFile,$code,[Text.UTF8Encoding]::new($false))
+            $stage='build_container_create'
+            $name='pilotodin-m01-build-'+$env:GITHUB_RUN_ID
+            $owned=Dock @('create','--pull','never','--name',$name,'--isolation','process','--network','none','--mount',('type=bind,source='+$root+',target=C:\m01'),'--entrypoint','powershell.exe',$im.Id,'-NoProfile','-NonInteractive','-File','C:\m01\build.ps1')
+            Require ($owned -match '^[0-9a-f]{64}$') 'CONTAINER_ID'
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            $mounts=@($ci.Mounts)
+            $ports=if($null -eq $ci.HostConfig.PortBindings){0}else{@($ci.HostConfig.PortBindings.PSObject.Properties|ForEach-Object {$_.Name}).Count}
+            $mountOK=($mounts.Count -eq 1 -and $mounts[0].Type -eq 'bind' -and $mounts[0].Source -eq $root -and $mounts[0].Destination -eq 'C:\m01' -and $mounts[0].RW -eq $true)
+            $conf=@{image=($ci.Image -eq $im.Id);isolation=($ci.HostConfig.Isolation -eq 'process');network=($ci.HostConfig.NetworkMode -eq 'none');mountCount=$mounts.Count;mountExact=$mountOK;portCount=$ports;publishAll=($ci.HostConfig.PublishAllPorts -eq $true)}
+            Emit 'M01_BUILD_CONTAINER_CONFIG' $conf
+            Require ($conf.image -and $conf.isolation -and $conf.network -and $conf.mountExact -and $ports -eq 0 -and -not $conf.publishAll) 'BUILD_CONTAINER_CONFIG'
+            $stage='actual_build'
+            & $docker start -a $owned
+            $native=$LASTEXITCODE
+            $ci=@((Dock @('container','inspect',$owned)|ConvertFrom-Json))[0]
+            Emit 'M01_BUILD_CONTAINER_EXIT' @{startExit=$native;exit=$ci.State.ExitCode;status=$ci.State.Status;network=$ci.HostConfig.NetworkMode}
+            Require ($native -eq 0 -and $ci.State.ExitCode -eq 0 -and $ci.State.Status -eq 'exited' -and $ci.HostConfig.NetworkMode -eq 'none') 'BUILD_CONTAINER_FAILED'
+            $stage='host_output_identity'
+            $exe=Join-Path $root 'build\bin\llama-server.exe'
+            Require (Test-Path -LiteralPath $exe -PathType Leaf) 'HOST_OUTPUT_MISSING'
+            Emit 'M01_HOST_OUTPUT' @{bytes=(Get-Item -LiteralPath $exe).Length;sha256=(Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLowerInvariant();retainedOutsideRunner=$false}
+          }finally{
+            $stage='settlement'
+            if($owned -match '^[0-9a-f]{64}$'){$null=Dock @('container','rm','-f',$owned)}
+            $remainingIds=@((Dock @('container','ls','-aq','--no-trunc')) -split '\r?\n'|Where-Object {$_ -eq $owned -and $_ -match '^[0-9a-f]{64}$'})
+            Require ($remainingIds.Count -eq 0) 'OWNED_CONTAINER_REMAINS'
+            if(Test-Path -LiteralPath $root){Remove-Item -LiteralPath $root -Recurse -Force}
+            Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_REMAINS'
+            Emit 'M01_SETTLEMENT' @{remaining=$remainingIds.Count;ownedScratchRemoved=$true;noPull=$true;noArtifactUpload=$true}
+          }
+          Write-Host 'M01_NATIVE_BUILD_SCOPED_PASS'
+          exit 0
