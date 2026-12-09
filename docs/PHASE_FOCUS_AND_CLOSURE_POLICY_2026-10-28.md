@@ -1,5 +1,9 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 9 December 2026 | Owner adopts C04 rebaseline and bounded symbolic comparator
+
+Owner expressly adopts exact C04 proposal sections 4 A–C, blob 730c1c90f028cfeb679bc7d76f300ea855bf10c4; [adoption and preparation receipt](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) records exact direction and recovery. Reporting lenses and sequencing overlay adopted; all original safeguards, fixed formal acceptance and phase boundaries unchanged. Consolidation complete. Only one bounded detached symbolic-only package03.3 comparator preparation and conditional execution scope resumed, subject to independent fixtures/oracle custody and exact candidate/environment admission. Custody not established; preparation only. Prior grants remain suspended, no product integration, model execution/acquisition, owner-device, new dependencies, paid resources, installer or release. P4 remains active; no formal credit. This later narrow exception supersedes the earlier consolidation standstill only at stated scope; historical decision below retained.
+
 ## 9 December 2026 | Owner adopts reconstructed master and adaptive ODIN design
 
 Owner expressly directed: "Adopt sections 7 A–C of the reconstructed master specification, the proposed ODIN architecture and conditional rationalisation strategy. Preserve all original safeguards, acceptance requirements and historical evidence. Proceed with C03 documentation consolidation."
