@@ -1,5 +1,9 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 9 December 2026 | Owner adopts matched model-free preparation
+
+Exact section6 of proposal blob e4cd35429d719535bad7eb275508f3864e015806 adopted; [actual result and eligibility review](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md). One bounded detached model-free preparation batch completed; mock verification is not neural evidence, prior negative findings retained, actual inference held on redundant contribution seam and exact admission. No product integration, actual acquisition/inference, prior-grant resumption, phase advancement or formal credit. Original independent external evaluation and acceptance remain unchanged.
+
 ## 9 December 2026 | Owner adopts exploratory symbolic development amendment
 
 Owner expressly permits internally generated synthetic fixtures and separately implemented numerical evaluation for bounded isolated development testing; independent external evaluation retained for formal qualification, all original safeguards and acceptance criteria preserved. [Exact instruction, candidate and exploratory result](./PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md). This narrow amendment supersedes only the independent-case-authorship prerequisite for the one development witness below; no formal threshold, criterion, phase or safety change. Witness complete and grant consumed; no product promotion, automatic replay, model acquisition/execution, prior-grant resumption or further implementation scope. P4 unchanged. Earlier decision retained historically.
