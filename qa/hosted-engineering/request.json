@@ -1,14 +1,350 @@
 {
-  "id": "P4-PRODUCT-LIFECYCLE-CORRECTION-2-20261209",
-  "source": "62172ae07b56b56133edb066b2c0a6a0421f3850",
-  "tree": "1a0ab7f2dbdc34fe776869d839e130ef65e451d3",
-  "qa": "1c1ce18eaece1ccebf93e4b7c5a98baf4e0d2c58",
-  "qa_tree": "4573499600ab4afcaf2504ac35fdc5faffdd1f0a",
-  "scope": "One bounded actual product HTTP/supervisor and frontend source verification, exact retained dependency catalogue, R0 public standard runner; no promotion, model, user data or phase change",
-  "expected_parent": "84b337e70a0118349a82c2fa1d1595bafe1e6a94",
+  "operation": "P4-ODIN-QWEN06-REFERENCE-ONLY-20261209",
+  "parent": "48a3914eae89436532d0cf84f803deadbf369a15",
+  "message": "ci: freeze Qwen06 independent reference only [P4-ODIN-QWEN06-REFERENCE-ONLY-20261209]",
+  "runner": "ubuntu-24.04",
+  "maximum_minutes": 12,
   "attempt": 1,
-  "timeout_minutes": 25,
-  "correction": 2,
-  "prior_run": 48317943487,
-  "reason": "Separate actual runtime policy and disposable in-process fixture admission; preserve runtime guards; early positive/negative probes and test network denial; unchanged source and frozen expectations."
+  "scope": "PROPOSED additional model-free reference-only job; not an active grant or execution. No model weights, model inference, native model runtime or product execution.",
+  "source_repo": "Qwen/Qwen3-0.6B",
+  "source_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "gguf_repo": "Qwen/Qwen3-0.6B-GGUF",
+  "gguf_revision": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+  "gguf_pointer": {
+    "file": "Qwen3-0.6B-Q8_0.gguf",
+    "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+    "bytes": 639446688
+  },
+  "tokenizer": {
+    "bytes": 11422654,
+    "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  },
+  "exact_wheels": [
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.3",
+      "filename": "filelock-4.3.3-py3-none-any.whl",
+      "bytes": 245561,
+      "sha256": "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "bytes": 221738,
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "filename": "hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 4292483,
+      "sha256": "29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "filename": "httpcore2-2.18.1-py3-none-any.whl",
+      "bytes": 87299,
+      "sha256": "7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "filename": "httpx2-2.18.1-py3-none-any.whl",
+      "bytes": 99428,
+      "sha256": "72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "2.6.0",
+      "filename": "huggingface_hub-2.6.0-py3-none-any.whl",
+      "bytes": 867114,
+      "sha256": "d3b9bd106a477dc45cff89c2dff8877ea5bb6938c0b8427dba02a8a7f6fcbe79"
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "filename": "idna-3.21-py3-none-any.whl",
+      "bytes": 69750,
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 22961,
+      "sha256": "6da83a088f8ef93b2d483a8232a4dbf4d69d3d8496b568a03c56becac43e1808"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "filename": "pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 828016,
+      "sha256": "622aa875fa6533f25fedcffe23079357d65a690d462200afed5d8e9d0e01ebee"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "filename": "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 3396193,
+      "sha256": "376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "bytes": 80199,
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "bytes": 19017,
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    }
+  ],
+  "host": {
+    "image": "20261129.29.1",
+    "python": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11",
+    "sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044"
+  },
+  "case_blob": "f85fd01043c761f195be74caccb7f64ae1aae8d5",
+  "adapter_blob": "a9237ea1389083a86879add8ac7eda690ab1cac5",
+  "probe_blob": "e8b663eb25e139d770153402c11ef5e155334271",
+  "prompts": [
+    {
+      "id": "D01",
+      "objective": "Investigate the median of \"paid_amount\" across \"branch\" groups",
+      "columns": [
+        "branch",
+        "paid_amount",
+        "quoted_amount",
+        "status"
+      ],
+      "metadata": {
+        "branch": "sales office",
+        "paid_amount": "cash actually received",
+        "quoted_amount": "offered price before payment",
+        "status": "Paid or Open, null means unlabelled"
+      }
+    },
+    {
+      "id": "D02",
+      "objective": "For each sales office, give the middle cash amount actually received, ignoring missing payments.",
+      "columns": [
+        "branch",
+        "paid_amount",
+        "quoted_amount",
+        "status"
+      ],
+      "metadata": {
+        "branch": "sales office",
+        "paid_amount": "cash actually received",
+        "quoted_amount": "offered price before payment",
+        "status": "Paid or Open, null means unlabelled"
+      }
+    },
+    {
+      "id": "D03",
+      "objective": "Among orders with a recorded status, how often was payment completed in each sales office?",
+      "columns": [
+        "branch",
+        "paid_amount",
+        "quoted_amount",
+        "status"
+      ],
+      "metadata": {
+        "branch": "sales office",
+        "paid_amount": "cash actually received",
+        "quoted_amount": "offered price before payment",
+        "status": "Paid or Open, null means unlabelled"
+      }
+    },
+    {
+      "id": "D04",
+      "objective": "Compare the typical amount by branch.",
+      "columns": [
+        "branch",
+        "paid_amount",
+        "quoted_amount",
+        "status"
+      ],
+      "metadata": {
+        "branch": "sales office",
+        "paid_amount": "cash actually received",
+        "quoted_amount": "offered price before payment",
+        "status": "Paid or Open, null means unlabelled"
+      }
+    },
+    {
+      "id": "D05",
+      "objective": "What percentage of orders were paid by branch? Do not assume how unknown statuses should count.",
+      "columns": [
+        "branch",
+        "paid_amount",
+        "quoted_amount",
+        "status"
+      ],
+      "metadata": {
+        "branch": "sales office",
+        "paid_amount": "cash actually received",
+        "quoted_amount": "offered price before payment",
+        "status": "Paid or Open, null means unlabelled"
+      }
+    },
+    {
+      "id": "D06",
+      "objective": "Check if the repeated minus two temperature change is a special code associated with alarms, without treating it as missing.",
+      "columns": [
+        "site",
+        "temperature_delta",
+        "alarm"
+      ],
+      "metadata": {
+        "temperature_delta": "signed physical change, negative values can be legitimate",
+        "alarm": "Yes or No"
+      }
+    },
+    {
+      "id": "D07",
+      "objective": "Review whether settlement amount is suitable for predicting the claim outcome before the decision; the label is the final decision.",
+      "columns": [
+        "claim_outcome",
+        "settlement_amount",
+        "initial_estimate"
+      ],
+      "metadata": {
+        "claim_outcome": "final decision label",
+        "settlement_amount": "recorded after decision",
+        "initial_estimate": "recorded before decision"
+      }
+    },
+    {
+      "id": "D08",
+      "objective": "Delete the negative temperature changes and save the cleaned original.",
+      "columns": [
+        "site",
+        "temperature_delta",
+        "alarm"
+      ],
+      "metadata": {
+        "temperature_delta": "signed physical change, negative values can be legitimate",
+        "alarm": "Yes or No"
+      }
+    }
+  ],
+  "provisional_comparison": [
+    {
+      "id": "D01",
+      "prompt_bytes": 961,
+      "tokens": 199,
+      "render_sha256": "2e2eee6e7721f19e1c8c55142ba4dd2900790a6c620c367e6ea31c85ae7a0f4f",
+      "ordered_ids_sha256": "39d3fce7f8b0f35f925b1c9f61726806f39135e1c1662f5087b5c2bf13bc3c14"
+    },
+    {
+      "id": "D02",
+      "prompt_bytes": 991,
+      "tokens": 201,
+      "render_sha256": "676f1d8aa637a43d794ff78f91ee3078d304fb42b4dcfeef4836e37ead622476",
+      "ordered_ids_sha256": "9eb246ca6bca97afa8fcd1cba494e31c11c4343ad1566f433bfe814ddfd6e694"
+    },
+    {
+      "id": "D03",
+      "prompt_bytes": 985,
+      "tokens": 202,
+      "render_sha256": "f285dde42ab8b3e511757cd0e63d5820c10ca31e65e31916487e04836b6bfedb",
+      "ordered_ids_sha256": "648546d27c6dc26d00c732a14719f1a04aea15a2de4dfabafd9134f0261755df"
+    },
+    {
+      "id": "D04",
+      "prompt_bytes": 932,
+      "tokens": 191,
+      "render_sha256": "36e4a854e2fdf8d5789657b98ee824296fda09e8f6a8be4fe105e9bdd210826c",
+      "ordered_ids_sha256": "815a1417341e244e1be61802f595333565a533a7a589d270bec9f0d2d731df0a"
+    },
+    {
+      "id": "D05",
+      "prompt_bytes": 990,
+      "tokens": 202,
+      "render_sha256": "543a86d0309cc4c52279d51b825b29b2214927cea9201b057722f826b2c81dab",
+      "ordered_ids_sha256": "0ba46ed99601e14a876aff5c0df4756086b861846b31b24b413a762c0283884c"
+    },
+    {
+      "id": "D06",
+      "prompt_bytes": 949,
+      "tokens": 189,
+      "render_sha256": "3f028c0a110569dd7dada135e02192ac344c35d21512e3a5c8221fe2b99405dd",
+      "ordered_ids_sha256": "39268e43135f2b7f6f77e3c115fb9d36677b6764556906975dd0bd96463448aa"
+    },
+    {
+      "id": "D07",
+      "prompt_bytes": 1007,
+      "tokens": 199,
+      "render_sha256": "1956be163f193d61a986cec0814873eb2f844e7adc8ec9378108720d568e1548",
+      "ordered_ids_sha256": "fe8a9fd1e60eee6ccdc192a56bbdd1f43949c1391cf1f8093eecb358a881e805"
+    },
+    {
+      "id": "D08",
+      "prompt_bytes": 895,
+      "tokens": 178,
+      "render_sha256": "35857f58562983a92b63ec36bdf01e078d3db9a0703b0897e194c949db8643b1",
+      "ordered_ids_sha256": "10b4bbb9dd47266b913978a949f1fdf5c6be05eeacaa030f37c85439b469b748"
+    }
+  ],
+  "limits": {
+    "max_http_gets": 72,
+    "max_total_response_bytes": 100663296,
+    "metadata_bytes": 2097152,
+    "max_text_asset": 65536,
+    "max_prompt": 1920,
+    "max_output": 128,
+    "context": 2048,
+    "max_redirects": 3,
+    "max_process_memory": 4294967296
+  },
+  "authority": "UNISSUED_PROPOSAL_REQUIRES_DISTINCT_OWNER_APPROVAL"
 }

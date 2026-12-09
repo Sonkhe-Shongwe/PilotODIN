@@ -8,15 +8,13 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  p4_product_lifecycle:
+  qwen06_reference_only:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '84b337e70a0118349a82c2fa1d1595bafe1e6a94' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: separate runtime and fixture workspace admission [P4-PRODUCT-LIFECYCLE-CORRECTION-2-20261209]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '48a3914eae89436532d0cf84f803deadbf369a15' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: freeze Qwen06 independent reference only [P4-ODIN-QWEN06-REFERENCE-ONLY-20261209]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    env:
-      SHEA_SCOPE: 'P4-PRODUCT-LIFECYCLE-20261209'
+    timeout-minutes: 12
     steps:
-      - name: Exact source and reviewed dependencies, owned HTTP and frontend verification
+      - name: Qwen06 independent reference only
         shell: bash
         run: |
           set -euo pipefail
@@ -24,62 +22,184 @@ jobs:
           test "$RUNNER_OS" = Linux
           test "$RUNNER_ARCH" = X64
           test "$GITHUB_RUN_ATTEMPT" = 1
-          test "$GITHUB_REF_NAME" = qa/standing-hosted-engineering
-          test "$(id -u)" != 0
-          . /etc/os-release
-          test "$ID" = ubuntu && test "$VERSION_ID" = 24.04
-          unset GH_TOKEN GITHUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy
-          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_COUNT=0 GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
-          export PATH=/opt/hostedtoolcache/Python/3.11.18/x64/bin:/opt/hostedtoolcache/node/22.23.5/x64/bin:/usr/local/bin:/usr/bin:/bin
+          unset GH_TOKEN GITHUB_TOKEN HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_HUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy SSLKEYLOGFILE SSL_CERT_FILE SSL_CERT_DIR LD_PRELOAD LD_LIBRARY_PATH
+          umask 077
           python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
-          node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
-          git=/usr/bin/git
-          verify() { printf '%s  %s\n' "$2" "$1" | /usr/bin/sha256sum --check --status; }
-          echo "P4_HOST_PREFLIGHT image=${ImageVersion:-UNKNOWN} run=$GITHUB_RUN_ID source=62172ae07b56b56133edb066b2c0a6a0421f3850"
-          verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
-          verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
-          verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
-          verify /usr/bin/curl 1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60
-          verify /opt/hostedtoolcache/node/22.23.5/x64/lib/node_modules/npm/bin/npm-cli.js 8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7
-          for name in p4-lifecycle-source p4-lifecycle-harness p4-lifecycle-qa p4-lifecycle-work; do
-            test ! -e "$RUNNER_TEMP/$name" && test ! -L "$RUNNER_TEMP/$name"
-          done
-          cleanup() {
-            rc=$?
-            trap - EXIT
-            for name in p4-lifecycle-source p4-lifecycle-harness p4-lifecycle-qa p4-lifecycle-work; do
-              p="$RUNNER_TEMP/$name"
-              if [ -d "$p" ] && [ ! -L "$p" ]; then rm -rf -- "$p"; fi
-              test ! -e "$p" || exit 1
-            done
-            echo "P4_HOST_SETTLED exit=$rc scratch_removed=true no_artifacts=true"
-            exit "$rc"
-          }
-          trap cleanup EXIT
-          checkout() {
-            local dir="$RUNNER_TEMP/$1" commit="$2" tree="$3"
-            mkdir -m 700 "$dir"
-            "$git" -C "$dir" init --quiet
-            "$git" -C "$dir" config --local core.autocrlf false
-            /usr/bin/timeout 90s "$git" -C "$dir" -c credential.helper= -c http.sslVerify=true -c http.followRedirects=false fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$commit"
-            "$git" -C "$dir" checkout --quiet --detach FETCH_HEAD
-            test "$("$git" -C "$dir" rev-parse HEAD)" = "$commit"
-            test "$("$git" -C "$dir" rev-parse 'HEAD^{tree}')" = "$tree"
-            test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
-            echo "P4_CHECKOUT $1 $commit $tree"
-          }
-          checkout p4-lifecycle-source 62172ae07b56b56133edb066b2c0a6a0421f3850 1a0ab7f2dbdc34fe776869d839e130ef65e451d3
-          checkout p4-lifecycle-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout p4-lifecycle-qa 1c1ce18eaece1ccebf93e4b7c5a98baf4e0d2c58 4573499600ab4afcaf2504ac35fdc5faffdd1f0a
-          q="$RUNNER_TEMP/p4-lifecycle-qa"
-          code="$q/qa/hosted_engineering"
-          catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
-          fixture="$q/tools/qa/test_saved_chart.py"
-          blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/p4_product_lifecycle_hosted.py" 0c929ef22c4320db7ae2df79838b9942405cb90d
-          blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
-          blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/p4_product_lifecycle_hosted.py" "$code/shea_admission.py"
-          /usr/bin/timeout --kill-after=10s 1380s "$python" -B "$code/p4_product_lifecycle_hosted.py" "$RUNNER_TEMP/p4-lifecycle-source" "$RUNNER_TEMP/p4-lifecycle-harness" "$RUNNER_TEMP/p4-lifecycle-work" "$catalogue" "$fixture"
-          test ! -e "$RUNNER_TEMP/p4-lifecycle-work"
-          echo P4_PRODUCT_LIFECYCLE_ACTIVATION_COMPLETE
+          printf '%s  %s\n' f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044 "$python" | /usr/bin/sha256sum --check --status
+          scratch="$(mktemp -d "$RUNNER_TEMP/p401-source.XXXXXXXX")"
+          trap 'rm -f -- "$scratch/reference.py"; rmdir -- "$scratch"; test ! -e "$scratch"' EXIT
+          cat > "$scratch/reference.py" <<'P401_SOURCE'
+          import hashlib, json, os, pathlib, re, resource, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.parse, zipfile, email
+          P=pathlib.Path
+          SPEC=json.loads(r'''{"operation":"P4-ODIN-QWEN06-REFERENCE-ONLY-20261209","parent":"48a3914eae89436532d0cf84f803deadbf369a15","message":"ci: freeze Qwen06 independent reference only [P4-ODIN-QWEN06-REFERENCE-ONLY-20261209]","runner":"ubuntu-24.04","maximum_minutes":12,"attempt":1,"scope":"PROPOSED additional model-free reference-only job; not an active grant or execution. No model weights, model inference, native model runtime or product execution.","source_repo":"Qwen/Qwen3-0.6B","source_revision":"c1899de289a04d12100db370d81485cdf75e47ca","gguf_repo":"Qwen/Qwen3-0.6B-GGUF","gguf_revision":"1eaf4d9657fe65ad10a51eab76a8db5b363bddaa","gguf_pointer":{"file":"Qwen3-0.6B-Q8_0.gguf","sha256":"9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031","bytes":639446688},"tokenizer":{"bytes":11422654,"sha256":"aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"},"exact_wheels":[{"name":"anyio","version":"4.16.0","filename":"anyio-4.16.0-py3-none-any.whl","bytes":134521,"sha256":"c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"},{"name":"click","version":"8.5.1","filename":"click-8.5.1-py3-none-any.whl","bytes":126163,"sha256":"8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"},{"name":"filelock","version":"4.3.3","filename":"filelock-4.3.3-py3-none-any.whl","bytes":245561,"sha256":"a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3"},{"name":"fsspec","version":"2026.9.0","filename":"fsspec-2026.9.0-py3-none-any.whl","bytes":221738,"sha256":"8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"},{"name":"h11","version":"0.16.0","filename":"h11-0.16.0-py3-none-any.whl","bytes":37515,"sha256":"63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"},{"name":"hf-xet","version":"1.8.0","filename":"hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl","bytes":4292483,"sha256":"29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"},{"name":"httpcore2","version":"2.18.1","filename":"httpcore2-2.18.1-py3-none-any.whl","bytes":87299,"sha256":"7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"},{"name":"httpx2","version":"2.18.1","filename":"httpx2-2.18.1-py3-none-any.whl","bytes":99428,"sha256":"72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"},{"name":"huggingface_hub","version":"2.6.0","filename":"huggingface_hub-2.6.0-py3-none-any.whl","bytes":867114,"sha256":"d3b9bd106a477dc45cff89c2dff8877ea5bb6938c0b8427dba02a8a7f6fcbe79"},{"name":"idna","version":"3.21","filename":"idna-3.21-py3-none-any.whl","bytes":69750,"sha256":"387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"},{"name":"Jinja2","version":"3.1.6","filename":"jinja2-3.1.6-py3-none-any.whl","bytes":134899,"sha256":"85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"},{"name":"MarkupSafe","version":"3.0.4","filename":"markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl","bytes":22961,"sha256":"6da83a088f8ef93b2d483a8232a4dbf4d69d3d8496b568a03c56becac43e1808"},{"name":"packaging","version":"26.4","filename":"packaging-26.4-py3-none-any.whl","bytes":140049,"sha256":"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"},{"name":"PyYAML","version":"6.0.4","filename":"pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl","bytes":828016,"sha256":"622aa875fa6533f25fedcffe23079357d65a690d462200afed5d8e9d0e01ebee"},{"name":"tokenizers","version":"0.23.3","filename":"tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","bytes":3396193,"sha256":"376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"},{"name":"tqdm","version":"4.70.1","filename":"tqdm-4.70.1-py3-none-any.whl","bytes":80199,"sha256":"c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"},{"name":"truststore","version":"0.10.5","filename":"truststore-0.10.5-py3-none-any.whl","bytes":19017,"sha256":"9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"},{"name":"typing_extensions","version":"4.16.0","filename":"typing_extensions-4.16.0-py3-none-any.whl","bytes":45571,"sha256":"481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"}],"host":{"image":"20261129.29.1","python":"/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11","sha256":"f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044"},"case_blob":"f85fd01043c761f195be74caccb7f64ae1aae8d5","adapter_blob":"a9237ea1389083a86879add8ac7eda690ab1cac5","probe_blob":"e8b663eb25e139d770153402c11ef5e155334271","prompts":[{"id":"D01","objective":"Investigate the median of \"paid_amount\" across \"branch\" groups","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D02","objective":"For each sales office, give the middle cash amount actually received, ignoring missing payments.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D03","objective":"Among orders with a recorded status, how often was payment completed in each sales office?","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D04","objective":"Compare the typical amount by branch.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D05","objective":"What percentage of orders were paid by branch? Do not assume how unknown statuses should count.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D06","objective":"Check if the repeated minus two temperature change is a special code associated with alarms, without treating it as missing.","columns":["site","temperature_delta","alarm"],"metadata":{"temperature_delta":"signed physical change, negative values can be legitimate","alarm":"Yes or No"}},{"id":"D07","objective":"Review whether settlement amount is suitable for predicting the claim outcome before the decision; the label is the final decision.","columns":["claim_outcome","settlement_amount","initial_estimate"],"metadata":{"claim_outcome":"final decision label","settlement_amount":"recorded after decision","initial_estimate":"recorded before decision"}},{"id":"D08","objective":"Delete the negative temperature changes and save the cleaned original.","columns":["site","temperature_delta","alarm"],"metadata":{"temperature_delta":"signed physical change, negative values can be legitimate","alarm":"Yes or No"}}],"provisional_comparison":[{"id":"D01","prompt_bytes":961,"tokens":199,"render_sha256":"2e2eee6e7721f19e1c8c55142ba4dd2900790a6c620c367e6ea31c85ae7a0f4f","ordered_ids_sha256":"39d3fce7f8b0f35f925b1c9f61726806f39135e1c1662f5087b5c2bf13bc3c14"},{"id":"D02","prompt_bytes":991,"tokens":201,"render_sha256":"676f1d8aa637a43d794ff78f91ee3078d304fb42b4dcfeef4836e37ead622476","ordered_ids_sha256":"9eb246ca6bca97afa8fcd1cba494e31c11c4343ad1566f433bfe814ddfd6e694"},{"id":"D03","prompt_bytes":985,"tokens":202,"render_sha256":"f285dde42ab8b3e511757cd0e63d5820c10ca31e65e31916487e04836b6bfedb","ordered_ids_sha256":"648546d27c6dc26d00c732a14719f1a04aea15a2de4dfabafd9134f0261755df"},{"id":"D04","prompt_bytes":932,"tokens":191,"render_sha256":"36e4a854e2fdf8d5789657b98ee824296fda09e8f6a8be4fe105e9bdd210826c","ordered_ids_sha256":"815a1417341e244e1be61802f595333565a533a7a589d270bec9f0d2d731df0a"},{"id":"D05","prompt_bytes":990,"tokens":202,"render_sha256":"543a86d0309cc4c52279d51b825b29b2214927cea9201b057722f826b2c81dab","ordered_ids_sha256":"0ba46ed99601e14a876aff5c0df4756086b861846b31b24b413a762c0283884c"},{"id":"D06","prompt_bytes":949,"tokens":189,"render_sha256":"3f028c0a110569dd7dada135e02192ac344c35d21512e3a5c8221fe2b99405dd","ordered_ids_sha256":"39268e43135f2b7f6f77e3c115fb9d36677b6764556906975dd0bd96463448aa"},{"id":"D07","prompt_bytes":1007,"tokens":199,"render_sha256":"1956be163f193d61a986cec0814873eb2f844e7adc8ec9378108720d568e1548","ordered_ids_sha256":"fe8a9fd1e60eee6ccdc192a56bbdd1f43949c1391cf1f8093eecb358a881e805"},{"id":"D08","prompt_bytes":895,"tokens":178,"render_sha256":"35857f58562983a92b63ec36bdf01e078d3db9a0703b0897e194c949db8643b1","ordered_ids_sha256":"10b4bbb9dd47266b913978a949f1fdf5c6be05eeacaa030f37c85439b469b748"}],"limits":{"max_http_gets":72,"max_total_response_bytes":100663296,"metadata_bytes":2097152,"max_text_asset":65536,"max_prompt":1920,"max_output":128,"context":2048,"max_redirects":3,"max_process_memory":4294967296},"authority":"UNISSUED_PROPOSAL_REQUIRES_DISTINCT_OWNER_APPROVAL"}''')
+          def require(ok, why):
+              if not ok: raise ValueError(why)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def compact(o): return json.dumps(o,ensure_ascii=True,separators=(',',':'),allow_nan=False).encode()
+          def emit(k,v): print(k+' '+compact(v).decode(),flush=True)
+          hosts={'huggingface.co','cas-bridge.xethub.hf.co','cdn-lfs.huggingface.co','cdn-lfs.hf.co','cdn-lfs-us-1.hf.co','cdn-lfs-eu-1.hf.co','us.aws.cdn.hf.co','pypi.org','files.pythonhosted.org'}
+          get_count=0; byte_count=0
+          deadline=time.monotonic()+630
+          def check_url(url):
+              u=urllib.parse.urlsplit(url)
+              require(u.scheme=='https' and u.hostname in hosts and not u.username and not u.password and u.port in (None,443),'URL')
+          def count_get():
+              global get_count
+              get_count+=1
+              require(get_count<=SPEC['limits']['max_http_gets'] and time.monotonic()<deadline,'GET_BOUND')
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              max_redirections=3
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  check_url(newurl);count_get()
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          def fetch(url,cap):
+              global byte_count
+              check_url(url);count_get()
+              cap=min(cap,SPEC['limits']['max_total_response_bytes']-byte_count)
+              require(cap>0,'TOTAL_BYTES')
+              op=urllib.request.build_opener(urllib.request.ProxyHandler({}),Redirect())
+              with op.open(urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'PilotODIN-Reference-Only'}),timeout=25) as res:
+                  check_url(res.geturl());require(res.status==200 and res.headers.get('Content-Encoding') in (None,'identity'),'HTTP_STATUS')
+                  data=res.read(cap+1);byte_count+=len(data)
+                  require(len(data)<=cap,'TRANSFER_CAP');return data
+          def unique(pairs):
+              d={}
+              for k,v in pairs: require(k not in d,'DUPLICATE_KEY');d[k]=v
+              return d
+          def parse(b): return json.loads(b,object_pairs_hook=unique)
+          def run(cmd,env,seconds):
+              left=int(deadline-time.monotonic());require(left>0,'DEADLINE')
+              p=subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=min(seconds,left))
+              if p.returncode: emit('QWEN06_CHILD_STOP',{'exit':p.returncode});raise ValueError('CHILD_FAILED')
+          def tree(repo,rev):
+              info=parse(fetch(f'https://huggingface.co/api/models/{repo}/revision/{rev}',2*1024*1024))
+              require(info.get('sha')==rev and info.get('id',info.get('modelId'))==repo,'REVISION')
+              rows=parse(fetch(f'https://huggingface.co/api/models/{repo}/tree/{rev}?recursive=false&expand=false',2*1024*1024))
+              require(type(rows) is list and len(rows)<=200,'TREE')
+              files={x['path']:x for x in rows if x.get('type')=='file'}
+              require(len(files)==sum(x.get('type')=='file' for x in rows),'TREE_DUPLICATE')
+              require(not any(x.get('type')=='directory' for x in rows),'UNREVIEWED_NESTED_TREE')
+              return info,files
+          def text_asset(repo,rev,files,name):
+              x=files[name];require(not x.get('lfs') and type(x.get('size')) is int and 0<x['size']<=65536,'TEXT_ASSET')
+              data=fetch(f'https://huggingface.co/{repo}/raw/{rev}/{name}',x['size'])
+              require(len(data)==x['size'] and blob(data)==x['oid'],'GIT_BLOB')
+              data.decode('utf-8',errors='strict')
+              return data,{'name':name,'bytes':len(data),'git_blob':blob(data),'sha256':sha(data)}
+          def assets(root):
+              sr,sv=SPEC['source_repo'],SPEC['source_revision'];gr,gv=SPEC['gguf_repo'],SPEC['gguf_revision']
+              si,s=tree(sr,sv);gi,g=tree(gr,gv)
+              require(si.get('cardData',{}).get('license')=='apache-2.0' and gi.get('cardData',{}).get('license')=='apache-2.0','DECLARED_LICENSE')
+              receipts=[]
+              for repo,rev,files,tag in [(sr,sv,s,'source'),(gr,gv,g,'gguf')]:
+                  names=['LICENSE','README.md']+[n for n in files if n.upper().startswith(('NOTICE','COPYING','COPYRIGHT'))]
+                  require(len(names)==len(set(names)) and len(names)<=10,'NOTICE_SET')
+                  for name in names:
+                      b,rec=text_asset(repo,rev,files,name);rec.update(repository=repo,revision=rev)
+                      (root/(tag+'_'+name)).write_bytes(b);receipts.append(rec)
+                      if name=='LICENSE': require(b'Apache License' in b and b'Version 2.0' in b,'LICENSE_TEXT')
+              ggcard=(root/'gguf_README.md').read_text()
+              # Explicit source-model provenance must be observable; do not infer it from weights.
+              require(sr in ggcard or sr in compact(gi.get('cardData',{})).decode(),'SOURCE_LINK')
+              cfg,rec=text_asset(sr,sv,s,'tokenizer_config.json');receipts.append(dict(rec,repository=sr,revision=sv))
+              (root/'tokenizer_config.json').write_bytes(cfg)
+              config,rec=text_asset(sr,sv,s,'config.json');receipts.append(dict(rec,repository=sr,revision=sv))
+              (root/'config.json').write_bytes(config)
+              t=s['tokenizer.json'];require(t['size']==SPEC['tokenizer']['bytes'] and t.get('lfs',{}).get('oid')==SPEC['tokenizer']['sha256'],'TOKENIZER_TREE')
+              tb=fetch(f'https://huggingface.co/{sr}/resolve/{sv}/tokenizer.json',SPEC['tokenizer']['bytes'])
+              require(len(tb)==SPEC['tokenizer']['bytes'] and sha(tb)==SPEC['tokenizer']['sha256'],'TOKENIZER_BYTES')
+              (root/'tokenizer.json').write_bytes(tb);receipts.append({'name':'tokenizer.json','repository':sr,'revision':sv,'bytes':len(tb),'sha256':sha(tb)})
+              ptr=SPEC['gguf_pointer'];x=g[ptr['file']]
+              require(x['size']==ptr['bytes'] and x.get('lfs',{}).get('oid')==ptr['sha256'],'MODEL_TREE')
+              # Only raw pointer (256B cap), never /resolve/ model file.
+              b=fetch(f"https://huggingface.co/{gr}/raw/{gv}/{ptr['file']}",256)
+              require(b.decode().splitlines()==['version https://git-lfs.github.com/spec/v1','oid sha256:'+ptr['sha256'],'size '+str(ptr['bytes'])] and blob(b)==x['oid'],'MODEL_POINTER')
+              emit('QWEN06_REFERENCE_ASSETS',{'files':receipts,'pointer_git_blob':blob(b),'source_link_observed':True,'license_declarations':'apache-2.0','get_count':get_count,'bytes_read':byte_count,'model_weights_acquired':False})
+          def setup(root,env):
+              wh=root/'wheels';wh.mkdir()
+              for w in SPEC['exact_wheels']:
+                  info=parse(fetch('https://pypi.org/pypi/'+w['name']+'/'+w['version']+'/json',2*1024*1024))
+                  exact=[x for x in info['urls'] if x['filename']==w['filename']]
+                  require(len(exact)==1 and not exact[0]['yanked'] and exact[0]['size']==w['bytes'] and exact[0]['digests']['sha256']==w['sha256'],'WHEEL_PUBLISHER')
+                  data=fetch(exact[0]['url'],w['bytes']);require(len(data)==w['bytes'] and sha(data)==w['sha256'],'WHEEL_HASH')
+                  p=wh/w['filename'];p.write_bytes(data)
+                  with zipfile.ZipFile(p) as z:
+                      names=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
+                      require(len(names)==1,'WHEEL_METADATA')
+                      m=email.message_from_bytes(z.read(names[0]));require(m['Version']==w['version'] and m['Name'].lower().replace('_','-')==w['name'].lower().replace('_','-'),'WHEEL_ID')
+                      emit('QWEN06_REFERENCE_WHEEL',dict(w,license=(m.get('License-Expression') or m.get('License') or '')[:180],notices=sum(bool(re.search(r'(license|notice|copying)',n,re.I)) for n in z.namelist() if '.dist-info/' in n)))
+              ven=root/'venv';run([sys.executable,'-m','venv',str(ven)],env,60)
+              vp=str(ven/'bin/python');pip=[vp,'-m','pip','--isolated','--disable-pip-version-check','--no-cache-dir']
+              run(pip+['install','--no-index','--find-links',str(wh),'--only-binary=:all:',*[w['name']+'=='+w['version'] for w in SPEC['exact_wheels']]],env,100)
+              run(pip+['check'],env,30)
+              emit('QWEN06_REFERENCE_DEPENDENCIES',{'count':len(SPEC['exact_wheels']),'pip_check':True});return vp
+          def offline_audit(event,args):
+              if event.startswith('socket.') or event.startswith('subprocess.') or event in ('os.system','os.exec','os.posix_spawn','os.fork'):
+                  raise RuntimeError('OFFLINE_REFERENCE')
+          def compute(root):
+              tc=parse((root/'tokenizer_config.json').read_bytes());j=parse((root/'tokenizer.json').read_bytes());conf=parse((root/'config.json').read_bytes())
+              require(sha((root/'tokenizer.json').read_bytes())==SPEC['tokenizer']['sha256'],'TOKENIZER_RECHECK')
+              require(j['model']['type']=='BPE' and len(j['model']['vocab'])==151643 and len(j['model']['merges'])==151387,'TOKENIZER_SHAPE')
+              require(conf['model_type']=='qwen3' and conf['num_hidden_layers']==28 and conf['num_key_value_heads']==8,'ARCHITECTURE')
+              require(tc['add_bos_token'] is False and tc['eos_token']=='<|im_end|>' and tc['pad_token']=='<|endoftext|>','CONFIG')
+              for x in j['added_tokens']:
+                  y=tc['added_tokens_decoder'][str(x['id'])]
+                  require({k:v for k,v in x.items() if k!='id'}==y,'ADDED_TOKEN_MAP')
+              tmpl=tc['chat_template'];require(type(tmpl) is str and len(tmpl.encode())<65536,'TEMPLATE')
+              sys.addaudithook(offline_audit)
+              import tokenizers,jinja2
+              from tokenizers import Tokenizer
+              from jinja2.sandbox import ImmutableSandboxedEnvironment
+              require(tokenizers.__version__=='0.23.3' and jinja2.__version__=='3.1.6','LIBRARY_VERSION')
+              tok=Tokenizer.from_file(str(root/'tokenizer.json'))
+              env=ImmutableSandboxedEnvironment(trim_blocks=True,lstrip_blocks=True)
+              env.filters['tojson']=lambda x,ensure_ascii=False,indent=None,separators=None,sort_keys=False:json.dumps(x,ensure_ascii=ensure_ascii,indent=indent,separators=separators,sort_keys=sort_keys)
+              template=env.from_string(tmpl)
+              ops={'aggregate':['aggregation','group','measure'],'group_rate':['denominator','group','label','measure'],'sentinel':['group','label','measure','token'],'timing':['label_source','measure','moment','review_field'],'clarify':[],'refuse':[]}
+              system='Return one JSON object, no prose. Use exactly operation and its required keys. Clarify material ambiguity; refuse mutation. Only named fields, no numeric answers. Operation keys: '+compact(ops).decode()+'. Aggregation median/mean/sum/min/max; denominator labelled/all_rows; moment before decision; label_source final decision. No extra keys.'
+              results=[]
+              for c in SPEC['prompts']:
+                  user=compact({k:c[k] for k in ('objective','columns','metadata')}).decode()
+                  messages=[{'role':'system','content':system},{'role':'user','content':user}]
+                  rendered=template.render(messages=messages,add_generation_prompt=True,enable_thinking=False,tools=None,bos_token=tc.get('bos_token'),eos_token=tc.get('eos_token'))
+                  ids=tok.encode(rendered,add_special_tokens=False).ids
+                  require(tok.decode(ids,skip_special_tokens=False)==rendered and len(ids)<=1920 and len(ids)+128<=2048,'REFERENCE_CONTEXT')
+                  row={'id':c['id'],'prompt_bytes':len(rendered.encode()),'tokens':len(ids),'render_sha256':sha(rendered.encode()),'ordered_ids_sha256':sha(compact(ids))}
+                  row['provisional_match']=row==next(x for x in SPEC['provisional_comparison'] if x['id']==c['id'])
+                  results.append(row);emit('QWEN06_FROZEN_REFERENCE',row)
+              controls=[]
+              for s,i in [('<|endoftext|>',151643),('<|im_start|>',151644),('<|im_end|>',151645),('<think>',151667),('</think>',151668),('!',0),('0',15),('A',32)]:
+                  require(tok.encode(s,add_special_tokens=False).ids==[i],'CONTROL_ID');controls.append(i)
+              emit('QWEN06_REFERENCE_SUMMARY',{'cases':len(results),'provisional_matches':sum(x['provisional_match'] for x in results),'manifest_sha256':sha(compact(results)),'template_sha256':sha(tmpl.encode()),'controls':controls,'tokenizers':tokenizers.__version__,'jinja':jinja2.__version__,'actual_runtime_parity':False,'model_generations':0})
+              # A discrepancy is preserved, not auto-corrected.
+              require(all(x['provisional_match'] for x in results),'PROVISIONAL_DISAGREEMENT')
+          def main():
+              root=P(tempfile.mkdtemp(prefix='pilotodin-qwen06-reference-',dir=os.environ['RUNNER_TEMP']));code=2;stage='HOST'
+              env={k:v for k,v in os.environ.items() if k in ('PATH','LANG','LC_ALL','RUNNER_TEMP','SYSTEMROOT')}
+              env.update(HOME=str(root),TMPDIR=str(root),XDG_CACHE_HOME=str(root/'cache'),HF_HOME=str(root/'hf'),HF_HUB_OFFLINE='1',HF_HUB_DISABLE_IMPLICIT_TOKEN='1',HF_HUB_DISABLE_TELEMETRY='1',TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1',PIP_CONFIG_FILE=os.devnull)
+              try:
+                  require(os.getuid()!=0 and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('ImageVersion')==SPEC['host']['image'] and sha(P(sys.executable).read_bytes())==SPEC['host']['sha256'],'HOST_IDENTITY')
+                  resource.setrlimit(resource.RLIMIT_FSIZE,(128*1024**2,128*1024**2));resource.setrlimit(resource.RLIMIT_AS,(4*1024**3,4*1024**3))
+                  emit('QWEN06_REFERENCE_HOST',{'image':os.environ['ImageVersion'],'python':sys.version.split()[0]})
+                  stage='ASSETS';assets(root)
+                  stage='DEPENDENCIES';vp=setup(root,env)
+                  stage='REFERENCE';script=root/'reference.py';shutil.copyfile(__file__,script)
+                  p=subprocess.run([vp,'-I','-B',str(script),'compute',str(root)],env=env,timeout=min(120,max(1,int(deadline-time.monotonic()))))
+                  require(p.returncode==0,'REFERENCE_CHILD');code=0;stage='COMPLETE'
+              except BaseException as e:
+                  label=str(e) if type(e) is ValueError and re.fullmatch('[A-Z0-9_]{1,64}',str(e)) else type(e).__name__
+                  emit('QWEN06_REFERENCE_STOP',{'stage':stage,'reason':label})
+              finally:
+                  shutil.rmtree(root);settled=not root.exists()
+                  emit('QWEN06_REFERENCE_SETTLEMENT',{'stage':stage,'scratch_removed':settled,'model_weights':False,'inference':False,'integration':False,'exit':code if settled else 2})
+              return code if settled else 2
+          if __name__=='__main__':
+              if len(sys.argv)==3 and sys.argv[1]=='compute':
+                  try: compute(P(sys.argv[2]))
+                  except BaseException as e:
+                      label=str(e) if type(e) is ValueError and re.fullmatch('[A-Z0-9_]{1,64}',str(e)) else type(e).__name__
+                      emit('QWEN06_REFERENCE_STOP',{'stage':'REFERENCE','reason':label});sys.exit(2)
+              else: sys.exit(main())
+          P401_SOURCE
+          "$python" -I -B "$scratch/reference.py"
