@@ -10,7 +10,7 @@ concurrency:
 jobs:
   pfc06_primitive:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '1ac72a0fe684a431f924e6badb7f66601a61cdc9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: PFC06 bounded restricted-write primitive [PFC06-WRITE-PRIMITIVE-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '6f536b52b8946a55246754ca451caf1ffbf80617' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: PFC06 bounded worker-exit diagnostic [PFC06-WRITE-PRIMITIVE-DIAG-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -110,7 +110,8 @@ jobs:
           A = C.WinDLL('advapi32', use_last_error=True)
           K = C.WinDLL('kernel32', use_last_error=True)
           INVALID = C.c_void_p(-1).value
-          ARM = 'PFC06-WRITE-PRIMITIVE-01'
+          ARM = 'PFC06-WRITE-PRIMITIVE-DIAG-01'
+          DIAG_STAGE = 0
           DATA = b'A' * 16
           MARK = b'PFC06-WORK'
           ROLES = ('calibration', 'parent', 'child')
@@ -466,7 +467,10 @@ jobs:
               }
               req(set(ops) == set(expected(False)), 'CASE_SET')
               result = {}
-              for name, op in ops.items():
+              global DIAG_STAGE
+              for index, (name, op) in enumerate(ops.items()):
+                  if role != 'calibration':
+                      DIAG_STAGE = 16 + index
                   try:
                       op()
                       result[name] = 0
@@ -501,22 +505,34 @@ jobs:
           
           
           def worker(root, role, controller, inherited):
+              global DIAG_STAGE
+              DIAG_STAGE = 1
               base = runner_temp()
+              DIAG_STAGE = 2
               req(root.parent == base and root.name.startswith('pfc06-'), 'WORKER_ROOT')
               no_reparse(root)
               work = root / 'work' / role
               no_reparse(work)
               if role == 'child':
+                  DIAG_STAGE = 3
                   write_json(work / 'ready.json', {'pid': os.getpid()})
+                  DIAG_STAGE = 4
                   until(lambda: (work / 'go.json').is_file(), 20, 'CHILD_ADMISSION_TIMEOUT')
                   req(read_json(work / 'go.json') == {'go': True}, 'CHILD_ADMISSION')
+              DIAG_STAGE = 5
               row = probes(root, role, controller, inherited)
+              DIAG_STAGE = 6
               write_json(work / 'result.json', row)
               if role == 'parent':
+                  DIAG_STAGE = 7
                   p = subprocess.Popen([sys.executable, '-I', '-B', str(Path(__file__).resolve()),
                                         '--worker', 'child', str(root), str(controller), str(inherited)],
                                        cwd=str(work), close_fds=True, creationflags=0x08000000)
-                  req(p.wait(timeout=40) == 0, 'CHILD_EXIT')
+                  DIAG_STAGE = 8
+                  child_code = p.wait(timeout=40)
+                  DIAG_STAGE = 9
+                  write_json(work / 'child_exit.json', {'exit': child_code})
+                  req(child_code == 0, 'CHILD_EXIT')
           
           
           def job_pids(job):
@@ -612,6 +628,8 @@ jobs:
               handles, job, pi = [], None, None
               r = {'witness': {}}
               good = False
+              before = None
+              diagnostic = {}
               witness = r['witness']
               try:
                   source = H()
@@ -681,6 +699,31 @@ jobs:
                       except BaseException:
                           settled = False
                   witness['owned_job_empty'] = settled
+                  # Read only known synthetic evidence after the owned job has settled.
+                  if settled:
+                      if pi:
+                          code = D()
+                          if exit_code(pi.process, C.byref(code)):
+                              diagnostic['parent_exit'] = code.value
+                      for role in ('parent', 'child'):
+                          try:
+                              row = read_json(root / 'work' / role / 'result.json')
+                              if isinstance(row, dict) and set(row) == set(expected(True)) and all(type(x) is int and 0 <= x <= 65535 for x in row.values()):
+                                  diagnostic[role + '_partial'] = row
+                          except BaseException:
+                              pass
+                      try:
+                          row = read_json(root / 'work' / 'parent' / 'child_exit.json')
+                          if isinstance(row, dict) and set(row) == {'exit'} and type(row['exit']) is int and 0 <= row['exit'] <= 0xffffffff:
+                              diagnostic['child_exit'] = row['exit']
+                      except BaseException:
+                          pass
+                      if before is not None:
+                          try:
+                              diagnostic['protected_endpoint_equal'] = before == snapshot(root / 'protected')
+                          except BaseException:
+                              diagnostic['protected_endpoint_equal'] = None
+                  print('PFC06_DIAGNOSTIC ' + json.dumps(diagnostic, sort_keys=True), flush=True)
                   closed = True
                   for h in reversed(handles):
                       if not close(h):
@@ -709,16 +752,23 @@ jobs:
                   else:
                       raise RuntimeError('DISARMED_ARGUMENTS')
               except BaseException as exc:
+                  # Worker stdout is not inherited. Encode a bounded stage and Win32
+                  # error in its native exit status; never include paths or raw text.
+                  if len(sys.argv) == 6 and sys.argv[1] == '--worker':
+                      err = getattr(exc, 'winerror', None)
+                      if type(err) is not int or not 0 <= err < 65534:
+                          err = 65534 if type(exc) is RuntimeError else 65535
+                      os._exit(0x50000000 | (DIAG_STAGE << 16) | err)
                   # No raw path/identity/credentials/trace publication.
                   print('PFC06 TERMINAL_BLOCKED', type(exc).__name__,
                         str(exc) if type(exc) is RuntimeError else getattr(exc, 'winerror', None), flush=True)
                   raise SystemExit(1)
           '@
           StageSource 'receipt_gate.py' $gateSource 'fcff79dff3b866975392d2f942d4f782b3e3bbf2'
-          StageSource 'restricted_write_primitive.py' $runnerSource '73f165071b29a4fd64232dbafeabf45d2e8e254c'
+          StageSource 'restricted_write_primitive.py' $runnerSource 'a4e2f8c320767b8f98161dbdc4a606c5147ec561'
           & $py -I -B -c "import ast,pathlib,sys; root=pathlib.Path(sys.argv[1]); [ast.parse((root/n).read_text(encoding='utf-8'),filename=n) for n in ('receipt_gate.py','restricted_write_primitive.py')]" $stage
           Need ($LASTEXITCODE -eq 0) 'SOURCE_SYNTAX'
-          $env:PFC06_ARMED = 'PFC06-WRITE-PRIMITIVE-01'
+          $env:PFC06_ARMED = 'PFC06-WRITE-PRIMITIVE-DIAG-01'
           $stdout = Join-Path $stage 'stdout.txt'
           $stderr = Join-Path $stage 'stderr.txt'
           $script = Join-Path $stage 'restricted_write_primitive.py'

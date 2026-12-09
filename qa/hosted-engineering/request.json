@@ -1,11 +1,11 @@
 {
-  "operation": "PFC06-WRITE-PRIMITIVE-01",
-  "parent": "1ac72a0fe684a431f924e6badb7f66601a61cdc9",
-  "message": "ci: PFC06 bounded restricted-write primitive [PFC06-WRITE-PRIMITIVE-01]",
-  "source_commit": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
-  "source_tree": "38b604d2fac0f4582b35d34f59e244ab400bd6f1",
+  "operation": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+  "parent": "6f536b52b8946a55246754ca451caf1ffbf80617",
+  "message": "ci: PFC06 bounded worker-exit diagnostic [PFC06-WRITE-PRIMITIVE-DIAG-01]",
+  "source_commit": "8fb0834978b57d9f8cbfd0525b3673d749097483",
+  "source_tree": "e5467016089be194680f4f4d115a9bbcea4c845f",
   "files": {
-    "restricted_write_primitive.py": "73f165071b29a4fd64232dbafeabf45d2e8e254c",
+    "restricted_write_primitive.py": "a4e2f8c320767b8f98161dbdc4a606c5147ec561",
     "receipt_gate.py": "fcff79dff3b866975392d2f942d4f782b3e3bbf2"
   },
   "runner": "windows-2022",
@@ -13,7 +13,7 @@
   "controller_seconds": 150,
   "attempt": 1,
   "permissions": {},
-  "scope": "Stock Windows restricted-write primitive on generated NTFS scratch only. Fresh managed Python 3.11–3.14 x64; no package acquisition, external network probe, product launch, account, driver, policy/security weakening, owner device, paid resources, artifacts or cache. Separate exact native authorization required before activation.",
+  "scope": "One bounded diagnostic of observed worker exit evidence loss, unchanged PFC access policy, test expectations, limits and synthetic-only scope. Not causal correction of underlying unknown failure.",
   "expected": "PFC06_SCOPED_PRIMITIVE_PASS_NOT_PRODUCT_ACCEPTANCE",
-  "native_permission": "NOT_ISSUED"
+  "native_permission": "OWNER_NEXT_BOUNDED_DIAGNOSTIC"
 }
