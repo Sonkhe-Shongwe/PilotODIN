@@ -1,10 +1,10 @@
 {
-  "operation_id": "P4-SAI-NATIVE-GRAMMAR-20261209",
-  "development_head": "397202b17e08a3695558ac030904cb7136ef057c",
-  "control_parent": "d88c3715c5388a923cc0b7c6a92f163641995238",
-  "source_candidate": "0255322f0ea393236f5677753fd3f6a0bf034ea9",
-  "source_candidate_tree": "de03c0cf9f3107ae55ff95c7a568d73e7a624310",
-  "scope": "Model-free native grammar parser/mask/acceptance controls using pinned upstream harness; actual S1 source request seam with synthetic render receipt; static server field mapping only",
+  "operation_id": "P4-SAI-NATIVE-GRAMMAR-R2-20261209",
+  "development_head": "7c18bd73a8f69cc109d1c51ff069d6fddf85a3d9",
+  "control_parent": "e2e981cd1fb7ea19bf8d1bb0d9838f8adb4471cf",
+  "source_candidate": "dcec63751544c5f54e9be9e3876b09827ff71a55",
+  "source_candidate_tree": "ae903e0981de93f3f82b0fd0fb93054ff78144ee",
+  "scope": "Model-free native grammar parser/mask/acceptance controls using pinned upstream harness; actual S1 source request seam with synthetic render receipt; static server field mapping only; corrected common_json driver and exact compiler syntax-only preflight",
   "source_inputs": [
     {
       "path": "p03-source/planner_context_contract.py",
@@ -29,12 +29,18 @@
     {
       "path": "constrained_planning.py",
       "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
+    },
+    {
+      "path": "driver.cpp",
+      "sha": "60a5e839b8fc0b4d1c565660c3e64c91a7b513f8"
     }
   ],
   "upstream": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "tree": "d3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7",
-    "harness": "ec2b1b784c1f93487e0b3b4cbed1260c5ac8101f"
+    "harness": "ec2b1b784c1f93487e0b3b4cbed1260c5ac8101f",
+    "json_header": "95b6d6f212e533fc83072b0c8f40120b36c33eef",
+    "json_implementation": "37713cef29e78833fd09cfff607cc83b3eb871c6"
   },
   "controls": {
     "positive": 14,
@@ -52,7 +58,8 @@
     "model_acquisition": 0,
     "generation": 0,
     "paid": false,
-    "persistent_cache": false
+    "persistent_cache": false,
+    "driver_preflight_seconds": 90
   },
   "acceptance_credit": 0
 }
