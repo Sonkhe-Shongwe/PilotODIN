@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) adopted; [product lifecycle scope](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_AND_MODEL_ADMISSION_ROUTE_2026-12-09.md) adopted, [preflight blocker](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_PREFLIGHT_RESULT_2026-12-09.md) before execution; prior [detached journal](./PILOTODIN_ODIN_DETACHED_OWNED_JOURNAL_RESULT_2026-12-09.md) retained. Index is discovery, not live status or authority.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted product lifecycle activation](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_ACTIVATION_2026-12-09.md) is in progress; reconcile actual run before further action. [Prior preflight](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_PREFLIGHT_RESULT_2026-12-09.md) and [detached journal](./PILOTODIN_ODIN_DETACHED_OWNED_JOURNAL_RESULT_2026-12-09.md) retained. Index is discovery, not authority.
 
 ## Active documentation navigation and health
 
