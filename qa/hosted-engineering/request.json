@@ -1,11 +1,14 @@
 {
-  "id": "P4-PRODUCT-LIFECYCLE-20261209",
+  "id": "P4-PRODUCT-LIFECYCLE-CORRECTION-1-20261209",
   "source": "62172ae07b56b56133edb066b2c0a6a0421f3850",
   "tree": "1a0ab7f2dbdc34fe776869d839e130ef65e451d3",
-  "qa": "702b5fdaee4193b870605b56da7a1380ce3167cb",
-  "qa_tree": "b2ebea4c03e3004509dcbe9fc80ff71e83994148",
+  "qa": "b94176c71cab212dbd54ad4486ca00a6b9254ed1",
+  "qa_tree": "edaa3bb242f64bbbf847781b65503c8bb7d77eb8",
   "scope": "One bounded actual product HTTP/supervisor and frontend source verification, exact retained dependency catalogue, R0 public standard runner; no promotion, model, user data or phase change",
-  "expected_parent": "64e0f616cf5485458a0059c75889a2ecc451c99f",
+  "expected_parent": "63f28e7a4ad7912681ee6453466f4b5af80f1b9b",
   "attempt": 1,
-  "timeout_minutes": 25
+  "timeout_minutes": 25,
+  "correction": 1,
+  "prior_run": 48315034640,
+  "reason": "Complete paired local-only test environment; check network policy before dependency acquisition; unchanged source and frozen expectations."
 }
