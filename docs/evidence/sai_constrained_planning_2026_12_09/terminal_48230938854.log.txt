@@ -1,0 +1,46 @@
+2026-12-09T04:46:00.8150485Z SAI_GRAMMAR_STAGED {"pins":7,"modelCalls":0}
+2026-12-09T04:46:01.1981611Z SAI_GRAMMAR_REQUEST_CHECK {"groups": 3, "positive": 14, "negative": 20, "requestBytes": [2856, 2210, 2369], "requestSha": ["d325db73c45fb6ad5c9b37f76e00bd9506e1133bc26966befa18220e238cef23", "98c2d9328188808a6ada01b5aa57dc555b2965bda229dd70977488c42431e978", "938443981ccc46355f5933c95e470a7f152133bceb6a3c1f1e5767532314041f"], "unchangedNonDecodingFields": true, "staleReceiptRefused": true, "syntheticRendererOnly": true, "modelCalls": 0}
+2026-12-09T04:46:01.2587154Z SAI_GRAMMAR_HOST_SCREEN {"memoryFloor":true,"diskFloor":true,"avx2":true}
+2026-12-09T04:46:04.6847241Z SAI_GRAMMAR_SOURCE {"revision":"2924a0e26b10f75e3f970443d5fca204cea4cae1","overlayVerified":true,"upstreamHarnessReused":true,"serverGrammarMappingSourceChecked":true}
+2026-12-09T04:46:04.7060623Z SAI_GRAMMAR_ISOLATION {"loopbackOnly":true,"unprivileged":true}
+2026-12-09T04:46:07.3638904Z SAI_GRAMMAR_BUILD_CONFIG {"options": 39, "target": "test-grammar-integration", "modelCalls": 0}
+2026-12-09T04:46:08.5262507Z SAI_GRAMMAR_DRIVER_PREFLIGHT {"exit": 0, "syntaxOnly": true, "beforeFullBuild": true, "modelCalls": 0}
+2026-12-09T04:49:13.3023698Z 8ec14e1dd24211ce0841cf86f403ff84e667d4987c70d0bdbe3dc9994b1d5d61  /home/runner/work/_temp/pilotodin-sai-grammar.z2L6ZAel/build/bin/test-grammar-integration
+2026-12-09T04:49:13.3055315Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":1,"expected":true,"observed":true}
+2026-12-09T04:49:13.3056312Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":2,"expected":true,"observed":true}
+2026-12-09T04:49:13.3058087Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":3,"expected":true,"observed":true}
+2026-12-09T04:49:13.3059755Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":4,"expected":true,"observed":true}
+2026-12-09T04:49:13.3061705Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":5,"expected":true,"observed":true}
+2026-12-09T04:49:13.3064442Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":6,"expected":true,"observed":true}
+2026-12-09T04:49:13.3066337Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":7,"expected":true,"observed":true}
+2026-12-09T04:49:13.3068246Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":8,"expected":true,"observed":true}
+2026-12-09T04:49:13.3070273Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":9,"expected":true,"observed":true}
+2026-12-09T04:49:13.3072387Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"positive","index":10,"expected":true,"observed":true}
+2026-12-09T04:49:13.3074151Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":1,"expected":false,"observed":false}
+2026-12-09T04:49:13.3075430Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":2,"expected":false,"observed":false}
+2026-12-09T04:49:13.3076852Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":3,"expected":false,"observed":false}
+2026-12-09T04:49:13.3077942Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":4,"expected":false,"observed":false}
+2026-12-09T04:49:13.3079472Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":5,"expected":false,"observed":false}
+2026-12-09T04:49:13.3081042Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":6,"expected":false,"observed":false}
+2026-12-09T04:49:13.3082811Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":7,"expected":false,"observed":false}
+2026-12-09T04:49:13.3084594Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":8,"expected":false,"observed":false}
+2026-12-09T04:49:13.3085884Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":9,"expected":false,"observed":false}
+2026-12-09T04:49:13.3087612Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":10,"expected":false,"observed":false}
+2026-12-09T04:49:13.3089158Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":11,"expected":false,"observed":false}
+2026-12-09T04:49:13.3090031Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":12,"expected":false,"observed":false}
+2026-12-09T04:49:13.3091468Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":13,"expected":false,"observed":false}
+2026-12-09T04:49:13.3093327Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":14,"expected":false,"observed":false}
+2026-12-09T04:49:13.3095286Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":15,"expected":false,"observed":false}
+2026-12-09T04:49:13.3097287Z SAI_GRAMMAR_NATIVE_CASE {"group":"mixed","kind":"negative","index":16,"expected":false,"observed":false}
+2026-12-09T04:49:13.3099886Z SAI_GRAMMAR_NATIVE_CASE {"group":"categorical-only","kind":"positive","index":1,"expected":true,"observed":true}
+2026-12-09T04:49:13.3101966Z SAI_GRAMMAR_NATIVE_CASE {"group":"categorical-only","kind":"positive","index":2,"expected":true,"observed":true}
+2026-12-09T04:49:13.3103156Z SAI_GRAMMAR_NATIVE_CASE {"group":"categorical-only","kind":"negative","index":1,"expected":false,"observed":false}
+2026-12-09T04:49:13.3104180Z SAI_GRAMMAR_NATIVE_CASE {"group":"categorical-only","kind":"negative","index":2,"expected":false,"observed":false}
+2026-12-09T04:49:13.3106712Z SAI_GRAMMAR_NATIVE_CASE {"group":"numeric-only","kind":"positive","index":1,"expected":true,"observed":true}
+2026-12-09T04:49:13.3108344Z SAI_GRAMMAR_NATIVE_CASE {"group":"numeric-only","kind":"positive","index":2,"expected":true,"observed":true}
+2026-12-09T04:49:13.3109455Z SAI_GRAMMAR_NATIVE_CASE {"group":"numeric-only","kind":"negative","index":1,"expected":false,"observed":false}
+2026-12-09T04:49:13.3110935Z SAI_GRAMMAR_NATIVE_CASE {"group":"numeric-only","kind":"negative","index":2,"expected":false,"observed":false}
+2026-12-09T04:49:13.3112644Z SAI_GRAMMAR_NATIVE_COMPLETE {"positive":14,"negative":20,"modelCalls":0}
+2026-12-09T04:49:13.3131774Z SAI_GRAMMAR_COMPLETE
+2026-12-09T04:49:14.0169939Z SAI_GRAMMAR_SCRATCH_SETTLEMENT {"removed":true,"exit":0,"noArtifact":true,"persistentCache":false}
+2026-12-09T04:49:14.0313828Z Cleaning up orphan processes
