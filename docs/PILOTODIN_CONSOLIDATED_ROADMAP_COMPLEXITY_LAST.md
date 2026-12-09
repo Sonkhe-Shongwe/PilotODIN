@@ -1,5 +1,7 @@
 # PilotODIN | Functional delivery roadmap and original complexity-last inventory
 
+**Current consolidation route:** [Owner-adopted 9 December target](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#9-december-2026--owner-adopts-reconstructed-master-and-adaptive-odin-design); [reconstructed master](./PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md), [target architecture](./PILOTODIN_C02_TARGET_PRODUCT_AND_ODIN_ARCHITECTURE_PROPOSAL_2026-12-09.md), [dispositions](./PILOTODIN_C02_DISPOSITION_AND_MIGRATION_PROPOSAL_2026-12-09.md). P4 engineering and M01 parked; C03 documentation only, C04 proposed rebaseline pending. Existing phase order, formal milestones, acceptance predicates and historical evidence below preserved. No execution or automatic phase advance. Live state owns routing.
+
 [Live state](../CONTINUATION_STATE.json) controls routing; [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) controls acceptance. [Previous exact roadmap](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/e430d2b6e1f8035292f8d0e0c9e2bd3223c64422/docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md).
 
 ## Functional delivery roadmap
