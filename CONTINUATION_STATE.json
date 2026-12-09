@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-ODIN-QWEN06-ACTUAL-MATCHED-BASELINE-20261209",
-    "parent_sha": "202eed241cf965659c417ca67294978f22b93036",
-    "previous_snapshot_sha": "202eed241cf965659c417ca67294978f22b93036",
+    "operation_id": "P4-CLOSURE-FIRST-RESUMPTION-20261209",
+    "parent_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+    "previous_snapshot_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
     "state": "RECONCILED",
-    "scope": "Actual baseline pass, zero-headroom disposition, conditional hosted authority unconsumed."
+    "scope": "Owner closure-first resumption, Qwen parked, independent closure blockers retained."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -389,144 +389,62 @@
     }
   },
   "task": {
-    "id": "P4-ODIN-QWEN06-MATCHED-WINDOWS-BINDING-20261209",
+    "id": "P4-M03-INDEPENDENT-CLOSURE-20261209",
     "status": "BLOCKED",
-    "scope": "Actual exact-product exposed development symbolic baseline passed 12/12; no positive score headroom on frozen suite; conditional Qwen06 Windows evaluation parked and unissued.",
-    "blocker": "Meaningful nonredundant neural contribution not established: actual deterministic baseline passed 12/12. Independent formal case custody, actual GGUF parity and physical acceptance remain open; independent 06/08 workstreams suspended under explicit owner hold.",
+    "scope": "Owner resumed packages06–10 under bounded existing R0 engineering authority; target06 filesystem methodology, independent08 network methodology; 07/09/10 dependent on qualified method/kit and applicable exact restricted authority.",
+    "blocker": "G2 B05/B07 authentic issuing handle and physical target unresolved; 06.1 lifetime incomplete. 08 controlled dual-stack/QUIC/delegated DNS and independently attributed calibrated coverage unavailable; cached NAT peer IPv4 scope only. 07 production kit guards blocked; 10 separate owner-device authority required.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Owner decision on bounded reopening of independent 06/08 closure workstreams and/or materially distinct finite intelligence acceptance route. Do not activate Qwen solely to reproduce the ceiling baseline or expand evaluations speculatively. Preserve original strict9/improved9/heldout4, physical and safety requirements.",
+    "next_action": "Choose whether to adopt bounded feasibility/design review of the already proposed equivalent independent operation-level physical-file-object G2 method (no driver or native execution; unchanged acceptance outcomes). Otherwise retain literal original-HANDLE criterion and stop that lane. Continue 08 only on materially supported complete private peer/coverage route under exact restricted admission, no repeat B0/B1 or NAT-only runs.",
     "after": [
-      "One bounded actual hosted witness only after exact admission; max12 cases/24 generations, no model substitution or replay.",
-      "Independent formal strict9/improved9/heldout4 and physical8GB/coexistence separate; no product promotion or phase advance."
+      "06.1–06.4 actual qualified methodology; 07 production journey/filesystem acceptance only with exact kit and native authority.",
+      "08.1–08.4 independent Windows method; 09 actual enforcement/N12 only with exact approved production route.",
+      "10 prospective original preservation requires complete credible interval and distinct owner-device authority. Qwen/03–05 parked, 11–12 not activated."
     ],
     "read": [
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
-        "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
+        "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+        "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_MATCHED_BASELINE_PREPARATION_2026-12-09.md",
-        "blob_sha": "14259ac7ef09b33338b9a0d61301503d51c3cf10"
+        "path": "docs/P4_R02_5_G2_CONSOLIDATED_CLOSURE_DECISION_2026-11-24.md",
+        "blob_sha": "53fc2ecfe5381d06bbaf4e14db51f995afa80ac2"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_LINEAGE_C1_RESULT_48351074609.md",
-        "blob_sha": "b29c108a268c41107d9bb638a24e7afff927c76a"
+        "path": "docs/P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md",
+        "blob_sha": "6d34b6d7364072c26ef11de337534e9f09374719"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_LINEAGE_C1_ACTIVATION_2026-12-09.md",
-        "blob_sha": "24a8c8efafb124bec5eba34c3b6016beb49f8ff3"
+        "path": "docs/PILOTODIN_NI_B_B1_ADMISSION_RESULT_47830367106.md",
+        "blob_sha": "d3d763d5d6c9d1ea1dcb8e79a8087b290268f4ce"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_REFERENCE_LINEAGE_CORRECTION1_2026-12-09.md",
-        "blob_sha": "f731960182891ccd82a75ef61d1551b202b9c444"
+        "path": "docs/PILOTODIN_NI_B_B1_CONTRACT_WITNESS_PREPARATION_2026-12-07.md",
+        "blob_sha": "2d18b89e0bce72b06a23b67c9032ac8b66243ef9"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_REFERENCE_ONLY_RESULT_48348267690.md",
-        "blob_sha": "ea6172980a21dc0fbf4438cdb311c97f9f01875c"
+        "path": "docs/PILOTODIN_NI_B_FEASIBILITY_ARCHITECTURE_REVIEW_2026-12-07.md",
+        "blob_sha": "29aa2b3dcdf62b7b54c6ebc5d91083660f4db699"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_REFERENCE_ONLY_ACTIVATION_2026-12-09.md",
-        "blob_sha": "4a32af1d95d0e5cf46669f0b5f401658a3e45b72"
+        "path": "docs/PILOTODIN_NI_NETWORK_ISOLATION_SCORECARD_2026-12-06.md",
+        "blob_sha": "46734195611d23b127a96c516e06f5db99ba05ef"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_QUALIFIED_REFERENCE_ROUTE_2026-12-09.md",
-        "blob_sha": "648e984bd2e51a5439ff3327b0f1bf048615a658"
+        "path": "docs/PILOTODIN_M01_PEER_CONTROL_R2_RESULT_48041540443.md",
+        "blob_sha": "4b38ac8794ecc2d99f8a2614d8f6ab7bd5ff79be"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_REFERENCE_PROBE_RESULT_2026-12-09.md",
-        "blob_sha": "f53fdc1ee57adb5d3f941c43bb16651436bb4637"
+        "path": "docs/PILOTODIN_TWO_WORKSTREAM_REFORM_AND_LINUX_EXPLORATORY_BINDING_2026-12-08.md",
+        "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_OWNER_REFERENCE_INTAKE_2026-12-09.md",
-        "blob_sha": "e404a0df7c53abec6648669062f1e92eadc5c202"
+        "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
+        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
       },
       {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_SCORER_PROBE_RESULT_2026-12-09.md",
-        "blob_sha": "ecba6c673c4a562ec897d1f0934ff2f579abc5d5"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_ADAPTER_AND_REFERENCE_RESULT_2026-12-09.md",
-        "blob_sha": "16c75e9e5886b10c6f4c2dbb11b51df9d4a1b529"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_POINTER_AND_CASE_FREEZE_2026-12-09.md",
-        "blob_sha": "d9033edd5059f511cb84001f948a12e277ad88f9"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_QWEN06_CONDITIONAL_ADMISSION_STOP_2026-12-09.md",
-        "blob_sha": "63de3c1c9945cc217e1b2fbe7452a3c36d9ee71d"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_MODEL_ADMISSION_PREPARATION_RESULT_2026-12-09.md",
-        "blob_sha": "cef12c7613fd9eaeef8d9d8e2c75eb6710cd11f5"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_PROMOTION_RESULT_2026-12-09.md",
-        "blob_sha": "6a5b1d84b27021860a656843fc734a1aa58194c6"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_RESULT_2026-12-09.md",
-        "blob_sha": "af1b41ec4eea2b9c446b0bf00cef7e97224899d1"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_FINAL_CORRECTION_ACTIVATION_2026-12-09.md",
-        "blob_sha": "a2754e03e58a855ceadaeb20315d406fa12a8e3c"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_SECOND_FAILURE_DIAGNOSTIC_2026-12-09.md",
-        "blob_sha": "65465c1019a20130c350b3754d70499e4caa214b"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_FAILURE_AND_CORRECTION1_2026-12-09.md",
-        "blob_sha": "1c4fe80ff3a5f840d341171cdfb9ea7212085e84"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_ACTIVATION_2026-12-09.md",
-        "blob_sha": "8073218c1e50c70fe7f84119de9ac3e5fcaea41c"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_PREFLIGHT_RESULT_2026-12-09.md",
-        "blob_sha": "cc7523bab1566759db48044b6a32e71d6f568690"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_PRODUCT_LIFECYCLE_AND_MODEL_ADMISSION_ROUTE_2026-12-09.md",
-        "blob_sha": "a64f5d0341e7cfedf26814ea6d45e0e94f272795"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_DETACHED_OWNED_JOURNAL_RESULT_2026-12-09.md",
-        "blob_sha": "101741a0a714d9a345192bb4a6215b685d625fde"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_COMPATIBILITY_SEMANTIC_COMPOSITION_RESULT_2026-12-09.md",
-        "blob_sha": "4f0bfd691a24bd3b0e43125701757472bea0e1a3"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_COMPATIBILITY_AND_SEMANTIC_MATURITY_PROPOSAL_2026-12-09.md",
-        "blob_sha": "2e91309514983eaec7625b91c1416d857f11dcd1"
-      },
-      {
-        "path": "docs/PILOTODIN_RWB01_REAL_WORLD_REASONING_BENCHMARK_2026-12-09.md",
-        "blob_sha": "e0004ce5150bd6d7e0e77cdfdbc09dd6bbe55bdc"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_REASONING_CORE_RECONSTRUCTION_RESULT_2026-12-09.md",
-        "blob_sha": "5b25182a362f440cd7758043c9cbe28f34398f3c"
-      },
-      {
-        "path": "docs/PILOTODIN_ODIN_REASONING_CORE_CORRECTIVE_BLUEPRINT_2026-12-09.md",
-        "blob_sha": "403dd6028469148ca7e37ea622656ea515ab42af"
-      },
-      {
-        "path": "docs/PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md",
-        "blob_sha": "96c7fda2afba35a2a52e5355d01218f8e057d959"
-      },
-      {
-        "path": "docs/PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md",
-        "blob_sha": "a0134d4af4c332edc66d7798ca3cc0d95c859a4a"
-      },
-      {
-        "path": "docs/PILOTODIN_C02_TARGET_PRODUCT_AND_ODIN_ARCHITECTURE_PROPOSAL_2026-12-09.md",
-        "blob_sha": "e2cb5fe5933bef9698877369ccac52bfa2123399"
+        "path": "docs/PROJECT_STATUS_CURRENT.md",
+        "blob_sha": "8940d8d118aaf317f40823dbc4419e8e40a7844e",
+        "anchor": "p4-engineering-scorecard"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
@@ -539,13 +457,8 @@
         "anchor": "functional-delivery-roadmap"
       },
       {
-        "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
-        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
-      },
-      {
-        "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "8940d8d118aaf317f40823dbc4419e8e40a7844e",
-        "anchor": "p4-engineering-scorecard"
+        "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
+        "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -896,8 +809,8 @@
         "start_line": 2138,
         "end_line": 2140
       },
-      "current_scope": "Project-wide hold except original conditional Qwen06 detached/Windows package. Separate Linux correction consumed. No acquisition/activation before exact remaining admission; no substitution, training, owner-device/spending/promotion/phase/installer/release; prior M01/06/08 suspended.",
-      "current_disposition": "Actual exposed development baseline 12/12 passed after one QA-only correction; zero score headroom. Original conditional Windows grant remains approved/unissued/unconsumed, parked at meaningful witness prerequisite. Prior M01/06/08 remain suspended."
+      "current_scope": "Project-wide hold except Packages06–10 ordinary bounded read-only/source/synthetic engineering, tests, causal corrections and evidence review within existing R0 safeguards and applicable exact restricted authority. Qwen and M01 parked; no blanket native/acquisition/evidence-method/OS/security/owner-device/promotion/phase/installer/release permission. No replay.",
+      "current_disposition": "Owner-adopted closure-first resumption; 06 first and independent08. Structural and admission blockers retained; current task blocked pending material method/peer decision. Prior Qwen conditional grant parked unissued/unconsumed."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -3189,7 +3102,7 @@
         "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
       },
       "package_total": 12,
-      "active_package": "03",
+      "active_package": "06",
       "packages": [
         {
           "id": "01",
@@ -3297,7 +3210,7 @@
         },
         {
           "id": "03",
-          "status": "ACTIVE",
+          "status": "BLOCKED",
           "checks": [
             2,
             4
@@ -3339,7 +3252,7 @@
         },
         {
           "id": "06",
-          "status": "BLOCKED",
+          "status": "ACTIVE",
           "checks": [
             0,
             4
@@ -3403,7 +3316,7 @@
       ],
       "passed": 2,
       "excepted": 0,
-      "next_checkpoint": "03.3",
+      "next_checkpoint": "06.1",
       "baseline_parent": "05dd1e056e6473ef9f189dd725e075caa4d807ea"
     },
     "p4_macro_execution": {
@@ -3412,7 +3325,7 @@
         "blob_sha": "4a74f7ffb040590a50bf4f070050ff6474742102",
         "anchor": "8-december-2026--adaptive-gated-macro-execution-agme"
       },
-      "active": "M01",
+      "active": "M03",
       "groups": [
         {
           "id": "M01",
@@ -3658,6 +3571,10 @@
         "blob_sha": "57e262673a789b0f12a602f4a34a7905ae34b720",
         "json_pointer": "/task/p4_macro_execution",
         "disposition": "M01 suspended under consolidation; exact runtime recipe/rights/qualification details and parity/quality history recover before any permitted reuse; 01 8/8,02 4/4,03 2/4 unchanged, original strict/improved/heldout unresolved, independent custodian unavailable, same-model menu route parked. Latest comparison execution completed quality regression 2/6 vs0/6. No replay. Existing live grant, candidate, policies, score register and operation unchanged."
+      },
+      "closure_first_authority": {
+        "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+        "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
       }
     },
     "consolidation": {
@@ -4641,7 +4558,7 @@
       "no_replay": true
     },
     "qwen06_conditional_hosted": {
-      "status": "APPROVED_UNISSUED_ACTUAL_BASELINE_PASS_ZERO_HEADROOM_PARKED",
+      "status": "OWNER_PARKED_UNISSUED_UNCONSUMED_ACTUAL_BASELINE_PASS_ZERO_HEADROOM",
       "owner_instruction": "Adopt Section 3 of PILOTODIN_ODIN_MODEL_ADMISSION_PREPARATION_RESULT_2026-12-09.md, blob cef12c7613fd9eaeef8d9d8e2c75eb6710cd11f5. Authorise the bounded detached preparation and conditional R0 hosted evaluation of Qwen3-0.6B-Q8_0 using the retained b12864 runtime recipe. Resolve exact model identity, rights, model-specific parity, evaluation and host admission before acquisition and execution. Proceed autonomously within the specified bounds, preserving all original safeguards, independent formal acceptance, memory floors and phase boundaries. No model substitution, product promotion, training or owner-device access.",
       "receipt": {
         "path": "docs/PILOTODIN_ODIN_QWEN06_CONDITIONAL_ADMISSION_STOP_2026-12-09.md",
@@ -4987,48 +4904,98 @@
           "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
           "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
         }
+      },
+      "parked_by": {
+        "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+        "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
+      }
+    },
+    "closure_first_resumption": {
+      "status": "ADOPTED",
+      "owner_authority_ref": {
+        "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+        "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
+      },
+      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+      "packages": [
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "active_focus": "06",
+      "independent_focus": "08",
+      "previous_task": {
+        "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
+        "json_pointer": "/task"
+      },
+      "restricted_boundaries_preserved": true,
+      "no_new_acceptance_credit": true,
+      "previous_qwen": {
+        "status": "APPROVED_UNISSUED_ACTUAL_BASELINE_PASS_ZERO_HEADROOM_PARKED",
+        "receipt": {
+          "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
+          "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
+        }
+      },
+      "prior_read": {
+        "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
+        "json_pointer": "/task/read"
+      },
+      "filesystem": {
+        "status": "BLOCKED_METHOD",
+        "blockers": [
+          "B05",
+          "B07"
+        ],
+        "next_checkpoint": "06.1",
+        "previous_evidence": "53fc2ecfe5381d06bbaf4e14db51f995afa80ac2"
+      },
+      "network": {
+        "status": "BLOCKED_PEER_AND_COVERAGE",
+        "retained_peer_result": {
+          "path": "docs/PILOTODIN_M01_PEER_CONTROL_R2_RESULT_48041540443.md",
+          "blob_sha": "4b38ac8794ecc2d99f8a2614d8f6ab7bd5ff79be"
+        },
+        "provider_status": "FAILURE",
+        "scope": "Inert private NAT peer and network-none negative, not full NI-B; no IPv6 over NAT/overlay.",
+        "next_checkpoint": "08.1"
       }
     }
   },
   "operation": {
-    "id": "P4-ODIN-QWEN06-ACTUAL-MATCHED-BASELINE-20261209",
+    "id": "P4-CLOSURE-FIRST-RESUMPTION-20261209",
     "state": "RECONCILED",
-    "starting_sha": "202eed241cf965659c417ca67294978f22b93036",
+    "starting_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Exact archive verification, actual product-backed model-free baseline and one QA fixture correction",
+    "scope": "Owner adoption and exact evidence/guard reconciliation across Packages06–10; no execution or method change",
     "authority_ref": {
-      "path": "docs/PILOTODIN_ODIN_QWEN06_CONDITIONAL_ADMISSION_STOP_2026-12-09.md",
-      "blob_sha": "63de3c1c9945cc217e1b2fbe7452a3c36d9ee71d"
+      "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+      "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
     },
-    "outcome": "ACTUAL_PRODUCT_BASELINE_PASS_12_OF_12_ZERO_HEADROOM_NO_MODEL",
+    "outcome": "RESUMPTION_ADOPTED_M03_FOCUS_METHOD_AND_PEER_BLOCKERS_RETAINED",
     "receipt": {
-      "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
-      "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
+      "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+      "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
     },
     "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "202eed241cf965659c417ca67294978f22b93036",
+      "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "2dbb77867af630836811762670402d093fd746ff",
+      "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
       "json_pointer": "/operation"
     }
   },
   "authority": {
-    "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access. Owner-approved Engineering Sandbox standing routine authority at 6 December 2026 within active capability and exact sandbox boundary; no one-use binding per ordinary test. Owner-adopted SHEA extends to admitted routine R0 hosted workflow pushes and catalogue inputs within active capability; no individual routine-run approval.",
+    "ordinary": "Routine scoped GitHub source/docs and reviewed source/synthetic CI within P4. No implicit authority from state, prior approvals or generic next. Owner-approved GitHub-only development installation and bounded technical autonomy amendment applies within exact approved batches; no broader authority. Owner-approved isolated owner-executed local Windows synthetic C5 development testing using exact reviewed dependencies, per policy amendment; no hosted acceptance substitution or agent owner-device access. Owner-approved Engineering Sandbox standing routine authority at 6 December 2026 within active capability and exact sandbox boundary; no one-use binding per ordinary test. Owner-adopted SHEA extends to admitted routine R0 hosted workflow pushes and catalogue inputs within active capability; no individual routine-run approval. Owner 9 December closure-first exception permits bounded ordinary engineering in Packages06–10 under unchanged restricted-operation boundaries; see closure_first_resumption.",
     "preparation_only": "C5-HDP-01 expired and inactive; no replay or new standing scope outside SHEA/Engineering Sandbox. All consequential and historical holds remain.",
     "restricted_active": [
-      {
-        "id": "P4-M01-CONSOLIDATED-20261208",
-        "state": "APPROVED",
-        "source_sha": "649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9",
-        "scope": "M01 Packages 02–03 exact authorised input acquisition/rights, minimal loader, bounded R0 hosted Windows compile/runtime qualification, independent tokenizer/renderer parity, actual inference and quality; evidence-supported corrections within scope, stop on material blockers. No owner device, spending, promotion, installer, phase advance or weakened gates.",
-        "owner_authority_ref": {
-          "path": "docs/PILOTODIN_M01_RUNTIME_SOURCE_AND_HOST_ROUTE_2026-12-08.md",
-          "blob_sha": "a8b5a5ea729b65c8193c8f2ede6b028c82bab774"
-        },
-        "reconcile_before_retry": false
-      },
       {
         "id": "P4-INDEPENDENT-METHOD-PREREQUISITES-20261208",
         "state": "APPROVED",
@@ -5037,17 +5004,6 @@
         "owner_authority_ref": {
           "path": "docs/PILOTODIN_TWO_WORKSTREAM_REFORM_AND_LINUX_EXPLORATORY_BINDING_2026-12-08.md",
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
-        },
-        "reconcile_before_retry": false
-      },
-      {
-        "id": "P4-ODIN-QWEN06-CONDITIONAL-HOSTED-20261209",
-        "state": "APPROVED",
-        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-        "scope": "Exact Section3 Qwen3-0.6B-Q8_0 detached preparation and one conditional R0 windows-2022 hosted evaluation; detached scorer probes complete, exact reference/rights bytes, full product baseline/nonredundant witness and fresh host binding pending; no acquisition/activation before exact admission; no substitution, promotion, training, owner device, phase advance or weakened safeguards.",
-        "owner_authority_ref": {
-          "path": "docs/PILOTODIN_ODIN_QWEN06_CONDITIONAL_ADMISSION_STOP_2026-12-09.md",
-          "blob_sha": "63de3c1c9945cc217e1b2fbe7452a3c36d9ee71d"
         },
         "reconcile_before_retry": false
       }
@@ -5925,6 +5881,44 @@
       "run_id": 48351074609,
       "job_id": 148471481421,
       "outcome": "LINEAGE_RIGHTS_REFERENCE_8_OF_8_PASS_SETTLED_NO_MODEL",
+      "no_replay": true
+    },
+    "closure_first_resumption": {
+      "owner_authority_ref": {
+        "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
+        "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
+      },
+      "scope": "Packages06–10 ordinary bounded engineering/test/evidence within existing scope; all restricted-operation approvals retained; no extension of SHEA catalogue or NI-A capability.",
+      "parked_unconsumed_grants": [
+        {
+          "id": "P4-M01-CONSOLIDATED-20261208",
+          "state": "APPROVED",
+          "source_sha": "649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9",
+          "scope": "M01 Packages 02–03 exact authorised input acquisition/rights, minimal loader, bounded R0 hosted Windows compile/runtime qualification, independent tokenizer/renderer parity, actual inference and quality; evidence-supported corrections within scope, stop on material blockers. No owner device, spending, promotion, installer, phase advance or weakened gates.",
+          "owner_authority_ref": {
+            "path": "docs/PILOTODIN_M01_RUNTIME_SOURCE_AND_HOST_ROUTE_2026-12-08.md",
+            "blob_sha": "a8b5a5ea729b65c8193c8f2ede6b028c82bab774"
+          },
+          "reconcile_before_retry": false
+        },
+        {
+          "id": "P4-ODIN-QWEN06-CONDITIONAL-HOSTED-20261209",
+          "state": "APPROVED",
+          "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+          "scope": "Exact Section3 Qwen3-0.6B-Q8_0 detached preparation and one conditional R0 windows-2022 hosted evaluation; detached scorer probes complete, exact reference/rights bytes, full product baseline/nonredundant witness and fresh host binding pending; no acquisition/activation before exact admission; no substitution, promotion, training, owner device, phase advance or weakened safeguards.",
+          "owner_authority_ref": {
+            "path": "docs/PILOTODIN_ODIN_QWEN06_CONDITIONAL_ADMISSION_STOP_2026-12-09.md",
+            "blob_sha": "63de3c1c9945cc217e1b2fbe7452a3c36d9ee71d"
+          },
+          "reconcile_before_retry": false
+        }
+      ],
+      "prior_authority": {
+        "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
+        "json_pointer": "/authority"
+      },
       "no_replay": true
     }
   },
