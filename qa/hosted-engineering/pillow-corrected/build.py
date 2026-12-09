@@ -185,13 +185,13 @@ def build(source: Path, registry: Path, workspace: Path) -> Path:
     dest = overlay / "openjpeg"
     shutil.copytree(port, dest)
     inputs = Path(__file__).resolve().parent
-    for name, target, digest in (
+    for name, overlay_filename, digest in (
         ("portfile.PROPOSED.cmake", "portfile.cmake", "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0"),
         ("openjpeg.diff", "pilotodin-osv-2025-219.diff", "1db1164e84eba072ba9e049502cf5c54dddf7fb0"),
     ):
         item = inputs / name
         need(blob(item) == digest, "Overlay input pin")
-        (dest / target).write_bytes(item.read_bytes())
+        (dest / overlay_filename).write_bytes(item.read_bytes())
     print("PILLOW_OVERLAY_PREPARED", "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0", "1db1164e84eba072ba9e049502cf5c54dddf7fb0", flush=True)
     # Standard vcpkg port integrity, source hashes and immutable registry.
     run([tool, "install", "--triplet=" + target,
