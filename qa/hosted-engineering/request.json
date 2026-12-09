@@ -1,9 +1,9 @@
 {
-  "operation_id": "P4-SAI-LINUX-EXPLORATORY-20261208",
-  "development_head": "3bd4c8554388f7d6fb6b44af22a3c109e0327e85",
-  "control_parent": "7d8809594e4a46e901743c31ede0b263a79c330b",
-  "source_candidate": "953116d517eee1dad94a48ccb62aad801a6ea7e5",
-  "source_candidate_tree": "9fabc27c581f94c2206ea5113a4341aeaf029a20",
+  "operation_id": "P4-SAI-LINUX-EXPLORATORY-R2-20261209",
+  "development_head": "65b00b2a0ebba4ea9e644618ae7333af89e55906",
+  "control_parent": "1676eb9813e77da4c2d1298f920c7b94aabe88e8",
+  "source_candidate": "d373e794c9c1aff83ad34c11a4131da837584899",
+  "source_candidate_tree": "82cb8b9cad96918b4e5e328d41bdc653978db4f6",
   "scope": "Linux public hosted development feasibility only; same 12 request identities, exact model/source/overlay/scorers, official alternative client; no Windows or formal acceptance",
   "prior_run": 48126503306,
   "prior_recovery": 48129314522,
@@ -66,7 +66,7 @@
     },
     {
       "path": "linux_bridge.py",
-      "sha": "97b89b36a57ebb04f67ef6a62739599394757747"
+      "sha": "1260b6c3caac95a4432116d7c777a6faf4dc5b14"
     },
     {
       "path": "offline_build_and_compare.sh",
@@ -75,6 +75,10 @@
     {
       "path": "overlay.patch",
       "sha": "8905b1a233cbd01cd31bec30b39e67cc09c49a71"
+    },
+    {
+      "path": "test_linux_bridge_http.py",
+      "sha": "67a89e5973eedb55c84911777c1d2407e9b1e902"
     }
   ],
   "model": {
@@ -183,5 +187,11 @@
     }
   ],
   "comparison": "same controller, original exposed exact field + S1 validator, no expected-answer guard or tools, no formal gate credit",
-  "windows_acceptance": false
+  "windows_acceptance": false,
+  "prior_linux_run": 48132762089,
+  "mock_preflight": {
+    "before_acquisition": true,
+    "checks": 7,
+    "blob": "67a89e5973eedb55c84911777c1d2407e9b1e902"
+  }
 }
