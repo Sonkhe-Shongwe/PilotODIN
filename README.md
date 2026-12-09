@@ -2,7 +2,7 @@
 
 Local-first Windows data investigation, analytics and predictive modelling. The adopted target is an investigation-first workspace with ODIN's own adaptive analytical reasoning and selectively consulted lightweight local AI. React/TypeScript, FastAPI/SQLite and Tauri support existing versioned analytical workflows; the new cognitive architecture is a design, not a qualified implementation.
 
-**Current development scope:** strategic consolidation complete; [C04 adopted](docs/PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md). P4 remains active; only bounded symbolic comparator preparation pending independent case custody, no general resumption. No P5, installer or release. [AGENTS](AGENTS.md) and [live state](CONTINUATION_STATE.json) control.
+**Current development scope:** strategic consolidation complete; [C04 adopted](docs/PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md). P4 remains active; [bounded symbolic comparator exploratory witness complete](docs/PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md), no formal credit or general resumption. No P5, installer or release. [AGENTS](AGENTS.md) and [live state](CONTINUATION_STATE.json) control.
 
 ## Start here
 

@@ -1,6 +1,6 @@
 # PilotODIN | Migration handoff compatibility route
 
-**Current position:** [C04 adopted](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md); consolidation complete, bounded symbolic comparator preparation only pending independent case custody. [Live state](../CONTINUATION_STATE.json) controls; earlier grants suspended. Use unchanged master continuation prompt. No historical commands or automatic execution.
+**Current position:** [C04 adopted](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md); consolidation complete, [bounded symbolic exploratory witness complete](./PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md), grant consumed; next matched witness requires separately authorised scope. [Live state](../CONTINUATION_STATE.json) controls; earlier grants suspended. Use unchanged master continuation prompt. No historical commands or automatic execution.
 
 **Compatibility route only, effective continuation v2.** Read [live operational state](../CONTINUATION_STATE.json) at verified branch HEAD and [AGENTS](../AGENTS.md). The former content is preserved byte-for-byte at [immutable v1 snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b9864b70fb9bb5a72d0f79c37f15b94100722192/docs/TAB_MIGRATION_HANDOFF_CURRENT.md). The old record is historical, not current authority. For detailed recovery rules see [v2 contract](./continuation/PROTOCOL.md).
 

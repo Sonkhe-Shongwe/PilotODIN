@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04 adoption and preparation](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md); consolidation complete, only bounded symbolic comparator scope resumed conditionally. Prior grants parked. Index is discovery, not another status or authority ledger.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04 adoption and preparation](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md); consolidation complete, [bounded symbolic exploratory result](./PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md) complete, separate numerical evaluation only; formal qualification held. Prior grants parked. Index is discovery, not another status or authority ledger.
 
 ## Active documentation navigation and health
 
