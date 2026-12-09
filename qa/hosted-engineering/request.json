@@ -1,14 +1,14 @@
 {
-  "id": "P4-PRODUCT-LIFECYCLE-CORRECTION-1-20261209",
+  "id": "P4-PRODUCT-LIFECYCLE-CORRECTION-2-20261209",
   "source": "62172ae07b56b56133edb066b2c0a6a0421f3850",
   "tree": "1a0ab7f2dbdc34fe776869d839e130ef65e451d3",
-  "qa": "b94176c71cab212dbd54ad4486ca00a6b9254ed1",
-  "qa_tree": "edaa3bb242f64bbbf847781b65503c8bb7d77eb8",
+  "qa": "1c1ce18eaece1ccebf93e4b7c5a98baf4e0d2c58",
+  "qa_tree": "4573499600ab4afcaf2504ac35fdc5faffdd1f0a",
   "scope": "One bounded actual product HTTP/supervisor and frontend source verification, exact retained dependency catalogue, R0 public standard runner; no promotion, model, user data or phase change",
-  "expected_parent": "63f28e7a4ad7912681ee6453466f4b5af80f1b9b",
+  "expected_parent": "84b337e70a0118349a82c2fa1d1595bafe1e6a94",
   "attempt": 1,
   "timeout_minutes": 25,
-  "correction": 1,
-  "prior_run": 48315034640,
-  "reason": "Complete paired local-only test environment; check network policy before dependency acquisition; unchanged source and frozen expectations."
+  "correction": 2,
+  "prior_run": 48317943487,
+  "reason": "Separate actual runtime policy and disposable in-process fixture admission; preserve runtime guards; early positive/negative probes and test network denial; unchanged source and frozen expectations."
 }

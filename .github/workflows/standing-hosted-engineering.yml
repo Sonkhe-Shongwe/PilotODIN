@@ -10,7 +10,7 @@ concurrency:
 jobs:
   p4_product_lifecycle:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '63f28e7a4ad7912681ee6453466f4b5af80f1b9b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: correct paired local-only test context [P4-PRODUCT-LIFECYCLE-CORRECTION-1-20261209]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '84b337e70a0118349a82c2fa1d1595bafe1e6a94' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: separate runtime and fixture workspace admission [P4-PRODUCT-LIFECYCLE-CORRECTION-2-20261209]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
@@ -70,13 +70,13 @@ jobs:
           }
           checkout p4-lifecycle-source 62172ae07b56b56133edb066b2c0a6a0421f3850 1a0ab7f2dbdc34fe776869d839e130ef65e451d3
           checkout p4-lifecycle-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
-          checkout p4-lifecycle-qa b94176c71cab212dbd54ad4486ca00a6b9254ed1 edaa3bb242f64bbbf847781b65503c8bb7d77eb8
+          checkout p4-lifecycle-qa 1c1ce18eaece1ccebf93e4b7c5a98baf4e0d2c58 4573499600ab4afcaf2504ac35fdc5faffdd1f0a
           q="$RUNNER_TEMP/p4-lifecycle-qa"
           code="$q/qa/hosted_engineering"
           catalogue="$q/docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json"
           fixture="$q/tools/qa/test_saved_chart.py"
           blob() { test "$("$git" hash-object --no-filters "$1")" = "$2"; }
-          blob "$code/p4_product_lifecycle_hosted.py" 347c40d381fcc11f27e9cfaf824d58845ad7160b
+          blob "$code/p4_product_lifecycle_hosted.py" 0c929ef22c4320db7ae2df79838b9942405cb90d
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
           "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$code/p4_product_lifecycle_hosted.py" "$code/shea_admission.py"
