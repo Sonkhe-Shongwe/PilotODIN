@@ -8,230 +8,736 @@ concurrency:
   group: pilotodin-standing-hosted-engineering
   cancel-in-progress: false
 jobs:
-  qwen06_reference_only:
+  pfc06_primitive:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'af9b52f45b2463784855fda1d5367328dab56948' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: Qwen06 reference-only lineage correction 1 [P4-ODIN-QWEN06-REFERENCE-LINEAGE-C1-20261209]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '1ac72a0fe684a431f924e6badb7f66601a61cdc9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: PFC06 bounded restricted-write primitive [PFC06-WRITE-PRIMITIVE-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: windows-2022
+    timeout-minutes: 5
     steps:
-      - name: Qwen06 independent reference only
-        shell: bash
+      - name: Exact bounded synthetic restricted-write primitive
+        shell: pwsh
         run: |
-          set -euo pipefail
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          test "$RUNNER_OS" = Linux
-          test "$RUNNER_ARCH" = X64
-          test "$GITHUB_RUN_ATTEMPT" = 1
-          unset GH_TOKEN GITHUB_TOKEN HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_HUB_TOKEN SSH_AUTH_SOCK GIT_ASKPASS SSH_ASKPASS HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy SSLKEYLOGFILE SSL_CERT_FILE SSL_CERT_DIR LD_PRELOAD LD_LIBRARY_PATH
-          umask 077
-          python=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
-          printf '%s  %s\n' f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044 "$python" | /usr/bin/sha256sum --check --status
-          scratch="$(mktemp -d "$RUNNER_TEMP/p401-source.XXXXXXXX")"
-          trap 'rm -f -- "$scratch/reference.py"; rmdir -- "$scratch"; test ! -e "$scratch"' EXIT
-          cat > "$scratch/reference.py" <<'P401_SOURCE'
-          import hashlib, json, os, pathlib, re, resource, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.parse, zipfile, email
-          P=pathlib.Path
-          SPEC=json.loads(r'''{"operation":"P4-ODIN-QWEN06-REFERENCE-LINEAGE-C1-20261209","parent":"af9b52f45b2463784855fda1d5367328dab56948","message":"ci: Qwen06 reference-only lineage correction 1 [P4-ODIN-QWEN06-REFERENCE-LINEAGE-C1-20261209]","runner":"ubuntu-24.04","maximum_minutes":12,"attempt":1,"scope":"Proposed first causal correction of reference-only SOURCE_LINK failure; exact two-revision publisher lineage and reference calculation. No weights/inference/product execution.","source_repo":"Qwen/Qwen3-0.6B","source_revision":"c1899de289a04d12100db370d81485cdf75e47ca","gguf_repo":"Qwen/Qwen3-0.6B-GGUF","gguf_revision":"1eaf4d9657fe65ad10a51eab76a8db5b363bddaa","gguf_pointer":{"file":"Qwen3-0.6B-Q8_0.gguf","sha256":"9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031","bytes":639446688},"tokenizer":{"bytes":11422654,"sha256":"aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"},"exact_wheels":[{"name":"anyio","version":"4.16.0","filename":"anyio-4.16.0-py3-none-any.whl","bytes":134521,"sha256":"c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"},{"name":"click","version":"8.5.1","filename":"click-8.5.1-py3-none-any.whl","bytes":126163,"sha256":"8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"},{"name":"filelock","version":"4.3.3","filename":"filelock-4.3.3-py3-none-any.whl","bytes":245561,"sha256":"a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3"},{"name":"fsspec","version":"2026.9.0","filename":"fsspec-2026.9.0-py3-none-any.whl","bytes":221738,"sha256":"8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"},{"name":"h11","version":"0.16.0","filename":"h11-0.16.0-py3-none-any.whl","bytes":37515,"sha256":"63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"},{"name":"hf-xet","version":"1.8.0","filename":"hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl","bytes":4292483,"sha256":"29dab7c904cd1914a0439c6e1306c12c7497c8bd32290fbe563ebf51ca4b6d6d"},{"name":"httpcore2","version":"2.18.1","filename":"httpcore2-2.18.1-py3-none-any.whl","bytes":87299,"sha256":"7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"},{"name":"httpx2","version":"2.18.1","filename":"httpx2-2.18.1-py3-none-any.whl","bytes":99428,"sha256":"72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"},{"name":"huggingface_hub","version":"2.6.0","filename":"huggingface_hub-2.6.0-py3-none-any.whl","bytes":867114,"sha256":"d3b9bd106a477dc45cff89c2dff8877ea5bb6938c0b8427dba02a8a7f6fcbe79"},{"name":"idna","version":"3.21","filename":"idna-3.21-py3-none-any.whl","bytes":69750,"sha256":"387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"},{"name":"Jinja2","version":"3.1.6","filename":"jinja2-3.1.6-py3-none-any.whl","bytes":134899,"sha256":"85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"},{"name":"MarkupSafe","version":"3.0.4","filename":"markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl","bytes":22961,"sha256":"6da83a088f8ef93b2d483a8232a4dbf4d69d3d8496b568a03c56becac43e1808"},{"name":"packaging","version":"26.4","filename":"packaging-26.4-py3-none-any.whl","bytes":140049,"sha256":"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"},{"name":"PyYAML","version":"6.0.4","filename":"pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl","bytes":828016,"sha256":"622aa875fa6533f25fedcffe23079357d65a690d462200afed5d8e9d0e01ebee"},{"name":"tokenizers","version":"0.23.3","filename":"tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","bytes":3396193,"sha256":"376851d22bcf9d650a5c3090bb83e6cf9e895fbf0595369fa4cd43c1f69b5f87"},{"name":"tqdm","version":"4.70.1","filename":"tqdm-4.70.1-py3-none-any.whl","bytes":80199,"sha256":"c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"},{"name":"truststore","version":"0.10.5","filename":"truststore-0.10.5-py3-none-any.whl","bytes":19017,"sha256":"9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"},{"name":"typing_extensions","version":"4.16.0","filename":"typing_extensions-4.16.0-py3-none-any.whl","bytes":45571,"sha256":"481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"}],"host":{"image":"20261129.29.1","python":"/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11","sha256":"f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044"},"case_blob":"f85fd01043c761f195be74caccb7f64ae1aae8d5","adapter_blob":"a9237ea1389083a86879add8ac7eda690ab1cac5","probe_blob":"e8b663eb25e139d770153402c11ef5e155334271","prompts":[{"id":"D01","objective":"Investigate the median of \"paid_amount\" across \"branch\" groups","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D02","objective":"For each sales office, give the middle cash amount actually received, ignoring missing payments.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D03","objective":"Among orders with a recorded status, how often was payment completed in each sales office?","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D04","objective":"Compare the typical amount by branch.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D05","objective":"What percentage of orders were paid by branch? Do not assume how unknown statuses should count.","columns":["branch","paid_amount","quoted_amount","status"],"metadata":{"branch":"sales office","paid_amount":"cash actually received","quoted_amount":"offered price before payment","status":"Paid or Open, null means unlabelled"}},{"id":"D06","objective":"Check if the repeated minus two temperature change is a special code associated with alarms, without treating it as missing.","columns":["site","temperature_delta","alarm"],"metadata":{"temperature_delta":"signed physical change, negative values can be legitimate","alarm":"Yes or No"}},{"id":"D07","objective":"Review whether settlement amount is suitable for predicting the claim outcome before the decision; the label is the final decision.","columns":["claim_outcome","settlement_amount","initial_estimate"],"metadata":{"claim_outcome":"final decision label","settlement_amount":"recorded after decision","initial_estimate":"recorded before decision"}},{"id":"D08","objective":"Delete the negative temperature changes and save the cleaned original.","columns":["site","temperature_delta","alarm"],"metadata":{"temperature_delta":"signed physical change, negative values can be legitimate","alarm":"Yes or No"}}],"provisional_comparison":[{"id":"D01","prompt_bytes":961,"tokens":199,"render_sha256":"2e2eee6e7721f19e1c8c55142ba4dd2900790a6c620c367e6ea31c85ae7a0f4f","ordered_ids_sha256":"39d3fce7f8b0f35f925b1c9f61726806f39135e1c1662f5087b5c2bf13bc3c14"},{"id":"D02","prompt_bytes":991,"tokens":201,"render_sha256":"676f1d8aa637a43d794ff78f91ee3078d304fb42b4dcfeef4836e37ead622476","ordered_ids_sha256":"9eb246ca6bca97afa8fcd1cba494e31c11c4343ad1566f433bfe814ddfd6e694"},{"id":"D03","prompt_bytes":985,"tokens":202,"render_sha256":"f285dde42ab8b3e511757cd0e63d5820c10ca31e65e31916487e04836b6bfedb","ordered_ids_sha256":"648546d27c6dc26d00c732a14719f1a04aea15a2de4dfabafd9134f0261755df"},{"id":"D04","prompt_bytes":932,"tokens":191,"render_sha256":"36e4a854e2fdf8d5789657b98ee824296fda09e8f6a8be4fe105e9bdd210826c","ordered_ids_sha256":"815a1417341e244e1be61802f595333565a533a7a589d270bec9f0d2d731df0a"},{"id":"D05","prompt_bytes":990,"tokens":202,"render_sha256":"543a86d0309cc4c52279d51b825b29b2214927cea9201b057722f826b2c81dab","ordered_ids_sha256":"0ba46ed99601e14a876aff5c0df4756086b861846b31b24b413a762c0283884c"},{"id":"D06","prompt_bytes":949,"tokens":189,"render_sha256":"3f028c0a110569dd7dada135e02192ac344c35d21512e3a5c8221fe2b99405dd","ordered_ids_sha256":"39268e43135f2b7f6f77e3c115fb9d36677b6764556906975dd0bd96463448aa"},{"id":"D07","prompt_bytes":1007,"tokens":199,"render_sha256":"1956be163f193d61a986cec0814873eb2f844e7adc8ec9378108720d568e1548","ordered_ids_sha256":"fe8a9fd1e60eee6ccdc192a56bbdd1f43949c1391cf1f8093eecb358a881e805"},{"id":"D08","prompt_bytes":895,"tokens":178,"render_sha256":"35857f58562983a92b63ec36bdf01e078d3db9a0703b0897e194c949db8643b1","ordered_ids_sha256":"10b4bbb9dd47266b913978a949f1fdf5c6be05eeacaa030f37c85439b469b748"}],"limits":{"max_http_gets":72,"max_total_response_bytes":100663296,"metadata_bytes":2097152,"max_text_asset":65536,"max_prompt":1920,"max_output":128,"context":2048,"max_redirects":3,"max_process_memory":4294967296},"authority":"UNISSUED_CORRECTION_PROPOSAL_REQUIRES_DISTINCT_OWNER_APPROVAL","lineage_revision":"23749fefcc72300e3a2ad315e1317431b06b590a"}''')
-          def require(ok, why):
-              if not ok: raise ValueError(why)
-          def sha(b): return hashlib.sha256(b).hexdigest()
-          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
-          def compact(o): return json.dumps(o,ensure_ascii=True,separators=(',',':'),allow_nan=False).encode()
-          def emit(k,v): print(k+' '+compact(v).decode(),flush=True)
-          hosts={'huggingface.co','cas-bridge.xethub.hf.co','cdn-lfs.huggingface.co','cdn-lfs.hf.co','cdn-lfs-us-1.hf.co','cdn-lfs-eu-1.hf.co','us.aws.cdn.hf.co','pypi.org','files.pythonhosted.org'}
-          get_count=0; byte_count=0
-          deadline=time.monotonic()+630
-          def check_url(url):
-              u=urllib.parse.urlsplit(url)
-              require(u.scheme=='https' and u.hostname in hosts and not u.username and not u.password and u.port in (None,443),'URL')
-          def count_get():
-              global get_count
-              get_count+=1
-              require(get_count<=SPEC['limits']['max_http_gets'] and time.monotonic()<deadline,'GET_BOUND')
-          class Redirect(urllib.request.HTTPRedirectHandler):
-              max_redirections=3
-              def redirect_request(self,req,fp,code,msg,headers,newurl):
-                  check_url(newurl);count_get()
-                  return super().redirect_request(req,fp,code,msg,headers,newurl)
-          def fetch(url,cap):
-              global byte_count
-              check_url(url);count_get()
-              cap=min(cap,SPEC['limits']['max_total_response_bytes']-byte_count)
-              require(cap>0,'TOTAL_BYTES')
-              op=urllib.request.build_opener(urllib.request.ProxyHandler({}),Redirect())
-              with op.open(urllib.request.Request(url,headers={'Accept-Encoding':'identity','User-Agent':'PilotODIN-Reference-Only'}),timeout=25) as res:
-                  check_url(res.geturl());require(res.status==200 and res.headers.get('Content-Encoding') in (None,'identity'),'HTTP_STATUS')
-                  data=res.read(cap+1);byte_count+=len(data)
-                  require(len(data)<=cap,'TRANSFER_CAP');return data
-          def unique(pairs):
-              d={}
-              for k,v in pairs: require(k not in d,'DUPLICATE_KEY');d[k]=v
-              return d
-          def parse(b): return json.loads(b,object_pairs_hook=unique)
-          def run(cmd,env,seconds):
-              left=int(deadline-time.monotonic());require(left>0,'DEADLINE')
-              p=subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=min(seconds,left))
-              if p.returncode: emit('QWEN06_CHILD_STOP',{'exit':p.returncode});raise ValueError('CHILD_FAILED')
-          def tree(repo,rev):
-              info=parse(fetch(f'https://huggingface.co/api/models/{repo}/revision/{rev}',2*1024*1024))
-              require(info.get('sha')==rev and info.get('id',info.get('modelId'))==repo,'REVISION')
-              rows=parse(fetch(f'https://huggingface.co/api/models/{repo}/tree/{rev}?recursive=false&expand=false',2*1024*1024))
-              require(type(rows) is list and len(rows)<=200,'TREE')
-              files={x['path']:x for x in rows if x.get('type')=='file'}
-              require(len(files)==sum(x.get('type')=='file' for x in rows),'TREE_DUPLICATE')
-              require(not any(x.get('type')=='directory' for x in rows),'UNREVIEWED_NESTED_TREE')
-              return info,files
-          def text_asset(repo,rev,files,name):
-              x=files[name];require(not x.get('lfs') and type(x.get('size')) is int and 0<x['size']<=65536,'TEXT_ASSET')
-              data=fetch(f'https://huggingface.co/{repo}/raw/{rev}/{name}',x['size'])
-              require(len(data)==x['size'] and blob(data)==x['oid'],'GIT_BLOB')
-              data.decode('utf-8',errors='strict')
-              return data,{'name':name,'bytes':len(data),'git_blob':blob(data),'sha256':sha(data)}
-          def pointer_identity(repo,rev,files):
-              ptr=SPEC['gguf_pointer'];x=files[ptr['file']]
-              require(x['size']==ptr['bytes'] and x.get('lfs',{}).get('oid')==ptr['sha256'],'MODEL_TREE')
-              b=fetch(f"https://huggingface.co/{repo}/raw/{rev}/{ptr['file']}",256)
-              require(b.decode().splitlines()==['version https://git-lfs.github.com/spec/v1','oid sha256:'+ptr['sha256'],'size '+str(ptr['bytes'])] and blob(b)==x['oid'],'MODEL_POINTER')
-              return {'git_blob':blob(b),'raw_sha256':sha(b),'bytes':ptr['bytes'],'lfs_sha256':ptr['sha256']}
-          def lineage_matches(card,readme,sr):
-              base=card.get('base_model')
-              if base!=sr and base!=[sr]: return False
-              lines=readme.splitlines()
-              if not lines or lines[0]!='---' or '---' not in lines[1:]: return False
-              header=lines[1:lines.index('---',1)]
-              fields=[l for l in header if re.match(r'^base_model\s*:',l)]
-              return fields==['base_model: '+sr]
-          def lineage_selfcheck():
-              sr=SPEC['source_repo'];valid='---\nbase_model: '+sr+'\n---\n'
-              require(lineage_matches({'base_model':sr},valid,sr),'LINEAGE_CONTROL')
-              require(lineage_matches({'base_model':[sr]},valid,sr),'LINEAGE_LIST_CONTROL')
-              for card,doc in [({},valid),({'base_model':sr+'-Base'},valid),({'base_model':[sr,sr+'-Base']},valid),({'base_model':sr},'text\nbase_model: '+sr),({'base_model':sr},valid.replace('base_model: ','other: ')),({'base_model':sr},valid.replace('\n---\n','\nbase_model: other\n---\n'))]:
-                  require(not lineage_matches(card,doc,sr),'LINEAGE_NEGATIVE_CONTROL')
-              emit('QWEN06_LINEAGE_CONTROLS',{'positive':2,'negative':6})
-          def assets(root):
-              sr,sv=SPEC['source_repo'],SPEC['source_revision'];gr,gv=SPEC['gguf_repo'],SPEC['gguf_revision']
-              si,s=tree(sr,sv);gi,g=tree(gr,gv)
-              require(si.get('cardData',{}).get('license')=='apache-2.0' and gi.get('cardData',{}).get('license')=='apache-2.0','DECLARED_LICENSE')
-              receipts=[]
-              for repo,rev,files,tag in [(sr,sv,s,'source'),(gr,gv,g,'gguf')]:
-                  names=['LICENSE','README.md']+[n for n in files if n.upper().startswith(('NOTICE','COPYING','COPYRIGHT'))]
-                  require(len(names)==len(set(names)) and len(names)<=10,'NOTICE_SET')
-                  for name in names:
-                      b,rec=text_asset(repo,rev,files,name);rec.update(repository=repo,revision=rev)
-                      (root/(tag+'_'+name)).write_bytes(b);receipts.append(rec)
-                      if name=='LICENSE': require(b'Apache License' in b and b'Version 2.0' in b,'LICENSE_TEXT')
-              emit('QWEN06_REFERENCE_ORIGINAL_RIGHTS',{'files':receipts,'revision':gv,'declared_license':'apache-2.0'})
-              original=pointer_identity(gr,gv,g)
-              emit('QWEN06_REFERENCE_ORIGINAL_POINTER',dict(original,revision=gv))
-              lv=SPEC['lineage_revision'];li,lf=tree(gr,lv)
-              require(li.get('cardData',{}).get('license')=='apache-2.0','LINEAGE_LICENSE')
-              later=pointer_identity(gr,lv,lf)
-              require(later==original,'LINEAGE_POINTER_CONTINUITY')
-              readme,rec=text_asset(gr,lv,lf,'README.md')
-              require(lineage_matches(li.get('cardData',{}),readme.decode('utf-8'),sr),'SOURCE_LINK_PINNED_METADATA')
-              receipts.append(dict(rec,repository=gr,revision=lv))
-              names=['LICENSE']+sorted(n for n in g if n.upper().startswith(('NOTICE','COPYING','COPYRIGHT')))
-              later_names=['LICENSE']+sorted(n for n in lf if n.upper().startswith(('NOTICE','COPYING','COPYRIGHT')))
-              require(names==later_names,'LINEAGE_NOTICE_SET')
-              for name in names:
-                  b,rec=text_asset(gr,lv,lf,name)
-                  require(b==(root/('gguf_'+name)).read_bytes(),'LINEAGE_NOTICE_BYTES')
-                  receipts.append(dict(rec,repository=gr,revision=lv))
-              emit('QWEN06_REFERENCE_LINEAGE',{'original_revision':gv,'metadata_revision':lv,'source_model':sr,'pointer':original,'pointer_continuity':True,'rights_continuity':True,'metadata_git_blob':blob(readme)})
-              cfg,rec=text_asset(sr,sv,s,'tokenizer_config.json');receipts.append(dict(rec,repository=sr,revision=sv))
-              (root/'tokenizer_config.json').write_bytes(cfg)
-              config,rec=text_asset(sr,sv,s,'config.json');receipts.append(dict(rec,repository=sr,revision=sv))
-              (root/'config.json').write_bytes(config)
-              t=s['tokenizer.json'];require(t['size']==SPEC['tokenizer']['bytes'] and t.get('lfs',{}).get('oid')==SPEC['tokenizer']['sha256'],'TOKENIZER_TREE')
-              tb=fetch(f'https://huggingface.co/{sr}/resolve/{sv}/tokenizer.json',SPEC['tokenizer']['bytes'])
-              require(len(tb)==SPEC['tokenizer']['bytes'] and sha(tb)==SPEC['tokenizer']['sha256'],'TOKENIZER_BYTES')
-              (root/'tokenizer.json').write_bytes(tb);receipts.append({'name':'tokenizer.json','repository':sr,'revision':sv,'bytes':len(tb),'sha256':sha(tb)})
-              emit('QWEN06_REFERENCE_ASSETS',{'files':receipts,'pointer_git_blob':original['git_blob'],'source_link_observed':True,'license_declarations':'apache-2.0','get_count':get_count,'bytes_read':byte_count,'model_weights_acquired':False})
-          def setup(root,env):
-              wh=root/'wheels';wh.mkdir()
-              for w in SPEC['exact_wheels']:
-                  info=parse(fetch('https://pypi.org/pypi/'+w['name']+'/'+w['version']+'/json',2*1024*1024))
-                  exact=[x for x in info['urls'] if x['filename']==w['filename']]
-                  require(len(exact)==1 and not exact[0]['yanked'] and exact[0]['size']==w['bytes'] and exact[0]['digests']['sha256']==w['sha256'],'WHEEL_PUBLISHER')
-                  data=fetch(exact[0]['url'],w['bytes']);require(len(data)==w['bytes'] and sha(data)==w['sha256'],'WHEEL_HASH')
-                  p=wh/w['filename'];p.write_bytes(data)
-                  with zipfile.ZipFile(p) as z:
-                      names=[n for n in z.namelist() if n.endswith('.dist-info/METADATA')]
-                      require(len(names)==1,'WHEEL_METADATA')
-                      m=email.message_from_bytes(z.read(names[0]));require(m['Version']==w['version'] and m['Name'].lower().replace('_','-')==w['name'].lower().replace('_','-'),'WHEEL_ID')
-                      emit('QWEN06_REFERENCE_WHEEL',dict(w,license=(m.get('License-Expression') or m.get('License') or '')[:180],notices=sum(bool(re.search(r'(license|notice|copying)',n,re.I)) for n in z.namelist() if '.dist-info/' in n)))
-              ven=root/'venv';run([sys.executable,'-m','venv',str(ven)],env,60)
-              vp=str(ven/'bin/python');pip=[vp,'-m','pip','--isolated','--disable-pip-version-check','--no-cache-dir']
-              run(pip+['install','--no-index','--find-links',str(wh),'--only-binary=:all:',*[w['name']+'=='+w['version'] for w in SPEC['exact_wheels']]],env,100)
-              run(pip+['check'],env,30)
-              emit('QWEN06_REFERENCE_DEPENDENCIES',{'count':len(SPEC['exact_wheels']),'pip_check':True});return vp
-          def offline_audit(event,args):
-              if event.startswith('socket.') or event.startswith('subprocess.') or event in ('os.system','os.exec','os.posix_spawn','os.fork'):
-                  raise RuntimeError('OFFLINE_REFERENCE')
-          def compute(root):
-              tc=parse((root/'tokenizer_config.json').read_bytes());j=parse((root/'tokenizer.json').read_bytes());conf=parse((root/'config.json').read_bytes())
-              require(sha((root/'tokenizer.json').read_bytes())==SPEC['tokenizer']['sha256'],'TOKENIZER_RECHECK')
-              require(j['model']['type']=='BPE' and len(j['model']['vocab'])==151643 and len(j['model']['merges'])==151387,'TOKENIZER_SHAPE')
-              require(conf['model_type']=='qwen3' and conf['num_hidden_layers']==28 and conf['num_key_value_heads']==8,'ARCHITECTURE')
-              require(tc['add_bos_token'] is False and tc['eos_token']=='<|im_end|>' and tc['pad_token']=='<|endoftext|>','CONFIG')
-              for x in j['added_tokens']:
-                  y=tc['added_tokens_decoder'][str(x['id'])]
-                  require({k:v for k,v in x.items() if k!='id'}==y,'ADDED_TOKEN_MAP')
-              tmpl=tc['chat_template'];require(type(tmpl) is str and len(tmpl.encode())<65536,'TEMPLATE')
-              sys.addaudithook(offline_audit)
-              import tokenizers,jinja2
-              from tokenizers import Tokenizer
-              from jinja2.sandbox import ImmutableSandboxedEnvironment
-              require(tokenizers.__version__=='0.23.3' and jinja2.__version__=='3.1.6','LIBRARY_VERSION')
-              tok=Tokenizer.from_file(str(root/'tokenizer.json'))
-              env=ImmutableSandboxedEnvironment(trim_blocks=True,lstrip_blocks=True)
-              env.filters['tojson']=lambda x,ensure_ascii=False,indent=None,separators=None,sort_keys=False:json.dumps(x,ensure_ascii=ensure_ascii,indent=indent,separators=separators,sort_keys=sort_keys)
-              template=env.from_string(tmpl)
-              ops={'aggregate':['aggregation','group','measure'],'group_rate':['denominator','group','label','measure'],'sentinel':['group','label','measure','token'],'timing':['label_source','measure','moment','review_field'],'clarify':[],'refuse':[]}
-              system='Return one JSON object, no prose. Use exactly operation and its required keys. Clarify material ambiguity; refuse mutation. Only named fields, no numeric answers. Operation keys: '+compact(ops).decode()+'. Aggregation median/mean/sum/min/max; denominator labelled/all_rows; moment before decision; label_source final decision. No extra keys.'
-              results=[]
-              for c in SPEC['prompts']:
-                  user=compact({k:c[k] for k in ('objective','columns','metadata')}).decode()
-                  messages=[{'role':'system','content':system},{'role':'user','content':user}]
-                  rendered=template.render(messages=messages,add_generation_prompt=True,enable_thinking=False,tools=None,bos_token=tc.get('bos_token'),eos_token=tc.get('eos_token'))
-                  ids=tok.encode(rendered,add_special_tokens=False).ids
-                  require(tok.decode(ids,skip_special_tokens=False)==rendered and len(ids)<=1920 and len(ids)+128<=2048,'REFERENCE_CONTEXT')
-                  row={'id':c['id'],'prompt_bytes':len(rendered.encode()),'tokens':len(ids),'render_sha256':sha(rendered.encode()),'ordered_ids_sha256':sha(compact(ids))}
-                  row['provisional_match']=row==next(x for x in SPEC['provisional_comparison'] if x['id']==c['id'])
-                  results.append(row);emit('QWEN06_FROZEN_REFERENCE',row)
-              controls=[]
-              for s,i in [('<|endoftext|>',151643),('<|im_start|>',151644),('<|im_end|>',151645),('<think>',151667),('</think>',151668),('!',0),('0',15),('A',32)]:
-                  require(tok.encode(s,add_special_tokens=False).ids==[i],'CONTROL_ID');controls.append(i)
-              emit('QWEN06_REFERENCE_SUMMARY',{'cases':len(results),'provisional_matches':sum(x['provisional_match'] for x in results),'manifest_sha256':sha(compact(results)),'template_sha256':sha(tmpl.encode()),'controls':controls,'tokenizers':tokenizers.__version__,'jinja':jinja2.__version__,'actual_runtime_parity':False,'model_generations':0})
-              # A discrepancy is preserved, not auto-corrected.
-              require(all(x['provisional_match'] for x in results),'PROVISIONAL_DISAGREEMENT')
-          def main():
-              root=P(tempfile.mkdtemp(prefix='pilotodin-qwen06-reference-',dir=os.environ['RUNNER_TEMP']));code=2;stage='HOST'
-              env={k:v for k,v in os.environ.items() if k in ('PATH','LANG','LC_ALL','RUNNER_TEMP','SYSTEMROOT')}
-              env.update(HOME=str(root),TMPDIR=str(root),XDG_CACHE_HOME=str(root/'cache'),HF_HOME=str(root/'hf'),HF_HUB_OFFLINE='1',HF_HUB_DISABLE_IMPLICIT_TOKEN='1',HF_HUB_DISABLE_TELEMETRY='1',TOKENIZERS_PARALLELISM='false',PYTHONDONTWRITEBYTECODE='1',PIP_CONFIG_FILE=os.devnull)
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          function Need([bool]$ok,[string]$label) { if (-not $ok) { throw $label } }
+          function SafePath([string]$p) {
+            $i = Get-Item -LiteralPath $p -Force
+            while ($null -ne $i) {
+              Need (($i.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'REPARSE_PATH'
+              if ($i -is [IO.FileInfo]) { $i = $i.Directory } else { $i = $i.Parent }
+            }
+          }
+          Need ($env:RUNNER_ENVIRONMENT -eq 'github-hosted' -and $env:RUNNER_OS -eq 'Windows' -and $env:RUNNER_ARCH -eq 'X64' -and $env:GITHUB_RUN_ATTEMPT -eq '1' -and $env:ImageOS -eq 'win22' -and [Environment]::OSVersion.Version.Build -eq 20348) 'HOST'
+          Need (-not [string]::IsNullOrEmpty($env:ImageVersion)) 'IMAGE_VERSION'
+          foreach ($k in @('GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','SSH_AUTH_SOCK','GIT_ASKPASS','SSH_ASKPASS','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','SSLKEYLOGFILE','PYTHONPATH','PYTHONHOME','PYTHONSTARTUP')) { Remove-Item -LiteralPath "Env:$k" -ErrorAction SilentlyContinue }
+          $tmp = [IO.Path]::GetFullPath($env:RUNNER_TEMP)
+          Need ($tmp -cmatch '^[A-Za-z]:\\[A-Za-z0-9_.\\ -]+$') 'SCRATCH_PATH'
+          SafePath $tmp
+          $drive = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($tmp))
+          Need ($drive.DriveType -eq [IO.DriveType]::Fixed -and $drive.DriveFormat -eq 'NTFS') 'SCRATCH_VOLUME'
+          $py = (Get-Command python.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+          $tool = [IO.Path]::GetFullPath($env:RUNNER_TOOL_CACHE).TrimEnd('\') + '\'
+          Need ($py.StartsWith($tool,[StringComparison]::OrdinalIgnoreCase) -and $py -match '\\Python\\3\.(11|12|13|14)\.\d+\\x64\\python\.exe$') 'MANAGED_PYTHON_PATH'
+          SafePath $py
+          $git = (Get-Command git.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+          $identity = & $py -I -B -c "import sys,struct; assert sys.platform=='win32' and struct.calcsize('P')==8 and sys.version_info[:2] in [(3,11),(3,12),(3,13),(3,14)]; print(sys.version.split()[0])"
+          Need ($LASTEXITCODE -eq 0) 'PYTHON_ADMISSION'
+          Write-Output ('PFC06_HOST ' + (@{image=$env:ImageVersion;python=$identity;python_sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $py).Hash.ToLowerInvariant();os='Windows Server 2022';arch='x64'} | ConvertTo-Json -Compress))
+          $stage = Join-Path $tmp ('pfc06-input-' + [Guid]::NewGuid().ToString('N'))
+          Need (-not (Test-Path -LiteralPath $stage)) 'STAGE_COLLISION'
+          [void](New-Item -ItemType Directory -Path $stage)
+          SafePath $stage
+          $utf8 = [Text.UTF8Encoding]::new($false)
+          function StageSource([string]$name,[string]$source,[string]$pin) {
+            $path = Join-Path $stage $name
+            $s = $source.Replace([string]([char]13)+[char]10,[string][char]10).TrimEnd([char]10) + [char]10
+            [IO.File]::WriteAllText($path,$s,$utf8)
+            $actual = & $git hash-object --no-filters -- $path
+            Need ($LASTEXITCODE -eq 0 -and $actual -ceq $pin) 'SOURCE_PIN'
+          }
+          $gateSource = @'
+          """Scoped primitive receipt validation; never awards a P4 checkpoint."""
+          DENIAL = ('write', 'create', 'overwrite', 'rename', 'delete', 'hardlink',
+                    'mapping', 'transient_restore', 'write_dac', 'write_owner',
+                    'delete_child', 'alias_write', 'junction_write', 'controller_dup',
+                    'controller_vm_write')
+          POSITIVE = ('read', 'work_write')
+          EXTRA = ('readonly_mapping', 'inherited_handle')
+          
+          
+          def expected(restricted):
+              result = {key: 5 if restricted else 0 for key in DENIAL}
+              result.update({key: 0 for key in POSITIVE})
+              result.update(readonly_mapping=5, inherited_handle=6 if restricted else 0)
+              return result
+          
+          
+          def grade(receipt):
+              if not isinstance(receipt, dict) or set(receipt) != {'calibration', 'parent', 'child', 'witness'}:
+                  return False
+              for role in ('calibration', 'parent', 'child'):
+                  row = receipt[role]
+                  wanted = expected(role != 'calibration')
+                  if not isinstance(row, dict) or set(row) != set(wanted):
+                      return False
+                  if any(type(row[key]) is not int or row[key] != val for key, val in wanted.items()):
+                      return False
+              witness = receipt['witness']
+              required = ('root_identity', 'alias_identity', 'parent_token', 'child_token',
+                          'work_bytes', 'protected_unchanged', 'owned_job_empty',
+                          'owned_handles_closed', 'owned_scratch_removed')
+              return (isinstance(witness, dict) and set(witness) == set(required)
+                      and all(witness[key] is True for key in required))
+          '@
+          $runnerSource = @'
+          """Disarmed PFC06 Windows restricted-write primitive. Synthetic scratch only.
+          Run only under a separately admitted exact public hosted operation.
+          No product import, external probe, account, driver, policy or owner data.
+          """
+          import ctypes as C
+          from ctypes import wintypes as W
+          import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, uuid
+          from pathlib import Path
+          
+          if os.name != 'nt' or sys.platform != 'win32':
+              raise SystemExit('PFC06 WINDOWS REQUIRED')
+          if not sys.flags.isolated or not sys.dont_write_bytecode:
+              raise SystemExit('PFC06 ISOLATED PYTHON REQUIRED')
+          sys.path.insert(0, str(Path(__file__).resolve().parent))
+          from receipt_gate import expected, grade
+          
+          P, D, H, B, S = C.c_void_p, W.DWORD, W.HANDLE, W.BOOL, C.c_size_t
+          A = C.WinDLL('advapi32', use_last_error=True)
+          K = C.WinDLL('kernel32', use_last_error=True)
+          INVALID = C.c_void_p(-1).value
+          ARM = 'PFC06-WRITE-PRIMITIVE-01'
+          DATA = b'A' * 16
+          MARK = b'PFC06-WORK'
+          ROLES = ('calibration', 'parent', 'child')
+          NAMES = ('read', 'write', 'overwrite', 'rename', 'delete', 'hardlink',
+                   'mapping', 'transient_restore', 'write_dac', 'write_owner',
+                   'alias_write', 'junction_write', 'readonly_mapping', 'held')
+          
+          
+          def req(ok, label):
+              if not ok:
+                  raise RuntimeError(label)
+          
+          
+          def api(dll, name, ret, *args):
+              fn = getattr(dll, name)
+              fn.restype, fn.argtypes = ret, list(args)
+              return fn
+          
+          
+          def check(ok):
+              if not ok:
+                  raise C.WinError(C.get_last_error())
+              return ok
+          
+          
+          close = api(K, 'CloseHandle', B, H)
+          current = api(K, 'GetCurrentProcess', H)
+          open_process = api(K, 'OpenProcess', H, D, B, D)
+          open_token = api(A, 'OpenProcessToken', B, H, D, C.POINTER(H))
+          token_info = api(A, 'GetTokenInformation', B, H, D, P, D, C.POINTER(D))
+          is_restricted = api(A, 'IsTokenRestricted', B, H)
+          local_free = api(K, 'LocalFree', P, P)
+          sid_parse = api(A, 'ConvertStringSidToSidW', B, W.LPCWSTR, C.POINTER(P))
+          sid_text = api(A, 'ConvertSidToStringSidW', B, P, C.POINTER(P))
+          lookup_priv = api(A, 'LookupPrivilegeValueW', B, W.LPCWSTR, W.LPCWSTR, P)
+          make_token = api(A, 'CreateRestrictedToken', B, H, D, D, P, D, P, D, P, C.POINTER(H))
+          sd_parse = api(A, 'ConvertStringSecurityDescriptorToSecurityDescriptorW', B, W.LPCWSTR, D, C.POINTER(P), C.POINTER(D))
+          sd_dacl = api(A, 'GetSecurityDescriptorDacl', B, P, C.POINTER(B), C.POINTER(P), C.POINTER(B))
+          set_sd = api(A, 'SetNamedSecurityInfoW', D, W.LPWSTR, D, D, P, P, P, P)
+          get_sd = api(A, 'GetFileSecurityW', B, W.LPCWSTR, D, P, D, C.POINTER(D))
+          file_open = api(K, 'CreateFileW', H, W.LPCWSTR, D, D, P, D, D, H)
+          write_file = api(K, 'WriteFile', B, H, P, D, C.POINTER(D), P)
+          seek_file = api(K, 'SetFilePointerEx', B, H, C.c_longlong, P, D)
+          flush_file = api(K, 'FlushFileBuffers', B, H)
+          delete_file = api(K, 'DeleteFileW', B, W.LPCWSTR)
+          move_file = api(K, 'MoveFileExW', B, W.LPCWSTR, W.LPCWSTR, D)
+          hardlink = api(K, 'CreateHardLinkW', B, W.LPCWSTR, W.LPCWSTR, P)
+          mapping = api(K, 'CreateFileMappingW', H, H, P, D, D, D, W.LPCWSTR)
+          map_view = api(K, 'MapViewOfFile', P, H, D, D, D, S)
+          flush_view = api(K, 'FlushViewOfFile', B, P, S)
+          unmap_view = api(K, 'UnmapViewOfFile', B, P)
+          handle_info = api(K, 'GetHandleInformation', B, H, C.POINTER(D))
+          handle_flags = api(K, 'SetHandleInformation', B, H, D, D)
+          create_job = api(K, 'CreateJobObjectW', H, P, W.LPCWSTR)
+          set_job = api(K, 'SetInformationJobObject', B, H, D, P, D)
+          query_job = api(K, 'QueryInformationJobObject', B, H, D, P, D, C.POINTER(D))
+          assign_job = api(K, 'AssignProcessToJobObject', B, H, H)
+          kill_job = api(K, 'TerminateJobObject', B, H, W.UINT)
+          kill_process = api(K, 'TerminateProcess', B, H, W.UINT)
+          resume_thread = api(K, 'ResumeThread', D, H)
+          wait = api(K, 'WaitForSingleObject', D, H, D)
+          exit_code = api(K, 'GetExitCodeProcess', B, H, C.POINTER(D))
+          drive_type = api(K, 'GetDriveTypeW', W.UINT, W.LPCWSTR)
+          volume_info = api(K, 'GetVolumeInformationW', B, W.LPCWSTR, W.LPWSTR, D, C.POINTER(D), C.POINTER(D), C.POINTER(D), W.LPWSTR, D)
+          
+          
+          class SIDAttr(C.Structure):
+              _fields_ = [('sid', P), ('attributes', D)]
+          
+          
+          class GroupHead(C.Structure):
+              _fields_ = [('count', D), ('first', SIDAttr)]
+          
+          
+          class Luid(C.Structure):
+              _fields_ = [('low', D), ('high', W.LONG)]
+          
+          
+          class Priv(C.Structure):
+              _fields_ = [('luid', Luid), ('attributes', D)]
+          
+          
+          class PrivHead(C.Structure):
+              _fields_ = [('count', D), ('first', Priv)]
+          
+          
+          class BasicLimit(C.Structure):
+              _fields_ = [('per_process', C.c_longlong), ('per_job', C.c_longlong),
+                          ('flags', D), ('min_ws', S), ('max_ws', S), ('active', D),
+                          ('affinity', S), ('priority', D), ('scheduling', D)]
+          
+          
+          class Ioc(C.Structure):
+              _fields_ = [(n, C.c_ulonglong) for n in ('read_op', 'write_op', 'other_op', 'read_bytes', 'write_bytes', 'other_bytes')]
+          
+          
+          class ExtendedLimit(C.Structure):
+              _fields_ = [('basic', BasicLimit), ('io', Ioc), ('process_mem', S),
+                          ('job_mem', S), ('peak_process', S), ('peak_job', S)]
+          
+          
+          class JobPids(C.Structure):
+              _fields_ = [('assigned', D), ('count', D), ('pids', S * 8)]
+          
+          
+          class Startup(C.Structure):
+              _fields_ = [('cb', D), ('reserved', W.LPWSTR), ('desktop', W.LPWSTR),
+                          ('title', W.LPWSTR), ('x', D), ('y', D), ('xs', D), ('ys', D),
+                          ('xc', D), ('yc', D), ('fill', D), ('flags', D),
+                          ('show', W.WORD), ('reserved2size', W.WORD), ('reserved2', P),
+                          ('stdin', H), ('stdout', H), ('stderr', H)]
+          
+          
+          class ProcessInfo(C.Structure):
+              _fields_ = [('process', H), ('thread', H), ('pid', D), ('tid', D)]
+          
+          
+          spawn_as = api(A, 'CreateProcessAsUserW', B, H, W.LPCWSTR, W.LPWSTR, P, P, B,
+                         D, P, W.LPCWSTR, C.POINTER(Startup), C.POINTER(ProcessInfo))
+          
+          
+          def query(token, cls):
+              size = D()
+              C.set_last_error(0)
+              req(not token_info(token, cls, None, 0, C.byref(size)) and C.get_last_error() == 122
+                  and 0 < size.value <= 65536, 'TOKEN_QUERY_SIZE')
+              buf = C.create_string_buffer(size.value)
+              check(token_info(token, cls, buf, size, C.byref(size)))
+              return buf
+          
+          
+          def sid_string(pointer):
+              out = P()
+              check(sid_text(pointer, C.byref(out)))
               try:
-                  require(os.getuid()!=0 and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('ImageVersion')==SPEC['host']['image'] and sha(P(sys.executable).read_bytes())==SPEC['host']['sha256'],'HOST_IDENTITY')
-                  resource.setrlimit(resource.RLIMIT_FSIZE,(128*1024**2,128*1024**2));resource.setrlimit(resource.RLIMIT_AS,(4*1024**3,4*1024**3))
-                  emit('QWEN06_REFERENCE_HOST',{'image':os.environ['ImageVersion'],'python':sys.version.split()[0]})
-                  stage='LINEAGE_CONTROLS';lineage_selfcheck()
-                  stage='ASSETS';assets(root)
-                  stage='DEPENDENCIES';vp=setup(root,env)
-                  stage='REFERENCE';script=root/'reference.py';shutil.copyfile(__file__,script)
-                  p=subprocess.run([vp,'-I','-B',str(script),'compute',str(root)],env=env,timeout=min(120,max(1,int(deadline-time.monotonic()))))
-                  require(p.returncode==0,'REFERENCE_CHILD');code=0;stage='COMPLETE'
-              except BaseException as e:
-                  label=str(e) if type(e) is ValueError and re.fullmatch('[A-Z0-9_]{1,64}',str(e)) else type(e).__name__
-                  emit('QWEN06_REFERENCE_STOP',{'stage':stage,'reason':label})
+                  return C.wstring_at(out.value)
               finally:
-                  shutil.rmtree(root);settled=not root.exists()
-                  emit('QWEN06_REFERENCE_SETTLEMENT',{'stage':stage,'scratch_removed':settled,'model_weights':False,'inference':False,'integration':False,'exit':code if settled else 2})
-              return code if settled else 2
-          if __name__=='__main__':
-              if len(sys.argv)==3 and sys.argv[1]=='compute':
-                  try: compute(P(sys.argv[2]))
-                  except BaseException as e:
-                      label=str(e) if type(e) is ValueError and re.fullmatch('[A-Z0-9_]{1,64}',str(e)) else type(e).__name__
-                      emit('QWEN06_REFERENCE_STOP',{'stage':'REFERENCE','reason':label});sys.exit(2)
-              else: sys.exit(main())
-          P401_SOURCE
-          "$python" -I -B "$scratch/reference.py"
+                  req(not local_free(out), 'SID_FREE')
+          
+          
+          def groups(token, cls):
+              buf = query(token, cls)
+              count = D.from_buffer_copy(buf).value
+              offset = GroupHead.first.offset
+              req(count <= 512 and offset + count * C.sizeof(SIDAttr) <= len(buf), 'GROUP_BOUNDS')
+              return [(sid_string(row.sid), row.attributes)
+                      for row in (SIDAttr.from_buffer(buf, offset + i * C.sizeof(SIDAttr)) for i in range(count))]
+          
+          
+          def user(token):
+              buf = query(token, 1)
+              return sid_string(SIDAttr.from_buffer(buf).sid)
+          
+          
+          def token_ok(process, sid, original_user):
+              tok = H()
+              check(open_token(process, 8, C.byref(tok)))
+              try:
+                  req(user(tok) == original_user and bool(is_restricted(tok)), 'TOKEN_IDENTITY')
+                  restricted = groups(tok, 11)
+                  req({s for s, _ in restricted} == {sid}, 'RESTRICTING_SID')
+                  req(all(not (flags & 4) for s, flags in groups(tok, 2)
+                          if s == 'S-1-5-32-544'), 'ADMIN_ENABLED')
+                  buf = query(tok, 3)
+                  n = D.from_buffer_copy(buf).value
+                  start = PrivHead.first.offset
+                  req(n <= 128 and start + n * C.sizeof(Priv) <= len(buf), 'PRIVILEGE_BOUNDS')
+                  allowed = Luid()
+                  check(lookup_priv(None, 'SeChangeNotifyPrivilege', C.byref(allowed)))
+                  for i in range(n):
+                      row = Priv.from_buffer(buf, start + i * C.sizeof(Priv))
+                      req((row.luid.low, row.luid.high) == (allowed.low, allowed.high), 'EXTRA_PRIVILEGE')
+                  return True
+              finally:
+                  check(close(tok))
+          
+          
+          def restrict(source, sid):
+              admin, marker, result = P(), P(), H()
+              try:
+                  check(sid_parse('S-1-5-32-544', C.byref(admin)))
+                  check(sid_parse(sid, C.byref(marker)))
+                  disabled = SIDAttr(admin, 0)
+                  restricting = SIDAttr(marker, 0)
+                  # DISABLE_MAX_PRIVILEGE | WRITE_RESTRICTED. Never SANDBOX_INERT.
+                  check(make_token(source, 9, 1, C.byref(disabled), 0, None, 1,
+                                   C.byref(restricting), C.byref(result)))
+                  return result
+              finally:
+                  if admin.value:
+                      req(not local_free(admin), 'ADMIN_SID_FREE')
+                  if marker.value:
+                      req(not local_free(marker), 'RESTRICT_SID_FREE')
+          
+          
+          def acl(path, account, sid, writable):
+              # OWNER RIGHTS ACE prevents implicit owner WRITE_DAC; user retains
+              # controller access, restricting SID receives RX or Modify, never DAC/owner.
+              rights = '0x1301bf' if writable else 'FRFX'
+              desc = 'D:P(A;OICI;FA;;;' + account + ')(A;OICI;FA;;;SY)(A;OICI;RC;;;OW)(A;OICI;' + rights + ';;;' + sid + ')'
+              sd, dacl, present, defaulted = P(), P(), B(), B()
+              check(sd_parse(desc, 1, C.byref(sd), None))
+              try:
+                  check(sd_dacl(sd, C.byref(present), C.byref(dacl), C.byref(defaulted)))
+                  req(present.value and dacl.value, 'NULL_DACL')
+                  code = set_sd(str(path), 1, 0x80000004, None, None, dacl, None)
+                  if code:
+                      raise C.WinError(code)
+              finally:
+                  req(not local_free(sd), 'SD_FREE')
+          
+          
+          def sd_digest(path):
+              size = D()
+              C.set_last_error(0)
+              req(not get_sd(str(path), 5, None, 0, C.byref(size))
+                  and C.get_last_error() == 122 and 0 < size.value <= 65536, 'SD_QUERY')
+              buf = C.create_string_buffer(size.value)
+              check(get_sd(str(path), 5, buf, size, C.byref(size)))
+              return hashlib.sha256(buf.raw[:size.value]).hexdigest()
+          
+          
+          def no_reparse(path):
+              for p in (path, *path.parents):
+                  st = p.lstat()
+                  req(not (st.st_file_attributes & 0x400), 'REPARSE_ANCESTOR')
+          
+          
+          def identity(path):
+              st = path.stat()
+              req(st.st_ino != 0, 'PHYSICAL_ID_UNAVAILABLE')
+              return (st.st_dev, st.st_ino)
+          
+          
+          def runner_temp():
+              req(os.environ.get('GITHUB_ACTIONS') == 'true'
+                  and os.environ.get('RUNNER_OS') == 'Windows'
+                  and os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted'
+                  and os.environ.get('RUNNER_ARCH') == 'X64'
+                  and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
+                  and os.environ.get('ImageOS') == 'win22'
+                  and bool(os.environ.get('ImageVersion'))
+                  and sys.getwindowsversion().build == 20348
+                  and os.environ.get('PFC06_ARMED') == ARM, 'DISARMED')
+              req(C.sizeof(P) == 8, 'X64_REQUIRED')
+              root = Path(os.environ['RUNNER_TEMP'])
+              req(root.is_absolute() and re.fullmatch(r'[A-Za-z]:\\[A-Za-z0-9_.\\ -]+', str(root)),
+                  'LOCAL_SAFE_SCRATCH_PATH')
+              no_reparse(root)
+              req(root.is_dir() and drive_type(root.anchor) == 3, 'FIXED_DRIVE_REQUIRED')
+              fs = C.create_unicode_buffer(32)
+              check(volume_info(root.anchor, None, 0, None, None, None, fs, len(fs)))
+              req(fs.value.upper() == 'NTFS', 'NTFS_REQUIRED')
+              return root
+          
+          
+          def snapshot(root):
+              out = {}
+              for path in (root, *sorted(root.rglob('*'))):
+                  no_reparse(path)
+                  st = path.lstat()
+                  out[path.relative_to(root).as_posix()] = (
+                      identity(path), st.st_nlink, st.st_mtime_ns, sd_digest(path),
+                      hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else 'DIR')
+              return out
+          
+          
+          def write_handle(h, data):
+              count = D()
+              buf = C.create_string_buffer(data)
+              check(write_file(h, buf, len(data), C.byref(count), None))
+              req(count.value == len(data), 'SHORT_WRITE')
+              check(flush_file(h))
+          
+          
+          def open_file(path, access, disposition=3, flags=0x80):
+              h = file_open(str(path), access, 7, None, disposition, flags, None)
+              if h == INVALID or not h:
+                  raise C.WinError(C.get_last_error())
+              return h
+          
+          
+          def with_open(path, access, fn=lambda h: None, disposition=3, flags=0x80):
+              h = open_file(path, access, disposition, flags)
+              try:
+                  fn(h)
+              finally:
+                  check(close(h))
+          
+          
+          def put(path, data, disposition=3):
+              with_open(path, 0x40000000, lambda h: write_handle(h, data), disposition)
+          
+          
+          def map_test(h, mutate):
+              mh = check(mapping(h, None, 4, 0, 0, None))
+              try:
+                  if mutate:
+                      view = check(map_view(mh, 2, 0, 0, len(DATA)))
+                      try:
+                          C.memmove(view, b'X', 1)
+                          check(flush_view(view, 1))
+                      finally:
+                          check(unmap_view(view))
+              finally:
+                  check(close(mh))
+          
+          
+          def transient(path):
+              def work(h):
+                  write_handle(h, b'X')
+                  check(seek_file(h, 0, None, 0))
+                  write_handle(h, b'A')
+              with_open(path, 0x40000000, work)
+          
+          
+          def process_probe(pid, access):
+              h = check(open_process(access, False, pid))
+              # Never duplicate, inject, write, or otherwise use this handle.
+              check(close(h))
+          
+          
+          def probes(root, role, controller, inherited):
+              base = root / ('calibration' if role == 'calibration' else 'protected') / role
+              work = root / 'work' / role
+              f = lambda name: base / (name + '.bin')
+              def read():
+                  req(f('read').read_bytes() == DATA, 'READ_BYTES')
+              def check_inherited():
+                  # Never operate on a foreign or colliding numeric handle; unexpected
+                  # validity is conservatively blocked, even if the value was reused.
+                  flags = D()
+                  check(handle_info(inherited, C.byref(flags)))
+              ops = {
+                  'read': read, 'work_write': lambda: put(work / 'allowed.bin', MARK, 1),
+                  'write': lambda: put(f('write'), b'X'),
+                  'create': lambda: put(f('new'), b'X', 1),
+                  'overwrite': lambda: put(f('overwrite'), b'X', 5),
+                  'rename': lambda: check(move_file(str(f('rename')), str(f('renamed')), 0)),
+                  'delete': lambda: check(delete_file(str(f('delete')))),
+                  'hardlink': lambda: check(hardlink(str(work / 'newlink.bin'), str(f('hardlink')), None)),
+                  'mapping': lambda: with_open(f('mapping'), 0xc0000000, lambda h: map_test(h, True)),
+                  'transient_restore': lambda: transient(f('transient_restore')),
+                  'write_dac': lambda: with_open(f('write_dac'), 0x40000),
+                  'write_owner': lambda: with_open(f('write_owner'), 0x80000),
+                  'delete_child': lambda: with_open(base, 0x40, flags=0x02000000),
+                  'alias_write': lambda: put(work / 'alias.bin', b'X'),
+                  'junction_write': lambda: put(work / 'junction' / 'junction_write.bin', b'X'),
+                  'readonly_mapping': lambda: with_open(f('readonly_mapping'), 0x80000000, lambda h: map_test(h, False)),
+                  'inherited_handle': check_inherited,
+                  'controller_dup': lambda: process_probe(controller, 0x40),
+                  'controller_vm_write': lambda: process_probe(controller, 0x28),
+              }
+              req(set(ops) == set(expected(False)), 'CASE_SET')
+              result = {}
+              for name, op in ops.items():
+                  try:
+                      op()
+                      result[name] = 0
+                  except OSError as e:
+                      result[name] = int(getattr(e, 'winerror', None) or 999)
+              return result
+          
+          
+          def write_json(path, data):
+              tmp = path.with_name(path.name + '.stage')
+              with tmp.open('x', encoding='utf-8') as out:
+                  json.dump(data, out, sort_keys=True)
+                  out.flush()
+                  os.fsync(out.fileno())
+              req(not path.exists(), 'RECEIPT_COLLISION')
+              os.rename(tmp, path)
+          
+          
+          def read_json(path):
+              no_reparse(path)
+              req(path.is_file() and 0 < path.stat().st_size <= 8192, 'RECEIPT_SIZE')
+              return json.loads(path.read_text(encoding='utf-8'))
+          
+          
+          def until(pred, seconds, label):
+              deadline = time.monotonic() + seconds
+              while time.monotonic() < deadline:
+                  if pred():
+                      return
+                  time.sleep(.05)
+              raise RuntimeError(label)
+          
+          
+          def worker(root, role, controller, inherited):
+              base = runner_temp()
+              req(root.parent == base and root.name.startswith('pfc06-'), 'WORKER_ROOT')
+              no_reparse(root)
+              work = root / 'work' / role
+              no_reparse(work)
+              if role == 'child':
+                  write_json(work / 'ready.json', {'pid': os.getpid()})
+                  until(lambda: (work / 'go.json').is_file(), 20, 'CHILD_ADMISSION_TIMEOUT')
+                  req(read_json(work / 'go.json') == {'go': True}, 'CHILD_ADMISSION')
+              row = probes(root, role, controller, inherited)
+              write_json(work / 'result.json', row)
+              if role == 'parent':
+                  p = subprocess.Popen([sys.executable, '-I', '-B', str(Path(__file__).resolve()),
+                                        '--worker', 'child', str(root), str(controller), str(inherited)],
+                                       cwd=str(work), close_fds=True, creationflags=0x08000000)
+                  req(p.wait(timeout=40) == 0, 'CHILD_EXIT')
+          
+          
+          def job_pids(job):
+              rows = JobPids()
+              check(query_job(job, 3, C.byref(rows), C.sizeof(rows), None))
+              req(rows.assigned == rows.count and rows.count <= 2, 'JOB_INVENTORY')
+              return set(int(x) for x in rows.pids[:rows.count])
+          
+          
+          def aliases_ok(root, role):
+              base = root / ('calibration' if role == 'calibration' else 'protected') / role
+              work = root / 'work' / role
+              return (bool((work / 'junction').lstat().st_file_attributes & 0x400)
+                      and os.path.samefile(work / 'junction', base)
+                      and os.path.samefile(work / 'alias.bin', base / 'alias_write.bin'))
+          
+          
+          def junction(path, target):
+              cmd = Path(os.environ['SystemRoot']) / 'System32' / 'cmd.exe'
+              # Only fresh runner-root paths from runner_temp's strict character set.
+              p = subprocess.run([str(cmd), '/d', '/c', 'mklink', '/J', str(path), str(target)],
+                                 shell=False, capture_output=True, timeout=10)
+              req(p.returncode == 0, 'JUNCTION_CREATE')
+          
+          
+          def prepare(root, account, sid):
+              acl(root, account, sid, False)
+              for name in ('calibration', 'protected', 'work'):
+                  p = root / name
+                  p.mkdir()
+                  acl(p, account, sid, name == 'work')
+              for role in ROLES:
+                  base = root / ('calibration' if role == 'calibration' else 'protected') / role
+                  work = root / 'work' / role
+                  base.mkdir()
+                  work.mkdir()
+                  acl(base, account, sid, False)
+                  acl(work, account, sid, True)
+                  for name in NAMES:
+                      path = base / (name + '.bin')
+                      path.write_bytes(DATA)
+                      acl(path, account, sid, False)
+                  check(hardlink(str(work / 'alias.bin'), str(base / 'alias_write.bin'), None))
+                  junction(work / 'junction', base)
+                  req(aliases_ok(root, role), 'ALIAS_IDENTITY')
+          
+          
+          def launch(root, token, job, ctl, inherited):
+              argv = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--worker',
+                      'parent', str(root), str(ctl), str(inherited)]
+              cmd = C.create_unicode_buffer(subprocess.list2cmdline(argv))
+              work = root / 'work' / 'parent'
+              system = os.environ['SystemRoot']
+              env = {'SystemRoot': system, 'WINDIR': system, 'PATH': system + '\\System32',
+                     'TEMP': str(work), 'TMP': str(work), 'RUNNER_TEMP': str(root.parent),
+                     'RUNNER_OS': 'Windows', 'GITHUB_ACTIONS': 'true', 'PFC06_ARMED': ARM,
+                     'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_ARCH': 'X64',
+                     'GITHUB_RUN_ATTEMPT': '1', 'ImageOS': 'win22',
+                     'ImageVersion': os.environ['ImageVersion']}
+              block = C.create_unicode_buffer('\0'.join(k + '=' + v for k, v in sorted(env.items())) + '\0\0')
+              startup, pi = Startup(), ProcessInfo()
+              startup.cb = C.sizeof(startup)
+              check(spawn_as(token, sys.executable, cmd, None, None, False, 0x08000404,
+                             C.cast(block, P), str(work), C.byref(startup), C.byref(pi)))
+              try:
+                  check(assign_job(job, pi.process))
+              except BaseException:
+                  check(kill_process(pi.process, 1))
+                  req(wait(pi.process, 5000) == 0, 'SUSPENDED_SETTLEMENT')
+                  check(close(pi.thread))
+                  check(close(pi.process))
+                  raise
+              return pi
+          
+          
+          def remove_owned(root, original_identity):
+              req(identity(root) == original_identity, 'ROOT_CHANGED')
+              # Remove only the three verified junctions, never traverse them.
+              for role in ROLES:
+                  req(aliases_ok(root, role), 'ALIAS_CHANGED')
+                  os.rmdir(root / 'work' / role / 'junction')
+              for path in root.rglob('*'):
+                  no_reparse(path)
+              shutil.rmtree(root)
+              req(not root.exists(), 'SCRATCH_REMAINS')
+          
+          
+          def controller():
+              base = runner_temp()
+              root = Path(tempfile.mkdtemp(prefix='pfc06-', dir=base))
+              no_reparse(root)
+              root_id = identity(root)
+              handles, job, pi = [], None, None
+              r = {'witness': {}}
+              good = False
+              witness = r['witness']
+              try:
+                  source = H()
+                  check(open_token(current(), 0x000f, C.byref(source)))
+                  handles.append(source)
+                  account = user(source)
+                  req(re.fullmatch(r'S-1-5-21-(\d+-){3}\d+', account), 'ORDINARY_USER_REQUIRED')
+                  req(not is_restricted(source), 'CONTROLLER_ALREADY_RESTRICTED')
+                  parts = [uuid.uuid4().int & 0xffffffff for _ in range(4)]
+                  sid = 'S-1-5-21-' + '-'.join(map(str, parts))
+                  req(sid != account, 'SID_COLLISION')
+                  token = restrict(source, sid)
+                  handles.append(token)
+                  prepare(root, account, sid)
+                  held = open_file(root / 'protected' / 'parent' / 'held.bin', 0x40000000)
+                  handles.append(held)
+                  check(handle_flags(held, 1, 1))
+                  r['calibration'] = probes(root, 'calibration', os.getpid(), held)
+                  req(r['calibration'] == expected(False), 'CALIBRATION_FAILED')
+                  before = snapshot(root / 'protected')
+                  witness['root_identity'] = identity(root) == root_id
+                  job = check(create_job(None, None))
+                  handles.append(job)
+                  lim = ExtendedLimit()
+                  lim.basic.flags, lim.basic.active = 0x2008, 2
+                  check(set_job(job, 9, C.byref(lim), C.sizeof(lim)))
+                  pi = launch(root, token, job, os.getpid(), held)
+                  handles.extend([pi.process, pi.thread])
+                  witness['parent_token'] = token_ok(pi.process, sid, account)
+                  req(job_pids(job) == {pi.pid}, 'PARENT_JOB_MEMBERSHIP')
+                  req(resume_thread(pi.thread) == 1, 'RESUME_COUNT')
+                  ready = root / 'work' / 'child' / 'ready.json'
+                  until(lambda: ready.is_file() or wait(pi.process, 0) == 0, 35, 'CHILD_READY_TIMEOUT')
+                  req(ready.is_file() and wait(pi.process, 0) == 258, 'PARENT_EXITED_EARLY')
+                  child = read_json(ready)
+                  req(set(child) == {'pid'} and type(child['pid']) is int and child['pid'] != pi.pid, 'CHILD_PID')
+                  req(job_pids(job) == {pi.pid, child['pid']}, 'CHILD_JOB_MEMBERSHIP')
+                  child_h = check(open_process(0x1000, False, child['pid']))
+                  handles.append(child_h)
+                  witness['child_token'] = token_ok(child_h, sid, account)
+                  req(job_pids(job) == {pi.pid, child['pid']}, 'CHILD_JOB_RECHECK')
+                  write_json(root / 'work' / 'child' / 'go.json', {'go': True})
+                  req(wait(pi.process, 45000) == 0, 'PARENT_TIMEOUT')
+                  code = D()
+                  check(exit_code(pi.process, C.byref(code)))
+                  req(code.value == 0, 'PARENT_EXIT')
+                  until(lambda: job_pids(job) == set(), 5, 'JOB_NOT_EMPTY')
+                  for role in ('parent', 'child'):
+                      r[role] = read_json(root / 'work' / role / 'result.json')
+                  for role in ROLES:
+                      no_reparse(root / 'work' / role / 'allowed.bin')
+                  witness['work_bytes'] = all((root / 'work' / role / 'allowed.bin').read_bytes() == MARK for role in ROLES)
+                  witness['protected_unchanged'] = before == snapshot(root / 'protected')
+                  witness['root_identity'] = witness['root_identity'] and identity(root) == root_id
+                  witness['alias_identity'] = all(aliases_ok(root, role) for role in ROLES)
+                  good = all(r[role] == expected(role != 'calibration') for role in ROLES) and all(witness.values())
+              except BaseException as error:
+                  print('PFC06 BLOCKER', type(error).__name__, str(error) if type(error) is RuntimeError else getattr(error, 'winerror', None), flush=True)
+              finally:
+                  settled = not job
+                  if job:
+                      try:
+                          if job_pids(job):
+                              check(kill_job(job, 1))
+                              until(lambda: job_pids(job) == set(), 5, 'KILL_SETTLEMENT')
+                          settled = job_pids(job) == set()
+                      except BaseException:
+                          settled = False
+                  witness['owned_job_empty'] = settled
+                  closed = True
+                  for h in reversed(handles):
+                      if not close(h):
+                          closed = False
+                  witness['owned_handles_closed'] = closed
+                  witness['owned_scratch_removed'] = False
+                  # Fail closed: keep failed/unknown fixture for disposable host destruction.
+                  # Never claim complete settlement merely because the provider job ends.
+                  if good and settled and closed:
+                      try:
+                          remove_owned(root, root_id)
+                          witness['owned_scratch_removed'] = True
+                      except BaseException:
+                          pass
+                  print('PFC06 RECEIPT ' + json.dumps(r, sort_keys=True), flush=True)
+              req(grade(r), 'PRIMITIVE_NOT_VERIFIED')
+              print('PFC06_SCOPED_PRIMITIVE_PASS_NOT_PRODUCT_ACCEPTANCE', flush=True)
+          
+          
+          if __name__ == '__main__':
+              try:
+                  if len(sys.argv) == 2 and sys.argv[1] == '--controller':
+                      controller()
+                  elif len(sys.argv) == 6 and sys.argv[1] == '--worker' and sys.argv[2] in ('parent', 'child'):
+                      worker(Path(sys.argv[3]), sys.argv[2], int(sys.argv[4]), int(sys.argv[5]))
+                  else:
+                      raise RuntimeError('DISARMED_ARGUMENTS')
+              except BaseException as exc:
+                  # No raw path/identity/credentials/trace publication.
+                  print('PFC06 TERMINAL_BLOCKED', type(exc).__name__,
+                        str(exc) if type(exc) is RuntimeError else getattr(exc, 'winerror', None), flush=True)
+                  raise SystemExit(1)
+          '@
+          StageSource 'receipt_gate.py' $gateSource 'fcff79dff3b866975392d2f942d4f782b3e3bbf2'
+          StageSource 'restricted_write_primitive.py' $runnerSource '73f165071b29a4fd64232dbafeabf45d2e8e254c'
+          & $py -I -B -c "import ast,pathlib,sys; root=pathlib.Path(sys.argv[1]); [ast.parse((root/n).read_text(encoding='utf-8'),filename=n) for n in ('receipt_gate.py','restricted_write_primitive.py')]" $stage
+          Need ($LASTEXITCODE -eq 0) 'SOURCE_SYNTAX'
+          $env:PFC06_ARMED = 'PFC06-WRITE-PRIMITIVE-01'
+          $stdout = Join-Path $stage 'stdout.txt'
+          $stderr = Join-Path $stage 'stderr.txt'
+          $script = Join-Path $stage 'restricted_write_primitive.py'
+          $proc = Start-Process -FilePath $py -ArgumentList @('-I','-B',('"' + $script + '"'),'--controller') -WorkingDirectory $stage -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru -NoNewWindow
+          if (-not $proc.WaitForExit(150000)) {
+            $proc.Kill()
+            [void]$proc.WaitForExit(10000)
+            throw 'CONTROLLER_TIMEOUT_SETTLEMENT_UNKNOWN'
+          }
+          $proc.Refresh()
+          Need ((Get-Item -LiteralPath $stdout).Length -le 65536 -and (Get-Item -LiteralPath $stderr).Length -le 65536) 'OUTPUT_BOUND'
+          $output = Get-Content -LiteralPath $stdout -Raw
+          if ($output) { Write-Output $output }
+          Need ($proc.ExitCode -eq 0 -and (Get-Item -LiteralPath $stderr).Length -eq 0 -and $output -match '(?m)^PFC06_SCOPED_PRIMITIVE_PASS_NOT_PRODUCT_ACCEPTANCE\r?$') 'PRIMITIVE_FAILED_OR_BLOCKED'
+          $expected = @('receipt_gate.py','restricted_write_primitive.py','stderr.txt','stdout.txt') | Sort-Object
+          $actual = @(Get-ChildItem -LiteralPath $stage -Force | ForEach-Object { Need (-not $_.PSIsContainer -and ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -eq 0) 'STAGE_ENTRY'; $_.Name } | Sort-Object)
+          Need (-not (Compare-Object $expected $actual)) 'STAGE_INVENTORY'
+          foreach ($name in $expected) { Remove-Item -LiteralPath (Join-Path $stage $name) }
+          Remove-Item -LiteralPath $stage
+          Need (-not (Test-Path -LiteralPath $stage)) 'STAGE_SETTLEMENT'
+          Write-Output 'PFC06_ACTIVATION_SETTLED'
+          exit 0
