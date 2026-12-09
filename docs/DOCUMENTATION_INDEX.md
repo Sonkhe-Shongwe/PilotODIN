@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) is adopted; [latest model-free result](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md) explains the current corrective design blocker. This index is discovery, not live status or authority.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) is adopted; [latest corrective reconstruction result](./PILOTODIN_ODIN_REASONING_CORE_RECONSTRUCTION_RESULT_2026-12-09.md) records the detached candidate, consumed scope and next documentary decision. This index is discovery, not live status or authority.
 
 ## Active documentation navigation and health
 
