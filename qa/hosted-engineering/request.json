@@ -1,10 +1,10 @@
 {
-  "operation_id": "P4-SAI-PAIRED-CONSTRAINED-R2-20261209",
-  "development_head": "bda1004c90277b04050eab2c0c6566cbf79ab1a6",
-  "control_parent": "693002e294165a779d3b702b94eecf58d9b8b8f2",
-  "source_candidate": "fc7457a6d08b4c8edcb6a90a16fcc9e569c22abc",
-  "source_candidate_tree": "12cbda42473efcbdfe786fec65a287af621a3127",
-  "scope": "Six frozen disjoint development pairs, exact original baseline versus same full context native constrained grammar, only after actual S1 source and native compile before model acquisition and all-arm actual rendering/token admission. No labels on runner. Exact structured HTTP 500 conflict rejection and successful original render recovery before generation.",
+  "operation_id": "P4-SAI-SEMANTIC-COMPARISON-20261209",
+  "development_head": "f17b332561787631cc20e5ab1e65397e6c381450",
+  "control_parent": "bed50776782ee4c45c72d51dccd93b560e8af9b0",
+  "source_candidate": "31cbf0979aaf84afd3092391fd9338599a10ab3e",
+  "source_candidate_tree": "bc844dfde02443fcaddb990dde74dca0fc168444",
+  "scope": "Six new frozen paired constrained baseline versus semantic adapter, same model and native grammar per case, distinct model-visible prompt/context projection, source compile and exact manifest before model acquisition, all-arm actual admission, exact dual rejection and recovery, at most twelve generations, separate evaluator.",
   "source_inputs": [
     {
       "path": "p03-source/planner_context_contract.py",
@@ -43,22 +43,6 @@
       "sha": "67a89e5973eedb55c84911777c1d2407e9b1e902"
     },
     {
-      "path": "host-controller.py",
-      "sha": "e505de06c4842cb836def5e9b05d63b4746e6a4d"
-    },
-    {
-      "path": "p03-source/paired_contract.py",
-      "sha": "73bf184a98e7b4777380e734a2732b33fb3f08d4"
-    },
-    {
-      "path": "p03-source/inputs.json",
-      "sha": "c53294e85924b52a510e44c0f912eb474cc102d5"
-    },
-    {
-      "path": "p03-source/request_manifest.json",
-      "sha": "49d96b8908dc504ded71ccd298643b345571a5fa"
-    },
-    {
       "path": "p03-source/constrained_planning.py",
       "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
     },
@@ -69,12 +53,38 @@
     {
       "path": "test_dual_control.py",
       "sha": "d6a17c2c3e906d2562b6bb0b0104e50ded53c7ee"
+    },
+    {
+      "path": "host-controller.py",
+      "sha": "45631676e01de9dc0eba72a939521959a488f1bb"
+    },
+    {
+      "path": "p03-source/semantic_pairs.py",
+      "sha": "6b9a792e13738c9c8b98ef0f30a7c6f66bb04532"
+    },
+    {
+      "path": "p03-source/inputs.json",
+      "sha": "aee5d0dc8aa43694db2e3ddb5077e3cb847c50b0"
+    },
+    {
+      "path": "p03-source/provenance.json",
+      "sha": "04a5f765d78d4ecfb9f9acd596b028a47045ba97"
+    },
+    {
+      "path": "p03-source/request_manifest.json",
+      "sha": "ec2bb4eeea3364751c1b4941ca02968db3b7cc3d"
+    },
+    {
+      "path": "p03-source/semantic_planning.py",
+      "sha": "2d8d3c3d64f8cd065982465cdf957563690a825a"
     }
   ],
   "evaluator": {
     "staged": false,
-    "oracle": "3811b8be8519683432a16261c4d56f8b0c6eefef",
-    "scorer": "a7bd727f511713645c5c7692370ef2d99fed01bd"
+    "oracle": "7c32ff57a6a3e5cfa038ed6751eb008480d92c21",
+    "scorer": "69a1a0a909442cea0ef893e38f234a63bf7a93f6",
+    "manifest": "ec2bb4eeea3364751c1b4941ca02968db3b7cc3d",
+    "provenance": "04a5f765d78d4ecfb9f9acd596b028a47045ba97"
   },
   "runtime": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
