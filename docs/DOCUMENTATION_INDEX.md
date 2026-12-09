@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted failure and causal correction1](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_FAILURE_AND_CORRECTION1_2026-12-09.md) reconciles prior run and binds correction; [prior activation](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_ACTIVATION_2026-12-09.md) retained. Index is discovery, not authority.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Second failure diagnostic](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_SECOND_FAILURE_DIAGNOSTIC_2026-12-09.md) reconciles both failed collection attempts and binds prepared final correction; [first failure](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_FAILURE_AND_CORRECTION1_2026-12-09.md) retained. Index is discovery, not authority.
 
 ## Active documentation navigation and health
 
