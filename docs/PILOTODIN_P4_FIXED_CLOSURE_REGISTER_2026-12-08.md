@@ -1,5 +1,7 @@
 # P4 | Fixed closure register and mandatory progress reporting
 
+**9 December 2026 PFC scope version 2 (owner adopted):** [Owner adoption and exact primitive preparation](./PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md) adopts exact proposal §§2–4, PFC-A–C, PFC-D unchanged. Existing IDs/counts, official denominator and all historical results retained. Prior strict register [immutable](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/827e6fde66d9843ad34805fc901e65365526ad4a/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) blob cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad. Earlier language superseded only for prospective 06–10 mapping below; no equivalent original-scope pass, no credit on adoption, no new restricted authority. NI and G2 historical scope separate.
+
 8 December 2026. Owner decision: "Adopt the fixed 12-package P4 closure roadmap and measurable prerequisite accountability framework. Establish and publish the authoritative closure register in GitHub, reconcile it against existing requirements and evidence, freeze the denominators, and enforce mandatory progress reporting after every continuation. Preserve all acceptance criteria, authority boundaries and existing engineering constraints."
 
 Adopted reporting and sequencing policy only. Starting HEAD 05dd1e056e6473ef9f189dd725e075caa4d807ea, tree 622f4be0e16a22bdcaf17c5ba738e228f09305a7, state c5f2adfddd6e80b3bbc13e91fb04007bd8ba685b; integrated product 649ae4bc2fe0c8dd121b73ea6639cd4b3c5f08d9. This register is authoritative for fixed package IDs, tracking definitions and reporting; live CONTINUATION_STATE.json /task/p4_closure_register is sole mutable package-progress record and live routing remains state. Baseline below is dated, not a second live status ledger. Read with the [existing closure accountability policy](./PILOTODIN_P4_CLOSURE_ACCOUNTABILITY_2026-12-08.md) c81f543b10bcaa280d408555c9f828d57a469609, [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) 2aeaf2b520ea982020da2bc210f73df1da1eaed1, [adopted PR-1](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#7-december-2026--owner-adopts-pr-1-directive-and-phase-rationalisation) 60cac0f1263a03214a02387ebbeb2c320bb91085 and [roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) ef6567f428f259c165a21a1d99a4699e711414fb. Preserve original master requirements, E/W/J and Build E/F gates, original acceptance thresholds, source, rights, R0, offline and physical 8 GB, safety, authority and phase exit. No new acceptance method, scope relaxation, execution, acquisition, native/owner-device/security change, integration, installer, phase advancement or release permission.
@@ -23,10 +25,10 @@ Score column is conditional cumulative official points on the full-pass route in
 | 03 | Actual model parity and analytical intelligence verification | R03.3 prerequisite; 01+02 or separately adopted equivalent route | 70 | BLOCKED, 0/4 |
 | 04 | Physical 8 GB offline AI acceptance | R03.3; 03 and exact physical admission | 75 | BLOCKED, 0/4 |
 | 05 | AI and analytics resource coexistence | R03.4; 04, W07/E2 | 80 | BLOCKED, 0/4 |
-| 06 | Filesystem audit methodology qualification | R02.5/D2 prerequisite; independent G2 method | 80 | BLOCKED, 0/4 |
+| 06 | Prevention-first filesystem methodology qualification | R02.5/D2 prerequisite; PFC-A/C | 80 | BLOCKED, 0/4 |
 | 07 | D1/D2 production-equivalent journey and filesystem acceptance | R02.5, D1/D2; 06 and exact production kit; coordinate 08/09 where necessary | 85 | BLOCKED, 0/5 |
-| 08 | Native network isolation methodology qualification | R02.6; NI-01/04/06 prerequisites | 85 | BLOCKED, 0/4 |
-| 09 | Complete network isolation acceptance | R02.6; 08, qualifying complete production-equivalent journey | 90 | BLOCKED, 0/4 |
+| 08 | Native disconnected and application-local boundary methodology | R02.6; PFC-B | 85 | BLOCKED, 0/4 |
+| 09 | Revised offline and IPC acceptance | R02.6 PFC-B; 08, qualifying complete production-equivalent journey | 90 | BLOCKED, 0/4 |
 | 10 | Original-data preservation acceptance | R06.2; credible filesystem evidence, separately authorised owner-device interval | 95 | BLOCKED, 0/4 |
 | 11 | Historical incident disposition and acceptance | R06.1; historical proof or distinct PR1-D procedure after 07/09/10 and applicable safety gates | 100 or 95 exception | BLOCKED, 0/3 |
 | 12 | Consolidated verification, documentation and P5 signoff | Original six exit criteria; all applicable gates and distinct owner signoff | 100 or 95 exception, P5 eligible only | BLOCKED, 0/4 |
@@ -70,23 +72,23 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 06 | Filesystem method (4, current 0/4)
 
-06.1 complete independent process/child lifetime attribution; 06.2 operation-time issuing handle/object, physical destination, effective UDF and request/completion evidence; 06.3 whole mutation stream and independent loss/coverage/calibration; 06.4 complete credible G2 methodology admitted with exact privacy, settlement and authority. [Package D preparation](./P4_PACKAGE_D_CONSOLIDATED_PREPARATION_2026-11-30.md) 6d34b6d7364072c26ef11de337534e9f09374719, B01–B11, no lexical or endpoint-only substitute; exact method alternative requires owner decision. Historical 23 prohibited and 4921 unresolved credits not resolved.
+06.1 complete independently observed scoped process/child lifetime; 06.2 independently effective physical write boundary/UDF and actual positive/negative access; 06.3 full scoped role/handle/delegate/alias coverage with calibration and settlement; 06.4 complete admitted prevention-first method with applicable authority and privacy. PFC-A/C; synthetic primitive is prerequisite only, no full checkpoint automatically. Historical G2 B01–B11 and 23 prohibited/4921 unresolved retained at old scope.
 
 ### 07 | Production journey / filesystem (5, current 0/5)
 
-07.1 exact production-equivalent Windows source/kit/profile/rights admitted without installer or guard bypass; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 complete calibrated G2/G3/G4 evidence with zero prohibited/unresolved at required final gate; 07.4 D1/D2 source/acceptance dispositions evidenced at their original scopes; 07.5 R02.5 formal accepted receipt and settlement. Package D preparation; original D1 requirements, same-binary and actual protected interval, coordinate network witness where needed. Do not require an extra build merely to separate reporting.
+07.1 exact production-equivalent Windows source/kit/profile/rights admitted without installer or guard bypass; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 revised actual PFC-A safety evidence (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original scopes except exact adopted prospective PFC safety amendment; 07.5 revised R02.5 actual accepted receipt and settlement. Same production identity, no extra build merely for reporting.
 
 ### 08 | Native network method (4, current 0/4)
 
-08.1 NI-01 Windows feasibility/final architecture established and adopted; 08.2 independent controlled non-loopback IPv4/IPv6, QUIC and delegated DNS/attribution peer route admitted; 08.3 scoped enforcement design and calibrated negative/lifetime coverage/loss evidence; 08.4 complete safe Windows method admission with normal host connectivity, applicable authority and settlement. [NI scorecard](./PILOTODIN_NI_NETWORK_ISOLATION_SCORECARD_2026-12-06.md) 46734195611d23b127a96c516e06f5db99ba05ef, [B1 result](./PILOTODIN_NI_B_B1_ADMISSION_RESULT_47830367106.md) d3d763d5d6c9d1ea1dcb8e79a8087b290268f4ce. NI 66/100 remains; no audit/security changes or replay.
+08.1 chosen offline-boundary feasibility established; 08.2 controlled peer and actual disconnected route admission; 08.3 application transport/IPC and independent negative/lifetime coverage; 08.4 complete safe method with applicable authority and settlement. PFC-B; historical NI-B 17-case connected-host OS enforcement and NI66/100 remain separate unearned scope.
 
 ### 09 | Network acceptance (4, current 0/4)
 
-09.1 NI-04 scoped Windows enforcement criteria actually verified; 09.2 NI-06 independent integrated Windows verification and failure/lifecycle evidence; 09.3 complete attributed startup-to-exit N12 network audit passes; 09.4 R02.6 formal accepted receipt, custody/settlement. NI scorecard, official scorecard, Package D preparation. Application-only local controls do not establish OS enforcement; provider green is not semantic PASS.
+09.1 actual offline/IPC boundary proof (not NI-04 PASS); 09.2 independent integrated Windows witness and failure/lifecycle evidence; 09.3 complete revised PFC-B startup-to-exit evidence (not historical full attributed network audit PASS); 09.4 revised R02.6 actual accepted receipt, custody/settlement. Hosted N12 functional journey remains; separately authorised disconnected physical or eligible hosted native route required.
 
 ### 10 | Original-tree prospective preservation (4, current 0/4)
 
-10.1 exact separate owner-device authority, validated workspace-only custody and credible full-interval method; 10.2 independent original-tree endpoint manifests at required scope; 10.3 complete attributable interval with calibration/coverage and zero prohibited/unresolved, positive settlement; 10.4 R06.2 formal accepted receipt. Official scorecard, PR1-D/F; no owner access now, no retroactive credit to R06.1.
+10.1 credible prevention method and exact separate owner-device authority, validated workspace-only custody; 10.2 independent real original-tree endpoint manifests at required scope; 10.3 full scoped prevention interval/control/lifecycle and settlement under PFC-C; 10.4 revised R06.2 actual accepted receipt. No actual originals touched; no retroactive R06.1 credit or automatic exception eligibility.
 
 ### 11 | Historical incident (3, current 0/3)
 

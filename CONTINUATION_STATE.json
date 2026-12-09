@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PREVENTION-FIRST-STRATEGY-PROPOSAL-20261209",
-    "parent_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
-    "previous_snapshot_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
+    "operation_id": "P4-PFC-ADOPTION-PRIMITIVE-PREPARATION-20261209",
+    "parent_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
+    "previous_snapshot_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
     "state": "RECONCILED",
-    "scope": "Prevention-first strategy proposal, no acceptance/authority or product changes."
+    "scope": "PFC governing outcome amendment and detached preparation, no restricted activation."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -361,8 +361,16 @@
       ],
       "owner": {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "8940d8d118aaf317f40823dbc4419e8e40a7844e",
+        "blob_sha": "0ec586f0d329b127d8c363a5306598584444fa08",
         "anchor": "p4-engineering-scorecard"
+      },
+      "scope_version": "PFC_2026_12_09",
+      "prior_scope": {
+        "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
+        "path": "docs/PROJECT_STATUS_CURRENT.md",
+        "blob_sha": "8940d8d118aaf317f40823dbc4419e8e40a7844e",
+        "earned": 14,
+        "total": 20
       }
     },
     "other_gates": {
@@ -389,18 +397,22 @@
     }
   },
   "task": {
-    "id": "P4-M03-INDEPENDENT-CLOSURE-20261209",
+    "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
     "status": "BLOCKED",
-    "scope": "Closure-first Packages06–10 resumed. Fundamental strategy review complete: exact prevention-first PFC-A–C prospective assurance outcome amendments proposed, PFC-D retains original AI/physical/product gates; not adopted or executable.",
-    "blocker": "Original G2 instrument and connected NI-B route remain unqualified. Proposed narrower prospective safety outcomes require explicit owner adoption; exact native primitive, real role coverage, production kit, physical and owner-device admission not established.",
+    "scope": "Owner adopted exact PFC-A–C prospective assurance and section4 06–10 mapping; PFC-D unchanged. First bounded driverless Windows restricted-write primitive and exact detached one-job activation prepared; no native grant issued.",
+    "blocker": "Distinct exact native activation approval required by preserved restricted-operation boundary. Actual Windows ABI, host privilege/access behavior and primitive unverified; full product role coverage, production kit and actual physical AI/owner-device acceptance remain open.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Review and explicitly adopt or reject PFC-A–C, PFC-D unchanged, section4 scope mapping and section3 finite route in exact proposal. No approval credit. If adopted, consolidate existing governing text and exact one bounded disposable Windows restricted-write primitive binding; restricted native activation still requires applicable distinct approval. No speculative review or collector replay.",
+    "next_action": "Authorise one exact bounded public windows-2022 PFC06-WRITE-PRIMITIVE-01 native operation at detached control 6f536b52b8946a55246754ca451caf1ffbf80617, parent 1ac72a0fe684a431f924e6badb7f66601a61cdc9, workflow90fb0c25ab99a5548b08c27af18d3f3fd63adb1e/requesta568d57a0b17768337137c00923c2160ece77f2a, exact source eae837ce66b6d2eed89fa1e0008dcb3a5709911c, R0 and 5min outer/150s controller, one attempt. Fresh recheck and write-ahead before nonforce control activation; reconcile actual result and settlement. No automatic full 06 checkpoint or product promotion; one causal correction only if specific supported defect and applicable authority.",
     "after": [
-      "06.1–06.4 actual qualified methodology; 07 production journey/filesystem acceptance only with exact kit and native authority.",
-      "08.1–08.4 independent Windows method; 09 actual enforcement/N12 only with exact approved production route.",
-      "10 prospective original preservation requires complete credible interval and distinct owner-device authority. Qwen/03–05 parked, 11–12 not activated."
+      "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
+      "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
+      "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+        "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+      },
       {
         "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
         "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
@@ -427,8 +439,8 @@
       },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "949dcfc68bcd8646b27c1890760a86f45a567a75",
-        "anchor": "5-december-2026--owner-adopts-acceptance-contract-reforms"
+        "blob_sha": "73ea6252d69d0d86d64a4b30b4a0ce3fd329f304",
+        "anchor": "9-december-2026--owner-adopts-prevention-first-completion-pfc-ac"
       },
       {
         "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
@@ -468,21 +480,21 @@
       },
       {
         "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
-        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
+        "blob_sha": "3846b6b4ca9fec2ba621bf3e19970bb4e27a1e16"
       },
       {
         "path": "docs/PROJECT_STATUS_CURRENT.md",
-        "blob_sha": "8940d8d118aaf317f40823dbc4419e8e40a7844e",
+        "blob_sha": "0ec586f0d329b127d8c363a5306598584444fa08",
         "anchor": "p4-engineering-scorecard"
       },
       {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "48855dda1011f7ebf18fb30950769db789385bdc",
+        "blob_sha": "ed33eaf178645953d50ebc27e83334249e1df6c7",
         "anchor": "8-december-2026--progress-first-proportional-engineering"
       },
       {
         "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-        "blob_sha": "fa4a79b091e71c4e7106b9aa2aa90bbfc831514f",
+        "blob_sha": "ddf945abba8aef12de1c79f80830795a3e7e2d3b",
         "anchor": "functional-delivery-roadmap"
       },
       {
@@ -838,8 +850,8 @@
         "start_line": 2138,
         "end_line": 2140
       },
-      "current_scope": "Project-wide hold except Packages06–10 ordinary bounded read-only/source/synthetic engineering, tests, causal corrections and evidence review within existing R0 safeguards and applicable exact restricted authority. Qwen and M01 parked; no blanket native/acquisition/evidence-method/OS/security/owner-device/promotion/phase/installer/release permission. No replay.",
-      "current_disposition": "PFC strategy proposal complete, not adopted; no change to resumed scope or restricted boundaries. Original method/peer/kit blockers retained, Qwen parked."
+      "current_scope": "Project-wide hold except Packages06–10 bounded ordinary preparation and testing within applicable existing authority and owner-adopted PFC-A–C prospective outcomes/mapping. First native primitive unissued and requires distinct exact approval. No blanket native/acquisition/OS/security/owner-device/promotion/phase/installer/release authority. Qwen and M01 parked, no replay.",
+      "current_disposition": "PFC adopted and exact bounded primitive prepared, no native activation; original full-stream G2 and connected NI-B failures preserved at historical scope; production kit and actual role/physical/device acceptance open."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -1754,7 +1766,7 @@
         "blob_sha": "7527381adb30f32daa7c1f86b7d8d9cc1650bb0f",
         "anchor": "5-december-2026--owner-adopts-contract-first-governance-and-functional-delivery"
       },
-      "primary": "P4 closure accountability active; M1 9/9, M2 HTTP7/7 GUI1/1, M3 8/8+2/2 integration1/1 GUI1/1; E09-G-R2 FAIL before browser; NI-A8/8, NI66/100. Six formal gaps, D0/2, E2/Gate C held. No replay.",
+      "primary": "PFC prospective assurance adopted, package06 primary, independent08 when feasible, first exact primitive prepared/unissued. Prior source/functional evidence, 14/20 official and 15/17 source unchanged.",
       "rule": "Proportionate contract-first planning, one functional outcome, independent expectations and material feasibility first, consolidate within scope, park repeated failure, preserve original acceptance.",
       "original_acceptance_unchanged": false,
       "reset_proposal": {
@@ -1764,12 +1776,12 @@
       "reset_status": "ADOPTED_PLANNING_AND_REPORTING_ONLY",
       "directive": {
         "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-        "blob_sha": "48855dda1011f7ebf18fb30950769db789385bdc",
+        "blob_sha": "ed33eaf178645953d50ebc27e83334249e1df6c7",
         "anchor": "cloud-first-engineering-and-local-first-product-validation"
       },
       "roadmap": {
         "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-        "blob_sha": "fa4a79b091e71c4e7106b9aa2aa90bbfc831514f",
+        "blob_sha": "ddf945abba8aef12de1c79f80830795a3e7e2d3b",
         "anchor": "functional-delivery-roadmap"
       },
       "remediation_receipt": {
@@ -1848,7 +1860,7 @@
           }
         }
       },
-      "original_acceptance_change_scope": "R03.3 model-neutral mapping only; original safety outcomes, thresholds, E/W, E2, score and phase-exit unchanged",
+      "original_acceptance_change_scope": "R03.3 adopted model-neutral mapping and exact PFC-A–C prospective R02.5/R02.6/R06.2 assurance outcomes only; PFC-D, original product, consent, safety, physical8GB and AI thresholds, E/W/J, phase/installer/release, historical failures retained.",
       "m1": {
         "status": "CONNECTED_FUNCTIONAL_WITNESS_PASS_SCOPED_OFFLINE_HELD",
         "authority_ref": {
@@ -1979,18 +1991,38 @@
           "blob_sha": "9afcbe785438eb60261fb13d57a11328098469f7",
           "json_pointer": "/task/delivery_reform/m2"
         }
+      },
+      "pfc": {
+        "status": "ADOPTED",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        },
+        "authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "73ea6252d69d0d86d64a4b30b4a0ce3fd329f304",
+          "anchor": "9-december-2026--owner-adopts-prevention-first-completion-pfc-ac"
+        },
+        "prior": {
+          "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
+          "path": "CONTINUATION_STATE.json",
+          "blob_sha": "dfe400f4e625a05dee7883d230194a78153f9a7d",
+          "json_pointer": "/task"
+        },
+        "credit": 0,
+        "native_execution_granted": false
       }
     },
     "documentation_audit": {
-      "path": "docs/PILOTODIN_DOCUMENTATION_AUDIT_ODIN_RECONSTRUCTION_2026-12-09.md",
-      "blob_sha": "7994cf023c751e7d7d9e66193581cc5409b4b123",
-      "status": "FOCUSED_DOCUMENTATION_AUDIT_VERIFIED",
-      "scope": "Nine current documents synchronised; 22 settled historical approvals compacted, 25 fields recoverable; exact scope and formal scorecard preserved.",
+      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+      "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5",
+      "status": "FOCUSED_PFC_DOCUMENTATION_SYNC",
+      "scope": "Exact adopted PFC scorecard/register/phase/directive/roadmap/AGENTS changes; prior scope retained; score and live fingerprints checked, no formal credit.",
       "acceptance_delta": 0,
       "prior_audit": {
-        "commit": "ab51cc1b6d3a50992880bd53f4592536775c30f9",
+        "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
         "path": "CONTINUATION_STATE.json",
-        "blob_sha": "ff0715d06fd20ceb464b4de4e1acc7c59ad28cad",
+        "blob_sha": "dfe400f4e625a05dee7883d230194a78153f9a7d",
         "json_pointer": "/task/documentation_audit"
       }
     },
@@ -3125,10 +3157,10 @@
       "credit": 0
     },
     "p4_closure_register": {
-      "version": 1,
+      "version": 2,
       "policy": {
         "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
-        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
+        "blob_sha": "3846b6b4ca9fec2ba621bf3e19970bb4e27a1e16"
       },
       "package_total": 12,
       "active_package": "06",
@@ -3346,7 +3378,13 @@
       "passed": 2,
       "excepted": 0,
       "next_checkpoint": "06.1",
-      "baseline_parent": "05dd1e056e6473ef9f189dd725e075caa4d807ea"
+      "baseline_parent": "05dd1e056e6473ef9f189dd725e075caa4d807ea",
+      "scope_version": "PFC_2026_12_09",
+      "prior_scope": {
+        "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
+        "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
+        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
+      }
     },
     "p4_macro_execution": {
       "policy": {
@@ -4977,7 +5015,7 @@
         "json_pointer": "/task/read"
       },
       "filesystem": {
-        "status": "FINITE_REVIEW_COMPLETE_NO_GO",
+        "status": "PFC_PREVENTION_METHOD_PRIMITIVE_PREPARED_UNISSUED",
         "blockers": [
           "B05",
           "B07"
@@ -5000,62 +5038,137 @@
           "anchor": "27-november--g2-equivalent-evidence-feasibility-and-design-disposition"
         },
         "latest_receipt": {
-          "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
-          "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
         },
         "material_breakthrough": false,
-        "repeat_review_forbidden": true
+        "repeat_review_forbidden": true,
+        "old_scope_retained": true
       },
       "network": {
-        "status": "BLOCKED_PEER_AND_COVERAGE",
+        "status": "PFC_B_ADOPTED_ROUTE_NOT_QUALIFIED",
         "retained_peer_result": {
           "path": "docs/PILOTODIN_M01_PEER_CONTROL_R2_RESULT_48041540443.md",
           "blob_sha": "4b38ac8794ecc2d99f8a2614d8f6ab7bd5ff79be"
         },
         "provider_status": "FAILURE",
         "scope": "Inert private NAT peer and network-none negative, not full NI-B; no IPv6 over NAT/overlay.",
-        "next_checkpoint": "08.1"
+        "next_checkpoint": "08.1",
+        "old_scope_retained": true,
+        "latest_receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        }
       },
       "prevention_first_proposal": {
-        "status": "PROPOSED_NOT_ADOPTED",
+        "status": "ADOPTED_PFC_A_C_PFC_D_UNCHANGED",
         "receipt": {
           "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
           "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
         },
         "scope": "Prospective R02.5/R02.6/R06.2 assurance outcome revisions, original product and AI/E2 requirements retained; exact one-driverless-primitive route proposed, no execution authority",
         "old_outcomes_preserved": true,
-        "owner_decision_required": true,
+        "owner_decision_required": false,
         "formal_credit": 0,
         "prior_task": {
           "commit": "92160df22ac80a17b92c7931f25b1519af02e307",
           "path": "CONTINUATION_STATE.json",
           "blob_sha": "05f2bad4ab74457880e91f9236c720daf2f2339c",
           "json_pointer": "/task"
+        },
+        "adoption": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        },
+        "authority_ref": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "73ea6252d69d0d86d64a4b30b4a0ce3fd329f304",
+          "anchor": "9-december-2026--owner-adopts-prevention-first-completion-pfc-ac"
+        },
+        "prior_proposal_state": {
+          "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
+          "path": "CONTINUATION_STATE.json",
+          "blob_sha": "dfe400f4e625a05dee7883d230194a78153f9a7d",
+          "json_pointer": "/task"
+        }
+      },
+      "primitive": {
+        "status": "PREPARED_UNISSUED_REQUIRES_DISTINCT_NATIVE_APPROVAL",
+        "operation_id": "PFC06-WRITE-PRIMITIVE-01",
+        "qa": {
+          "sha": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
+          "tree": "38b604d2fac0f4582b35d34f59e244ab400bd6f1",
+          "scope": "Detached PFC06 restricted-write primitive; native unexecuted; exact gate synthetic controls126/126",
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+            "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+          }
+        },
+        "initial": {
+          "sha": "4da113c8e65b59b8ac76721adf8ecd408753441d",
+          "tree": "988901f13f36fac253c25643d82fbc728689b20a",
+          "scope": "Initial detached PFC06 QA preparation superseded by pre-execution correction; no replay or native execution",
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+            "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+          }
+        },
+        "control": {
+          "sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
+          "tree": "2d8c07b85176914e12649e5ff2ec1b44a34f1d86",
+          "scope": "Detached unissued one-job PFC06 native activation candidate; no live control ref update",
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+            "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+          }
+        },
+        "control_parent": "1ac72a0fe684a431f924e6badb7f66601a61cdc9",
+        "workflow_blob": "90fb0c25ab99a5548b08c27af18d3f3fd63adb1e",
+        "request_blob": "a568d57a0b17768337137c00923c2160ece77f2a",
+        "runner_blob": "73f165071b29a4fd64232dbafeabf45d2e8e254c",
+        "gate_blob": "fcff79dff3b866975392d2f942d4f782b3e3bbf2",
+        "gate_sha256": "181d3f1903b8fc305fc7a1c9be9a9538aaa81f9549751b9c3fa700d8a7552a76",
+        "synthetic_gate_checks": [
+          126,
+          126
+        ],
+        "role_slots": 57,
+        "witness_flags": 9,
+        "runner": "windows-2022",
+        "provider_minutes": 5,
+        "controller_seconds": 150,
+        "attempt": 1,
+        "native_execution_granted": false,
+        "actual_native_runs": 0,
+        "formal_credit": 0,
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
         }
       }
     }
   },
   "operation": {
-    "id": "P4-PREVENTION-FIRST-STRATEGY-PROPOSAL-20261209",
+    "id": "P4-PFC-ADOPTION-PRIMITIVE-PREPARATION-20261209",
     "state": "RECONCILED",
-    "starting_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
+    "starting_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Owner-requested fundamental P4 completion strategy review and exact prospective assurance decision proposal only",
+    "scope": "Owner PFC-A–C adoption and bounded detached Windows primitive preparation only",
     "authority_ref": {
-      "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
-      "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
+      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+      "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
     },
-    "outcome": "PFC_A_C_PROPOSED_PFC_D_UNCHANGED_OWNER_DECISION_REQUIRED_NO_EXECUTION",
+    "outcome": "ADOPTED_AND_PREPARED_UNISSUED_NO_NATIVE_OR_ACCEPTANCE_CREDIT",
     "receipt": {
-      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
-      "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
+      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+      "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
     },
     "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "92160df22ac80a17b92c7931f25b1519af02e307",
+      "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "05f2bad4ab74457880e91f9236c720daf2f2339c",
+      "blob_sha": "dfe400f4e625a05dee7883d230194a78153f9a7d",
       "json_pointer": "/operation"
     }
   },
@@ -5986,7 +6099,14 @@
         "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
         "json_pointer": "/authority"
       },
-      "no_replay": true
+      "no_replay": true,
+      "pfc_adoption": {
+        "owner_authority_ref": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        },
+        "scope": "Adopt PFC prospective outcome changes and detached preparation only; no distinct native activation approval, no change to restricted permissions."
+      }
     }
   },
   "pending_runs": [],
@@ -7227,6 +7347,33 @@
           "path": "docs/PILOTODIN_ODIN_QWEN06_ACTUAL_MATCHED_BASELINE_RESULT_2026-12-09.md",
           "blob_sha": "b64a80b683d273cbcde154d2893c8f04ecd7e38e"
         }
+      },
+      {
+        "sha": "4da113c8e65b59b8ac76721adf8ecd408753441d",
+        "tree": "988901f13f36fac253c25643d82fbc728689b20a",
+        "scope": "Initial detached PFC06 QA preparation superseded by pre-execution correction; no replay or native execution",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        }
+      },
+      {
+        "sha": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
+        "tree": "38b604d2fac0f4582b35d34f59e244ab400bd6f1",
+        "scope": "Detached PFC06 restricted-write primitive; native unexecuted; exact gate synthetic controls126/126",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        }
+      },
+      {
+        "sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
+        "tree": "2d8c07b85176914e12649e5ff2ec1b44a34f1d86",
+        "scope": "Detached unissued one-job PFC06 native activation candidate; no live control ref update",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
+          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        }
       }
     ]
   },
@@ -7254,6 +7401,11 @@
       "blob_sha": "06bd744fb081e15c07a1cf9fa730f533fec602f4"
     },
     "governance": [
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "73ea6252d69d0d86d64a4b30b4a0ce3fd329f304",
+        "anchor": "9-december-2026--owner-adopts-prevention-first-completion-pfc-ac"
+      },
       {
         "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
         "blob_sha": "60cac0f1263a03214a02387ebbeb2c320bb91085",
@@ -7611,7 +7763,7 @@
       "phase": "P4",
       "policy": {
         "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
-        "blob_sha": "cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad"
+        "blob_sha": "3846b6b4ca9fec2ba621bf3e19970bb4e27a1e16"
       }
     }
   }

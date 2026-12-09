@@ -1,5 +1,15 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 9 December 2026 | Owner adopts prevention-first completion PFC-A–C
+
+> Adopt the Prevention-First Completion strategy, PFC-A through PFC-C, with PFC-D unchanged, as specified in PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md, blob 15d7a115d0865452d565c0c1fbc3a9977d79e2ca.
+>
+> Adopt the revised prospective assurance requirements and corresponding package checkpoint mappings. Preserve original historical failures, data protection, actual bundled offline AI, physical 8 GB requirements, independent verification, R0 constraints and restricted-operation approval boundaries.
+>
+> Proceed with the finite implementation route, beginning with preparation of the exact bounded Windows preventative write-restriction test. No automatic acceptance credit, security weakening, owner-device access, production promotion or phase advancement.
+
+Adopt exact immutable [PFC proposal](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/827e6fde66d9843ad34805fc901e65365526ad4a/docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md) blob 15d7a115d0865452d565c0c1fbc3a9977d79e2ca, PFC-A–C and sections3–4, PFC-D unchanged. [Owner adoption and exact primitive preparation](./PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md). Prospective outcome amendment only, not original A1/A2 equivalence; original failures/NI and old scope scorecard retained. Original E/W/J, offline bundled AI, 8GB and resource floors, D1 exact production kit, user consent, immutability, Gate C and historical R06.1 retained. No automatic PR1-D eligibility, credit, phase or release. First bounded primitive prepared, separate exact native grant required, no activation. Current scorecard/fixed register and live state control.
+
 ## 9 December 2026 | Owner adopts matched model-free preparation
 
 Exact section6 of proposal blob e4cd35429d719535bad7eb275508f3864e015806 adopted; [actual result and eligibility review](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md). One bounded detached model-free preparation batch completed; mock verification is not neural evidence, prior negative findings retained, actual inference held on redundant contribution seam and exact admission. No product integration, actual acquisition/inference, prior-grant resumption, phase advancement or formal credit. Original independent external evaluation and acceptance remain unchanged.
