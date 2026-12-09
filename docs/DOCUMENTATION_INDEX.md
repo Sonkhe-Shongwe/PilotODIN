@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) adopted; [latest compatibility result](./PILOTODIN_ODIN_COMPATIBILITY_SEMANTIC_COMPOSITION_RESULT_2026-12-09.md) scoped synthetic, no formal credit; [RWB-01](./PILOTODIN_RWB01_REAL_WORLD_REASONING_BENCHMARK_2026-12-09.md) retained. This index is discovery, not live status or authority.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) adopted; [latest detached owned-journal result](./PILOTODIN_ODIN_DETACHED_OWNED_JOURNAL_RESULT_2026-12-09.md) records scoped integration evidence, no promotion or formal credit. This index is discovery, not live status or authority.
 
 ## Active documentation navigation and health
 
