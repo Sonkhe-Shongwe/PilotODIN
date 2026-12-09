@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PFC-ADOPTION-PRIMITIVE-PREPARATION-20261209",
-    "parent_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
-    "previous_snapshot_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
-    "state": "RECONCILED",
-    "scope": "PFC governing outcome amendment and detached preparation, no restricted activation."
+    "operation_id": "PFC06-WRITE-PRIMITIVE-01",
+    "parent_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
+    "previous_snapshot_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
+    "state": "ISSUED",
+    "scope": "Write-ahead exact one-use native operation."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -398,17 +398,21 @@
   },
   "task": {
     "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
-    "status": "BLOCKED",
-    "scope": "Owner adopted exact PFC-A–C prospective assurance and section4 06–10 mapping; PFC-D unchanged. First bounded driverless Windows restricted-write primitive and exact detached one-job activation prepared; no native grant issued.",
-    "blocker": "Distinct exact native activation approval required by preserved restricted-operation boundary. Actual Windows ABI, host privilege/access behavior and primitive unverified; full product role coverage, production kit and actual physical AI/owner-device acceptance remain open.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Authorise one exact bounded public windows-2022 PFC06-WRITE-PRIMITIVE-01 native operation at detached control 6f536b52b8946a55246754ca451caf1ffbf80617, parent 1ac72a0fe684a431f924e6badb7f66601a61cdc9, workflow90fb0c25ab99a5548b08c27af18d3f3fd63adb1e/requesta568d57a0b17768337137c00923c2160ece77f2a, exact source eae837ce66b6d2eed89fa1e0008dcb3a5709911c, R0 and 5min outer/150s controller, one attempt. Fresh recheck and write-ahead before nonforce control activation; reconcile actual result and settlement. No automatic full 06 checkpoint or product promotion; one causal correction only if specific supported defect and applicable authority.",
+    "status": "IN_PROGRESS",
+    "scope": "Exact owner-authorised PFC06 one bounded native operation; write-ahead issuance reconciliation.",
+    "blocker": "Actual run and semantic settlement pending.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Check control parent/candidate and actual run; issue only exact authorised candidate once if parent remains and no prior run, then reconcile. No replay.",
     "after": [
       "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
       "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
       "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+        "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+      },
       {
         "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
         "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
@@ -850,7 +854,7 @@
         "start_line": 2138,
         "end_line": 2140
       },
-      "current_scope": "Project-wide hold except Packages06–10 bounded ordinary preparation and testing within applicable existing authority and owner-adopted PFC-A–C prospective outcomes/mapping. First native primitive unissued and requires distinct exact approval. No blanket native/acquisition/OS/security/owner-device/promotion/phase/installer/release authority. Qwen and M01 parked, no replay.",
+      "current_scope": "Project-wide hold except Packages06–10 bounded ordinary preparation and testing within applicable existing authority and owner-adopted PFC-A–C prospective outcomes/mapping. First native primitive unissued and requires distinct exact approval. No blanket native/acquisition/OS/security/owner-device/promotion/phase/installer/release authority. Qwen and M01 parked, no replay. Exact PFC06 one-use native grant and one evidence-supported causal correction only.",
       "current_disposition": "PFC adopted and exact bounded primitive prepared, no native activation; original full-stream G2 and connected NI-B failures preserved at historical scope; production kit and actual role/physical/device acceptance open."
     },
     "package_d_preparation": {
@@ -5093,7 +5097,7 @@
         }
       },
       "primitive": {
-        "status": "PREPARED_UNISSUED_REQUIRES_DISTINCT_NATIVE_APPROVAL",
+        "status": "ISSUANCE_PENDING_RECONCILIATION",
         "operation_id": "PFC06-WRITE-PRIMITIVE-01",
         "qa": {
           "sha": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
@@ -5138,37 +5142,38 @@
         "provider_minutes": 5,
         "controller_seconds": 150,
         "attempt": 1,
-        "native_execution_granted": false,
+        "native_execution_granted": true,
         "actual_native_runs": 0,
         "formal_credit": 0,
         "receipt": {
           "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
           "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
-        }
+        },
+        "execution_authority": {
+          "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+          "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+        },
+        "causal_correction_limit": 1
       }
     }
   },
   "operation": {
-    "id": "P4-PFC-ADOPTION-PRIMITIVE-PREPARATION-20261209",
-    "state": "RECONCILED",
-    "starting_sha": "827e6fde66d9843ad34805fc901e65365526ad4a",
+    "id": "PFC06-WRITE-PRIMITIVE-01",
+    "state": "ISSUED",
+    "starting_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Owner PFC-A–C adoption and bounded detached Windows primitive preparation only",
+    "scope": "Exact native PFC06 write-ahead; control issuance uncertain until readback",
     "authority_ref": {
-      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
-      "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+      "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+      "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
     },
-    "outcome": "ADOPTED_AND_PREPARED_UNISSUED_NO_NATIVE_OR_ACCEPTANCE_CREDIT",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
-      "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
-    },
-    "reconcile_before_retry": false,
+    "control_sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
+    "reconcile_before_retry": true,
     "no_replay": true,
     "previous_operation": {
-      "commit": "827e6fde66d9843ad34805fc901e65365526ad4a",
+      "commit": "3e84b01add83b406981925046efdfd33c1183ec2",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "dfe400f4e625a05dee7883d230194a78153f9a7d",
+      "blob_sha": "f00e8d85480a157aaa7875027b6df67d031cc896",
       "json_pointer": "/operation"
     }
   },
@@ -5186,6 +5191,17 @@
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
         },
         "reconcile_before_retry": false
+      },
+      {
+        "id": "PFC06-WRITE-PRIMITIVE-01",
+        "state": "ISSUED",
+        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+        "scope": "Exact PFC06 control 6f536b52b8946a55246754ca451caf1ffbf80617 only; one public standard Windows job and at most one evidenced causal correction in same bounds.",
+        "owner_authority_ref": {
+          "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+          "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+        },
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 226,
@@ -6110,7 +6126,20 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "PFC06-WRITE-PRIMITIVE-01",
+      "state": "ISSUED",
+      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+      "control_sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
+      "reconcile_before_retry": true,
+      "scope": "PFC06 exact control issuance",
+      "authority_ref": {
+        "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+        "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+      }
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
