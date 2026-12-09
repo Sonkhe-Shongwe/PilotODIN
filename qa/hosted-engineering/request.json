@@ -1,12 +1,30 @@
 {
-  "operation": "P4-D1-RL513-META-CORR-01",
-  "parent": "d210aec7041534fd8970023f01870b53532f1c17",
-  "version": "5.1.3",
-  "max_requests": 2,
-  "max_response_bytes": 327680,
-  "release_cap": 65536,
-  "sidecar_cap": 262144,
-  "script_blob": "4b86a138bb3f995a7d96214854d773414e17c2d7",
-  "scope": "metadata only; no wheel/sdist/install/native/promotion",
-  "attempt": 1
+  "operation": "P4-D1-PILLOW-CORRECTED-01",
+  "status": "PROPOSED_UNISSUED",
+  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "control_parent": "9f82957e7c82ce9ee10fbbc137a6af4f31a3c6f2",
+  "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
+  "inputs": {
+    "build.py": "4efead5a03559a14a5b7fc13e05f6df4dec1c60d",
+    "controller.py": "1be355f06097e09c0f653ac0935492e049009131",
+    "inspect_wheel.py": "4e64889e69f7e8051db17803e6fa6dac8876d9cb",
+    "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
+    "portfile.PROPOSED.cmake": "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0"
+  },
+  "limits": {
+    "standard_runner": "windows-2022",
+    "jobs": 1,
+    "job_minutes": 85,
+    "controller_seconds": 4500,
+    "native_build_seconds": 3240,
+    "outer_build_seconds": 3300,
+    "direct_downloads": 7,
+    "max_direct_gets": 8,
+    "expected_direct_bytes": 10257846,
+    "git_fetches": 3,
+    "cache": false,
+    "uploads": 0,
+    "retries": 0
+  },
+  "scope": "Private generated-fixture corrected Pillow build/inspection; no distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required before activation. Vcpkg native source/tool downloads governed by pinned registry/port hashes and build time; no independently enforced GET or byte cap for that transitive traffic."
 }

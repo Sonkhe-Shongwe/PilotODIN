@@ -1,122 +1,63 @@
-name: Standing hosted engineering
+name: P4 corrected Pillow private build
 on:
   push:
-    branches: [qa/standing-hosted-engineering]
-    paths: ['qa/hosted-engineering/request.json']
+    branches:
+      - qa/standing-hosted-engineering
+    paths:
+      - qa/hosted-engineering/request.json
 permissions: {}
-concurrency:
-  group: pilotodin-standing-hosted-engineering
-  cancel-in-progress: false
 jobs:
-  reportlab_metadata_correction:
+  corrected:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == 'd210aec7041534fd8970023f01870b53532f1c17' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: targeted ReportLab 5.1.3 metadata correction [P4-D1-RL513-META-CORR-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
+          github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
+          github.event.before == '9f82957e7c82ce9ee10fbbc137a6af4f31a3c6f2' && github.event.after == github.sha &&
+          github.event.forced == false && github.event.deleted == false &&
+          github.event.head_commit.message == 'ci(p4): corrected private Pillow build [P4-D1-PILLOW-CORRECTED-01]' && github.run_attempt == 1 }}
+    runs-on: windows-2022
+    timeout-minutes: 85
     steps:
-      - name: Exact bounded release declarations and metadata sidecar
-        shell: bash
+      - name: Exact private corrected dependency build
+        shell: pwsh
+        env:
+          PILLOW_OPERATION: P4-D1-PILLOW-CORRECTED-01
         run: |
-          set -euo pipefail
-          unset GH_TOKEN GITHUB_TOKEN HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy SSLKEYLOGFILE PYTHONPATH PYTHONHOME PYTHONSTARTUP
-          /usr/bin/python3 -I -B - <<'PY'
-          import hashlib, json, os, sys, urllib.request
-          from email import policy
-          from email.parser import BytesParser
-          
-          RELEASE = 'https://pypi.org/pypi/reportlab/5.1.3/json'
-          WHEEL = 'https://files.pythonhosted.org/packages/a7/83/2aad21e8b33e2a3e04e20cf2b3d59bbd5951fce9e35a7818618f0b0a65ae/reportlab-5.1.3-py3-none-any.whl'
-          NAME = 'reportlab-5.1.3-py3-none-any.whl'
-          EXPECTED_SHA = '1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372'
-          LIMITS = {RELEASE: 65536, WHEEL + '.metadata': 262144}
-          TOTAL = 327680
-          
-          def need(ok, code):
-              if not ok:
-                  raise RuntimeError(code)
-          
-          def digest(data):
-              return hashlib.sha256(data).hexdigest()
-          
-          def emit(kind, **fields):
-              print('RL513C_' + kind + ' ' + json.dumps(fields, sort_keys=True, ensure_ascii=True), flush=True)
-          
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  raise RuntimeError('REDIRECT_REFUSED')
-          
-          class Reader:
-              def __init__(self, opener):
-                  self.opener = opener
-                  self.calls = 0
-                  self.used = 0
-                  self.seen = set()
-          
-              def get(self, url, accept):
-                  need(url in LIMITS and url not in self.seen and self.calls < 2, 'URL_OR_REQUEST_LIMIT')
-                  cap = min(LIMITS[url], TOTAL - self.used)
-                  need(cap > 0, 'BODY_BUDGET')
-                  self.seen.add(url)
-                  self.calls += 1
-                  request = urllib.request.Request(url, headers={'Accept': accept, 'Accept-Encoding': 'identity', 'User-Agent': 'PilotODIN-metadata-only/2'})
-                  with self.opener.open(request, timeout=15) as resp:
-                      need(resp.status == 200 and resp.geturl() == url, 'HTTP_IDENTITY')
-                      need(resp.headers.get('Content-Encoding', 'identity').lower() == 'identity', 'ENCODING')
-                      lengths = resp.headers.get_all('Content-Length', [])
-                      valid = len(lengths) == 1 and lengths[0].isascii() and lengths[0].isdigit() and len(lengths[0]) <= 12
-                      declared = int(lengths[0]) if valid else None
-                      emit('HEADER', request=self.calls, declared_length=declared, length_fields=len(lengths), cap=cap)
-                      need(not lengths or valid, 'INVALID_CONTENT_LENGTH')
-                      need(declared is None or 0 < declared <= cap, 'CONTENT_LENGTH_OVER_CAP_OR_ZERO')
-                      data = resp.read(cap)
-                      self.used += len(data)
-                      need(bool(data) and (len(data) == declared if declared is not None else len(data) < cap), 'TRUNCATED_OR_CAP')
-                  emit('RESPONSE', request=self.calls, url=url, bytes=len(data), sha256=digest(data), total_bytes=self.used)
-                  return data
-          
-          def python_spec(value):
-              need(isinstance(value, str) and bool(value.strip()), 'PYTHON_SPEC_MISSING')
-              return sorted(part.strip() for part in value.split(','))
-          
-          def requirements(values):
-              need(isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values), 'DEPENDENCY_DECLARATIONS_MISSING')
-              return sorted(v.strip() for v in values)
-          
-          def collect(reader):
-              release = json.loads(reader.get(RELEASE, 'application/json'))
-              info = release['info']
-              need(info['name'].lower() == 'reportlab' and info['version'] == '5.1.3', 'RELEASE_ID')
-              rows = [x for x in release['urls'] if x['filename'] == NAME and x['packagetype'] == 'bdist_wheel']
-              need(len(rows) == 1, 'UNIQUE_WHEEL')
-              w = rows[0]
-              need(w['url'] == WHEEL and w['digests']['sha256'] == EXPECTED_SHA and w['size'] == 2017595 and w['yanked'] is False, 'RETAINED_WHEEL_IDENTITY_CHANGED')
-              deps = requirements(info.get('requires_dist'))
-              py = python_spec(info.get('requires_python'))
-              need(py == python_spec(w.get('requires_python')) == python_spec('<4,>=3.10'), 'PYTHON_CONSTRAINT_CHANGED')
-              emit('RELEASE', filename=NAME, expected_wheel_sha256=EXPECTED_SHA, expected_wheel_bytes=w['size'], requires_python=info['requires_python'], requires_dist=deps)
-              data = reader.get(WHEEL + '.metadata', 'application/octet-stream')
-              meta = BytesParser(policy=policy.default).parsebytes(data)
-              need(not meta.defects and not any(getattr(v, 'defects', ()) for _, v in meta.items()), 'MALFORMED_METADATA')
-              need(meta.get_all('Name') == ['reportlab'] and meta.get_all('Version') == ['5.1.3'], 'METADATA_ID')
-              need(len(meta.get_all('Requires-Python', [])) == 1, 'METADATA_PYTHON')
-              md_deps = requirements([str(v) for v in meta.get_all('Requires-Dist', [])])
-              md_py = str(meta['Requires-Python'])
-              emit('METADATA', sha256=digest(data), advertised_sha256=None, bytes=len(data), requires_python=md_py, requires_dist=md_deps, license_expression=str(meta['License-Expression']) if meta['License-Expression'] is not None else None, license_files=[str(v) for v in meta.get_all('License-File', [])], metadata_version=str(meta['Metadata-Version']))
-              need(py == python_spec(md_py) and deps == md_deps, 'RELEASE_SIDECAR_DECLARATION_MISMATCH')
-              return 'PASS_DECLARATIONS_MATCH_DIGEST_OBSERVED_ONLY'
-          
-          def main():
-              need(os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and os.environ.get('RUNNER_OS') == 'Linux' and os.environ.get('RUNNER_ARCH') == 'X64' and os.environ.get('GITHUB_RUN_ATTEMPT') == '1', 'HOST')
-              need(sys.platform == 'linux' and sys.version_info >= (3, 10), 'PYTHON')
-              emit('HOST', image=os.environ.get('ImageVersion'), python=sys.version.split()[0], attempt=1)
-              reader = Reader(urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect()))
-              try:
-                  status = collect(reader)
-              except Exception as exc:
-                  emit('RESULT', status='REFUSED', error_type=type(exc).__name__, reason=str(exc)[:180], requests=reader.calls, response_bytes=reader.used, wheel_downloads=0, installations=0, native_builds=0)
-                  raise SystemExit(1)
-              emit('RESULT', status=status, requests=reader.calls, response_bytes=reader.used, wheel_downloads=0, installations=0, native_builds=0)
-          
-          if __name__ == '__main__':
-              main()
-          PY
+          $ErrorActionPreference = 'Stop'
+          $git = 'C:\Program Files\Git\bin\git.exe'
+          $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PILLOW-CORRECTED-01-control'
+          if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
+          $env:GIT_CONFIG_NOSYSTEM = '1'
+          $env:GIT_CONFIG_GLOBAL = 'NUL'
+          $env:GIT_TERMINAL_PROMPT = '0'
+          $env:GIT_LFS_SKIP_SMUDGE = '1'
+          & $git -C $root init --quiet
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_INIT' }
+          & $git -C $root config --local core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_CONFIG' }
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_FETCH' }
+          & $git -C $root checkout --quiet --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
+          if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
+          $pins = @{
+            'qa/hosted-engineering/request.json' = '8ba0bb6725def9709a16072e78667edab2e2e829'
+            'qa/hosted-engineering/pillow-corrected/build.py' = '4efead5a03559a14a5b7fc13e05f6df4dec1c60d'
+            'qa/hosted-engineering/pillow-corrected/controller.py' = '1be355f06097e09c0f653ac0935492e049009131'
+            'qa/hosted-engineering/pillow-corrected/inspect_wheel.py' = '4e64889e69f7e8051db17803e6fa6dac8876d9cb'
+            'qa/hosted-engineering/pillow-corrected/openjpeg.diff' = '1db1164e84eba072ba9e049502cf5c54dddf7fb0'
+            'qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake' = '1e846c0f336680ac7a7fdf36ad81e2679bc99aa0'
+          }
+          foreach ($item in $pins.GetEnumerator()) {
+            $actual = & $git -C $root hash-object --no-filters -- $item.Key
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $item.Value) { throw 'INPUT_PIN' }
+          }
+          $scripts = Join-Path $root 'qa/hosted-engineering/pillow-corrected'
+          & $python -B (Join-Path $scripts 'controller.py')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from build import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
+          Write-Output 'PILLOW_CONTROL_SCRATCH_REMOVED'
