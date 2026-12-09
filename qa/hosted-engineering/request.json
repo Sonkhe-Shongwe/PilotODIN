@@ -1,10 +1,10 @@
 {
-  "operation_id": "P4-SAI-PAIRED-CONSTRAINED-20261209",
-  "development_head": "b6199c2f4e9bf154b833e614913a0488fbd1b787",
-  "control_parent": "02f6c85b8f34e70a704bc4000925363610b5897b",
-  "source_candidate": "b0e445934c1f157a3c346c8b45ca60d6779e6c05",
-  "source_candidate_tree": "f17c0095ab2385424a412cd246d831f4a5924c53",
-  "scope": "Six frozen disjoint development pairs, exact original baseline versus same full context native constrained grammar, only after actual S1 source and native compile before model acquisition and all-arm actual rendering/token admission. No labels on runner.",
+  "operation_id": "P4-SAI-PAIRED-CONSTRAINED-R2-20261209",
+  "development_head": "bda1004c90277b04050eab2c0c6566cbf79ab1a6",
+  "control_parent": "693002e294165a779d3b702b94eecf58d9b8b8f2",
+  "source_candidate": "fc7457a6d08b4c8edcb6a90a16fcc9e569c22abc",
+  "source_candidate_tree": "12cbda42473efcbdfe786fec65a287af621a3127",
+  "scope": "Six frozen disjoint development pairs, exact original baseline versus same full context native constrained grammar, only after actual S1 source and native compile before model acquisition and all-arm actual rendering/token admission. No labels on runner. Exact structured HTTP 500 conflict rejection and successful original render recovery before generation.",
   "source_inputs": [
     {
       "path": "p03-source/planner_context_contract.py",
@@ -44,7 +44,7 @@
     },
     {
       "path": "host-controller.py",
-      "sha": "ba3a4a2f0b3290fef73fcddd5afe5ea0bb998db3"
+      "sha": "e505de06c4842cb836def5e9b05d63b4746e6a4d"
     },
     {
       "path": "p03-source/paired_contract.py",
@@ -61,6 +61,14 @@
     {
       "path": "p03-source/constrained_planning.py",
       "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
+    },
+    {
+      "path": "dual_control.py",
+      "sha": "b2302a1d03b226d8eb148c66096b88013b8a6000"
+    },
+    {
+      "path": "test_dual_control.py",
+      "sha": "d6a17c2c3e906d2562b6bb0b0104e50ded53c7ee"
     }
   ],
   "evaluator": {
@@ -71,7 +79,8 @@
   "runtime": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "tree": "d3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7",
-    "options": 39
+    "options": 39,
+    "server_cpp": "8b9b73db7cdd19039bda1b76f194111e60fc42e5"
   },
   "model": {
     "repo": "ggml-org/Qwen3-1.7B-GGUF",
@@ -96,7 +105,7 @@
     "minimum_available": 2147483648,
     "generations": 12,
     "reference_calls": 34,
-    "comparison_calls_expected": 61,
+    "comparison_calls_expected": 62,
     "bridge_ceiling": 160,
     "http_seconds": 60,
     "paid": false,
