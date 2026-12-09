@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted product lifecycle activation](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_ACTIVATION_2026-12-09.md) is in progress; reconcile actual run before further action. [Prior preflight](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_PREFLIGHT_RESULT_2026-12-09.md) and [detached journal](./PILOTODIN_ODIN_DETACHED_OWNED_JOURNAL_RESULT_2026-12-09.md) retained. Index is discovery, not authority.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted failure and causal correction1](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_FAILURE_AND_CORRECTION1_2026-12-09.md) reconciles prior run and binds correction; [prior activation](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_ACTIVATION_2026-12-09.md) retained. Index is discovery, not authority.
 
 ## Active documentation navigation and health
 
