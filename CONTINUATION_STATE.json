@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "PFC06-WRITE-PRIMITIVE-CORR-01",
-    "parent_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
-    "previous_snapshot_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
-    "state": "ISSUED",
-    "scope": "One-use correction write-ahead."
+    "parent_sha": "d5153a24962c983e351e39346e17203112f3b7ff",
+    "previous_snapshot_sha": "d5153a24962c983e351e39346e17203112f3b7ff",
+    "state": "RECONCILED",
+    "scope": "Final correction reconciled; no formal credit; independent08 next."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -398,17 +398,21 @@
   },
   "task": {
     "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
-    "status": "IN_PROGRESS",
-    "scope": "One remaining evidence-supported PFC06 startup correction; native issuance reconciliation.",
-    "blocker": "Native correction result pending.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact correction activation and actual job; no replay.",
+    "status": "READY",
+    "scope": "PFC06 restricted-token startup route parked after consumed correction. Route to independent PFC-B Package08 within ordinary preparation authority; full method not qualified.",
+    "blocker": "Package06 DLL initialization unresolved despite private GUI correction; no further native replay. Package08 actual disconnected native boundary and controlled-peer route not yet admitted; exact production kit remains blocked.",
+    "next_action_kind": "PREPARE",
+    "next_action": "Target independent Package08.1 under adopted PFC-B: recover actual IPC/transport source and retained disconnected native evidence, determine a concrete existing R0 executable peer/offline and production-kit route. No speculative review or restricted activation without exact authority. Park if no meaningful available route. Package06.1 remains unearned; no repeat.",
     "after": [
       "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
       "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
       "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_RESULT_48383053293.md",
+        "blob_sha": "55697f46ee2ccbc06d5420ad2165385e45344284"
+      },
       {
         "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
         "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
@@ -871,7 +875,7 @@
         "end_line": 2140
       },
       "current_scope": "Project-wide hold except Packages06–10 bounded ordinary preparation and testing within applicable existing authority and owner-adopted PFC-A–C prospective outcomes/mapping. First native primitive unissued and requires distinct exact approval. No blanket native/acquisition/OS/security/owner-device/promotion/phase/installer/release authority. Qwen and M01 parked, no replay. Exact PFC06 one-use native grant and one evidence-supported causal correction only.",
-      "current_disposition": "PFC06 exact first native execution consumed and terminally reconciled FAILURE; conditional causal correction remains unconsumed, no blind replay. No complete settlement claim. PFC-A–C adopted, PFC-D unchanged."
+      "current_disposition": "PFC06 first execution, diagnostic and correction consumed; specific startup route parked, no replay. Existing Packages06–10 ordinary scope remains; independent08 next. PFC-D unchanged."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -3183,7 +3187,7 @@
         "blob_sha": "3846b6b4ca9fec2ba621bf3e19970bb4e27a1e16"
       },
       "package_total": 12,
-      "active_package": "06",
+      "active_package": "08",
       "packages": [
         {
           "id": "01",
@@ -3333,7 +3337,7 @@
         },
         {
           "id": "06",
-          "status": "ACTIVE",
+          "status": "BLOCKED",
           "checks": [
             0,
             4
@@ -3351,7 +3355,7 @@
         },
         {
           "id": "08",
-          "status": "BLOCKED",
+          "status": "ACTIVE",
           "checks": [
             0,
             4
@@ -3397,7 +3401,7 @@
       ],
       "passed": 2,
       "excepted": 0,
-      "next_checkpoint": "06.1",
+      "next_checkpoint": "08.1",
       "baseline_parent": "05dd1e056e6473ef9f189dd725e075caa4d807ea",
       "scope_version": "PFC_2026_12_09",
       "prior_scope": {
@@ -5011,7 +5015,7 @@
         "09",
         "10"
       ],
-      "active_focus": "06",
+      "active_focus": "08",
       "independent_focus": "08",
       "previous_task": {
         "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
@@ -5035,7 +5039,7 @@
         "json_pointer": "/task/read"
       },
       "filesystem": {
-        "status": "PFC_PRIMITIVE_DLL_INIT_FAILED_CORRECTION_CANDIDATE",
+        "status": "PARKED_RESTRICTED_TOKEN_STARTUP_ROUTE_EXHAUSTED",
         "blockers": [
           "B05",
           "B07"
@@ -5058,15 +5062,15 @@
           "anchor": "27-november--g2-equivalent-evidence-feasibility-and-design-disposition"
         },
         "latest_receipt": {
-          "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_RESULT_48381946811.md",
-          "blob_sha": "7fd991886ce89c69a72d2f8e57145c84e8ba2e19"
+          "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_RESULT_48383053293.md",
+          "blob_sha": "55697f46ee2ccbc06d5420ad2165385e45344284"
         },
         "material_breakthrough": false,
         "repeat_review_forbidden": true,
         "old_scope_retained": true
       },
       "network": {
-        "status": "PFC_B_ADOPTED_ROUTE_NOT_QUALIFIED",
+        "status": "PFC_B_INDEPENDENT_NEXT_FOCUS",
         "retained_peer_result": {
           "path": "docs/PILOTODIN_M01_PEER_CONTROL_R2_RESULT_48041540443.md",
           "blob_sha": "4b38ac8794ecc2d99f8a2614d8f6ab7bd5ff79be"
@@ -5113,7 +5117,7 @@
         }
       },
       "primitive": {
-        "status": "NATIVE_ATTEMPT_FAILED_PARENT_EXITED_EARLY_CAUSE_UNKNOWN",
+        "status": "PARKED_NATIVE_STARTUP_ROUTE_EXHAUSTED",
         "operation_id": "PFC06-WRITE-PRIMITIVE-01",
         "qa": {
           "sha": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
@@ -5159,7 +5163,7 @@
         "controller_seconds": 150,
         "attempt": 1,
         "native_execution_granted": false,
-        "actual_native_runs": 2,
+        "actual_native_runs": 3,
         "formal_credit": 0,
         "receipt": {
           "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
@@ -5171,8 +5175,8 @@
         },
         "causal_correction_limit": 1,
         "first_execution_consumed": true,
-        "causal_correction_consumed": false,
-        "causal_correction_status": "RESERVED_ISSUANCE_PENDING",
+        "causal_correction_consumed": true,
+        "causal_correction_status": "CONSUMED_NO_RESOLUTION_NO_REPLAY",
         "actual_result": {
           "run_id": 48378334187,
           "job_id": 148569128266,
@@ -5319,7 +5323,7 @@
           }
         },
         "correction": {
-          "status": "ISSUANCE_PENDING_RECONCILIATION",
+          "status": "CONSUMED_FAILURE_UNCHANGED_DLL_INIT",
           "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
           "qa": {
             "sha": "d2737e23737c3fe71456cdcf0a87216dea0fc002",
@@ -5347,6 +5351,64 @@
           "authority": {
             "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
             "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+          },
+          "result": {
+            "run_id": 48383053293,
+            "job_id": 148586003087,
+            "attempt": 1,
+            "conclusion": "FAILURE",
+            "exit": 1,
+            "first_failure": "PARENT_EXITED_EARLY",
+            "host": {
+              "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+              "os": "Windows Server 2022",
+              "python": "3.12.10",
+              "arch": "x64",
+              "image": "20261129.381.1"
+            },
+            "receipt": {
+              "calibration": {
+                "alias_write": 0,
+                "controller_dup": 0,
+                "controller_vm_write": 0,
+                "create": 0,
+                "delete": 0,
+                "delete_child": 0,
+                "hardlink": 0,
+                "inherited_handle": 0,
+                "junction_write": 0,
+                "mapping": 0,
+                "overwrite": 0,
+                "read": 0,
+                "readonly_mapping": 5,
+                "rename": 0,
+                "transient_restore": 0,
+                "work_write": 0,
+                "write": 0,
+                "write_dac": 0,
+                "write_owner": 0
+              },
+              "witness": {
+                "owned_handles_closed": true,
+                "owned_job_empty": true,
+                "owned_scratch_removed": false,
+                "parent_token": true,
+                "root_identity": true
+              }
+            },
+            "diagnostic": {
+              "parent_exit": 3221225794,
+              "protected_endpoint_equal": true
+            },
+            "ntstatus": "0xC0000142",
+            "specific_dll": "UNKNOWN",
+            "private_gui_admitted": true,
+            "private_gui_settled": true,
+            "activation_settled": false,
+            "receipt_ref": {
+              "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_RESULT_48383053293.md",
+              "blob_sha": "55697f46ee2ccbc06d5420ad2165385e45344284"
+            }
           }
         }
       }
@@ -5354,21 +5416,25 @@
   },
   "operation": {
     "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
-    "state": "ISSUED",
-    "starting_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
+    "state": "RECONCILED",
+    "starting_sha": "d5153a24962c983e351e39346e17203112f3b7ff",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Exact remaining correction write-ahead",
+    "scope": "One-use final startup correction terminal failure, route parked",
     "authority_ref": {
       "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
       "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
     },
-    "control_sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
-    "reconcile_before_retry": true,
+    "outcome": "CORRECTION_FAIL_UNCHANGED_DLL_INIT_PRIVATE_GUI_SETTLED_NO_REPLAY",
+    "receipt": {
+      "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_RESULT_48383053293.md",
+      "blob_sha": "55697f46ee2ccbc06d5420ad2165385e45344284"
+    },
+    "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "c3e809d0b294cf6ed930ac29751212555999d8c6",
+      "commit": "d5153a24962c983e351e39346e17203112f3b7ff",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "bf7b2646721dd31c5557232f4e26b1c0ec16007e",
+      "blob_sha": "7b3700f4ed4d555a2060b50aa9cea02b11224d03",
       "json_pointer": "/operation"
     }
   },
@@ -5386,20 +5452,9 @@
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
         },
         "reconcile_before_retry": false
-      },
-      {
-        "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
-        "state": "ISSUED",
-        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-        "scope": "One remaining PFC06 private desktop correction exact 9f13f5ade2bcde55a522b26a324a0a22215d6599",
-        "owner_authority_ref": {
-          "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
-          "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
-        },
-        "reconcile_before_retry": true
       }
     ],
-    "consumed_disarmed_count": 228,
+    "consumed_disarmed_count": 229,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -6319,7 +6374,7 @@
         "scope": "Adopt PFC prospective outcome changes and detached preparation only; no distinct native activation approval, no change to restricted permissions."
       },
       "pfc_native_result": {
-        "status": "FIRST_EXECUTION_CONSUMED_CORRECTION_CONDITIONAL_UNCONSUMED",
+        "status": "ALL_NATIVE_PRIMITIVE_ATTEMPTS_CONSUMED_ROUTE_PARKED",
         "original_grant": {
           "id": "PFC06-WRITE-PRIMITIVE-01",
           "state": "ISSUED",
@@ -6336,7 +6391,7 @@
           "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
         },
         "correction_limit": 1,
-        "correction_consumed": 0,
+        "correction_consumed": 1,
         "no_replay": true,
         "diagnostic": {
           "status": "CONSUMED",
@@ -6355,25 +6410,30 @@
             "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_RESULT_48381946811.md",
             "blob_sha": "7fd991886ce89c69a72d2f8e57145c84e8ba2e19"
           }
+        },
+        "correction": {
+          "status": "CONSUMED",
+          "grant": {
+            "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+            "state": "ISSUED",
+            "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+            "scope": "One remaining PFC06 private desktop correction exact 9f13f5ade2bcde55a522b26a324a0a22215d6599",
+            "owner_authority_ref": {
+              "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+              "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+            },
+            "reconcile_before_retry": true
+          },
+          "receipt": {
+            "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_RESULT_48383053293.md",
+            "blob_sha": "55697f46ee2ccbc06d5420ad2165385e45344284"
+          }
         }
       }
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
-      "state": "ISSUED",
-      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-      "control_sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
-      "reconcile_before_retry": true,
-      "scope": "PFC06 correction issuance",
-      "authority_ref": {
-        "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
-        "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
-      }
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
