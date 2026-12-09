@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-G2-FEASIBILITY-FINAL-DISPOSITION-20261209",
-    "parent_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
-    "previous_snapshot_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
+    "operation_id": "P4-PREVENTION-FIRST-STRATEGY-PROPOSAL-20261209",
+    "parent_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
+    "previous_snapshot_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
     "state": "RECONCILED",
-    "scope": "G2 feasibility review terminal no-go and A1 governance correction; no product changes."
+    "scope": "Prevention-first strategy proposal, no acceptance/authority or product changes."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -391,16 +391,32 @@
   "task": {
     "id": "P4-M03-INDEPENDENT-CLOSURE-20261209",
     "status": "BLOCKED",
-    "scope": "Closure-first Packages06–10 resumed; G2 A1 operation-level evidence principle already adopted 5 December; current finite feasibility review reconfirms no admitted complete observer. No repeated review or execution without material reentry evidence.",
-    "blocker": "06 all B01–B11 outcomes remain incomplete; no independently qualified operation-level observer with original writer attribution for delayed/shared mapped writes, physical identity, calibrated whole-stream loss/coverage and admissible R0 deployment. 07 production kit blocked; 08 dual-stack/QUIC/delegated DNS and independent coverage route unqualified; 10 credible interval and separate device authority missing.",
+    "scope": "Closure-first Packages06–10 resumed. Fundamental strategy review complete: exact prevention-first PFC-A–C prospective assurance outcome amendments proposed, PFC-D retains original AI/physical/product gates; not adopted or executable.",
+    "blocker": "Original G2 instrument and connected NI-B route remain unqualified. Proposed narrower prospective safety outcomes require explicit owner adoption; exact native primitive, real role coverage, production kit, physical and owner-device admission not established.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Stop repeated preparation. Material reentry only on a genuinely supported complete observer/peer/kit route under existing criteria, or separate explicit owner acceptance-outcome impact decision. A1 principle already adopted; do not request it again. No safe currently admitted execution identified. Preserve all safeguards and prior failures; no automatic acceptance or phase advance.",
+    "next_action": "Review and explicitly adopt or reject PFC-A–C, PFC-D unchanged, section4 scope mapping and section3 finite route in exact proposal. No approval credit. If adopted, consolidate existing governing text and exact one bounded disposable Windows restricted-write primitive binding; restricted native activation still requires applicable distinct approval. No speculative review or collector replay.",
     "after": [
       "06.1–06.4 actual qualified methodology; 07 production journey/filesystem acceptance only with exact kit and native authority.",
       "08.1–08.4 independent Windows method; 09 actual enforcement/N12 only with exact approved production route.",
       "10 prospective original preservation requires complete credible interval and distinct owner-device authority. Qwen/03–05 parked, 11–12 not activated."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
+        "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
+      },
+      {
+        "path": "docs/PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md",
+        "blob_sha": "a0134d4af4c332edc66d7798ca3cc0d95c859a4a"
+      },
+      {
+        "path": "docs/PILOTODIN_DIRECTIVE_PHASE_RATIONALISATION_PROPOSED_2026-12-07.md",
+        "blob_sha": "fba116c93596fee8f6d0ebcfab11d91e733e2d99"
+      },
+      {
+        "path": "docs/P4_D1_PRODUCTION_JOURNEY_REQUIREMENTS_2026-11-27.md",
+        "blob_sha": "6dd49ea7c5b97e395f1a8395b30b31658a937a9d"
+      },
       {
         "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
         "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
@@ -823,7 +839,7 @@
         "end_line": 2140
       },
       "current_scope": "Project-wide hold except Packages06–10 ordinary bounded read-only/source/synthetic engineering, tests, causal corrections and evidence review within existing R0 safeguards and applicable exact restricted authority. Qwen and M01 parked; no blanket native/acquisition/evidence-method/OS/security/owner-device/promotion/phase/installer/release permission. No replay.",
-      "current_disposition": "Closure-first scope remains resumed; G2 A1 principle already adopted; complete observer feasibility NO-GO reconfirmed, independent network and production blockers unchanged; no repeat review or speculative execution; Qwen parked."
+      "current_disposition": "PFC strategy proposal complete, not adopted; no change to resumed scope or restricted boundaries. Original method/peer/kit blockers retained, Qwen parked."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -4999,30 +5015,47 @@
         "provider_status": "FAILURE",
         "scope": "Inert private NAT peer and network-none negative, not full NI-B; no IPv6 over NAT/overlay.",
         "next_checkpoint": "08.1"
+      },
+      "prevention_first_proposal": {
+        "status": "PROPOSED_NOT_ADOPTED",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
+          "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
+        },
+        "scope": "Prospective R02.5/R02.6/R06.2 assurance outcome revisions, original product and AI/E2 requirements retained; exact one-driverless-primitive route proposed, no execution authority",
+        "old_outcomes_preserved": true,
+        "owner_decision_required": true,
+        "formal_credit": 0,
+        "prior_task": {
+          "commit": "92160df22ac80a17b92c7931f25b1519af02e307",
+          "path": "CONTINUATION_STATE.json",
+          "blob_sha": "05f2bad4ab74457880e91f9236c720daf2f2339c",
+          "json_pointer": "/task"
+        }
       }
     }
   },
   "operation": {
-    "id": "P4-G2-FEASIBILITY-FINAL-DISPOSITION-20261209",
+    "id": "P4-PREVENTION-FIRST-STRATEGY-PROPOSAL-20261209",
     "state": "RECONCILED",
-    "starting_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
+    "starting_sha": "92160df22ac80a17b92c7931f25b1519af02e307",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Bounded G2 feasibility review and reconciliation of prior A1 adoption, no execution or new method",
+    "scope": "Owner-requested fundamental P4 completion strategy review and exact prospective assurance decision proposal only",
     "authority_ref": {
       "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
       "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
     },
-    "outcome": "A1_ALREADY_ADOPTED_NO_QUALIFIED_OBSERVER_NO_GO_RECONFIRMED",
+    "outcome": "PFC_A_C_PROPOSED_PFC_D_UNCHANGED_OWNER_DECISION_REQUIRED_NO_EXECUTION",
     "receipt": {
-      "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
-      "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
+      "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md",
+      "blob_sha": "15d7a115d0865452d565c0c1fbc3a9977d79e2ca"
     },
     "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
+      "commit": "92160df22ac80a17b92c7931f25b1519af02e307",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "6e66e94073c7174ea62677fe35841c2f4e6d8ee9",
+      "blob_sha": "05f2bad4ab74457880e91f9236c720daf2f2339c",
       "json_pointer": "/operation"
     }
   },
