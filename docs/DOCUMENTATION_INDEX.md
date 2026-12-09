@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04 adoption and preparation](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md); consolidation complete, [bounded symbolic exploratory result](./PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md) complete, separate numerical evaluation only; formal qualification held. [Matched model-free result](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md) retains scoped synthetic results and candidate eligibility; actual inference held. Prior grants parked. Index is discovery, not another status or authority ledger.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [C04](./PILOTODIN_C04_ADOPTION_AND_SYMBOLIC_PREPARATION_2026-12-09.md) is adopted; [latest model-free result](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md) explains the current corrective design blocker. This index is discovery, not live status or authority.
 
 ## Active documentation navigation and health
 
@@ -15,7 +15,7 @@ Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → ex
 | Formal progress | [Scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [fixed register](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) |
 | Roadmap | [Functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [consolidation mandate](./PILOTODIN_STRATEGIC_CONSOLIDATION_2026-12-09.md) |
 | Operational continuity | [Live state](../CONTINUATION_STATE.json), [v2 protocol](./continuation/PROTOCOL.md), [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) |
-| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
+| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest focused audit](./PILOTODIN_DOCUMENTATION_AUDIT_ODIN_RECONSTRUCTION_2026-12-09.md), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
 
 ## Current authoritative route, in reading order
 
@@ -25,6 +25,7 @@ Live state only. Retrieve exact active pins and sections; use historical receipt
 
 - [Original master archive receipt and source recovery](./DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint), exact November revision unavailable, no waiver.
 - [Engineering decisions](./ENGINEERING_DECISIONS_CURRENT.md), [session handoff historical index](./SESSION_HANDOFF_CURRENT.md), [active journal compatibility](./ACTIVE_WORK_JOURNAL.md).
+- [Symbolic exploratory result](./PILOTODIN_P4_SYMBOLIC_EXPLORATORY_RESULT_2026-12-09.md), [matched witness proposal](./PILOTODIN_P4_MATCHED_INTELLIGENCE_WITNESS_PROPOSAL_2026-12-09.md), [matched model-free result](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md).
 - [Package C evidence](./PILOTODIN_PACKAGE_C_EVIDENCE_2026-11-24.md), [intelligence evidence](./P4_INTELLIGENCE_WORKSTREAM_CURRENT.md), [M01 macro](./PILOTODIN_P4_MACRO_EXECUTION_AND_M01_ROUTE_2026-12-08.md), [latest semantic comparison](./PILOTODIN_SAI_SEMANTIC_COMPARISON_RESULT_48248840622.md).
 - [C01 initial route audit](./PILOTODIN_C01_CAPABILITY_AUDIT_INITIAL_2026-12-09.md), [dependency dispositions](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md); full historical catalogue at immutable index above. No historical evidence deleted.
 
