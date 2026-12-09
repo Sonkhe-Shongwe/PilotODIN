@@ -1,11 +1,11 @@
 {
-  "operation": "PFC06-WRITE-PRIMITIVE-DIAG-01",
-  "parent": "6f536b52b8946a55246754ca451caf1ffbf80617",
-  "message": "ci: PFC06 bounded worker-exit diagnostic [PFC06-WRITE-PRIMITIVE-DIAG-01]",
-  "source_commit": "8fb0834978b57d9f8cbfd0525b3673d749097483",
-  "source_tree": "e5467016089be194680f4f4d115a9bbcea4c845f",
+  "operation": "PFC06-WRITE-PRIMITIVE-CORR-01",
+  "parent": "87c38471dcac0e62c9f0202564da4c3bea258166",
+  "message": "ci: PFC06 bounded private desktop startup correction [PFC06-WRITE-PRIMITIVE-CORR-01]",
+  "source_commit": "d2737e23737c3fe71456cdcf0a87216dea0fc002",
+  "source_tree": "645def005ced24bc8d86d909ceb56da155ed0a9f",
   "files": {
-    "restricted_write_primitive.py": "a4e2f8c320767b8f98161dbdc4a606c5147ec561",
+    "restricted_write_primitive.py": "ad2219baa37bde7b14b1bd052b04c3df64904e69",
     "receipt_gate.py": "fcff79dff3b866975392d2f942d4f782b3e3bbf2"
   },
   "runner": "windows-2022",
@@ -13,7 +13,7 @@
   "controller_seconds": 150,
   "attempt": 1,
   "permissions": {},
-  "scope": "One bounded diagnostic of observed worker exit evidence loss, unchanged PFC access policy, test expectations, limits and synthetic-only scope. Not causal correction of underlying unknown failure.",
+  "scope": "One causal startup correction for observed DLL initialization failure; newly owned private noninteractive station/desktop only, no shared object ACL changes. Unchanged synthetic filesystem restrictions, grade and limits.",
   "expected": "PFC06_SCOPED_PRIMITIVE_PASS_NOT_PRODUCT_ACCEPTANCE",
-  "native_permission": "OWNER_NEXT_BOUNDED_DIAGNOSTIC"
+  "native_permission": "ONE_EXISTING_CONDITIONAL_CAUSAL_CORRECTION"
 }

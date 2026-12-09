@@ -10,7 +10,7 @@ concurrency:
 jobs:
   pfc06_primitive:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '6f536b52b8946a55246754ca451caf1ffbf80617' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: PFC06 bounded worker-exit diagnostic [PFC06-WRITE-PRIMITIVE-DIAG-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '87c38471dcac0e62c9f0202564da4c3bea258166' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci: PFC06 bounded private desktop startup correction [PFC06-WRITE-PRIMITIVE-CORR-01]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -109,8 +109,9 @@ jobs:
           P, D, H, B, S = C.c_void_p, W.DWORD, W.HANDLE, W.BOOL, C.c_size_t
           A = C.WinDLL('advapi32', use_last_error=True)
           K = C.WinDLL('kernel32', use_last_error=True)
+          U = C.WinDLL('user32', use_last_error=True)
           INVALID = C.c_void_p(-1).value
-          ARM = 'PFC06-WRITE-PRIMITIVE-DIAG-01'
+          ARM = 'PFC06-WRITE-PRIMITIVE-CORR-01'
           DIAG_STAGE = 0
           DATA = b'A' * 16
           MARK = b'PFC06-WORK'
@@ -176,6 +177,105 @@ jobs:
           exit_code = api(K, 'GetExitCodeProcess', B, H, C.POINTER(D))
           drive_type = api(K, 'GetDriveTypeW', W.UINT, W.LPCWSTR)
           volume_info = api(K, 'GetVolumeInformationW', B, W.LPCWSTR, W.LPWSTR, D, C.POINTER(D), C.POINTER(D), C.POINTER(D), W.LPWSTR, D)
+          
+          
+          get_station = api(U, 'GetProcessWindowStation', H)
+          set_station = api(U, 'SetProcessWindowStation', B, H)
+          get_thread_desktop = api(U, 'GetThreadDesktop', H, D)
+          set_thread_desktop = api(U, 'SetThreadDesktop', B, H)
+          thread_id = api(K, 'GetCurrentThreadId', D)
+          create_station = api(U, 'CreateWindowStationW', H, W.LPCWSTR, D, D, P)
+          create_desktop = api(U, 'CreateDesktopW', H, W.LPCWSTR, W.LPCWSTR, P, D, D, P)
+          close_station = api(U, 'CloseWindowStation', B, H)
+          close_desktop = api(U, 'CloseDesktop', B, H)
+          object_info = api(U, 'GetUserObjectInformationW', B, H, C.c_int, P, D, C.POINTER(D))
+          
+          
+          class SecurityAttributes(C.Structure):
+              _fields_ = [('length', D), ('descriptor', P), ('inherit', B)]
+          
+          
+          class UserFlags(C.Structure):
+              _fields_ = [('inherit', B), ('reserved', B), ('flags', D)]
+          
+          
+          def object_name(h):
+              buf = C.create_unicode_buffer(256)
+              size = D()
+              check(object_info(h, 2, buf, C.sizeof(buf), C.byref(size)))
+              return buf.value
+          
+          
+          def station_private(h):
+              flags = UserFlags()
+              size = D()
+              check(object_info(h, 1, C.byref(flags), C.sizeof(flags), C.byref(size)))
+              return not (flags.flags & 1) and not flags.inherit
+          
+          
+          def make_gui_object(kind, name, account, sid):
+              # Rights apply only to freshly created, named, noninteractive objects.
+              # No change to any existing station/desktop or filesystem ACL.
+              rights = '0x000f037f' if kind == 'station' else '0x000f01ff'
+              desc = 'D:P(A;;' + rights + ';;;' + account + ')(A;;' + rights + ';;;SY)(A;;' + rights + ';;;' + sid + ')'
+              sd = P()
+              check(sd_parse(desc, 1, C.byref(sd), None))
+              try:
+                  sa = SecurityAttributes(C.sizeof(SecurityAttributes), sd, False)
+                  C.set_last_error(0)
+                  if kind == 'station':
+                      handle = check(create_station(name, 0, 0x000f037f, C.byref(sa)))
+                  else:
+                      handle = check(create_desktop(name, None, None, 0, 0x000f01ff, C.byref(sa)))
+                  collision = C.get_last_error() == 183
+                  if collision:
+                      check(close_station(handle) if kind == 'station' else close_desktop(handle))
+                      raise RuntimeError('GUI_OBJECT_COLLISION')
+                  return handle
+              finally:
+                  req(not local_free(sd), 'GUI_SD_FREE')
+          
+          
+          class PrivateGui:
+              def __init__(self):
+                  self.station = None
+                  self.desktop = None
+                  self.name = 'PFC06_' + uuid.uuid4().hex
+                  self.original_station = check(get_station())
+                  self.original_desktop = check(get_thread_desktop(thread_id()))
+                  self.restored = False
+          
+              def prepare(self, account, sid):
+                  self.station = make_gui_object('station', self.name, account, sid)
+                  try:
+                      req(object_name(self.station) == self.name and station_private(self.station), 'PRIVATE_STATION_IDENTITY')
+                      check(set_station(self.station))
+                      self.desktop = make_gui_object('desktop', 'PfcWorker', account, sid)
+                      req(object_name(self.desktop) == 'PfcWorker', 'PRIVATE_DESKTOP_IDENTITY')
+                  finally:
+                      check(set_station(self.original_station))
+                      check(set_thread_desktop(self.original_desktop))
+                      self.restored = (get_station() == self.original_station and
+                                       get_thread_desktop(thread_id()) == self.original_desktop)
+                      req(self.restored, 'CONTROLLER_GUI_RESTORE')
+                  return self.name + '\\PfcWorker'
+          
+              def settle(self):
+                  ok = self.restored or (get_station() == self.original_station and
+                                         get_thread_desktop(thread_id()) == self.original_desktop)
+                  if self.desktop:
+                      ok = bool(close_desktop(self.desktop)) and ok
+                  if self.station:
+                      ok = bool(close_station(self.station)) and ok
+                  return ok
+          
+          
+          def verify_worker_gui():
+              expected_name = os.environ.get('PFC06_PRIVATE_STATION', '')
+              req(re.fullmatch(r'PFC06_[0-9a-f]{32}', expected_name), 'WORKER_GUI_NAME')
+              h = check(get_station())
+              req(object_name(h) == expected_name and station_private(h), 'WORKER_STATION')
+              req(object_name(check(get_thread_desktop(thread_id()))) == 'PfcWorker', 'WORKER_DESKTOP')
           
           
           class SIDAttr(C.Structure):
@@ -508,6 +608,8 @@ jobs:
               global DIAG_STAGE
               DIAG_STAGE = 1
               base = runner_temp()
+              DIAG_STAGE = 10
+              verify_worker_gui()
               DIAG_STAGE = 2
               req(root.parent == base and root.name.startswith('pfc06-'), 'WORKER_ROOT')
               no_reparse(root)
@@ -580,7 +682,7 @@ jobs:
                   req(aliases_ok(root, role), 'ALIAS_IDENTITY')
           
           
-          def launch(root, token, job, ctl, inherited):
+          def launch(root, token, job, ctl, inherited, gui_path):
               argv = [sys.executable, '-I', '-B', str(Path(__file__).resolve()), '--worker',
                       'parent', str(root), str(ctl), str(inherited)]
               cmd = C.create_unicode_buffer(subprocess.list2cmdline(argv))
@@ -591,10 +693,12 @@ jobs:
                      'RUNNER_OS': 'Windows', 'GITHUB_ACTIONS': 'true', 'PFC06_ARMED': ARM,
                      'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_ARCH': 'X64',
                      'GITHUB_RUN_ATTEMPT': '1', 'ImageOS': 'win22',
-                     'ImageVersion': os.environ['ImageVersion']}
+                     'ImageVersion': os.environ['ImageVersion'],
+                     'PFC06_PRIVATE_STATION': gui_path.split('\\')[0]}
               block = C.create_unicode_buffer('\0'.join(k + '=' + v for k, v in sorted(env.items())) + '\0\0')
               startup, pi = Startup(), ProcessInfo()
               startup.cb = C.sizeof(startup)
+              startup.desktop = gui_path
               check(spawn_as(token, sys.executable, cmd, None, None, False, 0x08000404,
                              C.cast(block, P), str(work), C.byref(startup), C.byref(pi)))
               try:
@@ -626,6 +730,7 @@ jobs:
               no_reparse(root)
               root_id = identity(root)
               handles, job, pi = [], None, None
+              gui = None
               r = {'witness': {}}
               good = False
               before = None
@@ -656,7 +761,10 @@ jobs:
                   lim = ExtendedLimit()
                   lim.basic.flags, lim.basic.active = 0x2008, 2
                   check(set_job(job, 9, C.byref(lim), C.sizeof(lim)))
-                  pi = launch(root, token, job, os.getpid(), held)
+                  gui = PrivateGui()
+                  gui_path = gui.prepare(account, sid)
+                  print('PFC06_PRIVATE_GUI_ADMITTED', flush=True)
+                  pi = launch(root, token, job, os.getpid(), held, gui_path)
                   handles.extend([pi.process, pi.thread])
                   witness['parent_token'] = token_ok(pi.process, sid, account)
                   req(job_pids(job) == {pi.pid}, 'PARENT_JOB_MEMBERSHIP')
@@ -728,6 +836,10 @@ jobs:
                   for h in reversed(handles):
                       if not close(h):
                           closed = False
+                  if gui:
+                      gui_closed = gui.settle() if settled else False
+                      print('PFC06_PRIVATE_GUI_SETTLED ' + str(gui_closed), flush=True)
+                      closed = closed and gui_closed
                   witness['owned_handles_closed'] = closed
                   witness['owned_scratch_removed'] = False
                   # Fail closed: keep failed/unknown fixture for disposable host destruction.
@@ -765,10 +877,10 @@ jobs:
                   raise SystemExit(1)
           '@
           StageSource 'receipt_gate.py' $gateSource 'fcff79dff3b866975392d2f942d4f782b3e3bbf2'
-          StageSource 'restricted_write_primitive.py' $runnerSource 'a4e2f8c320767b8f98161dbdc4a606c5147ec561'
+          StageSource 'restricted_write_primitive.py' $runnerSource 'ad2219baa37bde7b14b1bd052b04c3df64904e69'
           & $py -I -B -c "import ast,pathlib,sys; root=pathlib.Path(sys.argv[1]); [ast.parse((root/n).read_text(encoding='utf-8'),filename=n) for n in ('receipt_gate.py','restricted_write_primitive.py')]" $stage
           Need ($LASTEXITCODE -eq 0) 'SOURCE_SYNTAX'
-          $env:PFC06_ARMED = 'PFC06-WRITE-PRIMITIVE-DIAG-01'
+          $env:PFC06_ARMED = 'PFC06-WRITE-PRIMITIVE-CORR-01'
           $stdout = Join-Path $stage 'stdout.txt'
           $stderr = Join-Path $stage 'stderr.txt'
           $script = Join-Path $stage 'restricted_write_primitive.py'
