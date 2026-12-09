@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-CLOSURE-FIRST-RESUMPTION-20261209",
-    "parent_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
-    "previous_snapshot_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+    "operation_id": "P4-G2-FEASIBILITY-FINAL-DISPOSITION-20261209",
+    "parent_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
+    "previous_snapshot_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
     "state": "RECONCILED",
-    "scope": "Owner closure-first resumption, Qwen parked, independent closure blockers retained."
+    "scope": "G2 feasibility review terminal no-go and A1 governance correction; no product changes."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -391,16 +391,29 @@
   "task": {
     "id": "P4-M03-INDEPENDENT-CLOSURE-20261209",
     "status": "BLOCKED",
-    "scope": "Owner resumed packages06–10 under bounded existing R0 engineering authority; target06 filesystem methodology, independent08 network methodology; 07/09/10 dependent on qualified method/kit and applicable exact restricted authority.",
-    "blocker": "G2 B05/B07 authentic issuing handle and physical target unresolved; 06.1 lifetime incomplete. 08 controlled dual-stack/QUIC/delegated DNS and independently attributed calibrated coverage unavailable; cached NAT peer IPv4 scope only. 07 production kit guards blocked; 10 separate owner-device authority required.",
+    "scope": "Closure-first Packages06–10 resumed; G2 A1 operation-level evidence principle already adopted 5 December; current finite feasibility review reconfirms no admitted complete observer. No repeated review or execution without material reentry evidence.",
+    "blocker": "06 all B01–B11 outcomes remain incomplete; no independently qualified operation-level observer with original writer attribution for delayed/shared mapped writes, physical identity, calibrated whole-stream loss/coverage and admissible R0 deployment. 07 production kit blocked; 08 dual-stack/QUIC/delegated DNS and independent coverage route unqualified; 10 credible interval and separate device authority missing.",
     "next_action_kind": "OWNER_DECISION",
-    "next_action": "Choose whether to adopt bounded feasibility/design review of the already proposed equivalent independent operation-level physical-file-object G2 method (no driver or native execution; unchanged acceptance outcomes). Otherwise retain literal original-HANDLE criterion and stop that lane. Continue 08 only on materially supported complete private peer/coverage route under exact restricted admission, no repeat B0/B1 or NAT-only runs.",
+    "next_action": "Stop repeated preparation. Material reentry only on a genuinely supported complete observer/peer/kit route under existing criteria, or separate explicit owner acceptance-outcome impact decision. A1 principle already adopted; do not request it again. No safe currently admitted execution identified. Preserve all safeguards and prior failures; no automatic acceptance or phase advance.",
     "after": [
       "06.1–06.4 actual qualified methodology; 07 production journey/filesystem acceptance only with exact kit and native authority.",
       "08.1–08.4 independent Windows method; 09 actual enforcement/N12 only with exact approved production route.",
       "10 prospective original preservation requires complete credible interval and distinct owner-device authority. Qwen/03–05 parked, 11–12 not activated."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
+        "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
+      },
+      {
+        "path": "docs/PILOTODIN_ACCEPTANCE_METHOD_RATIONALISATION_2026-12-05.md",
+        "blob_sha": "4123edb3ddc292367e293d84d2ce91c852fb4d93"
+      },
+      {
+        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+        "blob_sha": "949dcfc68bcd8646b27c1890760a86f45a567a75",
+        "anchor": "5-december-2026--owner-adopts-acceptance-contract-reforms"
+      },
       {
         "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
         "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
@@ -810,7 +823,7 @@
         "end_line": 2140
       },
       "current_scope": "Project-wide hold except Packages06–10 ordinary bounded read-only/source/synthetic engineering, tests, causal corrections and evidence review within existing R0 safeguards and applicable exact restricted authority. Qwen and M01 parked; no blanket native/acquisition/evidence-method/OS/security/owner-device/promotion/phase/installer/release permission. No replay.",
-      "current_disposition": "Owner-adopted closure-first resumption; 06 first and independent08. Structural and admission blockers retained; current task blocked pending material method/peer decision. Prior Qwen conditional grant parked unissued/unconsumed."
+      "current_disposition": "Closure-first scope remains resumed; G2 A1 principle already adopted; complete observer feasibility NO-GO reconfirmed, independent network and production blockers unchanged; no repeat review or speculative execution; Qwen parked."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -4948,13 +4961,34 @@
         "json_pointer": "/task/read"
       },
       "filesystem": {
-        "status": "BLOCKED_METHOD",
+        "status": "FINITE_REVIEW_COMPLETE_NO_GO",
         "blockers": [
           "B05",
           "B07"
         ],
         "next_checkpoint": "06.1",
-        "previous_evidence": "53fc2ecfe5381d06bbaf4e14db51f995afa80ac2"
+        "previous_evidence": "53fc2ecfe5381d06bbaf4e14db51f995afa80ac2",
+        "a1_status": "ADOPTED_IN_PRINCIPLE_2026_12_05_NO_INSTRUMENT_ADMITTED",
+        "a1_receipt": {
+          "path": "docs/PILOTODIN_ACCEPTANCE_METHOD_RATIONALISATION_2026-12-05.md",
+          "blob_sha": "4123edb3ddc292367e293d84d2ce91c852fb4d93"
+        },
+        "a1_adoption": {
+          "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+          "blob_sha": "949dcfc68bcd8646b27c1890760a86f45a567a75",
+          "anchor": "5-december-2026--owner-adopts-acceptance-contract-reforms"
+        },
+        "historical_no_go": {
+          "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+          "blob_sha": "a3f71ee409da0b28cbe5b4620d5cfca48dbcccdd",
+          "anchor": "27-november--g2-equivalent-evidence-feasibility-and-design-disposition"
+        },
+        "latest_receipt": {
+          "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
+          "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
+        },
+        "material_breakthrough": false,
+        "repeat_review_forbidden": true
       },
       "network": {
         "status": "BLOCKED_PEER_AND_COVERAGE",
@@ -4969,26 +5003,26 @@
     }
   },
   "operation": {
-    "id": "P4-CLOSURE-FIRST-RESUMPTION-20261209",
+    "id": "P4-G2-FEASIBILITY-FINAL-DISPOSITION-20261209",
     "state": "RECONCILED",
-    "starting_sha": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+    "starting_sha": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Owner adoption and exact evidence/guard reconciliation across Packages06–10; no execution or method change",
+    "scope": "Bounded G2 feasibility review and reconciliation of prior A1 adoption, no execution or new method",
     "authority_ref": {
       "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
       "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
     },
-    "outcome": "RESUMPTION_ADOPTED_M03_FOCUS_METHOD_AND_PEER_BLOCKERS_RETAINED",
+    "outcome": "A1_ALREADY_ADOPTED_NO_QUALIFIED_OBSERVER_NO_GO_RECONFIRMED",
     "receipt": {
-      "path": "docs/PILOTODIN_P4_CLOSURE_FIRST_RESUMPTION_2026-12-09.md",
-      "blob_sha": "59ed9f501c3553ac77a8e0a0b55c2c93681d23bd"
+      "path": "docs/PILOTODIN_P4_G2_FEASIBILITY_FINAL_DISPOSITION_2026-12-09.md",
+      "blob_sha": "3e073bf65731da05bb12a414af4ef46ac01c9779"
     },
     "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "d19e49369447e6e6c4e72aa277fe00a325b3b736",
+      "commit": "d3cf86b78711c446af9cbd8bd51e0a8036ee2802",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "da54b682cb65000b576c1123feb33a0a5183ceb0",
+      "blob_sha": "6e66e94073c7174ea62677fe35841c2f4e6d8ee9",
       "json_pointer": "/operation"
     }
   },
