@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "PFC06-WRITE-PRIMITIVE-01",
-    "parent_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
-    "previous_snapshot_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
-    "state": "RECONCILED",
-    "scope": "Actual native failure and evidence limits retained; correction not spent."
+    "operation_id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+    "parent_sha": "1553760d6c44c233b565b25d4f80e4815c401974",
+    "previous_snapshot_sha": "1553760d6c44c233b565b25d4f80e4815c401974",
+    "state": "ISSUED",
+    "scope": "One-use diagnostic write-ahead."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -398,17 +398,21 @@
   },
   "task": {
     "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
-    "status": "BLOCKED",
-    "scope": "PFC06 first actual native attempt reconciled; host and parent token established, calibration19/19, restricted results absent. Conditional causal correction unconsumed; no supported underlying cause.",
-    "blocker": "PARENT_EXITED_EARLY, root cause unknown; no parent/child result and incomplete scratch settlement. Test harness discarded exit/stage evidence. No full product role qualification or kit.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Do not replay original native operation. Existing one causal correction remains conditional on specific evidenced underlying cause; no cause currently established. If owner explicitly permits a bounded diagnostic correcting the observed exit/stage evidence-loss defect, bind exact detached revision and one fresh public Windows job; retain all restrictions and failure grades. Otherwise stop until material new evidence. No new generic feasibility review.",
+    "status": "IN_PROGRESS",
+    "scope": "One owner-authorised bounded diagnostic correcting evidence loss; no change to access policy.",
+    "blocker": "Diagnostic result pending.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile exact diagnostic issuance and actual job, no replay.",
     "after": [
       "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
       "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
       "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+        "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+      },
       {
         "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
         "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
@@ -5218,31 +5222,58 @@
             "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
             "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
           }
+        },
+        "diagnostic": {
+          "status": "ISSUANCE_PENDING_RECONCILIATION",
+          "id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+          "qa": {
+            "sha": "8fb0834978b57d9f8cbfd0525b3673d749097483",
+            "tree": "e5467016089be194680f4f4d115a9bbcea4c845f",
+            "scope": "PFC06 bounded diagnostic evidence-only runner revision",
+            "receipt": {
+              "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+              "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+            }
+          },
+          "control": {
+            "sha": "87c38471dcac0e62c9f0202564da4c3bea258166",
+            "tree": "d07518f79cc70713c4d7949efb5c33aadfd230b8",
+            "scope": "PFC06 bounded diagnostic exact control",
+            "receipt": {
+              "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+              "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+            }
+          },
+          "control_parent": "6f536b52b8946a55246754ca451caf1ffbf80617",
+          "runner_blob": "a4e2f8c320767b8f98161dbdc4a606c5147ec561",
+          "gate_blob": "fcff79dff3b866975392d2f942d4f782b3e3bbf2",
+          "workflow_blob": "446e32fcb53ed61bcffdb8f72cca7b326e68997a",
+          "request_blob": "a7ff82d235541f956e41828052de3dfe6ceb5b07",
+          "authority": {
+            "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+            "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+          }
         }
       }
     }
   },
   "operation": {
-    "id": "PFC06-WRITE-PRIMITIVE-01",
-    "state": "RECONCILED",
-    "starting_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
+    "id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+    "state": "ISSUED",
+    "starting_sha": "1553760d6c44c233b565b25d4f80e4815c401974",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Exact one-use native primitive, actual failure and terminal provider reconciliation; incomplete semantic cleanup",
+    "scope": "Exact diagnostic write-ahead",
     "authority_ref": {
-      "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
-      "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+      "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+      "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
     },
-    "outcome": "FAIL_PARENT_EXITED_EARLY_CALIBRATION_PASS_PARENT_TOKEN_VERIFIED_NO_RESTRICTED_RESULTS",
-    "receipt": {
-      "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
-      "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
-    },
-    "reconcile_before_retry": false,
+    "control_sha": "87c38471dcac0e62c9f0202564da4c3bea258166",
+    "reconcile_before_retry": true,
     "no_replay": true,
     "previous_operation": {
-      "commit": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
+      "commit": "1553760d6c44c233b565b25d4f80e4815c401974",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "789e3096e7169f6083b055886e0db907f9a2b8cb",
+      "blob_sha": "2bad4f4b84605e9c87b9f13686365b9a283b9751",
       "json_pointer": "/operation"
     }
   },
@@ -5260,6 +5291,17 @@
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
         },
         "reconcile_before_retry": false
+      },
+      {
+        "id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+        "state": "ISSUED",
+        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+        "scope": "Exact one-use PFC06 diagnostic control 87c38471dcac0e62c9f0202564da4c3bea258166",
+        "owner_authority_ref": {
+          "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+          "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+        },
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 227,
@@ -6205,7 +6247,20 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
+      "state": "ISSUED",
+      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+      "control_sha": "87c38471dcac0e62c9f0202564da4c3bea258166",
+      "reconcile_before_retry": true,
+      "scope": "PFC06 diagnostic issuance",
+      "authority_ref": {
+        "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+        "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+      }
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -7468,6 +7523,24 @@
         "receipt": {
           "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
           "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+        }
+      },
+      {
+        "sha": "8fb0834978b57d9f8cbfd0525b3673d749097483",
+        "tree": "e5467016089be194680f4f4d115a9bbcea4c845f",
+        "scope": "PFC06 bounded diagnostic evidence-only runner revision",
+        "receipt": {
+          "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+          "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+        }
+      },
+      {
+        "sha": "87c38471dcac0e62c9f0202564da4c3bea258166",
+        "tree": "d07518f79cc70713c4d7949efb5c33aadfd230b8",
+        "scope": "PFC06 bounded diagnostic exact control",
+        "receipt": {
+          "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
+          "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
         }
       }
     ]
