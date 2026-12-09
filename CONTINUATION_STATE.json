@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
-    "parent_sha": "ba231ebbe3fe2b44b6f95a349863acf93e747a0b",
-    "previous_snapshot_sha": "ba231ebbe3fe2b44b6f95a349863acf93e747a0b",
-    "state": "RECONCILED",
-    "scope": "Diagnostic reconciled, no formal credit."
+    "operation_id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+    "parent_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
+    "previous_snapshot_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
+    "state": "ISSUED",
+    "scope": "One-use correction write-ahead."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -398,17 +398,21 @@
   },
   "task": {
     "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
-    "status": "BLOCKED",
-    "scope": "Native diagnostic terminal failure, actual DLL initialization failure; targeted private desktop launch correction candidate under prior one-correction grant.",
-    "blocker": "Restricted process DLL initialization failed, exact DLL unknown. No explicit private desktop/station admission; no restricted access matrix or full settlement.",
-    "next_action_kind": "PREPARE",
-    "next_action": "Prepare one evidence-supported private noninteractive station/desktop startup correction under existing conditional grant, only newly owned objects, no shared ACL/host changes, unchanged protection and grading. Bind exact operation, write ahead, verify actual result once; stop on failure.",
+    "status": "IN_PROGRESS",
+    "scope": "One remaining evidence-supported PFC06 startup correction; native issuance reconciliation.",
+    "blocker": "Native correction result pending.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Reconcile exact correction activation and actual job; no replay.",
     "after": [
       "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
       "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
       "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+        "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+      },
       {
         "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_RESULT_48381946811.md",
         "blob_sha": "7fd991886ce89c69a72d2f8e57145c84e8ba2e19"
@@ -5168,7 +5172,7 @@
         "causal_correction_limit": 1,
         "first_execution_consumed": true,
         "causal_correction_consumed": false,
-        "causal_correction_status": "UNCONSUMED_EVIDENCE_SUPPORTED_LAUNCH_CONTRACT_GAP",
+        "causal_correction_status": "RESERVED_ISSUANCE_PENDING",
         "actual_result": {
           "run_id": 48378334187,
           "job_id": 148569128266,
@@ -5313,31 +5317,58 @@
               "blob_sha": "7fd991886ce89c69a72d2f8e57145c84e8ba2e19"
             }
           }
+        },
+        "correction": {
+          "status": "ISSUANCE_PENDING_RECONCILIATION",
+          "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+          "qa": {
+            "sha": "d2737e23737c3fe71456cdcf0a87216dea0fc002",
+            "tree": "645def005ced24bc8d86d909ceb56da155ed0a9f",
+            "scope": "One private noninteractive desktop startup correction",
+            "receipt": {
+              "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+              "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+            }
+          },
+          "control": {
+            "sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
+            "tree": "597515f7d5559595bc0c2131e1d91e22a60097fb",
+            "scope": "Exact one-use remaining startup correction control",
+            "receipt": {
+              "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+              "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+            }
+          },
+          "control_parent": "87c38471dcac0e62c9f0202564da4c3bea258166",
+          "runner_blob": "ad2219baa37bde7b14b1bd052b04c3df64904e69",
+          "gate_blob": "fcff79dff3b866975392d2f942d4f782b3e3bbf2",
+          "workflow_blob": "9ec9513c175158fb05d1056695c3198d9e612909",
+          "request_blob": "128218fad6bc719e98a037748e84dd71cd08f634",
+          "authority": {
+            "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+            "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+          }
         }
       }
     }
   },
   "operation": {
-    "id": "PFC06-WRITE-PRIMITIVE-DIAG-01",
-    "state": "RECONCILED",
-    "starting_sha": "ba231ebbe3fe2b44b6f95a349863acf93e747a0b",
+    "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+    "state": "ISSUED",
+    "starting_sha": "c3e809d0b294cf6ed930ac29751212555999d8c6",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "One-use diagnostic actual DLL init failure",
+    "scope": "Exact remaining correction write-ahead",
     "authority_ref": {
-      "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
-      "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+      "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+      "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
     },
-    "outcome": "DIAGNOSTIC_EVIDENCE_RECOVERED_NATIVE_FAILURE",
-    "receipt": {
-      "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_RESULT_48381946811.md",
-      "blob_sha": "7fd991886ce89c69a72d2f8e57145c84e8ba2e19"
-    },
-    "reconcile_before_retry": false,
+    "control_sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
+    "reconcile_before_retry": true,
     "no_replay": true,
     "previous_operation": {
-      "commit": "ba231ebbe3fe2b44b6f95a349863acf93e747a0b",
+      "commit": "c3e809d0b294cf6ed930ac29751212555999d8c6",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "3bb623bb46c5dac8492c949981a45365a5c06ad1",
+      "blob_sha": "bf7b2646721dd31c5557232f4e26b1c0ec16007e",
       "json_pointer": "/operation"
     }
   },
@@ -5355,6 +5386,17 @@
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
         },
         "reconcile_before_retry": false
+      },
+      {
+        "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+        "state": "ISSUED",
+        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+        "scope": "One remaining PFC06 private desktop correction exact 9f13f5ade2bcde55a522b26a324a0a22215d6599",
+        "owner_authority_ref": {
+          "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+          "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+        },
+        "reconcile_before_retry": true
       }
     ],
     "consumed_disarmed_count": 228,
@@ -6318,7 +6360,20 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "PFC06-WRITE-PRIMITIVE-CORR-01",
+      "state": "ISSUED",
+      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+      "control_sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
+      "reconcile_before_retry": true,
+      "scope": "PFC06 correction issuance",
+      "authority_ref": {
+        "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+        "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+      }
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -7599,6 +7654,24 @@
         "receipt": {
           "path": "docs/PILOTODIN_PFC06_DIAGNOSTIC_AUTHORITY_2026-12-09.md",
           "blob_sha": "0c2a6d97dc076c670a2f17eca13c5c14148b291f"
+        }
+      },
+      {
+        "sha": "d2737e23737c3fe71456cdcf0a87216dea0fc002",
+        "tree": "645def005ced24bc8d86d909ceb56da155ed0a9f",
+        "scope": "One private noninteractive desktop startup correction",
+        "receipt": {
+          "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+          "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
+        }
+      },
+      {
+        "sha": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
+        "tree": "597515f7d5559595bc0c2131e1d91e22a60097fb",
+        "scope": "Exact one-use remaining startup correction control",
+        "receipt": {
+          "path": "docs/PILOTODIN_PFC06_STARTUP_CORRECTION_BINDING_2026-12-09.md",
+          "blob_sha": "47688468d0d839ccacaf8ae6d754d0815c3b7074"
         }
       }
     ]
