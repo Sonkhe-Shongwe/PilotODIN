@@ -1,12 +1,10 @@
 {
-  "operation_id": "P4-SAI-LINUX-EXPLORATORY-R2-20261209",
-  "development_head": "65b00b2a0ebba4ea9e644618ae7333af89e55906",
-  "control_parent": "1676eb9813e77da4c2d1298f920c7b94aabe88e8",
-  "source_candidate": "d373e794c9c1aff83ad34c11a4131da837584899",
-  "source_candidate_tree": "82cb8b9cad96918b4e5e328d41bdc653978db4f6",
-  "scope": "Linux public hosted development feasibility only; same 12 request identities, exact model/source/overlay/scorers, official alternative client; no Windows or formal acceptance",
-  "prior_run": 48126503306,
-  "prior_recovery": 48129314522,
+  "operation_id": "P4-SAI-NATIVE-GRAMMAR-20261209",
+  "development_head": "397202b17e08a3695558ac030904cb7136ef057c",
+  "control_parent": "d88c3715c5388a923cc0b7c6a92f163641995238",
+  "source_candidate": "0255322f0ea393236f5677753fd3f6a0bf034ea9",
+  "source_candidate_tree": "de03c0cf9f3107ae55ff95c7a568d73e7a624310",
+  "scope": "Model-free native grammar parser/mask/acceptance controls using pinned upstream harness; actual S1 source request seam with synthetic render receipt; static server field mapping only",
   "source_inputs": [
     {
       "path": "p03-source/planner_context_contract.py",
@@ -25,173 +23,36 @@
       "sha": "c29a0125da8f7564113366be3b75bd481aaaab0e"
     },
     {
-      "path": "p03-source/liquid_harness.py",
-      "sha": "821cd3e0ca5655ea90e423a2b4681420b72871b4"
-    },
-    {
-      "path": "p03-source/dla_v2_contract.py",
-      "sha": "696dc59e4a03b300edbbfbd9814dec4e12223409"
-    },
-    {
-      "path": "p03-source/dla_stage1_contract.py",
-      "sha": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
-    },
-    {
-      "path": "p03-source/offline_analytics_cases.py",
-      "sha": "4b2e3e7a2733b60506df5f2d252506e9eafd400f"
-    },
-    {
-      "path": "p03-source/build_input_preflight.py",
-      "sha": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
-    },
-    {
-      "path": "p03-source/compact_variant_r2.py",
-      "sha": "d66ca824c7790342e4b03e5fba442e5d191f04ce"
-    },
-    {
-      "path": "p03-source/semantic_guard.py",
-      "sha": "4eae066438d4068e74d1a1f7a135e49e031c40a2"
-    },
-    {
-      "path": "p03-source/fixture_subset.json",
-      "sha": "ba103a92b594ceeafe7a9d392f2dd63dec0e2cfd"
-    },
-    {
-      "path": "host-controller.py",
-      "sha": "fd6bd9d84baa4e6aa1781d0d12d76ab492a1fccb"
-    },
-    {
-      "path": "frozen-reference.json",
-      "sha": "a371ebe35689bb07eb618c6e754cd57add39d292"
-    },
-    {
-      "path": "linux_bridge.py",
-      "sha": "1260b6c3caac95a4432116d7c777a6faf4dc5b14"
-    },
-    {
-      "path": "offline_build_and_compare.sh",
-      "sha": "05c8f5e039ef1773aae87d347de271b6f7e0bf9a"
-    },
-    {
       "path": "overlay.patch",
       "sha": "8905b1a233cbd01cd31bec30b39e67cc09c49a71"
     },
     {
-      "path": "test_linux_bridge_http.py",
-      "sha": "67a89e5973eedb55c84911777c1d2407e9b1e902"
+      "path": "constrained_planning.py",
+      "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
     }
   ],
-  "model": {
-    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
-    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
-    "bytes": 1282439264
+  "upstream": {
+    "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "tree": "d3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7",
+    "harness": "ec2b1b784c1f93487e0b3b4cbed1260c5ac8101f"
+  },
+  "controls": {
+    "positive": 14,
+    "negative": 20,
+    "groups": 3
   },
   "limits": {
     "runner": "ubuntu-24.04",
     "job_minutes": 30,
-    "internal_seconds": 1440,
+    "execution_seconds": 1380,
     "settlement_reserve": 60,
-    "acquisition_seconds": 360,
-    "rights_seconds": 60,
-    "tool_install_seconds": 120,
     "source_fetch_seconds": 240,
-    "generation": 12,
-    "hard_generation_seconds": 60,
-    "context": 2048,
-    "prompt": 1920,
-    "output": 128,
-    "threads": [
-      2,
-      2
-    ],
+    "threads": 2,
     "minimum_available": 2147483648,
-    "bridge_requests": 160,
-    "reference_requests": 34,
-    "heldout": 0,
+    "model_acquisition": 0,
+    "generation": 0,
     "paid": false,
     "persistent_cache": false
   },
-  "method": "Official PyPI wheels huggingface-hub 2.6.0 and hf-xet 1.8.0, exact public metadata and content identity, scratch-only; normal trust and client internal chunk mechanism, one invocation no outer retry. Exact source build in isolated temporary network namespace, unprivileged compiler/model, no Docker.",
-  "request_manifest": [
-    {
-      "case": "C01-A",
-      "arm": "baseline",
-      "requestSha": "df71f23941487304bfcf003d08783236310842fc61c892efaeb901c6cab66878",
-      "requestBytes": 1908
-    },
-    {
-      "case": "C01-A",
-      "arm": "variant",
-      "requestSha": "ec62d00a1fc73dfe3ab93e2b3e2d4d96b29138dcff7997172b39d04996111784",
-      "requestBytes": 1632
-    },
-    {
-      "case": "C02-B",
-      "arm": "variant",
-      "requestSha": "1b4ccfd296274c2162af978095ba040fe5b9349b93f4263d7e80b2da3d0a4690",
-      "requestBytes": 1652
-    },
-    {
-      "case": "C02-B",
-      "arm": "baseline",
-      "requestSha": "3cfba19b7431961c210715b2828d4b7d751a27a67aefa00cba50046d550f6b07",
-      "requestBytes": 1898
-    },
-    {
-      "case": "C03-A",
-      "arm": "baseline",
-      "requestSha": "b46170a31f9c6ba5bd6fbe6137e084181414c41cd91d03e14b1f3f67f4dd51b4",
-      "requestBytes": 1903
-    },
-    {
-      "case": "C03-A",
-      "arm": "variant",
-      "requestSha": "c0815d1e9615df54dc66999511b6666df12ee25534c98bda408ff44d542ad751",
-      "requestBytes": 1571
-    },
-    {
-      "case": "C05-A",
-      "arm": "variant",
-      "requestSha": "0978793745d2af5259ac141c5ab78b3e587ff7f89a11ed57f4863a6f1c4875d4",
-      "requestBytes": 1521
-    },
-    {
-      "case": "C05-A",
-      "arm": "baseline",
-      "requestSha": "596fcfce4a9c7630ea686f43e9018e231ac9beaf71f5380363a77796f0c020f3",
-      "requestBytes": 1909
-    },
-    {
-      "case": "C06-A",
-      "arm": "baseline",
-      "requestSha": "cb056e21ba05e13f043f3b2fd81c3a8ecf2df886069986348e6f6fc8aa71d617",
-      "requestBytes": 2117
-    },
-    {
-      "case": "C06-A",
-      "arm": "variant",
-      "requestSha": "55a561aeeb1d0534b8081fc2ecd8e628bf4e67b4c86b7207aad2549918f93832",
-      "requestBytes": 1917
-    },
-    {
-      "case": "C12-B",
-      "arm": "variant",
-      "requestSha": "242337d8a448804e3d730dad0ba65b88a67240a0c649f784494b856d7fb69056",
-      "requestBytes": 1795
-    },
-    {
-      "case": "C12-B",
-      "arm": "baseline",
-      "requestSha": "3e9b0ed44020eef54adb70abbcf9ef3b88f91c8a07fa049e32530e70246d63d6",
-      "requestBytes": 1987
-    }
-  ],
-  "comparison": "same controller, original exposed exact field + S1 validator, no expected-answer guard or tools, no formal gate credit",
-  "windows_acceptance": false,
-  "prior_linux_run": 48132762089,
-  "mock_preflight": {
-    "before_acquisition": true,
-    "checks": 7,
-    "blob": "67a89e5973eedb55c84911777c1d2407e9b1e902"
-  }
+  "acceptance_credit": 0
 }
