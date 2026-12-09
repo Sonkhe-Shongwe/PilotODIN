@@ -1,10 +1,10 @@
 {
-  "operation_id": "P4-SAI-NATIVE-GRAMMAR-R2-20261209",
-  "development_head": "7c18bd73a8f69cc109d1c51ff069d6fddf85a3d9",
-  "control_parent": "e2e981cd1fb7ea19bf8d1bb0d9838f8adb4471cf",
-  "source_candidate": "dcec63751544c5f54e9be9e3876b09827ff71a55",
-  "source_candidate_tree": "ae903e0981de93f3f82b0fd0fb93054ff78144ee",
-  "scope": "Model-free native grammar parser/mask/acceptance controls using pinned upstream harness; actual S1 source request seam with synthetic render receipt; static server field mapping only; corrected common_json driver and exact compiler syntax-only preflight",
+  "operation_id": "P4-SAI-PAIRED-CONSTRAINED-20261209",
+  "development_head": "b6199c2f4e9bf154b833e614913a0488fbd1b787",
+  "control_parent": "02f6c85b8f34e70a704bc4000925363610b5897b",
+  "source_candidate": "b0e445934c1f157a3c346c8b45ca60d6779e6c05",
+  "source_candidate_tree": "f17c0095ab2385424a412cd246d831f4a5924c53",
+  "scope": "Six frozen disjoint development pairs, exact original baseline versus same full context native constrained grammar, only after actual S1 source and native compile before model acquisition and all-arm actual rendering/token admission. No labels on runner.",
   "source_inputs": [
     {
       "path": "p03-source/planner_context_contract.py",
@@ -23,43 +23,84 @@
       "sha": "c29a0125da8f7564113366be3b75bd481aaaab0e"
     },
     {
+      "path": "frozen-reference.json",
+      "sha": "a371ebe35689bb07eb618c6e754cd57add39d292"
+    },
+    {
+      "path": "linux_bridge.py",
+      "sha": "1260b6c3caac95a4432116d7c777a6faf4dc5b14"
+    },
+    {
+      "path": "offline_build_and_compare.sh",
+      "sha": "05c8f5e039ef1773aae87d347de271b6f7e0bf9a"
+    },
+    {
       "path": "overlay.patch",
       "sha": "8905b1a233cbd01cd31bec30b39e67cc09c49a71"
     },
     {
-      "path": "constrained_planning.py",
-      "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
+      "path": "test_linux_bridge_http.py",
+      "sha": "67a89e5973eedb55c84911777c1d2407e9b1e902"
     },
     {
-      "path": "driver.cpp",
-      "sha": "60a5e839b8fc0b4d1c565660c3e64c91a7b513f8"
+      "path": "host-controller.py",
+      "sha": "ba3a4a2f0b3290fef73fcddd5afe5ea0bb998db3"
+    },
+    {
+      "path": "p03-source/paired_contract.py",
+      "sha": "73bf184a98e7b4777380e734a2732b33fb3f08d4"
+    },
+    {
+      "path": "p03-source/inputs.json",
+      "sha": "c53294e85924b52a510e44c0f912eb474cc102d5"
+    },
+    {
+      "path": "p03-source/request_manifest.json",
+      "sha": "49d96b8908dc504ded71ccd298643b345571a5fa"
+    },
+    {
+      "path": "p03-source/constrained_planning.py",
+      "sha": "52e62a78b54b35b6dcfacbc8567f93f720b72a47"
     }
   ],
-  "upstream": {
+  "evaluator": {
+    "staged": false,
+    "oracle": "3811b8be8519683432a16261c4d56f8b0c6eefef",
+    "scorer": "a7bd727f511713645c5c7692370ef2d99fed01bd"
+  },
+  "runtime": {
     "revision": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
     "tree": "d3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7",
-    "harness": "ec2b1b784c1f93487e0b3b4cbed1260c5ac8101f",
-    "json_header": "95b6d6f212e533fc83072b0c8f40120b36c33eef",
-    "json_implementation": "37713cef29e78833fd09cfff607cc83b3eb871c6"
+    "options": 39
   },
-  "controls": {
-    "positive": 14,
-    "negative": 20,
-    "groups": 3
+  "model": {
+    "repo": "ggml-org/Qwen3-1.7B-GGUF",
+    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+    "file": "Qwen3-1.7B-Q4_K_M.gguf",
+    "bytes": 1282439264,
+    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+    "rights_sha256": "88dcfc58886877ec8af9b8352fce0fd73991de7b8e01588ee0fafd389e53cfff",
+    "hub": "2.6.0",
+    "xet": "1.8.0"
   },
   "limits": {
     "runner": "ubuntu-24.04",
     "job_minutes": 30,
     "execution_seconds": 1380,
     "settlement_reserve": 60,
-    "source_fetch_seconds": 240,
     "threads": 2,
+    "context": 2048,
+    "prompt": 1920,
+    "output": 128,
+    "request_bytes": 4096,
     "minimum_available": 2147483648,
-    "model_acquisition": 0,
-    "generation": 0,
+    "generations": 12,
+    "reference_calls": 34,
+    "comparison_calls_expected": 61,
+    "bridge_ceiling": 160,
+    "http_seconds": 60,
     "paid": false,
-    "persistent_cache": false,
-    "driver_preflight_seconds": 90
+    "persistent_cache": false
   },
   "acceptance_credit": 0
 }
