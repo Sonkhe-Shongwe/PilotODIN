@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "PFC06-WRITE-PRIMITIVE-01",
-    "parent_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
-    "previous_snapshot_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
-    "state": "ISSUED",
-    "scope": "Write-ahead exact one-use native operation."
+    "parent_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
+    "previous_snapshot_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
+    "state": "RECONCILED",
+    "scope": "Actual native failure and evidence limits retained; correction not spent."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -398,17 +398,21 @@
   },
   "task": {
     "id": "P4-PFC06-RESTRICTED-WRITE-PRIMITIVE-20261209",
-    "status": "IN_PROGRESS",
-    "scope": "Exact owner-authorised PFC06 one bounded native operation; write-ahead issuance reconciliation.",
-    "blocker": "Actual run and semantic settlement pending.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Check control parent/candidate and actual run; issue only exact authorised candidate once if parent remains and no prior run, then reconcile. No replay.",
+    "status": "BLOCKED",
+    "scope": "PFC06 first actual native attempt reconciled; host and parent token established, calibration19/19, restricted results absent. Conditional causal correction unconsumed; no supported underlying cause.",
+    "blocker": "PARENT_EXITED_EARLY, root cause unknown; no parent/child result and incomplete scratch settlement. Test harness discarded exit/stage evidence. No full product role qualification or kit.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Do not replay original native operation. Existing one causal correction remains conditional on specific evidenced underlying cause; no cause currently established. If owner explicitly permits a bounded diagnostic correcting the observed exit/stage evidence-loss defect, bind exact detached revision and one fresh public Windows job; retain all restrictions and failure grades. Otherwise stop until material new evidence. No new generic feasibility review.",
     "after": [
       "06.1–06.4 actual complete scoped prevention method and role coverage; primitive alone insufficient.",
       "07 actual production-equivalent safety journey after exact kit/admission; 08/09 independent revised offline/IPC route as feasible.",
       "10 actual separately authorised original-tree protection and endpoints; no automatic R06.1 exception; PFC-D unchanged."
     ],
     "read": [
+      {
+        "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
+        "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
+      },
       {
         "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
         "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
@@ -855,7 +859,7 @@
         "end_line": 2140
       },
       "current_scope": "Project-wide hold except Packages06–10 bounded ordinary preparation and testing within applicable existing authority and owner-adopted PFC-A–C prospective outcomes/mapping. First native primitive unissued and requires distinct exact approval. No blanket native/acquisition/OS/security/owner-device/promotion/phase/installer/release authority. Qwen and M01 parked, no replay. Exact PFC06 one-use native grant and one evidence-supported causal correction only.",
-      "current_disposition": "PFC adopted and exact bounded primitive prepared, no native activation; original full-stream G2 and connected NI-B failures preserved at historical scope; production kit and actual role/physical/device acceptance open."
+      "current_disposition": "PFC06 exact first native execution consumed and terminally reconciled FAILURE; conditional causal correction remains unconsumed, no blind replay. No complete settlement claim. PFC-A–C adopted, PFC-D unchanged."
     },
     "package_d_preparation": {
       "status": "REVIEW_COMPLETE_BLOCKED",
@@ -5019,7 +5023,7 @@
         "json_pointer": "/task/read"
       },
       "filesystem": {
-        "status": "PFC_PREVENTION_METHOD_PRIMITIVE_PREPARED_UNISSUED",
+        "status": "PFC_PRIMITIVE_FAILED_CAUSE_UNKNOWN",
         "blockers": [
           "B05",
           "B07"
@@ -5042,8 +5046,8 @@
           "anchor": "27-november--g2-equivalent-evidence-feasibility-and-design-disposition"
         },
         "latest_receipt": {
-          "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
-          "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
+          "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
+          "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
         },
         "material_breakthrough": false,
         "repeat_review_forbidden": true,
@@ -5097,7 +5101,7 @@
         }
       },
       "primitive": {
-        "status": "ISSUANCE_PENDING_RECONCILIATION",
+        "status": "NATIVE_ATTEMPT_FAILED_PARENT_EXITED_EARLY_CAUSE_UNKNOWN",
         "operation_id": "PFC06-WRITE-PRIMITIVE-01",
         "qa": {
           "sha": "eae837ce66b6d2eed89fa1e0008dcb3a5709911c",
@@ -5142,8 +5146,8 @@
         "provider_minutes": 5,
         "controller_seconds": 150,
         "attempt": 1,
-        "native_execution_granted": true,
-        "actual_native_runs": 0,
+        "native_execution_granted": false,
+        "actual_native_runs": 1,
         "formal_credit": 0,
         "receipt": {
           "path": "docs/PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md",
@@ -5153,27 +5157,92 @@
           "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
           "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
         },
-        "causal_correction_limit": 1
+        "causal_correction_limit": 1,
+        "first_execution_consumed": true,
+        "causal_correction_consumed": false,
+        "causal_correction_status": "CONDITIONAL_UNCONSUMED_NO_SUPPORTED_CAUSE",
+        "actual_result": {
+          "run_id": 48378334187,
+          "job_id": 148569128266,
+          "attempt": 1,
+          "conclusion": "FAILURE",
+          "exit": 1,
+          "first_failure": "PARENT_EXITED_EARLY",
+          "host": {
+            "image": "20261129.381.1",
+            "python": "3.12.10",
+            "python_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a"
+          },
+          "calibration": [
+            19,
+            19
+          ],
+          "restricted_results": [
+            0,
+            38
+          ],
+          "receipt": {
+            "calibration": {
+              "alias_write": 0,
+              "controller_dup": 0,
+              "controller_vm_write": 0,
+              "create": 0,
+              "delete": 0,
+              "delete_child": 0,
+              "hardlink": 0,
+              "inherited_handle": 0,
+              "junction_write": 0,
+              "mapping": 0,
+              "overwrite": 0,
+              "read": 0,
+              "readonly_mapping": 5,
+              "rename": 0,
+              "transient_restore": 0,
+              "work_write": 0,
+              "write": 0,
+              "write_dac": 0,
+              "write_owner": 0
+            },
+            "witness": {
+              "owned_handles_closed": true,
+              "owned_job_empty": true,
+              "owned_scratch_removed": false,
+              "parent_token": true,
+              "root_identity": true
+            }
+          },
+          "activation_settled": false,
+          "root_cause": "UNKNOWN",
+          "evidence_loss": "Parent exit code and worker stage/exception not retained; early branch ignores partial receipts",
+          "receipt_ref": {
+            "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
+            "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
+          }
+        }
       }
     }
   },
   "operation": {
     "id": "PFC06-WRITE-PRIMITIVE-01",
-    "state": "ISSUED",
-    "starting_sha": "3e84b01add83b406981925046efdfd33c1183ec2",
+    "state": "RECONCILED",
+    "starting_sha": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
     "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-    "scope": "Exact native PFC06 write-ahead; control issuance uncertain until readback",
+    "scope": "Exact one-use native primitive, actual failure and terminal provider reconciliation; incomplete semantic cleanup",
     "authority_ref": {
       "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
       "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
     },
-    "control_sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
-    "reconcile_before_retry": true,
+    "outcome": "FAIL_PARENT_EXITED_EARLY_CALIBRATION_PASS_PARENT_TOKEN_VERIFIED_NO_RESTRICTED_RESULTS",
+    "receipt": {
+      "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
+      "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
+    },
+    "reconcile_before_retry": false,
     "no_replay": true,
     "previous_operation": {
-      "commit": "3e84b01add83b406981925046efdfd33c1183ec2",
+      "commit": "ff27ed0ad59d8d4312b71bfac0384ad6ba402793",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "f00e8d85480a157aaa7875027b6df67d031cc896",
+      "blob_sha": "789e3096e7169f6083b055886e0db907f9a2b8cb",
       "json_pointer": "/operation"
     }
   },
@@ -5191,20 +5260,9 @@
           "blob_sha": "af4dfa5723c0a7743406508ac263e4e2c70ad32e"
         },
         "reconcile_before_retry": false
-      },
-      {
-        "id": "PFC06-WRITE-PRIMITIVE-01",
-        "state": "ISSUED",
-        "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-        "scope": "Exact PFC06 control 6f536b52b8946a55246754ca451caf1ffbf80617 only; one public standard Windows job and at most one evidenced causal correction in same bounds.",
-        "owner_authority_ref": {
-          "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
-          "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
-        },
-        "reconcile_before_retry": true
       }
     ],
-    "consumed_disarmed_count": 226,
+    "consumed_disarmed_count": 227,
     "consumed_history": {
       "commit": "b9864b70fb9bb5a72d0f79c37f15b94100722192",
       "path": "docs/TAB_MIGRATION_HANDOFF_CURRENT.md",
@@ -6122,24 +6180,32 @@
           "blob_sha": "0e46c5f13d13fcf0c7f4742df3b5ddd8d192eac5"
         },
         "scope": "Adopt PFC prospective outcome changes and detached preparation only; no distinct native activation approval, no change to restricted permissions."
+      },
+      "pfc_native_result": {
+        "status": "FIRST_EXECUTION_CONSUMED_CORRECTION_CONDITIONAL_UNCONSUMED",
+        "original_grant": {
+          "id": "PFC06-WRITE-PRIMITIVE-01",
+          "state": "ISSUED",
+          "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+          "scope": "Exact PFC06 control 6f536b52b8946a55246754ca451caf1ffbf80617 only; one public standard Windows job and at most one evidenced causal correction in same bounds.",
+          "owner_authority_ref": {
+            "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
+            "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
+          },
+          "reconcile_before_retry": true
+        },
+        "receipt": {
+          "path": "docs/PILOTODIN_PFC06_NATIVE_RESULT_48378334187.md",
+          "blob_sha": "67d2aefe0b1d962b2bc0d7f87789d6b26fd49bfe"
+        },
+        "correction_limit": 1,
+        "correction_consumed": 0,
+        "no_replay": true
       }
     }
   },
   "pending_runs": [],
-  "pending_operations": [
-    {
-      "id": "PFC06-WRITE-PRIMITIVE-01",
-      "state": "ISSUED",
-      "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-      "control_sha": "6f536b52b8946a55246754ca451caf1ffbf80617",
-      "reconcile_before_retry": true,
-      "scope": "PFC06 exact control issuance",
-      "authority_ref": {
-        "path": "docs/PILOTODIN_PFC06_NATIVE_EXECUTION_AUTHORITY_2026-12-09.md",
-        "blob_sha": "2bf36057ad7f92b99d409e12d05e2402bd97efc6"
-      }
-    }
-  ],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
