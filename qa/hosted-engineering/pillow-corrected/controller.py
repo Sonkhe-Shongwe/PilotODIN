@@ -15,8 +15,9 @@ import zipfile
 from email.parser import BytesParser
 from pathlib import Path
 from build import remove_owned_builder_tree
+from diagnostic_runner import run_command
 ROWS = [["pip","26.3","pip-26.3-py3-none-any.whl",1950951,"f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13","https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl"],["packaging","26.4","packaging-26.4-py3-none-any.whl",140049,"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2","https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"],["setuptools","84.2.1","setuptools-84.2.1-py3-none-any.whl",876263,"ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2","https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl"],["pybind11","3.1.0","pybind11-3.1.0-py3-none-any.whl",319402,"b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0","https://files.pythonhosted.org/packages/33/fd/8762f7ee3e4e4be6d1d846cffb4916dd9bb02b2f800d3603718a0efe494c/pybind11-3.1.0-py3-none-any.whl"],["delvewheel","1.13.2","delvewheel-1.13.2-py3-none-any.whl",60391,"acdb03e1d7040982db65e525065f08163e9dedad54eeb8c7038be61f76c08816","https://files.pythonhosted.org/packages/e4/05/ed05a24fb628232b68c4a0c701865bf0c2b3eb79cfbd14b1cde11c55edea/delvewheel-1.13.2-py3-none-any.whl"],["pefile","2024.8.26","pefile-2024.8.26-py3-none-any.whl",74766,"76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f","https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl"]]
-OP = "P4-D1-PILLOW-CORRECTED-03"
+OP = "P4-D1-PILLOW-NATIVE-DIAGNOSTIC-01"
 ROOT = Path(__file__).resolve().parent
 FIX = "ad76aca7da90dc9ddd8e106918d15ad4d6b57210"
 def need(c,m):
@@ -60,31 +61,17 @@ def main():
                GIT_LFS_SKIP_SMUDGE="1",PIP_CONFIG_FILE=os.devnull,PIP_NO_INDEX="1",PIP_DISABLE_PIP_VERSION_CHECK="1")
     start=time.monotonic()
     uncertain=False
-    def run(argv,cwd=work,seconds=120):
-        nonlocal uncertain
+    command_seq=0
+    def run(argv,cwd=work,seconds=120,native=False):
+        nonlocal uncertain,command_seq
         rem=min(seconds,int(4500-(time.monotonic()-start)))
         need(rem>0,"DEADLINE")
-        log=work/"command.log"
-        args=list(map(str,argv))
-        with log.open("wb") as output:
-            child=subprocess.Popen(args,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=output,stderr=subprocess.STDOUT,shell=False)
-            end=time.monotonic()+rem
-            while child.poll() is None:
-                if time.monotonic()>=end or log.stat().st_size>8*1024**2:
-                    uncertain=True
-                    child.kill()
-                    child.wait(timeout=10)
-                    raise RuntimeError("COMMAND_LIMIT")
-                time.sleep(.1)
-        need(log.stat().st_size<=8*1024**2,"OUTPUT_CAP")
-        raw=log.read_bytes().decode("utf-8","replace")
-        emit("COMMAND",{"exe":Path(args[0]).name,"exit":child.returncode,"log_sha256":sha(log)})
-        if child.returncode:
+        command_seq+=1
+        try:
+            return run_command(work,argv,cwd,env,rem,command_seq,emit,native=native)
+        except BaseException:
             uncertain=True
-            for line in raw.splitlines()[-15:]:
-                print("PILLOW_FAILURE",re.sub(r"https?://\S+","[URL]",line)[:300],flush=True)
-            raise RuntimeError("COMMAND_FAILED")
-        return raw
+            raise
     def get(url,path,size,digest,redirect=False):
         need(url.startswith("https://files.pythonhosted.org/") or url=="https://github.com/microsoft/vcpkg-tool/releases/download/2026-10-29/vcpkg.exe","URL")
         args=[curl,"--disable","--silent","--show-error","--fail","--proto","=https","--proto-redir","=https",
@@ -130,7 +117,7 @@ def main():
         get("https://github.com/microsoft/vcpkg-tool/releases/download/2026-10-29/vcpkg.exe",registry/"vcpkg.exe",
             6836024,"191ee64b0887af80aad3eff6c5e888ab733d3ef2182885ed4747b4574c201834",True)
         output=work/"native-build"
-        run([python,"-I","-B",ROOT/"build.py","--pillow-source",source,"--vcpkg-source",registry,"--workspace",output],seconds=3300)
+        run([python,"-I","-B",ROOT/"build.py","--pillow-source",source,"--vcpkg-source",registry,"--workspace",output],seconds=3300,native=True)
         matches=[q for q in (registry/"buildtrees"/"openjpeg"/"src").rglob("j2k.c") if q.as_posix().endswith("/src/lib/openjp2/j2k.c") and blob(q)==FIX]
         need(len(matches)==1,"PATCHED_SOURCE_CUSTODY")
         emit("PATCH",{"blob":FIX,"matches":len(matches)})

@@ -137,7 +137,17 @@ def build(source: Path, registry: Path, workspace: Path) -> Path:
     def run(argv, cwd=workspace):
         remaining = int(deadline - time.monotonic())
         need(remaining > 0, "Pillow build time budget exhausted")
-        subprocess.run([str(x) for x in argv], cwd=cwd, env=env, check=True, timeout=remaining)
+        stage = "vcpkg" if argv[0] == tool else ("wheel" if "wheel" in argv else "repair")
+        print("PILLOW_NATIVE_STEP", stage, "START", flush=True)
+        try:
+            subprocess.run([str(x) for x in argv], cwd=cwd, env=env, check=True, timeout=remaining)
+        except subprocess.CalledProcessError as exc:
+            print("PILLOW_NATIVE_STEP", stage, "EXIT", exc.returncode, flush=True)
+            raise
+        except subprocess.TimeoutExpired:
+            print("PILLOW_NATIVE_STEP", stage, "TIMEOUT", flush=True)
+            raise
+        print("PILLOW_NATIVE_STEP", stage, "PASS", flush=True)
 
     manifest = workspace / "manifest"
     manifest.mkdir()

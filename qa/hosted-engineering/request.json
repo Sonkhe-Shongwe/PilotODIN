@@ -1,15 +1,17 @@
 {
-  "operation": "P4-D1-PILLOW-CORRECTED-03",
+  "operation": "P4-D1-PILLOW-NATIVE-DIAGNOSTIC-01",
   "status": "PROPOSED_UNISSUED",
   "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "control_parent": "5b1a447aff40a3243bfe87ad620a6b30e08567a3",
+  "control_parent": "cc3d44474df37d487360b23ccd42312707def3df",
   "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
   "inputs": {
-    "build.py": "3cfd9e2177595b269d67a4c2d346b701eb21d830",
-    "controller.py": "0aba046d465e899b10e6e5384981bcca859ad7e9",
+    "build.py": "48db588bb1896d80f7baac8fd494397d6f2af4a6",
+    "controller.py": "23c9043e14936ce5cc4fc6d6286cf0d63e243415",
     "inspect_wheel.py": "4e64889e69f7e8051db17803e6fa6dac8876d9cb",
     "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
-    "portfile.PROPOSED.cmake": "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0"
+    "portfile.PROPOSED.cmake": "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0",
+    "diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c"
   },
   "limits": {
     "standard_runner": "windows-2022",
@@ -26,11 +28,11 @@
     "uploads": 0,
     "retries": 0
   },
-  "scope": "Private generated-fixture corrected Pillow build/inspection; no distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required before activation. Vcpkg native source/tool downloads governed by pinned registry/port hashes and build time; no independently enforced GET or byte cap for that transitive traffic.",
+  "scope": "One targeted native unknown-cause diagnostic under AGME; same private corrected Pillow acquisition/build/inspection stages and exact input/time limits, no third causal correction, no replay. No distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
   "correction": {
-    "prior_run": 48411336957,
-    "prior_job": 148687471977,
-    "prior_candidate": "5b1a447aff40a3243bfe87ad620a6b30e08567a3",
-    "scope": "Two-line overlay destination variable correction only; prior exact metadata-root correction preserved; whole builder/controller synthetic offline checks 15/15; no new authority."
+    "prior_run": 48414107835,
+    "prior_job": 148697345560,
+    "prior_candidate": "cc3d44474df37d487360b23ccd42312707def3df",
+    "scope": "Diagnostic only; actual metadata and triplet fixes retained; no native dependency/source/recipe/acceptance changes. Bounded early error, command/native exit, stage and explicit failed-port log capture. Offline runner checks 15/15; wrapper snippet checks 2/2."
   }
 }
