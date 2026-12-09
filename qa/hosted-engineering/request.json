@@ -1,9 +1,12 @@
 {
-  "operation": "P4-D1-RL513-META-01",
-  "parent": "9f13f5ade2bcde55a522b26a324a0a22215d6599",
+  "operation": "P4-D1-RL513-META-CORR-01",
+  "parent": "d210aec7041534fd8970023f01870b53532f1c17",
   "version": "5.1.3",
-  "max_requests": 3,
-  "max_response_bytes": 1048576,
+  "max_requests": 2,
+  "max_response_bytes": 327680,
+  "release_cap": 65536,
+  "sidecar_cap": 262144,
+  "script_blob": "4b86a138bb3f995a7d96214854d773414e17c2d7",
   "scope": "metadata only; no wheel/sdist/install/native/promotion",
   "attempt": 1
 }
