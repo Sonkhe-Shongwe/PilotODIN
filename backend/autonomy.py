@@ -347,8 +347,11 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
             # Explicit mode is persisted in the first journal proposal, not inferred
             # from model output. Only the owned DATA supervisor may advance it.
             selected_deterministic = persistent_analysis.selected(state)
-            if deterministic_only and not selected_deterministic:
-                terminal('needs_review', reason='Deterministic mode journal is invalid');return
+            if not selected_deterministic:
+                with storage.connect() as con:
+                    saved=con.execute('SELECT objective FROM investigations_v1 WHERE id=?',(state['investigation_id'],)).fetchone()
+                if deterministic_only or (saved is not None and persistent_analysis.requested(saved['objective'])):
+                    terminal('needs_review', reason='Deterministic mode journal is invalid');return
             if selected_deterministic:
                 if stages is None:
                     terminal('needs_review',reason='Deterministic investigation requires owned DATA admission');return
@@ -599,7 +602,8 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5, deterministic_only=
             frame,version=quality.current_data(inv['project_id'])
             if version!=inv['dataset_version']:
                 raise LaunchRefused("Dataset version changed before planning")
-            first=persistent_analysis.prepare(objective,frame)
+            first=(persistent_analysis.prepare(objective,frame,persistent_analysis.aa.Scope(inv['project_id'],version))
+                   if persistent_analysis.adaptive_requested(objective) else persistent_analysis.prepare(objective,frame))
         except ValueError as exc:
             raise LaunchRefused("Unsupported deterministic objective: "+str(exc)[:120]) from exc
     ident=storage.uid()
@@ -630,7 +634,10 @@ def _owned_prepare(investigation_id, *, resume, max_steps=5, deterministic_only=
             ident=old['id']
             marker=con.execute("SELECT proposal FROM odin_run_steps WHERE run_id=? AND ordinal=0",(ident,)).fetchone()
             try:
-                persisted=bool(marker and json.loads(marker['proposal']).get('tool')==persistent_analysis.TOOL)
+                decoded=json.loads(marker['proposal']) if marker else {}
+                persisted=bool(marker and decoded.get('tool')==persistent_analysis.TOOL)
+                if persisted and not persistent_analysis.mode_matches(objective,decoded):
+                    raise ValueError('Investigation mode version cannot change on resume')
             except (ValueError,AttributeError,TypeError) as exc:
                 raise LaunchRefused("Investigation mode journal is invalid") from exc
             if persisted != deterministic:

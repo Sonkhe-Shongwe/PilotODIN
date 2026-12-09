@@ -21,7 +21,7 @@ LABELS = {
     'exact_duplicate_rows':'Exact duplicate rows','missing_rows':'Missing rows',
     'cause':'Cause','value':'Result','matching_rows':'Matching rows',
     'usable_rows':'Usable rows','excluded_rows':'Excluded rows',
-    'positives':'Matching positive rows','denominator':'Denominator count',
+    'positives':'Matching positive rows','denominator':'Denominator count','labelled_rows':'Labelled rows',
     'percent':'Percentage (%)','min':'Minimum','q1':'First quartile',
     'median':'Median','q3':'Third quartile','max':'Maximum','mean':'Mean',
     'outliers_by_iqr':'IQR outliers','r':'Correlation coefficient','usable_pairs':'Usable pairs'
@@ -85,6 +85,8 @@ def project(con, pid, evidence_id):
                and type(run['id']) is str and ID.fullmatch(run['id'])
                and type(run['max_steps']) is int and 1<=run['max_steps']<=aa.MAX_STEPS,'RUN_SCOPE')
     objective=row['objective']
+    if pa.adaptive_requested(objective):
+        return _adaptive_project(con,pid,row,run,evidence_id)
     # No schema is invented or materialised. The persisted journal was produced
     # by the live compiler; reconstruct syntax and validate against its receipts.
     plan=aa._objective_plan(objective[len(pa.PREFIX):],lambda c: True,lambda c: True)
@@ -125,15 +127,20 @@ def project(con, pid, evidence_id):
     full=len(completed)==len(plan.steps)
     aa.require((run['status']=='ready_for_review')==full and
                (not full or run['stop_reason']=='OBJECTIVE_COVERAGE_VERIFIED'),'COMPLETION_DRIFT')
+    return _render(row,run,objective,version,selected,full,len(completed),len(plan.steps))
+
+
+def _render(row,run,objective,version,selected,full,completed_count,planned_count):
     n,params,data=selected
     f=data['facts'];a=data['analysis'];op=a['operation']
     summary={'Analytical operation':op,'Investigation coverage':'Complete plan' if full else 'Partial investigation',
-             'Completed steps':len(completed),'Planned steps':len(plan.steps),'Step number':n+1,
+             'Completed steps':completed_count,'Planned steps':planned_count,'Step number':n+1,
              'Run status':run['status'],'Receipt SHA-256':data['evidence_id'],'Investigation ID':row['investigation_id'],
              'Run ID':run['id']}
     for key,label in (('measure','Measure'),('group_by','Other field'),('method','Method'),
                       ('denominator','Denominator choice'),('filter_value','Matching label')):
         if a.get(key) is not None:summary[label]=a[key]
+    if op=='grouped_rate':summary['Matching label']=a['label']
     records=[]
     if 'groups' in f:
         for group in [*f['groups'],f['blank_group']]:
@@ -155,3 +162,51 @@ def project(con, pid, evidence_id):
             'dataset_version':version,'operation':pa.TOOL,'params':params,'result':result,
             'tool_version':row['tool_version'],'computed_at':row['created_at'],
             'source_receipt_sha256':data['evidence_id']}
+
+
+def _adaptive_project(con,pid,row,run,evidence_id):
+    """Full bounded journal validation; no data reload or numerical recomputation."""
+    try:
+        from . import adaptive_journal as aj
+    except ImportError:
+        import adaptive_journal as aj
+    objective=row['objective'];version=row['dataset_version']
+    aa.require(row['tool_version']==aj.VERSION,'TOOL_VERSION')
+    journal=con.execute("""SELECT id,ordinal,intent,status,evidence_id,
+        CASE WHEN length(CAST(proposal AS BLOB))<=? THEN proposal END AS proposal
+        FROM odin_run_steps WHERE run_id=? ORDER BY ordinal LIMIT 9""",
+        (pa.MAX_PLAN_BYTES,run['id'])).fetchall()
+    aa.require(0<len(journal)<=run['max_steps'],'JOURNAL_LIMIT')
+    session=aj.Session.from_saved(objective,aa.Scope(pid,version),_json(journal[0]['proposal'],pa.MAX_PLAN_BYTES))
+    done={};selected=None;seen=set()
+    for n,s in enumerate(journal):
+        aa.require(s['id']==f"{run['id']}:{n}" and s['ordinal']==n and s['intent']=='run_tool'
+                   and _same(_json(s['proposal'],pa.MAX_PLAN_BYTES),session.proposal(done)),'JOURNAL_DRIFT')
+        if s['status']=='proposed':
+            aa.require(n==len(journal)-1 and s['evidence_id'] is None,'PENDING_DRIFT')
+            break
+        ident=s['evidence_id']
+        aa.require(s['status']=='completed' and type(ident) is str and ID.fullmatch(ident) and ident not in seen,'JOURNAL_STATUS')
+        seen.add(ident)
+        e=con.execute("""SELECT id,investigation_id,operation,dataset_version,tool_version,status,execution_key,
+            CASE WHEN length(CAST(params AS BLOB))<=? THEN params END AS params,
+            CASE WHEN length(CAST(result AS BLOB))<=? THEN result END AS result
+            FROM evidence_v1 WHERE id=?""",(pa.MAX_PLAN_BYTES,aa.MAX_RESULT_BYTES,ident)).fetchone()
+        key,step=session.step(done)
+        aa.require(e is not None and e['investigation_id']==row['investigation_id'] and e['operation']==pa.TOOL
+                   and e['dataset_version']==version and e['tool_version']==aj.VERSION
+                   and e['status']=='completed' and e['execution_key']==s['id'],'RECEIPT_SCOPE')
+        params=_json(e['params'],pa.MAX_PLAN_BYTES);data=_json(e['result'],aa.MAX_RESULT_BYTES)
+        aa.require(_same(params,asdict(step)),'PARAMETERS')
+        item=session.receipt(done,step,data)
+        aa.require(_same(data,item),'RECEIPT_DIGEST')
+        done=session.stage(done,key,item)
+        if ident==evidence_id:
+            aa.require(row['execution_key']==s['id'],'EXECUTION_KEY')
+            selected=(n,params,data)
+    aa.require(selected is not None,'EVIDENCE_SCOPE')
+    full=session.complete(done)
+    aa.require((run['status']=='ready_for_review')==full and
+               (not full or run['stop_reason']==session.reason(done)),'COMPLETION_DRIFT')
+    planned=len(aj.policy.obligations(session.steps,done,session.explicit))
+    return _render(row,run,objective,version,selected,full,len(done),planned)
