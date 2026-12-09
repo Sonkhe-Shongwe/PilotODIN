@@ -2,7 +2,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. C03 documentary consolidation complete; C04 documentary rebaseline proposal only; prior P4 execution parked. The index is discovery, not another status or authority ledger.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. C03 documentary consolidation complete; [C04 rebaseline proposal](./PILOTODIN_C04_STRATEGIC_REBASELINE_PROPOSAL_2026-12-09.md) ready for exact owner decision; prior P4 execution parked. The index is discovery, not another status or authority ledger.
 
 ## Active documentation navigation and health
 
