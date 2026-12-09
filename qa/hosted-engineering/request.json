@@ -1,12 +1,12 @@
 {
-  "operation": "P4-D1-PILLOW-CORRECTED-01",
+  "operation": "P4-D1-PILLOW-CORRECTED-02",
   "status": "PROPOSED_UNISSUED",
   "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "control_parent": "9f82957e7c82ce9ee10fbbc137a6af4f31a3c6f2",
+  "control_parent": "9560088630a1497f7216fd9e5bcc8ebd51d2ab20",
   "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
   "inputs": {
     "build.py": "4efead5a03559a14a5b7fc13e05f6df4dec1c60d",
-    "controller.py": "1be355f06097e09c0f653ac0935492e049009131",
+    "controller.py": "4afa800cbc2ae6e8bf47df85a6e266152cbb8f1d",
     "inspect_wheel.py": "4e64889e69f7e8051db17803e6fa6dac8876d9cb",
     "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
     "portfile.PROPOSED.cmake": "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0"
@@ -26,5 +26,12 @@
     "uploads": 0,
     "retries": 0
   },
-  "scope": "Private generated-fixture corrected Pillow build/inspection; no distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required before activation. Vcpkg native source/tool downloads governed by pinned registry/port hashes and build time; no independently enforced GET or byte cap for that transitive traffic."
+  "scope": "Private generated-fixture corrected Pillow build/inspection; no distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required before activation. Vcpkg native source/tool downloads governed by pinned registry/port hashes and build time; no independently enforced GET or byte cap for that transitive traffic.",
+  "correction": {
+    "prior_run": 48409013088,
+    "prior_job": 148679138018,
+    "prior_candidate": "9560088630a1497f7216fd9e5bcc8ebd51d2ab20",
+    "helper_blob": "8ddb5d8791441c60d9cead9ce8c285f03b50444b",
+    "scope": "Exact top-level builder METADATA selection only; synthetic ZIP fixtures 13/13; no new authority."
+  }
 }

@@ -16,7 +16,7 @@ from email.parser import BytesParser
 from pathlib import Path
 from build import remove_owned_builder_tree
 ROWS = [["pip","26.3","pip-26.3-py3-none-any.whl",1950951,"f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13","https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl"],["packaging","26.4","packaging-26.4-py3-none-any.whl",140049,"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2","https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"],["setuptools","84.2.1","setuptools-84.2.1-py3-none-any.whl",876263,"ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2","https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl"],["pybind11","3.1.0","pybind11-3.1.0-py3-none-any.whl",319402,"b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0","https://files.pythonhosted.org/packages/33/fd/8762f7ee3e4e4be6d1d846cffb4916dd9bb02b2f800d3603718a0efe494c/pybind11-3.1.0-py3-none-any.whl"],["delvewheel","1.13.2","delvewheel-1.13.2-py3-none-any.whl",60391,"acdb03e1d7040982db65e525065f08163e9dedad54eeb8c7038be61f76c08816","https://files.pythonhosted.org/packages/e4/05/ed05a24fb628232b68c4a0c701865bf0c2b3eb79cfbd14b1cde11c55edea/delvewheel-1.13.2-py3-none-any.whl"],["pefile","2024.8.26","pefile-2024.8.26-py3-none-any.whl",74766,"76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f","https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl"]]
-OP = "P4-D1-PILLOW-CORRECTED-01"
+OP = "P4-D1-PILLOW-CORRECTED-02"
 ROOT = Path(__file__).resolve().parent
 FIX = "ad76aca7da90dc9ddd8e106918d15ad4d6b57210"
 def need(c,m):
@@ -30,6 +30,13 @@ def blob(p):
     return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def emit(k,v):
     print("PILLOW_"+k,json.dumps(v,sort_keys=True),flush=True)
+def builder_metadata(z,name,version):
+    root=name.replace("-","_")+"-"+version+".dist-info/METADATA"
+    matches=[n for n in z.namelist() if n==root]
+    need(len(matches)==1,"BUILDER_METADATA_ROOT")
+    md=BytesParser().parsebytes(z.read(matches[0]))
+    need(md.get("Name","").lower().replace("_","-")==name and md.get("Version")==version,"BUILDER_METADATA")
+    return md
 def main():
     need(os.name=="nt" and os.environ.get("GITHUB_ACTIONS")=="true" and
          os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/PilotODIN" and
@@ -103,9 +110,7 @@ def main():
             wheel=archives/file
             get(url,wheel,size,digest)
             with zipfile.ZipFile(wheel) as z:
-                meta,=[n for n in z.namelist() if n.endswith(".dist-info/METADATA")]
-                md=BytesParser().parsebytes(z.read(meta))
-                need(md["Name"].lower().replace("_","-")==name and md["Version"]==version,"BUILDER_METADATA")
+                md=builder_metadata(z,name,version)
                 notices=[n for n in z.namelist() if not n.endswith("/") and ("/licenses/" in n.lower() or "/license" in n.lower())]
                 need(bool(notices),"BUILDER_NOTICE")
                 emit("BUILDER_NOTICE",{"package":name,"files":{n:hashlib.sha256(z.read(n)).hexdigest() for n in notices}})
