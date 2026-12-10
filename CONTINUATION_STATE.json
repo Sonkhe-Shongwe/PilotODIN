@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-WINDOWS-09",
-    "parent_sha": "7ba8d0c56c7cfb997b721a02233fcafe3fd406dc",
-    "state": "RECONCILED",
-    "scope": "Operation 09 actual provider status; no acceptance or promotion."
+    "operation_id": "P4-D1-RAPID-WINDOWS-10",
+    "parent_sha": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
+    "state": "INTENT",
+    "scope": "Verified fixture success, actual integrated UI demonstration intent."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Fixture UIA/file selection verified; real product import/reopen still unverified.",
+    "blocker": "Fixture automation passed; integrated actual profile import/reopen awaits fresh run.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Adapt actual product smoke using verified dialog controls and guarded cleanup before fresh integrated operation.",
+    "next_action": "Issue fresh operation 10 once after ref and active-job checks; reconcile actual provider result.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "ddb280fda879194411f9616cba97b863bcc10ed5"
+        "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3511,24 +3511,24 @@
       }
     },
     "rapid_development_candidate": {
-      "sha": "e75e7c15ed4ab1a21fb7a2c1820703a96f9f62c3",
-      "tree": "a17f1c137e77ca324689d006a731d4e178150c1b",
-      "scope": "Owned nested native dialog discovery and file selection correction",
-      "status": "WEBVIEW_FIXTURE_UI_VERIFIED",
+      "sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+      "tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
+      "scope": "Verified fixture UI interaction integrated into actual native profile smoke",
+      "status": "INTEGRATED_UI_SMOKE_UNVERIFIED",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "ddb280fda879194411f9616cba97b863bcc10ed5"
+        "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
       }
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-WINDOWS-09",
-    "state": "RECONCILED",
-    "starting_sha": "204b91264c53a5f484df6065aa3ca174f4f79323",
-    "source_sha": "e75e7c15ed4ab1a21fb7a2c1820703a96f9f62c3",
-    "expected_control_head": "f66280b952270c6032fa1fc28a5007ca03812ff4",
-    "activation_sha": "9ab3a330632ba86a55437aea82a829b015ebe32c",
-    "scope": "Focused WebView2 native UI only; no expensive build",
+    "id": "P4-D1-RAPID-WINDOWS-10",
+    "state": "INTENT",
+    "starting_sha": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
+    "source_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+    "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
+    "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+    "scope": "Integrated Windows release and actual synthetic import/profile/reopen with verified dialog helpers",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3538,21 +3538,17 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "ddb280fda879194411f9616cba97b863bcc10ed5"
+      "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
     },
     "prior_operation": {
-      "commit": "204b91264c53a5f484df6065aa3ca174f4f79323",
+      "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "abf4a9a406a82276ce8e26025283df7a1f45c260",
+      "blob_sha": "c9d390597af3842531e7f0ec647e4dbd8d80155c",
       "json_pointer": "/operation",
-      "run_id": 48560522734,
-      "job_id": 149201307197,
-      "outcome": "WEBVIEW_FIXTURE_NAVIGATION_AND_NATIVE_DIALOG_OPEN_VERIFIED_DISCOVERY_FAILED"
-    },
-    "run_id": 48568612359,
-    "job_id": 149230160545,
-    "provider_status": "completed",
-    "provider_conclusion": "success"
+      "run_id": 48568612359,
+      "job_id": 149230160545,
+      "outcome": "TERMINAL_SUCCESS_WEBVIEW_FIXTURE_ONLY"
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3771,11 +3767,11 @@
         "anchor": "10-december-2026--rapid-standing-development-authority"
       },
       "active_phase": "P4",
-      "candidate_sha": "e75e7c15ed4ab1a21fb7a2c1820703a96f9f62c3",
-      "candidate_tree": "a17f1c137e77ca324689d006a731d4e178150c1b",
+      "candidate_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+      "candidate_tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
-      "activation": "TERMINAL",
+      "activation": "INTENT",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3783,7 +3779,21 @@
     }
   },
   "pending_runs": [],
-  "pending_operations": [],
+  "pending_operations": [
+    {
+      "id": "P4-D1-RAPID-WINDOWS-10",
+      "state": "INTENT",
+      "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
+      "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+      "candidate_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+      "attempt": 1,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
+      },
+      "no_replay": true
+    }
+  ],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
@@ -5433,6 +5443,24 @@
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "ac36bb3ca2e83c4263e5e4890cccbc294fb6f124"
+        }
+      },
+      {
+        "sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+        "tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
+        "scope": "Verified native dialog helpers integrated into actual desktop smoke",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
+        }
+      },
+      {
+        "sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+        "tree": "10ed5b19b93272879be2070cfd13e71906cc0fea",
+        "scope": "Fresh integrated operation 10 activation",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "7a297c20310af9fd94b8aeeb6b581cc99b996c86"
         }
       }
     ]
