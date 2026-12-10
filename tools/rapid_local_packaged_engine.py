@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
 import traceback
 
@@ -38,6 +39,7 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--expected-head", required=True)
+    parser.add_argument("--publish", action="store_true")
     args = parser.parse_args()
     start = time.monotonic()
     need = diag.need
@@ -132,6 +134,25 @@ def main():
         with source.open("xb") as stream:
             stream.write(diag.CSV)
         original = sha(source)
+        original_request = diag.request_http
+
+        def capture(port, method, path, headers=None, body=None):
+            code, response_headers, data = original_request(port, method, path, headers, body)
+            if method == "POST" and path == "/api/projects" and code != 201:
+                with (work / "synthetic-import-response.json").open("xb") as out:
+                    out.write(data)
+                report["importHttpStatus"] = code
+                try:
+                    detail = json.loads(data).get("detail")
+                    known = ("Could not process dataset: Dataset publication identity changed",
+                             "Could not process dataset: Dataset publication bytes changed",
+                             "Could not process dataset: Dataset publication digest mismatch")
+                    report["importDetail"] = json.dumps(detail if detail in known else "UNCLASSIFIED")
+                except (ValueError, AttributeError):
+                    report["importDetail"] = "UNCLASSIFIED"
+            return code, response_headers, data
+
+        diag.request_http = capture
         project = diag.session(work, home, builder, source, 1, frozen=exe)
         diag.session(work, home, builder, source, 2, project, frozen=exe)
         need(sha(source) == original and sha(exe) == identity["sha256"], "IDENTITY_CHANGED")
@@ -150,6 +171,10 @@ def main():
             json.dump(report, log, indent=2)
         print(json.dumps(report, indent=2), flush=True)
     print("RAPID_LOCAL_PACKAGED_ENGINE_" + report["status"], flush=True)
+    if args.publish:
+        subprocess.run([sys.executable, str(ROOT / "tools/rapid_local_evidence.py"),
+                        "--expected-head", args.expected_head, "--run",
+                        work.relative_to(LOCAL).as_posix(), "--publish"], cwd=ROOT, check=True)
     return 0 if report["status"] == "PASS" else 1
 
 

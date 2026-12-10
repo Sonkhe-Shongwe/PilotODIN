@@ -34,9 +34,17 @@ def _identity(path, expected=None):
     return info
 
 
-def _same_bytes_metadata(a, b):
-    return (os.path.samestat(a, b) and a.st_size == b.st_size
-            and a.st_mtime_ns == b.st_mtime_ns and a.st_ctime_ns == b.st_ctime_ns)
+def _same_bytes_metadata(a, b, *, cross_stat=False):
+    if not (os.path.samestat(a, b) and a.st_size == b.st_size
+            and a.st_mtime_ns == b.st_mtime_ns):
+        return False
+    # Windows Python 3.12 path lstat and handle fstat can disagree on the
+    # deprecated ctime field for an unchanged file. Only the cross-domain
+    # comparison omits it; handle/handle and path/path checks remain strict.
+    # Inode, device, size, mtime, pinned parents and SHA-256 remain required.
+    if cross_stat and os.name == "nt":
+        return True
+    return a.st_ctime_ns == b.st_ctime_ns
 
 
 def _require_absent(path, verify_parent):
@@ -99,7 +107,7 @@ def _read_verified(path, *, sha256, size, identity, verify_parent, capture=False
     flags = os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
     with os.fdopen(os.open(path, flags), "rb") as source:
         opened = os.fstat(source.fileno())
-        if not _same_bytes_metadata(before, opened):
+        if not _same_bytes_metadata(before, opened, cross_stat=True):
             raise ledger.PublicationError("Dataset publication identity changed")
         while True:
             chunk = source.read(min(_CHUNK, before.st_size - count + 1))
