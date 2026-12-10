@@ -1,0 +1,180 @@
+"""Publish only allowlisted synthetic summary facts; raw logs never leave the PC."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+import rapid_local_engine_diagnostic as diag
+
+REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
+REF = "refs/heads/qa/local-evidence"
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import)|desktop/frontend)-[0-9]{3,6}")
+HEX = re.compile(r"[0-9a-f]{64}")
+HEAD = re.compile(r"[0-9a-f]{40}")
+CHECKS = {
+    "dependency_check", "existing_dependencies_consistent", "freeze", "retained_executable",
+    "source_and_binary_unchanged", "original_source_unchanged", "fresh_catalogue",
+    "persisted_catalogue", "synthetic_import_profile", "authenticated_health_1",
+    "authenticated_health_2", "desktop_auth_and_cors_1", "desktop_auth_and_cors_2",
+    "profile_1", "profile_2", "engine_exit_1", "engine_exit_2",
+}
+DETAIL_CODES = {
+    "Could not process dataset: Dataset publication identity changed": "DATASET_PUBLICATION_IDENTITY_CHANGED",
+    "Could not process dataset: Dataset publication bytes changed": "DATASET_PUBLICATION_BYTES_CHANGED",
+    "Could not process dataset: Dataset publication digest mismatch": "DATASET_PUBLICATION_DIGEST_MISMATCH",
+}
+STAGES = {"admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
+          "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
+          "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
+FAILURES = {"HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+            "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
+            "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
+SCOPES = {"LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+          "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
+
+def integer(x):
+    return type(x) is int and 0 <= x <= 10**12
+
+def project(raw, run):
+    # Construct a new object, never redact/copy an arbitrary log or free-form field.
+    diag.need(raw.get("scope") in SCOPES, "UNSUPPORTED_SUMMARY_SCOPE")
+    diag.need(raw.get("status") in ("PASS", "FAIL"), "SUMMARY_STATUS")
+    diag.need(isinstance(raw.get("sourceHead"), str) and HEAD.fullmatch(raw["sourceHead"]), "SUMMARY_HEAD")
+    result = {"schema": 1, "run": run, "scope": raw["scope"], "sourceHead": raw["sourceHead"],
+              "status": raw["status"], "checks": {}}
+    for key in ("durationMs", "importHttpStatus"):
+        if integer(raw.get(key)):
+            result[key] = raw[key]
+    for key in ("nativeDesktopVerified", "releaseQualified", "sourceAndBinaryUnchanged"):
+        if type(raw.get(key)) is bool:
+            result[key] = raw[key]
+    for key, allowed in (("failureStage", STAGES), ("failure", FAILURES)):
+        if isinstance(raw.get(key), str):
+            result[key] = raw[key] if raw[key] in allowed else "UNCLASSIFIED"
+    detail = raw.get("importDetail")
+    if isinstance(detail, str):
+        try:
+            detail = json.loads(detail)
+        except ValueError:
+            pass
+        result["importDetailCode"] = DETAIL_CODES.get(detail, "UNCLASSIFIED") if isinstance(detail, str) else "UNCLASSIFIED"
+    binary = raw.get("binary", {})
+    if not isinstance(binary, dict):
+        binary = {}
+    digest = raw.get("binarySha256", binary.get("sha256"))
+    if isinstance(digest, str) and HEX.fullmatch(digest):
+        result["binarySha256"] = digest
+    if integer(binary.get("bytes")):
+        result["binaryBytes"] = binary["bytes"]
+    for name, value in raw.get("checks", {}).items():
+        if name not in CHECKS:
+            continue
+        if type(value) is bool:
+            result["checks"][name] = value
+        elif isinstance(value, dict):
+            # Per-check bounded numeric/boolean fields only; never PID or arbitrary text.
+            safe = {k: v for k, v in value.items() if
+                    (k in ("readyMs", "rows", "columns", "missing") and integer(v))
+                    or (k == "settled" and type(v) is bool)
+                    or (k == "exitCode" and type(v) is int and -2**31 <= v < 2**31)}
+            if safe:
+                result["checks"][name] = safe
+    return result
+
+def self_test():
+    fake = {"scope": "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC",
+            "sourceHead": "a"*40, "status": "FAIL", "failureStage": "import",
+            "importDetail": json.dumps("Could not process dataset: Dataset publication identity changed"),
+            "secret": "PRIVATE-MARKER", "failure": "PRIVATE-MARKER",
+            "checks": {"engine_exit_1": {"settled": True, "exitCode": 0, "pid": 123,
+                                          "token": "PRIVATE-MARKER"}, "unknown": "PRIVATE-MARKER"}}
+    out = project(fake, "diagnostics/frozen-import-001")
+    diag.need("PRIVATE-MARKER" not in json.dumps(out) and "pid" not in json.dumps(out)
+              and out["importDetailCode"] == "DATASET_PUBLICATION_IDENTITY_CHANGED"
+              and out["failure"] == "UNCLASSIFIED"
+              and out["checks"]["engine_exit_1"] == {"settled": True, "exitCode": 0}, "SANITIZER_SELF_TEST")
+    print("RAPID_EVIDENCE_SANITIZER_PASS", flush=True)
+
+def git(*args, data=None):
+    env = os.environ.copy()
+    env.update(GIT_AUTHOR_NAME="PilotODIN Local Evidence", GIT_AUTHOR_EMAIL="pilotodin-evidence@localhost",
+               GIT_COMMITTER_NAME="PilotODIN Local Evidence", GIT_COMMITTER_EMAIL="pilotodin-evidence@localhost")
+    return subprocess.check_output(["git", *args], input=data, cwd=diag.ROOT, env=env, timeout=120).decode("utf-8").strip()
+
+def publish(payload, digest):
+    # Evidence-only branch, no checkout or changes to the development worktree.
+    remote = git("ls-remote", "--refs", REMOTE, REF)
+    parent = None
+    entries = []
+    if remote:
+        parts = remote.split()
+        diag.need(len(parts) == 2 and HEAD.fullmatch(parts[0]) and parts[1] == REF, "EVIDENCE_REMOTE_REF")
+        parent = parts[0]
+        git("fetch", "--no-tags", REMOTE, REF)
+        diag.need(git("rev-parse", "FETCH_HEAD") == parent, "EVIDENCE_REMOTE_CHANGED")
+        listing = git("ls-tree", parent)
+        entries = listing.splitlines() if listing else []
+        diag.need(len(entries) < 2000 and all(re.fullmatch(r"100644 blob [0-9a-f]{40}\tevidence-[0-9a-f]{64}\.json", x)
+                                             for x in entries), "EVIDENCE_TREE_SCOPE")
+    name = "evidence-" + digest + ".json"
+    blob = git("hash-object", "-w", "--stdin", data=payload)
+    row = "100644 blob " + blob + "\t" + name
+    matching = [x for x in entries if x.endswith("\t" + name)]
+    if matching:
+        diag.need(matching == [row], "EVIDENCE_DIGEST_COLLISION")
+        print("RAPID_EVIDENCE_ALREADY_PUBLISHED", parent, name, flush=True)
+        return
+    tree = git("mktree", data=("\n".join(entries + [row]) + "\n").encode())
+    args = ["-c", "commit.gpgsign=false", "commit-tree", tree]
+    if parent:
+        args += ["-p", parent]
+    commit = git(*args, data=b"Publish reviewed synthetic diagnostic summary\n")
+    # Normal non-force push rejects a concurrent incompatible update.
+    subprocess.run(["git", "push", REMOTE, commit + ":" + REF], cwd=diag.ROOT, check=True, timeout=120)
+    diag.need(git("ls-remote", "--refs", REMOTE, REF) == commit + "\t" + REF, "PUBLISH_RECONCILE_REQUIRED")
+    print("RAPID_EVIDENCE_PUBLISHED", commit, name, flush=True)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--expected-head", required=True)
+    parser.add_argument("--run", required=True)
+    parser.add_argument("--publish", action="store_true")
+    args = parser.parse_args()
+    diag.need(os.name == "nt" and HEAD.fullmatch(args.expected_head), "WINDOWS_HEAD")
+    diag.need(diag.git("rev-parse", "HEAD") == args.expected_head, "HEAD_MISMATCH")
+    diag.need(diag.git("branch", "--show-current") == "feature/live-dev-workspace-20261023", "BRANCH")
+    diag.need(not diag.git("status", "--porcelain"), "WORKTREE_NOT_CLEAN")
+    diag.need(RUN.fullmatch(args.run), "RUN_SCOPE")
+    self_test()
+    path = diag.LOCAL
+    diag.plain_dir(path)
+    for part in args.run.split("/"):
+        path = path / part
+        diag.plain_dir(path)
+    source = path / "summary.json"
+    info = source.lstat()
+    diag.need(source.is_file() and not source.is_symlink() and not getattr(info, "st_file_attributes", 0) & 0x400
+              and info.st_size <= 65536, "SUMMARY_FILE_SCOPE")
+    raw = json.loads(source.read_text(encoding="utf-8"))
+    result = project(raw, args.run)
+    # Confirm the claimed source is in the current history, without running it.
+    subprocess.run(["git", "merge-base", "--is-ancestor", result["sourceHead"], args.expected_head],
+                   cwd=diag.ROOT, check=True, timeout=30)
+    payload = (json.dumps(result, indent=2, sort_keys=True) + "\n").encode()
+    digest = hashlib.sha256(payload).hexdigest()
+    print(payload.decode(), end="", flush=True)
+    print("RAPID_EVIDENCE_PREVIEW_SHA256", digest, flush=True)
+    if not args.publish:
+        print("RAPID_EVIDENCE_PREVIEW_ONLY", flush=True)
+        return
+    print("Public GitHub evidence branch. Only the preview above will be published.", flush=True)
+    if input("Type PUBLISH to approve this exact preview: ").strip() != "PUBLISH":
+        print("RAPID_EVIDENCE_NOT_PUBLISHED", flush=True)
+        return
+    publish(payload, digest)
+
+if __name__ == "__main__":
+    main()
