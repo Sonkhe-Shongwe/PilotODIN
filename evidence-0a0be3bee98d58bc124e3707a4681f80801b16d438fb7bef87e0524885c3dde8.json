@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "builder_after_samestat": true,
+    "builder_after_st_ctime_ns": true,
+    "builder_after_st_dev": true,
+    "builder_after_st_ino": true,
+    "builder_after_st_mtime_ns": true,
+    "builder_after_st_size": true,
+    "builder_created_samestat": true,
+    "builder_created_st_ctime_ns": true,
+    "builder_created_st_dev": true,
+    "builder_created_st_ino": true,
+    "builder_created_st_mtime_ns": false,
+    "builder_created_st_size": false,
+    "builder_digest": true,
+    "builder_handle_samestat": true,
+    "builder_handle_st_ctime_ns": true,
+    "builder_handle_st_dev": true,
+    "builder_handle_st_ino": true,
+    "builder_handle_st_mtime_ns": true,
+    "builder_handle_st_size": true,
+    "builder_opened_samestat": true,
+    "builder_opened_st_ctime_ns": false,
+    "builder_opened_st_dev": true,
+    "builder_opened_st_ino": true,
+    "builder_opened_st_mtime_ns": true,
+    "builder_opened_st_size": true,
+    "builder_python_major": {
+      "value": 3
+    },
+    "builder_python_minor": {
+      "value": 12
+    },
+    "builder_python_patch": {
+      "value": 3
+    },
+    "live_after_samestat": true,
+    "live_after_st_ctime_ns": true,
+    "live_after_st_dev": true,
+    "live_after_st_ino": true,
+    "live_after_st_mtime_ns": true,
+    "live_after_st_size": true,
+    "live_created_samestat": true,
+    "live_created_st_ctime_ns": true,
+    "live_created_st_dev": true,
+    "live_created_st_ino": true,
+    "live_created_st_mtime_ns": true,
+    "live_created_st_size": false,
+    "live_digest": true,
+    "live_handle_samestat": true,
+    "live_handle_st_ctime_ns": true,
+    "live_handle_st_dev": true,
+    "live_handle_st_ino": true,
+    "live_handle_st_mtime_ns": true,
+    "live_handle_st_size": true,
+    "live_opened_samestat": true,
+    "live_opened_st_ctime_ns": true,
+    "live_opened_st_dev": true,
+    "live_opened_st_ino": true,
+    "live_opened_st_mtime_ns": true,
+    "live_opened_st_size": true,
+    "live_python_major": {
+      "value": 3
+    },
+    "live_python_minor": {
+      "value": 12
+    },
+    "live_python_patch": {
+      "value": 3
+    }
+  },
+  "durationMs": 187,
+  "nativeDesktopVerified": false,
+  "run": "diagnostics/stat-001",
+  "schema": 1,
+  "scope": "SYNTHETIC_WINDOWS_STAT_COMPARISON",
+  "sourceHead": "71f566d2f217657cf632de2de9e46c1cd3d2fd5c",
+  "status": "PASS"
+}
