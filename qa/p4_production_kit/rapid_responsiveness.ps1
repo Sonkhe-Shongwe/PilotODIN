@@ -19,7 +19,12 @@ public static class RapidNative {
   try {RECT r;if(!GetClientRect(h,out r))throw new InvalidOperationException("GET_CLIENT_RECT");return new int[]{r.Right-r.Left,r.Bottom-r.Top};}
   finally {SetThreadDpiAwarenessContext(old);}
  }
- public static int[] ClickChecked(IntPtr h,uint pid,int x,int y,int w,int height) {
+ public static int[] ClickChecked(IntPtr h,uint pid,int x,int y,int w,int height) { return InputChecked(h,pid,x,y,w,height,0); }
+ public static int[] WheelChecked(IntPtr h,uint pid,int x,int y,int w,int height,int delta) {
+  if(delta!=120 && delta!=-120)throw new InvalidOperationException("WHEEL_SCOPE");
+  return InputChecked(h,pid,x,y,w,height,delta);
+ }
+ private static int[] InputChecked(IntPtr h,uint pid,int x,int y,int w,int height,int wheel) {
   IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
   if(old==IntPtr.Zero)throw new InvalidOperationException("DPI_CONTEXT");
   try {
@@ -30,7 +35,8 @@ public static class RapidNative {
    POINT pt=new POINT{X=x,Y=y};
    if(!ClientToScreen(h,ref pt)||GetAncestor(WindowFromPoint(pt),2)!=h)throw new InvalidOperationException("CLICK_OUTSIDE_PROBE");
    if(!SetCursorPos(pt.X,pt.Y))throw new InvalidOperationException("CURSOR_SET");
-   mouse_event(2,0,0,0,UIntPtr.Zero);mouse_event(4,0,0,0,UIntPtr.Zero);
+   if(wheel==0){mouse_event(2,0,0,0,UIntPtr.Zero);mouse_event(4,0,0,0,UIntPtr.Zero);}
+   else mouse_event(0x0800,0,0,unchecked((uint)wheel),UIntPtr.Zero);
    return new int[]{cw,ch};
   }finally{SetThreadDpiAwarenessContext(old);}
  }
@@ -226,7 +232,7 @@ function Close-Owned($Process,$Window){
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible')
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3')
 $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
@@ -244,7 +250,7 @@ function Report-Markers {
  Write-Output ("RAPID_SMOKE_CLOSE_SEQUENCE "+($close -join ','))
 }
 function Target-Bounds([string]$Target) {
- if($Target -notin @('home','file','analyse')){throw 'TARGET_SCOPE'}
+ if($Target -notin @('home','file','analyse','q_nav','q_review','q_cancel','q_approve0','q_approve1','q_approve2','q_history','q_undo','q_restore1','q_scroll','q_overview')){throw 'TARGET_SCOPE'}
  if(!(Test-Path -LiteralPath $stderr)){return}
  $pattern='^RAPID_TARGET_BOUNDS '+$Target+' ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5})$'
  $lines=@(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match $pattern})
@@ -252,14 +258,14 @@ function Target-Bounds([string]$Target) {
   [pscustomobject]@{X=[int]$Matches[1];Y=[int]$Matches[2];W=[int]$Matches[3];H=[int]$Matches[4];NW=[int]$Matches[5];NH=[int]$Matches[6];Count=$lines.Count;Target=$Target}
  }
 }
-function Fresh-Bounds([IntPtr]$Main,[string]$Target){
+function Fresh-Bounds([IntPtr]$Main,[string]$Target,[int]$Seconds=15){
  Restore-Owned $Main $app | Write-Host
  [void][RapidNative]::SetForegroundWindow($Main)
  Start-Sleep -Milliseconds 250
  if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
  $previous=Target-Bounds $Target
  $count=if($previous){$previous.Count}else{0}
- return Wait-For { $next=Target-Bounds $Target;if($next -and $next.Count -gt $count){$next} } 15 ('FRESH_TARGET_NOT_OBSERVED_'+$Target)
+ return Wait-For { $next=Target-Bounds $Target;if($next -and $next.Count -gt $count){$next} } $Seconds ('FRESH_TARGET_NOT_OBSERVED_'+$Target)
 }
 function Click-Target([IntPtr]$Main,$Bounds){
  if(!$Bounds){throw 'TARGET_GEOMETRY_MISSING'}
@@ -269,6 +275,46 @@ function Click-Target([IntPtr]$Main,$Bounds){
  if([Math]::Abs($native[0]-$Bounds.NW) -gt 2 -or [Math]::Abs($native[1]-$Bounds.NH) -gt 2){throw 'TAURI_CLIENT_MISMATCH'}
  $clicked=[RapidNative]::ClickChecked($Main,[uint32]$app.Id,$Bounds.X,$Bounds.Y,$Bounds.W,$Bounds.H)
  Write-Output ("RAPID_SMOKE_CHECKED_CLICK target="+$Bounds.Target+" client="+$clicked[0]+"x"+$clicked[1])
+}
+function Quality-Version([int]$Version){
+ $marker='quality_v'+$Version
+ Wait-For {if($marker -in @(Boot-Stages)){$true}} 45 ('QUALITY_VERSION_NOT_OBSERVED_'+$Version)|Out-Null
+}
+function Click-Quality([string]$Target,[int]$Scroll=0){
+ $attempts=if($Scroll -eq 0){1}else{13}
+ for($i=0;$i -lt $attempts;$i++){
+  try{$bounds=Fresh-Bounds $h $Target $(if($Scroll -eq 0){15}else{3})}catch{
+   if($_.Exception.Message -ne ('FRESH_TARGET_NOT_OBSERVED_'+$Target) -or $i -eq $attempts-1){throw}
+   $scrollBounds=Fresh-Bounds $h 'q_scroll'
+   if([Math]::Abs($scrollBounds.W-$scrollBounds.NW) -gt 2 -or [Math]::Abs($scrollBounds.H-$scrollBounds.NH) -gt 2){throw 'SCROLL_GEOMETRY'}
+   [void][RapidNative]::WheelChecked($h,[uint32]$app.Id,$scrollBounds.X,$scrollBounds.Y,$scrollBounds.W,$scrollBounds.H,$Scroll)
+   Start-Sleep -Milliseconds 500
+   continue
+  }
+  Click-Target $h $bounds
+  return
+ }
+ throw ('QUALITY_TARGET_NOT_OBSERVED_'+$Target)
+}
+function Run-Quality {
+ Click-Quality 'q_nav'
+ Quality-Version 0
+ Click-Quality 'q_review'
+ Click-Quality 'q_cancel'
+ # Fresh visible review after closing proves the modal really settled at v0.
+ Click-Quality 'q_review'
+ Click-Quality 'q_approve0'
+ Quality-Version 1
+ Click-Quality 'q_history' -120
+ Click-Quality 'q_undo' -120
+ Click-Quality 'q_approve1'
+ Quality-Version 2
+ Click-Quality 'q_restore1' 120
+ Click-Quality 'q_approve2'
+ Quality-Version 3
+ Assert-Source
+ Write-Output 'RAPID_SMOKE_QUALITY_VERSIONS_OBSERVED cancel=true approve=true undo=true restore=true version=3 original_source_unchanged=true'
+ Click-Quality 'q_overview'
 }
 function Send-OwnedClose([IntPtr]$Handle,$Process){
  Assert-Window $Handle $Process
@@ -297,7 +343,13 @@ function Engine-Settled {
 }
 $csv=Join-Path $Scratch 'rapid_synthetic_revenue.csv'
 if(Test-Path -LiteralPath $csv){throw 'SYNTHETIC_SOURCE_EXISTS'}
-[IO.File]::WriteAllLines($csv,@('Region,Revenue','North,20','South,40','North,60'),[Text.UTF8Encoding]::new($false))
+$rows=@('OrderID,Segment,Amount,ReviewGroup')
+for($i=0;$i -lt 24;$i++){
+ $seg=if($i -eq 2){' North '}elseif($i%2 -eq 0){'North'}else{'South'}
+ $group=if($i -eq 4){''}elseif($i%2 -eq 0){'Green'}else{'Blue'}
+ $rows+=('C{0:D4},{1},{2},{3}' -f ($i+1),$seg,(($i+1)*7),$group)
+}
+[IO.File]::WriteAllText($csv,($rows -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
 $hash=(Get-FileHash -LiteralPath $csv -Algorithm SHA256).Hash
 $app=$null;$window=$null;$engine=$null;$h=[IntPtr]::Zero;$stage='launch';$closeAttempted=$false;$passed=$false
 try {
@@ -341,7 +393,9 @@ try {
  Wait-For {if('synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'IMPORTED_PROFILE_NOT_OBSERVED'|Out-Null
  Assert-Source
  Check-NoInference $app
- Write-Output 'RAPID_SMOKE_IMPORT_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
+ Write-Output 'RAPID_SMOKE_IMPORT_PROFILE_OBSERVED rows=24 columns=4 completeness=99.0 source_unchanged=true'
+ $stage='quality-versions'
+ Run-Quality
  $stage='close'
  $closeAttempted=$true
  Retry-Close $app $h
@@ -363,7 +417,11 @@ try {
  Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -and 'synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'SAVED_PROFILE_NOT_OBSERVED'|Out-Null
  Assert-Source
  Check-NoInference $app
- Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
+ Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=24 columns=4 completeness=99.0 source_unchanged=true'
+ $stage='quality-reopen'
+ Click-Quality 'q_nav'
+ Quality-Version 3
+ Write-Output 'RAPID_SMOKE_QUALITY_REOPEN version=3'
  $stage='final-close'
  $closeAttempted=$true
  Retry-Close $app $h

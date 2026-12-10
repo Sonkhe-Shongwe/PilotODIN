@@ -185,7 +185,7 @@ fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
 #[tauri::command]
 fn record_native_target_probe(window: tauri::WebviewWindow, target: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
     if !native_witness_enabled(window.clone()) { return Err("Not an isolated witness".into()); }
-    if !matches!(target.as_str(), "home" | "file" | "analyse") ||
+    if !matches!(target.as_str(), "home" | "file" | "analyse" | "q_nav" | "q_review" | "q_cancel" | "q_approve0" | "q_approve1" | "q_approve2" | "q_history" | "q_undo" | "q_restore1" | "q_scroll" | "q_overview") ||
        width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
         return Err("Invalid isolated target geometry".into());
     }
@@ -203,7 +203,8 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
             "starting" | "startup_close_ready" | "engine_health_ready" |
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
             "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
-            "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" =>
+            "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" |
+            "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
