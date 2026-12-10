@@ -1,0 +1,13 @@
+{
+  "checks": {},
+  "durationMs": 16,
+  "failure": "FRONTEND_MANIFEST_IDENTITY",
+  "failureStage": "retained_inputs",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/native-001",
+  "schema": 1,
+  "scope": "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP",
+  "sourceHead": "76dc96770278a1a7479aa23025c848f7756c7a47",
+  "status": "FAIL"
+}
