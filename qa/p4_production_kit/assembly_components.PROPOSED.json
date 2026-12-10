@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PARTIAL_SAME_JOB_SOURCE_ADAPTERS_UNISSUED",
+  "status": "THREE_SAME_JOB_SOURCE_ADAPTERS_UNISSUED",
   "operation": "P4-D1-STATIC-ASSEMBLY-01",
   "static_candidate": "a9b3877ab12b7cf4da78ae996a650249bc27a5f1",
   "engine": {
@@ -28,7 +28,11 @@
     "retained_control": "7f9ef8da3a658b149e2436bc22d0d76b5f1ff3ba",
     "workflow_blob": "b8f035b2d1c661b9891d998970d2eb37027238e9",
     "prior_run": 48064953206,
-    "adapter": "NOT_IMPLEMENTED"
+    "adapter": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "scratch": "P4-D1-STATIC-ASSEMBLY-01-runtime",
+    "output": "build/bin/llama-server.exe",
+    "receipt": "assembly-runtime-receipt.json",
+    "status": "SOURCE_ADAPTED_NOT_EXECUTED"
   },
   "shell": {
     "cargo_lock": "f635ba1f8257266c242429e2b44ae94b039329b9",
@@ -40,7 +44,6 @@
     "scope": "inert local file receipts only"
   },
   "remaining": [
-    "runtime build adapter from prior recipe with fresh output custody and actual notices",
     "exact model body and notice admission",
     "real resource staging with independent expected inventory",
     "locked Rust/MSVC/SDK/target crate binding and production profile build route",
