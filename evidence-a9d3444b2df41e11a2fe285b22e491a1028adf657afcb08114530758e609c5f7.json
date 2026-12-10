@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "cargo_executable": true,
+    "cargo_metadata": false,
+    "minimal_default_link": true,
+    "minimal_explicit_link": true,
+    "msvc_tools": true,
+    "prior_failure_receipt": true,
+    "registry_lock": true,
+    "retained_engine": true,
+    "retained_manifest": true,
+    "rust_std": true,
+    "rustc_executable": true,
+    "source_unchanged": true,
+    "staged_config": true,
+    "staged_lock": true,
+    "webview2_observed": true,
+    "windows_sdk": true
+  },
+  "doctorDiagnostics": {
+    "cargo_metadata": {
+      "codes": [
+        "DEPENDENCY_VERSION_CONFLICT",
+        "OFFLINE_MODE",
+        "FROZEN_MODE"
+      ],
+      "messages": [
+        "Cargo failed to select a dependency version.",
+        "Cargo mentioned offline mode.",
+        "Cargo mentioned frozen mode."
+      ],
+      "packages": [],
+      "rustCodes": []
+    },
+    "prior_cargo": {
+      "codes": [
+        "DEPENDENCY_VERSION_CONFLICT",
+        "OFFLINE_MODE",
+        "FROZEN_MODE"
+      ],
+      "messages": [
+        "Cargo failed to select a dependency version.",
+        "Cargo mentioned offline mode.",
+        "Cargo mentioned frozen mode."
+      ],
+      "packages": [],
+      "rustCodes": []
+    }
+  },
+  "durationMs": 3015,
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "diagnostics/doctor-001",
+  "rustToolchain": "1.99.1-x86_64-pc-windows-msvc",
+  "schema": 1,
+  "scope": "LOCAL_BUILD_DOCTOR_OFFLINE",
+  "sourceHead": "8db62bebee5e7cb6410c9000b0828bd2831cbacb",
+  "status": "FAIL"
+}
