@@ -17,7 +17,7 @@ jobs:
           github.event.after == github.sha && github.event.forced == false && github.event.deleted == false &&
           startsWith(github.event.head_commit.message, 'ci(rapid):') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: ${{ startsWith(github.event.head_commit.message, 'ci(rapid): handoff probe') && 5 || 240 }}
+    timeout-minutes: 5
     steps:
       - name: Build and demonstrate exact current development candidate
         shell: pwsh
@@ -68,6 +68,7 @@ jobs:
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
+          if($request.mode -ne 'handoff-probe'){throw 'PROBE_ONLY_CONTROL'}
           if($request.mode -eq 'handoff-probe') {
             if($event.head_commit.message -cnotlike 'ci(rapid): handoff probe*'){throw 'PROBE_TIMEOUT_SCOPE'}
             & $python -I -B -c "import sys,os;sys.path.insert(0,sys.argv[1]);from rapid_windows_binding import handoff_probe;from pathlib import Path;handoff_probe(Path(os.environ['RUNNER_TEMP']).resolve(strict=True)/'rapid-handoff-only')" $kit

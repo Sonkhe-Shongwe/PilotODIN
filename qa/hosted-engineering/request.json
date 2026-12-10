@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-04",
-  "before": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
+  "operation": "P4-D1-RAPID-WINDOWS-05",
+  "before": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
   "candidate": "7741571d87ef0edf412a15a04c92d1d5a6957e05",
   "tree": "2724fa4df53fa2b387074cff1236a319b1b4cc28",
   "scope": "synthetic NTFS hard-link handoff only; no component build, model acquisition, GUI or inference",
