@@ -15,7 +15,7 @@ RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat)|
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
-    "retained_inputs", "isolated_staging", "cargo_build", "desktop_binary",
+    "retained_inputs", "isolated_staging", "pinned_toolchain", "cargo_build", "desktop_binary",
     "native_window_1", "native_window_2", "native_engine_1", "native_engine_2",
     "native_exit_1", "native_exit_2", "native_engine_settled_1", "native_engine_settled_2",
     "native_persistence_1", "native_persistence_2", "owner_ui_1", "owner_ui_2",
@@ -30,10 +30,10 @@ DETAIL_CODES = {
     "Could not process dataset: Dataset publication bytes changed": "DATASET_PUBLICATION_BYTES_CHANGED",
     "Could not process dataset: Dataset publication digest mismatch": "DATASET_PUBLICATION_DIGEST_MISMATCH",
 }
-STAGES = {"retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
+STAGES = {"toolchain_admission", "retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
-FAILURES = {"CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+FAILURES = {"RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
 SCOPES = {"LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
@@ -65,6 +65,19 @@ def project(raw, run):
         except ValueError:
             pass
         result["importDetailCode"] = DETAIL_CODES.get(detail, "UNCLASSIFIED") if isinstance(detail, str) else "UNCLASSIFIED"
+    if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP":
+        if raw.get("rustToolchain") == "1.99.1-x86_64-pc-windows-msvc":
+            result["rustToolchain"] = raw["rustToolchain"]
+        allowed_cargo = {"RUSTUP_COMPONENT_UNAVAILABLE", "OFFLINE_PACKAGE_UNAVAILABLE",
+                         "OFFLINE_DOWNLOAD_REQUIRED", "DEPENDENCY_DOWNLOAD_FAILED", "LOCKFILE_ERROR",
+                         "LINKER_ERROR", "NATIVE_LIBRARY_MISSING", "BUILD_SCRIPT_FAILED",
+                         "RUST_COMPILE_FAILED", "UNCLASSIFIED"}
+        code = raw.get("cargoDetailCode")
+        if isinstance(code, str) and code in allowed_cargo:
+            result["cargoDetailCode"] = code
+        codes = raw.get("rustErrorCodes")
+        if isinstance(codes, list):
+            result["rustErrorCodes"] = [x for x in codes[:10] if isinstance(x, str) and re.fullmatch(r"E[0-9]{4}", x)]
     manifest = raw.get("frontendManifestSha256")
     if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP" and isinstance(manifest, str) and HEX.fullmatch(manifest):
         result["frontendManifestSha256"] = manifest

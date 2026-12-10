@@ -18,7 +18,7 @@ import rapid_local_engine_diagnostic as diag
 from rapid_local_frontend_build import plain, digest
 
 FRONT_HEAD = "fab89779bbbb3db1c525534a3d49b244b59932d4"
-FRONT_HASH = "4e265689b280ce3d071e7c0efa12a3d51c8594dcbd98868a27769fbf8dbbd94"
+FRONT_HASH = "4e265689b280ce3d071e7c0efa12a3d51c8594dcbdf98868a27769fbf8dbbd94"
 ENGINE_HEAD = "b2c4e57e65d5fe4dbe2b54240a9ff400acd0a5fa"
 ENGINE_HASH = "ef04cc4eeedb8d9dc2216d2eff13c76bc5aa95f72237fd8b15e513c0b7b089c5"
 TARGET = "x86_64-pc-windows-msvc"
@@ -126,8 +126,8 @@ def main():
         for p in (front,front/"dist",engine,engine/"dist"):
             plain(p,True)
         manifest=front/"manifest.json"
-        # The historical screenshot transcription has one missing hex digit.
-        # Recover only from the original retained PASS receipt.
+        # Full digest recovered from the native-002 published evidence.
+        # Also verify the original retained PASS receipt.
         receipt_file=front/"summary.json"
         plain(receipt_file,False)
         need(receipt_file.stat().st_size<=65536,"FRONTEND_RECEIPT_SCOPE")
@@ -146,8 +146,7 @@ def main():
              and receipt.get("output",{}).get("relativeDist")==".pilotodin-local/desktop/frontend-001/dist",
              "FRONTEND_RECEIPT_IDENTITY")
         need(isinstance(recorded,str) and re.fullmatch(r"[0-9a-f]{64}",recorded)
-             and actual==recorded and len(FRONT_HASH)==63
-             and any(actual[:i]+actual[i+1:]==FRONT_HASH for i in range(64)),
+             and actual==recorded==FRONT_HASH,
              "FRONTEND_MANIFEST_IDENTITY")
         m=json.loads(manifest.read_text(encoding="utf-8"))
         need(m.get("inputs")==receipt.get("inputSha256")
@@ -208,14 +207,60 @@ def main():
              ("PILOTODIN_","TAURI_","WEBVIEW2_","RUSTFLAGS","CARGO_","RUSTC_","PYTHON","OPENAI_","ANTHROPIC_"))}
         env.update(TEMP=str(scratch),TMP=str(scratch),TMPDIR=str(scratch),
                    CARGO_TARGET_DIR=str(target),CARGO_NET_OFFLINE="true",CARGO_BUILD_JOBS="1")
-        cargo=shutil.which("cargo")
-        need(cargo,"CARGO_MISSING")
+        stage="toolchain_admission"
+        # The installed stable default fails to resolve cargo/rustc. Use the
+        # independently owner-demonstrated version without modifying rustup.
+        tc="1.99.1-x86_64-pc-windows-msvc"
+        rustup=shutil.which("rustup")
+        need(rustup,"RUSTUP_MISSING")
+        env.update(RUSTUP_AUTO_INSTALL="0",RUSTUP_TOOLCHAIN=tc)
+        def resolve_tool(name):
+            result=subprocess.run([rustup,"which","--toolchain",tc,name],
+                                  cwd=crate,env=env,capture_output=True,text=True,timeout=30)
+            need(result.returncode==0,"PINNED_TOOLCHAIN_UNAVAILABLE")
+            path=Path(result.stdout.strip())
+            need(path.is_absolute() and path.name.lower()==name+".exe"
+                 and path.parent.parent.name==tc,"PINNED_TOOLCHAIN_IDENTITY")
+            plain(path.parent.parent,True)
+            plain(path.parent,True)
+            plain(path,False)
+            return path
+        cargo=resolve_tool("cargo")
+        rustc=resolve_tool("rustc")
+        need(cargo.parent==rustc.parent,"PINNED_TOOLCHAIN_IDENTITY")
+        env.update(RUSTC=str(rustc),PATH=str(cargo.parent)+os.pathsep+env["PATH"])
+        cargo_v=subprocess.check_output([str(cargo),"--version"],cwd=crate,env=env,text=True,timeout=30).strip()
+        rustc_v=subprocess.check_output([str(rustc),"--version"],cwd=crate,env=env,text=True,timeout=30).strip()
+        need(cargo_v.startswith("cargo 1.99.1 ") and rustc_v.startswith("rustc 1.99.1 "),
+             "PINNED_TOOLCHAIN_VERSION")
+        report["rustToolchain"]="1.99.1-x86_64-pc-windows-msvc"
+        mark("pinned_toolchain")
+        stage="cargo_build"
         print("RAPID_NATIVE_BEGIN cargo_build (output in cargo-build.log)",flush=True)
         with (work/"cargo-build.log").open("xb") as out:
             result=subprocess.run([cargo,"build","--frozen","--release","--target",TARGET,
                                    "--features","tauri/custom-protocol","--bin","pilotodin-desktop"],
                                   cwd=crate,env=env,stdout=out,stderr=subprocess.STDOUT,timeout=3600)
         report["cargoExitCode"]=result.returncode
+        if result.returncode!=0:
+            # Only publish fixed categories/standard rustc error identifiers.
+            # Raw compiler lines can contain paths and remain local.
+            with (work/"cargo-build.log").open("rb") as log:
+                log.seek(max(0,(work/"cargo-build.log").stat().st_size-131072))
+                tail=log.read(131072).decode("utf-8",errors="replace").lower()
+            rules=(
+                ("not applicable to the", "RUSTUP_COMPONENT_UNAVAILABLE"),
+                ("no matching package named", "OFFLINE_PACKAGE_UNAVAILABLE"),
+                ("attempting to make an http request", "OFFLINE_DOWNLOAD_REQUIRED"),
+                ("failed to download", "DEPENDENCY_DOWNLOAD_FAILED"),
+                ("lock file", "LOCKFILE_ERROR"),
+                ("linker ", "LINKER_ERROR"),
+                ("could not find native static library", "NATIVE_LIBRARY_MISSING"),
+                ("failed to run custom build command", "BUILD_SCRIPT_FAILED"),
+                ("could not compile", "RUST_COMPILE_FAILED"))
+            report["cargoDetailCode"]=next((code for phrase,code in rules if phrase in tail),"UNCLASSIFIED")
+            codes=sorted(set(re.findall(r"\berror\[e([0-9]{4})\]",tail)))[:10]
+            report["rustErrorCodes"]=["E"+code for code in codes]
         need(result.returncode==0,"CARGO_BUILD_FAILED")
         need(digest(crate/"Cargo.lock")==digest(ROOT/"frontend/src-tauri/Cargo.lock"),"CARGO_LOCK_CHANGED")
         mark("cargo_build")

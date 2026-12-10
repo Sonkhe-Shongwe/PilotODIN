@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "76dc96770278a1a7479aa23025c848f7756c7a47",
+    "parent_sha": "c786c65cf65aee4c766dd546e9f64871451aab15",
     "state": "RECONCILED",
-    "scope": "Native-001 prebuild failure reconciled; repair 63-character historical frontend digest transcription using original retained receipt and all retained asset/source checks."
+    "scope": "Native-002 terminal evidence reconciled; existing working Rust 1.99.1 explicitly selected in isolated build; full frontend digest pinned; compiler category evidence added."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Native-001 stopped before staging because the historical frontend hash transcription has 63 hex digits, not 64. Exact full digest remains owner-local until next evidence.",
+    "blocker": "Stable toolchain component registrations present but executable resolution fails; owner demonstrated installed 1.99.1 cargo/rustc resolution and version execution. Exact frozen Cargo dependency and linker admission still pending.",
     "next_action_kind": "OWNER_LOCAL_ISOLATED_NATIVE_INTEGRATION",
-    "next_action": "Owner invokes fresh native integration attempt after narrow admission repair: full 64-digit digest must match original frontend-001 PASS receipt, differ from prior transcription by exactly one inserted hex character, and match all retained file/lock/source checks. If admitted, build only isolated desktop shell and complete previously specified synthetic UI sessions and y-reviewed evidence. No repeat of frontend/engine builds.",
+    "next_action": "Run fresh native build only with existing pinned 1.99.1 Rust/Cargo via rustup which, explicit compiler and PATH, no global default change/install, frozen offline one job. Publish fixed compiler categories/codes and guided native witness with y consent.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3570,7 +3570,7 @@
       }
     },
     "local_native": {
-      "status": "NATIVE_001_PREBUILD_FAILED_CAUSAL_ADMISSION_CORRECTION_PREPARED",
+      "status": "NATIVE_002_TOOLCHAIN_PROXY_FAILED_PINNED_CORRECTION_PREPARED",
       "path": "tools/rapid_local_native_integration.py",
       "scope": "isolated staging and release shell only, guided two synthetic UI sessions, no model or installer",
       "formal_credit": 0,
@@ -3582,6 +3582,22 @@
         "duration_ms": 16,
         "failure": "FRONTEND_MANIFEST_IDENTITY",
         "cargo_started": false
+      },
+      "second": {
+        "source_head": "c786c65cf65aee4c766dd546e9f64871451aab15",
+        "run": "desktop/native-002",
+        "evidence_commit": "507cfe8dc67a83f086f2df767b0bc661f1461dc0",
+        "evidence_path": "evidence-543c8798e4c0fb85577ac2269a92d47e3f62fa2cfb0771fbf076484ae7c6ae4c.json",
+        "duration_ms": 2437,
+        "retained_inputs": true,
+        "isolated_staging": true,
+        "cargo_exit": 1,
+        "frontend_manifest_sha256": "4e265689b280ce3d071e7c0efa12a3d51c8594dcbdf98868a27769fbf8dbbd94",
+        "owner_log": "cargo.exe not applicable to stable-x86_64-pc-windows-msvc",
+        "owner_toolchain": "1.99.1-x86_64-pc-windows-msvc",
+        "owner_cargo_version": "1.99.1",
+        "owner_rustc_version": "1.99.1",
+        "native": false
       }
     }
   },
