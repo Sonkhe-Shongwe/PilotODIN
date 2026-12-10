@@ -126,8 +126,35 @@ def main():
         for p in (front,front/"dist",engine,engine/"dist"):
             plain(p,True)
         manifest=front/"manifest.json"
-        need(digest(manifest)==FRONT_HASH,"FRONTEND_MANIFEST_IDENTITY")
+        # The historical screenshot transcription has one missing hex digit.
+        # Recover only from the original retained PASS receipt.
+        receipt_file=front/"summary.json"
+        plain(receipt_file,False)
+        need(receipt_file.stat().st_size<=65536,"FRONTEND_RECEIPT_SCOPE")
+        receipt=json.loads(receipt_file.read_text(encoding="utf-8"))
+        actual=digest(manifest)
+        report["frontendManifestSha256"]=actual
+        recorded=receipt.get("output",{}).get("manifestSha256")
+        need(receipt.get("scope")=="LOCAL_RELEASE_FRONTEND_BUILD_ONLY"
+             and receipt.get("sourceHead")==FRONT_HEAD
+             and receipt.get("status")=="PASS"
+             and receipt.get("nativeDesktopVerified") is False
+             and all(receipt.get("checks",{}).get(k) is True for k in
+                     ("dependency_metadata","typescript","vite","retained_output_identity"))
+             and receipt.get("output",{}).get("files")==21
+             and receipt.get("output",{}).get("bytes")==1290630
+             and receipt.get("output",{}).get("relativeDist")==".pilotodin-local/desktop/frontend-001/dist",
+             "FRONTEND_RECEIPT_IDENTITY")
+        need(isinstance(recorded,str) and re.fullmatch(r"[0-9a-f]{64}",recorded)
+             and actual==recorded and len(FRONT_HASH)==63
+             and any(actual[:i]+actual[i+1:]==FRONT_HASH for i in range(64)),
+             "FRONTEND_MANIFEST_IDENTITY")
         m=json.loads(manifest.read_text(encoding="utf-8"))
+        need(m.get("inputs")==receipt.get("inputSha256")
+             and isinstance(m.get("inputs"),dict)
+             and set(m["inputs"])=={"package.json","package-lock.json"}
+             and all(digest(ROOT/"frontend"/k)==v for k,v in m["inputs"].items()),
+             "FRONTEND_LOCK_IDENTITY")
         need(m["sourceHead"]==FRONT_HEAD,"FRONTEND_HEAD")
         expected={f["path"]:(f["bytes"],f["sha256"]) for f in m["files"]}
         need(len(expected)==21 and sum(x[0] for x in expected.values())==1290630 and file_set(front/"dist")==expected,"FRONTEND_OUTPUT_IDENTITY")

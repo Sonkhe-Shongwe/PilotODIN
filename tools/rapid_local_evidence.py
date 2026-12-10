@@ -33,7 +33,7 @@ DETAIL_CODES = {
 STAGES = {"retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
-FAILURES = {"CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+FAILURES = {"CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
 SCOPES = {"LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
@@ -65,6 +65,9 @@ def project(raw, run):
         except ValueError:
             pass
         result["importDetailCode"] = DETAIL_CODES.get(detail, "UNCLASSIFIED") if isinstance(detail, str) else "UNCLASSIFIED"
+    manifest = raw.get("frontendManifestSha256")
+    if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP" and isinstance(manifest, str) and HEX.fullmatch(manifest):
+        result["frontendManifestSha256"] = manifest
     binary = raw.get("binary", {})
     if not isinstance(binary, dict):
         binary = {}

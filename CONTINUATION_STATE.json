@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "b2c4e57e65d5fe4dbe2b54240a9ff400acd0a5fa",
+    "parent_sha": "76dc96770278a1a7479aa23025c848f7756c7a47",
     "state": "RECONCILED",
-    "scope": "Packaged-003 PASS reconciled; isolated native shell integration and guided synthetic witness prepared."
+    "scope": "Native-001 prebuild failure reconciled; repair 63-character historical frontend digest transcription using original retained receipt and all retained asset/source checks."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Corrected frozen engine demonstrated import/reopen; actual integrated isolated native shell build and UI evidence outstanding.",
+    "blocker": "Native-001 stopped before staging because the historical frontend hash transcription has 63 hex digits, not 64. Exact full digest remains owner-local until next evidence.",
     "next_action_kind": "OWNER_LOCAL_ISOLATED_NATIVE_INTEGRATION",
-    "next_action": "Owner invokes new isolated native shell build using retained frontend-001 and packaged-003, existing offline Cargo registry and one build job. Guided synthetic import and same project reopen, normal close twice, owner UI observations plus process/DB checks and y-reviewed evidence. No inference, installer or production profile. Stop and reconcile if any unsettled processes.",
+    "next_action": "Owner invokes fresh native integration attempt after narrow admission repair: full 64-digit digest must match original frontend-001 PASS receipt, differ from prior transcription by exactly one inserted hex character, and match all retained file/lock/source checks. If admitted, build only isolated desktop shell and complete previously specified synthetic UI sessions and y-reviewed evidence. No repeat of frontend/engine builds.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3570,10 +3570,19 @@
       }
     },
     "local_native": {
-      "status": "PREPARED_NOT_EXECUTED",
+      "status": "NATIVE_001_PREBUILD_FAILED_CAUSAL_ADMISSION_CORRECTION_PREPARED",
       "path": "tools/rapid_local_native_integration.py",
       "scope": "isolated staging and release shell only, guided two synthetic UI sessions, no model or installer",
-      "formal_credit": 0
+      "formal_credit": 0,
+      "prior": {
+        "source_head": "76dc96770278a1a7479aa23025c848f7756c7a47",
+        "evidence_commit": "5f790c7fbe5285c230733d579551822f4c263a04",
+        "evidence_path": "evidence-671be5a0be1841bf41f17c090e7220b8b6116802ab4f7d53261c37cbdffdf3a7.json",
+        "run": "desktop/native-001",
+        "duration_ms": 16,
+        "failure": "FRONTEND_MANIFEST_IDENTITY",
+        "cargo_started": false
+      }
     }
   },
   "operation": {
