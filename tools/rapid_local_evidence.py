@@ -11,7 +11,7 @@ import rapid_local_engine_diagnostic as diag
 
 REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
 REF = "refs/heads/qa/local-evidence"
-RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import)|desktop/frontend)-[0-9]{3,6}")
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat)|desktop/frontend)-[0-9]{3,6}")
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
@@ -30,9 +30,9 @@ STAGES = {"admission", "builder_discovery", "dependency_check", "freeze", "binar
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
 FAILURES = {"HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
-            "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
+            "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
-SCOPES = {"LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+SCOPES = {"SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
           "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
 
 def integer(x):
@@ -70,7 +70,12 @@ def project(raw, run):
     if integer(binary.get("bytes")):
         result["binaryBytes"] = binary["bytes"]
     for name, value in raw.get("checks", {}).items():
-        if name not in CHECKS:
+        stat_check = raw["scope"] == "SYNTHETIC_WINDOWS_STAT_COMPARISON" and re.fullmatch(r"(builder|live)_(?:(?:created|opened|handle|after)_(?:st_dev|st_ino|st_size|st_mtime_ns|st_ctime_ns|samestat)|digest|python_(?:major|minor|patch))", name)
+        if name not in CHECKS and not stat_check:
+            continue
+        if stat_check and "_python_" in name:
+            if isinstance(value, dict) and integer(value.get("value")) and value["value"] <= 255:
+                result["checks"][name] = {"value": value["value"]}
             continue
         if type(value) is bool:
             result["checks"][name] = value
