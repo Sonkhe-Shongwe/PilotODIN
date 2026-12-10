@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
-      - name: Build and demonstrate exact current development candidate
+      - name: Build isolated analytics-only desktop and probe native responsiveness
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -59,7 +59,7 @@ jobs:
           }
           $kit=Join-Path $candidate 'qa/p4_production_kit'
           $binding=Join-Path $kit 'rapid_windows_binding.py'
-          $smoke=Join-Path $kit 'rapid_desktop_smoke.ps1'
+          $smoke=Join-Path $kit 'rapid_responsiveness.ps1'
           & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $binding
           if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
           $tokens=$null;$errors=$null

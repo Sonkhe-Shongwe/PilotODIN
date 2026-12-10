@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-10",
-  "before": "9ab3a330632ba86a55437aea82a829b015ebe32c",
-  "candidate": "4db6a73f630e49ffbc8824ff8a86054055f37832",
-  "tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
-  "scope": "verified handoff preflight, unpackaged release build and native synthetic import/profile/reopen with fixture-verified dialog logic; packaging-only Qwen3; no inference or fitting",
+  "operation": "P4-D1-RAPID-WINDOWS-11",
+  "before": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+  "candidate": "b83decb427c327613c71440ac0178694cee304bb",
+  "tree": "7663a6eadb33e5850f85b011fdc20c4d06eb08ae",
+  "scope": "analytics-only isolated native responsiveness, message loop, minimize/restore, physical click, file dialog cancel, bounded close; no model/installer/import",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "81db80ef871ea99de654698fa2940ad80336689e",
-    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "1b580235a13733ac2d9ea0b632d484ff8dd33a9d",
+    "qa/p4_production_kit/rapid_windows_binding.py": "5fd76f084f67df9084225d86a7208f14e9d39837",
     "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
     "qa/p4_production_kit/assembly_frontend.py": "8862f5e4ebc939eec58294d711b31fe51c2ddb4e",
     "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588"
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588",
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "0d1b5c2e068ade264e420ef0683671eeea85d11e"
   },
   "timeout_minutes": 240,
   "mode": "integrated"
