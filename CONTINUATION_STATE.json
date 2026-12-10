@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-QUALITY-19",
-    "parent_sha": "6149b120aa27153140e5fc82372c96ffe7f68e5f",
-    "previous_snapshot_sha": "6149b120aa27153140e5fc82372c96ffe7f68e5f",
-    "state": "ISSUED",
-    "scope": "Operation18 launcher failure reconciled; corrected operation19 exact activation and provider run observed."
+    "parent_sha": "9891bf8b167b2218a15c3b0741029200849085dd",
+    "previous_snapshot_sha": "9891bf8b167b2218a15c3b0741029200849085dd",
+    "state": "RECONCILED",
+    "scope": "Operation19 actual focused Quality HTTP, consent, restoration, restart and independent original-byte PASS; formal acceptance unchanged."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Operation18 launcher ValueError reproduced, corrected in operation19; no Quality runtime reached. Original owner freeze remains unresolved.",
-    "next_action_kind": "HOSTED_FOCUSED_QUALITY_RECONCILE",
-    "next_action": "Reconcile exact operation19 provider job, launcher, 29 transactions, frontend consent, actual HTTP/browser refusal, approval, undo, restore, restart and independent source hashes. Correct observed failure in focused route or consolidate native Quality increment. No replay or owner-device launch.",
+    "blocker": "Focused real HTTP Quality PASS and prior isolated native import/profile/reopen PASS; integrated native Quality, production-equivalent identity and PFC safety gates remain unverified. Original owner freeze unresolved.",
+    "next_action_kind": "RAPID_NATIVE_QUALITY_INCREMENT",
+    "next_action": "Consolidate native Quality consent/refusal/restore journey into existing integrated candidate. Reuse actual focused operation19 29 backend/15 frontend/1 browser PASS and operation17 native foundation; establish actual native Quality version transitions, independent original custody and close/reopen. Preserve owner hold and original formal gates; no replay.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "2cbfa5168cd310e27ed184ddf3cfb17796f83834"
+        "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3507,11 +3507,45 @@
           "blob_sha": "4d6e4b9ae2c734a92d361f238a73ae68154fd576"
         }
       }
+    },
+    "quality_verification": {
+      "status": "FOCUSED_REAL_HTTP_PASS",
+      "candidate": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
+      "run_id": 48661705918,
+      "job_id": 149564036121,
+      "backend": [
+        29,
+        29
+      ],
+      "frontend": [
+        15,
+        15
+      ],
+      "browser": [
+        1,
+        1
+      ],
+      "checks": {
+        "cancel": true,
+        "direct_refusal": true,
+        "replay_refusal": true,
+        "approve": true,
+        "undo": true,
+        "restore": true,
+        "restart": true,
+        "original_bytes_unchanged": true
+      },
+      "native_quality_verified": false,
+      "formal_credit": 0,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
+      }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-QUALITY-19",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "4f0d7d8cfde5067bb3e5f79a9b43d551e2a827de",
     "source_sha": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
     "expected_control_head": "65dfb412186e5293de9e64f488294aa67d14b2f4",
@@ -3529,13 +3563,13 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "in_progress",
+    "provider_status": "completed",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Exactly five launcher arguments; 29 transaction cases, frontend consent and real HTTP/browser refusal/approve/undo/restore/restart with independent original hash; no formal credit.",
-    "recovery": "Verify exact activation run; reconcile terminal evidence before any next operation; no replay or owner-device launch.",
+    "recovery": "No replay. Retain focused PASS; proceed to consolidated native Quality increment within RAPID; owner hold remains.",
     "prior_operation": {
       "id": "P4-D1-RAPID-QUALITY-18",
       "state": "RECONCILED",
@@ -3753,7 +3787,13 @@
       }
     },
     "run_id": 48661705918,
-    "job_id": 149564036121
+    "job_id": 149564036121,
+    "conclusion": "success",
+    "formal_credit": 0,
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3976,7 +4016,7 @@
       "candidate_tree": "bde80390f12c0be7da2bc3197a1e31af645f1b2c",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3993,16 +4033,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 48661705918,
-      "job_id": 149564036121,
-      "sha": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
-      "status": "in_progress",
-      "scope": "Correct verified Quality launcher argument failure, 29 exact backend transaction cases, frontend consent and actual HTTP/browser refusal/approve/undo/restore/restart and independent original bytes; no native build",
-      "operation_id": "P4-D1-RAPID-QUALITY-19"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5721,10 +5752,10 @@
       {
         "sha": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
         "tree": "bde80390f12c0be7da2bc3197a1e31af645f1b2c",
-        "scope": "Operation19 launcher and exact case count correction; unissued",
+        "scope": "Operation19 terminal focused real HTTP Quality PASS; exact candidate retained, no production promotion",
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "2cbfa5168cd310e27ed184ddf3cfb17796f83834"
+          "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
         }
       }
     ]
