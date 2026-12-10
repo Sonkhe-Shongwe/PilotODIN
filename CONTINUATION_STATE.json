@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "84b9c9cd214a2eb3c8df190981c3e8746c776aea",
+    "parent_sha": "1fe3c1822511de00a85585fa9cc0763ba3ce4481",
     "state": "RECONCILED",
-    "scope": "Operation 10 terminal failure reconciled; owner-directed local-first transition, inventory only."
+    "scope": "Owner inventory reconciled; permanent local workspace bootstrap prepared, not executed."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Operation 10 native window and engine launched but integrated frontend readiness and close unresolved; owner-directed transition to persistent local development starts with read-only inventory.",
+    "blocker": "Operation 10 frontend readiness unresolved; owner-local inventory confirmed existing resources, bootstrap not yet executed.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Receive read-only owner-local inventory of primary clone, existing ignored build/cache/env paths, available tools and disk; prepare scoped permanent workspace and actual startup diagnostics without replaying historical grants or launching another hosted build.",
+    "next_action": "Owner fast-forwards to exact published checkpoint and invokes tools/Initialize_Rapid_Local_Workspace.ps1 with ExpectedHead; returns bounded JSON inventory. Preserve existing environments, no compilation or launch until next scoped diagnostic route.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
+        "blob_sha": "88c566f857de970dd339fcf70787f29d609f8730"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3517,7 +3517,7 @@
       "status": "NATIVE_STARTUP_VERIFIED_FRONTEND_READINESS_UNRESOLVED",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
+        "blob_sha": "88c566f857de970dd339fcf70787f29d609f8730"
       }
     }
   },
@@ -3538,7 +3538,7 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
+      "blob_sha": "88c566f857de970dd339fcf70787f29d609f8730"
     },
     "prior_operation": {
       "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
