@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-20",
-    "parent_sha": "65025d7113aaf8269b0d03b7662cd1b5578b7f0f",
-    "previous_snapshot_sha": "65025d7113aaf8269b0d03b7662cd1b5578b7f0f",
-    "state": "PREPARED",
-    "scope": "Retained operation19 focused PASS and operation17 native PASS; consolidated native Quality candidate and activation intent."
+    "parent_sha": "de88dc4f028ea6be0d6e79eef81700e419a0bcd0",
+    "previous_snapshot_sha": "de88dc4f028ea6be0d6e79eef81700e419a0bcd0",
+    "state": "ISSUED",
+    "scope": "Operation20 consolidated native Quality exact activation and provider run observed; prior verified evidence retained."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -128,8 +128,8 @@
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Focused Quality and prior native foundation PASS. Consolidated native Quality pending, production-equivalent and physical owner gates remain open.",
-    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_QUALITY",
-    "next_action": "Activate exact operation20 if control ref and serial route match; reconcile actual native Quality versions and two independent original/receipt audits, normal settlement and v3 reopen.",
+    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_QUALITY_RECONCILE",
+    "next_action": "Reconcile exact operation20 native Quality journey, physical review/cancel/approve/undo/restore, version3 reopen, both normal shutdowns and independent original/version/receipt audits. Correct demonstrated isolated failure using focused route; no replay or owner-device launch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3545,7 +3545,7 @@
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-20",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "65025d7113aaf8269b0d03b7662cd1b5578b7f0f",
     "source_sha": "5380997912e7641638bc36658b5f2dba00f4f9fc",
     "expected_control_head": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
@@ -3563,7 +3563,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3821,7 +3821,9 @@
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
         "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
       }
-    }
+    },
+    "run_id": 48665594632,
+    "job_id": 149577736512
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4043,8 +4045,8 @@
       "candidate_sha": "5380997912e7641638bc36658b5f2dba00f4f9fc",
       "candidate_tree": "57275e4334340c070c95df1a9b516bd9edf1a8af",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
-      "activation": "PREPARED",
+      "control_head": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -4061,7 +4063,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48665594632,
+      "job_id": 149577736512,
+      "sha": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
+      "status": "in_progress",
+      "scope": "Consolidated native Windows Quality: real imported 24x4 fixture, physical cancel/review/approve/undo/restore, persisted v3 after reopen, independent original CSV and version/receipt custody audits after both normal shutdowns; no inference, installer or owner-device launch",
+      "operation_id": "P4-D1-RAPID-WINDOWS-20"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
