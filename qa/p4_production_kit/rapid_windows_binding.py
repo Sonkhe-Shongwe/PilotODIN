@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -30,6 +31,49 @@ CONTROL_REF = "refs/heads/qa/standing-hosted-engineering"
 
 def emit(label, **data):
     print("RAPID_" + label, json.dumps(data, sort_keys=True), flush=True)
+
+def stage_cargo_binary(source, destination):
+    # Cargo may hard-link its top-level executable to the hashed deps output.
+    # Admit that alias only inside this fresh target tree; the launch copy must
+    # still satisfy the original single-link identity guard.
+    require(source.resolve(strict=True) == source
+            and destination.parent.resolve(strict=True) == destination.parent,
+            "CARGO_OUTPUT_PATH")
+    info = source.lstat()
+    emit("CARGO_OUTPUT_STAT", bytes=info.st_size, links=info.st_nlink,
+         regular=stat.S_ISREG(info.st_mode),
+         reparse=bool(getattr(info, "st_file_attributes", 0) & 0x400))
+    require(stat.S_ISREG(info.st_mode) and not source.is_symlink()
+            and not getattr(info, "st_file_attributes", 0) & 0x400
+            and info.st_size > 0, "CARGO_OUTPUT_TYPE")
+    if info.st_nlink != 1:
+        deps = source.parent / "deps"
+        require(info.st_nlink == 2 and deps.resolve(strict=True) == deps
+                and not getattr(deps.lstat(), "st_file_attributes", 0) & 0x400,
+                "CARGO_ALIAS_SCOPE")
+        aliases = [p for p in deps.glob("pilotodin_desktop-*.exe")
+                   if re.fullmatch(r"pilotodin_desktop-[0-9a-f]+[.]exe", p.name)
+                   and p.resolve(strict=True) == p and not p.is_symlink()
+                   and stat.S_ISREG(p.lstat().st_mode)
+                   and not getattr(p.lstat(), "st_file_attributes", 0) & 0x400
+                   and os.path.samefile(p, source)]
+        require(len(aliases) == 1, "CARGO_ALIAS_NOT_RECONCILED")
+    keys = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_mode", "st_nlink")
+    digest = hashlib.sha256()
+    with source.open("rb") as src, destination.open("xb") as dst:
+        require(all(getattr(os.fstat(src.fileno()), k) == getattr(info, k)
+                    for k in keys), "CARGO_OUTPUT_OPEN_DRIFT")
+        for chunk in iter(lambda: src.read(1024 * 1024), b""):
+            digest.update(chunk)
+            dst.write(chunk)
+        require(all(getattr(os.fstat(src.fileno()), k) == getattr(info, k)
+                    for k in keys), "CARGO_OUTPUT_READ_DRIFT")
+    after = source.lstat()
+    require(all(getattr(after, k) == getattr(info, k) for k in keys), "CARGO_OUTPUT_DRIFT")
+    expected = {"bytes": info.st_size, "sha256": digest.hexdigest()}
+    require(identity(destination) == expected, "CARGO_LAUNCH_COPY_IDENTITY")
+    return expected
+
 
 class Binding:
     def __init__(self, candidate, runner):
@@ -262,12 +306,21 @@ class Binding:
             else:
                 copy_exact(src, dst, identity(src))
         require(not (release / "bundle").exists(), "UNEXPECTED_INSTALLER")
-        emit("DESKTOP_BUILD_PASS", binary=identity(exe), locked=True, release=True,
+        launch = self.work / "desktop-launch"
+        launch.mkdir()
+        launch_exe = launch / exe.name
+        binary = stage_cargo_binary(exe, launch_exe)
+        for _, built in copies:
+            dst = launch / built.relative_to(release)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            copy_exact(built, dst, identity(built))
+        emit("DESKTOP_BUILD_PASS", binary=binary, locked=True, release=True,
              identifier="com.pilotodin.studio", inference=False, installer=False)
         self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
                   self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
-                  "-Exe", exe, "-Scratch", self.work], cwd=release, seconds=420, native=True)
-        return {"binary": identity(exe), "scope": "native synthetic import/reopen smoke", "inference": False}
+                  "-Exe", launch_exe, "-Scratch", self.work], cwd=launch, seconds=420, native=True)
+        require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
+        return {"binary": binary, "scope": "native synthetic import/reopen smoke", "inference": False}
 
     def settle(self, roots, result):
         # Do not delete profiles or foreign data. Provider owns runner teardown.
