@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "THREE_SAME_JOB_SOURCE_ADAPTERS_UNISSUED",
+  "status": "COORDINATOR_AND_STAGING_SOURCE_PREPARED_EXECUTION_BINDING_PENDING",
   "operation": "P4-D1-STATIC-ASSEMBLY-01",
   "static_candidate": "a9b3877ab12b7cf4da78ae996a650249bc27a5f1",
   "engine": {
@@ -44,12 +44,25 @@
     "scope": "inert local file receipts only"
   },
   "remaining": [
-    "exact model body and notice admission",
-    "real resource staging with independent expected inventory",
-    "locked Rust/MSVC/SDK/target crate binding and production profile build route",
-    "single outer controller with fresh host/aggregate bounds and settlement"
+    "exact model body and applicable notice admission",
+    "locked Rust/MSVC/SDK/target crate binding and approved unpackaged production profile build route",
+    "concrete execution binding for exact fresh host, aggregate bounds, source/rights checks and final settlement"
   ],
   "activation": false,
   "restricted_execution": false,
-  "additional_cost_target_rand": 0
+  "additional_cost_target_rand": 0,
+  "controller": {
+    "blob": "121de084e59f8966398db8d4e58ba434c6233071",
+    "tests_blob": "32feba369b0e68a1a5242c8ab41b799a1ea5c08f",
+    "scope": "Isolated component runner, orchestration, exact source projection, current-job staging and settlement interface",
+    "new_local_tests": [
+      10,
+      10
+    ],
+    "retested_handoff": [
+      8,
+      8
+    ],
+    "concrete_host_binding": "NOT_IMPLEMENTED"
+  }
 }
