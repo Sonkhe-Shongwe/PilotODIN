@@ -24,7 +24,7 @@ import {hasUnsavedWorkspaceDraftForUnload,isEditableDockInput,needsDockInputDisc
 import {isDesktop,isNativeA4SmokeMode} from './desktopBootstrap';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
-import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery} from './nativeCloseConsent';
+import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery,startNativeClosePolling} from './nativeCloseConsent';
 import type {NativeCloseRequest} from './nativeCloseConsent';
 import {planExternalRouteActivation} from './externalRouteActivationGuard';
 import {needsPrimaryStudioExitApproval} from './primaryStudioExitGuard';
@@ -484,8 +484,10 @@ export function UnifiedShell(){
   if(!isDesktop())return;
   let disposed=false;
   let unlisten:(()=>void)|undefined;
-  void listen<NativeCloseRequest>(NATIVE_CLOSE_EVENT,({payload})=>{
-   void nativeCloseDelivery.current(payload,()=>resolveNativeCloseRequest(payload,()=>{
+  let stopPolling:(()=>void)|undefined;
+  const deliver=async(payload:unknown)=>{
+   if(disposed)return;
+   await nativeCloseDelivery.current(payload,()=>resolveNativeCloseRequest(payload,()=>{
     const state=nativeCloseContext.current;
     return hasUnsavedWorkspaceDraftForUnload(state.projectId,state.workspaceReady,
      state.active,editedPrimary.current,editedDock.current,state.secondary);
@@ -495,10 +497,12 @@ export function UnifiedShell(){
     console.error('[PilotODIN native close] confirmation or resolution failed',error);
     setWarning('Native close confirmation could not be completed. Your workspace remains open.');
    });
-  }).then(stop=>{
+  };
+  void listen<NativeCloseRequest>(NATIVE_CLOSE_EVENT,({payload})=>{void deliver(payload);}).then(stop=>{
    if(disposed)stop();
    else {
     unlisten=stop;
+    stopPolling=startNativeClosePolling(()=>invoke<NativeCloseRequest|null>('pending_native_close'),deliver);
     void invoke<void>('record_native_boot_stage',{stage:'workspace_close_ready'}).catch(()=>{});
     if(isNativeA4SmokeMode())setNativeCloseRegistered(true);
     // No-CDP QA-only observation after actual Tauri listener registration.
@@ -510,8 +514,29 @@ export function UnifiedShell(){
     }
    }
   }).catch(()=>setWarning('Native close protection could not be registered. Closing is blocked for safety.'));
-  return()=>{disposed=true;unlisten?.()};
+  return()=>{disposed=true;stopPolling?.();unlisten?.()};
  },[]);
+ // The isolated native witness observes the actual Home hit target, not
+ // accessibility metadata. Production IPC accepts no geometry log.
+ useEffect(()=>{
+  if(!isDesktop())return;
+  const timer=window.setTimeout(()=>{
+   const button=document.querySelector<HTMLButtonElement>('.po-new-project-action');
+   if(!button||button.disabled){void invoke<void>('record_native_boot_stage',{stage:'home_control_missing'}).catch(()=>{});return;}
+   const rect=button.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+   if(rect.width<=0||rect.height<=0||!button.contains(document.elementFromPoint(cx,cy))){
+    void invoke<void>('record_native_boot_stage',{stage:'home_control_blocked'}).catch(()=>{});return;
+   }
+   const dpr=window.devicePixelRatio;
+   void invoke<void>('record_native_home_probe',{x:Math.round(cx*dpr),y:Math.round(cy*dpr),
+    width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)}).catch(()=>{});
+  },2000);
+  return()=>window.clearTimeout(timer);
+ },[]);
+ useEffect(()=>{
+  if(isDesktop()&&workspaceReady&&newProjectOpen&&active==='overview')
+   void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
+ },[workspaceReady,newProjectOpen,active]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;
  // consenting to leave does not persist draft values or mutate the dataset.
@@ -940,7 +965,7 @@ export function UnifiedShell(){
     </select>
     <ChevronDown className="po-project-switcher-arrow" size={16} aria-hidden="true"/>
    </div>
-   <button type="button" className="po-new-project-action" title="Import a CSV or Excel file as a separate project" aria-label="New project: import dataset" onClick={()=>navigateWithDockGuard('overview',()=>setNewProjectOpen(true))}><Plus size={16} aria-hidden="true"/><span>New project</span></button>
+   <button type="button" className="po-new-project-action" title="Import a CSV or Excel file as a separate project" aria-label="New project: import dataset" onClick={event=>{if(event.nativeEvent.isTrusted&&isDesktop())void invoke<void>('record_native_boot_stage',{stage:'home_trusted_click'}).catch(()=>{});navigateWithDockGuard('overview',()=>setNewProjectOpen(true))}}><Plus size={16} aria-hidden="true"/><span>New project</span></button>
    <button type="button" className="po-manage-project-action" title="Rename, archive or restore projects" aria-label="Manage projects" onClick={()=>setProjectManagerOpen(true)}><Settings2 size={16} aria-hidden="true"/><span>Manage</span></button>
   </header>
   {projectManagerOpen&&<ProjectManager currentProjectId={projectId} onClose={()=>setProjectManagerOpen(false)} onChanged={metadataChanged} onDeleted={projectsDeleted}/>}

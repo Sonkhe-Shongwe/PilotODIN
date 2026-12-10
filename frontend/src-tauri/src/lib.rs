@@ -140,6 +140,35 @@ fn consume_native_close_ticket(pending: &mut Option<String>, provided: &str) -> 
     true
 }
 
+fn trace_native_close(app: &AppHandle, stage: &str) {
+    if app.config().identifier == "com.pilotodin.p4isolatednativedev" {
+        eprintln!("RAPID_CLOSE_STAGE {}", stage);
+    }
+}
+
+#[tauri::command]
+fn pending_native_close(window: tauri::WebviewWindow, state: State<'_, NativeCloseState>)
+    -> Result<Option<NativeCloseRequest>, String> {
+    if window.label() != "main" { return Err("Unexpected desktop window".into()); }
+    let pending = state.pending.lock().map_err(|_| "Native close state unavailable")?;
+    if state.settling.load(Ordering::Acquire) { return Ok(None); }
+    let ticket = pending.as_ref().map(|token| NativeCloseRequest { token: token.clone() });
+    if ticket.is_some() { trace_native_close(window.app_handle(), "ticket_polled"); }
+    Ok(ticket)
+}
+
+#[tauri::command]
+fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
+    if window.label() != "main" { return Err("Unexpected desktop window".into()); }
+    if window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev" {
+        if width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
+            return Err("Invalid isolated Home geometry".into());
+        }
+        eprintln!("RAPID_HOME_BOUNDS {} {} {} {}", x, y, width, height);
+    }
+    Ok(())
+}
+
 #[tauri::command]
 fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
@@ -147,7 +176,8 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
     if window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev" {
         match stage.as_str() {
             "starting" | "startup_close_ready" | "engine_health_ready" |
-            "startup_failed" | "workspace_handoff" | "workspace_close_ready" =>
+            "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
+            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
@@ -163,6 +193,7 @@ async fn resolve_native_close_request(
     approve: bool,
 ) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
+    trace_native_close(window.app_handle(), "resolution_received");
     {
         let mut pending = state.pending.lock()
             .map_err(|_| "Native close state unavailable".to_string())?;
@@ -171,21 +202,27 @@ async fn resolve_native_close_request(
         }
         if approve { state.settling.store(true, Ordering::Release); }
     }
+    trace_native_close(window.app_handle(), if approve { "approved" } else { "denied" });
     if approve {
+        trace_native_close(window.app_handle(), "worker_stop_begin");
         let app = window.app_handle().clone();
         let result = tauri::async_runtime::spawn_blocking(move || stop_owned_workers(&app))
             .await.map_err(|_| "Desktop shutdown task did not finish".to_string())
             .and_then(|result| result);
         if let Err(error) = result {
+            trace_native_close(window.app_handle(), if error == "Analytical engine was interrupted during shutdown. Retry close to finish exiting." { "worker_stop_interrupted_retry" } else { "worker_stop_error" });
             state.settling.store(false, Ordering::Release);
             return Err(error);
         }
+        trace_native_close(window.app_handle(), "worker_stop_ok");
         // close() would re-enter CloseRequested and loop. destroy() is only
         // reachable with a one-use ticket issued by an actual OS close event.
         if let Err(error) = window.destroy() {
+            trace_native_close(window.app_handle(), "destroy_error");
             state.settling.store(false, Ordering::Release);
             return Err(format!("Could not close window: {error}"));
         }
+        trace_native_close(window.app_handle(), "destroy_ok");
     }
     Ok(())
 }
@@ -1599,7 +1636,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
-            record_native_boot_stage,
+            record_native_boot_stage, pending_native_close, record_native_home_probe,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])
@@ -1609,6 +1646,7 @@ pub fn run() {
                 // Synchronous veto first. If the frontend has not registered
                 // or cannot reply, native close stays blocked, never silent.
                 api.prevent_close();
+                trace_native_close(window.app_handle(), "os_request");
                 let state = window.state::<NativeCloseState>();
                 let token = {
                     let Ok(mut guard) = state.pending.lock() else {
@@ -1632,7 +1670,10 @@ pub fn run() {
                     "pilotodin:native-close-requested",
                     NativeCloseRequest { token: token.clone() }
                 ) {
+                    trace_native_close(window.app_handle(), "event_emit_error");
                     eprintln!("Native close blocked: could not dispatch request: {error}");
+                } else {
+                    trace_native_close(window.app_handle(), "event_emit_ok");
                 }
             }
         })
@@ -1640,6 +1681,7 @@ pub fn run() {
         .expect("Could not initialise PilotODIN desktop")
         .run(|app, event| {
             if let RunEvent::Exit = event {
+                trace_native_close(app, "run_exit");
                 let state = app.state::<DesktopState>();
                 state.stopping.store(true, Ordering::Release);
                 // Emergency/non-ticket exit is not a verified graceful drain.
