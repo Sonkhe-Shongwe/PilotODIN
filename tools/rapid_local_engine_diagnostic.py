@@ -1,7 +1,7 @@
 """Owner-invoked, source engine-only diagnostic. Synthetic data, no installs or builds."""
 import argparse
 import hashlib
-import http.client
+from http.client import HTTPConnection
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,7 @@ import stat
 import subprocess
 import sys
 import time
+import traceback
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / ".pilotodin-local"
@@ -42,8 +43,8 @@ def mark(name, value=True):
     print("RAPID_ENGINE", name, json.dumps(value), flush=True)
 
 
-def http(port, method, path, headers=None, body=None):
-    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+def request_http(port, method, path, headers=None, body=None):
+    conn = HTTPConnection("127.0.0.1", port, timeout=10)
     try:
         conn.request(method, path, body=body, headers=headers or {})
         res = conn.getresponse()
@@ -55,7 +56,7 @@ def http(port, method, path, headers=None, body=None):
 
 
 def json_ok(port, path, headers, expected=200, method="GET", body=None):
-    code, _, data = http(port, method, path, headers, body)
+    code, _, data = request_http(port, method, path, headers, body)
     need(code == expected, "HTTP_STATUS_" + str(code))
     return json.loads(data)
 
@@ -95,7 +96,7 @@ def session(folder, home, python, source, number, project_id=None):
             while True:
                 need(proc.poll() is None, "ENGINE_EXIT_" + str(proc.returncode))
                 try:
-                    code, _, _ = http(port, "GET", "/api/health")
+                    code, _, _ = request_http(port, "GET", "/api/health")
                     if code == 401:
                         break
                     need(False, "UNAUTHENTICATED_HEALTH_" + str(code))
@@ -105,11 +106,11 @@ def session(folder, home, python, source, number, project_id=None):
             health = json_ok(port, "/api/health", headers)
             need(health.get("status") == "ok", "HEALTH_BODY")
             mark("authenticated_health_" + str(number), {"readyMs": round((time.monotonic()-ready_at)*1000)})
-            need(http(port, "GET", "/api/health", {**headers, "X-PilotODIN-Session": "wrong"})[0] == 401,
+            need(request_http(port, "GET", "/api/health", {**headers, "X-PilotODIN-Session": "wrong"})[0] == 401,
                  "WRONG_SESSION_NOT_REJECTED")
-            need(http(port, "GET", "/api/health", {**headers, "Origin": "https://untrusted.example"})[0] == 403,
+            need(request_http(port, "GET", "/api/health", {**headers, "Origin": "https://untrusted.example"})[0] == 403,
                  "WRONG_ORIGIN_NOT_REJECTED")
-            code, cors, _ = http(port, "OPTIONS", "/api/projects", {
+            code, cors, _ = request_http(port, "OPTIONS", "/api/projects", {
                 "Origin": "http://tauri.localhost", "Access-Control-Request-Method": "POST",
                 "Access-Control-Request-Headers": "content-type,x-pilotodin-session"})
             need(code == 204 and cors.get("access-control-allow-origin") == "http://tauri.localhost",
@@ -200,6 +201,10 @@ def main():
         mark("original_source_unchanged")
         REPORT["status"] = "PASS"
     except Exception as exc:
+        with (folder / "diagnostic-traceback.log").open("x", encoding="utf-8") as trace:
+            traceback.print_exception(type(exc), exc, exc.__traceback__, file=trace)
+        REPORT["failureFrames"] = [{"file": Path(frame.filename).name, "line": frame.lineno, "function": frame.name}
+                                   for frame in traceback.extract_tb(exc.__traceback__)[-6:]]
         REPORT["failureStage"] = STAGE
         REPORT["failure"] = str(exc) if isinstance(exc, RuntimeError) and re.fullmatch("[A-Z0-9_ -]+", str(exc)) else type(exc).__name__
     finally:
