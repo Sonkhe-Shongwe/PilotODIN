@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-16",
-    "parent_sha": "27628d5f87ba837b27e91f3f7931776c2407297b",
-    "previous_snapshot_sha": "27628d5f87ba837b27e91f3f7931776c2407297b",
-    "state": "PREPARED",
-    "scope": "Operation15 terminal failure reconciled; owner-adopted focused-first execution and operation16 write-ahead."
+    "parent_sha": "09c7b940e4cecdf7f298f87da31564408817add5",
+    "previous_snapshot_sha": "09c7b940e4cecdf7f298f87da31564408817add5",
+    "state": "ISSUED",
+    "scope": "Owner-adopted focused-first route; operation16 exact activation and provider run observed, no new formal acceptance."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -128,8 +128,8 @@
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Operation15 exact DOM/Tauri1028x749 vs Win32 client0x0, no click/import/reopen or normal shutdown; owner freeze unresolved.",
-    "next_action_kind": "HOSTED_FOCUSED_NATIVE_GEOMETRY",
-    "next_action": "Activate exact operation16 if serial route matches; reconcile focused fixture results and use supported correction in existing integrated candidate before full build.",
+    "next_action_kind": "HOSTED_FOCUSED_NATIVE_GEOMETRY_RECONCILE",
+    "next_action": "Reconcile exact operation16 fixture result; compare owned HWND/native C# vs PowerShell dimensions, trusted interaction, restore and close. Correct only observed failure in focused route; consolidate supported changes into retained integrated candidate, no owner-local relaunch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3450,8 +3450,8 @@
       "hosted_verification": "FAIL",
       "latest_run": 48643934081,
       "latest_job": 149500723939,
-      "active_run": null,
-      "active_job": null,
+      "active_run": 48648706729,
+      "active_job": 149517896206,
       "geometry": {
         "dom": [
           1028,
@@ -3470,7 +3470,7 @@
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-16",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "27628d5f87ba837b27e91f3f7931776c2407297b",
     "source_sha": "17b8707797bc4c5ce52f19f0566df2ce6758588e",
     "expected_control_head": "e80b3d168f4fd624835aeeb08945c840c4da2749",
@@ -3483,7 +3483,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "authority_ref": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3602,7 +3602,9 @@
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
         "blob_sha": "5f212fa9f5a8bdd651930b801db8e2e2e073515c"
       }
-    }
+    },
+    "run_id": 48648706729,
+    "job_id": 149517896206
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3824,8 +3826,8 @@
       "candidate_sha": "17b8707797bc4c5ce52f19f0566df2ce6758588e",
       "candidate_tree": "d50aefed27a70ffe5f397ed87ba6f8aa1747c4a2",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "e80b3d168f4fd624835aeeb08945c840c4da2749",
-      "activation": "PREPARED",
+      "control_head": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3837,7 +3839,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48648706729,
+      "job_id": 149517896206,
+      "sha": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
+      "status": "IN_PROGRESS",
+      "scope": "Focused WebView fixture: explicit owned HWND, compare PowerShell out-struct and native C# dimensions, trusted Home/file/Analyse, minimize/restore and normal close; no product build",
+      "operation_id": "P4-D1-RAPID-WINDOWS-16"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
