@@ -286,26 +286,7 @@ class Binding:
             CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=str(vcbin / "link.exe"))
         emit("TOOLCHAIN", rust=version, cargo=self.run([self.cargo, "--version"]),
              msvc=vctools, sdk=sdkver, linker=identity(vcbin / "link.exe"))
-        self.model = self.work / MODEL_FILE
-        metadata = self.work / "model-publisher.json"
-        self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
-                      metadata, 2 * 1024**2, 120)
-        publisher = json.loads(metadata.read_text(encoding="utf-8"))
-        require(publisher.get("sha") == MODEL_REV
-                and publisher.get("cardData", {}).get("license") == "apache-2.0"
-                and MODEL_FILE in {x.get("rfilename") for x in publisher.get("siblings", [])},
-                "MODEL_PUBLISHER_METADATA")
-        self.apache = self.work / "Qwen3-Apache-2.0-LICENSE.txt"
-        self.download("https://www.apache.org/licenses/LICENSE-2.0.txt", self.apache, 65536, 120)
-        license_text = self.apache.read_text(encoding="utf-8")
-        require("Apache License" in license_text and "Version 2.0, January 2004" in license_text
-                and "END OF TERMS AND CONDITIONS" in license_text, "APACHE_NOTICE")
-        require(self.download("https://huggingface.co/" + MODEL_REPO + "/resolve/" + MODEL_REV
-                              + "/" + MODEL_FILE + "?download=true", self.model,
-                              MODEL["bytes"], 900) == MODEL, "MODEL_PIN")
-        with self.model.open("rb") as stream:
-            require(stream.read(4) == b"GGUF", "MODEL_HEADER")
-        emit("MODEL_CUSTODY", model=MODEL, revision=MODEL_REV, license="Apache-2.0", inference=False)
+        emit("ANALYTICS_ONLY", model=False, inference=False, installer=False)
 
     def engine(self):
         return self.components.engine()
@@ -411,7 +392,66 @@ class Binding:
         # Do not delete profiles or foreign data. Provider owns runner teardown.
         emit("RESULT", **result, scratch="disposable runner; no output transfer", formal_credit=0)
 
-if __name__ == "__main__":
+def responsiveness():
+    from assembly_handoff import verify_engine, verify_frontend
     runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    handoff_probe(runner / "rapid-handoff-preflight")
-    assemble(runner, ROOT, Binding(ROOT, runner))
+    b = Binding(ROOT, runner)
+    roots = {k:runner/(OP+"-"+k) for k in ("engine","frontend")}
+    require(not any(p.exists() for p in roots.values()), "SCRATCH_EXISTS")
+    b.preflight(ROOT, roots)
+    b.admit_inputs()
+    engine = verify_engine(roots["engine"], b.engine())
+    front = verify_frontend(roots["frontend"], b.frontend())
+    product = roots["engine"]/"product"
+    b.verify_source(product, BASELINE)
+    crate = product/"frontend/src-tauri"
+    # Exact base shell and frontend match native-004; retained hosted engine
+    # baseline lacks only the later dataset-publication metadata correction.
+    # This probe intentionally does not import or claim persistence.
+    profile = b.work/"app-profile"
+    profile.mkdir()
+    config_path=crate/"tauri.conf.json"
+    config=json.loads(config_path.read_text(encoding="utf-8"))
+    config["productName"]="PilotODIN Isolated Development"
+    config["identifier"]="com.pilotodin.p4isolatednativedev"
+    config["app"]["appDirectoriesOverride"]=str(profile)
+    config["app"]["windows"][0]["title"]="PilotODIN | ISOLATED DEV - SYNTHETIC ONLY"
+    config["app"]["windows"][0]["dataDirectory"]=str(profile/"webview")
+    for k in ("devUrl","beforeDevCommand","beforeBuildCommand"):
+        config["build"].pop(k,None)
+    config["bundle"].update(active=False,externalBin=["binaries/pilotodin-engine"],resources=[])
+    config_path.write_text(json.dumps(config,indent=2),encoding="utf-8")
+    dist=product/"frontend/dist"
+    dist.mkdir()
+    for name,row in sorted(front["files"].items()):
+        dest=dist/name
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        copy_exact(front["path"]/name,dest,row)
+    sidecar=crate/"binaries/pilotodin-engine-x86_64-pc-windows-msvc.exe"
+    copy_exact(engine["path"],sidecar,engine["identity"])
+    lock=crate/"Cargo.lock"
+    require(git_blob(lock)==LOCK,"CARGO_LOCK")
+    for p in tomllib.loads(lock.read_text(encoding="utf-8"))["package"]:
+        if "source" in p:
+            require(p["source"]=="registry+https://github.com/rust-lang/crates.io-index" and
+                    re.fullmatch("[0-9a-f]{64}",p.get("checksum","")),"CARGO_REGISTRY_PIN")
+    b.run([b.cargo,"fetch","--locked","--target",TARGET],cwd=crate,seconds=900,env=b.cargo_env)
+    b.cargo_env["CARGO_NET_OFFLINE"]="true"
+    b.run([b.cargo,"build","--frozen","--release","--target",TARGET,
+           "--features","tauri/custom-protocol","--bin","pilotodin-desktop"],cwd=crate,seconds=3600,native=True,env=b.cargo_env)
+    require(git_blob(lock)==LOCK,"LOCK_DRIFT")
+    release=Path(b.cargo_env["CARGO_TARGET_DIR"])/TARGET/"release"
+    launch=b.work/"desktop-launch"
+    launch.mkdir()
+    exe=launch/"pilotodin-desktop.exe"
+    binary=stage_cargo_binary(release/exe.name,exe,Path(b.cargo_env["CARGO_TARGET_DIR"]))
+    copy_exact(engine["path"],launch/"pilotodin-engine.exe",engine["identity"])
+    emit("DESKTOP_BUILD_PASS",binary=binary,identifier=config["identifier"],model=False,installer=False)
+    b.run([b.pwsh,"-NoProfile","-NonInteractive","-File",
+           ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work],
+          cwd=launch,seconds=240,native=True)
+    require(identity(exe)==binary,"BINARY_DRIFT")
+    emit("RESPONSIVENESS_PROBE_COMPLETE",formal_credit=0,scope="hosted synthetic only; no import or owner-device claim")
+
+if __name__ == "__main__":
+    responsiveness()
