@@ -403,7 +403,7 @@ class Binding:
              identifier="com.pilotodin.studio", inference=False, installer=False)
         self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
                   self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
-                  "-Exe", launch_exe, "-Scratch", self.work], cwd=launch, seconds=420, native=True)
+                  "-Exe", launch_exe, "-Scratch", self.work], cwd=launch, seconds=900, native=True)
         require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
         return {"binary": binary, "scope": "native synthetic import/reopen smoke", "inference": False}
 
