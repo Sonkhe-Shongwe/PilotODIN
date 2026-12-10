@@ -1,15 +1,36 @@
 {
-  "operation": "P4-D1-GIT-CLEANUP-ISOLATED-01",
-  "scope": "One isolated synthetic local Git cleanup test. No network commands, dependency acquisition, build, owner device or product changes. Custom Pillow route remains parked.",
-  "script_blob": "a7af2f339e53e18e2a46c546b3b1d75d29dededb",
-  "script_sha256": "06f6b840d8577639940cfde7d49f8c9cc2e1d6219eb3fe409b486ded1384a277",
-  "control_parent": "b7208d3a5b1083eb0b3bbfa4663c86e7c44ae40a",
+  "operation": "P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01",
+  "scope": "One consolidated internal Windows engine build plus existing scoped real engine smoke. No installer, upload, model or owner device.",
+  "control_parent": "c07a375fccbd090332c81b5fc835927cede39e93",
+  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "inputs": {
+    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
+    "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
+    "qa/hosted-engineering/pillow-corrected/openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
+    "qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
+    "qa/p4_production_kit/python_inputs.PROPOSED.json": "df6847f4d587aeafe7b423ea2044a75c62f29c22",
+    "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
+    "qa/p4_production_kit/engine_handoff.py": "d0e2bd366ab0d51e832998a4b13c548dead15652",
+    "qa/p4_production_kit/wheel_archive_inspector.py": "aa5ab610d711fb8f9bc1fce1020c4999e53f3571",
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+    "qa/hosted-engineering/pillow-corrected/controller.py": "7dfed06d594752101fe9859941d89a4dd991f222"
+  },
   "limits": {
     "runner": "windows-2022",
     "jobs": 1,
-    "minutes": 5,
+    "minutes": 125,
+    "controller_seconds": 6900,
+    "native_outer_seconds": 3300,
+    "native_seconds": 3240,
+    "freezer_seconds": 900,
+    "direct_bodies": 46,
+    "direct_gets": 47,
+    "direct_bytes": 89852629,
+    "shallow_git_fetches": 4,
     "uploads": 0,
     "retries": 0
   },
-  "expected": "15 named Windows checks and WINDOWS_PASS; otherwise stop."
+  "expected": "Publisher preflight, Pillow inspection, actual ReportLab PDF, frozen x64 PE, existing packaged engine smoke, cleanup; no full desktop/independent settlement claim."
 }

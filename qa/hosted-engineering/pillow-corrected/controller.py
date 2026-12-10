@@ -1,4 +1,4 @@
-"""Private generated-fixture controller, not production or distribution."""
+"""Consolidated internal Python engine controller; no installer or distribution."""
 import base64
 import csv
 import hashlib
@@ -14,10 +14,10 @@ import time
 import zipfile
 from email.parser import BytesParser
 from pathlib import Path
-from build import remove_owned_builder_tree
+from cleanup_owned import remove_owned_builder_tree
 from diagnostic_runner import run_command
 ROWS = [["pip","26.3","pip-26.3-py3-none-any.whl",1950951,"f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13","https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl"],["packaging","26.4","packaging-26.4-py3-none-any.whl",140049,"81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2","https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl"],["setuptools","84.2.1","setuptools-84.2.1-py3-none-any.whl",876263,"ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2","https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl"],["pybind11","3.1.0","pybind11-3.1.0-py3-none-any.whl",319402,"b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0","https://files.pythonhosted.org/packages/33/fd/8762f7ee3e4e4be6d1d846cffb4916dd9bb02b2f800d3603718a0efe494c/pybind11-3.1.0-py3-none-any.whl"],["delvewheel","1.13.2","delvewheel-1.13.2-py3-none-any.whl",60391,"acdb03e1d7040982db65e525065f08163e9dedad54eeb8c7038be61f76c08816","https://files.pythonhosted.org/packages/e4/05/ed05a24fb628232b68c4a0c701865bf0c2b3eb79cfbd14b1cde11c55edea/delvewheel-1.13.2-py3-none-any.whl"],["pefile","2024.8.26","pefile-2024.8.26-py3-none-any.whl",74766,"76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f","https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl"]]
-OP = "P4-D1-PILLOW-RAQM-INSPECTOR-01"
+OP = "P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01"
 ROOT = Path(__file__).resolve().parent
 FIX = "ad76aca7da90dc9ddd8e106918d15ad4d6b57210"
 def need(c,m):
@@ -64,7 +64,7 @@ def main():
     command_seq=0
     def run(argv,cwd=work,seconds=120,native=False):
         nonlocal uncertain,command_seq
-        rem=min(seconds,int(4500-(time.monotonic()-start)))
+        rem=min(seconds,int(6900-(time.monotonic()-start)))
         need(rem>0,"DEADLINE")
         command_seq+=1
         try:
@@ -111,6 +111,23 @@ def main():
                  "--no-index","--no-deps","--only-binary=:all:","--require-hashes","--no-cache-dir","--find-links",archives,"-r",lock],seconds=180)
         run([python,"-I","-B","-m","pip","--isolated","check"],seconds=60)
         env["PATH"]=str(venv/"Scripts")+os.pathsep+env["PATH"]
+        sys.path.insert(0, str(venv/"Lib"/"site-packages"))
+        sys.path.insert(0, str(ROOT.parents[1]/"p4_production_kit"))
+        from python_kit import preflight
+        import python_kit, engine_handoff
+        from wheel_archive_inspector import InspectionBudget
+        plan=json.loads((ROOT.parents[1]/"p4_production_kit"/"python_inputs.PROPOSED.json").read_text(encoding="utf-8"))
+        python_kit.validate_manifest(plan)
+        builder_names={row[2] for row in ROWS}
+        for row in plan["rows"]:
+            file=archives/row["filename"]
+            if row["filename"] not in builder_names:
+                get(row["url"],file,row["bytes"],row["sha256"])
+        publisher_records,publisher_receipts,graph=preflight(plan,archives,InspectionBudget())
+        emit("PUBLISHER_PREFLIGHT",{"graph":graph,"count":len(publisher_receipts),"bytes":plan["publisher_bytes"],"notice_and_native_inventory":publisher_receipts})
+        product=work/"product"
+        checkout("Sonkhe-Shongwe/PilotODIN","88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",product)
+        need(run([git,"rev-parse","HEAD^{tree}"],product).strip()=="9c03adee1c02622a8693f59f9742c22b8b9bacee","PRODUCT_TREE")
         source,registry=work/"pillow",work/"vcpkg"
         checkout("python-pillow/Pillow","35a4496add72b26df649238d84a5be55a0b264ef",source)
         checkout("microsoft/vcpkg","ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",registry)
@@ -155,9 +172,24 @@ def main():
             if line.startswith("PILLOW_"):
                 print(line,flush=True)
         need("PILLOW_INSPECTION_PASS" in probe,"INSPECTION_PASS")
+        temp=work/"engine-temp"
+        temp.mkdir()
+        env.update(TEMP=str(temp),TMP=str(temp),PYINSTALLER_CONFIG_DIR=str(work/"pyinstaller-cache"))
+        result=engine_handoff.consume(plan,publisher_records,b,probe,python_kit,product,work/"engine",archives,wheel.parent,sys.executable,run)
+        emit("ENGINE_BUILD",result)
+        exe=work/"engine"/"dist"/"pilotodin-engine.exe"
+        engine_python=work/"engine"/"venv"/"Scripts"/"python.exe"
+        pe_probe=run([engine_python,"-I","-B","-c","import pefile,sys; p=pefile.PE(sys.argv[1],fast_load=True); assert p.FILE_HEADER.Machine==0x8664; p.close(); print('ENGINE_PE_X64_PASS')",exe],seconds=60)
+        need("ENGINE_PE_X64_PASS" in pe_probe.splitlines(),"ENGINE_PE_MACHINE")
+        smoke_receipt=work/"engine-smoke.json"
+        smoke=run([engine_python,"-I","-B",product/"desktop"/"verify_packaged_engine.py","--exe",exe,"--startup-seconds","100","--result-json",smoke_receipt],cwd=product,seconds=200)
+        need("PACKAGED ENGINE CHECK PASSED:" in smoke,"ENGINE_SMOKE_MARKER")
+        observed=json.loads(smoke_receipt.read_text(encoding="utf-8"))
+        need(observed=={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True},"ENGINE_SMOKE_RESULT")
+        emit("ENGINE_SMOKE",observed)
         remove_owned_builder_tree(work)
         need(not work.exists(),"SCRATCH_REMAINS")
-        emit("RESULT",{"status":"PRIVATE_BUILD_INSPECTION_PASS","scratch":"REMOVED","direct_commands":"RETURNED",
+        emit("RESULT",{"status":"CONSOLIDATED_ENGINE_SCOPED_SMOKE_PASS","scratch":"REMOVED","direct_commands":"RETURNED",
                        "independent_full_descendant_settlement":"NOT_ESTABLISHED","redistribution":False})
     except BaseException as e:
         emit("STOP",{"type":type(e).__name__,"reason":str(e)[:120] if isinstance(e,RuntimeError) else "SEE_COMMAND_EVIDENCE",

@@ -1,4 +1,4 @@
-name: P4 isolated Git cleanup only
+name: P4 consolidated Windows engine
 on:
   push:
     branches:
@@ -7,135 +7,64 @@ on:
       - qa/hosted-engineering/request.json
 permissions: {}
 jobs:
-  cleanup:
+  corrected:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'b7208d3a5b1083eb0b3bbfa4663c86e7c44ae40a' && github.event.after == github.sha &&
+          github.event.before == 'c07a375fccbd090332c81b5fc835927cede39e93' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): isolated Git cleanup verification [P4-D1-GIT-CLEANUP-ISOLATED-01]' && github.run_attempt == 1 }}
+          github.event.head_commit.message == 'ci(p4): consolidate Python kit and frozen engine [P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01]' && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 125
     steps:
-      - name: Synthetic local Git cleanup only
+      - name: Consolidated locked Python engine and scoped smoke
         shell: pwsh
+        env:
+          PILLOW_OPERATION: P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01
         run: |
           $ErrorActionPreference = 'Stop'
+          $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $env:TEST_GIT = 'C:\Program Files\Git\bin\git.exe'
-          if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $env:TEST_GIT -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $script = @'
-          import hashlib, os, re, shutil, stat, subprocess, sys, tempfile
-          from pathlib import Path
-          
-          def need(ok, msg):
-              if not ok:
-                  raise RuntimeError(msg)
-          
-          def pack_path(parts):
-              return len(parts) == 4 and parts[:3] == ('.git', 'objects', 'pack') and re.fullmatch(r'pack-[0-9a-f]{40}\.(idx|pack|rev)', parts[3]) is not None
-          
-          def loose_path(parts):
-              return len(parts) == 4 and parts[:2] == ('.git', 'objects') and re.fullmatch(r'[0-9a-f]{2}', parts[2]) is not None and re.fullmatch(r'[0-9a-f]{38}', parts[3]) is not None
-          
-          def remove_owned(root, runner, allow_loose):
-              runner = runner.resolve(strict=True)
-              need(root == root.resolve(strict=True) and root.parent == runner and root != runner, 'Cleanup scope')
-              need(not getattr(root.lstat(), 'st_file_attributes', 0) & 0x400, 'Cleanup reparse point')
-              def onerror(func, name, exc_info):
-                  path = Path(name)
-                  if os.name != 'nt' or func is not os.unlink or not isinstance(exc_info[1], PermissionError):
-                      raise exc_info[1]
-                  parts = path.relative_to(root).parts
-                  st = path.lstat()
-                  need(path.resolve() == path and stat.S_ISREG(st.st_mode) and getattr(st, 'st_file_attributes', 0) & 1 and not getattr(st, 'st_file_attributes', 0) & 0x400 and (pack_path(parts) or (allow_loose and loose_path(parts))), 'Unexpected cleanup refusal')
-                  for parent in path.parents:
-                      if parent == runner:
-                          break
-                      need(not getattr(parent.lstat(), 'st_file_attributes', 0) & 0x400, 'Cleanup reparse point')
-                  path.chmod(stat.S_IREAD | stat.S_IWRITE)
-                  func(path)
-              shutil.rmtree(root, onerror=onerror)
-          
-          def git(root, *args, data=None):
-              exe = os.environ.get('TEST_GIT') or shutil.which('git')
-              env = dict(os.environ, GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, GIT_TERMINAL_PROMPT='0')
-              return subprocess.run([exe, '-C', str(root), *args], input=data, capture_output=True, check=True, timeout=15, env=env).stdout.decode('ascii').strip()
-          
-          def fixture(root, packed=False):
-              root.mkdir()
-              git(root, 'init', '--quiet', '--object-format=sha1')
-              data = b'PilotODIN synthetic cleanup fixture\n'
-              oid = git(root, 'hash-object', '-w', '--stdin', data=data)
-              need(oid == hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest(), 'object identity')
-              loose = root / '.git' / 'objects' / oid[:2] / oid[2:]
-              need(loose.is_file() and loose_path(loose.relative_to(root).parts), 'loose fixture')
-              if packed:
-                  git(root, 'pack-objects', str(root / '.git' / 'objects' / 'pack' / 'pack'), data=(oid+'\n').encode())
-                  paths = sorted((root / '.git' / 'objects' / 'pack').glob('pack-*'))
-                  need(len(paths) >= 2 and all(pack_path(x.relative_to(root).parts) for x in paths), 'pack fixtures')
-              else:
-                  paths = [loose]
-              return paths
-          
-          def check(label, ok):
-              need(ok, label)
-              print('CLEANUP_CHECK PASS '+label, flush=True)
-          
-          def refuse(call, message):
-              try:
-                  call()
-              except RuntimeError as e:
-                  return str(e) == message
-              return False
-          
-          def main():
-              base = Path(os.environ.get('RUNNER_TEMP') or tempfile.gettempdir()).resolve(strict=True)
-              runner = Path(tempfile.mkdtemp(prefix='pilotodin-isolated-cleanup-', dir=base)).resolve(strict=True)
-              print('CLEANUP_HOST '+sys.platform+' '+sys.version.split()[0], flush=True)
-              root = runner / 'loose'
-              loose, = fixture(root)
-              check('real-loose-git-object', loose_path(loose.relative_to(root).parts))
-              check('old-pack-only-classifier-refuses-loose', not pack_path(loose.relative_to(root).parts))
-              check('malformed-object-rejected', not loose_path(('.git','objects','zz','0'*38)))
-              check('unrelated-path-rejected', not loose_path(('work','objects','aa','0'*38)))
-              check('extra-depth-rejected', not loose_path(('.git','objects','aa','0'*38,'extra')))
-              check('root-scope-refused', refuse(lambda: remove_owned(runner, runner, True), 'Cleanup scope'))
-              if os.name == 'nt':
-                  loose.chmod(stat.S_IREAD)
-                  check('windows-readonly-loose', bool(loose.stat().st_file_attributes & 1))
-                  check('original-loose-cleanup-refusal', refuse(lambda: remove_owned(root, runner, False), 'Unexpected cleanup refusal') and loose.exists())
-              remove_owned(root, runner, True)
-              check('corrected-loose-tree-removed', not root.exists())
-              root = runner / 'packed'
-              paths = fixture(root, packed=True)
-              check('real-git-pack-files', all(pack_path(x.relative_to(root).parts) for x in paths))
-              if os.name == 'nt':
-                  for p in paths:
-                      p.chmod(stat.S_IREAD)
-                  check('windows-readonly-pack', all(p.stat().st_file_attributes & 1 for p in paths))
-              remove_owned(root, runner, True)
-              check('pack-tree-removed', not root.exists())
-              if os.name == 'nt':
-                  root = runner / 'negative'
-                  root.mkdir()
-                  bad = root / 'unrelated.txt'
-                  bad.write_bytes(b'not a git object')
-                  bad.chmod(stat.S_IREAD)
-                  check('unrelated-readonly-refused', refuse(lambda: remove_owned(root, runner, True), 'Unexpected cleanup refusal') and bad.exists() and bool(bad.stat().st_file_attributes & 1))
-                  bad.chmod(stat.S_IREAD | stat.S_IWRITE)
-                  remove_owned(root, runner, True)
-                  check('negative-fixture-removed', not root.exists())
-              runner.rmdir()
-              check('isolated-root-removed', not runner.exists())
-              print('CLEANUP_RESULT '+('WINDOWS_PASS' if os.name == 'nt' else 'LINUX_SCOPE_PASS'), flush=True)
-          
-          if __name__ == '__main__':
-              main()
-          '@
-          $script = $script.Replace("`r`n", "`n") + "`n"
-          $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($script))).ToLowerInvariant()
-          if ($digest -ne '06f6b840d8577639940cfde7d49f8c9cc2e1d6219eb3fe409b486ded1384a277') { throw 'SCRIPT_IDENTITY' }
-          Write-Output "CLEANUP_SCRIPT_SHA256 $digest"
-          $script | & $python -I -B -
+          if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01-control'
+          if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
+          $env:GIT_CONFIG_NOSYSTEM = '1'
+          $env:GIT_CONFIG_GLOBAL = 'NUL'
+          $env:GIT_TERMINAL_PROMPT = '0'
+          $env:GIT_LFS_SKIP_SMUDGE = '1'
+          & $git -C $root init --quiet
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_INIT' }
+          & $git -C $root config --local core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_CONFIG' }
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_FETCH' }
+          & $git -C $root checkout --quiet --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
+          if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
+          $pins = @{
+            'qa/hosted-engineering/request.json' = 'e8b0e1342ba665b75ba2ef7a653f52d7be09d8a7'
+            'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
+            'qa/hosted-engineering/pillow-corrected/inspect_wheel.py' = '1bc69cf4a79655fd03aa6eefd78da855584edaf3'
+            'qa/hosted-engineering/pillow-corrected/openjpeg.diff' = '1db1164e84eba072ba9e049502cf5c54dddf7fb0'
+            'qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake' = 'c605b74f17bc798baed8aa725d79df9c09b348f4'
+            'qa/hosted-engineering/pillow-corrected/diagnostic_capture.py' = '5db3969c5e3d14ffc9302d760d7fafa3f21dd00d'
+            'qa/hosted-engineering/pillow-corrected/diagnostic_runner.py' = '5ae4d5f12e819cb892a793b2a31abea218078a7c'
+            'qa/p4_production_kit/python_inputs.PROPOSED.json' = 'df6847f4d587aeafe7b423ea2044a75c62f29c22'
+            'qa/p4_production_kit/python_kit.py' = 'd456c1047f3c24f40860be8e74ea457964e07555'
+            'qa/p4_production_kit/engine_handoff.py' = 'd0e2bd366ab0d51e832998a4b13c548dead15652'
+            'qa/p4_production_kit/wheel_archive_inspector.py' = 'aa5ab610d711fb8f9bc1fce1020c4999e53f3571'
+            'qa/hosted-engineering/pillow-corrected/cleanup_owned.py' = '518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8'
+            'qa/hosted-engineering/pillow-corrected/controller.py' = '7dfed06d594752101fe9859941d89a4dd991f222'
+          }
+          foreach ($item in $pins.GetEnumerator()) {
+            $actual = & $git -C $root hash-object --no-filters -- $item.Key
+            if ($LASTEXITCODE -ne 0 -or $actual -ne $item.Value) { throw 'INPUT_PIN' }
+          }
+          $scripts = Join-Path $root 'qa/hosted-engineering/pillow-corrected'
+          & $python -B (Join-Path $scripts 'controller.py')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
+          Write-Output 'PILLOW_CONTROL_SCRATCH_REMOVED'
