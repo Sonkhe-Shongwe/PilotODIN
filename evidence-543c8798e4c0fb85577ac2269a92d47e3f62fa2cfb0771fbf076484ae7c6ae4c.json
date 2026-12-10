@@ -1,0 +1,18 @@
+{
+  "cargoExitCode": 1,
+  "checks": {
+    "isolated_staging": true,
+    "retained_inputs": true
+  },
+  "durationMs": 2437,
+  "failure": "CARGO_BUILD_FAILED",
+  "failureStage": "cargo_build",
+  "frontendManifestSha256": "4e265689b280ce3d071e7c0efa12a3d51c8594dcbdf98868a27769fbf8dbbd94",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/native-002",
+  "schema": 1,
+  "scope": "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP",
+  "sourceHead": "c786c65cf65aee4c766dd546e9f64871451aab15",
+  "status": "FAIL"
+}
