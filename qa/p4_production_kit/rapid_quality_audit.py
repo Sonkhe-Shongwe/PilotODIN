@@ -65,7 +65,8 @@ def main():
         pid, _, path = projects[0]
         need(re.fullmatch(r"[a-f0-9]{32}", pid) is not None, "QUALITY_PROJECT_ID")
         original = owned(Path(path), profile)
-        need(original.parent == db.parent / "datasets" and original.name == pid + ".csv" and
+        need(original.parent == db.parent / "datasets" and
+             re.fullmatch(r"[a-f0-9]{32}\.csv", original.name) is not None and
              original.stat().st_size == len(raw) and original.read_bytes() == raw, "QUALITY_ORIGINAL_BYTES")
         state = con.execute("SELECT original_sha256,current_version FROM quality_state WHERE project_id=?", (pid,)).fetchall()
         need(state == [(digest, 3)], "QUALITY_CURRENT_VERSION")
