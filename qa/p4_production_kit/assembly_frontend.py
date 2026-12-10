@@ -134,7 +134,7 @@ def build_for_assembly():
         for path,sha in plan['source_pins'].items():
             need(run([git,'hash-object','--no-filters','--',path],product).strip()==sha,'SOURCE_PIN')
         # Exact ordinary correction projected after baseline pin admission.
-        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","a28731d3f4a0f990b65ec9acaf8bfbfcd18fce2e"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","c8f79a97a6b2fc61410d8d12da7a4544f82aa2c8"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","6077c783822dc3ced3733c7a4803cd64a118f366"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","6cd40602107e547cccf5e2d899d7ece018a97aa8"]}
+        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","17c58a621bc7c4d20217969f19602e38c1bd40b6"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","c8f79a97a6b2fc61410d8d12da7a4544f82aa2c8"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","b741727372b0c1501bc08303c1ec2465559aa764"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","6cd40602107e547cccf5e2d899d7ece018a97aa8"]}
         for rel,(before,after) in projection.items():
             src=ROOT.parents[1]/rel
             dst=product/rel

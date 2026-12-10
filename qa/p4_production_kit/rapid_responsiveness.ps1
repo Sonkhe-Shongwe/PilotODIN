@@ -206,6 +206,7 @@ function Target-Bounds([string]$Target) {
 }
 function Fresh-Bounds([IntPtr]$Main,[string]$Target){
  [void][RapidNative]::SetForegroundWindow($Main)
+ Start-Sleep -Milliseconds 250
  if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
  $previous=Target-Bounds $Target
  $count=if($previous){$previous.Count}else{0}
@@ -279,13 +280,14 @@ try {
  $stage='file-control'
  # A fresh empty workspace may already render the actual import form.
  # If not, use the Home action and then wait for the file target.
- $file=Target-Bounds 'file'
- if(!$file){
-  try{$file=Fresh-Bounds $h 'file'}catch{
-   $stage='open-importer'
-   Click-Target $h (Fresh-Bounds $h 'home')
-   Wait-For {if('home_trusted_click' -in @(Boot-Stages)){$true}} 10 'HOME_TRUSTED_CLICK_NOT_OBSERVED'|Out-Null
-  }
+ $first=Wait-For {
+  $file=Target-Bounds 'file'
+  if($file){'file'}elseif(Target-Bounds 'home'){'home'}
+ } 30 'IMPORT_TARGET_NOT_OBSERVED'
+ if($first -eq 'home'){
+  $stage='open-importer'
+  Click-Target $h (Fresh-Bounds $h 'home')
+  Wait-For {if('home_trusted_click' -in @(Boot-Stages)){$true}} 10 'HOME_TRUSTED_CLICK_NOT_OBSERVED'|Out-Null
  }
  $stage='file-control'
  Click-Target $h (Fresh-Bounds $h 'file')
