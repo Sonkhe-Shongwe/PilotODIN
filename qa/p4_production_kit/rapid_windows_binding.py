@@ -403,17 +403,17 @@ def responsiveness():
     front = verify_frontend(roots["frontend"], b.frontend())
     engine = verify_engine(roots["engine"], b.engine())
     product = roots["engine"]/"product"
-    b.verify_source(product, BASELINE)
+    require(b.run([GIT,"-C",product,"rev-parse","HEAD"])==BASELINE,"PRODUCT_HEAD")
+    require(b.run([GIT,"-C",product,"status","--porcelain","--untracked-files=no"])=="M backend/dataset_publication.py","ENGINE_CORRECTION_SCOPE")
+    require(git_blob(product/"backend/dataset_publication.py")=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","ENGINE_CORRECTION_IDENTITY")
     crate = product/"frontend/src-tauri"
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
     require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="2c6156e03531612421640bc17eb43207617018a8","CLOSE_CORRECTION_SOURCE")
+            git_blob(fixed)=="6077c783822dc3ced3733c7a4803cd64a118f366","CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="2c6156e03531612421640bc17eb43207617018a8","CLOSE_CORRECTION_PROJECTION")
-    # Exact corrected shell and frontend; retained hosted engine
-    # baseline lacks only the later dataset-publication metadata correction.
-    # This probe intentionally does not import or claim persistence.
+    require(git_blob(rust)=="6077c783822dc3ced3733c7a4803cd64a118f366","CLOSE_CORRECTION_PROJECTION")
+    # Corrected shell/frontend and Windows dataset-publication engine.
     profile = b.work/"app-profile"
     profile.mkdir()
     config_path=crate/"tauri.conf.json"
@@ -455,9 +455,9 @@ def responsiveness():
     emit("DESKTOP_BUILD_PASS",binary=binary,identifier=config["identifier"],model=False,installer=False)
     b.run([b.pwsh,"-NoProfile","-NonInteractive","-File",
            ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work],
-          cwd=launch,seconds=360,native=True)
+          cwd=launch,seconds=900,native=True)
     require(identity(exe)==binary,"BINARY_DRIFT")
-    emit("RESPONSIVENESS_PROBE_COMPLETE",formal_credit=0,scope="hosted synthetic only; no import or owner-device claim")
+    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic import/profile/reopen only; no owner-device or model claim")
 
 if __name__ == "__main__":
     responsiveness()

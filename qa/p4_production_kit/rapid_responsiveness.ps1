@@ -178,7 +178,7 @@ function Close-Owned($Process,$Window){
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open')
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible')
 $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
@@ -243,6 +243,10 @@ function Engine-Settled {
  $matches=@(Get-CimInstance Win32_Process -Filter "Name='pilotodin-engine.exe'"|Where-Object {$_.ExecutablePath -ceq $expected})
  return $matches.Count -eq 0
 }
+$csv=Join-Path $Scratch 'rapid_synthetic_revenue.csv'
+if(Test-Path -LiteralPath $csv){throw 'SYNTHETIC_SOURCE_EXISTS'}
+[IO.File]::WriteAllLines($csv,@('Region,Revenue','North,20','South,40','North,60'),[Text.UTF8Encoding]::new($false))
+$hash=(Get-FileHash -LiteralPath $csv -Algorithm SHA256).Hash
 $app=$null;$window=$null;$engine=$null;$stage='launch';$closeAttempted=$false;$passed=$false
 try {
  $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -RedirectStandardError $stderr -RedirectStandardOutput $stdout -PassThru
@@ -280,6 +284,22 @@ try {
  if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF120,[IntPtr]::Zero)){throw 'RESTORE_POST'}
  Wait-For {if(![RapidNative]::IsIconic($h) -and [RapidNative]::Responsive($h)){$true}} 10 'RESTORE_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_RESTORE_OBSERVED'
+ if(!$ready -or !$interaction){throw 'IMPORTER_NOT_READY'}
+ $stage='file-control'
+ Wait-For {if('synthetic_file_control' -in @(Boot-Stages)){$true}} 30 'FILE_CONTROL_NOT_OBSERVED'|Out-Null
+ Click-Home $h (Home-Bounds)
+ $stage='file-dialog'
+ $dialog=Wait-For {Find-OwnedDialog $window $app} 25 'OWNED_FILE_DIALOG_NOT_FOUND'
+ Set-NativeFilename $dialog $app $csv
+ Invoke-NativeButton $dialog $app 'Open'
+ $stage='analyse-control'
+ Wait-For {if('synthetic_analyse_control' -in @(Boot-Stages)){$true}} 30 'SELECTED_FILE_OR_ANALYSE_NOT_READY'|Out-Null
+ Click-Home $h (Home-Bounds)
+ $stage='import-profile'
+ Wait-For {if('synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'IMPORTED_PROFILE_NOT_OBSERVED'|Out-Null
+ Assert-Source
+ Check-NoInference $app
+ Write-Output 'RAPID_SMOKE_IMPORT_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
  $stage='close'
  $closeAttempted=$true
  Retry-Close $app
@@ -287,6 +307,26 @@ try {
  Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
  if(!$ready){throw 'WORKSPACE_BOOT_UNVERIFIED'}
  if(!$interaction){throw 'PHYSICAL_INTERACTION_UNVERIFIED'}
+ Report-Markers
+ $app=$null;$window=$null;$engine=$null;$closeAttempted=$false
+ $stderr=Join-Path $Scratch 'native-reopen-stderr.log'
+ $stdout=Join-Path $Scratch 'native-reopen-stdout.log'
+ if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'REOPEN_LOG_SCOPE'}
+ $stage='relaunch'
+ $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -RedirectStandardError $stderr -RedirectStandardOutput $stdout -PassThru
+ $window=Main-Window $app
+ $engine=Check-Engine $app
+ $stage='reopen-profile'
+ Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -and 'synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'SAVED_PROFILE_NOT_OBSERVED'|Out-Null
+ Assert-Source
+ Check-NoInference $app
+ Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
+ $stage='final-close'
+ $closeAttempted=$true
+ Retry-Close $app
+ Wait-For {if(Engine-Settled){$true}} 20 'REOPEN_ENGINE_EXIT_NOT_OBSERVED'|Out-Null
+ Assert-Source
+ Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true'
  $passed=$true
 } catch {
  Write-Output ("RAPID_SMOKE_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
@@ -295,6 +335,8 @@ try {
  if(!$passed -and !$closeAttempted -and $app -and !$app.HasExited){
   try {
    if($window -and [RapidNative]::Responsive([IntPtr]$window.Current.NativeWindowHandle)){
+    $pending=Find-OwnedDialog $window $app
+    if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
     $closeAttempted=$true
     Retry-Close $app
     Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null

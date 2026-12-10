@@ -133,6 +133,13 @@ def build_for_assembly():
         product=work/"product"
         checkout("Sonkhe-Shongwe/PilotODIN","88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",product)
         need(run([git,"rev-parse","HEAD^{tree}"],product).strip()=="9c03adee1c02622a8693f59f9742c22b8b9bacee","PRODUCT_TREE")
+        rel="backend/dataset_publication.py"
+        original=product/rel
+        corrected=ROOT.parents[2]/rel
+        need(blob(original)=="d18c622c7093c9dfd96676f649244255282bb111" and blob(corrected)=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","DATASET_CORRECTION_PIN")
+        original.write_bytes(corrected.read_bytes())
+        need(blob(original)=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","DATASET_CORRECTION_PROJECTION")
+        emit("ENGINE_SOURCE_CORRECTION",{"path":rel,"blob":blob(original)})
         source,registry=work/"pillow",work/"vcpkg"
         checkout("python-pillow/Pillow","35a4496add72b26df649238d84a5be55a0b264ef",source)
         checkout("microsoft/vcpkg","ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",registry)
