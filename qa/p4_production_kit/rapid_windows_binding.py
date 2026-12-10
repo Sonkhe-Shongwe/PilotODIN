@@ -32,11 +32,55 @@ CONTROL_REF = "refs/heads/qa/standing-hosted-engineering"
 def emit(label, **data):
     print("RAPID_" + label, json.dumps(data, sort_keys=True), flush=True)
 
-def stage_cargo_binary(source, destination):
-    # Cargo may hard-link its top-level executable to the hashed deps output.
-    # Admit that alias only inside this fresh target tree; the launch copy must
-    # still satisfy the original single-link identity guard.
-    require(source.resolve(strict=True) == source
+def cargo_aliases(source, target, count):
+    # Ask NTFS for actual names instead of assuming Cargo's layout.
+    import ctypes
+    from ctypes import wintypes as w
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    first, next_name, close = k.FindFirstFileNameW, k.FindNextFileNameW, k.FindClose
+    first.argtypes = [w.LPCWSTR, w.DWORD, ctypes.POINTER(w.DWORD), w.LPWSTR]
+    first.restype = w.HANDLE
+    next_name.argtypes = [w.HANDLE, ctypes.POINTER(w.DWORD), w.LPWSTR]
+    next_name.restype = w.BOOL
+    close.argtypes = [w.HANDLE]
+    close.restype = w.BOOL
+    buf = ctypes.create_unicode_buffer(32768)
+    length = w.DWORD(len(buf))
+    handle = first(str(source), 0, ctypes.byref(length), buf)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    names = []
+    try:
+        while True:
+            name = buf.value
+            require(name.startswith("\\") and not name.startswith("\\\\")
+                    and ":" not in name, "CARGO_ALIAS_NAME")
+            alias = Path(source.anchor) / name.lstrip("\\")
+            require(alias.is_relative_to(target), "CARGO_ALIAS_OUTSIDE_TARGET")
+            require(alias.resolve(strict=True) == alias and not alias.is_symlink()
+                    and stat.S_ISREG(alias.lstat().st_mode)
+                    and not getattr(alias.lstat(), "st_file_attributes", 0) & 0x400
+                    and os.path.samefile(alias, source), "CARGO_ALIAS_IDENTITY")
+            names.append(alias)
+            require(len(names) <= count, "CARGO_ALIAS_COUNT")
+            length.value = len(buf)
+            if not next_name(handle, ctypes.byref(length), buf):
+                error = ctypes.get_last_error()
+                if error != 38:  # ERROR_HANDLE_EOF
+                    raise ctypes.WinError(error)
+                break
+    finally:
+        close(handle)
+    require(len(set(names)) == count and source in names, "CARGO_ALIAS_COUNT")
+    emit("CARGO_ALIAS_RECONCILED", count=count,
+         relative=sorted(p.relative_to(target).as_posix() for p in names))
+    return names
+
+
+def stage_cargo_binary(source, destination, target):
+    # The build output may have two names; the private launch copy may not.
+    require(target.resolve(strict=True) == target and source.is_relative_to(target)
+            and source.resolve(strict=True) == source
             and destination.parent.resolve(strict=True) == destination.parent,
             "CARGO_OUTPUT_PATH")
     info = source.lstat()
@@ -46,18 +90,9 @@ def stage_cargo_binary(source, destination):
     require(stat.S_ISREG(info.st_mode) and not source.is_symlink()
             and not getattr(info, "st_file_attributes", 0) & 0x400
             and info.st_size > 0, "CARGO_OUTPUT_TYPE")
-    if info.st_nlink != 1:
-        deps = source.parent / "deps"
-        require(info.st_nlink == 2 and deps.resolve(strict=True) == deps
-                and not getattr(deps.lstat(), "st_file_attributes", 0) & 0x400,
-                "CARGO_ALIAS_SCOPE")
-        aliases = [p for p in deps.glob("pilotodin_desktop-*.exe")
-                   if re.fullmatch(r"pilotodin_desktop-[0-9a-f]+[.]exe", p.name)
-                   and p.resolve(strict=True) == p and not p.is_symlink()
-                   and stat.S_ISREG(p.lstat().st_mode)
-                   and not getattr(p.lstat(), "st_file_attributes", 0) & 0x400
-                   and os.path.samefile(p, source)]
-        require(len(aliases) == 1, "CARGO_ALIAS_NOT_RECONCILED")
+    require(info.st_nlink in (1, 2), "CARGO_ALIAS_SCOPE")
+    if info.st_nlink == 2:
+        cargo_aliases(source, target, 2)
     keys = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_mode", "st_nlink")
     digest = hashlib.sha256()
     with source.open("rb") as src, destination.open("xb") as dst:
@@ -73,6 +108,43 @@ def stage_cargo_binary(source, destination):
     expected = {"bytes": info.st_size, "sha256": digest.hexdigest()}
     require(identity(destination) == expected, "CARGO_LAUNCH_COPY_IDENTITY")
     return expected
+
+
+def handoff_probe(root):
+    # Same function and strict identity as the integrated build, no downloads.
+    root.mkdir()
+    target = root / "target"
+    release = target / "triple" / "release"
+    release.mkdir(parents=True)
+    elsewhere = target / "nonstandard-output"
+    elsewhere.mkdir()
+    launch = root / "launch"
+    launch.mkdir()
+    single = release / "single.exe"
+    single.write_bytes(b"single synthetic payload")
+    require(stage_cargo_binary(single, launch / single.name, target) == identity(single),
+            "PROBE_SINGLE")
+    double = release / "double.exe"
+    payload = b"two links, no deps directory"
+    double.write_bytes(payload)
+    os.link(double, elsewhere / "arbitrary-name.exe")
+    require(not (release / "deps").exists(), "PROBE_DEPS_PRESENT")
+    expected = {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+    require(stage_cargo_binary(double, launch / double.name, target) == expected,
+            "PROBE_DOUBLE")
+    require(not os.path.samefile(double, launch / double.name), "PROBE_COPY_ALIAS")
+    foreign = release / "outside.exe"
+    foreign.write_bytes(b"outside target link")
+    os.link(foreign, root / "outside-link.exe")
+    try:
+        stage_cargo_binary(foreign, launch / foreign.name, target)
+    except ValueError as exc:
+        require(str(exc) == "CARGO_ALIAS_OUTSIDE_TARGET", "PROBE_WRONG_REJECTION")
+    else:
+        raise ValueError("PROBE_OUTSIDE_NOT_REJECTED")
+    require(not (launch / foreign.name).exists(), "PROBE_REJECTED_OUTPUT")
+    emit("HANDOFF_PROBE_PASS", single=True, two_links=True, no_deps=True,
+         external_link_rejected=True, independent_copy=True)
 
 
 class Binding:
@@ -309,7 +381,7 @@ class Binding:
         launch = self.work / "desktop-launch"
         launch.mkdir()
         launch_exe = launch / exe.name
-        binary = stage_cargo_binary(exe, launch_exe)
+        binary = stage_cargo_binary(exe, launch_exe, Path(self.cargo_env["CARGO_TARGET_DIR"]))
         for _, built in copies:
             dst = launch / built.relative_to(release)
             dst.parent.mkdir(parents=True, exist_ok=True)
@@ -328,4 +400,5 @@ class Binding:
 
 if __name__ == "__main__":
     runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    handoff_probe(runner / "rapid-handoff-preflight")
     assemble(runner, ROOT, Binding(ROOT, runner))
