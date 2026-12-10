@@ -17,7 +17,7 @@ assert.equal((js.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.E
 const mod=new Module(file,module);
 mod.filename=file;mod.paths=module.paths;
 mod._compile(js.outputText,file);
-const {resolveNativeCloseRequest,NATIVE_CLOSE_MESSAGE,NATIVE_CLOSE_EVENT}=mod.exports;
+const {resolveNativeCloseRequest,NATIVE_CLOSE_MESSAGE,NATIVE_CLOSE_EVENT,createNativeCloseDelivery}=mod.exports;
 const token='a'.repeat(32);
 
 test('native close clean form approves one ticket without prompting',async()=>{
@@ -110,7 +110,7 @@ test('Rust intercepts before close, uses one-time ticket, no writes or broad per
  const handler=extractHandler(rust);
  function extractWindowCloseEvent(source){
   const start=source.indexOf('.on_window_event(|window, event| {');
-  const end=source.indexOf('.build(tauri::generate_context!())',start);
+  const end=source.indexOf('.build(context)',start);
   assert.ok(start>=0&&end>start,'native window close event boundaries must be present');
   return source.slice(start,end);
  }
@@ -143,4 +143,26 @@ test('shell registers native listener separately and preserves browser unload gu
  assert.match(shell,/window\.addEventListener\('beforeunload',onBeforeUnload\)/);
  assert.match(shell,/window\.removeEventListener\('beforeunload',onBeforeUnload\)/);
  assert.equal(NATIVE_CLOSE_EVENT,'pilotodin:native-close-requested');
+});
+
+test('re-delivery of a pending close never overlaps native consent',async()=>{
+ const deliver=createNativeCloseDelivery();
+ let release;
+ const calls=[];
+ const first=deliver({token},async()=>{calls.push('first');await new Promise(r=>{release=r});});
+ await deliver({token},async()=>{calls.push('duplicate')});
+ assert.deepEqual(calls,['first']);
+ release();await first;
+ await deliver({token},async()=>{calls.push('retry')});
+ assert.deepEqual(calls,['first','retry']);
+ await deliver({token:'malformed'},async()=>{calls.push('invalid')});
+ assert.deepEqual(calls,['first','retry']);
+});
+test('starting screen listener precedes engine startup and cannot mount after close approval',()=>{
+ const main=fs.readFileSync(path.join(dir,'main.tsx'),'utf8');
+ assert.ok(main.indexOf('await registerStartupClose()')<main.indexOf('await startDesktopBackend()'));
+ assert.match(main,/if\(startupClosing\)\{initialising=false;return;\}\s*handedOff=true/);
+ assert.match(main,/startupCloseStop\?\.\(\)/);
+ assert.match(rust,/if let Some\(token\) = guard\.as_ref\(\) \{\s*token\.clone\(\)/);
+ assert.match(shell,/nativeCloseDelivery\.current\(payload,\(\)=>resolveNativeCloseRequest/);
 });

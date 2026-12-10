@@ -133,6 +133,15 @@ def build_for_assembly():
         need(run([git,'rev-parse','HEAD'],product).strip()==plan['product'] and run([git,'rev-parse','HEAD^{tree}'],product).strip()==plan['tree'] and run([git,'rev-parse','HEAD:frontend'],product).strip()==plan['frontend_tree'],'PRODUCT_IDENTITY')
         for path,sha in plan['source_pins'].items():
             need(run([git,'hash-object','--no-filters','--',path],product).strip()==sha,'SOURCE_PIN')
+        # Exact ordinary correction projected after baseline pin admission.
+        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b497e2847fe1856d82ec403ca4cb930292a3194d"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","264b3717e2fc1ea8d5f24e77df67373b495dc705"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","fe25304f0c0ebea2b74609cebf0d3d31650b1c88"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","6581ae53d73a2429f76c061048f91ea9929eb80c"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","ffa3aef42670d1fb82d5b5f5ea3806c4aee25ac5"]}
+        for rel,(before,after) in projection.items():
+            src=ROOT.parents[1]/rel
+            dst=product/rel
+            need(run([git,'hash-object','--no-filters','--',rel],product).strip()==before,'CORRECTION_BASE')
+            need(run([git,'hash-object','--no-filters','--',rel],ROOT.parents[1]).strip()==after,'CORRECTION_PIN')
+            dst.write_bytes(src.read_bytes())
+            need(run([git,'hash-object','--no-filters','--',rel],product).strip()==after,'CORRECTION_PROJECTION')
         front=product/'frontend'
         lock=front/'package-lock.json'
         original=lock.read_bytes()
@@ -170,6 +179,9 @@ def build_for_assembly():
                 meta=json.loads((item/'package.json').read_text(encoding='utf-8'))
                 actual['node_modules/'+meta['name']]=meta['version']
         need(actual=={k:v['version'] for k,v in selected.items()},'INSTALLED_GRAPH')
+        result=run([node,'--test','tests/p1-native-close-consent.test.cjs'],front,120)
+        need('fail 0' in result,'CLOSE_CONTRACT_RESULT')
+        emit('RESULT',{'status':'CLOSE_CONTRACT_PASS','source':'9eb1e727d0314ccd2400e09751af64c4a5b9d20c'})
         run([node,modules/'typescript/bin/tsc','--noEmit'],front,180)
         run([node,modules/'vite/bin/vite.js','build'],front,180)
         need(lock.read_bytes()==original,'LOCK_MUTATION')

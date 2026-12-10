@@ -405,7 +405,13 @@ def responsiveness():
     product = roots["engine"]/"product"
     b.verify_source(product, BASELINE)
     crate = product/"frontend/src-tauri"
-    # Exact base shell and frontend match native-004; retained hosted engine
+    rust=crate/"src/lib.rs"
+    fixed=ROOT/"frontend/src-tauri/src/lib.rs"
+    require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
+            git_blob(fixed)=="6581ae53d73a2429f76c061048f91ea9929eb80c","CLOSE_CORRECTION_SOURCE")
+    rust.write_bytes(fixed.read_bytes())
+    require(git_blob(rust)=="6581ae53d73a2429f76c061048f91ea9929eb80c","CLOSE_CORRECTION_PROJECTION")
+    # Exact corrected shell and frontend; retained hosted engine
     # baseline lacks only the later dataset-publication metadata correction.
     # This probe intentionally does not import or claim persistence.
     profile = b.work/"app-profile"
@@ -449,7 +455,7 @@ def responsiveness():
     emit("DESKTOP_BUILD_PASS",binary=binary,identifier=config["identifier"],model=False,installer=False)
     b.run([b.pwsh,"-NoProfile","-NonInteractive","-File",
            ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work],
-          cwd=launch,seconds=240,native=True)
+          cwd=launch,seconds=360,native=True)
     require(identity(exe)==binary,"BINARY_DRIFT")
     emit("RESPONSIVENESS_PROBE_COMPLETE",formal_credit=0,scope="hosted synthetic only; no import or owner-device claim")
 

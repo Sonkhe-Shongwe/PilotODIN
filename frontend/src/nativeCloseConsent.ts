@@ -28,3 +28,18 @@ export async function resolveNativeCloseRequest(
  }
  await resolve(token,approve);
 }
+
+/** Retry delivery of an outstanding native ticket without overlapping consent.
+ * A completed attempt may be retried: Rust alone decides whether its token
+ * is still current. No automatic approval or token generation happens here.
+ */
+export function createNativeCloseDelivery() {
+ const active=new Set<string>();
+ return async function deliver(payload:unknown,run:()=>Promise<void>):Promise<void>{
+  if(!payload||typeof payload!=='object'||!('token' in payload))return;
+  const token=(payload as {token:unknown}).token;
+  if(typeof token!=='string'||!(/^[a-f0-9]{32}$/i.test(token))||active.has(token))return;
+  active.add(token);
+  try{await run();}finally{active.delete(token);}
+ };
+}

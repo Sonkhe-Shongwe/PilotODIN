@@ -169,9 +169,36 @@ function Close-Owned($Process,$Window){
  Close-App $Process
 }
 
-$app=$null;$window=$null;$engine=$null;$stage='launch';$passed=$false
+
+$stderr=Join-Path $Scratch 'native-stderr.log'
+$stdout=Join-Path $Scratch 'native-stdout.log'
+if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready')
+function Boot-Stages {
+ if(!(Test-Path -LiteralPath $stderr)){return @()}
+ $lines=@(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue)
+ return @($lines|ForEach-Object {if($_ -match '^RAPID_BOOT_STAGE ([a-z_]+)$' -and $Matches[1] -in $allowed){$Matches[1]}}|Select-Object -Unique)
+}
+function Report-Boot {
+ $stages=@(Boot-Stages)
+ foreach($name in $allowed){Write-Output ("RAPID_SMOKE_BOOT "+$name+"="+($name -in $stages))}
+}
+function Retry-Close($Process){
+ if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
+ if(!$Process.WaitForExit(2000)){
+  if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_RETRY_NOT_SENT'}
+  if(!$Process.WaitForExit(45000)){throw 'NATIVE_CLOSE_NOT_SETTLED'}
+ }
+ if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
+}
+function Engine-Settled {
+ $expected=Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'
+ $matches=@(Get-CimInstance Win32_Process -Filter "Name='pilotodin-engine.exe'"|Where-Object {$_.ExecutablePath -ceq $expected})
+ return $matches.Count -eq 0
+}
+$app=$null;$window=$null;$engine=$null;$stage='launch';$closeAttempted=$false;$passed=$false
 try {
- $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -PassThru
+ $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -RedirectStandardError $stderr -RedirectStandardOutput $stdout -PassThru
  $window=Main-Window $app
  $engine=Check-Engine $app
  $h=[IntPtr]$window.Current.NativeWindowHandle
@@ -192,31 +219,51 @@ try {
  if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF120,[IntPtr]::Zero)){throw 'RESTORE_POST'}
  Wait-For {if(![RapidNative]::IsIconic($h) -and [RapidNative]::Responsive($h)){$true}} 10 'RESTORE_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_RESTORE_OBSERVED'
+ $stage='boot-markers'
+ try{Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -or 'startup_failed' -in @(Boot-Stages)){$true}} 65 'BOOT_MARKERS_INCOMPLETE'|Out-Null}catch{Write-Output 'RAPID_SMOKE_BOOT_WAIT_INCOMPLETE'}
+ Report-Boot
+ $ready='workspace_close_ready' -in @(Boot-Stages)
+ $interaction=$false
  $stage='home-controls'
- $nav=Wait-For {Find-VisibleName $window 'New project: import dataset'} 30 'NEW_PROJECT_NOT_ACCESSIBLE'
- Dump-Tree $window 'home'
- $stage='physical-click'
- Click-Owned $nav $h
- $choose=Wait-For {Find-FileLabel $window} 20 'FILE_INPUT_NOT_ACCESSIBLE'
- Click-Owned $choose $h
- $dialog=Wait-For {Find-OwnedDialog $window $app} 20 'FILE_DIALOG_NOT_OBSERVED'
- Write-Output 'RAPID_SMOKE_PHYSICAL_CLICK_AND_DIALOG_OBSERVED'
- Invoke-NativeButton $dialog $app 'Cancel'
- Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 10 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null
+ try{
+  $nav=Wait-For {Find-VisibleName $window 'New project: import dataset'} 20 'NEW_PROJECT_NOT_ACCESSIBLE'
+  Dump-Tree $window 'home'
+  $stage='physical-click'
+  Click-Owned $nav $h
+  $choose=Wait-For {Find-FileLabel $window} 20 'FILE_INPUT_NOT_ACCESSIBLE'
+  Click-Owned $choose $h
+  $dialog=Wait-For {Find-OwnedDialog $window $app} 20 'FILE_DIALOG_NOT_OBSERVED'
+  Write-Output 'RAPID_SMOKE_PHYSICAL_CLICK_AND_DIALOG_OBSERVED'
+  Invoke-NativeButton $dialog $app 'Cancel'
+  Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 10 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null
+  $interaction=$true
+ }catch{
+  Write-Output ("RAPID_SMOKE_INTERACTION_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
+  Dump-Tree $window 'interaction-failure'
+ }
  $stage='close'
- Close-App $app
- Check-Exited $engine
- Write-Output 'RAPID_SMOKE_CLOSE_OBSERVED'
+ $closeAttempted=$true
+ $pending=Find-OwnedDialog $window $app
+ if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
+ Retry-Close $app
+ Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
+ Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
+ Report-Boot
+ if(!$ready){throw 'WORKSPACE_BOOT_UNVERIFIED'}
+ if(!$interaction){throw 'PHYSICAL_INTERACTION_UNVERIFIED'}
  $passed=$true
 } catch {
  Write-Output ("RAPID_SMOKE_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
  throw
 } finally {
- if(!$passed -and $app -and !$app.HasExited){
+ Report-Boot
+ if(!$passed -and !$closeAttempted -and $app -and !$app.HasExited){
   try {
    if($window -and [RapidNative]::Responsive([IntPtr]$window.Current.NativeWindowHandle)){
-    Close-Owned $app $window
-    Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_OBSERVED'
+    $closeAttempted=$true
+    Retry-Close $app
+    Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
+    Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_AND_ENGINES_SETTLED'
    }else{Write-Output 'RAPID_SMOKE_FAILURE_NATIVE_NOT_RESPONDING'}
   }catch{Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_UNVERIFIED'}
  }
