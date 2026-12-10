@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-WINDOWS-04",
-    "parent_sha": "e9ab5220372bf08de713d73191cc7801716106d6",
+    "operation_id": "P4-D1-RAPID-WINDOWS-05",
+    "parent_sha": "0ccde91cc71da7e203e4006573966a0f9261f49a",
     "state": "INTENT",
-    "scope": "Operation 03 terminal reconciled; owner-approved focused probe intent only."
+    "scope": "Operation 04 zero-job terminal failure, fresh probe only."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Operation 03 confirmed two hard links, failed on presumed deps path; focused Windows synthetic probe before full rebuild.",
+    "blocker": "Operation 04 failed before runner allocation; fresh literal-timeout probe pending.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Issue exact operation 04 probe once after verifying refs and no active jobs; reconcile actual probe results before any integrated run.",
+    "next_action": "Issue exact operation 05 once; reconcile Windows synthetic probe result before full build.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "e3d62a555166713c9e108d0cbb161ceef742e1ca"
+        "blob_sha": "1112a349a5733ce001d47d6a6f774a4ae602d31e"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3517,18 +3517,18 @@
       "status": "CORRECTED_UNVERIFIED",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "e3d62a555166713c9e108d0cbb161ceef742e1ca"
+        "blob_sha": "1112a349a5733ce001d47d6a6f774a4ae602d31e"
       }
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-WINDOWS-04",
+    "id": "P4-D1-RAPID-WINDOWS-05",
     "state": "INTENT",
-    "starting_sha": "e9ab5220372bf08de713d73191cc7801716106d6",
+    "starting_sha": "0ccde91cc71da7e203e4006573966a0f9261f49a",
     "source_sha": "7741571d87ef0edf412a15a04c92d1d5a6957e05",
-    "expected_control_head": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
-    "activation_sha": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
-    "scope": "Windows synthetic handoff only; no expensive build",
+    "expected_control_head": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
+    "activation_sha": "3299f4ced07ba08cb0533bdfada2990bd7eb5dea",
+    "scope": "Windows synthetic handoff only, literal five minute bound",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3538,16 +3538,15 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "e3d62a555166713c9e108d0cbb161ceef742e1ca"
+      "blob_sha": "1112a349a5733ce001d47d6a6f774a4ae602d31e"
     },
     "prior_operation": {
-      "commit": "e9ab5220372bf08de713d73191cc7801716106d6",
+      "commit": "0ccde91cc71da7e203e4006573966a0f9261f49a",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "f691426abec4c16e9215dcdd1c026bbc8faaa69e",
+      "blob_sha": "72b46e11501495a02f89da1c370c43b141c796a1",
       "json_pointer": "/operation",
-      "run_id": 48544596756,
-      "job_id": 149145260295,
-      "outcome": "TERMINAL_FAILURE_CONFIRMED_TWO_LINKS_MISSING_ASSUMED_DEPS_AFTER_RELEASE_BUILD"
+      "run_id": 48549402608,
+      "outcome": "TERMINAL_FAILURE_ZERO_JOBS_NO_EXECUTION"
     }
   },
   "authority": {
@@ -3770,7 +3769,7 @@
       "candidate_sha": "7741571d87ef0edf412a15a04c92d1d5a6957e05",
       "candidate_tree": "2724fa4df53fa2b387074cff1236a319b1b4cc28",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
+      "control_head": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
       "activation": "INTENT",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -3781,15 +3780,15 @@
   "pending_runs": [],
   "pending_operations": [
     {
-      "id": "P4-D1-RAPID-WINDOWS-04",
+      "id": "P4-D1-RAPID-WINDOWS-05",
       "state": "INTENT",
-      "expected_control_head": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
-      "activation_sha": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
+      "expected_control_head": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
+      "activation_sha": "3299f4ced07ba08cb0533bdfada2990bd7eb5dea",
       "candidate_sha": "7741571d87ef0edf412a15a04c92d1d5a6957e05",
       "attempt": 1,
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "e3d62a555166713c9e108d0cbb161ceef742e1ca"
+        "blob_sha": "1112a349a5733ce001d47d6a6f774a4ae602d31e"
       },
       "no_replay": true
     }
@@ -5371,6 +5370,15 @@
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "e3d62a555166713c9e108d0cbb161ceef742e1ca"
+        }
+      },
+      {
+        "sha": "3299f4ced07ba08cb0533bdfada2990bd7eb5dea",
+        "tree": "47fd5ead171a8609f7fc905eae1a5fdf09f4675b",
+        "scope": "Fresh literal-timeout focused probe activation",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "1112a349a5733ce001d47d6a6f774a4ae602d31e"
         }
       }
     ]
