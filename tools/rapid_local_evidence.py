@@ -171,7 +171,7 @@ def main():
         print("RAPID_EVIDENCE_PREVIEW_ONLY", flush=True)
         return
     print("Public GitHub evidence branch. Only the preview above will be published.", flush=True)
-    if input("Type PUBLISH to approve this exact preview: ").strip() != "PUBLISH":
+    if input("Publish this exact preview to public GitHub? [y/N]: ").strip().lower() != "y":
         print("RAPID_EVIDENCE_NOT_PUBLISHED", flush=True)
         return
     publish(payload, digest)
