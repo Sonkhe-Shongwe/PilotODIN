@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-05",
-  "before": "06ecf5dda2ba14cffd9c12e924a60a91212fe8c9",
-  "candidate": "7741571d87ef0edf412a15a04c92d1d5a6957e05",
-  "tree": "2724fa4df53fa2b387074cff1236a319b1b4cc28",
+  "operation": "P4-D1-RAPID-WINDOWS-06",
+  "before": "3299f4ced07ba08cb0533bdfada2990bd7eb5dea",
+  "candidate": "b3f2b2ccafd5ceb534117c2e381288e6aaa68b86",
+  "tree": "aabba8beb39ab8e3c3af57328361dccc72dbd709",
   "scope": "synthetic NTFS hard-link handoff only; no component build, model acquisition, GUI or inference",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "700ab73e7cf0d3de130a99764ac8004851b2311c",
+    "qa/p4_production_kit/rapid_windows_binding.py": "f1194237cd635fb894bac149560ca745e3c7c3b2",
     "qa/p4_production_kit/rapid_desktop_smoke.ps1": "dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8",
     "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
     "qa/p4_production_kit/assembly_frontend.py": "8862f5e4ebc939eec58294d711b31fe51c2ddb4e",
