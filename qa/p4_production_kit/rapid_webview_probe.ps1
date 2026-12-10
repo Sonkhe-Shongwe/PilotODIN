@@ -11,7 +11,9 @@ if($LASTEXITCODE -ne 0){throw 'SDK_DOWNLOAD'}
 $dotnet=(Get-Command dotnet.exe -CommandType Application -ErrorAction Stop).Source
 & $dotnet nuget verify $package --all
 if($LASTEXITCODE -ne 0){throw 'SDK_SIGNATURE'}
-Write-Output ("RAPID_UI_SDK version=$version sha256="+(Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash)
+$sdkHash=(Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
+if($sdkHash -ne 'EF128016DD1E51C59178C827ED5B8AA3322C57AFA8675D930F8109505542AD74'){throw 'SDK_HASH'}
+Write-Output ("RAPID_UI_SDK version=$version sha256="+$sdkHash)
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $extract=Join-Path $Scratch 'sdk'
 [IO.Compression.ZipFile]::ExtractToDirectory($package,$extract)
@@ -69,6 +71,14 @@ public static class RapidNative {
  [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint data,UIntPtr extra);
  [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h,uint f);
  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
+ [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
+ [DllImport("user32.dll")] public static extern bool IsChild(IntPtr parent,IntPtr child);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint msg,UIntPtr wp,string lp,uint flags,uint timeout,out UIntPtr result);
+ [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint msg,UIntPtr wp,System.Text.StringBuilder lp,uint flags,uint timeout,out UIntPtr result);
+ [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint msg,UIntPtr wp,IntPtr lp);
+ public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
+ public static bool SetText(IntPtr h,string text){UIntPtr r;return SendMessageTimeout(h,12,UIntPtr.Zero,text,2,2000,out r)!=IntPtr.Zero && r!=UIntPtr.Zero;}
+ public static string ReadText(IntPtr h){var b=new System.Text.StringBuilder(4096);UIntPtr r;if(SendMessageTimeout(h,13,(UIntPtr)4096,b,2,2000,out r)==IntPtr.Zero)throw new InvalidOperationException("READ_TEXT_TIMEOUT");return b.ToString();}
  [StructLayout(LayoutKind.Sequential)] public struct POINT {public int X;public int Y;}
 }
 '@
@@ -88,12 +98,59 @@ function Dump-Tree($Parent,[string]$Stage){
  $rows=@()
  try {
   $items=$Parent.FindAll($Scope,[System.Windows.Automation.Condition]::TrueCondition)
-  for($i=0;$i -lt [Math]::Min($items.Count,80);$i++){
-   $e=$items[$i]
-   $rows+=@{name=$e.Current.Name;type=$e.Current.ControlType.ProgrammaticName;class=$e.Current.ClassName;enabled=$e.Current.IsEnabled;offscreen=$e.Current.IsOffscreen;pid=$e.Current.ProcessId}
+  foreach($e in $items){
+   $c=$e.Current
+   if($c.ClassName -notin @('#32770','Edit','Button','ComboBox','ComboBoxEx32') -and $c.Name -notmatch '^(New project: import dataset|Start with your dataset|Choose a file(: No file chosen)?|Analyse dataset|Open|Cancel|File name:|Dataset imported and profiled successfully|rapid_probe\.csv)$'){continue}
+   $name=if($c.Name -match '^(New project: import dataset|Start with your dataset|Choose a file(: No file chosen)?|Analyse dataset|Open|Cancel|File name:|Dataset imported and profiled successfully|rapid_probe\.csv)$'){$c.Name}else{''}
+   $rows+=@{name=$name;type=$c.ControlType.ProgrammaticName;class=$c.ClassName;id=$c.AutomationId;enabled=$c.IsEnabled;offscreen=$c.IsOffscreen;pid=$c.ProcessId}
+   if($rows.Count -ge 30){break}
   }
   Write-Output ("RAPID_UI_TREE "+$Stage+" "+(ConvertTo-Json -InputObject $rows -Depth 3 -Compress))
- } catch {Write-Output ("RAPID_UI_TREE_ERROR "+$Stage+" "+$_.Exception.Message)}
+ } catch {Write-Output ("RAPID_UI_TREE_ERROR "+$Stage+" "+$_.Exception.GetType().Name)}
+}
+function Find-OwnedDialog($Window,$Process){
+ if(!$Window -or !$Process -or $Process.HasExited){return}
+ $main=[IntPtr]$Window.Current.NativeWindowHandle
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'#32770')
+ $matches=@()
+ foreach($d in $Window.FindAll($Scope,$condition)){
+  $c=$d.Current
+  if($c.Name -eq 'Open' -and $c.ProcessId -eq $Process.Id -and !$c.IsOffscreen -and $c.NativeWindowHandle -ne 0){$matches+=,$d}
+ }
+ if($matches.Count -gt 1){throw 'AMBIGUOUS_OWNED_DIALOG'}
+ if($matches.Count -eq 1){return $matches[0]}
+ foreach($d in $Root.FindAll([System.Windows.Automation.TreeScope]::Children,$condition)){
+  $c=$d.Current;$h=[IntPtr]$c.NativeWindowHandle
+  if($c.Name -eq 'Open' -and !$c.IsOffscreen -and $h -ne [IntPtr]::Zero -and $c.ProcessId -eq $Process.Id -and [RapidNative]::GetAncestor($h,3) -eq $main){$matches+=,$d}
+ }
+ if($matches.Count -gt 1){throw 'AMBIGUOUS_TOPLEVEL_DIALOG'}
+ if($matches.Count -eq 1){return $matches[0]}
+}
+function Get-OwnedNativeHandle($Control,$Dialog,$Process){
+ $h=[IntPtr]$Control.Current.NativeWindowHandle
+ $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
+ if($h -eq [IntPtr]::Zero -or $dh -eq [IntPtr]::Zero -or [RapidNative]::Pid($h) -ne $Process.Id -or [RapidNative]::Pid($dh) -ne $Process.Id -or ![RapidNative]::IsChild($dh,$h)){throw 'NATIVE_CONTROL_OWNERSHIP'}
+ return $h
+}
+function Find-NativeButton($Dialog,[string]$Name){
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Button')
+ $matches=@(foreach($e in $Dialog.FindAll($Scope,$condition)){if($e.Current.Name -eq $Name -and $e.Current.IsEnabled -and !$e.Current.IsOffscreen){$e}})
+ if($matches.Count -ne 1){throw 'NATIVE_BUTTON_NOT_UNIQUE'}
+ return $matches[0]
+}
+function Invoke-NativeButton($Dialog,$Process,[string]$Name){
+ $button=Find-NativeButton $Dialog $Name
+ $h=Get-OwnedNativeHandle $button $Dialog $Process
+ if(![RapidNative]::PostMessage($h,245,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_BUTTON_POST'}
+}
+function Set-NativeFilename($Dialog,$Process,[string]$Path){
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Edit')
+ $matches=@(foreach($e in $Dialog.FindAll($Scope,$condition)){if($e.Current.IsEnabled -and !$e.Current.IsOffscreen -and $e.Current.NativeWindowHandle -ne 0){$e}})
+ if($matches.Count -ne 1){throw 'NATIVE_FILENAME_NOT_UNIQUE'}
+ $field=$matches[0]
+ $h=Get-OwnedNativeHandle $field $Dialog $Process
+ if(![RapidNative]::SetText($h,$Path) -or [RapidNative]::ReadText($h) -cne $Path){throw 'NATIVE_FILENAME_VALUE'}
+ Write-Output ("RAPID_UI_FILENAME_SET class="+$field.Current.ClassName+" id="+$field.Current.AutomationId)
 }
 function Click-Owned($Control,[IntPtr]$Main){
  $r=$Control.Current.BoundingRectangle
@@ -131,30 +188,13 @@ try{
  Write-Output ("RAPID_UI_FILE_CONTROL type="+$choose.Current.ControlType.ProgrammaticName+" class="+$choose.Current.ClassName)
  Click-Owned $choose $app.MainWindowHandle
  $stage='file-dialog'
- $dialog=Wait-For {
-  $dialogs=$Root.FindAll([System.Windows.Automation.TreeScope]::Children,[System.Windows.Automation.Condition]::TrueCondition)
-  foreach($d in $dialogs){
-   if($d.Current.ClassName -ne '#32770'){continue}
-   $handle=[IntPtr]$d.Current.NativeWindowHandle
-   if([RapidNative]::GetAncestor($handle,3) -eq $app.MainWindowHandle){return $d}
-   $p=[int]$d.Current.ProcessId
-   for($i=0;$i -lt 8 -and $p -gt 0;$i++){
-    if($p -eq $app.Id){return $d}
-    $proc=Get-CimInstance Win32_Process -Filter "ProcessId=$p"
-    if(!$proc){break};$p=[int]$proc.ParentProcessId
-   }
-  }
- } 20 'PROBE_DIALOG_NOT_OBSERVED'
+ $dialog=Wait-For {Find-OwnedDialog $window $app} 20 'PROBE_DIALOG_NOT_OBSERVED'
+ Write-Output ("RAPID_UI_DIALOG_OBSERVED class="+$dialog.Current.ClassName+" pid="+$dialog.Current.ProcessId)
  Dump-Tree $dialog 'dialog'
- $field=$null
- foreach($e in $dialog.FindAll($Scope,[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Edit))){
-  if($e.Current.AutomationId -in @('1148','1001') -or $e.Current.Name -match 'File name'){$field=$e;break}
- }
- if(!$field){throw 'PROBE_FILENAME_EDIT'}
- $field.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue($csv)
- $open=Find-Name $dialog 'Open'
- if(!$open){throw 'PROBE_DIALOG_OPEN'}
- Invoke-Control $open
+ $stage='filename'
+ Set-NativeFilename $dialog $app $csv
+ $stage='open'
+ Invoke-NativeButton $dialog $app 'Open'
  $stage='analysis'
  Wait-For {if((Test-Path (Join-Path $Scratch 'events.txt')) -and (Get-Content (Join-Path $Scratch 'events.txt') -Raw).Contains('selected:rapid_probe.csv')){$true}} 20 'PROBE_SELECTION_NOT_OBSERVED' | Out-Null
  $analyse=Wait-For {$e=Find-Name $window 'Analyse dataset';if($e -and $e.Current.IsEnabled){$e}} 15 'PROBE_ANALYSE_NOT_READY'
@@ -169,7 +209,10 @@ try{
  throw
 } finally {
  if($app -and !$app.HasExited){
-  if($dialog){try{$cancel=Find-Name $dialog 'Cancel';if($cancel){Invoke-Control $cancel}}catch{}}
+  try{
+   $pending=Find-OwnedDialog $window $app
+   if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED' | Out-Null}
+  }catch{Write-Output ("RAPID_UI_CANCEL_FAILED "+$_.Exception.Message)}
   [void]$app.CloseMainWindow()
   if(!$app.WaitForExit(15000)){Write-Output 'RAPID_UI_CLOSE_NOT_SETTLED';$app.Kill();$app.WaitForExit(5000)|Out-Null;if($passed){throw 'PROBE_GRACEFUL_CLOSE_FAILED'}}
   else{Write-Output ("RAPID_UI_CLOSE exit="+$app.ExitCode);if($passed -and $app.ExitCode -ne 0){throw 'PROBE_EXIT_NONZERO'}}
