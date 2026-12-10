@@ -5,10 +5,10 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-WINDOWS-12",
-    "parent_sha": "9eb1e727d0314ccd2400e09751af64c4a5b9d20c",
+    "operation_id": "P4-D1-RAPID-WINDOWS-13",
+    "parent_sha": "c2b39016450e7d465b5d4a7da7d0d6eea52c6e8d",
     "state": "PREPARED",
-    "scope": "Write ahead one corrected hosted boot/close verification; exact source projection; local hold remains."
+    "scope": "Reconcile terminal operation12; pending-close polling correction and isolated actual DOM/physical click plus native close milestone verification."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Hosted native message response and minimize/restore passed; New Project inaccessible to UIA and normal close unverified. Owner-specific freeze not reproduced. Source-confirmed early missed close ticket and indefinite suppression corrected; corrected build not yet executed.",
-    "next_action_kind": "HOSTED_CORRECTED_BOOT_CLOSE_RECONCILE",
-    "next_action": "Reconcile exact operation12 provider run, targeted close consent tests, startup/health/handoff/close listener markers, native loop/minimize/restore, actual physical interaction and close independently, exact-path engine settlement. Source corrected but owner-local hold remains; no model/installer.",
+    "blocker": "Hosted operation12 verified complete bootstrap and native message loop; UIA returned empty tree, actual physical click not reached, normal close timed out. Owner freeze unresolved. Source polling fallback and isolated DOM/close diagnostics not yet executed.",
+    "next_action_kind": "HOSTED_DOM_INPUT_CLOSE_TRACE_RECONCILE",
+    "next_action": "Reconcile operation13 exact run. Observe targeted tests and corrected source build, DOM hit target, trusted physical click and visible importer separately from hosted UIA, trace OS request/event/poll/resolution/worker stop/destroy/exit and exact-path process settlement. If physical or normal shutdown fails, use stage evidence; no replay. No owner-local launch, no model/installer.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3687,34 +3687,41 @@
       "scope": "Before every owner-local RAM-intensive compilation, packaging, app launch, inference, training or test, explicitly warn to save work and close unnecessary apps before command. Routine lightweight commands exempt; no extra transient RAM gate."
     },
     "native_responsiveness": {
-      "status": "HOSTED_11_RECONCILED_STARTUP_CLOSE_CORRECTION_SOURCE_ONLY",
+      "status": "HOSTED12_RECONCILED_BOOT_READY_CLOSE_FAILED_POLLING_CORRECTION_SOURCE_ONLY",
       "run_id": 48623715193,
       "job_id": 149428610294,
       "checks": {
+        "close_contract": true,
+        "frontend_build": true,
         "native_build": true,
         "native_message_loop": true,
         "minimize": true,
         "restore": true,
+        "engine_health_ready": true,
+        "workspace_handoff": true,
+        "workspace_close_ready": true,
         "home_uia": false,
         "physical_click": false,
         "normal_close": false
       },
-      "root_cause": "OWNER_FREEZE_UNCONFIRMED",
+      "root_cause": "OWNER_FREEZE_AND_CLOSE_SETTLEMENT_CAUSE_UNCONFIRMED",
       "local_relaunch_held": true,
       "formal_credit": 0,
-      "correction_head": "9eb1e727d0314ccd2400e09751af64c4a5b9d20c",
-      "hosted_verification_candidate": "811a33ec68aa77adebb8d7e3e39639d995a15c6b",
-      "hosted_verification": "PREPARED"
+      "correction_head": "c2b39016450e7d465b5d4a7da7d0d6eea52c6e8d",
+      "hosted_verification_candidate": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
+      "hosted_verification": "PREPARED",
+      "latest_run": 48629120522,
+      "latest_job": 149447878738
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-WINDOWS-12",
+    "id": "P4-D1-RAPID-WINDOWS-13",
     "state": "PREPARED",
-    "starting_sha": "9eb1e727d0314ccd2400e09751af64c4a5b9d20c",
-    "source_sha": "811a33ec68aa77adebb8d7e3e39639d995a15c6b",
-    "expected_control_head": "132cc57a5d96eca3c5b55a183383417c129869bf",
-    "activation_sha": "a5bf77f07024124da698b821fbaf2844e7ef32df",
-    "scope": "corrected exact frontend/Rust startup-close lifecycle, targeted consent tests and boot marker observation, native minimize/restore, physical click if available, independent close and exact-path engine settlement; no model or installer",
+    "starting_sha": "c8258a9855b3d9463888810b16de99764b663797",
+    "source_sha": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
+    "expected_control_head": "a5bf77f07024124da698b821fbaf2844e7ef32df",
+    "activation_sha": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
+    "scope": "pending-ticket fallback and isolated DOM hit target/physical click, importer visibility, exact close trace and bounded owned shutdown; frontend checks before engine build; no import data, inference, model, installer",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3723,13 +3730,13 @@
     "reconcile_before_retry": true,
     "no_replay": true,
     "prior_operation": {
-      "id": "P4-D1-RAPID-WINDOWS-11",
+      "id": "P4-D1-RAPID-WINDOWS-12",
       "state": "RECONCILED",
-      "starting_sha": "3ff5f15428480c3a65883b655951776b99f0b006",
-      "source_sha": "b83decb427c327613c71440ac0178694cee304bb",
-      "expected_control_head": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
-      "activation_sha": "132cc57a5d96eca3c5b55a183383417c129869bf",
-      "scope": "analytics-only isolated native responsiveness, message loop, minimize/restore, physical click, file dialog cancel, bounded close; no model/installer/import",
+      "starting_sha": "9eb1e727d0314ccd2400e09751af64c4a5b9d20c",
+      "source_sha": "811a33ec68aa77adebb8d7e3e39639d995a15c6b",
+      "expected_control_head": "132cc57a5d96eca3c5b55a183383417c129869bf",
+      "activation_sha": "a5bf77f07024124da698b821fbaf2844e7ef32df",
+      "scope": "corrected exact frontend/Rust startup-close lifecycle, targeted consent tests and boot marker observation, native minimize/restore, physical click if available, independent close and exact-path engine settlement; no model or installer",
       "authority": {
         "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
         "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3738,13 +3745,13 @@
       "reconcile_before_retry": true,
       "no_replay": true,
       "prior_operation": {
-        "id": "P4-D1-RAPID-WINDOWS-10",
+        "id": "P4-D1-RAPID-WINDOWS-11",
         "state": "RECONCILED",
-        "starting_sha": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
-        "source_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
-        "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
-        "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
-        "scope": "Integrated Windows release and actual synthetic import/profile/reopen with verified dialog helpers",
+        "starting_sha": "3ff5f15428480c3a65883b655951776b99f0b006",
+        "source_sha": "b83decb427c327613c71440ac0178694cee304bb",
+        "expected_control_head": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+        "activation_sha": "132cc57a5d96eca3c5b55a183383417c129869bf",
+        "scope": "analytics-only isolated native responsiveness, message loop, minimize/restore, physical click, file dialog cancel, bounded close; no model/installer/import",
         "authority": {
           "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
           "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3752,40 +3759,76 @@
         },
         "reconcile_before_retry": true,
         "no_replay": true,
-        "receipt": {
-          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
-        },
         "prior_operation": {
-          "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
-          "path": "CONTINUATION_STATE.json",
-          "blob_sha": "c9d390597af3842531e7f0ec647e4dbd8d80155c",
-          "json_pointer": "/operation",
-          "run_id": 48568612359,
-          "job_id": 149230160545,
-          "outcome": "TERMINAL_SUCCESS_WEBVIEW_FIXTURE_ONLY"
+          "id": "P4-D1-RAPID-WINDOWS-10",
+          "state": "RECONCILED",
+          "starting_sha": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
+          "source_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
+          "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
+          "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
+          "scope": "Integrated Windows release and actual synthetic import/profile/reopen with verified dialog helpers",
+          "authority": {
+            "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+            "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+            "anchor": "10-december-2026--rapid-standing-development-authority"
+          },
+          "reconcile_before_retry": true,
+          "no_replay": true,
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+            "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
+          },
+          "prior_operation": {
+            "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
+            "path": "CONTINUATION_STATE.json",
+            "blob_sha": "c9d390597af3842531e7f0ec647e4dbd8d80155c",
+            "json_pointer": "/operation",
+            "run_id": 48568612359,
+            "job_id": 149230160545,
+            "outcome": "TERMINAL_SUCCESS_WEBVIEW_FIXTURE_ONLY"
+          },
+          "run_id": 48570365707,
+          "job_id": 149236425546,
+          "provider_status": "completed",
+          "provider_conclusion": "failure",
+          "outcome": "NATIVE_WINDOW_AND_ENGINE_PROCESS_VERIFIED_FRONTEND_NAVIGATION_AND_SHUTDOWN_FAILED"
         },
-        "run_id": 48570365707,
-        "job_id": 149236425546,
+        "run_id": 48623715193,
+        "job_id": 149428610294,
         "provider_status": "completed",
         "provider_conclusion": "failure",
-        "outcome": "NATIVE_WINDOW_AND_ENGINE_PROCESS_VERIFIED_FRONTEND_NAVIGATION_AND_SHUTDOWN_FAILED"
+        "outcome": "NATIVE_MESSAGE_LOOP_MINIMIZE_RESTORE_PASS_HOME_UIA_AND_CLOSE_FAIL",
+        "binary": {
+          "bytes": 13248512,
+          "sha256": "a4dd756d52bba481d7710d1f65157d7ebdde17248c033b6593d6c96a96207566"
+        },
+        "samples": 5,
+        "desktop_working_set_mib": 23,
+        "engine_leader_working_set_mib": [
+          5,
+          6
+        ],
+        "physical_click_reached": false,
+        "normal_close_verified": false
       },
-      "run_id": 48623715193,
-      "job_id": 149428610294,
+      "run_id": 48629120522,
+      "job_id": 149447878738,
       "provider_status": "completed",
       "provider_conclusion": "failure",
-      "outcome": "NATIVE_MESSAGE_LOOP_MINIMIZE_RESTORE_PASS_HOME_UIA_AND_CLOSE_FAIL",
+      "outcome": "CORRECTED_BUILD_BOOT_READY_NATIVE_LOOP_MINIMIZE_RESTORE_PASS_UIA_AND_CLOSE_FAIL",
       "binary": {
-        "bytes": 13248512,
-        "sha256": "a4dd756d52bba481d7710d1f65157d7ebdde17248c033b6593d6c96a96207566"
+        "bytes": 13249024,
+        "sha256": "6d28d038ceb8d7cc6bce1234ff11f78b887b19eed4975f4a51cd1699ae5f7c59"
       },
-      "samples": 5,
-      "desktop_working_set_mib": 23,
-      "engine_leader_working_set_mib": [
-        5,
-        6
-      ],
+      "boot_stages": {
+        "starting": true,
+        "startup_close_ready": true,
+        "engine_health_ready": true,
+        "startup_failed": false,
+        "workspace_handoff": true,
+        "workspace_close_ready": true
+      },
+      "close_contract_pass": true,
       "physical_click_reached": false,
       "normal_close_verified": false
     }
@@ -4007,10 +4050,10 @@
         "anchor": "10-december-2026--rapid-standing-development-authority"
       },
       "active_phase": "P4",
-      "candidate_sha": "811a33ec68aa77adebb8d7e3e39639d995a15c6b",
-      "candidate_tree": "cf9f398ed12613350397c2b7c36c658c22ed983b",
+      "candidate_sha": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
+      "candidate_tree": "8b2da7590bbd5416538d4aecebf98ba644587538",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "132cc57a5d96eca3c5b55a183383417c129869bf",
+      "control_head": "a5bf77f07024124da698b821fbaf2844e7ef32df",
       "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4021,11 +4064,11 @@
   "pending_runs": [],
   "pending_operations": [
     {
-      "id": "P4-D1-RAPID-WINDOWS-12",
+      "id": "P4-D1-RAPID-WINDOWS-13",
       "state": "PREPARED",
-      "activation_sha": "a5bf77f07024124da698b821fbaf2844e7ef32df",
-      "control_before": "132cc57a5d96eca3c5b55a183383417c129869bf",
-      "candidate_sha": "811a33ec68aa77adebb8d7e3e39639d995a15c6b"
+      "activation_sha": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
+      "control_before": "a5bf77f07024124da698b821fbaf2844e7ef32df",
+      "candidate_sha": "13d9a817efb352d2f55840ae2b7b84fbbea1f190"
     }
   ],
   "unpublished": {
