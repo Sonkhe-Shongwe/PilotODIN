@@ -177,7 +177,8 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
         match stage.as_str() {
             "starting" | "startup_close_ready" | "engine_health_ready" |
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
-            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" =>
+            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
+            "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }

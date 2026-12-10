@@ -543,6 +543,42 @@ export function UnifiedShell(){
   },250);
   return()=>window.clearTimeout(timer);
  },[workspaceReady,newProjectOpen,active]);
+ // Isolated synthetic witness: observe rendered controls and profile, never
+ // programmatically click, upload, or mutate data.
+ useEffect(()=>{
+  if(!isDesktop())return;
+  let disposed=false,busy=false;
+  const seen=new Set<string>();
+  const mark=async(stage:string,button?:HTMLElement)=>{
+   if(seen.has(stage)||disposed)return;
+   if(button){
+    const rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+    if(rect.width<=0||rect.height<=0||!button.contains(document.elementFromPoint(x,y)))return;
+    const dpr=window.devicePixelRatio;
+    await invoke<void>('record_native_home_probe',{x:Math.round(x*dpr),y:Math.round(y*dpr),width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)});
+   }
+   if(disposed)return;
+   await invoke<void>('record_native_boot_stage',{stage});
+   seen.add(stage);
+  };
+  const timer=window.setInterval(()=>{
+   if(busy||disposed)return;
+   busy=true;
+   void (async()=>{
+    const label=document.querySelector<HTMLElement>('.upload-card .file-choose');
+    const input=label?.querySelector<HTMLInputElement>('input[type="file"]');
+    const analyse=document.querySelector<HTMLButtonElement>('.upload-card button.btn.primary');
+    if(label&&input&&!input.files?.length)await mark('synthetic_file_control',label);
+    if(input?.files?.length===1&&input.files[0].name==='rapid_synthetic_revenue.csv'&&analyse&&!analyse.disabled)await mark('synthetic_analyse_control',analyse);
+    const profile=document.querySelector('.studio-feature-project p');
+    if(profile?.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv'&&
+       profile.getBoundingClientRect().width>0&&profile.getBoundingClientRect().height>0&&
+       document.querySelector('.studio-data-readiness b')?.textContent?.trim()==='100.0%')
+     await mark('synthetic_profile_visible');
+   })().catch(()=>{}).finally(()=>{busy=false;});
+  },400);
+  return()=>{disposed=true;window.clearInterval(timer);};
+ },[]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;
  // consenting to leave does not persist draft values or mutate the dataset.
