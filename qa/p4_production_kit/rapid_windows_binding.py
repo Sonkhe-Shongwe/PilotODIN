@@ -1,0 +1,278 @@
+"""RAPID same-job Windows development binding; no installer or model inference."""
+import hashlib
+import importlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import tomllib
+
+from assembly_controller import (BASELINE, OP, ComponentRunner, assemble,
+                                 copy_exact, git_blob, identity, require)
+
+MODEL_REV = "daeb8e2d528a760970442092f6bf1e55c3b659eb"
+MODEL_REPO = "ggml-org/Qwen3-1.7B-GGUF"
+MODEL_FILE = "Qwen3-1.7B-Q4_K_M.gguf"
+MODEL = {"bytes": 1282439264,
+         "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"}
+LOCK = "f635ba1f8257266c242429e2b44ae94b039329b9"
+TARGET = "x86_64-pc-windows-msvc"
+RUNTIME_REV = "2924a0e26b10f75e3f970443d5fca204cea4cae1"
+MIT_BLOB = "e7dca554bcb802f98408383a864404e3aa4eacca"
+ROOT = Path(__file__).resolve().parents[2]
+GIT = Path(r"C:\Program Files\Git\bin\git.exe")
+CURL = Path(r"C:\Windows\System32\curl.exe")
+CONTROL_REF = "refs/heads/qa/standing-hosted-engineering"
+
+def emit(label, **data):
+    print("RAPID_" + label, json.dumps(data, sort_keys=True), flush=True)
+
+class Binding:
+    def __init__(self, candidate, runner):
+        self.candidate, self.runner = candidate, runner
+        self.work = runner / (OP + "-binding")
+        self.deadline = time.monotonic() + 13800
+        self.seq = 0
+        self.env = dict(os.environ)
+        for name in tuple(self.env):
+            if name.upper().startswith(("GIT_", "CARGO_", "RUSTFLAGS", "RUSTC_", "PIP_", "PYTHONPATH", "PYTHONHOME", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN")):
+                self.env.pop(name)
+        self.env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+                        GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1",
+                        PILLOW_OPERATION=OP, PYTHONDONTWRITEBYTECODE="1",
+                        PATH=str(GIT.parent) + os.pathsep + self.env["PATH"])
+        self.pwsh = Path(shutil.which("pwsh") or "")
+        self.components = ComponentRunner(candidate, runner, sys.executable, self.pwsh, self.run)
+
+    def run(self, argv, cwd=None, seconds=120, native=False, env=None):
+        seconds = min(seconds, int(self.deadline - time.monotonic()))
+        require(seconds > 0, "AGGREGATE_DEADLINE")
+        self.seq += 1
+        log = self.work / ("command-%03d.log" % self.seq)
+        args = list(map(str, argv))
+        emit("COMMAND_START", id=self.seq, exe=Path(args[0]).name, seconds=seconds)
+        with log.open("xb") as out:
+            p = subprocess.Popen(args, cwd=cwd or self.work, env=env or self.env,
+                                 stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)
+            end = time.monotonic() + seconds
+            while p.poll() is None:
+                if time.monotonic() >= end or log.stat().st_size > 64 * 1024**2:
+                    p.kill()
+                    p.wait(timeout=15)
+                    emit("COMMAND_INTERRUPTED", id=self.seq, owned_descendants="not independently verified")
+                    raise RuntimeError("COMMAND_TIMEOUT_OR_OUTPUT_BOUND")
+                time.sleep(.25)
+        require(log.stat().st_size <= 64 * 1024**2, "COMMAND_OUTPUT_BOUND")
+        data = log.read_bytes()
+        output = data.decode("utf-8", errors="replace")
+        for line in output.splitlines():
+            if re.match(r"^(PILLOW_(?:HOST|RESULT|ENGINE|SETTLEMENT)|FRONTEND_(?:RESULT|DIST|SETTLEMENT)|M01_(?:RUNTIME_QUALIFICATION|SETTLEMENT|RUNTIME_SAME_JOB_HANDOFF_READY)|RAPID_SMOKE_)", line):
+                print(line[:3000], flush=True)
+        emit("COMMAND_END", id=self.seq, exit=p.returncode, bytes=len(data),
+             sha256=hashlib.sha256(data).hexdigest())
+        if p.returncode:
+            for line in output.splitlines()[-18:]:
+                print(re.sub(r"https?://\S+", "[url]", line)[:1600], flush=True)
+            raise RuntimeError("COMMAND_FAILED_%03d" % self.seq)
+        return output.strip()
+
+    def preflight(self, candidate, roots):
+        require(os.name == "nt" and sys.version_info[:3] == (3, 11, 9)
+                and self.env.get("GITHUB_ACTIONS") == "true"
+                and self.env.get("GITHUB_REPOSITORY") == "Sonkhe-Shongwe/PilotODIN"
+                and self.env.get("GITHUB_REF") == CONTROL_REF
+                and self.env.get("GITHUB_RUN_ATTEMPT") == "1"
+                and self.env.get("RUNNER_ENVIRONMENT") == "github-hosted"
+                and self.env.get("RUNNER_ARCH") == "X64", "HOST_SCOPE")
+        require(GIT.is_file() and CURL.is_file() and self.pwsh.is_file(), "MANAGED_TOOLS")
+        require(candidate == self.candidate and candidate.resolve(strict=True) == candidate
+                and candidate.parent == self.runner and not self.work.exists(), "OWNED_SCRATCH")
+        require(not any(k.startswith("WEBVIEW2_") or k in ("PILOTODIN_HOME", "TAURI_CONFIG")
+                        for k in self.env), "PROFILE_OVERRIDE")
+        for key in ("LOCALAPPDATA", "APPDATA"):
+            require(not os.path.lexists(Path(self.env[key]) / "com.pilotodin.studio"), "EXISTING_APP_PROFILE")
+        self.work.mkdir()
+        head = self.run([GIT, "-C", candidate, "rev-parse", "HEAD"])
+        require(head == self.env["RAPID_CANDIDATE"], "CANDIDATE_HEAD")
+        require(not self.run([GIT, "-C", candidate, "status", "--porcelain"]), "CANDIDATE_DIRTY")
+        free = shutil.disk_usage(self.runner).free
+        require(free >= 10 * 1024**3, "DISK_SPACE")
+        emit("HOST", image=self.env.get("ImageVersion"), disk_free=free, python=sys.version.split()[0],
+             candidate=head)
+
+    def download(self, url, path, maximum, seconds):
+        require(not path.exists() and url.startswith("https://"), "DOWNLOAD_SCOPE")
+        self.run([CURL, "--disable", "--fail", "--silent", "--show-error", "--location",
+                  "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "8",
+                  "--max-time", str(seconds-10), "--max-filesize", str(maximum),
+                  "--output", path, url], seconds=seconds)
+        require(0 < path.stat().st_size <= maximum, "DOWNLOAD_BYTES")
+        return identity(path)
+
+    def admit_inputs(self):
+        # Bind the existing provider-managed compiler, not a moving download.
+        rustup = Path(shutil.which("rustup") or "")
+        require(rustup.is_file(), "RUSTUP_MISSING")
+        tc = "stable-x86_64-pc-windows-msvc"
+        self.cargo = Path(self.run([rustup, "which", "--toolchain", tc, "cargo"]))
+        self.rustc = Path(self.run([rustup, "which", "--toolchain", tc, "rustc"]))
+        require(self.cargo.is_file() and self.rustc.is_file()
+                and self.cargo.parent == self.rustc.parent, "RUST_TOOLCHAIN")
+        self.rust_identity = {str(p): identity(p) for p in (self.cargo, self.rustc)}
+        version = self.run([self.rustc, "-vV"])
+        require("host: " + TARGET in version, "RUST_HOST")
+        target_lib = Path(self.run([self.rustc, "--print", "target-libdir", "--target", TARGET]))
+        require(target_lib.is_dir() and any(target_lib.glob("libstd-*.rlib")), "RUST_TARGET")
+        vswhere = Path(self.env["ProgramFiles(x86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
+        require(vswhere.is_file(), "VSWHERE")
+        vs = Path(self.run([vswhere, "-latest", "-version", "[17.0,18.0)",
+                            "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+                            "-property", "installationPath"]))
+        require(vs.is_dir(), "VS_INSTALLATION")
+        vctools = (vs / "VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt").read_text().strip()
+        vc = vs / "VC/Tools/MSVC" / vctools
+        sdk = Path(self.env["ProgramFiles(x86)"]) / "Windows Kits/10"
+        sdks = sorted((p for p in (sdk / "Lib").iterdir()
+                       if (p / "um/x64/kernel32.lib").is_file()
+                       and (p / "ucrt/x64/ucrt.lib").is_file()
+                       and (sdk / "bin" / p.name / "x64/rc.exe").is_file()),
+                      key=lambda p: tuple(map(int, p.name.split("."))))
+        require(bool(sdks), "WINDOWS_SDK")
+        sdkver = sdks[-1].name
+        vcbin = vc / "bin/Hostx64/x64"
+        require((vcbin / "link.exe").is_file() and (vcbin / "cl.exe").is_file(), "MSVC_X64")
+        self.cargo_env = dict(self.env)
+        self.cargo_env.update(
+            RUSTC=str(self.rustc), CARGO_HOME=str(self.work / "cargo-home"),
+            CARGO_TARGET_DIR=str(self.work / "cargo-target"), CARGO_BUILD_JOBS="2",
+            CARGO_REGISTRIES_CRATES_IO_PROTOCOL="sparse", CARGO_NET_RETRY="0",
+            CARGO_HTTP_TIMEOUT="120",
+            PATH=os.pathsep.join(map(str, (vcbin, sdk / "bin" / sdkver / "x64", self.env["PATH"]))),
+            LIB=os.pathsep.join(map(str, (vc / "lib/x64", sdk / "Lib" / sdkver / "ucrt/x64", sdk / "Lib" / sdkver / "um/x64"))),
+            INCLUDE=os.pathsep.join(map(str, (vc / "include", sdk / "Include" / sdkver / "ucrt", sdk / "Include" / sdkver / "shared", sdk / "Include" / sdkver / "um", sdk / "Include" / sdkver / "winrt"))),
+            CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=str(vcbin / "link.exe"))
+        emit("TOOLCHAIN", rust=version, cargo=self.run([self.cargo, "--version"]),
+             msvc=vctools, sdk=sdkver, linker=identity(vcbin / "link.exe"))
+        self.model = self.work / MODEL_FILE
+        metadata = self.work / "model-publisher.json"
+        self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
+                      metadata, 2 * 1024**2, 120)
+        publisher = json.loads(metadata.read_text(encoding="utf-8"))
+        require(publisher.get("sha") == MODEL_REV
+                and publisher.get("cardData", {}).get("license") == "apache-2.0"
+                and MODEL_FILE in {x.get("rfilename") for x in publisher.get("siblings", [])},
+                "MODEL_PUBLISHER_METADATA")
+        self.apache = self.work / "Qwen3-Apache-2.0-LICENSE.txt"
+        self.download("https://www.apache.org/licenses/LICENSE-2.0.txt", self.apache, 65536, 120)
+        license_text = self.apache.read_text(encoding="utf-8")
+        require("Apache License" in license_text and "Version 2.0, January 2004" in license_text
+                and "END OF TERMS AND CONDITIONS" in license_text, "APACHE_NOTICE")
+        require(self.download("https://huggingface.co/" + MODEL_REPO + "/resolve/" + MODEL_REV
+                              + "/" + MODEL_FILE + "?download=true", self.model,
+                              MODEL["bytes"], 900) == MODEL, "MODEL_PIN")
+        with self.model.open("rb") as stream:
+            require(stream.read(4) == b"GGUF", "MODEL_HEADER")
+        emit("MODEL_CUSTODY", model=MODEL, revision=MODEL_REV, license="Apache-2.0", inference=False)
+
+    def engine(self):
+        return self.components.engine()
+
+    def frontend(self):
+        return self.components.frontend()
+
+    def runtime(self):
+        return self.components.runtime()
+
+    def verify_source(self, product, expected):
+        require(self.run([GIT, "-C", product, "rev-parse", "HEAD"]) == expected, "PRODUCT_HEAD")
+        require(not self.run([GIT, "-C", product, "status", "--porcelain", "--untracked-files=no"]),
+                "PRODUCT_TRACKED_DRIFT")
+
+    def resources(self, runtime_identity):
+        root = self.runner / (OP + "-runtime")
+        source = root / "src"
+        require(self.run([GIT, "-C", source, "rev-parse", "HEAD"]) == RUNTIME_REV, "RUNTIME_SOURCE")
+        mit = source / "LICENSE"
+        require(git_blob(mit) == MIT_BLOB, "RUNTIME_LICENSE_PIN")
+        notes = self.work / "THIRD-PARTY-SOURCES.txt"
+        notes.write_text(
+            "PilotODIN disposable development only; no redistribution or inference.\n"
+            "Model: " + MODEL_REPO + " @ " + MODEL_REV + "\n"
+            "Original model: Qwen/Qwen3-1.7B; publisher declares Apache-2.0.\n"
+            "GGUF SHA-256: " + MODEL["sha256"] + "\n"
+            "Runtime: ggml-org/llama.cpp @ " + RUNTIME_REV + " (MIT); hardened static backend.\n"
+            "Toolchain: llvm-mingw 20261202, UCRT x86_64; runtime recipe verifies linked archives.\n",
+            encoding="utf-8")
+        notice_files = {"llama.cpp-MIT-LICENSE.txt": mit,
+                        "Qwen3-Apache-2.0-LICENSE.txt": self.apache,
+                        "THIRD-PARTY-SOURCES.txt": notes}
+        extra = self.work / "runtime-third-party-notices.txt"
+        paths = [source / p for p in ("licenses/LICENSE-jsonhpp", "vendor/cpp-httplib/LICENSE",
+                 "vendor/hash/xxhash/LICENSE", "vendor/hash/rotate-bits/LICENSE.md",
+                 "vendor/hash/sha256/LICENSE")]
+        tc = root / "llvm/llvm-mingw-20261202-ucrt-x86_64"
+        paths += [tc / p for p in ("LICENSE.TXT", "x86_64-w64-mingw32/share/mingw32/COPYING",
+                  "x86_64-w64-mingw32/share/mingw32/COPYING.MinGW-w64.txt",
+                  "x86_64-w64-mingw32/share/mingw32/COPYING.MinGW-w64-runtime.txt")]
+        with extra.open("xb") as out:
+            for p in paths:
+                require(p.is_file() and 0 < p.stat().st_size <= 2*1024**2, "RUNTIME_NOTICE")
+                out.write(("\n===== " + p.relative_to(root).as_posix() + " =====\n").encode())
+                out.write(p.read_bytes())
+        notice_files[extra.name] = extra
+        expected = {"runtime_profile": "static-b12864", "model": MODEL,
+                    "server": runtime_identity, "dlls": {},
+                    "notices": {k: identity(v) for k, v in notice_files.items()}}
+        sys.path.insert(0, str(self.candidate))
+        assets = importlib.import_module("desktop.verify_inference_assets")
+        return self.model, notice_files, expected, assets
+
+    def compile_and_verify(self, product, manifest):
+        crate = product / "frontend/src-tauri"
+        lock = crate / "Cargo.lock"
+        require(git_blob(lock) == LOCK, "CARGO_LOCK")
+        packages = tomllib.loads(lock.read_text(encoding="utf-8"))["package"]
+        for p in packages:
+            if "source" in p:
+                require(p["source"] == "registry+https://github.com/rust-lang/crates.io-index"
+                        and re.fullmatch("[0-9a-f]{64}", p.get("checksum", "")), "CARGO_REGISTRY_PIN")
+        self.run([self.cargo, "fetch", "--locked", "--target", TARGET], cwd=crate,
+                 seconds=900, env=self.cargo_env)
+        require(git_blob(lock) == LOCK and all(identity(Path(p)) == d for p,d in self.rust_identity.items()),
+                "BUILD_INPUT_DRIFT")
+        self.run([self.cargo, "build", "--frozen", "--release", "--target", TARGET,
+                  "--features", "tauri/custom-protocol", "--bin", "pilotodin-desktop"],
+                 cwd=crate, seconds=3600, native=True, env=self.cargo_env)
+        require(git_blob(lock) == LOCK, "CARGO_LOCK_DRIFT")
+        release = Path(self.cargo_env["CARGO_TARGET_DIR"]) / TARGET / "release"
+        exe = release / "pilotodin-desktop.exe"
+        require(exe.is_file(), "DESKTOP_BINARY_MISSING")
+        copies = [(crate / "binaries/pilotodin-engine-x86_64-pc-windows-msvc.exe", release / "pilotodin-engine.exe"),
+                  (crate / "binaries/pilotodin-inference-x86_64-pc-windows-msvc.exe", release / "pilotodin-inference.exe")]
+        for folder in ("models", "licenses"):
+            (release / folder).mkdir(exist_ok=True)
+            copies.extend((p, release / folder / p.name) for p in (crate / "resources" / folder).iterdir())
+        for src, dst in copies:
+            if dst.exists():
+                require(identity(src) == identity(dst), "BUILT_RESOURCE_DRIFT")
+            else:
+                copy_exact(src, dst, identity(src))
+        require(not (release / "bundle").exists(), "UNEXPECTED_INSTALLER")
+        emit("DESKTOP_BUILD_PASS", binary=identity(exe), locked=True, release=True,
+             identifier="com.pilotodin.studio", inference=False, installer=False)
+        self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
+                  self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
+                  "-Exe", exe, "-Scratch", self.work], cwd=release, seconds=420, native=True)
+        return {"binary": identity(exe), "scope": "native synthetic import/reopen smoke", "inference": False}
+
+    def settle(self, roots, result):
+        # Do not delete profiles or foreign data. Provider owns runner teardown.
+        emit("RESULT", **result, scratch="disposable runner; no output transfer", formal_credit=0)
+
+if __name__ == "__main__":
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    assemble(runner, ROOT, Binding(ROOT, runner))
