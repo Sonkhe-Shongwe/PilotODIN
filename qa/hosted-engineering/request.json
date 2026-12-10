@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-08",
-  "before": "bb885a49adff162daa1b4593cedbe20435d614eb",
-  "candidate": "990effc3b075d633ac9abb454f4cb70b208f3caa",
-  "tree": "0f5bd58e85ac41383ddd8e1ac9791a6c73758b40",
+  "operation": "P4-D1-RAPID-WINDOWS-09",
+  "before": "f66280b952270c6032fa1fc28a5007ca03812ff4",
+  "candidate": "e75e7c15ed4ab1a21fb7a2c1820703a96f9f62c3",
+  "tree": "a17f1c137e77ca324689d006a731d4e178150c1b",
   "scope": "isolated WinForms WebView2 synthetic UIA navigation/file picker/selection/close, no product build",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "f1194237cd635fb894bac149560ca745e3c7c3b2",
@@ -13,7 +13,7 @@
     "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "b31fb69e643047b792e4c8a669f7f76cbc40f525"
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588"
   },
   "timeout_minutes": 8,
   "mode": "webview-probe"
