@@ -534,8 +534,14 @@ export function UnifiedShell(){
   return()=>window.clearTimeout(timer);
  },[]);
  useEffect(()=>{
-  if(isDesktop()&&workspaceReady&&newProjectOpen&&active==='overview')
-   void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
+  if(!isDesktop()||!workspaceReady||!newProjectOpen||active!=='overview')return;
+  const timer=window.setTimeout(()=>{
+   const input=document.querySelector<HTMLInputElement>('.upload-card .file-choose input[type="file"]');
+   const card=input?.closest('.upload-card');
+   if(card&&card.getBoundingClientRect().width>0&&card.getBoundingClientRect().height>0)
+    void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
+  },250);
+  return()=>window.clearTimeout(timer);
  },[workspaceReady,newProjectOpen,active]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;
