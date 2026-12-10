@@ -126,6 +126,7 @@ struct DesktopState {
 #[derive(Default)]
 struct NativeCloseState {
     pending: Mutex<Option<String>>,
+    settling: AtomicBool,
 }
 
 #[derive(Clone, Serialize)]
@@ -165,17 +166,26 @@ async fn resolve_native_close_request(
     {
         let mut pending = state.pending.lock()
             .map_err(|_| "Native close state unavailable".to_string())?;
-        if !consume_native_close_ticket(&mut pending, &token) {
+        if state.settling.load(Ordering::Acquire) || !consume_native_close_ticket(&mut pending, &token) {
             return Err("Native close request expired or was not issued".into());
         }
+        if approve { state.settling.store(true, Ordering::Release); }
     }
     if approve {
         let app = window.app_handle().clone();
-        tauri::async_runtime::spawn_blocking(move || stop_owned_workers(&app))
-            .await.map_err(|_| "Desktop shutdown task did not finish".to_string())??;
+        let result = tauri::async_runtime::spawn_blocking(move || stop_owned_workers(&app))
+            .await.map_err(|_| "Desktop shutdown task did not finish".to_string())
+            .and_then(|result| result);
+        if let Err(error) = result {
+            state.settling.store(false, Ordering::Release);
+            return Err(error);
+        }
         // close() would re-enter CloseRequested and loop. destroy() is only
         // reachable with a one-use ticket issued by an actual OS close event.
-        window.destroy().map_err(|e| format!("Could not close window: {e}"))?;
+        if let Err(error) = window.destroy() {
+            state.settling.store(false, Ordering::Release);
+            return Err(format!("Could not close window: {error}"));
+        }
     }
     Ok(())
 }
@@ -1605,6 +1615,7 @@ pub fn run() {
                         eprintln!("Native close blocked: state unavailable");
                         return;
                     };
+                    if state.settling.load(Ordering::Acquire) { return; }
                     // Re-deliver the SAME outstanding ticket on another OS close.
                     // A missed event during startup must not permanently trap
                     // the window. JS deduplicates in-flight confirmations;
