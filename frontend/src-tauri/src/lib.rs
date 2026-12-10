@@ -171,7 +171,15 @@ fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width:
 
 #[tauri::command]
 fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
-    window.label() == "main" && window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev"
+    if window.label() != "main" || window.app_handle().config().identifier != "com.pilotodin.p4isolatednativedev" { return false; }
+    #[cfg(target_os = "windows")]
+    {
+        match window.hwnd() {
+            Ok(hwnd) => eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize),
+            Err(_) => return false,
+        }
+    }
+    true
 }
 
 #[tauri::command]

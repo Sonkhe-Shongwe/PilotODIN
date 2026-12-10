@@ -6,10 +6,34 @@ using System;
 using System.Runtime.InteropServices;
 public static class RapidNative {
  [StructLayout(LayoutKind.Sequential)] public struct RECT {public int Left;public int Top;public int Right;public int Bottom;}
- [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr hwnd,out RECT r);
- [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr hwnd,ref POINT p);
- [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr value);
+ [DllImport("user32.dll",SetLastError=true)] public static extern bool GetClientRect(IntPtr hwnd,out RECT r);
+ [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr hwnd,ref POINT p);
+ [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr value);
+ [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hwnd,int cmd);
+ public static int[] ClientSize(IntPtr h) {
+  IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
+  if(old==IntPtr.Zero)throw new InvalidOperationException("DPI_CONTEXT");
+  try {RECT r;if(!GetClientRect(h,out r))throw new InvalidOperationException("GET_CLIENT_RECT");return new int[]{r.Right-r.Left,r.Bottom-r.Top};}
+  finally {SetThreadDpiAwarenessContext(old);}
+ }
+ public static int[] ClickChecked(IntPtr h,uint pid,int x,int y,int w,int height) {
+  IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
+  if(old==IntPtr.Zero)throw new InvalidOperationException("DPI_CONTEXT");
+  try {
+   if(!IsWindow(h)||!IsWindowVisible(h)||IsIconic(h)||Pid(h)!=pid||GetAncestor(h,2)!=h||GetForegroundWindow()!=h)throw new InvalidOperationException("WINDOW_IDENTITY_STATE");
+   RECT r;if(!GetClientRect(h,out r))throw new InvalidOperationException("GET_CLIENT_RECT");
+   int cw=r.Right-r.Left,ch=r.Bottom-r.Top;
+   if(cw<=0||ch<=0||Math.Abs(cw-w)>2||Math.Abs(ch-height)>2||x<0||y<0||x>=cw||y>=ch)throw new InvalidOperationException("CLIENT_VIEWPORT_MISMATCH");
+   POINT pt=new POINT{X=x,Y=y};
+   if(!ClientToScreen(h,ref pt)||GetAncestor(WindowFromPoint(pt),2)!=h)throw new InvalidOperationException("CLICK_OUTSIDE_PROBE");
+   if(!SetCursorPos(pt.X,pt.Y))throw new InvalidOperationException("CURSOR_SET");
+   mouse_event(2,0,0,0,UIntPtr.Zero);mouse_event(4,0,0,0,UIntPtr.Zero);
+   return new int[]{cw,ch};
+  }finally{SetThreadDpiAwarenessContext(old);}
+ }
  [DllImport("user32.dll",SetLastError=true)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,UIntPtr wp,IntPtr lp,uint flags,uint timeout,out UIntPtr result);
  public static bool Responsive(IntPtr h){UIntPtr r;return SendMessageTimeout(h,0,UIntPtr.Zero,IntPtr.Zero,3,1500,out r)!=IntPtr.Zero;}
 
@@ -118,11 +142,35 @@ function Invoke-Control($e){
  if(!$e.Current.IsEnabled){throw 'CONTROL_DISABLED'}
  $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
 }
+function Assert-Window([IntPtr]$Handle,$Process){
+ if($Process.HasExited -or $Handle -eq [IntPtr]::Zero -or ![RapidNative]::IsWindow($Handle) -or [RapidNative]::Pid($Handle) -ne $Process.Id -or [RapidNative]::GetAncestor($Handle,2) -ne $Handle -or ![RapidNative]::IsWindowVisible($Handle)){throw 'WITNESS_WINDOW_IDENTITY'}
+}
 function Main-Window($Process) {
-  return Wait-For { $Process.Refresh(); if($Process.HasExited){throw 'DESKTOP_EXITED'}; if($Process.MainWindowHandle -ne 0){$AE::FromHandle($Process.MainWindowHandle)} } 90 'MAIN_WINDOW_NOT_OBSERVED'
+ return Wait-For {
+  $Process.Refresh()
+  if($Process.HasExited){throw 'DESKTOP_EXITED'}
+  if(Test-Path -LiteralPath $stderr){
+   $line=Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match '^RAPID_WITNESS_HWND [0-9]{1,20}$'} | Select-Object -Last 1
+   if($line -match '^RAPID_WITNESS_HWND ([0-9]{1,20})$'){
+    $h=[IntPtr]([long]$Matches[1])
+    if([RapidNative]::IsWindow($h) -and [RapidNative]::Pid($h) -eq $Process.Id -and [RapidNative]::GetAncestor($h,2) -eq $h -and [RapidNative]::IsWindowVisible($h)){$h}
+   }
+  }
+ } 100 'EXPLICIT_MAIN_WINDOW_NOT_OBSERVED'
+}
+function Restore-Owned([IntPtr]$Handle,$Process){
+ Assert-Window $Handle $Process
+ $before=[RapidNative]::ClientSize($Handle)
+ Write-Output ("RAPID_SMOKE_WINDOW_STATE iconic="+[RapidNative]::IsIconic($Handle)+" client="+$before[0]+"x"+$before[1]+" process_handle_match="+($Process.MainWindowHandle -eq $Handle))
+ if([RapidNative]::IsIconic($Handle)){
+  [void][RapidNative]::ShowWindow($Handle,9)
+  Wait-For {if(![RapidNative]::IsIconic($Handle)){$true}} 5 'RESTORE_NOT_OBSERVED'|Out-Null
+ }
+ $after=Wait-For {$size=[RapidNative]::ClientSize($Handle);if($size[0] -gt 0 -and $size[1] -gt 0){[pscustomobject]@{W=$size[0];H=$size[1]}}} 5 'CLIENT_EMPTY_AFTER_RESTORE'
+ Write-Output ("RAPID_SMOKE_WINDOW_READY client="+$after.W+"x"+$after.H)
 }
 function Close-App($Process) {
-  if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
+  Send-OwnedClose $Handle $Process
   if(!$Process.WaitForExit(40000)){throw 'NATIVE_CLOSE_NOT_SETTLED'}
   if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
 }
@@ -205,6 +253,7 @@ function Target-Bounds([string]$Target) {
  }
 }
 function Fresh-Bounds([IntPtr]$Main,[string]$Target){
+ Restore-Owned $Main $app | Write-Host
  [void][RapidNative]::SetForegroundWindow($Main)
  Start-Sleep -Milliseconds 250
  if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
@@ -213,37 +262,27 @@ function Fresh-Bounds([IntPtr]$Main,[string]$Target){
  return Wait-For { $next=Target-Bounds $Target;if($next -and $next.Count -gt $count){$next} } 15 ('FRESH_TARGET_NOT_OBSERVED_'+$Target)
 }
 function Click-Target([IntPtr]$Main,$Bounds){
- if(!$Bounds -or $Bounds.X -lt 0 -or $Bounds.Y -lt 0 -or $Bounds.X -ge $Bounds.W -or $Bounds.Y -ge $Bounds.H){throw 'HOME_GEOMETRY_INVALID'}
- $old=[RapidNative]::SetThreadDpiAwarenessContext([IntPtr](-4))
- if($old -eq [IntPtr]::Zero){throw 'DPI_CONTEXT_UNAVAILABLE'}
- try {
-  $rect=[RapidNative+RECT]::new()
-  if(![RapidNative]::GetClientRect($Main,[ref]$rect)){throw 'CLIENT_RECT'}
-  $cw=$rect.Right-$rect.Left;$ch=$rect.Bottom-$rect.Top
-  Write-Output ("RAPID_SMOKE_TARGET_GEOMETRY target="+$Bounds.Target+" dom="+$Bounds.W+"x"+$Bounds.H+" tauri="+$Bounds.NW+"x"+$Bounds.NH+" client="+$cw+"x"+$ch)
-  if([Math]::Abs($cw-$Bounds.W) -gt 2 -or [Math]::Abs($ch-$Bounds.H) -gt 2 -or [Math]::Abs($cw-$Bounds.NW) -gt 2 -or [Math]::Abs($ch-$Bounds.NH) -gt 2){throw 'CLIENT_VIEWPORT_MISMATCH'}
-  if($Bounds.X -ge $cw -or $Bounds.Y -ge $ch){throw 'TARGET_OUTSIDE_CLIENT'}
-  $pt=[RapidNative+POINT]::new();$pt.X=$Bounds.X;$pt.Y=$Bounds.Y
-  if(![RapidNative]::ClientToScreen($Main,[ref]$pt)){throw 'CLIENT_MAPPING'}
-  [void][RapidNative]::SetForegroundWindow($Main)
-  Start-Sleep -Milliseconds 250
-  if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
-  $hit=[RapidNative]::WindowFromPoint($pt)
-  if([RapidNative]::GetAncestor($hit,2) -ne $Main){throw 'CLICK_OUTSIDE_PROBE'}
-  if(![RapidNative]::SetCursorPos($pt.X,$pt.Y)){throw 'CURSOR_SET'}
-  [RapidNative]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
-  [RapidNative]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
- } finally {[void][RapidNative]::SetThreadDpiAwarenessContext($old)}
+ if(!$Bounds){throw 'TARGET_GEOMETRY_MISSING'}
+ Assert-Window $Main $app
+ $native=[RapidNative]::ClientSize($Main)
+ Write-Output ("RAPID_SMOKE_TARGET_GEOMETRY target="+$Bounds.Target+" dom="+$Bounds.W+"x"+$Bounds.H+" tauri="+$Bounds.NW+"x"+$Bounds.NH+" client="+$native[0]+"x"+$native[1])
+ if([Math]::Abs($native[0]-$Bounds.NW) -gt 2 -or [Math]::Abs($native[1]-$Bounds.NH) -gt 2){throw 'TAURI_CLIENT_MISMATCH'}
+ $clicked=[RapidNative]::ClickChecked($Main,[uint32]$app.Id,$Bounds.X,$Bounds.Y,$Bounds.W,$Bounds.H)
+ Write-Output ("RAPID_SMOKE_CHECKED_CLICK target="+$Bounds.Target+" client="+$clicked[0]+"x"+$clicked[1])
 }
-function Retry-Close($Process){
+function Send-OwnedClose([IntPtr]$Handle,$Process){
+ Assert-Window $Handle $Process
+ if(![RapidNative]::PostMessage($Handle,16,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
+}
+function Retry-Close($Process,[IntPtr]$Handle){
  if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
  if(!$Process.WaitForExit(2500)){
-  if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_RETRY_NOT_SENT'}
+  Send-OwnedClose $Handle $Process
   $end=[DateTime]::UtcNow.AddSeconds(65);$interruptedRetry=$false
   while(!$Process.WaitForExit(500) -and [DateTime]::UtcNow -lt $end){
    if(!$interruptedRetry -and 'worker_stop_interrupted_retry' -in @(Close-Stages)){
     $interruptedRetry=$true
-    if(!$Process.CloseMainWindow()){throw 'NATIVE_INTERRUPTED_RETRY_NOT_SENT'}
+    Send-OwnedClose $Handle $Process
     Write-Output 'RAPID_SMOKE_INTERRUPTED_SHUTDOWN_RETRY_SENT'
    }
   }
@@ -260,13 +299,14 @@ $csv=Join-Path $Scratch 'rapid_synthetic_revenue.csv'
 if(Test-Path -LiteralPath $csv){throw 'SYNTHETIC_SOURCE_EXISTS'}
 [IO.File]::WriteAllLines($csv,@('Region,Revenue','North,20','South,40','North,60'),[Text.UTF8Encoding]::new($false))
 $hash=(Get-FileHash -LiteralPath $csv -Algorithm SHA256).Hash
-$app=$null;$window=$null;$engine=$null;$stage='launch';$closeAttempted=$false;$passed=$false
+$app=$null;$window=$null;$engine=$null;$h=[IntPtr]::Zero;$stage='launch';$closeAttempted=$false;$passed=$false
 try {
  $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -RedirectStandardError $stderr -RedirectStandardOutput $stdout -PassThru
- $window=Main-Window $app
+ $h=Main-Window $app
+ $window=$AE::FromHandle($h)
+ Assert-Window $h $app
+ Restore-Owned $h $app
  $engine=Check-Engine $app
- $h=[IntPtr]$window.Current.NativeWindowHandle
- if([RapidNative]::Pid($h) -ne $app.Id){throw 'WINDOW_IDENTITY'}
  $stage='message-loop'
  for($i=0;$i -lt 5;$i++){
   if(![RapidNative]::Responsive($h)){throw 'NATIVE_MESSAGE_TIMEOUT'}
@@ -304,17 +344,20 @@ try {
  Write-Output 'RAPID_SMOKE_IMPORT_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
  $stage='close'
  $closeAttempted=$true
- Retry-Close $app
+ Retry-Close $app $h
  Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
  Report-Markers
- $app=$null;$window=$null;$engine=$null;$closeAttempted=$false
+ $app=$null;$window=$null;$engine=$null;$h=[IntPtr]::Zero;$closeAttempted=$false
  $stderr=Join-Path $Scratch 'native-reopen-stderr.log'
  $stdout=Join-Path $Scratch 'native-reopen-stdout.log'
  if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'REOPEN_LOG_SCOPE'}
  $stage='relaunch'
  $app=Start-Process -FilePath $Exe -WorkingDirectory (Split-Path $Exe) -RedirectStandardError $stderr -RedirectStandardOutput $stdout -PassThru
- $window=Main-Window $app
+ $h=Main-Window $app
+ $window=$AE::FromHandle($h)
+ Assert-Window $h $app
+ Restore-Owned $h $app
  $engine=Check-Engine $app
  $stage='reopen-profile'
  Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -and 'synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'SAVED_PROFILE_NOT_OBSERVED'|Out-Null
@@ -323,7 +366,7 @@ try {
  Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=3 columns=2 completeness=100.0 source_unchanged=true'
  $stage='final-close'
  $closeAttempted=$true
- Retry-Close $app
+ Retry-Close $app $h
  Wait-For {if(Engine-Settled){$true}} 20 'REOPEN_ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Assert-Source
  Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true'
@@ -334,7 +377,7 @@ try {
 } finally {
  if(!$passed -and !$closeAttempted -and $app -and !$app.HasExited){
   try {
-   if($window -and [RapidNative]::Responsive([IntPtr]$window.Current.NativeWindowHandle)){
+   if($window -and [RapidNative]::Responsive($h)){
     # Search for a modal only if file selection was reached; UIA tree
     # discovery on the ordinary main window is not a shutdown prerequisite.
     if($stage -eq 'file-dialog'){
@@ -342,7 +385,7 @@ try {
      if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
     }
     $closeAttempted=$true
-    Retry-Close $app
+    Retry-Close $app $h
     Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
     Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_AND_ENGINES_SETTLED'
    }else{Write-Output 'RAPID_SMOKE_FAILURE_NATIVE_NOT_RESPONDING'}
