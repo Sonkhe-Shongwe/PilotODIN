@@ -170,6 +170,23 @@ fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width:
 }
 
 #[tauri::command]
+fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
+    window.label() == "main" && window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev"
+}
+
+#[tauri::command]
+fn record_native_target_probe(window: tauri::WebviewWindow, target: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
+    if !native_witness_enabled(window.clone()) { return Err("Not an isolated witness".into()); }
+    if !matches!(target.as_str(), "home" | "file" | "analyse") ||
+       width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
+        return Err("Invalid isolated target geometry".into());
+    }
+    let size = window.inner_size().map_err(|_| "Native viewport unavailable".to_string())?;
+    eprintln!("RAPID_TARGET_BOUNDS {} {} {} {} {} {} {}", target, x, y, width, height, size.width, size.height);
+    Ok(())
+}
+
+#[tauri::command]
 fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
     // Fixed, non-sensitive milestone markers only on the isolated witness.
@@ -1638,6 +1655,7 @@ pub fn run() {
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
             record_native_boot_stage, pending_native_close, record_native_home_probe,
+            native_witness_enabled, record_native_target_probe,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])

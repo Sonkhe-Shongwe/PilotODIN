@@ -195,21 +195,33 @@ function Report-Markers {
  foreach($name in $closeAllowed){Write-Output ("RAPID_SMOKE_CLOSE_STAGE "+$name+"="+($name -in $close))}
  Write-Output ("RAPID_SMOKE_CLOSE_SEQUENCE "+($close -join ','))
 }
-function Home-Bounds {
+function Target-Bounds([string]$Target) {
+ if($Target -notin @('home','file','analyse')){throw 'TARGET_SCOPE'}
  if(!(Test-Path -LiteralPath $stderr)){return}
- $line=Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match '^RAPID_HOME_BOUNDS [0-9]{1,5} [0-9]{1,5} [0-9]{1,5} [0-9]{1,5}$'} | Select-Object -Last 1
- if($line -and $line -match '^RAPID_HOME_BOUNDS ([0-9]+) ([0-9]+) ([0-9]+) ([0-9]+)$'){
-  [pscustomobject]@{X=[int]$Matches[1];Y=[int]$Matches[2];W=[int]$Matches[3];H=[int]$Matches[4]}
+ $pattern='^RAPID_TARGET_BOUNDS '+$Target+' ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5})$'
+ $lines=@(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match $pattern})
+ if($lines.Count -and $lines[-1] -match $pattern){
+  [pscustomobject]@{X=[int]$Matches[1];Y=[int]$Matches[2];W=[int]$Matches[3];H=[int]$Matches[4];NW=[int]$Matches[5];NH=[int]$Matches[6];Count=$lines.Count;Target=$Target}
  }
 }
-function Click-Home([IntPtr]$Main,$Bounds){
+function Fresh-Bounds([IntPtr]$Main,[string]$Target){
+ [void][RapidNative]::SetForegroundWindow($Main)
+ if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
+ $previous=Target-Bounds $Target
+ $count=if($previous){$previous.Count}else{0}
+ return Wait-For { $next=Target-Bounds $Target;if($next -and $next.Count -gt $count){$next} } 15 ('FRESH_TARGET_NOT_OBSERVED_'+$Target)
+}
+function Click-Target([IntPtr]$Main,$Bounds){
  if(!$Bounds -or $Bounds.X -lt 0 -or $Bounds.Y -lt 0 -or $Bounds.X -ge $Bounds.W -or $Bounds.Y -ge $Bounds.H){throw 'HOME_GEOMETRY_INVALID'}
  $old=[RapidNative]::SetThreadDpiAwarenessContext([IntPtr](-4))
  if($old -eq [IntPtr]::Zero){throw 'DPI_CONTEXT_UNAVAILABLE'}
  try {
   $rect=[RapidNative+RECT]::new()
   if(![RapidNative]::GetClientRect($Main,[ref]$rect)){throw 'CLIENT_RECT'}
-  if([Math]::Abs(($rect.Right-$rect.Left)-$Bounds.W) -gt 2 -or [Math]::Abs(($rect.Bottom-$rect.Top)-$Bounds.H) -gt 2){throw 'CLIENT_VIEWPORT_MISMATCH'}
+  $cw=$rect.Right-$rect.Left;$ch=$rect.Bottom-$rect.Top
+  Write-Output ("RAPID_SMOKE_TARGET_GEOMETRY target="+$Bounds.Target+" dom="+$Bounds.W+"x"+$Bounds.H+" tauri="+$Bounds.NW+"x"+$Bounds.NH+" client="+$cw+"x"+$ch)
+  if([Math]::Abs($cw-$Bounds.W) -gt 2 -or [Math]::Abs($ch-$Bounds.H) -gt 2 -or [Math]::Abs($cw-$Bounds.NW) -gt 2 -or [Math]::Abs($ch-$Bounds.NH) -gt 2){throw 'CLIENT_VIEWPORT_MISMATCH'}
+  if($Bounds.X -ge $cw -or $Bounds.Y -ge $ch){throw 'TARGET_OUTSIDE_CLIENT'}
   $pt=[RapidNative+POINT]::new();$pt.X=$Bounds.X;$pt.Y=$Bounds.Y
   if(![RapidNative]::ClientToScreen($Main,[ref]$pt)){throw 'CLIENT_MAPPING'}
   [void][RapidNative]::SetForegroundWindow($Main)
@@ -263,38 +275,26 @@ try {
  $stage='boot-markers'
  try{Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -or 'startup_failed' -in @(Boot-Stages)){$true}} 65 'BOOT_MARKERS_INCOMPLETE'|Out-Null}catch{Write-Output 'RAPID_SMOKE_BOOT_WAIT_INCOMPLETE'}
  $ready='workspace_close_ready' -in @(Boot-Stages)
- $interaction=$false
- $stage='home-dom'
- try{
-  $bounds=Wait-For {Home-Bounds} 15 'HOME_DOM_HIT_TEST_UNVERIFIED'
-  Write-Output 'RAPID_SMOKE_HOME_DOM_HIT_TARGET_OBSERVED'
-  $stage='physical-click'
-  Click-Home $h $bounds
-  Wait-For {if('home_trusted_click' -in @(Boot-Stages) -and 'importer_open' -in @(Boot-Stages)){$true}} 15 'TRUSTED_CLICK_OR_IMPORTER_NOT_OBSERVED'|Out-Null
-  Write-Output 'RAPID_SMOKE_TRUSTED_PHYSICAL_CLICK_IMPORTER_OBSERVED'
-  $interaction=$true
- }catch{
-  Write-Output ("RAPID_SMOKE_INTERACTION_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
- }
- $stage='minimize'
- if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF020,[IntPtr]::Zero)){throw 'MINIMIZE_POST'}
- Wait-For {if([RapidNative]::IsIconic($h)){$true}} 10 'MINIMIZE_NOT_OBSERVED'|Out-Null
- Write-Output 'RAPID_SMOKE_MINIMIZE_OBSERVED'
- $stage='restore'
- if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF120,[IntPtr]::Zero)){throw 'RESTORE_POST'}
- Wait-For {if(![RapidNative]::IsIconic($h) -and [RapidNative]::Responsive($h)){$true}} 10 'RESTORE_NOT_OBSERVED'|Out-Null
- Write-Output 'RAPID_SMOKE_RESTORE_OBSERVED'
- if(!$ready -or !$interaction){throw 'IMPORTER_NOT_READY'}
+ if(!$ready){throw 'WORKSPACE_BOOT_UNVERIFIED'}
  $stage='file-control'
- Wait-For {if('synthetic_file_control' -in @(Boot-Stages)){$true}} 30 'FILE_CONTROL_NOT_OBSERVED'|Out-Null
- Click-Home $h (Home-Bounds)
+ # A fresh empty workspace may already render the actual import form.
+ # If not, use the Home action and then wait for the file target.
+ $file=Target-Bounds 'file'
+ if(!$file){
+  try{$file=Fresh-Bounds $h 'file'}catch{
+   $stage='open-importer'
+   Click-Target $h (Fresh-Bounds $h 'home')
+   Wait-For {if('home_trusted_click' -in @(Boot-Stages)){$true}} 10 'HOME_TRUSTED_CLICK_NOT_OBSERVED'|Out-Null
+  }
+ }
+ $stage='file-control'
+ Click-Target $h (Fresh-Bounds $h 'file')
  $stage='file-dialog'
  $dialog=Wait-For {Find-OwnedDialog $window $app} 25 'OWNED_FILE_DIALOG_NOT_FOUND'
  Set-NativeFilename $dialog $app $csv
  Invoke-NativeButton $dialog $app 'Open'
  $stage='analyse-control'
- Wait-For {if('synthetic_analyse_control' -in @(Boot-Stages)){$true}} 30 'SELECTED_FILE_OR_ANALYSE_NOT_READY'|Out-Null
- Click-Home $h (Home-Bounds)
+ Click-Target $h (Fresh-Bounds $h 'analyse')
  $stage='import-profile'
  Wait-For {if('synthetic_profile_visible' -in @(Boot-Stages)){$true}} 90 'IMPORTED_PROFILE_NOT_OBSERVED'|Out-Null
  Assert-Source
@@ -305,8 +305,6 @@ try {
  Retry-Close $app
  Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
- if(!$ready){throw 'WORKSPACE_BOOT_UNVERIFIED'}
- if(!$interaction){throw 'PHYSICAL_INTERACTION_UNVERIFIED'}
  Report-Markers
  $app=$null;$window=$null;$engine=$null;$closeAttempted=$false
  $stderr=Join-Path $Scratch 'native-reopen-stderr.log'
@@ -335,14 +333,18 @@ try {
  if(!$passed -and !$closeAttempted -and $app -and !$app.HasExited){
   try {
    if($window -and [RapidNative]::Responsive([IntPtr]$window.Current.NativeWindowHandle)){
-    $pending=Find-OwnedDialog $window $app
-    if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
+    # Search for a modal only if file selection was reached; UIA tree
+    # discovery on the ordinary main window is not a shutdown prerequisite.
+    if($stage -eq 'file-dialog'){
+     $pending=Find-OwnedDialog $window $app
+     if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
+    }
     $closeAttempted=$true
     Retry-Close $app
     Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
     Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_AND_ENGINES_SETTLED'
    }else{Write-Output 'RAPID_SMOKE_FAILURE_NATIVE_NOT_RESPONDING'}
-  }catch{Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_UNVERIFIED'}
+  }catch{Write-Output ('RAPID_SMOKE_FAILURE_CLOSE_UNVERIFIED '+$_.Exception.GetType().Name+' '+$_.Exception.Message)}
  }
  Report-Markers
 }

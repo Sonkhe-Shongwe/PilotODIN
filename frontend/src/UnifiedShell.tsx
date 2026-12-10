@@ -516,69 +516,48 @@ export function UnifiedShell(){
   }).catch(()=>setWarning('Native close protection could not be registered. Closing is blocked for safety.'));
   return()=>{disposed=true;stopPolling?.();unlisten?.()};
  },[]);
- // The isolated native witness observes the actual Home hit target, not
- // accessibility metadata. Production IPC accepts no geometry log.
+ // Read-only geometry from the actual visible controls in the isolated
+ // desktop witness. Separate targets prevent stale or cross-control clicks.
  useEffect(()=>{
-  if(!isDesktop())return;
-  const timer=window.setTimeout(()=>{
-   const button=document.querySelector<HTMLButtonElement>('.po-new-project-action');
-   if(!button||button.disabled){void invoke<void>('record_native_boot_stage',{stage:'home_control_missing'}).catch(()=>{});return;}
-   const rect=button.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
-   if(rect.width<=0||rect.height<=0||!button.contains(document.elementFromPoint(cx,cy))){
-    void invoke<void>('record_native_boot_stage',{stage:'home_control_blocked'}).catch(()=>{});return;
-   }
+  if(!isDesktop()||!workspaceReady||active!=='overview')return;
+  let disposed=false,busy=false,enabled=false,profileReported=false;
+  const until=Date.now()+180000;
+  const geometry=async(target:string,element:HTMLElement|null)=>{
+   if(!element||disposed)return;
+   const rect=element.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+   if(rect.width<=0||rect.height<=0||x<0||y<0||x>=window.innerWidth||y>=window.innerHeight||
+      !element.contains(document.elementFromPoint(x,y)))return;
    const dpr=window.devicePixelRatio;
-   void invoke<void>('record_native_home_probe',{x:Math.round(cx*dpr),y:Math.round(cy*dpr),
-    width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)}).catch(()=>{});
-  },2000);
-  return()=>window.clearTimeout(timer);
- },[]);
- useEffect(()=>{
-  if(!isDesktop()||!workspaceReady||!newProjectOpen||active!=='overview')return;
-  const timer=window.setTimeout(()=>{
-   const input=document.querySelector<HTMLInputElement>('.upload-card .file-choose input[type="file"]');
-   const card=input?.closest('.upload-card');
-   if(card&&card.getBoundingClientRect().width>0&&card.getBoundingClientRect().height>0)
-    void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
-  },250);
-  return()=>window.clearTimeout(timer);
- },[workspaceReady,newProjectOpen,active]);
- // Isolated synthetic witness: observe rendered controls and profile, never
- // programmatically click, upload, or mutate data.
- useEffect(()=>{
-  if(!isDesktop())return;
-  let disposed=false,busy=false;
-  const seen=new Set<string>();
-  const mark=async(stage:string,button?:HTMLElement)=>{
-   if(seen.has(stage)||disposed)return;
-   if(button){
-    const rect=button.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
-    if(rect.width<=0||rect.height<=0||!button.contains(document.elementFromPoint(x,y)))return;
-    const dpr=window.devicePixelRatio;
-    await invoke<void>('record_native_home_probe',{x:Math.round(x*dpr),y:Math.round(y*dpr),width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)});
-   }
-   if(disposed)return;
-   await invoke<void>('record_native_boot_stage',{stage});
-   seen.add(stage);
+   await invoke<void>('record_native_target_probe',{target,x:Math.round(x*dpr),y:Math.round(y*dpr),
+    width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)});
   };
+  void invoke<boolean>('native_witness_enabled').then(value=>{enabled=value;}).catch(()=>{});
   const timer=window.setInterval(()=>{
-   if(busy||disposed)return;
+   if(!enabled||busy||disposed||Date.now()>until)return;
    busy=true;
    void (async()=>{
-    const label=document.querySelector<HTMLElement>('.upload-card .file-choose');
+    const root=document.querySelector('#po-current-workspace .upload-card');
+    const label=root?.querySelector<HTMLElement>('.file-choose')??null;
     const input=label?.querySelector<HTMLInputElement>('input[type="file"]');
-    const analyse=document.querySelector<HTMLButtonElement>('.upload-card button.btn.primary');
-    if(label&&input&&!input.files?.length)await mark('synthetic_file_control',label);
-    if(input?.files?.length===1&&input.files[0].name==='rapid_synthetic_revenue.csv'&&analyse&&!analyse.disabled)await mark('synthetic_analyse_control',analyse);
-    const profile=document.querySelector('.studio-feature-project p');
-    if(profile?.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv'&&
+    const analyse=root?.querySelector<HTMLButtonElement>('button.btn.primary')??null;
+    if(label&&input&&!input.files?.length)await geometry('file',label);
+    else if(input?.files?.length===1&&input.files[0].name==='rapid_synthetic_revenue.csv'&&analyse&&!analyse.disabled)
+     await geometry('analyse',analyse);
+    else if(!root){
+     const home=document.querySelector<HTMLButtonElement>('.po-new-project-action');
+     if(home&&!home.disabled)await geometry('home',home);
+    }
+    const profile=document.querySelector('#po-current-workspace .studio-feature-project p');
+    if(!profileReported&&profile?.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv'&&
        profile.getBoundingClientRect().width>0&&profile.getBoundingClientRect().height>0&&
-       document.querySelector('.studio-data-readiness b')?.textContent?.trim()==='100.0%')
-     await mark('synthetic_profile_visible');
+       document.querySelector('#po-current-workspace .studio-data-readiness b')?.textContent?.trim()==='100.0%'){
+     await invoke<void>('record_native_boot_stage',{stage:'synthetic_profile_visible'});
+     profileReported=true;
+    }
    })().catch(()=>{}).finally(()=>{busy=false;});
   },400);
   return()=>{disposed=true;window.clearInterval(timer);};
- },[]);
+ },[workspaceReady,active,newProjectOpen]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;
  // consenting to leave does not persist draft values or mutate the dataset.
