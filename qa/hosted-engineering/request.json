@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-13",
-  "before": "a5bf77f07024124da698b821fbaf2844e7ef32df",
-  "candidate": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
-  "tree": "8b2da7590bbd5416538d4aecebf98ba644587538",
-  "scope": "pending-ticket fallback and isolated DOM hit target/physical click, importer visibility, exact close trace and bounded owned shutdown; frontend checks before engine build; no import data, inference, model, installer",
+  "operation": "P4-D1-RAPID-WINDOWS-14",
+  "before": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
+  "candidate": "9e635a483d182bfd30040fac15cfeb5536a04d70",
+  "tree": "6c0a9694ec50849ff8da996c6050a73be7138c36",
+  "scope": "Integrated isolated Windows synthetic import, rendered profile, native close, reopen same saved profile, original CSV unchanged and second shutdown; corrected frozen engine; no inference, model, installer or owner-device launch",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "f6f2cabee1d02e97c46ee1022bf1b85749feab48",
+    "qa/p4_production_kit/rapid_windows_binding.py": "95b25a222712c956324260e95ebd0f12fd6cdb03",
     "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "fe038e6b854b55bc12cc2fb2da93b07259583114",
+    "qa/p4_production_kit/assembly_frontend.py": "26675a6f4c09188dd0cd14451a5a9d86c512731f",
     "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "a58a28337f202f2e526b72f5502a41880ff8b623"
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "0306e5c32b654bbcfb1c961fc930147082da615c"
   },
   "timeout_minutes": 240,
   "mode": "integrated"

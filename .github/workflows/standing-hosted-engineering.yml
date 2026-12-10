@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
-      - name: Verify rendered Home hit target, trusted click and native shutdown
+      - name: Build and verify native synthetic import, profile, reopen and shutdown
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
