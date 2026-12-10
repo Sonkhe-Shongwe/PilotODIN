@@ -1,20 +1,16 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-17",
-  "before": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
-  "candidate": "7695f1225b818b9f5311d47d085d0d46fc96564f",
-  "tree": "7ec2237de226166aa248aaa16c17d9e2e960ed0b",
-  "scope": "Consolidated integrated Windows synthetic import, profile, reopen and normal shutdown; exact Tauri HWND, restore if minimized, native geometry and checked input from passing focused fixture; no inference, installer or owner-device launch",
+  "operation": "P4-D1-RAPID-QUALITY-18",
+  "before": "b158a4d291ec4ac061b0affe028d751cf9c71897",
+  "candidate": "6d3b8a52d520ee406b2ed7cef878552479f04c51",
+  "tree": "b0d1c7a498ad48ce3750770fb816e6a061bb5d68",
+  "scope": "Focused real HTTP Quality consent, refused direct writes, replay refusal, undo, restore, independent original hash and restart; reviewed exact source dependency route, no Windows binary/model",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "a3b1d104cbb85a15953b066c0c3bfb56a586ed9d",
-    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "9bea0702fc0dfcfd6734e14611bed4ed99cf7d90",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "338f60bfea54727bd38e17563592d1d56094d2c4",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "31c7ab669d447722f10de674ebd58f129d6fc19e"
+    "frontend/e2e/p1-real-http-quality-approval.spec.ts": "a6321b73d4d54ece056b0001006b5ed8759a8721",
+    "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347",
+    "tools/p1_real_http_quality_audit.py": "0ff1d5b7b72c6c1268b98eed9db777af495ba13d",
+    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "3f76760587962c85805f3515a4cc07ce21509d0e"
   },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "timeout_minutes": 25,
+  "mode": "focused-quality"
 }
