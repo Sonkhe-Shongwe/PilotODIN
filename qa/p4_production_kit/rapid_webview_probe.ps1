@@ -30,25 +30,32 @@ $cs=Join-Path $bin 'Probe.cs'
 using System;
 using System.IO;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 class Probe {
+ [DllImport("user32.dll")] static extern bool SetProcessDpiAwarenessContext(IntPtr value);
  [STAThread] static void Main(string[] args) {
+  SetProcessDpiAwarenessContext(new IntPtr(-4));
   Application.EnableVisualStyles();
   var form=new Form {Text="RAPID WebView2 synthetic probe", Width=900, Height=650, StartPosition=FormStartPosition.CenterScreen};
   var web=new WebView2 {Dock=DockStyle.Fill};
   form.Controls.Add(web);
   form.Shown += async (s,e) => {
    try {
+    File.WriteAllText(Path.Combine(args[0],"window.txt"),form.Handle.ToInt64().ToString());
     var env=await CoreWebView2Environment.CreateAsync(null,Path.Combine(args[0],"profile"));
     await web.EnsureCoreWebView2Async(env);
     File.WriteAllText(Path.Combine(args[0],"runtime.txt"),env.BrowserVersionString);
     web.CoreWebView2.WebMessageReceived += (sender,msg) => {
       var value=msg.TryGetWebMessageAsString();
-      if(value=="selected:rapid_probe.csv" || value=="analysed:rapid_probe.csv")
+      if(value=="selected:rapid_probe.csv" || value=="analysed:rapid_probe.csv" ||
+         value=="trusted:home" || value=="trusted:file" || value=="trusted:analyse" ||
+         Regex.IsMatch(value,@"^bounds:(home|file|analyse):[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$"))
        File.AppendAllText(Path.Combine(args[0],"events.txt"),value+Environment.NewLine);
     };
-    web.NavigateToString(@"<!doctype html><html><head><meta charset='utf-8'><style>body{font:18px Arial;padding:30px}button{padding:12px}.file-choose{display:block;border:1px dashed #bfd6cc;border-radius:8px;max-width:330px;margin:24px auto 12px;padding:13px 18px;cursor:pointer;font-weight:700;color:#367f64;background:#f9fcfa;overflow-wrap:anywhere}.file-choose input{position:absolute;opacity:0;width:1px;height:1px}</style></head><body><button aria-label='New project: import dataset' id='new'>New project</button><section id='import' hidden><h3>Start with your dataset</h3><label class='file-choose'><input type='file' accept='.csv,.xlsx' id='file'><span id='name'>Choose a file</span></label><button id='analyse' disabled>Analyse dataset</button><div id='status' role='status'></div></section><script>document.getElementById('new').onclick=()=>document.getElementById('import').hidden=false;let f=document.getElementById('file'),a=document.getElementById('analyse');f.onchange=()=>{if(f.files.length){document.getElementById('name').textContent=f.files[0].name;a.disabled=false;chrome.webview.postMessage('selected:'+f.files[0].name)}};a.onclick=()=>{document.getElementById('status').textContent='Dataset imported and profiled successfully';chrome.webview.postMessage('analysed:'+f.files[0].name)}</script></body></html>");
+    web.NavigateToString(@"<!doctype html><html><head><meta charset='utf-8'><style>body{font:18px Arial;padding:30px}button{padding:12px}.file-choose{display:block;border:1px dashed #bfd6cc;border-radius:8px;max-width:330px;margin:24px auto 12px;padding:13px 18px;cursor:pointer;font-weight:700;color:#367f64;background:#f9fcfa;overflow-wrap:anywhere}.file-choose input{position:absolute;opacity:0;width:1px;height:1px}</style></head><body><button aria-label='New project: import dataset' id='new'>New project</button><section id='import' hidden><h3>Start with your dataset</h3><label class='file-choose'><input type='file' accept='.csv,.xlsx' id='file'><span id='name'>Choose a file</span></label><button id='analyse' disabled>Analyse dataset</button><div id='status' role='status'></div></section><script>document.getElementById('new').onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:home');document.getElementById('import').hidden=false};let f=document.getElementById('file'),a=document.getElementById('analyse');f.onchange=()=>{if(f.files.length){document.getElementById('name').textContent=f.files[0].name;a.disabled=false;chrome.webview.postMessage('selected:'+f.files[0].name)}};f.closest('label').addEventListener('click',e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:file')});a.onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:analyse');document.getElementById('status').textContent='Dataset imported and profiled successfully';chrome.webview.postMessage('analysed:'+f.files[0].name)};setInterval(()=>{let target=document.getElementById('import').hidden?'home':f.files.length?'analyse':'file';let el=target==='home'?document.getElementById('new'):target==='file'?f.closest('label'):a;if(el.disabled)return;let r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,d=devicePixelRatio;if(r.width>0&&r.height>0&&el.contains(document.elementFromPoint(x,y)))chrome.webview.postMessage(['bounds',target,Math.round(x*d),Math.round(y*d),Math.round(innerWidth*d),Math.round(innerHeight*d)].join(':'))},400)</script></body></html>");
    } catch(Exception ex) {File.WriteAllText(Path.Combine(args[0],"host-error.txt"),ex.ToString());form.Close();}
   };
   Application.Run(form);
@@ -65,6 +72,35 @@ Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 public static class RapidNative {
+ [StructLayout(LayoutKind.Sequential)] public struct RECT {public int Left;public int Top;public int Right;public int Bottom;}
+ [DllImport("user32.dll",SetLastError=true)] public static extern bool GetClientRect(IntPtr hwnd,out RECT r);
+ [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr hwnd,ref POINT p);
+ [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr value);
+ [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hwnd,int cmd);
+ public static int[] ClientSize(IntPtr h) {
+  IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
+  if(old==IntPtr.Zero)throw new InvalidOperationException("DPI_CONTEXT");
+  try {RECT r;if(!GetClientRect(h,out r))throw new InvalidOperationException("GET_CLIENT_RECT");return new int[]{r.Right-r.Left,r.Bottom-r.Top};}
+  finally {SetThreadDpiAwarenessContext(old);}
+ }
+ public static int[] ClickChecked(IntPtr h,uint pid,int x,int y,int w,int height) {
+  IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
+  if(old==IntPtr.Zero)throw new InvalidOperationException("DPI_CONTEXT");
+  try {
+   if(!IsWindow(h)||!IsWindowVisible(h)||IsIconic(h)||Pid(h)!=pid||GetAncestor(h,2)!=h||GetForegroundWindow()!=h)throw new InvalidOperationException("WINDOW_IDENTITY_STATE");
+   RECT r;if(!GetClientRect(h,out r))throw new InvalidOperationException("GET_CLIENT_RECT");
+   int cw=r.Right-r.Left,ch=r.Bottom-r.Top;
+   if(cw<=0||ch<=0||Math.Abs(cw-w)>2||Math.Abs(ch-height)>2||x<0||y<0||x>=cw||y>=ch)throw new InvalidOperationException("CLIENT_VIEWPORT_MISMATCH");
+   POINT pt=new POINT{X=x,Y=y};
+   if(!ClientToScreen(h,ref pt)||GetAncestor(WindowFromPoint(pt),2)!=h)throw new InvalidOperationException("CLICK_OUTSIDE_PROBE");
+   if(!SetCursorPos(pt.X,pt.Y))throw new InvalidOperationException("CURSOR_SET");
+   mouse_event(2,0,0,0,UIntPtr.Zero);mouse_event(4,0,0,0,UIntPtr.Zero);
+   return new int[]{cw,ch};
+  }finally{SetThreadDpiAwarenessContext(old);}
+ }
  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
@@ -170,52 +206,97 @@ function Invoke-Control($e){
  if(!$e.Current.IsEnabled){throw 'CONTROL_DISABLED'}
  $e.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
 }
+# The fixture publishes its own actual HWND; never infer it solely from
+# Process.MainWindowHandle or the accessibility object's handle.
+$events=Join-Path $Scratch 'events.txt'
+function Event-Seen([string]$Name){
+ if(Test-Path -LiteralPath $events){return $Name -cin @(Get-Content -LiteralPath $events -ErrorAction SilentlyContinue)}
+ return $false
+}
+function Read-Target([string]$Target){
+ if(!(Test-Path -LiteralPath $events)){return}
+ $pattern='^bounds:'+$Target+':([0-9]{1,5}):([0-9]{1,5}):([0-9]{1,5}):([0-9]{1,5})$'
+ $lines=@(Get-Content -LiteralPath $events -ErrorAction SilentlyContinue | Where-Object {$_ -match $pattern})
+ if($lines.Count -gt 0 -and $lines[-1] -match $pattern){
+  [pscustomobject]@{X=[int]$Matches[1];Y=[int]$Matches[2];W=[int]$Matches[3];H=[int]$Matches[4];Count=$lines.Count}
+ }
+}
+function Click-Target([IntPtr]$Handle,$Process,[string]$Target){
+ [void][RapidNative]::SetForegroundWindow($Handle)
+ Start-Sleep -Milliseconds 250
+ $prior=Read-Target $Target
+ $count=if($prior){$prior.Count}else{0}
+ $b=Wait-For {$next=Read-Target $Target;if($next -and $next.Count -gt $count){$next}} 12 ('FRESH_TARGET_'+$Target)
+ $Process.Refresh()
+ $native=[RapidNative]::ClientSize($Handle)
+ $legacy=[RapidNative+RECT]::new()
+ $legacyOk=[RapidNative]::GetClientRect($Handle,[ref]$legacy)
+ Write-Output ("RAPID_UI_GEOMETRY target="+$Target+" dom="+$b.W+"x"+$b.H+" native="+$native[0]+"x"+$native[1]+" legacy="+($legacy.Right-$legacy.Left)+"x"+($legacy.Bottom-$legacy.Top)+" legacy_ok="+$legacyOk+" process_handle_match="+($Process.MainWindowHandle -eq $Handle)+" iconic="+[RapidNative]::IsIconic($Handle))
+ $clicked=[RapidNative]::ClickChecked($Handle,[uint32]$Process.Id,$b.X,$b.Y,$b.W,$b.H)
+ Write-Output ("RAPID_UI_CHECKED_CLICK target="+$Target+" client="+$clicked[0]+"x"+$clicked[1])
+}
 $csv=Join-Path $Scratch 'rapid_probe.csv'
 [IO.File]::WriteAllLines($csv,@('Region,Revenue','North,20'),[Text.UTF8Encoding]::new($false))
 $hash=(Get-FileHash -LiteralPath $csv).Hash
-$app=$null;$window=$null;$dialog=$null;$stage='launch';$passed=$false
+$app=$null;$window=$null;$handle=[IntPtr]::Zero;$stage='launch';$passed=$false
 try{
  $app=Start-Process -FilePath $exe -ArgumentList ('"'+$Scratch+'"') -WorkingDirectory $bin -PassThru
- $window=Wait-For {$app.Refresh();if($app.HasExited){if(Test-Path (Join-Path $Scratch 'host-error.txt')){Get-Content (Join-Path $Scratch 'host-error.txt') | Write-Host};throw 'PROBE_HOST_EXIT'};if($app.MainWindowHandle -ne 0){$AE::FromHandle($app.MainWindowHandle)}} 45 'PROBE_WINDOW'
- $stage='navigation'
- $nav=Wait-For {Find-Name $window 'New project: import dataset'} 35 'PROBE_NAV_NOT_ACCESSIBLE'
- Write-Output ("RAPID_UI_RUNTIME "+(Get-Content (Join-Path $Scratch 'runtime.txt') -Raw))
- Dump-Tree $window 'initial'
- Invoke-Control $nav
- $stage='file-control'
- $choose=Wait-For {Find-Name $window 'Choose a file'} 15 'PROBE_FILE_NOT_ACCESSIBLE'
- Dump-Tree $window 'import'
- Write-Output ("RAPID_UI_FILE_CONTROL type="+$choose.Current.ControlType.ProgrammaticName+" class="+$choose.Current.ClassName)
- Click-Owned $choose $app.MainWindowHandle
+ $handleFile=Join-Path $Scratch 'window.txt'
+ $handle=Wait-For {
+  $app.Refresh()
+  if($app.HasExited){throw 'PROBE_HOST_EXIT'}
+  if(Test-Path -LiteralPath $handleFile){
+   $raw=Get-Content -LiteralPath $handleFile -Raw
+   if($raw -match '^[0-9]+$'){
+    $h=[IntPtr]([long]$raw)
+    if([RapidNative]::IsWindow($h) -and [RapidNative]::Pid($h) -eq $app.Id -and [RapidNative]::GetAncestor($h,2) -eq $h -and [RapidNative]::IsWindowVisible($h)){$h}
+   }
+  }
+ } 45 'PROBE_EXPLICIT_WINDOW'
+ $window=$AE::FromHandle($handle)
+ $stage='home'
+ Click-Target $handle $app 'home'
+ Wait-For {if(Event-Seen 'trusted:home'){$true}} 10 'HOME_TRUST_NOT_OBSERVED'|Out-Null
+ $stage='file'
+ Click-Target $handle $app 'file'
  $stage='file-dialog'
  $dialog=Wait-For {Find-OwnedDialog $window $app} 20 'PROBE_DIALOG_NOT_OBSERVED'
- Write-Output ("RAPID_UI_DIALOG_OBSERVED class="+$dialog.Current.ClassName+" pid="+$dialog.Current.ProcessId)
- Dump-Tree $dialog 'dialog'
- $stage='filename'
+ Write-Output 'RAPID_UI_OWNED_DIALOG_OBSERVED'
  Set-NativeFilename $dialog $app $csv
- $stage='open'
  Invoke-NativeButton $dialog $app 'Open'
- $stage='analysis'
- Wait-For {if((Test-Path (Join-Path $Scratch 'events.txt')) -and (Get-Content (Join-Path $Scratch 'events.txt') -Raw).Contains('selected:rapid_probe.csv')){$true}} 20 'PROBE_SELECTION_NOT_OBSERVED' | Out-Null
- $analyse=Wait-For {$e=Find-Name $window 'Analyse dataset';if($e -and $e.Current.IsEnabled){$e}} 15 'PROBE_ANALYSE_NOT_READY'
- Invoke-Control $analyse
- Wait-For {if((Get-Content (Join-Path $Scratch 'events.txt') -Raw).Contains('analysed:rapid_probe.csv')){$true}} 15 'PROBE_ANALYSE_NOT_OBSERVED' | Out-Null
+ $stage='selection'
+ Wait-For {if((Event-Seen 'selected:rapid_probe.csv') -and (Event-Seen 'trusted:file')){$true}} 20 'PROBE_SELECTION_NOT_OBSERVED'|Out-Null
+ $stage='analyse'
+ Click-Target $handle $app 'analyse'
+ Wait-For {if((Event-Seen 'analysed:rapid_probe.csv') -and (Event-Seen 'trusted:analyse')){$true}} 15 'PROBE_ANALYSE_NOT_OBSERVED'|Out-Null
  if((Get-FileHash -LiteralPath $csv).Hash -ne $hash){throw 'PROBE_SOURCE_CHANGED'}
+ $stage='minimize-restore'
+ [void][RapidNative]::ShowWindow($handle,6)
+ Wait-For {if([RapidNative]::IsIconic($handle)){$true}} 5 'MINIMIZE_NOT_OBSERVED'|Out-Null
+ $min=[RapidNative]::ClientSize($handle)
+ Write-Output ("RAPID_UI_MINIMIZED_CLIENT "+$min[0]+"x"+$min[1])
+ [void][RapidNative]::ShowWindow($handle,9)
+ Wait-For {if(![RapidNative]::IsIconic($handle)){$true}} 5 'RESTORE_NOT_OBSERVED'|Out-Null
+ $restored=[RapidNative]::ClientSize($handle)
+ if($restored[0] -le 0 -or $restored[1] -le 0){throw 'RESTORED_CLIENT_EMPTY'}
+ Write-Output ("RAPID_UI_RESTORED_CLIENT "+$restored[0]+"x"+$restored[1])
  $passed=$true
  Write-Output 'RAPID_UI_INTERACTION_PASS fixture_only=true source_unchanged=true'
-} catch {
+}catch{
  Write-Output ("RAPID_UI_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
- if($window){Dump-Tree $window 'failure'}
  throw
-} finally {
+}finally{
  if($app -and !$app.HasExited){
-  try{
-   $pending=Find-OwnedDialog $window $app
-   if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED' | Out-Null}
-  }catch{Write-Output ("RAPID_UI_CANCEL_FAILED "+$_.Exception.Message)}
-  [void]$app.CloseMainWindow()
-  if(!$app.WaitForExit(15000)){Write-Output 'RAPID_UI_CLOSE_NOT_SETTLED';$app.Kill();$app.WaitForExit(5000)|Out-Null;if($passed){throw 'PROBE_GRACEFUL_CLOSE_FAILED'}}
-  else{Write-Output ("RAPID_UI_CLOSE exit="+$app.ExitCode);if($passed -and $app.ExitCode -ne 0){throw 'PROBE_EXIT_NONZERO'}}
+  if($stage -eq 'file-dialog' -and $window){
+   try{$pending=Find-OwnedDialog $window $app;if($pending){Invoke-NativeButton $pending $app 'Cancel'}}catch{Write-Output 'RAPID_UI_CANCEL_UNVERIFIED'}
+  }
+  if($handle -ne [IntPtr]::Zero -and [RapidNative]::IsWindow($handle) -and [RapidNative]::Pid($handle) -eq $app.Id){
+   if(![RapidNative]::PostMessage($handle,16,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'PROBE_CLOSE_POST'}
+   if(!$app.WaitForExit(15000)){throw 'PROBE_GRACEFUL_CLOSE_FAILED'}
+   Write-Output ("RAPID_UI_CLOSE exit="+$app.ExitCode)
+   if($app.ExitCode -ne 0){throw 'PROBE_EXIT_NONZERO'}
+  }else{throw 'PROBE_CLOSE_IDENTITY_UNAVAILABLE'}
  }
 }
+if(!$passed){throw 'PROBE_NOT_PASSED'}
 Write-Output 'RAPID_UI_PROBE_COMPLETE_NO_PRODUCT_BUILD'
