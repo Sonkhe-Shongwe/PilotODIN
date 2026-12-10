@@ -400,17 +400,17 @@ def responsiveness():
     require(not any(p.exists() for p in roots.values()), "SCRATCH_EXISTS")
     b.preflight(ROOT, roots)
     b.admit_inputs()
-    engine = verify_engine(roots["engine"], b.engine())
     front = verify_frontend(roots["frontend"], b.frontend())
+    engine = verify_engine(roots["engine"], b.engine())
     product = roots["engine"]/"product"
     b.verify_source(product, BASELINE)
     crate = product/"frontend/src-tauri"
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
     require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="6581ae53d73a2429f76c061048f91ea9929eb80c","CLOSE_CORRECTION_SOURCE")
+            git_blob(fixed)=="2c6156e03531612421640bc17eb43207617018a8","CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="6581ae53d73a2429f76c061048f91ea9929eb80c","CLOSE_CORRECTION_PROJECTION")
+    require(git_blob(rust)=="2c6156e03531612421640bc17eb43207617018a8","CLOSE_CORRECTION_PROJECTION")
     # Exact corrected shell and frontend; retained hosted engine
     # baseline lacks only the later dataset-publication metadata correction.
     # This probe intentionally does not import or claim persistence.

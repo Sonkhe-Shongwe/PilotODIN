@@ -17,7 +17,7 @@ assert.equal((js.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.E
 const mod=new Module(file,module);
 mod.filename=file;mod.paths=module.paths;
 mod._compile(js.outputText,file);
-const {resolveNativeCloseRequest,NATIVE_CLOSE_MESSAGE,NATIVE_CLOSE_EVENT,createNativeCloseDelivery}=mod.exports;
+const {resolveNativeCloseRequest,NATIVE_CLOSE_MESSAGE,NATIVE_CLOSE_EVENT,createNativeCloseDelivery,startNativeClosePolling}=mod.exports;
 const token='a'.repeat(32);
 
 test('native close clean form approves one ticket without prompting',async()=>{
@@ -139,7 +139,7 @@ test('shell registers native listener separately and preserves browser unload gu
  assert.match(shell,/invoke<boolean>\('confirm_native_close',\{token\}\)/);
  assert.match(shell,/invoke<void>\('resolve_native_close_request',\{token,approve\}\)/);
  assert.doesNotMatch(shell.slice(shell.indexOf('const nativeCloseContext=useRef('),shell.indexOf(' // Browser reload/navigation')),/window\.confirm\(/);
- assert.match(shell,/return\(\)=>\{disposed=true;unlisten\?\.\(\)\}/);
+ assert.match(shell,/return\(\)=>\{disposed=true;stopPolling\?\.\(\);unlisten\?\.\(\)\}/);
  assert.match(shell,/window\.addEventListener\('beforeunload',onBeforeUnload\)/);
  assert.match(shell,/window\.removeEventListener\('beforeunload',onBeforeUnload\)/);
  assert.equal(NATIVE_CLOSE_EVENT,'pilotodin:native-close-requested');
@@ -165,4 +165,33 @@ test('starting screen listener precedes engine startup and cannot mount after cl
  assert.match(main,/startupCloseStop\?\.\(\)/);
  assert.match(rust,/if let Some\(token\) = guard\.as_ref\(\) \{\s*token\.clone\(\)/);
  assert.match(shell,/nativeCloseDelivery\.current\(payload,\(\)=>resolveNativeCloseRequest/);
+});
+
+test('pending-ticket poll neither overlaps reads nor delivers after disposal',async()=>{
+ let reads=0,deliveries=0,release;
+ const stop=startNativeClosePolling(async()=>{
+  reads++;
+  return await new Promise(r=>{release=r;});
+ },async()=>{deliveries++;},5);
+ await new Promise(r=>setTimeout(r,20));
+ assert.equal(reads,1);
+ stop();release({token});
+ await new Promise(r=>setTimeout(r,20));
+ assert.equal(deliveries,0);
+ assert.equal(reads,1);
+});
+test('pending-ticket polling uses the current native ticket and preserves consent',async()=>{
+ const calls=[];
+ let stop;
+ await new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>{stop?.();reject(new Error('poll did not deliver'));},1000);
+  stop=startNativeClosePolling(async()=>({token}),async payload=>{
+   await resolveNativeCloseRequest(payload,()=>true,()=>false,async(t,approve)=>calls.push([t,approve]));
+   stop();clearTimeout(timeout);resolve();
+  },5);
+ });
+ assert.deepEqual(calls,[[token,false]]);
+ assert.match(rust,/fn pending_native_close\(/);
+ assert.match(rust,/pending\.as_ref\(\)\.map\(\|token\| NativeCloseRequest/);
+ assert.match(shell,/startNativeClosePolling\(\(\)=>invoke<NativeCloseRequest\|null>\('pending_native_close'\),deliver\)/);
 });

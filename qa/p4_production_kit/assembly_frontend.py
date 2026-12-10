@@ -134,7 +134,7 @@ def build_for_assembly():
         for path,sha in plan['source_pins'].items():
             need(run([git,'hash-object','--no-filters','--',path],product).strip()==sha,'SOURCE_PIN')
         # Exact ordinary correction projected after baseline pin admission.
-        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b497e2847fe1856d82ec403ca4cb930292a3194d"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","264b3717e2fc1ea8d5f24e77df67373b495dc705"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","fe25304f0c0ebea2b74609cebf0d3d31650b1c88"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","6581ae53d73a2429f76c061048f91ea9929eb80c"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","ffa3aef42670d1fb82d5b5f5ea3806c4aee25ac5"]}
+        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","a174efdbc6ef25f43550e1525d683262a983eab6"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","c8f79a97a6b2fc61410d8d12da7a4544f82aa2c8"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","2c6156e03531612421640bc17eb43207617018a8"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","6cd40602107e547cccf5e2d899d7ece018a97aa8"]}
         for rel,(before,after) in projection.items():
             src=ROOT.parents[1]/rel
             dst=product/rel
@@ -181,7 +181,7 @@ def build_for_assembly():
         need(actual=={k:v['version'] for k,v in selected.items()},'INSTALLED_GRAPH')
         result=run([node,'--test','tests/p1-native-close-consent.test.cjs'],front,120)
         need('fail 0' in result,'CLOSE_CONTRACT_RESULT')
-        emit('RESULT',{'status':'CLOSE_CONTRACT_PASS','source':'9eb1e727d0314ccd2400e09751af64c4a5b9d20c'})
+        emit('RESULT',{'status':'CLOSE_CONTRACT_PASS','source':'c2b39016450e7d465b5d4a7da7d0d6eea52c6e8d'})
         run([node,modules/'typescript/bin/tsc','--noEmit'],front,180)
         run([node,modules/'vite/bin/vite.js','build'],front,180)
         need(lock.read_bytes()==original,'LOCK_MUTATION')

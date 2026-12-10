@@ -5,6 +5,10 @@ Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 public static class RapidNative {
+ [StructLayout(LayoutKind.Sequential)] public struct RECT {public int Left;public int Top;public int Right;public int Bottom;}
+ [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr hwnd,out RECT r);
+ [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr hwnd,ref POINT p);
+ [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr value);
  [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hwnd);
  [DllImport("user32.dll",SetLastError=true)] public static extern IntPtr SendMessageTimeout(IntPtr h,uint m,UIntPtr wp,IntPtr lp,uint flags,uint timeout,out UIntPtr result);
  public static bool Responsive(IntPtr h){UIntPtr r;return SendMessageTimeout(h,0,UIntPtr.Zero,IntPtr.Zero,3,1500,out r)!=IntPtr.Zero;}
@@ -170,24 +174,67 @@ function Close-Owned($Process,$Window){
 }
 
 
+
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready')
-function Boot-Stages {
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open')
+$closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
+function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
- $lines=@(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue)
- return @($lines|ForEach-Object {if($_ -match '^RAPID_BOOT_STAGE ([a-z_]+)$' -and $Matches[1] -in $allowed){$Matches[1]}}|Select-Object -Unique)
+ return @(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | ForEach-Object {
+  if($_ -match ('^'+$Prefix+' ([a-z_]+)$') -and $Matches[1] -in $Allowed){$Matches[1]}
+ })
 }
-function Report-Boot {
+function Boot-Stages {Read-Markers 'RAPID_BOOT_STAGE' $allowed}
+function Close-Stages {Read-Markers 'RAPID_CLOSE_STAGE' $closeAllowed}
+function Report-Markers {
  $stages=@(Boot-Stages)
  foreach($name in $allowed){Write-Output ("RAPID_SMOKE_BOOT "+$name+"="+($name -in $stages))}
+ $close=@(Close-Stages)
+ foreach($name in $closeAllowed){Write-Output ("RAPID_SMOKE_CLOSE_STAGE "+$name+"="+($name -in $close))}
+ Write-Output ("RAPID_SMOKE_CLOSE_SEQUENCE "+($close -join ','))
+}
+function Home-Bounds {
+ if(!(Test-Path -LiteralPath $stderr)){return}
+ $line=Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match '^RAPID_HOME_BOUNDS [0-9]{1,5} [0-9]{1,5} [0-9]{1,5} [0-9]{1,5}$'} | Select-Object -Last 1
+ if($line -and $line -match '^RAPID_HOME_BOUNDS ([0-9]+) ([0-9]+) ([0-9]+) ([0-9]+)$'){
+  [pscustomobject]@{X=[int]$Matches[1];Y=[int]$Matches[2];W=[int]$Matches[3];H=[int]$Matches[4]}
+ }
+}
+function Click-Home([IntPtr]$Main,$Bounds){
+ if(!$Bounds -or $Bounds.X -lt 0 -or $Bounds.Y -lt 0 -or $Bounds.X -ge $Bounds.W -or $Bounds.Y -ge $Bounds.H){throw 'HOME_GEOMETRY_INVALID'}
+ $old=[RapidNative]::SetThreadDpiAwarenessContext([IntPtr](-4))
+ if($old -eq [IntPtr]::Zero){throw 'DPI_CONTEXT_UNAVAILABLE'}
+ try {
+  $rect=[RapidNative+RECT]::new()
+  if(![RapidNative]::GetClientRect($Main,[ref]$rect)){throw 'CLIENT_RECT'}
+  if([Math]::Abs(($rect.Right-$rect.Left)-$Bounds.W) -gt 2 -or [Math]::Abs(($rect.Bottom-$rect.Top)-$Bounds.H) -gt 2){throw 'CLIENT_VIEWPORT_MISMATCH'}
+  $pt=[RapidNative+POINT]::new();$pt.X=$Bounds.X;$pt.Y=$Bounds.Y
+  if(![RapidNative]::ClientToScreen($Main,[ref]$pt)){throw 'CLIENT_MAPPING'}
+  [void][RapidNative]::SetForegroundWindow($Main)
+  Start-Sleep -Milliseconds 250
+  if([RapidNative]::GetForegroundWindow() -ne $Main){throw 'PROBE_NOT_FOREGROUND'}
+  $hit=[RapidNative]::WindowFromPoint($pt)
+  if([RapidNative]::GetAncestor($hit,2) -ne $Main){throw 'CLICK_OUTSIDE_PROBE'}
+  if(![RapidNative]::SetCursorPos($pt.X,$pt.Y)){throw 'CURSOR_SET'}
+  [RapidNative]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+  [RapidNative]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+ } finally {[void][RapidNative]::SetThreadDpiAwarenessContext($old)}
 }
 function Retry-Close($Process){
  if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
- if(!$Process.WaitForExit(2000)){
+ if(!$Process.WaitForExit(2500)){
   if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_RETRY_NOT_SENT'}
-  if(!$Process.WaitForExit(45000)){throw 'NATIVE_CLOSE_NOT_SETTLED'}
+  $end=[DateTime]::UtcNow.AddSeconds(65);$interruptedRetry=$false
+  while(!$Process.WaitForExit(500) -and [DateTime]::UtcNow -lt $end){
+   if(!$interruptedRetry -and 'worker_stop_interrupted_retry' -in @(Close-Stages)){
+    $interruptedRetry=$true
+    if(!$Process.CloseMainWindow()){throw 'NATIVE_INTERRUPTED_RETRY_NOT_SENT'}
+    Write-Output 'RAPID_SMOKE_INTERRUPTED_SHUTDOWN_RETRY_SENT'
+   }
+  }
+  if(!$Process.HasExited){throw 'NATIVE_CLOSE_NOT_SETTLED'}
  }
  if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
 }
@@ -206,10 +253,24 @@ try {
  $stage='message-loop'
  for($i=0;$i -lt 5;$i++){
   if(![RapidNative]::Responsive($h)){throw 'NATIVE_MESSAGE_TIMEOUT'}
-  $app.Refresh()
-  $worker=Get-Process -Id $engine -ErrorAction Stop
-  Write-Output ("RAPID_SMOKE_RESPONSIVE sample="+$i+" desktopWorkingSetMiB="+[int]($app.WorkingSet64/1MB)+" engineLeaderWorkingSetMiB="+[int]($worker.WorkingSet64/1MB))
   Start-Sleep -Seconds 1
+ }
+ Write-Output 'RAPID_SMOKE_NATIVE_LOOP_RESPONSIVE'
+ $stage='boot-markers'
+ try{Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -or 'startup_failed' -in @(Boot-Stages)){$true}} 65 'BOOT_MARKERS_INCOMPLETE'|Out-Null}catch{Write-Output 'RAPID_SMOKE_BOOT_WAIT_INCOMPLETE'}
+ $ready='workspace_close_ready' -in @(Boot-Stages)
+ $interaction=$false
+ $stage='home-dom'
+ try{
+  $bounds=Wait-For {Home-Bounds} 15 'HOME_DOM_HIT_TEST_UNVERIFIED'
+  Write-Output 'RAPID_SMOKE_HOME_DOM_HIT_TARGET_OBSERVED'
+  $stage='physical-click'
+  Click-Home $h $bounds
+  Wait-For {if('home_trusted_click' -in @(Boot-Stages) -and 'importer_open' -in @(Boot-Stages)){$true}} 15 'TRUSTED_CLICK_OR_IMPORTER_NOT_OBSERVED'|Out-Null
+  Write-Output 'RAPID_SMOKE_TRUSTED_PHYSICAL_CLICK_IMPORTER_OBSERVED'
+  $interaction=$true
+ }catch{
+  Write-Output ("RAPID_SMOKE_INTERACTION_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
  }
  $stage='minimize'
  if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF020,[IntPtr]::Zero)){throw 'MINIMIZE_POST'}
@@ -219,36 +280,11 @@ try {
  if(![RapidNative]::PostMessage($h,0x112,[UIntPtr]0xF120,[IntPtr]::Zero)){throw 'RESTORE_POST'}
  Wait-For {if(![RapidNative]::IsIconic($h) -and [RapidNative]::Responsive($h)){$true}} 10 'RESTORE_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_RESTORE_OBSERVED'
- $stage='boot-markers'
- try{Wait-For {if('workspace_close_ready' -in @(Boot-Stages) -or 'startup_failed' -in @(Boot-Stages)){$true}} 65 'BOOT_MARKERS_INCOMPLETE'|Out-Null}catch{Write-Output 'RAPID_SMOKE_BOOT_WAIT_INCOMPLETE'}
- Report-Boot
- $ready='workspace_close_ready' -in @(Boot-Stages)
- $interaction=$false
- $stage='home-controls'
- try{
-  $nav=Wait-For {Find-VisibleName $window 'New project: import dataset'} 20 'NEW_PROJECT_NOT_ACCESSIBLE'
-  Dump-Tree $window 'home'
-  $stage='physical-click'
-  Click-Owned $nav $h
-  $choose=Wait-For {Find-FileLabel $window} 20 'FILE_INPUT_NOT_ACCESSIBLE'
-  Click-Owned $choose $h
-  $dialog=Wait-For {Find-OwnedDialog $window $app} 20 'FILE_DIALOG_NOT_OBSERVED'
-  Write-Output 'RAPID_SMOKE_PHYSICAL_CLICK_AND_DIALOG_OBSERVED'
-  Invoke-NativeButton $dialog $app 'Cancel'
-  Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 10 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null
-  $interaction=$true
- }catch{
-  Write-Output ("RAPID_SMOKE_INTERACTION_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
-  Dump-Tree $window 'interaction-failure'
- }
  $stage='close'
  $closeAttempted=$true
- $pending=Find-OwnedDialog $window $app
- if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}
  Retry-Close $app
  Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
- Report-Boot
  if(!$ready){throw 'WORKSPACE_BOOT_UNVERIFIED'}
  if(!$interaction){throw 'PHYSICAL_INTERACTION_UNVERIFIED'}
  $passed=$true
@@ -256,7 +292,6 @@ try {
  Write-Output ("RAPID_SMOKE_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
  throw
 } finally {
- Report-Boot
  if(!$passed -and !$closeAttempted -and $app -and !$app.HasExited){
   try {
    if($window -and [RapidNative]::Responsive([IntPtr]$window.Current.NativeWindowHandle)){
@@ -267,4 +302,5 @@ try {
    }else{Write-Output 'RAPID_SMOKE_FAILURE_NATIVE_NOT_RESPONDING'}
   }catch{Write-Output 'RAPID_SMOKE_FAILURE_CLOSE_UNVERIFIED'}
  }
+ Report-Markers
 }

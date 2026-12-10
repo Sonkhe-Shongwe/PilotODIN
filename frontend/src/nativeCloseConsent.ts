@@ -43,3 +43,23 @@ export function createNativeCloseDelivery() {
   try{await run();}finally{active.delete(token);}
  };
 }
+
+/** Poll only the native host's existing one-use ticket. No new ticket or
+ * approval is manufactured by this fallback. One read/delivery at a time;
+ * disposal also rejects a late read from a previous React effect. */
+export function startNativeClosePolling(
+ read:()=>Promise<unknown>,deliver:(payload:unknown)=>Promise<void>,delayMs=1250
+):()=>void {
+ let stopped=false;
+ let timer:ReturnType<typeof setTimeout>|undefined;
+ const tick=async()=>{
+  if(stopped)return;
+  try {
+   const payload=await read();
+   if(!stopped&&payload)await deliver(payload);
+  }catch {/* Event delivery remains available; failed reads never approve. */}
+  finally {if(!stopped)timer=setTimeout(()=>void tick(),delayMs);}
+ };
+ void tick();
+ return ()=>{stopped=true;if(timer!==undefined)clearTimeout(timer);};
+}

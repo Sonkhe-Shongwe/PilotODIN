@@ -5,7 +5,7 @@ import {isDesktop, startDesktopBackend} from './desktopBootstrap';
 import {configureDevelopmentAPI,configureInterceptedFixtureAPI} from './api';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
-import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery} from './nativeCloseConsent';
+import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery,startNativeClosePolling} from './nativeCloseConsent';
 import type {NativeCloseRequest} from './nativeCloseConsent';
 import './studio-fonts.css';
 import './styles.css';
@@ -27,9 +27,9 @@ function nativeBootStage(stage:string){
 }
 async function registerStartupClose(){
  if(startupCloseStop)return;
- startupCloseStop=await listen<NativeCloseRequest>(NATIVE_CLOSE_EVENT,({payload})=>{
+ const deliver=async(payload:unknown)=>{
   if(handedOff)return;
-  void deliverStartupClose(payload,async()=>{
+  await deliverStartupClose(payload,async()=>{
    startupClosing=true;
    try {
     await resolveNativeCloseRequest(payload,()=>false,()=>false,
@@ -39,7 +39,10 @@ async function registerStartupClose(){
     if(!handedOff)showStarting('Could not close the starting engine safely. Retry the window close, or try starting again.',true);
    }
   });
- });
+ };
+ const unlisten=await listen<NativeCloseRequest>(NATIVE_CLOSE_EVENT,({payload})=>{void deliver(payload);});
+ const stopPolling=startNativeClosePolling(()=>invoke<NativeCloseRequest|null>('pending_native_close'),deliver);
+ startupCloseStop=()=>{stopPolling();unlisten();};
 }
 
 function showStarting(message: string, failed = false) {
