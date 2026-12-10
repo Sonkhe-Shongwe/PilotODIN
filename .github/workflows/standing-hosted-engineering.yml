@@ -17,9 +17,9 @@ jobs:
           github.event.after == github.sha && github.event.forced == false && github.event.deleted == false &&
           startsWith(github.event.head_commit.message, 'ci(rapid):') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 240
+    timeout-minutes: 8
     steps:
-      - name: Build and demonstrate exact current development candidate
+      - name: Probe native WebView2 file picker without product build
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'integrated' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'webview-probe' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 8){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,17 +57,10 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $binding=Join-Path $kit 'rapid_windows_binding.py'
-          $smoke=Join-Path $kit 'rapid_desktop_smoke.ps1'
-          & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $binding
-          if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
+          $probe=Join-Path $candidate 'qa/p4_production_kit/rapid_webview_probe.ps1'
           $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'SMOKE_SYNTAX'}
-          $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          $null=[System.Management.Automation.Language.Parser]::ParseFile($probe,[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){$errors | Write-Host;throw 'PROBE_SYNTAX'}
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
-          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
-          Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
+          & $probe -Scratch (Join-Path $env:RUNNER_TEMP 'rapid-webview-probe')
+          Write-Output 'RAPID_PROVIDER_PROBE_COMPLETE_NO_OUTPUT_TRANSFER'

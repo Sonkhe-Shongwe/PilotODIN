@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-07",
-  "before": "e646cd4380962bcc609e754417e9851c752cbe4c",
-  "candidate": "b3f2b2ccafd5ceb534117c2e381288e6aaa68b86",
-  "tree": "aabba8beb39ab8e3c3af57328361dccc72dbd709",
-  "scope": "verified synthetic handoff preflight, unpackaged release build and native synthetic analytics import/reopen; packaging-only Qwen3; no inference or fitting",
+  "operation": "P4-D1-RAPID-WINDOWS-08",
+  "before": "bb885a49adff162daa1b4593cedbe20435d614eb",
+  "candidate": "990effc3b075d633ac9abb454f4cb70b208f3caa",
+  "tree": "0f5bd58e85ac41383ddd8e1ac9791a6c73758b40",
+  "scope": "isolated WinForms WebView2 synthetic UIA navigation/file picker/selection/close, no product build",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "f1194237cd635fb894bac149560ca745e3c7c3b2",
     "qa/p4_production_kit/rapid_desktop_smoke.ps1": "dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8",
@@ -12,8 +12,9 @@
     "qa/p4_production_kit/assembly_frontend.py": "8862f5e4ebc939eec58294d711b31fe51c2ddb4e",
     "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9"
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "b31fb69e643047b792e4c8a669f7f76cbc40f525"
   },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "timeout_minutes": 8,
+  "mode": "webview-probe"
 }
