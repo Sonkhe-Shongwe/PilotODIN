@@ -96,16 +96,29 @@ def stage_cargo_binary(source, destination, target):
     keys = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns", "st_mode", "st_nlink")
     digest = hashlib.sha256()
     with source.open("rb") as src, destination.open("xb") as dst:
-        require(all(getattr(os.fstat(src.fileno()), k) == getattr(info, k)
-                    for k in keys), "CARGO_OUTPUT_OPEN_DRIFT")
+        opened = os.fstat(src.fileno())
+        # Windows path stat and descriptor stat may expose different metadata.
+        # Compare each observation with its own kind and verify the actual bytes
+        # against a fresh read of the unchanged source path.
+        emit("CARGO_STAT_VIEW", differing=[k for k in keys
+             if getattr(opened, k) != getattr(info, k)])
+        require(stat.S_ISREG(opened.st_mode) and opened.st_size == info.st_size,
+                "CARGO_OUTPUT_OPEN_TYPE_OR_SIZE")
         for chunk in iter(lambda: src.read(1024 * 1024), b""):
             digest.update(chunk)
             dst.write(chunk)
-        require(all(getattr(os.fstat(src.fileno()), k) == getattr(info, k)
+        closed_view = os.fstat(src.fileno())
+        require(all(getattr(closed_view, k) == getattr(opened, k)
                     for k in keys), "CARGO_OUTPUT_READ_DRIFT")
     after = source.lstat()
     require(all(getattr(after, k) == getattr(info, k) for k in keys), "CARGO_OUTPUT_DRIFT")
     expected = {"bytes": info.st_size, "sha256": digest.hexdigest()}
+    with source.open("rb") as check:
+        require(hashlib.file_digest(check, "sha256").hexdigest() == expected["sha256"],
+                "CARGO_SOURCE_COPY_HASH")
+    final = source.lstat()
+    require(all(getattr(final, k) == getattr(info, k) for k in keys),
+            "CARGO_SOURCE_RECHECK_DRIFT")
     require(identity(destination) == expected, "CARGO_LAUNCH_COPY_IDENTITY")
     return expected
 
