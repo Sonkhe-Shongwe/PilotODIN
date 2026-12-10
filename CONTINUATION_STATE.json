@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-03",
-    "parent_sha": "2c6064aad12a6c27cce3b67a3e23a1e5a4cb511f",
-    "state": "INTENT",
-    "scope": "Reconciled terminal 02, corrected candidate and fresh control activation write-ahead."
+    "parent_sha": "be24dfe0a0443ce48c19bf9466e56309c689dd0a",
+    "state": "ISSUED",
+    "scope": "Operation 03 exact provider run observed; no acceptance or promotion."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Operation 02 compiled Windows release successfully, but executable identity rejected UNSAFE_OUTPUT; native GUI not reached. Corrected isolated launch handoff awaiting fresh run.",
+    "blocker": "Operation 03 in progress; successful release compilation previously observed, hardlink hypothesis and corrected launch copy/native demo pending.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Verify current refs and no active runs; issue fresh operation 03 exactly once, reconcile provider run and terminal evidence.",
+    "next_action": "Reconcile exact run 48544596756 job 149145260295, inspect CARGO_OUTPUT_STAT, DESKTOP_BUILD_PASS, RAPID_SMOKE and terminal result; no duplicate or replay.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "433ad38a007c889d102124df0073e6c2d254dcdd"
+        "blob_sha": "4d416a40f9f2dc03d77185f0aaab950f2d4059e8"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3514,16 +3514,16 @@
       "sha": "dfc241b5202eb0a28cfbe2274c9fcfa3da3f8e9e",
       "tree": "b089eaee5b036b45826d1892be897ed584a0d3b7",
       "scope": "Isolated Cargo build executable handoff with strict launch copy identity",
-      "status": "CORRECTED_UNVERIFIED",
+      "status": "HOSTED_EXECUTION_IN_PROGRESS",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "433ad38a007c889d102124df0073e6c2d254dcdd"
+        "blob_sha": "4d416a40f9f2dc03d77185f0aaab950f2d4059e8"
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-03",
-    "state": "INTENT",
+    "state": "ISSUED",
     "starting_sha": "2c6064aad12a6c27cce3b67a3e23a1e5a4cb511f",
     "source_sha": "dfc241b5202eb0a28cfbe2274c9fcfa3da3f8e9e",
     "expected_control_head": "ba960179ef0f3ef40d997e0279cc80f7086c3af1",
@@ -3538,7 +3538,7 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "433ad38a007c889d102124df0073e6c2d254dcdd"
+      "blob_sha": "4d416a40f9f2dc03d77185f0aaab950f2d4059e8"
     },
     "prior_operation": {
       "commit": "2c6064aad12a6c27cce3b67a3e23a1e5a4cb511f",
@@ -3548,7 +3548,10 @@
       "run_id": 48539985832,
       "job_id": 149129268342,
       "outcome": "TERMINAL_FAILURE_AFTER_SUCCESSFUL_RELEASE_COMPILATION_UNSAFE_OUTPUT"
-    }
+    },
+    "run_id": 48544596756,
+    "job_id": 149145260295,
+    "provider_status": "in_progress"
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3770,28 +3773,46 @@
       "candidate_sha": "dfc241b5202eb0a28cfbe2274c9fcfa3da3f8e9e",
       "candidate_tree": "b089eaee5b036b45826d1892be897ed584a0d3b7",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "ba960179ef0f3ef40d997e0279cc80f7086c3af1",
-      "activation": "INTENT",
+      "control_head": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
       "formal_acceptance_unchanged": true
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "id": 48544596756,
+      "run_id": 48544596756,
+      "job_id": 149145260295,
+      "operation_id": "P4-D1-RAPID-WINDOWS-03",
+      "activation_sha": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
+      "candidate_sha": "dfc241b5202eb0a28cfbe2274c9fcfa3da3f8e9e",
+      "attempt": 1,
+      "status": "in_progress",
+      "no_replay": true,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "4d416a40f9f2dc03d77185f0aaab950f2d4059e8"
+      }
+    }
+  ],
   "pending_operations": [
     {
       "id": "P4-D1-RAPID-WINDOWS-03",
-      "state": "INTENT",
+      "state": "ISSUED",
       "expected_control_head": "ba960179ef0f3ef40d997e0279cc80f7086c3af1",
       "activation_sha": "4bd0f62ca9267bd665cd1894e482b56985d0d73e",
       "candidate_sha": "dfc241b5202eb0a28cfbe2274c9fcfa3da3f8e9e",
       "attempt": 1,
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "433ad38a007c889d102124df0073e6c2d254dcdd"
+        "blob_sha": "4d416a40f9f2dc03d77185f0aaab950f2d4059e8"
       },
-      "no_replay": true
+      "no_replay": true,
+      "run_id": 48544596756,
+      "job_id": 149145260295
     }
   ],
   "unpublished": {
