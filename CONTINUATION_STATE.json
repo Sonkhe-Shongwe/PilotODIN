@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "911c2d0847f9f7ad1bf7b322ebbf5d7d62fa1d43",
-    "state": "ISSUED",
-    "scope": "Operation 10 exact provider run observed; no acceptance or promotion."
+    "parent_sha": "84b9c9cd214a2eb3c8df190981c3e8746c776aea",
+    "state": "RECONCILED",
+    "scope": "Operation 10 terminal failure reconciled; owner-directed local-first transition, inventory only."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Operation 10 running; actual integrated profile import/reopen and graceful shutdown pending.",
+    "blocker": "Operation 10 native window and engine launched but integrated frontend readiness and close unresolved; owner-directed transition to persistent local development starts with read-only inventory.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Reconcile exact run 48570365707 job 149236425546, actual preflight, desktop build, RAPID_SMOKE_SELECTION/IMPORT/SAVED_PROFILE/REOPEN and terminal outcome before any next operation.",
+    "next_action": "Receive read-only owner-local inventory of primary clone, existing ignored build/cache/env paths, available tools and disk; prepare scoped permanent workspace and actual startup diagnostics without replaying historical grants or launching another hosted build.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a63c4047987842d476e6a990624496c52efd90c6"
+        "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3514,16 +3514,16 @@
       "sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
       "tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
       "scope": "Verified fixture UI interaction integrated into actual native profile smoke",
-      "status": "HOSTED_EXECUTION_IN_PROGRESS",
+      "status": "NATIVE_STARTUP_VERIFIED_FRONTEND_READINESS_UNRESOLVED",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a63c4047987842d476e6a990624496c52efd90c6"
+        "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-10",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
     "source_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
     "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
@@ -3538,7 +3538,7 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "a63c4047987842d476e6a990624496c52efd90c6"
+      "blob_sha": "76734711e18c995504b724c202921382aa289ff7"
     },
     "prior_operation": {
       "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",
@@ -3551,7 +3551,9 @@
     },
     "run_id": 48570365707,
     "job_id": 149236425546,
-    "provider_status": "in_progress"
+    "provider_status": "completed",
+    "provider_conclusion": "failure",
+    "outcome": "NATIVE_WINDOW_AND_ENGINE_PROCESS_VERIFIED_FRONTEND_NAVIGATION_AND_SHUTDOWN_FAILED"
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3774,47 +3776,15 @@
       "candidate_tree": "94b54da336cc6c7b94c5912dc77a4535edb5af6f",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
-      "activation": "ISSUED",
+      "activation": "TERMINAL",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
       "formal_acceptance_unchanged": true
     }
   },
-  "pending_runs": [
-    {
-      "id": 48570365707,
-      "run_id": 48570365707,
-      "job_id": 149236425546,
-      "operation_id": "P4-D1-RAPID-WINDOWS-10",
-      "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
-      "candidate_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
-      "attempt": 1,
-      "status": "in_progress",
-      "no_replay": true,
-      "receipt": {
-        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a63c4047987842d476e6a990624496c52efd90c6"
-      }
-    }
-  ],
-  "pending_operations": [
-    {
-      "id": "P4-D1-RAPID-WINDOWS-10",
-      "state": "ISSUED",
-      "expected_control_head": "9ab3a330632ba86a55437aea82a829b015ebe32c",
-      "activation_sha": "95d3c10d7173e5c792844bd5eca4bc2768f281c0",
-      "candidate_sha": "4db6a73f630e49ffbc8824ff8a86054055f37832",
-      "attempt": 1,
-      "receipt": {
-        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a63c4047987842d476e6a990624496c52efd90c6"
-      },
-      "no_replay": true,
-      "run_id": 48570365707,
-      "job_id": 149236425546
-    }
-  ],
+  "pending_runs": [],
+  "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
     "detached": [
