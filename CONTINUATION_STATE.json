@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "97d3f503550f5811ebf343db42799f62d25290d0",
+    "parent_sha": "fdaf81a2130663b28f8d710358cd80818d464bb5",
     "state": "RECONCILED",
-    "scope": "Cargo-cache-001 PASS reconciled; one fresh isolated native build and two synthetic desktop sessions authorised, existing locked cache and retained binaries."
+    "scope": "Native-004 owner witness shows compile/launch and engine process; unresponsive UI requiring PC restart; no terminal receipt. Preserve retained binaries; local relaunch held; bounded post-reset evidence inspection."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "No known environment blocker remains; actual frozen full native build and isolated graphical/persistence/shutdown checks still pending.",
-    "next_action_kind": "OWNER_LOCAL_NATIVE_INTEGRATION",
-    "next_action": "Owner runs one fresh isolated native integration using verified retained frontend/engine, installed Rust1.99.1, same standard sparse Cargo cache, frozen offline release build one job. On build success, guided two synthetic UI sessions with independent process/SQLite custody checks, y-reviewed public summary. On failure, inspect classified retained evidence; no blind repeat.",
+    "blocker": "Native-004 compiled, rendered and started engine by owner screenshot, but owner reported no clickable controls and PC reset. No terminal receipt. Cannot distinguish desktop hang, renderer/input failure, resource exhaustion or system/driver issue yet.",
+    "next_action_kind": "OWNER_LOCAL_READ_ONLY_NATIVE_INCIDENT",
+    "next_action": "Run rapid_native_incident.py once, no app launch/build, recover exact binary hash/size and retained logs presence, bounded relevant Windows System/Application event signals; y-reviewed evidence. Preserve production safety and use disposable hosted repro or causally justified safer correction before any local launch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3570,7 +3570,7 @@
       }
     },
     "local_native": {
-      "status": "NATIVE_004_FRESH_ATTEMPT_PREPARED_AFTER_VERIFIED_CACHE_REPAIR",
+      "status": "NATIVE_004_INTERRUPTED_OWNER_RESTART_NO_TERMINAL_RECEIPT",
       "path": "tools/rapid_local_native_integration.py",
       "scope": "isolated staging and release shell only, guided two synthetic UI sessions, no model or installer",
       "formal_credit": 0,
@@ -3611,6 +3611,24 @@
         "cargo_exit": 101,
         "detail": "UNCLASSIFIED",
         "native": false
+      },
+      "fourth": {
+        "source_head": "fdaf81a2130663b28f8d710358cd80818d464bb5",
+        "run": "desktop/native-004",
+        "owner_screenshot": {
+          "cargo_build": true,
+          "desktop_binary": true,
+          "native_window_1_ready_ms": 1031,
+          "native_engine_1": true,
+          "rendered_home": true
+        },
+        "owner_report": "All clicks unavailable, PC reset required",
+        "remote_receipt": null,
+        "import_verified": false,
+        "reopen_verified": false,
+        "shutdown_verified": false,
+        "root_cause": "UNKNOWN",
+        "local_relaunch_held": true
       }
     },
     "build_doctor": {
@@ -3646,6 +3664,12 @@
         "lock_unchanged": true,
         "source_unchanged": true
       }
+    },
+    "native_incident": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "path": "tools/rapid_native_incident.py",
+      "scope": "read-only retained artifact and bounded incident event flags; no production data, no raw event messages, no launches/build/kill/OS changes",
+      "formal_credit": 0
     }
   },
   "operation": {

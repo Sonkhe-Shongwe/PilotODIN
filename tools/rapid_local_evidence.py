@@ -11,7 +11,7 @@ import rapid_local_engine_diagnostic as diag
 
 REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
 REF = "refs/heads/qa/local-evidence"
-RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|doctor|cargo-cache)|desktop/(?:frontend|native))-[0-9]{3,6}")
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|doctor|cargo-cache|native-incident)|desktop/(?:frontend|native))-[0-9]{3,6}")
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
@@ -36,7 +36,7 @@ STAGES = {"doctor_receipt", "locked_registry", "staged_inputs", "standard_cache_
 FAILURES = {"CACHE_RECEIPT_SIZE", "CACHE_RECEIPT_IDENTITY", "DOWNLOAD_DECLINED", "CUSTOM_CARGO_CONFIG_PRESENT", "CARGO_DEPENDENCIES_UNRESOLVED", "DOCTOR_RECEIPT_IDENTITY", "CRATE_SOURCE_CHANGED", "LOCK_BLOB_CHANGED", "LOCK_REGISTRY", "STAGED_LOCK", "LOCK_CHANGED", "TOOL_IDENTITY", "TOOL_VERSION", "TOOL_PAIR", "RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
-SCOPES = {"LOCAL_LOCKED_CARGO_PROVISIONING", "LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+SCOPES = {"LOCAL_NATIVE_INTERRUPTION_INSPECTION", "LOCAL_LOCKED_CARGO_PROVISIONING", "LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
           "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
 
 def integer(x):
@@ -102,6 +102,15 @@ def project(raw, run):
         source=raw.get("doctorDiagnostics",{})
         if isinstance(source,dict) and isinstance(source.get("native_cargo"),dict):
             result["doctorDiagnostics"]={"native_cargo":safe_diagnostic(source["native_cargo"],packages())}
+    if raw["scope"] == "LOCAL_NATIVE_INTERRUPTION_INSPECTION":
+        from rapid_native_incident import CHECKS as incident_checks, SIGNALS
+        for k in incident_checks:
+            v=raw.get("checks",{}).get(k)
+            if type(v) is bool:
+                result["checks"][k]=v
+        source=raw.get("incidentSignals",{})
+        if isinstance(source,dict):
+            result["incidentSignals"]={k:source[k] for k in SIGNALS if type(source.get(k)) is bool}
     manifest = raw.get("frontendManifestSha256")
     if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP" and isinstance(manifest, str) and HEX.fullmatch(manifest):
         result["frontendManifestSha256"] = manifest

@@ -105,6 +105,9 @@ def main():
     need(diag.git("rev-parse","HEAD")==args.expected_head, "HEAD_MISMATCH")
     need(diag.git("branch","--show-current")=="feature/live-dev-workspace-20261023", "BRANCH")
     need(not diag.git("status","--porcelain"), "WORKTREE_NOT_CLEAN")
+    # Owner reported a forced PC restart after native-004 became unresponsive.
+    # Do not relaunch or rebuild on this device until that incident is reconciled.
+    need(not os.path.lexists(LOCAL/"desktop/native-004"),"NATIVE004_POST_RESET_HOLD")
     for p in (LOCAL, LOCAL/"desktop", LOCAL/"engine"):
         plain(p, True)
     n=1
