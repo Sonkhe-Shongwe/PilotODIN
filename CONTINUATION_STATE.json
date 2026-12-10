@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "30c320aa0778cfedb2f72125dfffab832cab4125",
+    "parent_sha": "8db62bebee5e7cb6410c9000b0828bd2831cbacb",
     "state": "RECONCILED",
-    "scope": "Native-003 terminal Cargo failure reconciled; consolidated offline Build Doctor prepared."
+    "scope": "Doctor-001 reconciled: 15/16 including both actual minimal links, only frozen Cargo metadata fails; owner-invoked locked cache provision prepared."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Cargo 1.99.1 starts but exits101 before native desktop output; underlying diagnostic unclassified. Do not repeat product build until causal evidence.",
-    "next_action_kind": "OWNER_LOCAL_BUILD_DOCTOR",
-    "next_action": "Run consolidated offline doctor once, inspect retained native-003 log and actual selected toolchain/std, MSVC/SDK, WebView presence, default/explicit minimal link/execution and frozen metadata; retrieve y-reviewed fixed safe report. Correct confirmed blockers together; no automatic installation or full build.",
+    "blocker": "Doctor reproduced frozen offline Cargo version selection failure, exact package not captured; actual Rust/MSVC link succeeds. Locked online fetch and offline metadata retest required; true manifest conflict remains possible.",
+    "next_action_kind": "OWNER_LOCAL_LOCKED_CARGO_CACHE",
+    "next_action": "Owner invokes scoped cache-only provisioning, reviews y download approval for pinned crates.io lock entries with existing Rust 1.99.1 and standard default Cargo cache; no global config, source, lockfile or toolchain change; one bounded fetch then frozen offline metadata and y evidence. No product compilation. If failure, reconcile exact log before retry or manifest changes.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3614,9 +3614,26 @@
       }
     },
     "build_doctor": {
-      "status": "PREPARED_NOT_EXECUTED",
+      "status": "EXECUTED_15_OF_16",
       "path": "tools/rapid_build_doctor.py",
       "scope": "Owner-invoked offline environment/dependency diagnosis, tiny synthetic Rust compile/link/execute, no product build or global changes; y-reviewed structured public evidence",
+      "formal_credit": 0,
+      "receipt": {
+        "commit": "fda1314b83d37b059c2402112f5c35da2c7403aa",
+        "path": "evidence-a9d3444b2df41e11a2fe285b22e491a1028adf657afcb08114530758e609c5f7.json",
+        "duration_ms": 3015,
+        "failed": "cargo_metadata",
+        "codes": [
+          "DEPENDENCY_VERSION_CONFLICT",
+          "OFFLINE_MODE",
+          "FROZEN_MODE"
+        ]
+      }
+    },
+    "cargo_cache": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "path": "tools/rapid_local_cargo_cache.py",
+      "scope": "Existing standard Cargo cache only, one owner-y-approved locked crates.io fetch, no lock changes, offline metadata test, explicit y publication",
       "formal_credit": 0
     }
   },
