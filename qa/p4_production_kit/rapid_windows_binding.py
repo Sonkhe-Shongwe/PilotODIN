@@ -410,9 +410,9 @@ def responsiveness():
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
     require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="10babaf9e92b1dbf95c0558e14b439791273be42","CLOSE_CORRECTION_SOURCE")
+            git_blob(fixed)=="0917469854365197249bec4bb10829ff3b7b1531","CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="10babaf9e92b1dbf95c0558e14b439791273be42","CLOSE_CORRECTION_PROJECTION")
+    require(git_blob(rust)=="0917469854365197249bec4bb10829ff3b7b1531","CLOSE_CORRECTION_PROJECTION")
     # Corrected shell/frontend and Windows dataset-publication engine.
     profile = b.work/"app-profile"
     profile.mkdir()
@@ -454,10 +454,11 @@ def responsiveness():
     copy_exact(engine["path"],launch/"pilotodin-engine.exe",engine["identity"])
     emit("DESKTOP_BUILD_PASS",binary=binary,identifier=config["identifier"],model=False,installer=False)
     b.run([b.pwsh,"-NoProfile","-NonInteractive","-File",
-           ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work],
+           ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work,
+           "-AuditPython",sys.executable,"-AuditScript",ROOT/"qa/p4_production_kit/rapid_quality_audit.py"],
           cwd=launch,seconds=900,native=True)
     require(identity(exe)==binary,"BINARY_DRIFT")
-    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic import/profile/reopen only; no owner-device or model claim")
+    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic import/profile/Quality consent/undo/restore/reopen with independent original audit; no owner-device or model claim")
 
 if __name__ == "__main__":
     responsiveness()

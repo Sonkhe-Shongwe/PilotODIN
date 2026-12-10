@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch)
+param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[Parameter(Mandatory=$true)][string]$AuditPython,[Parameter(Mandatory=$true)][string]$AuditScript)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 Add-Type -TypeDefinition @'
@@ -336,6 +336,14 @@ function Retry-Close($Process,[IntPtr]$Handle){
  }
  if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
 }
+function Audit-Quality {
+ $result=& $AuditPython -I -B $AuditScript $Scratch
+ if($LASTEXITCODE -ne 0 -or @($result).Count -ne 1){throw 'QUALITY_AUDIT_FAILED'}
+ $data=$result|ConvertFrom-Json
+ if($data.version -ne 3 -or $data.versions -ne 4 -or $data.consumed -ne 3 -or $data.cancelled -ne 1 -or $data.sha256 -ine $hash){throw 'QUALITY_AUDIT_RESULT'}
+ Write-Host ("RAPID_SMOKE_QUALITY_AUDIT "+$result)
+ return [string]$result
+}
 function Engine-Settled {
  $expected=Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'
  $matches=@(Get-CimInstance Win32_Process -Filter "Name='pilotodin-engine.exe'"|Where-Object {$_.ExecutablePath -ceq $expected})
@@ -401,6 +409,8 @@ try {
  Retry-Close $app $h
  Wait-For {if(Engine-Settled){$true}} 20 'ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Write-Output 'RAPID_SMOKE_CLOSE_AND_ALL_EXACT_PATH_ENGINES_SETTLED'
+ $stage='quality-audit-first'
+ $firstAudit=Audit-Quality
  Report-Markers
  $app=$null;$window=$null;$engine=$null;$h=[IntPtr]::Zero;$closeAttempted=$false
  $stderr=Join-Path $Scratch 'native-reopen-stderr.log'
@@ -427,7 +437,10 @@ try {
  Retry-Close $app $h
  Wait-For {if(Engine-Settled){$true}} 20 'REOPEN_ENGINE_EXIT_NOT_OBSERVED'|Out-Null
  Assert-Source
- Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true'
+ $stage='quality-audit-reopen'
+ $secondAudit=Audit-Quality
+ if($firstAudit -cne $secondAudit){throw 'QUALITY_REOPEN_AUDIT_DRIFT'}
+ Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true quality_version=3 independent_audit=true'
  $passed=$true
 } catch {
  Write-Output ("RAPID_SMOKE_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
