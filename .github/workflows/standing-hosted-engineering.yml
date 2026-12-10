@@ -1,4 +1,4 @@
-name: P4 release frontend
+name: RAPID integrated Windows development
 on:
   push:
     branches:
@@ -6,65 +6,68 @@ on:
     paths:
       - qa/hosted-engineering/request.json
 permissions: {}
+concurrency:
+  group: pilotodin-rapid-serial-development
+  cancel-in-progress: false
 jobs:
-  corrected:
+  integrated:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '374afb1f309246350dd0a071f87c4e2c102e690f' && github.event.after == github.sha &&
-          github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): build exact Windows release frontend [P4-D1-FRONTEND-RELEASE-01]' && github.run_attempt == 1 }}
+          github.event.after == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid):') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 20
+    timeout-minutes: 240
     steps:
-      - name: Locked release frontend compilation
+      - name: Build and demonstrate exact current development candidate
         shell: pwsh
-        env:
-          PILLOW_OPERATION: P4-D1-FRONTEND-RELEASE-01
         run: |
           $ErrorActionPreference = 'Stop'
           $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-FRONTEND-RELEASE-01-control'
-          if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
-          New-Item -ItemType Directory -Path $root | Out-Null
+          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) {throw 'MANAGED_HOST'}
           $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
-          $env:GIT_CONFIG_NOSYSTEM = '1'
-          $env:GIT_CONFIG_GLOBAL = 'NUL'
-          $env:GIT_TERMINAL_PROMPT = '0'
-          $env:GIT_LFS_SKIP_SMUDGE = '1'
-          & $git -C $root init --quiet
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_INIT' }
-          & $git -C $root config --local core.autocrlf false
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_CONFIG' }
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_FETCH' }
-          & $git -C $root checkout --quiet --detach FETCH_HEAD
-          if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
-          if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
-          $pins = @{
-            'qa/hosted-engineering/request.json' = '4b62fee99558ae4dcc1e9e41fa32bf1ed907cd5a'
-            'qa/p4_production_kit/desktop_inputs.RECONCILED.json' = '809f6bf74eb23a374d4ff3a685dcbb1f117ceab0'
-            'qa/p4_production_kit/frontend_release_run.py' = '0aef8c4dafacb2bfa54a1726725666be780d673d'
-            'qa/hosted-engineering/pillow-corrected/diagnostic_runner.py' = '5ae4d5f12e819cb892a793b2a31abea218078a7c'
-            'qa/hosted-engineering/pillow-corrected/diagnostic_capture.py' = '5db3969c5e3d14ffc9302d760d7fafa3f21dd00d'
-            'qa/hosted-engineering/pillow-corrected/cleanup_owned.py' = '518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8'
-            'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
+          $env:GIT_CONFIG_NOSYSTEM='1'
+          $env:GIT_CONFIG_GLOBAL='NUL'
+          $env:GIT_TERMINAL_PROMPT='0'
+          $env:GIT_LFS_SKIP_SMUDGE='1'
+          function Checkout-Exact([string]$Root,[string]$Sha) {
+            if($Sha -cnotmatch '^[a-f0-9]{40}$' -or (Test-Path -LiteralPath $Root)){throw 'CHECKOUT_SCOPE'}
+            New-Item -ItemType Directory -Path $Root | Out-Null
+            & $git -C $Root init --quiet
+            if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
+            & $git -C $Root config --local core.autocrlf false
+            if($LASTEXITCODE -ne 0){throw 'GIT_CONFIG'}
+            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $Sha
+            if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
+            & $git -C $Root checkout --quiet --detach FETCH_HEAD
+            if($LASTEXITCODE -ne 0 -or (& $git -C $Root rev-parse HEAD) -cne $Sha){throw 'GIT_HEAD'}
           }
-          foreach ($item in $pins.GetEnumerator()) {
-            $actual = & $git -C $root hash-object --no-filters -- $item.Key
-            if ($LASTEXITCODE -ne 0 -or $actual -ne $item.Value) { throw 'INPUT_PIN' }
+          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'rapid-candidate'
+          Checkout-Exact $control $env:GITHUB_SHA
+          $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
+          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          if($request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
+          Checkout-Exact $candidate $request.candidate
+          $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
+          if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
+          foreach($item in $request.pins.PSObject.Properties){
+            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
+            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $scripts = Join-Path $root 'qa/hosted-engineering/pillow-corrected'
-          $kit = Join-Path $root 'qa/p4_production_kit'
-          $code = 1
-          try {
-            & $python -I -B (Join-Path $kit 'frontend_release_run.py')
-            $code = $LASTEXITCODE
-          } finally {
-            & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
-            if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
-            Write-Output 'FRONTEND_CONTROL_REMOVED'
-          }
-          if ($code -ne 0) { exit $code }
+          $kit=Join-Path $candidate 'qa/p4_production_kit'
+          $binding=Join-Path $kit 'rapid_windows_binding.py'
+          $smoke=Join-Path $kit 'rapid_desktop_smoke.ps1'
+          & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $binding
+          if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
+          $tokens=$null;$errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'SMOKE_SYNTAX'}
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
+          Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'

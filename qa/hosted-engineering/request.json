@@ -1,27 +1,17 @@
 {
-  "operation": "P4-D1-FRONTEND-RELEASE-01",
-  "scope": "Exact current release frontend compilation only; no native shell, AI, installer, upload or promotion",
-  "control_parent": "374afb1f309246350dd0a071f87c4e2c102e690f",
-  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "inputs": {
-    "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0",
-    "qa/p4_production_kit/frontend_release_run.py": "0aef8c4dafacb2bfa54a1726725666be780d673d",
-    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
-    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
-    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
-    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533"
+  "schema": 1,
+  "operation": "P4-D1-RAPID-WINDOWS-01",
+  "before": "95fb106233a5162e925bc7d35378ece3826a3d62",
+  "candidate": "0fc7073bf71f5e4ff22f96468128ee6399c6bddf",
+  "tree": "3e4e500848e3bada11d67bec1806af2f4ba24885",
+  "scope": "unpackaged release build and synthetic import/reopen; packaging-only Qwen3; no inference or fitting",
+  "pins": {
+    "qa/p4_production_kit/rapid_windows_binding.py": "374d8b8c0146b6aa70b9a889f3cb34740331f7ea",
+    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8",
+    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
+    "qa/p4_production_kit/assembly_frontend.py": "8862f5e4ebc939eec58294d711b31fe51c2ddb4e",
+    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0"
   },
-  "limits": {
-    "runner": "windows-2022",
-    "jobs": 1,
-    "minutes": 20,
-    "controller_seconds": 1020,
-    "direct_bodies": 31,
-    "direct_gets": 31,
-    "direct_bytes": 66609286,
-    "shallow_git_fetches": 2,
-    "uploads": 0,
-    "retries": 0
-  },
-  "expected": "Exact source and 13 pins, Node/npm, 30 npm locked inputs/notice inventory, offline ci, installed graph, tsc, Vite release dist identity, cleanup"
+  "timeout_minutes": 240
 }
