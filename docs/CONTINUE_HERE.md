@@ -1,5 +1,7 @@
 # PilotODIN | Continue development
 
+**Current RAPID route (10 December 2026):** [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), [canonical prompt](./continuation/PROTOCOL.md#master-continuation-prompt). Implement the named authorised outcome under [RAPID](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#10-december-2026--rapid-development-operating-model); older current-position paragraphs below are historical. [Exact pre-RAPID snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/f3185e3a59e4524b5bf91f6bf5ca8b66c2f6dc4b/docs/CONTINUE_HERE.md).
+
 **Compatibility route only:** [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Continuation v2](./continuation/PROTOCOL.md) governs recovery. No historical command or plan authorises execution.
 
 **Current (8 December 2026):** [live state](../CONTINUATION_STATE.json) owns routing, [functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md#functional-delivery-roadmap) owns scoped delivery and [official scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard) owns acceptance. [P4 closure accountability](./PILOTODIN_P4_CLOSURE_ACCOUNTABILITY_2026-12-08.md) governs priority; E09-G-R2 [failed before browser](./PILOTODIN_E09_G_R2_RESULT_47960712658.md) and remains isolated.

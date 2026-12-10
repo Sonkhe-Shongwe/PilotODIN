@@ -1,5 +1,9 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 10 December 2026 | Owner adopts RAPID
+
+Owner response "okay lets" adopts the previously proposed RAPID operating model, consolidated revocable development authority and one documentation reform. The owner is product owner, not routine technical supervisor. [RAPID directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#10-december-2026--rapid-development-operating-model) and [standing authority](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#10-december-2026--rapid-standing-development-authority) define operative scope. Supersede the earlier blanket engineering hold and preparation-only/native/acquisition restrictions **only** for ordinary admitted development in the designated candidate, disposable hosted compilation, selected packaging inputs and synthetic functional execution. No separate routine approval. No revival of consumed/expired grants. All consequential exceptions outside that scope, original requirements, acceptance/evidence methods, fixed P4 register, historical failures, production promotion, owner-device/data, spending, installer, phase advance and release remain separately controlled. No official credit or product promotion on adoption. [Exact pre-RAPID snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/f3185e3a59e4524b5bf91f6bf5ca8b66c2f6dc4b/docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md).
+
 ## 9 December 2026 | Owner adopts prevention-first completion PFC-A–C
 
 > Adopt the Prevention-First Completion strategy, PFC-A through PFC-C, with PFC-D unchanged, as specified in PILOTODIN_P4_PREVENTION_FIRST_COMPLETION_PROPOSAL_2026-12-09.md, blob 15d7a115d0865452d565c0c1fbc3a9977d79e2ca.

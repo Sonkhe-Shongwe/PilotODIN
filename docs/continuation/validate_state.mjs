@@ -123,7 +123,7 @@ function startupProjection(s){
       agme:t.p4_macro_execution?.execution_method??null,
       owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
     operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
-    authority:{restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
+    authority:{rapid_development:a.rapid_development??null,restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
       forbidden:a.forbidden,guards:a.guards,consumed_disarmed_count:a.consumed_disarmed_count,
       engineering_sandbox:a.engineering_sandbox??null,standing_hosted_engineering:a.standing_hosted_engineering??null},
     remaining_risks:s.remaining_risks,
@@ -140,7 +140,7 @@ function historicalState(ref,observed){
   if(!ref||!sha(ref.commit)||!sha(ref.blob_sha)||ref.path!=="CONTINUATION_STATE.json")
     throw Error("Invalid historical state reference");
   if(!observed||observed.commit!==ref.commit||observed.path!==ref.path||observed.blob_sha!==ref.blob_sha||
-      typeof observed.content!=="string"||observed.content.length>262144)
+      typeof observed.content!=="string"||observed.content.length>1048576)
     throw Error("Historical snapshot identity or input bound mismatch");
   const snapshot=JSON.parse(observed.content);
   if(!snapshot||snapshot.schema_version!==2||snapshot.repository?.name!=="Sonkhe-Shongwe/PilotODIN"||
@@ -332,6 +332,7 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     JSON.stringify(startup.operation)===JSON.stringify(s.operation)&&
     JSON.stringify(startup.task.read)===JSON.stringify(s.task.read));
   check("startup preserves standing sandbox and hosted authority",
+    JSON.stringify(startup.authority.rapid_development)===JSON.stringify(s.authority.rapid_development??null)&&
     JSON.stringify(startup.authority.engineering_sandbox)===JSON.stringify(s.authority.engineering_sandbox??null)&&
     JSON.stringify(startup.authority.standing_hosted_engineering)===JSON.stringify(s.authority.standing_hosted_engineering??null));
   if(s.task.ni_a_candidate?.source_assets?.length){

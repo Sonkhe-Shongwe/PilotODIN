@@ -1,5 +1,7 @@
 # PilotODIN | Migration handoff compatibility route
 
+**Current RAPID handoff (10 December 2026):** [AGENTS](../AGENTS.md) and [live state](../CONTINUATION_STATE.json) own the current candidate, standing development scope and next action. Use the [canonical master prompt](./continuation/PROTOCOL.md#master-continuation-prompt) and [RAPID](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#10-december-2026--rapid-development-operating-model). Earlier model-free position below is historical. [Exact pre-RAPID snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/f3185e3a59e4524b5bf91f6bf5ca8b66c2f6dc4b/docs/TAB_MIGRATION_HANDOFF_CURRENT.md).
+
 **Current position:** [live state](../CONTINUATION_STATE.json) owns task and hold; [latest model-free result](./PILOTODIN_P4_MATCHED_MODEL_FREE_RESULT_2026-12-09.md) is the latest experimental evidence. Documentary corrective design only; no automatic execution or prior grant resumption. Use unchanged master continuation prompt.
 
 **Compatibility route only, effective continuation v2.** Read [live operational state](../CONTINUATION_STATE.json) at verified branch HEAD and [AGENTS](../AGENTS.md). The former content is preserved byte-for-byte at [immutable v1 snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b9864b70fb9bb5a72d0f79c37f15b94100722192/docs/TAB_MIGRATION_HANDOFF_CURRENT.md). The old record is historical, not current authority. For detailed recovery rules see [v2 contract](./continuation/PROTOCOL.md).
