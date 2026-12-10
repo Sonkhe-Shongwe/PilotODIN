@@ -27,3 +27,9 @@ Corrected candidate 7741571d87ef0edf412a15a04c92d1d5a6957e05, tree 2724fa4df53fa
 
 ## Operation 04 activation and terminal result; operation 05 intent
 Control update succeeded to 06ecf5dda2ba14cffd9c12e924a60a91212fe8c9; run 48549402608 terminal FAILURE, zero jobs, no runner allocation or synthetic execution. No check annotation exposed by connector. Leading cause: unquoted YAML scalar containing colon-space in dynamic job timeout expression; remove dynamic expression entirely, use literal 5-minute job limit and explicit probe-only gate on same reusable route. Candidate unchanged. Fresh operation 05 activation 3299f4ced07ba08cb0533bdfada2990bd7eb5dea, tree 47fd5ead171a8609f7fc905eae1a5fdf09f4675b, request plus workflow only. No full compile; future integrated request requires restoring 240-minute bound and integrated mode gate under separate fresh activation. Prior consumed operation 04 no replay. Current official/source/closure unchanged, no new IDs or credit.
+
+## Actual operation 05 activation and observed status
+Control non-force update succeeded to 3299f4ced07ba08cb0533bdfada2990bd7eb5dea. Fresh run [48549631099](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48549631099), job 149162864657, attempt 1; provider status completed, conclusion failure. 2026-12-10T12:49:48.1616714Z RAPID_CARGO_OUTPUT_STAT {"bytes": 24, "links": 1, "regular": true, "reparse": false}
+2026-12-10T12:49:48.1753742Z ValueError: CARGO_OUTPUT_OPEN_DRIFT
+2026-12-10T12:49:48.3696871Z ##[error]Process completed with exit code 1.
+No full component build or automatic integrated run under this request. Reconcile exact terminal failure before any full build. No formal acceptance credit or promotion.
