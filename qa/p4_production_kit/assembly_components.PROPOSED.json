@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "PARTIAL_SAME_JOB_SOURCE_ADAPTERS_UNISSUED",
+  "operation": "P4-D1-STATIC-ASSEMBLY-01",
+  "static_candidate": "a9b3877ab12b7cf4da78ae996a650249bc27a5f1",
+  "engine": {
+    "recipe_ref": "374afb1f309246350dd0a071f87c4e2c102e690f",
+    "recipe_blob": "7d6fbf201f9b1a99f9a115357286e3c997854687",
+    "adapter": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
+    "success_run": 48518058176,
+    "output": "engine/dist/pilotodin-engine.exe",
+    "scratch": "P4-D1-STATIC-ASSEMBLY-01-engine",
+    "bounds_seconds": 6900
+  },
+  "frontend": {
+    "recipe_ref": "95fb106233a5162e925bc7d35378ece3826a3d62",
+    "recipe_blob": "0aef8c4dafacb2bfa54a1726725666be780d673d",
+    "adapter": "8862f5e4ebc939eec58294d711b31fe51c2ddb4e",
+    "success_run": 48526124372,
+    "output": "product/frontend/dist",
+    "scratch": "P4-D1-STATIC-ASSEMBLY-01-frontend",
+    "bounds_seconds": 1020
+  },
+  "runtime": {
+    "upstream": "ggml-org/llama.cpp",
+    "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "tree": "d3499e6b37c06b7ab0ec4dbf38dec1a9f20ac1d7",
+    "retained_control": "7f9ef8da3a658b149e2436bc22d0d76b5f1ff3ba",
+    "workflow_blob": "b8f035b2d1c661b9891d998970d2eb37027238e9",
+    "prior_run": 48064953206,
+    "adapter": "NOT_IMPLEMENTED"
+  },
+  "shell": {
+    "cargo_lock": "f635ba1f8257266c242429e2b44ae94b039329b9",
+    "status": "TARGET_GRAPH_AND_NATIVE_BUILD_BINDING_PENDING"
+  },
+  "handoff_tests": {
+    "methods": 8,
+    "passed": 8,
+    "scope": "inert local file receipts only"
+  },
+  "remaining": [
+    "runtime build adapter from prior recipe with fresh output custody and actual notices",
+    "exact model body and notice admission",
+    "real resource staging with independent expected inventory",
+    "locked Rust/MSVC/SDK/target crate binding and production profile build route",
+    "single outer controller with fresh host/aggregate bounds and settlement"
+  ],
+  "activation": false,
+  "restricted_execution": false,
+  "additional_cost_target_rand": 0
+}
