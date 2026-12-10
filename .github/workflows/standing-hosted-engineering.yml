@@ -1,4 +1,4 @@
-name: P4 consolidated Windows engine
+name: P4 publisher archive preflight v2
 on:
   push:
     branches:
@@ -11,22 +11,22 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c07a375fccbd090332c81b5fc835927cede39e93' && github.event.after == github.sha &&
+          github.event.before == 'd8395b4c5329a84f53612faad4f016f97e42eefe' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): consolidate Python kit and frozen engine [P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01]' && github.run_attempt == 1 }}
+          github.event.head_commit.message == 'ci(p4): verify all publisher archives with retained v2 [P4-D1-PUBLISHER-PREFLIGHT-V2-01]' && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 125
+    timeout-minutes: 12
     steps:
-      - name: Consolidated locked Python engine and scoped smoke
+      - name: Read-only publisher archive batch
         shell: pwsh
         env:
-          PILLOW_OPERATION: P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01
+          PREFLIGHT_OPERATION: P4-D1-PUBLISHER-PREFLIGHT-V2-01
         run: |
           $ErrorActionPreference = 'Stop'
           $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PUBLIC-CONSOLIDATED-ENGINE-01-control'
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PUBLISHER-PREFLIGHT-V2-01-control'
           if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
@@ -44,27 +44,29 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
           if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
           $pins = @{
-            'qa/hosted-engineering/request.json' = 'e8b0e1342ba665b75ba2ef7a653f52d7be09d8a7'
-            'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
-            'qa/hosted-engineering/pillow-corrected/inspect_wheel.py' = '1bc69cf4a79655fd03aa6eefd78da855584edaf3'
-            'qa/hosted-engineering/pillow-corrected/openjpeg.diff' = '1db1164e84eba072ba9e049502cf5c54dddf7fb0'
-            'qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake' = 'c605b74f17bc798baed8aa725d79df9c09b348f4'
-            'qa/hosted-engineering/pillow-corrected/diagnostic_capture.py' = '5db3969c5e3d14ffc9302d760d7fafa3f21dd00d'
-            'qa/hosted-engineering/pillow-corrected/diagnostic_runner.py' = '5ae4d5f12e819cb892a793b2a31abea218078a7c'
-            'qa/p4_production_kit/python_inputs.PROPOSED.json' = 'df6847f4d587aeafe7b423ea2044a75c62f29c22'
-            'qa/p4_production_kit/python_kit.py' = 'd456c1047f3c24f40860be8e74ea457964e07555'
-            'qa/p4_production_kit/engine_handoff.py' = 'd0e2bd366ab0d51e832998a4b13c548dead15652'
+            'qa/hosted-engineering/request.json' = '22222a92b7b53eae10d845706615dc20f1f73872'
+            'qa/p4_production_kit/python_inputs.PROPOSED.json' = 'bcc0053a7d443669c5e0a8acf40343255dcf78b9'
             'qa/p4_production_kit/wheel_archive_inspector.py' = 'aa5ab610d711fb8f9bc1fce1020c4999e53f3571'
+            'qa/p4_production_kit/wheel_archive_inspector_v2.py' = '9bf91fb983bd354f0b6db20dbb4eec32c447f369'
+            'qa/p4_production_kit/test_wheel_archive_inspector_v2.py' = '018222ae74c2b055f62560bc7c0aa83908a9d882'
+            'qa/p4_production_kit/python_kit.py' = 'd456c1047f3c24f40860be8e74ea457964e07555'
+            'qa/p4_production_kit/preflight_only.py' = '190fdf7bf3e246c092a6f870603805ba4480f1e2'
             'qa/hosted-engineering/pillow-corrected/cleanup_owned.py' = '518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8'
-            'qa/hosted-engineering/pillow-corrected/controller.py' = '7dfed06d594752101fe9859941d89a4dd991f222'
+            'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
           }
           foreach ($item in $pins.GetEnumerator()) {
             $actual = & $git -C $root hash-object --no-filters -- $item.Key
             if ($LASTEXITCODE -ne 0 -or $actual -ne $item.Value) { throw 'INPUT_PIN' }
           }
           $scripts = Join-Path $root 'qa/hosted-engineering/pillow-corrected'
-          & $python -B (Join-Path $scripts 'controller.py')
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $kit = Join-Path $root 'qa/p4_production_kit'
+          & $python -I -B (Join-Path $kit 'test_wheel_archive_inspector_v2.py')
+          $code = $LASTEXITCODE
+          if ($code -eq 0) {
+            & $python -I -B (Join-Path $kit 'preflight_only.py')
+            $code = $LASTEXITCODE
+          }
           & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
           if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
-          Write-Output 'PILLOW_CONTROL_SCRATCH_REMOVED'
+          Write-Output 'PREFLIGHT_CONTROL_REMOVED'
+          if ($code -ne 0) { exit $code }

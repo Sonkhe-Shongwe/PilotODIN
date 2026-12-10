@@ -12,8 +12,8 @@
     "blob_sha": "1aa96a7172508f94b2cdc4b7aabd65e3b8f21f89"
   },
   "archive_inspector": {
-    "path": "qa/c5_wheel_metadata/wheel_archive_inspector.py",
-    "blob_sha": "aa5ab610d711fb8f9bc1fce1020c4999e53f3571"
+    "path": "qa/p4_production_kit/wheel_archive_inspector_v2.py",
+    "blob_sha": "9bf91fb983bd354f0b6db20dbb4eec32c447f369"
   },
   "roots": [
     "fastapi<1,>=0.110",
