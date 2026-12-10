@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
-      - name: Build and verify native synthetic import, profile, reopen and shutdown
+      - name: Verify fresh native targets and integrated synthetic import and reopen
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
