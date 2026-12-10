@@ -36,3 +36,14 @@ No full component build or automatic integrated run under this request. Reconcil
 
 ## Operation 06 focused causal correction and intent
 Operation 05 failed on single-link 24-byte synthetic file at CARGO_OUTPUT_OPEN_DRIFT; path lstat and open descriptor fstat differ, exact keys previously not logged. Corrected candidate b3f2b2ccafd5ceb534117c2e381288e6aaa68b86, tree aabba8beb39ab8e3c3af57328361dccc72dbd709, binding f1194237cd635fb894bac149560ca745e3c7c3b2, readback verified. Compare descriptor metadata with descriptor metadata before/after, path stat against path stat before/after, check regular type and size, independently re-read source hash and compare to exclusive destination hash; keep native actual alias confinement and single-link destination verification. Log differing stat fields; no relaxation of source byte integrity, no product or security policy changes. Fresh probe only activation e646cd4380962bcc609e754417e9851c752cbe4c, tree 34e7fdd65b0cc5e58a4e61fb7f7f1e01fdb3ef6c, prior run consumed; literal 5-minute limit, same workflow, no full compile or product execution. Official/source progress unchanged. Next reconcile actual probe before integrated build.
+
+## Actual operation 06 activation and observed status
+Control non-force update succeeded to e646cd4380962bcc609e754417e9851c752cbe4c. Fresh run [48550053523](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48550053523), job 149164327332, attempt 1; provider status completed, conclusion success. 2026-12-10T12:52:09.7516424Z RAPID_CARGO_OUTPUT_STAT {"bytes": 24, "links": 1, "regular": true, "reparse": false}
+2026-12-10T12:52:09.7562293Z RAPID_CARGO_STAT_VIEW {"differing": ["st_mode"]}
+2026-12-10T12:52:09.7616802Z RAPID_CARGO_OUTPUT_STAT {"bytes": 28, "links": 2, "regular": true, "reparse": false}
+2026-12-10T12:52:09.8005673Z RAPID_CARGO_ALIAS_RECONCILED {"count": 2, "relative": ["nonstandard-output/arbitrary-name.exe", "triple/release/double.exe"]}
+2026-12-10T12:52:09.8006583Z RAPID_CARGO_STAT_VIEW {"differing": ["st_mode"]}
+2026-12-10T12:52:09.8015889Z RAPID_CARGO_OUTPUT_STAT {"bytes": 19, "links": 2, "regular": true, "reparse": false}
+2026-12-10T12:52:09.8017533Z RAPID_HANDOFF_PROBE_PASS {"external_link_rejected": true, "independent_copy": true, "no_deps": true, "single": true, "two_links": true}
+2026-12-10T12:52:09.8170461Z RAPID_PROBE_COMPLETE_NO_COMPONENT_BUILDS
+No full component build or automatic integrated run under this request. Focused handoff passed; actual product build alias/GUI still unverified. Next restore integrated workflow timeout and run fresh request with preflight. No formal acceptance credit or promotion.
