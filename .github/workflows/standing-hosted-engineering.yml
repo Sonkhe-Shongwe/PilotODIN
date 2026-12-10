@@ -1,4 +1,4 @@
-name: P4 publisher archive preflight v2
+name: P4 two-wheel path diagnostic
 on:
   push:
     branches:
@@ -11,22 +11,22 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'd8395b4c5329a84f53612faad4f016f97e42eefe' && github.event.after == github.sha &&
+          github.event.before == 'ae1d389ca79e7248786b61188279464577393174' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): verify all publisher archives with retained v2 [P4-D1-PUBLISHER-PREFLIGHT-V2-01]' && github.run_attempt == 1 }}
+          github.event.head_commit.message == 'ci(p4): one exact two-wheel path diagnostic [P4-D1-TWO-WHEEL-PATH-DIAG-01]' && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
-      - name: Read-only publisher archive batch
+      - name: Read-only two-wheel path diagnosis
         shell: pwsh
         env:
-          PREFLIGHT_OPERATION: P4-D1-PUBLISHER-PREFLIGHT-V2-01
+          PREFLIGHT_OPERATION: P4-D1-TWO-WHEEL-PATH-DIAG-01
         run: |
           $ErrorActionPreference = 'Stop'
           $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PUBLISHER-PREFLIGHT-V2-01-control'
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-TWO-WHEEL-PATH-DIAG-01-control'
           if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
@@ -44,13 +44,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
           if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
           $pins = @{
-            'qa/hosted-engineering/request.json' = '22222a92b7b53eae10d845706615dc20f1f73872'
+            'qa/hosted-engineering/request.json' = '2fbb66d3de49eb083face50029d46359d6994d5e'
             'qa/p4_production_kit/python_inputs.PROPOSED.json' = 'bcc0053a7d443669c5e0a8acf40343255dcf78b9'
-            'qa/p4_production_kit/wheel_archive_inspector.py' = 'aa5ab610d711fb8f9bc1fce1020c4999e53f3571'
             'qa/p4_production_kit/wheel_archive_inspector_v2.py' = '9bf91fb983bd354f0b6db20dbb4eec32c447f369'
-            'qa/p4_production_kit/test_wheel_archive_inspector_v2.py' = '018222ae74c2b055f62560bc7c0aa83908a9d882'
-            'qa/p4_production_kit/python_kit.py' = 'd456c1047f3c24f40860be8e74ea457964e07555'
-            'qa/p4_production_kit/preflight_only.py' = '190fdf7bf3e246c092a6f870603805ba4480f1e2'
+            'qa/p4_production_kit/path_refusal_diagnostic.py' = 'e6b2ce99addc380fd933bba0b42ce1b286ba23cf'
+            'qa/p4_production_kit/test_path_refusal_diagnostic.py' = '9e4420cd27bb0e8a1cdaf89b7dbeb39351143700'
+            'qa/p4_production_kit/two_wheel_diagnostic_run.py' = 'b9802b1cf3ad4be0b20fc5fd6efa049ae373d4f6'
             'qa/hosted-engineering/pillow-corrected/cleanup_owned.py' = '518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8'
             'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
           }
@@ -60,13 +59,17 @@ jobs:
           }
           $scripts = Join-Path $root 'qa/hosted-engineering/pillow-corrected'
           $kit = Join-Path $root 'qa/p4_production_kit'
-          & $python -I -B (Join-Path $kit 'test_wheel_archive_inspector_v2.py')
-          $code = $LASTEXITCODE
-          if ($code -eq 0) {
-            & $python -I -B (Join-Path $kit 'preflight_only.py')
+          $code = 1
+          try {
+            & $python -I -B -c "import sys,runpy;root=sys.argv.pop(1);sys.path.insert(0,root);runpy.run_path(root+'/test_path_refusal_diagnostic.py',run_name='__main__')" $kit
             $code = $LASTEXITCODE
+            if ($code -eq 0) {
+              & $python -I -B (Join-Path $kit 'two_wheel_diagnostic_run.py')
+              $code = $LASTEXITCODE
+            }
+          } finally {
+            & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
+            if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
+            Write-Output 'PATH_DIAG_CONTROL_REMOVED'
           }
-          & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
-          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
-          Write-Output 'PREFLIGHT_CONTROL_REMOVED'
           if ($code -ne 0) { exit $code }
