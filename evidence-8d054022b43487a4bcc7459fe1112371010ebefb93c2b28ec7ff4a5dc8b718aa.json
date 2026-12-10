@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "doctor_receipt": true,
+    "lock_unchanged": true,
+    "locked_fetch": true,
+    "locked_registry": true,
+    "offline_metadata": true,
+    "pinned_toolchain": true,
+    "source_unchanged": true,
+    "staged_inputs": true,
+    "standard_cache_config": true
+  },
+  "doctorDiagnostics": {
+    "prior_metadata": {
+      "codes": [
+        "DEPENDENCY_VERSION_CONFLICT",
+        "OFFLINE_MODE",
+        "FROZEN_MODE"
+      ],
+      "messages": [
+        "Cargo failed to select a dependency version.",
+        "Cargo mentioned offline mode.",
+        "Cargo mentioned frozen mode."
+      ],
+      "packages": [],
+      "rustCodes": []
+    }
+  },
+  "durationMs": 42594,
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "diagnostics/cargo-cache-001",
+  "rustToolchain": "1.99.1-x86_64-pc-windows-msvc",
+  "schema": 1,
+  "scope": "LOCAL_LOCKED_CARGO_PROVISIONING",
+  "sourceHead": "97d3f503550f5811ebf343db42799f62d25290d0",
+  "status": "PASS"
+}
