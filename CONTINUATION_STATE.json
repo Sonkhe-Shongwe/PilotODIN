@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "71f566d2f217657cf632de2de9e46c1cd3d2fd5c",
+    "parent_sha": "b2c4e57e65d5fe4dbe2b54240a9ff400acd0a5fa",
     "state": "RECONCILED",
-    "scope": "Stat differential received; targeted dataset publication compatibility fix and new frozen build with evidence publication prepared."
+    "scope": "Packaged-003 PASS reconciled; isolated native shell integration and guided synthetic witness prepared."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Windows Python 3.12.3 path/handle ctime mismatch reproduced in selected builder; corrected source awaits exact Windows frozen integration.",
-    "next_action_kind": "OWNER_LOCAL_CORRECTED_FROZEN_BUILD",
-    "next_action": "Owner runs focused metadata regression then one corrected fresh packaged engine build and synthetic import/reopen/stop, with y-reviewed summary publication. Preserve existing frozen binaries, frontend and previous evidence.",
+    "blocker": "Corrected frozen engine demonstrated import/reopen; actual integrated isolated native shell build and UI evidence outstanding.",
+    "next_action_kind": "OWNER_LOCAL_ISOLATED_NATIVE_INTEGRATION",
+    "next_action": "Owner invokes new isolated native shell build using retained frontend-001 and packaged-003, existing offline Cargo registry and one build job. Guided synthetic import and same project reopen, normal close twice, owner UI observations plus process/DB checks and y-reviewed evidence. No inference, installer or production profile. Stop and reconcile if any unsettled processes.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3521,7 +3521,7 @@
       }
     },
     "local_frozen_import": {
-      "status": "CTIME_MISMATCH_REPRODUCED_SOURCE_CORRECTED",
+      "status": "CORRECTED_FROZEN_IMPORT_REOPEN_PASS",
       "source_head": "7a256cf8dc9d7f086fb24e5772232c3b79c50cea",
       "artifact": ".pilotodin-local/engine/packaged-002/dist/pilotodin-engine.exe",
       "bytes": 109039053,
@@ -3546,6 +3546,16 @@
         "live_python": "3.12.3",
         "builder_opened_st_ctime_ns": false,
         "other_opened_fields_match": true
+      },
+      "corrected": {
+        "source_head": "b2c4e57e65d5fe4dbe2b54240a9ff400acd0a5fa",
+        "run": "engine/packaged-003",
+        "bytes": 109040595,
+        "sha256": "ef04cc4eeedb8d9dc2216d2eff13c76bc5aa95f72237fd8b15e513c0b7b089c5",
+        "evidence_commit": "a9364871ea0b68967ea6a458b5abb996ee839ed3",
+        "evidence_path": "evidence-f76641406a781dcbaa4eeae7e315a21aafaddf0a4ee636061ae882c340c87dae.json",
+        "duration_ms": 175265,
+        "formal_credit": 0
       }
     },
     "local_evidence": {
@@ -3558,6 +3568,12 @@
         "commit": "ac7fc3fa3b6d778dfbe30b582747c991096b68f3",
         "path": "evidence-c0e0aba0ff583f0607e55092644718c6b9f2e2e4edb53130ff361cdb4c3cbfa6.json"
       }
+    },
+    "local_native": {
+      "status": "PREPARED_NOT_EXECUTED",
+      "path": "tools/rapid_local_native_integration.py",
+      "scope": "isolated staging and release shell only, guided two synthetic UI sessions, no model or installer",
+      "formal_credit": 0
     }
   },
   "operation": {

@@ -11,10 +11,14 @@ import rapid_local_engine_diagnostic as diag
 
 REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
 REF = "refs/heads/qa/local-evidence"
-RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat)|desktop/frontend)-[0-9]{3,6}")
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat)|desktop/(?:frontend|native))-[0-9]{3,6}")
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
+    "retained_inputs", "isolated_staging", "cargo_build", "desktop_binary",
+    "native_window_1", "native_window_2", "native_engine_1", "native_engine_2",
+    "native_exit_1", "native_exit_2", "native_engine_settled_1", "native_engine_settled_2",
+    "native_persistence_1", "native_persistence_2", "owner_ui_1", "owner_ui_2",
     "dependency_check", "existing_dependencies_consistent", "freeze", "retained_executable",
     "source_and_binary_unchanged", "original_source_unchanged", "fresh_catalogue",
     "persisted_catalogue", "synthetic_import_profile", "authenticated_health_1",
@@ -26,13 +30,13 @@ DETAIL_CODES = {
     "Could not process dataset: Dataset publication bytes changed": "DATASET_PUBLICATION_BYTES_CHANGED",
     "Could not process dataset: Dataset publication digest mismatch": "DATASET_PUBLICATION_DIGEST_MISMATCH",
 }
-STAGES = {"admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
+STAGES = {"retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
-FAILURES = {"HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+FAILURES = {"CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
-SCOPES = {"SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+SCOPES = {"LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
           "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
 
 def integer(x):
@@ -45,7 +49,7 @@ def project(raw, run):
     diag.need(isinstance(raw.get("sourceHead"), str) and HEAD.fullmatch(raw["sourceHead"]), "SUMMARY_HEAD")
     result = {"schema": 1, "run": run, "scope": raw["scope"], "sourceHead": raw["sourceHead"],
               "status": raw["status"], "checks": {}}
-    for key in ("durationMs", "importHttpStatus"):
+    for key in ("durationMs", "importHttpStatus", "cargoExitCode"):
         if integer(raw.get(key)):
             result[key] = raw[key]
     for key in ("nativeDesktopVerified", "releaseQualified", "sourceAndBinaryUnchanged"):
