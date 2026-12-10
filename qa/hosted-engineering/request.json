@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-06",
-  "before": "3299f4ced07ba08cb0533bdfada2990bd7eb5dea",
+  "operation": "P4-D1-RAPID-WINDOWS-07",
+  "before": "e646cd4380962bcc609e754417e9851c752cbe4c",
   "candidate": "b3f2b2ccafd5ceb534117c2e381288e6aaa68b86",
   "tree": "aabba8beb39ab8e3c3af57328361dccc72dbd709",
-  "scope": "synthetic NTFS hard-link handoff only; no component build, model acquisition, GUI or inference",
+  "scope": "verified synthetic handoff preflight, unpackaged release build and native synthetic analytics import/reopen; packaging-only Qwen3; no inference or fitting",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "f1194237cd635fb894bac149560ca745e3c7c3b2",
     "qa/p4_production_kit/rapid_desktop_smoke.ps1": "dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8",
@@ -14,6 +14,6 @@
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9"
   },
-  "timeout_minutes": 5,
-  "mode": "handoff-probe"
+  "timeout_minutes": 240,
+  "mode": "integrated"
 }
