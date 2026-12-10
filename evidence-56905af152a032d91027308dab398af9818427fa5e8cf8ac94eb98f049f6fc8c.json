@@ -1,0 +1,34 @@
+{
+  "binaryBytes": 13234688,
+  "binarySha256": "8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998",
+  "checks": {
+    "application_events_read": true,
+    "build_log_finished": true,
+    "desktop_retained": true,
+    "engine_identity": true,
+    "prior_summary_present": false,
+    "session_log_retained": true,
+    "source_unchanged": true,
+    "system_events_read": true
+  },
+  "durationMs": 1171,
+  "incidentSignals": {
+    "application_events_read": true,
+    "display_driver_reset": false,
+    "hardware_error": false,
+    "pilotodin_application_error": false,
+    "pilotodin_application_hang": false,
+    "resource_exhaustion": false,
+    "system_events_read": true,
+    "unexpected_restart": false,
+    "webview_application_error": false,
+    "webview_application_hang": false
+  },
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "diagnostics/native-incident-001",
+  "schema": 1,
+  "scope": "LOCAL_NATIVE_INTERRUPTION_INSPECTION",
+  "sourceHead": "3ff5f15428480c3a65883b655951776b99f0b006",
+  "status": "PASS"
+}
