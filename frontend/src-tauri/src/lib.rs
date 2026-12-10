@@ -140,6 +140,21 @@ fn consume_native_close_ticket(pending: &mut Option<String>, provided: &str) -> 
 }
 
 #[tauri::command]
+fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
+    if window.label() != "main" { return Err("Unexpected desktop window".into()); }
+    // Fixed, non-sensitive milestone markers only on the isolated witness.
+    if window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev" {
+        match stage.as_str() {
+            "starting" | "startup_close_ready" | "engine_health_ready" |
+            "startup_failed" | "workspace_handoff" | "workspace_close_ready" =>
+                eprintln!("RAPID_BOOT_STAGE {}", stage),
+            _ => return Err("Unexpected boot stage".into()),
+        }
+    }
+    Ok(())
+}
+
+#[tauri::command]
 async fn resolve_native_close_request(
     window: tauri::WebviewWindow,
     state: State<'_, NativeCloseState>,
@@ -1574,6 +1589,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
+            record_native_boot_stage,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])
@@ -1589,18 +1605,22 @@ pub fn run() {
                         eprintln!("Native close blocked: state unavailable");
                         return;
                     };
-                    if guard.is_some() { return; } // Prevent duplicate prompts.
-                    let token = uuid::Uuid::new_v4().simple().to_string();
-                    *guard = Some(token.clone());
-                    token
+                    // Re-deliver the SAME outstanding ticket on another OS close.
+                    // A missed event during startup must not permanently trap
+                    // the window. JS deduplicates in-flight confirmations;
+                    // Rust still consumes only the exact one-use ticket.
+                    if let Some(token) = guard.as_ref() {
+                        token.clone()
+                    } else {
+                        let token = uuid::Uuid::new_v4().simple().to_string();
+                        *guard = Some(token.clone());
+                        token
+                    }
                 };
                 if let Err(error) = window.emit(
                     "pilotodin:native-close-requested",
                     NativeCloseRequest { token: token.clone() }
                 ) {
-                    if let Ok(mut guard) = state.pending.lock() {
-                        if guard.as_deref() == Some(token.as_str()) { *guard = None; }
-                    }
                     eprintln!("Native close blocked: could not dispatch request: {error}");
                 }
             }

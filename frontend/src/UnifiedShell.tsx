@@ -24,7 +24,7 @@ import {hasUnsavedWorkspaceDraftForUnload,isEditableDockInput,needsDockInputDisc
 import {isDesktop,isNativeA4SmokeMode} from './desktopBootstrap';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
-import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest} from './nativeCloseConsent';
+import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery} from './nativeCloseConsent';
 import type {NativeCloseRequest} from './nativeCloseConsent';
 import {planExternalRouteActivation} from './externalRouteActivationGuard';
 import {needsPrimaryStudioExitApproval} from './primaryStudioExitGuard';
@@ -477,6 +477,7 @@ export function UnifiedShell(){
  // Keep the latest project/form context without reinstalling the listener on
  // each edit. A failed/missing JS listener cannot bypass Rust's native veto.
  const [nativeCloseRegistered,setNativeCloseRegistered]=useState(false);
+ const nativeCloseDelivery=useRef(createNativeCloseDelivery());
  const nativeCloseContext=useRef({projectId,workspaceReady,active,secondary:dock.secondary});
  nativeCloseContext.current={projectId,workspaceReady,active,secondary:dock.secondary};
  useEffect(()=>{
@@ -484,12 +485,12 @@ export function UnifiedShell(){
   let disposed=false;
   let unlisten:(()=>void)|undefined;
   void listen<NativeCloseRequest>(NATIVE_CLOSE_EVENT,({payload})=>{
-   void resolveNativeCloseRequest(payload,()=>{
+   void nativeCloseDelivery.current(payload,()=>resolveNativeCloseRequest(payload,()=>{
     const state=nativeCloseContext.current;
     return hasUnsavedWorkspaceDraftForUnload(state.projectId,state.workspaceReady,
      state.active,editedPrimary.current,editedDock.current,state.secondary);
    },(_message,token)=>invoke<boolean>('confirm_native_close',{token}),
-   (token,approve)=>invoke<void>('resolve_native_close_request',{token,approve}))
+   (token,approve)=>invoke<void>('resolve_native_close_request',{token,approve})))
    .catch(error=>{
     console.error('[PilotODIN native close] confirmation or resolution failed',error);
     setWarning('Native close confirmation could not be completed. Your workspace remains open.');
@@ -498,6 +499,7 @@ export function UnifiedShell(){
    if(disposed)stop();
    else {
     unlisten=stop;
+    void invoke<void>('record_native_boot_stage',{stage:'workspace_close_ready'}).catch(()=>{});
     if(isNativeA4SmokeMode())setNativeCloseRegistered(true);
     // No-CDP QA-only observation after actual Tauri listener registration.
     // Normal development and production omit this Vite flag entirely.
