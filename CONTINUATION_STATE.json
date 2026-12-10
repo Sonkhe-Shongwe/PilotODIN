@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "fab89779bbbb3db1c525534a3d49b244b59932d4",
+    "parent_sha": "7a256cf8dc9d7f086fb24e5772232c3b79c50cea",
     "state": "RECONCILED",
-    "scope": "Local frontend 001 pass reconciled; retained frozen development engine build and smoke prepared."
+    "scope": "Owner-reported packaged-002 compilation pass, import 422 fail; exact retained executable fresh diagnostic prepared."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Local source engine and retained frontend passed; frozen engine and actual native startup remain unresolved.",
-    "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Owner invokes retained local development packaged engine build/synthetic smoke at exact checkpoint using existing complete builder only; reconcile summary before native integration. Retain frontend-001 and engine-002.",
+    "blocker": "Frozen executable built; first synthetic import returned HTTP 422. Exact response detail and full prior settlement not yet observed.",
+    "next_action_kind": "OWNER_LOCAL_FROZEN_IMPORT_DIAGNOSTIC",
+    "next_action": "Owner invokes fresh synthetic retained packaged-002 diagnostic only after prior summary settlement and exact binary hash validation; capture HTTP detail, correct causal defect, retain frontend-001 and engine-002.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3519,6 +3519,18 @@
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
         "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
       }
+    },
+    "local_frozen_import": {
+      "status": "OWNER_REPORTED_BUILD_PASS_IMPORT_FAIL",
+      "source_head": "7a256cf8dc9d7f086fb24e5772232c3b79c50cea",
+      "artifact": ".pilotodin-local/engine/packaged-002/dist/pilotodin-engine.exe",
+      "bytes": 109039053,
+      "sha256": "47b7a73d56fe2eb8cabd6b66dc10988387d6e2df72965190efd7771c9c1560b0",
+      "duration_ms": 161750,
+      "failure": "HTTP_STATUS_422",
+      "settlement": "NOT_VISIBLE",
+      "next": "FRESH_SYNTHETIC_EXACT_BINARY_DIAGNOSTIC_OWNER_INVOKED",
+      "formal_credit": 0
     }
   },
   "operation": {
