@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "7410f2237b87767b57b1d103e875e6943bd619a1",
+    "parent_sha": "fab89779bbbb3db1c525534a3d49b244b59932d4",
     "state": "RECONCILED",
-    "scope": "Local engine 002 owner-observed pass; retained actual frontend build prepared."
+    "scope": "Local frontend 001 pass reconciled; retained frozen development engine build and smoke prepared."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Local source engine import/profile/reopen and graceful close passed; packaged engine and native frontend startup unresolved.",
+    "blocker": "Local source engine and retained frontend passed; frozen engine and actual native startup remain unresolved.",
     "next_action_kind": "RECONCILE_HOSTED_ACTIVATION",
-    "next_action": "Owner executes actual retained release frontend build from exact checkpoint, existing locked metadata only; reconcile summary then prepare isolated native startup integration. No old binary launch or engine diagnostic replay.",
+    "next_action": "Owner invokes retained local development packaged engine build/synthetic smoke at exact checkpoint using existing complete builder only; reconcile summary before native integration. Retain frontend-001 and engine-002.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -438,7 +438,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "26a745c23d80d4b552c730eadb0ad6929b2a0113"
+        "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3517,7 +3517,7 @@
       "status": "NATIVE_STARTUP_VERIFIED_FRONTEND_READINESS_UNRESOLVED",
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "26a745c23d80d4b552c730eadb0ad6929b2a0113"
+        "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
       }
     }
   },
@@ -3538,7 +3538,7 @@
     "no_replay": true,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "26a745c23d80d4b552c730eadb0ad6929b2a0113"
+      "blob_sha": "f96a6cc2f7019be7bac7960bf983ad82018f5cdf"
     },
     "prior_operation": {
       "commit": "2604fc8cdfc8edb9813dd63dfd0c64438e146f9b",

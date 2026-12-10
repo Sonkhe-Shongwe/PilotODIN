@@ -67,7 +67,7 @@ def profile_ok(profile):
          and profile["missing_cells"] == 0, "PROFILE_MISMATCH")
 
 
-def session(folder, home, python, source, number, project_id=None):
+def session(folder, home, python, source, number, project_id=None, *, frozen=None):
     global STAGE
     STAGE = "engine_start_" + str(number)
     with socket.socket() as sock:
@@ -86,13 +86,14 @@ def session(folder, home, python, source, number, project_id=None):
     launch = "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_module('backend.desktop_runner',run_name='__main__')"
     with (folder / ("engine-%d.stdout.log" % number)).open("xb") as out, \
          (folder / ("engine-%d.stderr.log" % number)).open("xb") as err:
-        proc = subprocess.Popen([str(python), "-I", "-B", "-u", "-c", launch, str(ROOT)],
+        argv = [str(frozen)] if frozen is not None else [str(python), "-I", "-B", "-u", "-c", launch, str(ROOT)]
+        proc = subprocess.Popen(argv,
                                 cwd=home, env=env, stdin=subprocess.PIPE, stdout=out, stderr=err)
         ready_at = time.monotonic()
         try:
             STAGE = "health_" + str(number)
             headers = {"X-PilotODIN-Session": token, "Origin": "http://tauri.localhost"}
-            deadline = ready_at + 60
+            deadline = ready_at + (120 if frozen is not None else 60)
             while True:
                 need(proc.poll() is None, "ENGINE_EXIT_" + str(proc.returncode))
                 try:
@@ -149,7 +150,7 @@ def session(folder, home, python, source, number, project_id=None):
                 finally:
                     proc.stdin.close()
                 try:
-                    proc.wait(timeout=20)
+                    proc.wait(timeout=40 if frozen is not None else 20)
                 except subprocess.TimeoutExpired:
                     mark("engine_exit_" + str(number), {"settled": False, "pid": proc.pid})
                     raise RuntimeError("ENGINE_SHUTDOWN_UNSETTLED")
