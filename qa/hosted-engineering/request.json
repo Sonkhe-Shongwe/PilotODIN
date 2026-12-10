@@ -1,44 +1,15 @@
 {
-  "operation": "P4-D1-PILLOW-RAQM-INSPECTOR-01",
-  "status": "PROPOSED_UNISSUED",
-  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "control_parent": "8da75b54de1e40f7f8cc6d948d57f60c9ee7c2df",
-  "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
-  "inputs": {
-    "build.py": "74132571493b2b3d424e32f170921718c7d9b533",
-    "controller.py": "2c32f157405f366c964766a2b399c9abc92880fd",
-    "inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
-    "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
-    "portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
-    "diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
-    "diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c"
-  },
+  "operation": "P4-D1-GIT-CLEANUP-ISOLATED-01",
+  "scope": "One isolated synthetic local Git cleanup test. No network commands, dependency acquisition, build, owner device or product changes. Custom Pillow route remains parked.",
+  "script_blob": "a7af2f339e53e18e2a46c546b3b1d75d29dededb",
+  "script_sha256": "06f6b840d8577639940cfde7d49f8c9cc2e1d6219eb3fe409b486ded1384a277",
+  "control_parent": "b7208d3a5b1083eb0b3bbfa4663c86e7c44ae40a",
   "limits": {
-    "standard_runner": "windows-2022",
+    "runner": "windows-2022",
     "jobs": 1,
-    "job_minutes": 85,
-    "controller_seconds": 4500,
-    "native_build_seconds": 3240,
-    "outer_build_seconds": 3300,
-    "direct_downloads": 7,
-    "max_direct_gets": 8,
-    "expected_direct_bytes": 10257846,
-    "git_fetches": 3,
-    "cache": false,
+    "minutes": 5,
     "uploads": 0,
     "retries": 0
   },
-  "scope": "One final distinct evidence-supported inspector correction after successful native build/repair; exact same private acquisition/build/inspection inputs and limits. No replay, no changed build or feature requirements, no distribution, production cutover, ReportLab acquisition or product launch. Separate exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
-  "correction": {
-    "prior_run": 48489655897,
-    "prior_job": 148957137269,
-    "prior_candidate": "8da75b54de1e40f7f8cc6d948d57f60c9ee7c2df",
-    "scope": "Native build/repair and hash-locked install passed; inspection failed on BASIC default font with direction. Reuse same embedded font via explicit RAQM font_variant and reject fallback. All other inspection and build checks retained. Local existing Pillow12.3.0/RAQM0.10.5 focused tests 7/7; exact upstream ImageFont.py blob 4ba2fc67806866a6ed98be264999e47883e01f3e. No actual Windows inspection pass yet.",
-    "offline_checks": [
-      7,
-      7
-    ],
-    "no_new_font_acquisition": true,
-    "stop_rule": "One final bounded run only; if any further failure, reconcile and park custom route pending owner-level dependency decision, no automatic retry."
-  }
+  "expected": "15 named Windows checks and WINDOWS_PASS; otherwise stop."
 }
