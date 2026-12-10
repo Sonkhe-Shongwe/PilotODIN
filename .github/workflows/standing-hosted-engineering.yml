@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
-      - name: Build corrected analytics-only desktop and verify startup and close
+      - name: Verify rendered Home hit target, trusted click and native shutdown
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'

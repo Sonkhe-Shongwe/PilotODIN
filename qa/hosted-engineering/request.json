@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-12",
-  "before": "132cc57a5d96eca3c5b55a183383417c129869bf",
-  "candidate": "811a33ec68aa77adebb8d7e3e39639d995a15c6b",
-  "tree": "cf9f398ed12613350397c2b7c36c658c22ed983b",
-  "scope": "corrected exact frontend/Rust startup-close lifecycle, targeted consent tests and boot marker observation, native minimize/restore, physical click if available, independent close and exact-path engine settlement; no model or installer",
+  "operation": "P4-D1-RAPID-WINDOWS-13",
+  "before": "a5bf77f07024124da698b821fbaf2844e7ef32df",
+  "candidate": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
+  "tree": "8b2da7590bbd5416538d4aecebf98ba644587538",
+  "scope": "pending-ticket fallback and isolated DOM hit target/physical click, importer visibility, exact close trace and bounded owned shutdown; frontend checks before engine build; no import data, inference, model, installer",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "85bad24f771841bb554f2b92c73349515c9e72d0",
+    "qa/p4_production_kit/rapid_windows_binding.py": "f6f2cabee1d02e97c46ee1022bf1b85749feab48",
     "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "841947a8ce5826ab5d09e4c2eafb97485fcbab22",
+    "qa/p4_production_kit/assembly_frontend.py": "fe038e6b854b55bc12cc2fb2da93b07259583114",
     "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "26c647b7ab01be9f6cbfa87961992ba602b337a0",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "b638fd5daf14113fbdf31d0ee9137a26f722264e"
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "a58a28337f202f2e526b72f5502a41880ff8b623"
   },
   "timeout_minutes": 240,
   "mode": "integrated"
