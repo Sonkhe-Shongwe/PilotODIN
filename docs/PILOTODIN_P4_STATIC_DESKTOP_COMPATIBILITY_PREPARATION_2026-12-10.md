@@ -1,0 +1,30 @@
+# P4 07.1 | Owner-approved static desktop compatibility source preparation
+
+10 December 2026 SAST. Verified starting HEAD 61504c34f6a88c660fd373c3d2ec42756d5cef42, state 47fafc66812b21414714f960941bd2d88d9cfd79, integrated product 88d5f01c278aac7267b8e5b4e8b918787c7c9cbe. No pending runs/operations; previous outcome reconciled. Existing 195 detached records and uninspected owner-local custody preserved.
+
+Owner instruction (verbatim): "Approve the narrow packaging-only exception for the existing Qwen3 1.7B model and hardened static b12864 runtime. Authorise consolidated desktop compatibility implementation, source testing and assembly preparation within existing R0 constraints. Keep model-quality experiments parked and preserve separate restricted execution, promotion, installer and release approval boundaries. Proceed immediately."
+
+This grants packaging-only compatibility source preparation/testing for the existing Qwen3 1.7B model and static b12864, not model quality, acquisition, native execution, security/OS changes, promotion, installer, owner-device, phase advance or release. Qwen06/M01 stay parked outside this specific exception. Public-only R0 route remains.
+
+## Actual detached implementation
+
+[Candidate a9b3877ab12b7cf4da78ae996a650249bc27a5f1](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/a9b3877ab12b7cf4da78ae996a650249bc27a5f1), tree 537f4412605092ea9ad54f410adfe220b46e42e2, parent 61504c34f6a88c660fd373c3d2ec42756d5cef42. Exact seven-path diff independently verified; all seven content readbacks matched. No workflow changes, no live product promotion. Source changes:
+- `desktop/verify_inference_assets.py` — `0d69a8da989f720e845aa7c4dfcbdcb234d87988`
+- `frontend/src-tauri/src/lib.rs` — `c32a9b9425c74805c54d4614f2961584f13ea26a`
+- `frontend/src-tauri/src/resource_desktop.rs` — `1781bdba3fca3b568a70f11703e9af7643f4952b`
+- `frontend/src-tauri/tauri.conf.json` — `d2d75c7c55ebe3fed386c46ba3d7e298acd5c052`
+- `desktop/static_inference_profile.py` — `e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb`
+- `tests/test_static_inference_profile.py` — `e25224630a00996bc254b6b9e055175d5ddd514e`
+- `qa/p4_production_kit/static_assembly.PROPOSED.json` — `772ccacb6469a663d1470d8f5974fd9076d90061`
+
+Explicit static v2 manifest pins existing model size and digest and requires empty private DLL inventory; static staging rejects any llama-runtime directory rather than inventing a dummy. Legacy v1 Python candidate validation retains nonempty DLL inventory. Both existing Rust launch paths share profile selection; static path uses the existing owned inference scratch cwd and empty child PATH, not ambient PATH injection; legacy behavior retained. Candidate Tauri resource mapping removes only the private runtime directory; original production identifier, two sidecars, real model/manifest/notices, offline WebView mode and installer guard retained. Model hash/lazy startup, alias, auth, resource limits and lifecycle logic remain. The inactive resource-driver selection was not enabled. Native runtime loader behavior/CLI compatibility, exact runtime hash and operation-time imports still require actual separately authorised validation; new manifest does not authenticate the server by itself. A detached source candidate is not permission to bypass C5 build/admission guards.
+
+## Actual verification, limitations
+
+Local Python 3.13.5 standard-library unittest, inert metadata only: `python -m unittest discover -s tests -v` returned exit 0; 4/4 methods PASS (exact profile, unknown profiles, empty DLL inventory, pinned size/digest), positive plus nine negative subcases. Exact tested helper/test git blob identities independently matched candidate e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb and e25224630a00996bc254b6b9e055175d5ddd514e. No actual GGUF or PE opened. Connector checked exact preimages, source edits, candidate diff and JSON resource configuration; production acquisition guard c2120f0da33bf2501a4dd39e923496ac33ed81c6, sidecar guard de8e804ac6ef56f7c26341847990d8e13d046ba4, installer guard d56e462d509d6a143315fd8fcb20e792cd6d735a and build-input policy 4199163f024864b4507c9f04133e7b08751bdefe retained. Container GitHub DNS unavailable; full Python verifier regression and Rust compilation/tests not run. Initial in-memory transformation stopped on nonunique alternate launcher match before writes; corrected unique per-file match, no run/replay or lost state. Full repository validator not executed; connector structural/score/reference checks and expected-HEAD publication/readback. No native launch/acquisition or paid resources.
+
+## Assembly preparation and remaining dependency
+
+Detached proposed assembly sequence at candidate qa/p4_production_kit/static_assembly.PROPOSED.json (above exact blob), not executable authority or full admitted kit. Reuse successful engine run 48518058176 and frontend run 48526124372, not isolated repeats. Prepare single same-job exact consolidated controller/manifest and bounds from existing recipes; current native locked Rust/MSVC/SDK/crates, source/model exact applicable notices and real body, fresh hardened static build PE/import/flag closure, release frontend and engine dynamic lock handoff, real production-profile compile and evidence still require concrete binding. Prior runtime run 48064953206 only version/missing-model, no retained binary or model-backed service. No dummy assets or old binary hashes as fresh expected identity. Next action is ordinary bounded controller/input preparation under this approval, followed by exact restricted execution approval only once materially ready; no new owner decision on packaging compatibility required. 06 exhausted, 08 parked; preserve PFC-D, original incident and all original acceptance boundaries.
+
+P4 package07/12 previous/current0/5 (0%), passed2/12 (16.7%), excepted0; official14/20(70%) unchanged, source15/17(88.2%) unchanged, D0/2. New/reopened formal/source/package IDs none. Maximum immediate official credit0. Product source not promoted; one new detached candidate, total196. R0 target, billing uninspected. No installer/release or phase advance.
