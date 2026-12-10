@@ -11,7 +11,7 @@ import rapid_local_engine_diagnostic as diag
 
 REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
 REF = "refs/heads/qa/local-evidence"
-RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat)|desktop/(?:frontend|native))-[0-9]{3,6}")
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|doctor)|desktop/(?:frontend|native))-[0-9]{3,6}")
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
@@ -36,7 +36,7 @@ STAGES = {"toolchain_admission", "retained_inputs", "desktop_staging", "cargo_bu
 FAILURES = {"RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
-SCOPES = {"LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+SCOPES = {"LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
           "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
 
 def integer(x):
@@ -78,6 +78,22 @@ def project(raw, run):
         codes = raw.get("rustErrorCodes")
         if isinstance(codes, list):
             result["rustErrorCodes"] = [x for x in codes[:10] if isinstance(x, str) and re.fullmatch(r"E[0-9]{4}", x)]
+    if raw["scope"] == "LOCAL_BUILD_DOCTOR_OFFLINE":
+        from rapid_build_doctor import CHECKS as doctor_checks, packages, safe_diagnostic, TC
+        if raw.get("rustToolchain") == TC:
+            result["rustToolchain"] = TC
+        allowed_labels = {"prior_cargo", "cargo-version", "rustc-version", "cargo_metadata",
+                          "minimal_default", "minimal_explicit", "minimal_default-execute",
+                          "minimal_explicit-execute"}
+        source = raw.get("doctorDiagnostics", {})
+        if isinstance(source, dict):
+            public = packages()
+            result["doctorDiagnostics"] = {k: safe_diagnostic(v, public) for k,v in source.items()
+                                           if k in allowed_labels}
+        for k in doctor_checks:
+            value = raw.get("checks", {}).get(k)
+            if type(value) is bool:
+                result["checks"][k] = value
     manifest = raw.get("frontendManifestSha256")
     if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP" and isinstance(manifest, str) and HEX.fullmatch(manifest):
         result["frontendManifestSha256"] = manifest
