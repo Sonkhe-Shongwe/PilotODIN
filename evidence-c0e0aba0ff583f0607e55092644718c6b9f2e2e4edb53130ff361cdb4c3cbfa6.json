@@ -1,0 +1,26 @@
+{
+  "binarySha256": "47b7a73d56fe2eb8cabd6b66dc10988387d6e2df72965190efd7771c9c1560b0",
+  "checks": {
+    "authenticated_health_1": {
+      "readyMs": 5750
+    },
+    "desktop_auth_and_cors_1": true,
+    "engine_exit_1": {
+      "exitCode": 0,
+      "settled": true
+    },
+    "fresh_catalogue": true
+  },
+  "durationMs": 7469,
+  "failure": "HTTP_STATUS_422",
+  "failureStage": "import",
+  "importDetailCode": "DATASET_PUBLICATION_IDENTITY_CHANGED",
+  "importHttpStatus": 422,
+  "nativeDesktopVerified": false,
+  "run": "diagnostics/frozen-import-001",
+  "schema": 1,
+  "scope": "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC",
+  "sourceAndBinaryUnchanged": true,
+  "sourceHead": "2bff6b3c33965beb30178ae7754641312cbc56c5",
+  "status": "FAIL"
+}
