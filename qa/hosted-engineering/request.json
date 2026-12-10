@@ -1,13 +1,13 @@
 {
-  "operation": "P4-D1-PILLOW-SOURCE-GUARD-01",
+  "operation": "P4-D1-PILLOW-RAQM-INSPECTOR-01",
   "status": "PROPOSED_UNISSUED",
   "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "control_parent": "d06b1119b846afbfc135c08f052b8378394dbe27",
+  "control_parent": "8da75b54de1e40f7f8cc6d948d57f60c9ee7c2df",
   "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
   "inputs": {
     "build.py": "74132571493b2b3d424e32f170921718c7d9b533",
-    "controller.py": "514338f6df210635660313aca8f83f3787f1785a",
-    "inspect_wheel.py": "4e64889e69f7e8051db17803e6fa6dac8876d9cb",
+    "controller.py": "2c32f157405f366c964766a2b399c9abc92880fd",
+    "inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
     "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
     "portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
     "diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
@@ -28,19 +28,17 @@
     "uploads": 0,
     "retries": 0
   },
-  "scope": "One distinct evidence-supported OpenJPEG source-verifier correction, same private corrected Pillow acquisition/build/inspection stages and exact input/time limits; no replay, no relaxation of byte identity. No distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
+  "scope": "One final distinct evidence-supported inspector correction after successful native build/repair; exact same private acquisition/build/inspection inputs and limits. No replay, no changed build or feature requirements, no distribution, production cutover, ReportLab acquisition or product launch. Separate exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
   "correction": {
-    "prior_run": 48459410655,
-    "prior_job": 148855680006,
-    "prior_candidate": "d06b1119b846afbfc135c08f052b8378394dbe27",
-    "scope": "Exact upstream postimage byte equality and reproduced missing-Git refusal; replace precompile external Git hash with built-in CMake raw size/SHA256, retain independent post-build Git blob check and all diagnostics. Actual hosted cause remains unconfirmed. No new source/patch or acceptance changes.",
-    "guard_blob": "a4cc205e5eb8584301928a211e745702e9d6b4e3",
+    "prior_run": 48489655897,
+    "prior_job": 148957137269,
+    "prior_candidate": "8da75b54de1e40f7f8cc6d948d57f60c9ee7c2df",
+    "scope": "Native build/repair and hash-locked install passed; inspection failed on BASIC default font with direction. Reuse same embedded font via explicit RAQM font_variant and reject fallback. All other inspection and build checks retained. Local existing Pillow12.3.0/RAQM0.10.5 focused tests 7/7; exact upstream ImageFont.py blob 4ba2fc67806866a6ed98be264999e47883e01f3e. No actual Windows inspection pass yet.",
     "offline_checks": [
-      10,
-      10
+      7,
+      7
     ],
-    "source_bytes": 514780,
-    "source_sha256": "3d620476b17cb0a16ef8fab769ed4024eed3212109ad06a2aef8134d279a4e49",
-    "source_git_blob": "ad76aca7da90dc9ddd8e106918d15ad4d6b57210"
+    "no_new_font_acquisition": true,
+    "stop_rule": "One final bounded run only; if any further failure, reconcile and park custom route pending owner-level dependency decision, no automatic retry."
   }
 }

@@ -11,22 +11,22 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'd06b1119b846afbfc135c08f052b8378394dbe27' && github.event.after == github.sha &&
+          github.event.before == '8da75b54de1e40f7f8cc6d948d57f60c9ee7c2df' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): correct OpenJPEG source guard [P4-D1-PILLOW-SOURCE-GUARD-01]' && github.run_attempt == 1 }}
+          github.event.head_commit.message == 'ci(p4): correct RAQM inspector layout [P4-D1-PILLOW-RAQM-INSPECTOR-01]' && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 85
     steps:
       - name: Exact private corrected dependency build
         shell: pwsh
         env:
-          PILLOW_OPERATION: P4-D1-PILLOW-SOURCE-GUARD-01
+          PILLOW_OPERATION: P4-D1-PILLOW-RAQM-INSPECTOR-01
         run: |
           $ErrorActionPreference = 'Stop'
           $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PILLOW-SOURCE-GUARD-01-control'
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-PILLOW-RAQM-INSPECTOR-01-control'
           if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
@@ -44,10 +44,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
           if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
           $pins = @{
-            'qa/hosted-engineering/request.json' = 'c6d031ccaeca22411b1e40ffa1c5282579edb0a4'
+            'qa/hosted-engineering/request.json' = '10f7b1c25d47ffe238836c05523ce33cde13e701'
             'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
-            'qa/hosted-engineering/pillow-corrected/controller.py' = '514338f6df210635660313aca8f83f3787f1785a'
-            'qa/hosted-engineering/pillow-corrected/inspect_wheel.py' = '4e64889e69f7e8051db17803e6fa6dac8876d9cb'
+            'qa/hosted-engineering/pillow-corrected/controller.py' = '2c32f157405f366c964766a2b399c9abc92880fd'
+            'qa/hosted-engineering/pillow-corrected/inspect_wheel.py' = '1bc69cf4a79655fd03aa6eefd78da855584edaf3'
             'qa/hosted-engineering/pillow-corrected/openjpeg.diff' = '1db1164e84eba072ba9e049502cf5c54dddf7fb0'
             'qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake' = 'c605b74f17bc798baed8aa725d79df9c09b348f4'
             'qa/hosted-engineering/pillow-corrected/diagnostic_capture.py' = '5db3969c5e3d14ffc9302d760d7fafa3f21dd00d'

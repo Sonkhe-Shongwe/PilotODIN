@@ -26,7 +26,9 @@ stream.seek(0)
 with Image.open(stream) as decoded:
     need(decoded.format=="JPEG2000" and decoded.mode=="RGB" and decoded.size==(32,32) and decoded.tobytes()==pixels,"JPEG2000_ROUNDTRIP")
 canvas=Image.new("RGB",(120,32))
-ImageDraw.Draw(canvas).text((2,2),"PilotODIN",font=ImageFont.load_default(size=16),direction="ltr",fill="white")
+font=ImageFont.load_default(size=16).font_variant(layout_engine=ImageFont.Layout.RAQM)
+need(font.layout_engine==ImageFont.Layout.RAQM,"RAQM_LAYOUT_ENGINE")
+ImageDraw.Draw(canvas).text((2,2),"PilotODIN",font=font,direction="ltr",fill="white")
 need(canvas.getbbox() is not None,"RAQM_DRAW")
 root=pathlib.Path(sys.prefix).resolve()
 libs=[p for p in root.rglob("*.dll") if p.is_file()]
