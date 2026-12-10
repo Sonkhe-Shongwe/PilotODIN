@@ -1,0 +1,22 @@
+{
+  "cargoDetailCode": "UNCLASSIFIED",
+  "cargoExitCode": 101,
+  "checks": {
+    "isolated_staging": true,
+    "pinned_toolchain": true,
+    "retained_inputs": true
+  },
+  "durationMs": 2860,
+  "failure": "CARGO_BUILD_FAILED",
+  "failureStage": "cargo_build",
+  "frontendManifestSha256": "4e265689b280ce3d071e7c0efa12a3d51c8594dcbdf98868a27769fbf8dbbd94",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/native-003",
+  "rustErrorCodes": [],
+  "rustToolchain": "1.99.1-x86_64-pc-windows-msvc",
+  "schema": 1,
+  "scope": "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP",
+  "sourceHead": "30c320aa0778cfedb2f72125dfffab832cab4125",
+  "status": "FAIL"
+}
