@@ -1,0 +1,43 @@
+{
+  "binaryBytes": 109040595,
+  "binarySha256": "ef04cc4eeedb8d9dc2216d2eff13c76bc5aa95f72237fd8b15e513c0b7b089c5",
+  "checks": {
+    "authenticated_health_1": {
+      "readyMs": 8594
+    },
+    "authenticated_health_2": {
+      "readyMs": 7562
+    },
+    "dependency_check": true,
+    "desktop_auth_and_cors_1": true,
+    "desktop_auth_and_cors_2": true,
+    "engine_exit_1": {
+      "exitCode": 0,
+      "settled": true
+    },
+    "engine_exit_2": {
+      "exitCode": 0,
+      "settled": true
+    },
+    "freeze": true,
+    "fresh_catalogue": true,
+    "persisted_catalogue": true,
+    "profile_1": true,
+    "profile_2": true,
+    "retained_executable": true,
+    "source_and_binary_unchanged": true,
+    "synthetic_import_profile": {
+      "columns": 2,
+      "missing": 0,
+      "rows": 3
+    }
+  },
+  "durationMs": 175265,
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "engine/packaged-003",
+  "schema": 1,
+  "scope": "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC",
+  "sourceHead": "b2c4e57e65d5fe4dbe2b54240a9ff400acd0a5fa",
+  "status": "PASS"
+}
