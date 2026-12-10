@@ -6,9 +6,9 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-10",
-    "parent_sha": "8db62bebee5e7cb6410c9000b0828bd2831cbacb",
+    "parent_sha": "97d3f503550f5811ebf343db42799f62d25290d0",
     "state": "RECONCILED",
-    "scope": "Doctor-001 reconciled: 15/16 including both actual minimal links, only frozen Cargo metadata fails; owner-invoked locked cache provision prepared."
+    "scope": "Cargo-cache-001 PASS reconciled; one fresh isolated native build and two synthetic desktop sessions authorised, existing locked cache and retained binaries."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -399,9 +399,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Doctor reproduced frozen offline Cargo version selection failure, exact package not captured; actual Rust/MSVC link succeeds. Locked online fetch and offline metadata retest required; true manifest conflict remains possible.",
-    "next_action_kind": "OWNER_LOCAL_LOCKED_CARGO_CACHE",
-    "next_action": "Owner invokes scoped cache-only provisioning, reviews y download approval for pinned crates.io lock entries with existing Rust 1.99.1 and standard default Cargo cache; no global config, source, lockfile or toolchain change; one bounded fetch then frozen offline metadata and y evidence. No product compilation. If failure, reconcile exact log before retry or manifest changes.",
+    "blocker": "No known environment blocker remains; actual frozen full native build and isolated graphical/persistence/shutdown checks still pending.",
+    "next_action_kind": "OWNER_LOCAL_NATIVE_INTEGRATION",
+    "next_action": "Owner runs one fresh isolated native integration using verified retained frontend/engine, installed Rust1.99.1, same standard sparse Cargo cache, frozen offline release build one job. On build success, guided two synthetic UI sessions with independent process/SQLite custody checks, y-reviewed public summary. On failure, inspect classified retained evidence; no blind repeat.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3570,7 +3570,7 @@
       }
     },
     "local_native": {
-      "status": "NATIVE_003_CARGO_EXIT101_DIAGNOSTIC_REQUIRED",
+      "status": "NATIVE_004_FRESH_ATTEMPT_PREPARED_AFTER_VERIFIED_CACHE_REPAIR",
       "path": "tools/rapid_local_native_integration.py",
       "scope": "isolated staging and release shell only, guided two synthetic UI sessions, no model or installer",
       "formal_credit": 0,
@@ -3631,10 +3631,21 @@
       }
     },
     "cargo_cache": {
-      "status": "PREPARED_NOT_EXECUTED",
+      "status": "PASS_VERIFIED",
       "path": "tools/rapid_local_cargo_cache.py",
       "scope": "Existing standard Cargo cache only, one owner-y-approved locked crates.io fetch, no lock changes, offline metadata test, explicit y publication",
-      "formal_credit": 0
+      "formal_credit": 0,
+      "receipt": {
+        "commit": "abbbe0fc3ed58b5c68d0373f07f332f1bff8b762",
+        "path": "evidence-8d054022b43487a4bcc7459fe1112371010ebefb93c2b28ec7ff4a5dc8b718aa.json",
+        "source_head": "97d3f503550f5811ebf343db42799f62d25290d0",
+        "duration_ms": 42594,
+        "checks_passed": 9,
+        "checks_total": 9,
+        "offline_metadata": true,
+        "lock_unchanged": true,
+        "source_unchanged": true
+      }
     }
   },
   "operation": {

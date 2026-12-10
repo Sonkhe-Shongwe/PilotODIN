@@ -15,7 +15,7 @@ RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|d
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
-    "retained_inputs", "isolated_staging", "pinned_toolchain", "cargo_build", "desktop_binary",
+    "retained_inputs", "isolated_staging", "locked_cache_verified", "pinned_toolchain", "cargo_build", "desktop_binary",
     "native_window_1", "native_window_2", "native_engine_1", "native_engine_2",
     "native_exit_1", "native_exit_2", "native_engine_settled_1", "native_engine_settled_2",
     "native_persistence_1", "native_persistence_2", "owner_ui_1", "owner_ui_2",
@@ -33,7 +33,7 @@ DETAIL_CODES = {
 STAGES = {"doctor_receipt", "locked_registry", "staged_inputs", "standard_cache_config", "pinned_toolchain", "locked_fetch", "offline_metadata", "toolchain_admission", "retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
-FAILURES = {"DOWNLOAD_DECLINED", "CUSTOM_CARGO_CONFIG_PRESENT", "CARGO_DEPENDENCIES_UNRESOLVED", "DOCTOR_RECEIPT_IDENTITY", "CRATE_SOURCE_CHANGED", "LOCK_BLOB_CHANGED", "LOCK_REGISTRY", "STAGED_LOCK", "LOCK_CHANGED", "TOOL_IDENTITY", "TOOL_VERSION", "TOOL_PAIR", "RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+FAILURES = {"CACHE_RECEIPT_SIZE", "CACHE_RECEIPT_IDENTITY", "DOWNLOAD_DECLINED", "CUSTOM_CARGO_CONFIG_PRESENT", "CARGO_DEPENDENCIES_UNRESOLVED", "DOCTOR_RECEIPT_IDENTITY", "CRATE_SOURCE_CHANGED", "LOCK_BLOB_CHANGED", "LOCK_REGISTRY", "STAGED_LOCK", "LOCK_CHANGED", "TOOL_IDENTITY", "TOOL_VERSION", "TOOL_PAIR", "RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
 SCOPES = {"LOCAL_LOCKED_CARGO_PROVISIONING", "LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
@@ -97,6 +97,11 @@ def project(raw, run):
             value = raw.get("checks", {}).get(k)
             if type(value) is bool:
                 result["checks"][k] = value
+    if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP":
+        from rapid_build_doctor import packages, safe_diagnostic
+        source=raw.get("doctorDiagnostics",{})
+        if isinstance(source,dict) and isinstance(source.get("native_cargo"),dict):
+            result["doctorDiagnostics"]={"native_cargo":safe_diagnostic(source["native_cargo"],packages())}
     manifest = raw.get("frontendManifestSha256")
     if raw["scope"] == "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP" and isinstance(manifest, str) and HEX.fullmatch(manifest):
         result["frontendManifestSha256"] = manifest

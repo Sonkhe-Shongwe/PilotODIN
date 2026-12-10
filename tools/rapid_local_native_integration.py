@@ -121,6 +121,23 @@ def main():
         report["checks"][k]=v
         print("RAPID_NATIVE",k,json.dumps(v),flush=True)
     try:
+        cache=LOCAL/"diagnostics/cargo-cache-001"
+        plain(LOCAL/"diagnostics",True)
+        plain(cache,True)
+        cache_receipt=cache/"summary.json"
+        plain(cache_receipt,False)
+        need(cache_receipt.stat().st_size<=65536,"CACHE_RECEIPT_SIZE")
+        provision=json.loads(cache_receipt.read_text(encoding="utf-8"))
+        need(provision.get("scope")=="LOCAL_LOCKED_CARGO_PROVISIONING"
+             and provision.get("sourceHead")=="97d3f503550f5811ebf343db42799f62d25290d0"
+             and provision.get("status")=="PASS"
+             and all(provision.get("checks",{}).get(k) is True for k in
+                 ("doctor_receipt","locked_registry","staged_inputs","standard_cache_config",
+                  "pinned_toolchain","locked_fetch","offline_metadata","lock_unchanged","source_unchanged"))
+             and not diag.git("diff","--name-only",provision["sourceHead"],args.expected_head,"--",
+                              "frontend/src-tauri","third_party/tauri-plugin-shell-2.6.0"),
+             "CACHE_RECEIPT_IDENTITY")
+        mark("locked_cache_verified")
         front=LOCAL/"desktop/frontend-001"
         engine=LOCAL/"engine/packaged-003"
         for p in (front,front/"dist",engine,engine/"dist"):
@@ -206,7 +223,8 @@ def main():
         env={k:v for k,v in os.environ.items() if not k.upper().startswith(
              ("PILOTODIN_","TAURI_","WEBVIEW2_","RUSTFLAGS","CARGO_","RUSTC_","PYTHON","OPENAI_","ANTHROPIC_"))}
         env.update(TEMP=str(scratch),TMP=str(scratch),TMPDIR=str(scratch),
-                   CARGO_TARGET_DIR=str(target),CARGO_NET_OFFLINE="true",CARGO_BUILD_JOBS="1")
+                   CARGO_TARGET_DIR=str(target),CARGO_NET_OFFLINE="true",CARGO_BUILD_JOBS="1",
+                   CARGO_HOME=str(Path.home()/".cargo"),CARGO_REGISTRIES_CRATES_IO_PROTOCOL="sparse")
         stage="toolchain_admission"
         # The installed stable default fails to resolve cargo/rustc. Use the
         # independently owner-demonstrated version without modifying rustup.
@@ -247,7 +265,10 @@ def main():
             # Raw compiler lines can contain paths and remain local.
             with (work/"cargo-build.log").open("rb") as log:
                 log.seek(max(0,(work/"cargo-build.log").stat().st_size-131072))
-                tail=log.read(131072).decode("utf-8",errors="replace").lower()
+                raw_tail=log.read(131072).decode("utf-8",errors="replace")
+                tail=raw_tail.lower()
+            from rapid_build_doctor import classify, packages
+            report["doctorDiagnostics"]={"native_cargo":classify(raw_tail,packages())}
             rules=(
                 ("not applicable to the", "RUSTUP_COMPONENT_UNAVAILABLE"),
                 ("no matching package named", "OFFLINE_PACKAGE_UNAVAILABLE"),
