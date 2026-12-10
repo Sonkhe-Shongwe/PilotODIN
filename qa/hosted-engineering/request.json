@@ -1,20 +1,13 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-15",
-  "before": "104910d7b57be2be3b35abaf241d8ce2afc2a17a",
-  "candidate": "ef916f24167b65c39ee34efb1ee81b31a5523446",
-  "tree": "89fadf99594b541f6f55307f624348e417107b1d",
-  "scope": "Correct target-specific fresh native geometry and initial import routing; actual isolated Windows synthetic CSV import, rendered profile, close/reopen and exact-path settlement; no inference, installer or owner-device launch",
+  "operation": "P4-D1-RAPID-WINDOWS-16",
+  "before": "e80b3d168f4fd624835aeeb08945c840c4da2749",
+  "candidate": "17b8707797bc4c5ce52f19f0566df2ce6758588e",
+  "tree": "d50aefed27a70ffe5f397ed87ba6f8aa1747c4a2",
+  "scope": "Focused WebView fixture: explicit owned HWND, compare PowerShell out-struct and native C# dimensions, trusted Home/file/Analyse, minimize/restore and normal close; no product build",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "f6cabc3212efdc1ad8e3eb4e43fbf3d718fd2b52",
-    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "f97a61941b1038ea7666f532e95815d1a1d2009d",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "6bc89d25f03a9c75ce2a894eecce49f53a4fd588",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "dc95ad734eaf6cd04d1c5ba76347d8e5d83e10ea"
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "338f60bfea54727bd38e17563592d1d56094d2c4"
   },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "timeout_minutes": 5,
+  "mode": "focused-webview"
 }
