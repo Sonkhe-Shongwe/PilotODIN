@@ -101,7 +101,7 @@ class Binding:
         require(not self.run([GIT, "-C", candidate, "status", "--porcelain"]), "CANDIDATE_DIRTY")
         free = shutil.disk_usage(self.runner).free
         require(free >= 10 * 1024**3, "DISK_SPACE")
-        emit("HOST", image=self.env.get("ImageVersion"), disk_free=free, python=sys.version.split()[0],
+        emit("HOST", image=self.env.get("IMAGEVERSION"), disk_free=free, python=sys.version.split()[0],
              candidate=head)
 
     def download(self, url, path, maximum, seconds):
@@ -127,7 +127,7 @@ class Binding:
         require("host: " + TARGET in version, "RUST_HOST")
         target_lib = Path(self.run([self.rustc, "--print", "target-libdir", "--target", TARGET]))
         require(target_lib.is_dir() and any(target_lib.glob("libstd-*.rlib")), "RUST_TARGET")
-        vswhere = Path(self.env["ProgramFiles(x86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
+        vswhere = Path(self.env["PROGRAMFILES(X86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
         require(vswhere.is_file(), "VSWHERE")
         vs = Path(self.run([vswhere, "-latest", "-version", "[17.0,18.0)",
                             "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
@@ -135,7 +135,7 @@ class Binding:
         require(vs.is_dir(), "VS_INSTALLATION")
         vctools = (vs / "VC/Auxiliary/Build/Microsoft.VCToolsVersion.default.txt").read_text().strip()
         vc = vs / "VC/Tools/MSVC" / vctools
-        sdk = Path(self.env["ProgramFiles(x86)"]) / "Windows Kits/10"
+        sdk = Path(self.env["PROGRAMFILES(X86)"]) / "Windows Kits/10"
         sdks = sorted((p for p in (sdk / "Lib").iterdir()
                        if (p / "um/x64/kernel32.lib").is_file()
                        and (p / "ucrt/x64/ucrt.lib").is_file()
