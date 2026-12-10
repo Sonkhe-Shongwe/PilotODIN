@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "SOURCE_CANDIDATE_ONLY_NOT_EXECUTABLE",
+  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "parent": "61504c34f6a88c660fd373c3d2ec42756d5cef42",
+  "profile": "static-b12864",
+  "model": {
+    "repository": "ggml-org/Qwen3-1.7B-GGUF",
+    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+    "filename": "Qwen3-1.7B-Q4_K_M.gguf",
+    "bytes": 1282439264,
+    "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+    "status": "POINTER_ONLY"
+  },
+  "runtime": {
+    "source": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "previous_run": 48064953206,
+    "previous_bytes": 18662400,
+    "previous_sha256": "f3892a338c1d8e2c86f2e114c8000cf95cb81803286f7f09942e1255a4e5d8fb",
+    "private_dlls": {},
+    "fresh_digest_required": true
+  },
+  "assembly_order": [
+    "Admit exact public standard Windows host and locked Rust/MSVC/SDK/crate graph; establish applicable notices and precise bounds before restricted approval",
+    "Same job regenerate engine using successful 374afb1f309246350dd0a071f87c4e2c102e690f recipe and fresh Pillow digest; reconcile ReportLab5.1.3 and dynamic lock",
+    "Regenerate release frontend using 95fb106233a5162e925bc7d35378ece3826a3d62 recipe",
+    "Rebuild exact hardened static runtime, verify fresh PE/imports, flags, rights and fresh digest; obtain exact pinned model only under separately approved acquisition",
+    "Construct v2 manifest from independent expected rows, verify real bytes and notices; no private runtime directory",
+    "Compile unpackaged production-identifier native shell only via separately admitted build route; do not bypass production guards",
+    "Verify actual artifact inventory and scope; no native launch, inference generation or installer under this preparation"
+  ],
+  "not_admitted": [
+    "model body and exact notice bytes",
+    "fresh static runtime build/PE import closure",
+    "Rust/MSVC/SDK and locked target crate custody",
+    "exact consolidated controller and resource ceilings",
+    "production build policy approval",
+    "native GUI/WebView2 journey"
+  ],
+  "prior_runs": {
+    "engine": 48518058176,
+    "frontend": 48526124372
+  },
+  "restrictions": {
+    "acquisition": false,
+    "native_execution": false,
+    "promotion": false,
+    "installer": false,
+    "model_quality": false,
+    "release": false
+  },
+  "additional_cost_target_rand": 0
+}

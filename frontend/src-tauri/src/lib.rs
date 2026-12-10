@@ -321,6 +321,45 @@ async fn confirm_native_deliver_exit(
 struct ModelManifest {
     model_file: String,
     model_sha256: String,
+    schema_version: Option<u32>,
+    runtime_profile: Option<String>,
+    model_bytes: Option<u64>,
+    model_alias: Option<String>,
+    server_sha256: Option<String>,
+    runtime_dll_sha256: Option<std::collections::BTreeMap<String, String>>,
+}
+
+impl ModelManifest {
+    fn static_runtime(&self) -> Result<bool, String> {
+        match (self.schema_version, self.runtime_profile.as_deref()) {
+            (None | Some(1), None) => Ok(false),
+            (Some(2), Some("static-b12864")) if
+                self.model_bytes == Some(1282439264) &&
+                self.model_sha256 == "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5" &&
+                self.model_alias.as_deref() == Some("pilotodin-qwen3-1.7b") &&
+                self.server_sha256.as_ref().is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit())) &&
+                self.runtime_dll_sha256.as_ref().is_some_and(|rows| rows.is_empty()) => Ok(true),
+            _ => Err("Invalid bundled inference resource profile".into()),
+        }
+    }
+}
+
+// Static builds do not add an ambient search path or an unowned cwd.
+fn inference_launch_paths(resources: &Path, worker_temp: &Path, static_runtime: bool)
+    -> Result<(PathBuf, std::ffi::OsString), String> {
+    let runtime_dlls = resources.join("llama-runtime");
+    if static_runtime {
+        match std::fs::symlink_metadata(&runtime_dlls) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {},
+            _ => return Err("Unexpected private runtime directory for static inference".into()),
+        }
+        return Ok((worker_temp.to_path_buf(), std::ffi::OsString::new()));
+    }
+    let old_path = std::env::var_os("PATH").unwrap_or_default();
+    let mut paths = vec![runtime_dlls.clone()];
+    paths.extend(std::env::split_paths(&old_path));
+    let runtime_path = std::env::join_paths(paths).map_err(|_| "Invalid inference runtime path".to_string())?;
+    Ok((runtime_dlls, runtime_path))
 }
 
 fn free_loopback_port() -> Result<u16, String> {
@@ -796,6 +835,7 @@ async fn launch_backend(window: tauri::WebviewWindow, app: AppHandle, state: Sta
 }
 
 struct VerifiedModel {
+    static_runtime: bool,
     path: PathBuf,
     file: File,
     size: u64,
@@ -845,6 +885,7 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
        !manifest.model_sha256.bytes().all(|c| c.is_ascii_hexdigit()) {
         return Err("Invalid bundled model identity".into());
     }
+    let static_runtime = manifest.static_runtime()?;
     let model = directory.join(&manifest.model_file);
     let mut options = std::fs::OpenOptions::new();
     options.read(true);
@@ -859,7 +900,10 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
     let metadata = reader.metadata().map_err(|_| "Bundled model identity unavailable")?;
     let size = metadata.len();
     let modified = metadata.modified().map_err(|_| "Bundled model timestamp unavailable")?;
-    if !metadata.is_file() || size == 0 { return Err("Invalid bundled model file".into()); }
+    if !metadata.is_file() || size == 0 ||
+       (static_runtime && manifest.model_bytes != Some(size)) {
+        return Err("Invalid bundled model file".into());
+    }
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
@@ -880,7 +924,7 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
     if observed != size || !computed.eq_ignore_ascii_case(&manifest.model_sha256) {
         return Err("Bundled local model failed integrity verification".into());
     }
-    let verified = VerifiedModel { path: model, file: reader, size, modified, pins };
+    let verified = VerifiedModel { static_runtime, path: model, file: reader, size, modified, pins };
     verified.verify()?;
     attempt.check(stopping)?;
     Ok(verified)
@@ -964,11 +1008,8 @@ fn start_owned_inference(app: AppHandle, attempt: Arc<InferenceStartup>) -> Resu
     let data_dir = worker_data_home(&app, &mut storage_pins)?;
     let worker_temp = worker_temp_directory(&data_dir, "inference-temp", &mut storage_pins)?;
     let resources = app.path().resource_dir().map_err(|e| e.to_string())?;
-    let runtime_dlls = resources.join("llama-runtime");
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let mut paths = vec![runtime_dlls.clone()];
-    paths.extend(std::env::split_paths(&old_path));
-    let runtime_path = std::env::join_paths(paths).map_err(|_| "Invalid inference runtime path".to_string())?;
+    let (runtime_cwd, runtime_path) = inference_launch_paths(
+        &resources, &worker_temp, model.static_runtime)?;
     let command = app.shell().sidecar("pilotodin-inference")
         .map_err(|_| "Bundled inference executable missing".to_string())?
         .args(["--model", model.path.to_str().ok_or("Invalid model path")?,
@@ -982,10 +1023,7 @@ fn start_owned_inference(app: AppHandle, attempt: Arc<InferenceStartup>) -> Resu
         .env("TEMP", worker_temp.as_os_str())
         .env("TMP", worker_temp.as_os_str())
         .env("TMPDIR", worker_temp.as_os_str())
-        // ggml_backend_load_all scans the executable directory and current
-        // working directory, not PATH, for version-specific CPU backends.
-        // Keep the runtime DLL directory as the process working directory.
-        .current_dir(&runtime_dlls)
+        .current_dir(&runtime_cwd)
         .set_process_group(true)
         .kill_on_drop(cfg!(windows));
     storage_pins.verify()?;
