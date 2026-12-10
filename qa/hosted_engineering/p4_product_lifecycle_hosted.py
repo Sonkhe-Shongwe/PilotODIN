@@ -114,8 +114,10 @@ def frontend_typecheck(w,profile_id, node, npm_cli, work, scratch, env, rows, ex
 
 def main():
     require(os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('GITHUB_REF_NAME')=='qa/standing-hosted-engineering' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('RUNNER_OS')=='Linux' and os.environ.get('RUNNER_ARCH')=='X64' and os.getuid()!=0,'HOSTED_SCOPE')
-    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-QUALITY-18','EXACT_ACTIVATION_SCOPE')
+    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-QUALITY-19','EXACT_ACTIVATION_SCOPE')
+    require(len(sys.argv)==6,'QUALITY_LAUNCH_ARG_COUNT')
     source, harness, scratch, catalogue_file, fixture = map(Path,sys.argv[1:])
+    print('RAPID_QUALITY_LAUNCH_ARGS_PASS count=5',flush=True)
     runner=Path(os.environ['RUNNER_TEMP']).resolve(strict=True)
     for p in (source,harness,scratch):
         require(p.is_absolute() and p.parent==runner and p.resolve()==p,'WORKSPACE_SCOPE')
@@ -352,7 +354,7 @@ raise SystemExit(pytest.main(sys.argv[1:]))"""
     result=run((python,'-B','-c',wrapper,'-vv','--tb=short','-p','no:cacheprovider','--basetemp',scratch/'pytest-temp','--junitxml',scratch/'http.xml',*tests),cwd=app,env=test_env,seconds=300)
     import xml.etree.ElementTree as ET
     cases=list(ET.parse(scratch/'http.xml').getroot().iter('testcase'))
-    require(len(cases)==28 and all(not any(c.find(k) is not None for k in ('failure','error','skipped')) for c in cases),'FROZEN_HTTP_CASES')
+    require(len(cases)==29 and all(not any(c.find(k) is not None for k in ('failure','error','skipped')) for c in cases),'FROZEN_HTTP_CASES')
     print('P4_HTTP_WITNESS',json.dumps({'passed':len(cases),'names':[c.attrib['classname']+'::'+c.attrib['name'] for c in cases],'xml_sha256':hashlib.sha256((scratch/'http.xml').read_bytes()).hexdigest()}),flush=True)
     frontend_typecheck(w,profile['id'],tools['node'],tools['npm_cli'],app/'frontend',scratch,env,profile['npm_archives'],scratch/'extra',reviewed,run)
     run((tools['node'],'--test',app/'frontend/tests/p1-quality-approval-focus.test.cjs',app/'frontend/tests/p1-quality-preview-whitespace.test.cjs'),cwd=app/'frontend',env=env,seconds=30)
@@ -376,5 +378,10 @@ raise SystemExit(pytest.main(sys.argv[1:]))"""
 if __name__=='__main__':
     try: main()
     except Exception as exc:
+        import traceback
+        # Diagnostic location without paths, locals, credentials or arbitrary exception text.
+        frames=traceback.extract_tb(exc.__traceback__)
+        for frame in frames[-4:]:
+            print('RAPID_QUALITY_STOP_FRAME',Path(frame.filename).name,frame.name,frame.lineno,flush=True)
         print('SHEA_STOP',str(exc) if str(exc).replace('_','').isalnum() and len(str(exc))<100 else type(exc).__name__,flush=True)
         sys.exit(1)
