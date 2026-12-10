@@ -1,4 +1,4 @@
-name: P4 two-wheel path diagnostic
+name: P4 two-wheel path correction
 on:
   push:
     branches:
@@ -11,22 +11,22 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'ae1d389ca79e7248786b61188279464577393174' && github.event.after == github.sha &&
+          github.event.before == '3265965a90b7b7648ade1ca42974774530bb0f4c' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(p4): one exact two-wheel path diagnostic [P4-D1-TWO-WHEEL-PATH-DIAG-01]' && github.run_attempt == 1 }}
+          github.event.head_commit.message == 'ci(p4): verify exact four-path correction [P4-D1-TWO-WHEEL-PATH-FIX-01]' && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 7
     steps:
-      - name: Read-only two-wheel path diagnosis
+      - name: Read-only two-wheel corrected inspection
         shell: pwsh
         env:
-          PREFLIGHT_OPERATION: P4-D1-TWO-WHEEL-PATH-DIAG-01
+          PREFLIGHT_OPERATION: P4-D1-TWO-WHEEL-PATH-FIX-01
         run: |
           $ErrorActionPreference = 'Stop'
           $git = 'C:\Program Files\Git\bin\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           if (-not (Test-Path -LiteralPath $python -PathType Leaf) -or -not (Test-Path -LiteralPath $git -PathType Leaf)) { throw 'MANAGED_HOST' }
-          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-TWO-WHEEL-PATH-DIAG-01-control'
+          $root = Join-Path $env:RUNNER_TEMP 'P4-D1-TWO-WHEEL-PATH-FIX-01-control'
           if (Test-Path -LiteralPath $root) { throw 'CONTROL_EXISTS' }
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
@@ -44,12 +44,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'GIT_CHECKOUT' }
           if ((& $git -C $root rev-parse HEAD) -ne $env:GITHUB_SHA -or $LASTEXITCODE -ne 0) { throw 'HEAD' }
           $pins = @{
-            'qa/hosted-engineering/request.json' = '2fbb66d3de49eb083face50029d46359d6994d5e'
+            'qa/hosted-engineering/request.json' = 'ea34f64edae6600498112f6232af0a491f6be9eb'
             'qa/p4_production_kit/python_inputs.PROPOSED.json' = 'bcc0053a7d443669c5e0a8acf40343255dcf78b9'
             'qa/p4_production_kit/wheel_archive_inspector_v2.py' = '9bf91fb983bd354f0b6db20dbb4eec32c447f369'
-            'qa/p4_production_kit/path_refusal_diagnostic.py' = 'e6b2ce99addc380fd933bba0b42ce1b286ba23cf'
-            'qa/p4_production_kit/test_path_refusal_diagnostic.py' = '9e4420cd27bb0e8a1cdaf89b7dbeb39351143700'
-            'qa/p4_production_kit/two_wheel_diagnostic_run.py' = 'b9802b1cf3ad4be0b20fc5fd6efa049ae373d4f6'
+            'qa/p4_production_kit/wheel_archive_inspector.py' = 'aa5ab610d711fb8f9bc1fce1020c4999e53f3571'
+            'qa/p4_production_kit/test_wheel_archive_inspector_v2.py' = '018222ae74c2b055f62560bc7c0aa83908a9d882'
+            'qa/p4_production_kit/exact_windows_wheel_paths.py' = '5f6d4b22556fe46b56a2c0c9debcf1b4f0cca459'
+            'qa/p4_production_kit/wheel_archive_inspector_v3.py' = 'b22c9dac92539dd5a3ebc4442629d63fc7999737'
+            'qa/p4_production_kit/test_exact_windows_wheel_paths.py' = '99be14acc2ad0dcabc27b06246e05042d5acd9b0'
+            'qa/p4_production_kit/two_wheel_path_fix_run.py' = 'd1ac4b2340fcbf64d84048ce6a50ed3be3fce5d0'
             'qa/hosted-engineering/pillow-corrected/cleanup_owned.py' = '518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8'
             'qa/hosted-engineering/pillow-corrected/build.py' = '74132571493b2b3d424e32f170921718c7d9b533'
           }
@@ -61,15 +64,19 @@ jobs:
           $kit = Join-Path $root 'qa/p4_production_kit'
           $code = 1
           try {
-            & $python -I -B -c "import sys,runpy;root=sys.argv.pop(1);sys.path.insert(0,root);runpy.run_path(root+'/test_path_refusal_diagnostic.py',run_name='__main__')" $kit
+            & $python -I -B (Join-Path $kit 'test_wheel_archive_inspector_v2.py')
             $code = $LASTEXITCODE
             if ($code -eq 0) {
-              & $python -I -B (Join-Path $kit 'two_wheel_diagnostic_run.py')
+              & $python -I -B (Join-Path $kit 'test_exact_windows_wheel_paths.py')
+              $code = $LASTEXITCODE
+            }
+            if ($code -eq 0) {
+              & $python -I -B (Join-Path $kit 'two_wheel_path_fix_run.py')
               $code = $LASTEXITCODE
             }
           } finally {
             & $python -I -B -c "import sys;sys.path.insert(0,sys.argv[1]);from cleanup_owned import remove_owned_builder_tree;from pathlib import Path;remove_owned_builder_tree(Path(sys.argv[2]))" $scripts $root
             if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $root)) { throw 'CONTROL_CLEANUP' }
-            Write-Output 'PATH_DIAG_CONTROL_REMOVED'
+            Write-Output 'PATH_FIX_CONTROL_REMOVED'
           }
           if ($code -ne 0) { exit $code }
