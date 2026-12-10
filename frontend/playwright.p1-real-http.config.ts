@@ -20,7 +20,7 @@ export default defineConfig({
   reporter:'list',
   outputDir:'./test-results-p1-real-http',
   use:{
-    launchOptions:{env:hostedBrowserEnvironment()},
+    launchOptions:{env:hostedBrowserEnvironment(),...(process.env.RAPID_QUALITY_CHROME?{executablePath:process.env.RAPID_QUALITY_CHROME,chromiumSandbox:true}:{})},
     baseURL:'http://127.0.0.1:5178',
     browserName:'chromium',
     headless:true,

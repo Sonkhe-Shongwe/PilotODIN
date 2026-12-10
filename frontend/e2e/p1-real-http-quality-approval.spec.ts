@@ -2,6 +2,10 @@ import {expect} from '@playwright/test';
 import {test} from './hosted-http-test';
 import type {BrowserContext,Route,APIRequestContext,Page} from '@playwright/test';
 import {Buffer} from 'node:buffer';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {hostedAuditEnvironment} from './hosted-http-config';
 import {startDisposableBackend,stopDisposableBackend} from './p1-real-http-backend';
 import type {DisposableBackend} from './p1-real-http-backend';
 
@@ -17,6 +21,12 @@ const source=[
     (i===2?' North ':i%2===0?'North':'South')+','+(i+1)*7+','+
     (i===4?'':i%2===0?'Green':'Blue')),
 ].join('\n')+'\n';
+function assertOriginalBytes(pid:string,version:number){
+  const expected=createHash('sha256').update(source).digest('hex');
+  const result=JSON.parse(execFileSync('python',[resolve('..','tools','p1_real_http_quality_audit.py'),pid],
+    {encoding:'utf8',timeout:10000,env:hostedAuditEnvironment()}));
+  expect(result).toEqual({version,sha256:expected});
+}
 type Proposal={operation:'approve'|'undo'|'restore';expected_version:number;issue_id?:string;action_id?:string;target_version?:number};
 type Receipt={proposal_id:string;proposal_hash:string;project_id:string;expected_version:number;changed_cells:number;operation:string};
 type Audit={proposals:Proposal[];commits:{proposal_id:string;proposal_hash:string}[];unexpectedReads:string[];blockedWrites:string[];blockedOrigins:string[]};
@@ -146,6 +156,18 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect(baseline.rows[2].original.Segment).toBe(' North ');
   expect(baseline.rows[2].working.Segment).toBe(' North ');
   expect((await history(request,pid)).actions).toEqual([]);
+  assertOriginalBytes(pid,0);
+  // The real API must refuse legacy direct mutation even when authenticated.
+  for(const [endpoint,data] of [
+    ['autopilot',{expected_version:0}],
+    ['decisions',{expected_version:0,issue_id:issueId,decision:'approve'}],
+    ['restore',{expected_version:0,target_version:0}],
+  ] as const){
+    expect((await request.post(`${API}/api/projects/${pid}/quality/${endpoint}`,{data})).status()).toBe(428);
+  }
+  expect((await history(request,pid)).current_version).toBe(0);
+  expect((await history(request,pid)).actions).toEqual([]);
+  assertOriginalBytes(pid,0);
 
   const gate=await limitBrowserToSyntheticConsent(context,pid);
   await page.addInitScript((id:string)=>{
@@ -201,6 +223,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   await expect(review).toBeFocused();
   expect((await history(request,pid)).current_version).toBe(0);
   expect(gate.audit.commits).toHaveLength(0);
+  assertOriginalBytes(pid,0);
 
   // Reopen explicit consent. Only this second verified receipt can mutate v0.
   gate.allowProposal(toApprove);
@@ -221,6 +244,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect(h1.actions).toHaveLength(1);
   expect(h1.actions[0]).toMatchObject({kind:'trim_whitespace',active:true,affected_rows:1});
   const actionId=h1.actions[0].id as string;
+  assertOriginalBytes(pid,1);
 
   // Replay is always refused by the real backend; no second version is created.
   const replay=await request.post(`${API}/api/projects/${pid}/quality/commit`,{
@@ -247,6 +271,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   const h2=await history(request,pid);
   expect(h2.current_version).toBe(2);
   expect(h2.actions[0].active).toBe(false);
+  assertOriginalBytes(pid,2);
 
   const restore:Proposal={operation:'restore',expected_version:2,target_version:1};
   gate.allowProposal(restore);
@@ -270,6 +295,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   ]);
   expect(h3.actions).toHaveLength(1);
   expect(h3.actions[0].active).toBe(true);
+  assertOriginalBytes(pid,3);
   expect(gate.audit.proposals.map(p=>p.operation)).toEqual(['approve','approve','undo','restore']);
   expect(gate.audit.commits).toHaveLength(3);
   expect(gate.audit.blockedWrites).toEqual([]);
@@ -293,4 +319,6 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   const qRestart=await request.get(`${API}/api/projects/${pid}/quality`);
   expect(qRestart.status()).toBe(200);
   expect((await qRestart.json()).version).toBe(3);
+  assertOriginalBytes(pid,3);
+  console.log('RAPID_QUALITY_HTTP_PASS cancel=true direct_refusal=true replay_refusal=true approve=true undo=true restore=true restart=true original_bytes_unchanged=true');
 });
