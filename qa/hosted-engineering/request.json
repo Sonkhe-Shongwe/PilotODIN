@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-QUALITY-18",
-  "before": "b158a4d291ec4ac061b0affe028d751cf9c71897",
-  "candidate": "6d3b8a52d520ee406b2ed7cef878552479f04c51",
-  "tree": "b0d1c7a498ad48ce3750770fb816e6a061bb5d68",
-  "scope": "Focused real HTTP Quality consent, refused direct writes, replay refusal, undo, restore, independent original hash and restart; reviewed exact source dependency route, no Windows binary/model",
+  "operation": "P4-D1-RAPID-QUALITY-19",
+  "before": "65dfb412186e5293de9e64f488294aa67d14b2f4",
+  "candidate": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
+  "tree": "bde80390f12c0be7da2bc3197a1e31af645f1b2c",
+  "scope": "Correct verified Quality launcher argument failure, 29 exact backend transaction cases, frontend consent and actual HTTP/browser refusal/approve/undo/restore/restart and independent original bytes; no native build",
   "pins": {
     "frontend/e2e/p1-real-http-quality-approval.spec.ts": "a6321b73d4d54ece056b0001006b5ed8759a8721",
     "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347",
     "tools/p1_real_http_quality_audit.py": "0ff1d5b7b72c6c1268b98eed9db777af495ba13d",
-    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "3f76760587962c85805f3515a4cc07ce21509d0e"
+    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "f2d118783779869d11c4e05abb2ec95603837a4b"
   },
   "timeout_minutes": 25,
   "mode": "focused-quality"
