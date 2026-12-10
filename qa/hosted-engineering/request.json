@@ -1,15 +1,15 @@
 {
-  "operation": "P4-D1-PILLOW-NATIVE-DIAGNOSTIC-01",
+  "operation": "P4-D1-PILLOW-SOURCE-GUARD-01",
   "status": "PROPOSED_UNISSUED",
   "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "control_parent": "cc3d44474df37d487360b23ccd42312707def3df",
+  "control_parent": "d06b1119b846afbfc135c08f052b8378394dbe27",
   "source_route": "50fecb2095e65a772ed47568b94fa587881e8d72",
   "inputs": {
-    "build.py": "48db588bb1896d80f7baac8fd494397d6f2af4a6",
-    "controller.py": "23c9043e14936ce5cc4fc6d6286cf0d63e243415",
+    "build.py": "74132571493b2b3d424e32f170921718c7d9b533",
+    "controller.py": "514338f6df210635660313aca8f83f3787f1785a",
     "inspect_wheel.py": "4e64889e69f7e8051db17803e6fa6dac8876d9cb",
     "openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
-    "portfile.PROPOSED.cmake": "1e846c0f336680ac7a7fdf36ad81e2679bc99aa0",
+    "portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
     "diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
     "diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c"
   },
@@ -28,11 +28,19 @@
     "uploads": 0,
     "retries": 0
   },
-  "scope": "One targeted native unknown-cause diagnostic under AGME; same private corrected Pillow acquisition/build/inspection stages and exact input/time limits, no third causal correction, no replay. No distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
+  "scope": "One distinct evidence-supported OpenJPEG source-verifier correction, same private corrected Pillow acquisition/build/inspection stages and exact input/time limits; no replay, no relaxation of byte identity. No distribution, production cutover, ReportLab acquisition or product launch. Exact owner approval required. Vcpkg transitive downloads pinned and time bounded, no independent aggregate byte/GET cap.",
   "correction": {
-    "prior_run": 48414107835,
-    "prior_job": 148697345560,
-    "prior_candidate": "cc3d44474df37d487360b23ccd42312707def3df",
-    "scope": "Diagnostic only; actual metadata and triplet fixes retained; no native dependency/source/recipe/acceptance changes. Bounded early error, command/native exit, stage and explicit failed-port log capture. Offline runner checks 15/15; wrapper snippet checks 2/2."
+    "prior_run": 48459410655,
+    "prior_job": 148855680006,
+    "prior_candidate": "d06b1119b846afbfc135c08f052b8378394dbe27",
+    "scope": "Exact upstream postimage byte equality and reproduced missing-Git refusal; replace precompile external Git hash with built-in CMake raw size/SHA256, retain independent post-build Git blob check and all diagnostics. Actual hosted cause remains unconfirmed. No new source/patch or acceptance changes.",
+    "guard_blob": "a4cc205e5eb8584301928a211e745702e9d6b4e3",
+    "offline_checks": [
+      10,
+      10
+    ],
+    "source_bytes": 514780,
+    "source_sha256": "3d620476b17cb0a16ef8fab769ed4024eed3212109ad06a2aef8134d279a4e49",
+    "source_git_blob": "ad76aca7da90dc9ddd8e106918d15ad4d6b57210"
   }
 }
