@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-57",
-  "parent_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
-  "previous_snapshot_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
-  "state": "PREPARED",
-  "scope": "Operation57 meaningful integrated production-profile development build, actual frozen engine contents and private notice handoff, accessible import/read-only Quality/close/reopen witness; no inference or release."
+  "parent_sha": "737e938ee538974b0dd9a81591e0a359a9e50299",
+  "previous_snapshot_sha": "737e938ee538974b0dd9a81591e0a359a9e50299",
+  "state": "ISSUED",
+  "scope": "Operation57 issued exactly once; actual provider in progress. Prepared eight-path candidate and 15 recipe pins retained; no unverified functional credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "07.1 actual distribution scope and notice/source obligations, production-profile native journey and settlement pending; integrated candidate prepared.",
+  "blocker": "Operation57 issued, terminal evidence not yet observed. 07.1 rights/profile, production native journey and independent settlement pending.",
   "next_action_kind": "RECONCILE_INTEGRATED_CONTENT_JOURNEY",
-  "next_action": "Issue operation57 once, reconcile exact actual fixture/build/content/native journey and terminal settlement before integrating changes.",
+  "next_action": "Reconcile operation57 exact run 48893930140/job150367434618 terminal result, actual content and native journey markers, then integrate only supported corrections. No replay/new activation until reconciled.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "9bcf8956363cda764d713d7a6306fee518c6743c"
+    "blob_sha": "19cefe302bb494c855cccd338f7fc310cb7db770"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Implement bounded same-job actual frozen TOC/native/font attribution and applicable notice/source delivery in existing verified kit recipe; consolidate with next authorised synthetic production-profile desktop lifecycle/functional witness, no repeated broad archive survey. Preserve all production, distribution, physical, inference and owner-device holds; no public binary retention. Use focused regression before meaningful integrated execution.",
+   "next": "Reconcile operation57 exact run 48893930140/job150367434618 terminal result, actual content and native journey markers, then integrate only supported corrections. No replay/new activation until reconciled.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -4015,7 +4015,7 @@
  },
  "operation": {
   "id": "P4-D1-RAPID-WINDOWS-57",
-  "state": "PREPARED",
+  "state": "ISSUED",
   "starting_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
   "source_sha": "372d48df3668b27cc72896a9922f2531606e9864",
   "scope": "Operation57 meaningful integrated production-profile development build, actual frozen engine contents and private notice handoff, accessible import/read-only Quality/close/reopen witness; no inference or release.",
@@ -4028,7 +4028,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "in_progress",
   "intended_paths": [
    "frontend/src/App.tsx",
    "frontend/src/UnifiedShell.tsx",
@@ -4043,7 +4043,7 @@
   "recovery": "Inspect exact control ref and provider result before retry/new activation; preserve candidate and partial evidence.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "9bcf8956363cda764d713d7a6306fee518c6743c"
+   "blob_sha": "19cefe302bb494c855cccd338f7fc310cb7db770"
   },
   "prior_operation_archive": {
    "commit": "771b84cdbee772a927834769b7a1221cc337ba93",
@@ -4061,6 +4061,29 @@
    "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "62c22a7775f4ef8b415919b0078a82614ddebc91",
    "qa/p4_production_kit/rapid_windows_binding.py": "9d76cb0df15d6c16a27630c9c781f9159b6424f8"
+  },
+  "activation_sha": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
+  "run_id": 48893930140,
+  "job_id": 150367434618,
+  "actual": {
+   "terminal": false,
+   "provider_status": "in_progress",
+   "job_status": "in_progress",
+   "formal_credit": 0,
+   "steps": [
+    {
+     "name": "Set up job",
+     "status": "completed",
+     "conclusion": "success",
+     "number": 1
+    },
+    {
+     "name": "Verify exact production-profile contents and native journey",
+     "status": "in_progress",
+     "conclusion": null,
+     "number": 2
+    }
+   ]
   }
  },
  "authority": {
@@ -4283,8 +4306,8 @@
    "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
    "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "092c99799009098248b3b3dfec583ace6f203fe7",
-   "activation": "RECONCILED",
+   "control_head": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
+   "activation": "ISSUED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -4340,14 +4363,24 @@
    }
   }
  },
- "pending_runs": [],
+ "pending_runs": [
+  {
+   "operation_id": "P4-D1-RAPID-WINDOWS-57",
+   "run_id": 48893930140,
+   "job_id": 150367434618,
+   "activation_sha": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
+   "status": "in_progress"
+  }
+ ],
  "pending_operations": [
   {
    "id": "P4-D1-RAPID-WINDOWS-57",
-   "state": "PREPARED",
+   "state": "ISSUED",
    "expected_control_head": "092c99799009098248b3b3dfec583ace6f203fe7",
    "activation_sha": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
-   "candidate": "372d48df3668b27cc72896a9922f2531606e9864"
+   "candidate": "372d48df3668b27cc72896a9922f2531606e9864",
+   "run_id": 48893930140,
+   "job_id": 150367434618
   }
  ],
  "unpublished": {
