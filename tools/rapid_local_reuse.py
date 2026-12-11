@@ -73,7 +73,7 @@ def read_receipt(root, relative):
     return json.loads(p.read_bytes())
 
 
-def engine_check(root, target):
+def engine_check(root, target, head):
     row = read_receipt(root, ".pilotodin-local/engine/packaged-003/summary.json")
     p = safe(root, ".pilotodin-local/engine/packaged-003/dist/pilotodin-engine.exe")
     expected = row.get("binary", {})
@@ -90,8 +90,20 @@ def engine_check(root, target):
         need(hashlib.file_digest(f, "sha256").hexdigest() == ENGINE_HASH, "ENGINE_DIGEST")
     after = p.stat()
     need((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), "ENGINE_CHANGED")
-    unchanged = same(root, BASELINES["engine"], target, ["backend", "contracts", "tools/rapid_local_packaged_engine.py"])
+    # The local freezer recipe lives on the live engineering branch, not the
+    # detached hosted product candidate. Bind it to the actual retained build.
+    unchanged = same(root, BASELINES["engine"], target, ["backend", "contracts"])
+    recipe_same = same(root, BASELINES["engine"], head, ["tools/rapid_local_packaged_engine.py"])
+    unchanged = unchanged and recipe_same
     return "DEV_REUSE_CANDIDATE" if unchanged else "RECIPE_OR_SOURCE_REVIEW_REQUIRED"
+
+
+def text_checkout_matches(actual, canonical):
+    # Only exact canonical bytes or complete Windows CRLF checkout conversion.
+    # No whitespace, encoding, mixed line-ending or content substitutions.
+    return actual == canonical or (
+        b"\r" not in canonical and actual == canonical.replace(b"\n", b"\r\n")
+    )
 
 
 def npm_check(root, head, target):
@@ -99,7 +111,9 @@ def npm_check(root, head, target):
     need(same(root, head, target, paths), "NPM_INPUTS_CHANGED")
     for relative in paths:
         p = safe(root, relative)
-        need(blob(p.read_bytes()) == git(root, "rev-parse", target+":"+relative).decode().strip(), "NPM_WORKTREE_PIN")
+        canonical = git(root, "show", target+":"+relative)
+        need(blob(canonical) == git(root, "rev-parse", target+":"+relative).decode().strip(), "NPM_GIT_PIN")
+        need(text_checkout_matches(p.read_bytes(), canonical), "NPM_WORKTREE_PIN_" + ("MANIFEST" if relative.endswith("/package.json") else "LOCK" if relative.endswith("/package-lock.json") else "VERIFIER"))
     safe(root, "frontend/node_modules", True)
     node = shutil.which("node")
     need(node, "NODE_MISSING")
@@ -192,6 +206,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected-head", required=True)
     parser.add_argument("--target", required=True)
+    parser.add_argument("--remaining", action="store_true", help="Only engine and npm; prior successful checks remain recorded.")
     args = parser.parse_args()
     target = args.target
     report = {"scope": "LOCAL_HYBRID_REUSE_DIAGNOSTIC", "sourceHead": args.expected_head, "candidate": target,
@@ -209,10 +224,17 @@ def main():
             verify(ROOT, ref)
         need(git(ROOT, "rev-parse", target+"^{tree}").decode().strip() == state["authority"]["rapid_development"]["candidate_tree"], "CANDIDATE_TREE")
         work = workspace(ROOT)
-        for name, fn in (("sourcePreflight", lambda: preflight(ROOT, target, work)),
-                         ("engine", lambda: engine_check(ROOT, target)),
-                         ("npm", lambda: npm_check(ROOT, args.expected_head, target)),
-                         ("cargo", lambda: cargo_check(ROOT, target, work))):
+        remaining = (("engine", lambda: engine_check(ROOT, target, args.expected_head)),
+                     ("npm", lambda: npm_check(ROOT, args.expected_head, target)))
+        if args.remaining:
+            need(state["task"]["hybrid"]["local_reuse"].get("scope_mode") == "ENGINE_NPM_ONLY", "FOLLOWUP_SCOPE")
+            report["priorChecksNotRepeated"] = True
+            checks = remaining
+        else:
+            need(state["task"]["hybrid"]["local_reuse"].get("scope_mode") != "ENGINE_NPM_ONLY", "FOLLOWUP_SCOPE")
+            checks = (("sourcePreflight", lambda: preflight(ROOT, target, work)), *remaining,
+                      ("cargo", lambda: cargo_check(ROOT, target, work)))
+        for name, fn in checks:
             try:
                 report[name] = fn()
             except (ValueError, OSError, subprocess.SubprocessError) as e:
