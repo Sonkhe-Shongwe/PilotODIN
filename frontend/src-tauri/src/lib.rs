@@ -170,31 +170,6 @@ fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width:
 }
 
 #[tauri::command]
-fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
-    if window.label() != "main" || window.app_handle().config().identifier != "com.pilotodin.p4isolatednativedev" { return false; }
-    #[cfg(target_os = "windows")]
-    {
-        match window.hwnd() {
-            Ok(hwnd) => eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize),
-            Err(_) => return false,
-        }
-    }
-    true
-}
-
-#[tauri::command]
-fn record_native_target_probe(window: tauri::WebviewWindow, target: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
-    if !native_witness_enabled(window.clone()) { return Err("Not an isolated witness".into()); }
-    if !matches!(target.as_str(), "home" | "file" | "analyse" | "q_nav" | "q_review" | "q_cancel" | "q_approve0" | "q_approve1" | "q_approve2" | "q_history" | "q_undo" | "q_restore1" | "q_scroll" | "q_overview" | "q_export_version3" | "q_export_format_csv" | "q_export_csv3" | "q_export_xlsx0") ||
-       width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
-        return Err("Invalid isolated target geometry".into());
-    }
-    let size = window.inner_size().map_err(|_| "Native viewport unavailable".to_string())?;
-    eprintln!("RAPID_TARGET_BOUNDS {} {} {} {} {} {} {}", target, x, y, width, height, size.width, size.height);
-    Ok(())
-}
-
-#[tauri::command]
 fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
     // Fixed, non-sensitive milestone markers only on the isolated witness.
@@ -202,10 +177,7 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
         match stage.as_str() {
             "starting" | "startup_close_ready" | "engine_health_ready" |
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
-            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
-            "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" |
-            "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" |
-            "quality_route_pending" | "quality_selection_pending" | "quality_pane_pending" | "quality_filename_mismatch" | "quality_read_error" | "quality_version_pending" | "quality_modal_open" | "quality_nav_trusted" | "quality_observer_error" | "export_cancelled" | "export_saved_csv3" | "export_saved_xlsx0" | "export_request_started" | "export_receipt_verified" | "export_receipt_missing" | "export_native_request" | "export_native_rejected" | "export_download_rejected" =>
+            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
@@ -411,6 +383,45 @@ async fn confirm_native_deliver_exit(
 struct ModelManifest {
     model_file: String,
     model_sha256: String,
+    schema_version: Option<u32>,
+    runtime_profile: Option<String>,
+    model_bytes: Option<u64>,
+    model_alias: Option<String>,
+    server_sha256: Option<String>,
+    runtime_dll_sha256: Option<std::collections::BTreeMap<String, String>>,
+}
+
+impl ModelManifest {
+    fn static_runtime(&self) -> Result<bool, String> {
+        match (self.schema_version, self.runtime_profile.as_deref()) {
+            (None | Some(1), None) => Ok(false),
+            (Some(2), Some("static-b12864")) if
+                self.model_bytes == Some(1282439264) &&
+                self.model_sha256 == "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5" &&
+                self.model_alias.as_deref() == Some("pilotodin-qwen3-1.7b") &&
+                self.server_sha256.as_ref().is_some_and(|s| s.len() == 64 && s.bytes().all(|c| c.is_ascii_hexdigit())) &&
+                self.runtime_dll_sha256.as_ref().is_some_and(|rows| rows.is_empty()) => Ok(true),
+            _ => Err("Invalid bundled inference resource profile".into()),
+        }
+    }
+}
+
+// Static builds do not add an ambient search path or an unowned cwd.
+fn inference_launch_paths(resources: &Path, worker_temp: &Path, static_runtime: bool)
+    -> Result<(PathBuf, std::ffi::OsString), String> {
+    let runtime_dlls = resources.join("llama-runtime");
+    if static_runtime {
+        match std::fs::symlink_metadata(&runtime_dlls) {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {},
+            _ => return Err("Unexpected private runtime directory for static inference".into()),
+        }
+        return Ok((worker_temp.to_path_buf(), std::ffi::OsString::new()));
+    }
+    let old_path = std::env::var_os("PATH").unwrap_or_default();
+    let mut paths = vec![runtime_dlls.clone()];
+    paths.extend(std::env::split_paths(&old_path));
+    let runtime_path = std::env::join_paths(paths).map_err(|_| "Invalid inference runtime path".to_string())?;
+    Ok((runtime_dlls, runtime_path))
 }
 
 fn free_loopback_port() -> Result<u16, String> {
@@ -886,6 +897,7 @@ async fn launch_backend(window: tauri::WebviewWindow, app: AppHandle, state: Sta
 }
 
 struct VerifiedModel {
+    static_runtime: bool,
     path: PathBuf,
     file: File,
     size: u64,
@@ -935,6 +947,7 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
        !manifest.model_sha256.bytes().all(|c| c.is_ascii_hexdigit()) {
         return Err("Invalid bundled model identity".into());
     }
+    let static_runtime = manifest.static_runtime()?;
     let model = directory.join(&manifest.model_file);
     let mut options = std::fs::OpenOptions::new();
     options.read(true);
@@ -949,7 +962,10 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
     let metadata = reader.metadata().map_err(|_| "Bundled model identity unavailable")?;
     let size = metadata.len();
     let modified = metadata.modified().map_err(|_| "Bundled model timestamp unavailable")?;
-    if !metadata.is_file() || size == 0 { return Err("Invalid bundled model file".into()); }
+    if !metadata.is_file() || size == 0 ||
+       (static_runtime && manifest.model_bytes != Some(size)) {
+        return Err("Invalid bundled model file".into());
+    }
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
@@ -970,7 +986,7 @@ fn verify_bundled_model(app: &AppHandle, attempt: &InferenceStartup,
     if observed != size || !computed.eq_ignore_ascii_case(&manifest.model_sha256) {
         return Err("Bundled local model failed integrity verification".into());
     }
-    let verified = VerifiedModel { path: model, file: reader, size, modified, pins };
+    let verified = VerifiedModel { static_runtime, path: model, file: reader, size, modified, pins };
     verified.verify()?;
     attempt.check(stopping)?;
     Ok(verified)
@@ -1054,11 +1070,8 @@ fn start_owned_inference(app: AppHandle, attempt: Arc<InferenceStartup>) -> Resu
     let data_dir = worker_data_home(&app, &mut storage_pins)?;
     let worker_temp = worker_temp_directory(&data_dir, "inference-temp", &mut storage_pins)?;
     let resources = app.path().resource_dir().map_err(|e| e.to_string())?;
-    let runtime_dlls = resources.join("llama-runtime");
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let mut paths = vec![runtime_dlls.clone()];
-    paths.extend(std::env::split_paths(&old_path));
-    let runtime_path = std::env::join_paths(paths).map_err(|_| "Invalid inference runtime path".to_string())?;
+    let (runtime_cwd, runtime_path) = inference_launch_paths(
+        &resources, &worker_temp, model.static_runtime)?;
     let command = app.shell().sidecar("pilotodin-inference")
         .map_err(|_| "Bundled inference executable missing".to_string())?
         .args(["--model", model.path.to_str().ok_or("Invalid model path")?,
@@ -1072,10 +1085,7 @@ fn start_owned_inference(app: AppHandle, attempt: Arc<InferenceStartup>) -> Resu
         .env("TEMP", worker_temp.as_os_str())
         .env("TMP", worker_temp.as_os_str())
         .env("TMPDIR", worker_temp.as_os_str())
-        // ggml_backend_load_all scans the executable directory and current
-        // working directory, not PATH, for version-specific CPU backends.
-        // Keep the runtime DLL directory as the process working directory.
-        .current_dir(&runtime_dlls)
+        .current_dir(&runtime_cwd)
         .set_process_group(true)
         .kill_on_drop(cfg!(windows));
     storage_pins.verify()?;
@@ -1320,51 +1330,34 @@ fn dataset_destination_roots(app:&AppHandle)->Result<(Vec<PathBuf>,Vec<PathBuf>)
     Ok((allowed,protected))
 }
 
-// Fixed synthetic-only stage markers; never print metadata, secrets or paths.
-fn trace_native_export(app:&AppHandle,stage:&str) {
-    if app.config().identifier=="com.pilotodin.p4isolatednativedev" {
-        eprintln!("RAPID_BOOT_STAGE {}",stage);
-    }
-}
-
 #[tauri::command]
 async fn save_dataset_as(window:tauri::WebviewWindow, request:Request<'_>)
     ->Result<NativeReportSave,String> {
     if window.label()!="main" {return Err("Unexpected desktop window".into());}
     let app=window.app_handle().clone();
-    trace_native_export(&app,"export_ipc_enter");
     let key=current_dataset_export_key(&app)?;
-    trace_native_export(&app,"export_key_admitted");
     let metadata=dataset_attestation::Metadata::from_headers(request.headers())?;
-    trace_native_export(&app,"export_headers_admitted");
     // No large JSON fallback. Only exact bounded raw binary IPC.
     let bytes=match request.body(){
         InvokeBody::Raw(bytes) if bytes.len()==metadata.size && bytes.len()<=dataset_file::MAX_BYTES=>bytes,
         _=>return Err("Dataset Save As requires exact bounded binary payload".into()),
     };
-    trace_native_export(&app,"export_raw_admitted");
     if app.state::<DesktopState>().dataset_save_busy
         .compare_exchange(false,true,Ordering::AcqRel,Ordering::Acquire).is_err(){
         return Err("Another dataset Save As is already active".into());
     }
     let lease=DatasetSaveLease(app.clone());
-    trace_native_export(&app,"export_lease_admitted");
     #[cfg(windows)]
     let ticket = resource_desktop::reserve_save(&app, resource_wire::SaveKind::Export).await?;
-    trace_native_export(&app,"export_broker_admitted");
     // The broker grant precedes the extra payload copy in owned mode.
     let bytes=bytes.to_vec();
     let work = move |entered_publication: &mut bool| -> Result<NativeReportSave,String> {
         let _lease=lease;
         metadata.verify(&key)?;
-        trace_native_export(&app,"export_attestation_admitted");
         let payload=dataset_file::validate(metadata.format,&metadata.filename,metadata.version,
             metadata.size,&metadata.sha256,&bytes)?;
-        trace_native_export(&app,"export_payload_admitted");
         if current_dataset_export_key(&app)?!=key {return Err("Analytical engine changed; export again".into());}
-        trace_native_export(&app,"export_generation_admitted");
         let (allowed,protected)=dataset_destination_roots(&app)?;
-        trace_native_export(&app,"export_roots_admitted");
         // Pin each root independently, including roots on other volumes.
         // Retain these pins across consent rather than trusting path strings.
         let mut root_pins=Vec::new();
@@ -1373,15 +1366,12 @@ async fn save_dataset_as(window:tauri::WebviewWindow, request:Request<'_>)
             pin.admit_existing(root)?;
             root_pins.push(pin);
         }
-        trace_native_export(&app,"export_root_pins_admitted");
         let extension=metadata.format.extension();
-        trace_native_export(&app,"export_dialog_enter");
         let chosen=window.dialog().file().set_parent(&window)
             .set_title("Save PilotODIN cleaned dataset (new file only)")
             .set_directory(allowed[0].clone()).set_file_name(&metadata.filename)
             .add_filter(if extension=="csv"{"CSV dataset"}else{"Excel workbook"},&[extension])
             .blocking_save_file();
-        trace_native_export(&app,"export_dialog_return");
         let path=match chosen {
             None=>return Ok(NativeReportSave{status:"cancelled",filename:None}),
             Some(path)=>path.into_path().map_err(|_|"Choose a local dataset destination")?,
@@ -1720,7 +1710,6 @@ pub fn run() {
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
             record_native_boot_stage, pending_native_close, record_native_home_probe,
-            native_witness_enabled, record_native_target_probe,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])

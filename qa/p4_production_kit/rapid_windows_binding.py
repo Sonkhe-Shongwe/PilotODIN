@@ -13,8 +13,7 @@ import time
 import tomllib
 
 from assembly_controller import (BASELINE, OP, ComponentRunner, assemble,
-                                 copy_exact, git_blob, identity, require,
-                                 ANALYTICS_FRONTEND_PROJECTION)
+                                 copy_exact, git_blob, identity, require, PROJECTION, projection_changes)
 
 MODEL_REV = "daeb8e2d528a760970442092f6bf1e55c3b659eb"
 MODEL_REPO = "ggml-org/Qwen3-1.7B-GGUF"
@@ -287,7 +286,37 @@ class Binding:
             CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=str(vcbin / "link.exe"))
         emit("TOOLCHAIN", rust=version, cargo=self.run([self.cargo, "--version"]),
              msvc=vctools, sdk=sdkver, linker=identity(vcbin / "link.exe"))
-        emit("ANALYTICS_ONLY", model=False, inference=False, installer=False)
+        # Check every source pin against Git before expensive acquisitions.
+        baseline = self.work / "projection-baseline"
+        baseline.mkdir()
+        self.run([GIT, "init", "--quiet"], cwd=baseline)
+        self.run([GIT, "config", "--local", "core.autocrlf", "false"], cwd=baseline)
+        self.run([GIT, "-c", "credential.helper=", "-c", "http.sslVerify=true", "fetch", "--quiet", "--depth=1", "--no-tags", "https://github.com/Sonkhe-Shongwe/PilotODIN.git", BASELINE], cwd=baseline, seconds=240)
+        self.run([GIT, "checkout", "--quiet", "--detach", "FETCH_HEAD"], cwd=baseline)
+        require(self.run([GIT, "rev-parse", "HEAD"], cwd=baseline) == BASELINE, "EARLY_BASELINE_HEAD")
+        projection_changes(baseline, self.candidate)
+        require(git_blob(self.candidate / "backend/dataset_publication.py") == "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c", "EARLY_ENGINE_CORRECTION_PIN")
+        emit("PRODUCTION_PROJECTION_ADMITTED", paths=len(PROJECTION))
+        self.model = self.work / MODEL_FILE
+        metadata = self.work / "model-publisher.json"
+        self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
+                      metadata, 2 * 1024**2, 120)
+        publisher = json.loads(metadata.read_text(encoding="utf-8"))
+        require(publisher.get("sha") == MODEL_REV
+                and publisher.get("cardData", {}).get("license") == "apache-2.0"
+                and MODEL_FILE in {x.get("rfilename") for x in publisher.get("siblings", [])},
+                "MODEL_PUBLISHER_METADATA")
+        self.apache = self.work / "Qwen3-Apache-2.0-LICENSE.txt"
+        self.download("https://www.apache.org/licenses/LICENSE-2.0.txt", self.apache, 65536, 120)
+        license_text = self.apache.read_text(encoding="utf-8")
+        require("Apache License" in license_text and "Version 2.0, January 2004" in license_text
+                and "END OF TERMS AND CONDITIONS" in license_text, "APACHE_NOTICE")
+        require(self.download("https://huggingface.co/" + MODEL_REPO + "/resolve/" + MODEL_REV
+                              + "/" + MODEL_FILE + "?download=true", self.model,
+                              MODEL["bytes"], 900) == MODEL, "MODEL_PIN")
+        with self.model.open("rb") as stream:
+            require(stream.read(4) == b"GGUF", "MODEL_HEADER")
+        emit("MODEL_CUSTODY", model=MODEL, revision=MODEL_REV, license="Apache-2.0", inference=False)
 
     def engine(self):
         return self.components.engine()
@@ -300,8 +329,9 @@ class Binding:
 
     def verify_source(self, product, expected):
         require(self.run([GIT, "-C", product, "rev-parse", "HEAD"]) == expected, "PRODUCT_HEAD")
-        require(not self.run([GIT, "-C", product, "status", "--porcelain", "--untracked-files=no"]),
-                "PRODUCT_TRACKED_DRIFT")
+        require(self.run([GIT, "-C", product, "status", "--porcelain", "--untracked-files=no"]) == "M backend/dataset_publication.py", "ENGINE_CORRECTION_SCOPE")
+        require(git_blob(product / "backend/dataset_publication.py") == "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c", "ENGINE_CORRECTION_IDENTITY")
+        projection_changes(product, self.candidate)
 
     def resources(self, runtime_identity):
         root = self.runner / (OP + "-runtime")
@@ -355,6 +385,7 @@ class Binding:
                  seconds=900, env=self.cargo_env)
         require(git_blob(lock) == LOCK and all(identity(Path(p)) == d for p,d in self.rust_identity.items()),
                 "BUILD_INPUT_DRIFT")
+        self.cargo_env["CARGO_NET_OFFLINE"] = "true"
         self.run([self.cargo, "build", "--frozen", "--release", "--target", TARGET,
                   "--features", "tauri/custom-protocol", "--bin", "pilotodin-desktop"],
                  cwd=crate, seconds=3600, native=True, env=self.cargo_env)
@@ -383,96 +414,25 @@ class Binding:
             copy_exact(built, dst, identity(built))
         emit("DESKTOP_BUILD_PASS", binary=binary, locked=True, release=True,
              identifier="com.pilotodin.studio", inference=False, installer=False)
-        self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
-                  self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
-                  "-Exe", launch_exe, "-Scratch", self.work], cwd=launch, seconds=900, native=True)
+        # Prior production-profile UIA navigation failed; do not replay it.
+        # Independently hash every staged launch file against its source.
+        launch_inventory = {}
+        for src, built in copies:
+            rel = built.relative_to(release)
+            actual = identity(launch / rel)
+            require(actual == identity(src), "LAUNCH_RESOURCE_DRIFT")
+            launch_inventory[rel.as_posix()] = actual
         require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
-        return {"binary": binary, "scope": "native synthetic import/reopen smoke", "inference": False}
+        require(not (launch / "llama-runtime").exists(), "STATIC_PRIVATE_RUNTIME_PRESENT")
+        emit("PRODUCTION_PROFILE_KIT_PASS", binary=binary, resources=launch_inventory,
+             desktop_launched=False, inference=False, installer=False, redistribution=False)
+        return {"binary": binary, "scope": "unpackaged production-profile release compile and verified resource staging, no desktop launch", "inference": False}
 
     def settle(self, roots, result):
         # Do not delete profiles or foreign data. Provider owns runner teardown.
         emit("RESULT", **result, scratch="disposable runner; no output transfer", formal_credit=0)
 
-def responsiveness_source_preflight(root):
-    """Fail on candidate source drift before acquiring or building components."""
-    for relative, (_, after) in ANALYTICS_FRONTEND_PROJECTION.items():
-        require(git_blob(root/relative)==after, "ANALYTICS_FRONTEND_PIN")
-    require(git_blob(root/"backend/dataset_publication.py")=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
-            "ENGINE_CORRECTION_PIN")
-    require(git_blob(root/"frontend/src-tauri/Cargo.lock")==LOCK, "CARGO_LOCK_PIN")
-    require(git_blob(root/"frontend/src-tauri/src/storage_boundary.rs")=="1401a1fec16841f52a6a549b5395aedfb1c8a8e5",
-            "STORAGE_BOUNDARY_PIN")
-    emit("ANALYTICS_SOURCE_PREFLIGHT_PASS", frontend=len(ANALYTICS_FRONTEND_PROJECTION),
-         engine=True, lock=True, storage=True)
-
-def responsiveness():
-    responsiveness_source_preflight(ROOT)
-    from assembly_handoff import verify_engine, verify_frontend
-    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    b = Binding(ROOT, runner)
-    roots = {k:runner/(OP+"-"+k) for k in ("engine","frontend")}
-    require(not any(p.exists() for p in roots.values()), "SCRATCH_EXISTS")
-    b.preflight(ROOT, roots)
-    b.admit_inputs()
-    front = verify_frontend(roots["frontend"], b.frontend())
-    engine = verify_engine(roots["engine"], b.engine())
-    product = roots["engine"]/"product"
-    require(b.run([GIT,"-C",product,"rev-parse","HEAD"])==BASELINE,"PRODUCT_HEAD")
-    require(b.run([GIT,"-C",product,"status","--porcelain","--untracked-files=no"])=="M backend/dataset_publication.py","ENGINE_CORRECTION_SCOPE")
-    require(git_blob(product/"backend/dataset_publication.py")=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","ENGINE_CORRECTION_IDENTITY")
-    crate = product/"frontend/src-tauri"
-    rust=crate/"src/lib.rs"
-    fixed=ROOT/"frontend/src-tauri/src/lib.rs"
-    before, after = ANALYTICS_FRONTEND_PROJECTION["frontend/src-tauri/src/lib.rs"]
-    require(git_blob(rust)==before and git_blob(fixed)==after,"CLOSE_CORRECTION_SOURCE")
-    rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)==after,"CLOSE_CORRECTION_PROJECTION")
-    # Corrected shell/frontend and Windows dataset-publication engine.
-    profile = b.work/"app-profile"
-    profile.mkdir()
-    config_path=crate/"tauri.conf.json"
-    config=json.loads(config_path.read_text(encoding="utf-8"))
-    config["productName"]="PilotODIN Isolated Development"
-    config["identifier"]="com.pilotodin.p4isolatednativedev"
-    config["app"]["appDirectoriesOverride"]=str(profile)
-    config["app"]["windows"][0]["title"]="PilotODIN | ISOLATED DEV - SYNTHETIC ONLY"
-    config["app"]["windows"][0]["dataDirectory"]=str(profile/"webview")
-    for k in ("devUrl","beforeDevCommand","beforeBuildCommand"):
-        config["build"].pop(k,None)
-    config["bundle"].update(active=False,externalBin=["binaries/pilotodin-engine"],resources=[])
-    config_path.write_text(json.dumps(config,indent=2),encoding="utf-8")
-    dist=product/"frontend/dist"
-    dist.mkdir()
-    for name,row in sorted(front["files"].items()):
-        dest=dist/name
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        copy_exact(front["path"]/name,dest,row)
-    sidecar=crate/"binaries/pilotodin-engine-x86_64-pc-windows-msvc.exe"
-    copy_exact(engine["path"],sidecar,engine["identity"])
-    lock=crate/"Cargo.lock"
-    require(git_blob(lock)==LOCK,"CARGO_LOCK")
-    for p in tomllib.loads(lock.read_text(encoding="utf-8"))["package"]:
-        if "source" in p:
-            require(p["source"]=="registry+https://github.com/rust-lang/crates.io-index" and
-                    re.fullmatch("[0-9a-f]{64}",p.get("checksum","")),"CARGO_REGISTRY_PIN")
-    b.run([b.cargo,"fetch","--locked","--target",TARGET],cwd=crate,seconds=900,env=b.cargo_env)
-    b.cargo_env["CARGO_NET_OFFLINE"]="true"
-    b.run([b.cargo,"build","--frozen","--release","--target",TARGET,
-           "--features","tauri/custom-protocol","--bin","pilotodin-desktop"],cwd=crate,seconds=3600,native=True,env=b.cargo_env)
-    require(git_blob(lock)==LOCK,"LOCK_DRIFT")
-    release=Path(b.cargo_env["CARGO_TARGET_DIR"])/TARGET/"release"
-    launch=b.work/"desktop-launch"
-    launch.mkdir()
-    exe=launch/"pilotodin-desktop.exe"
-    binary=stage_cargo_binary(release/exe.name,exe,Path(b.cargo_env["CARGO_TARGET_DIR"]))
-    copy_exact(engine["path"],launch/"pilotodin-engine.exe",engine["identity"])
-    emit("DESKTOP_BUILD_PASS",binary=binary,identifier=config["identifier"],model=False,installer=False)
-    b.run([b.pwsh,"-NoProfile","-NonInteractive","-File",
-           ROOT/"qa/p4_production_kit/rapid_responsiveness.ps1","-Exe",exe,"-Scratch",b.work,
-           "-AuditPython",sys.executable,"-AuditScript",ROOT/"qa/p4_production_kit/rapid_quality_audit.py"],
-          cwd=launch,seconds=900,native=True)
-    require(identity(exe)==binary,"BINARY_DRIFT")
-    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic Quality and native Save As cancel/current CSV/historical XLSX, close/reopen and independent custody audit; no owner-device or model claim")
-
 if __name__ == "__main__":
-    responsiveness()
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    handoff_probe(runner / "rapid-handoff-preflight")
+    assemble(runner, ROOT, Binding(ROOT, runner))

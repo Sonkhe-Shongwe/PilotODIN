@@ -10,21 +10,29 @@ from assembly_handoff import checked_output, identity, require, verify_engine, v
 OP = 'P4-D1-STATIC-ASSEMBLY-01'
 BASELINE = '88d5f01c278aac7267b8e5b4e8b918787c7c9cbe'
 PROJECTION = {
-    'desktop/verify_inference_assets.py': ('ca74928616b07bd3e603713983b8f6a666536333', '0d69a8da989f720e845aa7c4dfcbdcb234d87988'),
-    'desktop/static_inference_profile.py': (None, 'e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb'),
-    'frontend/src-tauri/src/lib.rs': ('fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d', 'c32a9b9425c74805c54d4614f2961584f13ea26a'),
-    'frontend/src-tauri/src/resource_desktop.rs': ('9a8d9e2e2643cd109070e9193ddfb35653e7ed76', '1781bdba3fca3b568a70f11703e9af7643f4952b'),
-    'frontend/src-tauri/tauri.conf.json': ('0dcf6b0650efb2da8c94e55653df5134980f2f10', 'd2d75c7c55ebe3fed386c46ba3d7e298acd5c052'),
-}
-# Shared analytics-only projection; separate from the parked full-model assembly.
-ANALYTICS_FRONTEND_PROJECTION = {
+    "desktop/verify_inference_assets.py": [
+        "ca74928616b07bd3e603713983b8f6a666536333",
+        "0d69a8da989f720e845aa7c4dfcbdcb234d87988"
+    ],
+    "desktop/static_inference_profile.py": [
+        None,
+        "e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb"
+    ],
+    "frontend/src-tauri/src/resource_desktop.rs": [
+        "9a8d9e2e2643cd109070e9193ddfb35653e7ed76",
+        "1781bdba3fca3b568a70f11703e9af7643f4952b"
+    ],
+    "frontend/src-tauri/tauri.conf.json": [
+        "0dcf6b0650efb2da8c94e55653df5134980f2f10",
+        "d2d75c7c55ebe3fed386c46ba3d7e298acd5c052"
+    ],
     "frontend/src/main.tsx": [
         "2586c24eaadf028d09978c4f98779bea31f448e6",
         "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "e2a07b934a37ebb6c13509cb52e6f156f75ee895"
+        "a174efdbc6ef25f43550e1525d683262a983eab6"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -32,11 +40,38 @@ ANALYTICS_FRONTEND_PROJECTION = {
     ],
     "frontend/src-tauri/src/lib.rs": [
         "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
-        "aa371ecd04b58d8d398bac637e416e16c00a1a91"
+        "eae69071d3fcd392206c46be117394150f811cc4"
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
-        "82ca2a53f4eb5743b17c9f1000841c6c1fee0407"
+        "2c0866a960ac848a4f540a530045085cb9f1c6e4"
+    ],
+    "frontend/tests/p1-native-close-consent.test.cjs": [
+        "546cdad68e6f0d17a9644f0cd407d4a580eb45b9",
+        "6cd40602107e547cccf5e2d899d7ece018a97aa8"
+    ]
+}
+# Same exact frontend source used by the full production-profile assembly.
+ANALYTICS_FRONTEND_PROJECTION = {
+    "frontend/src/main.tsx": [
+        "2586c24eaadf028d09978c4f98779bea31f448e6",
+        "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
+    ],
+    "frontend/src/UnifiedShell.tsx": [
+        "73766da6f829e8242b3299e9b4d21ea98d212881",
+        "a174efdbc6ef25f43550e1525d683262a983eab6"
+    ],
+    "frontend/src/nativeCloseConsent.ts": [
+        "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
+        "c8f79a97a6b2fc61410d8d12da7a4544f82aa2c8"
+    ],
+    "frontend/src-tauri/src/lib.rs": [
+        "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
+        "eae69071d3fcd392206c46be117394150f811cc4"
+    ],
+    "frontend/src/QualityWorkspace.tsx": [
+        "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
+        "2c0866a960ac848a4f540a530045085cb9f1c6e4"
     ],
     "frontend/tests/p1-native-close-consent.test.cjs": [
         "546cdad68e6f0d17a9644f0cd407d4a580eb45b9",
@@ -73,7 +108,7 @@ def copy_exact(source, destination, expected):
     require(identity(destination) == expected, 'STAGED_OUTPUT_IDENTITY')
 
 
-def project_source(product, candidate):
+def projection_changes(product, candidate):
     changes = []
     for relative, (before, after) in PROJECTION.items():
         src = checked_output(candidate, relative)
@@ -85,6 +120,11 @@ def project_source(product, candidate):
         else:
             require(git_blob(checked_output(product, relative)) == before, 'PROJECTION_BASELINE_DRIFT')
         changes.append((src, dst, before, after))
+    return changes
+
+
+def project_source(product, candidate):
+    changes = projection_changes(product, candidate)
     for src, dst, before, after in changes:
         if before is not None:
             dst.unlink()

@@ -1,6 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {invoke} from '@tauri-apps/api/core';
 import {AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, History, LoaderCircle, RefreshCw, RotateCcw, ShieldCheck, Sparkles, Download, FileSpreadsheet, X} from 'lucide-react';
 import {downloadCleanedData,get,post,saveDatasetNative} from './api';
 import {isDesktop} from './desktopBootstrap';
@@ -223,9 +222,6 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
     const ticket=++exportRequest.current;
     const isCurrent=()=>exportRequest.current===ticket&&exportProject.current===projectId;
     setExporting(true);setError('');setNotice('');
-    const trace=(stage:string)=>{if(isDesktop())void invoke<void>('record_native_boot_stage',{stage}).catch(()=>{});};
-    let nativeRequested=false;
-    trace('export_request_started');
     try{
       const filters=exportFilterColumn&&exportFilterValue?[
         {column:exportFilterColumn,operator:'contains',value:exportFilterValue}
@@ -234,11 +230,8 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
         version:exportVersion,format:exportFormat,columns:exportColumns.length?exportColumns:null,filters
       });
       if(!isCurrent())return;
-      trace(download.receipt?'export_receipt_verified':'export_receipt_missing');
       const {blob,filename}=download;
       if(isDesktop()){
-        nativeRequested=true;
-        trace('export_native_request');
         const outcome=await saveDatasetNative(download,isCurrent);
         if(isCurrent())setNotice(outcome.status==='cancelled'?'Dataset Save As cancelled. No destination file was written.':
           'Saved '+outcome.filename+'. Your original dataset remains unchanged.');
@@ -250,7 +243,6 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
       finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
       setNotice(`Prepared ${filename}. Your original dataset remains unchanged.`);
     }catch(e){
-      trace(nativeRequested?'export_native_rejected':'export_download_rejected');
       if(isCurrent())setError(typeof e==='string'&&e.trim()?e:e instanceof Error&&e.message?e.message:'Dataset export could not finish. No successful Save As was confirmed.');
     }finally{if(isCurrent())setExporting(false)}
   }
