@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-CACHE-44",
-  "parent_sha": "9226243e31a8376847daf72458b223eaf7c28080",
-  "previous_snapshot_sha": "9226243e31a8376847daf72458b223eaf7c28080",
-  "state": "PREPARED",
-  "scope": "Operation43 stopped before compilation on Windows-managed curl UNSAFE_OUTPUT; operation44 separates fixed managed-tool fingerprinting from strict application-output custody, checks transitive helper and historical contracts. Real cache save pending."
+  "parent_sha": "9847959c5c91e7c6a6de123eeb3310145cda43b1",
+  "previous_snapshot_sha": "9847959c5c91e7c6a6de123eeb3310145cda43b1",
+  "state": "ISSUED",
+  "scope": "Operation44 issued, provider observed frontend build/staging in progress, runner setup PASS; cache admission/save pending. No formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "2cba7364252066c96df12d7172d01fd48ad2e685",
+    "blob_sha": "c7d376f681b6e26fc05fbeaba6fe1f06f9a9db56",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Operation43 stopped before compilation on Windows-managed curl UNSAFE_OUTPUT; operation44 separates fixed managed-tool fingerprinting from strict application-output custody, checks transitive helper and historical contracts. Real cache save pending.",
-  "next_action_kind": "ISSUE_MANAGED_TOOL_CORRECTED_FRONTEND_CACHE",
-  "next_action": "Issue exact operation44 once; reconcile consolidated inputs, frontend build/manifest/save, no blind replay.",
+  "blocker": "Operation44 issued, provider observed frontend build/staging in progress, runner setup PASS; cache admission/save pending. No formal credit.",
+  "next_action_kind": "RECONCILE_REAL_FRONTEND_PRODUCER",
+  "next_action": "Reconcile exact operation44 run 48873354541 job 150295456028 before any new activation.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "2cba7364252066c96df12d7172d01fd48ad2e685",
+    "blob_sha": "c7d376f681b6e26fc05fbeaba6fe1f06f9a9db56",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "f1ed0cfc5ea8018600901704c881b391b633cc93"
+    "blob_sha": "f17799fc7aea70e1cacbb15c2a0a58881ebc65c7"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "REAL_FRONTEND_MANAGED_TOOL_CORRECTION_PREPARED",
+    "status": "REAL_FRONTEND_PRODUCER_ISSUED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "f1ed0cfc5ea8018600901704c881b391b633cc93"
+     "blob_sha": "f17799fc7aea70e1cacbb15c2a0a58881ebc65c7"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3701,7 +3701,7 @@
     "cache_authorised": true,
     "cache_activated": true,
     "spending_authorised": false,
-    "next": "Issue exact operation44 once; reconcile consolidated inputs, frontend build/manifest/save, no blind replay.",
+    "next": "Reconcile exact operation44 run 48873354541 job 150295456028 before any new activation.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3795,7 +3795,7 @@
      "conclusion": "success"
     },
     "real_frontend": {
-     "status": "MANAGED_TOOL_CORRECTION_PREPARED",
+     "status": "REAL_FRONTEND_PRODUCER_ISSUED",
      "candidate": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
      "tree": "dfa7180e9337c379dc1a031e31400f23be36aef5",
      "helper_blob": "7545df97ed0776ec9345032d95a0ba50580e0ab1",
@@ -3816,12 +3816,12 @@
       "cause": "Malformed workflow from JS replacement suffix expansion"
      },
      "static_checks": 9,
-     "run_id": 48872543325,
-     "job_id": 150292595940,
-     "provider_status": "completed",
+     "run_id": 48873354541,
+     "job_id": 150295456028,
+     "provider_status": "in_progress",
      "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "f1ed0cfc5ea8018600901704c881b391b633cc93"
+      "blob_sha": "f17799fc7aea70e1cacbb15c2a0a58881ebc65c7"
      },
      "conclusion": "failure",
      "prior_environment_failure": {
@@ -3862,7 +3862,7 @@
  },
  "operation": {
   "id": "P4-RAPID-CACHE-44",
-  "state": "PREPARED",
+  "state": "ISSUED",
   "starting_sha": "9226243e31a8376847daf72458b223eaf7c28080",
   "source_sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
   "expected_control_head": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
@@ -3875,7 +3875,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "in_progress",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3884,14 +3884,17 @@
   "recovery": "Reconcile exact run and first failure before new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "f1ed0cfc5ea8018600901704c881b391b633cc93"
+   "blob_sha": "f17799fc7aea70e1cacbb15c2a0a58881ebc65c7"
   },
   "prior_operation_archive": {
    "commit": "9226243e31a8376847daf72458b223eaf7c28080",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "c2c26ae9fe98619b7f0f2d5bb8b69f09673a3e22",
    "json_pointer": "/operation"
-  }
+  },
+  "activation_sha": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
+  "run_id": 48873354541,
+  "job_id": 150295456028
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4113,8 +4116,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
-   "activation": "PREPARED",
+   "control_head": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
+   "activation": "ISSUED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -4170,7 +4173,20 @@
    }
   }
  },
- "pending_runs": [],
+ "pending_runs": [
+  {
+   "operation_id": "P4-RAPID-CACHE-44",
+   "run_id": 48873354541,
+   "job_id": 150295456028,
+   "activation_sha": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
+   "source_sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
+   "status": "IN_PROGRESS",
+   "run_attempt": 1,
+   "reconcile_before_retry": true,
+   "sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
+   "scope": "Exact frontend-only compilation and bounded cache save; fixed managed tool identity and transitive recipe closure, output custody unchanged."
+  }
+ ],
  "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
