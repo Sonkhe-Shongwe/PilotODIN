@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '6c79d509665f54107915ad40a787981cfc23bc3a' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): focused static packaging profile operation 48') && github.run_attempt == 1 }}
+          github.event.before == 'd15ba9814235f6e28eb8bc57785f5276a3e7833b' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): focused static packaging profile operation 49') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -48,22 +48,17 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'focused-static-packaging' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-PACKAGING-48' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'focused-static-packaging' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-PACKAGING-49' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
           foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^(desktop/[a-z_]+\.py|frontend/src-tauri/src/[a-z_]+\.rs|frontend/src-tauri/tauri\.conf\.json|frontend/src/QualityWorkspace\.tsx|tools/build_input_preflight\.py|tests/test_static_inference_profile\.py) -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            if($item.Name -cnotmatch '^(desktop/[a-z_]+\.py|frontend/src-tauri/src/[a-z_]+\.rs|frontend/src-tauri/tauri\.conf\.json|frontend/src/QualityWorkspace\.tsx|tools/build_input_preflight\.py|tests/test_static_inference_profile\.py)$' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
           if(@($request.pins.PSObject.Properties).Count -ne 9){throw 'PIN_COUNT'}
- -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
-            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
-          }
-          if(@($request.pins.PSObject.Properties).Count -ne 2){throw 'PIN_COUNT'}
-          $scratch=Join-Path $env:RUNNER_TEMP 'rapid-static-profile-48'
+          $scratch=Join-Path $env:RUNNER_TEMP 'rapid-static-profile-49'
           if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_SCOPE'}
           New-Item -ItemType Directory -Path $scratch | Out-Null
           Push-Location $candidate
