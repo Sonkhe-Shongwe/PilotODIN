@@ -1,6 +1,6 @@
 # P4 07.1 | RAPID integrated Windows development
 
-**Live routing:** [CONTINUATION_STATE.json](../CONTINUATION_STATE.json) owns exact operation and next action. Operation42 normalised one tool environment override, exact source/host preflight PASS, then pre-build KeyError npm_version. Operation43 corrects exact nested catalogue field; frontend cache write not yet demonstrated.
+**Live routing:** [CONTINUATION_STATE.json](../CONTINUATION_STATE.json) owns exact operation and next action. Operation43 terminal without complete verified frontend save; exact first failure requires diagnosis. No formal credit.
 10 December 2026. Intent recorded before activation, not a run result.
 
 Starting live HEAD 54811587ce2cd76b2c3bc682472b387b1c146a2d; integrated product 88d5f01c278aac7267b8e5b4e8b918787c7c9cbe unchanged. Reused designated assembly coordinator candidate 1cca68e7be76f0b22844d12754ec1787e026e09d and existing same-job component recipes. New candidate 0fc7073bf71f5e4ff22f96468128ee6399c6bddf, tree 3e4e500848e3bada11d67bec1806af2f4ba24885, exactly two added files: qa/p4_production_kit/rapid_windows_binding.py (374d8b8c0146b6aa70b9a889f3cb34740331f7ea) and rapid_desktop_smoke.ps1 (dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8). Existing product source projection and guards retained. Concrete binding uses fresh runner scratch, exact publisher model body/hash and licence metadata, same-job verified engine/frontend/runtime, observed provider-managed Rust/MSVC/SDK, locked registry fetch and frozen release cargo build; no installer. Synthetic native UI Automation attempts import of three generated rows and close/reopen, original CSV hash and direct engine exit checks; no CDP override, inference or fitting. Not yet executed; UI accessibility/host/tool availability and resource/rights admission may stop run. No formal licence/redistribution, whole-process/physical/native acceptance claim. Provider-managed compiler version observed and bound within job, not predeclared production toolchain. No bypass of production resource verifier or native profile safeguards.
@@ -524,3 +524,14 @@ Source review: Retry-Close calls Process.CloseMainWindow then sends another owne
 ## Operation42 schema stop and operation43 corrected intent
 
 11 December 2026. Operation42 run 48872034590/job150290814753 terminal failure. Actual one tool override removed, analytics pins and host preflight PASS, source_manifest raised KeyError npm_version before frontend build/save. Input catalogue exact npm.npm_version=10.9.9, 30 rows, six referenced catalogue paths verified. One-line correction candidate 8659ce0e41e829030ae4d20f2cb101b421d68e5e, tree 3d4fe4acbe8f88a6e0860b7fae764415aeea68dd, helper blob 27547c52c38c1f540bdc74ca92aa74b7d7b29074, parent c49b38f80f6fb9808b78ba57cef60076b5f2f9e0, exact diff and readback. New activation 4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443, parent 54f55167ec50e00b602a8a8f4b1375ca1bec5aa9, tree 2a3c20cf5e9f1c754b86f6024e02a92d190a1700, workflow fff820702ab202755e74fce4a917671caa6d1df6, request 13f49d0ee6d2449d4ba5dd68f277e6cc09eecbdd; nine source pins verified. All existing 10-minute, 16MiB payload/32MiB reserve, 8GiB budget, notices, exact output and rights safeguards retained. No cache write, owner-device, native/model or formal credit from previous failure. Reconcile operation43 before any next activation. No replay. P4 14/20 source15/17 D0/2 package07 0/5 passed2/12 excepted0 unchanged.
+
+## Operation43 frontend producer observation
+
+11 December 2026. Verified intent 7f288eb09570a1e31a766fd940639db583ea2117, non-force activation 4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443, exact [run 48872543325](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48872543325), job 150292595940, provider completed, job completed, conclusion failure. Operation43 terminal without complete verified frontend save; exact first failure requires diagnosis. No formal credit. Observed log markers:
+```
+2026-12-11T20:48:00.5857992Z RAPID_FRONTEND_CACHE_ENV_NORMALISED count=1
+2026-12-11T20:48:01.1100670Z Traceback (most recent call last):
+2026-12-11T20:48:01.1162028Z ValueError: UNSAFE_OUTPUT
+2026-12-11T20:48:01.3548240Z ##[error]Process completed with exit code 1.
+```
+ R0 and existing 8 GiB cap retained; settings owner-observed not API verified. No engine/native/model or owner-device work. P4 official14/20 source15/17 D0/2 package07 0/5 passed2/12 excepted0; no new/reopened IDs. Next: exact causal diagnosis; no blind replay.
