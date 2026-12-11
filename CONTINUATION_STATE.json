@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-RIGHTS-52",
-  "parent_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
-  "previous_snapshot_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
-  "state": "PREPARED",
-  "scope": "Operation52 targeted Windows Cargo rights/provenance inventory against exact successful kit source; locked fetch and offline metadata, checksummed archive notice inspection only. No compilation, redistribution or acceptance."
+  "parent_sha": "c310f3bc94e9fd958d83634c95b839844433056a",
+  "previous_snapshot_sha": "c310f3bc94e9fd958d83634c95b839844433056a",
+  "state": "RECONCILED",
+  "scope": "Operation52 successful target-filtered Cargo archive and notice inspection, 265/265 registry archive checksums, 267 graph nodes, 489 notice files, 260/266 third-party rows with declaration and notice evidence, six specific notice gaps. No compilation or redistribution admission."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Production rights/profile admission not established; Windows target archive/notice inventory prepared.",
-  "next_action_kind": "RECONCILE_TARGET_RIGHTS_INVENTORY",
-  "next_action": "Issue operation52 once after expected HEAD recheck; reconcile exact target archive and notice inventory, then review actual rights gaps.",
+  "blocker": "07.1 production rights/profile admission still pending; six Rust notice evidence gaps and applicable distribution obligations, Python/freezer/native closure, production native journey and independent settlement outstanding.",
+  "next_action_kind": "RESOLVE_TARGET_NOTICE_GAPS",
+  "next_action": "Resolve the six exact target Rust notice gaps using pinned upstream version evidence and review applicable MPL/compound obligations; map retained Python/freezer/native notices to actual applicable distribution scope, preserving no public binary retention and production guard. No unchanged build.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "fb8d4378725aa5ddc61c7c00d6efcb15ae78d959"
+    "blob_sha": "56ca42a686a60f97614c265100d4f4baedb2df36"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Close exact production kit rights/provenance/profile admission on existing verified development kit source; no public binary retention or repeated full build without a changed qualification need.",
+   "next": "Resolve the six exact target Rust notice gaps using pinned upstream version evidence and review applicable MPL/compound obligations; map retained Python/freezer/native notices to actual applicable distribution scope, preserving no public binary retention and production guard. No unchanged build.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -2405,6 +2405,27 @@
     "retained": false,
     "redistribution": false,
     "formal_admission": false
+   },
+   "target_rights_inventory": {
+    "status": "ACTUAL_INVENTORY_PASS_RIGHTS_REVIEW_PENDING",
+    "receipt": {
+     "path": "qa/p4_production_kit/target_rights_inventory_48888394799.json",
+     "blob_sha": "8412853bccc58f86c0cc44ece72ca724b31d8336"
+    },
+    "run_id": 48888394799,
+    "job_id": 150348201614,
+    "registry_matched": 265,
+    "nodes": 267,
+    "notice_files": 489,
+    "gaps": [
+     "alloc-stdlib@0.3.0",
+     "selectors@0.38.0",
+     "tauri-plugin@2.7.4",
+     "webview2-com-macros@0.8.1",
+     "webview2-com-sys@0.39.1",
+     "webview2-com@0.39.1"
+    ],
+    "redistribution_admitted": false
    }
   },
   "local_frozen_import": {
@@ -3927,7 +3948,7 @@
  },
  "operation": {
   "id": "P4-RAPID-RIGHTS-52",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "scope": "Operation52 targeted Windows Cargo rights/provenance inventory against exact successful kit source; locked fetch and offline metadata, checksummed archive notice inspection only. No compilation, redistribution or acceptance.",
@@ -3940,7 +3961,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
@@ -3950,13 +3971,42 @@
   "recovery": "Inspect exact control ref and provider result before any retry or new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "fb8d4378725aa5ddc61c7c00d6efcb15ae78d959"
+   "blob_sha": "56ca42a686a60f97614c265100d4f4baedb2df36"
   },
   "prior_operation_archive": {
    "commit": "0835ba15c81cf85fe952d8f0a30023c746e48978",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "3cf172f8ff36e3d7af291ba533dc7acf0a640b01",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+  "run_id": 48888394799,
+  "job_id": 150348201614,
+  "conclusion": "success",
+  "outcome": "Operation52 successful target-filtered Cargo archive and notice inspection, 265/265 registry archive checksums, 267 graph nodes, 489 notice files, 260/266 third-party rows with declaration and notice evidence, six specific notice gaps. No compilation or redistribution admission.",
+  "actual": {
+   "terminal": true,
+   "inventory_pass": true,
+   "formal_credit": 0,
+   "registry_matched": 265,
+   "nodes": 267,
+   "notice_files": 489,
+   "third_party_observed": 260,
+   "third_party_total": 266,
+   "gaps": [
+    "alloc-stdlib@0.3.0",
+    "selectors@0.38.0",
+    "tauri-plugin@2.7.4",
+    "webview2-com-macros@0.8.1",
+    "webview2-com-sys@0.39.1",
+    "webview2-com@0.39.1"
+   ],
+   "inventory": {
+    "path": "qa/p4_production_kit/target_rights_inventory_48888394799.json",
+    "blob_sha": "8412853bccc58f86c0cc44ece72ca724b31d8336"
+   },
+   "redistribution_admitted": false,
+   "compiled": false
   }
  },
  "authority": {
@@ -4179,7 +4229,7 @@
    "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
    "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4237,15 +4287,7 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [
-  {
-   "id": "P4-RAPID-RIGHTS-52",
-   "state": "PREPARED",
-   "expected_control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-   "activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
-   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
-  }
- ],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
