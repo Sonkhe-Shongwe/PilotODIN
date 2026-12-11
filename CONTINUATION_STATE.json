@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-RIGHTS-55",
-  "parent_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
-  "previous_snapshot_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
-  "state": "PREPARED",
-  "scope": "Operation55 exact 42 Python publisher wheels, legacy licence metadata, notice bytes and obligation signals, native/font asset and freezer hook evidence; no install, compile or redistribution admission."
+  "parent_sha": "0e8050045b64e915bdda627673c277d14c287aef",
+  "previous_snapshot_sha": "0e8050045b64e915bdda627673c277d14c287aef",
+  "state": "RECONCILED",
+  "scope": "Operation55 terminal inspection failure at setuptools nested vendor METADATA count; 33 exact archive and 66 notice rows independently retained. Actual bootloader/font/native obligation evidence, no redistribution."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Production rights/profile not admitted; focused Python distribution inspection prepared.",
-  "next_action_kind": "RECONCILE_PYTHON_RIGHTS_INVENTORY",
-  "next_action": "Issue operation55 once and reconcile actual publisher wheel evidence before any new activation.",
+  "blocker": "07.1 rights/profile pending; inspector METADATA_COUNT failure, 9 rows missing, actual frozen contents and obligations outstanding.",
+  "next_action_kind": "CORRECT_PYTHON_METADATA_SCOPE",
+  "next_action": "Causally correct top-level metadata selection, inspect only remaining nine wheel bodies, merge verified 33+9 evidence; then determine actual font/native frozen scope and notice/source delivery. No unchanged full build.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "2ccb9b1804b10f47d301bbdecbd8d60d329a74ea"
+    "blob_sha": "f54d1dae94a1e018083edc3e40cf7860fc24df43"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Reconcile Python/freezer/native distribution obligations from exact 42 publisher archives and Pillow/native notice evidence, including bootloader/font/bundled native terms and build-only versus distribution mapping; prepare bounded actual notice/source delivery and linked inventory route. Preserve production guard and no public binary retention. No unchanged full build.",
+   "next": "Causally correct top-level metadata selection, inspect only remaining nine wheel bodies, merge verified 33+9 evidence; then determine actual font/native frozen scope and notice/source delivery. No unchanged full build.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -2459,6 +2459,28 @@
     "selectors_files_matched": 16,
     "mpl_text_observed": true,
     "redistribution_admitted": false
+   },
+   "python_rights_partial": {
+    "status": "PARTIAL_HARNESS_FAILURE",
+    "receipt": {
+     "path": "qa/p4_production_kit/python_rights_partial_48891670552.json",
+     "blob_sha": "b5f1f6e978390d24f683824ae8863b2b98a1215d"
+    },
+    "run_id": 48891670552,
+    "job_id": 150359527509,
+    "verified_rows": 33,
+    "notice_matches": 66,
+    "missing": [
+     "setuptools",
+     "starlette",
+     "threadpoolctl",
+     "typing-extensions",
+     "typing-inspection",
+     "tzdata",
+     "uvicorn",
+     "watchfiles",
+     "websockets"
+    ]
    }
   },
   "local_frozen_import": {
@@ -3981,7 +4003,7 @@
  },
  "operation": {
   "id": "P4-RAPID-RIGHTS-55",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "scope": "Operation55 exact 42 Python publisher wheels, legacy licence metadata, notice bytes and obligation signals, native/font asset and freezer hook evidence; no install, compile or redistribution admission.",
@@ -3994,7 +4016,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
@@ -4004,13 +4026,44 @@
   "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "2ccb9b1804b10f47d301bbdecbd8d60d329a74ea"
+   "blob_sha": "f54d1dae94a1e018083edc3e40cf7860fc24df43"
   },
   "prior_operation_archive": {
    "commit": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "eab042e08852698c0d98a565cb066e5c1983b0c8",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
+  "run_id": 48891670552,
+  "job_id": 150359527509,
+  "conclusion": "failure",
+  "outcome": "Operation55 terminal inspection failure at setuptools nested vendor METADATA count; 33 exact archive and 66 notice rows independently retained. Actual bootloader/font/native obligation evidence, no redistribution.",
+  "actual": {
+   "terminal": true,
+   "inventory_pass": false,
+   "formal_credit": 0,
+   "verified_rows": 33,
+   "notice_matches": 66,
+   "archive_bytes": 78690655,
+   "missing": [
+    "setuptools",
+    "starlette",
+    "threadpoolctl",
+    "typing-extensions",
+    "typing-inspection",
+    "tzdata",
+    "uvicorn",
+    "watchfiles",
+    "websockets"
+   ],
+   "first_failure": "METADATA_COUNT",
+   "inventory": {
+    "path": "qa/p4_production_kit/python_rights_partial_48891670552.json",
+    "blob_sha": "b5f1f6e978390d24f683824ae8863b2b98a1215d"
+   },
+   "redistribution_admitted": false,
+   "compiled": false
   }
  },
  "authority": {
@@ -4233,7 +4286,7 @@
    "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
    "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "a559238264d841dde330b6240e6077045f130241",
+   "control_head": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4291,15 +4344,7 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [
-  {
-   "id": "P4-RAPID-RIGHTS-55",
-   "state": "PREPARED",
-   "expected_control_head": "a559238264d841dde330b6240e6077045f130241",
-   "activation_sha": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
-   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
-  }
- ],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
