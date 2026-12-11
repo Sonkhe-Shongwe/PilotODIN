@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-SAVE-AS-47",
-  "parent_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
-  "previous_snapshot_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
-  "state": "RECONCILED",
-  "scope": "Operation47 scoped development-source integration of the native Save As canonical resource alias and visible rejection message. Exact operation30 Windows helper 2/2 and operation35 integrated development journey retained; fresh portable error-expression checks 9/9. No new full native build or formal credit."
+  "operation_id": "P4-RAPID-PACKAGING-48",
+  "parent_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
+  "previous_snapshot_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
+  "state": "PREPARED",
+  "scope": "Operation48 combined static packaging and current Save As source candidate; exact six-path scoped integration, nine source pins, five-minute focused Windows source regression prepared. No product/model launch, production promotion, or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Scoped functional Save As corrections integrated into development source, combined integrated build not freshly verified; engine public-cache rights and exact production-equivalent kit/profile/PFC prerequisites pending; Native-004 hold retained.",
-  "next_action_kind": "PRODUCTION_EQUIVALENT_KIT_AND_PROFILE_ADMISSION",
-  "next_action": "Advance exact 07.1 production-equivalent kit/profile/rights readiness without weakening existing guard or engine cache rights. Use changed-scope functional tests, compatible retained frontend only at exact verified inputs, and one justified native integration; do not repeat unchanged synthetic journey solely for reporting. Preserve PFC-A/06 and 08 prerequisites, physical/offline and owner-device holds.",
+  "blocker": "Combined packaging source candidate prepared; focused tests not yet executed, exact rights/production kit/profile and PFC dependencies remain pending.",
+  "next_action_kind": "RECONCILE_PACKAGING_SOURCE_TEST",
+  "next_action": "Issue exact prepared operation48 after control HEAD recheck; reconcile focused actual source tests, then rebind same-job production-profile assembly to candidate. No full build before focused pass; no production promotion or model execution.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "d25132a2431af5211eb20d9adf4dc91f84bffa57"
+    "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3912,45 +3912,37 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-SAVE-AS-47",
-  "state": "RECONCILED",
-  "starting_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
-  "scope": "Operation47 scoped development-source integration of the native Save As canonical resource alias and visible rejection message. Exact operation30 Windows helper 2/2 and operation35 integrated development journey retained; fresh portable error-expression checks 9/9. No new full native build or formal credit.",
+  "id": "P4-RAPID-PACKAGING-48",
+  "state": "PREPARED",
+  "starting_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
+  "source_sha": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc",
+  "expected_control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
+  "prepared_activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+  "scope": "Operation48 combined static packaging and current Save As source candidate; exact six-path scoped integration, nine source pins, five-minute focused Windows source regression prepared. No product/model launch, production promotion, or formal credit.",
+  "authority_ref": {
+   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+   "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+   "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
+  },
+  "reconcile_before_retry": true,
+  "no_replay": true,
+  "provider_status": "NOT_ISSUED",
+  "intended_paths": [
+   ".github/workflows/standing-hosted-engineering.yml",
+   "qa/hosted-engineering/request.json"
+  ],
+  "expected_evidence": "Four Python tests, real metadata verifier positive/negative/legacy/guard contract, four exact Rust selected tests, terminal success. No full build or product launch.",
+  "recovery": "Inspect exact control ref and provider run before retry or other activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "d25132a2431af5211eb20d9adf4dc91f84bffa57"
+   "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
   },
   "prior_operation_archive": {
-   "commit": "ffea6414358b448106ff423bb8df86658ad565f8",
+   "commit": "727208e6d7e52d437a33613e84614fe44b8fda02",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "cc0113f4dcf1bd981e0ee2c2cad60ad40849b539",
+   "blob_sha": "d00b8f67d2f96adbff4cf5a62f89c29b6e6d3ee3",
    "json_pointer": "/operation"
-  },
-  "provider_status": "NOT_ISSUED",
-  "conclusion": "SCOPED_DEVELOPMENT_SOURCE_INTEGRATION",
-  "actual": {
-   "source_blobs": {
-    "frontend/src-tauri/src/lib.rs": "4db082c0779eb73ecd29824a1c8d97c757a42afb",
-    "frontend/src/QualityWorkspace.tsx": "2c0866a960ac848a4f540a530045085cb9f1c6e4"
-   },
-   "historical_windows_helper": {
-    "run": 48800039885,
-    "passed": 2,
-    "total": 2
-   },
-   "historical_native_journey": {
-    "run": 48860457177,
-    "scope": "isolated synthetic development"
-   },
-   "portable_error_checks": {
-    "passed": 9,
-    "total": 9
-   },
-   "fresh_full_build": false,
-   "fresh_native_journey": false,
-   "formal_credit": 0
-  },
-  "no_replay": true
+  }
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4230,7 +4222,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-RAPID-PACKAGING-48",
+   "state": "PREPARED",
+   "expected_control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
+   "activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+   "candidate": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
@@ -6095,6 +6095,15 @@
     "sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
     "tree": "dfa7180e9337c379dc1a031e31400f23be36aef5",
     "scope": "QA-only frontend cache managed-tool/transitive fingerprint correction; no promotion."
+   },
+   {
+    "sha": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc",
+    "tree": "6bd256859edcb2a154493e7bee51a6f242f2eb2d",
+    "scope": "Operation48 combined static packaging and Save As source candidate; focused verification prepared, no promotion",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
+    }
    }
   ]
  },
