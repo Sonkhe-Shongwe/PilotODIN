@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Scratch)
+param([Parameter(Mandatory=$true)][string]$Scratch,[switch]$SaveProbe,[string]$ProductSmoke)
 $ErrorActionPreference='Stop'
 if($env:GITHUB_ACTIONS -ne 'true' -or $env:GITHUB_REPOSITORY -ne 'Sonkhe-Shongwe/PilotODIN' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted'){throw 'PROBE_HOST'}
 if(Test-Path -LiteralPath $Scratch){throw 'PROBE_SCRATCH_EXISTS'}
@@ -50,12 +50,22 @@ class Probe {
     File.WriteAllText(Path.Combine(args[0],"runtime.txt"),env.BrowserVersionString);
     web.CoreWebView2.WebMessageReceived += (sender,msg) => {
       var value=msg.TryGetWebMessageAsString();
+      if(value=="trusted:save" && args.Length==2 && args[1]=="save") {
+       File.AppendAllText(Path.Combine(args[0],"events.txt"),"save:requested"+Environment.NewLine);
+       try {
+        using(var save=new SaveFileDialog {Title="Save PilotODIN cleaned dataset (new file only)",InitialDirectory=args[0],FileName="rapid_cancelled.csv",Filter="CSV dataset (*.csv)|*.csv",AutoUpgradeEnabled=true,OverwritePrompt=true}) {
+         var outcome=save.ShowDialog(form);
+         File.AppendAllText(Path.Combine(args[0],"events.txt"),(outcome==DialogResult.Cancel?"save:cancelled":"save:unexpected_accept")+Environment.NewLine);
+        }
+       } catch {File.AppendAllText(Path.Combine(args[0],"events.txt"),"save:exception"+Environment.NewLine);}
+       return;
+      }
       if(value=="selected:rapid_probe.csv" || value=="analysed:rapid_probe.csv" ||
          value=="trusted:home" || value=="trusted:file" || value=="trusted:analyse" ||
-         Regex.IsMatch(value,@"^bounds:(home|file|analyse):[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$"))
+         Regex.IsMatch(value,@"^bounds:(home|file|analyse|save):[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}:[0-9]{1,5}$"))
        File.AppendAllText(Path.Combine(args[0],"events.txt"),value+Environment.NewLine);
     };
-    web.NavigateToString(@"<!doctype html><html><head><meta charset='utf-8'><style>body{font:18px Arial;padding:30px}button{padding:12px}.file-choose{display:block;border:1px dashed #bfd6cc;border-radius:8px;max-width:330px;margin:24px auto 12px;padding:13px 18px;cursor:pointer;font-weight:700;color:#367f64;background:#f9fcfa;overflow-wrap:anywhere}.file-choose input{position:absolute;opacity:0;width:1px;height:1px}</style></head><body><button aria-label='New project: import dataset' id='new'>New project</button><section id='import' hidden><h3>Start with your dataset</h3><label class='file-choose'><input type='file' accept='.csv,.xlsx' id='file'><span id='name'>Choose a file</span></label><button id='analyse' disabled>Analyse dataset</button><div id='status' role='status'></div></section><script>document.getElementById('new').onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:home');document.getElementById('import').hidden=false};let f=document.getElementById('file'),a=document.getElementById('analyse');f.onchange=()=>{if(f.files.length){document.getElementById('name').textContent=f.files[0].name;a.disabled=false;chrome.webview.postMessage('selected:'+f.files[0].name)}};f.closest('label').addEventListener('click',e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:file')});a.onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:analyse');document.getElementById('status').textContent='Dataset imported and profiled successfully';chrome.webview.postMessage('analysed:'+f.files[0].name)};setInterval(()=>{let target=document.getElementById('import').hidden?'home':f.files.length?'analyse':'file';let el=target==='home'?document.getElementById('new'):target==='file'?f.closest('label'):a;if(el.disabled)return;let r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,d=devicePixelRatio;if(r.width>0&&r.height>0&&el.contains(document.elementFromPoint(x,y)))chrome.webview.postMessage(['bounds',target,Math.round(x*d),Math.round(y*d),Math.round(innerWidth*d),Math.round(innerHeight*d)].join(':'))},400)</script></body></html>");
+    web.NavigateToString(@"<!doctype html><html><head><meta charset='utf-8'><style>body{font:18px Arial;padding:30px}button{padding:12px}.file-choose{display:block;border:1px dashed #bfd6cc;border-radius:8px;max-width:330px;margin:24px auto 12px;padding:13px 18px;cursor:pointer;font-weight:700;color:#367f64;background:#f9fcfa;overflow-wrap:anywhere}.file-choose input{position:absolute;opacity:0;width:1px;height:1px}</style></head><body><button aria-label='New project: import dataset' id='new'>New project</button><section id='import' hidden><h3>Start with your dataset</h3><label class='file-choose'><input type='file' accept='.csv,.xlsx' id='file'><span id='name'>Choose a file</span></label><button id='analyse' disabled>Analyse dataset</button><div id='status' role='status'></div><button id='save' hidden>Export dataset</button></section><script>document.getElementById('new').onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:home');document.getElementById('import').hidden=false};let f=document.getElementById('file'),a=document.getElementById('analyse');f.onchange=()=>{if(f.files.length){document.getElementById('name').textContent=f.files[0].name;a.disabled=false;chrome.webview.postMessage('selected:'+f.files[0].name)}};f.closest('label').addEventListener('click',e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:file')});a.onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:analyse');document.getElementById('status').textContent='Dataset imported and profiled successfully';chrome.webview.postMessage('analysed:'+f.files[0].name);document.getElementById('save').hidden=false};document.getElementById('save').onclick=e=>{if(e.isTrusted)chrome.webview.postMessage('trusted:save')};setInterval(()=>{let target=!document.getElementById('save').hidden?'save':document.getElementById('import').hidden?'home':f.files.length?'analyse':'file';let el=target==='save'?document.getElementById('save'):target==='home'?document.getElementById('new'):target==='file'?f.closest('label'):a;if(el.disabled)return;let r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,d=devicePixelRatio;if(r.width>0&&r.height>0&&el.contains(document.elementFromPoint(x,y)))chrome.webview.postMessage(['bounds',target,Math.round(x*d),Math.round(y*d),Math.round(innerWidth*d),Math.round(innerHeight*d)].join(':'))},400)</script></body></html>");
    } catch(Exception ex) {File.WriteAllText(Path.Combine(args[0],"host-error.txt"),ex.ToString());form.Close();}
   };
   Application.Run(form);
@@ -162,6 +172,30 @@ function Find-OwnedDialog($Window,$Process){
  if($matches.Count -gt 1){throw 'AMBIGUOUS_TOPLEVEL_DIALOG'}
  if($matches.Count -eq 1){return $matches[0]}
 }
+# For the focused Save As fixture, load the exact production witness detector.
+if($SaveProbe){
+ if(!$ProductSmoke -or !(Test-Path -LiteralPath $ProductSmoke -PathType Leaf)){throw 'PRODUCT_SMOKE_SCOPE'}
+ $tokens=$null;$errors=$null
+ $ast=[System.Management.Automation.Language.Parser]::ParseFile($ProductSmoke,[ref]$tokens,[ref]$errors)
+ if($errors.Count -ne 0){throw 'PRODUCT_SMOKE_SYNTAX'}
+ $detector=@($ast.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Find-OwnedDialog'},$true))
+ if($detector.Count -ne 1){throw 'PRODUCT_DIALOG_DETECTOR_IDENTITY'}
+ . ([scriptblock]::Create($detector[0].Extent.Text))
+ Write-Output 'RAPID_UI_EXACT_PRODUCT_DIALOG_DETECTOR'
+}
+function Report-SaveDialog($Process,[IntPtr]$Main){
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'#32770')
+ $owned=0;$title=0;$rootOwner=0;$visible=0
+ foreach($d in $Root.FindAll([System.Windows.Automation.TreeScope]::Children,$condition)){
+  $c=$d.Current
+  if($c.ProcessId -ne $Process.Id){continue}
+  $owned++
+  if($c.Name -ceq 'Save PilotODIN cleaned dataset (new file only)'){$title++}
+  if($c.NativeWindowHandle -ne 0 -and [RapidNative]::GetAncestor([IntPtr]$c.NativeWindowHandle,3) -eq $Main){$rootOwner++}
+  if(!$c.IsOffscreen){$visible++}
+ }
+ Write-Output ("RAPID_UI_SAVE_DIALOG_FACTS same_pid="+$owned+" exact_title="+$title+" root_owner="+$rootOwner+" visible="+$visible)
+}
 function Get-OwnedNativeHandle($Control,$Dialog,$Process){
  $h=[IntPtr]$Control.Current.NativeWindowHandle
  $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
@@ -240,7 +274,9 @@ $csv=Join-Path $Scratch 'rapid_probe.csv'
 $hash=(Get-FileHash -LiteralPath $csv).Hash
 $app=$null;$window=$null;$handle=[IntPtr]::Zero;$stage='launch';$passed=$false
 try{
- $app=Start-Process -FilePath $exe -ArgumentList ('"'+$Scratch+'"') -WorkingDirectory $bin -PassThru
+ $launchArgs='"'+$Scratch+'"'
+ if($SaveProbe){$launchArgs+=' save'}
+ $app=Start-Process -FilePath $exe -ArgumentList $launchArgs -WorkingDirectory $bin -PassThru
  $handleFile=Join-Path $Scratch 'window.txt'
  $handle=Wait-For {
   $app.Refresh()
@@ -270,6 +306,24 @@ try{
  Click-Target $handle $app 'analyse'
  Wait-For {if((Event-Seen 'analysed:rapid_probe.csv') -and (Event-Seen 'trusted:analyse')){$true}} 15 'PROBE_ANALYSE_NOT_OBSERVED'|Out-Null
  if((Get-FileHash -LiteralPath $csv).Hash -ne $hash){throw 'PROBE_SOURCE_CHANGED'}
+ if($SaveProbe){
+  $stage='save-dialog'
+  $title='Save PilotODIN cleaned dataset (new file only)'
+  Click-Target $handle $app 'save'
+  Wait-For {if(Event-Seen 'save:requested'){$true}} 10 'SAVE_REQUEST_NOT_OBSERVED'|Out-Null
+  Write-Output 'RAPID_UI_SAVE_REQUEST_TRUSTED'
+  try{$dialog=Wait-For {Find-OwnedDialog $window $app $title} 20 'SAVE_PRODUCT_DETECTOR_NOT_OBSERVED'}catch{Report-SaveDialog $app $handle;throw}
+  Report-SaveDialog $app $handle
+  Write-Output 'RAPID_UI_SAVE_PRODUCT_DETECTOR_PASS'
+  $destination=Join-Path $Scratch 'rapid_cancelled.csv'
+  if(Test-Path -LiteralPath $destination){throw 'SAVE_FIXTURE_DESTINATION_EXISTS'}
+  Set-NativeFilename $dialog $app $destination
+  Invoke-NativeButton $dialog $app 'Cancel'
+  Wait-For {if(Event-Seen 'save:cancelled'){$true}} 15 'SAVE_CANCEL_NOT_OBSERVED'|Out-Null
+  if(Test-Path -LiteralPath $destination){throw 'SAVE_FIXTURE_DESTINATION_WRITTEN'}
+  Write-Output 'RAPID_UI_SAVE_CANCEL_PASS no_file=true'
+  $stage='save-complete'
+ }
  $stage='minimize-restore'
  [void][RapidNative]::ShowWindow($handle,6)
  Wait-For {if([RapidNative]::IsIconic($handle)){$true}} 5 'MINIMIZE_NOT_OBSERVED'|Out-Null
@@ -287,6 +341,9 @@ try{
  throw
 }finally{
  if($app -and !$app.HasExited){
+  if($stage -eq 'save-dialog' -and $window){
+   try{$pending=Find-OwnedDialog $window $app 'Save PilotODIN cleaned dataset (new file only)';if($pending){Invoke-NativeButton $pending $app 'Cancel'}}catch{Write-Output 'RAPID_UI_SAVE_CANCEL_UNVERIFIED'}
+  }
   if($stage -eq 'file-dialog' -and $window){
    try{$pending=Find-OwnedDialog $window $app;if($pending){Invoke-NativeButton $pending $app 'Cancel'}}catch{Write-Output 'RAPID_UI_CANCEL_UNVERIFIED'}
   }

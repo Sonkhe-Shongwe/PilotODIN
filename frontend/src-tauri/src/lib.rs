@@ -205,7 +205,7 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
             "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
             "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" |
             "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" |
-            "quality_route_pending" | "quality_selection_pending" | "quality_pane_pending" | "quality_filename_mismatch" | "quality_read_error" | "quality_version_pending" | "quality_modal_open" | "quality_nav_trusted" | "quality_observer_error" | "export_cancelled" | "export_saved_csv3" | "export_saved_xlsx0" =>
+            "quality_route_pending" | "quality_selection_pending" | "quality_pane_pending" | "quality_filename_mismatch" | "quality_read_error" | "quality_version_pending" | "quality_modal_open" | "quality_nav_trusted" | "quality_observer_error" | "export_cancelled" | "export_saved_csv3" | "export_saved_xlsx0" | "export_request_started" | "export_receipt_verified" | "export_receipt_missing" | "export_native_request" | "export_native_rejected" | "export_download_rejected" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
@@ -1285,34 +1285,51 @@ fn dataset_destination_roots(app:&AppHandle)->Result<(Vec<PathBuf>,Vec<PathBuf>)
     Ok((allowed,protected))
 }
 
+// Fixed synthetic-only stage markers; never print metadata, secrets or paths.
+fn trace_native_export(app:&AppHandle,stage:&str) {
+    if app.config().identifier=="com.pilotodin.p4isolatednativedev" {
+        eprintln!("RAPID_BOOT_STAGE {}",stage);
+    }
+}
+
 #[tauri::command]
 async fn save_dataset_as(window:tauri::WebviewWindow, request:Request<'_>)
     ->Result<NativeReportSave,String> {
     if window.label()!="main" {return Err("Unexpected desktop window".into());}
     let app=window.app_handle().clone();
+    trace_native_export(&app,"export_ipc_enter");
     let key=current_dataset_export_key(&app)?;
+    trace_native_export(&app,"export_key_admitted");
     let metadata=dataset_attestation::Metadata::from_headers(request.headers())?;
+    trace_native_export(&app,"export_headers_admitted");
     // No large JSON fallback. Only exact bounded raw binary IPC.
     let bytes=match request.body(){
         InvokeBody::Raw(bytes) if bytes.len()==metadata.size && bytes.len()<=dataset_file::MAX_BYTES=>bytes,
         _=>return Err("Dataset Save As requires exact bounded binary payload".into()),
     };
+    trace_native_export(&app,"export_raw_admitted");
     if app.state::<DesktopState>().dataset_save_busy
         .compare_exchange(false,true,Ordering::AcqRel,Ordering::Acquire).is_err(){
         return Err("Another dataset Save As is already active".into());
     }
     let lease=DatasetSaveLease(app.clone());
+    trace_native_export(&app,"export_lease_admitted");
     #[cfg(windows)]
     let ticket = resource_desktop::reserve_save(&app, resource_wire::SaveKind::Export).await?;
+    trace_native_export(&app,"export_broker_admitted");
     // The broker grant precedes the extra payload copy in owned mode.
     let bytes=bytes.to_vec();
     let work = move |entered_publication: &mut bool| -> Result<NativeReportSave,String> {
         let _lease=lease;
         metadata.verify(&key)?;
+        trace_native_export(&app,"export_attestation_admitted");
         let payload=dataset_file::validate(metadata.format,&metadata.filename,metadata.version,
             metadata.size,&metadata.sha256,&bytes)?;
+        trace_native_export(&app,"export_payload_admitted");
         if current_dataset_export_key(&app)?!=key {return Err("Analytical engine changed; export again".into());}
+        trace_native_export(&app,"export_generation_admitted");
         let (allowed,protected)=dataset_destination_roots(&app)?;
+        trace_native_export(&app,"export_roots_admitted");
         // Pin each root independently, including roots on other volumes.
         // Retain these pins across consent rather than trusting path strings.
         let mut root_pins=Vec::new();
@@ -1321,12 +1338,15 @@ async fn save_dataset_as(window:tauri::WebviewWindow, request:Request<'_>)
             pin.admit_existing(root)?;
             root_pins.push(pin);
         }
+        trace_native_export(&app,"export_root_pins_admitted");
         let extension=metadata.format.extension();
+        trace_native_export(&app,"export_dialog_enter");
         let chosen=window.dialog().file().set_parent(&window)
             .set_title("Save PilotODIN cleaned dataset (new file only)")
             .set_directory(allowed[0].clone()).set_file_name(&metadata.filename)
             .add_filter(if extension=="csv"{"CSV dataset"}else{"Excel workbook"},&[extension])
             .blocking_save_file();
+        trace_native_export(&app,"export_dialog_return");
         let path=match chosen {
             None=>return Ok(NativeReportSave{status:"cancelled",filename:None}),
             Some(path)=>path.into_path().map_err(|_|"Choose a local dataset destination")?,

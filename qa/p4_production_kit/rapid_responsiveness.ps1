@@ -239,7 +239,7 @@ function Close-Owned($Process,$Window){
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open','quality_nav_trusted','quality_observer_error','export_cancelled','export_saved_csv3','export_saved_xlsx0')
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open','quality_nav_trusted','quality_observer_error','export_cancelled','export_saved_csv3','export_saved_xlsx0','export_request_started','export_receipt_verified','export_receipt_missing','export_native_request','export_native_rejected','export_download_rejected','export_ipc_enter','export_key_admitted','export_headers_admitted','export_raw_admitted','export_lease_admitted','export_broker_admitted','export_attestation_admitted','export_payload_admitted','export_generation_admitted','export_roots_admitted','export_root_pins_admitted','export_dialog_enter','export_dialog_return')
 $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
@@ -252,6 +252,7 @@ function Close-Stages {Read-Markers 'RAPID_CLOSE_STAGE' $closeAllowed}
 function Report-Markers {
  $stages=@(Boot-Stages)
  foreach($name in $allowed){Write-Output ("RAPID_SMOKE_BOOT "+$name+"="+($name -in $stages))}
+ Write-Output ("RAPID_SMOKE_EXPORT_STAGE_SEQUENCE "+((@($stages|Where-Object {$_ -like 'export_*'})) -join ','))
  Write-Output ("RAPID_SMOKE_QUALITY_STAGE_SEQUENCE "+((@($stages|Where-Object {$_ -like 'quality_*'})) -join ','))
  $close=@(Close-Stages)
  foreach($name in $closeAllowed){Write-Output ("RAPID_SMOKE_CLOSE_STAGE "+$name+"="+($name -in $close))}
