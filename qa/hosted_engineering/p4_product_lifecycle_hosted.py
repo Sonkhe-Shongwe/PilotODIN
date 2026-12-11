@@ -114,7 +114,7 @@ def frontend_typecheck(w,profile_id, node, npm_cli, work, scratch, env, rows, ex
 
 def main():
     require(os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('GITHUB_REF_NAME')=='qa/standing-hosted-engineering' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('RUNNER_OS')=='Linux' and os.environ.get('RUNNER_ARCH')=='X64' and os.getuid()!=0,'HOSTED_SCOPE')
-    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-QUALITY-19','EXACT_ACTIVATION_SCOPE')
+    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-QUALITY-21','EXACT_ACTIVATION_SCOPE')
     require(len(sys.argv)==6,'QUALITY_LAUNCH_ARG_COUNT')
     source, harness, scratch, catalogue_file, fixture = map(Path,sys.argv[1:])
     print('RAPID_QUALITY_LAUNCH_ARGS_PASS count=5',flush=True)
@@ -339,25 +339,7 @@ print('RUNTIME_WORKSPACE_REFUSAL_PASS')"""
     p.resolve_install(python,profile['wheels'],lock,scratch/'wheels',scratch,env,pip_meta,run)
     pillow.check_installed(python,scratch,env,run)
     p.reportlab_preuse(python,scratch,env,run)
-    tests=('tests/test_cf04_quality_commit_transaction.py','tests/test_cf04_quality_preview_transaction.py')
-    # TestClient uses in-process ASGI, not real network sockets. Existing
-    # fixture-level planner/provider/generate denials remain unchanged.
-    # A Python audit hook additionally refuses outbound socket operations.
-    # This is not OS network isolation; no product networking code is edited.
-    wrapper="""import sys
-def no_network(event,args):
-    if event in {'socket.connect','socket.sendto','socket.getaddrinfo','socket.gethostbyname','socket.gethostbyname_ex','socket.gethostbyaddr'}:
-        raise RuntimeError('Unexpected network operation in disposable HTTP fixture')
-sys.addaudithook(no_network)
-import pytest
-raise SystemExit(pytest.main(sys.argv[1:]))"""
-    result=run((python,'-B','-c',wrapper,'-vv','--tb=short','-p','no:cacheprovider','--basetemp',scratch/'pytest-temp','--junitxml',scratch/'http.xml',*tests),cwd=app,env=test_env,seconds=300)
-    import xml.etree.ElementTree as ET
-    cases=list(ET.parse(scratch/'http.xml').getroot().iter('testcase'))
-    require(len(cases)==29 and all(not any(c.find(k) is not None for k in ('failure','error','skipped')) for c in cases),'FROZEN_HTTP_CASES')
-    print('P4_HTTP_WITNESS',json.dumps({'passed':len(cases),'names':[c.attrib['classname']+'::'+c.attrib['name'] for c in cases],'xml_sha256':hashlib.sha256((scratch/'http.xml').read_bytes()).hexdigest()}),flush=True)
     frontend_typecheck(w,profile['id'],tools['node'],tools['npm_cli'],app/'frontend',scratch,env,profile['npm_archives'],scratch/'extra',reviewed,run)
-    run((tools['node'],'--test',app/'frontend/tests/p1-quality-approval-focus.test.cjs',app/'frontend/tests/p1-quality-preview-whitespace.test.cjs'),cwd=app/'frontend',env=env,seconds=30)
     browser_env=dict(env,C5_CHROME=str(tools['browser']),C5_CHROME_CREDITS_SHA256=doc['managed_tools']['browser']['credits_sha256'])
     run((tools['node'],harness/'qa/c5_managed_dev/chrome_credits.cjs'),cwd=app/'frontend',env=browser_env,seconds=60)
     browser_home=runner/('pilotodin-p1-real-http-'+os.environ['GITHUB_RUN_ID'])

@@ -204,7 +204,8 @@ fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Resu
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
             "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
             "synthetic_file_control" | "synthetic_analyse_control" | "synthetic_profile_visible" |
-            "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" =>
+            "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" |
+            "quality_route_pending" | "quality_selection_pending" | "quality_pane_pending" | "quality_filename_mismatch" | "quality_read_error" | "quality_version_pending" | "quality_modal_open" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }

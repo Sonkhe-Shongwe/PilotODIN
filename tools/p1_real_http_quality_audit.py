@@ -23,7 +23,7 @@ def main(pid):
     with sqlite3.connect(db.as_uri() + "?mode=ro", uri=True) as con:
         con.execute("PRAGMA query_only=ON")
         row = con.execute("SELECT p.filename,p.dataset_path,q.original_sha256,q.current_version FROM projects p JOIN quality_state q ON p.id=q.project_id WHERE p.id=?", (pid,)).fetchone()
-    if not row or row[0] != "pilotodin_p1_http_approval_C.csv":
+    if not row or row[0] != "rapid_synthetic_revenue.csv":
         raise RuntimeError("Not generated Quality C")
     path = Path(row[1])
     if path.parent != home / "datasets" or path.resolve(strict=True) != path or path.is_symlink() or not re.fullmatch(r"[a-f0-9]{32}\.csv", path.name) or path.stat().st_size > 65536:

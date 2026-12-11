@@ -79,6 +79,70 @@ const primaryExitMessage=(current:View)=>current==='deliver'
  :PRIMARY_CANVAS_EXIT_MESSAGE;
 
 /** One persistent desktop shell. Tabs and layouts are scoped to a project, not to its data. */
+// Shared read-only observer used by the isolated native witness and the focused
+// browser diagnostic. No navigation, writes, scrolling or consent simulation.
+export function observeNativeQuality(){
+ const pane=document.querySelector('#po-current-workspace');
+ const nav=document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]');
+ const quality=pane?.querySelector('.quality-page');
+ const filename=pane?.querySelector('.head-label')?.textContent?.trim()==='rapid_synthetic_revenue.csv';
+ const route=location.hash==='#/studio/quality';
+ const selected=nav?.getAttribute('aria-current')==='page';
+ const version=quality?.querySelector('.quality-banner-cta .pill')?.textContent?.trim().match(/^WORKING VERSION ([0-3])$/)?.[1];
+ const error=!!quality?.querySelector('.alert-error');
+ const dialog=document.querySelector<HTMLElement>('.quality-approval-dialog[aria-label="Review exact dataset change"]');
+ const targets:Record<string,{x:number;y:number}>={};
+ const point=(target:string,el:HTMLElement|null,p?:{x:number;y:number})=>{
+  if(!el)return;
+  const r=el.getBoundingClientRect(),x=p?.x??r.left+r.width/2,y=p?.y??r.top+r.height/2;
+  if(r.width>0&&r.height>0&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&el.contains(document.elementFromPoint(x,y)))targets[target]={x,y};
+ };
+ const button=(root:Element,selector:string,label:string)=>{
+  const matches=Array.from(root.querySelectorAll<HTMLButtonElement>(selector)).filter(b=>!b.disabled&&b.textContent?.trim()===label);
+  return matches.length===1?matches[0]:null;
+ };
+ const stage=!route?'quality_route_pending':!selected?'quality_selection_pending':!quality?'quality_pane_pending':!filename?'quality_filename_mismatch':error?'quality_read_error':version===undefined?'quality_version_pending':dialog?'quality_modal_open':'quality_v'+version;
+ if(!route){
+  const profile=pane?.querySelector('.studio-feature-project p')?.textContent?.trim()==='24 records · 4 fields · rapid_synthetic_revenue.csv';
+  if(profile&&nav&&!nav.disabled)point('q_nav',nav);
+ }else if(selected&&quality&&filename&&!error&&version!==undefined){
+  if(dialog){
+   const exact=Array.from(dialog.querySelectorAll('p')).some(p=>p.textContent?.trim()===`Working version: v${version} · Changed cells: 1`);
+   const kind=dialog.querySelector('.quality-approval-steps strong')?.textContent?.trim();
+   if(exact&&version==='0'&&kind==='trim_whitespace'){
+    const cancel=dialog.querySelector<HTMLButtonElement>('button[aria-label="Cancel approval"]');
+    if(cancel&&!cancel.disabled)point('q_cancel',cancel);
+    point('q_approve0',button(dialog,'button','Approve these changes'));
+   }else if(exact&&version==='1'&&kind==='undo')point('q_approve1',button(dialog,'button','Approve these changes'));
+   else if(exact&&version==='2'&&kind==='restore')point('q_approve2',button(dialog,'button','Approve these changes'));
+  }else{
+   if(version==='0')point('q_review',button(quality,'.quality-banner-cta button','Review 1 safe fixes'));
+   if(version==='1'){
+    point('q_history',button(quality,'.quality-filters button','History'));
+    point('q_undo',button(quality,'.history-entry button','Undo'));
+   }
+   if(version==='2'){
+    const entries=Array.from(quality.querySelectorAll('.history-entry')).filter(e=>e.querySelector('strong')?.textContent?.trim()==='Version 1 · apply');
+    if(entries.length===1)point('q_restore1',button(entries[0],'button','Restore'));
+   }
+   const main=pane?.querySelector<HTMLElement>('.studio-main');
+   if(main){
+    const r=main.getBoundingClientRect(),x=Math.min(r.right-18,innerWidth-20),y=Math.max(r.top+20,Math.min(r.top+r.height*.7,innerHeight-20));
+    const hit=document.elementFromPoint(x,y);
+    let scroller:Element|null=hit;
+    while(scroller&&scroller!==main){
+     const style=getComputedStyle(scroller);
+     if(/auto|scroll/.test(style.overflowY)&&scroller.scrollHeight>scroller.clientHeight+2)break;
+     scroller=scroller.parentElement;
+    }
+    if(scroller===main)point('q_scroll',main,{x,y});
+   }
+   if(version==='3')point('q_overview',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Home"]'));
+  }
+ }
+ return {stage,route,selected,pane:!!quality,filename,error,version:version??null,targets};
+}
+
 export function UnifiedShell(){
  const [active,setActive]=useState<View>(routeView);
  const [motionReduced,setMotionReduced]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
@@ -537,55 +601,14 @@ export function UnifiedShell(){
    busy=true;
    void (async()=>{
     const workspace=document.querySelector('#po-current-workspace');
-    if(active==='quality'){
-     if(workspace?.querySelector('.head-label')?.textContent?.trim()!=='rapid_synthetic_revenue.csv')return;
-     const quality=workspace.querySelector('.quality-page');
-     const versionText=quality?.querySelector('.quality-banner-cta .pill')?.textContent?.trim();
-     const version=versionText?.match(/^WORKING VERSION ([0-3])$/)?.[1];
-     if(!quality||version===undefined)return;
-     const button=(root:Element,selector:string,label:string)=>{
-      const matches=Array.from(root.querySelectorAll<HTMLButtonElement>(selector)).filter(b=>!b.disabled&&b.textContent?.trim()===label);
-      return matches.length===1?matches[0]:null;
-     };
-     const dialog=document.querySelector<HTMLElement>('.quality-approval-dialog[aria-label="Review exact dataset change"]');
-     if(dialog){
-      const exact=Array.from(dialog.querySelectorAll('p')).some(p=>p.textContent?.trim()===`Working version: v${version} · Changed cells: 1`);
-      if(!exact)return;
-      const kind=dialog.querySelector('.quality-approval-steps strong')?.textContent?.trim();
-      if(version==='0'&&kind==='trim_whitespace'){
-       const cancel=dialog.querySelector<HTMLButtonElement>('button[aria-label="Cancel approval"]');
-       if(cancel&&!cancel.disabled)await geometry('q_cancel',cancel);
-       await geometry('q_approve0',button(dialog,'button','Approve these changes'));
-      }else if(version==='1'&&kind==='undo'){
-       await geometry('q_approve1',button(dialog,'button','Approve these changes'));
-      }else if(version==='2'&&kind==='restore'){
-       await geometry('q_approve2',button(dialog,'button','Approve these changes'));
-      }
-      return;
+    const sample=observeNativeQuality();
+    if(active==='quality'||sample.route){
+     await invoke<void>('record_native_boot_stage',{stage:sample.stage});
+     const dpr=window.devicePixelRatio;
+     for(const [target,p] of Object.entries(sample.targets)){
+      if(disposed)break;
+      await invoke<void>('record_native_target_probe',{target,x:Math.round(p.x*dpr),y:Math.round(p.y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});
      }
-     await invoke<void>('record_native_boot_stage',{stage:'quality_v'+version});
-     if(version==='0')await geometry('q_review',button(quality,'.quality-banner-cta button','Review 1 safe fixes'));
-     if(version==='1'){
-      await geometry('q_history',button(quality,'.quality-filters button','History'));
-      await geometry('q_undo',button(quality,'.history-entry button','Undo'));
-     }
-     if(version==='2'){
-      const entries=Array.from(quality.querySelectorAll('.history-entry')).filter(e=>e.querySelector('strong')?.textContent?.trim()==='Version 1 · apply');
-      if(entries.length===1)await geometry('q_restore1',button(entries[0],'button','Restore'));
-     }
-     const main=workspace.querySelector<HTMLElement>('.studio-main');
-     if(main){
-      const r=main.getBoundingClientRect(),x=Math.min(r.right-18,window.innerWidth-20),y=Math.max(r.top+20,Math.min(r.top+r.height*.7,window.innerHeight-20));
-      const hit=document.elementFromPoint(x,y);
-      let scroller:Element|null=hit;
-      while(scroller&&scroller!==main){
-       const style=getComputedStyle(scroller);
-       if(/auto|scroll/.test(style.overflowY)&&scroller.scrollHeight>scroller.clientHeight+2)break;
-       scroller=scroller.parentElement;
-      }
-      if(scroller===main)await geometry('q_scroll',main,{x,y});
-     }
-     if(version==='3')await geometry('q_overview',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Home"]'));
      return;
     }
     const root=workspace?.querySelector('.upload-card');
@@ -606,7 +629,11 @@ export function UnifiedShell(){
      await invoke<void>('record_native_boot_stage',{stage:'synthetic_profile_visible'});
      profileReported=true;
     }
-    if(profileReported)await geometry('q_nav',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]'));
+    if(profileReported){
+     await invoke<void>('record_native_boot_stage',{stage:sample.stage});
+     const p=sample.targets.q_nav;
+     if(p){const dpr=window.devicePixelRatio;await invoke<void>('record_native_target_probe',{target:'q_nav',x:Math.round(p.x*dpr),y:Math.round(p.y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});}
+    }
    })().catch(()=>{}).finally(()=>{busy=false;});
   },400);
   return()=>{disposed=true;window.clearInterval(timer);};

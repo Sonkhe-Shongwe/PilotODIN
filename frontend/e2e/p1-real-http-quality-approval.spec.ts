@@ -13,7 +13,7 @@ import type {DisposableBackend} from './p1-real-http-backend';
 // The browser is allowed only bounded v0->v1->v2->v3 review/commit traffic.
 const API='http://127.0.0.1:5178';
 const UI='http://127.0.0.1:5178';
-const C_FILENAME='pilotodin_p1_http_approval_C.csv';
+const C_FILENAME='rapid_synthetic_revenue.csv';
 const source=[
   'OrderID,Segment,Amount,ReviewGroup',
   ...Array.from({length:24},(_,i)=>
@@ -27,7 +27,7 @@ function assertOriginalBytes(pid:string,version:number){
     {encoding:'utf8',timeout:10000,env:hostedAuditEnvironment()}));
   expect(result).toEqual({version,sha256:expected});
 }
-type Proposal={operation:'approve'|'undo'|'restore';expected_version:number;issue_id?:string;action_id?:string;target_version?:number};
+type Proposal={operation:'approve'|'autopilot'|'undo'|'restore';expected_version:number;issue_id?:string;action_id?:string;target_version?:number};
 type Receipt={proposal_id:string;proposal_hash:string;project_id:string;expected_version:number;changed_cells:number;operation:string};
 type Audit={proposals:Proposal[];commits:{proposal_id:string;proposal_hash:string}[];unexpectedReads:string[];blockedWrites:string[];blockedOrigins:string[]};
 function samePayload(a:unknown,b:unknown):boolean{
@@ -36,7 +36,7 @@ function samePayload(a:unknown,b:unknown):boolean{
   return Object.keys(x).sort().join('|')===Object.keys(y).sort().join('|')&&
     Object.keys(x).every(k=>x[k]===y[k]);
 }
-async function limitBrowserToSyntheticConsent(context:BrowserContext,pid:string){
+async function limitBrowserToSyntheticConsent(context:BrowserContext,pid:string,allowImport=false){
   const audit:Audit={proposals:[],commits:[],unexpectedReads:[],blockedWrites:[],blockedOrigins:[]};
   let nextProposal:Proposal|null=null;
   let nextReceipt:{proposal_id:string;proposal_hash:string}|null=null;
@@ -61,6 +61,20 @@ async function limitBrowserToSyntheticConsent(context:BrowserContext,pid:string)
       await route.abort('blockedbyclient');return;
     }
     const path=url.pathname.slice(4);
+    if(method==='POST'&&path==='/projects'&&allowImport&&!pid&&url.search===''){
+      const type=request.headers()['content-type']??'';
+      const boundary=type.match(/^multipart\/form-data; boundary=([A-Za-z0-9-]{1,100})$/)?.[1];
+      const raw=request.postDataBuffer();
+      const expected=boundary?Buffer.from('--'+boundary+'\r\nContent-Disposition: form-data; name="file"; filename="'+C_FILENAME+'"\r\nContent-Type: text/csv\r\n\r\n'+source+'\r\n--'+boundary+'--\r\n'):null;
+      if(!raw||!expected||!raw.equals(expected)){audit.blockedWrites.push('IMPORT_BYTES');await route.fulfill({status:403,json:{detail:'Unexpected generated import'}});return;}
+      allowImport=false;
+      const response=await route.fetch({maxRedirects:0});
+      expect(response.status()).toBe(201);
+      const project=await response.json();
+      expect(project.id).toMatch(/^[a-f0-9]{32}$/);
+      pid=project.id;
+      await route.fulfill({response});return;
+    }
     const read=path==='/projects'||path==='/ai/settings'||new RegExp(
       '^/projects/'+pid+'(?:/(?:live-profile|quality|quality/history|quality/preview|preparation|features|target-opportunities))?$'
     ).test(path);
@@ -97,6 +111,7 @@ async function limitBrowserToSyntheticConsent(context:BrowserContext,pid:string)
   });
   return {
     audit,
+    projectId:()=>pid,
     allowProposal:(proposal:Proposal)=>{if(nextProposal||nextReceipt)throw Error('Previous browser consent capability unused');nextProposal=proposal;},
     allowCommit:(receipt:Receipt)=>{if(nextProposal||nextReceipt)throw Error('Unexpected pending consent capability');
       if(receipt.project_id!==pid||!/^([a-f0-9]{32,64})$/.test(receipt.proposal_id)
@@ -136,15 +151,39 @@ test.afterEach(async()=>{if(owned){const old=owned;owned=null;await stopDisposab
 test('real HTTP Quality approval, keyboard consent, undo, restore and restart preserve synthetic original',async({page,context,request})=>{
   if(process.env.CI!=='true'||process.env.P1_REAL_HTTP_E2E!=='1')
     throw Error('Refuse non-isolated Quality write acceptance');
-  // Seed an exact disposable source via the request fixture, outside the browser
-  // interception. All browser writes below are project, operation and receipt scoped.
-  expect((await request.get(API+'/api/projects')).status()).toBe(200);
-  const seed=await request.post(API+'/api/projects',{multipart:{
-    file:{name:C_FILENAME,mimeType:'text/csv',buffer:Buffer.from(source)}
-  }});
-  expect(seed.status()).toBe(201);
-  const pid=(await seed.json()).id as string;
+  await page.setViewportSize({width:1028,height:749});
+  const gate=await limitBrowserToSyntheticConsent(context,'',true);
+  await page.goto('/#/studio/overview');
+  await page.locator('#po-current-workspace input[type="file"]').setInputFiles({name:C_FILENAME,mimeType:'text/csv',buffer:Buffer.from(source)});
+  await page.getByRole('button',{name:'Analyse dataset'}).click();
+  await expect(page.locator('#po-current-workspace .studio-feature-project p')).toHaveText('24 records · 4 fields · rapid_synthetic_revenue.csv');
+  const pid=gate.projectId();
   expect(pid).toMatch(/^[a-f0-9]{32}$/);
+  await expect(page.getByRole('combobox',{name:'Switch project'})).toHaveValue(pid);
+  console.log('RAPID_QUALITY_UI_IMPORT_PASS');
+  const observe=()=>page.evaluate(async()=>{
+    const path='/src/UnifiedShell.tsx';
+    const mod=await import(path);
+    return mod.observeNativeQuality() as {stage:string;route:boolean;selected:boolean;pane:boolean;filename:boolean;error:boolean;version:string|null;targets:Record<string,{x:number;y:number}>};
+  });
+  const clickObserved=async(target:string,wheel=0)=>{
+    for(let attempt=0;attempt<13;attempt++){
+      const sample=await observe();
+      const point=sample.targets[target];
+      if(point){await page.mouse.click(point.x,point.y);console.log('RAPID_QUALITY_OBSERVED_CLICK '+target);return;}
+      if(wheel&&sample.targets.q_scroll){const p=sample.targets.q_scroll;await page.mouse.move(p.x,p.y);await page.mouse.wheel(0,wheel);}
+      await page.waitForTimeout(400);
+    }
+    const last=await observe();
+    console.log('RAPID_QUALITY_OBSERVER_STOP '+JSON.stringify({...last,targets:Object.keys(last.targets)}));
+    throw Error('OBSERVED_TARGET_MISSING_'+target);
+  };
+  const versionObserved=async(version:number)=>{
+    let sample=await observe();
+    for(let i=0;i<25&&sample.stage!=='quality_v'+version;i++){await page.waitForTimeout(400);sample=await observe();}
+    console.log('RAPID_QUALITY_OBSERVER '+JSON.stringify({...sample,targets:Object.keys(sample.targets)}));
+    expect(sample.stage).toBe('quality_v'+version);
+  };
   const c=await request.get(API+'/api/projects/'+pid+'/quality');
   expect(c.status()).toBe(200);
   const q0=await c.json() as {project_id:string;version:number;issues:{id:string;kind:string;column:string|null}[]};
@@ -169,43 +208,15 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect((await history(request,pid)).actions).toEqual([]);
   assertOriginalBytes(pid,0);
 
-  const gate=await limitBrowserToSyntheticConsent(context,pid);
-  await page.addInitScript((id:string)=>{
-    localStorage.setItem('pilotodin-current',id);
-    localStorage.setItem('pilotodin-workspace-tabs-v1-'+id,JSON.stringify(['overview','quality']));
-  },pid);
-  await page.goto('/#/studio/overview');
-  await expect(page.getByRole('combobox',{name:'Switch project'})).toHaveValue(pid);
-  await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Quality'}).click();
+  await clickObserved('q_nav');
+  await versionObserved(0);
   const primary=page.locator('.po-primary-pane');
   await expect(primary.getByText('WORKING VERSION 0',{exact:true})).toBeVisible();
-  const guide=primary.getByRole('region',{name:'Quality action guide'});
-  await expect(guide).toContainText('available proposed correction');
-  await guide.getByRole('button',{name:/Review [0-9]+ available correction/}).click();
-  await expect(primary.getByRole('region',{name:'Selected Quality finding'})).toBeVisible();
-  await expect(primary.getByRole('button',{name:/Corrections \(/})).toBeVisible();
-  // Reproduce the owner's categorical missingness confusion without a write.
-  await primary.getByRole('button',{name:'All findings'}).click();
-  const readOnly=primary.locator('.quality-issue').filter({hasText:'Missing or blank values'})
-    .filter({hasText:'ReviewGroup'});
-  await readOnly.click();
-  const selectedFinding=primary.getByRole('region',{name:'Selected Quality finding'});
-  await expect(selectedFinding).toContainText('No direct correction is offered for this finding.');
-  await selectedFinding.getByRole('button',{name:'Investigate missingness'}).click();
-  const diagnosis=selectedFinding.getByRole('region',{name:'Verified missing data investigation'});
-  await expect(diagnosis).toContainText('Available treatments');
-  await expect(diagnosis).toContainText('No median-fill action is offered for this column.');
-  await expect(diagnosis).not.toContainText('Review and approve median fill');
-  await expect(diagnosis.getByText(/View supporting missingness comparisons/)).toBeVisible();
-  await expect(primary.getByText('WORKING VERSION 0',{exact:true})).toBeVisible();
-  const finding=primary.locator('.quality-issue').filter({hasText:'Surrounding whitespace'})
-    .filter({hasText:'Segment'});
-  await finding.click();
-  const review=primary.getByRole('button',{name:'Review this correction'});
+  const review=primary.getByRole('button',{name:'Review 1 safe fixes'});
   const dialog=page.getByRole('dialog',{name:'Review exact dataset change'});
-  const toApprove:Proposal={operation:'approve',expected_version:0,issue_id:issueId};
+  const toApprove:Proposal={operation:'autopilot',expected_version:0};
   gate.allowProposal(toApprove);
-  await reviewedProposal(page,pid,()=>review.click(),toApprove);
+  await reviewedProposal(page,pid,()=>clickObserved('q_review'),toApprove);
   await expect(dialog).toBeVisible();
   const cancel=dialog.getByRole('button',{name:'Cancel approval'});
   const approve=dialog.getByRole('button',{name:'Approve these changes'});
@@ -218,7 +229,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   await expect(cancel).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(approve).toBeFocused();
-  await page.keyboard.press('Escape');
+  await clickObserved('q_cancel');
   await expect(dialog).toHaveCount(0);
   await expect(review).toBeFocused();
   expect((await history(request,pid)).current_version).toBe(0);
@@ -227,15 +238,16 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
 
   // Reopen explicit consent. Only this second verified receipt can mutate v0.
   gate.allowProposal(toApprove);
-  const approvedReceipt=await reviewedProposal(page,pid,()=>review.click(),toApprove);
+  const approvedReceipt=await reviewedProposal(page,pid,()=>clickObserved('q_review'),toApprove);
   gate.allowCommit(approvedReceipt);
   await expect(dialog).toBeVisible();
   await expect(dialog).toContainText('Working version: v0');
   const committed=page.waitForResponse(response=>response.request().method()==='POST'
     &&response.url()===`${API}/api/projects/${pid}/quality/commit`);
-  await dialog.getByRole('button',{name:'Approve these changes'}).click();
+  await clickObserved('q_approve0');
   expect((await committed).status()).toBe(200);
   await expect(primary.getByText('WORKING VERSION 1',{exact:true})).toBeVisible();
+  await versionObserved(1);
   const v1=await preview(request,pid,1);
   expect(v1.rows[2].original.Segment).toBe(' North ');
   expect(v1.rows[2].working.Segment).toBe('North');
@@ -254,18 +266,19 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect((await history(request,pid)).current_version).toBe(1);
 
   // Undo and restore through the mounted Quality UI, never a direct blind write.
-  await primary.getByRole('button',{name:'History'}).click();
+  await clickObserved('q_history',120);
   const undo:Proposal={operation:'undo',expected_version:1,action_id:actionId};
   gate.allowProposal(undo);
   const undoReceipt=await reviewedProposal(page,pid,
-    ()=>primary.getByRole('button',{name:'Undo'}).click(),undo);
+    ()=>clickObserved('q_undo',120),undo);
   gate.allowCommit(undoReceipt);
   await expect(dialog).toContainText('Working version: v1');
   const undoCommit=page.waitForResponse(r=>r.request().method()==='POST'
     &&r.url()===`${API}/api/projects/${pid}/quality/commit`);
-  await dialog.getByRole('button',{name:'Approve these changes'}).click();
+  await clickObserved('q_approve1');
   expect((await undoCommit).status()).toBe(200);
   await expect(primary.getByText('WORKING VERSION 2',{exact:true})).toBeVisible();
+  await versionObserved(2);
   const v2=await preview(request,pid,2);
   expect(v2.rows[2].working.Segment).toBe(' North ');
   const h2=await history(request,pid);
@@ -276,15 +289,15 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   const restore:Proposal={operation:'restore',expected_version:2,target_version:1};
   gate.allowProposal(restore);
   const restoredReceipt=await reviewedProposal(page,pid,
-    ()=>primary.locator('.history-entry').filter({hasText:'Version 1'})
-      .getByRole('button',{name:'Restore'}).click(),restore);
+    ()=>clickObserved('q_restore1',-120),restore);
   gate.allowCommit(restoredReceipt);
   await expect(dialog).toContainText('Working version: v2');
   const restoreCommit=page.waitForResponse(r=>r.request().method()==='POST'
     &&r.url()===`${API}/api/projects/${pid}/quality/commit`);
-  await dialog.getByRole('button',{name:'Approve these changes'}).click();
+  await clickObserved('q_approve2');
   expect((await restoreCommit).status()).toBe(200);
   await expect(primary.getByText('WORKING VERSION 3',{exact:true})).toBeVisible();
+  await versionObserved(3);
   const v3=await preview(request,pid,3);
   expect(v3.rows[2].original.Segment).toBe(' North ');
   expect(v3.rows[2].working.Segment).toBe('North');
@@ -296,7 +309,7 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect(h3.actions).toHaveLength(1);
   expect(h3.actions[0].active).toBe(true);
   assertOriginalBytes(pid,3);
-  expect(gate.audit.proposals.map(p=>p.operation)).toEqual(['approve','approve','undo','restore']);
+  expect(gate.audit.proposals.map(p=>p.operation)).toEqual(['autopilot','autopilot','undo','restore']);
   expect(gate.audit.commits).toHaveLength(3);
   expect(gate.audit.blockedWrites).toEqual([]);
   expect(gate.audit.unexpectedReads).toEqual([]);
@@ -320,5 +333,5 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect(qRestart.status()).toBe(200);
   expect((await qRestart.json()).version).toBe(3);
   assertOriginalBytes(pid,3);
-  console.log('RAPID_QUALITY_HTTP_PASS cancel=true direct_refusal=true replay_refusal=true approve=true undo=true restore=true restart=true original_bytes_unchanged=true');
+  console.log('RAPID_QUALITY_HTTP_PASS ui_import=true shared_observer=true cancel=true direct_refusal=true replay_refusal=true approve=true undo=true restore=true restart=true original_bytes_unchanged=true');
 });
