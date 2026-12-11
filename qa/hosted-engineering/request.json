@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-43",
+  "operation": "P4-RAPID-CACHE-44",
   "mode": "frontend-cache-save",
-  "before": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
-  "candidate": "8659ce0e41e829030ae4d20f2cb101b421d68e5e",
-  "tree": "3d4fe4acbe8f88a6e0860b7fae764415aeea68dd",
+  "before": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
+  "candidate": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
+  "tree": "dfa7180e9337c379dc1a031e31400f23be36aef5",
   "pins": {
-    "qa/p4_production_kit/rapid_frontend_cache.py": "27547c52c38c1f540bdc74ca92aa74b7d7b29074",
+    "qa/p4_production_kit/rapid_frontend_cache.py": "7545df97ed0776ec9345032d95a0ba50580e0ab1",
     "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
     "qa/p4_production_kit/assembly_controller.py": "1bcf2a48ea5d58b79c90beac387f513946c4638a",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
@@ -14,7 +14,8 @@
     "qa/p4_production_kit/rapid_windows_binding.py": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
     "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
     "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
-    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8"
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533"
   },
   "timeout_minutes": 10,
   "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
