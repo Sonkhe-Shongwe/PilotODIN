@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-35",
-  "parent_sha": "eeb434e758dc930b3a58350228561020cd7b2fce",
-  "previous_snapshot_sha": "eeb434e758dc930b3a58350228561020cd7b2fce",
+  "parent_sha": "58b71f876ada663dd7c686789b9c4a6e006bcfe4",
+  "previous_snapshot_sha": "58b71f876ada663dd7c686789b9c4a6e006bcfe4",
   "state": "RECONCILED",
-  "scope": "Operation35 hosted synthetic native custody PASS (24m06s); persistent build proposal consolidated, owner-observed 10 GB/7-day cache settings and zero Actions budget recorded. Cache execution not authorised; inventory/size/provenance checks pending. Formal gates unchanged."
+  "scope": "Persistent build preparation: provisional component fingerprint helper detached, 64 focused Python assertions passed; actual native build embeds per-run profile paths, so cross-run desktop reuse remains unqualified. No cache access or activation; explicit pilot authority and inventory/size admission pending. Operation35 hosted synthetic journey PASS retained."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "54999d0d8043603e7be6abfef4bcb501a3ca9fb1",
+    "blob_sha": "f1ac5b00fa8d3be960946e3b7e5884f6b5e21122",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Synthetic native integration PASS; exact production-equivalent kit and PFC filesystem prerequisites remain pending. Cache design documented and owner-observed billing controls recorded; explicit cache authority and inventory/size admission pending. Native-004 owner-local hold remains.",
+  "blocker": "Synthetic native integration PASS; package06/07 production-equivalent/PFC prerequisites pending. Cache pilot explicitly not authorised; inventory, component sizes and real manifest/provenance pending; native profile path compatibility unqualified. Native-004 owner-local hold remains.",
   "next_action_kind": "P4_CLOSURE_WITH_BOUNDED_CACHE_DESIGN",
-  "next_action": "Persistent build proposal consolidated; obtain explicit bounded cache-pilot adoption and verify current inventory, component sizes, R0 and provenance before use. Otherwise continue existing authorised P4 package06/07 prerequisites without unnecessary rebuild. No replay of operation35.",
+  "next_action": "Explicit bounded pilot adoption and inventory/size/R0/provenance admission; exact real input manifests; engine/frontend first, native reuse only after profile config/path compatibility proof. Existing authorised P4 package06/07 work remains available; no replay of operation35.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "54999d0d8043603e7be6abfef4bcb501a3ca9fb1",
+    "blob_sha": "f1ac5b00fa8d3be960946e3b7e5884f6b5e21122",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "24b88ac18c4e742d8b1aab9d9d400f3451c7f0d7"
+    "blob_sha": "0f41d2ff850f826fd82f9633a79cfc060b604dc3"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "DOCUMENTED_DESIGN_NOT_AUTHORISED",
+    "status": "PROVISIONAL_FINGERPRINT_PREPARED_CACHE_NOT_AUTHORISED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "edb789d7af4292f09a662e333bc694d6effb515d",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "24b88ac18c4e742d8b1aab9d9d400f3451c7f0d7"
+     "blob_sha": "0f41d2ff850f826fd82f9633a79cfc060b604dc3"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3694,7 +3694,18 @@
     "cache_authorised": false,
     "cache_activated": false,
     "spending_authorised": false,
-    "next": "Explicit bounded cache-pilot adoption; verify inventory, sizes, effective R0 and provenance before use."
+    "next": "Explicit bounded pilot adoption and inventory/size/R0/provenance admission; exact real input manifests; engine/frontend first, native reuse only after profile config/path compatibility proof.",
+    "fingerprint_preparation": {
+     "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
+     "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
+     "planner_blob": "32f8af08d5d5558a4715d9662aa7b90e3b268029",
+     "fragment_blob": "53bdf3385e90af5df89062ad08b013ff7ac48e07",
+     "assertions": 64,
+     "scope": "Exact fragment synthetic Python; no CLI, real manifest or cache execution",
+     "native_profile_compatibility": "UNQUALIFIED_RUN_SPECIFIC_ABSOLUTE_CONFIG",
+     "binding_blob": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
+     "formal_credit": 0
+    }
    }
   }
  },
@@ -5869,6 +5880,11 @@
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "4b8a13fd480425885d9f2dc79e5fff64e5b8a0eb"
     }
+   },
+   {
+    "sha": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
+    "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
+    "scope": "Provisional cache identity helper only; 64 synthetic assertions on exact added fragment, no activation or live planner integration."
    }
   ]
  },
