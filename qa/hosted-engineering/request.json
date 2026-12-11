@@ -1,14 +1,21 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-28",
-  "before": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
+  "operation": "P4-D1-RAPID-WINDOWS-29",
+  "before": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
   "candidate": "2f7674f9ba60f122533da1f96cefb28d59901d78",
   "tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
-  "scope": "Focused native common Save As dialog opened by trusted WebView click in existing WinForms fixture; execute exact product ownership/title detector extracted from smoke AST, set filename and cancel with no file, fixed same-PID/title/root-owner/visibility facts and normal owned close. No Tauri product build, engine, model or owner-device launch",
+  "scope": "Instrumented integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents directory, independent contents and released receipt hashes, original/history and normal close/reopen; fixed allowlisted frontend and native admission/dialog-stage diagnostics on failure, no model or owner-device launch",
   "pins": {
+    "qa/p4_production_kit/rapid_windows_binding.py": "7e05bfdd5ee5a86f08318cda440d81428bd1665e",
+    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
+    "qa/p4_production_kit/assembly_frontend.py": "d0712181c5962766955503eae03cc0c3deb63867",
+    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_webview_probe.ps1": "ee21e775282cd88be84ddd2790fa95a7d8424507",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "00c0128fe1e581c6008631baf356d4220798147f"
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "00c0128fe1e581c6008631baf356d4220798147f",
+    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c"
   },
-  "timeout_minutes": 5,
-  "mode": "focused-webview"
+  "timeout_minutes": 240,
+  "mode": "integrated"
 }

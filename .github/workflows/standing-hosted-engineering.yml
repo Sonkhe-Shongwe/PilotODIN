@@ -1,4 +1,4 @@
-name: RAPID focused native Save As dialog diagnostic
+name: RAPID integrated Windows development
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '9df98193bffeab036ae5b926a169c06b6e9f0c95' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): focused native Save As operation 28') && github.run_attempt == 1 }}
+          github.event.before == '769a7f22c8bbd1578213b7813e2e45e2529ecbff' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): instrumented native versioned Save As operation 29') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 240
     steps:
-      - name: Focused native Save As and exact product dialog detector
+      - name: Instrumented native Quality and versioned Save As
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'focused-webview' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'integrated' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,10 +57,40 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $probe=Join-Path $candidate 'qa/p4_production_kit/rapid_webview_probe.ps1'
+          $kit=Join-Path $candidate 'qa/p4_production_kit'
+          $binding=Join-Path $kit 'rapid_windows_binding.py'
+          $smoke=Join-Path $kit 'rapid_responsiveness.ps1'
+          & $python -I -B -c "import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,'exec') for p in sys.argv[1:]]" $binding (Join-Path $kit 'rapid_quality_audit.py') (Join-Path $kit 'assembly_frontend.py')
+          if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
           $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile($probe,[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'PROBE_SYNTAX'}
+          $smokeAst=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'SMOKE_SYNTAX'}
+          # Exercise the actual marker-reader function before any costly compilation.
+          $reader=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Read-Markers'},$true))
+          if($reader.Count -ne 1){throw 'MARKER_READER_IDENTITY'}
+          . ([scriptblock]::Create($reader[0].Extent.Text))
+          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-29.log'
+          if(Test-Path -LiteralPath $stderr){throw 'MARKER_FIXTURE_SCOPE'}
+          $expected=@('workspace_close_ready','quality_nav_trusted','quality_v0','quality_v1','quality_v2','quality_v3')
+          $fixture=@($expected|ForEach-Object {"RAPID_BOOT_STAGE "+$_})
+          $fixture+=@('RAPID_BOOT_STAGE quality_v4','RAPID_BOOT_STAGE quality-v0','RAPID_BOOT_STAGE QUALITY_V0','RAPID_BOOT_STAGE quality_v0 extra','RAPID_CLOSE_STAGE quality_v1')
+          [IO.File]::WriteAllLines($stderr,[string[]]$fixture,[Text.UTF8Encoding]::new($false))
+          $observed=@(Read-Markers 'RAPID_BOOT_STAGE' $expected)
+          if(($observed -join ',') -cne ($expected -join ',')){throw 'MARKER_READER_REGRESSION'}
+          Write-Output 'RAPID_MARKER_READER_REGRESSION_PASS numeric_versions=4 existing_markers=2 invalid_rejected=5'
+          # Cheap native-only preflight: actual interop declaration compilation and standard save root.
+          $native=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.Extent.Text.StartsWith('Add-Type -TypeDefinition @')},$true))
+          if($native.Count -ne 1){throw 'NATIVE_INTEROP_IDENTITY'}
+          & ([scriptblock]::Create($native[0].Extent.Text))
+          if(!('RapidNative' -as [type])){throw 'NATIVE_INTEROP_COMPILE'}
+          $docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
+          if(!$docs -or $docs -ine (Join-Path $env:USERPROFILE 'Documents') -or !(Test-Path -LiteralPath $docs -PathType Container)){throw 'EXPORT_DOCUMENTS_SCOPE'}
+          for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
+          if(Test-Path -LiteralPath (Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID))){throw 'EXPORT_SCRATCH_EXISTS'}
+          Write-Output 'RAPID_NATIVE_EXPORT_PREFLIGHT_PASS interop=true standard_documents=true fresh_destination=true'
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          & $probe -Scratch (Join-Path $env:RUNNER_TEMP 'rapid-webview-save-fixture-28') -SaveProbe -ProductSmoke (Join-Path $candidate 'qa/p4_production_kit/rapid_responsiveness.ps1')
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
           Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
