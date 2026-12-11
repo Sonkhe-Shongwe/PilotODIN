@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-LOCAL-SAVE-04",
-  "parent_sha": "81ed45a195254fb44a3e5aeefc458545746cc293",
-  "previous_snapshot_sha": "81ed45a195254fb44a3e5aeefc458545746cc293",
-  "state": "PREPARED",
-  "scope": "Reconcile manual control with unclear instruction; clarified direct interactive handoff, no product or acceptance change."
+  "parent_sha": "98d2b8296fffadc858ecaf9328045afabb0b698b",
+  "previous_snapshot_sha": "98d2b8296fffadc858ecaf9328045afabb0b698b",
+  "state": "RECONCILED",
+  "scope": "Owner-reported manual positive Save PASS; source-only independent file/notice observation correction retained in detached candidate"
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Manual control returned default name; intended filename entry not established due to unclear handoff. Product CSV publication remains unknown; native-004 hold unchanged.",
-  "next_action_kind": "FOCUSED_LOCAL_NATIVE_SAVE_MANUAL_CONTROL",
-  "next_action": "Owner may invoke fresh LOCAL-SAVE-04 directly without output capture after guarded exact fast-forward; read printed path before dialog, replace entire File name field with exact rapid_positive.csv path and click Save, then publish only reviewed new summary. No product launch or rebuild.",
+  "blocker": "Standalone manual Save control passed; automated input and actual product publication/receipt/observer still unverified. Native-004 relaunch hold unchanged.",
+  "next_action_kind": "FOCUSED_NATIVE_PUBLICATION_OBSERVER",
+  "next_action": "Do not replay manual Save. Owner may publish existing save-dialog-004 summary after exact guarded fast-forward and y preview; isolate actual native publication/receipt and UI observer using existing scoped tests and retained resources before integration. Detached harness correction records independent file and notice facts, not activated. No native-004 relaunch or full clean build for diagnostics.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "19d665f922a282a144b3dfdcac42c15086c99530"
+    "blob_sha": "7d944d67a62bf97d7893c295fdf03ac4e344a1e7"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3014,7 +3014,7 @@
     }
    },
    "local_positive_save": {
-    "status": "PREPARED_NOT_EXECUTED",
+    "status": "RECONCILED_OWNER_REPORTED_PASS",
     "operation_id": "P4-D1-RAPID-LOCAL-SAVE-04",
     "tool": {
      "path": "tools/rapid_local_save_dialog.ps1",
@@ -3031,7 +3031,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "19d665f922a282a144b3dfdcac42c15086c99530"
+     "blob_sha": "7d944d67a62bf97d7893c295fdf03ac4e344a1e7"
     },
     "scope": "Explicit owner-invoked lightweight positive Save As fixture only: separate Windows PowerShell STA/WinForms process, exact five operation28/32 dialog helpers, synthetic fresh CSV, exact returned destination and independently verified bytes, bounded owned close, ignored local scratch; no PilotODIN, engine, WebView, model, dependency acquisition, OS/security changes or full rebuild.",
     "formal_credit": 0,
@@ -3190,7 +3190,47 @@
      "passed": 1,
      "total": 1,
      "scope": "unique source insertion, no runtime verification"
+    },
+    "actual": {
+     "schema": 1,
+     "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+     "sourceHead": "98d2b8296fffadc858ecaf9328045afabb0b698b",
+     "status": "PASS",
+     "checks": {
+      "dialog_owned": true,
+      "returned_expected_path": true,
+      "independent_new_file_bytes": true,
+      "fixture_exited": true,
+      "tracked_source_unchanged": true
+     },
+     "nativeDesktopVerified": false,
+     "releaseQualified": false,
+     "inputMethod": "OWNER_MANUAL",
+     "returnedPathClass": "EXPECTED_PATH",
+     "durationMs": 6509,
+     "run": "desktop/save-dialog-004",
+     "evidence_scope": "Owner screenshot, reviewed public collector payload not yet published; no independent access to local artifact."
     }
+   },
+   "independent_observation_correction": {
+    "status": "DETACHED_SOURCE_VERIFIED_NOT_EXECUTED",
+    "candidate": "a722e115a5b1291775b6b60ccb6a477b5d676af2",
+    "tree": "824daf49bbf1be57320ef67d875fea3b7b135235",
+    "parent": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "tool": {
+     "path": "qa/p4_production_kit/rapid_responsiveness.ps1",
+     "blob_sha": "667954b6720871c660f797bdd05e374d122329aa"
+    },
+    "checks": {
+     "passed": 13,
+     "total": 13,
+     "scope": "source assertions only"
+    },
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "7d944d67a62bf97d7893c295fdf03ac4e344a1e7"
+    },
+    "formal_credit": 0
    }
   },
   "hybrid": {
@@ -3362,7 +3402,7 @@
  },
  "operation": {
   "id": "P4-D1-RAPID-LOCAL-SAVE-04",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "81ed45a195254fb44a3e5aeefc458545746cc293",
   "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
   "scope": "Fresh owner-manual isolated positive Save control with clarified pre-launch destination and direct interactive output, exact new synthetic file and independent bytes; no product or engine launch, build or acquisition",
@@ -3379,10 +3419,10 @@
   "recovery": "Reconcile terminal evidence before next action; no blind replay. Native-004 hold unchanged.",
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED_OWNER_INVOCATION_PENDING",
+  "provider_status": "owner_reported_terminal_success",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "19d665f922a282a144b3dfdcac42c15086c99530"
+   "blob_sha": "7d944d67a62bf97d7893c295fdf03ac4e344a1e7"
   },
   "prior_operation": {
    "id": "P4-D1-RAPID-LOCAL-SAVE-03",
@@ -3679,7 +3719,28 @@
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "4b59f78342e28a16a2b56a5719e67b2122fb029d",
    "json_pointer": "/operation"
-  }
+  },
+  "actual": {
+   "schema": 1,
+   "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+   "sourceHead": "98d2b8296fffadc858ecaf9328045afabb0b698b",
+   "status": "PASS",
+   "checks": {
+    "dialog_owned": true,
+    "returned_expected_path": true,
+    "independent_new_file_bytes": true,
+    "fixture_exited": true,
+    "tracked_source_unchanged": true
+   },
+   "nativeDesktopVerified": false,
+   "releaseQualified": false,
+   "inputMethod": "OWNER_MANUAL",
+   "returnedPathClass": "EXPECTED_PATH",
+   "durationMs": 6509,
+   "run": "desktop/save-dialog-004",
+   "evidence_scope": "Owner screenshot, reviewed public collector payload not yet published; no independent access to local artifact."
+  },
+  "outcome": "PASS manual synthetic WinForms control; product publication and automation unverified."
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -5749,6 +5810,15 @@
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+    }
+   },
+   {
+    "sha": "a722e115a5b1291775b6b60ccb6a477b5d676af2",
+    "tree": "824daf49bbf1be57320ef67d875fea3b7b135235",
+    "scope": "Single native smoke observer correction, source-only verified, no execution or product promotion",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "7d944d67a62bf97d7893c295fdf03ac4e344a1e7"
     }
    }
   ]
