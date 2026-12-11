@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-27",
-    "parent_sha": "98749c59f1ff904167f80f947d60c985e85ec41b",
-    "previous_snapshot_sha": "98749c59f1ff904167f80f947d60c985e85ec41b",
-    "state": "ISSUED",
-    "scope": "Operation27 exact native Save As activation and provider execution observed; terminal evidence pending."
+    "parent_sha": "6eac3ad960cc8b7186ccad8f180579f53440ac4e",
+    "previous_snapshot_sha": "6eac3ad960cc8b7186ccad8f180579f53440ac4e",
+    "state": "RECONCILED",
+    "scope": "Op27 actual native export navigation PASS; Save As detection failed; focused causal diagnostic next."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Integrated native Save As operation27 issued; actual cancellation, saved cells/receipt custody and reopen still pending; owner freeze and formal gates remain open.",
-    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_VERSIONED_EXPORT_RECONCILE",
-    "next_action": "Inspect control ref and exact operation27 provider run; verify terminal native cancellation, CSV/XLSX cells and receipts, original/history and normal reopen/settlement. No replay.",
+    "blocker": "Native export target reached and clicked; Save As dialog not observed, exact failing admission/ownership stage unknown; owner freeze and formal gates remain open.",
+    "next_action_kind": "HOSTED_FOCUSED_NATIVE_EXPORT_DIALOG_DIAGNOSTIC",
+    "next_action": "Use existing focused native/HTTP fixtures and fixed non-sensitive stage markers to isolate export click/transfer/receipt/raw IPC/broker/root admission versus native dialog ownership detection; preserve consent and exact boundary checks; no blind rebuild/replay or owner-device launch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
+        "blob_sha": "5fe2e05d6b0c1d91c3b8937f6c6fce5590896b81"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3282,26 +3282,36 @@
         "initial_section_top": -764,
         "initial_section_bottom": -567,
         "original_unchanged": true,
-        "test_seconds": 9
+        "test_seconds": 9,
+        "native_target_verified": true
       },
       "native_next": {
         "candidate": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
         "tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
-        "status": "ISSUED",
+        "status": "TERMINAL_FAILURE_RECONCILED",
         "activation_sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
         "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
         "run_id": 48765544425,
         "job_id": 149916191558,
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
-        }
+          "blob_sha": "5fe2e05d6b0c1d91c3b8937f6c6fce5590896b81"
+        },
+        "conclusion": "failure",
+        "stage": "export-cancel",
+        "reason": "SAVE_DIALOG_NOT_OBSERVED_CANCEL",
+        "native_target_reached": true,
+        "checked_click": true,
+        "quality_v3": true,
+        "build": true,
+        "normal_failure_close": true,
+        "native_save_as_verified": false
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-27",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
     "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
     "expected_control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
@@ -3319,13 +3329,13 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "in_progress",
+    "provider_status": "completed",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Actual native Save As cancel with no destination, current v3 CSV and historical v0 XLSX, independent decoded 24x4 cells and released receipt hashes, unchanged original/history, normal close/reopen and second shutdown.",
-    "recovery": "Reconcile exact activation and terminal evidence before next operation; correct demonstrated failure only; no replay or owner-device launch.",
+    "recovery": "No replay. Corrected native navigation passed; isolate first missing export admission/dialog stage with focused existing fixtures and bounded fixed markers before next full build.",
     "prior_operation": {
       "id": "P4-D1-RAPID-EXPORT-TARGET-26",
       "state": "RECONCILED",
@@ -3372,8 +3382,10 @@
     "job_id": 149916191558,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
-    }
+      "blob_sha": "5fe2e05d6b0c1d91c3b8937f6c6fce5590896b81"
+    },
+    "conclusion": "failure",
+    "formal_credit": 0
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3596,7 +3608,7 @@
       "candidate_tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3614,16 +3626,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 48765544425,
-      "job_id": 149916191558,
-      "sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
-      "status": "in_progress",
-      "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
-      "operation_id": "P4-D1-RAPID-WINDOWS-27"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
