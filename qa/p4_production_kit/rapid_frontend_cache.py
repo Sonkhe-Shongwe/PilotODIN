@@ -37,7 +37,8 @@ def source_manifest(binding, plan):
     # is independently verified before build; QA observer is not an input.
     image = os.environ.get("ImageVersion")
     require(bool(image and re.fullmatch(r"[0-9.]+", image)), "CACHE_IMAGE_VERSION")
-    require(not any(k.upper().startswith(("VITE_", "PILOTODIN_", "NODE_OPTIONS", "NODE_PATH", "NPM_CONFIG_")) for k in os.environ), "CACHE_ENV_OVERRIDE")
+    require(not any(k.upper().startswith(("VITE_", "PILOTODIN_")) for k in os.environ), "CACHE_APP_ENV_OVERRIDE")
+    require(not any(k.upper().startswith(("NODE_OPTIONS", "NODE_PATH", "NPM_CONFIG_")) for k in os.environ), "CACHE_TOOL_ENV_OVERRIDE")
     return {"schema": 1, "component": "frontend", "scope": "analytics-only-dev-windows-x64",
             "baseline_tree": plan["tree"], "frontend_tree": plan["frontend_tree"],
             "baseline": plan["product"], "projection": ANALYTICS_FRONTEND_PROJECTION,
@@ -98,6 +99,14 @@ def main():
     out = runner/"rapid-frontend-cache-v1"
     work = runner/(OP+"-frontend")
     require(not out.exists() and not work.exists(), "CACHE_OWNED_SCRATCH")
+    # The locked builder already removes inherited npm/Node overrides.
+    # Normalise the same non-product variables before fingerprinting and
+    # constructing Binding; retain the hard stop for any application override.
+    removed = [k for k in os.environ if k.upper().startswith(
+        ("NPM_CONFIG_", "NODE_OPTIONS", "NODE_PATH"))]
+    for k in removed:
+        os.environ.pop(k)
+    print("RAPID_FRONTEND_CACHE_ENV_NORMALISED count="+str(len(removed)), flush=True)
     responsiveness_source_preflight(ROOT)
     b = Binding(ROOT, runner)
     b.preflight(ROOT, {"frontend":work})
