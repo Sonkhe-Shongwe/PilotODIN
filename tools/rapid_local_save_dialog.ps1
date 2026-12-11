@@ -208,6 +208,12 @@ function Invoke-NativeButton($Dialog,$Process,[string]$Name){
 
 
  $stage='dialog_launch'
+ Write-Host ''
+ Write-Host 'SYNTHETIC TEST: do NOT accept rapid_default.csv.'
+ Write-Host 'In the Save As dialog, replace the entire File name field with the path below:'
+ Write-Host $dest
+ Write-Host 'Click Save only after the filename is changed to rapid_positive.csv.'
+ Write-Host ''
  $ps=Join-Path $PSHOME 'powershell.exe'
  if(!(Test-Path -LiteralPath $ps -PathType Leaf)){throw 'WINDOWS_POWERSHELL_REQUIRED'}
  if(Test-Path -LiteralPath $dest){throw 'DESTINATION_EXISTS'}
