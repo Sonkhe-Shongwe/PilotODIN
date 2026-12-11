@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-KIT-51",
-  "parent_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
-  "previous_snapshot_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
-  "state": "RECONCILED",
-  "scope": "Operation50 reconciled terminal PASS: real full production-profile development kit build and eight staged resource identities, exact six static packaging source/test blobs integrated into live development only. No desktop launch, redistribution or formal acceptance."
+  "operation_id": "P4-RAPID-RIGHTS-52",
+  "parent_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
+  "previous_snapshot_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
+  "state": "PREPARED",
+  "scope": "Operation52 targeted Windows Cargo rights/provenance inventory against exact successful kit source; locked fetch and offline metadata, checksummed archive notice inspection only. No compilation, redistribution or acceptance."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Full production-profile development kit compiled and verified; production-equivalent rights/profile admission, independent full settlement and actual production-profile native journey remain unearned.",
-  "next_action_kind": "PRODUCTION_KIT_RIGHTS_AND_PROFILE_ADMISSION",
-  "next_action": "Advance 07.1 exact production kit rights/provenance/profile admission using existing publisher/archive and actual target dependency evidence. Keep engine redistribution/cache blocked until admitted; no unchanged integrated build. Preserve native functional witness, PFC-A/06, 08, physical/offline and owner-device prerequisites.",
+  "blocker": "Production rights/profile admission not established; Windows target archive/notice inventory prepared.",
+  "next_action_kind": "RECONCILE_TARGET_RIGHTS_INVENTORY",
+  "next_action": "Issue operation52 once after expected HEAD recheck; reconcile exact target archive and notice inventory, then review actual rights gaps.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "06cc73773974852c4495be4a37a3b6216227dcac"
+    "blob_sha": "fb8d4378725aa5ddc61c7c00d6efcb15ae78d959"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3926,112 +3926,37 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-KIT-51",
-  "state": "RECONCILED",
-  "starting_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
+  "id": "P4-RAPID-RIGHTS-52",
+  "state": "PREPARED",
+  "starting_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "scope": "Operation50 reconciled terminal PASS: real full production-profile development kit build and eight staged resource identities, exact six static packaging source/test blobs integrated into live development only. No desktop launch, redistribution or formal acceptance.",
-  "provider_status": "NOT_ISSUED",
-  "conclusion": "SCOPED_DEVELOPMENT_SOURCE_INTEGRATION",
+  "scope": "Operation52 targeted Windows Cargo rights/provenance inventory against exact successful kit source; locked fetch and offline metadata, checksummed archive notice inspection only. No compilation, redistribution or acceptance.",
+  "expected_control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+  "prepared_activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+  "authority_ref": {
+   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+   "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+   "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
+  },
+  "reconcile_before_retry": true,
   "no_replay": true,
+  "provider_status": "NOT_ISSUED",
+  "intended_paths": [
+   ".github/workflows/standing-hosted-engineering.yml",
+   "qa/hosted-engineering/request.json",
+   "qa/hosted-engineering/rights_inventory.py"
+  ],
+  "expected_evidence": "Actual locked target-filtered metadata, exact crate archive identity and notice rows, independently reconciled summary digest. No build or licence clearance.",
+  "recovery": "Inspect exact control ref and provider result before any retry or new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "06cc73773974852c4495be4a37a3b6216227dcac"
+   "blob_sha": "fb8d4378725aa5ddc61c7c00d6efcb15ae78d959"
   },
   "prior_operation_archive": {
-   "commit": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
+   "commit": "0835ba15c81cf85fe952d8f0a30023c746e48978",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "63bf3932470d64def8c92ef4d6d64b6018d295cf",
+   "blob_sha": "3cf172f8ff36e3d7af291ba533dc7acf0a640b01",
    "json_pointer": "/operation"
-  },
-  "actual": {
-   "terminal": true,
-   "kit_pass": true,
-   "formal_credit": 0,
-   "prior_operation": "P4-D1-RAPID-WINDOWS-50",
-   "prior_activation": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-   "prior_run": 48881520611,
-   "prior_job": 150324061406,
-   "source_blobs": {
-    "desktop/verify_inference_assets.py": "0d69a8da989f720e845aa7c4dfcbdcb234d87988",
-    "desktop/static_inference_profile.py": "e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb",
-    "frontend/src-tauri/src/lib.rs": "eae69071d3fcd392206c46be117394150f811cc4",
-    "frontend/src-tauri/src/resource_desktop.rs": "1781bdba3fca3b568a70f11703e9af7643f4952b",
-    "frontend/src-tauri/tauri.conf.json": "d2d75c7c55ebe3fed386c46ba3d7e298acd5c052",
-    "tests/test_static_inference_profile.py": "e25224630a00996bc254b6b9e055175d5ddd514e"
-   },
-   "kit": {
-    "binary": {
-     "bytes": 13305856,
-     "sha256": "4959c4b1a27329174b1b5a2c2c37d645f8706de3567c464e8c0c34d7ce9ec041"
-    },
-    "desktop_launched": false,
-    "inference": false,
-    "installer": false,
-    "redistribution": false,
-    "resources": {
-     "licenses/Qwen3-Apache-2.0-LICENSE.txt": {
-      "bytes": 11358,
-      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-     },
-     "licenses/THIRD-PARTY-SOURCES.txt": {
-      "bytes": 484,
-      "sha256": "1a2fce2bbd196d150e63198e4113bb985a567310e9837d346fa56be4ac6eec47"
-     },
-     "licenses/llama.cpp-MIT-LICENSE.txt": {
-      "bytes": 1078,
-      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
-     },
-     "licenses/runtime-third-party-notices.txt": {
-      "bytes": 40792,
-      "sha256": "8aff6cf1740dadd2a3229ea202f54b798bbe073ccfb778ef89a1e1764b9eb928"
-     },
-     "models/model-manifest.json": {
-      "bytes": 358,
-      "sha256": "4154efa0c5a407baf41d9c775164482906798c8559b02dd41a02b6b3c6c19b3b"
-     },
-     "models/qwen3-1.7b-q4_k_m.gguf": {
-      "bytes": 1282439264,
-      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-     },
-     "pilotodin-engine.exe": {
-      "bytes": 111773716,
-      "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
-     },
-     "pilotodin-inference.exe": {
-      "bytes": 18662400,
-      "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb"
-     }
-    }
-   },
-   "engine": {
-    "bytes": 111773716,
-    "filename": "pilotodin-engine.exe",
-    "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
-   },
-   "runtime": {
-    "version": true,
-    "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb",
-    "allModuleEventsReconciled": true,
-    "normalTrustUnchanged": true,
-    "inertControl": true,
-    "noModel": true,
-    "scope": "hosted disposable no-model lifecycle, same-job assembly handoff",
-    "noRetainedBinary": false,
-    "missingModelRefused": true
-   },
-   "model": {
-    "inference": false,
-    "license": "Apache-2.0",
-    "model": {
-     "bytes": 1282439264,
-     "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-    },
-    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb"
-   },
-   "retained": false,
-   "desktop_launched": false,
-   "fresh_live_build": false
   }
  },
  "authority": {
@@ -4312,7 +4237,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-RAPID-RIGHTS-52",
+   "state": "PREPARED",
+   "expected_control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
