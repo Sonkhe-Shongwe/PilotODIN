@@ -237,7 +237,7 @@ $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled',
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
  return @(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | ForEach-Object {
-  if($_ -match ('^'+$Prefix+' ([a-z_]+)$') -and $Matches[1] -in $Allowed){$Matches[1]}
+  if($_ -cmatch ('^'+$Prefix+' ([a-z][a-z0-9_]+)$') -and $Matches[1] -cin $Allowed){$Matches[1]}
  })
 }
 function Boot-Stages {Read-Markers 'RAPID_BOOT_STAGE' $allowed}
@@ -245,6 +245,7 @@ function Close-Stages {Read-Markers 'RAPID_CLOSE_STAGE' $closeAllowed}
 function Report-Markers {
  $stages=@(Boot-Stages)
  foreach($name in $allowed){Write-Output ("RAPID_SMOKE_BOOT "+$name+"="+($name -in $stages))}
+ Write-Output ("RAPID_SMOKE_QUALITY_STAGE_SEQUENCE "+((@($stages|Where-Object {$_ -like 'quality_*'})) -join ','))
  $close=@(Close-Stages)
  foreach($name in $closeAllowed){Write-Output ("RAPID_SMOKE_CLOSE_STAGE "+$name+"="+($name -in $close))}
  Write-Output ("RAPID_SMOKE_CLOSE_SEQUENCE "+($close -join ','))
@@ -279,6 +280,7 @@ function Click-Target([IntPtr]$Main,$Bounds){
 function Quality-Version([int]$Version){
  $marker='quality_v'+$Version
  Wait-For {if($marker -in @(Boot-Stages)){$true}} 45 ('QUALITY_VERSION_NOT_OBSERVED_'+$Version)|Out-Null
+ Write-Output ('RAPID_SMOKE_QUALITY_VERSION_PASS version='+$Version)
 }
 function Click-Quality([string]$Target,[int]$Scroll=0){
  $attempts=if($Scroll -eq 0){1}else{13}
@@ -315,7 +317,10 @@ function Run-Quality {
  Quality-Version 3
  Assert-Source
  Write-Output 'RAPID_SMOKE_QUALITY_VERSIONS_OBSERVED cancel=true approve=true undo=true restore=true version=3 original_source_unchanged=true'
+ $profileCount=@(Boot-Stages|Where-Object {$_ -ceq 'synthetic_profile_visible'}).Count
  Click-Quality 'q_overview'
+ Wait-For {if(@(Boot-Stages|Where-Object {$_ -ceq 'synthetic_profile_visible'}).Count -gt $profileCount){$true}} 45 'QUALITY_HOME_RETURN_NOT_OBSERVED'|Out-Null
+ Write-Output 'RAPID_SMOKE_QUALITY_HOME_RETURN_PASS'
 }
 function Send-OwnedClose([IntPtr]$Handle,$Process){
  Assert-Window $Handle $Process
@@ -431,6 +436,7 @@ try {
  Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=24 columns=4 completeness=99.0 source_unchanged=true'
  $stage='quality-reopen'
  Click-Quality 'q_nav'
+ Wait-For {if('quality_nav_trusted' -in @(Boot-Stages)){$true}} 10 'QUALITY_REOPEN_TRUSTED_NAV_NOT_OBSERVED'|Out-Null
  Quality-Version 3
  Write-Output 'RAPID_SMOKE_QUALITY_REOPEN version=3'
  $stage='final-close'
