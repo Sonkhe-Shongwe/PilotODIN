@@ -30,7 +30,7 @@ def main(pid):
         row=con.execute("SELECT p.filename,p.dataset_path,q.original_sha256,q.current_version "
                         "FROM projects p JOIN quality_state q ON p.id=q.project_id WHERE p.id=?",
                         (pid,)).fetchone()
-        if row is None or row[0] not in ("pilotodin_b5_browser.csv","pilotodin_b5_disconnect.csv"):
+        if row is None or row[0] not in ("pilotodin_b5_browser.csv","pilotodin_b5_disconnect.csv","pilotodin_b5_versioned.csv"):
             raise RuntimeError("Not a B5 fixture")
         source=Path(row[1])
         if (source.parent!=home/"datasets" or source.is_symlink()
