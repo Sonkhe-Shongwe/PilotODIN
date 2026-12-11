@@ -1,14 +1,24 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-39",
-  "mode": "synthetic-cache-restore",
-  "before": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
-  "producer_run": 48869852041,
-  "cache_id": 11989287220,
-  "cache_key": "rapid-pilot-v1-05808d4-win-x64-synthetic-002",
+  "operation": "P4-RAPID-CACHE-40",
+  "mode": "frontend-cache-save",
+  "before": "f769aaf656fe43298b05b7c81b9d83b91abfdba1",
+  "candidate": "09c210a1cdfbe97ff91b63231cc8fc9f2c59cd5c",
+  "tree": "866d740a5496c951bd1d9390fd7f3aab906f0859",
+  "pins": {
+    "qa/p4_production_kit/rapid_frontend_cache.py": "876f9fdadb4ed8d1063cf74b2da641faa8eba001",
+    "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
+    "qa/p4_production_kit/assembly_controller.py": "1bcf2a48ea5d58b79c90beac387f513946c4638a",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0",
+    "qa/p4_production_kit/rapid_windows_binding.py": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8"
+  },
+  "timeout_minutes": 10,
   "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
-  "expected_sha256": "cacd40784a6d6d6b2cc8a69fbf7806b870df639fe47d135a83056ccd61cbb13b",
-  "expected_bytes": 5376,
-  "timeout_minutes": 5,
-  "scope": "Exact cross-run synthetic restore, independently compare bytes, no save, build, application, model or owner data."
+  "max_payload_bytes": 16777216,
+  "max_reserved_bytes": 33554432,
+  "scope": "Existing locked frontend compilation, verified dist and publisher notices only, no engine/Rust/model/owner data; same-day observed settings with fresh aggregate inventory."
 }
