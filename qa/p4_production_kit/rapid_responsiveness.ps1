@@ -485,19 +485,20 @@ function Send-OwnedClose([IntPtr]$Handle,$Process){
  if(![RapidNative]::PostMessage($Handle,16,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
 }
 function Retry-Close($Process,[IntPtr]$Handle){
- if(!$Process.CloseMainWindow()){throw 'NATIVE_CLOSE_REQUEST_NOT_SENT'}
- if(!$Process.WaitForExit(2500)){
-  Send-OwnedClose $Handle $Process
-  $end=[DateTime]::UtcNow.AddSeconds(65);$interruptedRetry=$false
-  while(!$Process.WaitForExit(500) -and [DateTime]::UtcNow -lt $end){
-   if(!$interruptedRetry -and 'worker_stop_interrupted_retry' -in @(Close-Stages)){
+ # One request to the pinned owned window. A normal shutdown may destroy
+ # the HWND before the process exits; do not send a duplicate in that gap.
+ Send-OwnedClose $Handle $Process
+ $end=[DateTime]::UtcNow.AddSeconds(65);$interruptedRetry=$false
+ while(!$Process.WaitForExit(500) -and [DateTime]::UtcNow -lt $end){
+  if(!$interruptedRetry -and 'worker_stop_interrupted_retry' -in @(Close-Stages)){
+   if(!$Process.HasExited -and [RapidNative]::IsWindow($Handle) -and [RapidNative]::Pid($Handle) -eq $Process.Id -and [RapidNative]::GetAncestor($Handle,2) -eq $Handle -and [RapidNative]::IsWindowVisible($Handle)){
     $interruptedRetry=$true
     Send-OwnedClose $Handle $Process
     Write-Output 'RAPID_SMOKE_INTERRUPTED_SHUTDOWN_RETRY_SENT'
    }
   }
-  if(!$Process.HasExited){throw 'NATIVE_CLOSE_NOT_SETTLED'}
  }
+ if(!$Process.HasExited){throw 'NATIVE_CLOSE_NOT_SETTLED'}
  if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
 }
 function Audit-Quality {
