@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-PACKAGING-49",
-  "parent_sha": "f3321ed9722aba6bfcd8f172a539a3839e47e73c",
-  "previous_snapshot_sha": "f3321ed9722aba6bfcd8f172a539a3839e47e73c",
-  "state": "RECONCILED",
-  "scope": "Operation49 actual focused combined static packaging source regression PASS; Python profile tests and real verifier metadata/guard contract plus four Windows Rust helper regressions. No full product build or formal credit."
+  "operation_id": "P4-D1-RAPID-WINDOWS-50",
+  "parent_sha": "1701df0f06a8465228463349f8b01817c7460445",
+  "previous_snapshot_sha": "1701df0f06a8465228463349f8b01817c7460445",
+  "state": "PREPARED",
+  "scope": "Operation50 same-job full production-profile development kit rebind, exact combined source and corrected engine/frontend; fresh actual frozen release compilation and resource custody checks requested, no desktop launch, inference or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Combined static source focused tests verified, production-equivalent assembly/rights/PFC prerequisites pending.",
-  "next_action_kind": "REBIND_PRODUCTION_PROFILE_ASSEMBLY",
-  "next_action": "Rebind the existing same-job production-profile assembly to exact combined candidate; preserve profile/rights/guard and 06/08 prerequisites, use one justified integrated build.",
+  "blocker": "Full-kit build not yet executed; production rights/settlement, native journey and PFC prerequisites remain pending.",
+  "next_action_kind": "RECONCILE_PRODUCTION_KIT_BUILD",
+  "next_action": "Issue exact prepared operation50 and reconcile actual full-kit build; no new activation before terminal evidence.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "29642ba9646d12e425b8c1d64632ef9bde627ffc"
+    "blob_sha": "06fd2a055c76951792d3d9e0c97f9afbe1ed13b8"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3912,13 +3912,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-PACKAGING-49",
-  "state": "RECONCILED",
-  "starting_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
-  "source_sha": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc",
-  "expected_control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
-  "prepared_activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
-  "scope": "Operation48 pre-job workflow failure reconciled; exact malformed pin guard diagnosed and corrected. Operation49 fresh focused source regression prepared on same combined candidate. No product execution or formal credit.",
+  "id": "P4-D1-RAPID-WINDOWS-50",
+  "state": "PREPARED",
+  "starting_sha": "1701df0f06a8465228463349f8b01817c7460445",
+  "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+  "expected_control_head": "94556e7897988347185188c8ddf77dfce38603d9",
+  "prepared_activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+  "scope": "Operation50 same-job full production-profile development kit rebind, exact combined source and corrected engine/frontend; fresh actual frozen release compilation and resource custody checks requested, no desktop launch, inference or formal credit.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3926,41 +3926,22 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Four Python tests, real metadata verifier positive/negative/legacy/guard contract, four exact Rust selected tests, terminal success. No full build or product launch.",
-  "recovery": "Inspect exact control ref and provider run before retry or other activation.",
+  "expected_evidence": "Actual same-job engine/frontend/runtime and pinned model packaging, frozen release compile and resource hash inventory, no desktop launch or redistribution. Terminal provider evidence.",
+  "recovery": "Inspect exact control ref and provider run before retry or new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "29642ba9646d12e425b8c1d64632ef9bde627ffc"
+   "blob_sha": "06fd2a055c76951792d3d9e0c97f9afbe1ed13b8"
   },
   "prior_operation_archive": {
-   "commit": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
+   "commit": "1701df0f06a8465228463349f8b01817c7460445",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "ba37e9d9067257a9e1f64a9647750218ef9b8568",
+   "blob_sha": "4efadb90385e4b9c19d6b8522b95504fbfaead06",
    "json_pointer": "/operation"
-  },
-  "prior_failure": {
-   "operation": "P4-RAPID-PACKAGING-48",
-   "activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
-   "run_id": 48878493277,
-   "conclusion": "failure",
-   "jobs": 0,
-   "actual": "Malformed workflow pin guard; no runner"
-  },
-  "activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
-  "run_id": 48878773864,
-  "job_id": 150314451396,
-  "conclusion": "success",
-  "outcome": "Operation49 actual focused combined static packaging source regression PASS; Python profile tests and real verifier metadata/guard contract plus four Windows Rust helper regressions. No full product build or formal credit.",
-  "actual": {
-   "terminal": true,
-   "focused_pass": true,
-   "formal_credit": 0,
-   "job_status": "completed"
   }
  },
  "authority": {
@@ -4241,7 +4222,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-D1-RAPID-WINDOWS-50",
+   "state": "PREPARED",
+   "expected_control_head": "94556e7897988347185188c8ddf77dfce38603d9",
+   "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
@@ -6114,6 +6103,15 @@
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
+    }
+   },
+   {
+    "sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+    "tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
+    "scope": "Operation50 combined production-profile same-job assembly candidate; development only",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "06fd2a055c76951792d3d9e0c97f9afbe1ed13b8"
     }
    }
   ]
