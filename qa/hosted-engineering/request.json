@@ -1,21 +1,16 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-22",
-  "before": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
-  "candidate": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
-  "tree": "da210bd82a0d3e61b783efff7055e73e40a53524",
-  "scope": "Consolidated native Quality using verified op21 shared observer, corrected numeric milestone reader and preflight parser regression; physical import/review/cancel/approve/undo/restore, Home return, native reopen v3 and independent original/history/receipt audits; no inference or owner-device launch",
+  "operation": "P4-D1-RAPID-EXPORT-23",
+  "before": "2f8c370be99642272d14fd5f9bf73dd37265399d",
+  "candidate": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
+  "tree": "eb70076d12b5aee296506049b8840d17079747c2",
+  "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "5dc2c908d2d905f6803abbf6bc657cf067defe69",
-    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "e9ced61e36d164557574d97941033a1789412fc4",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "338f60bfea54727bd38e17563592d1d56094d2c4",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "6a5aeaf6caaa7dbed15567001dff2eb2742c4873",
-    "qa/p4_production_kit/rapid_quality_audit.py": "6e3800182318ae317a463e168685c49f96013658"
+    "frontend/e2e/p1-real-http-export.spec.ts": "6119cf8796375511be439b94acbf28de82a19ae4",
+    "tools/p1_real_http_export_audit.py": "014c66bdf5bb24ededa5c4f632e8cba7aa6db75e",
+    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "a02abc427ca64b066aca97bb7b869e0b2148a6e5",
+    "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347"
   },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "timeout_minutes": 25,
+  "mode": "focused-export"
 }
