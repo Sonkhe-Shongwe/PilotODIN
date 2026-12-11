@@ -232,7 +232,7 @@ function Close-Owned($Process,$Window){
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open')
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open','quality_nav_trusted','quality_observer_error')
 $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
@@ -298,6 +298,7 @@ function Click-Quality([string]$Target,[int]$Scroll=0){
 }
 function Run-Quality {
  Click-Quality 'q_nav'
+ Wait-For {if('quality_nav_trusted' -in @(Boot-Stages)){$true}} 10 'QUALITY_TRUSTED_NAV_NOT_OBSERVED'|Out-Null
  Quality-Version 0
  Click-Quality 'q_review'
  Click-Quality 'q_cancel'

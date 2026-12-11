@@ -584,7 +584,10 @@ export function UnifiedShell(){
  // desktop witness. Separate targets prevent stale or cross-control clicks.
  useEffect(()=>{
   if(!isDesktop()||!workspaceReady||!['overview','quality'].includes(active))return;
-  let disposed=false,busy=false,enabled=false,profileReported=false;
+  let disposed=false,busy=false,enabled=false,profileReported=false,lastStage='';
+  const reportStage=async(stage:string)=>{if(stage!==lastStage){await invoke<void>('record_native_boot_stage',{stage});lastStage=stage;}};
+  const onQualityClick=(event:MouseEvent)=>{if(enabled&&event.isTrusted&&event.target instanceof Element&&event.target.closest('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]'))void invoke<void>('record_native_boot_stage',{stage:'quality_nav_trusted'}).catch(()=>{});};
+  document.addEventListener('click',onQualityClick,true);
   const until=Date.now()+360000;
   const geometry=async(target:string,element:HTMLElement|null,point?:{x:number;y:number})=>{
    if(!element||disposed)return;
@@ -603,7 +606,7 @@ export function UnifiedShell(){
     const workspace=document.querySelector('#po-current-workspace');
     const sample=observeNativeQuality();
     if(active==='quality'||sample.route){
-     await invoke<void>('record_native_boot_stage',{stage:sample.stage});
+     await reportStage(sample.stage);
      const dpr=window.devicePixelRatio;
      for(const [target,p] of Object.entries(sample.targets)){
       if(disposed)break;
@@ -630,13 +633,13 @@ export function UnifiedShell(){
      profileReported=true;
     }
     if(profileReported){
-     await invoke<void>('record_native_boot_stage',{stage:sample.stage});
+     await reportStage(sample.stage);
      const p=sample.targets.q_nav;
      if(p){const dpr=window.devicePixelRatio;await invoke<void>('record_native_target_probe',{target:'q_nav',x:Math.round(p.x*dpr),y:Math.round(p.y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});}
     }
-   })().catch(()=>{}).finally(()=>{busy=false;});
+   })().catch(()=>{void invoke<void>('record_native_boot_stage',{stage:'quality_observer_error'}).catch(()=>{});}).finally(()=>{busy=false;});
   },400);
-  return()=>{disposed=true;window.clearInterval(timer);};
+  return()=>{disposed=true;document.removeEventListener('click',onQualityClick,true);window.clearInterval(timer);};
  },[workspaceReady,active,newProjectOpen]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;

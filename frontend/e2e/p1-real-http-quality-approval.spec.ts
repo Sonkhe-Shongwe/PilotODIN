@@ -208,7 +208,13 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect((await history(request,pid)).actions).toEqual([]);
   assertOriginalBytes(pid,0);
 
+  await page.evaluate(()=>{
+    document.addEventListener('click',event=>{
+      if(event.isTrusted&&event.target instanceof Element&&event.target.closest('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]'))document.documentElement.dataset.rapidQualityTrusted='1';
+    },true);
+  });
   await clickObserved('q_nav');
+  await expect(page.locator('html')).toHaveAttribute('data-rapid-quality-trusted','1');
   await versionObserved(0);
   const primary=page.locator('.po-primary-pane');
   await expect(primary.getByText('WORKING VERSION 0',{exact:true})).toBeVisible();
