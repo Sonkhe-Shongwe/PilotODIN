@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-EXPORT-23",
-    "parent_sha": "3fb92da776cf615b4503c901b6835cc5453f8f5c",
-    "previous_snapshot_sha": "3fb92da776cf615b4503c901b6835cc5453f8f5c",
-    "state": "PREPARED",
-    "scope": "Retained operation22 native Quality PASS; next actual approved versioned export increment prepared."
+    "parent_sha": "f40843a2ea87acf6a1db6eb7eb03d2e7dd7c2677",
+    "previous_snapshot_sha": "f40843a2ea87acf6a1db6eb7eb03d2e7dd7c2677",
+    "state": "ISSUED",
+    "scope": "Operation23 focused versioned export activation and provider run observed; native Quality PASS preserved."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -128,8 +128,8 @@
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Integrated native Quality PASS. Versioned export focus pending; native Save As, production-equivalent/PFC and owner physical gates unverified.",
-    "next_action_kind": "HOSTED_FOCUSED_VERSIONED_EXPORT",
-    "next_action": "Activate exact operation23 and reconcile real browser versioned export contents/receipts/original/history; after focused PASS consolidate native Save As increment.",
+    "next_action_kind": "HOSTED_FOCUSED_VERSIONED_EXPORT_RECONCILE",
+    "next_action": "Reconcile exact operation23 real browser versioned CSV/XLSX export cells, formula safety, released receipts, original/history custody. Correct demonstrated issue or consolidate native Save As; no blind retry or owner-device launch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3600,7 +3600,7 @@
   },
   "operation": {
     "id": "P4-D1-RAPID-EXPORT-23",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "3fb92da776cf615b4503c901b6835cc5453f8f5c",
     "source_sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
     "expected_control_head": "2f8c370be99642272d14fd5f9bf73dd37265399d",
@@ -3618,7 +3618,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3984,7 +3984,9 @@
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
         "blob_sha": "959f7d1673a6dd0ee0582e482c48186212087eca"
       }
-    }
+    },
+    "run_id": 48744506330,
+    "job_id": 149844649142
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4206,8 +4208,8 @@
       "candidate_sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
       "candidate_tree": "eb70076d12b5aee296506049b8840d17079747c2",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "2f8c370be99642272d14fd5f9bf73dd37265399d",
-      "activation": "PREPARED",
+      "control_head": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -4225,7 +4227,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48744506330,
+      "job_id": 149844649142,
+      "sha": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
+      "status": "in_progress",
+      "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
+      "operation_id": "P4-D1-RAPID-EXPORT-23"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
