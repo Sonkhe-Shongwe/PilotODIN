@@ -114,7 +114,7 @@ def frontend_typecheck(w,profile_id, node, npm_cli, work, scratch, env, rows, ex
 
 def main():
     require(os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('GITHUB_REF_NAME')=='qa/standing-hosted-engineering' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('RUNNER_OS')=='Linux' and os.environ.get('RUNNER_ARCH')=='X64' and os.getuid()!=0,'HOSTED_SCOPE')
-    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-EXPORT-23','EXACT_ACTIVATION_SCOPE')
+    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-EXPORT-24','EXACT_ACTIVATION_SCOPE')
     require(len(sys.argv)==6,'QUALITY_LAUNCH_ARG_COUNT')
     source, harness, scratch, catalogue_file, fixture = map(Path,sys.argv[1:])
     print('RAPID_QUALITY_LAUNCH_ARGS_PASS count=5',flush=True)

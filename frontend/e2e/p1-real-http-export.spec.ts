@@ -225,7 +225,8 @@ test('RAPID versioned export current historical filtered CSV XLSX',async({page,c
     await section.getByRole('button',{name:'Export dataset'}).click();
     const download=await waiting;
     expect(await download.failure()).toBeNull();
-    expect(download.suggestedFilename()).toBe('pilotodin_b5_versioned_cleaned_v'+plan.version+'.'+plan.format);
+    // The reviewed export contract explicitly labels filtered downloads.
+    expect(download.suggestedFilename()).toBe('pilotodin_b5_versioned_cleaned_v'+plan.version+(plan.filters.length?'_filtered':'')+'.'+plan.format);
     const bytes=readFileSync(await download.path());
     const headers=(await metadata).headers();
     const digest=createHash('sha256').update(bytes).digest('hex');
