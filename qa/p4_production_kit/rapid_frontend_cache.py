@@ -5,6 +5,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
+import stat
 import time
 import tarfile
 
@@ -31,6 +32,22 @@ def canonical(value):
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
+def managed_tool_identity(path):
+    """Fingerprint a fixed provider-managed tool, not a cacheable build output."""
+    path = Path(path)
+    before = path.lstat()
+    require(stat.S_ISREG(before.st_mode) and not path.is_symlink()
+            and not getattr(before, 'st_file_attributes', 0) & 0x400
+            and path.resolve(strict=True) == path and before.st_size > 0,
+            'UNSAFE_MANAGED_TOOL')
+    with path.open('rb') as stream:
+        sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+    after = path.lstat()
+    keys = ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns', 'st_mode', 'st_nlink')
+    require(all(getattr(after, k) == getattr(before, k) for k in keys), 'MANAGED_TOOL_CHANGED')
+    return {'bytes': before.st_size, 'sha256': sha}
+
+
 def source_manifest(binding, plan):
     # Conservative exact baseline tree, known projections, locked recipe bytes
     # and current managed environment. No full-candidate hash in key; candidate
@@ -46,7 +63,7 @@ def source_manifest(binding, plan):
             "toolchain": {"image": image, "python": identity(Path(sys.executable))["sha256"],
                           "python_version": list(sys.version_info[:3]), "git": identity(GIT)["sha256"],
                           "node_archive": plan["npm"]["node"]["sha256"], "npm": plan["npm"]["npm_version"],
-                          "curl": identity(Path(r"C:\Windows\System32\curl.exe"))["sha256"]},
+                          "curl": managed_tool_identity(Path(r"C:\Windows\System32\curl.exe"))["sha256"]},
             "build_config": "locked offline npm ci --ignore-scripts, tsc --noEmit, vite build; no env overrides"}
 
 def inventory(root):
@@ -113,6 +130,8 @@ def main():
     plan = json.loads((ROOT/"qa/p4_production_kit/desktop_inputs.RECONCILED.json").read_text(encoding="utf-8"))
     inputs = source_manifest(b,plan)
     key = "rapid-frontend-v1-" + digest(canonical(inputs))
+    print("RAPID_FRONTEND_CACHE_INPUTS_PASS "+json.dumps({"key":key,"recipe_count":len(inputs["recipe_sha256"]),
+        "package_count":len(plan["npm"]["rows"]),"image":inputs["toolchain"]["image"]},sort_keys=True),flush=True)
     require(all(r["declared_license"] in LICENSES for r in plan["npm"]["rows"]), "CACHE_LICENSE_SCOPE")
     build_start = time.monotonic()
     receipt = b.frontend()
