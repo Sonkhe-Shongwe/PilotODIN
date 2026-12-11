@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-RIGHTS-53",
-  "parent_sha": "470948d187a5900d1dfb96ae1fc5a8503758079a",
-  "previous_snapshot_sha": "470948d187a5900d1dfb96ae1fc5a8503758079a",
-  "state": "RECONCILED",
-  "scope": "Operation53 six exact crate archives and VCS revisions verified; five pinned upstream notice candidates located, selectors MPL declaration corroborated, one macro source mismatch and nine WebView2 native members identified; no redistribution admission."
+  "operation_id": "P4-RAPID-RIGHTS-54",
+  "parent_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
+  "previous_snapshot_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
+  "state": "PREPARED",
+  "scope": "Operation54 exact Microsoft SDK 1.0.3800.47 loader comparisons and package notice inspection, macro source mismatch diagnosis, selectors source route and official MPL text; read-only, no compile or redistribution."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "07.1 rights/profile admission still pending; exact SDK provenance/terms, macro source discrepancy, MPL notice and source route, Python/freezer/native rights and production native journey/settlement outstanding.",
-  "next_action_kind": "VERIFY_WEBVIEW2_SDK_AND_MPL_NOTICE",
-  "next_action": "Inspect exact Microsoft.Web.WebView2 SDK 1.0.3800.47 package terms and loader member hashes against webview2-com-sys; diagnose macro source mismatch, complete selectors MPL notice/corresponding-source route and applicable distribution review. Then resolve Python/freezer/native rights closure. No unchanged full build or public binary retention.",
+  "blocker": "Production rights/profile not admitted; targeted SDK and MPL inspection prepared.",
+  "next_action_kind": "RECONCILE_SDK_NOTICE_INVENTORY",
+  "next_action": "Issue operation54 once and reconcile actual SDK/Macro/MPL evidence.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "797e22b8aad912c29b23cea7dcb8686f74c9411c"
+    "blob_sha": "8290fb221bbd9fd43cf712305ebdc0acf0b88e79"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3966,13 +3966,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-RIGHTS-53",
-  "state": "RECONCILED",
-  "starting_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
+  "id": "P4-RAPID-RIGHTS-54",
+  "state": "PREPARED",
+  "starting_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "scope": "Operation53 exact six Rust notice gaps: checksum-verified crate bodies and immutable archive VCS revisions, representative upstream source match, root/package notice identities, header and native member inventory; no build or rights clearance.",
-  "expected_control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
-  "prepared_activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
+  "scope": "Operation54 exact Microsoft SDK 1.0.3800.47 loader comparisons and package notice inspection, macro source mismatch diagnosis, selectors source route and official MPL text; read-only, no compile or redistribution.",
+  "expected_control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
+  "prepared_activation_sha": "a559238264d841dde330b6240e6077045f130241",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3980,48 +3980,23 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
-   "qa/hosted-engineering/notice_gap_inventory.py"
+   "qa/hosted-engineering/sdk_notice_inventory.py"
   ],
-  "expected_evidence": "Six exact archive identities, actual VCS revisions, representative source comparisons and notice/native member hashes, independently reconciled row digest; no clearance.",
+  "expected_evidence": "Actual SDK package identity/terms and nine loader comparisons, macro difference and selectors source/official MPL identity. No rights grant.",
   "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "797e22b8aad912c29b23cea7dcb8686f74c9411c"
+   "blob_sha": "8290fb221bbd9fd43cf712305ebdc0acf0b88e79"
   },
   "prior_operation_archive": {
-   "commit": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
+   "commit": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "b60e797b8768462308aa754cbde56cd71d279367",
+   "blob_sha": "21321c976cfc990f8e4ea01f32c39ede053c56cc",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
-  "run_id": 48889365047,
-  "job_id": 150351579480,
-  "conclusion": "success",
-  "outcome": "Operation53 six exact crate archives and VCS revisions verified; five pinned upstream notice candidates located, selectors MPL declaration corroborated, one macro source mismatch and nine WebView2 native members identified; no redistribution admission.",
-  "actual": {
-   "terminal": true,
-   "inventory_pass": true,
-   "formal_credit": 0,
-   "archive_matches": 6,
-   "notice_candidates": 5,
-   "native_members": 9,
-   "gaps": [
-    "selectors@0.38.0 full MPL notice and corresponding-source route",
-    "webview2-com-macros@0.8.1 exact representative source mismatch",
-    "Microsoft.Web.WebView2 SDK 1.0.3800.47 exact loader identities and terms",
-    "Python/freezer/native rights closure"
-   ],
-   "inventory": {
-    "path": "qa/p4_production_kit/upstream_notice_inventory_48889365047.json",
-    "blob_sha": "1217e6056c4d3efa1a7c457bc754792e3edbf905"
-   },
-   "redistribution_admitted": false,
-   "compiled": false
   }
  },
  "authority": {
@@ -4302,7 +4277,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-RAPID-RIGHTS-54",
+   "state": "PREPARED",
+   "expected_control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
+   "activation_sha": "a559238264d841dde330b6240e6077045f130241",
+   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
