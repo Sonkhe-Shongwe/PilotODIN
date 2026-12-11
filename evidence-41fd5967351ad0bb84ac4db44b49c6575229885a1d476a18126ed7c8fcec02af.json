@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "dialog_owned": true,
+    "fixture_exited": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 4792,
+  "failure": "SAVE_RETURN_PATH_MISMATCH",
+  "failureStage": "dialog_return",
+  "inputMethod": "OWNER_MANUAL",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "returnedPathClass": "UNCHANGED_DEFAULT",
+  "run": "desktop/save-dialog-003",
+  "schema": 1,
+  "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+  "sourceHead": "81ed45a195254fb44a3e5aeefc458545746cc293",
+  "status": "FAIL"
+}
