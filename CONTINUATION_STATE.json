@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-EXPORT-TARGET-26",
-    "parent_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
-    "previous_snapshot_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
-    "state": "PREPARED",
-    "scope": "Write-ahead exact operation26 focused target correction activation; op25 terminal failure retained."
+    "parent_sha": "1fd4e3b3e1a22bfbc4a2c85a259950561de02f65",
+    "previous_snapshot_sha": "1fd4e3b3e1a22bfbc4a2c85a259950561de02f65",
+    "state": "ISSUED",
+    "scope": "Operation26 exact activation and provider run observed; native correction runtime still unverified."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a3eba927f3fca5e4cb53f43ed8b359cc27b5c9b0"
+        "blob_sha": "4fb3cd3d6396faac8049e285656ae7b4389a11d6"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3267,18 +3267,19 @@
       "target_correction": {
         "candidate": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
         "tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
-        "status": "ACTIVATION_PREPARED",
+        "status": "ISSUED",
         "scope": "Five native scroll directions corrected; focused shared observer and exact version/format target selection; no runtime credit.",
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "a3eba927f3fca5e4cb53f43ed8b359cc27b5c9b0"
-        }
+          "blob_sha": "4fb3cd3d6396faac8049e285656ae7b4389a11d6"
+        },
+        "run_id": 48761687821
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-EXPORT-TARGET-26",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
     "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
     "expected_control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
@@ -3296,7 +3297,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3344,6 +3345,12 @@
         "blob_sha": "d76085da5dd49ea31b036263332605796d9f3b5b",
         "json_pointer": "/operation/prior_operation"
       }
+    },
+    "run_id": 48761687821,
+    "job_id": 149902966730,
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "4fb3cd3d6396faac8049e285656ae7b4389a11d6"
     }
   },
   "authority": {
@@ -3566,8 +3573,8 @@
       "candidate_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
       "candidate_tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
-      "activation": "PREPARED",
+      "control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3585,7 +3592,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48761687821,
+      "job_id": 149902966730,
+      "sha": "edee0a549f8665babb5cb0928789bbbef8751199",
+      "status": "in_progress",
+      "scope": "Focused real browser shared observer on v3 Quality after history restore: verify upward trusted scroll to current CSV target, select historical v0 and XLSX with trusted keyboard and observe exact target; no export write or native rebuild",
+      "operation_id": "P4-D1-RAPID-EXPORT-TARGET-26"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
