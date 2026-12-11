@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-RIGHTS-54",
-  "parent_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
-  "previous_snapshot_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
-  "state": "PREPARED",
-  "scope": "Operation54 exact Microsoft SDK 1.0.3800.47 loader comparisons and package notice inspection, macro source mismatch diagnosis, selectors source route and official MPL text; read-only, no compile or redistribution."
+  "parent_sha": "26f0d0e3ea49c9d0b05817b913c6bc91eaea82f0",
+  "previous_snapshot_sha": "26f0d0e3ea49c9d0b05817b913c6bc91eaea82f0",
+  "state": "RECONCILED",
+  "scope": "Operation54 actual SDK/MPL provenance PASS: nine exact loader members matched official SDK, macro mismatch isolated to CRLF, 16/16 selectors Rust files exact and official MPL text measured; distribution obligations remain."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Production rights/profile not admitted; targeted SDK and MPL inspection prepared.",
-  "next_action_kind": "RECONCILE_SDK_NOTICE_INVENTORY",
-  "next_action": "Issue operation54 once and reconcile actual SDK/Macro/MPL evidence.",
+  "blocker": "07.1 production rights/profile admission not yet earned; actual linked/frozen distribution scope, Python/freezer/native obligations, final notice/source delivery, production-profile native journey and settlement outstanding. SDK identity and macro discrepancy resolved at measured scope.",
+  "next_action_kind": "PYTHON_FREEZER_NATIVE_RIGHTS_CLOSURE",
+  "next_action": "Reconcile Python/freezer/native distribution obligations from exact 42 publisher archives and Pillow/native notice evidence, including bootloader/font/bundled native terms and build-only versus distribution mapping; prepare bounded actual notice/source delivery and linked inventory route. Preserve production guard and no public binary retention. No unchanged full build.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "8290fb221bbd9fd43cf712305ebdc0acf0b88e79"
+    "blob_sha": "4264bea699b775805103f482e848216099e8588d"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Inspect exact Microsoft.Web.WebView2 SDK 1.0.3800.47 package terms and loader member hashes against webview2-com-sys; diagnose macro source mismatch, complete selectors MPL notice/corresponding-source route and applicable distribution review. Then resolve Python/freezer/native rights closure. No unchanged full build or public binary retention.",
+   "next": "Reconcile Python/freezer/native distribution obligations from exact 42 publisher archives and Pillow/native notice evidence, including bootloader/font/bundled native terms and build-only versus distribution mapping; prepare bounded actual notice/source delivery and linked inventory route. Preserve production guard and no public binary retention. No unchanged full build.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -2444,6 +2444,20 @@
      "Microsoft.Web.WebView2 SDK 1.0.3800.47 exact loader identities and terms",
      "Python/freezer/native rights closure"
     ],
+    "redistribution_admitted": false
+   },
+   "sdk_notice_inventory": {
+    "status": "ACTUAL_PROVENANCE_PASS_DISTRIBUTION_OBLIGATIONS_PENDING",
+    "receipt": {
+     "path": "qa/p4_production_kit/sdk_notice_inventory_48890597241.json",
+     "blob_sha": "ecc5639563f0159a05b3d7771e206d7d3a637e85"
+    },
+    "run_id": 48890597241,
+    "job_id": 150355801294,
+    "sdk_members_matched": 9,
+    "macro_newline_only": true,
+    "selectors_files_matched": 16,
+    "mpl_text_observed": true,
     "redistribution_admitted": false
    }
   },
@@ -3967,7 +3981,7 @@
  },
  "operation": {
   "id": "P4-RAPID-RIGHTS-54",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "scope": "Operation54 exact Microsoft SDK 1.0.3800.47 loader comparisons and package notice inspection, macro source mismatch diagnosis, selectors source route and official MPL text; read-only, no compile or redistribution.",
@@ -3980,7 +3994,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
@@ -3990,13 +4004,34 @@
   "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "8290fb221bbd9fd43cf712305ebdc0acf0b88e79"
+   "blob_sha": "4264bea699b775805103f482e848216099e8588d"
   },
   "prior_operation_archive": {
    "commit": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "21321c976cfc990f8e4ea01f32c39ede053c56cc",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "a559238264d841dde330b6240e6077045f130241",
+  "run_id": 48890597241,
+  "job_id": 150355801294,
+  "conclusion": "success",
+  "outcome": "Operation54 actual SDK/MPL provenance PASS: nine exact loader members matched official SDK, macro mismatch isolated to CRLF, 16/16 selectors Rust files exact and official MPL text measured; distribution obligations remain.",
+  "actual": {
+   "terminal": true,
+   "inventory_pass": true,
+   "formal_credit": 0,
+   "sdk_members_matched": 9,
+   "sdk_notice_files": 2,
+   "macro_newline_only": true,
+   "selectors_files_matched": 16,
+   "mpl_text_observed": true,
+   "inventory": {
+    "path": "qa/p4_production_kit/sdk_notice_inventory_48890597241.json",
+    "blob_sha": "ecc5639563f0159a05b3d7771e206d7d3a637e85"
+   },
+   "redistribution_admitted": false,
+   "compiled": false
   }
  },
  "authority": {
@@ -4219,7 +4254,7 @@
    "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
    "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
+   "control_head": "a559238264d841dde330b6240e6077045f130241",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4277,15 +4312,7 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [
-  {
-   "id": "P4-RAPID-RIGHTS-54",
-   "state": "PREPARED",
-   "expected_control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
-   "activation_sha": "a559238264d841dde330b6240e6077045f130241",
-   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
-  }
- ],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
