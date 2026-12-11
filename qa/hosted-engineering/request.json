@@ -1,16 +1,21 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-EXPORT-24",
-  "before": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
-  "candidate": "b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a",
-  "tree": "716faa2c55415dc9e0d43c505a852df25ed2f6d9",
-  "scope": "Correct verified filtered filename expectation; finish exact J3 browser historical/current CSV and filtered/projected XLSX independent cells, receipts and original/history custody; no native rebuild",
+  "operation": "P4-D1-RAPID-WINDOWS-25",
+  "before": "6ea08986d36b60f2b78ba25af9649536029180cb",
+  "candidate": "75efe9f7283c26028109a1057a7f972f5d9cde05",
+  "tree": "96df519c0975f85270760fd98e223536b8cbb9bd",
+  "scope": "Consolidated native Quality and Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents subdirectory, independent decoded cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
   "pins": {
-    "frontend/e2e/p1-real-http-export.spec.ts": "5997dc46bf9b9123eafdeaa95e72d94153ec7b3a",
-    "tools/p1_real_http_export_audit.py": "014c66bdf5bb24ededa5c4f632e8cba7aa6db75e",
-    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "17775248700cbc71d837575fae93485c99f1c332",
-    "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347"
+    "qa/p4_production_kit/rapid_windows_binding.py": "0ee24039338f9b550a7e9553a06fbd0b51676665",
+    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
+    "qa/p4_production_kit/assembly_frontend.py": "92ad0b5460a9fad9b205e75b65f886acf2ea7828",
+    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "338f60bfea54727bd38e17563592d1d56094d2c4",
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "f904ad6b9a6d3d9b41a9d751ffb10d4faf2e422f",
+    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c"
   },
-  "timeout_minutes": 25,
-  "mode": "focused-export"
+  "timeout_minutes": 240,
+  "mode": "integrated"
 }
