@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-RIGHTS-56",
-  "parent_sha": "4c9c2554c9a2d5be32e24d21ae7f5553125e1de9",
-  "previous_snapshot_sha": "4c9c2554c9a2d5be32e24d21ae7f5553125e1de9",
-  "state": "RECONCILED",
-  "scope": "Operation56 causal metadata regression PASS; nine remaining exact publisher wheels inspected; all 42 bodies and 92 retained notice identities reconciled across operations55/56. Archive evidence complete, actual distribution obligations not yet cleared."
+  "operation_id": "P4-D1-RAPID-WINDOWS-57",
+  "parent_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
+  "previous_snapshot_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
+  "state": "PREPARED",
+  "scope": "Operation57 meaningful integrated production-profile development build, actual frozen engine contents and private notice handoff, accessible import/read-only Quality/close/reopen witness; no inference or release."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "07.1 actual distribution scope and notice/source obligations pending; production-profile native journey and independent settlement pending. Publisher archive evidence complete; no more unchanged archive audits.",
-  "next_action_kind": "INTEGRATED_KIT_CONTENT_AND_NATIVE_JOURNEY_PREPARATION",
-  "next_action": "Implement bounded same-job actual frozen TOC/native/font attribution and applicable notice/source delivery in existing verified kit recipe; consolidate with next authorised synthetic production-profile desktop lifecycle/functional witness, no repeated broad archive survey. Preserve all production, distribution, physical, inference and owner-device holds; no public binary retention. Use focused regression before meaningful integrated execution.",
+  "blocker": "07.1 actual distribution scope and notice/source obligations, production-profile native journey and settlement pending; integrated candidate prepared.",
+  "next_action_kind": "RECONCILE_INTEGRATED_CONTENT_JOURNEY",
+  "next_action": "Issue operation57 once, reconcile exact actual fixture/build/content/native journey and terminal settlement before integrating changes.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "dd9b63825c2c3cbaced325ccf6ae24452a914fc3"
+    "blob_sha": "9bcf8956363cda764d713d7a6306fee518c6743c"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -4014,13 +4014,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-RIGHTS-56",
-  "state": "RECONCILED",
-  "starting_sha": "94ee01a5b5f7d48afa4d1fbffa25a3a1cd6e005b",
-  "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "scope": "Operation56 causal top-level metadata correction and nine missing Python wheels only, preserve 33 verified rows; no compile or redistribution.",
-  "expected_control_head": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
-  "prepared_activation_sha": "092c99799009098248b3b3dfec583ace6f203fe7",
+  "id": "P4-D1-RAPID-WINDOWS-57",
+  "state": "PREPARED",
+  "starting_sha": "771b84cdbee772a927834769b7a1221cc337ba93",
+  "source_sha": "372d48df3668b27cc72896a9922f2531606e9864",
+  "scope": "Operation57 meaningful integrated production-profile development build, actual frozen engine contents and private notice handoff, accessible import/read-only Quality/close/reopen witness; no inference or release.",
+  "expected_control_head": "092c99799009098248b3b3dfec583ace6f203fe7",
+  "prepared_activation_sha": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -4028,48 +4028,39 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
-   ".github/workflows/standing-hosted-engineering.yml",
-   "qa/hosted-engineering/request.json",
-   "qa/hosted-engineering/python_rights_inventory.py"
+   "frontend/src/App.tsx",
+   "frontend/src/UnifiedShell.tsx",
+   "qa/p4_production_kit/assembly_controller.py",
+   "qa/p4_production_kit/engine_handoff.py",
+   "qa/p4_production_kit/frozen_content_receipt.py",
+   "qa/p4_production_kit/python_rights_inventory_48892540616.json",
+   "qa/p4_production_kit/rapid_desktop_smoke.ps1",
+   "qa/p4_production_kit/rapid_windows_binding.py"
   ],
-  "expected_evidence": "Actual regression fixture, nine exact remaining wheels and notice rows, independently reconciled with 33 prior rows.",
-  "recovery": "Inspect exact control ref and provider result before retry/new activation.",
+  "expected_evidence": "Focused fixture and exact full build; actual engine content attribution and notice handoff; native production-profile startup/import/Quality read/close/reopen and exact-path settlement; no formal clearance.",
+  "recovery": "Inspect exact control ref and provider result before retry/new activation; preserve candidate and partial evidence.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "dd9b63825c2c3cbaced325ccf6ae24452a914fc3"
+   "blob_sha": "9bcf8956363cda764d713d7a6306fee518c6743c"
   },
   "prior_operation_archive": {
-   "commit": "94ee01a5b5f7d48afa4d1fbffa25a3a1cd6e005b",
+   "commit": "771b84cdbee772a927834769b7a1221cc337ba93",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "eea8ec70641f9f2de338177e292c277662951cf3",
+   "blob_sha": "03a29aaadb62b7db0f39c54e1cc4620665ec800a",
    "json_pointer": "/operation"
   },
-  "activation_sha": "092c99799009098248b3b3dfec583ace6f203fe7",
-  "run_id": 48892540616,
-  "job_id": 150362568427,
-  "conclusion": "success",
-  "outcome": "Operation56 causal metadata regression PASS; nine remaining exact publisher wheels inspected; all 42 bodies and 92 retained notice identities reconciled across operations55/56. Archive evidence complete, actual distribution obligations not yet cleared.",
-  "actual": {
-   "terminal": true,
-   "inventory_pass": true,
-   "formal_credit": 0,
-   "remaining_rows": 9,
-   "verified_rows": 42,
-   "notice_matches": 92,
-   "archive_bytes": 80685861,
-   "extra_notice_candidates": 4,
-   "native_candidates": 510,
-   "font_candidates": 41,
-   "metadata_fixture_pass": true,
-   "nested_setuptools": 12,
-   "inventory": {
-    "path": "qa/p4_production_kit/python_rights_inventory_48892540616.json",
-    "blob_sha": "4025791b808b124ad788d3619a841a18082ff609"
-   },
-   "redistribution_admitted": false,
-   "compiled": false
+  "candidate_tree": "9c4f8b15f7a2e44a567049529dd1fd2db17b3628",
+  "changed_pins": {
+   "frontend/src/App.tsx": "a9798e3d54e28faff486b8063978960f55736c83",
+   "frontend/src/UnifiedShell.tsx": "93bbd9a84cf0e1d39fc1f250b9662e049eb02728",
+   "qa/p4_production_kit/assembly_controller.py": "6cd3ca93d9b8bfa9c65b9367534bcdc690bf71cc",
+   "qa/p4_production_kit/engine_handoff.py": "f71530a049187a6159771734a0afa49a0b612370",
+   "qa/p4_production_kit/frozen_content_receipt.py": "99f3fa66ddff8166fc66c3d2db7c30ad3a2c792c",
+   "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
+   "qa/p4_production_kit/rapid_desktop_smoke.ps1": "62c22a7775f4ef8b415919b0078a82614ddebc91",
+   "qa/p4_production_kit/rapid_windows_binding.py": "9d76cb0df15d6c16a27630c9c781f9159b6424f8"
   }
  },
  "authority": {
@@ -4350,7 +4341,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-D1-RAPID-WINDOWS-57",
+   "state": "PREPARED",
+   "expected_control_head": "092c99799009098248b3b3dfec583ace6f203fe7",
+   "activation_sha": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
+   "candidate": "372d48df3668b27cc72896a9922f2531606e9864"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
