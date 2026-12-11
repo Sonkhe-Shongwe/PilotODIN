@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-50",
-  "parent_sha": "1701df0f06a8465228463349f8b01817c7460445",
-  "previous_snapshot_sha": "1701df0f06a8465228463349f8b01817c7460445",
-  "state": "PREPARED",
-  "scope": "Operation50 same-job full production-profile development kit rebind, exact combined source and corrected engine/frontend; fresh actual frozen release compilation and resource custody checks requested, no desktop launch, inference or formal credit."
+  "parent_sha": "9d72267cb97d4ed5d5568736cd057cc7a2db849e",
+  "previous_snapshot_sha": "9d72267cb97d4ed5d5568736cd057cc7a2db849e",
+  "state": "ISSUED",
+  "scope": "Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Full-kit build not yet executed; production rights/settlement, native journey and PFC prerequisites remain pending.",
+  "blocker": "Full production-profile development kit build in progress; rights/production admission and PFC prerequisites remain pending.",
   "next_action_kind": "RECONCILE_PRODUCTION_KIT_BUILD",
-  "next_action": "Issue exact prepared operation50 and reconcile actual full-kit build; no new activation before terminal evidence.",
+  "next_action": "Reconcile exact operation50 provider run 48881520611/job150324061406 before any new activation; no duplicate build.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "06fd2a055c76951792d3d9e0c97f9afbe1ed13b8"
+    "blob_sha": "4b0a0c732c1245bf8e442bab1d19d98169433245"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3913,7 +3913,7 @@
  },
  "operation": {
   "id": "P4-D1-RAPID-WINDOWS-50",
-  "state": "PREPARED",
+  "state": "ISSUED",
   "starting_sha": "1701df0f06a8465228463349f8b01817c7460445",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "expected_control_head": "94556e7897988347185188c8ddf77dfce38603d9",
@@ -3926,7 +3926,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "in_progress",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3935,13 +3935,24 @@
   "recovery": "Inspect exact control ref and provider run before retry or new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "06fd2a055c76951792d3d9e0c97f9afbe1ed13b8"
+   "blob_sha": "4b0a0c732c1245bf8e442bab1d19d98169433245"
   },
   "prior_operation_archive": {
    "commit": "1701df0f06a8465228463349f8b01817c7460445",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "4efadb90385e4b9c19d6b8522b95504fbfaead06",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+  "run_id": 48881520611,
+  "job_id": 150324061406,
+  "conclusion": null,
+  "outcome": "Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim.",
+  "actual": {
+   "terminal": false,
+   "kit_pass": false,
+   "formal_credit": 0,
+   "job_status": "in_progress"
   }
  },
  "authority": {
@@ -4164,8 +4175,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "94556e7897988347185188c8ddf77dfce38603d9",
-   "activation": "RECONCILED",
+   "control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "activation": "ISSUED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -4221,13 +4232,22 @@
    }
   }
  },
- "pending_runs": [],
+ "pending_runs": [
+  {
+   "operation_id": "P4-D1-RAPID-WINDOWS-50",
+   "run_id": 48881520611,
+   "job_id": 150324061406,
+   "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "status": "in_progress"
+  }
+ ],
  "pending_operations": [
   {
    "id": "P4-D1-RAPID-WINDOWS-50",
-   "state": "PREPARED",
-   "expected_control_head": "94556e7897988347185188c8ddf77dfce38603d9",
+   "state": "ISSUED",
    "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "run_id": 48881520611,
+   "job_id": 150324061406,
    "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
   }
  ],
