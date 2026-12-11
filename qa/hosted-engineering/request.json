@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-36",
-  "mode": "synthetic-cache-save",
-  "before": "738b12e4545bd6b67838403d2c78a78b0e188050",
-  "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
-  "cache_key": "rapid-pilot-v1-05808d4-win-x64-synthetic-001",
-  "internal_budget_bytes": 8589934592,
-  "max_reserved_bytes": 1048576,
+  "operation": "P4-RAPID-CACHE-37",
+  "mode": "read-only-cache-api-diagnosis",
+  "before": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
+  "api_versions": [
+    "2026-03-10",
+    "2022-11-28"
+  ],
   "timeout_minutes": 5,
-  "scope": "Read-only provider inventory and tiny synthetic save only, no native application or model."
+  "scope": "Read-only endpoint HTTP codes and aggregate numeric fields, no cache save/restore or settings modification."
 }

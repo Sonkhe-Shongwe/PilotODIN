@@ -1,4 +1,4 @@
-name: RAPID bounded cache pilot
+name: RAPID cache admission diagnostic
 on:
   push:
     branches:
@@ -10,82 +10,61 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  pilot:
+  diagnose:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '738b12e4545bd6b67838403d2c78a78b0e188050' && github.event.after == github.sha &&
+          github.event.before == '20cb723d102d2c89b4badfe45bd808f01a0f4e9b' && github.event.after == github.sha &&
           github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): bounded cache pilot operation 36') && github.run_attempt == 1 }}
+          startsWith(github.event.head_commit.message, 'ci(rapid): read-only cache admission diagnosis 37') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
     permissions:
       actions: read
     steps:
-      - name: Admit repository cache budget and prepare tiny fixture
+      - name: Identify exact API responses without cache access or writes
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference='Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64'){throw 'PILOT_HOST'}
-          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2026-03-10'}
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64'){throw 'DIAGNOSTIC_HOST'}
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
-          try {
-            $limit=Invoke-RestMethod -Uri "$base/cache/storage-limit" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
+          $endpoints=[ordered]@{limit='cache/storage-limit';usage='cache/usage';inventory='caches?per_page=100';running='runs?status=in_progress&per_page=100';queued='runs?status=queued&per_page=100';waiting='runs?status=waiting&per_page=100';pending='runs?status=pending&per_page=100';requested='runs?status=requested&per_page=100'}
+          foreach($version in @('2026-03-10','2022-11-28')){
+            $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'=$version}
+            foreach($entry in $endpoints.GetEnumerator()){
+              try{
+                $response=Invoke-WebRequest -Uri "$base/$($entry.Value)" -Headers $headers -Method Get -MaximumRedirection 0 -TimeoutSec 12 -SkipHttpErrorCheck
+                $code=[int]$response.StatusCode
+                $safe="RAPID_CACHE_API version=$version stage=$($entry.Key) http=$code"
+                if($code -eq 200){
+                  $obj=$response.Content|ConvertFrom-Json
+                  switch($entry.Key){
+                    'limit' {
+                      if($null -ne $obj.max_cache_size_gb -and $obj.max_cache_size_gb -is [ValueType]){$safe+=" limit_gib=$($obj.max_cache_size_gb)"}else{$safe+=' schema=unexpected'}
+                    }
+                    'usage' {
+                      if($null -ne $obj.active_caches_size_in_bytes -and $null -ne $obj.active_caches_count -and $obj.active_caches_size_in_bytes -is [ValueType] -and $obj.active_caches_count -is [ValueType]){$safe+=" bytes=$($obj.active_caches_size_in_bytes) count=$($obj.active_caches_count)"}else{$safe+=' schema=unexpected'}
+                    }
+                    'inventory' {
+                      if($null -ne $obj.total_count -and $null -ne $obj.actions_caches -and $obj.total_count -is [ValueType]){
+                        [long]$sum=0
+                        $valid=$true
+                        foreach($c in $obj.actions_caches){if($null -eq $c.size_in_bytes -or $c.size_in_bytes -isnot [ValueType] -or $c.size_in_bytes -lt 0){$valid=$false;break};$sum += [long]$c.size_in_bytes}
+                        $safe+=" count=$($obj.total_count) listed=$(@($obj.actions_caches).Count) listed_bytes=$sum sizes_valid=$valid"
+                      }else{$safe+=' schema=unexpected'}
+                    }
+                    default {
+                      if($null -ne $obj.total_count -and $null -ne $obj.workflow_runs -and $obj.total_count -is [ValueType]){
+                        $other=@($obj.workflow_runs|Where-Object {[string]$_.id -ne $env:GITHUB_RUN_ID}).Count
+                        $safe+=" count=$($obj.total_count) listed=$(@($obj.workflow_runs).Count) other=$other"
+                      }else{$safe+=' schema=unexpected'}
+                    }
+                  }
+                }
+                Write-Output $safe
+              }catch{Write-Output ("RAPID_CACHE_API version=$version stage=$($entry.Key) exception="+$_.Exception.GetType().Name)}
             }
-            if($limit.max_cache_size_gb -ne 10 -or $null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
-            if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
-            [long]$sum=0
-            foreach($c in $list.actions_caches){
-              if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'CACHE_SIZE_UNKNOWN'}
-              if($c.key -ceq 'rapid-pilot-v1-05808d4-win-x64-synthetic-001'){throw 'PILOT_KEY_ALREADY_EXISTS'}
-              $sum += [long]$c.size_in_bytes
-            }
-            if($usage.active_caches_size_in_bytes -lt 0 -or $usage.active_caches_count -lt 0){throw 'CACHE_USAGE_UNKNOWN'}
-            $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
-            if($observed -gt (8GB-1MB)){throw 'CACHE_INTERNAL_BUDGET'}
-            Write-Output "RAPID_CACHE_ADMISSION_PASS limit_gib=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=1048576"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP type='+$_.Exception.GetType().Name);throw 'CACHE_PREFLIGHT_REFUSED' }
-          $root=Join-Path $env:RUNNER_TEMP 'rapid-cache-pilot-v1'
-          if(Test-Path -LiteralPath $root){throw 'PILOT_SCRATCH_EXISTS'}
-          New-Item -ItemType Directory -Path $root|Out-Null
-          $p=Join-Path $root 'fixture.txt'
-          $payload=[Text.Encoding]::ASCII.GetBytes(('PilotODIN public synthetic cache probe v1'+[char]10)*128)
-          [IO.File]::WriteAllBytes($p,$payload)
-          if((Get-Item -LiteralPath $p).Length -gt 65536 -or @(Get-ChildItem -LiteralPath $root -Force).Count -ne 1){throw 'PILOT_PAYLOAD_BOUND'}
-          Write-Output ('RAPID_CACHE_FIXTURE_READY bytes='+$payload.Length+' sha256='+(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant())
-      - name: Save admitted synthetic fixture
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/rapid-cache-pilot-v1/fixture.txt
-          key: rapid-pilot-v1-05808d4-win-x64-synthetic-001
-      - name: Observe exact cache entry
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference='Stop'
-          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2026-03-10'}
-          $uri='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions/caches?key=rapid-pilot-v1-05808d4-win-x64-synthetic-001&per_page=100'
-          $seen=$false
-          for($i=0;$i -lt 3;$i++){
-            $list=Invoke-RestMethod -Uri $uri -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $exact=@($list.actions_caches | Where-Object { $_.key -ceq 'rapid-pilot-v1-05808d4-win-x64-synthetic-001' -and $_.ref -ceq 'refs/heads/qa/standing-hosted-engineering' })
-            if($exact.Count -eq 1){
-              if($exact[0].size_in_bytes -le 0 -or $exact[0].size_in_bytes -gt 1MB){throw 'PILOT_CACHE_SIZE'}
-              Write-Output "RAPID_CACHE_SAVE_OBSERVED id=$($exact[0].id) bytes=$($exact[0].size_in_bytes)"
-              $seen=$true
-              break
-            }
-            if($exact.Count -gt 1){throw 'PILOT_CACHE_AMBIGUOUS'}
-            Start-Sleep -Seconds 3
           }
-          if(!$seen){throw 'PILOT_CACHE_SAVE_NOT_OBSERVED'}
-          Write-Output 'RAPID_CACHE_PILOT_SAVE_PASS synthetic_only=true product_build=false'
+          Write-Output 'RAPID_CACHE_DIAGNOSTIC_COMPLETE read_only=true save=false restore=false'
