@@ -1,4 +1,4 @@
-name: RAPID focused native resource alias
+name: RAPID integrated Windows development
 on:
   push:
     branches:
@@ -10,16 +10,16 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  focused:
+  integrated:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'afd86ac3456aa8215656a4d1ef5df03544c363e1' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): focused native resource alias operation 30') && github.run_attempt == 1 }}
+          github.event.before == '33c3207f167c31d47a9c459fda1b036231dbf686' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): corrected native versioned Save As operation 31') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 240
     steps:
-      - name: Exact native resource alias regression
+      - name: Instrumented native Quality and versioned Save As
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,38 +48,49 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'focused-resource-alias' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-30' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'integrated' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
           foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^frontend/src-tauri/src/(lib|storage_boundary)\.rs$' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          if(@($request.pins.PSObject.Properties).Count -ne 2){throw 'PIN_COUNT'}
-          $scratch=Join-Path $env:RUNNER_TEMP 'rapid-resource-alias-30'
-          if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_SCOPE'}
-          New-Item -ItemType Directory -Path $scratch | Out-Null
-          $lib=Get-Content -LiteralPath (Join-Path $candidate 'frontend/src-tauri/src/lib.rs') -Raw
-          $begin='// Tauri 2.12''s Windows resource resolver'
-          $end='fn dataset_destination_roots('
-          $i=$lib.IndexOf($begin,[StringComparison]::Ordinal)
-          $j=$lib.IndexOf($end,[StringComparison]::Ordinal)
-          if($i -lt 0 -or $j -le $i -or $lib.LastIndexOf($begin,[StringComparison]::Ordinal) -ne $i -or $lib.LastIndexOf($end,[StringComparison]::Ordinal) -ne $j){throw 'EXTRACTION_SCOPE'}
-          $exact=$lib.Substring($i,$j-$i)
-          if(!$exact.Contains('fn validate_windows_resource_alias(') -or !$exact.Contains('fn windows_resource_alias_accepts_only_exact_canonical_executable_parent()')){throw 'EXTRACTION_SCOPE'}
-          Copy-Item -LiteralPath (Join-Path $candidate 'frontend/src-tauri/src/storage_boundary.rs') -Destination (Join-Path $scratch 'storage_boundary.rs')
-          [IO.File]::WriteAllText((Join-Path $scratch 'probe.rs'),"mod storage_boundary;`n"+$exact,[Text.UTF8Encoding]::new($false))
-          $rustc=(Get-Command rustc.exe -CommandType Application -ErrorAction Stop).Source
-          & $rustc --version
-          if($LASTEXITCODE -ne 0){throw 'RUSTC_VERSION'}
-          $probe=Join-Path $scratch 'probe.exe'
-          & $rustc --edition=2021 --test (Join-Path $scratch 'probe.rs') -o $probe
-          if($LASTEXITCODE -ne 0){throw 'NATIVE_REGRESSION_COMPILE'}
-          & $probe --exact windows_resource_alias_accepts_only_exact_canonical_executable_parent
-          if($LASTEXITCODE -ne 0){throw 'NATIVE_RESOURCE_ALIAS_REGRESSION'}
-          & $probe --exact storage_boundary::tests::rejects_nonlocal_and_ambiguous_windows_path_shapes
-          if($LASTEXITCODE -ne 0){throw 'NATIVE_STORAGE_POLICY_REGRESSION'}
-          Write-Output 'RAPID_RESOURCE_ALIAS_PASS exact_helper=true canonical_positive=true different_negative=true unc_negative=true verbatim_policy_unchanged=true'
+          $kit=Join-Path $candidate 'qa/p4_production_kit'
+          $binding=Join-Path $kit 'rapid_windows_binding.py'
+          $smoke=Join-Path $kit 'rapid_responsiveness.ps1'
+          & $python -I -B -c "import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,'exec') for p in sys.argv[1:]]" $binding (Join-Path $kit 'rapid_quality_audit.py') (Join-Path $kit 'assembly_frontend.py')
+          if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
+          $tokens=$null;$errors=$null
+          $smokeAst=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'SMOKE_SYNTAX'}
+          # Exercise the actual marker-reader function before any costly compilation.
+          $reader=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Read-Markers'},$true))
+          if($reader.Count -ne 1){throw 'MARKER_READER_IDENTITY'}
+          . ([scriptblock]::Create($reader[0].Extent.Text))
+          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-31.log'
+          if(Test-Path -LiteralPath $stderr){throw 'MARKER_FIXTURE_SCOPE'}
+          $expected=@('workspace_close_ready','quality_nav_trusted','quality_v0','quality_v1','quality_v2','quality_v3')
+          $fixture=@($expected|ForEach-Object {"RAPID_BOOT_STAGE "+$_})
+          $fixture+=@('RAPID_BOOT_STAGE quality_v4','RAPID_BOOT_STAGE quality-v0','RAPID_BOOT_STAGE QUALITY_V0','RAPID_BOOT_STAGE quality_v0 extra','RAPID_CLOSE_STAGE quality_v1')
+          [IO.File]::WriteAllLines($stderr,[string[]]$fixture,[Text.UTF8Encoding]::new($false))
+          $observed=@(Read-Markers 'RAPID_BOOT_STAGE' $expected)
+          if(($observed -join ',') -cne ($expected -join ',')){throw 'MARKER_READER_REGRESSION'}
+          Write-Output 'RAPID_MARKER_READER_REGRESSION_PASS numeric_versions=4 existing_markers=2 invalid_rejected=5'
+          # Cheap native-only preflight: actual interop declaration compilation and standard save root.
+          $native=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.Extent.Text.StartsWith('Add-Type -TypeDefinition @')},$true))
+          if($native.Count -ne 1){throw 'NATIVE_INTEROP_IDENTITY'}
+          & ([scriptblock]::Create($native[0].Extent.Text))
+          if(!('RapidNative' -as [type])){throw 'NATIVE_INTEROP_COMPILE'}
+          $docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
+          if(!$docs -or $docs -ine (Join-Path $env:USERPROFILE 'Documents') -or !(Test-Path -LiteralPath $docs -PathType Container)){throw 'EXPORT_DOCUMENTS_SCOPE'}
+          for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
+          if(Test-Path -LiteralPath (Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID))){throw 'EXPORT_SCRATCH_EXISTS'}
+          Write-Output 'RAPID_NATIVE_EXPORT_PREFLIGHT_PASS interop=true standard_documents=true fresh_destination=true'
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
           Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
