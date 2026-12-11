@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'f769aaf656fe43298b05b7c81b9d83b91abfdba1' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend cache operation 40') && github.run_attempt == 1 }}
+          github.event.before == 'da2c72d78468f49734c8ed143db845f8a9afa7e2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend cache operation 41') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 10
     permissions:
@@ -51,16 +51,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frontend-cache-save' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-RAPID-CACHE-40 -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
-          Checkout-Exact $candidate $request.candidate
-          $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
-          if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
-            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
-          }
- -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'frontend-cache-save' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-41' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -88,7 +79,8 @@ jobs:
           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64'){throw 'PILOT_HOST'}
           $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
-          if($env:CACHE_KEY -cnotmatch '^rapid-frontend-v1-[0-9a-f]{64}
+          if($env:CACHE_KEY -cnotmatch '^rapid-frontend-v1-[0-9a-f]{64}$' -or $env:PAYLOAD_BYTES -cnotmatch '^[0-9]+$' -or [long]$env:PAYLOAD_BYTES -le 0 -or [long]$env:PAYLOAD_BYTES -gt 16MB){throw 'CACHE_BUILD_OUTPUT'}
+          $stage='usage'
           try {
             # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
             # Restricted settings API is not called; live complete inventory is mandatory.
@@ -114,61 +106,6 @@ jobs:
             $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
             if($observed -gt (8GB-32MB)){throw 'CACHE_INTERNAL_BUDGET'}
             Write-Output "RAPID_CACHE_ADMISSION_PASS owner_observed_limit_gib=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=33554432"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
- -or $env:PAYLOAD_BYTES -cnotmatch '^[0-9]+
-          try {
-            # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
-            # Restricted settings API is not called; live complete inventory is mandatory.
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $stage='inventory'
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $stage=$status
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
-            }
-            $stage='validate_inventory'
-            if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
-            if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
-            [long]$sum=0
-            foreach($c in $list.actions_caches){
-              if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'CACHE_SIZE_UNKNOWN'}
-              if($c.key -ceq 'rapid-pilot-v1-05808d4-win-x64-synthetic-002'){throw 'PILOT_KEY_ALREADY_EXISTS'}
-              $sum += [long]$c.size_in_bytes
-            }
-            if($usage.active_caches_size_in_bytes -lt 0 -or $usage.active_caches_count -lt 0){throw 'CACHE_USAGE_UNKNOWN'}
-            $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
-            if($observed -gt (8GB-1MB)){throw 'CACHE_INTERNAL_BUDGET'}
-            Write-Output "RAPID_CACHE_ADMISSION_PASS owner_observed_limit_gib=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=1048576"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
- -or [long]$env:PAYLOAD_BYTES -le 0 -or [long]$env:PAYLOAD_BYTES -gt 16MB){throw 'CACHE_BUILD_OUTPUT'}
-          $stage='usage'
-          try {
-            # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
-            # Restricted settings API is not called; live complete inventory is mandatory.
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $stage='inventory'
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $stage=$status
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
-            }
-            $stage='validate_inventory'
-            if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
-            if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
-            [long]$sum=0
-            foreach($c in $list.actions_caches){
-              if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'CACHE_SIZE_UNKNOWN'}
-              if($c.key -ceq 'rapid-pilot-v1-05808d4-win-x64-synthetic-002'){throw 'PILOT_KEY_ALREADY_EXISTS'}
-              $sum += [long]$c.size_in_bytes
-            }
-            if($usage.active_caches_size_in_bytes -lt 0 -or $usage.active_caches_count -lt 0){throw 'CACHE_USAGE_UNKNOWN'}
-            $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
-            if($observed -gt (8GB-1MB)){throw 'CACHE_INTERNAL_BUDGET'}
-            Write-Output "RAPID_CACHE_ADMISSION_PASS owner_observed_limit_gib=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=1048576"
           } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
       - name: Save verified frontend and publisher notices only
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
