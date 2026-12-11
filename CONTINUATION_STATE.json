@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-31",
-  "parent_sha": "670935d89899d8eb618d4e72f95835ceaa258386",
-  "previous_snapshot_sha": "670935d89899d8eb618d4e72f95835ceaa258386",
-  "state": "ISSUED",
-  "scope": "Operation31 corrected integrated Windows build and native Save As journey activated; terminal result pending."
+  "parent_sha": "76d753ada33dde576b1b26cad9be4cfd57e71526",
+  "previous_snapshot_sha": "76d753ada33dde576b1b26cad9be4cfd57e71526",
+  "state": "RECONCILED",
+  "scope": "Operation31 actual late source-pin FAIL reconciled; RAPID 2.0 adopted; fail-fast candidate and read-only planner implemented, no execution."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Focused Windows resource alias PASS; actual corrected product Save As and export custody/reopen pending; owner freeze and formal gates remain open.",
-  "next_action_kind": "HOSTED_INTEGRATED_NATIVE_EXPORT_RECONCILE",
-  "next_action": "Reconcile exact operation31 run 48802036080 job 150042345553; retain successful scoped evidence, correct demonstrated failure or continue integrated journey; no replay.",
+  "blocker": "Operation31 failed late stale assembly source pin before native compile; corrected candidate requires focused module/preflight validation; retained compatibility not verified; owner freeze and formal gates remain open.",
+  "next_action_kind": "HYBRID_FOCUSED_PREFLIGHT_AND_REUSE",
+  "next_action": "Verify corrected candidate shared projection and full module import/preflight on lightweight agent-side or bounded focused Windows route; compare retained artifacts and packaging/recipe compatibility, preserve native-004 hold. No full build without justified capability and preflight, no replay. Then consolidate native Save As cancellation/current CSV/historical XLSX custody and reopen.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -138,8 +138,8 @@
   "read": [
    {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "6292a405564d3b9d746b860c22d42d97842994dc",
-    "anchor": "10-december-2026--rapid-development-operating-model"
+    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
@@ -148,8 +148,8 @@
    },
    {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "62a4b7a578177664e2749e1115a820cd74f2999f",
-    "anchor": "10-december-2026--owner-adopts-rapid"
+    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "c9def59780e1b72ff159816f927e35bf6359b354"
+    "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3388,22 +3388,59 @@
    "corrected_integrated_native": {
     "candidate": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
     "tree": "a8fbbb0b523aba7bf3dbefcbc511171820ac1785",
-    "status": "ISSUED",
+    "status": "TERMINAL_FAIL_LATE_STALE_SOURCE_PIN",
     "prepared_activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "c9def59780e1b72ff159816f927e35bf6359b354"
+     "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
     },
     "formal_credit": 0,
     "activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
     "run_id": 48802036080,
-    "job_id": 150042345553
+    "job_id": 150042345553,
+    "conclusion": "failure",
+    "failure": "CLOSE_CORRECTION_SOURCE",
+    "frontend_pass": true,
+    "engine_pass": true,
+    "native_compile": false,
+    "native_export_verified": false
+   },
+   "fail_fast_correction": {
+    "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
+    "status": "SOURCE_CORRECTED_FOCUSED_FIXTURE_PASS",
+    "projection_pairs_verified": 6,
+    "fixture_assertions": 10,
+    "native_runtime_verified": false,
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+    }
+   }
+  },
+  "hybrid": {
+   "status": "ADOPTED_FIRST_INCREMENT",
+   "planner": {
+    "path": "tools/rapid_hybrid_plan.py",
+    "blob_sha": "bcb51e30566c3edd3db60e79140df22acfadb039",
+    "test_assertions": 10,
+    "scope": "read-only exact Git source comparisons and provisional route; no automatic reuse or execution"
+   },
+   "retained": {
+    "frontend": "SOURCE_CHANGED",
+    "engine": "BACKEND_SCOPE_UNCHANGED_PACKAGING_REVIEW_REQUIRED",
+    "cargo": "NATIVE_SOURCE_CHANGED",
+    "compatibility_verified": false
+   },
+   "receipt": {
+    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+    "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
    }
   }
  },
  "operation": {
   "id": "P4-D1-RAPID-WINDOWS-31",
-  "state": "ISSUED",
+  "state": "RECONCILED",
   "starting_sha": "a69f78b04b1cc684aa0dd2f610b05e0199767338",
   "source_sha": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
   "expected_control_head": "33c3207f167c31d47a9c459fda1b036231dbf686",
@@ -3421,16 +3458,16 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "in_progress",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
   "expected_evidence": "Actual native build and product Quality and Save As cancel, current/historical CSV/XLSX contents, released receipt custody, unchanged original/history, normal close/reopen; terminal provider result and exact failing stage if any.",
-  "recovery": "Reconcile exact terminal result before further activation. No replay; correct only evidenced failure or continue integrated journey on success.",
+  "recovery": "No replay. CLOSE_CORRECTION_SOURCE late stale pin; shared source projection correction and early admission implemented; focused module/preflight and compatible retained component route before next integration.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "c9def59780e1b72ff159816f927e35bf6359b354"
+   "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
   },
   "prior_operation": {
    "id": "P4-D1-RAPID-WINDOWS-30",
@@ -3477,7 +3514,9 @@
   },
   "activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
   "run_id": 48802036080,
-  "job_id": 150042345553
+  "job_id": 150042345553,
+  "conclusion": "failure",
+  "formal_credit": 0
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3682,13 +3721,13 @@
    "owner_instruction": "okay lets",
    "owner_authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "62a4b7a578177664e2749e1115a820cd74f2999f",
-    "anchor": "10-december-2026--owner-adopts-rapid"
+    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "6292a405564d3b9d746b860c22d42d97842994dc",
-    "anchor": "10-december-2026--rapid-development-operating-model"
+    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "scope_ref": {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
@@ -3696,11 +3735,11 @@
     "anchor": "10-december-2026--rapid-standing-development-authority"
    },
    "active_phase": "P4",
-   "candidate_sha": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
-   "candidate_tree": "a8fbbb0b523aba7bf3dbefcbc511171820ac1785",
+   "candidate_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+   "candidate_tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "0342769cd7f1d70f6036d51d296962ce78927197",
-   "activation": "ISSUED",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -3715,19 +3754,26 @@
     "integrated_result": "PASS",
     "integrated_run": 48649547446,
     "risk_based_safeguards": "Owner requested proportionate likely-failure guards; reuse existing contracts, stage-specific diagnostics and one shared observer, changed-scope tests, no speculative audit or unchanged reruns."
+   },
+   "hybrid": {
+    "status": "OWNER_ADOPTED",
+    "owner_instruction": "lets do it",
+    "authority_ref": {
+     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+     "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+     "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
+    },
+    "directive": {
+     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
+     "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
+    },
+    "ordinary_hosted_target_minutes": 10,
+    "scope": "Execution routing and fail-fast development; no expansion of separate authority; local native hold remains."
    }
   }
  },
- "pending_runs": [
-  {
-   "run_id": 48802036080,
-   "job_id": 150042345553,
-   "sha": "0342769cd7f1d70f6036d51d296962ce78927197",
-   "status": "in_progress",
-   "scope": "Corrected integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX, independent contents and released receipt hashes, unchanged original/history and normal close/reopen; exact resource alias correction after focused PASS, no model or owner-device launch",
-   "operation_id": "P4-D1-RAPID-WINDOWS-31"
-  }
- ],
+ "pending_runs": [],
  "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5532,6 +5578,15 @@
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "c73d34ab1b96bb3067dcc17305feba69d37dcff3"
     }
+   },
+   {
+    "sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
+    "scope": "Fail-fast shared analytics-only source projection and early admission; no native runtime",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+    }
    }
   ]
  },
@@ -5556,18 +5611,18 @@
  "context": {
   "protocol": {
    "path": "docs/continuation/PROTOCOL.md",
-   "blob_sha": "6a1b7e558887cc427db56571606157a4cd2e4a21"
+   "blob_sha": "0493284dc2ff225503d6ada6f25646e54bf2624e"
   },
   "governance": [
    {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "62a4b7a578177664e2749e1115a820cd74f2999f",
-    "anchor": "10-december-2026--owner-adopts-rapid"
+    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "6292a405564d3b9d746b860c22d42d97842994dc",
-    "anchor": "10-december-2026--rapid-development-operating-model"
+    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
