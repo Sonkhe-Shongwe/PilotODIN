@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-32",
-  "before": "0342769cd7f1d70f6036d51d296962ce78927197",
-  "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-  "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
-  "scope": "Corrected integrated native Quality and versioned Save As; early shared source projection pin admission; cancel without file, current v3 CSV, historical v0 XLSX, independent contents and released receipts, unchanged original/history, close/reopen; analytics-only, no model or owner-device launch",
+  "operation": "P4-D1-RAPID-WINDOWS-33",
+  "before": "8a64ff73d75977d120f66b7d9c32526c0c0ff160",
+  "candidate": "899668b3e6487f6f9d58f4f04f3dbc64767ab9b6",
+  "tree": "260bca3d070872d4daef81532e2d0f51a144e4c8",
+  "scope": "Consolidated integrated native Quality and versioned Save As milestone after local signed handoff PASS; exact positive Save input gate before expensive assembly; independent file and notice, cancel, v3 CSV, v0 XLSX, exact contents/receipts, original and close/reopen; no owner device or model.",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
     "qa/p4_production_kit/assembly_controller.py": "1bcf2a48ea5d58b79c90beac387f513946c4638a",
@@ -13,8 +13,9 @@
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_webview_probe.ps1": "ee21e775282cd88be84ddd2790fa95a7d8424507",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "00c0128fe1e581c6008631baf356d4220798147f",
-    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c"
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "67950ee7c45b8010af746099b07973d01819e33e",
+    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c",
+    "qa/p4_production_kit/rapid_positive_save_gate.ps1": "edfa50b88fc6c1edad571ed3dbbd2ffb4122cd6d"
   },
   "timeout_minutes": 240,
   "mode": "integrated"

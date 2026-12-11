@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '0342769cd7f1d70f6036d51d296962ce78927197' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): corrected native versioned Save As operation 32') && github.run_attempt == 1 }}
+          github.event.before == '8a64ff73d75977d120f66b7d9c32526c0c0ff160' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): gated integrated native Save As operation 33') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
@@ -69,7 +69,7 @@ jobs:
           $reader=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Read-Markers'},$true))
           if($reader.Count -ne 1){throw 'MARKER_READER_IDENTITY'}
           . ([scriptblock]::Create($reader[0].Extent.Text))
-          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-32.log'
+          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-33.log'
           if(Test-Path -LiteralPath $stderr){throw 'MARKER_FIXTURE_SCOPE'}
           $expected=@('workspace_close_ready','quality_nav_trusted','quality_v0','quality_v1','quality_v2','quality_v3')
           $fixture=@($expected|ForEach-Object {"RAPID_BOOT_STAGE "+$_})
@@ -88,6 +88,13 @@ jobs:
           for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
           if(Test-Path -LiteralPath (Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID))){throw 'EXPORT_SCRATCH_EXISTS'}
           Write-Output 'RAPID_NATIVE_EXPORT_PREFLIGHT_PASS interop=true standard_documents=true fresh_destination=true'
+          # Run exact positive Save automation in a separate pwsh process, before ANY assembly.
+          $gate=Join-Path $kit 'rapid_positive_save_gate.ps1'
+          $tokens=$null;$errors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile($gate,[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'POSITIVE_GATE_SYNTAX'}
+          & pwsh -NoProfile -NonInteractive -File $gate -Smoke $smoke
+          if($LASTEXITCODE -ne 0){throw 'POSITIVE_SAVE_GATE_BLOCKED_ASSEMBLY'}
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
