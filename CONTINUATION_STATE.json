@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-RIGHTS-54",
-  "parent_sha": "26f0d0e3ea49c9d0b05817b913c6bc91eaea82f0",
-  "previous_snapshot_sha": "26f0d0e3ea49c9d0b05817b913c6bc91eaea82f0",
-  "state": "RECONCILED",
-  "scope": "Operation54 actual SDK/MPL provenance PASS: nine exact loader members matched official SDK, macro mismatch isolated to CRLF, 16/16 selectors Rust files exact and official MPL text measured; distribution obligations remain."
+  "operation_id": "P4-RAPID-RIGHTS-55",
+  "parent_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
+  "previous_snapshot_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
+  "state": "PREPARED",
+  "scope": "Operation55 exact 42 Python publisher wheels, legacy licence metadata, notice bytes and obligation signals, native/font asset and freezer hook evidence; no install, compile or redistribution admission."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "07.1 production rights/profile admission not yet earned; actual linked/frozen distribution scope, Python/freezer/native obligations, final notice/source delivery, production-profile native journey and settlement outstanding. SDK identity and macro discrepancy resolved at measured scope.",
-  "next_action_kind": "PYTHON_FREEZER_NATIVE_RIGHTS_CLOSURE",
-  "next_action": "Reconcile Python/freezer/native distribution obligations from exact 42 publisher archives and Pillow/native notice evidence, including bootloader/font/bundled native terms and build-only versus distribution mapping; prepare bounded actual notice/source delivery and linked inventory route. Preserve production guard and no public binary retention. No unchanged full build.",
+  "blocker": "Production rights/profile not admitted; focused Python distribution inspection prepared.",
+  "next_action_kind": "RECONCILE_PYTHON_RIGHTS_INVENTORY",
+  "next_action": "Issue operation55 once and reconcile actual publisher wheel evidence before any new activation.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "4264bea699b775805103f482e848216099e8588d"
+    "blob_sha": "2ccb9b1804b10f47d301bbdecbd8d60d329a74ea"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3980,13 +3980,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-RIGHTS-54",
-  "state": "RECONCILED",
-  "starting_sha": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
+  "id": "P4-RAPID-RIGHTS-55",
+  "state": "PREPARED",
+  "starting_sha": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "scope": "Operation54 exact Microsoft SDK 1.0.3800.47 loader comparisons and package notice inspection, macro source mismatch diagnosis, selectors source route and official MPL text; read-only, no compile or redistribution.",
-  "expected_control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
-  "prepared_activation_sha": "a559238264d841dde330b6240e6077045f130241",
+  "scope": "Operation55 exact 42 Python publisher wheels, legacy licence metadata, notice bytes and obligation signals, native/font asset and freezer hook evidence; no install, compile or redistribution admission.",
+  "expected_control_head": "a559238264d841dde330b6240e6077045f130241",
+  "prepared_activation_sha": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3994,44 +3994,23 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
-   "qa/hosted-engineering/sdk_notice_inventory.py"
+   "qa/hosted-engineering/python_rights_inventory.py"
   ],
-  "expected_evidence": "Actual SDK package identity/terms and nine loader comparisons, macro difference and selectors source/official MPL identity. No rights grant.",
+  "expected_evidence": "Actual 42 exact wheel bodies, notice/hash and obligation candidates, native/font/hook inventory, independently reconciled row digest; no redistribution grant.",
   "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "4264bea699b775805103f482e848216099e8588d"
+   "blob_sha": "2ccb9b1804b10f47d301bbdecbd8d60d329a74ea"
   },
   "prior_operation_archive": {
-   "commit": "dbe8606b7660c78b4cb8f2bb480afc4c246f08fe",
+   "commit": "8b966b47ef9f0bb39e9cdfdf43df59b9a16238f5",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "21321c976cfc990f8e4ea01f32c39ede053c56cc",
+   "blob_sha": "eab042e08852698c0d98a565cb066e5c1983b0c8",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "a559238264d841dde330b6240e6077045f130241",
-  "run_id": 48890597241,
-  "job_id": 150355801294,
-  "conclusion": "success",
-  "outcome": "Operation54 actual SDK/MPL provenance PASS: nine exact loader members matched official SDK, macro mismatch isolated to CRLF, 16/16 selectors Rust files exact and official MPL text measured; distribution obligations remain.",
-  "actual": {
-   "terminal": true,
-   "inventory_pass": true,
-   "formal_credit": 0,
-   "sdk_members_matched": 9,
-   "sdk_notice_files": 2,
-   "macro_newline_only": true,
-   "selectors_files_matched": 16,
-   "mpl_text_observed": true,
-   "inventory": {
-    "path": "qa/p4_production_kit/sdk_notice_inventory_48890597241.json",
-    "blob_sha": "ecc5639563f0159a05b3d7771e206d7d3a637e85"
-   },
-   "redistribution_admitted": false,
-   "compiled": false
   }
  },
  "authority": {
@@ -4312,7 +4291,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-RAPID-RIGHTS-55",
+   "state": "PREPARED",
+   "expected_control_head": "a559238264d841dde330b6240e6077045f130241",
+   "activation_sha": "b4f3087d43ff6b50bc00616c4e6681dd535c4ece",
+   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
