@@ -11,10 +11,11 @@ import rapid_local_engine_diagnostic as diag
 
 REMOTE = "https://github.com/Sonkhe-Shongwe/PilotODIN.git"
 REF = "refs/heads/qa/local-evidence"
-RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|doctor|cargo-cache|native-incident)|desktop/(?:frontend|native))-[0-9]{3,6}")
+RUN = re.compile(r"(?:engine/packaged|diagnostics/(?:engine|frozen-import|stat|doctor|cargo-cache|native-incident)|desktop/(?:frontend|native|save-dialog))-[0-9]{3,6}")
 HEX = re.compile(r"[0-9a-f]{64}")
 HEAD = re.compile(r"[0-9a-f]{40}")
 CHECKS = {
+    "dialog_owned", "filename_readback", "save_button_posted", "returned_expected_path", "independent_new_file_bytes", "fixture_exited", "tracked_source_unchanged",
     "retained_inputs", "isolated_staging", "locked_cache_verified", "pinned_toolchain", "cargo_build", "desktop_binary",
     "native_window_1", "native_window_2", "native_engine_1", "native_engine_2",
     "native_exit_1", "native_exit_2", "native_engine_settled_1", "native_engine_settled_2",
@@ -30,13 +31,13 @@ DETAIL_CODES = {
     "Could not process dataset: Dataset publication bytes changed": "DATASET_PUBLICATION_BYTES_CHANGED",
     "Could not process dataset: Dataset publication digest mismatch": "DATASET_PUBLICATION_DIGEST_MISMATCH",
 }
-STAGES = {"doctor_receipt", "locked_registry", "staged_inputs", "standard_cache_config", "pinned_toolchain", "locked_fetch", "offline_metadata", "toolchain_admission", "retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
+STAGES = {"dialog_setup", "dialog_launch", "dialog_ownership", "dialog_filename", "dialog_save", "dialog_return", "dialog_publication", "dialog_settlement", "doctor_receipt", "locked_registry", "staged_inputs", "standard_cache_config", "pinned_toolchain", "locked_fetch", "offline_metadata", "toolchain_admission", "retained_inputs", "desktop_staging", "cargo_build", "desktop_binary", "native_session_1", "native_session_2", "native_persistence_1", "native_persistence_2", "admission", "builder_discovery", "dependency_check", "freeze", "binary_identity",
           "frozen_engine_smoke", "import", "engine_start_1", "engine_start_2", "health_1",
           "health_2", "catalogue_1", "catalogue_2", "profile_1", "profile_2"}
-FAILURES = {"CACHE_RECEIPT_SIZE", "CACHE_RECEIPT_IDENTITY", "DOWNLOAD_DECLINED", "CUSTOM_CARGO_CONFIG_PRESENT", "CARGO_DEPENDENCIES_UNRESOLVED", "DOCTOR_RECEIPT_IDENTITY", "CRATE_SOURCE_CHANGED", "LOCK_BLOB_CHANGED", "LOCK_REGISTRY", "STAGED_LOCK", "LOCK_CHANGED", "TOOL_IDENTITY", "TOOL_VERSION", "TOOL_PAIR", "RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
+FAILURES = {"WINDOWS_POWERSHELL_REQUIRED", "DESTINATION_EXISTS", "FIXTURE_EARLY_EXIT", "FIXTURE_WINDOW_NOT_OBSERVED", "SAVE_DIALOG_NOT_OBSERVED", "AMBIGUOUS_OWNED_DIALOG", "AMBIGUOUS_TOPLEVEL_DIALOG", "NATIVE_CONTROL_OWNERSHIP", "NATIVE_FILENAME_NOT_UNIQUE", "NATIVE_FILENAME_VALUE", "NATIVE_BUTTON_NOT_UNIQUE", "NATIVE_BUTTON_POST", "SAVE_RETURN_NOT_OBSERVED", "SAVE_RETURN_CANCELLED", "SAVE_RETURN_PATH_MISMATCH", "FIXTURE_HOST_FAILURE", "SAVE_PUBLICATION_NOT_OBSERVED", "SAVE_FILE_MISSING", "SAVE_FILE_BYTES", "FIXTURE_CLOSE_UNVERIFIED", "CHECKOUT_CHANGED", "CACHE_RECEIPT_SIZE", "CACHE_RECEIPT_IDENTITY", "DOWNLOAD_DECLINED", "CUSTOM_CARGO_CONFIG_PRESENT", "CARGO_DEPENDENCIES_UNRESOLVED", "DOCTOR_RECEIPT_IDENTITY", "CRATE_SOURCE_CHANGED", "LOCK_BLOB_CHANGED", "LOCK_REGISTRY", "STAGED_LOCK", "LOCK_CHANGED", "TOOL_IDENTITY", "TOOL_VERSION", "TOOL_PAIR", "RUSTUP_MISSING", "PINNED_TOOLCHAIN_UNAVAILABLE", "PINNED_TOOLCHAIN_IDENTITY", "PINNED_TOOLCHAIN_VERSION", "CARGO_BUILD_FAILED", "CARGO_MISSING", "NATIVE_WINDOW_NOT_OBSERVED", "NATIVE_ENGINE_NOT_OBSERVED", "NATIVE_CLOSE_NOT_SETTLED", "NATIVE_ENGINE_NOT_SETTLED", "NATIVE_EXIT_NONZERO", "OWNER_UI_NOT_CONFIRMED", "FRONTEND_RECEIPT_SCOPE", "FRONTEND_RECEIPT_IDENTITY", "FRONTEND_LOCK_IDENTITY", "FRONTEND_MANIFEST_IDENTITY", "FRONTEND_OUTPUT_IDENTITY", "FRONTEND_SOURCE_CHANGED", "ENGINE_OUTPUT_IDENTITY", "ENGINE_SOURCE_CHANGED", "PROJECT_COUNT", "SYNTHETIC_DATASET_SCOPE", "QUALITY_ORIGINAL_STATE", "ORIGINAL_DATA_DIGEST", "REOPEN_IDENTITY", "HTTP_STATUS_422", "ENGINE_SHUTDOWN_UNSETTLED", "ENGINE_READINESS_TIMEOUT",
             "PROBE_PROCESS_FAILED", "NO_EXISTING_COMPLETE_BUILDER", "PROFILE_MISMATCH", "IDENTITY_CHANGED",
             "AttributeError", "RuntimeError", "TimeoutExpired", "ValueError", "OSError"}
-SCOPES = {"LOCAL_NATIVE_INTERRUPTION_INSPECTION", "LOCAL_LOCKED_CARGO_PROVISIONING", "LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
+SCOPES = {"LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG", "LOCAL_NATIVE_INTERRUPTION_INSPECTION", "LOCAL_LOCKED_CARGO_PROVISIONING", "LOCAL_BUILD_DOCTOR_OFFLINE", "LOCAL_ISOLATED_NATIVE_SYNTHETIC_DESKTOP", "SYNTHETIC_WINDOWS_STAT_COMPARISON", "LOCAL_DEVELOPMENT_FROZEN_LEGACY_SYNTHETIC", "SOURCE_ENGINE_LEGACY_SYNTHETIC",
           "EXACT_RETAINED_BINARY_FRESH_SYNTHETIC_IMPORT_DIAGNOSTIC"}
 
 def integer(x):
@@ -154,6 +155,17 @@ def self_test():
               and out["importDetailCode"] == "DATASET_PUBLICATION_IDENTITY_CHANGED"
               and out["failure"] == "UNCLASSIFIED"
               and out["checks"]["engine_exit_1"] == {"settled": True, "exitCode": 0}, "SANITIZER_SELF_TEST")
+    save = {"scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG", "sourceHead": "b"*40,
+            "status": "PASS", "nativeDesktopVerified": False, "releaseQualified": False,
+            "checks": {"dialog_owned": True, "filename_readback": True, "save_button_posted": True,
+                       "returned_expected_path": True, "independent_new_file_bytes": True,
+                       "fixture_exited": True, "tracked_source_unchanged": True,
+                       "secret": "PRIVATE-MARKER"}}
+    saved = project(save, "desktop/save-dialog-001")
+    diag.need(RUN.fullmatch("desktop/save-dialog-001") and len(saved["checks"]) == 7
+              and saved["checks"]["independent_new_file_bytes"] is True
+              and saved["nativeDesktopVerified"] is False
+              and "PRIVATE-MARKER" not in json.dumps(saved), "SAVE_SANITIZER_SELF_TEST")
     print("RAPID_EVIDENCE_SANITIZER_PASS", flush=True)
 
 def git(*args, data=None):

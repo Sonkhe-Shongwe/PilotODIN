@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-WINDOWS-32",
-  "parent_sha": "f37b861cc6bfe9992b3c19c4b2ca535db871658f",
-  "previous_snapshot_sha": "f37b861cc6bfe9992b3c19c4b2ca535db871658f",
-  "state": "RECONCILED",
-  "scope": "Owner-directed concise canonical continuation key; documentation-first prompt discipline; no execution or acceptance change."
+  "operation_id": "P4-D1-RAPID-LOCAL-SAVE-01",
+  "parent_sha": "964e56ef37c783eada1433bb7ac024729a003949",
+  "previous_snapshot_sha": "964e56ef37c783eada1433bb7ac024729a003949",
+  "state": "PREPARED",
+  "scope": "Positive Save As fixture source and allowlisted evidence path prepared; owner invocation pending, product and acceptance unchanged."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Current CSV completion unknown after dialog return; isolate locally without full product launch. Native-004 PC freeze hold still blocks full owner-local native relaunch; original physical/offline and independent acceptance gates remain.",
-  "next_action_kind": "FOCUSED_LOCAL_NATIVE_SAVE_COMPLETION_PREPARE",
-  "next_action": "Adapt existing operation28 exact dialog ownership, filename and Save-button helpers to lightweight isolated owner-invoked Windows synthetic positive Save fixture using existing Windows components, no product/engine/model launch, acquisition or new full hosted build. Verify returned destination and independent new-file bytes; then isolate publication and observer if needed. Record safe execution scope before invocation. Native-004 hold unchanged.",
+  "blocker": "Current native CSV completion unknown after dialog return; isolated positive Save fixture prepared, Windows owner execution and actual evidence pending. Native-004 PC freeze hold unchanged; physical/offline and independent acceptance gates remain.",
+  "next_action_kind": "FOCUSED_LOCAL_NATIVE_SAVE_COMPLETION_OWNER_RUN",
+  "next_action": "Owner explicitly invokes the prepared exact lightweight WinForms positive Save As fixture from guarded updated checkout; reconcile reviewed summary from qa/local-evidence before further action. No full app launch or native build. If PASS isolate publication/receipt and observer, if FAIL correct first supported stage.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "a783555af7b7aa4f16e412dc6fa9db4695fe508d"
+    "blob_sha": "381811e7a9f0e18d119be54025715c02b0c47635"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3012,6 +3012,29 @@
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "b09e88f278be18220d77edd2c1a73054eec772c7"
     }
+   },
+   "local_positive_save": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "operation_id": "P4-D1-RAPID-LOCAL-SAVE-01",
+    "tool": {
+     "path": "tools/rapid_local_save_dialog.ps1",
+     "blob_sha": "46e086404c673648d6f7b5673ff7c66a5e325934"
+    },
+    "collector": {
+     "path": "tools/rapid_local_evidence.py",
+     "blob_sha": "7767b8c05daa7993ab7849232f259d0e052254e1"
+    },
+    "source_helpers": {
+     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+     "blob_sha": "00c0128fe1e581c6008631baf356d4220798147f",
+     "scope": "Exact native interop and five functions copied; static boundary check only."
+    },
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "381811e7a9f0e18d119be54025715c02b0c47635"
+    },
+    "scope": "Explicit owner-invoked lightweight positive Save As fixture only: separate Windows PowerShell STA/WinForms process, exact five operation28/32 dialog helpers, synthetic fresh CSV, exact returned destination and independently verified bytes, bounded owned close, ignored local scratch; no PilotODIN, engine, WebView, model, dependency acquisition, OS/security changes or full rebuild.",
+    "formal_credit": 0
    }
   },
   "hybrid": {
@@ -3182,129 +3205,160 @@
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-WINDOWS-32",
-  "state": "RECONCILED",
-  "starting_sha": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
+  "id": "P4-D1-RAPID-LOCAL-SAVE-01",
+  "state": "PREPARED",
+  "starting_sha": "964e56ef37c783eada1433bb7ac024729a003949",
   "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-  "expected_control_head": "0342769cd7f1d70f6036d51d296962ce78927197",
-  "prepared_activation_sha": "8a64ff73d75977d120f66b7d9c32526c0c0ff160",
-  "scope": "Corrected integrated native Quality and versioned Save As; early shared source projection pin admission; cancel without file, current v3 CSV, historical v0 XLSX, independent contents and released receipts, unchanged original/history, close/reopen; analytics-only, no model or owner-device launch",
-  "authority": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-   "anchor": "10-december-2026--rapid-standing-development-authority"
-  },
+  "scope": "Explicit owner-invoked lightweight positive Save As fixture only: separate Windows PowerShell STA/WinForms process, exact five operation28/32 dialog helpers, synthetic fresh CSV, exact returned destination and independently verified bytes, bounded owned close, ignored local scratch; no PilotODIN, engine, WebView, model, dependency acquisition, OS/security changes or full rebuild.",
   "authority_ref": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-   "anchor": "10-december-2026--rapid-standing-development-authority"
+   "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+   "blob_sha": "8b2625a702bb915694f5d809d8067cd36e3f5093",
+   "anchor": "11-december-2026--owner-prioritises-local-first-p4-closure"
   },
+  "owner_instruction": "Owner-directed local-first P4 closure; only explicit owner invocation of this isolated non-product fixture. No automatic execution or native-004 relaunch.",
+  "intended_paths": [
+   ".pilotodin-local/desktop/save-dialog-NNN/summary.json"
+  ],
+  "expected_evidence": "Fixed synthetic LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG summary: owned Save As, filename readback, Save post, exact positive returned path, independent new file bytes, fixture exit, tracked source unchanged; actual terminal result and stage if failure.",
+  "recovery": "Reconcile actual terminal owner evidence before next action. Do not replay unknown or failed runs; inspect first failure and preserve all generations. Native-004 hold unchanged.",
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
-  "intended_paths": [
-   ".github/workflows/standing-hosted-engineering.yml",
-   "qa/hosted-engineering/request.json"
-  ],
-  "expected_evidence": "Actual native build, Quality and Save As cancel/current/historical export contents and released receipts, unchanged original/history, close/reopen, terminal provider result.",
-  "recovery": "Reconcile exact run and first failure before another activation; no replay. Native-004 local hold unchanged.",
+  "provider_status": "NOT_ISSUED_OWNER_INVOCATION_PENDING",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "b09e88f278be18220d77edd2c1a73054eec772c7"
+   "blob_sha": "381811e7a9f0e18d119be54025715c02b0c47635"
   },
   "prior_operation": {
-   "id": "P4-D1-RAPID-HYBRID-FRONTEND-02",
+   "id": "P4-D1-RAPID-WINDOWS-32",
    "state": "RECONCILED",
-   "starting_sha": "d679a735b4205a14cf637accdc8a157b3e66935e",
+   "starting_sha": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
    "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-   "scope": "Owner-invoked isolated candidate frontend-only build using exact raw Git objects, copied existing locked npm packages, metadata/TS/Vite and retained manifest; no engine rebuild, native compile/launch, install or publication",
-   "authority_ref": {
-    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
-    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
+   "expected_control_head": "0342769cd7f1d70f6036d51d296962ce78927197",
+   "prepared_activation_sha": "8a64ff73d75977d120f66b7d9c32526c0c0ff160",
+   "scope": "Corrected integrated native Quality and versioned Save As; early shared source projection pin admission; cancel without file, current v3 CSV, historical v0 XLSX, independent contents and released receipts, unchanged original/history, close/reopen; analytics-only, no model or owner-device launch",
+   "authority": {
+    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+    "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+    "anchor": "10-december-2026--rapid-standing-development-authority"
    },
-   "owner_instruction": "Fresh corrected frontend-only invocation following owner-reported terminal failure; owner chooses invocation.",
-   "intended_paths": [
-    ".pilotodin-local/desktop/frontend-NNN"
-   ],
-   "expected_evidence": "LOCAL_CANDIDATE_FRONTEND_BUILD_ONLY summary, candidate source identity, dependency metadata, TypeScript and Vite results, exact retained output manifest and unchanged tracked source.",
-   "recovery": "Reconcile actual build receipt or first failure; preserve artifacts, no blind retries, native-004 hold unchanged.",
+   "authority_ref": {
+    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+    "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+    "anchor": "10-december-2026--rapid-standing-development-authority"
+   },
    "reconcile_before_retry": true,
    "no_replay": true,
-   "provider_status": "owner_reported_terminal_success",
+   "provider_status": "completed",
+   "intended_paths": [
+    ".github/workflows/standing-hosted-engineering.yml",
+    "qa/hosted-engineering/request.json"
+   ],
+   "expected_evidence": "Actual native build, Quality and Save As cancel/current/historical export contents and released receipts, unchanged original/history, close/reopen, terminal provider result.",
+   "recovery": "Reconcile exact run and first failure before another activation; no replay. Native-004 local hold unchanged.",
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "2c882050b71d6a3eb58a6e60f7d9a8ca30e4d901"
+    "blob_sha": "b09e88f278be18220d77edd2c1a73054eec772c7"
+   },
+   "prior_operation": {
+    "id": "P4-D1-RAPID-HYBRID-FRONTEND-02",
+    "state": "RECONCILED",
+    "starting_sha": "d679a735b4205a14cf637accdc8a157b3e66935e",
+    "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "scope": "Owner-invoked isolated candidate frontend-only build using exact raw Git objects, copied existing locked npm packages, metadata/TS/Vite and retained manifest; no engine rebuild, native compile/launch, install or publication",
+    "authority_ref": {
+     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+     "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+     "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
+    },
+    "owner_instruction": "Fresh corrected frontend-only invocation following owner-reported terminal failure; owner chooses invocation.",
+    "intended_paths": [
+     ".pilotodin-local/desktop/frontend-NNN"
+    ],
+    "expected_evidence": "LOCAL_CANDIDATE_FRONTEND_BUILD_ONLY summary, candidate source identity, dependency metadata, TypeScript and Vite results, exact retained output manifest and unchanged tracked source.",
+    "recovery": "Reconcile actual build receipt or first failure; preserve artifacts, no blind retries, native-004 hold unchanged.",
+    "reconcile_before_retry": true,
+    "no_replay": true,
+    "provider_status": "owner_reported_terminal_success",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "2c882050b71d6a3eb58a6e60f7d9a8ca30e4d901"
+    },
+    "prior_operation_archive": {
+     "commit": "d679a735b4205a14cf637accdc8a157b3e66935e",
+     "path": "CONTINUATION_STATE.json",
+     "blob_sha": "0ec8c3824b81c68294e7e67b270051a808e4a06e",
+     "json_pointer": "/operation"
+    },
+    "actual": {
+     "scope": "LOCAL_CANDIDATE_FRONTEND_BUILD_ONLY",
+     "sourceHead": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
+     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+     "status": "PASS",
+     "evidence": "desktop/frontend-004",
+     "durationMs": 14453,
+     "nativeDesktopVerified": false,
+     "releaseQualified": false,
+     "checks": {
+      "candidate_source_identity": true,
+      "dependency_metadata": true,
+      "typescript": true,
+      "vite": true,
+      "candidate_source_unchanged": true,
+      "retained_output_identity": true
+     },
+     "copiedDependencyBytes": 122453373,
+     "output": {
+      "files": 21,
+      "bytes": 1299970,
+      "manifestSha256": "2d11e433930ddbcbd56d901b534b472df1f83d614a1018640eb97b96d202c25a",
+      "relativeDist": ".pilotodin-local/desktop/frontend-004/dist"
+     },
+     "evidence_scope": "Owner screenshot; retained artifact not independently read. frontend-003 outcome not reported; preserve all generations."
+    }
    },
    "prior_operation_archive": {
-    "commit": "d679a735b4205a14cf637accdc8a157b3e66935e",
+    "commit": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
     "path": "CONTINUATION_STATE.json",
-    "blob_sha": "0ec8c3824b81c68294e7e67b270051a808e4a06e",
+    "blob_sha": "e8ac510dd55c2013b0eefa8fac71e6f427e76021",
     "json_pointer": "/operation"
    },
+   "activation_sha": "8a64ff73d75977d120f66b7d9c32526c0c0ff160",
+   "run_id": 48828336495,
+   "job_id": 150135606181,
+   "conclusion": "failure",
    "actual": {
-    "scope": "LOCAL_CANDIDATE_FRONTEND_BUILD_ONLY",
-    "sourceHead": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
-    "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-    "status": "PASS",
-    "evidence": "desktop/frontend-004",
-    "durationMs": 14453,
-    "nativeDesktopVerified": false,
-    "releaseQualified": false,
-    "checks": {
-     "candidate_source_identity": true,
-     "dependency_metadata": true,
-     "typescript": true,
-     "vite": true,
-     "candidate_source_unchanged": true,
-     "retained_output_identity": true
-    },
-    "copiedDependencyBytes": 122453373,
-    "output": {
-     "files": 21,
-     "bytes": 1299970,
-     "manifestSha256": "2d11e433930ddbcbd56d901b534b472df1f83d614a1018640eb97b96d202c25a",
-     "relativeDist": ".pilotodin-local/desktop/frontend-004/dist"
-    },
-    "evidence_scope": "Owner screenshot; retained artifact not independently read. frontend-003 outcome not reported; preserve all generations."
-   }
+    "conclusion": "failure",
+    "duration_seconds": 1461,
+    "source_preflight": true,
+    "frontend_build": true,
+    "engine_build": true,
+    "native_build": true,
+    "desktop_bytes": 13277696,
+    "desktop_sha256": "c57bca2ae4886683b01c4630805ad4f11e39cc4297364d0afeeb0cd463e90369",
+    "quality_v3": true,
+    "original_source_unchanged": true,
+    "roots_and_root_pins_admitted": true,
+    "cancel_no_destination": true,
+    "second_dialog_return": true,
+    "stage": "export-current-csv",
+    "failure": "EXPORT_MARKER_NOT_OBSERVED_export_saved_csv3",
+    "csv_publication": "UNKNOWN_NOT_INDEPENDENTLY_CHECKED",
+    "explicit_native_rejection_observed": false,
+    "historical_xlsx": "NOT_REACHED",
+    "normal_failure_close": true,
+    "exact_path_engine_settlement": true,
+    "engine_build_seconds": 902,
+    "native_compile_seconds": 330,
+    "formal_credit": 0
+   },
+   "outcome": "Terminal provider failure at export-current-csv (EXPORT_MARKER_NOT_OBSERVED_export_saved_csv3); native build, Quality v3, cancellation and normal failure settlement observed; actual CSV publication unknown; no acceptance credit."
   },
   "prior_operation_archive": {
-   "commit": "27eb031767da0ae8f4e82f12aedab82e2ab82953",
+   "commit": "964e56ef37c783eada1433bb7ac024729a003949",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "e8ac510dd55c2013b0eefa8fac71e6f427e76021",
+   "blob_sha": "5a6f717ad4b0dd6fbb70f047fa832b1a6f714345",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "8a64ff73d75977d120f66b7d9c32526c0c0ff160",
-  "run_id": 48828336495,
-  "job_id": 150135606181,
-  "conclusion": "failure",
-  "actual": {
-   "conclusion": "failure",
-   "duration_seconds": 1461,
-   "source_preflight": true,
-   "frontend_build": true,
-   "engine_build": true,
-   "native_build": true,
-   "desktop_bytes": 13277696,
-   "desktop_sha256": "c57bca2ae4886683b01c4630805ad4f11e39cc4297364d0afeeb0cd463e90369",
-   "quality_v3": true,
-   "original_source_unchanged": true,
-   "roots_and_root_pins_admitted": true,
-   "cancel_no_destination": true,
-   "second_dialog_return": true,
-   "stage": "export-current-csv",
-   "failure": "EXPORT_MARKER_NOT_OBSERVED_export_saved_csv3",
-   "csv_publication": "UNKNOWN_NOT_INDEPENDENTLY_CHECKED",
-   "explicit_native_rejection_observed": false,
-   "historical_xlsx": "NOT_REACHED",
-   "normal_failure_close": true,
-   "exact_path_engine_settlement": true,
-   "engine_build_seconds": 902,
-   "native_compile_seconds": 330,
-   "formal_credit": 0
-  },
-  "outcome": "Terminal provider failure at export-current-csv (EXPORT_MARKER_NOT_OBSERVED_export_saved_csv3); native build, Quality v3, cancellation and normal failure settlement observed; actual CSV publication unknown; no acceptance credit."
+  }
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
