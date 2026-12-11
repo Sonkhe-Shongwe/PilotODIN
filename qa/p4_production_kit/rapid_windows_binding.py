@@ -410,9 +410,9 @@ def responsiveness():
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
     require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="04aff5946ef124e5bfbce3640b5f5ae704f59e51","CLOSE_CORRECTION_SOURCE")
+            git_blob(fixed)=="570ca4ca9a8a2a05758f60bc3994e2f6b33c1aa8","CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="04aff5946ef124e5bfbce3640b5f5ae704f59e51","CLOSE_CORRECTION_PROJECTION")
+    require(git_blob(rust)=="570ca4ca9a8a2a05758f60bc3994e2f6b33c1aa8","CLOSE_CORRECTION_PROJECTION")
     # Corrected shell/frontend and Windows dataset-publication engine.
     profile = b.work/"app-profile"
     profile.mkdir()
@@ -458,7 +458,7 @@ def responsiveness():
            "-AuditPython",sys.executable,"-AuditScript",ROOT/"qa/p4_production_kit/rapid_quality_audit.py"],
           cwd=launch,seconds=900,native=True)
     require(identity(exe)==binary,"BINARY_DRIFT")
-    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic import/profile/Quality consent/undo/restore/reopen with independent original audit; no owner-device or model claim")
+    emit("ANALYTICS_JOURNEY_COMPLETE",formal_credit=0,scope="hosted synthetic Quality and native Save As cancel/current CSV/historical XLSX, close/reopen and independent custody audit; no owner-device or model claim")
 
 if __name__ == "__main__":
     responsiveness()
