@@ -1,4 +1,4 @@
-name: RAPID Python distribution evidence
+name: RAPID remaining Python rights evidence
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'a559238264d841dde330b6240e6077045f130241' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): Python rights inventory operation 55') && github.run_attempt == 1 }}
+          github.event.before == 'b4f3087d43ff6b50bc00616c4e6681dd535c4ece' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): Python rights completion operation 56') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Inspect exact Python wheel distribution evidence
+      - name: Complete nine remaining wheel inspections
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'python-rights-inventory' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-RIGHTS-55' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'python-rights-completion' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-RIGHTS-56' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -59,7 +59,7 @@ jobs:
           }
           if(@($request.pins.PSObject.Properties).Count -ne 4){throw 'PIN_COUNT'}
           $script=Join-Path $control 'qa/hosted-engineering/python_rights_inventory.py'
-          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/python_rights_inventory.py') -cne 'f76627ccb3057d7c91a9b4554db0d4ae31f824a4'){throw 'INSPECTOR_PIN'}
+          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/python_rights_inventory.py') -cne 'c4d726e09f3adf0eaaae34a1b6a1004fba883231'){throw 'INSPECTOR_PIN'}
           & $python -I -B -c "import pathlib,sys;compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],'exec')" $script
           if($LASTEXITCODE -ne 0){throw 'INSPECTOR_SYNTAX'}
           foreach($n in @(Get-ChildItem Env:|Where-Object {$_.Name -match '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|GH_TOKEN|GITHUB_TOKEN|HF_TOKEN)'}|Select-Object -ExpandProperty Name)){Remove-Item "Env:$n"}

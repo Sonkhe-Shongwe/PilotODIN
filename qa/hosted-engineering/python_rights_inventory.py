@@ -37,13 +37,16 @@ PATTERNS={
 }
 def signals(text):
     return sorted(k for k,p in PATTERNS.items() if re.search(p,text,re.I|re.S))
+def primary_metadata(entries):
+    return [x for x in entries if len(PurePosixPath(x.filename).parts)==2 and x.filename.endswith(".dist-info/METADATA")]
+
 def inspect(row,prior):
     b=get(row);name=row["name"];previous={x["path"]:x for x in prior["notices"]}
     observed=[];extra=[];assets=[];hooks=[];primary=[];all_flags=set()
     with zipfile.ZipFile(io.BytesIO(b)) as z:
         entries=z.infolist();seen=set()
         need(len(entries)<=30000 and sum(x.file_size for x in entries)<=512*1024**2,"ZIP_BOUND")
-        meta=[x for x in entries if x.filename.endswith(".dist-info/METADATA")]
+        meta=primary_metadata(entries)
         need(len(meta)==1 and meta[0].file_size<=4*1024**2,"METADATA_COUNT")
         mdbytes=z.read(meta[0]);need(sha(mdbytes)==row["metadata_sha256"],"METADATA_PIN")
         md=BytesParser().parsebytes(mdbytes)
@@ -82,7 +85,7 @@ def inspect(row,prior):
         classes=[x for x in md.get_all("Classifier",[]) if x.startswith("License ::")]
         # No installed wheel is assumed distributed; freezer-specific roles only candidates.
         role="FREEZER_TOOL_OR_BOOTLOADER_REVIEW" if name=="pyinstaller" else ("BUILD_TOOL_CANDIDATE" if name in ("altgraph","pefile","pyinstaller-hooks-contrib","pywin32-ctypes","setuptools") else "APPLICATION_DEPENDENCY_CANDIDATE")
-        return {"name":name,"version":row["version"],"archive":info(row["filename"],b),"license_expression":md.get("License-Expression"),"legacy_license":legacy,"classifiers":classes,"notice_files":sorted(observed,key=lambda x:x["path"]),"additional_notice_candidates":sorted(extra,key=lambda x:x["path"]),"asset_files":sorted(assets,key=lambda x:x["path"]),"hook_candidates":hooks,"signals":sorted(all_flags),"role":role,"distribution_admitted":False}
+        return {"name":name,"version":row["version"],"archive":info(row["filename"],b),"license_expression":md.get("License-Expression"),"legacy_license":legacy,"classifiers":classes,"notice_files":sorted(observed,key=lambda x:x["path"]),"additional_notice_candidates":sorted(extra,key=lambda x:x["path"]),"asset_files":sorted(assets,key=lambda x:x["path"]),"hook_candidates":hooks,"signals":sorted(all_flags),"role":role,"nested_vendor_metadata":[x.filename for x in entries if x.filename.endswith(".dist-info/METADATA") and len(PurePosixPath(x.filename).parts)>2],"distribution_admitted":False}
 def main():
     root=Path(sys.argv[1])
     plan=json.loads(readpin(root,"qa/p4_production_kit/python_inputs.PROPOSED.json","bcc0053a7d443669c5e0a8acf40343255dcf78b9"))
@@ -94,6 +97,13 @@ def main():
     need(len(rows)==len(prev)==42 and sum(x["bytes"] for x in rows)==80685861,"PLAN_COUNT")
     for x in rows:
         p=prev[x["filename"]];need(x["sha256"]==p["sha256"] and x["bytes"]==p["bytes"],"HISTORICAL_IDENTITY")
+    # Regression: nested vendored metadata must not count as primary; duplicates still fail.
+    fixture=[zipfile.ZipInfo(n) for n in ("setuptools-84.2.1.dist-info/METADATA","setuptools/_vendor/a-1.dist-info/METADATA")]
+    need(len(primary_metadata(fixture))==1 and len(primary_metadata(fixture+[zipfile.ZipInfo("other-1.dist-info/METADATA")]))==2,"METADATA_FIXTURE")
+    emit("METADATA_FIXTURE",{"nested_ignored":True,"top_level_duplicate_detected":True})
+    remaining=["setuptools","starlette","threadpoolctl","typing-extensions","typing-inspection","tzdata","uvicorn","watchfiles","websockets"]
+    rows=[x for x in rows if x["name"] in remaining]
+    need([x["name"] for x in rows]==remaining and len(rows)==9,"REMAINING_SCOPE")
     with ThreadPoolExecutor(max_workers=3) as pool:
         futures=[pool.submit(inspect,x,prev[x["filename"]]) for x in rows]
         result=[]
