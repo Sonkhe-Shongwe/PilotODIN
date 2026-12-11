@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-CACHE-41",
-  "parent_sha": "258bd49c083b6f9f90ccd1817a1476547270335e",
-  "previous_snapshot_sha": "258bd49c083b6f9f90ccd1817a1476547270335e",
-  "state": "PREPARED",
-  "scope": "Operation40 provider failure before any job; workflow generation duplicated blocks via JS replacement regex-end-anchor handling. Corrected operation41 prepared, nine literal regression checks passed, same exact frontend candidate; no cache write/build yet."
+  "parent_sha": "b35dff066344262fb7673ebea7a8202e948cbd12",
+  "previous_snapshot_sha": "b35dff066344262fb7673ebea7a8202e948cbd12",
+  "state": "RECONCILED",
+  "scope": "Operation41 terminal without independently verified complete frontend save; inspect actual first failure, no replay. No formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "281d8b5bf679b6ef445f8b97ef35613fa768d0f1",
+    "blob_sha": "eeaea83836ea91f285d7e7a8ea985f41185333c6",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Corrected frontend producer not yet verified; real cache persistence pending; P4 prerequisites retained.",
-  "next_action_kind": "ISSUE_CORRECTED_FRONTEND_CACHE_PRODUCER",
-  "next_action": "Issue exact operation41 once; reconcile actual build, manifest and cache save; no replay.",
+  "blocker": "Operation41 terminal without independently verified complete frontend save; inspect actual first failure, no replay. No formal credit.",
+  "next_action_kind": "DIAGNOSE_REAL_FRONTEND_SAVE",
+  "next_action": "Diagnose exact operation41 first failure; no blind replay.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "281d8b5bf679b6ef445f8b97ef35613fa768d0f1",
+    "blob_sha": "eeaea83836ea91f285d7e7a8ea985f41185333c6",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "7daadffcf6ebc2c886481cb61374b98561d28312"
+    "blob_sha": "8797acafaeaf4d4ce8f13abe77aa149d0a951955"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "REAL_FRONTEND_CORRECTED_PRODUCER_PREPARED",
+    "status": "REAL_FRONTEND_SAVE_NOT_VERIFIED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "7daadffcf6ebc2c886481cb61374b98561d28312"
+     "blob_sha": "8797acafaeaf4d4ce8f13abe77aa149d0a951955"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3701,7 +3701,7 @@
     "cache_authorised": true,
     "cache_activated": true,
     "spending_authorised": false,
-    "next": "Issue exact operation41 once; reconcile actual build, manifest and cache save; no replay.",
+    "next": "Diagnose exact operation41 first failure; no blind replay.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3795,7 +3795,7 @@
      "conclusion": "success"
     },
     "real_frontend": {
-     "status": "CORRECTED_ACTIVATION_PREPARED",
+     "status": "REAL_FRONTEND_SAVE_NOT_VERIFIED",
      "candidate": "09c210a1cdfbe97ff91b63231cc8fc9f2c59cd5c",
      "tree": "866d740a5496c951bd1d9390fd7f3aab906f0859",
      "helper_blob": "876f9fdadb4ed8d1063cf74b2da641faa8eba001",
@@ -3815,14 +3815,22 @@
       "cache_write": false,
       "cause": "Malformed workflow from JS replacement suffix expansion"
      },
-     "static_checks": 9
+     "static_checks": 9,
+     "run_id": 48871546104,
+     "job_id": 150289086838,
+     "provider_status": "completed",
+     "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "8797acafaeaf4d4ce8f13abe77aa149d0a951955"
+     },
+     "conclusion": "failure"
     }
    }
   }
  },
  "operation": {
   "id": "P4-RAPID-CACHE-41",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "258bd49c083b6f9f90ccd1817a1476547270335e",
   "source_sha": "09c210a1cdfbe97ff91b63231cc8fc9f2c59cd5c",
   "expected_control_head": "da2c72d78468f49734c8ed143db845f8a9afa7e2",
@@ -3835,7 +3843,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3844,7 +3852,7 @@
   "recovery": "Reconcile exact run before new activation, no replay or restore without exact provenance and independent manifest digest.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "7daadffcf6ebc2c886481cb61374b98561d28312"
+   "blob_sha": "8797acafaeaf4d4ce8f13abe77aa149d0a951955"
   },
   "prior_operation_archive": {
    "commit": "258bd49c083b6f9f90ccd1817a1476547270335e",
@@ -3857,6 +3865,15 @@
    "conclusion": "failure",
    "jobs": 0,
    "cache_write": false
+  },
+  "activation_sha": "86ff96166ef11ab7447cd714e06070829b1ce898",
+  "run_id": 48871546104,
+  "job_id": 150289086838,
+  "conclusion": "failure",
+  "outcome": "Operation41 terminal without independently verified complete frontend save; inspect actual first failure, no replay. No formal credit.",
+  "actual": {
+   "complete_save_verified": false,
+   "formal_credit": 0
   }
  },
  "authority": {
@@ -4079,8 +4096,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "da2c72d78468f49734c8ed143db845f8a9afa7e2",
-   "activation": "PREPARED",
+   "control_head": "86ff96166ef11ab7447cd714e06070829b1ce898",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
