@@ -25,6 +25,7 @@ RECIPE = (
     "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py",
     "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py",
     "qa/hosted-engineering/pillow-corrected/cleanup_owned.py",
+    "qa/hosted-engineering/pillow-corrected/build.py",
     "qa/p4_production_kit/rapid_frontend_cache.py",
 )
 def canonical(value):
