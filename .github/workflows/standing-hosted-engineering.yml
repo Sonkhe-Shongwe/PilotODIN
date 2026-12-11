@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '86ff96166ef11ab7447cd714e06070829b1ce898' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend cache operation 42') && github.run_attempt == 1 }}
+          github.event.before == '54f55167ec50e00b602a8a8f4b1375ca1bec5aa9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend cache operation 43') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 10
     permissions:
@@ -51,7 +51,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frontend-cache-save' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-42' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'frontend-cache-save' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-43' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
