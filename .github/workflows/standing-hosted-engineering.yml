@@ -1,4 +1,4 @@
-name: RAPID real frontend persistence
+name: RAPID real frontend cache restore
 on:
   push:
     branches:
@@ -14,15 +14,14 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend cache operation 44') && github.run_attempt == 1 }}
+          github.event.before == 'c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend restore operation 45') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions:
       actions: read
     steps:
-      - name: Build and stage exact frontend
-        id: build
+      - name: Admit exact candidate and recompute cache input identity
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -51,7 +50,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frontend-cache-save' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-44' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'frontend-cache-restore' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-45' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -60,79 +59,46 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          $script=Join-Path $kit 'rapid_frontend_cache.py'
+          $script=Join-Path $control 'qa/hosted-engineering/verify_frontend_cache.py'
+          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/verify_frontend_cache.py') -cne '4ce47a3525ae8fd460e62ebc576cb10aacfa2f74'){throw 'VERIFIER_PIN'}
           & $python -I -B -c "import pathlib,sys;compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],'exec')" $script
-          if($LASTEXITCODE -ne 0){throw 'CACHE_SOURCE_SYNTAX'}
-          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $script
-          if($LASTEXITCODE -ne 0){throw 'FRONTEND_CACHE_BUILD_FAILED'}
-      - name: Admit live repository cache budget before saving
+          if($LASTEXITCODE -ne 0){throw 'VERIFIER_SYNTAX'}
+          & $python -I -B $script prepare
+          if($LASTEXITCODE -ne 0){throw 'CACHE_INPUT_PREFLIGHT'}
+      - name: Admit exact provider record
         shell: pwsh
         env:
-          CACHE_KEY: ${{ steps.build.outputs.key }}
-          PAYLOAD_BYTES: ${{ steps.build.outputs.payload_bytes }}
           GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference='Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64'){throw 'PILOT_HOST'}
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ID -eq '48873354541'){throw 'RESTORE_HOST'}
           $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
-          if($env:CACHE_KEY -cnotmatch '^rapid-frontend-v1-[0-9a-f]{64}$' -or $env:PAYLOAD_BYTES -cnotmatch '^[0-9]+$' -or [long]$env:PAYLOAD_BYTES -le 0 -or [long]$env:PAYLOAD_BYTES -gt 16MB){throw 'CACHE_BUILD_OUTPUT'}
-          $stage='usage'
-          try {
-            # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
-            # Restricted settings API is not called; live complete inventory is mandatory.
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $stage='inventory'
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $stage=$status
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
-            }
-            $stage='validate_inventory'
-            if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
-            if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
-            [long]$sum=0
-            foreach($c in $list.actions_caches){
-              if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'CACHE_SIZE_UNKNOWN'}
-              if($c.key -ceq $env:CACHE_KEY){throw 'PILOT_KEY_ALREADY_EXISTS'}
-              $sum += [long]$c.size_in_bytes
-            }
-            if($usage.active_caches_size_in_bytes -lt 0 -or $usage.active_caches_count -lt 0){throw 'CACHE_USAGE_UNKNOWN'}
-            $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
-            if($observed -gt (8GB-32MB)){throw 'CACHE_INTERNAL_BUDGET'}
-            Write-Output "RAPID_CACHE_ADMISSION_PASS owner_observed_limit_gib=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=33554432"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
-      - name: Save verified frontend and publisher notices only
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+          $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+          $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+          if($null -eq $list.total_count -or $null -eq $list.actions_caches -or $list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count -or $null -eq $usage.active_caches_size_in_bytes -or $usage.active_caches_size_in_bytes -lt 0){throw 'RESTORE_INVENTORY'}
+          [long]$sum=0
+          foreach($c in $list.actions_caches){if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'RESTORE_SIZE'};$sum += [long]$c.size_in_bytes}
+          if([Math]::Max($sum,[long]$usage.active_caches_size_in_bytes) -gt 8GB){throw 'RESTORE_BUDGET'}
+          $exact=@($list.actions_caches|Where-Object {$_.key -ceq 'rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45'})
+          if($exact.Count -ne 1 -or $exact[0].id -ne 11990200025 -or $exact[0].size_in_bytes -ne 686422 -or $exact[0].ref -cne 'refs/heads/qa/standing-hosted-engineering'){throw 'RESTORE_PRODUCER_IDENTITY'}
+          if(Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP 'rapid-frontend-cache-v1')){throw 'RESTORE_SCRATCH_EXISTS'}
+          Write-Output 'RAPID_FRONTEND_RESTORE_ADMITTED producer=48873354541 cache_id=11990200025 archive_bytes=686422'
+      - name: Restore exact verified frontend
+        id: restored
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         with:
           path: ${{ runner.temp }}/rapid-frontend-cache-v1
-          key: ${{ steps.build.outputs.key }}
-      - name: Observe exact saved record
+          key: rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45
+          fail-on-cache-miss: true
+      - name: Independently verify manifest, notices and exact frontend bytes
         shell: pwsh
         env:
-          GH_TOKEN: ${{ github.token }}
-          CACHE_KEY: ${{ steps.build.outputs.key }}
-          MANIFEST_SHA256: ${{ steps.build.outputs.manifest_sha256 }}
+          EXACT_HIT: ${{ steps.restored.outputs.cache-hit }}
         run: |
           $ErrorActionPreference='Stop'
-          if($env:CACHE_KEY -cnotmatch '^rapid-frontend-v1-[0-9a-f]{64}$' -or $env:MANIFEST_SHA256 -cnotmatch '^[0-9a-f]{64}$'){throw 'CACHE_OUTPUT_SCOPE'}
-          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
-          $uri='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions/caches?key='+$env:CACHE_KEY+'&per_page=100'
-          $seen=$false
-          for($i=0;$i -lt 3;$i++){
-            $list=Invoke-RestMethod -Uri $uri -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $exact=@($list.actions_caches|Where-Object {$_.key -ceq $env:CACHE_KEY -and $_.ref -ceq 'refs/heads/qa/standing-hosted-engineering'})
-            if($exact.Count -eq 1){
-              if($exact[0].size_in_bytes -le 0 -or $exact[0].size_in_bytes -gt 32MB){throw 'CACHE_ARCHIVE_BOUND'}
-              Write-Output "RAPID_FRONTEND_CACHE_SAVE_PASS id=$($exact[0].id) archive_bytes=$($exact[0].size_in_bytes) key=$env:CACHE_KEY manifest_sha256=$env:MANIFEST_SHA256"
-              $seen=$true;break
-            }
-            if($exact.Count -gt 1){throw 'CACHE_ENTRY_AMBIGUOUS'}
-            Start-Sleep -Seconds 3
-          }
-          if(!$seen){throw 'CACHE_SAVE_NOT_OBSERVED'}
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
+          $script=Join-Path $control 'qa/hosted-engineering/verify_frontend_cache.py'
+          & $python -I -B $script verify
+          if($LASTEXITCODE -ne 0){throw 'CACHE_RESTORE_VERIFICATION'}

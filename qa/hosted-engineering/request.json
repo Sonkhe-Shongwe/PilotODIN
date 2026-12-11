@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-44",
-  "mode": "frontend-cache-save",
-  "before": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
+  "operation": "P4-RAPID-CACHE-45",
+  "mode": "frontend-cache-restore",
+  "before": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
   "candidate": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
   "tree": "dfa7180e9337c379dc1a031e31400f23be36aef5",
   "pins": {
@@ -17,9 +17,15 @@
     "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
     "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533"
   },
-  "timeout_minutes": 10,
+  "timeout_minutes": 5,
   "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
   "max_payload_bytes": 16777216,
-  "max_reserved_bytes": 33554432,
-  "scope": "Existing locked frontend compilation, verified dist and publisher notices only, no engine/Rust/model/owner data; same-day observed settings with fresh aggregate inventory."
+  "scope": "Exact read-only frontend cache restore; recompute current input identity, verify producer manifest digest and every file, notice closure and existing handoff. No compilation, save or launch.",
+  "cache_key": "rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45",
+  "manifest_sha256": "df024ef815db002e74635b81365c27fdaaf99a4aa41d6c34ee5da79fd4422a25",
+  "producer_run": 48873354541,
+  "cache_id": 11990200025,
+  "archive_bytes": 686422,
+  "payload_bytes": 1565599,
+  "verifier_blob": "4ce47a3525ae8fd460e62ebc576cb10aacfa2f74"
 }
