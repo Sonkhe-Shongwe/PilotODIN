@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-EXPORT-23",
-  "before": "2f8c370be99642272d14fd5f9bf73dd37265399d",
-  "candidate": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
-  "tree": "eb70076d12b5aee296506049b8840d17079747c2",
-  "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
+  "operation": "P4-D1-RAPID-EXPORT-24",
+  "before": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
+  "candidate": "b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a",
+  "tree": "716faa2c55415dc9e0d43c505a852df25ed2f6d9",
+  "scope": "Correct verified filtered filename expectation; finish exact J3 browser historical/current CSV and filtered/projected XLSX independent cells, receipts and original/history custody; no native rebuild",
   "pins": {
-    "frontend/e2e/p1-real-http-export.spec.ts": "6119cf8796375511be439b94acbf28de82a19ae4",
+    "frontend/e2e/p1-real-http-export.spec.ts": "5997dc46bf9b9123eafdeaa95e72d94153ec7b3a",
     "tools/p1_real_http_export_audit.py": "014c66bdf5bb24ededa5c4f632e8cba7aa6db75e",
-    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "a02abc427ca64b066aca97bb7b869e0b2148a6e5",
+    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "17775248700cbc71d837575fae93485c99f1c332",
     "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347"
   },
   "timeout_minutes": 25,

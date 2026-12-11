@@ -10,11 +10,11 @@ concurrency:
 jobs:
   p4_product_lifecycle:
     if: >-
-      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '2f8c370be99642272d14fd5f9bf73dd37265399d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && startsWith(github.event.head_commit.message, 'ci(rapid): focused export') && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+      ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false && github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' && github.event.before == '75bdd37c14ba8e30caa7ad1c59ee4e438068ff59' && github.event.after == github.sha && github.event.head_commit.id == github.sha && startsWith(github.event.head_commit.message, 'ci(rapid): focused export') && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      SHEA_SCOPE: 'P4-RAPID-EXPORT-23'
+      SHEA_SCOPE: 'P4-RAPID-EXPORT-24'
     steps:
       - name: Focused approved current historical and filtered export
         shell: bash
@@ -35,7 +35,7 @@ jobs:
           node=/opt/hostedtoolcache/node/22.23.5/x64/bin/node
           git=/usr/bin/git
           verify() { printf '%s  %s\n' "$2" "$1" | /usr/bin/sha256sum --check --status; }
-          echo "P4_HOST_PREFLIGHT image=${ImageVersion:-UNKNOWN} run=$GITHUB_RUN_ID source=69e5fba4e2a82724046c13a80dd0de9d6c7e92a8"
+          echo "P4_HOST_PREFLIGHT image=${ImageVersion:-UNKNOWN} run=$GITHUB_RUN_ID source=b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a"
           verify "$git" 08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801
           verify "$python" f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
           verify "$node" 2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd
@@ -68,7 +68,7 @@ jobs:
             test -z "$("$git" -C "$dir" status --porcelain --untracked-files=all --ignored)"
             echo "P4_CHECKOUT $1 $commit $tree"
           }
-          checkout p4-lifecycle-source 69e5fba4e2a82724046c13a80dd0de9d6c7e92a8 eb70076d12b5aee296506049b8840d17079747c2
+          checkout p4-lifecycle-source b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a 716faa2c55415dc9e0d43c505a852df25ed2f6d9
           checkout p4-lifecycle-harness da35086aedade7c6d8be7c1872ebe9c84613c773 82a3c4ab332c9c20bec31faefdb5326af0582933
           checkout p4-lifecycle-qa 1c1ce18eaece1ccebf93e4b7c5a98baf4e0d2c58 4573499600ab4afcaf2504ac35fdc5faffdd1f0a
           q="$RUNNER_TEMP/p4-lifecycle-qa"
@@ -80,13 +80,13 @@ jobs:
           driver="$src/qa/hosted_engineering/p4_product_lifecycle_hosted.py"
           blob "$code/shea_admission.py" 3eed1362a6d25dea8cb3675a942a1dbab6912383
           blob "$catalogue" a273be4fe8e9e042c69e9258e472265c6f48dd0d
-          blob "$src/frontend/e2e/p1-real-http-export.spec.ts" 6119cf8796375511be439b94acbf28de82a19ae4
+          blob "$src/frontend/e2e/p1-real-http-export.spec.ts" 5997dc46bf9b9123eafdeaa95e72d94153ec7b3a
           blob "$src/tools/p1_real_http_export_audit.py" 014c66bdf5bb24ededa5c4f632e8cba7aa6db75e
-          blob "$src/qa/hosted_engineering/p4_product_lifecycle_hosted.py" a02abc427ca64b066aca97bb7b869e0b2148a6e5
+          blob "$src/qa/hosted_engineering/p4_product_lifecycle_hosted.py" 17775248700cbc71d837575fae93485c99f1c332
           blob "$src/frontend/playwright.p1-real-http.config.ts" 7185386061faf8910fd7d392d61641f778de7347
-          export RAPID_CANDIDATE=69e5fba4e2a82724046c13a80dd0de9d6c7e92a8 RAPID_TREE=eb70076d12b5aee296506049b8840d17079747c2
+          export RAPID_CANDIDATE=b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a RAPID_TREE=716faa2c55415dc9e0d43c505a852df25ed2f6d9
           "$python" -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' "$driver" "$code/shea_admission.py" "$src/tools/p1_real_http_export_audit.py"
-          echo "RAPID_REQUEST_ADMITTED P4-D1-RAPID-EXPORT-23 candidate=$RAPID_CANDIDATE tree=$RAPID_TREE"
+          echo "RAPID_REQUEST_ADMITTED P4-D1-RAPID-EXPORT-24 candidate=$RAPID_CANDIDATE tree=$RAPID_TREE"
           /usr/bin/timeout --kill-after=10s 1380s "$python" -I -B -c 'import sys,runpy; sys.path.insert(0,sys.argv[1]); p=sys.argv[2];sys.argv=sys.argv[2:];assert len(sys.argv)==6,"QUALITY_LAUNCH_ARG_COUNT";runpy.run_path(p,run_name="__main__")' "$code" "$driver" "$src" "$RUNNER_TEMP/p4-lifecycle-harness" "$RUNNER_TEMP/p4-lifecycle-work" "$catalogue" "$fixture"
           test ! -e "$RUNNER_TEMP/p4-lifecycle-work"
           echo RAPID_EXPORT_ACTIVATION_COMPLETE
