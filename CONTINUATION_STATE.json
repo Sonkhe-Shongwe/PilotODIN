@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-37",
-  "parent_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
-  "previous_snapshot_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+  "operation_id": "P4-RAPID-CACHE-38",
+  "parent_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
+  "previous_snapshot_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
   "state": "PREPARED",
-  "scope": "Operation36 failed closed before cache save. Operation37 read-only endpoint/status diagnosis prepared; no cache access/write, no application build and no formal credit."
+  "scope": "Full P4 engineering autonomy adopted. Operation37 read-only diagnostic PASS: cache limit GET 403 on both versions; usage/inventory 200, 1 entry, 31,304,205 bytes. Operation38 bounded synthetic save prepared using observed settings/budget and fresh usage/inventory checks; no cache persistence proved yet."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "b6ca9b4a8cc799abc534d6f6dbdb055933326e03",
+    "blob_sha": "ead3f1ac673092a4a089d36db9d205a88dfcd07b",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Provider HTTP preflight refused; exact endpoint/status unknown. Inventory, limits, actual cache save/restore and real component admission pending. Existing P4 constraints retained.",
-  "next_action_kind": "ISSUE_CACHE_READ_ONLY_DIAGNOSTIC",
-  "next_action": "Issue exact operation37 once, reconcile observed endpoint responses; no cache save until supported complete admission.",
+  "blocker": "Cache persistence unproved; settings endpoint refused, fresh admission and small save/restore pending, real component compatibility and P4 prerequisites remain.",
+  "next_action_kind": "ISSUE_CORRECTED_CACHE_PILOT",
+  "next_action": "Issue operation38 once and reconcile; verify separate restore only if exact save observed.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -138,13 +138,13 @@
   "read": [
    {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
+    "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-    "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
-    "anchor": "11-december-2026--bounded-persistent-cache-authority"
+    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+    "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
    },
    {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "b6ca9b4a8cc799abc534d6f6dbdb055933326e03",
+    "blob_sha": "ead3f1ac673092a4a089d36db9d205a88dfcd07b",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
+    "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -585,7 +585,7 @@
    "original_acceptance_unchanged": true,
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
+    "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "roadmap": {
@@ -3665,15 +3665,15 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "OWNER_ADOPTED_READ_ONLY_DIAGNOSTIC_PREPARED",
+    "status": "OWNER_ADOPTED_CORRECTED_PILOT_PREPARED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-     "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
+     "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
      "anchor": "11-december-2026--rapid-persistent-build-infrastructure-proposal"
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
+     "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3689,12 +3689,12 @@
      "source": "owner screenshots 11 December 2026; no public screenshot publication"
     },
     "proposed_internal_gib": 8,
-    "cache_inventory_verified": false,
+    "cache_inventory_verified": true,
     "component_sizes_verified": false,
     "cache_authorised": true,
     "cache_activated": false,
     "spending_authorised": false,
-    "next": "Issue exact operation37 once, reconcile observed endpoint responses; no cache save until supported complete admission.",
+    "next": "Issue operation38 once and reconcile; verify separate restore only if exact save observed.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3708,7 +3708,7 @@
     },
     "authority_ref": {
      "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-     "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+     "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
      "anchor": "11-december-2026--bounded-persistent-cache-authority"
     },
     "owner_instruction": "I approve the proposed bounded persistent GitHub Actions caching authority. Maintain R0, the 8 GiB internal budget and all existing safeguards. Proceed autonomously with implementation and verification.",
@@ -3730,23 +3730,52 @@
      "activation": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
      "workflow_blob": "6f91b6ab87b363d1c694a3baac6c8fb13269f023",
      "request_blob": "ddc8ba8034a2cfc6fa7735c9276f734f63419ec1",
-     "status": "PREPARED"
+     "status": "TERMINAL_READ_ONLY_PASS",
+     "run_id": 48868998146,
+     "job_id": 150280065291,
+     "conclusion": "success",
+     "settings_http": 403,
+     "usage_http": 200,
+     "inventory_http": 200,
+     "inventory_count": 1,
+     "inventory_bytes": 31304205,
+     "api_versions": [
+      "2026-03-10",
+      "2022-11-28"
+     ],
+     "cache_write": false
+    },
+    "inventory_observation": {
+     "count": 1,
+     "bytes": 31304205,
+     "run_id": 48868998146,
+     "scope": "historical fresh read at diagnosis; recheck before save"
+    },
+    "corrected_pilot": {
+     "operation_id": "P4-RAPID-CACHE-38",
+     "activation": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
+     "key": "rapid-pilot-v1-05808d4-win-x64-synthetic-002",
+     "workflow_blob": "97d658ca153ff510a9b6c9de70e73caaed44fce4",
+     "request_blob": "9bc4c7ed6ebd1928e4bce3d9459ae6e00905e283",
+     "status": "PREPARED",
+     "settings_evidence": "owner screenshots, not live limit API",
+     "max_reserved_bytes": 1048576
     }
    }
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-37",
+  "id": "P4-RAPID-CACHE-38",
   "state": "PREPARED",
-  "starting_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
-  "source_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
-  "expected_control_head": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
-  "prepared_activation_sha": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
-  "scope": "Read-only labelled provider API diagnostics: cache limit, aggregate usage, inventory and active run checks with documented API versions, exact HTTP status and safe aggregate numbers; no cache access/save/restore or settings changes.",
+  "starting_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
+  "source_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
+  "expected_control_head": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
+  "prepared_activation_sha": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
+  "scope": "Corrected tiny synthetic cache save with owner-observed settings and zero budget, fresh usage/inventory and no competing run admission, 8 GiB ceiling less 1 MiB reserve, unique key and official pinned cache action. No application/model/owner data.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
-   "anchor": "11-december-2026--bounded-persistent-cache-authority"
+   "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+   "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
   },
   "reconcile_before_retry": true,
   "no_replay": true,
@@ -3755,17 +3784,25 @@
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Eight labelled GET statuses per API version, numeric aggregates only, terminal run; no cache write or formal credit.",
-  "recovery": "Reconcile exact run and HTTP statuses before any next activation.",
+  "expected_evidence": "Actual fresh admission, fixture bytes/hash, exact saved cache record id/bytes and terminal status.",
+  "recovery": "Reconcile exact run before new activation; no repeat or restore without actual save evidence.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
+   "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
   },
   "prior_operation_archive": {
-   "commit": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+   "commit": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "afe3a4169304a49e0a152865243255ae9a8aff85",
+   "blob_sha": "c444ff32d3a01199267274cd6c5d76eb27aca913",
    "json_pointer": "/operation"
+  },
+  "prior_diagnostic_result": {
+   "run_id": 48868998146,
+   "job_id": 150280065291,
+   "conclusion": "success",
+   "settings_http": 403,
+   "inventory_count": 1,
+   "inventory_bytes": 31304205
   }
  },
  "authority": {
@@ -3976,19 +4013,19 @@
    },
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
+    "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "scope_ref": {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-    "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
-    "anchor": "11-december-2026--bounded-persistent-cache-authority"
+    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+    "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
    },
    "active_phase": "P4",
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
+   "control_head": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
    "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4025,13 +4062,23 @@
     "status": "ADOPTED_STANDING_REVOCABLE",
     "authority_ref": {
      "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-     "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+     "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
      "anchor": "11-december-2026--bounded-persistent-cache-authority"
     },
     "internal_budget_bytes": 8589934592,
     "spending_authorised": false,
     "synthetic_pilot_first": true,
     "real_outputs_conditioned_on_admission": true
+   },
+   "full_p4_autonomy": {
+    "status": "ADOPTED_STANDING_REVOCABLE_UNTIL_P4_CLOSURE",
+    "owner_instruction": "i approve you have full aproval from now on until we solve p4. you have full freedom and decion making",
+    "authority_ref": {
+     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+     "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
+     "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
+    },
+    "preserved_boundaries": true
    }
   }
  },
