@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-46",
-  "parent_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
-  "previous_snapshot_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
+  "operation_id": "P4-RAPID-SAVE-AS-47",
+  "parent_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
+  "previous_snapshot_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
   "state": "RECONCILED",
-  "scope": "Operation46 source-side engine cache eligibility review: public engine/wheel save remains NOT ADMITTED; historical actual frontend restore recorded separately from functional parity. Existing RAPID read-only planner now exposes exact historical cache evidence and unresolved engine rights; 14 portable focused assertions on exact fragment PASS. No new build, save, launch or formal credit."
+  "scope": "Operation47 scoped development-source integration of the native Save As canonical resource alias and visible rejection message. Exact operation30 Windows helper 2/2 and operation35 integrated development journey retained; fresh portable error-expression checks 9/9. No new full native build or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Frontend persistence proven; engine and Pillow public-cache rights/notice closure not established; native embedded profile and production-equivalent/PFC prerequisites pending. Native-004 hold retained.",
-  "next_action_kind": "ADVANCE_COMPATIBLE_FUNCTIONAL_INTEGRATION",
-  "next_action": "Use the existing source-mode focused functional path and proven frontend output only when exact compatibility is verified. Select the nearest dependency-feasible D1/D2 or R02.5 requirement; retain same-job engine build for justified native milestones. Qualify exact rights/notice closure before any public engine or Pillow intermediate save; no repeated cache pilot.",
+  "blocker": "Scoped functional Save As corrections integrated into development source, combined integrated build not freshly verified; engine public-cache rights and exact production-equivalent kit/profile/PFC prerequisites pending; Native-004 hold retained.",
+  "next_action_kind": "PRODUCTION_EQUIVALENT_KIT_AND_PROFILE_ADMISSION",
+  "next_action": "Advance exact 07.1 production-equivalent kit/profile/rights readiness without weakening existing guard or engine cache rights. Use changed-scope functional tests, compatible retained frontend only at exact verified inputs, and one justified native integration; do not repeat unchanged synthetic journey solely for reporting. Preserve PFC-A/06 and 08 prerequisites, physical/offline and owner-device holds.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "94340a1aafaa7f3827afff5f74506e2a34a3d336"
+    "blob_sha": "d25132a2431af5211eb20d9adf4dc91f84bffa57"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3912,31 +3912,42 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-46",
+  "id": "P4-RAPID-SAVE-AS-47",
   "state": "RECONCILED",
-  "starting_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
-  "scope": "Operation46 source-side engine cache eligibility review: public engine/wheel save remains NOT ADMITTED; historical actual frontend restore recorded separately from functional parity. Existing RAPID read-only planner now exposes exact historical cache evidence and unresolved engine rights; 14 portable focused assertions on exact fragment PASS. No new build, save, launch or formal credit.",
+  "starting_sha": "ffea6414358b448106ff423bb8df86658ad565f8",
+  "scope": "Operation47 scoped development-source integration of the native Save As canonical resource alias and visible rejection message. Exact operation30 Windows helper 2/2 and operation35 integrated development journey retained; fresh portable error-expression checks 9/9. No new full native build or formal credit.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "94340a1aafaa7f3827afff5f74506e2a34a3d336"
+   "blob_sha": "d25132a2431af5211eb20d9adf4dc91f84bffa57"
   },
   "prior_operation_archive": {
-   "commit": "df07802b26e5cd9ad56597473bfceede0fc353e9",
+   "commit": "ffea6414358b448106ff423bb8df86658ad565f8",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "f07703d21d27a5c301b7d51c18f50ef59c9bb5d3",
+   "blob_sha": "cc0113f4dcf1bd981e0ee2c2cad60ad40849b539",
    "json_pointer": "/operation"
   },
   "provider_status": "NOT_ISSUED",
-  "conclusion": "SOURCE_FRAGMENT_PASS",
+  "conclusion": "SCOPED_DEVELOPMENT_SOURCE_INTEGRATION",
   "actual": {
-   "planner_blob": "e2a23f312836aaae3381ba5f34a91503c2715aeb",
-   "fragment_blob": "4ba11b7afb54758b9338bc7e5bd152e200eebc60",
-   "portable_assertions": 14,
-   "full_planner_execution": false,
-   "engine_cache_admitted": false,
-   "pillow_cache_admitted": false,
-   "build": false,
-   "save": false,
+   "source_blobs": {
+    "frontend/src-tauri/src/lib.rs": "4db082c0779eb73ecd29824a1c8d97c757a42afb",
+    "frontend/src/QualityWorkspace.tsx": "2c0866a960ac848a4f540a530045085cb9f1c6e4"
+   },
+   "historical_windows_helper": {
+    "run": 48800039885,
+    "passed": 2,
+    "total": 2
+   },
+   "historical_native_journey": {
+    "run": 48860457177,
+    "scope": "isolated synthetic development"
+   },
+   "portable_error_checks": {
+    "passed": 9,
+    "total": 9
+   },
+   "fresh_full_build": false,
+   "fresh_native_journey": false,
    "formal_credit": 0
   },
   "no_replay": true

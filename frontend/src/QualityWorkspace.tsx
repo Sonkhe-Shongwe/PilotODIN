@@ -242,7 +242,9 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
         document.body.appendChild(anchor);anchor.click();anchor.remove();}
       finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
       setNotice(`Prepared ${filename}. Your original dataset remains unchanged.`);
-    }catch(e){if(isCurrent())setError((e as Error).message)}finally{if(isCurrent())setExporting(false)}
+    }catch(e){
+      if(isCurrent())setError(typeof e==='string'&&e.trim()?e:e instanceof Error&&e.message?e.message:'Dataset export could not finish. No successful Save As was confirmed.');
+    }finally{if(isCurrent())setExporting(false)}
   }
   async function diagnoseMissing(column:string){
     const ticket=++missingnessRequest.current;

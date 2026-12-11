@@ -1208,6 +1208,35 @@ fn current_dataset_export_key(app: &AppHandle) -> Result<String,String> {
     Ok(active.dataset_export_key.clone())
 }
 
+// Tauri 2.12's Windows resource resolver returns the canonical startup
+// executable directory (normally a verbatim DOS path). Do not pass that
+// spelling to the ordinary-drive-only storage policy or relax that policy.
+// Admit only an exact match to the already validated running executable
+// parent; retain its original ordinary spelling for subsequent handle pins.
+#[cfg(windows)]
+fn validate_windows_resource_alias(executable_parent: &std::path::Path, resource: &std::path::Path)
+    -> Result<(), String> {
+    storage_boundary::validate_existing_directory(executable_parent)?;
+    let canonical = executable_parent.canonicalize()
+        .map_err(|_| "Executable directory unavailable")?;
+    if resource != canonical.as_path() {
+        return Err("Packaged resource directory differs from running executable directory".into());
+    }
+    Ok(())
+}
+
+#[cfg(all(test, windows))]
+#[test]
+fn windows_resource_alias_accepts_only_exact_canonical_executable_parent() {
+    let executable = std::env::current_exe().unwrap();
+    let parent = executable.parent().unwrap();
+    let canonical = parent.canonicalize().unwrap();
+    assert!(validate_windows_resource_alias(parent, &canonical).is_ok());
+    assert!(validate_windows_resource_alias(parent, &canonical.join("different")).is_err());
+    assert!(validate_windows_resource_alias(parent, std::path::Path::new(r"\\server\share")).is_err());
+    assert!(storage_boundary::validate_existing_directory(&canonical).is_err());
+}
+
 fn dataset_destination_roots(app:&AppHandle)->Result<(Vec<PathBuf>,Vec<PathBuf>),String>{
     let paths=app.path();
     let home=paths.home_dir().map_err(|_| "Home directory unavailable")?;
@@ -1234,13 +1263,19 @@ fn dataset_destination_roots(app:&AppHandle)->Result<(Vec<PathBuf>,Vec<PathBuf>)
     let executable=std::env::current_exe().map_err(|_|"Executable location unavailable")?;
     let executable_parent=executable.parent().ok_or("Executable directory unavailable")?.to_path_buf();
     storage_boundary::validate_existing_directory(&executable_parent)?;
-    protected.push(executable_parent);
+    protected.push(executable_parent.clone());
+    #[cfg(windows)]
+    validate_windows_resource_alias(&executable_parent, &paths.resource_dir()
+        .map_err(|_| "Packaged resource directory unavailable")?)?;
     // Protect app-data bases, config overrides, cache/logs and packaged
     // resources. An absent protected root protects its existing parent;
     // admission never creates a directory.
-    for root in [paths.local_data_dir(),paths.data_dir(),paths.config_dir(),
+    let protected_roots = [paths.local_data_dir(),paths.data_dir(),paths.config_dir(),
                  paths.app_local_data_dir(),paths.app_data_dir(),paths.app_config_dir(),
-                 paths.app_cache_dir(),paths.app_log_dir(),paths.resource_dir()] {
+                 paths.app_cache_dir(),paths.app_log_dir()];
+    #[cfg(not(windows))]
+    let protected_roots = protected_roots.into_iter().chain([paths.resource_dir()]);
+    for root in protected_roots {
         let mut root=root.map_err(|_| "Protected desktop root unavailable")?;
         loop {
             match std::fs::symlink_metadata(&root) {
