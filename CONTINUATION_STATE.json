@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-45",
-  "parent_sha": "4ad900230c28716f146baa8285a77669654b8713",
-  "previous_snapshot_sha": "4ad900230c28716f146baa8285a77669654b8713",
+  "operation_id": "P4-RAPID-CACHE-46",
+  "parent_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
+  "previous_snapshot_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
   "state": "RECONCILED",
-  "scope": "Operation45 actual frontend cross-run restore PASS: exact key, producer manifest, 21 dist files, 30 package notices and full payload match, no build/save. Restore action 1.108s, independent verification 0.078s. Engine persistence priority; public-cache rights/notice closure and compatibility pending. No formal credit."
+  "scope": "Operation46 source-side engine cache eligibility review: public engine/wheel save remains NOT ADMITTED; historical actual frontend restore recorded separately from functional parity. Existing RAPID read-only planner now exposes exact historical cache evidence and unresolved engine rights; 14 portable focused assertions on exact fragment PASS. No new build, save, launch or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Real frontend persistence verified; engine public-cache rights and compatibility, native embedded profile paths and production-equivalent/PFC prerequisites pending. Native-004 hold retained.",
-  "next_action_kind": "QUALIFY_ENGINE_PERSISTENCE",
-  "next_action": "Qualify engine or eligible intermediate cache rights, exact notice closure, manifest and bounded size before any public save; reuse proven frontend at meaningful P4 integration; no gratuitous frontend rebuild. Native profile compatibility remains pending.",
+  "blocker": "Frontend persistence proven; engine and Pillow public-cache rights/notice closure not established; native embedded profile and production-equivalent/PFC prerequisites pending. Native-004 hold retained.",
+  "next_action_kind": "ADVANCE_COMPATIBLE_FUNCTIONAL_INTEGRATION",
+  "next_action": "Use the existing source-mode focused functional path and proven frontend output only when exact compatibility is verified. Select the nearest dependency-feasible D1/D2 or R02.5 requirement; retain same-job engine build for justified native milestones. Qualify exact rights/notice closure before any public engine or Pillow intermediate save; no repeated cache pilot.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
+    "blob_sha": "94340a1aafaa7f3827afff5f74506e2a34a3d336"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3912,68 +3912,34 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-45",
+  "id": "P4-RAPID-CACHE-46",
   "state": "RECONCILED",
-  "starting_sha": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
-  "source_sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
-  "expected_control_head": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
-  "prepared_activation_sha": "6c79d509665f54107915ad40a787981cfc23bc3a",
-  "scope": "Exact frontend cache read-only restore, current input identity, provider record, independent producer manifest and all payload identities, existing handoff and notices. No compilation, save or launch.",
-  "authority_ref": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
-   "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
-  },
-  "reconcile_before_retry": true,
-  "no_replay": true,
-  "provider_status": "completed",
-  "intended_paths": [
-   ".github/workflows/standing-hosted-engineering.yml",
-   "qa/hosted-engineering/request.json",
-   "qa/hosted-engineering/verify_frontend_cache.py"
-  ],
-  "expected_evidence": "Exact cross-run cache hit, matching current input key, producer manifest and all files, notice closure and frontend handoff; terminal success; no build/save.",
-  "recovery": "Reconcile exact run before next activation; no blind replay.",
+  "starting_sha": "df07802b26e5cd9ad56597473bfceede0fc353e9",
+  "scope": "Operation46 source-side engine cache eligibility review: public engine/wheel save remains NOT ADMITTED; historical actual frontend restore recorded separately from functional parity. Existing RAPID read-only planner now exposes exact historical cache evidence and unresolved engine rights; 14 portable focused assertions on exact fragment PASS. No new build, save, launch or formal credit.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
+   "blob_sha": "94340a1aafaa7f3827afff5f74506e2a34a3d336"
   },
   "prior_operation_archive": {
-   "commit": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
+   "commit": "df07802b26e5cd9ad56597473bfceede0fc353e9",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "5efbf7f783df8be31be45ca33bdb1a7739a7042e",
+   "blob_sha": "f07703d21d27a5c301b7d51c18f50ef59c9bb5d3",
    "json_pointer": "/operation"
   },
-  "prior_save_result": {
-   "run_id": 48873354541,
-   "job_id": 150295456028,
-   "conclusion": "success",
-   "cache_id": 11990200025,
-   "archive_bytes": 686422
-  },
-  "activation_sha": "6c79d509665f54107915ad40a787981cfc23bc3a",
-  "run_id": 48874216159,
-  "job_id": 150298492899,
-  "conclusion": "success",
-  "outcome": "Operation45 actual frontend cross-run restore PASS: exact key, producer manifest, 21 dist files, 30 package notices and full payload match, no build/save. Restore action 1.108s, independent verification 0.078s. Engine persistence priority; public-cache rights/notice closure and compatibility pending. No formal credit.",
+  "provider_status": "NOT_ISSUED",
+  "conclusion": "SOURCE_FRAGMENT_PASS",
   "actual": {
+   "planner_blob": "e2a23f312836aaae3381ba5f34a91503c2715aeb",
+   "fragment_blob": "4ba11b7afb54758b9338bc7e5bd152e200eebc60",
+   "portable_assertions": 14,
+   "full_planner_execution": false,
+   "engine_cache_admitted": false,
+   "pillow_cache_admitted": false,
    "build": false,
-   "consumer": 48874216159,
-   "dist_bytes": 1299970,
-   "dist_files": 21,
-   "exact_hit": true,
-   "key": "rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45",
-   "manifest_sha256": "df024ef815db002e74635b81365c27fdaaf99a4aa41d6c34ee5da79fd4422a25",
-   "notice_packages": 30,
-   "payload_bytes": 1565599,
-   "producer": 48873354541,
    "save": false,
-   "verify_seconds": 0.078,
-   "cache_id": 11990200025,
-   "archive_bytes": 686422,
-   "restore_action_seconds": 1.107489,
    "formal_credit": 0
-  }
+  },
+  "no_replay": true
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",

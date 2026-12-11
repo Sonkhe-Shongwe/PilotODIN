@@ -65,6 +65,33 @@ def route(task, held, reusable):
     return "LOCAL_INCREMENTAL_SCOPED_AUTHORITY_REQUIRED", 10
 
 
+def cache_observation(state, catalogue):
+    """Report retained evidence, never grant public-cache admission."""
+    engine = catalogue.get("engine", {})
+    op = state.get("operation", {})
+    actual = op.get("actual", {})
+    frontend = (op.get("id") == "P4-RAPID-CACHE-45"
+                and op.get("state") == "RECONCILED"
+                and op.get("conclusion") == "success"
+                and actual.get("exact_hit") is True
+                and actual.get("build") is False and actual.get("save") is False)
+    return {
+        "frontend": {
+            "crossRunRestoreRecorded": frontend,
+            "runtimeParityVerified": False,
+        },
+        "engine": {
+            "recordedPublisherNotices": engine.get("publisher_notice_count"),
+            "recordedNativeCandidates": engine.get("publisher_native_candidates"),
+            "recordedPillowNotices": engine.get("pillow_notice_count"),
+            "recordedRedistributionStatus": engine.get("public_redistribution", "UNKNOWN"),
+            "recordedBinaryRetained": engine.get("binary_retained"),
+            "publicCacheAdmitted": False,
+            "required": ["exact binary rights and notice closure", "producer provenance and compatibility", "live bounded capacity admission"],
+        },
+    }
+
+
 def plan(root, head, target, task, baselines):
     verify(root, head)
     if git(root, "rev-parse", "HEAD").decode().strip() != head:
@@ -83,9 +110,13 @@ def plan(root, head, target, task, baselines):
         results[name] = classify(name, diff(root, base, target))
     # Actual compatibility evidence must be verified by the existing build tools, not this planner.
     preferred, budget = route(task, held, False)
+    # Immutable historical observation, not an assertion about current cache availability.
+    cache_state = json.loads(git(root, "show", "df07802b26e5cd9ad56597473bfceede0fc353e9:CONTINUATION_STATE.json"))
+    cache_catalogue = json.loads(git(root, "show", "df07802b26e5cd9ad56597473bfceede0fc353e9:qa/p4_production_kit/desktop_inputs.RECONCILED.json"))
+    cache = cache_observation(cache_state, cache_catalogue)
     return {"schema": 1, "scope": "READ_ONLY_HYBRID_PLAN", "sourceHead": head,
             "candidate": target, "baselines": baselines, "components": results,
-            "localNativeHold": held, "retainedCompatibilityVerified": False,
+            "localNativeHold": held, "retainedCompatibilityVerified": False, "recordedCacheEvidence": cache,
             "preferredRoute": preferred, "targetMinutes": budget,
             "executionAuthorised": False, "formalCredit": 0}
 
