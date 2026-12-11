@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-WINDOWS-34",
-  "parent_sha": "d0e17605fe47f0e96d36e2ee143e389b9c8cf204",
-  "previous_snapshot_sha": "d0e17605fe47f0e96d36e2ee143e389b9c8cf204",
-  "state": "RECONCILED",
-  "scope": "Operation34 exact native close observer fixture passed all three cases. Integrated native close/reopen and independent custody remain pending."
+  "operation_id": "P4-D1-RAPID-WINDOWS-35",
+  "parent_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
+  "previous_snapshot_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
+  "state": "PREPARED",
+  "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Actual native smoke on the exact candidate after operation34 focused pass. No owner device, inference, installer or artifact transfer."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "599776ef4500178bad1933fdc930761436fe3e1c",
+    "blob_sha": "fc5ba063fe7afa5ae927c39dbb4a8662c4811c34",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -128,8 +128,8 @@
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
   "blocker": "Operation33 native CSV/XLSX file and notice observed; final close witness failed, independent final custody and reopen not reached. Native-004 owner-local relaunch remains held.",
-  "next_action_kind": "CONSOLIDATE_NATIVE_CLOSE_REOPEN_CUSTODY",
-  "next_action": "Complete final integrated native close/reopen and independent audit; retain successful fixture, no repeated preparation.",
+  "next_action_kind": "ISSUE_CONSOLIDATED_NATIVE_CUSTODY_VERIFICATION",
+  "next_action": "Issue operation35 exact prepared activation once under standing authority; reconcile actual run and logs before any new activation.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "599776ef4500178bad1933fdc930761436fe3e1c",
+    "blob_sha": "fc5ba063fe7afa5ae927c39dbb4a8662c4811c34",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "60dc256889b96423a3731c83a0ea801b2acf7548"
+    "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3448,7 +3448,7 @@
     }
    },
    "close_observer_correction": {
-    "status": "DETACHED_SOURCE_VERIFIED_NOT_EXECUTED",
+    "status": "FOCUSED_WINDOWS_VERIFIED_INTEGRATED_PENDING",
     "candidate": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
     "tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
     "parent": "899668b3e6487f6f9d58f4f04f3dbc64767ab9b6",
@@ -3480,6 +3480,19 @@
      "provider_status": "completed",
      "conclusion": "success"
     }
+   },
+   "consolidated_custody": {
+    "status": "PREPARED",
+    "operation_id": "P4-D1-RAPID-WINDOWS-35",
+    "activation": "738b12e4545bd6b67838403d2c78a78b0e188050",
+    "expected_control": "7862893297627364d9ea822f2e66189d923c0925",
+    "workflow_blob": "0e9ff804f130b10a139f9bca650c60ca8eb387eb",
+    "request_blob": "879a6a1c9d456759fe43603617bf59dc3b8b2a7a",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
+    },
+    "formal_credit": 0
    }
   },
   "hybrid": {
@@ -3650,13 +3663,13 @@
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-WINDOWS-34",
-  "state": "RECONCILED",
-  "starting_sha": "8a49a33b01f11853c26eb745dca06f31796fdb48",
+  "id": "P4-D1-RAPID-WINDOWS-35",
+  "state": "PREPARED",
+  "starting_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
   "source_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
-  "expected_control_head": "a498d36a3b4f4843c451830a86c4ef08ab88ab7c",
-  "prepared_activation_sha": "7862893297627364d9ea822f2e66189d923c0925",
-  "scope": "Focused Windows WinForms synthetic close regression using exact candidate PowerShell AST helper bodies and interop; normal delayed process exit after window destruction, explicit interrupted retry, nonzero exit rejection; no product build or launch, no dependency provisioning, owner device or model.",
+  "expected_control_head": "7862893297627364d9ea822f2e66189d923c0925",
+  "prepared_activation_sha": "738b12e4545bd6b67838403d2c78a78b0e188050",
+  "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Actual native smoke on the exact candidate after operation34 focused pass. No owner device, inference, installer or artifact transfer.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3664,30 +3677,22 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Three actual owned WinForms process checks; exact AST helpers, one close normal, two interrupted retry, nonzero exit rejection; terminal provider result.",
-  "recovery": "Reconcile exact activation/run/jobs before new activation; no product or owner-local launch, no replay.",
+  "expected_evidence": "Exact candidate native build and Quality/export journey, corrected shutdown and exact engine settlement, independent contents/ledger/history audit, reopen and identical final audit, terminal provider result.",
+  "recovery": "Reconcile exact activation/run/jobs before new activation; no owner-local launch or replay.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "60dc256889b96423a3731c83a0ea801b2acf7548"
+   "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
   },
   "prior_operation_archive": {
-   "commit": "8a49a33b01f11853c26eb745dca06f31796fdb48",
+   "commit": "92442566d374061ee7b0a3236d41d35015f7ef8e",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "3f11c07b3f33bb3ad79edab04d43648249a4c601",
+   "blob_sha": "3d532ec910f9236f5deb74b9d2acce0883ed54a3",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "7862893297627364d9ea822f2e66189d923c0925",
-  "run_id": 48859824775,
-  "job_id": 150247392808,
-  "conclusion": "success",
-  "actual": {
-   "focused_pass": true,
-   "formal_credit": 0
   }
  },
  "authority": {
@@ -3911,7 +3916,7 @@
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "7862893297627364d9ea822f2e66189d923c0925",
-   "activation": "RECONCILED",
+   "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
