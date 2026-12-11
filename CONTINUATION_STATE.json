@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-27",
-    "parent_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
-    "previous_snapshot_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
-    "state": "PREPARED",
-    "scope": "Write-ahead fresh native Save As consolidation; exact op26 browser-verified candidate and native assembly reused."
+    "parent_sha": "98749c59f1ff904167f80f947d60c985e85ec41b",
+    "previous_snapshot_sha": "98749c59f1ff904167f80f947d60c985e85ec41b",
+    "state": "ISSUED",
+    "scope": "Operation27 exact native Save As activation and provider execution observed; terminal evidence pending."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,7 +127,7 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Focused export target correction PASS; native Save As cancellation and actual saved outputs/reopen pending; owner freeze and formal gates remain open.",
+    "blocker": "Integrated native Save As operation27 issued; actual cancellation, saved cells/receipt custody and reopen still pending; owner freeze and formal gates remain open.",
     "next_action_kind": "HOSTED_INTEGRATED_NATIVE_VERSIONED_EXPORT_RECONCILE",
     "next_action": "Inspect control ref and exact operation27 provider run; verify terminal native cancellation, CSV/XLSX cells and receipts, original/history and normal reopen/settlement. No replay.",
     "after": [
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "ffdae3e242d5d5bf2dae0974238b84d95d8df28f"
+        "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3287,15 +3287,21 @@
       "native_next": {
         "candidate": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
         "tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
-        "status": "ACTIVATION_PREPARED",
+        "status": "ISSUED",
         "activation_sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
-        "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch"
+        "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
+        "run_id": 48765544425,
+        "job_id": 149916191558,
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
+        }
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-27",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
     "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
     "expected_control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
@@ -3313,7 +3319,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3361,6 +3367,12 @@
         "blob_sha": "64e0aacad26762ffd05fdc596281e14a6e9952ed",
         "json_pointer": "/operation/prior_operation"
       }
+    },
+    "run_id": 48765544425,
+    "job_id": 149916191558,
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "714ac968dc12d7851ff610fc35d07f94213dd927"
     }
   },
   "authority": {
@@ -3583,8 +3595,8 @@
       "candidate_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
       "candidate_tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
-      "activation": "PREPARED",
+      "control_head": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3602,7 +3614,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48765544425,
+      "job_id": 149916191558,
+      "sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
+      "status": "in_progress",
+      "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
+      "operation_id": "P4-D1-RAPID-WINDOWS-27"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
