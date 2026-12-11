@@ -109,7 +109,9 @@ try{
  if([Convert]::ToBase64String([IO.File]::ReadAllBytes($dest)) -cne [Convert]::ToBase64String($expected)){throw 'POSITIVE_GATE_BYTES'}
  Write-Output 'RAPID_POSITIVE_SAVE_GATE_PASS exact_product_helpers=true exact_return=true independent_bytes=true child_exited=true'
 }catch{
- Write-Output ('RAPID_POSITIVE_SAVE_GATE_FAIL stage='+$stage+' type='+$_.Exception.GetType().Name)
+ $codes=@('POSITIVE_GATE_EARLY_EXIT','POSITIVE_GATE_WINDOW','POSITIVE_GATE_DIALOG','POSITIVE_GATE_CLOSE','POSITIVE_GATE_PATH','POSITIVE_GATE_DESTINATION','POSITIVE_GATE_BYTES','SAVE_DIALOG_SCOPE','SAVE_CONTROL_INVISIBLE','SAVE_DIALOG_FOREGROUND','SAVE_CONTROL_HIT','SAVE_CURSOR','SAVE_FILENAME_NOT_UNIQUE','EXPORT_DESTINATION_EXISTS','SAVE_KEYBOARD_FOCUS_OR_INPUT','SAVE_FILENAME_READBACK','NATIVE_CONTROL_OWNERSHIP','NATIVE_BUTTON_NOT_UNIQUE','AMBIGUOUS_OWNED_DIALOG','AMBIGUOUS_TOPLEVEL_DIALOG')
+ $reason=if($_.Exception.Message -cin $codes){$_.Exception.Message}else{'UNCLASSIFIED'}
+ Write-Output ('RAPID_POSITIVE_SAVE_GATE_FAIL stage='+$stage+' reason='+$reason+' type='+$_.Exception.GetType().Name)
  throw 'POSITIVE_SAVE_GATE_FAILED'
 }finally{
  if($child -and !$child.HasExited -and $window){
