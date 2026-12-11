@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-EXPORT-TARGET-26",
-    "parent_sha": "77bfff7f34e494fa4e23c287d530a56d42e880b5",
-    "previous_snapshot_sha": "77bfff7f34e494fa4e23c287d530a56d42e880b5",
-    "state": "RECONCILED",
-    "scope": "Operation26 actual focused browser target PASS; native Save As pending."
+    "operation_id": "P4-D1-RAPID-WINDOWS-27",
+    "parent_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
+    "previous_snapshot_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
+    "state": "PREPARED",
+    "scope": "Write-ahead fresh native Save As consolidation; exact op26 browser-verified candidate and native assembly reused."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -128,8 +128,8 @@
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Focused export target correction PASS; native Save As cancellation and actual saved outputs/reopen pending; owner freeze and formal gates remain open.",
-    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_VERSIONED_EXPORT",
-    "next_action": "Consolidate exact corrected candidate into one integrated Windows run using existing assembly and native input route; verify actual cancel, current v3 CSV, historical v0 XLSX, independent cells/receipt hashes/original history and normal close/reopen. No replay or owner-device launch.",
+    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_VERSIONED_EXPORT_RECONCILE",
+    "next_action": "Inspect control ref and exact operation27 provider run; verify terminal native cancellation, CSV/XLSX cells and receipts, original/history and normal reopen/settlement. No replay.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3283,17 +3283,24 @@
         "initial_section_bottom": -567,
         "original_unchanged": true,
         "test_seconds": 9
+      },
+      "native_next": {
+        "candidate": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
+        "tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
+        "status": "ACTIVATION_PREPARED",
+        "activation_sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
+        "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch"
       }
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-EXPORT-TARGET-26",
-    "state": "RECONCILED",
-    "starting_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
+    "id": "P4-D1-RAPID-WINDOWS-27",
+    "state": "PREPARED",
+    "starting_sha": "f12b26f9d7aad6b4521324637137ce2cee714393",
     "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
-    "expected_control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
-    "activation_sha": "edee0a549f8665babb5cb0928789bbbef8751199",
-    "scope": "Focused real browser shared observer on v3 Quality after history restore: verify upward trusted scroll to current CSV target, select historical v0 and XLSX with trusted keyboard and observe exact target; no export write or native rebuild",
+    "expected_control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
+    "activation_sha": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
+    "scope": "Consolidated native Quality and versioned Save As using operation26 verified upward navigation: actual cancel without file, current v3 CSV and historical v0 XLSX saved in fresh hosted Documents directory, independent cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3306,21 +3313,21 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "completed",
+    "provider_status": "not_issued",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Actual browser 1028x749 v3 Quality; shared read-only target observation after trusted upward scroll, version 3 CSV and version 0 XLSX selected by keyboard; no export or native credit.",
-    "recovery": "No replay; consolidate corrected native Save As witness under standing RAPID scope.",
+    "expected_evidence": "Actual native Save As cancel with no destination, current v3 CSV and historical v0 XLSX, independent decoded 24x4 cells and released receipt hashes, unchanged original/history, normal close/reopen and second shutdown.",
+    "recovery": "Reconcile exact activation and terminal evidence before next operation; correct demonstrated failure only; no replay or owner-device launch.",
     "prior_operation": {
-      "id": "P4-D1-RAPID-WINDOWS-25",
+      "id": "P4-D1-RAPID-EXPORT-TARGET-26",
       "state": "RECONCILED",
-      "starting_sha": "e71c7465811778852e74aa8c6d96669f6b767a6c",
-      "source_sha": "75efe9f7283c26028109a1057a7f972f5d9cde05",
-      "expected_control_head": "6ea08986d36b60f2b78ba25af9649536029180cb",
-      "activation_sha": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
-      "scope": "Consolidated native Quality and Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents subdirectory, independent decoded cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
+      "starting_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
+      "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
+      "expected_control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
+      "activation_sha": "edee0a549f8665babb5cb0928789bbbef8751199",
+      "scope": "Focused real browser shared observer on v3 Quality after history restore: verify upward trusted scroll to current CSV target, select historical v0 and XLSX with trusted keyboard and observe exact target; no export write or native rebuild",
       "authority": {
         "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
         "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3338,31 +3345,23 @@
         ".github/workflows/standing-hosted-engineering.yml",
         "qa/hosted-engineering/request.json"
       ],
-      "expected_evidence": "Native owned Save As cancel no destination, current v3 CSV and historical v0 XLSX actual saved files with all cells and released receipt hashes, both normal shutdowns and v3 reopen; original/history unchanged; no formal credit.",
-      "recovery": "No replay. Correct five wrong-direction seeks; focused real browser target witness before native build; owner hold remains.",
-      "run_id": 48757566507,
-      "job_id": 149888826252,
-      "conclusion": "failure",
-      "formal_credit": 0,
+      "expected_evidence": "Actual browser 1028x749 v3 Quality; shared read-only target observation after trusted upward scroll, version 3 CSV and version 0 XLSX selected by keyboard; no export or native credit.",
+      "recovery": "No replay; consolidate corrected native Save As witness under standing RAPID scope.",
+      "run_id": 48761687821,
+      "job_id": 149902966730,
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "a3eba927f3fca5e4cb53f43ed8b359cc27b5c9b0"
+        "blob_sha": "ffdae3e242d5d5bf2dae0974238b84d95d8df28f"
       },
+      "conclusion": "success",
+      "formal_credit": 0,
       "prior_operation_archive": {
-        "commit": "bcc87817d5818c7890507ce6bceed6581cf65abd",
+        "commit": "f12b26f9d7aad6b4521324637137ce2cee714393",
         "path": "CONTINUATION_STATE.json",
-        "blob_sha": "d76085da5dd49ea31b036263332605796d9f3b5b",
+        "blob_sha": "64e0aacad26762ffd05fdc596281e14a6e9952ed",
         "json_pointer": "/operation/prior_operation"
       }
-    },
-    "run_id": 48761687821,
-    "job_id": 149902966730,
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "ffdae3e242d5d5bf2dae0974238b84d95d8df28f"
-    },
-    "conclusion": "success",
-    "formal_credit": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3585,7 +3584,7 @@
       "candidate_tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "edee0a549f8665babb5cb0928789bbbef8751199",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
