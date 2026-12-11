@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-CACHE-45",
-  "parent_sha": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
-  "previous_snapshot_sha": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
-  "state": "PREPARED",
-  "scope": "Operation44 real frontend build, manifest, publisher notices and cache save PASS; 21 dist files, 30 notice packages, 52.906s build, archive 686422 bytes. Operation45 independent real frontend restore prepared; no formal credit."
+  "parent_sha": "4ad900230c28716f146baa8285a77669654b8713",
+  "previous_snapshot_sha": "4ad900230c28716f146baa8285a77669654b8713",
+  "state": "RECONCILED",
+  "scope": "Operation45 actual frontend cross-run restore PASS: exact key, producer manifest, 21 dist files, 30 package notices and full payload match, no build/save. Restore action 1.108s, independent verification 0.078s. Engine persistence priority; public-cache rights/notice closure and compatibility pending. No formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "e66713066d3384f5a729524439482f5c411f4716",
+    "blob_sha": "7da05fc65c192679d7a5bb26f4c7485eccf1c88e",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Real frontend save verified; exact cross-run restore pending, engine retention and native profile compatibility unqualified; P4 acceptance prerequisites remain.",
-  "next_action_kind": "ISSUE_REAL_FRONTEND_RESTORE",
-  "next_action": "Issue exact operation45 once; reconcile independent exact restore, then engine priority.",
+  "blocker": "Real frontend persistence verified; engine public-cache rights and compatibility, native embedded profile paths and production-equivalent/PFC prerequisites pending. Native-004 hold retained.",
+  "next_action_kind": "QUALIFY_ENGINE_PERSISTENCE",
+  "next_action": "Qualify engine or eligible intermediate cache rights, exact notice closure, manifest and bounded size before any public save; reuse proven frontend at meaningful P4 integration; no gratuitous frontend rebuild. Native profile compatibility remains pending.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "e66713066d3384f5a729524439482f5c411f4716",
+    "blob_sha": "7da05fc65c192679d7a5bb26f4c7485eccf1c88e",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "015ecbfcf3f5925aa0cfa1772b4cc0785be6b325"
+    "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "REAL_FRONTEND_RESTORE_PREPARED",
+    "status": "REAL_FRONTEND_CROSS_RUN_VERIFIED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "015ecbfcf3f5925aa0cfa1772b4cc0785be6b325"
+     "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3701,7 +3701,7 @@
     "cache_authorised": true,
     "cache_activated": true,
     "spending_authorised": false,
-    "next": "Issue exact operation45 once; reconcile independent exact restore, then engine priority.",
+    "next": "Qualify engine or eligible intermediate cache rights, exact notice closure, manifest and bounded size before any public save; reuse proven frontend at meaningful P4 integration; no gratuitous frontend rebuild. Native profile compatibility remains pending.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3871,20 +3871,49 @@
      "pre_save_inventory_bytes": 31304451
     },
     "frontend_restore": {
-     "status": "PREPARED",
+     "status": "TERMINAL_REAL_FRONTEND_RESTORE_PASS",
      "activation": "6c79d509665f54107915ad40a787981cfc23bc3a",
      "verifier_blob": "4ce47a3525ae8fd460e62ebc576cb10aacfa2f74",
      "workflow_blob": "14a49a16b01e78f603eb33c73704e18e59f2e21d",
      "request_blob": "7d31bca216deb01417fb9f4a11e7fff377c91ab7",
      "producer_run": 48873354541,
-     "cache_id": 11990200025
+     "cache_id": 11990200025,
+     "run_id": 48874216159,
+     "job_id": 150298492899,
+     "conclusion": "success",
+     "result": {
+      "build": false,
+      "consumer": 48874216159,
+      "dist_bytes": 1299970,
+      "dist_files": 21,
+      "exact_hit": true,
+      "key": "rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45",
+      "manifest_sha256": "df024ef815db002e74635b81365c27fdaaf99a4aa41d6c34ee5da79fd4422a25",
+      "notice_packages": 30,
+      "payload_bytes": 1565599,
+      "producer": 48873354541,
+      "save": false,
+      "verify_seconds": 0.078
+     },
+     "restore_action_seconds": 1.107489,
+     "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
+     }
+    },
+    "engine_priority": {
+     "historical_build_seconds": 920.502,
+     "historical_engine_bytes": 111772402,
+     "historical_engine_sha256": "db27e92c2bcc778d3f1f519d3f6a4f7c6b63744554fc97d5d940334246432aa0",
+     "redistribution": false,
+     "status": "RIGHTS_AND_COMPATIBILITY_ADMISSION_PENDING"
     }
    }
   }
  },
  "operation": {
   "id": "P4-RAPID-CACHE-45",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
   "source_sha": "ea85555adef5ec05b0f489fe2f0338d75fa0c3d9",
   "expected_control_head": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
@@ -3897,7 +3926,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
@@ -3907,7 +3936,7 @@
   "recovery": "Reconcile exact run before next activation; no blind replay.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "015ecbfcf3f5925aa0cfa1772b4cc0785be6b325"
+   "blob_sha": "9796b2beb336fba31e48cc83fc521d6b1b3c37bc"
   },
   "prior_operation_archive": {
    "commit": "8c1f7f73df98d427a5adc9cf79a5ef445c3ad70c",
@@ -3921,6 +3950,29 @@
    "conclusion": "success",
    "cache_id": 11990200025,
    "archive_bytes": 686422
+  },
+  "activation_sha": "6c79d509665f54107915ad40a787981cfc23bc3a",
+  "run_id": 48874216159,
+  "job_id": 150298492899,
+  "conclusion": "success",
+  "outcome": "Operation45 actual frontend cross-run restore PASS: exact key, producer manifest, 21 dist files, 30 package notices and full payload match, no build/save. Restore action 1.108s, independent verification 0.078s. Engine persistence priority; public-cache rights/notice closure and compatibility pending. No formal credit.",
+  "actual": {
+   "build": false,
+   "consumer": 48874216159,
+   "dist_bytes": 1299970,
+   "dist_files": 21,
+   "exact_hit": true,
+   "key": "rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45",
+   "manifest_sha256": "df024ef815db002e74635b81365c27fdaaf99a4aa41d6c34ee5da79fd4422a25",
+   "notice_packages": 30,
+   "payload_bytes": 1565599,
+   "producer": 48873354541,
+   "save": false,
+   "verify_seconds": 0.078,
+   "cache_id": 11990200025,
+   "archive_bytes": 686422,
+   "restore_action_seconds": 1.107489,
+   "formal_credit": 0
   }
  },
  "authority": {
@@ -4143,8 +4195,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d",
-   "activation": "PREPARED",
+   "control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
