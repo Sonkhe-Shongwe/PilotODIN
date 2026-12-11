@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-41",
+  "operation": "P4-RAPID-CACHE-42",
   "mode": "frontend-cache-save",
-  "before": "da2c72d78468f49734c8ed143db845f8a9afa7e2",
-  "candidate": "09c210a1cdfbe97ff91b63231cc8fc9f2c59cd5c",
-  "tree": "866d740a5496c951bd1d9390fd7f3aab906f0859",
+  "before": "86ff96166ef11ab7447cd714e06070829b1ce898",
+  "candidate": "c49b38f80f6fb9808b78ba57cef60076b5f2f9e0",
+  "tree": "ccb054e62cc316dacef5165e5bba61d301d551b9",
   "pins": {
-    "qa/p4_production_kit/rapid_frontend_cache.py": "876f9fdadb4ed8d1063cf74b2da641faa8eba001",
+    "qa/p4_production_kit/rapid_frontend_cache.py": "7676a322b8215152c99104323d77ce204c2b2361",
     "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
     "qa/p4_production_kit/assembly_controller.py": "1bcf2a48ea5d58b79c90beac387f513946c4638a",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
