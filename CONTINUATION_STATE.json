@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-HYBRID-FRONTEND-01",
-  "parent_sha": "d5134ea2456bda52100952193a5b4c712e246122",
-  "previous_snapshot_sha": "d5134ea2456bda52100952193a5b4c712e246122",
+  "parent_sha": "9b157563123f55e88eafc9db652669b5facb5635",
+  "previous_snapshot_sha": "9b157563123f55e88eafc9db652669b5facb5635",
   "state": "PREPARED",
-  "scope": "Local02 engine/npm reuse passed; selective exact candidate frontend-only build prepared."
+  "scope": "Documentation and continuity audit; existing prepared frontend operation unchanged; no execution observed or authorised by audit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "fff307049aee7b1a8c5d8a8bc72653b3c7d2b9a3",
+    "blob_sha": "ceb4ac2b902fba5ba96e4b5d95315125e500fbcd",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Local development reuse ready; exact changed frontend output not yet built; native-004 hold remains.",
+  "blocker": "Prepared exact candidate frontend-only build result not reported; local development reuse passed; native-004 relaunch held.",
   "next_action_kind": "OWNER_LOCAL_HYBRID_FRONTEND_BUILD",
-  "next_action": "Owner chooses to invoke isolated --candidate frontend-only build once after guarded fast-forward; reconcile actual build result and manifest; native hold unchanged.",
+  "next_action": "Reconcile any result from the already prepared frontend-only operation before further execution. If not started, use refreshed exact-HEAD guarded --candidate handoff once; preserve local native hold.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "fff307049aee7b1a8c5d8a8bc72653b3c7d2b9a3",
+    "blob_sha": "ceb4ac2b902fba5ba96e4b5d95315125e500fbcd",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -554,171 +554,6 @@
    "execution": "DISARMED",
    "acceptance_credit": 0
   },
-  "compact_structured_intelligence": {
-   "path": "docs/P4_COMPACT_STRUCTURED_INTELLIGENCE_SOURCE_2026-12-01.md",
-   "blob_sha": "bdb0e1dcb4935b0bcc2b4f932116200acb3a545e",
-   "source_candidate": "c790c8d08683f4e32f85235281801996fa133268",
-   "source_tree": "2a337c624bb30f22648581b83f490673a93521c3",
-   "source_blobs": {
-    "qa/p4_research/compact_planner.py": "7387714af64d9b37f16430eaf878b2bfe3bc08ee",
-    "qa/p4_research/compact_verified_adapter.py": "ab9bd76dd39a729af20c8f8d621fc9d12fc99de4",
-    "tests/test_compact_planner.py": "ed0d26d276feed92606845b0b4889f9579011e3d",
-    "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
-    "backend/verified_answers.py": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
-    "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
-    "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
-   },
-   "synthetic_methods": [
-    10,
-    10
-   ],
-   "golden_calculations": [
-    8,
-    8
-   ],
-   "fixture_wide_columns": [
-    40,
-    2
-   ],
-   "fixture_request_bytes": [
-    7688,
-    1836
-   ],
-   "fixture_request_reduction_percent": 76.12,
-   "actual_rendered_tokens": "NOT_MEASURED",
-   "model_quality": "NOT_EVALUATED",
-   "native": "NOT_RUN",
-   "ci": "NOT_RUN",
-   "backend_dependency_test": "EXACT_VERIFIED_ANSWERS_WITH_PINNED_HELPER_EXTRACTS_AND_STORAGE_SENTINEL_ONLY",
-   "full_regression": "NOT_RUN",
-   "product_integration": "NOT_AUTHORISED",
-   "acceptance_credit": 0
-  },
-  "hybrid_analytical_source": {
-   "path": "docs/P4_HYBRID_ANALYTICAL_INTELLIGENCE_SOURCE_2026-12-01.md",
-   "blob_sha": "0256f73290631e489d3c916d54b857b6326afd7d",
-   "candidate_sha": "992f9f8029e11c508b0c20515d3f1028246ce834",
-   "candidate_tree": "f9108fdfd9fc277005c52588fb5cb23520f3439e",
-   "source_blobs": {
-    "qa/p4_research/hybrid_analytical.py": "f9c90a1c1e03fe559806bf1af35c14bdc62f315b",
-    "tests/test_hybrid_analytical.py": "190016e2838afdbd2995ba886935766701231ae6",
-    "tests/test_hybrid_verified_registry.py": "21284cf913e288e196a6019cfabcc4237c3b1c40",
-    "backend/verified_answers.py": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
-    "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
-    "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
-   },
-   "local_methods": [
-    13,
-    13
-   ],
-   "controller_methods": [
-    9,
-    9
-   ],
-   "registry_methods": [
-    4,
-    4
-   ],
-   "numerical_goldens": [
-    10,
-    10
-   ],
-   "model_calls": 0,
-   "product_integration": "NOT_RUN",
-   "native": "NOT_RUN",
-   "ci": "NOT_RUN",
-   "acceptance_credit": 0
-  },
-  "hybrid_product_integration": {
-   "path": "docs/P4_HYBRID_PRODUCT_INTEGRATION_2026-12-01.md",
-   "blob_sha": "aea882d126e5068113b51a4203bd01b0b9809eaa",
-   "source_sha": "4a6ba50a5a39200fabfdfb06669ca8142cce807d",
-   "source_tree": "a9782a0aad33054d9e1bf5e7628b6d6b8d694a7d",
-   "source_blobs": {
-    "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79",
-    "tests/test_p4_hybrid_integration.py": "e2019105532314c70bd198433db0349f23b5881b",
-    "backend/main.py": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
-    "backend/analytics.py": "5f06cfff46dc03b8fded76c883ca776e91c550bb",
-    "backend/explore_filters.py": "0310b2bae256d6717691324ca800c52fb52b62c4"
-   },
-   "registry_methods": [
-    7,
-    7
-   ],
-   "isolated_direct_handler_methods": [
-    5,
-    5
-   ],
-   "full_application_methods": {
-    "prepared": 2,
-    "executed": 2,
-    "passed": 2,
-    "status": "PASS",
-    "receipt": {
-     "path": "docs/P4_HYBRID_BACKEND_RESULT_46651037780.json",
-     "blob_sha": "1a8039ecadef9d46f246d55877650c35b8b08e5a"
-    }
-   },
-   "model_calls": 0,
-   "native": "NOT_RUN",
-   "ci": "PASS_SCOPED",
-   "acceptance_credit": 0
-  },
-  "autonomous_multistep_source": {
-   "path": "docs/P4_AUTONOMOUS_MULTISTEP_SOURCE_2026-12-01.md",
-   "blob_sha": "55f81846a6313220d2616a10553bd0ad9000aa11",
-   "candidate_sha": "9910ed4af00b51aa33e6a8ec90c3fbe593a96e67",
-   "candidate_tree": "e69b6b7577dc098045329d2db5eb9e36e4ebd673",
-   "source_blobs": {
-    "backend/autonomous_analysis.py": "15c404591f246d15003ffc0265e5f7d890cf16e0",
-    "tests/test_p4_autonomous_analysis.py": "c53af457f403b93388b1d4c5035e26422d07ba8e",
-    "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79"
-   },
-   "local_methods": [
-    14,
-    14
-   ],
-   "families": 3,
-   "model_calls": 0,
-   "ci": "NOT_RUN",
-   "host_integration": "NOT_RUN",
-   "durable_journal": "NOT_RUN",
-   "acceptance_credit": 0
-  },
-  "persistent_autonomous_integration": {
-   "path": "docs/P4_PERSISTENT_AUTONOMOUS_INTEGRATION_2026-12-01.md",
-   "blob_sha": "9b0db1d06d2333b0ca246ce21a2764da568e9848",
-   "candidate_sha": "3774b5f771347b17ac940af377d58a791fe2a02e",
-   "candidate_tree": "c2c3e40cb5c77adec012b70110f80869dd11d5f3",
-   "source_blobs": {
-    "backend/autonomous_analysis.py": "28686df95aa597bd3490211610d9d2801ab01484",
-    "backend/persistent_analysis.py": "d8d3b5c0fd763ef4f2cd17b077293974bef7a017",
-    "backend/autonomy.py": "ac0483a7d0b0fe0362fb6b741f39020f45d7a1b9",
-    "backend/reports.py": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
-    "frontend/src/InvestigationCanvas.tsx": "fb68f2db33ec92df3c499af1f0d077819e3b7c27",
-    "tests/test_p4_autonomous_analysis.py": "c53af457f403b93388b1d4c5035e26422d07ba8e",
-    "tests/test_p4_persistent_analysis.py": "9097d8212b24e9b6a4357c838f2de6879ed653a4",
-    "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79"
-   },
-   "local_methods": [
-    26,
-    26
-   ],
-   "planner_methods": [
-    14,
-    14
-   ],
-   "sqlite_methods": [
-    12,
-    12
-   ],
-   "ci": "NOT_RUN",
-   "full_app": "NOT_RUN",
-   "owned_supervisor": "NOT_RUN",
-   "frontend": "NOT_RUN",
-   "acceptance_credit": 0,
-   "model_calls": 0
-  },
   "intelligence_workstream": {
    "path": "docs/P4_INTELLIGENCE_WORKSTREAM_CURRENT.md",
    "blob_sha": "37e1b511e172f28790e81b34600014e65fe60f6c",
@@ -739,23 +574,23 @@
    }
   },
   "delivery_reform": {
-   "status": "RAPID_ADOPTED_ACTIVE",
+   "status": "RAPID_2_HYBRID_ADOPTED_ACTIVE",
    "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "62a4b7a578177664e2749e1115a820cd74f2999f",
-    "anchor": "10-december-2026--owner-adopts-rapid"
+    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
-   "primary": "Rapid Autonomous Product Implementation and Delivery",
-   "rule": "Development-first; implement, build, demonstrate, correct and integrate under standing scope. Separate formal acceptance.",
+   "primary": "RAPID 2.0 hybrid engineering",
+   "rule": "Agent-side fail-fast, scoped local retained reuse, short hosted checks or justified integrated milestone. Separate formal acceptance.",
    "original_acceptance_unchanged": true,
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "6292a405564d3b9d746b860c22d42d97842994dc",
-    "anchor": "10-december-2026--rapid-development-operating-model"
+    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "roadmap": {
     "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-    "blob_sha": "3daed9dd6bf43f02f3e25ad6b827f1232c8c612d",
+    "blob_sha": "71258934fe855df971658a489df9206939d95d2a",
     "anchor": "functional-delivery-roadmap"
    },
    "pfc": {
@@ -787,9 +622,9 @@
   },
   "documentation_audit": {
    "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
-   "blob_sha": "5458e3b3ab075052366363f7ed19bcdede84c9cb",
-   "status": "ACTIVE_ROUTE_RECONCILED",
-   "scope": "10 Dec follow-up; exact state and references, retained acceptance and custody; no product or workflow execution."
+   "blob_sha": "96943fc530e2a4912ee66608abcabd91745cb68e",
+   "status": "HYBRID_ACTIVE_ROUTE_AUDITED",
+   "scope": "11 Dec exact Git inventory, live-state validation and archival, current navigation/status refresh; no execution or formal credit."
   },
   "ni_a_candidate": {
    "sha": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
@@ -1204,126 +1039,6 @@
     "blob_sha": "b49827643fd3d00e7ab84240cdec0498e335c67b"
    }
   },
-  "shea_admission_candidate": {
-   "sha": "91222c008b26113284ccbe3e709756e04e887d50",
-   "tree": "79588e151ef81867499d80c3b1ee88a48ce737bf",
-   "scope": "NI-A staged-input QA admission helper; four synthetic unit methods PASS and remote blob identity verified; actual staged archive guard, offline install and browser not executed; not integrated",
-   "receipt": {
-    "path": "docs/PILOTODIN_SHEA_NI_A_ADMISSION_CANDIDATE_2026-12-06.md",
-    "blob_sha": "f0fab9298f34451c5cefd8e7198881af6c02fad8"
-   },
-   "verification": {
-    "status": "PARTIAL_PURE_TESTS_PASS",
-    "passed": 4,
-    "total": 4,
-    "scope": "Assistant disposable Linux standard-library unittest with generated archives and verifier callback stub; no hosted or product execution",
-    "receipt": {
-     "path": "docs/PILOTODIN_SHEA_NI_A_ADMISSION_CANDIDATE_2026-12-06.md",
-     "blob_sha": "f0fab9298f34451c5cefd8e7198881af6c02fad8"
-    }
-   },
-   "assets": [
-    {
-     "upstream_path": "qa/hosted_engineering/shea_admission.py",
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "91222c008b26113284ccbe3e709756e04e887d50",
-     "blob_sha": "3eed1362a6d25dea8cb3675a942a1dbab6912383"
-    },
-    {
-     "upstream_path": "qa/hosted_engineering/test_shea_admission.py",
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "91222c008b26113284ccbe3e709756e04e887d50",
-     "blob_sha": "ebc228fd533aa0495280d1ff1d9413532d7fc335"
-    }
-   ],
-   "real_definition_matches": {
-    "python": 49,
-    "npm": 30,
-    "pip": 1,
-    "restored_npm_sha512": 2,
-    "conflicts": 0
-   },
-   "actual_archive_admission": "NOT_EXECUTED"
-  },
-  "shea_staged_coordinator_candidate": {
-   "sha": "fdf6f687709e6ce614a37b39a375868acfa8e1b2",
-   "tree": "3cc7a19cc63cc959bc104ac13febae6c16055ba1",
-   "scope": "Disarmed staged-only NI-A coordinator and paired browser witness; four new synthetic Node contract methods PASS, four prior admission methods rerun PASS; Python compilation and remote blob identity verified; actual dependencies and runtime unverified; not integrated",
-   "receipt": {
-    "path": "docs/PILOTODIN_SHEA_NI_A_STAGED_COORDINATOR_CANDIDATE_2026-12-06.md",
-    "blob_sha": "868901f95054378b572a3d96c0d5dfabf42ad4af"
-   },
-   "verification": {
-    "status": "PARTIAL_PURE_TESTS_PASS",
-    "passed": 4,
-    "total": 4,
-    "scope": "Assistant disposable Linux Node test runner; generated report, route and WebSocket inputs; prior Python admission tests rerun 4/4; no product execution",
-    "receipt": {
-     "path": "docs/PILOTODIN_SHEA_NI_A_STAGED_COORDINATOR_CANDIDATE_2026-12-06.md",
-     "blob_sha": "868901f95054378b572a3d96c0d5dfabf42ad4af"
-    }
-   },
-   "assets": [
-    {
-     "upstream_path": "qa/hosted_engineering/shea_ni_a.py",
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "fdf6f687709e6ce614a37b39a375868acfa8e1b2",
-     "blob_sha": "37b05398b12ff1cafdaa731dd25b059d16ee805c"
-    },
-    {
-     "upstream_path": "qa/hosted_engineering/shea_report_witness.cjs",
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "fdf6f687709e6ce614a37b39a375868acfa8e1b2",
-     "blob_sha": "7706f1963b4c450245872f918876c81467609d92"
-    },
-    {
-     "upstream_path": "qa/hosted_engineering/test_shea_report_witness.cjs",
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "fdf6f687709e6ce614a37b39a375868acfa8e1b2",
-     "blob_sha": "d1e111378eebe77e2164990df7144cee1f70e7de"
-    }
-   ],
-   "activation_ready": false,
-   "pillow_transport": {
-    "status": "HISTORICAL_EXACT_ROUTE_FAILED_NO_NEW_CUSTODY",
-    "job_id": 141289123126,
-    "run_id": 46244712996,
-    "expected_bytes": 7577621,
-    "observed_declared_bytes": 7577960,
-    "expected_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
-    "evidence": {
-     "commit": "803f6af85514c25eb7760682c8f9d498f9323c97",
-     "path": "CONTINUATION_STATE.json",
-     "blob_sha": "e060fbef3b2b65dd83211a0831786a8b11108f3b",
-     "json_pointer": "/task/hybrid_protocol/initial/linux"
-    }
-   },
-   "runtime": "NOT_EXECUTED"
-  },
-  "shea_pillow_custody": {
-   "status": "BLOCKED_AUTHENTICATED_DELIVERY_NOT_ADMITTED",
-   "receipt": {
-    "path": "docs/PILOTODIN_SHEA_NI_A_PILLOW_CUSTODY_RESULT_2026-12-07.md",
-    "blob_sha": "27f8c88fa6814f9869fd8173ea05627b110fcbea"
-   },
-   "publisher": {
-    "repository": "python-pillow/Pillow",
-    "run_id": 45528042532,
-    "artifact_id": 14985180992,
-    "bytes": 65786382,
-    "sha256": "c8785e8a17b11655203645a08e4a3fa3e79da30dcabcdf9df7d2af76cc8a2863",
-    "expired": false,
-    "expires_at": "2027-02-23T01:45:15Z",
-    "observed": "PROVIDER_METADATA_ONLY"
-   },
-   "prior_hosted": {
-    "run_id": 46651037780,
-    "artifacts": 0,
-    "cleanup": "OWNED_SCRATCH_REMOVED"
-   },
-   "inner_bytes": "NOT_OBTAINED",
-   "activation": false
-  },
   "owner_workspace_temporary_policy": {
    "status": "STANDING_OWNER_DIRECTED",
    "ref": {
@@ -1501,113 +1216,6 @@
    },
    "scope": "Historical exact record retained; restore before authorised reuse. No replay or new authority."
   },
-  "sai_feasibility": {
-   "status": "DOCUMENTARY_CONTRACT_COMPLETE_E2_BLOCKED",
-   "receipt": {
-    "path": "docs/PILOTODIN_SPECIALISED_ANALYTICAL_INTELLIGENCE_FEASIBILITY_CONTRACT_2026-12-07.md",
-    "blob_sha": "0f43ee5cb191412f7ac6c45b4d46cb41fa496b8b"
-   },
-   "planning": [
-    6,
-    6
-   ],
-   "training": "NOT_ADMITTED",
-   "cases": {
-    "train": 96,
-    "dev": 24,
-    "holdout": 24,
-    "generated": 0
-   },
-   "execution": false,
-   "acceptance_credit": 0,
-   "prior": {
-    "commit": "27de25598ec6a55f4866668093f337d9bb611381",
-    "path": "CONTINUATION_STATE.json",
-    "blob_sha": "099479a359fb890b2a3cde5837f506564b933c9a",
-    "json_pointer": "/task/read"
-   }
-  },
-  "sai_s2": {
-   "status": "READ_ONLY_REVIEW_COMPLETE_PROFILE_NOT_ADMITTED",
-   "receipt": {
-    "path": "docs/PILOTODIN_SAI_FC_1_S2_RENDERER_READINESS_2026-12-07.md",
-    "blob_sha": "2f04f8cf3d052f723e00f6927062257287938dae"
-   },
-   "historical_csi4_parity": [
-    8,
-    8
-   ],
-   "historical_csi4_exact": [
-    2,
-    8
-   ],
-   "actual_s1_profile_admitted": false,
-   "new_execution": false,
-   "credit": 0
-  },
-  "hce_2": {
-   "status": "DETACHED_SCOPED_SYNTHETIC_PASS",
-   "sha": "6126b1c66b5dc3ca03a87cc69179642e0913222b",
-   "tree": "864866cb2f75b44d27c54e3d990969ae93701367",
-   "initial": {
-    "sha": "6d29e9620c679eb9f500d87aa2edf88d1679ffbc",
-    "tree": "1b7a79d7fcfcaa2f7bda0361d99c9af6132e57e9",
-    "disposition": "STATIC_REVIEW_SUPERSEDED_PRESERVE"
-   },
-   "source_assets": [
-    {
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "6126b1c66b5dc3ca03a87cc69179642e0913222b",
-     "upstream_path": "backend/analytical_intent_contract.py",
-     "blob_sha": "62754a19cd38d7204839e07c1ad7251a8b4ab46a"
-    },
-    {
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "6126b1c66b5dc3ca03a87cc69179642e0913222b",
-     "upstream_path": "backend/verified_answers.py",
-     "blob_sha": "18ff423efa06d8106029b49b43a30b07b59cca05"
-    },
-    {
-     "repository": "Sonkhe-Shongwe/PilotODIN",
-     "revision": "6126b1c66b5dc3ca03a87cc69179642e0913222b",
-     "upstream_path": "docs/PILOTODIN_HCE_2_CANDIDATE_PLAN_2026-12-07.md",
-     "blob_sha": "0da5b696e2c5aac6221833718d93d625ac7e6852"
-    }
-   ],
-   "receipt": {
-    "path": "docs/PILOTODIN_HCE_2_SOURCE_RESULT_2026-12-07.md",
-    "blob_sha": "9255d897fb4686ccfb2f5a48f7c0f0346a96663c"
-   },
-   "static_review": {
-    "parent_verified": true,
-    "three_paths_verified": true,
-    "parser_exact_reverse": true,
-    "follow_up_correction": true
-   },
-   "executed": true,
-   "integrated": false,
-   "credit": 0,
-   "execution_scope": "HCE-2-V bounded synthetic witness only; original source-only receipt historical; no product integration",
-   "verification_receipt": {
-    "path": "docs/PILOTODIN_HCE_2_V_RESULT_2026-12-07.md",
-    "blob_sha": "7df294f49ae1319a97eb14829e9b026ba940430b"
-   }
-  },
-  "hce_3": {
-   "status": "ASSESSMENT_COMPLETE_SOURCE_NOT_ADMITTED",
-   "receipt": {
-    "path": "docs/PILOTODIN_HCE_3_HANDOFF_FEASIBILITY_2026-12-07.md",
-    "blob_sha": "1614dd30c3f272ab36fe51e274fa3f563f553917"
-   },
-   "necessity": "CONDITIONAL_ON_DISTINCT_RESIDUAL_MODEL_WORKLOAD",
-   "positive_residual_class": false,
-   "complete_host_context": false,
-   "profile_admitted": false,
-   "new_source": false,
-   "executed": false,
-   "integrated": false,
-   "credit": 0
-  },
   "p4_functional_priority": {
    "status": "READ_ONLY_SELECTION_COMPLETE_M3_G_CONDITIONAL",
    "receipt": {
@@ -1668,59 +1276,6 @@
    "primary": "P4 measurable closure, no discretionary feature expansion",
    "next": "Select a materially supported prerequisite for R02.5/R02.6/R03.3/R03.4/R06.1/R06.2 or make an explicit product/evidence-constraint decision if none exists. No speculative repetition, E09 replay, discretionary feature or P5.",
    "new_credit": 0
-  },
-  "sai_s2_a5": {
-   "status": "SCOPED_ACTUAL_STATIC_METADATA_PASS",
-   "receipt": {
-    "path": "docs/PILOTODIN_SAI_S2_A5_RESULT_48022200140.md",
-    "blob_sha": "2228eab9cbb9e881fdd09b3195808d99d52ffb83"
-   },
-   "activation_sha": "4c5fb8387492d75b1686f556891182eacd7cf838",
-   "run_id": 48022200140,
-   "job_id": 147325800015,
-   "model_bytes": 1282439264,
-   "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
-   "tokenizer_manifest_sha256": "d52df5de5c10f43e1ffd357b48f15091fb5232ee7a9d99dfc5fca0c85d316061",
-   "template": {
-    "bytes": 4116,
-    "utf8_sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
-   },
-   "vocab": 151936,
-   "merges": 151387,
-   "source_workspace_removed": true,
-   "renderer_admitted": false,
-   "token_parity": false,
-   "credit": 0,
-   "evidence": {
-    "path": "docs/evidence/sai_s2_a5_2026_12_08/semantic_receipts.log.txt",
-    "blob_sha": "59b3a0ea2ca45e1725610b451cea28e2a50868f4"
-   },
-   "provider": {
-    "path": "docs/evidence/sai_s2_a5_2026_12_08/provider_metadata.json",
-    "blob_sha": "87ec8d4905ffd2378c73b7b2b493332fdb91ebb4"
-   }
-  },
-  "sai_s2_b1": {
-   "status": "PARITY_PREPARATION_COMPLETE_RUNTIME_NOT_ADMITTED",
-   "receipt": {
-    "path": "docs/PILOTODIN_SAI_S2_B1_PARITY_ADMISSION_2026-12-08.md",
-    "blob_sha": "89d1cb655da6f17100f787eb64d2f8f8f803bc0c"
-   },
-   "upstream_release_recipe": {
-    "repository": "ggml-org/llama.cpp",
-    "revision": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-    "upstream_path": ".github/workflows/release.yml",
-    "blob_sha": "968d2d4b7e41bbaf8d53c955d53d9a6fd03c6bc8"
-   },
-   "windows_archive": "REDISTRIBUTION_BLOCKED_DEBUG_NONREDIST_OPENMP",
-   "loader": "NOT_ADMITTED",
-   "reference_oracle": "TOKENIZER_ONLY_CONDITIONAL_LINEAGE_RIGHTS_DEPENDENCIES_UNVERIFIED",
-   "renderer_admitted": false,
-   "token_parity": false,
-   "executed": false,
-   "acquired": false,
-   "integrated": false,
-   "credit": 0
   },
   "p4_closure_register": {
    "version": 2,
@@ -3545,52 +3100,11 @@
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
    "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
   },
-  "prior_operation": {
-   "id": "P4-D1-RAPID-HYBRID-LOCAL-02",
-   "state": "RECONCILED",
-   "starting_sha": "591ff189eac2c03c76938080b57a6bd171bfbf96",
-   "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-   "scope": "Owner-invoked engine and npm only focused reuse follow-up; existing retained receipt/hash, candidate backend/contracts and live recipe, exact text checkout and installed metadata; no build or launch",
-   "authority_ref": {
-    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
-    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
-   },
-   "owner_instruction": "Continue authorised reuse diagnostic after returned local screenshot",
-   "intended_paths": [
-    ".pilotodin-local/diagnostics/hybrid-reuse-NNN"
-   ],
-   "expected_evidence": "Bounded LOCAL_HYBRID_REUSE_DIAGNOSTIC JSON engine and npm, priorChecksNotRepeated true; no native execution.",
-   "recovery": "Reconcile actual result before further work; no repeated successful sourcePreflight/Cargo or full build; preserve retained files.",
-   "reconcile_before_retry": true,
-   "no_replay": true,
-   "provider_status": "owner_reported_completed",
-   "receipt": {
-    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
-   },
-   "conclusion": "development_reuse_ready",
-   "formal_credit": 0,
-   "actual": {
-    "scope": "LOCAL_HYBRID_REUSE_DIAGNOSTIC",
-    "sourceHead": "d5134ea2456bda52100952193a5b4c712e246122",
-    "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-    "nativeBuild": false,
-    "nativeLaunch": false,
-    "releaseQualified": false,
-    "formalCredit": 0,
-    "priorChecksNotRepeated": true,
-    "engine": "DEV_REUSE_CANDIDATE",
-    "npm": "INSTALLED_DEV_METADATA_READY",
-    "frontend": "REBUILD_OR_REQUALIFY",
-    "status": "COMPLETE"
-   },
-   "prior_operation_archive": {
-    "commit": "d5134ea2456bda52100952193a5b4c712e246122",
-    "path": "CONTINUATION_STATE.json",
-    "blob_sha": "136f3ad237d5253b95e2662a8270f1598479fe5b",
-    "json_pointer": "/operation/prior_operation"
-   }
+  "prior_operation_archive": {
+   "commit": "9b157563123f55e88eafc9db652669b5facb5635",
+   "path": "CONTINUATION_STATE.json",
+   "blob_sha": "5fc4885156dbf65b3afe3906cd4a3bb43e387d5b",
+   "json_pointer": "/operation/prior_operation"
   }
  },
  "authority": {
@@ -5819,22 +5333,27 @@
    "scope": "Complete byte-preserved previous live state. Recover task.read (95), context.evidence (111), unpublished.detached (166), remaining_risks (45), authority.preparation_only and original operation history on demand. All historical refs retain their original commit/blob/anchor metadata. This snapshot is not an authority grant or proof detached objects will be retained indefinitely; do not delete candidates or owner work."
   },
   "latest_compaction": {
-   "commit": "df0d63d9608dd0da39b057656374e4f65a104916",
+   "commit": "9b157563123f55e88eafc9db652669b5facb5635",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "4549b2362129ac27026fc228ef1c4aa6fbc3e080",
+   "blob_sha": "5fc4885156dbf65b3afe3906cd4a3bb43e387d5b",
    "archived_fields": [
-    "/task/hybrid_protocol",
-    "/task/granite_preparation",
-    "/task/owner_supplied_granite_pointer",
-    "/task/granite_admission_review",
-    "/task/controlled_runtime_build_preparation",
-    "/task/loader_toolchain_preparation",
-    "/task/toolchain_admission_preparation",
-    "/task/build_route_resolution",
-    "/task/precompiled_runtime_comparison",
-    "/task/precompiled_runtime_admission"
+    "/task/compact_structured_intelligence",
+    "/task/hybrid_analytical_source",
+    "/task/hybrid_product_integration",
+    "/task/autonomous_multistep_source",
+    "/task/persistent_autonomous_integration",
+    "/task/sai_feasibility",
+    "/task/sai_s2",
+    "/task/sai_s2_a5",
+    "/task/sai_s2_b1",
+    "/task/hce_2",
+    "/task/hce_3",
+    "/task/shea_admission_candidate",
+    "/task/shea_staged_coordinator_candidate",
+    "/task/shea_pillow_custody",
+    "/operation/prior_operation"
    ],
-   "scope": "Dormant historical preparation records archived byte-for-byte via immutable parent; no authority or unpublished work removed.",
+   "scope": "Dormant source/research and disarmed historical staged-helper records plus terminal prior operation removed from startup state only. Immutable exact parent retains every field. No active authority or unpublished custody removed; recover before authorised reuse.",
    "prior_compaction_in_snapshot": true
   },
   "phase_accountability": {
