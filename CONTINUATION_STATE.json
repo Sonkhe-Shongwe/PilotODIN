@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-CACHE-39",
-  "parent_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
-  "previous_snapshot_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
-  "state": "PREPARED",
-  "scope": "Full P4 autonomy adopted; operation38 bounded synthetic cache save PASS, provider entry 11989287220 (246 bytes), 5376-byte fixture. Operation39 exact cross-run restore prepared; no product component persistence or acceptance credit yet."
+  "parent_sha": "bc1edc293243fc0e612e8943d918c1e930120017",
+  "previous_snapshot_sha": "bc1edc293243fc0e612e8943d918c1e930120017",
+  "state": "RECONCILED",
+  "scope": "Full P4 autonomy adopted; synthetic persistent GitHub cache save and independent cross-run restore PASS, exact 5376 bytes and SHA256 matched. Real component eligibility, size, provenance and native profile compatibility remain unqualified. No formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "dde55ed9070301ada599f1c8e75f40fad7046fe2",
+    "blob_sha": "5345c33dbd9c3bf1509f79882fd18bee7d77ef03",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Synthetic cache save demonstrated; cross-run restore and real component eligibility/manifest/size/native path compatibility unqualified. P4 production-equivalent and filesystem prerequisites remain.",
-  "next_action_kind": "ISSUE_CACHE_RESTORE_PILOT",
-  "next_action": "Issue exact operation39 once; reconcile cross-run exact bytes and then qualify real component identities/rights/size.",
+  "blocker": "Synthetic persistence demonstrated, real component cache qualification and production-equivalent/PFC prerequisites pending; native profile path and native-004 owner-local hold retained.",
+  "next_action_kind": "QUALIFY_REAL_COMPONENT_PERSISTENCE",
+  "next_action": "Qualify actual engine/frontend input manifest completeness, component output rights and sizes; reuse existing controllers, retain before functional test and verify warm parity at meaningful P4 milestone. Native embedded profile path remains unqualified. No replay.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "dde55ed9070301ada599f1c8e75f40fad7046fe2",
+    "blob_sha": "5345c33dbd9c3bf1509f79882fd18bee7d77ef03",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
+    "blob_sha": "714271c0a74f7de90618b23884e6055960f2650a"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "SYNTHETIC_SAVE_PASS_RESTORE_PREPARED",
+    "status": "SYNTHETIC_CROSS_RUN_PERSISTENCE_VERIFIED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
+     "blob_sha": "714271c0a74f7de90618b23884e6055960f2650a"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3694,7 +3694,7 @@
     "cache_authorised": true,
     "cache_activated": true,
     "spending_authorised": false,
-    "next": "Issue exact operation39 once; reconcile cross-run exact bytes and then qualify real component identities/rights/size.",
+    "next": "Qualify actual engine/frontend input manifest completeness, component output rights and sizes; reuse existing controllers, retain before functional test and verify warm parity at meaningful P4 milestone. Native embedded profile path remains unqualified. No replay.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3776,14 +3776,23 @@
      "request_blob": "5359da47f45b2c821cc80ff0769ab5138e4916e0",
      "producer_run": 48869852041,
      "cache_id": 11989287220,
-     "status": "PREPARED"
+     "status": "SYNTHETIC_CROSS_RUN_PERSISTENCE_VERIFIED",
+     "run_id": 48870195793,
+     "job_id": 150284286190,
+     "provider_status": "completed",
+     "exact_bytes_verified": true,
+     "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "714271c0a74f7de90618b23884e6055960f2650a"
+     },
+     "conclusion": "success"
     }
    }
   }
  },
  "operation": {
   "id": "P4-RAPID-CACHE-39",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
   "source_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
   "expected_control_head": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
@@ -3796,7 +3805,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3805,7 +3814,7 @@
   "recovery": "Reconcile exact run; no replay or new activation before reconciliation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
+   "blob_sha": "714271c0a74f7de90618b23884e6055960f2650a"
   },
   "prior_operation_archive": {
    "commit": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
@@ -3819,6 +3828,20 @@
    "conclusion": "success",
    "cache_id": 11989287220,
    "archive_bytes": 246
+  },
+  "activation_sha": "f769aaf656fe43298b05b7c81b9d83b91abfdba1",
+  "run_id": 48870195793,
+  "job_id": 150284286190,
+  "conclusion": "success",
+  "outcome": "Full P4 autonomy adopted; synthetic persistent GitHub cache save and independent cross-run restore PASS, exact 5376 bytes and SHA256 matched. Real component eligibility, size, provenance and native profile compatibility remain unqualified. No formal credit.",
+  "actual": {
+   "exact_cross_run_pass": true,
+   "cache_save": false,
+   "formal_credit": 0,
+   "cache_id": 11989287220,
+   "producer_run": 48869852041,
+   "fixture_bytes": 5376,
+   "fixture_sha256": "cacd40784a6d6d6b2cc8a69fbf7806b870df639fe47d135a83056ccd61cbb13b"
   }
  },
  "authority": {
@@ -4041,8 +4064,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
-   "activation": "PREPARED",
+   "control_head": "f769aaf656fe43298b05b7c81b9d83b91abfdba1",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
