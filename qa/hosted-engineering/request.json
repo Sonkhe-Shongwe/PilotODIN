@@ -1,22 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-35",
-  "before": "7862893297627364d9ea822f2e66189d923c0925",
-  "candidate": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
-  "tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
-  "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Operation34 exact close fixture passed. No owner device, inference, installer or artifact transfer.",
-  "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
-    "qa/p4_production_kit/assembly_controller.py": "1bcf2a48ea5d58b79c90beac387f513946c4638a",
-    "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "ee21e775282cd88be84ddd2790fa95a7d8424507",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "1351e0296958241a1937a9cd1cd12af473d6ddcf",
-    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c",
-    "qa/p4_production_kit/rapid_positive_save_gate.ps1": "edfa50b88fc6c1edad571ed3dbbd2ffb4122cd6d"
-  },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "operation": "P4-RAPID-CACHE-36",
+  "mode": "synthetic-cache-save",
+  "before": "738b12e4545bd6b67838403d2c78a78b0e188050",
+  "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
+  "cache_key": "rapid-pilot-v1-05808d4-win-x64-synthetic-001",
+  "internal_budget_bytes": 8589934592,
+  "max_reserved_bytes": 1048576,
+  "timeout_minutes": 5,
+  "scope": "Read-only provider inventory and tiny synthetic save only, no native application or model."
 }
