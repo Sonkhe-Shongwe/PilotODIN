@@ -1,6 +1,6 @@
 # Continuation v2 | Recovery and ownership contract
 
-**RAPID 2.0 hybrid amendment (11 December 2026):** [adopted directive](../PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#11-december-2026--rapid-20-hybrid-engineering). Use agent-side fail-fast, compatible persistent local reuse when safely scoped, and short hosted checks/justified clean integration. Reconcile actual operations; record only meaningful route/compatibility evidence. Existing recovery and approval boundaries unchanged. The canonical master prompt already routes to the latest directive.
+**RAPID 2.0 hybrid amendment (11 December 2026):** [adopted directive](../PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#11-december-2026--rapid-20-hybrid-engineering). Use agent-side fail-fast, compatible persistent local reuse when safely scoped, and short hosted checks/justified clean integration. Reconcile actual operations; record only meaningful route/compatibility evidence. Existing recovery and approval boundaries unchanged. The canonical master prompt routes to the latest directive and [owner's local-first P4 closure priority](../PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#11-december-2026--owner-prioritises-local-first-p4-closure). Preserve the native-004 hold; no local execution is authorised merely by a prompt.
 
 **RAPID amendment (10 December 2026):** [directive](../PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#10-december-2026--rapid-development-operating-model) and [standing authority](../PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#10-december-2026--rapid-standing-development-authority) govern ordinary development. Startup is one verified HEAD, AGENTS and compact state projection; read current relevant references only, not every historical decision. Reconcile pending/unknown actual operations, then implement immediately. One coherent checkpoint per meaningful functional outcome or material interruption, no separate routine-test approval, no mandatory docs-only cycle. Keep original recovery, unpublished custody, expected-HEAD non-force, exact consequential operation and acceptance safeguards. Older permission language below is historical where explicitly superseded. [Exact pre-RAPID snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/f3185e3a59e4524b5bf91f6bf5ca8b66c2f6dc4b/docs/continuation/PROTOCOL.md).
 
@@ -31,9 +31,13 @@ Branch: feature/live-dev-workspace-20261023
 
 Verify live HEAD, read AGENTS.md and the compact live state. Reconcile actual interrupted work and recover only relevant current requirements, authority and evidence.
 
-Operate under the latest adopted RAPID directive: autonomously implement, integrate, build, demonstrate and correct the highest-value authorised product outcome. Reuse the existing stack and candidate; do not stop after routine preparation, research, tests or documentation. Use proportionate development checks and consolidate related tasks under standing authority.
+Operate under the latest adopted RAPID directive and hybrid engineering framework. Autonomously implement, integrate, build, demonstrate and correct the highest-value authorised product outcome.
 
-Preserve original requirements, R0, data/consent safeguards, evidence, unpublished work and separate consequential approval/acceptance boundaries. Never replay consumed grants or claim unverified credit.
+Intelligently select between agent-side, local and hosted execution. Prioritise fail-fast validation, retained component reuse, incremental compilation and consolidated causal corrections. Avoid unnecessary full builds, expensive diagnostic cycles, blind retries and repeated successful checks.
+
+Reuse the existing stack, diagnostic framework and development candidate. Do not stop after routine preparation, research, tests or documentation. Prioritise complete working product capabilities over engineering activity.
+
+Preserve original requirements, R0, data and consent safeguards, local resource limits, evidence, unpublished work and separate consequential approval and acceptance boundaries. Never replay consumed grants or claim unverified credit.
 
 Publish a meaningful interruption-safe checkpoint and report actual product progress, evidence, limitations and next action. Proceed immediately.
 

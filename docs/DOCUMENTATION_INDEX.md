@@ -6,7 +6,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted product lifecycle result](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_RESULT_2026-12-09.md) records final scoped pass and exact proposed promotion manifest; [second failure diagnostic](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_SECOND_FAILURE_DIAGNOSTIC_2026-12-09.md) retained. Index is discovery, not authority. [Current RAPID native execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) records the local freeze, hosted milestones, actual local reuse evidence and current candidate. The prepared frontend-only operation is governed by live state, not this index.
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted product lifecycle result](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_RESULT_2026-12-09.md) records final scoped pass and exact proposed promotion manifest; [second failure diagnostic](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_SECOND_FAILURE_DIAGNOSTIC_2026-12-09.md) retained. Index is discovery, not authority. [Current RAPID native execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) records the local freeze, hosted milestones, actual local reuse evidence and current candidate. The frontend-only operation is reconciled PASS (owner-reported); hosted operation32 is reconciled partial functional failure. Live state owns the next focused local Save As step; do not replay either operation. [Owner local-first P4 closure direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#11-december-2026--owner-prioritises-local-first-p4-closure).
 
 ## Active documentation navigation and health
 

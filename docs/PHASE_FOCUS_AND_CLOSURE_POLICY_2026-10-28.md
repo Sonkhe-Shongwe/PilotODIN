@@ -1,5 +1,9 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+## 11 December 2026 | Owner prioritises local-first P4 closure
+
+Owner: "i want us to be obssed with closing down p4 and utilze our full blown local environment. i have a feeling we can solve it there". P4 closure and D1/D2 are the sole active delivery priority. Prefer persistent compatible local Windows resources and agent-side verification, hosted only where necessary or for required independent evidence. Record the exact local execution scope before owner invocation; preserve native-004 relaunch hold, original resource limits and all separate consequential permissions. No model-quality/fitting/inference, security/OS change, real original data access, production promotion, phase advance, installer, release, spending, acceptance method change or historical exception is inferred. No official/source/package credit on this decision. [Actual execution and direction receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md); [live state](../CONTINUATION_STATE.json) owns the next operation. Existing RAPID 2.0 authority unchanged.
+
 ## 11 December 2026 | Owner adopts RAPID 2.0 hybrid engineering
 
 Owner response "lets do it" adopts the proposed hybrid operating refinement in [RAPID 2.0](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#11-december-2026--rapid-20-hybrid-engineering). Prefer agent-side fail-fast, persistent local compatible reuse when safe and authorised, and short hosted checks or justified clean integration. Retain standing authority and distinct consequential approvals. No changed product/phase criteria, no automatic local launch, no model/release/paid resource authority or R06.1 exception; native-004 hold remains. Do not interrupt existing admitted execution merely to adopt this refinement.

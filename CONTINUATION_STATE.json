@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-32",
-  "parent_sha": "cd66640a9777f26b30c5bede0617c60c18a63c84",
-  "previous_snapshot_sha": "cd66640a9777f26b30c5bede0617c60c18a63c84",
+  "parent_sha": "5b857239555a1b595db5ff93de29a26ae71df2ec",
+  "previous_snapshot_sha": "5b857239555a1b595db5ff93de29a26ae71df2ec",
   "state": "RECONCILED",
-  "scope": "Owner prioritises closing P4 using retained local environment; existing authority and native hold unchanged."
+  "scope": "Full tracked documentation inventory and active-route reconciliation; stale pending summaries removed, operation outcome restored, local-first P4 priority synchronised. No execution or score change."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "ceb4ac2b902fba5ba96e4b5d95315125e500fbcd",
+    "blob_sha": "93ffe92d0949b51eeb4c1a3f6f74c66cdc41eabb",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -138,7 +138,7 @@
   "read": [
    {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "blob_sha": "18f8c5e8b191f72f3c7a74e93c114be5453b3c6e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    {
@@ -148,8 +148,8 @@
    },
    {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
-    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
+    "blob_sha": "8b2625a702bb915694f5d809d8067cd36e3f5093",
+    "anchor": "11-december-2026--owner-prioritises-local-first-p4-closure"
    },
    {
     "path": "docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "ceb4ac2b902fba5ba96e4b5d95315125e500fbcd",
+    "blob_sha": "93ffe92d0949b51eeb4c1a3f6f74c66cdc41eabb",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -581,16 +581,16 @@
     "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
    "primary": "RAPID 2.0 hybrid engineering",
-   "rule": "Agent-side fail-fast, scoped local retained reuse, short hosted checks or justified integrated milestone. Separate formal acceptance.",
+   "rule": "P4/D1/D2 closure only; agent-side fail-fast, safely scoped persistent local reuse first, hosted only where needed or independently required. Separate formal acceptance and authority.",
    "original_acceptance_unchanged": true,
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "blob_sha": "18f8c5e8b191f72f3c7a74e93c114be5453b3c6e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "roadmap": {
     "path": "docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md",
-    "blob_sha": "71258934fe855df971658a489df9206939d95d2a",
+    "blob_sha": "a67de54fbfb220e3a28659272634a0a04191a561",
     "anchor": "functional-delivery-roadmap"
    },
    "pfc": {
@@ -618,13 +618,18 @@
     "path": "CONTINUATION_STATE.json",
     "blob_sha": "267f870f281a75436ebaed41c8be914cf21b406c",
     "json_pointer": "/task/delivery_reform"
+   },
+   "priority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "8b2625a702bb915694f5d809d8067cd36e3f5093",
+    "anchor": "11-december-2026--owner-prioritises-local-first-p4-closure"
    }
   },
   "documentation_audit": {
    "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
-   "blob_sha": "96943fc530e2a4912ee66608abcabd91745cb68e",
-   "status": "HYBRID_ACTIVE_ROUTE_AUDITED",
-   "scope": "11 Dec exact Git inventory, live-state validation and archival, current navigation/status refresh; no execution or formal credit."
+   "blob_sha": "83194a4eafe7dd3926c879c1684661ba9ffa74c6",
+   "status": "LOCAL_FIRST_P4_ACTIVE_ROUTE_AUDITED",
+   "scope": "11 December complete Git inventory, active-route cleanup and exact state validator reconciliation; no historical deletion or execution."
   },
   "ni_a_candidate": {
    "sha": "65b1893a920e9e4dd4db4bfea82aaa073606f326",
@@ -3167,6 +3172,11 @@
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
      "blob_sha": "a783555af7b7aa4f16e412dc6fa9db4695fe508d"
+    },
+    "authority_ref": {
+     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+     "blob_sha": "8b2625a702bb915694f5d809d8067cd36e3f5093",
+     "anchor": "11-december-2026--owner-prioritises-local-first-p4-closure"
     }
    }
   }
@@ -3293,7 +3303,8 @@
    "engine_build_seconds": 902,
    "native_compile_seconds": 330,
    "formal_credit": 0
-  }
+  },
+  "outcome": "Terminal provider failure at export-current-csv (EXPORT_MARKER_NOT_OBSERVED_export_saved_csv3); native build, Quality v3, cancellation and normal failure settlement observed; actual CSV publication unknown; no acceptance credit."
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3503,7 +3514,7 @@
    },
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+    "blob_sha": "18f8c5e8b191f72f3c7a74e93c114be5453b3c6e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "scope_ref": {
@@ -3542,7 +3553,7 @@
     },
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-     "blob_sha": "7395eed7dcbbd53717fafd020ca37cb7b85db313",
+     "blob_sha": "18f8c5e8b191f72f3c7a74e93c114be5453b3c6e",
      "anchor": "11-december-2026--rapid-20-hybrid-engineering"
     },
     "ordinary_hosted_target_minutes": 10,
@@ -5388,7 +5399,7 @@
  "context": {
   "protocol": {
    "path": "docs/continuation/PROTOCOL.md",
-   "blob_sha": "0493284dc2ff225503d6ada6f25646e54bf2624e"
+   "blob_sha": "af3b8fec5b829acc0859e2e8210f370a6779f9d5"
   },
   "governance": [
    {
