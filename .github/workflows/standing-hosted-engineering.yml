@@ -1,4 +1,4 @@
-name: RAPID integrated Windows development
+name: RAPID focused Windows close verification
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '8a64ff73d75977d120f66b7d9c32526c0c0ff160' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): gated integrated native Save As operation 33') && github.run_attempt == 1 }}
+          github.event.before == 'a498d36a3b4f4843c451830a86c4ef08ab88ab7c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): focused close observer operation 34') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 240
+    timeout-minutes: 10
     steps:
-      - name: Instrumented native Quality and versioned Save As
+      - name: Exact native close observer regression
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'integrated' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'close-probe' -or $request.schema -ne 1 -or $request.operation -cnotmatch '^P4-D1-RAPID-WINDOWS-[0-9]+$' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,47 +57,80 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $binding=Join-Path $kit 'rapid_windows_binding.py'
-          $smoke=Join-Path $kit 'rapid_responsiveness.ps1'
-          & $python -I -B -c "import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,'exec') for p in sys.argv[1:]]" $binding (Join-Path $kit 'rapid_quality_audit.py') (Join-Path $kit 'assembly_frontend.py')
-          if($LASTEXITCODE -ne 0){throw 'BINDING_SYNTAX'}
+          $smoke=Join-Path $candidate 'qa/p4_production_kit/rapid_responsiveness.ps1'
           $tokens=$null;$errors=$null
-          $smokeAst=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
+          $ast=[System.Management.Automation.Language.Parser]::ParseFile($smoke,[ref]$tokens,[ref]$errors)
           if($errors.Count -ne 0){throw 'SMOKE_SYNTAX'}
-          # Exercise the actual marker-reader function before any costly compilation.
-          $reader=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Read-Markers'},$true))
-          if($reader.Count -ne 1){throw 'MARKER_READER_IDENTITY'}
-          . ([scriptblock]::Create($reader[0].Extent.Text))
-          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-33.log'
-          if(Test-Path -LiteralPath $stderr){throw 'MARKER_FIXTURE_SCOPE'}
-          $expected=@('workspace_close_ready','quality_nav_trusted','quality_v0','quality_v1','quality_v2','quality_v3')
-          $fixture=@($expected|ForEach-Object {"RAPID_BOOT_STAGE "+$_})
-          $fixture+=@('RAPID_BOOT_STAGE quality_v4','RAPID_BOOT_STAGE quality-v0','RAPID_BOOT_STAGE QUALITY_V0','RAPID_BOOT_STAGE quality_v0 extra','RAPID_CLOSE_STAGE quality_v1')
-          [IO.File]::WriteAllLines($stderr,[string[]]$fixture,[Text.UTF8Encoding]::new($false))
-          $observed=@(Read-Markers 'RAPID_BOOT_STAGE' $expected)
-          if(($observed -join ',') -cne ($expected -join ',')){throw 'MARKER_READER_REGRESSION'}
-          Write-Output 'RAPID_MARKER_READER_REGRESSION_PASS numeric_versions=4 existing_markers=2 invalid_rejected=5'
-          # Cheap native-only preflight: actual interop declaration compilation and standard save root.
-          $native=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.Extent.Text.StartsWith('Add-Type -TypeDefinition @')},$true))
+          $native=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.Extent.Text.StartsWith('Add-Type -TypeDefinition @')},$true))
           if($native.Count -ne 1){throw 'NATIVE_INTEROP_IDENTITY'}
           & ([scriptblock]::Create($native[0].Extent.Text))
-          if(!('RapidNative' -as [type])){throw 'NATIVE_INTEROP_COMPILE'}
-          $docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
-          if(!$docs -or $docs -ine (Join-Path $env:USERPROFILE 'Documents') -or !(Test-Path -LiteralPath $docs -PathType Container)){throw 'EXPORT_DOCUMENTS_SCOPE'}
-          for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
-          if(Test-Path -LiteralPath (Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID))){throw 'EXPORT_SCRATCH_EXISTS'}
-          Write-Output 'RAPID_NATIVE_EXPORT_PREFLIGHT_PASS interop=true standard_documents=true fresh_destination=true'
-          # Run exact positive Save automation in a separate pwsh process, before ANY assembly.
-          $gate=Join-Path $kit 'rapid_positive_save_gate.ps1'
-          $tokens=$null;$errors=$null
-          [void][System.Management.Automation.Language.Parser]::ParseFile($gate,[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'POSITIVE_GATE_SYNTAX'}
-          & pwsh -NoProfile -NonInteractive -File $gate -Smoke $smoke
-          if($LASTEXITCODE -ne 0){throw 'POSITIVE_SAVE_GATE_BLOCKED_ASSEMBLY'}
-          $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
-          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
-          Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
+          foreach($name in @('Wait-For','Assert-Window','Send-OwnedClose','Read-Markers','Close-Stages','Retry-Close')){
+            $fn=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
+            if($fn.Count -ne 1){throw 'CLOSE_HELPER_IDENTITY'}
+            . ([scriptblock]::Create($fn[0].Extent.Text))
+          }
+          $closeAllowed=@('worker_stop_interrupted_retry')
+          $scratch=Join-Path $env:RUNNER_TEMP ('rapid-close-'+$env:GITHUB_RUN_ID)
+          if(Test-Path -LiteralPath $scratch){throw 'CLOSE_SCRATCH_EXISTS'}
+          New-Item -ItemType Directory -Path $scratch|Out-Null
+          $fixture=Join-Path $scratch 'fixture.ps1'
+          $source=@'
+          param([string]$Case,[string]$Dir)
+          $ErrorActionPreference='Stop'
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $form=New-Object Windows.Forms.Form
+          $form.Text='PilotODIN synthetic close fixture'
+          $form.Width=400;$form.Height=250
+          $script:count=0
+          $utf8=[Text.UTF8Encoding]::new($false)
+          $form.Add_Shown({[IO.File]::WriteAllText((Join-Path $Dir 'hwnd.txt'),$form.Handle.ToInt64().ToString(),$utf8)})
+          $form.Add_FormClosing({
+            param($sender,$e)
+            $script:count++
+            [IO.File]::WriteAllText((Join-Path $Dir 'count.txt'),[string]$script:count,$utf8)
+            if($Case -ceq 'retry' -and $script:count -eq 1){
+              $e.Cancel=$true
+              [IO.File]::WriteAllText((Join-Path $Dir 'markers.log'),"RAPID_CLOSE_STAGE worker_stop_interrupted_retry"+[Environment]::NewLine,$utf8)
+            }
+          })
+          try{[Windows.Forms.Application]::Run($form)}finally{$form.Dispose()}
+          [IO.File]::WriteAllText((Join-Path $Dir 'destroyed.txt'),'DESTROYED',$utf8)
+          Start-Sleep -Seconds 4
+          if($Case -ceq 'nonzero'){exit 7}
+          exit 0
+          '@
+          [IO.File]::WriteAllText($fixture,$source,[Text.UTF8Encoding]::new($false))
+          $ps=Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+          foreach($case in @('normal','retry','nonzero')){
+            $dir=Join-Path $scratch $case
+            New-Item -ItemType Directory -Path $dir|Out-Null
+            $stderr=Join-Path $dir 'markers.log'
+            $child=Start-Process -FilePath $ps -ArgumentList ('-NoProfile -STA -File "'+$fixture+'" -Case '+$case+' -Dir "'+$dir+'"') -WorkingDirectory $dir -PassThru
+            $h=Wait-For {
+              $f=Join-Path $dir 'hwnd.txt'
+              if(Test-Path -LiteralPath $f){
+                $raw=[IO.File]::ReadAllText($f)
+                if($raw -match '^[0-9]+$'){
+                  $handle=[IntPtr]([long]$raw)
+                  if([RapidNative]::IsWindow($handle) -and [RapidNative]::Pid($handle) -eq $child.Id -and [RapidNative]::IsWindowVisible($handle)){$handle}
+                }
+              }
+            } 20 'FIXTURE_WINDOW'
+            Assert-Window $h $child
+            $sw=[Diagnostics.Stopwatch]::StartNew()
+            $observedFailure=$null
+            try{Retry-Close $child $h}catch{$observedFailure=$_.Exception.Message}
+            $sw.Stop()
+            if(!$child.HasExited){throw 'FIXTURE_PROCESS_NOT_SETTLED'}
+            if(!(Test-Path -LiteralPath (Join-Path $dir 'destroyed.txt')) -or [RapidNative]::IsWindow($h)){throw 'FIXTURE_WINDOW_NOT_DESTROYED'}
+            if($sw.ElapsedMilliseconds -lt 3500){throw 'TEARDOWN_GAP_NOT_EXERCISED'}
+            $count=[int][IO.File]::ReadAllText((Join-Path $dir 'count.txt'))
+            if($case -ceq 'nonzero'){
+              if($observedFailure -cne 'DESKTOP_EXIT_NONZERO' -or $child.ExitCode -ne 7 -or $count -ne 1){throw 'NONZERO_NOT_REJECTED'}
+            }else{
+              $expected=if($case -ceq 'retry'){2}else{1}
+              if($observedFailure -or $child.ExitCode -ne 0 -or $count -ne $expected){throw 'CLOSE_OBSERVER_REGRESSION'}
+            }
+            Write-Output ("RAPID_CLOSE_FIXTURE_PASS case="+$case+" requests="+$count+" process_exit="+$child.ExitCode+" delay_ms="+$sw.ElapsedMilliseconds)
+          }
+          Write-Output 'RAPID_FOCUSED_CLOSE_PASS exact_helpers=true cases=3 no_product_build=true'
