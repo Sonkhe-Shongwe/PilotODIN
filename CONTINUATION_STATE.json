@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-WINDOWS-25",
-    "parent_sha": "bcc87817d5818c7890507ce6bceed6581cf65abd",
-    "previous_snapshot_sha": "bcc87817d5818c7890507ce6bceed6581cf65abd",
-    "state": "RECONCILED",
-    "scope": "Op25 failure reconciled; exact causal correction candidate prepared; focused runtime unverified."
+    "operation_id": "P4-D1-RAPID-EXPORT-TARGET-26",
+    "parent_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
+    "previous_snapshot_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
+    "state": "PREPARED",
+    "scope": "Write-ahead exact operation26 focused target correction activation; op25 terminal failure retained."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -129,7 +129,7 @@
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Native Save As witness stopped before click; five downward seeks corrected; actual focused target witness pending; owner freeze and formal gates remain open.",
     "next_action_kind": "HOSTED_FOCUSED_NATIVE_EXPORT_TARGET_VERIFY",
-    "next_action": "Activate fresh operation26 focused browser current v3 CSV/historical v0 XLSX target visibility and trusted wheel/keyboard selection using exact candidate; reconcile before consolidated native Save As. No replay or owner launch.",
+    "next_action": "Inspect the control ref and exact operation26 provider run; reconcile actual terminal browser target evidence before consolidated native Save As. No replay.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -205,89 +205,6 @@
         "anchor": "29-november--owner-approved-be-030-method-and-exact-consolidated-functional-batch-prepared",
         "start_line": 1814,
         "end_line": 1816
-      }
-    },
-    "hybrid_protocol": {
-      "status": "ACTIVE_REPLACEMENTS_HELD_TRANSPORT_SIZE_REFUSAL",
-      "proposal": {
-        "path": "docs/C5_HYBRID_DEVELOPMENT_PROTOCOL_PROPOSED_2026-11-29.md",
-        "blob_sha": "62887c5c7de60277751b3b833dc2d1e337cdb8cc"
-      },
-      "receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "58b47ea754b454c04440c0f8f1a7f214d5d1cbb9",
-        "anchor": "29-november--hdp-mandate-adopted-independent-initial-jobs-bound",
-        "start_line": 1830,
-        "end_line": 1832
-      },
-      "baseline": {
-        "candidate": "85fa1307fc215549c4507245afde187480944560",
-        "tree": "31aa1652b14e676d12822cfcd6c6b5e6323856f4",
-        "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
-        "disposition_blob": "ead89ea0975ca17fed2146989fc6e6b1fd5879ef"
-      },
-      "proposed_scope": {
-        "windows_jobs": 2,
-        "linux_jobs": 2,
-        "windows_minutes_per_job": 44,
-        "linux_minutes_per_job": 45,
-        "total_job_minutes": 178,
-        "gets": 356,
-        "archive_and_conditional_chrome_body_bytes": 915692734,
-        "publisher_response_max_bytes": 262144,
-        "transfer_retries": 0,
-        "technical_replacements_per_profile": 1,
-        "artifact_uploads": 0,
-        "artifact_downloads": 0,
-        "external_storage_bytes": 0,
-        "aggregate_gets": 703,
-        "aggregate_body_bytes": 1680684669,
-        "aggregate_publisher_response_max_bytes": 720896,
-        "expiry_utc": "2026-12-06T08:00:00Z",
-        "early_expiry": "C5 closure, budget exhaustion or owner revocation"
-      },
-      "custody": {
-        "repository_visibility": "PUBLIC_VERIFIED",
-        "cross_job": "HELD_PRIVATE_DESTINATION_AND_RIGHTS_APPROVAL",
-        "same_job": "EXISTING_VERIFIED_SCRATCH_WHEELHOUSE_ONLY"
-      },
-      "implementation": "EXACT_CANDIDATE_PREPARED_PURE_HELPER_3_PASS",
-      "execution": "INITIAL_TERMINAL_FAILURE_RECONCILED_DISARMED",
-      "authority_ref": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c4e83a92b1f32f9e58a0de02b6079e277b6e9461",
-        "anchor": "29-november-2026--owner-adopted-temporary-c5-hdp-01"
-      },
-      "initial": {
-        "status": "TERMINAL_FAILURE_CONSUMED",
-        "run_id": 46244712996,
-        "receipt": {
-          "path": "docs/C5_HDP_INITIAL_RECEIPT_46244712996.json",
-          "blob_sha": "fd4fdeac06c931193da4cebcb61dc1aa27022066"
-        },
-        "archive": {
-          "commit": "d464dcd00c7e70cdc22c1a1e3f98d1d8e92443bc",
-          "path": "CONTINUATION_STATE.json",
-          "blob_sha": "6afc03809753a40654fee5a901527c3506b3f304",
-          "json_pointer": "/task/hybrid_protocol/initial"
-        }
-      },
-      "remaining_after_initial": {
-        "windows_jobs": 1,
-        "linux_jobs": 1,
-        "job_minutes": 89,
-        "gets": 178,
-        "archive_and_conditional_chrome_body_bytes": 457846367,
-        "publisher_response_max_bytes": 131072,
-        "status": "HELD_CONDITIONAL_ONLY"
-      },
-      "replacement_eligibility": "NONE_UNRESOLVED_TRANSPORT_SIZE_IDENTITY",
-      "latest_receipt": {
-        "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
-        "blob_sha": "67119c15bb98054b1a1e3db26a0921bab301b16d",
-        "anchor": "29-november--independent-hdp-run-confirms-both-pillow-delivery-sizes-exceed-pins",
-        "start_line": 1834,
-        "end_line": 1836
       }
     },
     "standard_development": {
@@ -445,55 +362,6 @@
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
     },
-    "granite_preparation": {
-      "status": "PARTIAL_INPUTS_DETACHED_EVALUATOR_PREPARED",
-      "receipt": {
-        "path": "docs/P4_DLA_GRANITE_INPUT_EVALUATOR_PREPARATION_2026-11-30.md",
-        "blob_sha": "9783d2311183496bf46fd120e18e53771f01a76e"
-      },
-      "model": {
-        "publisher": "ibm-granite",
-        "repository": "granite-4.0-h-350m-GGUF",
-        "filename": "granite-4.0-h-350m-Q4_K_M.gguf",
-        "candidate_revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
-        "revision_verified": false,
-        "publisher_sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
-        "bytes": 222662560,
-        "declared_license": "Apache-2.0",
-        "bytes_evidence": {
-          "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
-          "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
-        },
-        "metadata_corroborated": true
-      },
-      "runtime": {
-        "tag": "b10344",
-        "asset_id": 508982136,
-        "bytes": 18406491,
-        "publisher_sha256": "c0cec8825843957cae6620f927eb6eb9f7f4680da3206910932ea9075f91b405",
-        "members_verified": false,
-        "tag_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-        "tag_verified": true,
-        "root_licence": "MIT",
-        "source_architecture": "granitehybrid"
-      },
-      "candidate": {
-        "sha": "49bdd57416754ee2c6670a2b96e0a143ff342523",
-        "tree": "e1e8589e138750d0dbaa435390a42579a0ac70c6",
-        "base": "41a62f1446a514fcc8494b84a9e952617772faa5",
-        "intermediate": "f7f4edba920bd4f6900d61bfb19cd9efee640d65",
-        "prior_stage1": "a35e92936c95cebf33e4062863944c3fd92b6b4f",
-        "blobs": {
-          "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
-          "tests/test_p4_r03_worker_comparison.py": "6a86a89fb7a75e079994bf57075a6dc578b757cf"
-        },
-        "tests": "NOT_EXECUTED",
-        "cli_wired": false,
-        "live_integrated": false
-      },
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
     "runtime_archive_inspection": {
       "status": "BLOCKED_TRANSPORT_DNS_ZERO_BYTES",
       "receipt": {
@@ -528,272 +396,6 @@
       "standalone_notices": 0,
       "member_observations_verified": true,
       "runtime_admitted": false,
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "owner_supplied_granite_pointer": {
-      "status": "EXPECTED_SIZE_AND_HASH_CORROBORATED_OWNER_POINTER",
-      "receipt": {
-        "path": "docs/P4_DLA_GRANITE_OWNER_POINTER_2026-11-30.md",
-        "blob_sha": "c670d564c5f02c6744221eea24450c63a8619cb5"
-      },
-      "bytes": 222662560,
-      "sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
-      "revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
-      "revision_binding_independently_verified": false,
-      "source": "owner-transcribed publisher raw main pointer and file page",
-      "model_body_acquired": false,
-      "model_admitted": false,
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "granite_admission_review": {
-      "status": "PARTIAL_CURRENT_RUNTIME_REDISTRIBUTION_NO_GO",
-      "receipt": {
-        "path": "docs/P4_DLA_GRANITE_CONSOLIDATED_ADMISSION_2026-11-30.md",
-        "blob_sha": "de33d0953375a4bd41ccf5efdd300afe2b052ff7"
-      },
-      "model": {
-        "expected_bytes": 222662560,
-        "sha256": "0a8d6a7373602fadfba274a640ba784b86cc6847f1c67f1b0a90fa2ec266b7fb",
-        "revision_binding_verified": false,
-        "notices_verified": false
-      },
-      "runtime": {
-        "archive_identity_verified": true,
-        "source_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-        "release_workflow_blob": "968d2d4b7e41bbaf8d53c955d53d9a6fd03c6bc8",
-        "upstream_release_run": 31369999815,
-        "upstream_windows_cpu_x64_job": 93505343659,
-        "openmp_origin": "VS2026 Enterprise MSVC 14.51.36231 debug_nonredist/x64/Microsoft.VC145.OpenMP.LLVM",
-        "redistribution": "NO_GO_ON_AVAILABLE_EVIDENCE",
-        "internal_use": "UNRESOLVED",
-        "admitted": false
-      },
-      "alternative": {
-        "status": "PROPOSED_ONLY",
-        "source_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-        "profile": "CPU only; no OpenMP/RPC/dynamic backend; explicit x64 baseline; build inputs and rights not yet bound"
-      },
-      "existing_candidates": [
-        "a35e92936c95cebf33e4062863944c3fd92b6b4f",
-        "49bdd57416754ee2c6670a2b96e0a143ff342523"
-      ],
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "controlled_runtime_build_preparation": {
-      "status": "HELD_SPECIFICATION_PREPARED",
-      "receipt": {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_PREPARATION_2026-11-30.md",
-        "blob_sha": "58d2d6e40223f4b8c6c9667524361f1b0c6eea02"
-      },
-      "proposal": {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
-      },
-      "upstream_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-      "upstream_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
-      "source_overlay": "EXACT_DRAFT_HELD_NOT_ADOPTED",
-      "toolchain": "OBSERVED_23_OF_23_PARTIAL_CLOSURE",
-      "build_host": "STANDARD_PUBLIC_OBSERVED_NOT_ADMITTED",
-      "rights": "UNRESOLVED",
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
-      "additional_cost_target_rand": 0,
-      "new_credit": 0
-    },
-    "loader_toolchain_preparation": {
-      "status": "HELD_OVERLAY_AND_PUBLISHED_TOOLCHAIN_CANDIDATE",
-      "receipt": {
-        "path": "docs/P4_DLA_B10344_LOADER_TOOLCHAIN_PREPARATION_2026-11-30.md",
-        "blob_sha": "3f7e376377689f549b1af6a444b89b0dfb50d9fd"
-      },
-      "proposal": {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "12ae047ad1acd6587db2040ca828824c06379972"
-      },
-      "patch": {
-        "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
-        "blob_sha": "ba7f75534a450071fb4f7398fac7721375878690"
-      },
-      "overlay": {
-        "status": "SOURCE_DRAFT_NOT_APPLIED_OR_COMPILED",
-        "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
-        "git_blob_sha1": "ba7f75534a450071fb4f7398fac7721375878690",
-        "base_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-        "base_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
-        "files": [
-          {
-            "preimage": "e5959467071d583131ecebe462a9b4155cc04f2c",
-            "expected_postimage": "5a9b790737e3d1cd91efda718690e97e5f417852",
-            "upstream_path": "ggml/src/ggml-backend-reg.cpp"
-          },
-          {
-            "preimage": "a65cf009055283d8b0b583326452d66c62908aed",
-            "expected_postimage": "4e8bf4e589b47a4d857df19432de2eb50230ae7a",
-            "upstream_path": "ggml/src/ggml-backend-dl.cpp"
-          }
-        ],
-        "validation": "Exact unique text anchors, nonoverlapping edits, reverse reconstruction and unified hunk reconstruction; no git apply, compiler or tests run. Expected postimage Git object identities computed via connector, not observed applied checkout.",
-        "net_added_lines": 38,
-        "licence": "Upstream MIT, preserve exact upstream copyright/permission notice",
-        "adopted": false,
-        "upstream_repository": "ggml-org/llama.cpp"
-      },
-      "runner": {
-        "status": "PUBLIC_REPOSITORY_STANDARD_COMPUTE_R0_ELIGIBLE_CANDIDATE_ONLY",
-        "repo_public_verified": true,
-        "label": "windows-2025-vs2026",
-        "documentation_commit": "9484dc679c00ab64797889f62b4c72472ee8f9d7",
-        "documentation_blob": "7fc48dec2fe4e48a41f80d21fb3b175b09431158",
-        "image_documented": "20261123.321.1",
-        "os_documented": "10.0.26100 Build 33828",
-        "llvm_documented": "20.1.8",
-        "cmake_documented": "4.5.0",
-        "ninja_documented": "1.13.2",
-        "visual_studio_documented": "18.12.12412.261",
-        "vc_tools_component_documented": "18.12.12405.243",
-        "sdk_package_documented": "10.1.26100.9457",
-        "actual_allocated_image": null,
-        "actual_tool_inventory": null,
-        "exact_applicable_tool_rights": "UNRESOLVED",
-        "network_isolation": "UNRESOLVED",
-        "cost": "Standard public hosted compute free under provider published terms; no larger runner, paid compute, cache, or artifact storage authorised; future cost constraints and output custody must be bound."
-      },
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "toolchain_admission_preparation": {
-      "status": "PARTIAL_BUILD_NO_GO",
-      "receipt": {
-        "path": "docs/P4_DLA_B10344_TOOLCHAIN_ADMISSION_2026-11-30.md",
-        "blob_sha": "0af81e0cdb5acb97d45513de57fb143038b690f7"
-      },
-      "proposal": {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f89e4f3efd4211aa6ac8cadf123f3b3ce34b9fa9",
-        "anchor": "30-november-2026--owner-authorises-consolidated-toolchain-admission-preparation"
-      },
-      "observations": {
-        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
-        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
-      },
-      "source_tree": {
-        "repository": "ggml-org/llama.cpp",
-        "commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
-        "tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
-        "provider_recursive_tree_complete": true,
-        "entries": 3743,
-        "regular_blobs": 3375,
-        "regular_blob_bytes": 168108331,
-        "trees": 368,
-        "special_modes": 0,
-        "casefold_NFC_collisions": 0,
-        "invalid_basic_windows_names": 0,
-        "max_relative_path_characters": 161,
-        "gitmodules_empty": true,
-        "gitattributes_absent": true,
-        "qualification": "Public Git tree metadata only, not locally verified content. Source tree includes tracked vocabulary/fixture GGUF blobs; a later acquisition scope must explicitly account for them, not acquire Granite or silently substitute a partial tree.",
-        "materialisation_candidate": "Exact commit/tree, verify each Git object/path/mode/size and full tree before any overlay; no mutable branch, arbitrary source archive, autocrlf conversion, filters, submodules or hooks; actual transport/byte/time caps, git identity, source custody and exact acquisition authority still required.",
-        "archive_sha256": null
-      },
-      "rights": "NOT_ADMITTED",
-      "offline": "NOT_ESTABLISHED",
-      "custody": "HELD",
-      "overlay": "NOT_ADOPTED_OR_APPLIED",
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "build_route_resolution": {
-      "status": "HOSTED_NO_GO_ON_AVAILABLE_EVIDENCE_LOCAL_CONDITIONAL",
-      "receipt": {
-        "path": "docs/P4_DLA_B10344_BUILD_ROUTE_RESOLUTION_2026-11-30.md",
-        "blob_sha": "25fc0fb7620e8db229ab9b007d0ecd1a15b29931"
-      },
-      "proposal": {
-        "path": "docs/P4_DLA_B10344_CONTROLLED_BUILD_2026-11-30.PROPOSED.json",
-        "blob_sha": "de0642d36a528d61e64215cc3e38babd6fa0e137"
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "c2c31d26359070b0dd5b05be6766ac54a6fe10e0",
-        "anchor": "30-november-2026--owner-authorises-consolidated-build-environment-resolution"
-      },
-      "hosted": "NO_GO_AVAILABLE_EVIDENCE",
-      "local": "EXISTENCE_UNKNOWN_CONDITIONAL",
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "precompiled_runtime_comparison": {
-      "status": "PREFERRED_CANDIDATE_HELD",
-      "receipt": {
-        "path": "docs/P4_DLA_PRECOMPILED_RUNTIME_COMPARISON_2026-11-30.md",
-        "blob_sha": "ef750d69fe48796e949f6b1e92fdd4ec4e4787fb"
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "e139200e993e6db8fa350e3207640059d0e55a0e",
-        "anchor": "30-november-2026--owner-authorises-precompiled-runtime-comparison"
-      },
-      "custom_build": "PARKED_UNCHANGED",
-      "candidate": {
-        "repository": "ggml-org/llama.cpp",
-        "tag": "b12864",
-        "commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
-        "asset_id": 812923316,
-        "name": "llama-b12864-bin-win-cpu-x64.zip",
-        "bytes": 25421270,
-        "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
-        "openmp": "LLVM_22_1_8_SOURCE_PROVENANCE_ONLY",
-        "loader": "DYNAMIC_UNADMITTED",
-        "rights": "UNRESOLVED",
-        "actual_bytes": "NOT_ACQUIRED",
-        "adopted": false
-      },
-      "acquisition": "NOT_AUTHORISED",
-      "execution": "NOT_AUTHORISED",
-      "new_credit": 0
-    },
-    "precompiled_runtime_admission": {
-      "status": "NO_GO_EXISTING_CONTROLS",
-      "receipt": {
-        "path": "docs/P4_DLA_B12864_PRECOMPILED_ADMISSION_2026-11-30.md",
-        "blob_sha": "47d34fa98e66d10b68423bbf8a59f0c8f8a3d22a"
-      },
-      "authority": {
-        "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
-        "blob_sha": "f4809490dab0bf5a362d1ddfa4597a993f195c82",
-        "anchor": "30-november-2026--owner-authorises-b12864-precompiled-admission-preparation"
-      },
-      "candidate": {
-        "repository": "ggml-org/llama.cpp",
-        "tag": "b12864",
-        "commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
-        "asset_id": 812923316,
-        "name": "llama-b12864-bin-win-cpu-x64.zip",
-        "bytes": 25421270,
-        "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
-        "openmp": "LLVM_22_1_8_SOURCE_PROVENANCE_ONLY",
-        "loader": "DYNAMIC_UNADMITTED",
-        "rights": "UNRESOLVED",
-        "actual_bytes": "NOT_ACQUIRED",
-        "adopted": false
-      },
-      "custom_build": "PARKED_UNCHANGED",
-      "source_compatibility": "DOCUMENTED_ONLY",
-      "loader": "UNCONTROLLED_DISCOVERY_REACHABLE",
-      "offline": "INDEPENDENT_ENFORCEMENT_UNESTABLISHED",
-      "settlement": "INDEPENDENT_LISTENER_PROVIDER_UNESTABLISHED",
-      "rights": "NOT_ADMITTED",
-      "acquisition": "NOT_AUTHORISED",
       "execution": "NOT_AUTHORISED",
       "new_credit": 0
     },
@@ -3665,7 +3267,7 @@
       "target_correction": {
         "candidate": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
         "tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
-        "status": "PREPARED_UNISSUED",
+        "status": "ACTIVATION_PREPARED",
         "scope": "Five native scroll directions corrected; focused shared observer and exact version/format target selection; no runtime credit.",
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
@@ -3675,13 +3277,13 @@
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-WINDOWS-25",
-    "state": "RECONCILED",
-    "starting_sha": "e71c7465811778852e74aa8c6d96669f6b767a6c",
-    "source_sha": "75efe9f7283c26028109a1057a7f972f5d9cde05",
-    "expected_control_head": "6ea08986d36b60f2b78ba25af9649536029180cb",
-    "activation_sha": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
-    "scope": "Consolidated native Quality and Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents subdirectory, independent decoded cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
+    "id": "P4-D1-RAPID-EXPORT-TARGET-26",
+    "state": "PREPARED",
+    "starting_sha": "df0d63d9608dd0da39b057656374e4f65a104916",
+    "source_sha": "ca631d43eeb60ada4a7e57c45bffeaf0ca1f7237",
+    "expected_control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
+    "activation_sha": "edee0a549f8665babb5cb0928789bbbef8751199",
+    "scope": "Focused real browser shared observer on v3 Quality after history restore: verify upward trusted scroll to current CSV target, select historical v0 and XLSX with trusted keyboard and observe exact target; no export write or native rebuild",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3694,26 +3296,54 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "completed",
+    "provider_status": "not_issued",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Native owned Save As cancel no destination, current v3 CSV and historical v0 XLSX actual saved files with all cells and released receipt hashes, both normal shutdowns and v3 reopen; original/history unchanged; no formal credit.",
-    "recovery": "No replay. Correct five wrong-direction seeks; focused real browser target witness before native build; owner hold remains.",
-    "run_id": 48757566507,
-    "job_id": 149888826252,
-    "conclusion": "failure",
-    "formal_credit": 0,
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "a3eba927f3fca5e4cb53f43ed8b359cc27b5c9b0"
-    },
-    "prior_operation_archive": {
-      "commit": "bcc87817d5818c7890507ce6bceed6581cf65abd",
-      "path": "CONTINUATION_STATE.json",
-      "blob_sha": "d76085da5dd49ea31b036263332605796d9f3b5b",
-      "json_pointer": "/operation/prior_operation"
+    "expected_evidence": "Actual browser 1028x749 v3 Quality; shared read-only target observation after trusted upward scroll, version 3 CSV and version 0 XLSX selected by keyboard; no export or native credit.",
+    "recovery": "Verify exact activation result before any new run. If failure correct observed cause; no owner-device execution.",
+    "prior_operation": {
+      "id": "P4-D1-RAPID-WINDOWS-25",
+      "state": "RECONCILED",
+      "starting_sha": "e71c7465811778852e74aa8c6d96669f6b767a6c",
+      "source_sha": "75efe9f7283c26028109a1057a7f972f5d9cde05",
+      "expected_control_head": "6ea08986d36b60f2b78ba25af9649536029180cb",
+      "activation_sha": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
+      "scope": "Consolidated native Quality and Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents subdirectory, independent decoded cells and released receipt hashes, original/history and normal close/reopen; no inference or owner-device launch",
+      "authority": {
+        "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+        "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+        "anchor": "10-december-2026--rapid-standing-development-authority"
+      },
+      "authority_ref": {
+        "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+        "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+        "anchor": "10-december-2026--rapid-standing-development-authority"
+      },
+      "reconcile_before_retry": true,
+      "no_replay": true,
+      "provider_status": "completed",
+      "intended_paths": [
+        ".github/workflows/standing-hosted-engineering.yml",
+        "qa/hosted-engineering/request.json"
+      ],
+      "expected_evidence": "Native owned Save As cancel no destination, current v3 CSV and historical v0 XLSX actual saved files with all cells and released receipt hashes, both normal shutdowns and v3 reopen; original/history unchanged; no formal credit.",
+      "recovery": "No replay. Correct five wrong-direction seeks; focused real browser target witness before native build; owner hold remains.",
+      "run_id": 48757566507,
+      "job_id": 149888826252,
+      "conclusion": "failure",
+      "formal_credit": 0,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "a3eba927f3fca5e4cb53f43ed8b359cc27b5c9b0"
+      },
+      "prior_operation_archive": {
+        "commit": "bcc87817d5818c7890507ce6bceed6581cf65abd",
+        "path": "CONTINUATION_STATE.json",
+        "blob_sha": "d76085da5dd49ea31b036263332605796d9f3b5b",
+        "json_pointer": "/operation/prior_operation"
+      }
     }
   },
   "authority": {
@@ -3937,7 +3567,7 @@
       "candidate_tree": "b6eab5a0f10c11a1c6147000bc50ebdf757fd48c",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "e4f4d6d9a81ae01602e4c712c55538de3c90604e",
-      "activation": "PREPARED_UNISSUED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5899,13 +5529,22 @@
       "scope": "Complete byte-preserved previous live state. Recover task.read (95), context.evidence (111), unpublished.detached (166), remaining_risks (45), authority.preparation_only and original operation history on demand. All historical refs retain their original commit/blob/anchor metadata. This snapshot is not an authority grant or proof detached objects will be retained indefinitely; do not delete candidates or owner work."
     },
     "latest_compaction": {
-      "commit": "bcc87817d5818c7890507ce6bceed6581cf65abd",
+      "commit": "df0d63d9608dd0da39b057656374e4f65a104916",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "d76085da5dd49ea31b036263332605796d9f3b5b",
+      "blob_sha": "4549b2362129ac27026fc228ef1c4aa6fbc3e080",
       "archived_fields": [
-        "/operation/prior_operation"
+        "/task/hybrid_protocol",
+        "/task/granite_preparation",
+        "/task/owner_supplied_granite_pointer",
+        "/task/granite_admission_review",
+        "/task/controlled_runtime_build_preparation",
+        "/task/loader_toolchain_preparation",
+        "/task/toolchain_admission_preparation",
+        "/task/build_route_resolution",
+        "/task/precompiled_runtime_comparison",
+        "/task/precompiled_runtime_admission"
       ],
-      "scope": "Immutable parent preserves reconciled historic operation chain and dormant prior preparation records; no authority change, all unpublished work and protected gates retained.",
+      "scope": "Dormant historical preparation records archived byte-for-byte via immutable parent; no authority or unpublished work removed.",
       "prior_compaction_in_snapshot": true
     },
     "phase_accountability": {
