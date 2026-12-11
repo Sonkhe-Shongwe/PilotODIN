@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-PACKAGING-48",
-  "parent_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
-  "previous_snapshot_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
+  "operation_id": "P4-RAPID-PACKAGING-49",
+  "parent_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
+  "previous_snapshot_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
   "state": "PREPARED",
-  "scope": "Operation48 combined static packaging and current Save As source candidate; exact six-path scoped integration, nine source pins, five-minute focused Windows source regression prepared. No product/model launch, production promotion, or formal credit."
+  "scope": "Operation48 pre-job workflow failure reconciled; exact malformed pin guard diagnosed and corrected. Operation49 fresh focused source regression prepared on same combined candidate. No product execution or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -129,7 +129,7 @@
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
   "blocker": "Combined packaging source candidate prepared; focused tests not yet executed, exact rights/production kit/profile and PFC dependencies remain pending.",
   "next_action_kind": "RECONCILE_PACKAGING_SOURCE_TEST",
-  "next_action": "Issue exact prepared operation48 after control HEAD recheck; reconcile focused actual source tests, then rebind same-job production-profile assembly to candidate. No full build before focused pass; no production promotion or model execution.",
+  "next_action": "Issue exact operation49 once; reconcile focused source tests. No replay of operation48, no new build before actual verification.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
+    "blob_sha": "3f2f52ab7b8613e7010f35b53075c9c61896da85"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3912,13 +3912,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-PACKAGING-48",
+  "id": "P4-RAPID-PACKAGING-49",
   "state": "PREPARED",
-  "starting_sha": "727208e6d7e52d437a33613e84614fe44b8fda02",
+  "starting_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
   "source_sha": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc",
-  "expected_control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
-  "prepared_activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
-  "scope": "Operation48 combined static packaging and current Save As source candidate; exact six-path scoped integration, nine source pins, five-minute focused Windows source regression prepared. No product/model launch, production promotion, or formal credit.",
+  "expected_control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+  "prepared_activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
+  "scope": "Operation48 pre-job workflow failure reconciled; exact malformed pin guard diagnosed and corrected. Operation49 fresh focused source regression prepared on same combined candidate. No product execution or formal credit.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3935,13 +3935,21 @@
   "recovery": "Inspect exact control ref and provider run before retry or other activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "021400f38322468830d916dda4ec3fc8363bb1de"
+   "blob_sha": "3f2f52ab7b8613e7010f35b53075c9c61896da85"
   },
   "prior_operation_archive": {
-   "commit": "727208e6d7e52d437a33613e84614fe44b8fda02",
+   "commit": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "d00b8f67d2f96adbff4cf5a62f89c29b6e6d3ee3",
+   "blob_sha": "ba37e9d9067257a9e1f64a9647750218ef9b8568",
    "json_pointer": "/operation"
+  },
+  "prior_failure": {
+   "operation": "P4-RAPID-PACKAGING-48",
+   "activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+   "run_id": 48878493277,
+   "conclusion": "failure",
+   "jobs": 0,
+   "actual": "Malformed workflow pin guard; no runner"
   }
  },
  "authority": {
@@ -4164,7 +4172,7 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
+   "control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4224,10 +4232,10 @@
  "pending_runs": [],
  "pending_operations": [
   {
-   "id": "P4-RAPID-PACKAGING-48",
+   "id": "P4-RAPID-PACKAGING-49",
    "state": "PREPARED",
-   "expected_control_head": "6c79d509665f54107915ad40a787981cfc23bc3a",
-   "activation_sha": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+   "expected_control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+   "activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
    "candidate": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc"
   }
  ],
