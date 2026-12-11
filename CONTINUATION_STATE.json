@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-28",
-    "parent_sha": "2fbef40f1de20edba905ea7819b3352ee00d8940",
-    "previous_snapshot_sha": "2fbef40f1de20edba905ea7819b3352ee00d8940",
-    "state": "PREPARED",
-    "scope": "Write-ahead focused native Save As fixture; exact product detector, product error-display correction and non-sensitive stage markers staged."
+    "parent_sha": "5c767a0476eee284c69e43cc5939402fe53b71af",
+    "previous_snapshot_sha": "5c767a0476eee284c69e43cc5939402fe53b71af",
+    "state": "ISSUED",
+    "scope": "Operation28 exact focused diagnostic activation observed; product instrumentation staged and unverified."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,7 +127,7 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Native export target reached and clicked; Save As dialog not observed, exact failing admission/ownership stage unknown; owner freeze and formal gates remain open.",
+    "blocker": "Focused native Save As detector diagnostic issued; actual dialog/admission failure unknown; staged product error visibility and tracing unverified; owner freeze and formal gates remain open.",
     "next_action_kind": "HOSTED_FOCUSED_NATIVE_EXPORT_DIALOG_RECONCILE",
     "next_action": "Inspect control ref and exact op28 provider run; reconcile actual focused dialog/detector/cancel/normal close results. Product admission tracing and error visibility correction remain unbuilt. No blind replay.",
     "after": [
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "5fe2e05d6b0c1d91c3b8937f6c6fce5590896b81"
+        "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3310,18 +3310,24 @@
       "native_diagnostic": {
         "candidate": "2f7674f9ba60f122533da1f96cefb28d59901d78",
         "tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
-        "status": "ACTIVATION_PREPARED",
+        "status": "ISSUED",
         "activation_sha": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
         "scope": "Focused native common Save As dialog opened by trusted WebView click in existing WinForms fixture; execute exact product ownership/title detector extracted from smoke AST, set filename and cancel with no file, fixed same-PID/title/root-owner/visibility facts and normal owned close. No Tauri product build, engine, model or owner-device launch",
         "product_error_visibility_fix": true,
         "product_stage_markers_prepared": true,
-        "product_runtime_verified": false
+        "product_runtime_verified": false,
+        "run_id": 48771111008,
+        "job_id": 149935181708,
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
+        }
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-28",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "2fbef40f1de20edba905ea7819b3352ee00d8940",
     "source_sha": "2f7674f9ba60f122533da1f96cefb28d59901d78",
     "expected_control_head": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
@@ -3339,7 +3345,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3387,6 +3393,12 @@
         "blob_sha": "81d16e253bb0fae16aeec92489498241741ee108",
         "json_pointer": "/operation/prior_operation"
       }
+    },
+    "run_id": 48771111008,
+    "job_id": 149935181708,
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
     }
   },
   "authority": {
@@ -3609,8 +3621,8 @@
       "candidate_sha": "2f7674f9ba60f122533da1f96cefb28d59901d78",
       "candidate_tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
-      "activation": "PREPARED",
+      "control_head": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3628,7 +3640,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48771111008,
+      "job_id": 149935181708,
+      "sha": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
+      "status": "in_progress",
+      "scope": "Focused native common Save As dialog opened by trusted WebView click in existing WinForms fixture; execute exact product ownership/title detector extracted from smoke AST, set filename and cancel with no file, fixed same-PID/title/root-owner/visibility facts and normal owned close. No Tauri product build, engine, model or owner-device launch",
+      "operation_id": "P4-D1-RAPID-WINDOWS-28"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
