@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT.parent/'hosted-engineering'/'pillow-corrected'))
 from diagnostic_runner import run_command
 from cleanup_owned import remove_owned_builder_tree
+from assembly_controller import ANALYTICS_FRONTEND_PROJECTION
 OP='P4-D1-STATIC-ASSEMBLY-01'
 
 def need(ok,reason):
@@ -134,7 +135,7 @@ def build_for_assembly():
         for path,sha in plan['source_pins'].items():
             need(run([git,'hash-object','--no-filters','--',path],product).strip()==sha,'SOURCE_PIN')
         # Exact ordinary correction projected after baseline pin admission.
-        projection={"frontend/src/main.tsx":["2586c24eaadf028d09978c4f98779bea31f448e6","b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"],"frontend/src/UnifiedShell.tsx":["73766da6f829e8242b3299e9b4d21ea98d212881","e2a07b934a37ebb6c13509cb52e6f156f75ee895"],"frontend/src/nativeCloseConsent.ts":["a7b067d7251f8452d9ac3c29f54247c5ed41efe2","c8f79a97a6b2fc61410d8d12da7a4544f82aa2c8"],"frontend/src-tauri/src/lib.rs":["fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d","aa371ecd04b58d8d398bac637e416e16c00a1a91"],"frontend/src/QualityWorkspace.tsx":["d471c83cd69a2106e5f7d22f05bd3ce828026fb1","82ca2a53f4eb5743b17c9f1000841c6c1fee0407"],"frontend/tests/p1-native-close-consent.test.cjs":["546cdad68e6f0d17a9644f0cd407d4a580eb45b9","6cd40602107e547cccf5e2d899d7ece018a97aa8"]}
+        projection=ANALYTICS_FRONTEND_PROJECTION
         for rel,(before,after) in projection.items():
             src=ROOT.parents[1]/rel
             dst=product/rel

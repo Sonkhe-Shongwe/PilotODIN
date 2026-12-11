@@ -13,7 +13,8 @@ import time
 import tomllib
 
 from assembly_controller import (BASELINE, OP, ComponentRunner, assemble,
-                                 copy_exact, git_blob, identity, require)
+                                 copy_exact, git_blob, identity, require,
+                                 ANALYTICS_FRONTEND_PROJECTION)
 
 MODEL_REV = "daeb8e2d528a760970442092f6bf1e55c3b659eb"
 MODEL_REPO = "ggml-org/Qwen3-1.7B-GGUF"
@@ -392,7 +393,20 @@ class Binding:
         # Do not delete profiles or foreign data. Provider owns runner teardown.
         emit("RESULT", **result, scratch="disposable runner; no output transfer", formal_credit=0)
 
+def responsiveness_source_preflight(root):
+    """Fail on candidate source drift before acquiring or building components."""
+    for relative, (_, after) in ANALYTICS_FRONTEND_PROJECTION.items():
+        require(git_blob(root/relative)==after, "ANALYTICS_FRONTEND_PIN")
+    require(git_blob(root/"backend/dataset_publication.py")=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
+            "ENGINE_CORRECTION_PIN")
+    require(git_blob(root/"frontend/src-tauri/Cargo.lock")==LOCK, "CARGO_LOCK_PIN")
+    require(git_blob(root/"frontend/src-tauri/src/storage_boundary.rs")=="1401a1fec16841f52a6a549b5395aedfb1c8a8e5",
+            "STORAGE_BOUNDARY_PIN")
+    emit("ANALYTICS_SOURCE_PREFLIGHT_PASS", frontend=len(ANALYTICS_FRONTEND_PROJECTION),
+         engine=True, lock=True, storage=True)
+
 def responsiveness():
+    responsiveness_source_preflight(ROOT)
     from assembly_handoff import verify_engine, verify_frontend
     runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
     b = Binding(ROOT, runner)
@@ -409,10 +423,10 @@ def responsiveness():
     crate = product/"frontend/src-tauri"
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
-    require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="832691d75bc13d9ec460f42b94ba1290f6ceebcb","CLOSE_CORRECTION_SOURCE")
+    before, after = ANALYTICS_FRONTEND_PROJECTION["frontend/src-tauri/src/lib.rs"]
+    require(git_blob(rust)==before and git_blob(fixed)==after,"CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="832691d75bc13d9ec460f42b94ba1290f6ceebcb","CLOSE_CORRECTION_PROJECTION")
+    require(git_blob(rust)==after,"CLOSE_CORRECTION_PROJECTION")
     # Corrected shell/frontend and Windows dataset-publication engine.
     profile = b.work/"app-profile"
     profile.mkdir()
