@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-HYBRID-LOCAL-02",
-  "parent_sha": "591ff189eac2c03c76938080b57a6bd171bfbf96",
-  "previous_snapshot_sha": "591ff189eac2c03c76938080b57a6bd171bfbf96",
+  "operation_id": "P4-D1-RAPID-HYBRID-FRONTEND-01",
+  "parent_sha": "d5134ea2456bda52100952193a5b4c712e246122",
+  "previous_snapshot_sha": "d5134ea2456bda52100952193a5b4c712e246122",
   "state": "PREPARED",
-  "scope": "Local01 actual partial compatibility reconciled; corrected engine/npm-only follow-up prepared."
+  "scope": "Local02 engine/npm reuse passed; selective exact candidate frontend-only build prepared."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Source preflight and Cargo offline resolution passed; engine recipe comparison corrected and npm worktree canonical comparison corrected; two local results pending; owner freeze hold unchanged.",
-  "next_action_kind": "OWNER_LOCAL_HYBRID_REUSE_REMAINING",
-  "next_action": "Owner invokes corrected engine/npm-only --remaining diagnostic once; reconcile actual results; then selective frontend integration, no native relaunch or long build.",
+  "blocker": "Local development reuse ready; exact changed frontend output not yet built; native-004 hold remains.",
+  "next_action_kind": "OWNER_LOCAL_HYBRID_FRONTEND_BUILD",
+  "next_action": "Owner chooses to invoke isolated --candidate frontend-only build once after guarded fast-forward; reconcile actual build result and manifest; native hold unchanged.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "9825afb81bda2323837b85acb1625fccc6ce0a94"
+    "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3427,18 +3427,19 @@
     "scope": "read-only exact Git source comparisons and provisional route; no automatic reuse or execution"
    },
    "retained": {
-    "frontend": "SOURCE_CHANGED",
-    "engine": "ARTIFACT_IDENTITY_PASS_RECIPE_CORRECTION_PENDING",
+    "frontend": "SOURCE_CHANGED_SELECTIVE_BUILD_PREPARED",
+    "engine": "DEV_REUSE_CANDIDATE_OWNER_REPORTED",
     "cargo": "LOCKED_OFFLINE_METADATA_READY_OWNER_REPORTED",
-    "npm": "WORKTREE_PIN_BLOCKED_CORRECTED_FOLLOWUP_PENDING",
-    "compatibility_verified": false
+    "npm": "INSTALLED_DEV_METADATA_READY_OWNER_REPORTED",
+    "compatibility_verified": true,
+    "scope": "Development engine identity/recipe and installed metadata plus offline resolution only; not native integration or release qualification."
    },
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "9825afb81bda2323837b85acb1625fccc6ce0a94"
+    "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
    },
    "local_reuse": {
-    "status": "PREPARED_ENGINE_NPM_FOLLOWUP",
+    "status": "RECONCILED_DEVELOPMENT_REUSE",
     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
     "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
     "tool": {
@@ -3454,7 +3455,7 @@
     "scope": "Owner-invoked engine and npm only focused reuse follow-up; existing retained receipt/hash, candidate backend/contracts and live recipe, exact text checkout and installed metadata; no build or launch",
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "9825afb81bda2323837b85acb1625fccc6ce0a94"
+     "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
     },
     "scope_mode": "ENGINE_NPM_ONLY",
     "prior_result": {
@@ -3482,85 +3483,112 @@
       3
      ],
      "scope": "portable helper reproduction and synthetic Git fixture, not actual Windows invocation"
+    },
+    "actual": {
+     "scope": "LOCAL_HYBRID_REUSE_DIAGNOSTIC",
+     "sourceHead": "d5134ea2456bda52100952193a5b4c712e246122",
+     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+     "nativeBuild": false,
+     "nativeLaunch": false,
+     "releaseQualified": false,
+     "formalCredit": 0,
+     "priorChecksNotRepeated": true,
+     "engine": "DEV_REUSE_CANDIDATE",
+     "npm": "INSTALLED_DEV_METADATA_READY",
+     "frontend": "REBUILD_OR_REQUALIFY",
+     "status": "COMPLETE"
+    }
+   },
+   "frontend_build": {
+    "status": "PREPARED",
+    "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "tool": {
+     "path": "tools/rapid_local_frontend_build.py",
+     "blob_sha": "7f82db09fd34fd1c81b7db925189a0464873252e"
+    },
+    "operation_id": "P4-D1-RAPID-HYBRID-FRONTEND-01",
+    "scope": "Owner-invoked isolated candidate frontend-only build using copied existing locked npm packages, exact source archive, metadata/TS/Vite and retained manifest; no engine rebuild, native compile/launch, install or publication",
+    "source_files": 272,
+    "source_bytes": 2116784,
+    "portable_fixture_assertions": [
+     7,
+     7
+    ],
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
     }
    }
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-HYBRID-LOCAL-02",
+  "id": "P4-D1-RAPID-HYBRID-FRONTEND-01",
   "state": "PREPARED",
-  "starting_sha": "591ff189eac2c03c76938080b57a6bd171bfbf96",
+  "starting_sha": "d5134ea2456bda52100952193a5b4c712e246122",
   "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-  "scope": "Owner-invoked engine and npm only focused reuse follow-up; existing retained receipt/hash, candidate backend/contracts and live recipe, exact text checkout and installed metadata; no build or launch",
+  "scope": "Owner-invoked isolated candidate frontend-only build using copied existing locked npm packages, exact source archive, metadata/TS/Vite and retained manifest; no engine rebuild, native compile/launch, install or publication",
   "authority_ref": {
    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
    "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
    "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
   },
-  "owner_instruction": "Continue authorised reuse diagnostic after returned local screenshot",
+  "owner_instruction": "Prepared next scoped local development step after successful reuse screenshot; owner chooses invocation.",
   "intended_paths": [
-   ".pilotodin-local/diagnostics/hybrid-reuse-NNN"
+   ".pilotodin-local/desktop/frontend-NNN"
   ],
-  "expected_evidence": "Bounded LOCAL_HYBRID_REUSE_DIAGNOSTIC JSON engine and npm, priorChecksNotRepeated true; no native execution.",
-  "recovery": "Reconcile actual result before further work; no repeated successful sourcePreflight/Cargo or full build; preserve retained files.",
+  "expected_evidence": "LOCAL_CANDIDATE_FRONTEND_BUILD_ONLY summary, candidate source identity, dependency metadata, TypeScript and Vite results, exact retained output manifest and unchanged tracked source.",
+  "recovery": "Reconcile actual build receipt or first failure; preserve artifacts, no blind retries, native-004 hold unchanged.",
   "reconcile_before_retry": true,
   "no_replay": true,
   "provider_status": "not_issued",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "9825afb81bda2323837b85acb1625fccc6ce0a94"
+   "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
   },
   "prior_operation": {
-   "id": "P4-D1-RAPID-HYBRID-LOCAL-01",
+   "id": "P4-D1-RAPID-HYBRID-LOCAL-02",
    "state": "RECONCILED",
-   "starting_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
+   "starting_sha": "591ff189eac2c03c76938080b57a6bd171bfbf96",
    "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
-   "scope": "Owner-invoked local hybrid reuse diagnostic only: exact candidate source import/preflight, existing retained engine SHA256, npm installed metadata, offline pinned Cargo metadata; no compilation, app launch, acquisition, installation or publication",
+   "scope": "Owner-invoked engine and npm only focused reuse follow-up; existing retained receipt/hash, candidate backend/contracts and live recipe, exact text checkout and installed metadata; no build or launch",
    "authority_ref": {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
     "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
     "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
    },
-   "owner_instruction": "lets do that",
+   "owner_instruction": "Continue authorised reuse diagnostic after returned local screenshot",
    "intended_paths": [
     ".pilotodin-local/diagnostics/hybrid-reuse-NNN"
    ],
-   "expected_evidence": "Bounded LOCAL_HYBRID_REUSE_DIAGNOSTIC JSON with sourcePreflight, engine, npm, cargo, frontend; no native launch/build or release claim.",
-   "recovery": "Do not replay if interrupted. Reconcile returned compact summary or actual failure; preserve private logs and retained artifacts. No native relaunch or hosted full build.",
+   "expected_evidence": "Bounded LOCAL_HYBRID_REUSE_DIAGNOSTIC JSON engine and npm, priorChecksNotRepeated true; no native execution.",
+   "recovery": "Reconcile actual result before further work; no repeated successful sourcePreflight/Cargo or full build; preserve retained files.",
    "reconcile_before_retry": true,
    "no_replay": true,
    "provider_status": "owner_reported_completed",
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "9825afb81bda2323837b85acb1625fccc6ce0a94"
+    "blob_sha": "346185a8eafe26ee49108c6c916d92e381c7910a"
    },
-   "pre_invocation_failure": {
-    "status": "OWNER_SCREENSHOT_LAUNCHER_NO_RUNTIME",
-    "diagnostic_started": false,
-    "checkpoint": "77c6be1b2f471bc6ecddfc1bf7dd9c8fe1363334",
-    "correction": "Use existing verified Python >=3.11 project venv; no install."
-   },
-   "conclusion": "partial_compatibility",
+   "conclusion": "development_reuse_ready",
    "formal_credit": 0,
    "actual": {
     "scope": "LOCAL_HYBRID_REUSE_DIAGNOSTIC",
-    "sourceHead": "591ff189eac2c03c76938080b57a6bd171bfbf96",
+    "sourceHead": "d5134ea2456bda52100952193a5b4c712e246122",
     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
     "nativeBuild": false,
     "nativeLaunch": false,
     "releaseQualified": false,
     "formalCredit": 0,
-    "sourcePreflight": "EXACT_MODULE_IMPORT_AND_PREFLIGHT_PASS",
-    "engine": "RECIPE_OR_SOURCE_REVIEW_REQUIRED",
-    "npm": "BLOCKED_NPM_WORKTREE_PIN",
-    "cargo": "LOCKED_OFFLINE_METADATA_READY",
+    "priorChecksNotRepeated": true,
+    "engine": "DEV_REUSE_CANDIDATE",
+    "npm": "INSTALLED_DEV_METADATA_READY",
     "frontend": "REBUILD_OR_REQUALIFY",
     "status": "COMPLETE"
    },
    "prior_operation_archive": {
-    "commit": "591ff189eac2c03c76938080b57a6bd171bfbf96",
+    "commit": "d5134ea2456bda52100952193a5b4c712e246122",
     "path": "CONTINUATION_STATE.json",
-    "blob_sha": "a239f3dc4b9e18f280bae7796590442ba9c3dd9f",
+    "blob_sha": "136f3ad237d5253b95e2662a8270f1598479fe5b",
     "json_pointer": "/operation/prior_operation"
    }
   }
