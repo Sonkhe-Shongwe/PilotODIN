@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "canonical_metadata_rejects_mismatched_filename_and_bounds": true,
+    "publication_locked_subset": true,
+    "publication_pinned_toolchain": true,
+    "publication_source_identity": true,
+    "python_hmac_vector_and_tampering": true,
+    "rejects_duplicate_and_noncanonical_headers": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 7514,
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/receipt-001",
+  "schema": 1,
+  "scope": "LOCAL_NATIVE_DATASET_RECEIPT_TESTS",
+  "sourceHead": "744a76983be8b2d92657abff233b6a5f7a1b2887",
+  "status": "PASS"
+}
