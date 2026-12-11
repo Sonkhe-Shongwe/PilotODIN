@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-35",
-  "parent_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
-  "previous_snapshot_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
-  "state": "PREPARED",
-  "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Actual native smoke on the exact candidate after operation34 focused pass. No owner device, inference, installer or artifact transfer."
+  "parent_sha": "7e9b6c7777803469be6e228f899ab5e8d1b01ba6",
+  "previous_snapshot_sha": "7e9b6c7777803469be6e228f899ab5e8d1b01ba6",
+  "state": "ISSUED",
+  "scope": "Operation35 issued and provider observed in progress, runner setup passed. Final integrated native custody and reopen outcome pending. Operation34 focused close fixture passed 3/3."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "fc5ba063fe7afa5ae927c39dbb4a8662c4811c34",
+    "blob_sha": "eac37c8e47e5d5bc69ffd20c2597e2f883512fb7",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -128,8 +128,8 @@
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
   "blocker": "Operation33 native CSV/XLSX file and notice observed; final close witness failed, independent final custody and reopen not reached. Native-004 owner-local relaunch remains held.",
-  "next_action_kind": "ISSUE_CONSOLIDATED_NATIVE_CUSTODY_VERIFICATION",
-  "next_action": "Issue operation35 exact prepared activation once under standing authority; reconcile actual run and logs before any new activation.",
+  "next_action_kind": "RECONCILE_CONSOLIDATED_NATIVE_CUSTODY_VERIFICATION",
+  "next_action": "Reconcile exact operation35 run 48860457177 job 150249653149, inspect actual integrated native build, shutdown/reopen, independent audit and settlement logs; no new activation or replay while pending.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "fc5ba063fe7afa5ae927c39dbb4a8662c4811c34",
+    "blob_sha": "eac37c8e47e5d5bc69ffd20c2597e2f883512fb7",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
+    "blob_sha": "d24caf28eae1711bccb598a076a56fc7a39c0657"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3482,7 +3482,7 @@
     }
    },
    "consolidated_custody": {
-    "status": "PREPARED",
+    "status": "ISSUED_PROVIDER_OBSERVED",
     "operation_id": "P4-D1-RAPID-WINDOWS-35",
     "activation": "738b12e4545bd6b67838403d2c78a78b0e188050",
     "expected_control": "7862893297627364d9ea822f2e66189d923c0925",
@@ -3490,9 +3490,12 @@
     "request_blob": "879a6a1c9d456759fe43603617bf59dc3b8b2a7a",
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
+     "blob_sha": "d24caf28eae1711bccb598a076a56fc7a39c0657"
     },
-    "formal_credit": 0
+    "formal_credit": 0,
+    "run_id": 48860457177,
+    "job_id": 150249653149,
+    "provider_status": "in_progress"
    }
   },
   "hybrid": {
@@ -3664,7 +3667,7 @@
  },
  "operation": {
   "id": "P4-D1-RAPID-WINDOWS-35",
-  "state": "PREPARED",
+  "state": "ISSUED",
   "starting_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
   "source_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
   "expected_control_head": "7862893297627364d9ea822f2e66189d923c0925",
@@ -3677,7 +3680,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "in_progress",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3686,14 +3689,17 @@
   "recovery": "Reconcile exact activation/run/jobs before new activation; no owner-local launch or replay.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "cc922201d3ae5488f0757ddbf68b361beda07f65"
+   "blob_sha": "d24caf28eae1711bccb598a076a56fc7a39c0657"
   },
   "prior_operation_archive": {
    "commit": "92442566d374061ee7b0a3236d41d35015f7ef8e",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "3d532ec910f9236f5deb74b9d2acce0883ed54a3",
    "json_pointer": "/operation"
-  }
+  },
+  "activation_sha": "738b12e4545bd6b67838403d2c78a78b0e188050",
+  "run_id": 48860457177,
+  "job_id": 150249653149
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3915,8 +3921,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "7862893297627364d9ea822f2e66189d923c0925",
-   "activation": "PREPARED",
+   "control_head": "738b12e4545bd6b67838403d2c78a78b0e188050",
+   "activation": "ISSUED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -3950,7 +3956,20 @@
    }
   }
  },
- "pending_runs": [],
+ "pending_runs": [
+  {
+   "operation_id": "P4-D1-RAPID-WINDOWS-35",
+   "run_id": 48860457177,
+   "job_id": 150249653149,
+   "activation_sha": "738b12e4545bd6b67838403d2c78a78b0e188050",
+   "source_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
+   "status": "IN_PROGRESS",
+   "run_attempt": 1,
+   "reconcile_before_retry": true,
+   "sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
+   "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Actual native smoke on the exact candidate after operation34 focused pass. No owner device, inference, installer or artifact transfer."
+  }
+ ],
  "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
