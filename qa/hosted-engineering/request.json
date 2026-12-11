@@ -1,12 +1,14 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CACHE-38",
-  "mode": "synthetic-cache-save",
-  "before": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
-  "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
+  "operation": "P4-RAPID-CACHE-39",
+  "mode": "synthetic-cache-restore",
+  "before": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
+  "producer_run": 48869852041,
+  "cache_id": 11989287220,
   "cache_key": "rapid-pilot-v1-05808d4-win-x64-synthetic-002",
-  "internal_budget_bytes": 8589934592,
-  "max_reserved_bytes": 1048576,
-  "settings_evidence": "Owner screenshots 11 December 2026 20:10-20:11Z: 10 GiB eviction, Actions USD0 usage blocked; live API limit unavailable (403); independent live usage/inventory/active-run checks remain required.",
-  "timeout_minutes": 5
+  "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
+  "expected_sha256": "cacd40784a6d6d6b2cc8a69fbf7806b870df639fe47d135a83056ccd61cbb13b",
+  "expected_bytes": 5376,
+  "timeout_minutes": 5,
+  "scope": "Exact cross-run synthetic restore, independently compare bytes, no save, build, application, model or owner data."
 }
