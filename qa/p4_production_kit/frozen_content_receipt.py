@@ -1,0 +1,180 @@
+"""Same-job, read-only PyInstaller contents and conservative notice assembly.
+
+No extraction to executable paths, code execution from the archive, rights
+approval, or product mutation. The private QA bundle is not a release kit.
+"""
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import tempfile
+import zipfile
+
+NATIVE={".dll",".pyd",".exe",".lib",".a",".so"}
+FONT={".ttf",".otf",".ttc",".pfb",".pfa",".afm",".woff",".woff2"}
+PIN="4025791b808b124ad788d3619a841a18082ff609"
+
+def need(ok, code):
+    if not ok:
+        raise ValueError(code)
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+def info(b):
+    return {"bytes":len(b),"sha256":digest(b)}
+
+def blob(b):
+    return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+
+def path_name(value):
+    need(isinstance(value,str) and 0<len(value)<=1024,"MEMBER_NAME")
+    name=value.replace("\\","/")
+    p=PurePosixPath(name)
+    need(not p.is_absolute() and all(x not in ("",".","..") and ":" not in x for x in name.split("/")),"MEMBER_PATH")
+    return name
+
+def file_info(p):
+    need(p.is_file() and not p.is_symlink() and p.stat().st_size<=256*1024**2,"FILE_SCOPE")
+    with p.open("rb") as f:
+        return {"bytes":p.stat().st_size,"sha256":hashlib.file_digest(f,"sha256").hexdigest()}
+
+def write_new(path, body):
+    with path.open("xb") as f:
+        f.write(body)
+    need(file_info(path)==info(body),"COPY_IDENTITY")
+
+def add_notice(out, package, path, data):
+    need(re.fullmatch("[a-z0-9_.-]+",package) and 0<len(data)<=4*1024**2,"NOTICE_SCOPE")
+    path=path_name(path)
+    name=package+"--"+digest(path.encode())[:20]+".txt"
+    write_new(out/name,data)
+    return {"package":package,"source_path":path,"file":name,**info(data)}
+
+def read_wheel(path, expected, rows, out, asset_index, notices, package):
+    need(file_info(path)==expected,"WHEEL_IDENTITY")
+    with zipfile.ZipFile(path) as z:
+        entries=z.infolist()
+        need(len(entries)<=30000 and sum(x.file_size for x in entries)<=512*1024**2,"WHEEL_BOUND")
+        names={path_name(x.filename.rstrip("/")):x for x in entries}
+        need(len(names)==len(entries),"WHEEL_DUPLICATE")
+        for n in rows:
+            p=n["path"]; entry=names[p]
+            need(0<entry.file_size<=4*1024**2,"NOTICE_BOUND")
+            b=z.read(entry)
+            need(info(b)=={k:n[k] for k in ("bytes","sha256")},"NOTICE_IDENTITY")
+            notices.append(add_notice(out,package,p,b))
+        for n,e in names.items():
+            if not e.is_dir() and PurePosixPath(n).suffix.lower() in NATIVE|FONT:
+                need(e.file_size<=128*1024**2,"WHEEL_ASSET_BOUND")
+                data=z.read(e)
+                asset_index.setdefault(digest(data),[]).append(package+"/"+n)
+
+def inspect(reader, asset_index, host_index):
+    toc=[]; assets=[]; module_count=0; seen=set()
+    need(0<len(reader.toc)<=30000,"CARCHIVE_BOUND")
+    for raw,entry in sorted(reader.toc.items()):
+        name=path_name(raw)
+        need(name.casefold() not in seen,"CARCHIVE_DUPLICATE")
+        seen.add(name.casefold())
+        offset,compressed,size,flag,kind=entry
+        need(isinstance(size,int) and 0<=size<=256*1024**2,"CARCHIVE_SIZE")
+        toc.append({"path":name,"type":kind,"bytes":size})
+        if kind=="z":
+            # Only read embedded table of contents; never unmarshal a code entry.
+            pyz=reader.open_embedded_archive(raw)
+            module_count+=len(pyz.toc)
+        ext=PurePosixPath(name).suffix.lower()
+        if kind=="b" or ext in NATIVE|FONT:
+            body=reader.extract(raw)
+            need(isinstance(body,bytes) and len(body)==size,"CARCHIVE_ASSET_SIZE")
+            row={"path":name,"type":kind,**info(body)}
+            row["wheel_matches"]=asset_index.get(row["sha256"],[])
+            row["host_matches"]=host_index.get(row["sha256"],[])
+            row["classification"]="WHEEL_MATCH" if row["wheel_matches"] else ("HOST_MATCH" if row["host_matches"] else "UNATTRIBUTED")
+            assets.append(row)
+    return {"toc":toc,"assets":assets,"pyz_module_count":module_count}
+
+def self_test():
+    class Reader:
+        toc={"example.dll":(0,3,3,0,"b"),"fonts/demo.ttf":(3,4,4,0,"x"),"PYZ.pyz":(7,1,1,0,"z")}
+        def extract(self,name):
+            return {"example.dll":b"dll","fonts/demo.ttf":b"font"}[name]
+        def open_embedded_archive(self,name):
+            return type("PYZ",(),{"toc":{"example":0}})()
+    v=inspect(Reader(),{digest(b"dll"):["example/example.dll"]},{})
+    need(len(v["assets"])==2 and v["assets"][0]["classification"]=="WHEEL_MATCH" and v["assets"][1]["classification"]=="UNATTRIBUTED" and v["pyz_module_count"]==1,"FIXTURE_CLASSIFICATION")
+    class Bad(Reader):
+        toc={"../escape.dll":(0,3,3,0,"b")}
+    try:
+        inspect(Bad(),{}, {})
+    except ValueError as e:
+        need(str(e)=="MEMBER_PATH","FIXTURE_REFUSAL")
+    else:
+        raise ValueError("FIXTURE_TRAVERSAL")
+    with tempfile.TemporaryDirectory() as folder:
+        p=Path(folder); row=add_notice(p,"demo","demo/LICENSE",b"notice")
+        need(file_info(p/row["file"])==info(b"notice"),"FIXTURE_NOTICE")
+    print("FROZEN_CONTENT_FIXTURE_PASS",flush=True)
+
+def capture(engine, archives, pillow, receipt_path, out):
+    from PyInstaller.archive.readers import CArchiveReader
+    from importlib.metadata import version
+    need(version("pyinstaller")=="6.22.3","FREEZER_VERSION")
+    raw=receipt_path.read_bytes()
+    need(blob(raw)==PIN,"RIGHTS_RECEIPT_PIN")
+    prior=json.loads(raw)
+    need(len(prior["rows"])==42 and prior["summary"]["notice_matches"]==92,"RIGHTS_RECEIPT_SCOPE")
+    out.mkdir()
+    index={}; notices=[]
+    for row in prior["rows"]:
+        p=archives/row["archive"]["path"]
+        expected={k:row["archive"][k] for k in ("bytes","sha256")}
+        read_wheel(p,expected,row["notice_files"]+row["additional_notice_candidates"],out,index,notices,row["name"])
+    # Current Pillow wheel is locally produced; bind actual same-job identity.
+    p=Path(pillow["path"])
+    expected={k:pillow[k] for k in ("bytes","sha256")}
+    need(file_info(p)==expected,"PILLOW_IDENTITY")
+    with zipfile.ZipFile(p) as z:
+        names=[n for n in z.namelist() if n.endswith(".dist-info/licenses/LICENSE")]
+        need(len(names)==1 and z.getinfo(names[0]).file_size<=4*1024**2,"PILLOW_NOTICE")
+        b=z.read(names[0]);need(b"===== fribidi =====" in b and b"===== freetype =====" in b,"PILLOW_NATIVE_NOTICES")
+        rows=[{"path":names[0],**info(b)}]
+    read_wheel(p,expected,rows,out,index,notices,"pillow")
+    host_index={}
+    base=Path(sys.base_prefix)
+    for folder in (base,base/"DLLs"):
+        if folder.is_dir():
+            for p in sorted(folder.iterdir()):
+                if p.is_file() and p.suffix.lower() in NATIVE:
+                    host_index.setdefault(file_info(p)["sha256"],[]).append(p.relative_to(base).as_posix())
+    license_file=base/"LICENSE.txt"
+    if license_file.is_file():
+        notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
+    before=file_info(engine)
+    reader=CArchiveReader(str(engine))
+    observed=inspect(reader,index,host_index)
+    need(file_info(engine)==before,"ENGINE_DRIFT")
+    report={"engine":before,"contents":observed,"notices":notices,
+            "scope":"Private same-job QA evidence; conservative wheel notices, actual CArchive asset hashes; no release or redistribution admission",
+            "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
+    write_new(out/"inventory.json",(json.dumps(report,sort_keys=True,indent=1)+"\n").encode())
+    assets=observed["assets"]
+    summary={"engine":before,"toc_entries":len(observed["toc"]),"pyz_modules":observed["pyz_module_count"],
+             "assets":len(assets),"fonts":sum(PurePosixPath(x["path"]).suffix.lower() in FONT for x in assets),
+             "wheel_matches":sum(x["classification"]=="WHEEL_MATCH" for x in assets),
+             "host_matches":sum(x["classification"]=="HOST_MATCH" for x in assets),
+             "unattributed":sum(x["classification"]=="UNATTRIBUTED" for x in assets),
+             "unattributed_names":[x["path"] for x in assets if x["classification"]=="UNATTRIBUTED"][:40],
+             "notice_files":len(notices),"inventory":file_info(out/"inventory.json"),
+             "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
+    print(json.dumps(summary,sort_keys=True),flush=True)
+
+if __name__=="__main__":
+    if sys.argv[1:]==["--self-test"]:
+        self_test()
+    else:
+        need(len(sys.argv)==6,"ARGUMENTS")
+        capture(Path(sys.argv[1]),Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]),Path(sys.argv[5]))

@@ -319,7 +319,9 @@ class Binding:
         emit("MODEL_CUSTODY", model=MODEL, revision=MODEL_REV, license="Apache-2.0", inference=False)
 
     def engine(self):
-        return self.components.engine()
+        result = self.components.engine()
+        emit("FROZEN_CONTENT", **result["rights"])
+        return result
 
     def frontend(self):
         return self.components.frontend()

@@ -86,5 +86,13 @@ def consume(plan, records, build_receipt, inspection_output, kit, source, work, 
     font = json.loads(run([python, "-I", "-B", source / "tools/p2_pdf_release_bundle_preflight.py"], cwd=work, seconds=60))
     run(freeze_args(python, source, work, font), cwd=work, seconds=900, native=True)
     engine = work / "dist/pilotodin-engine.exe"
+    script = Path(__file__).resolve().with_name("frozen_content_receipt.py")
+    receipt = script.with_name("python_rights_inventory_48892540616.json")
+    actual_pillow = {**pillow, "path": str(wheel_root / pillow["filename"])}
+    captured = run([python, "-I", "-B", script, engine, archives, json.dumps(actual_pillow),
+                    receipt, work / "rights-evidence"], cwd=work, seconds=180)
+    rights = json.loads(captured)
+    need(rights["engine"] == {k: artifact_identity(engine)[k] for k in ("bytes", "sha256")}
+         and rights["redistribution_admitted"] is False, "FROZEN_RIGHTS_IDENTITY")
     return {"graph": graph, "pillow": pillow, "pdf": json.loads(smoke), "engine": artifact_identity(engine),
-            "scope": "FROZEN_ENGINE_BUILD_ONLY_NOT_LAUNCHED"}
+            "scope": "FROZEN_ENGINE_BUILD_ONLY_NOT_LAUNCHED", "rights": rights}
