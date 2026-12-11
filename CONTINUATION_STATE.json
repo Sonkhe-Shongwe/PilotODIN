@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-29",
-    "parent_sha": "b8caeb771afc6c45e68fdc0e43a728b37d86264d",
-    "previous_snapshot_sha": "b8caeb771afc6c45e68fdc0e43a728b37d86264d",
-    "state": "PREPARED",
-    "scope": "Write-ahead instrumented native Save As execution; exact op28 fixture-verified candidate and existing assembly."
+    "parent_sha": "127ef0210a8feb4b3e23374efc12057dfb62e40b",
+    "previous_snapshot_sha": "127ef0210a8feb4b3e23374efc12057dfb62e40b",
+    "state": "ISSUED",
+    "scope": "Operation29 exact instrumented native product activation observed; terminal evidence pending."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,7 +127,7 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Focused native Save As detector passed; actual Tauri export admission/dialog failure remains unknown; instrumented product candidate not yet compiled; owner freeze/formal gates remain open.",
+    "blocker": "Instrumented native product Save As operation29 issued; actual cancellation, saved cells/custody and reopen or precise failing stage pending; owner freeze and formal gates remain open.",
     "next_action_kind": "HOSTED_INTEGRATED_NATIVE_EXPORT_STAGE_RECONCILE",
     "next_action": "Inspect control ref and exact operation29 provider run; reconcile actual product save/cancel/contents/receipts/reopen or last fixed export stage on failure. No replay.",
     "after": [
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "81c572a9334e990327edf6ebb20edc5e180cd274"
+        "blob_sha": "3d64d5fb8be5e492473e9a0e8e703724abc16fba"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3339,15 +3339,21 @@
       "instrumented_native": {
         "candidate": "2f7674f9ba60f122533da1f96cefb28d59901d78",
         "tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
-        "status": "ACTIVATION_PREPARED",
+        "status": "ISSUED",
         "activation_sha": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
-        "scope": "Instrumented integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents directory, independent contents and released receipt hashes, original/history and normal close/reopen; fixed allowlisted frontend and native admission/dialog-stage diagnostics on failure, no model or owner-device launch"
+        "scope": "Instrumented integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents directory, independent contents and released receipt hashes, original/history and normal close/reopen; fixed allowlisted frontend and native admission/dialog-stage diagnostics on failure, no model or owner-device launch",
+        "run_id": 48771915316,
+        "job_id": 149937946148,
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "3d64d5fb8be5e492473e9a0e8e703724abc16fba"
+        }
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-29",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "b8caeb771afc6c45e68fdc0e43a728b37d86264d",
     "source_sha": "2f7674f9ba60f122533da1f96cefb28d59901d78",
     "expected_control_head": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
@@ -3365,7 +3371,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3413,6 +3419,12 @@
         "blob_sha": "7258f572343cdee4e2e74136bfd60e8e06cbd3da",
         "json_pointer": "/operation/prior_operation"
       }
+    },
+    "run_id": 48771915316,
+    "job_id": 149937946148,
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "3d64d5fb8be5e492473e9a0e8e703724abc16fba"
     }
   },
   "authority": {
@@ -3635,8 +3647,8 @@
       "candidate_sha": "2f7674f9ba60f122533da1f96cefb28d59901d78",
       "candidate_tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
-      "activation": "PREPARED",
+      "control_head": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3654,7 +3666,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48771915316,
+      "job_id": 149937946148,
+      "sha": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
+      "status": "in_progress",
+      "scope": "Instrumented integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents directory, independent contents and released receipt hashes, original/history and normal close/reopen; fixed allowlisted frontend and native admission/dialog-stage diagnostics on failure, no model or owner-device launch",
+      "operation_id": "P4-D1-RAPID-WINDOWS-29"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
