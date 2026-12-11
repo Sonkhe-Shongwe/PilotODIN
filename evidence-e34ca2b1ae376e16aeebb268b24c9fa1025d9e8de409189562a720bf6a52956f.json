@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "dialog_owned": true,
+    "fixture_exited": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 2920,
+  "failure": "UNCLASSIFIED",
+  "failureStage": "dialog_filename",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/save-dialog-002",
+  "schema": 1,
+  "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+  "sourceHead": "0b6d4edf96e187132fe9a1ad1117a0e46c49080d",
+  "status": "FAIL"
+}
