@@ -114,7 +114,7 @@ def frontend_typecheck(w,profile_id, node, npm_cli, work, scratch, env, rows, ex
 
 def main():
     require(os.environ.get('GITHUB_ACTIONS')=='true' and os.environ.get('GITHUB_RUN_ATTEMPT')=='1' and os.environ.get('GITHUB_REF_NAME')=='qa/standing-hosted-engineering' and os.environ.get('RUNNER_ENVIRONMENT')=='github-hosted' and os.environ.get('RUNNER_OS')=='Linux' and os.environ.get('RUNNER_ARCH')=='X64' and os.getuid()!=0,'HOSTED_SCOPE')
-    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-EXPORT-24','EXACT_ACTIVATION_SCOPE')
+    require(ACTIVATION_READY and os.environ.get('SHEA_SCOPE')=='P4-RAPID-EXPORT-TARGET-26','EXACT_ACTIVATION_SCOPE')
     require(len(sys.argv)==6,'QUALITY_LAUNCH_ARG_COUNT')
     source, harness, scratch, catalogue_file, fixture = map(Path,sys.argv[1:])
     print('RAPID_QUALITY_LAUNCH_ARGS_PASS count=5',flush=True)
@@ -348,13 +348,13 @@ print('RUNTIME_WORKSPACE_REFUSAL_PASS')"""
         P1_REAL_HTTP_E2E='1',RAPID_QUALITY_CHROME=str(tools['browser']),RAPID_TEST_SCOPE='playwright-quality',
         OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
     result=run((tools['node'],app/'frontend/node_modules/playwright/cli.js','test',
-        '--config=playwright.p1-real-http.config.ts','--grep','RAPID versioned export current historical filtered CSV XLSX'),cwd=app/'frontend',env=live_env,seconds=180)
-    require(b'RAPID_EXPORT_COMPLETE' in result,'VERSIONED_EXPORT_RESULT')
-    print('RAPID_EXPORT_FOCUSED_COMPLETE no_native_build=true no_model=true formal_credit=0',flush=True)
+        '--config=playwright.p1-real-http.config.ts','--grep','real HTTP Quality approval, keyboard consent'),cwd=app/'frontend',env=live_env,seconds=180)
+    require(b'RAPID_QUALITY_HTTP_PASS' in result and b'RAPID_EXPORT_TARGETS_PASS' in result,'QUALITY_EXPORT_TARGET_RESULT')
+    print('RAPID_QUALITY_FOCUSED_COMPLETE no_native_build=true no_model=true formal_credit=0',flush=True)
     require(scratch.parent==runner and scratch.resolve()==scratch and scratch.name=='p4-lifecycle-work','SCRATCH_CLEANUP_SCOPE')
     shutil.rmtree(scratch)
     require(not scratch.exists(),'SCRATCH_CLEANUP')
-    print('RAPID_EXPORT_FOCUSED_PASS OWNED_SCRATCH_REMOVED',flush=True)
+    print('RAPID_QUALITY_FOCUSED_PASS OWNED_SCRATCH_REMOVED',flush=True)
 
 
 if __name__=='__main__':

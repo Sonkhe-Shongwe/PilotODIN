@@ -313,7 +313,7 @@ function Run-Export {
  $script:stage='export-cancel'
  $title='Save PilotODIN cleaned dataset (new file only)'
  $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_cancelled'}).Count
- Click-Quality 'q_export_csv3' -120
+ Click-Quality 'q_export_csv3' 120
  $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_CANCEL'
  Set-NativeFilename $dialog $app (Join-Path $exportDir 'rapid_cancelled.csv')
  Invoke-NativeButton $dialog $app 'Cancel'
@@ -323,7 +323,7 @@ function Run-Export {
  Write-Output 'RAPID_SMOKE_EXPORT_CANCEL_PASS no_destination=true'
  $script:stage='export-current-csv'
  $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_saved_csv3'}).Count
- Click-Quality 'q_export_csv3' -120
+ Click-Quality 'q_export_csv3' 120
  $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_CSV'
  $dest=Join-Path $exportDir 'rapid_current_v3.csv'
  if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}
@@ -334,20 +334,20 @@ function Run-Export {
  if(!(Test-Path -LiteralPath $dest -PathType Leaf)){throw 'SAVE_CSV_NOT_FOUND'}
  Write-Output 'RAPID_SMOKE_EXPORT_CSV_SAVED version=3'
  $script:stage='export-historical-select'
- Click-Quality 'q_export_version3' -120
+ Click-Quality 'q_export_version3' 120
  Start-Sleep -Milliseconds 300
  [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x24)
  Start-Sleep -Milliseconds 120
  [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x0D)
  Start-Sleep -Milliseconds 300
- Click-Quality 'q_export_format_csv' -120
+ Click-Quality 'q_export_format_csv' 120
  Start-Sleep -Milliseconds 300
  [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x23)
  Start-Sleep -Milliseconds 120
  [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x0D)
  $script:stage='export-historical-xlsx'
  $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_saved_xlsx0'}).Count
- Click-Quality 'q_export_xlsx0' -120
+ Click-Quality 'q_export_xlsx0' 120
  $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_XLSX'
  $dest=Join-Path $exportDir 'rapid_historical_v0.xlsx'
  if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}

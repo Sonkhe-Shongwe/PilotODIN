@@ -315,6 +315,32 @@ test('real HTTP Quality approval, keyboard consent, undo, restore and restart pr
   expect(h3.actions).toHaveLength(1);
   expect(h3.actions[0].active).toBe(true);
   assertOriginalBytes(pid,3);
+  // Export is above history. Use the exact shared observer and trusted wheel
+  // rather than Playwright auto-scroll, DOM mutation or a synthetic export.
+  const exportSection=primary.getByRole('region',{name:'Export cleaned data'});
+  const beforeExport=await exportSection.evaluate(e=>({top:e.getBoundingClientRect().top,bottom:e.getBoundingClientRect().bottom}));
+  const observeExport=async(target:string)=>{
+    for(let attempt=0;attempt<13;attempt++){
+      const sample=await observe();
+      if(sample.targets[target])return sample.targets[target];
+      if(sample.targets.q_scroll){const p=sample.targets.q_scroll;await page.mouse.move(p.x,p.y);await page.mouse.wheel(0,-120);}
+      await page.waitForTimeout(400);
+    }
+    throw Error('EXPORT_TARGET_MISSING_'+target);
+  };
+  await observeExport('q_export_csv3');
+  const selectors=exportSection.getByRole('combobox');
+  await expect(selectors.nth(0)).toHaveValue('3');
+  await expect(selectors.nth(1)).toHaveValue('csv');
+  await expect(selectors.nth(2)).toHaveValue('');
+  await clickObserved('q_export_version3',-120);
+  await page.keyboard.press('Home');await page.keyboard.press('Enter');
+  await expect(selectors.nth(0)).toHaveValue('0');
+  await clickObserved('q_export_format_csv',-120);
+  await page.keyboard.press('End');await page.keyboard.press('Enter');
+  await expect(selectors.nth(1)).toHaveValue('xlsx');
+  await observeExport('q_export_xlsx0');
+  console.log('RAPID_EXPORT_TARGETS_PASS current_csv=true historical_xlsx=true trusted_wheel_up=true initial_section_top='+Math.round(beforeExport.top)+' initial_section_bottom='+Math.round(beforeExport.bottom));
   expect(gate.audit.proposals.map(p=>p.operation)).toEqual(['autopilot','autopilot','undo','restore']);
   expect(gate.audit.commits).toHaveLength(3);
   expect(gate.audit.blockedWrites).toEqual([]);
