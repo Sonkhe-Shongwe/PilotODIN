@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-42",
-  "parent_sha": "4bfeb2d3aca3bfd9578543d7c9fe9e5cb23c6c45",
-  "previous_snapshot_sha": "4bfeb2d3aca3bfd9578543d7c9fe9e5cb23c6c45",
-  "state": "RECONCILED",
-  "scope": "Operation42 terminal without complete verified frontend save; exact first failure requires diagnosis. No formal credit."
+  "operation_id": "P4-RAPID-CACHE-43",
+  "parent_sha": "7a3edbed90e4599d019a09a1b32ce1856a41dc0d",
+  "previous_snapshot_sha": "7a3edbed90e4599d019a09a1b32ce1856a41dc0d",
+  "state": "PREPARED",
+  "scope": "Operation42 normalised one tool environment override, exact source/host preflight PASS, then pre-build KeyError npm_version. Operation43 corrects exact nested catalogue field; frontend cache write not yet demonstrated."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "b76417e1c32c09f6fea6e1206c27885e8d8efe72",
+    "blob_sha": "557de9123c45588e6bbdb4397fd05d8d3e240e6f",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Operation42 terminal without complete verified frontend save; exact first failure requires diagnosis. No formal credit.",
-  "next_action_kind": "DIAGNOSE_REAL_FRONTEND_SAVE",
-  "next_action": "Diagnose exact operation42 first failure; no blind replay.",
+  "blocker": "Operation42 normalised one tool environment override, exact source/host preflight PASS, then pre-build KeyError npm_version. Operation43 corrects exact nested catalogue field; frontend cache write not yet demonstrated.",
+  "next_action_kind": "ISSUE_CATALOGUE_CORRECTED_FRONTEND_CACHE",
+  "next_action": "Issue exact operation43 once; reconcile actual frontend build/manifest/save; no blind replay.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "b76417e1c32c09f6fea6e1206c27885e8d8efe72",
+    "blob_sha": "557de9123c45588e6bbdb4397fd05d8d3e240e6f",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "d19c7a235921a310b3b4ecb50768b80f38e9d5bb"
+    "blob_sha": "f2bec4989c158edbe741c06f41854688e80cc464"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "REAL_FRONTEND_SAVE_NOT_VERIFIED",
+    "status": "REAL_FRONTEND_CATALOGUE_CORRECTION_PREPARED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "d19c7a235921a310b3b4ecb50768b80f38e9d5bb"
+     "blob_sha": "f2bec4989c158edbe741c06f41854688e80cc464"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3701,7 +3701,7 @@
     "cache_authorised": true,
     "cache_activated": true,
     "spending_authorised": false,
-    "next": "Diagnose exact operation42 first failure; no blind replay.",
+    "next": "Issue exact operation43 once; reconcile actual frontend build/manifest/save; no blind replay.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3795,13 +3795,13 @@
      "conclusion": "success"
     },
     "real_frontend": {
-     "status": "REAL_FRONTEND_SAVE_NOT_VERIFIED",
-     "candidate": "c49b38f80f6fb9808b78ba57cef60076b5f2f9e0",
-     "tree": "ccb054e62cc316dacef5165e5bba61d301d551b9",
-     "helper_blob": "7676a322b8215152c99104323d77ce204c2b2361",
-     "activation": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
-     "workflow_blob": "f1b718fef41c2407df22206f5d630c698599719a",
-     "request_blob": "16dbad53db9f510cf7d98710e10499e263c841d7",
+     "status": "CATALOGUE_CORRECTION_PREPARED",
+     "candidate": "8659ce0e41e829030ae4d20f2cb101b421d68e5e",
+     "tree": "3d4fe4acbe8f88a6e0860b7fae764415aeea68dd",
+     "helper_blob": "27547c52c38c1f540bdc74ca92aa74b7d7b29074",
+     "activation": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
+     "workflow_blob": "fff820702ab202755e74fce4a917671caa6d1df6",
+     "request_blob": "13f49d0ee6d2449d4ba5dd68f277e6cc09eecbdd",
      "max_payload_bytes": 16777216,
      "max_reserved_bytes": 33554432,
      "settings_basis": "same-day owner observed 10GiB and USD0 blocked, live inventory required, limit GET403",
@@ -3821,7 +3821,7 @@
      "provider_status": "completed",
      "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "d19c7a235921a310b3b4ecb50768b80f38e9d5bb"
+      "blob_sha": "f2bec4989c158edbe741c06f41854688e80cc464"
      },
      "conclusion": "failure",
      "prior_environment_failure": {
@@ -3832,19 +3832,28 @@
       "conclusion": "failure",
       "cache_write": false,
       "cause": "CACHE_ENV_OVERRIDE pre-build; specific variable unknown"
+     },
+     "prior_schema_failure": {
+      "operation_id": "P4-RAPID-CACHE-42",
+      "run_id": 48872034590,
+      "job_id": 150290814753,
+      "activation": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
+      "conclusion": "failure",
+      "cache_write": false,
+      "cause": "KeyError npm_version; actual npm.npm_version"
      }
     }
    }
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-42",
-  "state": "RECONCILED",
-  "starting_sha": "0fb6f936e2eaf1b00c391c5472b1b17345181ed6",
-  "source_sha": "c49b38f80f6fb9808b78ba57cef60076b5f2f9e0",
-  "expected_control_head": "86ff96166ef11ab7447cd714e06070829b1ce898",
-  "prepared_activation_sha": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
-  "scope": "Exact frontend-only compilation and bounded cache save, normalise inherited npm/Node overrides as existing builder does; app override guard retained. No engine/native/model/owner data.",
+  "id": "P4-RAPID-CACHE-43",
+  "state": "PREPARED",
+  "starting_sha": "7a3edbed90e4599d019a09a1b32ce1856a41dc0d",
+  "source_sha": "8659ce0e41e829030ae4d20f2cb101b421d68e5e",
+  "expected_control_head": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
+  "prepared_activation_sha": "4bc5476c7d87bf5b36f4b0d41e9a53b3f2300443",
+  "scope": "Exact frontend-only compilation and bounded cache save, correct actual nested npm catalogue field; all prior guards retained. No engine/native/model/owner data.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3852,7 +3861,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3861,22 +3870,13 @@
   "recovery": "Reconcile exact run and actual first failure before any new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "d19c7a235921a310b3b4ecb50768b80f38e9d5bb"
+   "blob_sha": "f2bec4989c158edbe741c06f41854688e80cc464"
   },
   "prior_operation_archive": {
-   "commit": "0fb6f936e2eaf1b00c391c5472b1b17345181ed6",
+   "commit": "7a3edbed90e4599d019a09a1b32ce1856a41dc0d",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "678f126b64e1db792f046ef8a6392014fbd1fe64",
+   "blob_sha": "d13e438ba7de0f1e8ae781b4298f915ceee28482",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
-  "run_id": 48872034590,
-  "job_id": 150290814753,
-  "conclusion": "failure",
-  "outcome": "Operation42 terminal without complete verified frontend save; exact first failure requires diagnosis. No formal credit.",
-  "actual": {
-   "complete_save_verified": false,
-   "formal_credit": 0
   }
  },
  "authority": {
@@ -4100,7 +4100,7 @@
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "54f55167ec50e00b602a8a8f4b1375ca1bec5aa9",
-   "activation": "RECONCILED",
+   "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -6012,6 +6012,11 @@
     "sha": "c49b38f80f6fb9808b78ba57cef60076b5f2f9e0",
     "tree": "ccb054e62cc316dacef5165e5bba61d301d551b9",
     "scope": "QA-only frontend cache producer environment correction, no product promotion."
+   },
+   {
+    "sha": "8659ce0e41e829030ae4d20f2cb101b421d68e5e",
+    "tree": "3d4fe4acbe8f88a6e0860b7fae764415aeea68dd",
+    "scope": "QA-only frontend cache producer catalogue correction, no product promotion."
    }
   ]
  },
