@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-34",
-  "parent_sha": "8a49a33b01f11853c26eb745dca06f31796fdb48",
-  "previous_snapshot_sha": "8a49a33b01f11853c26eb745dca06f31796fdb48",
-  "state": "PREPARED",
-  "scope": "Focused Windows WinForms synthetic close regression using exact candidate PowerShell AST helper bodies and interop; normal delayed process exit after window destruction, explicit interrupted retry, nonzero exit rejection; no product build or launch, no dependency provisioning, owner device or model."
+  "parent_sha": "d0e17605fe47f0e96d36e2ee143e389b9c8cf204",
+  "previous_snapshot_sha": "d0e17605fe47f0e96d36e2ee143e389b9c8cf204",
+  "state": "RECONCILED",
+  "scope": "Operation34 exact native close observer fixture passed all three cases. Integrated native close/reopen and independent custody remain pending."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "f5ed1f1557b601e5e86599676509d5e741d25c3f",
+    "blob_sha": "599776ef4500178bad1933fdc930761436fe3e1c",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -128,8 +128,8 @@
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
   "blocker": "Operation33 native CSV/XLSX file and notice observed; final close witness failed, independent final custody and reopen not reached. Native-004 owner-local relaunch remains held.",
-  "next_action_kind": "ISSUE_FOCUSED_NATIVE_CLOSE_VERIFICATION",
-  "next_action": "Issue operation34 exact prepared activation once under standing authority, reconcile actual run and logs before any new activation.",
+  "next_action_kind": "CONSOLIDATE_NATIVE_CLOSE_REOPEN_CUSTODY",
+  "next_action": "Complete final integrated native close/reopen and independent audit; retain successful fixture, no repeated preparation.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "f5ed1f1557b601e5e86599676509d5e741d25c3f",
+    "blob_sha": "599776ef4500178bad1933fdc930761436fe3e1c",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "ace90ae36f1ffb5619420e2965bdc43366778311"
+    "blob_sha": "60dc256889b96423a3731c83a0ea801b2acf7548"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3464,7 +3464,7 @@
     },
     "formal_credit": 0,
     "focused": {
-     "status": "PREPARED",
+     "status": "TERMINAL_FOCUSED_PASS",
      "operation_id": "P4-D1-RAPID-WINDOWS-34",
      "activation": "7862893297627364d9ea822f2e66189d923c0925",
      "expected_control": "a498d36a3b4f4843c451830a86c4ef08ab88ab7c",
@@ -3472,9 +3472,13 @@
      "request_blob": "07e765a17a8c32452664fb254ba36b503f803f07",
      "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "ace90ae36f1ffb5619420e2965bdc43366778311"
+      "blob_sha": "60dc256889b96423a3731c83a0ea801b2acf7548"
      },
-     "formal_credit": 0
+     "formal_credit": 0,
+     "run_id": 48859824775,
+     "job_id": 150247392808,
+     "provider_status": "completed",
+     "conclusion": "success"
     }
    }
   },
@@ -3647,7 +3651,7 @@
  },
  "operation": {
   "id": "P4-D1-RAPID-WINDOWS-34",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "8a49a33b01f11853c26eb745dca06f31796fdb48",
   "source_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
   "expected_control_head": "a498d36a3b4f4843c451830a86c4ef08ab88ab7c",
@@ -3660,7 +3664,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3669,13 +3673,21 @@
   "recovery": "Reconcile exact activation/run/jobs before new activation; no product or owner-local launch, no replay.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "ace90ae36f1ffb5619420e2965bdc43366778311"
+   "blob_sha": "60dc256889b96423a3731c83a0ea801b2acf7548"
   },
   "prior_operation_archive": {
    "commit": "8a49a33b01f11853c26eb745dca06f31796fdb48",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "3f11c07b3f33bb3ad79edab04d43648249a4c601",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "7862893297627364d9ea822f2e66189d923c0925",
+  "run_id": 48859824775,
+  "job_id": 150247392808,
+  "conclusion": "success",
+  "actual": {
+   "focused_pass": true,
+   "formal_credit": 0
   }
  },
  "authority": {
@@ -3898,8 +3910,8 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "a498d36a3b4f4843c451830a86c4ef08ab88ab7c",
-   "activation": "PREPARED",
+   "control_head": "7862893297627364d9ea822f2e66189d923c0925",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
