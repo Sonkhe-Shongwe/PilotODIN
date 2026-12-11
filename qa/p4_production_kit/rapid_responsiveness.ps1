@@ -47,6 +47,12 @@ public static class RapidNative {
  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
  [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint data,UIntPtr extra);
+ [DllImport("user32.dll")] static extern void keybd_event(byte vk,byte scan,uint flags,UIntPtr extra);
+ public static void KeyChecked(IntPtr h,uint pid,byte key){
+  if(key!=0x24 && key!=0x23 && key!=0x0D)throw new InvalidOperationException("KEY_SCOPE");
+  if(!IsWindow(h)||!IsWindowVisible(h)||IsIconic(h)||Pid(h)!=pid||GetAncestor(h,2)!=h||GetForegroundWindow()!=h)throw new InvalidOperationException("KEY_WINDOW_SCOPE");
+  keybd_event(key,0,0,UIntPtr.Zero);keybd_event(key,0,2,UIntPtr.Zero);
+ }
  [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr h,uint f);
  [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p);
  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
@@ -86,20 +92,21 @@ function Dump-Tree($Parent,[string]$Stage){
   Write-Output ("RAPID_SMOKE_TREE "+$Stage+" "+(ConvertTo-Json -InputObject $rows -Depth 3 -Compress))
  } catch {Write-Output ("RAPID_SMOKE_TREE_ERROR "+$Stage+" "+$_.Exception.GetType().Name)}
 }
-function Find-OwnedDialog($Window,$Process){
+function Find-OwnedDialog($Window,$Process,[string]$Title='Open'){
+ if($Title -cnotin @('Open','Save PilotODIN cleaned dataset (new file only)')){throw 'DIALOG_TITLE_SCOPE'}
  if(!$Window -or !$Process -or $Process.HasExited){return}
  $main=[IntPtr]$Window.Current.NativeWindowHandle
  $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'#32770')
  $matches=@()
  foreach($d in $Window.FindAll($Scope,$condition)){
   $c=$d.Current
-  if($c.Name -eq 'Open' -and $c.ProcessId -eq $Process.Id -and !$c.IsOffscreen -and $c.NativeWindowHandle -ne 0){$matches+=,$d}
+  if($c.Name -ceq $Title -and $c.ProcessId -eq $Process.Id -and !$c.IsOffscreen -and $c.NativeWindowHandle -ne 0 -and [RapidNative]::GetAncestor([IntPtr]$c.NativeWindowHandle,3) -eq $main){$matches+=,$d}
  }
  if($matches.Count -gt 1){throw 'AMBIGUOUS_OWNED_DIALOG'}
  if($matches.Count -eq 1){return $matches[0]}
  foreach($d in $Root.FindAll([System.Windows.Automation.TreeScope]::Children,$condition)){
   $c=$d.Current;$h=[IntPtr]$c.NativeWindowHandle
-  if($c.Name -eq 'Open' -and !$c.IsOffscreen -and $h -ne [IntPtr]::Zero -and $c.ProcessId -eq $Process.Id -and [RapidNative]::GetAncestor($h,3) -eq $main){$matches+=,$d}
+  if($c.Name -ceq $Title -and !$c.IsOffscreen -and $h -ne [IntPtr]::Zero -and $c.ProcessId -eq $Process.Id -and [RapidNative]::GetAncestor($h,3) -eq $main){$matches+=,$d}
  }
  if($matches.Count -gt 1){throw 'AMBIGUOUS_TOPLEVEL_DIALOG'}
  if($matches.Count -eq 1){return $matches[0]}
@@ -232,7 +239,7 @@ function Close-Owned($Process,$Window){
 $stderr=Join-Path $Scratch 'native-stderr.log'
 $stdout=Join-Path $Scratch 'native-stdout.log'
 if((Test-Path $stderr) -or (Test-Path $stdout)){throw 'LOG_SCOPE'}
-$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open','quality_nav_trusted','quality_observer_error')
+$allowed=@('starting','startup_close_ready','engine_health_ready','startup_failed','workspace_handoff','workspace_close_ready','home_control_missing','home_control_blocked','home_trusted_click','importer_open','synthetic_file_control','synthetic_analyse_control','synthetic_profile_visible','quality_v0','quality_v1','quality_v2','quality_v3','quality_route_pending','quality_selection_pending','quality_pane_pending','quality_filename_mismatch','quality_read_error','quality_version_pending','quality_modal_open','quality_nav_trusted','quality_observer_error','export_cancelled','export_saved_csv3','export_saved_xlsx0')
 $closeAllowed=@('os_request','event_emit_ok','event_emit_error','ticket_polled','resolution_received','approved','denied','worker_stop_begin','worker_stop_ok','worker_stop_error','worker_stop_interrupted_retry','destroy_ok','destroy_error','run_exit')
 function Read-Markers([string]$Prefix,[string[]]$Allowed){
  if(!(Test-Path -LiteralPath $stderr)){return @()}
@@ -251,7 +258,7 @@ function Report-Markers {
  Write-Output ("RAPID_SMOKE_CLOSE_SEQUENCE "+($close -join ','))
 }
 function Target-Bounds([string]$Target) {
- if($Target -notin @('home','file','analyse','q_nav','q_review','q_cancel','q_approve0','q_approve1','q_approve2','q_history','q_undo','q_restore1','q_scroll','q_overview')){throw 'TARGET_SCOPE'}
+ if($Target -notin @('home','file','analyse','q_nav','q_review','q_cancel','q_approve0','q_approve1','q_approve2','q_history','q_undo','q_restore1','q_scroll','q_overview','q_export_version3','q_export_format_csv','q_export_csv3','q_export_xlsx0')){throw 'TARGET_SCOPE'}
  if(!(Test-Path -LiteralPath $stderr)){return}
  $pattern='^RAPID_TARGET_BOUNDS '+$Target+' ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5}) ([0-9]{1,5})$'
  $lines=@(Get-Content -LiteralPath $stderr -ErrorAction SilentlyContinue | Where-Object {$_ -match $pattern})
@@ -298,6 +305,60 @@ function Click-Quality([string]$Target,[int]$Scroll=0){
  }
  throw ('QUALITY_TARGET_NOT_OBSERVED_'+$Target)
 }
+function Export-Marker([string]$Name,[int]$Before){
+ Wait-For {if(@(Boot-Stages|Where-Object {$_ -ceq $Name}).Count -gt $Before){$true}} 45 ('EXPORT_MARKER_NOT_OBSERVED_'+$Name)|Out-Null
+ Write-Output ("RAPID_SMOKE_EXPORT_MARKER "+$Name)
+}
+function Run-Export {
+ $script:stage='export-cancel'
+ $title='Save PilotODIN cleaned dataset (new file only)'
+ $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_cancelled'}).Count
+ Click-Quality 'q_export_csv3' -120
+ $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_CANCEL'
+ Set-NativeFilename $dialog $app (Join-Path $exportDir 'rapid_cancelled.csv')
+ Invoke-NativeButton $dialog $app 'Cancel'
+ Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_CANCEL_DIALOG_NOT_SETTLED'|Out-Null
+ Export-Marker 'export_cancelled' $before
+ if(@(Get-ChildItem -LiteralPath $exportDir -Force).Count -ne 0){throw 'SAVE_CANCEL_DESTINATION_WRITTEN'}
+ Write-Output 'RAPID_SMOKE_EXPORT_CANCEL_PASS no_destination=true'
+ $script:stage='export-current-csv'
+ $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_saved_csv3'}).Count
+ Click-Quality 'q_export_csv3' -120
+ $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_CSV'
+ $dest=Join-Path $exportDir 'rapid_current_v3.csv'
+ if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}
+ Set-NativeFilename $dialog $app $dest
+ Invoke-NativeButton $dialog $app 'Save'
+ Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_CSV_DIALOG_NOT_SETTLED'|Out-Null
+ Export-Marker 'export_saved_csv3' $before
+ if(!(Test-Path -LiteralPath $dest -PathType Leaf)){throw 'SAVE_CSV_NOT_FOUND'}
+ Write-Output 'RAPID_SMOKE_EXPORT_CSV_SAVED version=3'
+ $script:stage='export-historical-select'
+ Click-Quality 'q_export_version3' -120
+ Start-Sleep -Milliseconds 300
+ [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x24)
+ Start-Sleep -Milliseconds 120
+ [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x0D)
+ Start-Sleep -Milliseconds 300
+ Click-Quality 'q_export_format_csv' -120
+ Start-Sleep -Milliseconds 300
+ [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x23)
+ Start-Sleep -Milliseconds 120
+ [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x0D)
+ $script:stage='export-historical-xlsx'
+ $before=@(Boot-Stages|Where-Object {$_ -ceq 'export_saved_xlsx0'}).Count
+ Click-Quality 'q_export_xlsx0' -120
+ $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_XLSX'
+ $dest=Join-Path $exportDir 'rapid_historical_v0.xlsx'
+ if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}
+ Set-NativeFilename $dialog $app $dest
+ Invoke-NativeButton $dialog $app 'Save'
+ Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_XLSX_DIALOG_NOT_SETTLED'|Out-Null
+ Export-Marker 'export_saved_xlsx0' $before
+ if(!(Test-Path -LiteralPath $dest -PathType Leaf)){throw 'SAVE_XLSX_NOT_FOUND'}
+ Assert-Source
+ Write-Output 'RAPID_SMOKE_EXPORT_XLSX_SAVED version=0'
+}
 function Run-Quality {
  Click-Quality 'q_nav'
  Wait-For {if('quality_nav_trusted' -in @(Boot-Stages)){$true}} 10 'QUALITY_TRUSTED_NAV_NOT_OBSERVED'|Out-Null
@@ -317,6 +378,8 @@ function Run-Quality {
  Quality-Version 3
  Assert-Source
  Write-Output 'RAPID_SMOKE_QUALITY_VERSIONS_OBSERVED cancel=true approve=true undo=true restore=true version=3 original_source_unchanged=true'
+ Run-Export
+ $script:stage='quality-home-return'
  $profileCount=@(Boot-Stages|Where-Object {$_ -ceq 'synthetic_profile_visible'}).Count
  Click-Quality 'q_overview'
  Wait-For {if(@(Boot-Stages|Where-Object {$_ -ceq 'synthetic_profile_visible'}).Count -gt $profileCount){$true}} 45 'QUALITY_HOME_RETURN_NOT_OBSERVED'|Out-Null
@@ -343,7 +406,7 @@ function Retry-Close($Process,[IntPtr]$Handle){
  if($Process.ExitCode -ne 0){throw 'DESKTOP_EXIT_NONZERO'}
 }
 function Audit-Quality {
- $result=& $AuditPython -I -B $AuditScript $Scratch
+ $result=& $AuditPython -I -B $AuditScript $Scratch $exportDir
  if($LASTEXITCODE -ne 0 -or @($result).Count -ne 1){throw 'QUALITY_AUDIT_FAILED'}
  $data=$result|ConvertFrom-Json
  if($data.version -ne 3 -or $data.versions -ne 4 -or $data.consumed -ne 3 -or $data.cancelled -ne 1 -or $data.sha256 -ine $hash){throw 'QUALITY_AUDIT_RESULT'}
@@ -355,6 +418,13 @@ function Engine-Settled {
  $matches=@(Get-CimInstance Win32_Process -Filter "Name='pilotodin-engine.exe'"|Where-Object {$_.ExecutablePath -ceq $expected})
  return $matches.Count -eq 0
 }
+if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN' -or $env:GITHUB_REF -cne 'refs/heads/qa/standing-hosted-engineering' -or $env:GITHUB_RUN_ID -cnotmatch '^[0-9]+$'){throw 'EXPORT_HOST_SCOPE'}
+$docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
+if(!$docs -or $docs -ine (Join-Path $env:USERPROFILE 'Documents') -or !(Test-Path -LiteralPath $docs -PathType Container)){throw 'EXPORT_DOCUMENTS_SCOPE'}
+for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
+$exportDir=Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID)
+if(Test-Path -LiteralPath $exportDir){throw 'EXPORT_SCRATCH_EXISTS'}
+New-Item -ItemType Directory -Path $exportDir|Out-Null
 $csv=Join-Path $Scratch 'rapid_synthetic_revenue.csv'
 if(Test-Path -LiteralPath $csv){throw 'SYNTHETIC_SOURCE_EXISTS'}
 $rows=@('OrderID,Segment,Amount,ReviewGroup')
@@ -447,7 +517,7 @@ try {
  $stage='quality-audit-reopen'
  $secondAudit=Audit-Quality
  if($firstAudit -cne $secondAudit){throw 'QUALITY_REOPEN_AUDIT_DRIFT'}
- Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true quality_version=3 independent_audit=true'
+ Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true quality_version=3 independent_audit=true native_exports=true'
  $passed=$true
 } catch {
  Write-Output ("RAPID_SMOKE_FAILURE stage="+$stage+" reason="+$_.Exception.Message)
@@ -458,6 +528,10 @@ try {
    if($window -and [RapidNative]::Responsive($h)){
     # Search for a modal only if file selection was reached; UIA tree
     # discovery on the ordinary main window is not a shutdown prerequisite.
+    if($stage -like 'export-*'){
+     $save=Find-OwnedDialog $window $app 'Save PilotODIN cleaned dataset (new file only)'
+     if($save){Invoke-NativeButton $save $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app 'Save PilotODIN cleaned dataset (new file only)')){$true}} 10 'SAVE_FAILURE_DIALOG_NOT_SETTLED'|Out-Null}
+    }
     if($stage -eq 'file-dialog'){
      $pending=Find-OwnedDialog $window $app
      if($pending){Invoke-NativeButton $pending $app 'Cancel';Wait-For {if(!(Find-OwnedDialog $window $app)){$true}} 5 'DIALOG_CANCEL_NOT_SETTLED'|Out-Null}

@@ -92,6 +92,7 @@ export function observeNativeQuality(){
  const error=!!quality?.querySelector('.alert-error');
  const dialog=document.querySelector<HTMLElement>('.quality-approval-dialog[aria-label="Review exact dataset change"]');
  const targets:Record<string,{x:number;y:number}>={};
+ let exportStage:string|null=null;
  const point=(target:string,el:HTMLElement|null,p?:{x:number;y:number})=>{
   if(!el)return;
   const r=el.getBoundingClientRect(),x=p?.x??r.left+r.width/2,y=p?.y??r.top+r.height/2;
@@ -137,10 +138,26 @@ export function observeNativeQuality(){
     }
     if(scroller===main)point('q_scroll',main,{x,y});
    }
-   if(version==='3')point('q_overview',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Home"]'));
+   if(version==='3'){
+    point('q_overview',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Home"]'));
+    const section=quality.querySelector('section[aria-label="Export cleaned data"]');
+    const versionSelect=section?.querySelector<HTMLSelectElement>('select:has(option[value="3"])');
+    const formatSelect=section?.querySelector<HTMLSelectElement>('select:has(option[value="xlsx"])');
+    const filter=section?.querySelector<HTMLSelectElement>('select:has(option[value="Segment"])');
+    if(section&&versionSelect&&!versionSelect.disabled&&formatSelect&&!formatSelect.disabled&&filter?.value===''&&!section.querySelector('input[type="checkbox"]:checked')){
+     if(versionSelect.value==='3')point('q_export_version3',versionSelect);
+     if(formatSelect.value==='csv')point('q_export_format_csv',formatSelect);
+     if(versionSelect.value==='3'&&formatSelect.value==='csv')point('q_export_csv3',button(section,'button','Export dataset'));
+     if(versionSelect.value==='0'&&formatSelect.value==='xlsx')point('q_export_xlsx0',button(section,'button','Export dataset'));
+    }
+    const notices=Array.from(quality.querySelectorAll('.quality-notice')).map(n=>n.textContent?.trim());
+    if(notices.includes('Dataset Save As cancelled. No destination file was written.'))exportStage='export_cancelled';
+    if(notices.includes('Saved rapid_current_v3.csv. Your original dataset remains unchanged.'))exportStage='export_saved_csv3';
+    if(notices.includes('Saved rapid_historical_v0.xlsx. Your original dataset remains unchanged.'))exportStage='export_saved_xlsx0';
+   }
   }
  }
- return {stage,route,selected,pane:!!quality,filename,error,version:version??null,targets};
+ return {stage,route,selected,pane:!!quality,filename,error,version:version??null,targets,exportStage};
 }
 
 export function UnifiedShell(){
@@ -584,7 +601,7 @@ export function UnifiedShell(){
  // desktop witness. Separate targets prevent stale or cross-control clicks.
  useEffect(()=>{
   if(!isDesktop()||!workspaceReady||!['overview','quality'].includes(active))return;
-  let disposed=false,busy=false,enabled=false,profileReported=false,lastStage='';
+  let disposed=false,busy=false,enabled=false,profileReported=false,lastStage='',lastExportStage:string|null=null;
   const reportStage=async(stage:string)=>{if(stage!==lastStage){await invoke<void>('record_native_boot_stage',{stage});lastStage=stage;}};
   const onQualityClick=(event:MouseEvent)=>{if(enabled&&event.isTrusted&&event.target instanceof Element&&event.target.closest('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]'))void invoke<void>('record_native_boot_stage',{stage:'quality_nav_trusted'}).catch(()=>{});};
   document.addEventListener('click',onQualityClick,true);
@@ -607,6 +624,7 @@ export function UnifiedShell(){
     const sample=observeNativeQuality();
     if(active==='quality'||sample.route){
      await reportStage(sample.stage);
+     if(sample.exportStage!==lastExportStage){if(sample.exportStage)await invoke<void>('record_native_boot_stage',{stage:sample.exportStage});lastExportStage=sample.exportStage;}
      const dpr=window.devicePixelRatio;
      for(const [target,p] of Object.entries(sample.targets)){
       if(disposed)break;
