@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-RIGHTS-54",
-  "mode": "sdk-notice-inventory",
-  "before": "ca059738197d384b3216bd02f678f3ea7649191f",
+  "operation": "P4-RAPID-RIGHTS-55",
+  "mode": "python-rights-inventory",
+  "before": "a559238264d841dde330b6240e6077045f130241",
   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
   "pins": {
@@ -12,5 +12,5 @@
     "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0"
   },
   "timeout_minutes": 10,
-  "scope": "Official exact NuGet package read-only member comparisons and terms, macro discrepancy, selectors immutable source and official MPL text. No compile/install/transfer/rights grant."
+  "scope": "42 exact publisher archives, notice reconciliation and metadata/obligation candidates, native/font assets and hook evidence. Read-only; no install/compile/transfer/rights grant."
 }
