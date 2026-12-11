@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-D1-RAPID-EXPORT-23",
-    "parent_sha": "f40843a2ea87acf6a1db6eb7eb03d2e7dd7c2677",
-    "previous_snapshot_sha": "f40843a2ea87acf6a1db6eb7eb03d2e7dd7c2677",
-    "state": "ISSUED",
-    "scope": "Operation23 focused versioned export activation and provider run observed; native Quality PASS preserved."
+    "operation_id": "P4-D1-RAPID-EXPORT-24",
+    "parent_sha": "611bf6d1fa0477867c7dd25a8b15e696bc9748bd",
+    "previous_snapshot_sha": "611bf6d1fa0477867c7dd25a8b15e696bc9748bd",
+    "state": "PREPARED",
+    "scope": "Operation23 exact CSV passes and filtered filename test failure reconciled; corrected operation24 prepared."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Integrated native Quality PASS. Versioned export focus pending; native Save As, production-equivalent/PFC and owner physical gates unverified.",
-    "next_action_kind": "HOSTED_FOCUSED_VERSIONED_EXPORT_RECONCILE",
-    "next_action": "Reconcile exact operation23 real browser versioned CSV/XLSX export cells, formula safety, released receipts, original/history custody. Correct demonstrated issue or consolidate native Save As; no blind retry or owner-device launch.",
+    "blocker": "Op23 CSV v0/v1 PASS, XLSX filename expectation mismatch corrected; XLSX cells and final custody unverified. Native Save As and production-equivalent/owner gates open.",
+    "next_action_kind": "HOSTED_FOCUSED_VERSIONED_EXPORT",
+    "next_action": "Activate corrected exact operation24 and reconcile all three output contents, release receipts and original/history. No native build until focused PASS.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "55f6e8bce94d9a2a4eee31f406c9c248047cb24a"
+        "blob_sha": "fd041dacbf5ae1056fd83134ae240cebefca81a4"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3596,16 +3596,34 @@
           "blob_sha": "c153254605b42033efc32a56ea1d87a3f9f983b0"
         }
       }
+    },
+    "export_verification": {
+      "status": "PARTIAL_FOCUSED_PASS",
+      "run_id": 48744506330,
+      "job_id": 149844649142,
+      "csv_versions": [
+        0,
+        1
+      ],
+      "xlsx_download": true,
+      "xlsx_cells_verified": false,
+      "final_custody_verified": false,
+      "failure": "FILTERED_FILENAME_EXPECTATION",
+      "formal_credit": 0,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "fd041dacbf5ae1056fd83134ae240cebefca81a4"
+      }
     }
   },
   "operation": {
-    "id": "P4-D1-RAPID-EXPORT-23",
-    "state": "ISSUED",
-    "starting_sha": "3fb92da776cf615b4503c901b6835cc5453f8f5c",
-    "source_sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
-    "expected_control_head": "2f8c370be99642272d14fd5f9bf73dd37265399d",
-    "activation_sha": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
-    "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
+    "id": "P4-D1-RAPID-EXPORT-24",
+    "state": "PREPARED",
+    "starting_sha": "611bf6d1fa0477867c7dd25a8b15e696bc9748bd",
+    "source_sha": "b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a",
+    "expected_control_head": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
+    "activation_sha": "6ea08986d36b60f2b78ba25af9649536029180cb",
+    "scope": "Correct verified filtered filename expectation; finish exact J3 browser historical/current CSV and filtered/projected XLSX independent cells, receipts and original/history custody; no native rebuild",
     "authority": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3618,21 +3636,21 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "in_progress",
+    "provider_status": "not_issued",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Historical v0/current v1 CSV all cells; v1 filtered projected XLSX all cells/no formula execution; three released receipts, original/history unchanged, no extra writes; no native or formal credit.",
-    "recovery": "Reconcile exact terminal result and correct demonstrated issue or consolidate native Save As; no replay or owner-PC launch.",
+    "expected_evidence": "Complete exact three versioned export outputs and decoded cells, formula-safe XLSX, released receipts, original/history unchanged; no native or formal credit.",
+    "recovery": "Reconcile terminal result; correct demonstrated failure or consolidate native Save As; no blind replay or owner-device launch.",
     "prior_operation": {
-      "id": "P4-D1-RAPID-WINDOWS-22",
+      "id": "P4-D1-RAPID-EXPORT-23",
       "state": "RECONCILED",
-      "starting_sha": "e0ec506eb54d21df9ebedcb66882d4dab4488592",
-      "source_sha": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
-      "expected_control_head": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
-      "activation_sha": "2f8c370be99642272d14fd5f9bf73dd37265399d",
-      "scope": "Consolidated native Quality using verified op21 shared observer, corrected numeric milestone reader and preflight parser regression; physical import/review/cancel/approve/undo/restore, Home return, native reopen v3 and independent original/history/receipt audits; no inference or owner-device launch",
+      "starting_sha": "3fb92da776cf615b4503c901b6835cc5453f8f5c",
+      "source_sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
+      "expected_control_head": "2f8c370be99642272d14fd5f9bf73dd37265399d",
+      "activation_sha": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
+      "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
       "authority": {
         "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
         "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3650,16 +3668,16 @@
         ".github/workflows/standing-hosted-engineering.yml",
         "qa/hosted-engineering/request.json"
       ],
-      "expected_evidence": "Actual parser regression pass before build, native trusted Quality and versions0..3, independent original/history/receipt audits and native v3 reopen, normal close both sessions; no formal credit.",
-      "recovery": "Reconcile exact terminal evidence; correct demonstrated failure, no replay or owner-device launch.",
+      "expected_evidence": "Historical v0/current v1 CSV all cells; v1 filtered projected XLSX all cells/no formula execution; three released receipts, original/history unchanged, no extra writes; no native or formal credit.",
+      "recovery": "Reconcile exact terminal result and correct demonstrated issue or consolidate native Save As; no replay or owner-PC launch.",
       "prior_operation": {
-        "id": "P4-D1-RAPID-QUALITY-21",
+        "id": "P4-D1-RAPID-WINDOWS-22",
         "state": "RECONCILED",
-        "starting_sha": "3937b57d2d8128707ba5313da9aaa77f8e732c71",
-        "source_sha": "ff39a472a200a2330039965206405fc63c62c8b3",
-        "expected_control_head": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
-        "activation_sha": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
-        "scope": "Focused actual UI import, 1028x749 real browser/backend using exact shared read-only native observer, trusted Quality navigation, mounted route/version diagnostics and same native control sequence, original hash; no Windows rebuild",
+        "starting_sha": "e0ec506eb54d21df9ebedcb66882d4dab4488592",
+        "source_sha": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
+        "expected_control_head": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
+        "activation_sha": "2f8c370be99642272d14fd5f9bf73dd37265399d",
+        "scope": "Consolidated native Quality using verified op21 shared observer, corrected numeric milestone reader and preflight parser regression; physical import/review/cancel/approve/undo/restore, Home return, native reopen v3 and independent original/history/receipt audits; no inference or owner-device launch",
         "authority": {
           "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
           "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3677,16 +3695,16 @@
           ".github/workflows/standing-hosted-engineering.yml",
           "qa/hosted-engineering/request.json"
         ],
-        "expected_evidence": "Actual UI import, trusted Quality click, route/pane/version observation and shared hit-tested targets at 1028x749, approval/undo/restore/restart, original hash; exact stage on failure; no native build or formal credit.",
-        "recovery": "No replay. Retain focused PASS; proportionate native-only harness review and one consolidated native Quality run; owner hold remains.",
+        "expected_evidence": "Actual parser regression pass before build, native trusted Quality and versions0..3, independent original/history/receipt audits and native v3 reopen, normal close both sessions; no formal credit.",
+        "recovery": "Reconcile exact terminal evidence; correct demonstrated failure, no replay or owner-device launch.",
         "prior_operation": {
-          "id": "P4-D1-RAPID-WINDOWS-20",
+          "id": "P4-D1-RAPID-QUALITY-21",
           "state": "RECONCILED",
-          "starting_sha": "65025d7113aaf8269b0d03b7662cd1b5578b7f0f",
-          "source_sha": "5380997912e7641638bc36658b5f2dba00f4f9fc",
-          "expected_control_head": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
-          "activation_sha": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
-          "scope": "Consolidated native Windows Quality: real imported 24x4 fixture, physical cancel/review/approve/undo/restore, persisted v3 after reopen, independent original CSV and version/receipt custody audits after both normal shutdowns; no inference, installer or owner-device launch",
+          "starting_sha": "3937b57d2d8128707ba5313da9aaa77f8e732c71",
+          "source_sha": "ff39a472a200a2330039965206405fc63c62c8b3",
+          "expected_control_head": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
+          "activation_sha": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
+          "scope": "Focused actual UI import, 1028x749 real browser/backend using exact shared read-only native observer, trusted Quality navigation, mounted route/version diagnostics and same native control sequence, original hash; no Windows rebuild",
           "authority": {
             "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
             "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3704,16 +3722,16 @@
             ".github/workflows/standing-hosted-engineering.yml",
             "qa/hosted-engineering/request.json"
           ],
-          "expected_evidence": "Actual native physical consent cancel/approve/undo/restore, v3 after reopen, normal shutdown and independent original/receipt/history audit both sessions; no formal credit.",
-          "recovery": "Do not replay. Focused post-import navigation and witness diagnostics before another integrated rebuild.",
+          "expected_evidence": "Actual UI import, trusted Quality click, route/pane/version observation and shared hit-tested targets at 1028x749, approval/undo/restore/restart, original hash; exact stage on failure; no native build or formal credit.",
+          "recovery": "No replay. Retain focused PASS; proportionate native-only harness review and one consolidated native Quality run; owner hold remains.",
           "prior_operation": {
-            "id": "P4-D1-RAPID-QUALITY-19",
+            "id": "P4-D1-RAPID-WINDOWS-20",
             "state": "RECONCILED",
-            "starting_sha": "4f0d7d8cfde5067bb3e5f79a9b43d551e2a827de",
-            "source_sha": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
-            "expected_control_head": "65dfb412186e5293de9e64f488294aa67d14b2f4",
-            "activation_sha": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
-            "scope": "Correct verified Quality launcher argument failure, 29 exact backend transaction cases, frontend consent and actual HTTP/browser refusal/approve/undo/restore/restart and independent original bytes; no native build",
+            "starting_sha": "65025d7113aaf8269b0d03b7662cd1b5578b7f0f",
+            "source_sha": "5380997912e7641638bc36658b5f2dba00f4f9fc",
+            "expected_control_head": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
+            "activation_sha": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
+            "scope": "Consolidated native Windows Quality: real imported 24x4 fixture, physical cancel/review/approve/undo/restore, persisted v3 after reopen, independent original CSV and version/receipt custody audits after both normal shutdowns; no inference, installer or owner-device launch",
             "authority": {
               "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
               "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3731,16 +3749,16 @@
               ".github/workflows/standing-hosted-engineering.yml",
               "qa/hosted-engineering/request.json"
             ],
-            "expected_evidence": "Exactly five launcher arguments; 29 transaction cases, frontend consent and real HTTP/browser refusal/approve/undo/restore/restart with independent original hash; no formal credit.",
-            "recovery": "No replay. Retain focused PASS; proceed to consolidated native Quality increment within RAPID; owner hold remains.",
+            "expected_evidence": "Actual native physical consent cancel/approve/undo/restore, v3 after reopen, normal shutdown and independent original/receipt/history audit both sessions; no formal credit.",
+            "recovery": "Do not replay. Focused post-import navigation and witness diagnostics before another integrated rebuild.",
             "prior_operation": {
-              "id": "P4-D1-RAPID-QUALITY-18",
+              "id": "P4-D1-RAPID-QUALITY-19",
               "state": "RECONCILED",
-              "starting_sha": "228bdef0938f9d026ba8e01fbf15a9cddc0bf82f",
-              "source_sha": "6d3b8a52d520ee406b2ed7cef878552479f04c51",
-              "expected_control_head": "b158a4d291ec4ac061b0affe028d751cf9c71897",
-              "activation_sha": "65dfb412186e5293de9e64f488294aa67d14b2f4",
-              "scope": "Focused real HTTP Quality consent, refused direct writes, replay refusal, undo, restore, independent original hash and restart; reviewed exact source dependency route, no Windows binary/model",
+              "starting_sha": "4f0d7d8cfde5067bb3e5f79a9b43d551e2a827de",
+              "source_sha": "6c6b6eb3ccbf1dadf29dd8694c2bc0f5e0d5aa25",
+              "expected_control_head": "65dfb412186e5293de9e64f488294aa67d14b2f4",
+              "activation_sha": "9b5796af5d1e2b7db259c1aac8d4175673240f31",
+              "scope": "Correct verified Quality launcher argument failure, 29 exact backend transaction cases, frontend consent and actual HTTP/browser refusal/approve/undo/restore/restart and independent original bytes; no native build",
               "authority": {
                 "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                 "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3758,17 +3776,22 @@
                 ".github/workflows/standing-hosted-engineering.yml",
                 "qa/hosted-engineering/request.json"
               ],
-              "expected_evidence": "28 focused backend transaction tests, frontend consent/preview, actual loopback UI cancellation/refusals/approve/undo/restore/restart and independent generated original byte hash; no formal credit.",
-              "recovery": "Verify exact activation run; reconcile terminal evidence before any next operation; no replay or owner-device launch.",
+              "expected_evidence": "Exactly five launcher arguments; 29 transaction cases, frontend consent and real HTTP/browser refusal/approve/undo/restore/restart with independent original hash; no formal credit.",
+              "recovery": "No replay. Retain focused PASS; proceed to consolidated native Quality increment within RAPID; owner hold remains.",
               "prior_operation": {
-                "id": "P4-D1-RAPID-WINDOWS-17",
+                "id": "P4-D1-RAPID-QUALITY-18",
                 "state": "RECONCILED",
-                "starting_sha": "bf677ad810249d2c11022197026f89e09ee1b247",
-                "source_sha": "7695f1225b818b9f5311d47d085d0d46fc96564f",
-                "expected_control_head": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
-                "activation_sha": "b158a4d291ec4ac061b0affe028d751cf9c71897",
-                "scope": "Consolidated integrated Windows synthetic import, profile, reopen and normal shutdown; exact Tauri HWND, restore if minimized, native geometry and checked input from passing focused fixture; no inference, installer or owner-device launch",
+                "starting_sha": "228bdef0938f9d026ba8e01fbf15a9cddc0bf82f",
+                "source_sha": "6d3b8a52d520ee406b2ed7cef878552479f04c51",
+                "expected_control_head": "b158a4d291ec4ac061b0affe028d751cf9c71897",
+                "activation_sha": "65dfb412186e5293de9e64f488294aa67d14b2f4",
+                "scope": "Focused real HTTP Quality consent, refused direct writes, replay refusal, undo, restore, independent original hash and restart; reviewed exact source dependency route, no Windows binary/model",
                 "authority": {
+                  "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+                  "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+                  "anchor": "10-december-2026--rapid-standing-development-authority"
+                },
+                "authority_ref": {
                   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
                   "anchor": "10-december-2026--rapid-standing-development-authority"
@@ -3776,25 +3799,20 @@
                 "reconcile_before_retry": true,
                 "no_replay": true,
                 "provider_status": "completed",
-                "authority_ref": {
-                  "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-                  "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-                  "anchor": "10-december-2026--rapid-standing-development-authority"
-                },
                 "intended_paths": [
                   ".github/workflows/standing-hosted-engineering.yml",
                   "qa/hosted-engineering/request.json"
                 ],
-                "expected_evidence": "Actual Tauri owned HWND, state/client geometry, native file and Analyse, real profile, immutable CSV, reopen and normal exact-path shutdown; no formal credit.",
-                "recovery": "No replay. Preserve exact PASS; proceed to next changed-scope functional increment under RAPID; owner hold remains.",
+                "expected_evidence": "28 focused backend transaction tests, frontend consent/preview, actual loopback UI cancellation/refusals/approve/undo/restore/restart and independent generated original byte hash; no formal credit.",
+                "recovery": "Verify exact activation run; reconcile terminal evidence before any next operation; no replay or owner-device launch.",
                 "prior_operation": {
-                  "id": "P4-D1-RAPID-WINDOWS-16",
+                  "id": "P4-D1-RAPID-WINDOWS-17",
                   "state": "RECONCILED",
-                  "starting_sha": "27628d5f87ba837b27e91f3f7931776c2407297b",
-                  "source_sha": "17b8707797bc4c5ce52f19f0566df2ce6758588e",
-                  "expected_control_head": "e80b3d168f4fd624835aeeb08945c840c4da2749",
-                  "activation_sha": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
-                  "scope": "Focused WebView fixture: explicit owned HWND, compare PowerShell out-struct and native C# dimensions, trusted Home/file/Analyse, minimize/restore and normal close; no product build",
+                  "starting_sha": "bf677ad810249d2c11022197026f89e09ee1b247",
+                  "source_sha": "7695f1225b818b9f5311d47d085d0d46fc96564f",
+                  "expected_control_head": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
+                  "activation_sha": "b158a4d291ec4ac061b0affe028d751cf9c71897",
+                  "scope": "Consolidated integrated Windows synthetic import, profile, reopen and normal shutdown; exact Tauri HWND, restore if minimized, native geometry and checked input from passing focused fixture; no inference, installer or owner-device launch",
                   "authority": {
                     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                     "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3812,16 +3830,16 @@
                     ".github/workflows/standing-hosted-engineering.yml",
                     "qa/hosted-engineering/request.json"
                   ],
-                  "expected_evidence": "Owned HWND and native dimensions vs legacy PowerShell out-struct; actual trusted fixture interactions, minimize/restore and normal close; no product evidence or formal credit.",
-                  "recovery": "Inspect control ref and exact activation runs before retry; focused causal correction only; owner hold remains.",
+                  "expected_evidence": "Actual Tauri owned HWND, state/client geometry, native file and Analyse, real profile, immutable CSV, reopen and normal exact-path shutdown; no formal credit.",
+                  "recovery": "No replay. Preserve exact PASS; proceed to next changed-scope functional increment under RAPID; owner hold remains.",
                   "prior_operation": {
-                    "id": "P4-D1-RAPID-WINDOWS-15",
+                    "id": "P4-D1-RAPID-WINDOWS-16",
                     "state": "RECONCILED",
-                    "starting_sha": "6bf60266c204e51788b68200157018905ae9cc60",
-                    "source_sha": "ef916f24167b65c39ee34efb1ee81b31a5523446",
-                    "expected_control_head": "104910d7b57be2be3b35abaf241d8ce2afc2a17a",
-                    "activation_sha": "e80b3d168f4fd624835aeeb08945c840c4da2749",
-                    "scope": "Correct target-specific fresh native geometry and initial import routing; actual isolated Windows synthetic CSV import, rendered profile, close/reopen and exact-path settlement; no inference, installer or owner-device launch",
+                    "starting_sha": "27628d5f87ba837b27e91f3f7931776c2407297b",
+                    "source_sha": "17b8707797bc4c5ce52f19f0566df2ce6758588e",
+                    "expected_control_head": "e80b3d168f4fd624835aeeb08945c840c4da2749",
+                    "activation_sha": "02a6ccc503e7307a255b2a94d161a67b9f36351a",
+                    "scope": "Focused WebView fixture: explicit owned HWND, compare PowerShell out-struct and native C# dimensions, trusted Home/file/Analyse, minimize/restore and normal close; no product build",
                     "authority": {
                       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                       "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3839,16 +3857,16 @@
                       ".github/workflows/standing-hosted-engineering.yml",
                       "qa/hosted-engineering/request.json"
                     ],
-                    "expected_evidence": "Current target-specific geometry with native dimension checks, physical file/Analyse clicks, rendered synthetic profile, source custody and reopen/settlement; no formal credit.",
-                    "recovery": "Inspect control ref and exact activation runs before retry; no replay; owner hold remains.",
+                    "expected_evidence": "Owned HWND and native dimensions vs legacy PowerShell out-struct; actual trusted fixture interactions, minimize/restore and normal close; no product evidence or formal credit.",
+                    "recovery": "Inspect control ref and exact activation runs before retry; focused causal correction only; owner hold remains.",
                     "prior_operation": {
-                      "id": "P4-D1-RAPID-WINDOWS-14",
+                      "id": "P4-D1-RAPID-WINDOWS-15",
                       "state": "RECONCILED",
-                      "starting_sha": "e76fba93aed404b50e2cb9d2d7f45863523912b2",
-                      "source_sha": "9e635a483d182bfd30040fac15cfeb5536a04d70",
-                      "expected_control_head": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
-                      "activation_sha": "104910d7b57be2be3b35abaf241d8ce2afc2a17a",
-                      "scope": "Integrated isolated Windows synthetic import, rendered profile, native close, reopen same saved profile, original CSV unchanged and second shutdown; corrected frozen engine; no inference, model, installer or owner-device launch",
+                      "starting_sha": "6bf60266c204e51788b68200157018905ae9cc60",
+                      "source_sha": "ef916f24167b65c39ee34efb1ee81b31a5523446",
+                      "expected_control_head": "104910d7b57be2be3b35abaf241d8ce2afc2a17a",
+                      "activation_sha": "e80b3d168f4fd624835aeeb08945c840c4da2749",
+                      "scope": "Correct target-specific fresh native geometry and initial import routing; actual isolated Windows synthetic CSV import, rendered profile, close/reopen and exact-path settlement; no inference, installer or owner-device launch",
                       "authority": {
                         "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                         "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3866,16 +3884,16 @@
                         ".github/workflows/standing-hosted-engineering.yml",
                         "qa/hosted-engineering/request.json"
                       ],
-                      "expected_evidence": "Native UI file selection and actual profile, original source unchanged, close/reopen and exact-path settlement; no formal credit.",
+                      "expected_evidence": "Current target-specific geometry with native dimension checks, physical file/Analyse clicks, rendered synthetic profile, source custody and reopen/settlement; no formal credit.",
                       "recovery": "Inspect control ref and exact activation runs before retry; no replay; owner hold remains.",
                       "prior_operation": {
-                        "id": "P4-D1-RAPID-WINDOWS-13",
+                        "id": "P4-D1-RAPID-WINDOWS-14",
                         "state": "RECONCILED",
-                        "starting_sha": "c8258a9855b3d9463888810b16de99764b663797",
-                        "source_sha": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
-                        "expected_control_head": "a5bf77f07024124da698b821fbaf2844e7ef32df",
-                        "activation_sha": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
-                        "scope": "pending-ticket fallback and isolated DOM hit target/physical click, importer visibility, exact close trace and bounded owned shutdown; frontend checks before engine build; no import data, inference, model, installer",
+                        "starting_sha": "e76fba93aed404b50e2cb9d2d7f45863523912b2",
+                        "source_sha": "9e635a483d182bfd30040fac15cfeb5536a04d70",
+                        "expected_control_head": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
+                        "activation_sha": "104910d7b57be2be3b35abaf241d8ce2afc2a17a",
+                        "scope": "Integrated isolated Windows synthetic import, rendered profile, native close, reopen same saved profile, original CSV unchanged and second shutdown; corrected frozen engine; no inference, model, installer or owner-device launch",
                         "authority": {
                           "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
                           "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3883,8 +3901,6 @@
                         },
                         "reconcile_before_retry": true,
                         "no_replay": true,
-                        "run_id": 48633973869,
-                        "job_id": 149465165447,
                         "provider_status": "completed",
                         "authority_ref": {
                           "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
@@ -3895,98 +3911,134 @@
                           ".github/workflows/standing-hosted-engineering.yml",
                           "qa/hosted-engineering/request.json"
                         ],
-                        "expected_evidence": "Exact activation run/job status, targeted consent regression and build results, native loop, DOM hit target/trusted click/importer visibility, close milestones and exact-path worker settlement; no formal credit.",
-                        "recovery": "Read exact provider run and job logs; reconcile terminal result before any new activation. Preserve local hold and artifacts; no replay.",
-                        "conclusion": "success",
+                        "expected_evidence": "Native UI file selection and actual profile, original source unchanged, close/reopen and exact-path settlement; no formal credit.",
+                        "recovery": "Inspect control ref and exact activation runs before retry; no replay; owner hold remains.",
+                        "prior_operation": {
+                          "id": "P4-D1-RAPID-WINDOWS-13",
+                          "state": "RECONCILED",
+                          "starting_sha": "c8258a9855b3d9463888810b16de99764b663797",
+                          "source_sha": "13d9a817efb352d2f55840ae2b7b84fbbea1f190",
+                          "expected_control_head": "a5bf77f07024124da698b821fbaf2844e7ef32df",
+                          "activation_sha": "f0b2e8cdd4daf0e6ad5a0e1031b7206fb839806a",
+                          "scope": "pending-ticket fallback and isolated DOM hit target/physical click, importer visibility, exact close trace and bounded owned shutdown; frontend checks before engine build; no import data, inference, model, installer",
+                          "authority": {
+                            "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+                            "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+                            "anchor": "10-december-2026--rapid-standing-development-authority"
+                          },
+                          "reconcile_before_retry": true,
+                          "no_replay": true,
+                          "run_id": 48633973869,
+                          "job_id": 149465165447,
+                          "provider_status": "completed",
+                          "authority_ref": {
+                            "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+                            "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+                            "anchor": "10-december-2026--rapid-standing-development-authority"
+                          },
+                          "intended_paths": [
+                            ".github/workflows/standing-hosted-engineering.yml",
+                            "qa/hosted-engineering/request.json"
+                          ],
+                          "expected_evidence": "Exact activation run/job status, targeted consent regression and build results, native loop, DOM hit target/trusted click/importer visibility, close milestones and exact-path worker settlement; no formal credit.",
+                          "recovery": "Read exact provider run and job logs; reconcile terminal result before any new activation. Preserve local hold and artifacts; no replay.",
+                          "conclusion": "success",
+                          "formal_credit": 0,
+                          "receipt": {
+                            "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+                            "blob_sha": "a376980eed3475d1dfe9d6c4e177572415ede58d"
+                          }
+                        },
+                        "run_id": 48639636389,
+                        "job_id": 149485329367,
+                        "conclusion": "failure",
                         "formal_credit": 0,
                         "receipt": {
                           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                          "blob_sha": "a376980eed3475d1dfe9d6c4e177572415ede58d"
+                          "blob_sha": "720a27c025b448bbe63137d985abc3c355c4783b"
                         }
                       },
-                      "run_id": 48639636389,
-                      "job_id": 149485329367,
+                      "run_id": 48643934081,
+                      "job_id": 149500723939,
                       "conclusion": "failure",
                       "formal_credit": 0,
                       "receipt": {
                         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                        "blob_sha": "720a27c025b448bbe63137d985abc3c355c4783b"
+                        "blob_sha": "5f212fa9f5a8bdd651930b801db8e2e2e073515c"
                       }
                     },
-                    "run_id": 48643934081,
-                    "job_id": 149500723939,
-                    "conclusion": "failure",
+                    "run_id": 48648706729,
+                    "job_id": 149517896206,
+                    "conclusion": "success",
                     "formal_credit": 0,
                     "receipt": {
                       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                      "blob_sha": "5f212fa9f5a8bdd651930b801db8e2e2e073515c"
+                      "blob_sha": "36f6d77d19693a7806c649c711c60f9fd76d324d"
                     }
                   },
-                  "run_id": 48648706729,
-                  "job_id": 149517896206,
+                  "run_id": 48649547446,
+                  "job_id": 149520886530,
                   "conclusion": "success",
                   "formal_credit": 0,
                   "receipt": {
                     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                    "blob_sha": "36f6d77d19693a7806c649c711c60f9fd76d324d"
+                    "blob_sha": "4d6e4b9ae2c734a92d361f238a73ae68154fd576"
                   }
                 },
-                "run_id": 48649547446,
-                "job_id": 149520886530,
-                "conclusion": "success",
+                "run_id": 48654529529,
+                "job_id": 149538598091,
+                "conclusion": "failure",
                 "formal_credit": 0,
                 "receipt": {
                   "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                  "blob_sha": "4d6e4b9ae2c734a92d361f238a73ae68154fd576"
+                  "blob_sha": "2cbfa5168cd310e27ed184ddf3cfb17796f83834"
                 }
               },
-              "run_id": 48654529529,
-              "job_id": 149538598091,
-              "conclusion": "failure",
+              "run_id": 48661705918,
+              "job_id": 149564036121,
+              "conclusion": "success",
               "formal_credit": 0,
               "receipt": {
                 "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-                "blob_sha": "2cbfa5168cd310e27ed184ddf3cfb17796f83834"
+                "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
               }
             },
-            "run_id": 48661705918,
-            "job_id": 149564036121,
-            "conclusion": "success",
+            "run_id": 48665594632,
+            "job_id": 149577736512,
+            "conclusion": "failure",
             "formal_credit": 0,
             "receipt": {
               "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-              "blob_sha": "7944b1b517c8f21d291072c4e6d7f07871359b1f"
+              "blob_sha": "a53f2af7eeb633d676f623582afe8394e90ea9e4"
             }
           },
-          "run_id": 48665594632,
-          "job_id": 149577736512,
-          "conclusion": "failure",
+          "run_id": 48734218020,
+          "job_id": 149810569134,
+          "conclusion": "success",
           "formal_credit": 0,
           "receipt": {
             "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-            "blob_sha": "a53f2af7eeb633d676f623582afe8394e90ea9e4"
+            "blob_sha": "c153254605b42033efc32a56ea1d87a3f9f983b0"
           }
         },
-        "run_id": 48734218020,
-        "job_id": 149810569134,
+        "run_id": 48737966210,
+        "job_id": 149822937741,
         "conclusion": "success",
         "formal_credit": 0,
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "c153254605b42033efc32a56ea1d87a3f9f983b0"
+          "blob_sha": "959f7d1673a6dd0ee0582e482c48186212087eca"
         }
       },
-      "run_id": 48737966210,
-      "job_id": 149822937741,
-      "conclusion": "success",
+      "run_id": 48744506330,
+      "job_id": 149844649142,
+      "conclusion": "failure",
       "formal_credit": 0,
       "receipt": {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "959f7d1673a6dd0ee0582e482c48186212087eca"
+        "blob_sha": "fd041dacbf5ae1056fd83134ae240cebefca81a4"
       }
-    },
-    "run_id": 48744506330,
-    "job_id": 149844649142
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4205,11 +4257,11 @@
         "anchor": "10-december-2026--rapid-standing-development-authority"
       },
       "active_phase": "P4",
-      "candidate_sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
-      "candidate_tree": "eb70076d12b5aee296506049b8840d17079747c2",
+      "candidate_sha": "b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a",
+      "candidate_tree": "716faa2c55415dc9e0d43c505a852df25ed2f6d9",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
-      "activation": "ISSUED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -4227,16 +4279,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 48744506330,
-      "job_id": 149844649142,
-      "sha": "75bdd37c14ba8e30caa7ad1c59ee4e438068ff59",
-      "status": "in_progress",
-      "scope": "J3 focused actual browser current/historical CSV and filtered/projected XLSX export, independent decoded contents, formula safety, version/bytes/receipt/history and original custody checks; no native rebuild",
-      "operation_id": "P4-D1-RAPID-EXPORT-23"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5991,10 +6034,19 @@
       {
         "sha": "69e5fba4e2a82724046c13a80dd0de9d6c7e92a8",
         "tree": "eb70076d12b5aee296506049b8840d17079747c2",
-        "scope": "Operation23 approved versioned export focus prepared unissued",
+        "scope": "Operation23 terminal CSV partial PASS, filtered filename test failure",
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "55f6e8bce94d9a2a4eee31f406c9c248047cb24a"
+          "blob_sha": "fd041dacbf5ae1056fd83134ae240cebefca81a4"
+        }
+      },
+      {
+        "sha": "b610ad15215b45da2b1d781ff5fc2dc3f4e99d3a",
+        "tree": "716faa2c55415dc9e0d43c505a852df25ed2f6d9",
+        "scope": "Operation24 exact filtered filename correction, prepared unissued",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "fd041dacbf5ae1056fd83134ae240cebefca81a4"
         }
       }
     ]
