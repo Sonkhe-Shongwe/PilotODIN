@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-22",
-    "parent_sha": "e0ec506eb54d21df9ebedcb66882d4dab4488592",
-    "previous_snapshot_sha": "e0ec506eb54d21df9ebedcb66882d4dab4488592",
-    "state": "PREPARED",
-    "scope": "Confirmed native numeric marker parser defect corrected; operation21 focused PASS retained; consolidated Windows Quality prepared."
+    "parent_sha": "a06cf8ac920e6db722af33560a675a6b4af2dd49",
+    "previous_snapshot_sha": "a06cf8ac920e6db722af33560a675a6b4af2dd49",
+    "state": "ISSUED",
+    "scope": "Operation22 exact corrected integrated native Quality activation and provider run observed; prior evidence retained."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -128,8 +128,8 @@
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
     "blocker": "Numeric native marker reader defect confirmed and corrected; op21 real UI shared observer PASS retained. Native result pending; historical physical owner freeze and formal gates open.",
-    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_QUALITY",
-    "next_action": "Activate exact operation22 with corrected marker parser and verified shared observer; reconcile preflight and actual native Quality/settlement/audits.",
+    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_QUALITY_RECONCILE",
+    "next_action": "Reconcile exact operation22 parser regression, actual native Quality version0..3, Home return, v3 reopen, both normal shutdowns and independent original/version/receipt audits. No blind retry or owner-device launch.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -3599,7 +3599,7 @@
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-22",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "e0ec506eb54d21df9ebedcb66882d4dab4488592",
     "source_sha": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
     "expected_control_head": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
@@ -3617,7 +3617,7 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "not_issued",
+    "provider_status": "in_progress",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
@@ -3947,7 +3947,9 @@
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
         "blob_sha": "c153254605b42033efc32a56ea1d87a3f9f983b0"
       }
-    }
+    },
+    "run_id": 48737966210,
+    "job_id": 149822937741
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -4169,8 +4171,8 @@
       "candidate_sha": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
       "candidate_tree": "da210bd82a0d3e61b783efff7055e73e40a53524",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
-      "activation": "PREPARED",
+      "control_head": "2f8c370be99642272d14fd5f9bf73dd37265399d",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -4188,7 +4190,16 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 48737966210,
+      "job_id": 149822937741,
+      "sha": "2f8c370be99642272d14fd5f9bf73dd37265399d",
+      "status": "in_progress",
+      "scope": "Consolidated native Quality using verified op21 shared observer, corrected numeric milestone reader and preflight parser regression; physical import/review/cancel/approve/undo/restore, Home return, native reopen v3 and independent original/history/receipt audits; no inference or owner-device launch",
+      "operation_id": "P4-D1-RAPID-WINDOWS-22"
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
