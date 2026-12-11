@@ -310,6 +310,26 @@ function Export-Marker([string]$Name,[int]$Before){
  Wait-For {if(@(Boot-Stages|Where-Object {$_ -ceq $Name}).Count -gt $Before){$true}} 45 ('EXPORT_MARKER_NOT_OBSERVED_'+$Name)|Out-Null
  Write-Output ("RAPID_SMOKE_EXPORT_MARKER "+$Name)
 }
+# Observe disk and the UI notification independently in the same bounded window.
+# Fixed booleans/counts only; the subsequent independent content/receipt audit is unchanged.
+function Export-FileAndMarker([string]$Name,[int]$Before,[string]$Destination,[string]$MissingCode){
+ if([IO.Path]::GetDirectoryName($Destination) -ine $exportDir){throw 'EXPORT_DESTINATION_SCOPE'}
+ $deadline=[DateTime]::UtcNow.AddSeconds(45)
+ $file=$false;$marker=$false
+ do{
+  $file=Test-Path -LiteralPath $Destination -PathType Leaf
+  $marker=@(Boot-Stages|Where-Object {$_ -ceq $Name}).Count -gt $Before
+  if($file -and $marker){break}
+  if([DateTime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 300}
+ }while([DateTime]::UtcNow -lt $deadline)
+ $entries=@(Get-ChildItem -LiteralPath $exportDir -Force).Count
+ Write-Output ("RAPID_SMOKE_EXPORT_OBSERVATION "+$Name+" destination_present="+$file+" marker_observed="+$marker+" scoped_entries="+$entries)
+ if(!$marker){throw ('EXPORT_MARKER_NOT_OBSERVED_'+$Name)}
+ if(!$file){throw $MissingCode}
+ $item=Get-Item -LiteralPath $Destination -Force
+ if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -le 0 -or $item.Length -gt 65536){throw 'EXPORT_DESTINATION_FILE_SCOPE'}
+ Write-Output ("RAPID_SMOKE_EXPORT_MARKER "+$Name)
+}
 function Run-Export {
  $script:stage='export-cancel'
  $title='Save PilotODIN cleaned dataset (new file only)'
@@ -331,8 +351,7 @@ function Run-Export {
  Set-NativeFilename $dialog $app $dest
  Invoke-NativeButton $dialog $app 'Save'
  Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_CSV_DIALOG_NOT_SETTLED'|Out-Null
- Export-Marker 'export_saved_csv3' $before
- if(!(Test-Path -LiteralPath $dest -PathType Leaf)){throw 'SAVE_CSV_NOT_FOUND'}
+ Export-FileAndMarker 'export_saved_csv3' $before $dest 'SAVE_CSV_NOT_FOUND'
  Write-Output 'RAPID_SMOKE_EXPORT_CSV_SAVED version=3'
  $script:stage='export-historical-select'
  Click-Quality 'q_export_version3' 120
@@ -355,8 +374,7 @@ function Run-Export {
  Set-NativeFilename $dialog $app $dest
  Invoke-NativeButton $dialog $app 'Save'
  Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_XLSX_DIALOG_NOT_SETTLED'|Out-Null
- Export-Marker 'export_saved_xlsx0' $before
- if(!(Test-Path -LiteralPath $dest -PathType Leaf)){throw 'SAVE_XLSX_NOT_FOUND'}
+ Export-FileAndMarker 'export_saved_xlsx0' $before $dest 'SAVE_XLSX_NOT_FOUND'
  Assert-Source
  Write-Output 'RAPID_SMOKE_EXPORT_XLSX_SAVED version=0'
 }
