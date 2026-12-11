@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedHead)
 # Positive WinForms common Save As diagnostic; no PilotODIN, WebView, engine or model launch.
-# LOCAL-SAVE-02: real focused keyboard input instead of WM_SETTEXT; retain exact Save-button helper.
+# LOCAL-SAVE-03: owner manually enters the synthetic path and clicks Save; no automated filename or Save input.
 $ErrorActionPreference='Stop'
 $repo=Split-Path -Parent $PSScriptRoot
 function Git-Text {
@@ -32,6 +32,7 @@ $utf8=[Text.UTF8Encoding]::new($false)
 $summary=[ordered]@{schema=1;scope='LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG';sourceHead=$ExpectedHead;status='FAIL';checks=[ordered]@{};nativeDesktopVerified=$false;releaseQualified=$false}
 $timer=[Diagnostics.Stopwatch]::StartNew()
 $stage='dialog_setup';$child=$null;$window=$null
+$summary.inputMethod='OWNER_MANUAL'
 $dest=Join-Path $scratch 'rapid_positive.csv'
 $hostScript=Join-Path $scratch 'fixture.ps1'
 $title='Save PilotODIN cleaned dataset (new file only)'
@@ -156,49 +157,6 @@ public static class RapidNative {
  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
  public static bool SetText(IntPtr h,string text){UIntPtr r;return SendMessageTimeout(h,12,UIntPtr.Zero,text,2,2000,out r)!=IntPtr.Zero && r!=UIntPtr.Zero;}
  public static string ReadText(IntPtr h){var b=new System.Text.StringBuilder(4096);UIntPtr r;if(SendMessageTimeout(h,13,(UIntPtr)4096,b,2,2000,out r)==IntPtr.Zero)throw new InvalidOperationException("READ_TEXT_TIMEOUT");return b.ToString();}
- // Real Unicode keyboard input, scoped to the owned foreground dialog and its focused edit.
- [StructLayout(LayoutKind.Sequential)] struct GUIINFO {
-  public uint cbSize, flags;
-  public IntPtr active, focus, capture, menuOwner, moveSize, caret;
-  public RECT caretRect;
- }
- [StructLayout(LayoutKind.Sequential)] struct KEYINPUT {
-  public ushort vk, scan; public uint flags, time; public UIntPtr extra;
- }
- [StructLayout(LayoutKind.Sequential)] struct MOUSEINPUT {
-  public int dx, dy; public uint mouseData, flags, time; public UIntPtr extra;
- }
- [StructLayout(LayoutKind.Sequential)] struct HARDWAREINPUT { public uint msg; public ushort low, high; }
- [StructLayout(LayoutKind.Explicit)] struct INPUTUNION {
-  [FieldOffset(0)] public KEYINPUT ki;
-  [FieldOffset(0)] public MOUSEINPUT mi;
-  [FieldOffset(0)] public HARDWAREINPUT hi;
- }
- [StructLayout(LayoutKind.Sequential)] struct INPUT { public uint type; public INPUTUNION data; }
- [DllImport("user32.dll",SetLastError=true)] static extern bool GetGUIThreadInfo(uint thread,ref GUIINFO info);
- [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,INPUT[] inputs,int size);
- static INPUT Keyboard(ushort vk,ushort scan,uint flags) {
-  INPUT i=new INPUT(); i.type=1; i.data.ki=new KEYINPUT{vk=vk,scan=scan,flags=flags}; return i;
- }
- static bool OwnsFocus(IntPtr dialog,IntPtr edit,uint pid) {
-  if(!IsWindow(dialog)||!IsWindow(edit)||!IsWindowVisible(dialog)||Pid(dialog)!=pid||
-     Pid(edit)!=pid||!IsChild(dialog,edit)||GetForegroundWindow()!=dialog)return false;
-  uint owner; uint thread=GetWindowThreadProcessId(edit,out owner);
-  GUIINFO info=new GUIINFO(); info.cbSize=(uint)Marshal.SizeOf(typeof(GUIINFO));
-  return thread!=0&&owner==pid&&GetGUIThreadInfo(thread,ref info)&&info.focus==edit;
- }
- public static bool TypeFilename(IntPtr dialog,IntPtr edit,uint pid,string path) {
-  if(String.IsNullOrEmpty(path)||path.Length>1024||!OwnsFocus(dialog,edit,pid))return false;
-  foreach(char c in path)if(Char.IsControl(c))return false;
-  var keys=new System.Collections.Generic.List<INPUT>();
-  keys.Add(Keyboard(0x11,0,0)); keys.Add(Keyboard(0x41,0,0));
-  keys.Add(Keyboard(0x41,0,2)); keys.Add(Keyboard(0x11,0,2));
-  foreach(char c in path){keys.Add(Keyboard(0,(ushort)c,4));keys.Add(Keyboard(0,(ushort)c,6));}
-  INPUT[] data=keys.ToArray();
-  int size=Marshal.SizeOf(typeof(INPUT));
-  if(size!=(IntPtr.Size==8?40:28)||!OwnsFocus(dialog,edit,pid))return false;
-  return SendInput((uint)data.Length,data,size)==(uint)data.Length;
- }
  [StructLayout(LayoutKind.Sequential)] public struct POINT {public int X;public int Y;}
 }
 '@
@@ -247,20 +205,7 @@ function Invoke-NativeButton($Dialog,$Process,[string]$Name){
  $h=Get-OwnedNativeHandle $button $Dialog $Process
  if(![RapidNative]::PostMessage($h,245,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_BUTTON_POST'}
 }
-function Set-NativeFilename($Dialog,$Process,[string]$Path){
- $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Edit')
- $matches=@(foreach($e in $Dialog.FindAll($Scope,$condition)){if($e.Current.IsEnabled -and !$e.Current.IsOffscreen -and $e.Current.NativeWindowHandle -ne 0){$e}})
- if($matches.Count -ne 1){throw 'NATIVE_FILENAME_NOT_UNIQUE'}
- $field=$matches[0]
- $h=Get-OwnedNativeHandle $field $Dialog $Process
- $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
- [void][RapidNative]::SetForegroundWindow($dh)
- $field.SetFocus()
- Start-Sleep -Milliseconds 150
- if(![RapidNative]::TypeFilename($dh,$h,[uint32]$Process.Id,$Path)){throw 'NATIVE_FILENAME_FOCUS_OR_INPUT'}
- Wait-For {if([RapidNative]::ReadText($h) -ceq $Path){$true}} 5 'NATIVE_FILENAME_VALUE'|Out-Null
- Write-Output ("RAPID_SMOKE_FILENAME_SET class="+$field.Current.ClassName+" id="+$field.Current.AutomationId)
-}
+
 
  $stage='dialog_launch'
  $ps=Join-Path $PSHOME 'powershell.exe'
@@ -283,16 +228,15 @@ function Set-NativeFilename($Dialog,$Process,[string]$Path){
  $stage='dialog_ownership'
  $dialog=Wait-For {Find-OwnedDialog $window $child $title} 20 'SAVE_DIALOG_NOT_OBSERVED'
  $summary.checks.dialog_owned=$true
- $stage='dialog_filename'
- Set-NativeFilename $dialog $child $dest
- $summary.checks.filename_readback=$true
- $stage='dialog_save'
- Invoke-NativeButton $dialog $child 'Save'
- $summary.checks.save_button_posted=$true
+ # Manual control: do not claim automation input or Save invocation.
+ $stage='dialog_return'
+ Write-Host 'MANUAL CONTROL: In the synthetic Save As dialog, replace the filename with this exact path and click Save.'
+ Write-Host $dest
+ Write-Host 'Do not select any other destination. If unable to enter the path, click Cancel.'
  # Wait for actual return independent of the application observer.
  $stage='dialog_return'
  $resultFile=Join-Path $scratch 'result.txt'
- Wait-For {if(Test-Path -LiteralPath $resultFile){$true}elseif(Test-Path -LiteralPath (Join-Path $scratch 'host-failure.txt')){throw 'FIXTURE_HOST_FAILURE'}} 20 'SAVE_RETURN_NOT_OBSERVED'|Out-Null
+ Wait-For {if(Test-Path -LiteralPath $resultFile){$true}elseif(Test-Path -LiteralPath (Join-Path $scratch 'host-failure.txt')){throw 'FIXTURE_HOST_FAILURE'}} 90 'SAVE_RETURN_NOT_OBSERVED'|Out-Null
  # Read marker contents only after the child has closed its file handle; retry a transient sharing violation.
  $result=Wait-For {try{$value=[IO.File]::ReadAllText($resultFile);if($value -cin @('CANCELLED','RETURNED_PATH_MISMATCH','ACCEPTED_EXPECTED_PATH')){$value}}catch [IO.IOException]{}} 5 'SAVE_RETURN_NOT_OBSERVED'
  if($result -cne 'CANCELLED'){

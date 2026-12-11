@@ -60,6 +60,8 @@ def project(raw, run):
         if isinstance(raw.get(key), str):
             result[key] = raw[key] if raw[key] in allowed else "UNCLASSIFIED"
     if raw["scope"] == "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG":
+        if raw.get("inputMethod") == "OWNER_MANUAL":
+            result["inputMethod"] = "OWNER_MANUAL"
         classes = {"EXPECTED_PATH", "UNCHANGED_DEFAULT", "EXPECTED_NAME_OTHER_DIRECTORY",
                    "DEFAULT_NAME_OTHER_DIRECTORY", "OTHER_NAME_SAME_DIRECTORY", "OTHER_PATH"}
         path_class = raw.get("returnedPathClass")
@@ -178,6 +180,12 @@ def self_test():
     save["returnedPathClass"] = "PRIVATE-MARKER"
     diag.need("returnedPathClass" not in project(save, "desktop/save-dialog-002"),
               "SAVE_CLASS_PRIVACY_SELF_TEST")
+    save["inputMethod"] = "OWNER_MANUAL"
+    diag.need(project(save, "desktop/save-dialog-003")["inputMethod"] == "OWNER_MANUAL",
+              "SAVE_MANUAL_SCOPE_SELF_TEST")
+    save["inputMethod"] = "PRIVATE-MARKER"
+    diag.need("inputMethod" not in project(save, "desktop/save-dialog-003"),
+              "SAVE_MANUAL_PRIVACY_SELF_TEST")
     print("RAPID_EVIDENCE_SANITIZER_PASS", flush=True)
 
 def git(*args, data=None):
