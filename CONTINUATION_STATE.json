@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-HYBRID-LOCAL-01",
-  "parent_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
-  "previous_snapshot_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
+  "parent_sha": "77c6be1b2f471bc6ecddfc1bf7dd9c8fe1363334",
+  "previous_snapshot_sha": "77c6be1b2f471bc6ecddfc1bf7dd9c8fe1363334",
   "state": "PREPARED",
-  "scope": "Prepared owner-invoked lightweight local reuse diagnostic; not executed."
+  "scope": "Corrected pre-invocation Python launcher selection; diagnostic not started."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Actual Windows retained engine/dependency compatibility and full corrected preflight pending local diagnostic; original native freeze remains held.",
+  "blocker": "Local diagnostic not started: py -3.11 launcher unavailable. Existing project Python 3.12.3 previously evidenced; use verified existing interpreter, then reconcile actual diagnostic.",
   "next_action_kind": "OWNER_LOCAL_HYBRID_REUSE_DIAGNOSTIC",
-  "next_action": "Owner invokes exact guarded local diagnostic once, then return compact JSON. Reconcile actual preflight and retained compatibility; no native build/relaunch; no long hosted run.",
+  "next_action": "Owner invokes corrected exact guarded diagnostic using existing project Python >=3.11, no install. Reconcile actual result; no native build/relaunch or long hosted run.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+    "blob_sha": "1196d09cf6f489c7fcd1de3dcb4ffb2c718034b9"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3434,10 +3434,10 @@
    },
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+    "blob_sha": "1196d09cf6f489c7fcd1de3dcb4ffb2c718034b9"
    },
    "local_reuse": {
-    "status": "PREPARED_OWNER_INVOCATION",
+    "status": "PREPARED_INTERPRETER_HANDOFF_CORRECTED",
     "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
     "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
     "tool": {
@@ -3453,7 +3453,7 @@
     "scope": "Owner-invoked local hybrid reuse diagnostic only: exact candidate source import/preflight, existing retained engine SHA256, npm installed metadata, offline pinned Cargo metadata; no compilation, app launch, acquisition, installation or publication",
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+     "blob_sha": "1196d09cf6f489c7fcd1de3dcb4ffb2c718034b9"
     }
    }
   }
@@ -3480,7 +3480,7 @@
   "provider_status": "not_issued",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+   "blob_sha": "1196d09cf6f489c7fcd1de3dcb4ffb2c718034b9"
   },
   "prior_operation": {
    "id": "P4-D1-RAPID-WINDOWS-31",
@@ -3561,6 +3561,12 @@
    "job_id": 150042345553,
    "conclusion": "failure",
    "formal_credit": 0
+  },
+  "pre_invocation_failure": {
+   "status": "OWNER_SCREENSHOT_LAUNCHER_NO_RUNTIME",
+   "diagnostic_started": false,
+   "checkpoint": "77c6be1b2f471bc6ecddfc1bf7dd9c8fe1363334",
+   "correction": "Use existing verified Python >=3.11 project venv; no install."
   }
  },
  "authority": {
