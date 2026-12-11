@@ -1,21 +1,14 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-29",
-  "before": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
-  "candidate": "2f7674f9ba60f122533da1f96cefb28d59901d78",
-  "tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
-  "scope": "Instrumented integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX in fresh hosted Documents directory, independent contents and released receipt hashes, original/history and normal close/reopen; fixed allowlisted frontend and native admission/dialog-stage diagnostics on failure, no model or owner-device launch",
+  "operation": "P4-D1-RAPID-WINDOWS-30",
+  "before": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
+  "candidate": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
+  "tree": "a8fbbb0b523aba7bf3dbefcbc511171820ac1785",
+  "scope": "Focused Windows Rust regression: exact extracted resource alias helper and unchanged storage boundary, actual local canonical executable directory positive plus distinct/UNC/direct-verbatim negatives; no integrated build or owner/device/model/installer",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "7e05bfdd5ee5a86f08318cda440d81428bd1665e",
-    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
-    "qa/p4_production_kit/assembly_frontend.py": "d0712181c5962766955503eae03cc0c3deb63867",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
-    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
-    "qa/p4_production_kit/rapid_webview_probe.ps1": "ee21e775282cd88be84ddd2790fa95a7d8424507",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "00c0128fe1e581c6008631baf356d4220798147f",
-    "qa/p4_production_kit/rapid_quality_audit.py": "0b4f6db36ebd34365c2829dc000d3326db797f2c"
+    "frontend/src-tauri/src/lib.rs": "aa371ecd04b58d8d398bac637e416e16c00a1a91",
+    "frontend/src-tauri/src/storage_boundary.rs": "1401a1fec16841f52a6a549b5395aedfb1c8a8e5"
   },
-  "timeout_minutes": 240,
-  "mode": "integrated"
+  "timeout_minutes": 5,
+  "mode": "focused-resource-alias"
 }
