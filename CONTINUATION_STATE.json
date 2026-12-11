@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-38",
-  "parent_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
-  "previous_snapshot_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
+  "operation_id": "P4-RAPID-CACHE-39",
+  "parent_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
+  "previous_snapshot_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
   "state": "PREPARED",
-  "scope": "Full P4 engineering autonomy adopted. Operation37 read-only diagnostic PASS: cache limit GET 403 on both versions; usage/inventory 200, 1 entry, 31,304,205 bytes. Operation38 bounded synthetic save prepared using observed settings/budget and fresh usage/inventory checks; no cache persistence proved yet."
+  "scope": "Full P4 autonomy adopted; operation38 bounded synthetic cache save PASS, provider entry 11989287220 (246 bytes), 5376-byte fixture. Operation39 exact cross-run restore prepared; no product component persistence or acceptance credit yet."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "ead3f1ac673092a4a089d36db9d205a88dfcd07b",
+    "blob_sha": "dde55ed9070301ada599f1c8e75f40fad7046fe2",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Cache persistence unproved; settings endpoint refused, fresh admission and small save/restore pending, real component compatibility and P4 prerequisites remain.",
-  "next_action_kind": "ISSUE_CORRECTED_CACHE_PILOT",
-  "next_action": "Issue operation38 once and reconcile; verify separate restore only if exact save observed.",
+  "blocker": "Synthetic cache save demonstrated; cross-run restore and real component eligibility/manifest/size/native path compatibility unqualified. P4 production-equivalent and filesystem prerequisites remain.",
+  "next_action_kind": "ISSUE_CACHE_RESTORE_PILOT",
+  "next_action": "Issue exact operation39 once; reconcile cross-run exact bytes and then qualify real component identities/rights/size.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "ead3f1ac673092a4a089d36db9d205a88dfcd07b",
+    "blob_sha": "dde55ed9070301ada599f1c8e75f40fad7046fe2",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
+    "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "OWNER_ADOPTED_CORRECTED_PILOT_PREPARED",
+    "status": "SYNTHETIC_SAVE_PASS_RESTORE_PREPARED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "3827dd0da62993f4c20a1c1d9a946eafb3013dfc",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
+     "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3692,9 +3692,9 @@
     "cache_inventory_verified": true,
     "component_sizes_verified": false,
     "cache_authorised": true,
-    "cache_activated": false,
+    "cache_activated": true,
     "spending_authorised": false,
-    "next": "Issue operation38 once and reconcile; verify separate restore only if exact save observed.",
+    "next": "Issue exact operation39 once; reconcile cross-run exact bytes and then qualify real component identities/rights/size.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3757,21 +3757,38 @@
      "key": "rapid-pilot-v1-05808d4-win-x64-synthetic-002",
      "workflow_blob": "97d658ca153ff510a9b6c9de70e73caaed44fce4",
      "request_blob": "9bc4c7ed6ebd1928e4bce3d9459ae6e00905e283",
-     "status": "PREPARED",
+     "status": "TERMINAL_SYNTHETIC_SAVE_PASS",
      "settings_evidence": "owner screenshots, not live limit API",
-     "max_reserved_bytes": 1048576
+     "max_reserved_bytes": 1048576,
+     "run_id": 48869852041,
+     "job_id": 150283064748,
+     "conclusion": "success",
+     "cache_id": 11989287220,
+     "archive_bytes": 246,
+     "fixture_bytes": 5376,
+     "fixture_sha256": "cacd40784a6d6d6b2cc8a69fbf7806b870df639fe47d135a83056ccd61cbb13b",
+     "pre_save_inventory_bytes": 31304205
+    },
+    "restore_pilot": {
+     "operation_id": "P4-RAPID-CACHE-39",
+     "activation": "f769aaf656fe43298b05b7c81b9d83b91abfdba1",
+     "workflow_blob": "d1108d102de46860ec67eeceb578e79f3feac4e1",
+     "request_blob": "5359da47f45b2c821cc80ff0769ab5138e4916e0",
+     "producer_run": 48869852041,
+     "cache_id": 11989287220,
+     "status": "PREPARED"
     }
    }
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-38",
+  "id": "P4-RAPID-CACHE-39",
   "state": "PREPARED",
-  "starting_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
-  "source_sha": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
-  "expected_control_head": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
-  "prepared_activation_sha": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
-  "scope": "Corrected tiny synthetic cache save with owner-observed settings and zero budget, fresh usage/inventory and no competing run admission, 8 GiB ceiling less 1 MiB reserve, unique key and official pinned cache action. No application/model/owner data.",
+  "starting_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
+  "source_sha": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
+  "expected_control_head": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
+  "prepared_activation_sha": "f769aaf656fe43298b05b7c81b9d83b91abfdba1",
+  "scope": "Fresh hosted exact synthetic cache restore; verify current inventory, exact producer entry, empty directory, exact cache hit, deterministic bytes and SHA256; no save or product execution.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3784,25 +3801,24 @@
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Actual fresh admission, fixture bytes/hash, exact saved cache record id/bytes and terminal status.",
-  "recovery": "Reconcile exact run before new activation; no repeat or restore without actual save evidence.",
+  "expected_evidence": "Exact cache id 11989287220, new consumer run, exact hit and 5376 bytes matching producer SHA256 and independently generated bytes.",
+  "recovery": "Reconcile exact run; no replay or new activation before reconciliation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "1e71a6597d70ca4d82217d2eadfa5913cae5c2c9"
+   "blob_sha": "19a14a566c6f3bd86bec722369057280d2209664"
   },
   "prior_operation_archive": {
-   "commit": "ac5b36354c8b7ebd9103bf94708f90ea787736c4",
+   "commit": "19283aed209cb0374c5fc106b5ee3d55fac851fc",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "c444ff32d3a01199267274cd6c5d76eb27aca913",
+   "blob_sha": "9265fe99805b49cb8ae32de118a7ac228c46535e",
    "json_pointer": "/operation"
   },
-  "prior_diagnostic_result": {
-   "run_id": 48868998146,
-   "job_id": 150280065291,
+  "prior_save_result": {
+   "run_id": 48869852041,
+   "job_id": 150283064748,
    "conclusion": "success",
-   "settings_http": 403,
-   "inventory_count": 1,
-   "inventory_bytes": 31304205
+   "cache_id": 11989287220,
+   "archive_bytes": 246
   }
  },
  "authority": {
@@ -4025,7 +4041,7 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
+   "control_head": "f9d3dc7a3cfb9746d63560c3bb676ad167a91a7e",
    "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
