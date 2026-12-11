@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-QUALITY-21",
-  "before": "bd62f3d85f95dbff67787e9ccd726fdaac7ab851",
-  "candidate": "ff39a472a200a2330039965206405fc63c62c8b3",
-  "tree": "f52b9864b7e73f4a56c37685a1a57293771ccdfb",
-  "scope": "Focused actual UI import, 1028x749 real browser/backend using exact shared read-only native observer, trusted Quality navigation, mounted route/version diagnostics and same native control sequence, original hash; no Windows rebuild",
+  "operation": "P4-D1-RAPID-WINDOWS-22",
+  "before": "19b2d301ab995179ee43a9a78cd63c3f69841a43",
+  "candidate": "4fd2e59ae945b4b8e3db7e40d788fd9ac77bada6",
+  "tree": "da210bd82a0d3e61b783efff7055e73e40a53524",
+  "scope": "Consolidated native Quality using verified op21 shared observer, corrected numeric milestone reader and preflight parser regression; physical import/review/cancel/approve/undo/restore, Home return, native reopen v3 and independent original/history/receipt audits; no inference or owner-device launch",
   "pins": {
-    "frontend/src/UnifiedShell.tsx": "8d7952d7767898d5b42afbc797edd0f2bb1f15c6",
-    "frontend/e2e/p1-real-http-quality-approval.spec.ts": "2287a8e2e85992427964f031735827b849c77605",
-    "frontend/playwright.p1-real-http.config.ts": "7185386061faf8910fd7d392d61641f778de7347",
-    "tools/p1_real_http_quality_audit.py": "0c4189fd31b91043b022606993a980d8fda6dc4c",
-    "qa/hosted_engineering/p4_product_lifecycle_hosted.py": "276d55525f25361a349fa80271423f7ff29382bc",
-    "frontend/src-tauri/src/lib.rs": "04aff5946ef124e5bfbce3640b5f5ae704f59e51",
-    "qa/p4_production_kit/rapid_responsiveness.ps1": "32fe14186414c8e81032a07a72c2de080b217017",
+    "qa/p4_production_kit/rapid_windows_binding.py": "5dc2c908d2d905f6803abbf6bc657cf067defe69",
+    "qa/p4_production_kit/assembly_controller.py": "121de084e59f8966398db8d4e58ba434c6233071",
     "qa/p4_production_kit/assembly_frontend.py": "e9ced61e36d164557574d97941033a1789412fc4",
-    "qa/p4_production_kit/rapid_windows_binding.py": "5dc2c908d2d905f6803abbf6bc657cf067defe69"
+    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/rapid_webview_probe.ps1": "338f60bfea54727bd38e17563592d1d56094d2c4",
+    "qa/p4_production_kit/rapid_responsiveness.ps1": "6a5aeaf6caaa7dbed15567001dff2eb2742c4873",
+    "qa/p4_production_kit/rapid_quality_audit.py": "6e3800182318ae317a463e168685c49f96013658"
   },
-  "timeout_minutes": 25,
-  "mode": "focused-quality"
+  "timeout_minutes": 240,
+  "mode": "integrated"
 }
