@@ -6,7 +6,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Hosted product lifecycle result](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_HOSTED_RESULT_2026-12-09.md) records final scoped pass and exact proposed promotion manifest; [second failure diagnostic](./PILOTODIN_ODIN_PRODUCT_LIFECYCLE_SECOND_FAILURE_DIAGNOSTIC_2026-12-09.md) retained. Index is discovery, not authority. [Current RAPID native execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) records the local freeze, hosted milestones, actual local reuse evidence and current candidate. The frontend-only operation is reconciled PASS (owner-reported); hosted operation32 is reconciled partial functional failure. Live state owns the next focused local Save As step; do not replay either operation. [Owner local-first P4 closure direction](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#11-december-2026--owner-prioritises-local-first-p4-closure).
+Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Current execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) owns dated evidence. Local manual Save As, actual Rust publication and receipt tests, and signed component handoff passed (handoff owner-reported; broker replies simulated); frontend completion mock 22/22. Operation33 was issued and observed running with a mandatory positive Save gate before assembly. No terminal result or new acceptance credit established. Do not repeat successful fixtures. Live state owns current operation and next action. Index is discovery, not authority.
 
 ## Active documentation navigation and health
 
