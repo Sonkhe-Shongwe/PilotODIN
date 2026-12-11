@@ -63,6 +63,49 @@ public static class RapidNative {
  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
  public static bool SetText(IntPtr h,string text){UIntPtr r;return SendMessageTimeout(h,12,UIntPtr.Zero,text,2,2000,out r)!=IntPtr.Zero && r!=UIntPtr.Zero;}
  public static string ReadText(IntPtr h){var b=new System.Text.StringBuilder(4096);UIntPtr r;if(SendMessageTimeout(h,13,(UIntPtr)4096,b,2,2000,out r)==IntPtr.Zero)throw new InvalidOperationException("READ_TEXT_TIMEOUT");return b.ToString();}
+ // Real Unicode keyboard input, scoped to the owned foreground dialog and its focused edit.
+ [StructLayout(LayoutKind.Sequential)] struct GUIINFO {
+  public uint cbSize, flags;
+  public IntPtr active, focus, capture, menuOwner, moveSize, caret;
+  public RECT caretRect;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct KEYINPUT {
+  public ushort vk, scan; public uint flags, time; public UIntPtr extra;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct MOUSEINPUT {
+  public int dx, dy; public uint mouseData, flags, time; public UIntPtr extra;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct HARDWAREINPUT { public uint msg; public ushort low, high; }
+ [StructLayout(LayoutKind.Explicit)] struct INPUTUNION {
+  [FieldOffset(0)] public KEYINPUT ki;
+  [FieldOffset(0)] public MOUSEINPUT mi;
+  [FieldOffset(0)] public HARDWAREINPUT hi;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct INPUT { public uint type; public INPUTUNION data; }
+ [DllImport("user32.dll",SetLastError=true)] static extern bool GetGUIThreadInfo(uint thread,ref GUIINFO info);
+ [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,INPUT[] inputs,int size);
+ static INPUT Keyboard(ushort vk,ushort scan,uint flags) {
+  INPUT i=new INPUT(); i.type=1; i.data.ki=new KEYINPUT{vk=vk,scan=scan,flags=flags}; return i;
+ }
+ static bool OwnsFocus(IntPtr dialog,IntPtr edit,uint pid) {
+  if(!IsWindow(dialog)||!IsWindow(edit)||!IsWindowVisible(dialog)||Pid(dialog)!=pid||
+     Pid(edit)!=pid||!IsChild(dialog,edit)||GetForegroundWindow()!=dialog)return false;
+  uint owner; uint thread=GetWindowThreadProcessId(edit,out owner);
+  GUIINFO info=new GUIINFO(); info.cbSize=(uint)Marshal.SizeOf(typeof(GUIINFO));
+  return thread!=0&&owner==pid&&GetGUIThreadInfo(thread,ref info)&&info.focus==edit;
+ }
+ public static bool TypeFilename(IntPtr dialog,IntPtr edit,uint pid,string path) {
+  if(String.IsNullOrEmpty(path)||path.Length>1024||!OwnsFocus(dialog,edit,pid))return false;
+  foreach(char c in path)if(Char.IsControl(c))return false;
+  var keys=new System.Collections.Generic.List<INPUT>();
+  keys.Add(Keyboard(0x11,0,0)); keys.Add(Keyboard(0x41,0,0));
+  keys.Add(Keyboard(0x41,0,2)); keys.Add(Keyboard(0x11,0,2));
+  foreach(char c in path){keys.Add(Keyboard(0,(ushort)c,4));keys.Add(Keyboard(0,(ushort)c,6));}
+  INPUT[] data=keys.ToArray();
+  int size=Marshal.SizeOf(typeof(INPUT));
+  if(size!=(IntPtr.Size==8?40:28)||!OwnsFocus(dialog,edit,pid))return false;
+  return SendInput((uint)data.Length,data,size)==(uint)data.Length;
+ }
  [StructLayout(LayoutKind.Sequential)] public struct POINT {public int X;public int Y;}
 }
 '@
@@ -312,6 +355,41 @@ function Export-Marker([string]$Name,[int]$Before){
 }
 # Observe disk and the UI notification independently in the same bounded window.
 # Fixed booleans/counts only; the subsequent independent content/receipt audit is unchanged.
+# Positive Save only: real mouse focus and Unicode keystrokes, not WM_SETTEXT/BM_CLICK.
+function Click-SaveControl($Control,$Dialog,$Process){
+ $h=Get-OwnedNativeHandle $Control $Dialog $Process
+ $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
+ if([RapidNative]::GetAncestor($dh,2) -ne $dh -or ![RapidNative]::IsWindowVisible($dh)){throw 'SAVE_DIALOG_SCOPE'}
+ $r=$Control.Current.BoundingRectangle
+ if($Control.Current.IsOffscreen -or !$Control.Current.IsEnabled -or $r.IsEmpty -or $r.Width -lt 1 -or $r.Height -lt 1){throw 'SAVE_CONTROL_INVISIBLE'}
+ [void][RapidNative]::SetForegroundWindow($dh)
+ Start-Sleep -Milliseconds 250
+ if([RapidNative]::GetForegroundWindow() -ne $dh){throw 'SAVE_DIALOG_FOREGROUND'}
+ $pt=[RapidNative+POINT]::new()
+ $pt.X=[int]($r.X+$r.Width/2);$pt.Y=[int]($r.Y+$r.Height/2)
+ $hit=[RapidNative]::WindowFromPoint($pt)
+ if($hit -ne $h -and ![RapidNative]::IsChild($h,$hit)){throw 'SAVE_CONTROL_HIT'}
+ if(![RapidNative]::SetCursorPos($pt.X,$pt.Y)){throw 'SAVE_CURSOR'}
+ [RapidNative]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+ [RapidNative]::mouse_event(4,0,0,0,[UIntPtr]::Zero)
+}
+function Submit-PositiveSave($Dialog,$Process,[string]$Path){
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Edit')
+ $matches=@(foreach($e in $Dialog.FindAll($Scope,$condition)){if($e.Current.IsEnabled -and !$e.Current.IsOffscreen -and $e.Current.NativeWindowHandle -ne 0){$e}})
+ if($matches.Count -ne 1){throw 'SAVE_FILENAME_NOT_UNIQUE'}
+ $field=$matches[0]
+ $h=Get-OwnedNativeHandle $field $Dialog $Process
+ $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
+ if(Test-Path -LiteralPath $Path){throw 'EXPORT_DESTINATION_EXISTS'}
+ Click-SaveControl $field $Dialog $Process
+ Start-Sleep -Milliseconds 250
+ if(![RapidNative]::TypeFilename($dh,$h,[uint32]$Process.Id,$Path)){throw 'SAVE_KEYBOARD_FOCUS_OR_INPUT'}
+ Wait-For {if([RapidNative]::ReadText($h) -ceq $Path){$true}} 5 'SAVE_FILENAME_READBACK'|Out-Null
+ Write-Output 'RAPID_SMOKE_POSITIVE_FILENAME_READBACK'
+ $button=Find-NativeButton $Dialog 'Save'
+ Click-SaveControl $button $Dialog $Process
+ Write-Output 'RAPID_SMOKE_POSITIVE_SAVE_CLICK'
+}
 function Export-FileAndMarker([string]$Name,[int]$Before,[string]$Destination,[string]$MissingCode){
  if([IO.Path]::GetDirectoryName($Destination) -ine $exportDir){throw 'EXPORT_DESTINATION_SCOPE'}
  $deadline=[DateTime]::UtcNow.AddSeconds(45)
@@ -348,8 +426,7 @@ function Run-Export {
  $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_CSV'
  $dest=Join-Path $exportDir 'rapid_current_v3.csv'
  if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}
- Set-NativeFilename $dialog $app $dest
- Invoke-NativeButton $dialog $app 'Save'
+ Submit-PositiveSave $dialog $app $dest
  Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_CSV_DIALOG_NOT_SETTLED'|Out-Null
  Export-FileAndMarker 'export_saved_csv3' $before $dest 'SAVE_CSV_NOT_FOUND'
  Write-Output 'RAPID_SMOKE_EXPORT_CSV_SAVED version=3'
@@ -371,8 +448,7 @@ function Run-Export {
  $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'SAVE_DIALOG_NOT_OBSERVED_XLSX'
  $dest=Join-Path $exportDir 'rapid_historical_v0.xlsx'
  if(Test-Path -LiteralPath $dest){throw 'EXPORT_DESTINATION_EXISTS'}
- Set-NativeFilename $dialog $app $dest
- Invoke-NativeButton $dialog $app 'Save'
+ Submit-PositiveSave $dialog $app $dest
  Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'SAVE_XLSX_DIALOG_NOT_SETTLED'|Out-Null
  Export-FileAndMarker 'export_saved_xlsx0' $before $dest 'SAVE_XLSX_NOT_FOUND'
  Assert-Source
