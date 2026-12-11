@@ -41,11 +41,31 @@ def digest(path):
     return value.hexdigest()
 
 
+def stage_raw_blobs(root, source, entries, sizes):
+    import io
+    from rapid_local_reuse import blob
+
+    request = b''.join(sha.encode('ascii') + b'\n' for sha in entries.values())
+    output = subprocess.run(['git', 'cat-file', '--batch'], cwd=root, input=request,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=True).stdout
+    stream = io.BytesIO(output)
+    for name, sha in entries.items():
+        size = sizes[name]
+        expected = f'{sha} blob {size}\n'.encode('ascii')
+        need(stream.readline(128) == expected, 'CANDIDATE_BLOB_HEADER')
+        data = stream.read(size)
+        need(len(data) == size and stream.read(1) == b'\n' and blob(data) == sha,
+             'CANDIDATE_SOURCE_PIN')
+        dst = source / name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with dst.open('xb') as out:
+            out.write(data)
+    need(not stream.read(1), 'CANDIDATE_BLOB_TRAILING')
+
+
 def stage_candidate_frontend(target, work, live_front):
     """Exact Git source plus copies of installed locked dev packages; no npm install."""
-    import io
-    import zipfile
-    from rapid_local_reuse import blob, git as raw_git, safe
+    from rapid_local_reuse import git as raw_git, safe
     from rapid_hybrid_plan import verify
 
     verify(ROOT, target)
@@ -56,11 +76,12 @@ def stage_candidate_frontend(target, work, live_front):
          and state["task"]["hybrid"]["frontend_build"]["candidate"] == target
          and not state["pending_runs"], "CANDIDATE_SCOPE")
     entries = {}
-    for raw in raw_git(ROOT, "ls-tree", "-r", "-z", target, "--", "frontend").split(b"\0"):
+    sizes = {}
+    for raw in raw_git(ROOT, "ls-tree", "-r", "-l", "-z", target, "--", "frontend").split(b"\0"):
         if not raw:
             continue
         metadata, name = raw.split(b"\t", 1)
-        mode, kind, sha = metadata.decode("ascii").split()
+        mode, kind, sha, size = metadata.decode("ascii").split()
         path = name.decode("utf-8")
         if path.startswith("frontend/src-tauri/"):
             continue
@@ -70,31 +91,17 @@ def stage_candidate_frontend(target, work, live_front):
                  x not in ("", ".", "..") and ":" not in x and "\\" not in x for x in parts)
              and not any(x in ("node_modules", "dist") or x.startswith(".env") for x in parts),
              "CANDIDATE_FRONTEND_PATH")
+        need(path not in entries and re.fullmatch(r"[0-9a-f]{40}", sha)
+             and size.isascii() and size.isdecimal(), "CANDIDATE_BLOB_METADATA")
         entries[path] = sha
+        sizes[path] = int(size)
     need(0 < len(entries) <= 2000, "CANDIDATE_FRONTEND_COUNT")
-    roots = sorted({"/".join(p.split("/")[:2]) for p in entries})
+    need(sum(sizes.values()) <= 64 * 1024 * 1024, "CANDIDATE_SOURCE_SIZE")
     source = work / "source"
     source.mkdir()
-    archive = raw_git(ROOT, "archive", "--format=zip", target, *roots)
-    need(len(archive) <= 32 * 1024 * 1024, "CANDIDATE_ARCHIVE_SIZE")
-    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-        seen = set()
-        total = 0
-        for info in z.infolist():
-            if info.is_dir():
-                continue
-            name = info.filename
-            need(name in entries and name not in seen, "CANDIDATE_ARCHIVE_PATH")
-            total += info.file_size
-            need(total <= 64 * 1024 * 1024, "CANDIDATE_SOURCE_SIZE")
-            data = z.read(info)
-            need(blob(data) == entries[name], "CANDIDATE_SOURCE_PIN")
-            dst = source / name
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            with dst.open("xb") as out:
-                out.write(data)
-            seen.add(name)
-        need(seen == set(entries), "CANDIDATE_ARCHIVE_INCOMPLETE")
+    # git archive applies checkout conversion (e.g. core.autocrlf); raw Git
+    # objects preserve exact canonical bytes without changing owner Git config.
+    stage_raw_blobs(ROOT, source, entries, sizes)
 
     front = source / "frontend"
     # Same lock and installed verifier already passed on the owner checkout.
