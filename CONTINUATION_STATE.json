@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-32",
-  "parent_sha": "5a733b512d0196f73289d0457d44bcd0cb551d2e",
-  "previous_snapshot_sha": "5a733b512d0196f73289d0457d44bcd0cb551d2e",
+  "parent_sha": "cd66640a9777f26b30c5bede0617c60c18a63c84",
+  "previous_snapshot_sha": "cd66640a9777f26b30c5bede0617c60c18a63c84",
   "state": "RECONCILED",
-  "scope": "Terminal operation32 failure and retained partial native progress; focused completion route instead of another full build."
+  "scope": "Owner prioritises closing P4 using retained local environment; existing authority and native hold unchanged."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Native current CSV success marker absent after actual dialog return; file publication and exact cause unknown. Owner objects to repeated 10+ minute failing full builds; local native hold unchanged.",
-  "next_action_kind": "FOCUSED_NATIVE_SAVE_COMPLETION",
-  "next_action": "Inspect and extend existing operation28 focused common-dialog fixture for positive Save, exact chosen destination and actual bytes; separately exercise publication and success observer seams, add bounded causal evidence. Agent-side first, focused hosted <=10-minute target if needed. No new clean integrated job for this failure until focused closure and justified reuse route.",
+  "blocker": "Current CSV completion unknown after dialog return; isolate locally without full product launch. Native-004 PC freeze hold still blocks full owner-local native relaunch; original physical/offline and independent acceptance gates remain.",
+  "next_action_kind": "FOCUSED_LOCAL_NATIVE_SAVE_COMPLETION_PREPARE",
+  "next_action": "Adapt existing operation28 exact dialog ownership, filename and Save-button helpers to lightweight isolated owner-invoked Windows synthetic positive Save fixture using existing Windows components, no product/engine/model launch, acquisition or new full hosted build. Verify returned destination and independent new-file bytes; then isolate publication and observer if needed. Record safe execution scope before invocation. Native-004 hold unchanged.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "b09e88f278be18220d77edd2c1a73054eec772c7"
+    "blob_sha": "a783555af7b7aa4f16e412dc6fa9db4695fe508d"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3027,7 +3027,7 @@
    },
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "b09e88f278be18220d77edd2c1a73054eec772c7"
+    "blob_sha": "a783555af7b7aa4f16e412dc6fa9db4695fe508d"
    },
    "local_reuse": {
     "status": "RECONCILED_DEVELOPMENT_REUSE",
@@ -3156,6 +3156,17 @@
       "relativeDist": ".pilotodin-local/desktop/frontend-004/dist"
      },
      "evidence_scope": "Owner screenshot; retained artifact not independently read. frontend-003 outcome not reported; preserve all generations."
+    }
+   },
+   "local_first_closure": {
+    "status": "OWNER_DIRECTED_PRIORITY",
+    "owner_instruction": "i want us to be obssed with closing down p4 and utilze our full blown local environment. i have a feeling we can solve it there",
+    "scope": "P4 only; prefer retained local development for compatible lightweight or separately scoped incremental execution, agent-side first, hosted only where necessary and for required independent evidence.",
+    "local_native_relaunch_held": true,
+    "formal_requirements_unchanged": true,
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "a783555af7b7aa4f16e412dc6fa9db4695fe508d"
     }
    }
   }
