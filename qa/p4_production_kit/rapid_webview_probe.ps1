@@ -51,6 +51,8 @@ class Probe {
     web.CoreWebView2.WebMessageReceived += (sender,msg) => {
       var value=msg.TryGetWebMessageAsString();
       if(value=="trusted:save" && args.Length==2 && args[1]=="save") {
+       // Defer the modal until after the WebView2 message callback returns.
+       form.BeginInvoke(new Action(() => {
        File.AppendAllText(Path.Combine(args[0],"events.txt"),"save:requested"+Environment.NewLine);
        try {
         using(var save=new SaveFileDialog {Title="Save PilotODIN cleaned dataset (new file only)",InitialDirectory=args[0],FileName="rapid_cancelled.csv",Filter="CSV dataset (*.csv)|*.csv",AutoUpgradeEnabled=true,OverwritePrompt=true}) {
@@ -58,6 +60,7 @@ class Probe {
          File.AppendAllText(Path.Combine(args[0],"events.txt"),(outcome==DialogResult.Cancel?"save:cancelled":"save:unexpected_accept")+Environment.NewLine);
         }
        } catch {File.AppendAllText(Path.Combine(args[0],"events.txt"),"save:exception"+Environment.NewLine);}
+       }));
        return;
       }
       if(value=="selected:rapid_probe.csv" || value=="analysed:rapid_probe.csv" ||
