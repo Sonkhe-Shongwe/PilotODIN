@@ -410,9 +410,9 @@ def responsiveness():
     rust=crate/"src/lib.rs"
     fixed=ROOT/"frontend/src-tauri/src/lib.rs"
     require(git_blob(rust)=="fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d" and
-            git_blob(fixed)=="0917469854365197249bec4bb10829ff3b7b1531","CLOSE_CORRECTION_SOURCE")
+            git_blob(fixed)=="04aff5946ef124e5bfbce3640b5f5ae704f59e51","CLOSE_CORRECTION_SOURCE")
     rust.write_bytes(fixed.read_bytes())
-    require(git_blob(rust)=="0917469854365197249bec4bb10829ff3b7b1531","CLOSE_CORRECTION_PROJECTION")
+    require(git_blob(rust)=="04aff5946ef124e5bfbce3640b5f5ae704f59e51","CLOSE_CORRECTION_PROJECTION")
     # Corrected shell/frontend and Windows dataset-publication engine.
     profile = b.work/"app-profile"
     profile.mkdir()
