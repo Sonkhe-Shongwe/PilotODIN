@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-WINDOWS-35",
-  "parent_sha": "58b71f876ada663dd7c686789b9c4a6e006bcfe4",
-  "previous_snapshot_sha": "58b71f876ada663dd7c686789b9c4a6e006bcfe4",
-  "state": "RECONCILED",
-  "scope": "Persistent build preparation: provisional component fingerprint helper detached, 64 focused Python assertions passed; actual native build embeds per-run profile paths, so cross-run desktop reuse remains unqualified. No cache access or activation; explicit pilot authority and inventory/size admission pending. Operation35 hosted synthetic journey PASS retained."
+  "operation_id": "P4-RAPID-CACHE-36",
+  "parent_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
+  "previous_snapshot_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
+  "state": "PREPARED",
+  "scope": "Owner approved bounded persistent cache; operation36 tiny synthetic save prepared, not issued. Operation35 hosted native journey PASS retained. Live inventory and cross-run restore pending; no application cache qualification or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "f1ac5b00fa8d3be960946e3b7e5884f6b5e21122",
+    "blob_sha": "d8cda0b3499dfea07ed524cfa0d05ec8096814b1",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Synthetic native integration PASS; package06/07 production-equivalent/PFC prerequisites pending. Cache pilot explicitly not authorised; inventory, component sizes and real manifest/provenance pending; native profile path compatibility unqualified. Native-004 owner-local hold remains.",
-  "next_action_kind": "P4_CLOSURE_WITH_BOUNDED_CACHE_DESIGN",
-  "next_action": "Explicit bounded pilot adoption and inventory/size/R0/provenance admission; exact real input manifests; engine/frontend first, native reuse only after profile config/path compatibility proof. Existing authorised P4 package06/07 work remains available; no replay of operation35.",
+  "blocker": "Cache authority adopted; live inventory and tiny cross-run proof pending, real manifest/size/provenance and native profile compatibility unqualified; P4 production-equivalent and filesystem prerequisites remain.",
+  "next_action_kind": "ISSUE_BOUNDED_CACHE_PILOT",
+  "next_action": "Issue exact operation36 once and reconcile; then verify separate cross-run restore.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -138,13 +138,13 @@
   "read": [
    {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "edb789d7af4292f09a662e333bc694d6effb515d",
+    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-    "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-    "anchor": "10-december-2026--rapid-standing-development-authority"
+    "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+    "anchor": "11-december-2026--bounded-persistent-cache-authority"
    },
    {
     "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "f1ac5b00fa8d3be960946e3b7e5884f6b5e21122",
+    "blob_sha": "d8cda0b3499dfea07ed524cfa0d05ec8096814b1",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "0f41d2ff850f826fd82f9633a79cfc060b604dc3"
+    "blob_sha": "44a30c06cd53102463f90b450ffa778574784f24"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -585,7 +585,7 @@
    "original_acceptance_unchanged": true,
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "edb789d7af4292f09a662e333bc694d6effb515d",
+    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "roadmap": {
@@ -3665,15 +3665,15 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "PROVISIONAL_FINGERPRINT_PREPARED_CACHE_NOT_AUTHORISED",
+    "status": "OWNER_ADOPTED_PILOT_PREPARED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-     "blob_sha": "edb789d7af4292f09a662e333bc694d6effb515d",
+     "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
      "anchor": "11-december-2026--rapid-persistent-build-infrastructure-proposal"
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "0f41d2ff850f826fd82f9633a79cfc060b604dc3"
+     "blob_sha": "44a30c06cd53102463f90b450ffa778574784f24"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3691,10 +3691,10 @@
     "proposed_internal_gib": 8,
     "cache_inventory_verified": false,
     "component_sizes_verified": false,
-    "cache_authorised": false,
+    "cache_authorised": true,
     "cache_activated": false,
     "spending_authorised": false,
-    "next": "Explicit bounded pilot adoption and inventory/size/R0/provenance admission; exact real input manifests; engine/frontend first, native reuse only after profile config/path compatibility proof.",
+    "next": "Issue exact operation36 once and reconcile; then verify separate cross-run restore.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3705,84 +3705,58 @@
      "native_profile_compatibility": "UNQUALIFIED_RUN_SPECIFIC_ABSOLUTE_CONFIG",
      "binding_blob": "369d9686a8cc7da6069c1ac96488fbe8148a1b55",
      "formal_credit": 0
+    },
+    "authority_ref": {
+     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+     "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+     "anchor": "11-december-2026--bounded-persistent-cache-authority"
+    },
+    "owner_instruction": "I approve the proposed bounded persistent GitHub Actions caching authority. Maintain R0, the 8 GiB internal budget and all existing safeguards. Proceed autonomously with implementation and verification.",
+    "pilot": {
+     "operation_id": "P4-RAPID-CACHE-36",
+     "activation": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
+     "key": "rapid-pilot-v1-05808d4-win-x64-synthetic-001",
+     "action_pin": "0057852bfaa89a56745cba8c7296529d2fc39830",
+     "workflow_blob": "133e2b46377abb5130aedc1659eb994d622de53d",
+     "request_blob": "cd633515dcba582594d2472d2dc946473acb0794",
+     "status": "PREPARED",
+     "max_reserved_bytes": 1048576
     }
    }
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-WINDOWS-35",
-  "state": "RECONCILED",
-  "starting_sha": "92442566d374061ee7b0a3236d41d35015f7ef8e",
-  "source_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
-  "expected_control_head": "7862893297627364d9ea822f2e66189d923c0925",
-  "prepared_activation_sha": "738b12e4545bd6b67838403d2c78a78b0e188050",
-  "scope": "Consolidated native Quality/export, corrected close, exact engine settlement, independent contents/receipts/history and persisted reopen audit. Actual native smoke on the exact candidate after operation34 focused pass. No owner device, inference, installer or artifact transfer.",
+  "id": "P4-RAPID-CACHE-36",
+  "state": "PREPARED",
+  "starting_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
+  "source_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
+  "expected_control_head": "738b12e4545bd6b67838403d2c78a78b0e188050",
+  "prepared_activation_sha": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
+  "scope": "Bounded synthetic cache save only: provider cache limit, complete usage/inventory, no competing active jobs, 8 GiB internal budget with 1 MiB reserved, exact unique key, standard public Windows, pinned official save action, observe exact record. No application build, binary, model, owner-device or artifact transfer.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-   "anchor": "10-december-2026--rapid-standing-development-authority"
+   "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+   "anchor": "11-december-2026--bounded-persistent-cache-authority"
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Exact candidate native build and Quality/export journey, corrected shutdown and exact engine settlement, independent contents/ledger/history audit, reopen and identical final audit, terminal provider result.",
-  "recovery": "Reconcile exact activation/run/jobs before new activation; no owner-local launch or replay.",
+  "expected_evidence": "Provider admission limit and aggregate usage, fixture byte/hash, exact cache record id/bytes and terminal result; no formal credit.",
+  "recovery": "Reconcile exact activation/run/jobs/cache result before new activation; no replay or automatic cleanup; fresh restore only after saved entry observed.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "2f4b4d37f8878e846bc5fd0191939d33fb71748a"
+   "blob_sha": "44a30c06cd53102463f90b450ffa778574784f24"
   },
   "prior_operation_archive": {
-   "commit": "92442566d374061ee7b0a3236d41d35015f7ef8e",
+   "commit": "05808d4a2be932279963a3097ff2a40515f44d46",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "3d532ec910f9236f5deb74b9d2acce0883ed54a3",
+   "blob_sha": "a3767117d45de0ed5c1aa186d307b1c52ae71f6b",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "738b12e4545bd6b67838403d2c78a78b0e188050",
-  "run_id": 48860457177,
-  "job_id": 150249653149,
-  "conclusion": "success",
-  "actual": {
-   "native_build": true,
-   "journey_pass": true,
-   "both_sessions_closed": true,
-   "exact_path_engines_settled": true,
-   "reopen": true,
-   "independent_audits_identical": true,
-   "source_unchanged": true,
-   "audit": {
-    "cancelled": 1,
-    "consumed": 3,
-    "exports": {
-     "cancel_destination_absent": true,
-     "outputs": [
-      {
-       "format": "csv",
-       "rows": 24,
-       "sha256": "515efa1d8940f3ad9e2d6bf9a061ba9630f422a4d21bdde472f342f676566944",
-       "version": 3
-      },
-      {
-       "format": "xlsx",
-       "rows": 24,
-       "sha256": "8fa82f3dcd182de974ce96e78cb2f5f66437d3bf5a2188102fdf2e2e3ceeb5c6",
-       "version": 0
-      }
-     ],
-     "released": 3
-    },
-    "history_sha256": "b469e6be188a30c4300058c6fe999d03e31a3ad3a0e7ff241c479c17cc73852f",
-    "sha256": "c3dc6ef24f791c1ce1dea7f2de2de8e4f6d05d64f18aea5519475d27608043d2",
-    "version": 3,
-    "versions": 4
-   },
-   "duration_seconds": 1446,
-   "formal_credit": 0
-  },
-  "outcome": "Terminal provider success, both sessions closed and independent custody audit identical; formal credit zero."
+  }
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3992,20 +3966,20 @@
    },
    "directive": {
     "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
-    "blob_sha": "edb789d7af4292f09a662e333bc694d6effb515d",
+    "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
     "anchor": "11-december-2026--rapid-20-hybrid-engineering"
    },
    "scope_ref": {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-    "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-    "anchor": "10-december-2026--rapid-standing-development-authority"
+    "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+    "anchor": "11-december-2026--bounded-persistent-cache-authority"
    },
    "active_phase": "P4",
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "738b12e4545bd6b67838403d2c78a78b0e188050",
-   "activation": "RECONCILED",
+   "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -4036,6 +4010,18 @@
     },
     "ordinary_hosted_target_minutes": 10,
     "scope": "Execution routing and fail-fast development; no expansion of separate authority; local native hold remains."
+   },
+   "cache": {
+    "status": "ADOPTED_STANDING_REVOCABLE",
+    "authority_ref": {
+     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+     "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
+     "anchor": "11-december-2026--bounded-persistent-cache-authority"
+    },
+    "internal_budget_bytes": 8589934592,
+    "spending_authorised": false,
+    "synthetic_pilot_first": true,
+    "real_outputs_conditioned_on_admission": true
    }
   }
  },
