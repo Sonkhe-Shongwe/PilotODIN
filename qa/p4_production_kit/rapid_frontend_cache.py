@@ -45,7 +45,7 @@ def source_manifest(binding, plan):
             "recipe_sha256": {p: identity(checked_output(ROOT, p))["sha256"] for p in RECIPE},
             "toolchain": {"image": image, "python": identity(Path(sys.executable))["sha256"],
                           "python_version": list(sys.version_info[:3]), "git": identity(GIT)["sha256"],
-                          "node_archive": plan["npm"]["node"]["sha256"], "npm": plan["npm_version"],
+                          "node_archive": plan["npm"]["node"]["sha256"], "npm": plan["npm"]["npm_version"],
                           "curl": identity(Path(r"C:\Windows\System32\curl.exe"))["sha256"]},
             "build_config": "locked offline npm ci --ignore-scripts, tsc --noEmit, vite build; no env overrides"}
 
