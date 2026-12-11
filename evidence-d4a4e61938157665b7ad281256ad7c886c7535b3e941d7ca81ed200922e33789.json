@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "dialog_owned": true,
+    "fixture_exited": true,
+    "independent_new_file_bytes": true,
+    "returned_expected_path": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 6509,
+  "inputMethod": "OWNER_MANUAL",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "returnedPathClass": "EXPECTED_PATH",
+  "run": "desktop/save-dialog-004",
+  "schema": 1,
+  "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+  "sourceHead": "98d2b8296fffadc858ecaf9328045afabb0b698b",
+  "status": "PASS"
+}
