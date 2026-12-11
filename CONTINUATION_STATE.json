@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-WINDOWS-31",
-  "parent_sha": "76d753ada33dde576b1b26cad9be4cfd57e71526",
-  "previous_snapshot_sha": "76d753ada33dde576b1b26cad9be4cfd57e71526",
-  "state": "RECONCILED",
-  "scope": "Operation31 actual late source-pin FAIL reconciled; RAPID 2.0 adopted; fail-fast candidate and read-only planner implemented, no execution."
+  "operation_id": "P4-D1-RAPID-HYBRID-LOCAL-01",
+  "parent_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
+  "previous_snapshot_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
+  "state": "PREPARED",
+  "scope": "Prepared owner-invoked lightweight local reuse diagnostic; not executed."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Operation31 failed late stale assembly source pin before native compile; corrected candidate requires focused module/preflight validation; retained compatibility not verified; owner freeze and formal gates remain open.",
-  "next_action_kind": "HYBRID_FOCUSED_PREFLIGHT_AND_REUSE",
-  "next_action": "Verify corrected candidate shared projection and full module import/preflight on lightweight agent-side or bounded focused Windows route; compare retained artifacts and packaging/recipe compatibility, preserve native-004 hold. No full build without justified capability and preflight, no replay. Then consolidate native Save As cancellation/current CSV/historical XLSX custody and reopen.",
+  "blocker": "Actual Windows retained engine/dependency compatibility and full corrected preflight pending local diagnostic; original native freeze remains held.",
+  "next_action_kind": "OWNER_LOCAL_HYBRID_REUSE_DIAGNOSTIC",
+  "next_action": "Owner invokes exact guarded local diagnostic once, then return compact JSON. Reconcile actual preflight and retained compatibility; no native build/relaunch; no long hosted run.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+    "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3434,49 +3434,62 @@
    },
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+    "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+   },
+   "local_reuse": {
+    "status": "PREPARED_OWNER_INVOCATION",
+    "candidate": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+    "tree": "03ce82983127a62ab373875f1cd72ef1f031e720",
+    "tool": {
+     "path": "tools/rapid_local_reuse.py",
+     "blob_sha": "cf35c760582810fbb9c40bf4357ea81c4371db9e"
+    },
+    "operation_id": "P4-D1-RAPID-HYBRID-LOCAL-01",
+    "fixture_tests": {
+     "passed": 8,
+     "total": 8,
+     "scope": "agent-side synthetic repository/stubbed planner dependency; no actual Windows runtime"
+    },
+    "scope": "Owner-invoked local hybrid reuse diagnostic only: exact candidate source import/preflight, existing retained engine SHA256, npm installed metadata, offline pinned Cargo metadata; no compilation, app launch, acquisition, installation or publication",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
+    }
    }
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-WINDOWS-31",
-  "state": "RECONCILED",
-  "starting_sha": "a69f78b04b1cc684aa0dd2f610b05e0199767338",
-  "source_sha": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
-  "expected_control_head": "33c3207f167c31d47a9c459fda1b036231dbf686",
-  "prepared_activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
-  "scope": "Corrected integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX, independent contents and released receipt hashes, unchanged original/history and normal close/reopen; exact resource alias correction after focused PASS, no model or owner-device launch",
-  "authority": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-   "anchor": "10-december-2026--rapid-standing-development-authority"
-  },
+  "id": "P4-D1-RAPID-HYBRID-LOCAL-01",
+  "state": "PREPARED",
+  "starting_sha": "c8d37e92ef8857e0f3a3d71d19297e5c22e60197",
+  "source_sha": "c6cc65e41c3ae3795beb6925ec71d31e0159221a",
+  "scope": "Owner-invoked local hybrid reuse diagnostic only: exact candidate source import/preflight, existing retained engine SHA256, npm installed metadata, offline pinned Cargo metadata; no compilation, app launch, acquisition, installation or publication",
   "authority_ref": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
-   "anchor": "10-december-2026--rapid-standing-development-authority"
+   "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+   "blob_sha": "fa4ffafe7d845435a19d8a9b15239df68def9b4c",
+   "anchor": "11-december-2026--owner-adopts-rapid-20-hybrid-engineering"
   },
+  "owner_instruction": "lets do that",
+  "intended_paths": [
+   ".pilotodin-local/diagnostics/hybrid-reuse-NNN"
+  ],
+  "expected_evidence": "Bounded LOCAL_HYBRID_REUSE_DIAGNOSTIC JSON with sourcePreflight, engine, npm, cargo, frontend; no native launch/build or release claim.",
+  "recovery": "Do not replay if interrupted. Reconcile returned compact summary or actual failure; preserve private logs and retained artifacts. No native relaunch or hosted full build.",
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
-  "intended_paths": [
-   ".github/workflows/standing-hosted-engineering.yml",
-   "qa/hosted-engineering/request.json"
-  ],
-  "expected_evidence": "Actual native build and product Quality and Save As cancel, current/historical CSV/XLSX contents, released receipt custody, unchanged original/history, normal close/reopen; terminal provider result and exact failing stage if any.",
-  "recovery": "No replay. CLOSE_CORRECTION_SOURCE late stale pin; shared source projection correction and early admission implemented; focused module/preflight and compatible retained component route before next integration.",
+  "provider_status": "not_issued",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
+   "blob_sha": "bd3f7a53fe97106446bdfca0cf0880ff683bd903"
   },
   "prior_operation": {
-   "id": "P4-D1-RAPID-WINDOWS-30",
+   "id": "P4-D1-RAPID-WINDOWS-31",
    "state": "RECONCILED",
-   "starting_sha": "d91162897682e1846b20ffaaccc4270a9b94f562",
+   "starting_sha": "a69f78b04b1cc684aa0dd2f610b05e0199767338",
    "source_sha": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
-   "expected_control_head": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
-   "prepared_activation_sha": "33c3207f167c31d47a9c459fda1b036231dbf686",
-   "scope": "Focused Windows Rust regression: exact extracted resource alias helper and unchanged storage boundary, actual local canonical executable directory positive plus distinct/UNC/direct-verbatim negatives; no integrated build or owner/device/model/installer",
+   "expected_control_head": "33c3207f167c31d47a9c459fda1b036231dbf686",
+   "prepared_activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
+   "scope": "Corrected integrated native Quality and versioned Save As: actual cancel without file, current v3 CSV and historical v0 XLSX, independent contents and released receipt hashes, unchanged original/history and normal close/reopen; exact resource alias correction after focused PASS, no model or owner-device launch",
    "authority": {
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
     "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
@@ -3494,29 +3507,61 @@
     ".github/workflows/standing-hosted-engineering.yml",
     "qa/hosted-engineering/request.json"
    ],
-   "expected_evidence": "Actual Windows Rust compile and positive exact canonical resource alias, distinct/UNC/direct verbatim rejected; unchanged storage policy negative suite; terminal provider result.",
-   "recovery": "No replay. Focused Windows exact helper and unchanged storage policy PASS; consolidate corrected candidate in actual native Save As journey.",
+   "expected_evidence": "Actual native build and product Quality and Save As cancel, current/historical CSV/XLSX contents, released receipt custody, unchanged original/history, normal close/reopen; terminal provider result and exact failing stage if any.",
+   "recovery": "No replay. CLOSE_CORRECTION_SOURCE late stale pin; shared source projection correction and early admission implemented; focused module/preflight and compatible retained component route before next integration.",
    "receipt": {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "90b371d76cb25a4eae859e0ab958f1dbd3dc992c"
+    "blob_sha": "982138c2f99d03f5208629de1d2dd36f1346f774"
    },
-   "activation_sha": "33c3207f167c31d47a9c459fda1b036231dbf686",
-   "run_id": 48800039885,
-   "job_id": 150035304958,
-   "prior_operation_archive": {
-    "commit": "95144a40ee22566ed0f4023fe27bc5ed1f4f12eb",
-    "path": "CONTINUATION_STATE.json",
-    "blob_sha": "061c4d982ec8b3b0871faed1863e6bcbdd78ac48",
-    "json_pointer": "/operation/prior_operation"
+   "prior_operation": {
+    "id": "P4-D1-RAPID-WINDOWS-30",
+    "state": "RECONCILED",
+    "starting_sha": "d91162897682e1846b20ffaaccc4270a9b94f562",
+    "source_sha": "98f0b021100a305e3ba8c0b0dc0bd10e2dfcb570",
+    "expected_control_head": "afd86ac3456aa8215656a4d1ef5df03544c363e1",
+    "prepared_activation_sha": "33c3207f167c31d47a9c459fda1b036231dbf686",
+    "scope": "Focused Windows Rust regression: exact extracted resource alias helper and unchanged storage boundary, actual local canonical executable directory positive plus distinct/UNC/direct-verbatim negatives; no integrated build or owner/device/model/installer",
+    "authority": {
+     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+     "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+     "anchor": "10-december-2026--rapid-standing-development-authority"
+    },
+    "authority_ref": {
+     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+     "blob_sha": "db9741be1b40d3e587c98d0ccc7e46349c8f9759",
+     "anchor": "10-december-2026--rapid-standing-development-authority"
+    },
+    "reconcile_before_retry": true,
+    "no_replay": true,
+    "provider_status": "completed",
+    "intended_paths": [
+     ".github/workflows/standing-hosted-engineering.yml",
+     "qa/hosted-engineering/request.json"
+    ],
+    "expected_evidence": "Actual Windows Rust compile and positive exact canonical resource alias, distinct/UNC/direct verbatim rejected; unchanged storage policy negative suite; terminal provider result.",
+    "recovery": "No replay. Focused Windows exact helper and unchanged storage policy PASS; consolidate corrected candidate in actual native Save As journey.",
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "90b371d76cb25a4eae859e0ab958f1dbd3dc992c"
+    },
+    "activation_sha": "33c3207f167c31d47a9c459fda1b036231dbf686",
+    "run_id": 48800039885,
+    "job_id": 150035304958,
+    "prior_operation_archive": {
+     "commit": "95144a40ee22566ed0f4023fe27bc5ed1f4f12eb",
+     "path": "CONTINUATION_STATE.json",
+     "blob_sha": "061c4d982ec8b3b0871faed1863e6bcbdd78ac48",
+     "json_pointer": "/operation/prior_operation"
+    },
+    "conclusion": "success",
+    "formal_credit": 0
    },
-   "conclusion": "success",
+   "activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
+   "run_id": 48802036080,
+   "job_id": 150042345553,
+   "conclusion": "failure",
    "formal_credit": 0
-  },
-  "activation_sha": "0342769cd7f1d70f6036d51d296962ce78927197",
-  "run_id": 48802036080,
-  "job_id": 150042345553,
-  "conclusion": "failure",
-  "formal_credit": 0
+  }
  },
  "authority": {
   "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
