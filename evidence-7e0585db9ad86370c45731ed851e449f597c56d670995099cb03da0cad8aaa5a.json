@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "dialog_owned": true,
+    "filename_readback": true,
+    "save_button_posted": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 3405,
+  "failure": "SAVE_RETURN_PATH_MISMATCH",
+  "failureStage": "dialog_return",
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/save-dialog-001",
+  "schema": 1,
+  "scope": "LOCAL_SYNTHETIC_POSITIVE_SAVE_DIALOG",
+  "sourceHead": "44b05d036df0060255f837698e0bea5339a4d920",
+  "status": "FAIL"
+}
