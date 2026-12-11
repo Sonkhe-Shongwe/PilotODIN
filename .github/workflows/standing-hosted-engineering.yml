@@ -1,4 +1,4 @@
-name: RAPID Windows target rights inventory
+name: RAPID exact upstream notice inventory
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '4d1b4c5c28feaf1a425782bb040c02d550c2cac0' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): target rights inventory operation 52') && github.run_attempt == 1 }}
+          github.event.before == '5b9472b8e2bd7bfd85f15c6046755102815553a0' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): upstream notice inventory operation 53') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Inspect locked Windows target dependency notices
+      - name: Inspect six exact upstream notice gaps
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'target-rights-inventory' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-RIGHTS-52' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'upstream-notice-inventory' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-RIGHTS-53' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -58,36 +58,11 @@ jobs:
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
           if(@($request.pins.PSObject.Properties).Count -ne 4){throw 'PIN_COUNT'}
-          $script=Join-Path $control 'qa/hosted-engineering/rights_inventory.py'
-          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/rights_inventory.py') -cne '193efd8e2298e7f49fa66ac987c50fae8ab32a30'){throw 'INSPECTOR_PIN'}
+          $script=Join-Path $control 'qa/hosted-engineering/notice_gap_inventory.py'
+          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/notice_gap_inventory.py') -cne '179d5b7dd4811587411901002601dac40ae27789'){throw 'INSPECTOR_PIN'}
           & $python -I -B -c "import pathlib,sys;compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],'exec')" $script
           if($LASTEXITCODE -ne 0){throw 'INSPECTOR_SYNTAX'}
-          $rustup=(Get-Command rustup.exe -CommandType Application -ErrorAction Stop).Source
-          $cargo=& $rustup which --toolchain stable-x86_64-pc-windows-msvc cargo
-          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $cargo -PathType Leaf)){throw 'CARGO_TOOL'}
-          $rustc=& $rustup which --toolchain stable-x86_64-pc-windows-msvc rustc
-          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $rustc -PathType Leaf)){throw 'RUSTC_TOOL'}
-          & $cargo --version
-          if($LASTEXITCODE -ne 0){throw 'CARGO_VERSION'}
-          & $rustc -vV
-          if($LASTEXITCODE -ne 0){throw 'RUSTC_VERSION'}
-          foreach($name in @(Get-ChildItem Env:|Where-Object {$_.Name -match '^(CARGO_|RUSTFLAGS|RUSTC_|HTTP_PROXY|HTTPS_PROXY|ALL_PROXY)'}|Select-Object -ExpandProperty Name)){Remove-Item "Env:$name"}
-          $env:RUSTC=$rustc
-          $env:CARGO_HOME=Join-Path $env:RUNNER_TEMP 'rapid-rights-cargo-52'
-          if(Test-Path -LiteralPath $env:CARGO_HOME){throw 'CARGO_HOME_EXISTS'}
-          $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL='sparse'
-          $env:CARGO_NET_RETRY='0'
-          $env:CARGO_HTTP_TIMEOUT='120'
-          Push-Location (Join-Path $candidate 'frontend/src-tauri')
-          try {
-            & $cargo fetch --locked --target x86_64-pc-windows-msvc
-            if($LASTEXITCODE -ne 0){throw 'LOCKED_FETCH'}
-            $env:CARGO_NET_OFFLINE='true'
-            $metadata=Join-Path $env:RUNNER_TEMP 'rapid-rights-metadata-52.json'
-            & $cargo metadata --format-version 1 --locked --offline --filter-platform x86_64-pc-windows-msvc --features tauri/custom-protocol | Set-Content -LiteralPath $metadata -Encoding utf8NoBOM
-            if($LASTEXITCODE -ne 0){throw 'TARGET_METADATA'}
-            & $python -I -B $script $candidate $env:CARGO_HOME $metadata
-            if($LASTEXITCODE -ne 0){throw 'RIGHTS_INVENTORY'}
-            if((& $git hash-object --no-filters -- Cargo.lock) -cne 'f635ba1f8257266c242429e2b44ae94b039329b9'){throw 'LOCK_DRIFT'}
-          } finally {Pop-Location}
-          Write-Output 'RAPID_RIGHTS_INVENTORY_COMPLETE no_compile=true no_redistribution=true'
+          foreach($n in @(Get-ChildItem Env:|Where-Object {$_.Name -match '^(HTTP_PROXY|HTTPS_PROXY|ALL_PROXY|GH_TOKEN|GITHUB_TOKEN|HF_TOKEN)'}|Select-Object -ExpandProperty Name)){Remove-Item "Env:$n"}
+          & $python -I -B $script $candidate
+          if($LASTEXITCODE -ne 0){throw 'UPSTREAM_NOTICE_INVENTORY'}
+          Write-Output 'RAPID_UPSTREAM_NOTICE_COMPLETE no_compile=true no_redistribution=true'

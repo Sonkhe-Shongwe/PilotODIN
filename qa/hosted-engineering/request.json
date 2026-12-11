@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-RIGHTS-52",
-  "mode": "target-rights-inventory",
-  "before": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+  "operation": "P4-RAPID-RIGHTS-53",
+  "mode": "upstream-notice-inventory",
+  "before": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
   "pins": {
@@ -12,5 +12,5 @@
     "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0"
   },
   "timeout_minutes": 10,
-  "scope": "Locked Windows-target Cargo metadata and actual archive checksum/license notice inventory. Conservative build/dev graph, no compile, execution, transfer or redistribution admission."
+  "scope": "Six locked crate bodies, archive VCS and exact upstream representative source/notice identities, embedded native members; no executable execution, compile, transfer or clearance."
 }
