@@ -1,5 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-f]{40}$')][string]$ExpectedHead)
 # Positive WinForms common Save As diagnostic; no PilotODIN, WebView, engine or model launch.
+# LOCAL-SAVE-02: real focused keyboard input instead of WM_SETTEXT; retain exact Save-button helper.
 $ErrorActionPreference='Stop'
 $repo=Split-Path -Parent $PSScriptRoot
 function Git-Text {
@@ -66,7 +67,16 @@ $form.Add_Shown({
     [IO.File]::WriteAllText((Join-Path $dir 'result.txt'),'CANCELLED',$utf8)
     return
    }
-   if(![string]::Equals([IO.Path]::GetFullPath($save.FileName),$destination,[StringComparison]::OrdinalIgnoreCase)){
+   $returned=[IO.Path]::GetFullPath($save.FileName)
+   $comparison=[StringComparison]::OrdinalIgnoreCase
+   $kind='OTHER_PATH'
+   if([string]::Equals($returned,$destination,$comparison)){$kind='EXPECTED_PATH'}
+   elseif([string]::Equals($returned,(Join-Path $dir 'rapid_default.csv'),$comparison)){$kind='UNCHANGED_DEFAULT'}
+   elseif([string]::Equals([IO.Path]::GetFileName($returned),'rapid_positive.csv',$comparison)){$kind='EXPECTED_NAME_OTHER_DIRECTORY'}
+   elseif([string]::Equals([IO.Path]::GetFileName($returned),'rapid_default.csv',$comparison)){$kind='DEFAULT_NAME_OTHER_DIRECTORY'}
+   elseif([string]::Equals([IO.Path]::GetDirectoryName($returned),$dir,$comparison)){$kind='OTHER_NAME_SAME_DIRECTORY'}
+   [IO.File]::WriteAllText((Join-Path $dir 'returned-class.txt'),$kind,$utf8)
+   if($kind -cne 'EXPECTED_PATH'){
     [IO.File]::WriteAllText((Join-Path $dir 'result.txt'),'RETURNED_PATH_MISMATCH',$utf8)
     return
    }
@@ -146,6 +156,49 @@ public static class RapidNative {
  public static uint Pid(IntPtr h){uint p;GetWindowThreadProcessId(h,out p);return p;}
  public static bool SetText(IntPtr h,string text){UIntPtr r;return SendMessageTimeout(h,12,UIntPtr.Zero,text,2,2000,out r)!=IntPtr.Zero && r!=UIntPtr.Zero;}
  public static string ReadText(IntPtr h){var b=new System.Text.StringBuilder(4096);UIntPtr r;if(SendMessageTimeout(h,13,(UIntPtr)4096,b,2,2000,out r)==IntPtr.Zero)throw new InvalidOperationException("READ_TEXT_TIMEOUT");return b.ToString();}
+ // Real Unicode keyboard input, scoped to the owned foreground dialog and its focused edit.
+ [StructLayout(LayoutKind.Sequential)] struct GUIINFO {
+  public uint cbSize, flags;
+  public IntPtr active, focus, capture, menuOwner, moveSize, caret;
+  public RECT caretRect;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct KEYINPUT {
+  public ushort vk, scan; public uint flags, time; public UIntPtr extra;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct MOUSEINPUT {
+  public int dx, dy; public uint mouseData, flags, time; public UIntPtr extra;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct HARDWAREINPUT { public uint msg; public ushort low, high; }
+ [StructLayout(LayoutKind.Explicit)] struct INPUTUNION {
+  [FieldOffset(0)] public KEYINPUT ki;
+  [FieldOffset(0)] public MOUSEINPUT mi;
+  [FieldOffset(0)] public HARDWAREINPUT hi;
+ }
+ [StructLayout(LayoutKind.Sequential)] struct INPUT { public uint type; public INPUTUNION data; }
+ [DllImport("user32.dll",SetLastError=true)] static extern bool GetGUIThreadInfo(uint thread,ref GUIINFO info);
+ [DllImport("user32.dll",SetLastError=true)] static extern uint SendInput(uint count,INPUT[] inputs,int size);
+ static INPUT Keyboard(ushort vk,ushort scan,uint flags) {
+  INPUT i=new INPUT(); i.type=1; i.data.ki=new KEYINPUT{vk=vk,scan=scan,flags=flags}; return i;
+ }
+ static bool OwnsFocus(IntPtr dialog,IntPtr edit,uint pid) {
+  if(!IsWindow(dialog)||!IsWindow(edit)||!IsWindowVisible(dialog)||Pid(dialog)!=pid||
+     Pid(edit)!=pid||!IsChild(dialog,edit)||GetForegroundWindow()!=dialog)return false;
+  uint owner; uint thread=GetWindowThreadProcessId(edit,out owner);
+  GUIINFO info=new GUIINFO(); info.cbSize=(uint)Marshal.SizeOf(typeof(GUIINFO));
+  return thread!=0&&owner==pid&&GetGUIThreadInfo(thread,ref info)&&info.focus==edit;
+ }
+ public static bool TypeFilename(IntPtr dialog,IntPtr edit,uint pid,string path) {
+  if(String.IsNullOrEmpty(path)||path.Length>1024||!OwnsFocus(dialog,edit,pid))return false;
+  foreach(char c in path)if(Char.IsControl(c))return false;
+  var keys=new System.Collections.Generic.List<INPUT>();
+  keys.Add(Keyboard(0x11,0,0)); keys.Add(Keyboard(0x41,0,0));
+  keys.Add(Keyboard(0x41,0,2)); keys.Add(Keyboard(0x11,0,2));
+  foreach(char c in path){keys.Add(Keyboard(0,(ushort)c,4));keys.Add(Keyboard(0,(ushort)c,6));}
+  INPUT[] data=keys.ToArray();
+  int size=Marshal.SizeOf(typeof(INPUT));
+  if(size!=(IntPtr.Size==8?40:28)||!OwnsFocus(dialog,edit,pid))return false;
+  return SendInput((uint)data.Length,data,size)==(uint)data.Length;
+ }
  [StructLayout(LayoutKind.Sequential)] public struct POINT {public int X;public int Y;}
 }
 '@
@@ -200,7 +253,12 @@ function Set-NativeFilename($Dialog,$Process,[string]$Path){
  if($matches.Count -ne 1){throw 'NATIVE_FILENAME_NOT_UNIQUE'}
  $field=$matches[0]
  $h=Get-OwnedNativeHandle $field $Dialog $Process
- if(![RapidNative]::SetText($h,$Path) -or [RapidNative]::ReadText($h) -cne $Path){throw 'NATIVE_FILENAME_VALUE'}
+ $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
+ [void][RapidNative]::SetForegroundWindow($dh)
+ $field.SetFocus()
+ Start-Sleep -Milliseconds 150
+ if(![RapidNative]::TypeFilename($dh,$h,[uint32]$Process.Id,$Path)){throw 'NATIVE_FILENAME_FOCUS_OR_INPUT'}
+ Wait-For {if([RapidNative]::ReadText($h) -ceq $Path){$true}} 5 'NATIVE_FILENAME_VALUE'|Out-Null
  Write-Output ("RAPID_SMOKE_FILENAME_SET class="+$field.Current.ClassName+" id="+$field.Current.AutomationId)
 }
 
@@ -237,8 +295,13 @@ function Set-NativeFilename($Dialog,$Process,[string]$Path){
  Wait-For {if(Test-Path -LiteralPath $resultFile){$true}elseif(Test-Path -LiteralPath (Join-Path $scratch 'host-failure.txt')){throw 'FIXTURE_HOST_FAILURE'}} 20 'SAVE_RETURN_NOT_OBSERVED'|Out-Null
  # Read marker contents only after the child has closed its file handle; retry a transient sharing violation.
  $result=Wait-For {try{$value=[IO.File]::ReadAllText($resultFile);if($value -cin @('CANCELLED','RETURNED_PATH_MISMATCH','ACCEPTED_EXPECTED_PATH')){$value}}catch [IO.IOException]{}} 5 'SAVE_RETURN_NOT_OBSERVED'
+ if($result -cne 'CANCELLED'){
+  $classFile=Join-Path $scratch 'returned-class.txt'
+  $classes=@('EXPECTED_PATH','UNCHANGED_DEFAULT','EXPECTED_NAME_OTHER_DIRECTORY','DEFAULT_NAME_OTHER_DIRECTORY','OTHER_NAME_SAME_DIRECTORY','OTHER_PATH')
+  $summary.returnedPathClass=Wait-For {try{$value=[IO.File]::ReadAllText($classFile);if($value -cin $classes){$value}}catch [IO.IOException]{}} 5 'SAVE_RETURN_CLASS_NOT_OBSERVED'
+ }
  if($result -ceq 'CANCELLED'){throw 'SAVE_RETURN_CANCELLED'}
- if($result -cne 'ACCEPTED_EXPECTED_PATH'){throw 'SAVE_RETURN_PATH_MISMATCH'}
+ if($result -cne 'ACCEPTED_EXPECTED_PATH' -or $summary.returnedPathClass -cne 'EXPECTED_PATH'){throw 'SAVE_RETURN_PATH_MISMATCH'}
  $summary.checks.returned_expected_path=$true
  $stage='dialog_publication'
  $published=Join-Path $scratch 'published.txt'
@@ -264,11 +327,12 @@ function Set-NativeFilename($Dialog,$Process,[string]$Path){
    if($child.WaitForExit(10000) -and $child.ExitCode -eq 0){$summary.checks.fixture_exited=$true}
   }catch{}
  }
+ if($child -and $child.HasExited -and $child.ExitCode -eq 0){$summary.checks.fixture_exited=$true}
  try{$summary.checks.tracked_source_unchanged=((Git-Text rev-parse HEAD) -ceq $ExpectedHead -and !(Git-Text status --porcelain))}catch{$summary.checks.tracked_source_unchanged=$false}
  if(!$summary.checks.tracked_source_unchanged){$summary.status='FAIL';$summary.failureStage='dialog_settlement';$summary.failure='CHECKOUT_CHANGED'}
  $summary.durationMs=[long]$timer.ElapsedMilliseconds
  # Do not publish raw exception text or paths.
- $allowed=@('WINDOWS_POWERSHELL_REQUIRED','DESTINATION_EXISTS','FIXTURE_EARLY_EXIT','FIXTURE_WINDOW_NOT_OBSERVED','SAVE_DIALOG_NOT_OBSERVED','AMBIGUOUS_OWNED_DIALOG','AMBIGUOUS_TOPLEVEL_DIALOG','NATIVE_CONTROL_OWNERSHIP','NATIVE_FILENAME_NOT_UNIQUE','NATIVE_FILENAME_VALUE','NATIVE_BUTTON_NOT_UNIQUE','NATIVE_BUTTON_POST','SAVE_RETURN_NOT_OBSERVED','SAVE_RETURN_CANCELLED','SAVE_RETURN_PATH_MISMATCH','FIXTURE_HOST_FAILURE','SAVE_PUBLICATION_NOT_OBSERVED','SAVE_FILE_MISSING','SAVE_FILE_BYTES','FIXTURE_CLOSE_UNVERIFIED','CHECKOUT_CHANGED')
+ $allowed=@('WINDOWS_POWERSHELL_REQUIRED','DESTINATION_EXISTS','FIXTURE_EARLY_EXIT','FIXTURE_WINDOW_NOT_OBSERVED','SAVE_DIALOG_NOT_OBSERVED','AMBIGUOUS_OWNED_DIALOG','AMBIGUOUS_TOPLEVEL_DIALOG','NATIVE_CONTROL_OWNERSHIP','NATIVE_FILENAME_NOT_UNIQUE','NATIVE_FILENAME_VALUE','NATIVE_FILENAME_FOCUS_OR_INPUT','SAVE_RETURN_CLASS_NOT_OBSERVED','NATIVE_BUTTON_NOT_UNIQUE','NATIVE_BUTTON_POST','SAVE_RETURN_NOT_OBSERVED','SAVE_RETURN_CANCELLED','SAVE_RETURN_PATH_MISMATCH','FIXTURE_HOST_FAILURE','SAVE_PUBLICATION_NOT_OBSERVED','SAVE_FILE_MISSING','SAVE_FILE_BYTES','FIXTURE_CLOSE_UNVERIFIED','CHECKOUT_CHANGED')
  if($summary.failure -and $summary.failure -cnotin $allowed){$summary.failure='UNCLASSIFIED'}
  $json=$summary|ConvertTo-Json -Depth 5
  [IO.File]::WriteAllText((Join-Path $scratch 'summary.json'),$json,$utf8)
