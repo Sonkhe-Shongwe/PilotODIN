@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "new_file_publication_refuses_existing_and_protected_paths": true,
+    "publication_failures_do_not_clobber_or_certify_uncertain_destination": true,
+    "publication_locked_subset": true,
+    "publication_pinned_toolchain": true,
+    "publication_source_identity": true,
+    "rejects_wrong_version_format_size_digest_and_controls": true,
+    "tracked_source_unchanged": true
+  },
+  "durationMs": 7547,
+  "nativeDesktopVerified": false,
+  "releaseQualified": false,
+  "run": "desktop/publication-001",
+  "schema": 1,
+  "scope": "LOCAL_NATIVE_DATASET_PUBLICATION_TESTS",
+  "sourceHead": "554a6729133baf3cdd769138caea7c25993e31a9",
+  "status": "PASS"
+}
