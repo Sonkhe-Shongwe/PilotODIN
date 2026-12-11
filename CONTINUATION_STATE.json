@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-PACKAGING-49",
-  "parent_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
-  "previous_snapshot_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
-  "state": "PREPARED",
-  "scope": "Operation48 pre-job workflow failure reconciled; exact malformed pin guard diagnosed and corrected. Operation49 fresh focused source regression prepared on same combined candidate. No product execution or formal credit."
+  "parent_sha": "f3321ed9722aba6bfcd8f172a539a3839e47e73c",
+  "previous_snapshot_sha": "f3321ed9722aba6bfcd8f172a539a3839e47e73c",
+  "state": "RECONCILED",
+  "scope": "Operation49 actual focused combined static packaging source regression PASS; Python profile tests and real verifier metadata/guard contract plus four Windows Rust helper regressions. No full product build or formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Combined packaging source candidate prepared; focused tests not yet executed, exact rights/production kit/profile and PFC dependencies remain pending.",
-  "next_action_kind": "RECONCILE_PACKAGING_SOURCE_TEST",
-  "next_action": "Issue exact operation49 once; reconcile focused source tests. No replay of operation48, no new build before actual verification.",
+  "blocker": "Combined static source focused tests verified, production-equivalent assembly/rights/PFC prerequisites pending.",
+  "next_action_kind": "REBIND_PRODUCTION_PROFILE_ASSEMBLY",
+  "next_action": "Rebind the existing same-job production-profile assembly to exact combined candidate; preserve profile/rights/guard and 06/08 prerequisites, use one justified integrated build.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "3f2f52ab7b8613e7010f35b53075c9c61896da85"
+    "blob_sha": "29642ba9646d12e425b8c1d64632ef9bde627ffc"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3913,7 +3913,7 @@
  },
  "operation": {
   "id": "P4-RAPID-PACKAGING-49",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
   "source_sha": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc",
   "expected_control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
@@ -3926,7 +3926,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
@@ -3935,7 +3935,7 @@
   "recovery": "Inspect exact control ref and provider run before retry or other activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "3f2f52ab7b8613e7010f35b53075c9c61896da85"
+   "blob_sha": "29642ba9646d12e425b8c1d64632ef9bde627ffc"
   },
   "prior_operation_archive": {
    "commit": "e4e558f90c0f3f7d08fd1955f229c0f20a92e7d8",
@@ -3950,6 +3950,17 @@
    "conclusion": "failure",
    "jobs": 0,
    "actual": "Malformed workflow pin guard; no runner"
+  },
+  "activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
+  "run_id": 48878773864,
+  "job_id": 150314451396,
+  "conclusion": "success",
+  "outcome": "Operation49 actual focused combined static packaging source regression PASS; Python profile tests and real verifier metadata/guard contract plus four Windows Rust helper regressions. No full product build or formal credit.",
+  "actual": {
+   "terminal": true,
+   "focused_pass": true,
+   "formal_credit": 0,
+   "job_status": "completed"
   }
  },
  "authority": {
@@ -4172,7 +4183,7 @@
    "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
+   "control_head": "94556e7897988347185188c8ddf77dfce38603d9",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4230,15 +4241,7 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [
-  {
-   "id": "P4-RAPID-PACKAGING-49",
-   "state": "PREPARED",
-   "expected_control_head": "d15ba9814235f6e28eb8bc57785f5276a3e7833b",
-   "activation_sha": "94556e7897988347185188c8ddf77dfce38603d9",
-   "candidate": "701fbe19e6e912cb75d5e2d14897ed57e2495dbc"
-  }
- ],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
