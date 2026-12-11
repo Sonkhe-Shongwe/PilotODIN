@@ -1,0 +1,406 @@
+{
+ "schema": 1,
+ "scope": "Six exact crate archive/VCS and upstream notice candidate inspections; no redistribution clearance",
+ "operation": "P4-RAPID-RIGHTS-53",
+ "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+ "activation": "ca059738197d384b3216bd02f678f3ea7649191f",
+ "run_id": 48889365047,
+ "job_id": 150351579480,
+ "provider": "success",
+ "prior_inventory_blob": "8412853bccc58f86c0cc44ece72ca724b31d8336",
+ "summary": {
+  "archive_matches": 6,
+  "compiled": false,
+  "native_members": 9,
+  "redistribution_admitted": false,
+  "rows": 6,
+  "rows_sha256": "71a02b4dfcd647605d9642606a59318e844270df987900330c0f9e4070a5646c",
+  "upstream_notice_candidates": 5
+ },
+ "independent_reconciliation": {
+  "row_digest": "71a02b4dfcd647605d9642606a59318e844270df987900330c0f9e4070a5646c",
+  "archive_pins_matched": 6,
+  "notice_candidates": 5
+ },
+ "rows": [
+  {
+   "archive": {
+    "bytes": 6922,
+    "path": "alloc-stdlib-0.3.0.crate",
+    "sha256": "0b5c1865780388bfa186411ab5f247819487fc4864c6e9c3106611fa347586e1"
+   },
+   "archive_members": 12,
+   "dirty": false,
+   "header_evidence": [],
+   "license": "BSD-3-Clause",
+   "name": "alloc-stdlib",
+   "native_members": [],
+   "notice_candidates": [
+    {
+     "bytes": 1483,
+     "path": "LICENSE",
+     "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+    }
+   ],
+   "path_in_vcs": "alloc-stdlib",
+   "repo": "dropbox/rust-alloc-no-stdlib",
+   "revision": "0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+   "source_matches": [
+    {
+     "bytes": 697,
+     "path": "alloc-stdlib/Cargo.toml",
+     "sha256": "13c6e8d5ec2e75ae6b66542498e049e1100e71ef25e29ccb9cb083b40d6279ea"
+    },
+    {
+     "bytes": 437,
+     "path": "alloc-stdlib/src/lib.rs",
+     "sha256": "3b1358fd99790a1063f0f2b4358d3771a75fcc3ee8e4560984326f86a8c56b0a"
+    },
+    {
+     "bytes": 4054,
+     "path": "alloc-stdlib/src/bin/example.rs",
+     "sha256": "1f8901b4b4194ae678ed87ecca8a8dedc042c5a4b9ea0463bf50b9efdc379714"
+    }
+   ],
+   "source_mismatches": [],
+   "status": "PINNED_UPSTREAM_NOTICE_CANDIDATE",
+   "version": "0.3.0"
+  },
+  {
+   "archive": {
+    "bytes": 69601,
+    "path": "selectors-0.38.0.crate",
+    "sha256": "8adfa1c298912827b8a28b223b3b874357397ae706e6190acd9bf28cee99114d"
+   },
+   "archive_members": 22,
+   "dirty": false,
+   "header_evidence": [],
+   "license": "MPL-2.0",
+   "name": "selectors",
+   "native_members": [],
+   "notice_candidates": [],
+   "path_in_vcs": "selectors",
+   "repo": "servo/stylo",
+   "revision": "572ecba2d1600e7c3d490586692a209faf703baa",
+   "source_matches": [
+    {
+     "bytes": 868,
+     "path": "selectors/Cargo.toml",
+     "sha256": "26a19ba53c3dfff3f572e04f72ed224dca7b03a76a8e0593fc48b458ec6ab535"
+    }
+   ],
+   "source_mismatches": [],
+   "status": "UPSTREAM_REVIEW_GAP",
+   "version": "0.38.0"
+  },
+  {
+   "archive": {
+    "bytes": 22593,
+    "path": "tauri-plugin-2.7.4.crate",
+    "sha256": "6c18076d9b04211cb4899387aab97497e8edd0d02cd21710623afcdde27145d1"
+   },
+   "archive_members": 9,
+   "dirty": false,
+   "header_evidence": [
+    {
+     "bytes": 4096,
+     "path": "src/build/mobile.rs",
+     "sha256": "a04ad7e2b9c29639df2366d93a8cd0bd5ed6e4ff39c00e259d2fbcf5808f44da"
+    },
+    {
+     "bytes": 4096,
+     "path": "src/build/mod.rs",
+     "sha256": "ce481393076f8d3bd3ddda41d0efbdf454cd11c24397d67501cb49cc7e832eed"
+    },
+    {
+     "bytes": 3289,
+     "path": "src/lib.rs",
+     "sha256": "d150a91db60dd3e3423e631b58a2952fa8f33361a98c007c80728b5f71ad3aac"
+    },
+    {
+     "bytes": 141,
+     "path": "src/runtime.rs",
+     "sha256": "5ac83667211771c07b88c58fc6cdec8712974d74d2d8ee6e4cbc127f45d0f8e3"
+    }
+   ],
+   "license": "Apache-2.0 OR MIT",
+   "name": "tauri-plugin",
+   "native_members": [],
+   "notice_candidates": [
+    {
+     "bytes": 1090,
+     "path": "LICENSE-MIT",
+     "sha256": "9dd42ea92cff2ede5cd477cbfcce051b2d0115c0ac7f368ee88cb545055dff1d"
+    }
+   ],
+   "path_in_vcs": "crates/tauri-plugin",
+   "repo": "tauri-apps/tauri",
+   "revision": "9319e539f34237035cb4693bed9246660bc0a926",
+   "source_matches": [
+    {
+     "bytes": 1048,
+     "path": "crates/tauri-plugin/Cargo.toml",
+     "sha256": "73e5ba12f140a90ea7394bcd28f304d2c345770b4a808d315d871c95a518cb11"
+    },
+    {
+     "bytes": 3289,
+     "path": "crates/tauri-plugin/src/lib.rs",
+     "sha256": "d150a91db60dd3e3423e631b58a2952fa8f33361a98c007c80728b5f71ad3aac"
+    },
+    {
+     "bytes": 8298,
+     "path": "crates/tauri-plugin/src/build/mobile.rs",
+     "sha256": "f937c4c42aa335c28c9c03c70db87a7255e67da53ecbab082cdcb2adc4c92c10"
+    }
+   ],
+   "source_mismatches": [],
+   "status": "PINNED_UPSTREAM_NOTICE_CANDIDATE",
+   "version": "2.7.4"
+  },
+  {
+   "archive": {
+    "bytes": 3416,
+    "path": "webview2-com-macros-0.8.1.crate",
+    "sha256": "67a921c1b6914c367b2b823cd4cde6f96beec77d30a939c8199bb377cf9b9b54"
+   },
+   "archive_members": 7,
+   "dirty": false,
+   "header_evidence": [],
+   "license": "MIT",
+   "name": "webview2-com-macros",
+   "native_members": [],
+   "notice_candidates": [
+    {
+     "bytes": 1067,
+     "path": "LICENSE",
+     "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+    }
+   ],
+   "path_in_vcs": "crates/callback-macros",
+   "repo": "wravery/webview2-rs",
+   "revision": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+   "source_matches": [
+    {
+     "bytes": 419,
+     "path": "crates/callback-macros/Cargo.toml",
+     "sha256": "a615e325d5acebc64f6553724028cd5e3639397e534cef107f172540cb78d0fd"
+    }
+   ],
+   "source_mismatches": [
+    "crates/callback-macros/src/lib.rs"
+   ],
+   "status": "PINNED_UPSTREAM_NOTICE_CANDIDATE",
+   "version": "0.8.1"
+  },
+  {
+   "archive": {
+    "bytes": 5768930,
+    "path": "webview2-com-sys-0.39.1.crate",
+    "sha256": "b3a07132775117d6065853d9d1178157b8c90e228de47129d6bce2c7edebedfb"
+   },
+   "archive_members": 19,
+   "dirty": false,
+   "header_evidence": [],
+   "license": "MIT",
+   "name": "webview2-com-sys",
+   "native_members": [
+    {
+     "bytes": 146536,
+     "path": "arm64/WebView2Loader.dll",
+     "sha256": "a0de1844933a10c898f833771a85f0ab9a0e3c745d4715f63d2d9730f9416025"
+    },
+    {
+     "bytes": 2916,
+     "path": "arm64/WebView2Loader.dll.lib",
+     "sha256": "d70271daa44507865ca0696cd1c1ede5e58e694eec74cb2d06e17dbbe205e9a2"
+    },
+    {
+     "bytes": 10505262,
+     "path": "arm64/WebView2LoaderStatic.lib",
+     "sha256": "4a1ca4b518337c508aa0d778b220c6e59558fce21f4fd0d79a6ea944dd9d5208"
+    },
+    {
+     "bytes": 160880,
+     "path": "x64/WebView2Loader.dll",
+     "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+    },
+    {
+     "bytes": 2916,
+     "path": "x64/WebView2Loader.dll.lib",
+     "sha256": "bfc8ccaaa056be95243a5b66a827e5849d2bb39676fca4dcc2053796d8e15c6d"
+    },
+    {
+     "bytes": 10500472,
+     "path": "x64/WebView2LoaderStatic.lib",
+     "sha256": "89c6b872783b8f6c3cedbff618adb42082d455c615453ae10cfc753f1e8f25d8"
+    },
+    {
+     "bytes": 121448,
+     "path": "x86/WebView2Loader.dll",
+     "sha256": "161dc6673084a31f64670ace8e61cb0e1b55af815b6c7c8217a0cdd8503454e2"
+    },
+    {
+     "bytes": 2998,
+     "path": "x86/WebView2Loader.dll.lib",
+     "sha256": "a3ec0ee539d58fe72391f2e89cb814f96fab721c6d8d30953d152ea95dffad49"
+    },
+    {
+     "bytes": 10465074,
+     "path": "x86/WebView2LoaderStatic.lib",
+     "sha256": "0513f7e61304321f2d91e1851475be07e091042aa3640597e660608f72521e6c"
+    }
+   ],
+   "notice_candidates": [
+    {
+     "bytes": 1067,
+     "path": "LICENSE",
+     "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+    }
+   ],
+   "path_in_vcs": "crates/bindings",
+   "repo": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "source_matches": [
+    {
+     "bytes": 627,
+     "path": "crates/bindings/Cargo.toml",
+     "sha256": "00229c125c597e4f0ddb9e598738ee5b38a9086fd59eea6d2577cdda5f8e5875"
+    },
+    {
+     "bytes": 1866,
+     "path": "crates/bindings/src/lib.rs",
+     "sha256": "9e8ead3a21710d872bcc1d6ed214af1b91eca24e158733305bb77b1199247ea1"
+    },
+    {
+     "bytes": 1694472,
+     "path": "crates/bindings/src/bindings.rs",
+     "sha256": "be4a5291da4946ca04630dc9b6adbff5e13e61d39d205b08aff450339f30e1e5"
+    }
+   ],
+   "source_mismatches": [],
+   "status": "PINNED_UPSTREAM_NOTICE_CANDIDATE",
+   "version": "0.39.1"
+  },
+  {
+   "archive": {
+    "bytes": 19283,
+    "path": "webview2-com-0.39.1.crate",
+    "sha256": "3f89fca7a704cee10dcb3654c1dbb8941d1783132f1917358af75bec37a7d7e6"
+   },
+   "archive_members": 11,
+   "dirty": false,
+   "header_evidence": [],
+   "license": "MIT",
+   "name": "webview2-com",
+   "native_members": [],
+   "notice_candidates": [
+    {
+     "bytes": 1067,
+     "path": "LICENSE",
+     "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+    }
+   ],
+   "path_in_vcs": "crates/webview2-com",
+   "repo": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "source_matches": [
+    {
+     "bytes": 923,
+     "path": "crates/webview2-com/Cargo.toml",
+     "sha256": "bee8a11a0f7c152ff835ea5ca64bcb5558e8a6079be56eccc4086dddb383288c"
+    },
+    {
+     "bytes": 2303,
+     "path": "crates/webview2-com/src/lib.rs",
+     "sha256": "de9ec5585a990725576de47557f93529cddbdf267ab3847835689e2a01c854fe"
+    },
+    {
+     "bytes": 19809,
+     "path": "crates/webview2-com/src/callback.rs",
+     "sha256": "65b1d5e6e5e56a3f8e5a0cae656172ca5a80ac13d0156a2813093284dc1e2048"
+    }
+   ],
+   "source_mismatches": [],
+   "status": "PINNED_UPSTREAM_NOTICE_CANDIDATE",
+   "version": "0.39.1"
+  }
+ ],
+ "source_review": [
+  {
+   "repository": "servo/stylo",
+   "revision": "572ecba2d1600e7c3d490586692a209faf703baa",
+   "path": "README.md",
+   "git_blob": "bfc3eb5b287379f0b74affd71d945ba432b3b232",
+   "finding": "MPL-2.0 declared by upstream at exact commit; no full notice in scanned paths"
+  },
+  {
+   "repository": "dropbox/rust-alloc-no-stdlib",
+   "revision": "0a81fd6928ea3b33c8cd484aa4575d50ffb98012",
+   "path": "LICENSE",
+   "git_blob": "cd496ba72eb37e83a44958358d1f89a8a28cbc15",
+   "finding": "BSD conditions require notices/disclaimer, no endorsement"
+  },
+  {
+   "repository": "tauri-apps/tauri",
+   "revision": "9319e539f34237035cb4693bed9246660bc0a926",
+   "path": "LICENSE-MIT",
+   "git_blob": "b08530d59433b3060f4fad8751ac2610c0b0aff3",
+   "finding": "MIT option; retain copyright and permission notice"
+  },
+  {
+   "repository": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "path": "LICENSE",
+   "git_blob": "de9a7e660e173136b351982a34f715af424ff812",
+   "finding": "MIT wrapper terms only; third-party SDK remains separate"
+  },
+  {
+   "repository": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "path": "crates/bindings/build.rs",
+   "git_blob": "5a62387eb4f8702698c4858be4dd6cc2c0fb6f4f",
+   "finding": "copies nine loader files and selects architecture for link search"
+  },
+  {
+   "repository": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "path": "README.md",
+   "git_blob": "cbac37bd34a74b44f0fc43e81c8ea68bd3530a22",
+   "finding": "MSVC default static loader; GNU import library path"
+  },
+  {
+   "repository": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "path": "crates/update-bindings/src/main.rs",
+   "git_blob": "1ac6cc0ae66ae6a2c8d59de89314c68c29cde86f",
+   "finding": "SDK pin Microsoft.Web.WebView2 1.0.3800.47, NuGet; exact loader match still needed"
+  },
+  {
+   "repository": "wravery/webview2-rs",
+   "revision": "edc2caf886175ccaebe86078c9cfe1ae2a187328",
+   "path": "crates/bindings/src/lib.rs",
+   "git_blob": "79a87a3089a2980ee3666ba8d171637c72a1dec0",
+   "finding": "static and dynamic link declarations; no actual link map"
+  }
+ ],
+ "external_references": [
+  {
+   "url": "https://www.mozilla.org/en-US/MPL/2.0/",
+   "scope": "MPL sections 3.1/3.2 source availability and recipient instructions for covered executable distribution"
+  },
+  {
+   "url": "https://github.com/servo/stylo/issues/317",
+   "scope": "Upstream reports missing MPL text in workspace crates; corroboration only, exact archive and revision inspected separately"
+  },
+  {
+   "url": "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution",
+   "scope": "Official static-link/dynamic loader deployment route, not exact SDK terms or binary provenance"
+  }
+ ],
+ "remaining": [
+  "selectors complete MPL notice/corresponding source route; known upstream issue and pinned README declaration",
+  "webview2-com-macros representative source mismatch; compare exact bytes/normalization causally",
+  "Microsoft.Web.WebView2 1.0.3800.47 SDK package terms and loader member identities; actual linked/distribution scope not yet established",
+  "Python/freezer/native rights mapping; exact operation50 compiled output unavailable"
+ ]
+}

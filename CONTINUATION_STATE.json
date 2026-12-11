@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-RAPID-RIGHTS-53",
-  "parent_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
-  "previous_snapshot_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
-  "state": "PREPARED",
-  "scope": "Operation53 exact six Rust notice gaps: checksum-verified crate bodies and immutable archive VCS revisions, representative upstream source match, root/package notice identities, header and native member inventory; no build or rights clearance."
+  "parent_sha": "470948d187a5900d1dfb96ae1fc5a8503758079a",
+  "previous_snapshot_sha": "470948d187a5900d1dfb96ae1fc5a8503758079a",
+  "state": "RECONCILED",
+  "scope": "Operation53 six exact crate archives and VCS revisions verified; five pinned upstream notice candidates located, selectors MPL declaration corroborated, one macro source mismatch and nine WebView2 native members identified; no redistribution admission."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Exact upstream notice evidence and production rights/profile remain pending.",
-  "next_action_kind": "RECONCILE_UPSTREAM_NOTICE_INVENTORY",
-  "next_action": "Issue operation53 once after expected HEAD recheck; reconcile actual six upstream notice rows and disposition, not assumed rights.",
+  "blocker": "07.1 rights/profile admission still pending; exact SDK provenance/terms, macro source discrepancy, MPL notice and source route, Python/freezer/native rights and production native journey/settlement outstanding.",
+  "next_action_kind": "VERIFY_WEBVIEW2_SDK_AND_MPL_NOTICE",
+  "next_action": "Inspect exact Microsoft.Web.WebView2 SDK 1.0.3800.47 package terms and loader member hashes against webview2-com-sys; diagnose macro source mismatch, complete selectors MPL notice/corresponding-source route and applicable distribution review. Then resolve Python/freezer/native rights closure. No unchanged full build or public binary retention.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "8ae5c356988c652d6268143311c7a76f6260b830"
+    "blob_sha": "797e22b8aad912c29b23cea7dcb8686f74c9411c"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Resolve the six exact target Rust notice gaps using pinned upstream version evidence and review applicable MPL/compound obligations; map retained Python/freezer/native notices to actual applicable distribution scope, preserving no public binary retention and production guard. No unchanged build.",
+   "next": "Inspect exact Microsoft.Web.WebView2 SDK 1.0.3800.47 package terms and loader member hashes against webview2-com-sys; diagnose macro source mismatch, complete selectors MPL notice/corresponding-source route and applicable distribution review. Then resolve Python/freezer/native rights closure. No unchanged full build or public binary retention.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -2424,6 +2424,25 @@
      "webview2-com-macros@0.8.1",
      "webview2-com-sys@0.39.1",
      "webview2-com@0.39.1"
+    ],
+    "redistribution_admitted": false
+   },
+   "upstream_notice_inventory": {
+    "status": "ACTUAL_INSPECTION_PASS_RIGHTS_REVIEW_PENDING",
+    "receipt": {
+     "path": "qa/p4_production_kit/upstream_notice_inventory_48889365047.json",
+     "blob_sha": "1217e6056c4d3efa1a7c457bc754792e3edbf905"
+    },
+    "run_id": 48889365047,
+    "job_id": 150351579480,
+    "archive_matches": 6,
+    "notice_candidates": 5,
+    "native_members": 9,
+    "gaps": [
+     "selectors@0.38.0 full MPL notice and corresponding-source route",
+     "webview2-com-macros@0.8.1 exact representative source mismatch",
+     "Microsoft.Web.WebView2 SDK 1.0.3800.47 exact loader identities and terms",
+     "Python/freezer/native rights closure"
     ],
     "redistribution_admitted": false
    }
@@ -3948,7 +3967,7 @@
  },
  "operation": {
   "id": "P4-RAPID-RIGHTS-53",
-  "state": "PREPARED",
+  "state": "RECONCILED",
   "starting_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
   "scope": "Operation53 exact six Rust notice gaps: checksum-verified crate bodies and immutable archive VCS revisions, representative upstream source match, root/package notice identities, header and native member inventory; no build or rights clearance.",
@@ -3961,7 +3980,7 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "NOT_ISSUED",
+  "provider_status": "completed",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
@@ -3971,13 +3990,38 @@
   "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "8ae5c356988c652d6268143311c7a76f6260b830"
+   "blob_sha": "797e22b8aad912c29b23cea7dcb8686f74c9411c"
   },
   "prior_operation_archive": {
    "commit": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
    "path": "CONTINUATION_STATE.json",
    "blob_sha": "b60e797b8768462308aa754cbde56cd71d279367",
    "json_pointer": "/operation"
+  },
+  "activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
+  "run_id": 48889365047,
+  "job_id": 150351579480,
+  "conclusion": "success",
+  "outcome": "Operation53 six exact crate archives and VCS revisions verified; five pinned upstream notice candidates located, selectors MPL declaration corroborated, one macro source mismatch and nine WebView2 native members identified; no redistribution admission.",
+  "actual": {
+   "terminal": true,
+   "inventory_pass": true,
+   "formal_credit": 0,
+   "archive_matches": 6,
+   "notice_candidates": 5,
+   "native_members": 9,
+   "gaps": [
+    "selectors@0.38.0 full MPL notice and corresponding-source route",
+    "webview2-com-macros@0.8.1 exact representative source mismatch",
+    "Microsoft.Web.WebView2 SDK 1.0.3800.47 exact loader identities and terms",
+    "Python/freezer/native rights closure"
+   ],
+   "inventory": {
+    "path": "qa/p4_production_kit/upstream_notice_inventory_48889365047.json",
+    "blob_sha": "1217e6056c4d3efa1a7c457bc754792e3edbf905"
+   },
+   "redistribution_admitted": false,
+   "compiled": false
   }
  },
  "authority": {
@@ -4200,7 +4244,7 @@
    "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
    "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
-   "control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+   "control_head": "ca059738197d384b3216bd02f678f3ea7649191f",
    "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
@@ -4258,15 +4302,7 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [
-  {
-   "id": "P4-RAPID-RIGHTS-53",
-   "state": "PREPARED",
-   "expected_control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
-   "activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
-   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
-  }
- ],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
