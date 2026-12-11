@@ -6,10 +6,10 @@
  },
  "checkpoint": {
   "operation_id": "P4-D1-RAPID-WINDOWS-32",
-  "parent_sha": "5b857239555a1b595db5ff93de29a26ae71df2ec",
-  "previous_snapshot_sha": "5b857239555a1b595db5ff93de29a26ae71df2ec",
+  "parent_sha": "f37b861cc6bfe9992b3c19c4b2ca535db871658f",
+  "previous_snapshot_sha": "f37b861cc6bfe9992b3c19c4b2ca535db871658f",
   "state": "RECONCILED",
-  "scope": "Full tracked documentation inventory and active-route reconciliation; stale pending summaries removed, operation outcome restored, local-first P4 priority synchronised. No execution or score change."
+  "scope": "Owner-directed concise canonical continuation key; documentation-first prompt discipline; no execution or acceptance change."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -627,7 +627,7 @@
   },
   "documentation_audit": {
    "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
-   "blob_sha": "83194a4eafe7dd3926c879c1684661ba9ffa74c6",
+   "blob_sha": "9b419d3b1b6312501c1be0976e8966ca0983963d",
    "status": "LOCAL_FIRST_P4_ACTIVE_ROUTE_AUDITED",
    "scope": "11 December complete Git inventory, active-route cleanup and exact state validator reconciliation; no historical deletion or execution."
   },
@@ -5399,7 +5399,7 @@
  "context": {
   "protocol": {
    "path": "docs/continuation/PROTOCOL.md",
-   "blob_sha": "af3b8fec5b829acc0859e2e8210f370a6779f9d5"
+   "blob_sha": "dbee1a91242ab49879092cf7a0f0919e705ac0a1"
   },
   "governance": [
    {

@@ -17,7 +17,7 @@ Adopted for repository continuity only, under owner request 26 November 2026. No
 
 ## Prompt-documentation synchronisation
 
-Owner-adopted 8 December 2026. The master prompt is a stable continuation key, not a parallel requirements or permission document. Keep it concise, general and reusable across phases. Update canonical policies, specifications, decisions, roadmap, scorecard and live state when project direction evolves; expose the applicable references through the verified startup route. Do not require the owner to rewrite the prompt for a new phase, research result, approval or method. Maintain one canonical copy below; compatibility routes link to it. A changed phase or accountability policy must be reflected in state and its exact live reference, and verified with the existing validator. No policy, authority, acceptance or product change is implied by this navigation rule.
+Owner-adopted 8 December 2026. The master prompt is a stable continuation key, not a parallel requirements or permission document. Keep it concise, general and reusable across phases. Update canonical policies, specifications, decisions, roadmap, scorecard and live state when project direction evolves; expose the applicable references through the verified startup route. Do not require the owner to rewrite the prompt for a new phase, research result, approval or method. Maintain one canonical copy below; compatibility routes link to it. Owner reaffirmed 11 December 2026: a growing prompt is a documentation defect signal. Correct missing or stale instructions in the authoritative repository documents, not by expanding the continuation key. Current local-first, fail-fast, reuse, resource limits and acceptance/authority rules remain in AGENTS, the adopted directive and live state. A changed phase or accountability policy must be reflected in state and its exact live reference, and verified with the existing validator. No policy, authority, acceptance or product change is implied by this navigation rule.
 
 ## Master continuation prompt
 
@@ -29,18 +29,13 @@ Copy the following prompt into a new conversation. Its repository/branch are the
 Repository: Sonkhe-Shongwe/PilotODIN
 Branch: feature/live-dev-workspace-20261023
 
-Verify live HEAD, read AGENTS.md and the compact live state. Reconcile actual interrupted work and recover only relevant current requirements, authority and evidence.
+Verify live HEAD, read AGENTS.md and CONTINUATION_STATE.json, and reconcile interrupted work.
 
-Operate under the latest adopted RAPID directive and hybrid engineering framework. Autonomously implement, integrate, build, demonstrate and correct the highest-value authorised product outcome.
+Follow the latest adopted engineering framework. Autonomously advance the highest-priority authorised requirement towards active phase closure.
 
-Intelligently select between agent-side, local and hosted execution. Prioritise fail-fast validation, retained component reuse, incremental compilation and consolidated causal corrections. Avoid unnecessary full builds, expensive diagnostic cycles, blind retries and repeated successful checks.
+Implement, verify, integrate and demonstrate working functionality. Preserve all governing constraints, evidence and unpublished work.
 
-Reuse the existing stack, diagnostic framework and development candidate. Do not stop after routine preparation, research, tests or documentation. Prioritise complete working product capabilities over engineering activity.
-
-Preserve original requirements, R0, data and consent safeguards, local resource limits, evidence, unpublished work and separate consequential approval and acceptance boundaries. Never replay consumed grants or claim unverified credit.
-
-Publish a meaningful interruption-safe checkpoint and report actual product progress, evidence, limitations and next action. Proceed immediately.
-
+Publish a verified checkpoint, report actual progress and proceed without unnecessary preparation or repetition.
 ```
 
 ## Startup (progressive disclosure)
