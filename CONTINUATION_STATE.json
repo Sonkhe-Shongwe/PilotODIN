@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-CACHE-36",
-  "parent_sha": "f05595ee08ebf673614dedf39a76e42f44441fc5",
-  "previous_snapshot_sha": "f05595ee08ebf673614dedf39a76e42f44441fc5",
-  "state": "RECONCILED",
-  "scope": "Operation36 terminal FAIL closed before any save: provider HTTP preflight rejected, exact endpoint/status not observed; save/observe steps skipped. Cache authority active, cache persistence not proved. No formal credit."
+  "operation_id": "P4-RAPID-CACHE-37",
+  "parent_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+  "previous_snapshot_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+  "state": "PREPARED",
+  "scope": "Operation36 failed closed before cache save. Operation37 read-only endpoint/status diagnosis prepared; no cache access/write, no application build and no formal credit."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -88,7 +88,7 @@
    ],
    "owner": {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "3c88bf639a21000cd8e046d5a2b1770fca802b77",
+    "blob_sha": "b6ca9b4a8cc799abc534d6f6dbdb055933326e03",
     "anchor": "p4-engineering-scorecard"
    },
    "scope_version": "PFC_2026_12_09",
@@ -128,8 +128,8 @@
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
   "blocker": "Provider HTTP preflight refused; exact endpoint/status unknown. Inventory, limits, actual cache save/restore and real component admission pending. Existing P4 constraints retained.",
-  "next_action_kind": "DIAGNOSE_CACHE_ADMISSION_API",
-  "next_action": "Diagnose exact rejected provider API endpoint/status with read-only labelled GETs; no replay or cache write until admission.",
+  "next_action_kind": "ISSUE_CACHE_READ_ONLY_DIAGNOSTIC",
+  "next_action": "Issue exact operation37 once, reconcile observed endpoint responses; no cache save until supported complete admission.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -157,7 +157,7 @@
    },
    {
     "path": "docs/PROJECT_STATUS_CURRENT.md",
-    "blob_sha": "3c88bf639a21000cd8e046d5a2b1770fca802b77",
+    "blob_sha": "b6ca9b4a8cc799abc534d6f6dbdb055933326e03",
     "anchor": "p4-engineering-scorecard"
    },
    {
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "183a91279e0ea3cdcc368ae767872882e948a00e"
+    "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3665,7 +3665,7 @@
     }
    },
    "persistent_build_proposal": {
-    "status": "OWNER_ADOPTED_PILOT_PREFLIGHT_REFUSED",
+    "status": "OWNER_ADOPTED_READ_ONLY_DIAGNOSTIC_PREPARED",
     "directive": {
      "path": "docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md",
      "blob_sha": "043f23b4d2630af6000bcab10918eb8a528efe7e",
@@ -3673,7 +3673,7 @@
     },
     "receipt": {
      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-     "blob_sha": "183a91279e0ea3cdcc368ae767872882e948a00e"
+     "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
     },
     "baseline": {
      "run_id": 48860457177,
@@ -3694,7 +3694,7 @@
     "cache_authorised": true,
     "cache_activated": false,
     "spending_authorised": false,
-    "next": "Diagnose exact rejected provider API endpoint/status with read-only labelled GETs; no replay or cache write until admission.",
+    "next": "Issue exact operation37 once, reconcile observed endpoint responses; no cache save until supported complete admission.",
     "fingerprint_preparation": {
      "candidate": "293ee712ad65760cce5d369145a4e9c6e6cae1d5",
      "tree": "e250af95ca4ee6628e5479f0865d7c2a9a6ba85c",
@@ -3724,18 +3724,25 @@
      "run_id": 48868494136,
      "job_id": 150278240085,
      "conclusion": "failure"
+    },
+    "diagnostic": {
+     "operation_id": "P4-RAPID-CACHE-37",
+     "activation": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
+     "workflow_blob": "6f91b6ab87b363d1c694a3baac6c8fb13269f023",
+     "request_blob": "ddc8ba8034a2cfc6fa7735c9276f734f63419ec1",
+     "status": "PREPARED"
     }
    }
   }
  },
  "operation": {
-  "id": "P4-RAPID-CACHE-36",
-  "state": "RECONCILED",
-  "starting_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
-  "source_sha": "05808d4a2be932279963a3097ff2a40515f44d46",
-  "expected_control_head": "738b12e4545bd6b67838403d2c78a78b0e188050",
-  "prepared_activation_sha": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
-  "scope": "Bounded synthetic cache save only: provider cache limit, complete usage/inventory, no competing active jobs, 8 GiB internal budget with 1 MiB reserved, exact unique key, standard public Windows, pinned official save action, observe exact record. No application build, binary, model, owner-device or artifact transfer.",
+  "id": "P4-RAPID-CACHE-37",
+  "state": "PREPARED",
+  "starting_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+  "source_sha": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
+  "expected_control_head": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
+  "prepared_activation_sha": "aae17e031e22a6a7f2d9e5a764387ea811854eac",
+  "scope": "Read-only labelled provider API diagnostics: cache limit, aggregate usage, inventory and active run checks with documented API versions, exact HTTP status and safe aggregate numbers; no cache access/save/restore or settings changes.",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "3d538a458e2f7ab6a345874ef3dd2fbfae80e30d",
@@ -3743,38 +3750,22 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json"
   ],
-  "expected_evidence": "Provider admission limit and aggregate usage, fixture byte/hash, exact cache record id/bytes and terminal result; no formal credit.",
-  "recovery": "Reconcile exact activation/run/jobs/cache result before new activation; no replay or automatic cleanup; fresh restore only after saved entry observed.",
+  "expected_evidence": "Eight labelled GET statuses per API version, numeric aggregates only, terminal run; no cache write or formal credit.",
+  "recovery": "Reconcile exact run and HTTP statuses before any next activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "183a91279e0ea3cdcc368ae767872882e948a00e"
+   "blob_sha": "0d3ccb08aa55a296dd57ec3608cb0fb7fcb3a79c"
   },
   "prior_operation_archive": {
-   "commit": "05808d4a2be932279963a3097ff2a40515f44d46",
+   "commit": "10219dff2f1d40966f78bcb0b5bf6c31ef4217cb",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "a3767117d45de0ed5c1aa186d307b1c52ae71f6b",
+   "blob_sha": "afe3a4169304a49e0a152865243255ae9a8aff85",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
-  "run_id": 48868494136,
-  "job_id": 150278240085,
-  "conclusion": "failure",
-  "outcome": "Operation36 terminal FAIL closed before any save: provider HTTP preflight rejected, exact endpoint/status not observed; save/observe steps skipped. Cache authority active, cache persistence not proved. No formal credit.",
-  "actual": {
-   "runner_setup": true,
-   "admission": false,
-   "exception": "HttpResponseException",
-   "endpoint": null,
-   "http_status": null,
-   "save_step": "skipped",
-   "observe_step": "skipped",
-   "cache_write_by_operation": false,
-   "formal_credit": 0
   }
  },
  "authority": {
@@ -3998,7 +3989,7 @@
    "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "20cb723d102d2c89b4badfe45bd808f01a0f4e9b",
-   "activation": "RECONCILED",
+   "activation": "PREPARED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
