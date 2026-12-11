@@ -416,7 +416,6 @@ class Binding:
             copy_exact(built, dst, identity(built))
         emit("DESKTOP_BUILD_PASS", binary=binary, locked=True, release=True,
              identifier="com.pilotodin.studio", inference=False, installer=False)
-        # Prior production-profile UIA navigation failed; do not replay it.
         # Independently hash every staged launch file against its source.
         launch_inventory = {}
         for src, built in copies:
@@ -428,7 +427,30 @@ class Binding:
         require(not (launch / "llama-runtime").exists(), "STATIC_PRIVATE_RUNTIME_PRESENT")
         emit("PRODUCTION_PROFILE_KIT_PASS", binary=binary, resources=launch_inventory,
              desktop_launched=False, inference=False, installer=False, redistribution=False)
-        return {"binary": binary, "scope": "unpackaged production-profile release compile and verified resource staging, no desktop launch", "inference": False}
+        # Private notice evidence stays outside the inference verifier's exact resources.
+        rights_root = self.runner / (OP + "-engine") / "engine/rights-evidence"
+        rights = json.loads((rights_root / "inventory.json").read_text(encoding="utf-8"))
+        require(rights["engine"] == launch_inventory["pilotodin-engine.exe"], "LAUNCH_RIGHTS_IDENTITY")
+        evidence = launch / "third-party-review"
+        evidence.mkdir()
+        for row in rights["notices"]:
+            copy_exact(rights_root / row["file"], evidence / row["file"],
+                       {k: row[k] for k in ("bytes", "sha256")})
+        copy_exact(rights_root / "inventory.json", evidence / "inventory.json",
+                   identity(rights_root / "inventory.json"))
+        emit("PRIVATE_NOTICE_HANDOFF", files=len(rights["notices"]), redistribution=False)
+        scratch = self.work / "native-smoke"
+        scratch.mkdir()
+        output = self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
+                           self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
+                           "-Exe", launch_exe, "-Scratch", scratch], seconds=900)
+        require("RAPID_SMOKE_REOPEN_PASS" in output and "RAPID_SMOKE_QUALITY_READ_OBSERVED" in output
+                and "RAPID_SMOKE_EXACT_PATH_SETTLED" in output, "NATIVE_SMOKE_CONTRACT")
+        emit("PRODUCTION_PROFILE_JOURNEY_PASS", startup=True, import_profile=True,
+             quality_read=True, close_reopen=True, exact_path_settled=True,
+             independent_full_descendant_settlement=False, inference=False, installer=False,
+             redistribution=False)
+        return {"binary": binary, "scope": "unpackaged production-profile analytics import, read-only Quality and close/reopen smoke", "inference": False}
 
     def settle(self, roots, result):
         # Do not delete profiles or foreign data. Provider owns runner teardown.

@@ -26,13 +26,17 @@ PROJECTION = {
         "0dcf6b0650efb2da8c94e55653df5134980f2f10",
         "d2d75c7c55ebe3fed386c46ba3d7e298acd5c052"
     ],
+    "frontend/src/App.tsx": [
+        "e8327b7329608a65ef31b3afbfddcda8d31bb480",
+        "a9798e3d54e28faff486b8063978960f55736c83"
+    ],
     "frontend/src/main.tsx": [
         "2586c24eaadf028d09978c4f98779bea31f448e6",
         "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "a174efdbc6ef25f43550e1525d683262a983eab6"
+        "93bbd9a84cf0e1d39fc1f250b9662e049eb02728"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -53,13 +57,17 @@ PROJECTION = {
 }
 # Same exact frontend source used by the full production-profile assembly.
 ANALYTICS_FRONTEND_PROJECTION = {
+    "frontend/src/App.tsx": [
+        "e8327b7329608a65ef31b3afbfddcda8d31bb480",
+        "a9798e3d54e28faff486b8063978960f55736c83"
+    ],
     "frontend/src/main.tsx": [
         "2586c24eaadf028d09978c4f98779bea31f448e6",
         "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "a174efdbc6ef25f43550e1525d683262a983eab6"
+        "93bbd9a84cf0e1d39fc1f250b9662e049eb02728"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",

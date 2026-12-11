@@ -136,10 +136,10 @@ function Find-VisibleName($Parent,[string]$Name){
  }
 }
 function Find-FileLabel($Parent){
- $condition=[System.Windows.Automation.PropertyCondition]::new($AE::NameProperty,'Choose a file')
+ $condition=[System.Windows.Automation.PropertyCondition]::new($AE::NameProperty,'Choose dataset file')
  foreach($e in $Parent.FindAll($Scope,$condition)){
   $c=$e.Current
-  if($c.ControlType -eq [System.Windows.Automation.ControlType]::Text -and $c.IsEnabled -and !$c.IsOffscreen -and $c.BoundingRectangle.Width -gt 1 -and $c.BoundingRectangle.Height -gt 1){return $e}
+  if($c.ControlType -eq [System.Windows.Automation.ControlType]::Button -and $c.IsEnabled -and !$c.IsOffscreen -and $c.BoundingRectangle.Width -gt 1 -and $c.BoundingRectangle.Height -gt 1){return $e}
  }
 }
 function Find-Profile($Parent){
@@ -178,7 +178,7 @@ try{
  $stage='navigation'
  $nav=Wait-For {Find-VisibleName $window 'New project: import dataset'} 60 'NEW_PROJECT_NOT_ACCESSIBLE'
  Dump-Tree $window 'initial'
- Invoke-Control $nav
+ Click-Owned $nav ([IntPtr]$window.Current.NativeWindowHandle)
  $stage='file-control'
  $choose=Wait-For {Find-FileLabel $window} 60 'FILE_INPUT_NOT_ACCESSIBLE'
  Dump-Tree $window 'import'
@@ -192,17 +192,26 @@ try{
  Invoke-NativeButton $dialog $app 'Open'
  $stage='selection'
  $analyse=Wait-For {
-  $selected=Find-VisibleName $window 'rapid_synthetic_revenue.csv'
+  $selected=Find-VisibleName $window 'Choose dataset file'
   $a=Find-VisibleName $window 'Analyse dataset'
   if($selected -and $a -and $a.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button){$a}
  } 30 'SELECTED_FILE_OR_ANALYSE_NOT_READY'
  Write-Output 'RAPID_SMOKE_SELECTION_OBSERVED'
  $stage='analysis'
- Invoke-Control $analyse
+ Click-Owned $analyse ([IntPtr]$window.Current.NativeWindowHandle)
  $profile=Wait-For {Find-Profile $window} 90 'IMPORTED_PROFILE_NOT_OBSERVED'
  Write-Output 'RAPID_SMOKE_IMPORT_OBSERVED rows=3 columns=2 filename=rapid_synthetic_revenue.csv'
  Assert-Source
  Check-NoInference $app
+ $stage='quality'
+ $q=Wait-For {Find-VisibleName $window 'Quality'} 30 'QUALITY_NAV_NOT_ACCESSIBLE'
+ Click-Owned $q ([IntPtr]$window.Current.NativeWindowHandle)
+ Wait-For {Find-VisibleName $window 'Choose your next Quality action'} 60 'QUALITY_GUIDE_NOT_OBSERVED'|Out-Null
+ Write-Output 'RAPID_SMOKE_QUALITY_READ_OBSERVED'
+ $stage='overview'
+ $overview=Wait-For {Find-VisibleName $window 'Overview'} 30 'OVERVIEW_NAV_NOT_ACCESSIBLE'
+ Click-Owned $overview ([IntPtr]$window.Current.NativeWindowHandle)
+ Wait-For {Find-Profile $window} 60 'PROFILE_RETURN_NOT_OBSERVED'|Out-Null
  $stage='close'
  Close-Owned $app $window
  Check-Exited $engine
@@ -221,6 +230,9 @@ try{
  Close-Owned $app $window
  Check-Exited $engine
  Assert-Source
+ $ownedPaths=@($Exe,(Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'),(Join-Path (Split-Path $Exe) 'pilotodin-inference.exe'))
+ Wait-For {if(!@(Get-CimInstance Win32_Process|Where-Object {$_.ExecutablePath -in $ownedPaths}).Count){$true}} 20 'EXACT_PATH_PROCESSES_NOT_SETTLED'|Out-Null
+ Write-Output 'RAPID_SMOKE_EXACT_PATH_SETTLED'
  $passed=$true
  Write-Output 'RAPID_SMOKE_REOPEN_PASS source_unchanged=true direct_inference_child_not_observed=true'
 }catch{

@@ -536,7 +536,7 @@ export function UnifiedShell(){
  useEffect(()=>{
   if(!isDesktop()||!workspaceReady||!newProjectOpen||active!=='overview')return;
   const timer=window.setTimeout(()=>{
-   const input=document.querySelector<HTMLInputElement>('.upload-card .file-choose input[type="file"]');
+   const input=document.querySelector<HTMLInputElement>('.upload-card input[type="file"]');
    const card=input?.closest('.upload-card');
    if(card&&card.getBoundingClientRect().width>0&&card.getBoundingClientRect().height>0)
     void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
