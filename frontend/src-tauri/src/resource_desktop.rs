@@ -195,11 +195,8 @@ fn prepare_inference(app: &AppHandle, attempt: &InferenceStartup,
     let data_dir = worker_data_home(app, &mut storage_pins)?;
     let worker_temp = worker_temp_directory(&data_dir, "inference-temp", &mut storage_pins)?;
     let resources = app.path().resource_dir().map_err(|_| "Bundled resources unavailable")?;
-    let runtime_dlls = resources.join("llama-runtime");
-    let old_path = std::env::var_os("PATH").unwrap_or_default();
-    let mut paths = vec![runtime_dlls.clone()];
-    paths.extend(std::env::split_paths(&old_path));
-    let runtime_path = std::env::join_paths(paths).map_err(|_| "Invalid inference runtime path")?;
+    let (runtime_cwd, runtime_path) = inference_launch_paths(
+        &resources, &worker_temp, model.static_runtime)?;
     let command = app.shell().sidecar("pilotodin-inference")
         .map_err(|_| "Bundled inference executable missing")?
         .args(["--model", model.path.to_str().ok_or("Invalid model path")?,
@@ -213,7 +210,7 @@ fn prepare_inference(app: &AppHandle, attempt: &InferenceStartup,
         .env("TEMP", worker_temp.as_os_str())
         .env("TMP", worker_temp.as_os_str())
         .env("TMPDIR", worker_temp.as_os_str())
-        .current_dir(&runtime_dlls)
+        .current_dir(&runtime_cwd)
         .set_process_group(true)
         .kill_on_drop(true);
     Ok((command, Pins { _storage_pins: storage_pins, _model: model }))

@@ -1,6 +1,6 @@
 # P4 07.1 | RAPID integrated Windows development
 
-**Live routing:** [CONTINUATION_STATE.json](../CONTINUATION_STATE.json) owns exact operation and next action. Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim.
+**Live routing:** [CONTINUATION_STATE.json](../CONTINUATION_STATE.json) owns exact operation and next action. Operation50 reconciled terminal PASS: real full production-profile development kit build and eight staged resource identities, exact six static packaging source/test blobs integrated into live development only. No desktop launch, redistribution or formal acceptance.
 10 December 2026. Intent recorded before activation, not a run result.
 
 Starting live HEAD 54811587ce2cd76b2c3bc682472b387b1c146a2d; integrated product 88d5f01c278aac7267b8e5b4e8b918787c7c9cbe unchanged. Reused designated assembly coordinator candidate 1cca68e7be76f0b22844d12754ec1787e026e09d and existing same-job component recipes. New candidate 0fc7073bf71f5e4ff22f96468128ee6399c6bddf, tree 3e4e500848e3bada11d67bec1806af2f4ba24885, exactly two added files: qa/p4_production_kit/rapid_windows_binding.py (374d8b8c0146b6aa70b9a889f3cb34740331f7ea) and rapid_desktop_smoke.ps1 (dddb282bcb4d9819a7aae7fd9a91a0a445cdd9c8). Existing product source projection and guards retained. Concrete binding uses fresh runner scratch, exact publisher model body/hash and licence metadata, same-job verified engine/frontend/runtime, observed provider-managed Rust/MSVC/SDK, locked registry fetch and frozen release cargo build; no installer. Synthetic native UI Automation attempts import of three generated rows and close/reopen, original CSV hash and direct engine exit checks; no CDP override, inference or fitting. Not yet executed; UI accessibility/host/tool availability and resource/rights admission may stop run. No formal licence/redistribution, whole-process/physical/native acceptance claim. Provider-managed compiler version observed and bound within job, not predeclared production toolchain. No bypass of production resource verifier or native profile safeguards.
@@ -593,3 +593,139 @@ Existing tools/rapid_hybrid_plan.py now reports historical frontend restore evid
 ## Operation50 activation observation
 
 11 December 2026. Verified intent 9d72267cb97d4ed5d5568736cd057cc7a2db849e, non-force control update 4d1b4c5c28feaf1a425782bb040c02d550c2cac0; [run 48881520611](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48881520611), job 150324061406; provider in_progress, conclusion pending, job in_progress, setup success. Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim.  Reconcile exact terminal result before any new activation or candidate change; no replay. Package07 0/5 passed2/12 excepted0, official14/20 source15/17 D0/2 R02.5 0/5, new/reopened IDs none, formal credit0. No owner-device action, model inference, installer, cache save or promotion.
+
+## Operation50 terminal result and operation51 scoped development source integration
+
+12 December 2026 SAST. [Run 48881520611](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48881520611), job 150324061406, exact activation 4d1b4c5c28feaf1a425782bb040c02d550c2cac0, terminal success, all three job steps success. Actual body 21:40:23Z–22:06:29Z (26m06s). All ten source projection preimages admitted; actual locked frozen release build command24 exit0; Cargo alias reconciliation observed two exact links and exclusive independent copy. Engine smoke auth/wrong-origin/isolation/owner-disconnect PASS, model not started. Frontend close contract and same-job handoff PASS. Static runtime no-model qualification and missing-model refusal PASS. Exact Qwen3 body and eight final staged resources hash verified. No desktop launch, model inference, installer, redistribution, output transfer or retained binary. Provider cleanup observed orphan vctip; independent full settlement not established. Exact receipt:
+```json
+{
+  "run_id": 48881520611,
+  "job_id": 150324061406,
+  "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+  "tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
+  "provider": "success",
+  "host": {
+    "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+    "disk_free": 157810307072,
+    "image": "20261207.389.1",
+    "python": "3.11.9"
+  },
+  "toolchain": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "linker": {
+      "bytes": 3252616,
+      "sha256": "49a5df25c3182a22684375b1d62a025016deffccea247894fe5ca2c85610c6a6"
+    },
+    "msvc": "14.44.35207",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.1\nLLVM version: 23.1.5",
+    "sdk": "10.0.26100.0"
+  },
+  "projection": {
+    "paths": 10
+  },
+  "engine": {
+    "engine": {
+      "bytes": 111773716,
+      "filename": "pilotodin-engine.exe",
+      "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
+    },
+    "graph": {
+      "edges": 48,
+      "nodes": 43,
+      "roots": 12,
+      "unknown_python": [
+        "altgraph",
+        "pytz"
+      ]
+    },
+    "pdf": {
+      "bytes": 1659,
+      "sha256": "f1cd0ceb19d311ce1cd8085e36bd9176a1fe92c1c115026dc3bd8af921cf86ca",
+      "status": "GENERATED_IMAGE_PDF_PASS"
+    },
+    "pillow": {
+      "bytes": 8443994,
+      "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+      "sha256": "21d27b50cae84bbab1bbb819f68a7ce134fe3b323047ee16719a733cf1221e09"
+    },
+    "scope": "FROZEN_ENGINE_BUILD_ONLY_NOT_LAUNCHED"
+  },
+  "smoke": {
+    "auth_required": true,
+    "model_started": false,
+    "owner_disconnect_stops_engine": true,
+    "passed": true,
+    "user_storage_isolated": true,
+    "wrong_origin_rejected": true
+  },
+  "runtime": {
+    "version": true,
+    "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb",
+    "allModuleEventsReconciled": true,
+    "normalTrustUnchanged": true,
+    "inertControl": true,
+    "noModel": true,
+    "scope": "hosted disposable no-model lifecycle, same-job assembly handoff",
+    "noRetainedBinary": false,
+    "missingModelRefused": true
+  },
+  "model": {
+    "inference": false,
+    "license": "Apache-2.0",
+    "model": {
+      "bytes": 1282439264,
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+    },
+    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb"
+  },
+  "kit": {
+    "binary": {
+      "bytes": 13305856,
+      "sha256": "4959c4b1a27329174b1b5a2c2c37d645f8706de3567c464e8c0c34d7ce9ec041"
+    },
+    "desktop_launched": false,
+    "inference": false,
+    "installer": false,
+    "redistribution": false,
+    "resources": {
+      "licenses/Qwen3-Apache-2.0-LICENSE.txt": {
+        "bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "licenses/THIRD-PARTY-SOURCES.txt": {
+        "bytes": 484,
+        "sha256": "1a2fce2bbd196d150e63198e4113bb985a567310e9837d346fa56be4ac6eec47"
+      },
+      "licenses/llama.cpp-MIT-LICENSE.txt": {
+        "bytes": 1078,
+        "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+      },
+      "licenses/runtime-third-party-notices.txt": {
+        "bytes": 40792,
+        "sha256": "8aff6cf1740dadd2a3229ea202f54b798bbe073ccfb778ef89a1e1764b9eb928"
+      },
+      "models/model-manifest.json": {
+        "bytes": 358,
+        "sha256": "4154efa0c5a407baf41d9c775164482906798c8559b02dd41a02b6b3c6c19b3b"
+      },
+      "models/qwen3-1.7b-q4_k_m.gguf": {
+        "bytes": 1282439264,
+        "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+      },
+      "pilotodin-engine.exe": {
+        "bytes": 111773716,
+        "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
+      },
+      "pilotodin-inference.exe": {
+        "bytes": 18662400,
+        "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb"
+      }
+    }
+  },
+  "scope": "unpackaged production-profile release compile and verified resource staging, no desktop launch",
+  "formal_credit": 0,
+  "retained": false,
+  "settlement": "Provider cleanup observed (vctip orphan); independent full descendant settlement not established."
+}
+```
+Operation51: integrate only the six exact static packaging source/test blobs from the successful build candidate into live development HEAD 05ee7bfd664af30c3ec09904d22368da4267bc0c; existing six analytics correction blobs independently matched between live and candidate. Cargo.lock, storage_boundary.rs and blocked build_input_preflight.py matched and unchanged. Product baseline 88d5f01c278aac7267b8e5b4e8b918787c7c9cbe remains unchanged; no production promotion. Scoped pins {"desktop/verify_inference_assets.py":"0d69a8da989f720e845aa7c4dfcbdcb234d87988","desktop/static_inference_profile.py":"e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb","frontend/src-tauri/src/lib.rs":"eae69071d3fcd392206c46be117394150f811cc4","frontend/src-tauri/src/resource_desktop.rs":"1781bdba3fca3b568a70f11703e9af7643f4952b","frontend/src-tauri/tauri.conf.json":"d2d75c7c55ebe3fed386c46ba3d7e298acd5c052","tests/test_static_inference_profile.py":"e25224630a00996bc254b6b9e055175d5ddd514e"}. No new build or re-execution; source-level integration of already compiled source, not a newly compiled live HEAD. Designated evolving development candidate advances to e62c12aeb2f32607591e4d11155d84edab026a6f with prior successful synthetic UI witness retained at 2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb. Formal 07.1 not yet earned: actual development kit is established but complete production rights/profile admission remains open; exact public redistribution remains unestablished, native target crate notice closure and runtime/engine notice closure not evidenced. altgraph/pytz unknown Python compatibility declarations remain distinct from rights gaps. Next: exact production kit rights/provenance closure using existing catalogue and scoped publisher/archive evidence, not another unchanged full build; then admitted production-profile functional witness and PFC-A method prerequisites. Package07 0/5 -> 0/5, passed2/12 excepted0, official14/20 ->14/20, source15/17 ->15/17, D0/2 R02.5 0/5, no new/reopened IDs, max immediate formal credit0. No owner-device action, native-004 relaunch, offline physical substitution, P5 or installer/release. R0 design public standard compute, account billing uninspected.

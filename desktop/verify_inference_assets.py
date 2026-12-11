@@ -21,6 +21,8 @@ from tools.build_input_preflight import (
     read_exact, require, strict_json, _scan_wheelhouse,
 )
 
+from desktop.static_inference_profile import static_manifest_fields
+
 MODEL_FILE = "qwen3-1.7b-q4_k_m.gguf"
 MODEL_ALIAS = "pilotodin-qwen3-1.7b"
 SERVER_FILE = "pilotodin-inference-x86_64-pc-windows-msvc.exe"
@@ -73,11 +75,19 @@ def _check_named_rows(rows, suffix):
 
 
 def expected_receipt(expected):
-    """Validate externally supplied expectation shape and derive v1 receipt."""
-    fields(expected, {"model", "server", "dlls", "notices"})
+    """Validate external identities and derive the explicit v1 or static v2 receipt."""
+    static = type(expected) is dict and "runtime_profile" in expected
+    fields(expected, {"model", "server", "dlls", "notices"} | ({"runtime_profile"} if static else set()))
     _check_row(expected["model"])
     _check_row(expected["server"])
-    _check_named_rows(expected["dlls"], ".dll")
+    extra = {}
+    if static:
+        try:
+            extra = static_manifest_fields(expected)
+        except ValueError as exc:
+            raise Blocked(str(exc)) from None
+    else:
+        _check_named_rows(expected["dlls"], ".dll")
     _check_named_rows(expected["notices"], ".txt")
     require(REQUIRED_NOTICES <= set(expected["notices"]),
             "REQUIRED_NOTICE_MISSING")
@@ -86,6 +96,7 @@ def expected_receipt(expected):
         "model_alias": MODEL_ALIAS, "model_sha256": expected["model"]["sha256"],
         "server_sha256": expected["server"]["sha256"],
         "runtime_dll_sha256": {name: row["sha256"] for name, row in expected["dlls"].items()},
+        **extra,
     }
 
 
@@ -136,12 +147,15 @@ def verify_candidate_bundle(root: Path, expected) -> None:
     root = Path(root)
     try:
         dirs = {}
-        for rel in ("", "frontend", "frontend/src-tauri",
-                    "frontend/src-tauri/resources",
-                    "frontend/src-tauri/resources/models",
-                    "frontend/src-tauri/resources/llama-runtime",
-                    "frontend/src-tauri/resources/licenses",
-                    "frontend/src-tauri/binaries"):
+        static = receipt["schema_version"] == 2
+        relatives = ("", "frontend", "frontend/src-tauri",
+                     "frontend/src-tauri/resources",
+                     "frontend/src-tauri/resources/models",
+                     "frontend/src-tauri/resources/licenses",
+                     "frontend/src-tauri/binaries")
+        if not static:
+            relatives += ("frontend/src-tauri/resources/llama-runtime",)
+        for rel in relatives:
             path = root / rel
             dirs[path] = identity(checked_directory(path))
         tauri = root / "frontend" / "src-tauri"
@@ -149,8 +163,11 @@ def verify_candidate_bundle(root: Path, expected) -> None:
         dlls = tauri / "resources" / "llama-runtime"
         notices = tauri / "resources" / "licenses"
         inventories = [(models, {MODEL_FILE, RECEIPT}),
-                       (dlls, set(expected["dlls"])),
                        (notices, set(expected["notices"]))]
+        if static:
+            require(not os.path.lexists(dlls), "STATIC_RUNTIME_DIRECTORY_PRESENT")
+        else:
+            inventories.append((dlls, set(expected["dlls"])))
         for directory, names in inventories:
             _scan_wheelhouse(directory, names)
         manifest = models / RECEIPT
@@ -171,6 +188,8 @@ def verify_candidate_bundle(root: Path, expected) -> None:
         require(final == raw, "RECEIPT_CHANGED")
         for directory, names in inventories:
             _scan_wheelhouse(directory, names)
+        if static:
+            require(not os.path.lexists(dlls), "STATIC_RUNTIME_DIRECTORY_PRESENT")
         for path, original in dirs.items():
             require(identity(checked_directory(path)) == original,
                     "ASSET_DIRECTORY_CHANGED")

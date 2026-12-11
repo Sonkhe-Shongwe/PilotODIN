@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-D1-RAPID-WINDOWS-50",
-  "parent_sha": "9d72267cb97d4ed5d5568736cd057cc7a2db849e",
-  "previous_snapshot_sha": "9d72267cb97d4ed5d5568736cd057cc7a2db849e",
-  "state": "ISSUED",
-  "scope": "Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim."
+  "operation_id": "P4-RAPID-KIT-51",
+  "parent_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
+  "previous_snapshot_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
+  "state": "RECONCILED",
+  "scope": "Operation50 reconciled terminal PASS: real full production-profile development kit build and eight staged resource identities, exact six static packaging source/test blobs integrated into live development only. No desktop launch, redistribution or formal acceptance."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "Full production-profile development kit build in progress; rights/production admission and PFC prerequisites remain pending.",
-  "next_action_kind": "RECONCILE_PRODUCTION_KIT_BUILD",
-  "next_action": "Reconcile exact operation50 provider run 48881520611/job150324061406 before any new activation; no duplicate build.",
+  "blocker": "Full production-profile development kit compiled and verified; production-equivalent rights/profile admission, independent full settlement and actual production-profile native journey remain unearned.",
+  "next_action_kind": "PRODUCTION_KIT_RIGHTS_AND_PROFILE_ADMISSION",
+  "next_action": "Advance 07.1 exact production kit rights/provenance/profile admission using existing publisher/archive and actual target dependency evidence. Keep engine redistribution/cache blocked until admitted; no unchanged integrated build. Preserve native functional witness, PFC-A/06, 08, physical/offline and owner-device prerequisites.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "4b0a0c732c1245bf8e442bab1d19d98169433245"
+    "blob_sha": "06cc73773974852c4495be4a37a3b6216227dcac"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -1926,7 +1926,7 @@
    }
   },
   "production_kit_preparation": {
-   "status": "RAPID_DEVELOPMENT_EXECUTION_BINDING_PENDING",
+   "status": "DEVELOPMENT_KIT_BUILD_VERIFIED_PRODUCTION_RIGHTS_AND_ADMISSION_PENDING",
    "receipt": {
     "path": "docs/PILOTODIN_P4_PRODUCTION_KIT_PREPARATION_2026-12-09.md",
     "blob_sha": "1240dcfb7e5668bb2e8f96b11e3c29377827c433"
@@ -1937,7 +1937,7 @@
    },
    "source_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
    "authority": "RAPID_STANDING_DEVELOPMENT_WITHIN_EXACT_SCOPE",
-   "next": "Complete concrete Windows binding for existing assembly coordinator (exact pinned Qwen3 packaging resources/notices, normal locked Cargo/MSVC/SDK dependency provisioning, real unpackaged compile, bounded serial reusable control workflow and synthetic analytics-only journey); implement and issue fresh admitted RAPID job in same development cycle, diagnose/correct actual failures and integrate candidate. No model inference/quality, production promotion, owner data, installer or release.",
+   "next": "Close exact production kit rights/provenance/profile admission on existing verified development kit source; no public binary retention or repeated full build without a changed qualification need.",
    "previous_route": {
     "commit": "8741ef9a5f5f57d21639199e7abe9a28d6ace27e",
     "path": "CONTINUATION_STATE.json",
@@ -2391,6 +2391,20 @@
      "path": "docs/PILOTODIN_P4_ASSEMBLY_COORDINATOR_AND_STAGING_2026-12-10.md",
      "blob_sha": "54d69eea0509867f1d336d2923b17effa132dd1b"
     }
+   },
+   "latest_development_kit": {
+    "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+    "tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
+    "run_id": 48881520611,
+    "job_id": 150324061406,
+    "receipt": {
+     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+     "blob_sha": "06cc73773974852c4495be4a37a3b6216227dcac"
+    },
+    "kit_pass": true,
+    "retained": false,
+    "redistribution": false,
+    "formal_admission": false
    }
   },
   "local_frozen_import": {
@@ -3912,47 +3926,112 @@
   }
  },
  "operation": {
-  "id": "P4-D1-RAPID-WINDOWS-50",
-  "state": "ISSUED",
-  "starting_sha": "1701df0f06a8465228463349f8b01817c7460445",
+  "id": "P4-RAPID-KIT-51",
+  "state": "RECONCILED",
+  "starting_sha": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "expected_control_head": "94556e7897988347185188c8ddf77dfce38603d9",
-  "prepared_activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-  "scope": "Operation50 same-job full production-profile development kit rebind, exact combined source and corrected engine/frontend; fresh actual frozen release compilation and resource custody checks requested, no desktop launch, inference or formal credit.",
-  "authority_ref": {
-   "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-   "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
-   "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
-  },
-  "reconcile_before_retry": true,
+  "scope": "Operation50 reconciled terminal PASS: real full production-profile development kit build and eight staged resource identities, exact six static packaging source/test blobs integrated into live development only. No desktop launch, redistribution or formal acceptance.",
+  "provider_status": "NOT_ISSUED",
+  "conclusion": "SCOPED_DEVELOPMENT_SOURCE_INTEGRATION",
   "no_replay": true,
-  "provider_status": "in_progress",
-  "intended_paths": [
-   ".github/workflows/standing-hosted-engineering.yml",
-   "qa/hosted-engineering/request.json"
-  ],
-  "expected_evidence": "Actual same-job engine/frontend/runtime and pinned model packaging, frozen release compile and resource hash inventory, no desktop launch or redistribution. Terminal provider evidence.",
-  "recovery": "Inspect exact control ref and provider run before retry or new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "4b0a0c732c1245bf8e442bab1d19d98169433245"
+   "blob_sha": "06cc73773974852c4495be4a37a3b6216227dcac"
   },
   "prior_operation_archive": {
-   "commit": "1701df0f06a8465228463349f8b01817c7460445",
+   "commit": "05ee7bfd664af30c3ec09904d22368da4267bc0c",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "4efadb90385e4b9c19d6b8522b95504fbfaead06",
+   "blob_sha": "63bf3932470d64def8c92ef4d6d64b6018d295cf",
    "json_pointer": "/operation"
   },
-  "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-  "run_id": 48881520611,
-  "job_id": 150324061406,
-  "conclusion": null,
-  "outcome": "Operation50 full production-profile kit build issued; standard Windows runner setup passed and integrated assembly step in progress. No terminal binary/kit or acceptance claim.",
   "actual": {
-   "terminal": false,
-   "kit_pass": false,
+   "terminal": true,
+   "kit_pass": true,
    "formal_credit": 0,
-   "job_status": "in_progress"
+   "prior_operation": "P4-D1-RAPID-WINDOWS-50",
+   "prior_activation": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
+   "prior_run": 48881520611,
+   "prior_job": 150324061406,
+   "source_blobs": {
+    "desktop/verify_inference_assets.py": "0d69a8da989f720e845aa7c4dfcbdcb234d87988",
+    "desktop/static_inference_profile.py": "e0f5138fcc0690b7a8ff1e92a5f39d6f6cca3ebb",
+    "frontend/src-tauri/src/lib.rs": "eae69071d3fcd392206c46be117394150f811cc4",
+    "frontend/src-tauri/src/resource_desktop.rs": "1781bdba3fca3b568a70f11703e9af7643f4952b",
+    "frontend/src-tauri/tauri.conf.json": "d2d75c7c55ebe3fed386c46ba3d7e298acd5c052",
+    "tests/test_static_inference_profile.py": "e25224630a00996bc254b6b9e055175d5ddd514e"
+   },
+   "kit": {
+    "binary": {
+     "bytes": 13305856,
+     "sha256": "4959c4b1a27329174b1b5a2c2c37d645f8706de3567c464e8c0c34d7ce9ec041"
+    },
+    "desktop_launched": false,
+    "inference": false,
+    "installer": false,
+    "redistribution": false,
+    "resources": {
+     "licenses/Qwen3-Apache-2.0-LICENSE.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+     },
+     "licenses/THIRD-PARTY-SOURCES.txt": {
+      "bytes": 484,
+      "sha256": "1a2fce2bbd196d150e63198e4113bb985a567310e9837d346fa56be4ac6eec47"
+     },
+     "licenses/llama.cpp-MIT-LICENSE.txt": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+     },
+     "licenses/runtime-third-party-notices.txt": {
+      "bytes": 40792,
+      "sha256": "8aff6cf1740dadd2a3229ea202f54b798bbe073ccfb778ef89a1e1764b9eb928"
+     },
+     "models/model-manifest.json": {
+      "bytes": 358,
+      "sha256": "4154efa0c5a407baf41d9c775164482906798c8559b02dd41a02b6b3c6c19b3b"
+     },
+     "models/qwen3-1.7b-q4_k_m.gguf": {
+      "bytes": 1282439264,
+      "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+     },
+     "pilotodin-engine.exe": {
+      "bytes": 111773716,
+      "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
+     },
+     "pilotodin-inference.exe": {
+      "bytes": 18662400,
+      "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb"
+     }
+    }
+   },
+   "engine": {
+    "bytes": 111773716,
+    "filename": "pilotodin-engine.exe",
+    "sha256": "53bb4e7d95199d261bf46ff59a5c563f11815cc4b5834173be8ca20a944bb014"
+   },
+   "runtime": {
+    "version": true,
+    "sha256": "1ce6a6803b79ed26ef2383c7d8d01cc34619b75a9b8383d20a87d12c3e0a1fbb",
+    "allModuleEventsReconciled": true,
+    "normalTrustUnchanged": true,
+    "inertControl": true,
+    "noModel": true,
+    "scope": "hosted disposable no-model lifecycle, same-job assembly handoff",
+    "noRetainedBinary": false,
+    "missingModelRefused": true
+   },
+   "model": {
+    "inference": false,
+    "license": "Apache-2.0",
+    "model": {
+     "bytes": 1282439264,
+     "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+    },
+    "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb"
+   },
+   "retained": false,
+   "desktop_launched": false,
+   "fresh_live_build": false
   }
  },
  "authority": {
@@ -4172,11 +4251,11 @@
     "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
    },
    "active_phase": "P4",
-   "candidate_sha": "2e4ff3bc3a10dc34308c64cc53b537ddbd67d8eb",
-   "candidate_tree": "4b5abf5c339ee9531adc1d05577599db6d5c9353",
+   "candidate_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+   "candidate_tree": "2b4087f175e8a270e76a972017d6a3020e21b9bc",
    "control_branch": "qa/standing-hosted-engineering",
    "control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-   "activation": "ISSUED",
+   "activation": "RECONCILED",
    "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
    "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
    "r0": true,
@@ -4232,25 +4311,8 @@
    }
   }
  },
- "pending_runs": [
-  {
-   "operation_id": "P4-D1-RAPID-WINDOWS-50",
-   "run_id": 48881520611,
-   "job_id": 150324061406,
-   "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-   "status": "in_progress"
-  }
- ],
- "pending_operations": [
-  {
-   "id": "P4-D1-RAPID-WINDOWS-50",
-   "state": "ISSUED",
-   "activation_sha": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-   "run_id": 48881520611,
-   "job_id": 150324061406,
-   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
-  }
- ],
+ "pending_runs": [],
+ "pending_operations": [],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
