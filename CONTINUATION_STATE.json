@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-D1-RAPID-WINDOWS-28",
-    "parent_sha": "5c767a0476eee284c69e43cc5939402fe53b71af",
-    "previous_snapshot_sha": "5c767a0476eee284c69e43cc5939402fe53b71af",
-    "state": "ISSUED",
-    "scope": "Operation28 exact focused diagnostic activation observed; product instrumentation staged and unverified."
+    "parent_sha": "5d4a39d7fdfe50ed04cfc406ae1a3a7b3e5de359",
+    "previous_snapshot_sha": "5d4a39d7fdfe50ed04cfc406ae1a3a7b3e5de359",
+    "state": "RECONCILED",
+    "scope": "Op28 focused actual native Save As fixture PASS; product instrumentation unbuilt, exact cause unknown."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-    "blocker": "Focused native Save As detector diagnostic issued; actual dialog/admission failure unknown; staged product error visibility and tracing unverified; owner freeze and formal gates remain open.",
-    "next_action_kind": "HOSTED_FOCUSED_NATIVE_EXPORT_DIALOG_RECONCILE",
-    "next_action": "Inspect control ref and exact op28 provider run; reconcile actual focused dialog/detector/cancel/normal close results. Product admission tracing and error visibility correction remain unbuilt. No blind replay.",
+    "blocker": "Focused native Save As detector passed; actual Tauri export admission/dialog failure remains unknown; instrumented product candidate not yet compiled; owner freeze/formal gates remain open.",
+    "next_action_kind": "HOSTED_INTEGRATED_NATIVE_EXPORT_STAGE_DIAGNOSTIC",
+    "next_action": "Build and exercise exact instrumented candidate using existing pinned integrated native assembly once. Verify actual Save As cancel/current v3 CSV/historical v0 XLSX and independent custody/reopen; if failure reconcile last fixed frontend/native stage and correct only demonstrated cause. No unchanged focused replay, owner-device launch, inference or fitting.",
     "after": [
       "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
       "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
+        "blob_sha": "81c572a9334e990327edf6ebb20edc5e180cd274"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3310,7 +3310,7 @@
       "native_diagnostic": {
         "candidate": "2f7674f9ba60f122533da1f96cefb28d59901d78",
         "tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
-        "status": "ISSUED",
+        "status": "FOCUSED_NATIVE_DIALOG_PASS",
         "activation_sha": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
         "scope": "Focused native common Save As dialog opened by trusted WebView click in existing WinForms fixture; execute exact product ownership/title detector extracted from smoke AST, set filename and cancel with no file, fixed same-PID/title/root-owner/visibility facts and normal owned close. No Tauri product build, engine, model or owner-device launch",
         "product_error_visibility_fix": true,
@@ -3320,14 +3320,27 @@
         "job_id": 149935181708,
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-          "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
-        }
+          "blob_sha": "81c572a9334e990327edf6ebb20edc5e180cd274"
+        },
+        "conclusion": "success",
+        "trusted_click": true,
+        "exact_product_detector": true,
+        "top_level_counts": {
+          "same_pid": 0,
+          "exact_title": 0,
+          "root_owner": 0,
+          "visible": 0
+        },
+        "filename_entry": true,
+        "cancel_no_file": true,
+        "source_unchanged": true,
+        "normal_close": true
       }
     }
   },
   "operation": {
     "id": "P4-D1-RAPID-WINDOWS-28",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "2fbef40f1de20edba905ea7819b3352ee00d8940",
     "source_sha": "2f7674f9ba60f122533da1f96cefb28d59901d78",
     "expected_control_head": "9df98193bffeab036ae5b926a169c06b6e9f0c95",
@@ -3345,13 +3358,13 @@
     },
     "reconcile_before_retry": true,
     "no_replay": true,
-    "provider_status": "in_progress",
+    "provider_status": "completed",
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Actual native Windows fixture Save As common dialog, trusted click, exact product detector and fixed ownership facts, no file after cancel, normal close. Not production Tauri or actual export admission.",
-    "recovery": "Reconcile exact run before any next activation. If detector passes, use staged product diagnostics on actual export path; if it fails, correct demonstrated ownership/detection defect without weakening identity. No owner-device execution or replay.",
+    "recovery": "No replay. Focused native dialog detector PASS; integrate exact instrumented product candidate once, observe actual export admission and dialog stage; no owner-device execution.",
     "prior_operation": {
       "id": "P4-D1-RAPID-WINDOWS-27",
       "state": "RECONCILED",
@@ -3398,8 +3411,10 @@
     "job_id": 149935181708,
     "receipt": {
       "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "130fba935339c1c6b769171359cacd31bf7e3bfb"
-    }
+      "blob_sha": "81c572a9334e990327edf6ebb20edc5e180cd274"
+    },
+    "conclusion": "success",
+    "formal_credit": 0
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3622,7 +3637,7 @@
       "candidate_tree": "6a29f82f20eacd9ca760bab31ef675cba9b1b3b1",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3640,16 +3655,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 48771111008,
-      "job_id": 149935181708,
-      "sha": "769a7f22c8bbd1578213b7813e2e45e2529ecbff",
-      "status": "in_progress",
-      "scope": "Focused native common Save As dialog opened by trusted WebView click in existing WinForms fixture; execute exact product ownership/title detector extracted from smoke AST, set filename and cancel with no file, fixed same-PID/title/root-owner/visibility facts and normal owned close. No Tauri product build, engine, model or owner-device launch",
-      "operation_id": "P4-D1-RAPID-WINDOWS-28"
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
