@@ -1,4 +1,4 @@
-name: RAPID real frontend cache restore
+name: RAPID focused static packaging profile
 on:
   push:
     branches:
@@ -10,18 +10,16 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  integrated:
+  focused:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c81eb1c6f46e9e7f4f83656910d9e0a87ff0796d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): real frontend restore operation 45') && github.run_attempt == 1 }}
+          github.event.before == '6c79d509665f54107915ad40a787981cfc23bc3a' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): focused static packaging profile operation 48') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
-    permissions:
-      actions: read
     steps:
-      - name: Admit exact candidate and recompute cache input identity
+      - name: Exact combined static profile source regression
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -50,55 +48,117 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frontend-cache-restore' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-CACHE-45' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'focused-static-packaging' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-PACKAGING-48' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
           foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            if($item.Name -cnotmatch '^(desktop/[a-z_]+\.py|frontend/src-tauri/src/[a-z_]+\.rs|frontend/src-tauri/tauri\.conf\.json|frontend/src/QualityWorkspace\.tsx|tools/build_input_preflight\.py|tests/test_static_inference_profile\.py) -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $script=Join-Path $control 'qa/hosted-engineering/verify_frontend_cache.py'
-          if((& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/verify_frontend_cache.py') -cne '4ce47a3525ae8fd460e62ebc576cb10aacfa2f74'){throw 'VERIFIER_PIN'}
-          & $python -I -B -c "import pathlib,sys;compile(pathlib.Path(sys.argv[1]).read_bytes(),sys.argv[1],'exec')" $script
-          if($LASTEXITCODE -ne 0){throw 'VERIFIER_SYNTAX'}
-          & $python -I -B $script prepare
-          if($LASTEXITCODE -ne 0){throw 'CACHE_INPUT_PREFLIGHT'}
-      - name: Admit exact provider record
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $ErrorActionPreference='Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ID -eq '48873354541'){throw 'RESTORE_HOST'}
-          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
-          $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
-          $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-          $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-          if($null -eq $list.total_count -or $null -eq $list.actions_caches -or $list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count -or $null -eq $usage.active_caches_size_in_bytes -or $usage.active_caches_size_in_bytes -lt 0){throw 'RESTORE_INVENTORY'}
-          [long]$sum=0
-          foreach($c in $list.actions_caches){if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'RESTORE_SIZE'};$sum += [long]$c.size_in_bytes}
-          if([Math]::Max($sum,[long]$usage.active_caches_size_in_bytes) -gt 8GB){throw 'RESTORE_BUDGET'}
-          $exact=@($list.actions_caches|Where-Object {$_.key -ceq 'rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45'})
-          if($exact.Count -ne 1 -or $exact[0].id -ne 11990200025 -or $exact[0].size_in_bytes -ne 686422 -or $exact[0].ref -cne 'refs/heads/qa/standing-hosted-engineering'){throw 'RESTORE_PRODUCER_IDENTITY'}
-          if(Test-Path -LiteralPath (Join-Path $env:RUNNER_TEMP 'rapid-frontend-cache-v1')){throw 'RESTORE_SCRATCH_EXISTS'}
-          Write-Output 'RAPID_FRONTEND_RESTORE_ADMITTED producer=48873354541 cache_id=11990200025 archive_bytes=686422'
-      - name: Restore exact verified frontend
-        id: restored
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/rapid-frontend-cache-v1
-          key: rapid-frontend-v1-405b37ffa9522cf180b2495352d6a078d55914a8e68dfc5856a1c0002db35b45
-          fail-on-cache-miss: true
-      - name: Independently verify manifest, notices and exact frontend bytes
-        shell: pwsh
-        env:
-          EXACT_HIT: ${{ steps.restored.outputs.cache-hit }}
-        run: |
-          $ErrorActionPreference='Stop'
-          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
-          $script=Join-Path $control 'qa/hosted-engineering/verify_frontend_cache.py'
-          & $python -I -B $script verify
-          if($LASTEXITCODE -ne 0){throw 'CACHE_RESTORE_VERIFICATION'}
+          if(@($request.pins.PSObject.Properties).Count -ne 9){throw 'PIN_COUNT'}
+ -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
+            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
+          }
+          if(@($request.pins.PSObject.Properties).Count -ne 2){throw 'PIN_COUNT'}
+          $scratch=Join-Path $env:RUNNER_TEMP 'rapid-static-profile-48'
+          if(Test-Path -LiteralPath $scratch){throw 'SCRATCH_SCOPE'}
+          New-Item -ItemType Directory -Path $scratch | Out-Null
+          Push-Location $candidate
+          try {
+            & $python -I -B -c "import sys,unittest;sys.path.insert(0,sys.argv[1]);s=unittest.defaultTestLoader.discover('tests',pattern='test_static_inference_profile.py');assert s.countTestCases()==4;sys.exit(not unittest.TextTestRunner(verbosity=2).run(s).wasSuccessful())" $candidate
+            if($LASTEXITCODE -ne 0){throw 'PYTHON_PROFILE_TEST'}
+            $code=@'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,sys.argv[1])
+          from desktop import verify_inference_assets as v
+          from desktop.static_inference_profile import MODEL_BYTES, MODEL_SHA256
+          from tools.build_input_preflight import Blocked
+          row={'bytes':1,'sha256':'a'*64}
+          expected={'model':{'bytes':MODEL_BYTES,'sha256':MODEL_SHA256},'server':row,'dlls':{},'notices':{n:row for n in v.REQUIRED_NOTICES},'runtime_profile':'static-b12864'}
+          result=v.expected_receipt(expected)
+          assert result['schema_version']==2 and result['model_bytes']==MODEL_BYTES and result['runtime_dll_sha256']=={}
+          for changed in (dict(expected,dlls={'bad.dll':row}),dict(expected,runtime_profile='dynamic'),dict(expected,model=row)):
+              try: v.expected_receipt(changed)
+              except Blocked: pass
+              else: raise AssertionError('INVALID_STATIC_ACCEPTED')
+          legacy={k:x for k,x in expected.items() if k!='runtime_profile'}
+          legacy['dlls']={'runtime.dll':row}
+          assert v.expected_receipt(legacy)['schema_version']==1
+          try: v.verify(Path(sys.argv[1]))
+          except Blocked as exc: assert str(exc)=='C5_INFERENCE_PROVENANCE_BLOCKED'
+          else: raise AssertionError('PRODUCTION_GUARD')
+          config=json.loads((Path(sys.argv[1])/'frontend/src-tauri/tauri.conf.json').read_text(encoding='utf-8'))
+          assert config['identifier']=='com.pilotodin.studio'
+          assert config['bundle']['externalBin']==['binaries/pilotodin-engine','binaries/pilotodin-inference']
+          assert not any('llama-runtime' in key for key in config['bundle']['resources'])
+          assert config['bundle']['windows']['webviewInstallMode']['type']=='offlineInstaller'
+          assert config['build']['beforeBuildCommand']=='node scripts/deny-intermediate-installer.mjs'
+          print('RAPID_STATIC_VERIFIER_PASS legacy=true static=true invalid_refused=3 production_guard=true config=true',flush=True)
+          '@
+            & $python -I -B -c $code $candidate
+            if($LASTEXITCODE -ne 0){throw 'VERIFIER_CONTRACT'}
+          } finally {Pop-Location}
+          $lib=Get-Content -LiteralPath (Join-Path $candidate 'frontend/src-tauri/src/lib.rs') -Raw
+          function Extract-Exact([string]$Begin,[string]$End) {
+            $i=$lib.IndexOf($Begin,[StringComparison]::Ordinal)
+            $j=$lib.IndexOf($End,[StringComparison]::Ordinal)
+            if($i -lt 0 -or $j -le $i -or $lib.LastIndexOf($Begin,[StringComparison]::Ordinal) -ne $i -or $lib.LastIndexOf($End,[StringComparison]::Ordinal) -ne $j){throw 'EXTRACTION_SCOPE'}
+            return $lib.Substring($i,$j-$i)
+          }
+          $profile=Extract-Exact 'struct ModelManifest {' 'fn free_loopback_port('
+          $alias=Extract-Exact '// Tauri 2.12''s Windows resource resolver' 'fn dataset_destination_roots('
+          $tests=@'
+          #[test]
+          fn combined_manifest_profiles() {
+              let mut m=ModelManifest { model_file:"qwen3-1.7b-q4_k_m.gguf".into(),
+                  model_sha256:"d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5".into(),
+                  schema_version:Some(2), runtime_profile:Some("static-b12864".into()),
+                  model_bytes:Some(1282439264), model_alias:Some("pilotodin-qwen3-1.7b".into()),
+                  server_sha256:Some("a".repeat(64)), runtime_dll_sha256:Some(Default::default()) };
+              assert_eq!(m.static_runtime(),Ok(true));
+              m.model_bytes=Some(1); assert!(m.static_runtime().is_err());
+              m.model_bytes=Some(1282439264);
+              m.runtime_dll_sha256.as_mut().unwrap().insert("unexpected.dll".into(),"a".repeat(64));
+              assert!(m.static_runtime().is_err());
+              m.runtime_dll_sha256.as_mut().unwrap().clear();
+              m.server_sha256=Some("z".repeat(64)); assert!(m.static_runtime().is_err());
+              m.server_sha256=Some("a".repeat(64)); m.runtime_profile=Some("wrong".into());
+              assert!(m.static_runtime().is_err());
+              m.schema_version=Some(1); m.runtime_profile=None;
+              assert_eq!(m.static_runtime(),Ok(false));
+          }
+          #[test]
+          fn combined_launch_paths() {
+              let root=std::env::current_dir().unwrap().join("launch-path-fixture");
+              std::fs::create_dir(&root).unwrap();
+              let resources=root.join("resources"); let temp=root.join("owned-temp");
+              std::fs::create_dir(&resources).unwrap(); std::fs::create_dir(&temp).unwrap();
+              let (cwd,path)=inference_launch_paths(&resources,&temp,true).unwrap();
+              assert_eq!(cwd,temp); assert!(path.is_empty());
+              let (cwd,path)=inference_launch_paths(&resources,&temp,false).unwrap();
+              assert_eq!(cwd,resources.join("llama-runtime"));
+              assert_eq!(std::env::split_paths(&path).next().unwrap(),cwd);
+              std::fs::create_dir(resources.join("llama-runtime")).unwrap();
+              assert!(inference_launch_paths(&resources,&temp,true).is_err());
+          }
+          '@
+          Copy-Item -LiteralPath (Join-Path $candidate 'frontend/src-tauri/src/storage_boundary.rs') -Destination (Join-Path $scratch 'storage_boundary.rs')
+          [IO.File]::WriteAllText((Join-Path $scratch 'probe.rs'),"use std::path::{Path,PathBuf};`nmod storage_boundary;`n"+$profile+$alias+$tests,[Text.UTF8Encoding]::new($false))
+          $rustc=(Get-Command rustc.exe -CommandType Application -ErrorAction Stop).Source
+          & $rustc --version
+          if($LASTEXITCODE -ne 0){throw 'RUSTC_VERSION'}
+          $probe=Join-Path $scratch 'probe.exe'
+          & $rustc --edition=2021 --test (Join-Path $scratch 'probe.rs') -o $probe
+          if($LASTEXITCODE -ne 0){throw 'NATIVE_REGRESSION_COMPILE'}
+          Push-Location $scratch
+          try {
+            foreach($test in @('combined_manifest_profiles','combined_launch_paths','windows_resource_alias_accepts_only_exact_canonical_executable_parent','storage_boundary::tests::rejects_nonlocal_and_ambiguous_windows_path_shapes')){
+              & $probe --exact $test
+              if($LASTEXITCODE -ne 0){throw 'NATIVE_PROFILE_REGRESSION'}
+            }
+          } finally {Pop-Location}
+          Write-Output 'RAPID_STATIC_PACKAGING_SOURCE_PASS exact_manifest=true exact_launch_paths=true resource_alias=true storage_policy=true no_model=true no_launch=true'
