@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '33c3207f167c31d47a9c459fda1b036231dbf686' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): corrected native versioned Save As operation 31') && github.run_attempt == 1 }}
+          github.event.before == '0342769cd7f1d70f6036d51d296962ce78927197' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): corrected native versioned Save As operation 32') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 240
     steps:
@@ -69,7 +69,7 @@ jobs:
           $reader=@($smokeAst.FindAll({param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Read-Markers'},$true))
           if($reader.Count -ne 1){throw 'MARKER_READER_IDENTITY'}
           . ([scriptblock]::Create($reader[0].Extent.Text))
-          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-31.log'
+          $stderr=Join-Path $env:RUNNER_TEMP 'rapid-marker-regression-32.log'
           if(Test-Path -LiteralPath $stderr){throw 'MARKER_FIXTURE_SCOPE'}
           $expected=@('workspace_close_ready','quality_nav_trusted','quality_v0','quality_v1','quality_v2','quality_v3')
           $fixture=@($expected|ForEach-Object {"RAPID_BOOT_STAGE "+$_})
