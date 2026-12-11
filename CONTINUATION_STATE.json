@@ -5,11 +5,11 @@
   "branch": "feature/live-dev-workspace-20261023"
  },
  "checkpoint": {
-  "operation_id": "P4-RAPID-RIGHTS-52",
-  "parent_sha": "c310f3bc94e9fd958d83634c95b839844433056a",
-  "previous_snapshot_sha": "c310f3bc94e9fd958d83634c95b839844433056a",
-  "state": "RECONCILED",
-  "scope": "Operation52 successful target-filtered Cargo archive and notice inspection, 265/265 registry archive checksums, 267 graph nodes, 489 notice files, 260/266 third-party rows with declaration and notice evidence, six specific notice gaps. No compilation or redistribution admission."
+  "operation_id": "P4-RAPID-RIGHTS-53",
+  "parent_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
+  "previous_snapshot_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
+  "state": "PREPARED",
+  "scope": "Operation53 exact six Rust notice gaps: checksum-verified crate bodies and immutable archive VCS revisions, representative upstream source match, root/package notice identities, header and native member inventory; no build or rights clearance."
  },
  "product": {
   "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -127,9 +127,9 @@
   "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
   "status": "IN_PROGRESS",
   "scope": "07.1 build-first: finish concrete execution binding, run actual unpackaged integrated Windows candidate and synthetic analytics journey; correct supported failures within RAPID",
-  "blocker": "07.1 production rights/profile admission still pending; six Rust notice evidence gaps and applicable distribution obligations, Python/freezer/native closure, production native journey and independent settlement outstanding.",
-  "next_action_kind": "RESOLVE_TARGET_NOTICE_GAPS",
-  "next_action": "Resolve the six exact target Rust notice gaps using pinned upstream version evidence and review applicable MPL/compound obligations; map retained Python/freezer/native notices to actual applicable distribution scope, preserving no public binary retention and production guard. No unchanged build.",
+  "blocker": "Exact upstream notice evidence and production rights/profile remain pending.",
+  "next_action_kind": "RECONCILE_UPSTREAM_NOTICE_INVENTORY",
+  "next_action": "Issue operation53 once after expected HEAD recheck; reconcile actual six upstream notice rows and disposition, not assumed rights.",
   "after": [
    "Demonstrate actual desktop synthetic analytics journey, save/reopen and report observable functioning capabilities; correct defects within standing scope.",
    "At applicable milestone complete exact original 07.1/07.2–07.5 and other P4 acceptance, preserve 06/08/10 formal blockers; no claims from development smoke.",
@@ -166,7 +166,7 @@
    },
    {
     "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-    "blob_sha": "56ca42a686a60f97614c265100d4f4baedb2df36"
+    "blob_sha": "8ae5c356988c652d6268143311c7a76f6260b830"
    }
   ],
   "geometry_equivalent_proposal": {
@@ -3947,13 +3947,13 @@
   }
  },
  "operation": {
-  "id": "P4-RAPID-RIGHTS-52",
-  "state": "RECONCILED",
-  "starting_sha": "0835ba15c81cf85fe952d8f0a30023c746e48978",
+  "id": "P4-RAPID-RIGHTS-53",
+  "state": "PREPARED",
+  "starting_sha": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
   "source_sha": "e62c12aeb2f32607591e4d11155d84edab026a6f",
-  "scope": "Operation52 targeted Windows Cargo rights/provenance inventory against exact successful kit source; locked fetch and offline metadata, checksummed archive notice inspection only. No compilation, redistribution or acceptance.",
-  "expected_control_head": "4d1b4c5c28feaf1a425782bb040c02d550c2cac0",
-  "prepared_activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+  "scope": "Operation53 exact six Rust notice gaps: checksum-verified crate bodies and immutable archive VCS revisions, representative upstream source match, root/package notice identities, header and native member inventory; no build or rights clearance.",
+  "expected_control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+  "prepared_activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
   "authority_ref": {
    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
    "blob_sha": "378ff06503a54c286a49ff0201935486ae5b0080",
@@ -3961,52 +3961,23 @@
   },
   "reconcile_before_retry": true,
   "no_replay": true,
-  "provider_status": "completed",
+  "provider_status": "NOT_ISSUED",
   "intended_paths": [
    ".github/workflows/standing-hosted-engineering.yml",
    "qa/hosted-engineering/request.json",
-   "qa/hosted-engineering/rights_inventory.py"
+   "qa/hosted-engineering/notice_gap_inventory.py"
   ],
-  "expected_evidence": "Actual locked target-filtered metadata, exact crate archive identity and notice rows, independently reconciled summary digest. No build or licence clearance.",
-  "recovery": "Inspect exact control ref and provider result before any retry or new activation.",
+  "expected_evidence": "Six exact archive identities, actual VCS revisions, representative source comparisons and notice/native member hashes, independently reconciled row digest; no clearance.",
+  "recovery": "Inspect exact control ref and provider result before retry/new activation.",
   "receipt": {
    "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-   "blob_sha": "56ca42a686a60f97614c265100d4f4baedb2df36"
+   "blob_sha": "8ae5c356988c652d6268143311c7a76f6260b830"
   },
   "prior_operation_archive": {
-   "commit": "0835ba15c81cf85fe952d8f0a30023c746e48978",
+   "commit": "b7db255f0f2cf3aa0d3d55d6c9e8199e566fc97d",
    "path": "CONTINUATION_STATE.json",
-   "blob_sha": "3cf172f8ff36e3d7af291ba533dc7acf0a640b01",
+   "blob_sha": "b60e797b8768462308aa754cbde56cd71d279367",
    "json_pointer": "/operation"
-  },
-  "activation_sha": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
-  "run_id": 48888394799,
-  "job_id": 150348201614,
-  "conclusion": "success",
-  "outcome": "Operation52 successful target-filtered Cargo archive and notice inspection, 265/265 registry archive checksums, 267 graph nodes, 489 notice files, 260/266 third-party rows with declaration and notice evidence, six specific notice gaps. No compilation or redistribution admission.",
-  "actual": {
-   "terminal": true,
-   "inventory_pass": true,
-   "formal_credit": 0,
-   "registry_matched": 265,
-   "nodes": 267,
-   "notice_files": 489,
-   "third_party_observed": 260,
-   "third_party_total": 266,
-   "gaps": [
-    "alloc-stdlib@0.3.0",
-    "selectors@0.38.0",
-    "tauri-plugin@2.7.4",
-    "webview2-com-macros@0.8.1",
-    "webview2-com-sys@0.39.1",
-    "webview2-com@0.39.1"
-   ],
-   "inventory": {
-    "path": "qa/p4_production_kit/target_rights_inventory_48888394799.json",
-    "blob_sha": "8412853bccc58f86c0cc44ece72ca724b31d8336"
-   },
-   "redistribution_admitted": false,
-   "compiled": false
   }
  },
  "authority": {
@@ -4287,7 +4258,15 @@
   }
  },
  "pending_runs": [],
- "pending_operations": [],
+ "pending_operations": [
+  {
+   "id": "P4-RAPID-RIGHTS-53",
+   "state": "PREPARED",
+   "expected_control_head": "5b9472b8e2bd7bfd85f15c6046755102815553a0",
+   "activation_sha": "ca059738197d384b3216bd02f678f3ea7649191f",
+   "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f"
+  }
+ ],
  "unpublished": {
   "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
   "detached": [
