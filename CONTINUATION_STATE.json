@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-TAURI-HOST-06",
-    "parent_sha": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
-    "previous_snapshot_sha": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
-    "state": "ISSUED",
-    "scope": "Bounded fresh-host readiness diagnostic and conditional private kit issued; exact provider run observed; terminal result not reconciled."
+    "parent_sha": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
+    "previous_snapshot_sha": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
+    "state": "RECONCILED",
+    "scope": "Fresh host qualified, integrated ordinary native tests 19/19 and complete uninstrumented private kit build PASS; independent integrated practical qualification and native journey pending."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Fresh host qualification and conditional integrated assembly outstanding; independent prior settlement limitations retained.",
+    "blocker": "Integrated native tests and private kit build pass; actual independent integrated practical data-protection qualification, qualifying desktop journey and observed settlement remain outstanding. No retained usable kit.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact bounded fresh-host readiness and conditional kit run 49036255105; park route on persistent zero or unexpected refusal, otherwise review actual full tests and kit evidence.",
+    "next_action": "Review exact existing operation76 native journey and practical independent endpoint witness methods, then select bounded authorised actual integrated 06.4 qualification and coordinated 07.2–07.5 journey on qualified scope. No report-only rebuild or old-host reuse.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "2662be525905a7641e62f35fe04ae8a1daf171b8",
-        "anchor": "13-december-2026--pdp-064-manifest-integration-host-admission-refusal"
+        "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
+        "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
+      "baseline_head": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Bounded fresh-host readiness diagnostic issued; original guards unchanged; no terminal evidence or credit.",
-      "next_outcome": "Fresh positive admission and conditional actual private kit, or bounded refusal and route park."
+      "reason": "Fresh host admission, actual 19 integrated tests, unchanged production binary and uninstrumented private kit build passed. Independent integrated protection and native journey evidence still required.",
+      "next_outcome": "Actual independent integrated practical protection qualification and qualifying native journey/settlement within authority."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-TAURI-HOST-06",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
     "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
     "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
@@ -3206,7 +3206,7 @@
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Actual fresh host readiness samples and unchanged existing admission guard result before acquisition; only if admitted actual affected test and production binary identity/kit evidence; provider terminal and settlement reconciliation.",
-    "recovery": "One bounded readiness diagnostic only. Persistent zero or unexpected refusal parks this host route pending material new evidence; no unchanged replay. Previous terminal operation started no component acquisition/build, no old host reuse or inferred complete independent settlement.",
+    "recovery": "No replay of completed build, no old host reuse. Review existing journey/independent method for actual integrated practical protection evidence, qualifying native lifecycle and settlement. Fresh same-job kit only if needed for actual acceptance witness.",
     "prior_operation_archive": {
       "commit": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
       "path": "CONTINUATION_STATE.json",
@@ -3225,8 +3225,81 @@
       "reason": "Actual same runner image previously yielded active licence count1 and successful guard; latest count0. Distinguish fresh host readiness from persistent refusal with bounded read-only samples, without changing product/host configuration or relaxing guard."
     },
     "activation_sha": "15041e016eb091281b093f80958bee078ce8f717",
-    "provider_status": "in_progress",
-    "run_id": 49036255105
+    "provider_status": "completed",
+    "run_id": 49036255105,
+    "job_id": 150831695925,
+    "conclusion": "success",
+    "outcome": "INTEGRATED_NATIVE_TESTS_AND_UNINSTRUMENTED_PRIVATE_KIT_BUILD_PASS",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
+      "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
+    },
+    "actual": {
+      "host_readiness_sample": 1,
+      "active_windows_licenses": 1,
+      "cached_image_admitted": true,
+      "engine_smoke": "13/13",
+      "runtime": "NO_MODEL_PASS",
+      "ordinary_native_tests": {
+        "dataset": 4,
+        "report": 9,
+        "profile": 6,
+        "ignored": 1,
+        "failed": 0
+      },
+      "manifest_verified": true,
+      "production_binary_unchanged": true,
+      "kit_binary": {
+        "bytes": 13322240,
+        "sha256": "a010b139c1e464960bc15384cedcfc9396a101168b5f05faf9259271acb162ce"
+      },
+      "resources": {
+        "licenses/Qwen3-Apache-2.0-LICENSE.txt": {
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "licenses/THIRD-PARTY-SOURCES.txt": {
+          "bytes": 484,
+          "sha256": "1a2fce2bbd196d150e63198e4113bb985a567310e9837d346fa56be4ac6eec47"
+        },
+        "licenses/llama.cpp-MIT-LICENSE.txt": {
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        "licenses/runtime-third-party-notices.txt": {
+          "bytes": 40792,
+          "sha256": "8aff6cf1740dadd2a3229ea202f54b798bbe073ccfb778ef89a1e1764b9eb928"
+        },
+        "models/model-manifest.json": {
+          "bytes": 358,
+          "sha256": "3cd70649394c164c95cbcf4acb42b3d5db647548f20d73aba3b626e4f5970526"
+        },
+        "models/qwen3-1.7b-q4_k_m.gguf": {
+          "bytes": 1282439264,
+          "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+        },
+        "pilotodin-engine.exe": {
+          "bytes": 110763744,
+          "sha256": "6d48fb193c8b0b34a2d9704699d1d5ebe60b0049757798fcf45f196a7334fd8b"
+        },
+        "pilotodin-inference.exe": {
+          "bytes": 18662400,
+          "sha256": "892b3cccbff55d7a42d57d8bdd783653c8df6491476a510a865305bcaccbf5cc"
+        }
+      },
+      "engine_inventory": {
+        "bytes": 5635955,
+        "sha256": "8d4249901d1a02cd1a6dff98fb12d50ca16807c885c330375247c31f9e6f3a0b"
+      },
+      "notice_files": 98,
+      "desktop_launched": false,
+      "production_admitted": false,
+      "redistribution_admitted": false,
+      "output_transfer": false,
+      "settlement": "PROVIDER_TERMINAL_INDEPENDENT_FULL_DESCENDANT_AND_SCRATCH_NOT_ESTABLISHED",
+      "formal_credit": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3449,7 +3522,7 @@
       "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "15041e016eb091281b093f80958bee078ce8f717",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3515,14 +3588,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49036255105,
-      "sha": "15041e016eb091281b093f80958bee078ce8f717",
-      "status": "IN_PROGRESS",
-      "scope": "Fresh standard public Windows host, one bounded diagnostic with up to three read-only active Windows licence observations 15 seconds apart. Zero throughout refuses route; positive observation still requires unchanged original licence/build/Docker/cached-image admission and at-use recheck. Only then same-job manifest-corrected private kit and ordinary 19 native tests. No host reuse, OS/security/licensing changes, activation of Windows, ignored fixture, GUI, inference, installer, upload, promotion or acceptance credit."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5777,7 +5843,7 @@
         "sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
         "tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
         "parent": "d21947d5f779b0fbf5bb7a6daf2abd852912c554",
-        "scope": "Two-path QA-only assembly manifest integration; exact compare against f390893 verified. Intermediate d21947d preserved by ancestry. Existing Cargo hardlink-aware staging used to verify production binary identity before/after tests. Focused predecessor passed 19 ordinary native tests; integrated binding not executed yet. Actual integrated workflow Python and manifest syntax/recipe fixtures PASS; early host licence refusal before build.",
+        "scope": "Two-path QA-only assembly manifest integration; exact compare against f390893 verified. Intermediate d21947d preserved by ancestry. Existing Cargo hardlink-aware staging used to verify production binary identity before/after tests. Focused predecessor passed 19 ordinary native tests; integrated binding not executed yet. Actual integrated workflow Python and manifest syntax/recipe fixtures PASS; early host licence refusal before build. Actual fresh host admission, production-resource 19 ordinary native tests, unchanged production executable and uninstrumented private kit build PASS; independent qualification and journey pending.",
         "pins": {
           "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
           "qa/p4_production_kit/rapid_native_test_manifest.ps1": "0899fae10b47b7415b75e64509768caa7ab188f9"
@@ -5791,6 +5857,11 @@
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "2662be525905a7641e62f35fe04ae8a1daf171b8",
           "anchor": "13-december-2026--pdp-064-manifest-integration-host-admission-refusal"
+        },
+        "integration_receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
+          "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
         }
       }
     ]
@@ -5872,8 +5943,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "2662be525905a7641e62f35fe04ae8a1daf171b8",
-        "anchor": "13-december-2026--pdp-064-manifest-integration-host-admission-refusal"
+        "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
+        "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
