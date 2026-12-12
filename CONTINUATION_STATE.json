@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-TAURI-HOST-06",
-    "parent_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
-    "previous_snapshot_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
-    "state": "PREPARED",
-    "scope": "One distinct bounded fresh hosted licence-readiness observation, conditional same-job original guard admission and integrated kit; not issued."
+    "parent_sha": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
+    "previous_snapshot_sha": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
+    "state": "ISSUED",
+    "scope": "Bounded fresh-host readiness diagnostic and conditional private kit issued; exact provider run observed; terminal result not reconciled."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Fresh host qualification and actual integrated kit pending; old independent settlement remains unverified.",
+    "blocker": "Fresh host qualification and conditional integrated assembly outstanding; independent prior settlement limitations retained.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact bounded fresh host readiness diagnostic and conditionally admitted same-job kit; reconcile actual host and terminal results, park route if repeated zero.",
+    "next_action": "Reconcile exact bounded fresh-host readiness and conditional kit run 49036255105; park route on persistent zero or unexpected refusal, otherwise review actual full tests and kit evidence.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
+      "baseline_head": "07ff29dc6fceec4a17aee446e2b6f02c3f6ca1d2",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Environmental licence refusal; one distinct bounded fresh host readiness diagnostic with original fail-closed admission preserved. No score movement.",
+      "reason": "Bounded fresh-host readiness diagnostic issued; original guards unchanged; no terminal evidence or credit.",
       "next_outcome": "Fresh positive admission and conditional actual private kit, or bounded refusal and route park."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-TAURI-HOST-06",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
     "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
     "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
@@ -3223,7 +3223,10 @@
       "focused_native_tests_passed": 19,
       "agme": "Bounded diagnostic for unknown environmental cause, distinct fresh host and readiness observations before unchanged original admission; previous independent full settlement not established and cannot authorise old-host reuse. Prior operation provider terminal before acquisition or runtime scratch; fresh route does not rely on previous outputs or settlement. Conservative diagnosticDecision RECONCILE_EVIDENCE for old independent settlement retained; not a waiver or retry authority.",
       "reason": "Actual same runner image previously yielded active licence count1 and successful guard; latest count0. Distinguish fresh host readiness from persistent refusal with bounded read-only samples, without changing product/host configuration or relaxing guard."
-    }
+    },
+    "activation_sha": "15041e016eb091281b093f80958bee078ce8f717",
+    "provider_status": "in_progress",
+    "run_id": 49036255105
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3445,8 +3448,8 @@
       "candidate_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
       "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "ea12e3c97b890201af11d3438553c5825a4688c5",
-      "activation": "PREPARED",
+      "control_head": "15041e016eb091281b093f80958bee078ce8f717",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3512,7 +3515,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49036255105,
+      "sha": "15041e016eb091281b093f80958bee078ce8f717",
+      "status": "IN_PROGRESS",
+      "scope": "Fresh standard public Windows host, one bounded diagnostic with up to three read-only active Windows licence observations 15 seconds apart. Zero throughout refuses route; positive observation still requires unchanged original licence/build/Docker/cached-image admission and at-use recheck. Only then same-job manifest-corrected private kit and ordinary 19 native tests. No host reuse, OS/security/licensing changes, activation of Windows, ignored fixture, GUI, inference, installer, upload, promotion or acceptance credit."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
