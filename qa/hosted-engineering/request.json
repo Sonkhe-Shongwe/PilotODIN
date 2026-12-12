@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-80",
-  "before": "86cea69a6e51898771965b9cc9b51597359198c4",
-  "candidate": "2a3181b077657e2083b4eb7fc1f526035c81cd69",
-  "tree": "e311d5836a361b3028ed559d2847693bae9b2e17",
+  "operation": "P4-D1-RAPID-WINDOWS-81",
+  "before": "e48e4ed19f0fa6b793fc9907a25fd5e9d40c5882",
+  "candidate": "0411b5e2121380ac0bfb2c4a4d159390e17559ef",
+  "tree": "66c4c9ea059fb7a74badb3d6794095049fc943b2",
   "pins": {
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3dae36cc6bf0d19978a75131a40ac090b07a83a8",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "7c0728f7e32f6af21e510518143bf572dcd67a3d",
     "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
     "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
     "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
@@ -17,7 +17,7 @@
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_windows_binding.py": "a31b121a4cde24c9aa25523b1c55f4662bc28102",
     "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
-    "qa/p4_production_kit/engine_handoff.py": "b84ed764d384aafc71298fc97b95dffa6f6dac33",
+    "qa/p4_production_kit/engine_handoff.py": "574ab23b5fd4f5e04dc8472e56536539728fe742",
     "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/publisher_integrity.RECONCILED.json": "0f18cc38d362bd8fd178a595d8b883ee5ae9dd12",
@@ -31,7 +31,9 @@
     "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
     "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
     "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
-    "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737"
+    "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737",
+    "qa/p4_production_kit/engine_openmp_selection.py": "3d8035facd8c54d3c08a2b54606b7bf3870e4af9",
+    "qa/p4_production_kit/test_openmp_handoff.py": "642a436f6228c8b1bc1acb6b59420dc3e9cdc000"
   },
   "source_pins": {
     "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
@@ -39,7 +41,7 @@
     "backend/analytics.py": "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
     "tests/test_correlation_matrix.py": "26771ac507694ecdead3c8b8806314e48ce38357"
   },
-  "scope": "First AGME causal correction of operation79 isolated Spearman timeout: pairwise float64 average-tie rank Pearson, preserve all API/rounding/exclusion/pair count rules and Pearson path; five exact locked source fixtures before freeze and existing diagnostic fixtures, actual frozen six-row analytics and unchanged 15s request bound. Private corrected engine only, no inference, training, full desktop, installer, redistribution, production promotion, cache or output transfer; no retained compatible binary.",
+  "scope": "One private engine assembly with early exact locked scikit-learn wheel/member/notice/native loader verification, 14 focused source and mocked fixtures, post-freeze exact OpenMP inventory witness and existing affected analytics smoke. No retained compatible binary; no production equivalence or redistribution admission, full desktop, model/inference, training, installer, promotion, cache or output transfer.",
   "timeout_minutes": 35,
-  "mode": "private-spearman-causal-correction"
+  "mode": "private-locked-openmp-native-verification"
 }
