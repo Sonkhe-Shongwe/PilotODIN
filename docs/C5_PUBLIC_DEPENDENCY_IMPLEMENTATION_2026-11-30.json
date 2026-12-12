@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "operation": "C5-PUBLIC-DEPENDENCY-REUSE-20261130-PREPARE",
+  "scope": "PREPARATION_ONLY; adapt existing held dependency reuse infrastructure to sole existing public repository. No CI, acquisition, upload, visibility change, additional repository, paid resources, promotion or phase.",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "c056ea050149917194b8f6d3a73688c06bce2819",
+    "anchor": "30-november-2026--owner-resumes-single-public-repository-dependency-reuse-preparation"
+  },
+  "previous_private_implementation": {
+    "path": "docs/C5_PRIVATE_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
+    "blob_sha": "e22eecf30a2b7684065508f1bce7b6eec4b3a115"
+  },
+  "source": {
+    "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "prior_held_harness": "52c2c5a408c962c5108157aafbb4a4a82229b244",
+    "detached_harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "parent": "81eba471a933135037a4a90d0ee81a0e12f96926",
+    "changed_paths": [
+      {
+        "path": "qa/c5_managed_dev/functional_driver.py",
+        "before": "be21ca299e3bd9656f7181e1133616c30d803954",
+        "after": "1993cd704270a932b8da3a544a31cda51b507428"
+      },
+      {
+        "path": "qa/c5_managed_dev/private_dependency_bundle.py",
+        "before": "aae238dd4d770d0c30ad1b92b29f38c1762028da",
+        "after": null
+      },
+      {
+        "path": "qa/c5_managed_dev/public_dependency_bundle.py",
+        "before": null,
+        "after": "df5fb9131ad6cfdcbf08d9cbe4fb7d6bb3cdcb4a"
+      }
+    ],
+    "unchanged_files": 1667,
+    "tracked_files": 1669,
+    "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+    "disposition": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754"
+  },
+  "drafts": {
+    "producer": {
+      "path": "docs/C5_PUBLIC_DEPENDENCY_PRODUCER_HELD_2026-11-30.yml",
+      "blob_sha": "224d9c9ef829be0aa2b0548343d02ce01a86a2a6"
+    },
+    "consumer": {
+      "path": "docs/C5_PUBLIC_DEPENDENCY_CONSUMER_HELD_2026-11-30.yml",
+      "blob_sha": "a3b734e17956ee5f1e8669ec4e412532b58c36ee"
+    }
+  },
+  "destination": {
+    "repository": "Sonkhe-Shongwe/PilotODIN",
+    "id": 1428210879,
+    "visibility": "public",
+    "branch": "feature/live-dev-workspace-20261023",
+    "owner_actor_id": 141870024,
+    "actor_evidence": "Owner ID from repository metadata and exact actor/triggering actor on last run 46427483652.",
+    "new_repository": false,
+    "visibility_change": false,
+    "paid_resources": "NOT_AUTHORISED",
+    "billing": "No new spend authorised; managed public standard runner and artifact usage must remain within no-charge conditions; actual account billing not independently verified."
+  },
+  "public_distribution": {
+    "state": "HELD_REQUIREMENTS_NOT_YET_ESTABLISHED",
+    "basis": "Original reviewed disposition b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754 explicitly NOT_AUTHORISED for redistribution. Owner public-repository direction is not third-party licence permission.",
+    "concrete_finding": {
+      "path": "ports/fribidi/vcpkg.json",
+      "repository": "microsoft/vcpkg",
+      "source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+      "blob": "04752b3d6af9a8fe53514312df1655abfd271936",
+      "version": "1.0.18",
+      "license": "LGPL-2.1-or-later AND Unicode-3.0",
+      "consequence": "Redistribution of bundled binaries may require corresponding source and other conditions; existing appended notices alone do not establish compliance."
+    },
+    "minimal_required": "One bounded review of actual exported wheel graph and corresponding source/notice obligations, with exact pinned applicable rights receipt. If existing four-member bundle cannot meet an obligation, prepare the smallest compliant delivery change before activation; do not claim obligations satisfied merely from a link or licence label. No generic framework or extra acceptance row.",
+    "runtime_gate": "Producer refuses before build without independent pinned C5_PUBLIC_RIGHTS_JSON and SHA256, exact original source/disposition and pip/packaging hashes, exact reviewed native notice hash map and Pillow notice hash; actual built notice map/primary notice must match before export/upload. Consumer independently binds rights receipt digest alongside exact artifact identity. No approved rights document fabricated; placeholder deliberately refuses.",
+    "binding_template": {
+      "schema": 1,
+      "state": "HELD_REQUIREMENTS_NOT_YET_ESTABLISHED",
+      "repository_id": 1428210879,
+      "pillow_source": "35a4496add72b26df649238d84a5be55a0b264ef",
+      "vcpkg_source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+      "base_disposition_sha256": "c21ee5a451f95ce5dcc5e8794913570fd4081189e6557cc0b2529d42b28b8fcf",
+      "native_notices": null,
+      "pillow_notice_sha256": null,
+      "pip_sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+      "packaging_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "obligations_receipt": null
+    }
+  },
+  "producer": {
+    "profile": "ubuntu-24.04",
+    "jobs": 1,
+    "job_minutes": 60,
+    "driver_minutes": 55,
+    "source_build_seconds": 3240,
+    "build_process_seconds": 3300,
+    "checkout_actions": 1,
+    "source_git_fetches": 2,
+    "builder_direct_gets_including_redirects": 10,
+    "builder_direct_archive_max_bytes": 38532016,
+    "chrome_gets": 0,
+    "apt": {
+      "fresh_signed_update": true,
+      "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+      "private_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+      "update_seconds": 180,
+      "https_timeout_seconds": 60,
+      "aggregate_seconds": 360,
+      "local_cache_query_seconds_each": 15,
+      "curl_body_seconds_each": 85,
+      "outer_command_seconds_each": 90,
+      "max_packages": 2,
+      "direct_retries": 0,
+      "redirects": 0,
+      "package_pins": [
+        {
+          "name": "nasm",
+          "version": "2.16.01-1build1",
+          "arch": "amd64",
+          "bytes": 458884,
+          "sha256": "22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/universe/n/nasm/nasm_2.16.01-1build1_amd64.deb"
+        },
+        {
+          "name": "autoconf-archive",
+          "version": "20220903-3",
+          "arch": "all",
+          "bytes": 681370,
+          "sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/autoconf-archive/autoconf-archive_20220903-3_all.deb",
+          "conditional": true
+        }
+      ],
+      "scope": "Fresh APT signed index remains required. Resolve exact local apt-cache package records after successful update; compare exact filename, version, architecture, SHA256 and size against historical signed pins, then direct HTTPS curl and reverify. No fresh metadata or package bodies fetched; exact record availability runtime unverified. 360s aggregate and 90s per direct command are proposed revised producer-only limits, not live authority; cap remains enforced by outer driver/job."
+    },
+    "native_scope": "Same pinned official Pillow/vcpkg and named ports; no independent native transport byte/GET cap; only the exact reviewed public dependency artifact may be uploaded after obligations and emitted native notice identities match independent rights receipt. No public product data, secrets, arbitrary cache or product release.",
+    "probe": "Fresh offline minimal pip+packaging+Pillow exact installed inventory and existing feature/FreeType/Brotli check; no application regression.",
+    "bundle": {
+      "members": 4,
+      "uncompressed_max_bytes": 39747088,
+      "outer_zip_max_bytes": 44040192,
+      "retention_days": 7,
+      "upload_timeout_minutes": 3,
+      "upload_action": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "action_manifest_blob": "2a0ecf19e8d0087dd2e5d1785dcf764811e79fae",
+      "no_overwrite": true,
+      "compression": 0,
+      "transfer_limitation": "One managed upload action, one immutable artifact, bounded payload and wall-clock. Provider internal wire-level retry count and network byte overhead not independently bounded; actual ZIP size/digest must be reviewed before consumer. No hidden claim of zero provider retries. Review and explicitly accept managed artifact transport bounds before activation."
+    }
+  },
+  "consumer": {
+    "profile": "ubuntu-24.04",
+    "jobs": 1,
+    "job_minutes": 45,
+    "postbuild_seconds": 2340,
+    "checkout_actions": 2,
+    "artifact_transfer": {
+      "max_gets": 2,
+      "one_api_redirect": true,
+      "deadline_seconds": 120,
+      "outer_step_minutes": 3,
+      "max_bytes": 44040192,
+      "retries": 0,
+      "redirect_scope": "Only GitHub API supplied HTTPS signed URL matching narrow proposed storage host families; no authorization forwarded, no logging URL; provider endpoint family and size/digest semantics still require review, refuse on any mismatch."
+    },
+    "application_direct_gets": 77,
+    "application_direct_bytes": 126400985,
+    "application_archive_uses": 80,
+    "application_accepted_max_bytes": 165099497,
+    "conditional_chrome_gets": 4,
+    "conditional_chrome_max_bytes": 155231488,
+    "apt_commands": 0,
+    "native_builder_downloads": 0,
+    "source_builder_git_fetches": 0,
+    "selectors": "Exact existing targeted draft selectors; mandatory fresh Stage A 19, C1/C3 15, C4 58, Explore/P4/guard, Node and browser 47; original frontend, native identity, lock, fixture and terminal guards preserved. Historical browser evidence exact old harness identity. No full replay.",
+    "binding_required": {
+      "schema": 1,
+      "repository_id": 1428210879,
+      "producer_run_id": null,
+      "producer_job_id": null,
+      "producer_workflow_sha": null,
+      "producer_harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+      "artifact_id": null,
+      "artifact_bytes": null,
+      "artifact_sha256": null,
+      "files": null,
+      "bundle": null,
+      "notice_sha256": null,
+      "state": "HELD_UNPOPULATED_NO_EXECUTION",
+      "public_rights_sha256": null
+    },
+    "binding_method": "Only after one successful reconciled terminal producer, bind independently observed public artifact ID/digest/size/expiry/run and exact members plus independently reviewed rights receipt SHA256. No automatic consumer, fallback or self-attestation."
+  },
+  "settlement": {
+    "prior_run": 46427483652,
+    "prior_receipt": {
+      "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_FAILURE_46427483652.json",
+      "blob_sha": "37ac4043b2c3d79a4fc12386b03f1ff9bd186706"
+    },
+    "prior_state": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
+    "disposition": "Historical process/scratch settlement remains unverified. Fresh public disposable producer distinct from consumed attempt; no failed scratch reuse or replay. Retain existing inner/outer download limits and before-upload observed scratch cleanup, exact export removal and consumer cleanup guards. Fresh authority must acknowledge historical limitation."
+  },
+  "verification": {
+    "method": "Exact connector-side Git tree comparison; repo/actor metadata; source pins; held draft content/selector comparisons; source rights gate and public binding reviewed statically. No parser execution, dependency fetch, upload or runtime verification.",
+    "checks": {
+      "exact_three_path_adaptation": true,
+      "old_private_module_removed": true,
+      "original_parent_preserved": true,
+      "manifest_and_disposition_unchanged": true,
+      "public_repo_id_and_actor_grounded": true,
+      "original_target_and_selectors_unchanged": true,
+      "both_drafts_disarmed": true,
+      "consumer_no_apt_or_rebuild": true,
+      "public_rights_gate_held": true,
+      "historical_settlement_preserved": true
+    }
+  },
+  "limitations": [
+    "Public rights disposition not established; previous internal-use review cannot authorize upload. Producer draft not execution-ready.",
+    "Actual signed package metadata, native build, public artifact transport and exact consumer binding unverified.",
+    "No independent Python/YAML parser or runtime validation claimed.",
+    "Prior process/scratch settlement unresolved; no retry."
+  ],
+  "new_ci_runs": 0,
+  "product_changes": 0,
+  "c5_credit": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "run_id": 46217739730,
+  "job_id": 141205530432,
+  "activation": "a90c3e7d0d72f07c6abe612181b5b1b18e7bff4b",
+  "attempt": 1,
+  "source": "81e453ef6308336b50c430ed60d75e5fcbab8fce",
+  "source_tree": "d5521de74bbe3536566cd21414f8fdb31869b1a0",
+  "status": "PASS_GENERATED_GUARD_AND_DIAGNOSTIC_CONTRACT",
+  "methods_passed": 2,
+  "application_gets": 0,
+  "installations": 0,
+  "native_imports": 0,
+  "log_markers": [
+    "2026-11-29T02:52:00.7364413Z C5_CHECKOUT_TREE=d5521de74bbe3536566cd21414f8fdb31869b1a0",
+    "2026-11-29T02:52:02.3671064Z test_disarmed_guard_and_mocked_authorised_branch (qa.c5_managed_dev.test_functional_driver.NativeBindingSourceTest.test_disarmed_guard_and_mocked_authorised_branch) ... ok",
+    "2026-11-29T02:52:02.3721085Z test_native_script_syntax_and_diagnostic_order (qa.c5_managed_dev.test_functional_driver.NativeBindingSourceTest.test_native_script_syntax_and_diagnostic_order) ... ok",
+    "2026-11-29T02:52:02.3723940Z Ran 2 tests in 0.206s",
+    "2026-11-29T02:52:02.3724441Z OK"
+  ],
+  "scope": "Disarmed guard negative fixture and mocked enabled/version branches, native probe syntax and ordered stage markers only. No actual native verification or functional acceptance."
+}

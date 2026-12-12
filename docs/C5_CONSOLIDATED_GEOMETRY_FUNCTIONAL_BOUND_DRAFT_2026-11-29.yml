@@ -1,0 +1,61 @@
+# Inert documentation draft. No live activation or acquisition authority.
+# Future activation: exact parent, one-use push/message/attempt guard, fresh owner approval.
+name: C5 consolidated geometry-equivalent functional validation (disarmed)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "39e6c5a87f262a2b2e8dae343ba86be565aef71a"
+  C5_EXECUTION_SOURCE_SHA: "85fa1307fc215549c4507245afde187480944560"
+  C5_GENERATION: "39e6c5a87f262a2b2e8dae343ba86be565aef71a000000000000000000000000"
+jobs:
+  windows:
+    if: ${{ false }}
+    runs-on: windows-2022
+    timeout-minutes: 44
+    outputs:
+      receipt: ${{ steps.functional.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "85fa1307fc215549c4507245afde187480944560"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact Windows profile
+        id: functional
+        shell: pwsh
+        run: |
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne '85fa1307fc215549c4507245afde187480944560') { throw 'GIT_HEAD_MISMATCH' }
+          Write-Output "C5_CHECKOUT_HEAD=$head"
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $tree -ne '31aa1652b14e676d12822cfcd6c6b5e6323856f4') { throw 'GIT_TREE_MISMATCH' }
+          Write-Output "C5_CHECKOUT_TREE=$tree"
+          & 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test
+          exit $LASTEXITCODE
+  linux:
+    needs: windows
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "85fa1307fc215549c4507245afde187480944560"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact Linux profile after Windows receipt
+        id: functional
+        shell: bash
+        env:
+          C5_WINDOWS_RECEIPT: ${{ needs.windows.outputs.receipt }}
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = '85fa1307fc215549c4507245afde187480944560'
+          test "$(git rev-parse 'HEAD^{tree}')" = '31aa1652b14e676d12822cfcd6c6b5e6323856f4'
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test

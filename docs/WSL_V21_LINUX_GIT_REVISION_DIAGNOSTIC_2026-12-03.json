@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "observed_head": "2fb4394490ef2c87d2658745ff6f772883286d84",
+  "prior_stop": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "84d5de1ecca02c9f898c14c431c93a5a77bd5fe8"
+  },
+  "owner_report": {
+    "stderr_bytes": 228,
+    "stderr_sha256": "6269a1dfd91bebb1a73bd4d8aa7f2e3910e4ddc46d5bb33e40da257d7ec2835b",
+    "diagnosis": [
+      "UNKNOWN_REVISION",
+      "AMBIGUOUS_ARGUMENT"
+    ],
+    "exit_receipt": {
+      "exit": null,
+      "failure": "COMMAND_FAILED"
+    },
+    "harness_snapshot_exists": false,
+    "candidate_snapshot_exists": false,
+    "smoke_environment_exists": false,
+    "terminal_receipt_exists": false,
+    "terminal": "READ_ONLY_DIAGNOSTIC_COMPLETE",
+    "exit_code": 0
+  },
+  "remote_readback": {
+    "harness": {
+      "sha": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+      "tree": "82a3c4ab332c9c20bec31faefdb5326af0582933"
+    },
+    "candidate": {
+      "sha": "c3878a1de50d985345991e05ff0c4bd289506de1",
+      "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c"
+    },
+    "issue": {
+      "number": 17,
+      "id": 6764119549,
+      "comments": 0,
+      "state": "open"
+    }
+  },
+  "conclusion": "Git revision resolution failed for the exact harness in the worker context; both remote commits and tree identities verified. Missing local object is likely, not independently established; possible context mismatch. Neither ownership restriction nor dependency failure is indicated. No source snapshots or smoke venv were created. Original preflight purported to check revisions but top-level pasted commands could continue after exceptions; exact preflight result unavailable. Do not infer source availability.",
+  "next": "Read-only checks in actual repository under identical scrubbed Git environment: match historical issued argv digest, identify exact commit/tree availability, verify complete reachable tree object inventory for each commit, and distinguish wrong checkout or trust error. No fetch, trust changes, source materialization, install, test, issue or publication. If absent, propose separately authorised exact two-commit source-only fetch with no branch movement, no dependency acquisition; after verified object preflight and reviewed wrapper, fresh one-use validation/publication authority required. Existing attempt remains consumed. Preserve original journal and private app.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

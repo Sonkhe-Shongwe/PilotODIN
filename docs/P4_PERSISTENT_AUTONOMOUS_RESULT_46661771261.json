@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "operation_id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+    "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+  },
+  "binding": {
+    "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_BINDING_2026-12-01.json",
+    "blob_sha": "8e8f84a9462510c84a1fc77e65063f5ff37035cd"
+  },
+  "source": "9bac0e2068efb58920dded211901a15b16205c8a",
+  "tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "activation_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+  "workflow": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "blob_sha": "2b71d1e056d106a61cafceef1b2a16d771fe3e22"
+  },
+  "provider": {
+    "run_id": 46661771261,
+    "job_id": 142692967590,
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1,
+    "head_sha": "2ea64ca6e0382cf14f566e785caaa4bf6e74e491",
+    "updated_at": "2026-12-01T14:07:12Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "observed_markers": [
+    "2026-12-01T14:06:11.9574384Z C5_SOURCE_WHEEL_BOUND pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl 9939848 0823810814b3755808a1ce1ce75a6887a11dad8640f2348dd8bbc029fdb660fc 9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+    "2026-12-01T14:06:12.6736403Z C5_SOURCE_DISPOSITION 736314cfc7c029428bfc7c75e828aaf297b8058b610c4ed3727dc8e02f291f0c",
+    "2026-12-01T14:06:18.1966958Z C5_TEST_COUNTS 70 19 passed",
+    "2026-12-01T14:06:33.0246241Z C5_TARGET_COPY 9bac0e2068efb58920dded211901a15b16205c8a e3c501acc0b49aac5c80e6e72f9fd084febe521e 1871 27681745",
+    "2026-12-01T14:06:55.6138888Z P4_PERSISTENT_FRONTEND {\"collected\":[\"frontend:offline_install\",\"frontend:installed_lock_identity\",\"frontend:typescript\",\"frontend:vite_build\"],\"passed\":[\"frontend:offline_install\",\"frontend:installed_lock_identity\",\"frontend:typescript\",\"frontend:vite_build\"],\"state\":\"PASS\"}",
+    "2026-12-01T14:06:59.3280940Z C5_TEST_COUNTS 117 14 passed",
+    "2026-12-01T14:06:59.3282638Z P4_PERSISTENT_PYTEST tests/test_p4_autonomous_analysis.py 14",
+    "2026-12-01T14:07:02.5434708Z C5_TEST_COUNTS 119 12 passed",
+    "2026-12-01T14:07:02.5436411Z P4_PERSISTENT_PYTEST tests/test_p4_persistent_analysis.py 12",
+    "2026-12-01T14:07:09.0192828Z C5_FAILED_CASE 121 FAILED tests/test_p4_persistent_owned_http.py::test_owned_http_completion_and_report_exclusion",
+    "2026-12-01T14:07:09.0193669Z C5_TEST_COUNTS 121 1 failed; 5 passed",
+    "2026-12-01T14:07:09.0194388Z C5_COMMAND 121 python 1 027403dce64668f3883b4954139855f0a497aad115c0d918a63cd6cc1b59b35d e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-12-01T14:07:09.2787580Z P4_PERSISTENT_AUTONOMOUS_SETTLEMENT {\"archive_uses\":80,\"requests\":77,\"body_bytes\":138431833,\"publisher_response_bytes\":0,\"cleanup\":\"OWNED_SCRATCH_REMOVED\"}"
+  ],
+  "settlement": {
+    "archive_uses": 80,
+    "requests": 77,
+    "body_bytes": 138431833,
+    "publisher_response_bytes": 0,
+    "cleanup": "OWNED_SCRATCH_REMOVED"
+  },
+  "results": {
+    "stage_a": {
+      "passed": 19,
+      "total": 19,
+      "source": "provider test count and completed prerequisite"
+    },
+    "planner": {
+      "passed": 14,
+      "total": 14
+    },
+    "sqlite": {
+      "passed": 12,
+      "total": 12
+    },
+    "owned_http": {
+      "passed": 5,
+      "failed": 1,
+      "total": 6,
+      "failed_node": "tests/test_p4_persistent_owned_http.py::test_owned_http_completion_and_report_exclusion",
+      "wrapper": "COMMAND_FAILED_121",
+      "failed_assertion": "NOT_EXPOSED"
+    },
+    "frontend": {
+      "passed": 4,
+      "total": 4
+    },
+    "not_reached": 47,
+    "planned": 102,
+    "observed_passed": 54,
+    "terminal_pass_receipt": false,
+    "promoted": false,
+    "acceptance_credit": 0
+  },
+  "diagnosis": {
+    "confirmed_source_defect": "Owned HTTP fixture redirects storage.HOME and DB_PATH to fresh temporary product database, initializes storage/quality/investigations/autonomy but omits reports.init(). reports.init() creates explore_snapshots_v1, reports_v1, report_revisions_v1 and report_quality_audits_v1. Report options/collect require them. Import-time initialization occurred before fixture redirects database. The fixture is therefore missing required report setup. This is a concrete fixture defect and likely cause if report assertions reached; exact first failing assertion/exception unavailable because harness emits only failing node and output hash.",
+    "references": [
+      {
+        "path": "tests/test_c1_product_integration.py",
+        "blob_sha": "f17d4ee7de6976d559518a23ae93736f8f159e15",
+        "lines": [
+          13,
+          24
+        ]
+      },
+      {
+        "path": "backend/reports.py",
+        "blob_sha": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
+        "lines": [
+          37,
+          70
+        ]
+      },
+      {
+        "path": "backend/reports.py",
+        "blob_sha": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
+        "lines": [
+          503,
+          530
+        ]
+      },
+      {
+        "path": "tests/test_p4_persistent_owned_http.py",
+        "blob_sha": "7b7dce50590a8ae9a6badb933e0ad933404349b9",
+        "lines": [
+          66,
+          102
+        ]
+      },
+      {
+        "path": "backend/storage.py",
+        "blob_sha": "8acfa3ac194b53862d4cdcefd540d0f084193a6e",
+        "lines": [
+          81,
+          180
+        ]
+      }
+    ],
+    "next": "Under distinct scope, correct fixture initialization using actual reports.init(), assert required schema, retain bounded synthetic failure location/exception code without raw data/traceback leakage, validate targeted HTTP and outstanding regressions. No blind rerun or production code change based solely on suppressed failure."
+  },
+  "limitations": [
+    "54 observed pass checks (19 admission, 14 planner, 12 SQLite, 5 HTTP, 4 frontend), 1 failure, 47 not reached; no full terminal PASS receipt; later tests not credited for this candidate.",
+    "No exact failure traceback; source-based fixture defect does not prove first failed assertion or product absence of defects.",
+    "Provider cleanup observed; not independent full egress or host settlement proof. No paid resource requested; billing unverified.",
+    "No promotion or new run. Prior product baseline and original acceptance/native/CPU holds preserved."
+  ]
+}

@@ -1,0 +1,5 @@
+P4-LIA2-STARTUP-LOG-SYNTHETIC-ONCE-20261201
+source=7d1a6c02cc44e1c52438d8e83d36b95a18a7e3cc
+tree=90fdd0c74c2ef4637f6d12d6db79002be3776fd7
+attempt=1
+standard public Linux; source-only 22 tests; five minutes; no native or artifact acquisition

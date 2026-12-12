@@ -1,65 +1,24 @@
-# PilotODIN Build D — Unified Studio (October 2026)
+# PilotODIN 1.0
 
-**Start here:** [BUILD_D_START_HERE.md](BUILD_D_START_HERE.md). This release contains the unified Canvas interface; the previous Studio and Build C Hybrid AI backend are retained. The Windows installer is not yet validated.
+Local-first Windows data investigation, analytics and predictive modelling. The adopted target is an investigation-first workspace with ODIN's own adaptive analytical reasoning and selectively consulted lightweight local AI. React/TypeScript, FastAPI/SQLite and Tauri support existing versioned analytical workflows; the adopted cognitive architecture includes scoped development integrations, not a fully qualified implementation.
 
-> **Build B is available:** See [BUILD_B_START_HERE.md](BUILD_B_START_HERE.md) for the new investigation-first canvas. The older Studio remains intact.
+**Current development scope:** P4 closure only under the [12 December proportionate engineering refinement](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#12-december-2026--rapid-20-proportionate-engineering-and-requirement-closure). The live state controls ordinary P4 resumption and any subsequent halt; separate native-004, production, phase and release restrictions remain. Prioritise the nearest dependency-feasible, authorised official acceptance requirement, beginning with D1/D2 and R02.5; coordinate R02.6 and R06.2 only within existing prerequisites and authority. Use existing source-mode Python/React, compatible retained local resources and changed-scope tests; reserve long hosted builds for genuinely necessary integration or independent evidence. No new framework, stack, denominator or acceptance method. [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json) and [execution receipt](docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) own progress and next action. Owner-PC native relaunch hold remains; no P5, installer or release.
 
-# PilotODIN 1.0 Desktop Foundation (Build A, engineering preview)
+## Start here
 
-**New:** `desktop/README.md` explains native Windows packaging, source migration and honest test status. This source tree combines the v0.7 full project with v0.8 analytical improvements and adds a Tauri 2 desktop shell, packaged Python sidecar configuration and GitHub Actions Windows installer workflow. This is **not a prebuilt Windows installer**. See `docs/BUILD_A_VALIDATION.md` before using.
+| Need | Canonical document |
+| --- | --- |
+| Resume | [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json), [continuation protocol](docs/continuation/PROTOCOL.md) |
+| Product requirements | [Reconstructed master](docs/PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md) |
+| Current capabilities | [Capability register](docs/PILOTODIN_PRODUCT_CAPABILITY_REGISTER_C01_2026-12-09.md), [evidence mapping](docs/PILOTODIN_C01_REQUIREMENTS_EVIDENCE_RECONCILIATION_2026-12-09.md) |
+| Adopted target and migration | [Owner decision](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#9-december-2026--owner-adopts-reconstructed-master-and-adaptive-odin-design), [architecture](docs/PILOTODIN_C02_TARGET_PRODUCT_AND_ODIN_ARCHITECTURE_PROPOSAL_2026-12-09.md), [dispositions](docs/PILOTODIN_C02_DISPOSITION_AND_MIGRATION_PROPOSAL_2026-12-09.md) |
+| Engineering and acceptance | [Directive](docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md), [roadmap](docs/PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [official scorecard](docs/PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [fixed register](docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) |
+| Historical evidence/recovery | [Documentation index](docs/DOCUMENTATION_INDEX.md) |
 
-The existing `Start_PilotODIN.bat` remains available as an **older development/browser workflow**. For Windows desktop packaging, use `desktop/Build_Windows_Installer.ps1` or run the Windows Desktop Preview GitHub Action.
+## Current engineering position
 
----
+Source-connected data import, quality, analysis, modelling, investigations and reporting have scoped evidence; [capability register](docs/PILOTODIN_PRODUCT_CAPABILITY_REGISTER_C01_2026-12-09.md) distinguishes source, restricted, experimental and verified scope. Actual offline AI, native/physical acceptance, security, E2 and Gate C remain open. No product maturity percentage inferred. Original requirements, exact adopted decisions, all historical evidence and formal acceptance retained.
 
-# PilotODIN Studio v0.8 · Intelligent Analytics Workspace
+## Boundaries and recovery
 
-**Start here:** [STUDIO_README.md](STUDIO_README.md)
-
-A redesigned light-first data-science workspace with local-first data quality, interactive exploration, supervised machine-learning experiments, evaluation, predictions and optional Gemini/Groq/OpenRouter intelligence. Existing analytical backend has been carried forward from v0.6 with additional migration and source checks.
-
-To run on Windows, open the inner `PilotODIN` folder and double-click `Start_PilotODIN.bat`. On the first launch, dependencies are installed automatically if Python and Node.js are available. Use `Import_Existing_Projects.bat` before first launch if migrating previous saved projects.
-
-The approved interface concept is included at `docs/Approved_Studio_Design_Concept.png`. It is a visual goal, not an assertion that every element of that reference image is implemented.
-
-This is a source-based preview, not a standalone EXE. Cloud AI is optional, and any live provider limits still apply.
-
-## Latest release v0.8
-
-Read `STUDIO_README.md` and `docs/V08_RELEASE_TEST_REPORT.md`. This source upgrade adds missingness investigations, reviewable median corrections, cloud answer continuation, improved Markdown display and compatibility-aware charts. Install the official v0.8 patch into your EXISTING Studio v0.7 inner `PilotODIN` folder after backup, leaving `data`, `.venv`, and `node_modules` untouched.
-
-## Build E integration status (source checkpoint, not a release)
-
-The Build E source now includes a persistent autonomous investigation loop,
-a separate bundled-local-AI runtime boundary, and a protected quality-change
-workflow. Data modifications require a preview from
-`POST /api/projects/{id}/quality/proposals` followed by explicit confirmation
-through `POST /api/projects/{id}/quality/commit`. Direct legacy mutation routes
-return HTTP 428; rejection remains available as a non-transforming decision.
-
-`POST /api/projects/{id}/quality/export` downloads the chosen approved
-dataset version as a bounded CSV or streaming XLSX, with optional columns and
-filters. Exports never modify the original or active working dataset and
-escape spreadsheet formulas (including dangerous column headings).
-
-`python -m pytest -q` validates the current Python integration; desktop
-frontend compilation, native Windows installation, live bundled AI and combined
-8 GB hardware validation are still outstanding.
-
-## Build E integrated desktop shell + saved reports (current source checkpoint)
-
-- `frontend/src/UnifiedShell.tsx`: one persistent app-level navigation with project selection and project-scoped tabs. Legacy analytical panels are mounted on demand; this is an integration stage, not the final dock manager.
-- `frontend/src/ReportWorkspace.tsx`: saved report composer, evidence selection, immutable revision history, and authenticated downloads.
-- `backend/reports.py`: project-validated immutable evidence snapshots, cross-version lineage, HTML and offline PDF generation from one revision.
-- `tests/test_build_e_persistent_reports.py`: API, security, historical, format and source-preservation regression checks.
-- `reportlab>=4.2,<5` is now required for PDF export. The Windows build scripts must include it in the Python sidecar.
-
-**Validation boundary:** Python tests passed in a Linux test environment. TypeScript files were syntax-transpiled. npm package installation was unavailable, so a complete `tsc && vite build`, Windows Tauri bundle, AI loading with the packaged model and 8 GB memory validation are **not yet verified**. The Navigator SVG still requires production asset finalisation. Non-active views are unmounted to reduce memory, so some transient form drafts are not yet restored. The ODIN dock is currently a resizable right-side panel; full docking and two-pane split views remain unfinished.
-
-## Build E dockable workspace increment (source checkpoint)
-
-The unified desktop shell can now open one independently mounted secondary analytical view (Understand, Quality, Explore, Prepare, Model, Evaluate, Predict, Deliver, Ask ODIN, or Settings) alongside the primary view. Use the small **Dock beside** icon on an open tab, drag a permitted tab onto the docking strip, or select a view from the dock toolbar. The split can be resized using its grip or keyboard arrows, moved left/right, closed, or reset. Tab selection and split preferences are stored per project; only bounded interface preferences, never dataset rows, are stored here. The core data and evidence remain in the authenticated Python backend.
-
-Safety: the secondary Studio instance receives a fixed project ID and explicit view selection; it does not write the global route or change the selected project. Cross-pane dataset updates trigger version refresh and invalidate prediction state. Expensive panels unmount when closed; changing a docked Studio stage does not discard its transient modelling state. The ODIN investigation dock overlays its own pane rather than compressing the two analytical panes into three narrow columns.
-
-Verify: `cd frontend && npm run test:workspace` (requires `npm install` on a machine with access to the package registry). Backend regression: `python -m pytest -q`. Full `npm run build`, native Tauri compilation, Windows interaction, and 8 GB performance have **not** been verified in the current Linux environment because registry dependencies are unavailable. Do not describe this checkpoint as a Windows installer or release candidate.
+Use `feature/live-dev-workspace-20261023`. Preserve original projects, local changes and credentials. Routine bounded public hosted development is admitted by RAPID; owner-local execution requires recorded scope, explicit RAM warnings where applicable and reconciliation of the relaunch hold. No paid compute, real owner data, destructive changes or production promotion. The missing November master archive is a documented historical gap, not a waived requirement. [Recovery receipt](docs/DOCUMENTATION_AUDIT_C5_D1_MIGRATION_2026-11-27.md#7-master-document-package-and-source-recovery-checkpoint) identifies separately held original materials. Root LICENSE, NOTICE and SECURITY.md unresolved; no licence inferred from public visibility. [Exact previous README](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c3323cd69661aebebd6cceb8f6f3377b1b849548/README.md) retains former navigation and boundaries. Historical commands not authority.

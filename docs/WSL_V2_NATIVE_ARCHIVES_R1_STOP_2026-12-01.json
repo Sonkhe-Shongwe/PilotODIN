@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
+  "preparation_commit": "4fa8ae0b27a64ecfc1ab8a5179ef122e7093cb5d",
+  "script": {
+    "path": "tools/wsl_native_archives_r1.py",
+    "blob_sha": "7f32ba39215795cf92ea154a34cd1a995e7cf306"
+  },
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d0edd9a9fec9a8d247bd4b88b48ea141c5c6543b",
+    "anchor": "1-december-2026--owner-authorises-exact-ubuntu-2404-native-toolchain-transaction"
+  },
+  "evidence_kind": "OWNER_REPORTED_FIXED_STOP_RECEIPT",
+  "result": {
+    "acceptance_credit": 0,
+    "exception_type": "ValueError",
+    "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201-R1",
+    "package": "locales",
+    "reason": "BODY_SHORT",
+    "stage": "FETCH",
+    "status": "STOP"
+  },
+  "source_inference": {
+    "prior_completed_count": 5,
+    "prior_completed_packages": [
+      "libc6",
+      "libc-bin",
+      "autoconf-archive",
+      "m4",
+      "flex"
+    ],
+    "prior_completed_bytes": 5171736,
+    "failed_package": "locales",
+    "expected_bytes": 4231592,
+    "expected_sha256": "0047f997c3799818514d1d08fece7cf2614a61e5505678bcf0c9558587a85d1d",
+    "not_reached": 54
+  },
+  "qualification": "Sequential source implies earlier package receipts were written and transfer reached locales. Actual retained bytes, hashes, partial length and local marker not independently inspected. BODY_SHORT means EOF before exact expected body size, not established server or network cause. No installation executed by script.",
+  "disposition": "PARTIAL_ACQUISITION_STOP_CUSTODY_RECONCILIATION_REQUIRED",
+  "next": "Read-only inventory of exact native archive directory, package receipts and attempt marker; preserve full and partial bodies. No replay or further request. After reconciliation, obtain separate narrowly bounded correction authority for incomplete body and remaining never-requested packages, with full exact hash/size and original notices.",
+  "official_credit": 0,
+  "source_credit": 0
+}

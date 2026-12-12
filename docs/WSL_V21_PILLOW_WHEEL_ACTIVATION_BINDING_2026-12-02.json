@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_SCOPED_WHEEL_OPERATION",
+  "parent": "b4e0a5d30d94edb0da76aa5a2e9f1e34e3f11b82",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "0c4b754bf789a1b5773eae47a66222310059da07",
+    "anchor": "2-december-2026--owner-approves-conditional-private-compiled-library-scope"
+  },
+  "conditional_owner_decision": {
+    "path": "docs/WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json",
+    "blob_sha": "863b4386691363bc9de3ba2eef46df74f7edc27c"
+  },
+  "prospective_disposition": {
+    "status": "REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY",
+    "basis": "Existing exact libxcb 1.17.0 COPYING byte identity, retained applicable XCB-family and other native notices and exact pinned native graph; XCB macro package is build tooling, not a compiled runtime dependency. Reviewed pinned Pillow backend/setup uses setuptools, compiler and pkg-config; exact source tree has 1818 regular blobs, one excluded known gitlink and no .m4 files. Existing 740-entry projection is restricted to include/lib and rejects held macro names and .m4 files. The approved prospective scope is separately supported by compiled-library permissions and actual exclusion of unresolved sources, not an assertion of permission for historical macro material. No redistribution; preserve and verify exact full retained notices before build. Historical aclocal marker uncertainty remains open and is not retrospectively resolved. This is a bounded engineering applicable-use disposition, not independent legal certification or proof that no historical generated derivative exists. Stop if any excluded file or unexpected input appears.",
+    "notices": {
+      "path": "docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json",
+      "blob_sha": "9a85cca099f41b07d869879d22f2f47f12126397"
+    },
+    "readiness": {
+      "path": "docs/WSL_V21_PILLOW_WHEEL_READINESS_RESULT_2026-12-02.json",
+      "blob_sha": "1314b93229dd73ddae8cbcefd1b598986554ff14"
+    },
+    "references": [
+      "https://www.gnu.org/licenses/autoconf-exception-3.0.html",
+      "https://github.com/gitlab-freedesktop-mirrors/libxcb/blob/libxcb-1.17.0/COPYING"
+    ],
+    "historical_macro_status": "UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION"
+  },
+  "scope": "One owner-invoked nonroot Ubuntu-24.04 private source build of exact Pillow 13.1.0.dev0 using existing pinned 740-entry compiled-native projection and seven verified builder archives; preserve all 40 native dependencies, original runtime, caches, journals and notices. Exclude unresolved macro sources from subsequent inputs/execution/distribution; no native rebuild, acquisition, sudo, OS changes, hosted or owner-data use, redistribution or acceptance substitution. Fresh private builder/app venvs, original lock one-hash substitution and original admission/runtime checks; serial concurrency, 3240-second command batch budget, 12/8 GiB guest disk floors, 64 MiB per-command output cap. No blind replay.",
+  "expected_evidence": "One complete private wheel and exact locked application graph, verified notices, macro-free input/output member inventory, original Pillow feature/FreeType/Brotli loader witness, original native status/projection/file/cache checks; report PASS or STOP with stage and preserve journals.",
+  "recovery": "Do not replay any invocation or clear scratch. Preserve logs, receipt and reservation; reconcile owner-reported result and exact local state before any correction. No hosted substitution.",
+  "limitations": "Full revised orchestrator has not executed on WSL. Prior 38/38 component/binding fixtures are not full execution tests. Final activation patch is static review only; owner command syntax-checks exact file before invoking. Guest disk floors are not Windows physical free-space guarantee. Explicit no-index and local input paths are not an independent network or filesystem sandbox. No legal certification, no proof of historical non-use, no official/bridge credit until actual qualifying result.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

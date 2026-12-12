@@ -1,0 +1,64 @@
+# HELD ONLY. Never copy into a live workflow before exact separate execution approval.
+# Replace false only with an exact one-use push guard binding public repository ID,
+# repository.private=false, actor ID, branch, write-ahead parent, activation SHA/message,
+# run_attempt=1, nonforced/nondeleted event. No manual dispatch or PR/fork trigger.
+name: C5 public dependency producer (held)
+on:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-public-dependency-producer.yml']
+permissions:
+  contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_PUBLIC_REPO_ID: "1428210879"
+  C5_PUBLIC_RIGHTS_JSON: "PUBLIC_DISTRIBUTION_REVIEW_REQUIRED"
+  C5_PUBLIC_RIGHTS_SHA256: "PUBLIC_DISTRIBUTION_REVIEW_REQUIRED"
+  C5_BASE_SOURCE_SHA: "81eba471a933135037a4a90d0ee81a0e12f96926"
+  C5_EXECUTION_SOURCE_SHA: "da35086aedade7c6d8be7c1872ebe9c84613c773"
+  C5_GENERATION: "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
+jobs:
+  linux:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Sonkhe-Shongwe/PilotODIN
+          ref: "da35086aedade7c6d8be7c1872ebe9c84613c773"
+          path: harness
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Build and verify exact dependency bundle
+        shell: bash
+        working-directory: harness
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = 'da35086aedade7c6d8be7c1872ebe9c84613c773'
+          test "$(git rev-parse 'HEAD^{tree}')" = '82a3c4ab332c9c20bec31faefdb5326af0582933'
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.public_dependency_bundle produce
+      - name: Retain reviewed public bundle only after public rights admission
+        id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        timeout-minutes: 3
+        with:
+          name: c5-public-linux-dependencies-${{ github.run_id }}
+          path: ${{ runner.temp }}/c5-public-export-${{ github.run_id }}/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          overwrite: false
+          include-hidden-files: false
+      - name: Reconcile upload identity and remove export
+        shell: bash
+        working-directory: harness
+        env:
+          C5_UPLOADED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          C5_UPLOADED_ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.public_dependency_bundle finish-export

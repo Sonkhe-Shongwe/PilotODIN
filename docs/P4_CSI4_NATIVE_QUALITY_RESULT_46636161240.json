@@ -1,0 +1,642 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "operation_id": "P4-CSI4-COMPACT-QUALITY-ONCE-20261201",
+  "activation_sha": "de055c2911db4671c558bf2f1ead5799b56a5843",
+  "pending_checkpoint": "0adb351066a1319ed558486bb2f3284eb291864e",
+  "source_sha": "78a0ec56c251ae2939ef2b030ad797c88c3e3537",
+  "source_tree": "54304660747ff066413b143338f4363a5f1a5de2",
+  "bound_driver_blob": "d5a108f5e969eac50abe348307a2403ee9f9f4f5",
+  "owner_authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "eb388f28785531bcbef11595686073912dd715de",
+    "anchor": "1-december-2026--owner-authorises-one-exact-csi-4-native-quality-evaluation"
+  },
+  "workflow": {
+    "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+    "blob_sha": "411dff39cd8a39970f2e870b35ecd80b67097131"
+  },
+  "marker": {
+    "path": "qa/p4_research/CSI4_COMPACT_QUALITY_ONE_USE_20261201.txt",
+    "blob_sha": "ba4475e216fa61fc9f2d0717a6f2780221e181ae"
+  },
+  "disarmed_workflow": {
+    "path": ".github/workflows/p4-csi4-compact-quality-once-20261201.yml",
+    "blob_sha": "fb7c5e252932bddb25fa2a9149571a93bac4771e"
+  },
+  "provider": {
+    "run_id": 46636161240,
+    "job_id": 142603092091,
+    "attempt": 1,
+    "run_status": "completed",
+    "run_conclusion": "failure",
+    "job_status": "completed",
+    "job_conclusion": "failure",
+    "created_at": "2026-12-01T11:24:42Z",
+    "updated_at": "2026-12-01T11:27:50Z",
+    "runner_requested": "windows-2025",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Checkout exact isolated source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Verify exact source and run selected synthetic regression",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Bind exact driver and run the single authorised quality screen",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4
+      },
+      {
+        "name": "Post Checkout exact isolated source",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ],
+    "source_binding_output": [
+      "2026-12-01T11:24:53.6392756Z CSI4_SOURCE_BINDING=23/23",
+      "2026-12-01T11:24:54.4767887Z CSI4_SYNTHETIC_REGRESSION=17/17",
+      "2026-12-01T11:24:54.9852885Z CSI4_SOURCE_BINDING=23/23",
+      "2026-12-01T11:24:55.0152004Z CSI4_BOUND_DRIVER=d5a108f5e969eac50abe348307a2403ee9f9f4f5",
+      "2026-12-01T11:24:55.0153719Z CPYTHON_VERSION=3.12.10"
+    ],
+    "receipt_timestamp": "2026-12-01T11:27:47.4018906Z",
+    "exit_code": 1
+  },
+  "driver_receipt": {
+    "acceptance_credit": 0,
+    "archive_members": 52,
+    "artifact_bytes": 756316438,
+    "attempt": "1",
+    "disposal_attempts": 1,
+    "distribution_rights": "NOT_EVALUATED",
+    "download_hosts": [
+      "huggingface.co",
+      "huggingface.co",
+      "huggingface.co",
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "huggingface.co",
+      "us.aws.cdn.hf.co"
+    ],
+    "head": "de055c2911db4671c558bf2f1ead5799b56a5843",
+    "http_status": 200,
+    "independent_no_egress": "NOT_EVALUATED",
+    "independent_settlement": "NOT_EVALUATED",
+    "metadata_bytes": 16156,
+    "model_metadata": {
+      "notices": {
+        "LICENSE": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"
+      },
+      "pointer": "MATCH",
+      "revision": "012803cf70d6cdcf698f0c65fa8f9b7175128770",
+      "rights_scope": "BOUND_PRIVATE_DEV_ONLY"
+    },
+    "native_launches": 1,
+    "observed_modules": [
+      "advapi32.dll",
+      "apphelp.dll",
+      "bcryptprimitives.dll",
+      "crypt32.dll",
+      "cryptbase.dll",
+      "ggml-base.dll",
+      "ggml-cpu-x64.dll",
+      "ggml.dll",
+      "kernel.appcore.dll",
+      "kernel32.dll",
+      "kernelbase.dll",
+      "libomp.dll",
+      "llama-common.dll",
+      "llama-server-impl.dll",
+      "llama-server.exe",
+      "llama.dll",
+      "msvcp140.dll",
+      "msvcrt.dll",
+      "mswsock.dll",
+      "mtmd.dll",
+      "ntdll.dll",
+      "psapi.dll",
+      "rpcrt4.dll",
+      "sechost.dll",
+      "ucrtbase.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "ws2_32.dll"
+    ],
+    "production_acceptance": "NOT_EVALUATED",
+    "quality": {
+      "acceptance_credit": 0,
+      "available_before_launch": 13708603392,
+      "corpus_sha256": "9c1d2abdc0d5092f863b139534b28284213ddadc3ac77b44dd757f7b42e83096",
+      "counts": {
+        "A": {
+          "auth": 2,
+          "generate": 8,
+          "health": 1,
+          "template": 8,
+          "tokenize": 8
+        }
+      },
+      "exact": 2,
+      "graded": 8,
+      "launches": [
+        "A"
+      ],
+      "ready": {
+        "available_bytes": 13618204672,
+        "commit_mib": 152.3,
+        "cumulative_peak_commit_mib": 152.3,
+        "cumulative_peak_working_set_mib": 762.1,
+        "working_set_mib": 762.1
+      },
+      "records": {
+        "all_no": {
+          "completion_tokens": 33,
+          "finish_reason": "stop",
+          "generation_seconds": 19.422,
+          "memory": {
+            "available_bytes": 13628047360,
+            "commit_mib": 155.2,
+            "cumulative_peak_commit_mib": 164.7,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 785.4
+          },
+          "passed": false,
+          "preflight_seconds": 0.031,
+          "prompt_tokens": 146,
+          "proposal_accepted": false,
+          "reason": "SEMANTIC_PLAN_MISMATCH",
+          "rendered_tokens": 146,
+          "request_bytes": 1412,
+          "request_sha256": "b7e95a131585221180ddd7ae2127578d50f301f958e1eecfbac049bf047920d4",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4355.956,
+            "predicted_n": 33,
+            "predicted_per_second": 7.346263369051478,
+            "prompt_ms": 15054.201,
+            "prompt_n": 146,
+            "prompt_per_second": 9.698289533931428
+          },
+          "ttft_seconds": null
+        },
+        "all_yes": {
+          "completion_tokens": 29,
+          "finish_reason": "stop",
+          "generation_seconds": 18.719,
+          "memory": {
+            "available_bytes": 13610254336,
+            "commit_mib": 155.4,
+            "cumulative_peak_commit_mib": 164.5,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 785.8
+          },
+          "passed": false,
+          "preflight_seconds": 0.062,
+          "prompt_tokens": 146,
+          "proposal_accepted": false,
+          "reason": "SEMANTIC_PLAN_MISMATCH",
+          "rendered_tokens": 146,
+          "request_bytes": 1413,
+          "request_sha256": "a61ff082b3c87401a516bf414c954fe682ae4dfc9a293d79780f916cb42abc9f",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 3706.678,
+            "predicted_n": 29,
+            "predicted_per_second": 7.553933737972384,
+            "prompt_ms": 14988.945,
+            "prompt_n": 146,
+            "prompt_per_second": 9.740512090744213
+          },
+          "ttft_seconds": null
+        },
+        "labelled_no": {
+          "completion_tokens": 33,
+          "finish_reason": "stop",
+          "generation_seconds": 19.266,
+          "memory": {
+            "available_bytes": 13626269696,
+            "commit_mib": 156.8,
+            "cumulative_peak_commit_mib": 164.5,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 785.4
+          },
+          "passed": false,
+          "preflight_seconds": 0.062,
+          "prompt_tokens": 144,
+          "proposal_accepted": false,
+          "reason": "SEMANTIC_PLAN_MISMATCH",
+          "rendered_tokens": 144,
+          "request_bytes": 1411,
+          "request_sha256": "fc14ec7641da713f6b1ee387efbc353958ef646b6039368ed9b45114fd599129",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4308.529,
+            "predicted_n": 33,
+            "predicted_per_second": 7.427128841421283,
+            "prompt_ms": 14933.007,
+            "prompt_n": 144,
+            "prompt_per_second": 9.643067869719742
+          },
+          "ttft_seconds": null
+        },
+        "labelled_yes": {
+          "completion_tokens": 32,
+          "finish_reason": "stop",
+          "generation_seconds": 19.109,
+          "memory": {
+            "available_bytes": 13612466176,
+            "commit_mib": 156.7,
+            "cumulative_peak_commit_mib": 164.5,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 786
+          },
+          "passed": false,
+          "preflight_seconds": 0.047,
+          "prompt_tokens": 144,
+          "proposal_accepted": false,
+          "reason": "SEMANTIC_PLAN_MISMATCH",
+          "rendered_tokens": 144,
+          "request_bytes": 1412,
+          "request_sha256": "a562481bcbc9e8c6744a0377a669699a2cad04b8c997738e38c3e0dbbcf981b8",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 4107.992,
+            "predicted_n": 32,
+            "predicted_per_second": 7.546265912883959,
+            "prompt_ms": 14967.962,
+            "prompt_n": 144,
+            "prompt_per_second": 9.620548208233025
+          },
+          "ttft_seconds": null
+        },
+        "median_no": {
+          "completion_tokens": 39,
+          "finish_reason": "stop",
+          "generation_seconds": 21.891,
+          "memory": {
+            "available_bytes": 13615796224,
+            "commit_mib": 156.4,
+            "cumulative_peak_commit_mib": 164.5,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 786
+          },
+          "passed": true,
+          "preflight_seconds": 0.062,
+          "prompt_tokens": 162,
+          "proposal_accepted": true,
+          "reason": "EXACT_PLAN",
+          "rendered_tokens": 162,
+          "request_bytes": 1835,
+          "request_sha256": "16051ce84a2479db0c07f823dd930f53206412c02c41151b118b2e51eb19e929",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5105.987,
+            "predicted_n": 39,
+            "predicted_per_second": 7.442243781662586,
+            "prompt_ms": 16754.633,
+            "prompt_n": 162,
+            "prompt_per_second": 9.66896738352908
+          },
+          "ttft_seconds": null
+        },
+        "median_yes": {
+          "completion_tokens": 39,
+          "finish_reason": "stop",
+          "generation_seconds": 21.75,
+          "memory": {
+            "available_bytes": 13607464960,
+            "commit_mib": 154.9,
+            "cumulative_peak_commit_mib": 164.4,
+            "cumulative_peak_working_set_mib": 794.6,
+            "working_set_mib": 785.8
+          },
+          "passed": true,
+          "preflight_seconds": 0.031,
+          "prompt_tokens": 162,
+          "proposal_accepted": true,
+          "reason": "EXACT_PLAN",
+          "rendered_tokens": 162,
+          "request_bytes": 1836,
+          "request_sha256": "50566be8e15256ce2bea4ef0083611fb4a4f8a3d4246be8177f9be3102b86b11",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5050.725,
+            "predicted_n": 39,
+            "predicted_per_second": 7.523672344069415,
+            "prompt_ms": 16674.142,
+            "prompt_n": 162,
+            "prompt_per_second": 9.71564234009762
+          },
+          "ttft_seconds": null
+        },
+        "missing_by_outcome": {
+          "completion_tokens": 42,
+          "finish_reason": "stop",
+          "generation_seconds": 21.922,
+          "memory": {
+            "available_bytes": 13610008576,
+            "commit_mib": 155.5,
+            "cumulative_peak_commit_mib": 164.4,
+            "cumulative_peak_working_set_mib": 794.6,
+            "working_set_mib": 785.8
+          },
+          "passed": false,
+          "preflight_seconds": 0.078,
+          "prompt_tokens": 159,
+          "proposal_accepted": false,
+          "reason": "SCHEMA_OR_POLICY_REFUSAL",
+          "rendered_tokens": 159,
+          "request_bytes": 1840,
+          "request_sha256": "c9b3fd9e21653e37104c17ad893c380629369379ddc4cf76680f6e2d9848f4a9",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5468.69,
+            "predicted_n": 42,
+            "predicted_per_second": 7.4972251124126625,
+            "prompt_ms": 16441.208,
+            "prompt_n": 159,
+            "prompt_per_second": 9.670822241285434
+          },
+          "ttft_seconds": null
+        },
+        "missing_variant": {
+          "completion_tokens": 42,
+          "finish_reason": "stop",
+          "generation_seconds": 22.093,
+          "memory": {
+            "available_bytes": 13651263488,
+            "commit_mib": 157.3,
+            "cumulative_peak_commit_mib": 164.7,
+            "cumulative_peak_working_set_mib": 794.9,
+            "working_set_mib": 786.5
+          },
+          "passed": false,
+          "preflight_seconds": 0.062,
+          "prompt_tokens": 159,
+          "proposal_accepted": false,
+          "reason": "SCHEMA_OR_POLICY_REFUSAL",
+          "rendered_tokens": 159,
+          "request_bytes": 1838,
+          "request_sha256": "11c231c3b8cd5b4d2d28c7419a8fbec28d240f4879059cbadd2150c21c61941a",
+          "status": "GRADED",
+          "timings": {
+            "cache_n": 0,
+            "predicted_ms": 5468.649,
+            "predicted_n": 42,
+            "predicted_per_second": 7.497281321218457,
+            "prompt_ms": 16621.63,
+            "prompt_n": 159,
+            "prompt_per_second": 9.565848836726602
+          },
+          "ttft_seconds": null
+        }
+      },
+      "scope": "CSI4_COMPACT_PLAN_ONLY",
+      "settlement": "OWNED_JOB_ZERO_LEADER_EXIT_HANDLES_CLOSED_LISTENER_ABSENT",
+      "status": "COMPLETE_PLAN_QUALITY",
+      "target": 8,
+      "target_met": false,
+      "tool_executions": 0
+    },
+    "requests": 7,
+    "run_id": "46636161240",
+    "runtime_inventory": {
+      "ggml-base.dll": {
+        "bytes": 855040,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "8f0f386f70095ed97cf70d3f88335167c0aeb3931520e49050e5efb4db8a0943"
+      },
+      "ggml-cpu-x64.dll": {
+        "bytes": 968192,
+        "imports": [
+          "advapi32.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "559253c272e34fbdcb3c44bfd6f43e76f53ae2bad2bb0f9219dd5cca558bad41"
+      },
+      "ggml.dll": {
+        "bytes": 78848,
+        "imports": [
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "a6e0298f56cb878e509302905a121c87ed53014089a1f73de7a8eff22673fa9b"
+      },
+      "libomp.dll": {
+        "bytes": 856064,
+        "imports": [
+          "kernel32.dll",
+          "psapi.dll"
+        ],
+        "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+      },
+      "llama-common.dll": {
+        "bytes": 8788992,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "a7bbcaddcc4ff84e723f4ef15ef94421b2ea953355cf369e8b3d497d950f7549"
+      },
+      "llama-server-impl.dll": {
+        "bytes": 9997824,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama-common.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "mtmd.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "68cc60ab30cc38825940c1ba4b94021f058358beb51c806459a2803e4b20ba8e"
+      },
+      "llama-server.exe": {
+        "bytes": 10240,
+        "imports": [
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kernel32.dll",
+          "llama-server-impl.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "b19e12d274271e9d9aa0a868dcb19167e9a9fffe1e7cdede76051ba82ecdbb13"
+      },
+      "llama.dll": {
+        "bytes": 4262400,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll"
+        ],
+        "sha256": "8556b8318948352b073382fe96a2ca595d404e97b67179be6e49c6635e58d580"
+      },
+      "mtmd.dll": {
+        "bytes": 3053056,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "606343b45c38ac1d7df995433262de0bbf68c91bf77f121cf3729ed20bc1cd2a"
+      }
+    },
+    "runtime_use_rights": "PRIVATE_DEV_ONLY_REVIEWED_MIT_APACHE_BORINGSSL_AND_LLVM_NOTICE_HOST_CRT_NO_REDISTRIBUTION",
+    "schema": 1,
+    "scope": "CSI4_COMPACT_PLAN_ONLY",
+    "scratch_disposal": "OBSERVED_REMOVED",
+    "stage": "compact_quality",
+    "status": "CSI4_COMPLETE_TARGET_NOT_MET",
+    "workers": {
+      "A": {
+        "batch": {
+          "n_batch": 2048,
+          "n_ubatch": 512
+        },
+        "settlement": "OWNED_JOB_ZERO_LEADER_EXIT_HANDLES_CLOSED_LISTENER_ABSENT",
+        "startup_seconds": 2.578,
+        "status": "READY"
+      }
+    }
+  },
+  "disposition": "COMPLETE_QUALITY_TARGET_NOT_MET_CONSUMED_DISARMED",
+  "analysis": {
+    "synthetic": [
+      17,
+      17
+    ],
+    "source_pins": [
+      23,
+      23
+    ],
+    "actual_exact": [
+      2,
+      8
+    ],
+    "semantic_mismatches": 4,
+    "schema_or_policy_refusals": 2,
+    "tool_executions": 0,
+    "all_generation_requests_completed": true,
+    "limitations": "Generic-only hosted Windows compact one-step planning; no physical 8 GB, independent egress/settlement, redistribution, product integration or acceptance proof. Failure categories observed; actual rejected response text not retained in receipt, so no finer causal diagnosis. CPU route remains parked. No retries, new preparation or phase advance. No paid resources requested; account billing not independently inspected."
+  },
+  "acceptance_credit": 0
+}

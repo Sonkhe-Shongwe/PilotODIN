@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-INTEGRATION-VERIFICATION-20261201",
+  "base_sha": "e0544d31ac87f20bb16d8ddf5f54cad7f01fd902",
+  "evidence_kind": "AGENT_ISOLATED_OFFLINE_SYNTHETIC_SOURCE_TESTS",
+  "environment": {
+    "python": "3.13.5",
+    "apt": "3.0.3 amd64",
+    "wrapper_uid": "non-root synthetic fixture account",
+    "platform": "Linux container, not WSL"
+  },
+  "sources": {
+    "draft": {
+      "path": "tools/wsl_native_recovery_v21.DRAFT.py",
+      "blob_sha": "23db5abd81453e9d193335978bdc7e717fd2e376"
+    },
+    "wrapperTests": {
+      "path": "tools/test_wsl_native_recovery_v21.py",
+      "blob_sha": "c5e3ad267fe657393a4c64fa776faa00af496ff8"
+    },
+    "guard": {
+      "path": "tools/wsl_apt_guard.py",
+      "blob_sha": "102a13c4c7138aeeafede27f89e2aab223d27942"
+    },
+    "guardTests": {
+      "path": "tools/test_wsl_apt_guard.py",
+      "blob_sha": "2a1b6ce5cb5bab8cabe37e8294452e13f9134434"
+    }
+  },
+  "verification": {
+    "wrapper": {
+      "passed": 8,
+      "total": 8,
+      "fixture_count": 60,
+      "source_blob_match": true,
+      "actual_deb_build_and_notice_reader": true,
+      "cases": [
+        "baseline drift",
+        "full plan and terminal replay",
+        "HTTP failure",
+        "notice conflict",
+        "partial drift",
+        "retained corruption",
+        "transient full plan",
+        "unknown interruption"
+      ],
+      "fixture_limits": "Exact draft imported; synthetic archive sizes/hashes replace real input pins only in test process, mocked WSL/home/version/transport prerequisites, actual dpkg-deb inspection and durable filesystem journal. No actual network or WSL execution."
+    },
+    "apt_guard": {
+      "passed": 11,
+      "total": 11,
+      "source_blob_match": true,
+      "actual_apt_simulation": true,
+      "fixture_count": 2,
+      "cases": [
+        "alternate arch",
+        "inventory delta",
+        "dirty state",
+        "duplicate event",
+        "exact event set",
+        "missing event",
+        "prior version drift",
+        "offline simulation",
+        "removal",
+        "unexpected event",
+        "version drift"
+      ],
+      "fixture_limits": "Real apt-get -s with temporary status/cache and two generated local archives, no download/install. Pure parser and inventory guard; not full privileged transaction."
+    },
+    "prior_core": [
+      12,
+      12
+    ],
+    "combined": [
+      31,
+      31
+    ]
+  },
+  "limitations": [
+    "Recovery activation and explicit bounded transfer approval still held.",
+    "Actual 60 archive bodies and applicable notices outstanding; real Ubuntu APT 2.x output and exact transaction not tested.",
+    "Privileged offline installation launcher, immutable input custody at privilege boundary, concurrent package-manager exclusion, local failure journal and compiler smoke checks remain to be implemented and tested.",
+    "No WSL evidence publisher, Pillow build adapter or Linux application validation."
+  ],
+  "official_credit": 0,
+  "source_credit": 0
+}

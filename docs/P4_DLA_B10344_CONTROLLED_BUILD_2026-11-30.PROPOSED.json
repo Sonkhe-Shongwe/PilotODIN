@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "kind": "DLA_CONTROLLED_RUNTIME_PREPARATION_NON_EXECUTABLE",
+  "status": "ADMISSION_PREPARATION_PARTIAL_BUILD_HELD",
+  "authority": "PREPARATION_ONLY",
+  "execution_authorised": false,
+  "acquisition_authorised": false,
+  "additional_cost_target_rand": 0,
+  "upstream": {
+    "repo": "ggml-org/llama.cpp",
+    "tag": "b10344",
+    "commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+    "tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+    "source_bundle_bytes": null,
+    "source_bundle_sha256": null
+  },
+  "configuration": {
+    "platform": "windows-x64",
+    "generator_candidate": "Ninja single-config",
+    "compiler_candidate": "upstream LLVM clang/clang++ with licensed MSVC/SDK x64 environment",
+    "toolchain_path": "cmake/x64-windows-llvm.cmake",
+    "toolchain_blob": "77e79140798b2fcee2d84a3abdeab315c08b7a03",
+    "target": "llama-server",
+    "flags": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "BUILD_SHARED_LIBS": "OFF",
+      "LLAMA_USE_SYSTEM_GGML": "OFF",
+      "GGML_CPU": "ON",
+      "GGML_NATIVE": "OFF",
+      "GGML_OPENMP": "OFF",
+      "GGML_RPC": "OFF",
+      "GGML_BACKEND_DL": "OFF",
+      "GGML_CPU_ALL_VARIANTS": "OFF",
+      "GGML_CCACHE": "OFF",
+      "GGML_LTO": "OFF",
+      "GGML_SSE42": "OFF",
+      "GGML_AVX": "OFF",
+      "GGML_AVX2": "OFF",
+      "GGML_AVX_VNNI": "OFF",
+      "GGML_BMI2": "OFF",
+      "GGML_AVX512": "OFF",
+      "GGML_AVX512_VBMI": "OFF",
+      "GGML_AVX512_VNNI": "OFF",
+      "GGML_AVX512_BF16": "OFF",
+      "GGML_FMA": "OFF",
+      "GGML_F16C": "OFF",
+      "GGML_AMX_TILE": "OFF",
+      "GGML_AMX_INT8": "OFF",
+      "GGML_AMX_BF16": "OFF",
+      "GGML_BLAS": "OFF",
+      "GGML_ACCELERATE": "OFF",
+      "GGML_LLAMAFILE": "OFF",
+      "GGML_CPU_HBM": "OFF",
+      "GGML_CPU_KLEIDIAI": "OFF",
+      "GGML_CUDA": "OFF",
+      "GGML_MUSA": "OFF",
+      "GGML_HIP": "OFF",
+      "GGML_VULKAN": "OFF",
+      "GGML_WEBGPU": "OFF",
+      "GGML_ZDNN": "OFF",
+      "GGML_VIRTGPU": "OFF",
+      "GGML_VIRTGPU_BACKEND": "OFF",
+      "GGML_METAL": "OFF",
+      "GGML_SYCL": "OFF",
+      "GGML_OPENVINO": "OFF",
+      "GGML_ET": "OFF",
+      "GGML_OPENCL": "OFF",
+      "LLAMA_BUILD_COMMON": "ON",
+      "LLAMA_BUILD_TOOLS": "ON",
+      "LLAMA_BUILD_SERVER": "ON",
+      "LLAMA_BUILD_TESTS": "OFF",
+      "LLAMA_BUILD_EXAMPLES": "OFF",
+      "LLAMA_BUILD_APP": "OFF",
+      "LLAMA_BUILD_UI": "OFF",
+      "LLAMA_USE_PREBUILT_UI": "OFF",
+      "LLAMA_UI_GZIP": "OFF",
+      "LLAMA_OPENSSL": "OFF",
+      "LLAMA_BUILD_BORINGSSL": "OFF",
+      "LLAMA_BUILD_LIBRESSL": "OFF",
+      "LLAMA_LLGUIDANCE": "OFF",
+      "LLAMA_SUBPROCESS": "OFF",
+      "LLAMA_TOOLS_INSTALL": "OFF",
+      "LLAMA_TESTS_INSTALL": "OFF",
+      "FETCHCONTENT_FULLY_DISCONNECTED": "ON",
+      "FETCHCONTENT_UPDATES_DISCONNECTED": "ON"
+    },
+    "conditional_flags": [
+      "GGML_FMA",
+      "GGML_F16C",
+      "GGML_AMX_TILE",
+      "GGML_AMX_INT8",
+      "GGML_AMX_BF16"
+    ],
+    "conditional_flags_rule": "Only pass if declared in resolved compiler branch; otherwise verify corresponding feature disabled and no ISA elevation. No ignored required setting.",
+    "cpu_baseline": "conservative x86-64/SSE2 intent; actual compiler target and disassembly/host compatibility must be reviewed; no native/AVX assumed",
+    "crt_linkage": "UNRESOLVED: explicit approved Release CRT choice, exact toolchain and rights required",
+    "build_parallelism_candidate": 2
+  },
+  "blocking": {
+    "dynamic_loader": "Exact two-file static-only patch prepared and held; no adoption, apply, compile, negative loader test or independent loaded-module evidence.",
+    "toolchain": [
+      "23 representative identities observed and pinned by receipt; future host drift, complete tool/dependency closure, actual linker/CRT/SDK rights and resolved graph remain held",
+      "Immutable upstream Git tree metadata complete; no source bodies materialised, transport scope/rights/custody and exact overlay adoption unapproved",
+      "Applicable licensed-use evidence for actual Enterprise host and full linked-component notices unresolved",
+      "Enforceable offline configure/build boundary and nonpublic R0 output custody unresolved; no build under preparation grant"
+    ],
+    "static_inventory": "No new output bytes or expected hashes. Existing nonempty DLL assumption incompatible with possible static layout; candidate-specific reviewed expectation needed, production verifier untouched.",
+    "model": "Immutable pointer binding and exact model licence/notice outstanding; model body not needed for build preparation",
+    "settlement": "Existing independent listener/OwnedJob admission remains held"
+  },
+  "reuse": {
+    "policy": {
+      "path": "contracts/build_input_policy_v1.json",
+      "blob": "4199163f024864b4507c9f04133e7b08751bdefe"
+    },
+    "preflight": {
+      "path": "tools/build_input_preflight.py",
+      "blob": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b"
+    },
+    "existing_stage1": "a35e92936c95cebf33e4062863944c3fd92b6b4f",
+    "existing_evaluator": "49bdd57416754ee2c6670a2b96e0a143ff342523"
+  },
+  "future_proposed_bounds": {
+    "build_attempts": 1,
+    "configure_and_build_minutes_max": 30,
+    "parallel_compile_jobs_max": 2,
+    "network_during_configure_build": "none; enforceable proof required, no package-manager fetch or hidden UI/TLS dependency",
+    "no_install": true,
+    "no_runtime_launch": true,
+    "no_model": true,
+    "no_retries": true,
+    "no_paid_resources": true,
+    "receipt_only_until_independent_review": true
+  },
+  "not_a_workflow_or_launcher": true,
+  "source_overlay": {
+    "status": "SOURCE_DRAFT_NOT_APPLIED_OR_COMPILED",
+    "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
+    "git_blob_sha1": "ba7f75534a450071fb4f7398fac7721375878690",
+    "base_commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+    "base_tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+    "files": [
+      {
+        "path": "ggml/src/ggml-backend-reg.cpp",
+        "preimage": "e5959467071d583131ecebe462a9b4155cc04f2c",
+        "expected_postimage": "5a9b790737e3d1cd91efda718690e97e5f417852"
+      },
+      {
+        "path": "ggml/src/ggml-backend-dl.cpp",
+        "preimage": "a65cf009055283d8b0b583326452d66c62908aed",
+        "expected_postimage": "4e8bf4e589b47a4d857df19432de2eb50230ae7a"
+      }
+    ],
+    "validation": "Exact unique text anchors, nonoverlapping edits, reverse reconstruction and unified hunk reconstruction; no git apply, compiler or tests run. Expected postimage Git object identities computed via connector, not observed applied checkout.",
+    "net_added_lines": 38,
+    "licence": "Upstream MIT, preserve exact upstream copyright/permission notice",
+    "adopted": false
+  },
+  "runner_candidate": {
+    "status": "STANDARD_PUBLIC_R0_OBSERVED_ONCE_NOT_ADMITTED",
+    "repo_public_verified": true,
+    "label": "windows-2025-vs2026",
+    "documentation_commit": "9484dc679c00ab64797889f62b4c72472ee8f9d7",
+    "documentation_blob": "7fc48dec2fe4e48a41f80d21fb3b175b09431158",
+    "image_documented": "20261123.321.1",
+    "os_documented": "10.0.26100 Build 33828",
+    "llvm_documented": "20.1.8",
+    "cmake_documented": "4.5.0",
+    "ninja_documented": "1.13.2",
+    "visual_studio_documented": "18.12.12412.261",
+    "vc_tools_component_documented": "18.12.12405.243",
+    "sdk_package_documented": "10.1.26100.9457",
+    "actual_allocated_image": {
+      "observed_run_id": 46472409774,
+      "image_os": "win25-vs2026",
+      "image_version": "20261123.321.1",
+      "msvc": "14.52.37025",
+      "sdk": "10.0.26100.0",
+      "not_a_future_runner_pin": true
+    },
+    "actual_tool_inventory": {
+      "receipt": {
+        "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_RESULT_46472409774.json",
+        "blob_sha": "25756f1cc06630d0a9e3c622b0a91d3477ff9e3e"
+      },
+      "count": 23,
+      "total_bytes": 385040699,
+      "roots": {
+        "llvm": "C:\\Program Files\\LLVM",
+        "cmake": "C:\\Program Files\\CMake",
+        "vs": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise",
+        "sdk": "C:\\Program Files (x86)\\Windows Kits\\10"
+      },
+      "observed_rows": [
+        {
+          "id": "msvc_version_marker",
+          "relative": "VC\\Auxiliary\\Build\\Microsoft.VCToolsVersion.default.txt",
+          "bytes": 11,
+          "sha256": "ffd7b8b8e9100069d8c64df4984d8c6fef2087958dd4b91b7cc71d8468e46e8f",
+          "pe_file_version": null
+        },
+        {
+          "id": "clang",
+          "relative": "bin\\clang.exe",
+          "bytes": 101879296,
+          "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c",
+          "pe_file_version": "20.1.8.0"
+        },
+        {
+          "id": "clangxx",
+          "relative": "bin\\clang++.exe",
+          "bytes": 101879296,
+          "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c",
+          "pe_file_version": "20.1.8.0"
+        },
+        {
+          "id": "lld_link",
+          "relative": "bin\\lld-link.exe",
+          "bytes": 67509760,
+          "sha256": "6590ac0122cd5e11fcd05cc9cd5b7ad01cb89961487b9b81c4330fb59abcb5d9",
+          "pe_file_version": "20.1.8.0"
+        },
+        {
+          "id": "cmake",
+          "relative": "bin\\cmake.exe",
+          "bytes": 14083144,
+          "sha256": "c89a6846728928b703cf93db6028965087b1671e308ebaf3bc267cb6da7ef9f7",
+          "pe_file_version": "4.5.0.0"
+        },
+        {
+          "id": "ninja_vs_candidate",
+          "relative": "Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe",
+          "bytes": 3776568,
+          "sha256": "9546466f0feca6d62d7d4ea9b7fbc381f8e302cb7f02f4ce327a39d8577bb293",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_link",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+          "bytes": 3592544,
+          "sha256": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51",
+          "pe_file_version": "14.52.37029.0"
+        },
+        {
+          "id": "msvc_lib",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\lib.exe",
+          "bytes": 23376,
+          "sha256": "c691ebed32b6a69b0eeed3138ca3ccbceb43daeabc951e249fb075ebab463acf",
+          "pe_file_version": "14.52.37029.0"
+        },
+        {
+          "id": "msvc_vcvarsall",
+          "relative": "VC\\Auxiliary\\Build\\vcvarsall.bat",
+          "bytes": 10163,
+          "sha256": "693b4a30c7379e84d2675101a8d47178cf62f45df2e2f09be5c206107e9c9ca2",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_yvals_core",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\include\\yvals_core.h",
+          "bytes": 102282,
+          "sha256": "3bdd66ab7a6fc558bb9ecb9a5d15bdeaced9dd4a75488fe51852593cbb97ed70",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_vcruntime_h",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\include\\vcruntime.h",
+          "bytes": 11625,
+          "sha256": "8023e67ff61a073832dcce1c477b5b14837e52714e62c758f690c7e7a3be98de",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_release_crt_dynamic_import",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib",
+          "bytes": 8163522,
+          "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_release_crt_static",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcmt.lib",
+          "bytes": 6516864,
+          "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_cpp_dynamic_import",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcprt.lib",
+          "bytes": 6280454,
+          "sha256": "33036728ad5962dad8e28737d7c813790e760c17058765c9ac83bc9ed6a09793",
+          "pe_file_version": null
+        },
+        {
+          "id": "msvc_cpp_static",
+          "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcpmt.lib",
+          "bytes": 24813370,
+          "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_windows_h",
+          "relative": "Include\\10.0.26100.0\\um\\Windows.h",
+          "bytes": 7511,
+          "sha256": "b337d661d03a4abefb7b86a2742ce1ad5d19b57cd8b858bd13e7bbcc1dbeeaaa",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_ucrt_corecrt_h",
+          "relative": "Include\\10.0.26100.0\\ucrt\\corecrt.h",
+          "bytes": 127273,
+          "sha256": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_kernel32_lib",
+          "relative": "Lib\\10.0.26100.0\\um\\x64\\kernel32.lib",
+          "bytes": 311908,
+          "sha256": "842f5ce7ad8cf5aab7491b791e7968d2be510ae93f4019d3311797289399d221",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_ws2_32_lib",
+          "relative": "Lib\\10.0.26100.0\\um\\x64\\ws2_32.lib",
+          "bytes": 263492,
+          "sha256": "6919f635d58cbb78eca1a1d8cb27617ca674bdced820a54e40aa0fe9bccbff55",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_ucrt_dynamic",
+          "relative": "Lib\\10.0.26100.0\\ucrt\\x64\\ucrt.lib",
+          "bytes": 285588,
+          "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_ucrt_static",
+          "relative": "Lib\\10.0.26100.0\\ucrt\\x64\\libucrt.lib",
+          "bytes": 43370172,
+          "sha256": "c3a20426b5142bfd0848468a3b95c47440759f0391ef2764e5020672811803cb",
+          "pe_file_version": null
+        },
+        {
+          "id": "sdk_rc",
+          "relative": "bin\\10.0.26100.0\\x64\\rc.exe",
+          "bytes": 55736,
+          "sha256": "9e2ee68da28b3318f50a9f1008d64567a9b402bda384a007a9b71a3f16bd011b",
+          "pe_file_version": "10.0.26100.9457"
+        },
+        {
+          "id": "sdk_mt",
+          "relative": "bin\\10.0.26100.0\\x64\\mt.exe",
+          "bytes": 1976744,
+          "sha256": "fa74dd31612c78de40169599640fb955ef9ccb9f2dfabf80f100022ff1b8bc22",
+          "pe_file_version": "10.0.26100.9457"
+        }
+      ],
+      "qualification": "Historical read-only file observations; not full dependency closure, licensed use, independent physical file identity, or future host attestation."
+    },
+    "exact_applicable_tool_rights": "HELD: actual Enterprise installation use entitlement and CRT/SDK/compiler runtime scope not established; public standard compute free does not grant tool licence.",
+    "network_isolation": "HELD: standard hosted runner needs provider connectivity; no independent process-scoped offline mechanism demonstrated for this Windows build. No firewall/OS/security change authorised.",
+    "cost": "Standard public hosted compute free under provider published terms; no larger runner, paid compute, cache, or artifact storage authorised; future cost constraints and output custody must be bound."
+  },
+  "admission_preparation": {
+    "status": "PARTIAL_NO_GO_FOR_BUILD",
+    "source": {
+      "repository": "ggml-org/llama.cpp",
+      "commit": "7a20b417f4526cae073bd997af5020cea3e7ccbe",
+      "tree": "1c3b8b7626fbf7bb86e6cad65094eb16a2d211f0",
+      "provider_recursive_tree_complete": true,
+      "entries": 3743,
+      "regular_blobs": 3375,
+      "regular_blob_bytes": 168108331,
+      "trees": 368,
+      "special_modes": 0,
+      "casefold_NFC_collisions": 0,
+      "invalid_basic_windows_names": 0,
+      "max_relative_path_characters": 161,
+      "gitmodules_empty": true,
+      "gitattributes_absent": true,
+      "qualification": "Public Git tree metadata only, not locally verified content. Source tree includes tracked vocabulary/fixture GGUF blobs; a later acquisition scope must explicitly account for them, not acquire Granite or silently substitute a partial tree.",
+      "materialisation_candidate": "Exact commit/tree, verify each Git object/path/mode/size and full tree before any overlay; no mutable branch, arbitrary source archive, autocrlf conversion, filters, submodules or hooks; actual transport/byte/time caps, git identity, source custody and exact acquisition authority still required.",
+      "archive_sha256": null
+    },
+    "selected_path_candidates": {
+      "c_compiler": "C:\\Program Files\\LLVM\\bin\\clang.exe",
+      "cxx_compiler": "C:\\Program Files\\LLVM\\bin\\clang++.exe",
+      "cmake": "C:\\Program Files\\CMake\\bin\\cmake.exe",
+      "ninja": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe",
+      "linker_candidates": [
+        "C:\\Program Files\\LLVM\\bin\\lld-link.exe",
+        "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe"
+      ],
+      "archiver_candidate": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\lib.exe",
+      "resource_compiler_candidate": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\rc.exe",
+      "manifest_tool_candidate": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\mt.exe",
+      "selection_rule": "Explicit exact paths and hash recheck before use. Do not rely on PATH; upstream toolchain uses bare clang names. Select actual linker/archiver and CRT only after MSVC ABI/driver/CMake graph and rights established. Explicit path setting alone is not actual invocation proof."
+    },
+    "dependency_requirements": [
+      "Exact licensed Windows toolchain edition/host entitlement, OS/SDK identity and applicable tool licence notices; complete Clang resource headers/compiler-rt and tool DLL closure, CMake modules, Ninja, Git and approved build shell, MSVC/SDK include/lib/support tool and DLL closure. No use of unreviewed vcvarsall expansion or inherited PATH.",
+      "cmake/build-info.cmake c7005950c5612d1d93ca728386b10806b0043106 discovers and executes Git rev-parse and rev-list; include Git in exact tool input graph or separately review source/version handling. No fake revision or silent shallow count equivalence.",
+      "tools/ui/CMakeLists.txt 208b46a5c15a43211a4fb26404b10a326199ed75 and tools/ui/embed.cpp 914d51fa1d8c2add618b5d2f1ab5e0b86e1e020c: embed helper still built/invoked, cross-compiling branch discovers host compiler unless pinned. Preserve fresh empty UI dist, npm/HF/gzip disabled, validate actual helper command, source/output and licence. Build-only future authority must distinguish build helper and configure probes from runtime/model launch.",
+      "tools/server/CMakeLists.txt 280bd9e19dca30e48073d3071c421695a4cbff4c and tools/mtmd/CMakeLists.txt 4675fb9a97b6a91399724400276a352a927e268b: server-context, llama-server-impl, llama-common, mtmd, llama-ui, cpp-httplib, threads, ggml/llama; require complete resolved target, generated files, header, actual link/import graph. Static backend does not eliminate CRT or OS DLLs.",
+      "Preserve 61 settings and conditional rules; explicit Release CRT unresolved. Verify actual ABI, CRT selection and no debug_nonredist, OpenMP, RPC, modular backend, unintended ISA or network acquisition. No missing or ignored required settings."
+    ],
+    "licensing": {
+      "status": "PARTIAL_NOT_ADMITTED",
+      "source_notices": [
+        {
+          "path": "LICENSE",
+          "blob": "e7dca554bcb802f98408383a864404e3aa4eacca",
+          "licence": "MIT"
+        },
+        {
+          "path": "vendor/cpp-httplib/LICENSE",
+          "blob": "3e5ed359a2bb16f52c383745c25f14bb7a81c9e4",
+          "licence": "MIT"
+        },
+        {
+          "path": "licenses/LICENSE-jsonhpp",
+          "blob": "b5a10275c1cdff6d2d1b4d84f51922d42499dec5",
+          "licence": "MIT"
+        }
+      ],
+      "rule": "Root MIT and these texts do not clear the complete linked graph. Preserve copyright and permission text, identify additional vendored/embedded notices and exact LLVM/compiler-rt, CMake/Ninja, Windows SDK and Microsoft CRT terms. Separate build use, evaluation and redistribution. Existing archive remains NO-GO for redistribution.",
+      "references": [
+        "https://www.microsoft.com/licensing/guidance/Visual-Studio",
+        "https://visualstudio.microsoft.com/license-terms/vs2026-ga-pro-enterprise/",
+        "https://visualstudio.microsoft.com/license-terms/vs2026-ga-diagnostic-buildtools/",
+        "https://visualstudio.microsoft.com/license-terms/vs2026-ga-visualcpp-v14-redist-runtime/",
+        "https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution",
+        "https://docs.github.com/en/actions/concepts/billing-and-usage"
+      ],
+      "disposition": "Microsoft guidance describes conditional Build Tools use for merely compiling OSI dependencies and excludes developing/testing the dependency itself. This patched runtime and observed Enterprise installation do not establish applicability. Provider preinstallation and R0 compute are not entitlement evidence. Exact licence applicable to actual route required; no purchase, account change or assumed subscription."
+    },
+    "overlay": {
+      "status": "EXACT_CANDIDATE_BOUND_NOT_ADOPTED_OR_APPLIED",
+      "patch": {
+        "path": "docs/P4_DLA_B10344_STATIC_BACKEND_HARDENING.PROPOSED.patch",
+        "blob_sha": "ba7f75534a450071fb4f7398fac7721375878690"
+      },
+      "rule": "Verify base object identities and exact expected postimages from existing two-file patch, no other source diff; retain original dynamic-enabled branch, static registry and fail-closed loading. Separate explicit adoption and actual apply/compile/negative control evidence required."
+    },
+    "offline_boundary": {
+      "status": "NOT_ESTABLISHED",
+      "requirements": [
+        "Separate explicitly approved source acquisition/staging from configure/build; no credentials, owner data, package managers, fetch, cache or UI download in build interval.",
+        "Keep existing disconnected flags as defence in depth, not enforcement. Require existing admissible independent network-denial mechanism covering actual build process tree and children, fail-closed evidence and positive settlement; provider infrastructure connectivity distinguished from build scope.",
+        "Do not modify Windows firewall, registry, host security, networking, add collector or claim G2 evidence-method change; no credible current hosted mechanism established. If no eligible existing isolation route, stop."
+      ]
+    },
+    "custody": {
+      "status": "HELD",
+      "requirements": [
+        "No binary in public Git, public logs, release, cache or paid storage; no base64 log transfer. Future receipt-only job may prove output observations but cannot preserve actual binary for later independent review. Do not call such output reusable.",
+        "Bind explicitly approved nonpublic R0 custody destination with exact maximum bytes/retention, access/redistribution rights, transfer identity and independently verify actual bytes before admission. If unavailable, eligible already-licensed isolated owner-controlled build environment with local custody is candidate only; no owner device access, installation or new profile permitted by this grant.",
+        "No build until route can actually retain exact output; no self-generated expected inventory or automatic evaluation."
+      ]
+    },
+    "next_gate": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement.",
+    "route_resolution": {
+      "status": "HOSTED_NO_GO_ON_AVAILABLE_EVIDENCE_LOCAL_CONDITIONAL",
+      "hosted": {
+        "licensing": "NOT_ADMITTED: Microsoft general licensing guidance and product terms do not establish applicable entitlement to the actual Enterprise hosted install for this patched dependency. Community availability is not Enterprise entitlement.",
+        "offline": "NOT_ESTABLISHED: standard Windows runner connected; native workflow container support Linux only, nested virtualisation experimental/unsupported, no admitted existing disconnected child VM. No security changes or new collector.",
+        "custody": "PUBLIC_ARTIFACTS_NO_GO: signed-in repo readers can download; private repository included quota possible but actual destination, remaining allowance, hard spending cap, transfer authority, rights and isolation not established. No new repo or upload.",
+        "cost": "Standard public compute free; private allowance and storage account-specific, larger runners/custom images charged. No account access/settings changes or expenditure."
+      },
+      "local": {
+        "status": "CONDITIONAL_EXISTING_ONLY",
+        "candidate": "Already licensed, disposable Windows x64 VM with compatible installed toolchain, external hypervisor-enforced no network for build interval, pre-staged exact approved inputs, private local disk custody. Community 2026 can be a no-cost licensing candidate for eligible individual developers, exact EULA and actual installed edition/host/use rights must be verified. No new toolchain substitution, installation or VM creation authorised.",
+        "requirements": [
+          "Owner confirms existing eligible licensed Windows x64 VM or isolated build machine with compatible installed toolchain and licence category (no secrets).",
+          "Existing independent isolation mechanism, enforceable offline for full build process tree and verifiable positive settlement; not merely CMake offline flags.",
+          "Private existing local output directory/custody with no owner projects exposed, bounded size, retention and independent output verification; no public upload or paid storage.",
+          "Exact source and tool closure, overlay approval, build bounds and separate acquisition/execution authority remain required."
+        ]
+      },
+      "evidence": [
+        "https://www.microsoft.com/licensing/guidance/Visual-Studio",
+        "https://visualstudio.microsoft.com/license-terms/vs2026-ga-community/",
+        "https://docs.github.com/en/actions/concepts/runners/github-hosted-runners",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts",
+        "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+        "https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file"
+      ],
+      "next": "Ask owner one finite existence question: is an already available licensed isolated Windows x64 build VM with compatible installed tools, enforceable offline boundary and private local storage available? If yes, obtain non-sensitive existing evidence and review exact route; if no/unknown, park this build route and obtain explicit owner decision on whether to prepare an alternative without weakening requirements. Do not repeat preflight, run, acquire, install, or assume entitlement."
+    }
+  }
+}

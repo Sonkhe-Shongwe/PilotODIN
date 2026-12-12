@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+  "base_commit": "59e432ba7c819b850539a222a56cad4d36f45b0e",
+  "script": {
+    "path": "tools/wsl_pillow_native_serial.py",
+    "blob_sha": "b6cb56a6321b5877aa2bfe647a2f1413fb6457ed"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "37347793a5220408e88aaa7b7dd47ddd4fb93348",
+    "anchor": "2-december-2026--owner-approves-one-serial-native-build-continuation"
+  },
+  "previous_result": {
+    "path": "docs/WSL_V21_PILLOW_NATIVE_DIAGNOSTIC_RESULT_2026-12-02.json",
+    "blob_sha": "4340bb731036197d04ecbf0b9256c0c2c14ced2a"
+  },
+  "scope": "One fresh owner-invoked nonroot serial continuation of remaining 29 exact native entries; retain all 11 completed package versions/features and installed file content except specifically authorised Meson helper argument addition, preserve prior journal and compiler logs in separate private snapshot, verify 32 original database update hashes and 11 existing archive bodies by pinned SHA512 and sizes, verify original registry/tool/manifest/triplet/recipe identities. Exact dry-run remaining set, no rebuild/removal; local installed helper original blob 0351f271a4d5f78c6f21aeea3eed72785ecbaaed -> 3789069b71dd7a95990befe89bbe98bc3cbaba96 (Ninja -j1), vcpkg concurrency 1 and CMAKE_BUILD_PARALLEL_LEVEL=1, no optimization/features/version changes. Existing private workspace reused for absolute build paths, separate continuation journal; only remaining pinned recipe acquisition, no intentional verified-cache reacquisition. Native graph postcheck 40/40 and original file witness/cache comparison, notice inventory before Pillow wheel. 7200-second fresh batch cap including 180s dry-run, 12 GiB initial/8 GiB operating free-space floor, 64 MiB command log cap, no independent transport-byte cap or network sandbox; standard vcpkg tool selection, no new OS/system Python/Windows/WSL configuration changes, sudo, hosted, model/native product, application install, redistribution, promotion or acceptance. No blind replay.",
+  "verification": {
+    "generated_serial_plan_controls": {
+      "passed": 6,
+      "total": 6,
+      "scope": "Container reproduction of exact serial_plan function with generated 29-entry graph: accept exact graph; reject completed rebuild entry, missing, duplicate, explicit rebuild and removal."
+    },
+    "full_worker": "STATIC_REVIEW_ONLY; owner syntax and runtime pending",
+    "helper": {
+      "original": "0351f271a4d5f78c6f21aeea3eed72785ecbaaed",
+      "patched": "3789069b71dd7a95990befe89bbe98bc3cbaba96",
+      "review": "One argument addition; original installed helper backed up before mutation; original registry unchanged. Installed vcpkg helper ABI metadata remains original; local adaptation recorded separately, not hosted-equivalent."
+    },
+    "limitations": "Hash rechecks are not independent egress enforcement or proof of no repeated request. Original cache archives hashed against pinned recipe hashes before and after; extracted tools reused under existing private custody. Scope of snapshot is fixed original transaction journals, installed listfiles, top-level build logs and HarfBuzz Meson logs; not a full filesystem snapshot. Vcpkg may consolidate original status journal; preserve exact 32 records separately. Serial compilation reduces likely memory pressure, not a guaranteed fix."
+  },
+  "official_credit": 0,
+  "source_credit": 0
+}

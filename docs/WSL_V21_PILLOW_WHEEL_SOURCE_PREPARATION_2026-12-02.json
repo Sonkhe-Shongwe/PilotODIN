@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-SOURCE-PREPARATION-20261202",
+  "status": "HELD_SOURCE_ONLY_MACRO_LICENCE_AND_RUNNER_BINDING_PENDING",
+  "parent": "3a15ec7fd09b94ac9bcffef13490ceff60442398",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_preparation.py",
+    "blob_sha": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0"
+  },
+  "authority": "Routine scoped source preparation only; existing consolidated WSL authority does not waive applicable licence or local execution binding.",
+  "inputs": {
+    "native_notice_receipt": {
+      "path": "docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json",
+      "blob_sha": "9a85cca099f41b07d869879d22f2f47f12126397"
+    },
+    "hosted_harness_commit": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "hosted_build_blob": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+    "hosted_binding_blob": "2a2c8627fe06bca8d7990bfb8095b37af0699dc8",
+    "pillow_setup_blob": "c65b2caf12a367a7bd49c2d3f12427b9fc2fbca6",
+    "pillow_pyproject_blob": "d978f394324f634099f3eaf68947d250308b45a2",
+    "manifest_blob": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+    "disposition_blob": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+    "lock_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4"
+  },
+  "implemented": [
+    "Pinned native status and original parser reuse",
+    "Read-only include/lib projection inventory with macro and escaping-link refusal",
+    "Clean build environment, original required features, vendor raqm, serial concurrency and exact auditwheel target",
+    "Original target notice order/hash checks, repaired wheel identity/metadata/notice/Brotli membership and macro member refusal",
+    "Exact original Pillow hash-only lock substitution; CLI explicitly held"
+  ],
+  "licence": {
+    "status": "NOT_CLEARED",
+    "findings": "vcpkg manifest licence null; exact upstream macro archive evidence retained; independent searches corroborate submodule provenance but do not identify explicit terms for two macros. The pinned Pillow setup uses setuptools/pybind11, compiled XCB header and library, not the xcb-util autoconf macros as build inputs. A separate include/lib projection and wheel member checks are proposed to exclude the macro files, not a licence waiver or proof of absence of generated derivative code. Preserve full private native tree; no redistribution.",
+    "sources": [
+      "https://vcpkg.io/en/package/xcb-util-m4.html",
+      "https://freedesktop-sdk.gitlab.io/documentation/reference/api-reference/fdsdk/elements/components/xcb-util.html",
+      "https://sources.debian.org/src/xcb-util/0.4.0-1/debian/copyright",
+      "https://miroslav.suchy.cz/fedora/spdx-reports/xcb-util-xrm.html"
+    ]
+  },
+  "remaining": [
+    "Resolve applicable macro licence / scope disposition, including potential existing generated code; no blanket MIT inference.",
+    "Implement and verify exact private materializer, source checkout copy, builder identity, original native input and notice revalidation, bounded runner/journal and lock/manifest verification using original pure predicates.",
+    "Run isolated wheel build/repair only after applicable authority/binding; verify actual runtime features, loaded Brotli version/FreeType, offline application graph with existing verifier. No native recompilation."
+  ],
+  "verification": "Static source preparation only. No Python execution, fixture tests, owner-local inspection, source wheel build, installation, hosted run or runtime feature witness. State validator independent of source correctness.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

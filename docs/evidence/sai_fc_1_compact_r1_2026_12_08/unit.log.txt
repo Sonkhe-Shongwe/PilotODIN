@@ -1,0 +1,16 @@
+test_01_ordered_cards (__main__.Checks.test_01_ordered_cards) ... ok
+test_02_invalid_cards (__main__.Checks.test_02_invalid_cards) ... ok
+test_03_lossless_and_no_mutation (__main__.Checks.test_03_lossless_and_no_mutation) ... ok
+test_04_preserve_prior (__main__.Checks.test_04_preserve_prior) ... ok
+test_05_same_profile_and_schema (__main__.Checks.test_05_same_profile_and_schema) ... ok
+test_06_no_truncation (__main__.Checks.test_06_no_truncation) ... ok
+test_07_host_refusal (__main__.Checks.test_07_host_refusal) ... ok
+test_08_incomplete_context (__main__.Checks.test_08_incomplete_context) ... ok
+test_09_detect_loss (__main__.Checks.test_09_detect_loss) ... ok
+test_10_guard_after_s1 (__main__.Checks.test_10_guard_after_s1) ... ok
+test_11_guard_pass_raw_unchanged (__main__.Checks.test_11_guard_pass_raw_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK

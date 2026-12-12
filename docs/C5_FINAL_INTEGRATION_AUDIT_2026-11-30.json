@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "operation": "C5-FINAL-INTEGRATION-VERIFICATION-20261130",
+  "owner_decision": "I approve final integrated-source verification and promotion of C5 candidate 37bb934ae3d4, followed by formal C5 closure only when all eight original criteria are satisfied. Reuse existing qualifying evidence wherever applicable. Preserve all security guards, original data and unpublished work. Require separate approval for any necessary additional CI execution. No phase advancement or release.",
+  "live_head": "cbfd79991ee6c4575370fcf856f7c938123bedf7",
+  "candidate": {
+    "commit": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6"
+  },
+  "tested_pair": {
+    "commit": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+    "receipt": {
+      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+    }
+  },
+  "preparation_receipt": {
+    "path": "docs/C5_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
+    "blob_sha": "9aca5a1b8597e217e9d55a997c45d768b0abdde1"
+  },
+  "verification": {
+    "method": "Connector-side exact tree, blob, mode and size verification; no product or test execution",
+    "planned_candidate_paths": 89,
+    "modified": 55,
+    "added": 34,
+    "deleted": 0,
+    "workflows_unchanged": true,
+    "profiles_blocked": 4,
+    "manifest_pins": [
+      {
+        "path": "backend/requirements.txt",
+        "expected": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+        "actual": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+        "expected_bytes": 184,
+        "actual_bytes": 184
+      },
+      {
+        "path": "backend/requirements-test.txt",
+        "expected": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+        "actual": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+        "expected_bytes": 157,
+        "actual_bytes": 157
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "expected": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "actual": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "expected_bytes": 48651,
+        "actual_bytes": 48651
+      },
+      {
+        "path": "frontend/package.json",
+        "expected": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+        "actual": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+        "expected_bytes": 851,
+        "actual_bytes": 851
+      },
+      {
+        "path": "frontend/src-tauri/Cargo.lock",
+        "expected": "f635ba1f8257266c242429e2b44ae94b039329b9",
+        "actual": "f635ba1f8257266c242429e2b44ae94b039329b9",
+        "expected_bytes": 117650,
+        "actual_bytes": 117650
+      },
+      {
+        "path": "frontend/src-tauri/Cargo.toml",
+        "expected": "e18d6854da5d48022766103b4e2ada4b036dd0ba",
+        "actual": "e18d6854da5d48022766103b4e2ada4b036dd0ba",
+        "expected_bytes": 1066,
+        "actual_bytes": 1066
+      },
+      {
+        "path": "third_party/tauri-plugin-shell-2.6.0/UPSTREAM.json",
+        "expected": "2446ade2b58a21753a3b0ac96d0086103c09b5bc",
+        "actual": "2446ade2b58a21753a3b0ac96d0086103c09b5bc",
+        "expected_bytes": 3719,
+        "actual_bytes": 3719
+      }
+    ],
+    "reviewed_lock_pins": [
+      {
+        "path": "backend/locks/windows-x64-cp311-production-build.txt",
+        "expected": "c28770c27a8e4add9037c1aeab20044880c4eaef",
+        "actual": "c28770c27a8e4add9037c1aeab20044880c4eaef",
+        "expected_bytes": 4665,
+        "actual_bytes": 4665
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "expected": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "actual": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "expected_bytes": 5268,
+        "actual_bytes": 5268
+      },
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "expected": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "actual": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "expected_bytes": 5266,
+        "actual_bytes": 5266
+      }
+    ],
+    "guard_identity": [
+      {
+        "path": "tests/test_c5_build_input_preflight.py",
+        "blob": "2348471d93b889463bae54164b4210a304e80bc1",
+        "identical_to_tested": true
+      },
+      {
+        "path": "tools/build_input_preflight.py",
+        "blob": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "identical_to_tested": true
+      },
+      {
+        "path": "contracts/build_input_policy_v1.json",
+        "blob": "4199163f024864b4507c9f04133e7b08751bdefe",
+        "identical_to_tested": true
+      },
+      {
+        "path": "desktop/Build_Python_Sidecar.ps1",
+        "blob": "de8e804ac6ef56f7c26341847990d8e13d046ba4",
+        "identical_to_tested": true
+      },
+      {
+        "path": "desktop/Stage_Pinned_Offline_AI.ps1",
+        "blob": "c2120f0da33bf2501a4dd39e923496ac33ed81c6",
+        "identical_to_tested": true
+      },
+      {
+        "path": "desktop/Stage_Bundled_Inference.ps1",
+        "blob": "21e744d66aa6ffb4eb7b9f813fd889143225edda",
+        "identical_to_tested": true
+      },
+      {
+        "path": "desktop/Build_Windows_Installer.ps1",
+        "blob": "8c93b2f818059c7b7f7ca89cfb1f031c4ad3f10d",
+        "identical_to_tested": true
+      },
+      {
+        "path": "desktop/Verify_Installed_PilotODIN.ps1",
+        "blob": "0c255e13f88bbf93f3310d228721aa8e1f9ad776",
+        "identical_to_tested": true
+      },
+      {
+        "path": "tools/Verify_A4_Native_Windows.ps1",
+        "blob": "3916b8198899a0c9e496715f6b0d9e1ca18ce000",
+        "identical_to_tested": true
+      },
+      {
+        "path": "tools/Verify_P2_Native_Export_Local.ps1",
+        "blob": "12942bbae4bacba64cc6a139d8de680f509d8491",
+        "identical_to_tested": true
+      },
+      {
+        "path": "frontend/scripts/p4-isolated-native-dev.mjs",
+        "blob": "42aaaab295450633782ddebb3e0247e7d5908e8b",
+        "identical_to_tested": true
+      },
+      {
+        "path": "Run_PilotODIN_P2_Native_Export.bat",
+        "blob": "bd71c75eda474fa82595c10604b8c1f8348eec9d",
+        "identical_to_tested": true
+      }
+    ],
+    "non_documentation_non_workflow_delta_from_tested": [
+      {
+        "path": "backend/main.py",
+        "tested_blob": "f89886651fc6d1c48e7e20d9c1353a50e90d1589",
+        "candidate_blob": "910a00f927c24d8a75c8d57100997c9beb1fd2f9"
+      },
+      {
+        "path": "backend/maintenance_backup.py",
+        "tested_blob": "f63e18f83eb0d2701734ea2ce4b2deff2a7a42b4",
+        "candidate_blob": "362fbf7cf9f6ace1660e85360a9a3d6744774bb9"
+      },
+      {
+        "path": "backend/project_delete_impact.py",
+        "tested_blob": "e6d9574cf9b45b7bc94c8b3269ed46e22f9bb0a6",
+        "candidate_blob": "dfb0c88b9371389b89eacdecf92dc2f0e9976eb4"
+      },
+      {
+        "path": "backend/project_deletion.py",
+        "tested_blob": null,
+        "candidate_blob": "3237a1fd0b41a4bed04c3d58ee23d83c43685ee3"
+      },
+      {
+        "path": "dev.py",
+        "tested_blob": null,
+        "candidate_blob": "34d384a61f1a8ba785a94d1eb8965f3db431e126"
+      },
+      {
+        "path": "frontend/e2e/p1-real-http-project-management.spec.ts",
+        "tested_blob": "36d961e40f1f38d2351aa03feb1bb31d57e410b4",
+        "candidate_blob": "18d733e7a9ebc16f77510df385cf2532a204b630"
+      },
+      {
+        "path": "frontend/src/ProjectManager.tsx",
+        "tested_blob": "459870c16e84b1a694971d5d19dab05dd0603c4f",
+        "candidate_blob": "34bd34063e0af6bd50112c8933252b33820a19fb"
+      },
+      {
+        "path": "frontend/src/UnifiedShell.tsx",
+        "tested_blob": "ee312f1b95c41bd0b6659bf6dda87d4824e3527b",
+        "candidate_blob": "73766da6f829e8242b3299e9b4d21ea98d212881"
+      },
+      {
+        "path": "frontend/src/project-manager.css",
+        "tested_blob": "2cf968928f5f88fa46bb24b6a6d6711d473570af",
+        "candidate_blob": "f22834abf180136e7886081d27e65e7396e047b8"
+      },
+      {
+        "path": "frontend/tests/project-manager.test.cjs",
+        "tested_blob": "e2b75522994656ab81ed35e83f8426e8b8ced2bd",
+        "candidate_blob": "5d70731a656301f0b4a51b0b342585be36082892"
+      },
+      {
+        "path": "tests/test_p1_project_lifecycle.py",
+        "tested_blob": "85c1357ac29b3246b950f258cd893e8b0cb06792",
+        "candidate_blob": "a7e08145f8662057a4a6430976beee0e70835ab0"
+      },
+      {
+        "path": "tools/c5_final_inputs.py",
+        "tested_blob": null,
+        "candidate_blob": "14511e34074e7f9df69fa473101b87173da48cda"
+      },
+      {
+        "path": "tools/c5_frontend_postbuild.py",
+        "tested_blob": null,
+        "candidate_blob": "6c970f5e8b7b9ad2a279573bd3886f321b9c5fce"
+      },
+      {
+        "path": "tools/c5_local_final_regression.py",
+        "tested_blob": null,
+        "candidate_blob": "b8e688e09a806604b253e1c1d5245f503bb3ab3d"
+      },
+      {
+        "path": "tools/c5_local_font.py",
+        "tested_blob": null,
+        "candidate_blob": "62a189f39a3965b8724407462f1a90c3248fe6ed"
+      },
+      {
+        "path": "tools/c5_local_frontend.py",
+        "tested_blob": null,
+        "candidate_blob": "36930ccc5924aaf4f5fc63cdd2c777c1356aee47"
+      },
+      {
+        "path": "tools/c5_local_stage_a.py",
+        "tested_blob": null,
+        "candidate_blob": "7c4478584967970acf3761c1d2a4e7af00adf87b"
+      },
+      {
+        "path": "tools/c5_local_stage_b.py",
+        "tested_blob": null,
+        "candidate_blob": "0936922325b1f9454474e558ac44cbc41b9510d4"
+      }
+    ]
+  },
+  "checklist": {
+    "retained_scoped_rows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "row_8": "OPEN: exact matched receipts qualify at original source; combined product source includes unexecuted application changes. C-D08 requires exact positive/negative source regression and original data protection; original row 8 requires final source guard/regression reconciliation. Static pin checks do not prove new middleware/routes/shared frontend work correctly."
+  },
+  "material_gap": {
+    "existing_project_deletion_receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "3f47fd54feda298f35b2d1d4785cd0a7c1a4930f",
+      "anchor": "29-november--owner-directed-integration-into-the-existing-live-dev-branch",
+      "start_line": 1874,
+      "end_line": 1876
+    },
+    "existing_ux_receipt": {
+      "path": "docs/ENGINEERING_DECISIONS_CURRENT.md",
+      "blob_sha": "a772b0a3515c2da73d26e9c5c210dd8ecb19819d",
+      "anchor": "29-november--compact-project-management-and-deletion-ux",
+      "start_line": 1878,
+      "end_line": 1880
+    },
+    "observed_status": "SOURCE_PUBLISHED_CORE_FIXTURE_PASS_FULL_APP_UNVERIFIED",
+    "ux_build": "NOT_EXECUTED",
+    "ux_browser": "NOT_EXECUTED",
+    "affected": "backend/main.py combines new version-fenced routes with app-wide ExclusiveDeletion middleware and recovery; project deletion API and generated lifecycle fixture are changed; ProjectManager and UnifiedShell are changed, including global routing and selection. Existing full-app evidence not at combined source.",
+    "minimum_verification": "Run only affected integrated-source checks on exact combined candidate using reviewed compatible dependencies, generated data and existing guard/lock scope. Existing tests/test_p1_project_lifecycle.py (including single/bulk deletion, stale and cancel refusal and preservation), tests/test_c4_cloud_intent.py, tests/test_explore_linked_filters.py, tests/test_p4_r03_verified_answers.py, frontend/tests/project-manager.test.cjs, frontend/tests/desktop-ai-boundaries.test.cjs, frontend/tests/linked-analytics-filters.test.cjs, TypeScript and Vite build, original real HTTP P1 project management suite plus affected P4 review/assistant journey. Recheck existing final build guards with tests/test_c5_build_input_preflight.py. No full Stage A/B, unrelated suites, production/native/installer/model or owner-data execution. Separate exact execution approval and reviewed bound activation required if using CI; owner-invoked isolated local checks only within existing authorised scope and not a silent hosted substitute. No claim these selectors executed or that a CI job has been prepared."
+  },
+  "remaining_allocation": {
+    "D": "Actual native sidecar/freezer, Rust/MSVC/SDK/linker/redist, runtime/model/server/DLL and WebView2 as consumed; original native storage/egress/resources/lifecycle/8GB/G2 and physical gates remain",
+    "P8": "Release-only installer/bundler/NSIS/WebView2 payload, distribution-wide licensing/SBOM/notices, exact release manifest and clean installation/release acceptance"
+  },
+  "promotion": "HELD_PENDING_QUALIFYING_INTEGRATED_APPLICATION_EVIDENCE",
+  "new_ci_runs": 0,
+  "score_changed": false,
+  "phase_advanced": false
+}

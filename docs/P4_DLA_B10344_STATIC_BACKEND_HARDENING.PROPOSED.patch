@@ -1,0 +1,135 @@
+diff --git a/ggml/src/ggml-backend-reg.cpp b/ggml/src/ggml-backend-reg.cpp
+index e5959467071d583131ecebe462a9b4155cc04f2c..5a9b790737e3d1cd91efda718690e97e5f417852 100644
+--- a/ggml/src/ggml-backend-reg.cpp
++++ b/ggml/src/ggml-backend-reg.cpp
+@@ -217,7 +217,8 @@
+         devices.push_back(device);
+     }
+ 
+-    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
++#ifdef GGML_BACKEND_DL
++    ggml_backend_reg_t load_backend(const fs::path & path, bool silent) {
+         dl_handle_ptr handle { dl_load_library(path) };
+         if (!handle) {
+             if (!silent) {
+@@ -285,9 +286,10 @@
+             devices.end());
+ 
+         // remove backend
+-        backends.erase(it);
+-    }
+-};
++        backends.erase(it);
++    }
++#endif // GGML_BACKEND_DL
++};
+ 
+ static ggml_backend_registry & get_reg() {
+     static ggml_backend_registry reg;
+@@ -390,15 +392,25 @@
+ }
+ 
+ // Dynamic loading
+-ggml_backend_reg_t ggml_backend_load(const char * path) {
+-    return get_reg().load_backend(path, false);
+-}
+-
+-void ggml_backend_unload(ggml_backend_reg_t reg) {
+-    get_reg().unload_backend(reg, true);
+-}
+-
+-static fs::path get_executable_path() {
++ggml_backend_reg_t ggml_backend_load(const char * path) {
++#ifdef GGML_BACKEND_DL
++    return get_reg().load_backend(path, false);
++#else
++    (void) path;
++    return nullptr;
++#endif
++}
++
++void ggml_backend_unload(ggml_backend_reg_t reg) {
++#ifdef GGML_BACKEND_DL
++    get_reg().unload_backend(reg, true);
++#else
++    (void) reg;
++#endif
++}
++
++#ifdef GGML_BACKEND_DL
++static fs::path get_executable_path() {
+ #if defined(__APPLE__)
+     // get executable path
+     std::vector<char> path;
+@@ -556,15 +568,17 @@
+         return nullptr;
+     }
+ 
+-    return get_reg().load_backend(best_path, silent);
+-}
+-
+-void ggml_backend_load_all() {
++    return get_reg().load_backend(best_path, silent);
++}
++#endif // GGML_BACKEND_DL
++
++void ggml_backend_load_all() {
+     ggml_backend_load_all_from_path(nullptr);
+ }
+ 
+-void ggml_backend_load_all_from_path(const char * dir_path) {
+-#ifdef NDEBUG
++void ggml_backend_load_all_from_path(const char * dir_path) {
++#ifdef GGML_BACKEND_DL
++#ifdef NDEBUG
+     bool silent = true;
+ #else
+     bool silent = false;
+@@ -587,7 +601,12 @@
+     ggml_backend_load_best("cpu", silent, dir_path);
+     // check the environment variable GGML_BACKEND_PATH to load an out-of-tree backend
+     const char * backend_path = std::getenv("GGML_BACKEND_PATH");
+-    if (backend_path) {
+-        ggml_backend_load(backend_path);
+-    }
+-}
++    if (backend_path) {
++        ggml_backend_load(backend_path);
++    }
++#else
++    // Static registry only: never enumerate directories or consult backend paths.
++    (void) dir_path;
++    (void) get_reg();
++#endif
++}
+diff --git a/ggml/src/ggml-backend-dl.cpp b/ggml/src/ggml-backend-dl.cpp
+index a65cf009055283d8b0b583326452d66c62908aed..4e8bf4e589b47a4d857df19432de2eb50230ae7a 100644
+--- a/ggml/src/ggml-backend-dl.cpp
++++ b/ggml/src/ggml-backend-dl.cpp
+@@ -1,6 +1,25 @@
+ #include "ggml-backend-dl.h"
+ 
+-#ifdef _WIN32
++#ifndef GGML_BACKEND_DL
++
++// The controlled static build must not load a backend library even if a
++// future caller reaches these low-level helpers directly.
++dl_handle * dl_load_library(const fs::path & path) {
++    (void) path;
++    return nullptr;
++}
++
++void * dl_get_sym(dl_handle * handle, const char * name) {
++    (void) handle;
++    (void) name;
++    return nullptr;
++}
++
++const char * dl_error() {
++    return "dynamic backend loading disabled";
++}
++
++#elif defined(_WIN32)
+ 
+ dl_handle * dl_load_library(const fs::path & path) {
+     // suppress error dialogs for missing DLLs

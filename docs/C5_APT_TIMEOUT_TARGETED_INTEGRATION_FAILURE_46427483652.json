@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "operation": "C5-APT-TIMEOUT-TARGETED-INTEGRATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "156611c08f330651d2f7e1e3c57b0e571e0576f0",
+    "anchor": "30-november-2026--owner-approves-one-timeout-corrected-targeted-c5-integration-attempt"
+  },
+  "preparation": {
+    "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+    "blob_sha": "5d73ce7f9fabd3f4ac4694ffaa5b659aae826b47"
+  },
+  "issued": {
+    "path": "docs/C5_APT_TIMEOUT_TARGETED_INTEGRATION_ISSUED_2026-11-30.json",
+    "blob_sha": "8c62d054551a35bb7efa64f7a58a0651116a76a2"
+  },
+  "source": {
+    "commit": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "harness": "c5eb1122d74ff9432d279946987b4511c4414aa3",
+    "harness_tree": "d2a0b88c74eb2fed817a56d87f994758e7c3ce0a"
+  },
+  "run": {
+    "id": 46427483652,
+    "job_id": 141878099987,
+    "attempt": 1,
+    "activation": "6a229e8ea91154eacc0477bbc48a1a6ddc5ff5ce",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-11-30T13:20:59Z",
+    "completed_at": "2026-11-30T13:23:27Z",
+    "updated_at": "2026-11-30T13:23:28Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "number": 4,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 7,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 8,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "number": 9,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "observed": {
+    "markers": [
+      "2026-11-30T13:21:05.1431972Z C5_MANAGED_RUNNER_IMAGE 20261122.23.1",
+      "2026-11-30T13:21:19.2132463Z C5_PDFIUM_NOTICE_PLAN_READY",
+      "2026-11-30T13:21:19.3678827Z C5_COMMAND 30 aclocal 0 a5b47b9550be94467cc9f439ab303078bcd76bd0829da842fe24b279c3f2f9b4 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T13:21:19.3690721Z C5_APT_KEYRING /usr/share/keyrings/ubuntu-archive-keyring.gpg 0 0 0o777",
+      "2026-11-30T13:21:19.5207617Z C5_COMMAND 31 dpkg-query 0 075219863187b3e270538f9bf3e7e2506c342dc7ecb5557b97504840dc0ba718 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T13:21:19.5721549Z C5_COMMAND 32 dpkg 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T13:21:19.5724014Z C5_APT_KEYRING_PACKAGE_VERIFIED 80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+      "2026-11-30T13:22:24.1708148Z C5_COMMAND 33 apt-get 0 8ed88fe6b41b3c7ea4737d9c02f73154da17aae0e5ef161a95b5aeafb2b18b3f ab5bdaa424f02a2ba65316addc8eb79a27f1c4451b2c35fc538a087c3af70400",
+      "2026-11-30T13:22:24.1709181Z C5_APT_SIGNED_NOBLE_READY F6ECB3762474EDA9D21B7022871920D1991BC93C",
+      "2026-11-30T13:23:24.2028362Z C5_APT_FAILED apt-get download",
+      "2026-11-30T13:23:24.2045232Z ValueError: COMMAND_LIMIT",
+      "2026-11-30T13:23:24.2053246Z ValueError: OBSERVED_UNCERTAIN_PROCESS_SETTLEMENT"
+    ],
+    "stage": "PILLOW_NATIVE_PREREQUISITE_DOWNLOAD_BEFORE_SOURCE_BUILD_OR_STAGE_A",
+    "runner_image": "20261122.23.1",
+    "apt_update": "PASS_AUTHENTICATED_NOBLE_METADATA",
+    "apt_update_elapsed_approx_seconds": 64.6,
+    "apt_download": "FIRST_NASM_DOWNLOAD_NOT_COMPLETED",
+    "apt_download_elapsed_approx_seconds": 60,
+    "driver_error": "COMMAND_LIMIT",
+    "secondary_cleanup_error": "OBSERVED_UNCERTAIN_PROCESS_SETTLEMENT",
+    "diagnosis": "The timeout-corrected APT update completed with exit 0 and expected signing fingerprint. First pinned package download then hit the unchanged per-command limit at approximately 60 seconds. No package-binding receipt or exact transport error emitted. No product defect or test outcome established.",
+    "stage_a": "NOT_EXECUTED",
+    "stage_b": "NOT_EXECUTED",
+    "corrected_source_copy": "NOT_REACHED",
+    "application_regression": "NOT_EXECUTED",
+    "frontend_browser": "NOT_EXECUTED",
+    "terminal_marker_present": false,
+    "network_usage": "Approved bootstrap and APT activity observed; actual total acquisition accounting not qualified because terminal receipt absent.",
+    "cleanup": "Driver raised OBSERVED_UNCERTAIN_PROCESS_SETTLEMENT following COMMAND_LIMIT; owned scratch removal and process settlement not established. GitHub post-checkout cleanup and orphan-process cleanup completed; this does not substitute for the owned settlement witness. Terminal hosted job failure confirmed; no active job inferred from this alone."
+  },
+  "disarm": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "from_blob": "0cde8e66d664322ccea2ae9a1af5eb0b35ddb489",
+    "to_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30"
+  },
+  "disposition": "TERMINAL_FAILURE_CONSUMED_DISARMED; unresolved owned process/scratch settlement; no retries, diagnostics, replacement, promotion, phase or release; preserve all prior qualifying evidence and scores."
+}

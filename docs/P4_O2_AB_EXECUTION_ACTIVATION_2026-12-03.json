@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-AB-20261203",
+  "status": "CONSUMED_DISARMED_O2_AB_QUALIFICATION_FAILED",
+  "owner_instruction": "I approve one exact O2 matched A/B performance comparison under binding cca8642ef98eb56358ed40ae39110f265b1c2ce0, including 216 investigations, 36 fallback preflight calls, the 2700-second controller cap and the proposed screening rules. Preserve all security, licensing, resource and data protections. Maintain R0. No automatic replay, promotion or phase advancement.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "acaf25e6d94ffdfb30257199274b83b42eaddf1e",
+    "anchor": "3-december-2026--owner-approves-one-exact-o2-matched-ab-performance-comparison"
+  },
+  "binding": {
+    "path": "docs/P4_O2_AB_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "cca8642ef98eb56358ed40ae39110f265b1c2ce0"
+  },
+  "held_controller": {
+    "path": "tools/o2_ab_held_controller.py",
+    "blob_sha": "da35e260e291d44ea3902d2e20e144ed9c27935b"
+  },
+  "worker": {
+    "path": "tools/o2_ab_held_worker.py",
+    "blob_sha": "fa476cb920ec1a61a431e458fc27b90c87a0c487"
+  },
+  "fallback_worker": {
+    "path": "tools/o2_ab_held_fallback.py",
+    "blob_sha": "43e5fdcea0d654e5a4f0bcf09bdee47ed23b1bde"
+  },
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "validation_receipt": {
+    "path": "docs/P4_O2_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "f4f795328816f4db216a581b33804d2b657d8002"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "candidate_tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "attempt": 1,
+  "max_runs": 216,
+  "fallback_calls": 36,
+  "max_seconds": 2700,
+  "screening_rules": {
+    "status": "PROPOSED_FOR_EXACT_EXECUTION_APPROVAL_NOT_EXISTING_OFFICIAL_ACCEPTANCE",
+    "mandatory": "Full 216 investigations and 36 fallback calls, all source/admission/preservation/independent fact and evidence parity, no refusal or missing receipt. No automatic acceptance if incomplete or uncertain.",
+    "primary": "Three 100000x50 cells: geometric mean of B/A median latency ratios <=0.85 (at least 15% reduction) and each B median <= A median. All 18 B medians <=1.10*A median; report largest measured maxima separately and investigate material tail deterioration rather than claiming SLA.",
+    "fallback": "Each B median <= A median + max(0.10*A median, 2ms); report all maxima, no broad fallback claim.",
+    "memory": "For each paired cell sampled peak and cumulative profile RSS separately, B <= A + max(0.10*A, 5 MiB). Preserve counter discrepancies rather than reconcile artificially. Material headroom/thermal/load or timing anomalies render interpretation inconclusive. 30% latency/20% RSS aspirations remain separate, report actual achievement, not mandatory new official thresholds.",
+    "disposition": "Qualify scoped O2 performance only if evidence and proposed gates hold. Otherwise preserve outcome and recommend hold/defer/reject or separate targeted review; no automatic replay, threshold relaxation, promotion, O3/O4 or O5 closure. Further owner decision required. These thresholds are proposed engineering screening rules, not a statistical guarantee."
+  },
+  "source_fetch": "NOT_AUTHORISED_IF_MISSING_STOP",
+  "reservations": {
+    "windows": "PilotODIN-DevBridge-v2/o2-ab-invocation-20261203",
+    "wsl_launch": "PilotODIN-DevBridge-v2/o2-ab-launch-20261203",
+    "wsl_batch": "PilotODIN-DevBridge-v2/o2-ab-20261203"
+  },
+  "no_replay": true,
+  "no_promotion": true,
+  "no_phase_advance": true,
+  "additional_expenditure_target_zar": 0,
+  "historical_issued_head": "a1698ee2afcb80ea3272cce7e0382fd9773062ea",
+  "result": {
+    "path": "docs/P4_O2_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "bf562b988cc0ed71671888c2386f58d457f2fbe1"
+  }
+}

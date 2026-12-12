@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-READINESS-20261202",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "observed_branch_head": "b0bbb6f2c0928959071459dea0774a1d10e69eef",
+  "worker": {
+    "path": "tools/wsl_pillow_wheel_readiness.py",
+    "blob_sha": "4cc32bf577bf2eae668b73a5b4713c2c6b78d095"
+  },
+  "results": {
+    "disk_floor": {
+      "status": "PASS",
+      "result": {
+        "free_gib": 950.92
+      }
+    },
+    "source_checkout": {
+      "status": "PASS",
+      "result": {
+        "commit": "35a4496add72b26df649238d84a5be55a0b264ef",
+        "tracked_entries": 1819,
+        "tree_listing_sha256": "5a056f06c1c276c33e0bfc1fb502209c83ab738f03f71cbd6c690b331948cafc"
+      }
+    },
+    "native_graph": {
+      "status": "PASS",
+      "result": {
+        "packages": 40,
+        "status_sha256": "5be6e1e3bde13e619e5646ac18ac061b2588466a610013f7127f014c67ab0c7a"
+      }
+    },
+    "native_projection": {
+      "status": "PASS",
+      "result": {
+        "entries": 740,
+        "plan_sha256": "2d46bd091436122b85ed1ea8c4d1b4e2b513eeda907a685058c16484c6709f94",
+        "pkgconfig_files": 97,
+        "absolute_original_prefix_references": [],
+        "macro_files_selected": 0
+      }
+    },
+    "builder_inputs": {
+      "status": "PASS",
+      "result": {
+        "archive_bodies": 7,
+        "installed_metadata": 7,
+        "builder_code_executed": false,
+        "installed_file_integrity": "NOT_FULLY_VERIFIED"
+      }
+    },
+    "original_application_admission": {
+      "status": "PASS",
+      "result": {
+        "verified_archives": 49,
+        "original_lock_blob": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "application_rows": 49,
+        "pillow": "HELD_SOURCE_BUILD"
+      }
+    },
+    "historical_macro_scope": {
+      "status": "PASS",
+      "result": {
+        "libxcb": {
+          "source_candidates": 1,
+          "files": [
+            {
+              "file": "configure.ac",
+              "sha256": "02f1662808bd305a3488f22ec20daa6b44464600dab4d9677a527ca8cd9baea0",
+              "markers": {}
+            },
+            {
+              "file": "aclocal.m4",
+              "sha256": "2efe42bf92a03a7476b1913836e71447c3d254f0013bfcd92ecd1a6e8553556b",
+              "markers": {
+                "for m4 that supports -I option": 1
+              }
+            },
+            {
+              "file": "configure",
+              "sha256": "4622f2f1a9552d535db884c0026d9a0706d1448c5aa639473255a20b410b8289",
+              "markers": {}
+            },
+            {
+              "file": "m4/libtool.m4",
+              "sha256": "38a99c1d5072c1e0e1f45da415d39143d529b1052b73a60477e1bd6badf7e99f",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltoptions.m4",
+              "sha256": "f3d4ed0426501308028dd7690cf343cb280479d637a2ebee6c289ec2e708df3b",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltsugar.m4",
+              "sha256": "0896f153a5a40546566028a4272642ae291532f3e65c25fcae950c8812b8c265",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltversion.m4",
+              "sha256": "2a6baf40b64f34234e0b76c7ff62b01a1f6bbf60089f4f74506b49f800ffaf9e",
+              "markers": {}
+            },
+            {
+              "file": "m4/lt~obsolete.m4",
+              "sha256": "8533006830e1ea9625fc5e4c060e653eedf9d5464a9b2f5f494244ee272e2e2f",
+              "markers": {}
+            },
+            {
+              "file": "m4/xcb.m4",
+              "sha256": "71b4396d46a83665698d013432584cbd90c2b3a42b42f5dfe97424e136fec31c",
+              "markers": {}
+            }
+          ],
+          "status": "OBSERVED_NOT_LICENCE_ADMISSION"
+        },
+        "libxau": {
+          "source_candidates": 1,
+          "files": [
+            {
+              "file": "configure.ac",
+              "sha256": "a0c1889d96b67662dfe35617e7d4a8d270351ca3f61042d37df2f1adfca35c3b",
+              "markers": {}
+            },
+            {
+              "file": "aclocal.m4",
+              "sha256": "13be13fc7e0b0276793f1c44c39e500c5e25477a9bd2e1400d56d8528fb929df",
+              "markers": {
+                "for m4 that supports -I option": 1
+              }
+            },
+            {
+              "file": "configure",
+              "sha256": "cc26ce2cd91dc449c6c55c5cd126e8ebb7b3a3f071d1259a022a4d628ed9e5fc",
+              "markers": {}
+            },
+            {
+              "file": "m4/libtool.m4",
+              "sha256": "38a99c1d5072c1e0e1f45da415d39143d529b1052b73a60477e1bd6badf7e99f",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltoptions.m4",
+              "sha256": "f3d4ed0426501308028dd7690cf343cb280479d637a2ebee6c289ec2e708df3b",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltsugar.m4",
+              "sha256": "0896f153a5a40546566028a4272642ae291532f3e65c25fcae950c8812b8c265",
+              "markers": {}
+            },
+            {
+              "file": "m4/ltversion.m4",
+              "sha256": "2a6baf40b64f34234e0b76c7ff62b01a1f6bbf60089f4f74506b49f800ffaf9e",
+              "markers": {}
+            },
+            {
+              "file": "m4/lt~obsolete.m4",
+              "sha256": "8533006830e1ea9625fc5e4c060e653eedf9d5464a9b2f5f494244ee272e2e2f",
+              "markers": {}
+            }
+          ],
+          "status": "OBSERVED_NOT_LICENCE_ADMISSION"
+        },
+        "libxdmcp": {
+          "source_candidates": 1,
+          "files": [
+            {
+              "file": "configure.ac",
+              "sha256": "34e5f880f89e8659754d5ecd9154eefdd5e4603e7168ee748d42b0b4f55e8dca",
+              "markers": {}
+            },
+            {
+              "file": "aclocal.m4",
+              "sha256": "5368e5c3c27f766113e4fd3e61fdf4f0740216825fb2f718ea55868be9481279",
+              "markers": {
+                "for m4 that supports -I option": 1
+              }
+            },
+            {
+              "file": "configure",
+              "sha256": "dcf20127d43a1218ce52365811c5822f5b99799ea41b507151c0e67336f2a172",
+              "markers": {}
+            }
+          ],
+          "status": "OBSERVED_NOT_LICENCE_ADMISSION"
+        },
+        "xcb-proto": {
+          "source_candidates": 1,
+          "files": [
+            {
+              "file": "configure.ac",
+              "sha256": "d6ae5134c07eb1a8ef7bf973541ca8096131a8a76312224a0156d576f3314343",
+              "markers": {}
+            },
+            {
+              "file": "aclocal.m4",
+              "sha256": "b6d76ad66e679cb17856084d39e3b42eda6ceb8b5f26fb411b04424cf854e526",
+              "markers": {}
+            },
+            {
+              "file": "configure",
+              "sha256": "32f88402994707bb25f6821494e25b540911f806926bd8badffe2abaaf7e8339",
+              "markers": {}
+            }
+          ],
+          "status": "OBSERVED_NOT_LICENCE_ADMISSION"
+        }
+      }
+    }
+  },
+  "disposition": "READINESS_EVIDENCE_ONLY_WHEEL_EXECUTION_HELD",
+  "licence_admission": "NOT_GRANTED",
+  "acceptance_credit": 0,
+  "review": {
+    "readiness": [
+      7,
+      7
+    ],
+    "macro_files_inspected": 23,
+    "selected_marker_matches": {
+      "aclocal_m4": 3,
+      "configure": 0,
+      "configure_ac": 0,
+      "other": 0
+    },
+    "limitations": "The 97 pkg-config files were inventoried and searched for the exact original prefix; their complete semantic relocation and linker behavior were not tested. WSL filesystem free space is logical guest space, not a fresh measurement of Windows host disk. Builder archive and metadata identities do not prove installed code integrity. Macro marker inventory is not proof of complete historical non-use, absence of generated derivative code or permission; three aclocal.m4 occurrences preserved. No blanket Autoconf exception inferred for third-party macros.",
+    "external_review": [
+      "https://spdx.org/licenses/Autoconf-exception-macro.html",
+      "https://lists.debian.org/debian-x/2025/01/msg00142.html"
+    ],
+    "next": "Close generic readiness probing. Prepare exact local build/application orchestration and review a narrowly scoped exclusion of held macro files, including applicable rights for compiled inputs. Prefer fresh private builder from seven verified archives rather than trusting existing installed builder code; preserve existing builder. No new native compilation, no reacquisition, no redistribution, no execution before applicable disposition and exact authority. No score change."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

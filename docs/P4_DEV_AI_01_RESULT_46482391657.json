@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+  "state": "RECONCILED",
+  "outcome": "SOURCE_FIXTURE_FAILURE_ACQUISITION_SKIPPED_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+    "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DEV_AI_01_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "9d0030a2d1b29b078f1c0383dc89b3e69e202140"
+  },
+  "qa": {
+    "commit": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86",
+    "tree": "9df4588add764818b17952c49cf23aed6b34f11c",
+    "script_blob": "8f84bf60b55dc92e1ff7896566f7705ff92f484c",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
+  },
+  "activation": {
+    "commit": "e92dbb02bb550e21d8052cb14796fca5b1fc4baf",
+    "tree": "448bb92998e1cc2c6dedd59f935d5cb2459f0dcb",
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "workflow_blob": "af1eb5502e3ab5b73e5d98cd6ca06c5d94d0a703",
+    "prepublication_yaml_validation": {
+      "parser": "PyYAML 6.0.3",
+      "duplicate_keys_rejected": true,
+      "bytes": 1735,
+      "exact_parsed_trigger_guard_job_steps": true,
+      "blob_match": true
+    },
+    "trigger_review": "All 137 existing workflow trigger sections reopened at write-ahead commit; no match for new exact workflow path; original inventory unchanged."
+  },
+  "provider": {
+    "run_id": 46482391657,
+    "job_id": 142072890045,
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "runner_label": "windows-2025-vs2026",
+    "started_at": "2026-11-30T18:16:04Z",
+    "completed_at": "2026-11-30T18:16:17Z",
+    "job_seconds": 13,
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact QA source and generated fixtures",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Bounded acquisition and evaluation",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "artifact_count": 0,
+    "head_associated_run_count": 1
+  },
+  "tests": {
+    "stage1": {
+      "ran": 6,
+      "passed": 6
+    },
+    "worker_comparison": {
+      "ran": 12,
+      "passed": 11,
+      "errors": 1,
+      "failed_case": "test_worker_profiles_keep_model_context_and_idle_timeout_fixed_and_close_each_process",
+      "error": "RuntimeError: Worker comparison failed at physical batch 128",
+      "cause": "Fixture used one shared Mock poll sequence [None,0,None,0] for two workers; Windows finally calls poll for platform-specific taskkill check and generic terminate check. Third poll consumes the next worker's None; second startup consumes 0. This is an existing fixture defect missed in QA preparation, not actual worker exit. Mock Popen; no actual model/runtime launched."
+    },
+    "total": 18,
+    "passed": 17
+  },
+  "acquisition": {
+    "step": "SKIPPED",
+    "artifact_requests": 0,
+    "metadata_requests": 0,
+    "artifact_bytes": 0,
+    "model_bytes": 0,
+    "native_launches": 0,
+    "quality_cases_executed": 0,
+    "qualification": "No runtime receipt; zeros derived from skipped step and exact workflow, not a whole-host network audit. Checkout was performed."
+  },
+  "correction": {
+    "sha": "ba18c6d06e6bda4611e8a25d8413ad9dcdf7c5fe",
+    "tree": "9239f77f9fcc2e078c5f765e0fea003c5b558e09",
+    "fixture_blob": "ff99e74592bbfc24869928b558e7bf8a862d107c",
+    "base": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86",
+    "scope": "One test fixture only; separate per-worker mocks and platform-specific poll count; no launch script, evaluator logic, case/score, rights, security, caps or production source changes.",
+    "tests": "NOT_EXECUTED",
+    "execution": "NOT_AUTHORISED"
+  },
+  "scope": {
+    "retries": 0,
+    "additional_paid_resources_requested": 0,
+    "distribution": "NOT_EVALUATED",
+    "production_acceptance": "NOT_EVALUATED",
+    "new_credit": 0
+  },
+  "disarm": {
+    "action": "Remove exact activation workflow in same expected-HEAD terminal checkpoint",
+    "replay_authorised": false
+  },
+  "next": "One-use batch consumed. Fixture-only corrected candidate held, no tests executed after correction. Fresh explicit approval required for one new batch; no automatic retry or additional readiness loop."
+}

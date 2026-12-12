@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "run_id": 46215622759,
+  "job_id": 141198939267,
+  "activation": "8b00b3d70ac01d7fcd929f8388f0f26b0b9d7ec5",
+  "attempt": 1,
+  "source": "974d8221d4f9635c574c6f1c6862428fdebb5db7",
+  "source_tree": "36b9e96c2ff611c279bbbf3e2eb07e286bd885ed",
+  "status": "PASS_GENERATED_RESPONSE_CONTRACT",
+  "tests_passed": 2,
+  "positive_fixtures": 3,
+  "negative_fixtures": 9,
+  "application_gets": 0,
+  "installations": 0,
+  "log_markers": [
+    "2026-11-29T02:24:20.7524923Z C5_CHECKOUT_TREE=36b9e96c2ff611c279bbbf3e2eb07e286bd885ed",
+    "2026-11-29T02:24:22.4750918Z test_multiline_publisher_headers (qa.c5_managed_dev.test_functional_driver.DirectCurlResponseTest.test_multiline_publisher_headers) ... ok",
+    "2026-11-29T02:24:22.4798137Z test_response_refusals (qa.c5_managed_dev.test_functional_driver.DirectCurlResponseTest.test_response_refusals) ... ok",
+    "2026-11-29T02:24:22.4800175Z Ran 2 tests in 0.005s",
+    "2026-11-29T02:24:22.4800540Z OK"
+  ],
+  "scope": "Source-level generated multiline response and refusal tests only; no real HTTP response, wheel identity, installation or functional acceptance."
+}

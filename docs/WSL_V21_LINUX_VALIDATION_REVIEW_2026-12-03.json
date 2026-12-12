@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "status": "REVIEWED_HELPERS_TESTED_HELD_AWAIT_EXACT_EXECUTION_PUBLICATION_AUTHORITY",
+  "base_sha": "c19227488d6f64a1573997e7580eb6005e09a3a3",
+  "sources": {
+    "adapter": {
+      "path": "tools/wsl_persistent_linux_validation.py",
+      "blob_sha": "a4acdbc9c4ec1a75ac661630cacbf5ba161cfc19"
+    },
+    "receipt_helper": {
+      "path": "tools/wsl_persistent_linux_receipt.py",
+      "blob_sha": "68844f5146ca3e9e792fbc53d7afbc5602d4faa1"
+    },
+    "publisher_launcher": {
+      "path": "tools/wsl_persistent_linux_publish.py",
+      "blob_sha": "afbd4edc001d4bca52593bb215b0549ab7a30cc2"
+    },
+    "tests": [
+      {
+        "path": "tools/test_wsl_linux_receipt.py",
+        "blob_sha": "98eb35f5b13aa0d063e13e50afbc0e7284cd603c"
+      },
+      {
+        "path": "tools/test_wsl_linux_snapshot.py",
+        "blob_sha": "8d5cda88c7c8c6e9918e20243a526e0c9e2ab808"
+      }
+    ],
+    "original_state_machine": {
+      "path": "tools/wsl_receipt_publication.py",
+      "blob_sha": "dfdd4fc286c9197f5e44e46630e7faca9ca0181b"
+    },
+    "snapshot_function_blob": "745d8c568dbdfd809903c80c1dc5e588c179735d"
+  },
+  "verification": {
+    "environment": "Assistant Linux container CPython 3.13.5 / Git 2.47.3; generated temporary repositories and SQLite journals; no owner WSL or real network calls",
+    "receipt": [
+      14,
+      14
+    ],
+    "snapshot": [
+      7,
+      7
+    ],
+    "total": [
+      21,
+      21
+    ],
+    "method": "Exact receipt helper and original state machine whole-file Git blobs matched; exact snapshot function slice Git blob matched, tested through copied standalone slice, not full adapter. Both fixture source blobs match executed files.",
+    "cases": [
+      "strict schema and exact worker pin",
+      "admission/backend counts and group order",
+      "extra fields/credit refused",
+      "one-POST duplicate-safe recovery",
+      "lost response and uncertain no-replay",
+      "published drift",
+      "held publisher and owner identity",
+      "journal conflict",
+      "exact archive snapshot",
+      "tree/count mismatch",
+      "symlink refusal",
+      "export-ignore omission",
+      "corrupt bytes",
+      "no overwrite"
+    ],
+    "changes": [
+      "Exact worker pin at publication; original state machine bound through separate held Windows launcher",
+      "Interpreter-specific PATH for smoke and backend; original Windows subtest receipt adapter with positive integer count validation",
+      "No Git replacement objects; exact source snapshot unchanged",
+      "One 6000-second batch cap proposed to match prior 100-minute hosted validation cap; retain 64 MiB combined command logs and 12/8 GiB disk floors"
+    ],
+    "limitations": [
+      "Full revised adapter and Windows launcher syntax and live end-to-end integration not executed; owner-local AST preflight before activation; no claim of OS/network sandbox.",
+      "Existing app, exact local Git object availability, 19+53 tests and actual receipt publication not independently exercised.",
+      "Issue target unbound; creation of one dedicated public issue and one owner-authenticated PASS comment require explicit approval. Issue 16 not reused. No actual post or issue creation.",
+      "Synthetic tests exercise helper predicates; do not count as original test nodes or acceptance."
+    ]
+  },
+  "proposed_scope": "One owner-invoked nonroot Ubuntu-24.04 WSL2 validation using the retained app and fresh minimal smoke venv from seven already reviewed local wheel bodies plus pinned pip. Exact detached candidate c3878a1 and harness da35086a, their trees, original 19 admission and 53 backend selectors, fresh separate generated-fixture homes, original native loader, wheel/notice/lock/resolver/inventory/runtime, receipt and policy predicates. No source tree modification; source snapshot from exact local Git objects, refuse missing objects (optional exact Git object sync only if separately within owner grant). No rebuild, repair, new dependency acquisition, owner data, sudo, hosted/native product/model/installer or promotion. 6000s batch, 180s collection/300s execution per group, 64MiB command cap, 12/8GiB floor, one attempt, preserve all journals. One dedicated public receipt issue and single strict PASS summary comment via existing Windows gh identity; no raw output, private paths, archives, credentials or source disclosure; no credential transfer to WSL. Lookup-only on uncertain POST; no replay of validation. R0.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

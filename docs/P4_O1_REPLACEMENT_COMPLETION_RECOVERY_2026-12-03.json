@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203-R1",
+  "legacy_candidate_operation": "P4-O1-BASELINE-20261203",
+  "status": "OWNER_REPORTED_COMPLETED_REPLACEMENT_EXECUTION_METRICS_PENDING",
+  "issued_head": "ef49933eda040b6834f96836938736b82a630b3c",
+  "predecessor_stop": {
+    "path": "docs/P4_O1_REPLACEMENT_RESERVATION_STOP_2026-12-03.json",
+    "blob_sha": "39ff93c35751b813780d5f5e7a3aa4db3d5a2220"
+  },
+  "exact_issued_sources": {
+    "activation": {
+      "path": "docs/P4_O1_EXECUTION_ACTIVATION_2026-12-03.json",
+      "blob_sha": "e6ca5c8257a44654f1689a66fe589ac9263ad43d"
+    },
+    "controller": {
+      "path": "tools/o1_active_controller.py",
+      "blob_sha": "95798ec2b32a3de9f875a018c869b49b0a4a788d"
+    },
+    "gate": {
+      "path": "tools/o1_local_gate.py",
+      "blob_sha": "fb116325d2b20fe28b75b98042f7593848e5e328"
+    },
+    "launcher": {
+      "path": "tools/o1_run_once.ps1",
+      "blob_sha": "693e81c21e047acfca28eb98761d928a47465146"
+    },
+    "review": {
+      "path": "docs/P4_O1_REPLACEMENT_REVIEW_2026-12-03.json",
+      "blob_sha": "640761179cbde3bb8b57d75b12b41509e7b5be68"
+    }
+  },
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "tree": "766e26e308c4fa0d8968e33a75b263bdebea0f72",
+  "owner_recovery": {
+    "windows": {
+      "platform": "Windows",
+      "reservation_exists": true,
+      "marker_exists": true,
+      "marker_matches": true
+    },
+    "wsl": {
+      "benchmark_reserved": true,
+      "complete_exists": true,
+      "controller_exit": null,
+      "launch_reserved": true,
+      "matching_processes": 0,
+      "measured": 90,
+      "platform": "WSL",
+      "preservation_exists": true,
+      "profiles": {
+        "r100000_w50": {
+          "completed_receipts": 18,
+          "result_exists": true
+        },
+        "r100000_w8": {
+          "completed_receipts": 18,
+          "result_exists": true
+        },
+        "r10000_w50": {
+          "completed_receipts": 18,
+          "result_exists": true
+        },
+        "r10000_w8": {
+          "completed_receipts": 18,
+          "result_exists": true
+        },
+        "r1000_w50": {
+          "completed_receipts": 18,
+          "result_exists": true
+        },
+        "r1000_w8": {
+          "completed_receipts": 18,
+          "result_exists": true
+        }
+      },
+      "receipt_digest_matches": true,
+      "receipt_sha256": "e745c94760a62577b14dc40503e66de4396ea2dd48122fd2938268bbf4346b9e",
+      "stages": {
+        "app_check": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "app_inventory_after": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "app_inventory_before": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "app_native_after": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "app_native_before": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "baseline_archive": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "baseline_listing": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "baseline_tree": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "candidate_archive": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "candidate_listing": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "candidate_tree": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "pillow_runtime": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r100000_w50": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r100000_w8": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r10000_w50": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r10000_w8": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r1000_w50": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        },
+        "r1000_w8": {
+          "exit": 0,
+          "exit_record_exists": true,
+          "failure": null
+        }
+      },
+      "terminal_exists": true,
+      "terminal_status": null,
+      "warmups": 18
+    },
+    "exit_code": 0
+  },
+  "interpretation": "Owner-reported exact marker matches replacement HEAD; all 18 command exit records zero, six profile results and 108 per-run receipt files, preservation/complete/terminal present, terminal-referenced complete SHA-256 matches. Issued gate writes successful terminal projection only after complete and per-profile hash/parity checks. Null terminal_status and controller_exit are normal for successful terminal projection because these keys are not included. These observations support completed execution, not a second run. Actual metric rows not yet returned; no independent remote attestation or full metric validation.",
+  "disposition": "Retire consumed replacement grant and disarm active launcher/gate/controller; preserve private journals, exact historical sources, no replay. Read-only existing terminal/complete/profile receipt extraction only; no benchmark execution or product change.",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      0,
+      5
+    ]
+  },
+  "next": "Recover all 18 sanitized aggregate rows, verify against exact digest and original gate projection, then assess O1 measured milestone and O2/O3/O4 priorities. No second replacement."
+}

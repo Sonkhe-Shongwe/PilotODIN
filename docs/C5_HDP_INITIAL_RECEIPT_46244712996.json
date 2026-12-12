@@ -1,0 +1,109 @@
+{
+  "operation_id": "C5-HDP-01-INITIAL-20261129",
+  "run_id": 46244712996,
+  "attempt": 1,
+  "activation_sha": "46b54566a58cb2bf39b360f3251c76919e248de9",
+  "source_sha": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+  "tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+  "workflow_blob": "296a886e5eb8046e1e723a858da18b33b67e0b96",
+  "conclusion": "failure",
+  "windows": {
+    "profile": "windows-x64-cp311-source-test",
+    "job_id": 141289123388,
+    "conclusion": "failure",
+    "checkout_source": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+    "checkout_tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+    "phase": "STAGE_A_FIRST_PILLOW_ACQUISITION_BEFORE_INSTALL_OR_TEST",
+    "pillow_expected_bytes": 7323162,
+    "pillow_expected_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+    "pillow_publisher": {
+      "exit_code": 0,
+      "status": 302,
+      "declared_bytes": "UNKNOWN",
+      "received_bytes": 4065
+    },
+    "pillow_redirect": {
+      "exit_code": 63,
+      "status": 200,
+      "declared_bytes": 7323833,
+      "received_bytes": 0
+    },
+    "declared_excess_bytes": 671,
+    "driver_error": "COMMAND_FAILED_15",
+    "archive_uses_accepted": 0,
+    "archive_body_bytes_accepted": 0,
+    "reported_wheel_body_received_bytes": 0,
+    "requests_from_exact_two_command_path": 2,
+    "cleanup": "Finally cleanup path; no terminal cleanup receipt. Provider job completed; no independent settlement claim.",
+    "stage_a": "NOT_EXECUTED",
+    "stage_b": "NOT_EXECUTED",
+    "be030": "NOT_EXECUTED",
+    "functional": "NOT_EXECUTED"
+  },
+  "linux": {
+    "profile": "linux-x64-cp311-source-test",
+    "job_id": 141289123126,
+    "conclusion": "failure",
+    "checkout_source": "4f30c2b8784535ec5cb167794395b0860b2bd84a",
+    "checkout_tree": "4b9e912d67edc0dcc67c66bd0f565e3c6c3d70fe",
+    "phase": "STAGE_A_FIRST_PILLOW_ACQUISITION_BEFORE_INSTALL_OR_TEST",
+    "pillow_expected_bytes": 7577621,
+    "pillow_expected_sha256": "1efce33464fee627feb788b97b6c709203b7eaa13a72c5226f3c2a51d08a714d",
+    "pillow_publisher": {
+      "exit_code": 0,
+      "status": 302,
+      "declared_bytes": "UNKNOWN",
+      "received_bytes": 4189
+    },
+    "pillow_redirect": {
+      "exit_code": 63,
+      "status": 200,
+      "declared_bytes": 7577960,
+      "received_bytes": 0
+    },
+    "declared_excess_bytes": 339,
+    "driver_error": "COMMAND_FAILED_27",
+    "archive_uses_accepted": 0,
+    "archive_body_bytes_accepted": 0,
+    "reported_wheel_body_received_bytes": 0,
+    "requests_from_exact_two_command_path": 2,
+    "cleanup": "Finally cleanup path; no terminal cleanup receipt. Provider job completed; no independent settlement claim.",
+    "stage_a": "NOT_EXECUTED",
+    "stage_b": "NOT_EXECUTED",
+    "be030": "NOT_EXECUTED",
+    "functional": "NOT_EXECUTED"
+  },
+  "summary": {
+    "both_platforms_independently_executed": true,
+    "archive_uses_accepted": 0,
+    "archive_body_bytes_accepted": 0,
+    "reported_wheel_body_received_bytes": 0,
+    "publisher_response_bytes": 8254,
+    "requests_from_exact_command_path": 4,
+    "tests_executed": 0,
+    "interpretation": "HTTP 200 declared body lengths exceed independent exact pins on both platform deliveries. curl max-file-size refusal before reported wheel download. Actual artifact content/hash unknown. Not a code or test failure; do not increase cap or change pin without independent review and explicit authority."
+  },
+  "initial_reserved": {
+    "windows_jobs": 1,
+    "linux_jobs": 1,
+    "job_minutes": 89,
+    "gets": 178,
+    "archive_and_conditional_chrome_body_bytes": 457846367,
+    "publisher_response_max_bytes": 131072
+  },
+  "remaining_reserved_allowance": {
+    "windows_jobs": 1,
+    "linux_jobs": 1,
+    "job_minutes": 89,
+    "gets": 178,
+    "archive_and_conditional_chrome_body_bytes": 457846367,
+    "publisher_response_max_bytes": 131072
+  },
+  "replacement_eligibility": "NONE_UNRESOLVED_TRANSPORT_SIZE_IDENTITY",
+  "cumulative_conservative_reserved": {
+    "gets": 525,
+    "body_bytes": 1222838302,
+    "publisher_response_bytes": 589824
+  },
+  "acceptance": "NO_NEW_CREDIT"
+}

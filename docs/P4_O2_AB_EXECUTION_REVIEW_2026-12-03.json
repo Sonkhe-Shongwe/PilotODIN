@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-AB-20261203",
+  "status": "STATIC_ACTIVATION_PROJECTION_AND_GATE_REVIEW_LOCAL_ADMISSION_REQUIRED",
+  "approval": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "acaf25e6d94ffdfb30257199274b83b42eaddf1e",
+    "anchor": "3-december-2026--owner-approves-one-exact-o2-matched-ab-performance-comparison"
+  },
+  "binding": {
+    "path": "docs/P4_O2_AB_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "cca8642ef98eb56358ed40ae39110f265b1c2ce0"
+  },
+  "held_controller": {
+    "path": "tools/o2_ab_held_controller.py",
+    "blob_sha": "da35e260e291d44ea3902d2e20e144ed9c27935b"
+  },
+  "active_controller": {
+    "path": "tools/o2_ab_active_controller.py",
+    "blob_sha": "f908e72b9fb548db985e762e05fdd544a3eb4c7d"
+  },
+  "worker": {
+    "path": "tools/o2_ab_held_worker.py",
+    "blob_sha": "fa476cb920ec1a61a431e458fc27b90c87a0c487"
+  },
+  "fallback_worker": {
+    "path": "tools/o2_ab_held_fallback.py",
+    "blob_sha": "43e5fdcea0d654e5a4f0bcf09bdee47ed23b1bde"
+  },
+  "gate": {
+    "path": "tools/o2_ab_local_gate.py",
+    "blob_sha": "3f464d6d62c7d4ad015fd8206f32205f45f330da"
+  },
+  "launcher": {
+    "path": "tools/o2_ab_run_once.ps1",
+    "blob_sha": "97c4d6c3ecad4a4be6056223b7a7b9e9213ce6e4"
+  },
+  "baseline": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "validation": {
+    "path": "docs/P4_O2_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "f4f795328816f4db216a581b33804d2b657d8002"
+  },
+  "source": {
+    "A": [
+      "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+      "5576a022f69ba3ffe3993a80fcc197401270587d"
+    ],
+    "B": [
+      "2d97de5a09d8926f18d6df090403a219e39d679c",
+      "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1"
+    ]
+  },
+  "review": {
+    "activation_only": true,
+    "prior_gate_basis": "202caa2810dd69777396e77498318232ed789171",
+    "exact_two_path_delta_verified": true,
+    "held_worker_and_fallback_unchanged": true,
+    "local_objects_only": true,
+    "local_compile_and_custody_required": true,
+    "private_receipts_recomputed": true,
+    "projection": "18 pairs + 3 fallback + complete digest, numeric counters and screens only",
+    "watchdog_soft_seconds": 2640,
+    "watchdog_hard_seconds": 2700,
+    "hard_stop_custody": "UNKNOWN_NO_REPLAY",
+    "fresh_WSL_admission": "NOT_EXECUTED",
+    "syntax": "NOT_EXECUTED",
+    "benchmark": "NOT_EXECUTED",
+    "workflow": "No changes since prior validation activation; live queued/in_progress zero; no dispatch; skip ci"
+  },
+  "scope": {
+    "investigations": 216,
+    "fallback_calls": 36,
+    "controller_seconds": 2700,
+    "additional_expenditure_target_zar": 0
+  },
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": 0
+  },
+  "limitations": "Connector-side static review only, retained runtime syntax/admission must pass before invocation. Exact source object absence stops without fetch; no automatic replay. Tail, guest headroom and residual thermal/order effects require interpretation. Soft watchdog interrupts controller; hard stop leaves custody unknown."
+}

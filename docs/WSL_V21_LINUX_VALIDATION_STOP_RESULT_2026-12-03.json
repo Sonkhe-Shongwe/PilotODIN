@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "observed_head": "5e7a96b04dad149870ca9e84d37e6cb7fd4848ef",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT_AND_LIVE_ISSUE_READBACK",
+  "worker": {
+    "path": "tools/wsl_persistent_linux_validation.py",
+    "blob_sha": "b616d1595c8dfd7a52a6293b9c225d3ef07ea998",
+    "commit": "5e7a96b04dad149870ca9e84d37e6cb7fd4848ef"
+  },
+  "publisher": {
+    "path": "tools/wsl_persistent_linux_publish.py",
+    "blob_sha": "8db155a6b60ef75c2ee6c3fb15c17a122ac39b65",
+    "commit": "5e7a96b04dad149870ca9e84d37e6cb7fd4848ef"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "6c34cd68e56463c651a9c981e66335f68298a52e"
+  },
+  "publication_binding": {
+    "path": "docs/WSL_V21_LINUX_PUBLICATION_BINDING_2026-12-03.json",
+    "blob_sha": "6b217079e63c0fa5249bad6fc8738512b34f6343"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "391d662c48824553877097dfded8b6a30841c1ed",
+    "anchor": "3-december-2026--owner-approves-final-wsl-validation-and-receipt-publication"
+  },
+  "events": [
+    {
+      "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+      "stage": "harness_tree",
+      "status": "START"
+    },
+    {
+      "known_indicators": [],
+      "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+      "stage": "harness_tree",
+      "status": "COMMAND_DIAGNOSTIC",
+      "stderr_bytes": 228
+    },
+    {
+      "acceptance_credit": 0,
+      "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+      "reason": "COMMAND_FAILED",
+      "recovery": "PRESERVE_PRIVATE_JOURNAL_NO_REPLAY",
+      "stage": "harness_tree",
+      "status": "STOP"
+    },
+    {
+      "validation_exit_code": 1
+    },
+    {
+      "acceptance_credit": 0,
+      "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+      "reason": "RECEIPT_BOUND",
+      "recovery": "PRESERVE_RECEIPT_LOOKUP_ONLY_IF_POST_UNCERTAIN",
+      "status": "STOP"
+    },
+    {
+      "publication_exit_code": 1
+    }
+  ],
+  "issue_readback": {
+    "number": 17,
+    "id": 6764119549,
+    "state": "open",
+    "comments": 0
+  },
+  "review": {
+    "stage": "First Git rev-parse of exact harness tree, before snapshot listing/archive and all dependency/test operations. No admission or backend tests reached.",
+    "publication": "RECEIPT_BOUND is before summary validation, CLI resolution, journal creation or any API call; no comment observed in live issue. PowerShell wrapper erroneously reached publisher after nonzero validation; paste execution of separate statements is not a reliable stop boundary. Fix future invocation as one enclosing scriptblock with explicit return gates, never run publisher without valid PASS.",
+    "cause": "Unconfirmed: exact 228-byte private Git stderr not supplied. Suspect WSL Git ownership/trust, local object availability, repository path or Git configuration. Do not relax trust globally or infer cause from length.",
+    "recovery": "Consume and disarm both invocations. Preserve original private journals and retained app. Read only exact harness_tree journal/stdout/stderr via bounded sanitised classification; do not rerun validation or publisher, fetch objects, change trust settings or create issue. Fresh explicit correction authority if required."
+  },
+  "outcome": "STOP_BEFORE_ADMISSION_CONSUMED_NO_REPLAY_PUBLICATION_REFUSED",
+  "admission_executed": 0,
+  "backend_executed": 0,
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

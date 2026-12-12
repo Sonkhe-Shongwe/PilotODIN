@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-INPUT-STAGING-20261201",
+  "base": "ad200d27983e4ce60095c7e7017b266cc64873d8",
+  "scope": "One owner-invoked nonroot private WSL staging of five existing pinned builder wheels and pinned Linux vcpkg tool, reuse staged pip/packaging, and two shallow exact official Pillow/vcpkg Git checkouts; no install, execution of acquired inputs, native port acquisition, sudo or hosted run. Max seven direct archive HTTP requests including one release redirect, 19,125,384 accepted new archive-body bytes, two logical pinned Git fetches, 1800-second batch/180-second per-body/240-second per-Git command, 8 GiB free-space floor. Git transfer bytes not independently capped. Preserve private journal and original sources, inspect wheel metadata and notice inventory before later admission; no blind replay or redistribution.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
+    "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
+  },
+  "script": {
+    "path": "tools/wsl_pillow_inputs.py",
+    "blob_sha": "8235eaf13c9242749594d2796913b34b4835f019"
+  },
+  "prior_reviewed_harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "reviewed_sources": [
+    {
+      "path": "qa/c5_managed_dev/pillow_source_binding.py",
+      "blob_sha": "2a2c8627fe06bca8d7990bfb8095b37af0699dc8"
+    },
+    {
+      "path": "qa/c5_managed_dev/pillow_source_build.py",
+      "blob_sha": "98d729380921cc7381ff290c5859bd11bc1c0d1d"
+    }
+  ],
+  "builder_wheels": 5,
+  "reused_wheels": 2,
+  "tool": {
+    "version": "2026-10-29",
+    "bytes": 8639624,
+    "sha256": "8b10d43c1392a2d51622b1e439cb952289dcf56cbb595eb935847e79fe00d303"
+  },
+  "upstream": {
+    "Pillow": "35a4496add72b26df649238d84a5be55a0b264ef",
+    "vcpkg": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+  },
+  "verification": "Static exact pins extracted from prior reviewed binding and original manifest; script syntax preflight owner-side. No new runtime tests or transfers. Wheel metadata/notice inventory is not license admission. Source build adapter and nested vcpkg acquisition bounds remain outstanding; hosted guard unchanged.",
+  "native_result": {
+    "path": "docs/WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json",
+    "blob_sha": "48517783cd65618595431ba17448da9c46366ca3"
+  },
+  "official_credit": 0,
+  "source_credit": 0
+}

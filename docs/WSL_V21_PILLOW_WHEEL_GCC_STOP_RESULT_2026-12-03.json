@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "observed_prepared_head": "cd73d5c1e07c91f4967dd93f7e8e7751af68dc70",
+  "worker": {
+    "path": "tools/wsl_pillow_wheel_gcc_continuation.py",
+    "blob_sha": "3deee8a919c6bcce0d22de691dd273b31f1a08cd",
+    "commit": "cd73d5c1e07c91f4967dd93f7e8e7751af68dc70"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_GCC_BINDING_2026-12-03.json",
+    "blob_sha": "fb63ce6976b148ea29c9fa2db93924785e12a13b"
+  },
+  "events": [
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "runtime_identity",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "runtime_identity",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_head",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_head",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_clean",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_clean",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "source_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_payload",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_payload",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_inventory",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_inventory",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "retained_builder_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_package",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_package",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gxx_package",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gxx_package",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_version",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_version",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gxx_version",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gxx_version",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "compiler_config",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "compiler_config",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_backend_smoke",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "gcc_backend_smoke",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "pillow_build",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "pillow_build",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "pillow_repair",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "stage": "pillow_repair",
+      "status": "PASS"
+    },
+    {
+      "acceptance_credit": 0,
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+      "reason": "WHEEL_FILENAME",
+      "recovery": "PRESERVE_PRIVATE_JOURNAL_NO_REPLAY",
+      "stage": "pillow_repair",
+      "status": "STOP"
+    }
+  ],
+  "exit_code": 1,
+  "outcome": "CONSUMED_STOP_REPAIRED_WHEEL_FILENAME_NO_REPLAY",
+  "review": {
+    "confirmed": "15 stage PASS including actual GCC backend smoke, Pillow build and auditwheel repair. The subsequent raw/repaired archive count and macro-member checks and wheel custody predicate preceded WHEEL_FILENAME; actual repaired filename and WHEEL metadata not reported. No application install, full wheel validation, final runtime/native preservation, or Linux validation reached.",
+    "cause": "Exact rejecting predicate is verify_repaired_wheel at tools/wsl_pillow_wheel_preparation.py lines 175-176; requires lowercase pillow-13.1.0.dev0-cp311-cp311-manylinux_2_39_x86_64 first in the platform tag sequence. Actual filename and tags unknown; do not assume ordering, compatibility or acceptance.",
+    "next": "Read only existing raw/repaired wheel basename, size, SHA256, internal WHEEL tags and METADATA identity, existing repair exit receipt and bounded auditwheel output. Do not execute wheel, rename, rebuild, repair, install, acquire, or replay. New continuation requires separate exact authority after evidence review.",
+    "limits": "Owner-reported stages; no direct filesystem access; full wheel validation and final native preservation outstanding; historical macro rights unchanged."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

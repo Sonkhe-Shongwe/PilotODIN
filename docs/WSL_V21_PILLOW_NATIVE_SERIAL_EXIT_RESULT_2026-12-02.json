@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_TERMINAL_OUTPUT",
+  "observed_branch_head": "3ebe4651fa8921c40e8b7c01a9c101515c5bfe46",
+  "bound_worker": {
+    "path": "tools/wsl_pillow_native_serial_v2.py",
+    "blob_sha": "ca6a576e137d046087079bf58ca374e91dc6e2cc"
+  },
+  "reserved": {
+    "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+    "preserved": 11,
+    "pending": 29,
+    "concurrency": 1
+  },
+  "issued": {
+    "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+    "preserved": 11,
+    "pending": 29
+  },
+  "preflight": {
+    "exit": 0,
+    "elapsed_seconds": 1
+  },
+  "native": {
+    "exit": 0,
+    "elapsed_seconds": 1476
+  },
+  "log_terminal_line": "All requested installations completed successfully in: 24 min",
+  "completion_record_present": false,
+  "disposition": "Native command succeeded; complete.json absent; exact installed graph, original witnesses/cache, notice inventory and precise failed postcondition not independently recovered. Single build approval consumed; no replay. Read-only post-build recovery only; no new build, installation, acquisition or acceptance authority.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "run_id": 46216261478,
+  "activation": "96d16b193c2ca04825c4c6ce914ccee24033ccf1",
+  "attempt": 1,
+  "source": "9a87c3a152976510677150510895a6c114b7881d",
+  "source_tree": "353b68a3f40879ab05f8f23650e02113c0f1ada0",
+  "windows_job": 141200958525,
+  "linux_job": 141201054364,
+  "windows_status": "FAILURE",
+  "linux_status": "SKIPPED",
+  "bootstrap": "PASS",
+  "status": "PILLOW_PUBLISHER_STATUS_REFUSAL",
+  "archive_transport_accepted": [
+    {
+      "ordinal": 1,
+      "bytes": 1950951,
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+    },
+    {
+      "ordinal": 2,
+      "bytes": 25335,
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "ordinal": 3,
+      "bytes": 7552,
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "ordinal": 4,
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    }
+  ],
+  "application_gets_observed": 5,
+  "accepted_archive_bytes": 2123887,
+  "archive_reservation_conservative_bytes": 9447049,
+  "pillow_archive_reserved_bytes": 7323162,
+  "pillow_second_hop_gets": 0,
+  "publisher_response_reserved_cap_bytes": 65536,
+  "publisher_response_actual_bytes": "UNKNOWN",
+  "aggregate_gets": 6,
+  "aggregate_reserved_archive_bytes": 11398000,
+  "aggregate_accepted_archive_bytes": 2123887,
+  "approved_aggregate_gets": 179,
+  "approved_aggregate_body_bytes": 459928390,
+  "approved_publisher_cap_bytes": 131072,
+  "remaining_conservative_gets": 173,
+  "remaining_conservative_body_bytes": 448530390,
+  "remaining_conservative_publisher_cap_bytes": 65536,
+  "installation": "NOT_STARTED",
+  "functional_tests": "NOT_RUN",
+  "cleanup": "finally path present; no terminal owned-scratch receipt, not independently verified; GitHub post-job cleanup observed",
+  "response_status": "NOT_RECORDED; actual raw stdout discarded, digest only; do not infer code or redirect target",
+  "log_markers": [
+    "2026-11-29T02:32:29.5000822Z C5_CHECKOUT_HEAD=9a87c3a152976510677150510895a6c114b7881d",
+    "2026-11-29T02:32:29.5310775Z C5_CHECKOUT_TREE=353b68a3f40879ab05f8f23650e02113c0f1ada0",
+    "2026-11-29T02:32:34.0077217Z C5_MANAGED_RUNNER_IMAGE 20261123.376.1",
+    "2026-11-29T02:32:39.3862674Z C5_COMMAND 14 curl.exe 0 5df8e33466195f2e6ee69b24497d8ffb4b2a685ede79d60f8ba04c1ba28222f4 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:32:39.3901715Z C5_ARCHIVE_ACCEPTED 1 1950951 sha256 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "2026-11-29T02:32:39.6459962Z C5_COMMAND 15 curl.exe 0 32ad5da21b059c71749e381876d224c21da22293abfacc5644755c6b506ce255 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:32:39.6476636Z C5_ARCHIVE_ACCEPTED 2 25335 sha256 4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "2026-11-29T02:32:39.8051786Z C5_COMMAND 16 curl.exe 0 a24bd9b89008226211f6aa288fdc0f951dc85b78ab80b36b5b5c78b1fc2600e8 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:32:39.8069135Z C5_ARCHIVE_ACCEPTED 3 7552 sha256 9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "2026-11-29T02:32:39.9638989Z C5_COMMAND 17 curl.exe 0 e6b0f969fe016748ae37cb05d84533da2865f2442dc7e0cf211d678d7ba861b3 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:32:39.9655298Z C5_ARCHIVE_ACCEPTED 4 140049 sha256 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "2026-11-29T02:32:40.3750941Z C5_COMMAND 18 curl.exe 0 0ca66a632ec1146b34f36be375999f07e67bb547bf41bc20a524709a5a6e6d9f e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:32:40.3971927Z ValueError: PILLOW_PUBLISHER_STATUS",
+    "2026-11-29T02:32:41.7433913Z Cleaning up orphan processes"
+  ],
+  "scope": "Real curl multiline direct response path passes for four exact archives; first Pillow publisher hop fails strict status guard before second-hop archive request, install or functional tests. Conservative reservation includes full planned Pillow archive even though second-hop transfer did not occur. No replay."
+}

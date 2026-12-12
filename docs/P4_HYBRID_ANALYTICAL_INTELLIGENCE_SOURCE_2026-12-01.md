@@ -1,0 +1,28 @@
+# P4 | Hybrid analytical intelligence: deterministic-first source slice
+
+1 December 2026. Operation P4-HYBRID-ANALYTICAL-INTELLIGENCE-SOURCE-20261201. Owner explicitly authorised this finite source package: [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#1-december-2026--owner-authorises-consolidated-hybrid-analytical-intelligence-implementation). R0; no model, CI, native execution, acquisition, product route activation or phase change.
+
+## Architecture decision and implementation
+
+Supported read-only intent is resolved deterministically, not delegated to a probabilistic model. Initial scope: exact quoted identifiers; filtered median, grouped missingness, and explicitly labelled/all-row rates. Seven full-match grammar templates accept bounded variants. No silent aggregation substitution, unquoted guesses, or ambiguous denominators. Other existing verified registry functions remain unchanged and this candidate does not replace their live routing.
+
+The controller validates all supplied question structures before any call, allows one to three explicit distinct steps, canonicalises requests to the existing verified_answers.answer registry, checks the returned plan and receipt shape, count consistency and percentage arithmetic, and gates every call before and after on caller-supplied scope/resource/cancellation/deadline state. Evidence binds project/version/snapshot/schema digest and receipt hash; presentation is restricted to standard or facts_only and cannot modify the verified record. No model API, free-text generation, writes, training, storage, network, subprocess or native runtime in this module. Snapshot identity, read-only classification, registry trust and resource lease are host responsibilities; they are not independently proven by callbacks.
+
+Exact isolated candidate: [992f9f8029e11c508b0c20515d3f1028246ce834](https://github.com/Sonkhe-Shongwe/PilotODIN/commit/992f9f8029e11c508b0c20515d3f1028246ce834), tree f9108fdfd9fc277005c52588fb5cb23520f3439e; initial prepared branch parent c2c28099db53eac4462cf976b6360682eb2f6393, intermediate candidate 57e0be2ca38a98af3e5fa7b0bd45e0bd6c58d1e6. Three new files only, existing production files unchanged.
+
+- `qa/p4_research/hybrid_analytical.py`: `f9c90a1c1e03fe559806bf1af35c14bdc62f315b`
+- `tests/test_hybrid_analytical.py`: `190016e2838afdbd2995ba886935766701231ae6`
+- `tests/test_hybrid_verified_registry.py`: `21284cf913e288e196a6019cfabcc4237c3b1c40`
+- `backend/verified_answers.py`: `50b5862cb708d272abc11b89d16c81f0ae02fcec`
+- `backend/analytics.py`: `5f06cfff46dc03b8fded76c883ca776e91c550bb`
+- `backend/explore_filters.py`: `0310b2bae256d6717691324ca800c52fb52b62c4`
+
+## Verification
+
+Local Linux Python standard-library unittest and preinstalled pandas 2.2.3, generated data only, no dependency acquisition. **13/13 selected methods passed in 0.024s**: 9 controller methods (supplied fixture receipts) plus 4 registry methods (10 actual numerical golden calls and one unknown-label refusal). Eight paraphrase/canonical routing cases, eight refusal subcases, duplicate/budget/permission, stale scope before/after, host cancellation and deadline refusal, receipt drift and arithmetic, immutable presentation, quoted label as data. Numerical tests: three equivalent Yes medians 30, No median null, Yes labelled 2/3 and all 2/4, No labelled 1/3 and all 1/4, missingness by Outcome and Region including blank group. Generated frames unchanged after each registry test. Actual verified_answers.py reconstructed locally and Git blob matched exactly; finite_numeric, category_labels, label_matches source extracts matched FNV-1a 41aa0e74, fb31012c, c7b42288 respectively, MAX_CATEGORIES=24; isolated helper imports and a storage sentinel, not a full backend import/route regression. Three new files passed py_compile and their exact Git blob identities were read back. Local Git network was unavailable (DNS), connector used for source recovery and publication; no paid workflows triggered intentionally.
+
+## Limitations and next action
+
+This is the first implementation slice, not a production integration or a general natural-language engine. The parser intentionally requires exact quoted identifiers and a bounded grammar; questions outside it refuse. Steps are explicitly supplied, not an autonomous decomposition or durable multi-step investigation. All steps are grammar-validated before execution, but observed-label validity is resolved by the registry at execution; a later refusal may follow earlier read-only calls. No transaction, durable persistence, true resource lease, independent snapshot custody, live backend/desktop integration, latency benchmark, actual LLM interpretation or new native acceptance. Presentation enum is a boundary, not a model integration. The fixture percentages are not comparable to original CSI-4 native 2/8. The 0.024s is local test runtime, not product latency.
+
+Next finite source action: integrate the deterministic-first router with the existing verified local answer path in a scoped candidate after review of actual policy, scope and error semantics; preserve all existing verified answer capabilities, add independent unseen wording/negative cases, and test real backend route behavior before considering promotion. Model/native work and CPU route remain parked, no new acquisition/CI or execution without applicable authority. Do not grant acceptance on this slice. P4 official 14/20 (70%), source 15/17 (88.2%), A/B/C 5/5, D 0/2, C5 8/8 scoped, original R02/R03/R06, N12, E2/E/W, G2/G3/G4 and Gate C unchanged. Product baseline ccf1cb777d990fc11af763a0e7732531852ed757 unchanged.

@@ -1,0 +1,209 @@
+// IPD-2 local candidate, overlay frontend/e2e/ipd2-local.spec.mjs.
+// Real user gestures and real backend responses; no API seeding or write shortcuts.
+import {expect,test} from '@playwright/test';
+import {Buffer} from 'node:buffer';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+
+const UI='http://127.0.0.1:5173';
+const name='synthetic-retail.csv';
+const raw='Region,Sales,Cost,Outcome\nGauteng,100,10,Yes\nGauteng,200,20,No\nMpumalanga,300,30,Yes\nMpumalanga,400,40,Yes\nLimpopo,10000,1000,\nLimpopo,,60,No\n';
+const objective='Deterministic: Investigate the median of "Sales" across "Region" groups';
+const title='Synthetic retail sales by region';
+const narrative='Six synthetic rows; five usable Sales values. Group medians are descriptive, not causal. Limpopo has one usable and one excluded value.';
+const groups=[
+ {group:'Gauteng',matching_rows:2,usable_rows:2,excluded_rows:0,value:150},
+ {group:'Limpopo',matching_rows:2,usable_rows:1,excluded_rows:1,value:10000},
+ {group:'Mpumalanga',matching_rows:2,usable_rows:2,excluded_rows:0,value:350},
+];
+const blank={group:null,matching_rows:0,usable_rows:0,excluded_rows:0,value:null};
+const validId=id=>typeof id==='string'&&/^[a-f0-9]{32}$/.test(id);
+const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+const json=async(res,status=200)=>{expect(res.status()).toBe(status);return res.json()};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+test('IPD2 one real graphical retail journey',async({page,context,playwright},info)=>{
+ const request=await playwright.request.newContext({baseURL:UI,extraHTTPHeaders:{'X-PilotODIN-Dev-Request':'1','Origin':UI},maxRedirects:0});
+ try{
+ let pid='',inv='',eid='',rid='';
+ const writes={import:0,investigation:0,start:0,report:0};
+ const blocked=[];
+ const readGlobals=new Set(['/api/health','/api/projects','/api/projects/manage','/api/projects/deletion-capability','/api/ai/settings','/api/ai/local/status','/api/resource/status']);
+ const projectReads=['','/live-profile','/explore/overview','/explore/recommended','/investigations','/quality','/quality/history','/reports','/report-evidence'];
+ await context.route('**/*',async route=>{
+  const req=route.request(),u=new URL(req.url()),m=req.method(),p=u.pathname;
+  const deny=async()=>{blocked.push(m+' '+(u.origin===UI?p:'FOREIGN_ORIGIN'));await route.abort('blockedbyclient')};
+  if(u.origin!==UI)return deny();
+  if(!p.startsWith('/api/'))return m==='GET'||m==='HEAD'?route.continue():deny();
+  if(m==='GET'){
+   const project=validId(pid)&&projectReads.some(s=>p==='/api/projects/'+pid+s);
+   const inspection=validId(pid)&&validId(eid)&&p==='/api/projects/'+pid+'/report-evidence/'+eid+'/preview';
+   const investigation=validId(inv)&&['','/autonomy'].some(s=>p==='/api/investigations/'+inv+s);
+   const report=validId(rid)&&['','/export/html','/export/pdf'].some(s=>p==='/api/reports/'+rid+s);
+   if((readGlobals.has(p)||project||inspection||investigation||report)&&(!u.search||(report&&u.search==='?revision=1')))return route.continue();
+   return deny();
+  }
+  if(m!=='POST'||u.search)return deny();
+  let key='',ok=false;
+  if(p==='/api/projects'){
+   key='import';
+   const ct=req.headers()['content-type']??'';
+   const boundary=ct.match(/^multipart\/form-data; boundary=([A-Za-z0-9_-]{8,100})$/)?.[1];
+   const expected=boundary?'--'+boundary+'\r\nContent-Disposition: form-data; name="file"; filename="'+name+'"\r\nContent-Type: text/csv\r\n\r\n'+raw+'\r\n--'+boundary+'--\r\n':'';
+   ok=!!expected&&req.postData()===expected;
+  }else{
+   let data;try{data=req.postDataJSON()}catch{return deny()}
+   if(validId(pid)&&p==='/api/projects/'+pid+'/investigations'){key='investigation';ok=same(data,{objective})}
+   if(validId(inv)&&p==='/api/investigations/'+inv+'/autonomy/start'){key='start';ok=same(data,{max_steps:5})}
+   if(validId(pid)&&validId(eid)&&p==='/api/projects/'+pid+'/reports'){key='report';ok=same(data,{title,narrative,evidence_ids:[eid]})}
+  }
+  if(!ok||writes[key]!==0)return deny();
+  writes[key]++;
+  // Forward exactly one actual request and preserve its response. Bind a
+  // newly issued ID before releasing the response to React, so immediate
+  // dependent GETs cannot race the independent test's response observer.
+  const response=await route.fetch({maxRedirects:0,maxRetries:0,timeout:15000});
+  if(response.status()===(key==='start'?202:201)){
+   if(key!=='start'){
+    const result=await response.json();
+    if(!validId(result.id))throw Error('IPD2_RESPONSE_ID');
+    if(key==='import')pid=result.id;
+    if(key==='investigation')inv=result.id;
+    if(key==='report')rid=result.id;
+   }
+  }
+  return route.fulfill({response});
+ });
+ const read=async(path)=>json(await request.get(UI+path,{maxRedirects:0}));
+ const reply=(path,method)=>page.waitForResponse(r=>r.url()===UI+path&&r.request().method()===method);
+ const primary=page.locator('.po-primary-pane');
+ const canvas=primary.locator('.ud-app');
+ await test.step('01_UI_IMPORT_QUALITY',async()=>{
+  expect(await read('/api/projects')).toEqual([]);
+  await page.goto('/#/studio/overview');
+  await page.getByRole('button',{name:'New project: import dataset'}).click();
+  await primary.locator('input[type=file]').setInputFiles({name,mimeType:'text/csv',buffer:Buffer.from(raw)});
+  const pending=reply('/api/projects','POST');
+  await primary.getByRole('button',{name:'Analyse dataset'}).click();
+  pid=(await json(await pending,201)).id;expect(validId(pid)).toBe(true);
+  await expect(page.getByRole('combobox',{name:'Switch project'})).toHaveValue(pid);
+  await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Investigate',exact:true}).click();
+  await expect(canvas.getByText('Guided local investigation (no language model)')).toBeVisible();
+  await canvas.getByRole('tab',{name:'Data Quality'}).click();
+  const metrics=canvas.locator('.ud-quality-grid .ud-evidence-metrics');
+  await expect(metrics.locator('strong')).toHaveText(['2','0','2']);
+  await canvas.getByRole('tab',{name:'Overview & Analysis'}).click();
+ });
+ let groupedReceipt='';
+ await test.step('02_UI_DETERMINISTIC_PLAN',async()=>{
+  const guide=canvas.getByRole('group',{name:'Guided local investigation (no language model)'});
+  await guide.getByLabel('Numeric measure').selectOption('Sales');
+  await guide.getByLabel('Grouping field').selectOption('Region');
+  await guide.getByLabel('Aggregation').selectOption('median');
+  await guide.getByRole('button',{name:'Use this objective'}).click();
+  await expect(canvas.getByLabel('Investigation objective')).toHaveValue(objective);
+  const pending=reply('/api/projects/'+pid+'/investigations','POST');
+  await canvas.getByRole('button',{name:'Start investigation',exact:true}).click();
+  inv=(await json(await pending,201)).id;expect(validId(inv)).toBe(true);
+  const odin=canvas.getByRole('complementary',{name:'ODIN analytical assistant'});
+  const starting=reply('/api/investigations/'+inv+'/autonomy/start','POST');
+  await odin.getByRole('button',{name:'Run deterministic plan'}).click();
+  const launched=await json(await starting,202);
+  await expect(odin.locator('.ud-autonomy-status')).toContainText(/ready for review/i,{timeout:25_000});
+  await expect(odin.locator('.ud-autonomy-status')).toContainText('3 verified steps / 5 maximum');
+  const run=await read('/api/investigations/'+inv+'/autonomy');
+  expect(run.id).toBe(launched.id);expect(run.status).toBe('ready_for_review');
+  expect(run.steps).toHaveLength(3);
+  expect(run.steps.map(s=>s.status)).toEqual(['completed','completed','completed']);
+  // Only read polling; terminal state is not permission to start or retry anything.
+  await expect.poll(async()=>{
+   const res=await request.get(UI+'/api/investigations/'+inv);
+   return res.status();
+  },{timeout:10000}).toBe(200);
+  const record=await read('/api/investigations/'+inv);
+  const evidence=run.steps.map(s=>record.artifacts.find(a=>a.id===s.evidence_id));
+  expect(record.artifacts).toHaveLength(3);
+  for(const a of evidence){
+   expect(a.operation).toBe('verified_analysis');
+   expect(a.tool_version).toBe('verified-analysis.v1');
+   expect(a.result.scope).toEqual({project_id:pid,version:0});
+  }
+  expect(evidence[0].result.facts).toEqual({rows:6,columns:4,missing_cells:2,exact_duplicate_rows:0});
+  expect(evidence[1].result.facts).toEqual({matching_rows:6,usable_rows:5,excluded_rows:1,value:300});
+  expect(evidence[2].result.facts).toEqual({groups,blank_group:blank});
+  eid=evidence[2].id;expect(validId(eid)).toBe(true);
+  groupedReceipt=evidence[2].result.evidence_id;expect(groupedReceipt).toMatch(/^[a-f0-9]{64}$/);
+  const table=canvas.locator('article.ud-artifact table');
+  await expect(table).toHaveCount(1);
+  for(const g of groups)await expect(table.getByRole('row',{name:new RegExp('^'+g.group+' ')}).getByRole('cell')).toHaveText([String(g.matching_rows),String(g.usable_rows),String(g.excluded_rows),String(g.value)]);
+  await expect(table.getByRole('row',{name:/^Blank grouping value /}).getByRole('cell')).toHaveText(['0','0','0','Unavailable']);
+ });
+ let frozen;
+ await test.step('03_UI_REPORT_SAVE',async()=>{
+  await canvas.getByRole('tab',{name:'Report'}).click();
+  const editor=canvas.locator('.pd-report-workspace');
+  await expect(editor.getByRole('heading',{name:'Saved, evidence-backed reports'})).toBeVisible();
+  const available=await read('/api/projects/'+pid+'/report-evidence');
+  expect(available.some(e=>e.id===eid)).toBe(true);
+  const choice=editor.locator('.pd-report-evidence-row').filter({hasText:eid.slice(0,12)});
+  await expect(choice).toHaveCount(1);
+  await choice.getByRole('button',{name:/Inspect verified/}).click();
+  await expect(editor.getByRole('region',{name:'Verified evidence facts'})).toContainText('Saved groups');
+  await choice.locator('input[type=checkbox]').check();
+  await editor.getByLabel('Report title').fill(title);
+  await editor.getByLabel('Interpretation and limitations').fill(narrative);
+  const pending=reply('/api/projects/'+pid+'/reports','POST');
+  await editor.getByRole('button',{name:'Save report',exact:true}).click();
+  frozen=await json(await pending,201);rid=frozen.id;expect(validId(rid)).toBe(true);
+  expect(frozen.revision).toBe(1);expect(frozen.title).toBe(title);
+  expect(frozen.narrative).toBe(narrative);expect(frozen.dataset_versions).toEqual([0]);
+  expect(frozen.evidence.map(e=>e.id)).toEqual([eid]);
+  expect(frozen.evidence[0].source_receipt_sha256).toBe(groupedReceipt);
+  expect(frozen.content_sha256).toMatch(/^[a-f0-9]{64}$/);
+  expect(frozen.evidence[0].result.summary['Saved groups']).toBe(3);
+  expect(frozen.evidence[0].result.data).toEqual([...groups,blank].map(g=>({
+   Group:g.group===null?'(Blank grouping value)':'Value: '+g.group,
+   'Matching rows':g.matching_rows,'Usable rows':g.usable_rows,
+   'Excluded rows':g.excluded_rows,Result:g.value===null?'Unavailable':g.value,
+  })));
+ });
+ await test.step('04_UI_DOWNLOADS_AND_REOPEN',async()=>{
+  const editor=canvas.locator('.pd-report-workspace');
+  for(const format of ['html','pdf']){
+   const response=reply('/api/reports/'+rid+'/export/'+format+'?revision=1','GET');
+   const event=page.waitForEvent('download');
+   await editor.getByRole('button',{name:'Export '+format.toUpperCase(),exact:true}).click();
+   const res=await response;expect(res.status()).toBe(200);
+   const download=await event;
+   const filename='pilotodin_report_'+rid.slice(0,12)+'_rev1.'+format;
+   expect(download.suggestedFilename()).toBe(filename);
+   expect(await download.failure()).toBeNull();
+   const bytes=await readFile(await download.path());
+   expect(bytes.length).toBeGreaterThan(0);expect(bytes.length).toBeLessThanOrEqual(2*1024*1024);
+   expect(bytes.equals(await res.body())).toBe(true);
+   if(format==='html'){
+    expect(bytes.toString()).toContain(frozen.content_sha256);
+    expect(bytes.toString()).toContain(groupedReceipt);
+    expect(bytes.toString()).toContain(title);
+   }else expect(bytes.subarray(0,5).toString('ascii')).toBe('%PDF-');
+   await download.saveAs(info.outputPath('ipd2-report.'+format));
+   console.log('IPD2_DOWNLOAD='+format+' bytes='+bytes.length+' sha256='+digest(bytes));
+  }
+  await page.reload();
+  await expect(canvas.getByRole('heading',{name:objective,exact:true})).toBeVisible();
+  await expect(canvas.locator('.ud-evidence-grid article')).toHaveCount(3);
+  await canvas.getByRole('tab',{name:'Report'}).click();
+  await editor.locator('.pd-report-library').getByRole('button',{name:new RegExp('^'+title)}).click();
+  await expect(editor.getByLabel('Report title')).toHaveValue(title);
+  await expect(editor.getByLabel('Interpretation and limitations')).toHaveValue(narrative);
+  await expect(editor.getByLabel('Open saved revision')).toHaveValue('1');
+  const again=await read('/api/reports/'+rid+'?revision=1');
+  expect(again.content_sha256).toBe(frozen.content_sha256);
+  expect(again.evidence).toEqual(frozen.evidence);
+  expect((await read('/api/projects/'+pid+'/quality/history')).current_version).toBe(0);
+  expect(await read('/api/projects/'+pid+'/reports')).toHaveLength(1);
+  expect(await read('/api/projects/'+pid+'/investigations')).toHaveLength(1);
+  expect(writes).toEqual({import:1,investigation:1,start:1,report:1});
+  expect(blocked).toEqual([]);
+ });
+ } finally {await request.dispose();}
+});

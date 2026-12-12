@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "operation": "C5-TERMINAL-CAP-EVIDENCE-RECONCILIATION-20261130",
+  "scope": "One exact owner-accepted substitute evidence reconciliation; no new runtime or source promotion.",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "04e58e0e43508caec94b080e2411fd5dcddea0e1",
+    "anchor": "30-november-2026--owner-accepts-narrow-terminal-cap-evidence-reconciliation"
+  },
+  "provider": {
+    "run_id": 46437622460,
+    "job_id": 141913749795,
+    "attempt": 1,
+    "conclusion": "failure",
+    "failure": "TERMINAL_CAP",
+    "terminal_json_emitted": false,
+    "terminal_actual_bytes": "NOT_LOGGED"
+  },
+  "source": {
+    "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "files": 1729,
+    "bytes": 26236181,
+    "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "activation": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+    "workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8"
+  },
+  "references": {
+    "terminal": {
+      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_TERMINAL_CAP_FAILURE_46437622460.json",
+      "blob_sha": "2f84b896c7c42a11ed923c6dff013c05041b0bc7"
+    },
+    "paired": {
+      "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+      "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+    },
+    "original_final_audit": {
+      "path": "docs/C5_FINAL_INTEGRATION_AUDIT_2026-11-30.json",
+      "blob_sha": "969dced482b84ba1eac5acb071535dcadc7070cf"
+    },
+    "targeted_preparation": {
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+      "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+    },
+    "prior_partial": {
+      "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
+      "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
+    }
+  },
+  "evidence": {
+    "method": "Exact provider log markers and activated workflow control-flow inspected during this reconciliation. The line 298 TERMINAL_CAP assertion is reached only after Stage A, locked Stage B, native equality, frontend, target identity, Python collection/execution, Node outcome, exact browser collection/execution and outcome, fixture isolation, acquisition budget, observed scratch removal and terminal budget assertions. Actual browser JSON and full final report absent; counts derived from pinned expected identity lists and successful assertions, not reconstructed raw output.",
+    "explicit": {
+      "stage_a": 19,
+      "c1_c3": 15,
+      "c4_prior_errors_resolved": 58,
+      "explore": 18,
+      "p4_verified_answers": 21,
+      "guard": 164,
+      "node": 54
+    },
+    "inferred": {
+      "browser": {
+        "intercepted": 32,
+        "p1_projects": 2,
+        "p4": 13
+      },
+      "frontend": "PASS_BY_CONTROL_FLOW",
+      "current_cleanup": "OBSERVED_OWNED_SCRATCH_REMOVED_BY_CONTROL_FLOW",
+      "archive_uses": 80,
+      "requests": 77,
+      "publisher_response_bytes": 0,
+      "body_bytes": "MATCHED_EXACT_RUNTIME_EXPECTATION_BY_CONTROL_FLOW"
+    },
+    "total_targeted_passes": 396,
+    "retained_prior_observations": {
+      "lifecycle": 22,
+      "cloud": 104,
+      "scope": "Previously approved targeted preparation retains scoped observations, not fresh full corrected-source module pass. Prior failure unchanged; 58 exact error identities exercised in new run."
+    },
+    "verified_candidate_tree": "1729 tracked blobs, 26236181 bytes; all 22 manifest/lock/guard pins matched original audit",
+    "corrected_delta_from_prior_candidate": [
+      "backend/resource_routes.py",
+      "backend/resource_session.py",
+      "tests/test_c1_product_integration.py"
+    ],
+    "original_rows_1_to_7": "RETAINED_SCOPED",
+    "targeted_regression_requirement": "EVIDENCED_ACCEPTED_NARROW_METHOD",
+    "row_8": "OPEN_PENDING_AUTHORISED_EXACT_SOURCE_INTEGRATION_AND_FORMAL_CLOSURE"
+  },
+  "limitations": [
+    "Provider workflow remains failed; full terminal JSON, exact serialized byte count and raw current per-node browser report unavailable. No fabricated terminal PASS or evidence hash.",
+    "Current cleanup inferred from exact control flow, not independent host attestation. Prior run 46427483652 historical settlement unresolved.",
+    "No release/native/production/physical acceptance or public binary redistribution implied.",
+    "Future receipt-format correction deferred; no new test or assurance workstream."
+  ],
+  "promotion": "HELD_SEPARATE_EXACT_OWNER_AUTHORITY_REQUIRED",
+  "c5_score": [
+    7,
+    8
+  ],
+  "new_ci_runs": 0,
+  "product_changes": 0,
+  "phase_advance": false
+}

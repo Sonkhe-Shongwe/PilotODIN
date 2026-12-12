@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-RECOVERY-20261202",
+  "source_commit": "bbc79516cd7291817c81cfed49bb87c1f1d5b547",
+  "script_blob": "38800ab3ed27b54ffd1c20587286ffe75b55ec57",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "STOP",
+  "reason": "FileNotFoundError",
+  "network_requests": 0,
+  "build_replayed": false,
+  "acceptance_credit": 0,
+  "missing_path": "UNKNOWN",
+  "root_cause": "Original diagnostic did not report path or collect independent probes on exception. Native build cause remains unknown. Pinned vcpkg install source writes status updates during installation, so a missing compacted status file is plausible but not established.",
+  "prior_failure": {
+    "path": "docs/WSL_V21_PILLOW_NATIVE_BUILD_STOP_2026-12-02.json",
+    "blob_sha": "8b836305f03bd6ddb82e84511655736c569b11f3"
+  },
+  "disposition": "Read-only diagnostic v2; collect available HarfBuzz logs independently, inspect fixed journal paths and numbered status updates without invoking mutating database sync. No replay or repair.",
+  "official_credit": 0,
+  "source_credit": 0
+}

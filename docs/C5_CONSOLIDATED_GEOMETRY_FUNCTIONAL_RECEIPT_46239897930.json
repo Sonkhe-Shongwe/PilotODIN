@@ -1,0 +1,77 @@
+{
+  "run_id": 46239897930,
+  "attempt": 1,
+  "activation_sha": "70dbac89b71cba4cbbd07a6e2085f7aba270b27f",
+  "source_sha": "85fa1307fc215549c4507245afde187480944560",
+  "tree": "31aa1652b14e676d12822cfcd6c6b5e6323856f4",
+  "workflow_blob": "96e9b329cc80f3b4edead956c4f015e6fc75339b",
+  "conclusion": "failure",
+  "windows": {
+    "job_id": 141274093492,
+    "conclusion": "failure",
+    "phase": "STAGE_A_ACQUISITION_BEFORE_INSTALL_OR_TEST",
+    "accepted_archives": [
+      {
+        "index": 1,
+        "bytes": 1950951,
+        "algorithm": "sha256",
+        "hash": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+      },
+      {
+        "index": 2,
+        "bytes": 25335,
+        "algorithm": "sha256",
+        "hash": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+      },
+      {
+        "index": 3,
+        "bytes": 7552,
+        "algorithm": "sha256",
+        "hash": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+      },
+      {
+        "index": 4,
+        "bytes": 140049,
+        "algorithm": "sha256",
+        "hash": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      }
+    ],
+    "accepted_archive_bytes": 2123887,
+    "pillow": {
+      "filename": "pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl",
+      "expected_bytes": 7323162,
+      "expected_sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+      "publisher_status": 302,
+      "redirect_curl_exit_code": 63,
+      "driver_error": "COMMAND_FAILED_19",
+      "interpretation": "curl size-limit refusal; actual response size/content not established, signed URL and raw stderr not exposed. Do not infer publisher artifact change or bypass cap."
+    },
+    "requests_inferred_from_exact_command_path": 6,
+    "actual_failed_transfer_bytes": "UNKNOWN",
+    "publisher_body_bytes": "UNKNOWN_WITHIN_65536_CAP",
+    "reserved_archive_bytes_through_failure": 9447049,
+    "cleanup": "Finally path attempts owned scratch cleanup; no cleanup exception in trace, no terminal cleanup receipt; provider job finished. Do not assert independent cleanup verification.",
+    "stage_a": "NOT_EXECUTED",
+    "stage_b": "NOT_EXECUTED",
+    "be030_corrected": "NOT_EXECUTED"
+  },
+  "linux": {
+    "job_id": 141274185486,
+    "conclusion": "skipped",
+    "reason": "Windows prerequisite failed"
+  },
+  "approval": {
+    "status": "CONSUMED_NO_RETRY",
+    "max_gets": 178,
+    "max_archive_body_bytes": 457977439,
+    "max_publisher_response_bytes": 131072,
+    "retries": 0,
+    "conservative_cumulative_grant_caps": {
+      "gets": 347,
+      "archive_body_bytes": 764991935,
+      "publisher_response_bytes": 458752
+    }
+  },
+  "acceptance": "NO_NEW_CREDIT",
+  "next": "Reconcile and disarm; identify exact publisher delivery/identity issue without further acquisition; any new external observation or replacement batch requires fresh exact authority. No blind rerun or pin/cap relaxation."
+}

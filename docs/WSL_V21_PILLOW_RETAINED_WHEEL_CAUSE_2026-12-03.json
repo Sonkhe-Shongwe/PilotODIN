@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-GCC-20261202",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_INSPECTION",
+  "observed_head": "2392b47bbb77a173b73d45a143582578398c5bce",
+  "prior_stop": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "478cd719f04621dc3996a871a3986af18cf99808"
+  },
+  "observed": [
+    {
+      "folder": "raw-wheel",
+      "filename": "pillow-13.1.0.dev0-cp311-cp311-linux_x86_64.whl",
+      "bytes": 1921118,
+      "sha256": "fbd86ea0cefc4eda7badff8958922362c1b4489525c6925c1931424b9a8e2268",
+      "wheel_tags": [
+        "cp311-cp311-linux_x86_64"
+      ],
+      "generator": "setuptools (84.2.1)",
+      "name": "pillow",
+      "version": "13.1.0.dev0",
+      "license": "MIT-CMU"
+    },
+    {
+      "folder": "repaired",
+      "filename": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl",
+      "bytes": 9938031,
+      "sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+      "wheel_tags": [
+        "cp311-cp311-manylinux_2_38_x86_64",
+        "cp311-cp311-manylinux_2_39_x86_64"
+      ],
+      "generator": "setuptools (84.2.1)",
+      "name": "pillow",
+      "version": "13.1.0.dev0",
+      "license": "MIT-CMU"
+    }
+  ],
+  "terminal": "READ_ONLY_INSPECTION_COMPLETE",
+  "exit_code": 0,
+  "status": "CAUSE_CONFIRMED_TAG_ORDER_RETAINED_WHEEL_NOT_YET_ADMITTED",
+  "cause": "The original filename regex requires manylinux_2_39_x86_64 first; actual auditwheel output has manylinux_2_38_x86_64 first followed by the required 2.39. Both exact tags are present internally. This is a filename-order predicate defect, not proof of full wheel integrity, runtime compatibility or admission.",
+  "remaining": "Confirm existing journal receipts, exact file custody/hash, original source and notice pins, original ZIP/notice/Brotli checks, exact original archive admission, one-hash lock substitution, fresh offline app resolution/install/check/inventory, original runtime feature probe and native preservation. No actual wheel execution or installation authorised by this receipt.",
+  "scope": "Private compiled inputs only. Preserve all three consumed attempts, original wheels and historical macro restrictions; no build/repair, rename, acquisition, reinstall of builder, native rebuild, sudo, redistribution, hosted substitution, release or phase/official advancement.",
+  "credits": {
+    "official": 0,
+    "source": 0,
+    "bridge": 0
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-ADMISSION-REVIEW-20261201",
+  "source_commit": "9dfd8ed42fbf68a27c967a26944ca43585671693",
+  "script_blob": "85af4fadbc2d191555384a7733499c9f4067fb73",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_TERMINAL_OUTPUT",
+  "status": "REVIEW_EVIDENCE_COLLECTED_NOT_ADMITTED",
+  "owner_review": {
+    "builder_archives": 6,
+    "wheel_reviews": 5,
+    "root_port_manifests": 13,
+    "notice_candidates": 26,
+    "notice_text_candidates": 24,
+    "python_source_false_positives": 2,
+    "nested_setuptools_distributions": 12,
+    "network_requests": 0,
+    "installation": "NOT_PERFORMED",
+    "native_build": "NOT_PERFORMED",
+    "source_licence_blobs": [
+      "c011511a4ab6bd2bc901608e6b4c0fad95fc410f",
+      "4d23e0e39b2531c41499e7b1c5ec0efffd15c6b6"
+    ]
+  },
+  "wheel_declarations": [
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "declaration": "MIT",
+      "notes": "bundled Apache-2.0, BSD, LGPLv3 autocommand and MPL-2.0 validate-pyproject notices retained"
+    },
+    {
+      "name": "pybind11",
+      "version": "3.1.0",
+      "declaration": "BSD-3-Clause",
+      "notes": "primary notice retained"
+    },
+    {
+      "name": "auditwheel",
+      "version": "6.8.1",
+      "declaration": "MIT",
+      "notes": "vendored wheel and whichprovides notices retained"
+    },
+    {
+      "name": "pyelftools",
+      "version": "0.33",
+      "declaration": "Public domain",
+      "notes": "Construct supplemental MIT-style notice pinned from upstream v0.33"
+    },
+    {
+      "name": "patchelf",
+      "version": "0.17.2.4",
+      "declaration": "GPL-3.0-or-later",
+      "notes": "GPL-3.0 and Apache-2.0 notices retained"
+    }
+  ],
+  "native_root_versions": [
+    {
+      "name": "brotli",
+      "version": "1.2.1",
+      "license": "MIT"
+    },
+    {
+      "name": "freetype",
+      "version": "2.15.0",
+      "license": "FTL OR GPL-2.0-or-later"
+    },
+    {
+      "name": "harfbuzz",
+      "version": "15.1.0",
+      "license": "MIT-Modern-Variant AND MIT"
+    },
+    {
+      "name": "fribidi",
+      "version": "1.0.18",
+      "license": "LGPL-2.1-or-later AND Unicode-3.0"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.2.1",
+      "license": "BSD-3-Clause AND IJG"
+    },
+    {
+      "name": "zlib",
+      "version": "1.4",
+      "license": "Zlib"
+    },
+    {
+      "name": "libpng",
+      "version": "1.6.59",
+      "license": "libpng-2.0"
+    },
+    {
+      "name": "tiff",
+      "version": "4.7.2",
+      "license": "libtiff"
+    },
+    {
+      "name": "lcms",
+      "version": "2.19.1",
+      "license": "MIT"
+    },
+    {
+      "name": "openjpeg",
+      "version": "2.5.4",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "libwebp",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "libavif",
+      "version": "1.4.2",
+      "license": "BSD-2-Clause AND Apache-2.0"
+    },
+    {
+      "name": "libxcb",
+      "version": "1.17.0",
+      "license": "X11-distribute-modifications-variant"
+    }
+  ],
+  "supplemental_notice_refs": [
+    {
+      "repo": "microsoft/vcpkg-tool",
+      "ref": "139f2e53438b1529e178f6295bc563f4e0de734f",
+      "upstream_path": "LICENSE.txt",
+      "path": "docs/third_party/wsl_pillow_builder/vcpkg-tool-LICENSE.txt",
+      "blob_sha": "37eb258373db2b3e91059c2fde40fefaa57acadc"
+    },
+    {
+      "repo": "microsoft/vcpkg-tool",
+      "ref": "139f2e53438b1529e178f6295bc563f4e0de734f",
+      "upstream_path": "NOTICE.txt",
+      "path": "docs/third_party/wsl_pillow_builder/vcpkg-tool-NOTICE.txt",
+      "blob_sha": "3d26b1b4b5fb106f1f5524e429425a280b4d6322"
+    },
+    {
+      "repo": "eliben/pyelftools",
+      "ref": "52ce435186022bd6b32012a998931fe86c985ec8",
+      "upstream_path": "elftools/construct/LICENSE",
+      "path": "docs/third_party/wsl_pillow_builder/pyelftools-construct-LICENSE.txt",
+      "blob_sha": "6529f04a89800852262ac1929ed13820b0572f82"
+    }
+  ],
+  "disposition": "Scoped private builder-use review of exact previously pinned inputs, known declared licences and retained complete upstream notices, no redistribution. Original owner result is evidence collection only; agent disposition permits isolated builder installation and plan, not native build, release, public distribution or unrestricted security certification. Full embedded licence files retained in exact original wheels; openings and declarations not independent full-text legal audit. Supplemental textual notices copied verbatim from immutable public upstream commits, no binary/owner data publication. Native root licences only, resolved graph outstanding.",
+  "official_credit": 0,
+  "source_credit": 0
+}

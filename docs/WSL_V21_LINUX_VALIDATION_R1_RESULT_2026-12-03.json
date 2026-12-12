@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-R1",
+  "status": "PASS_CONSUMED_RECONCILED_OWNER_LOCAL_WSL",
+  "issued_head": "e86dec4f0f6b52103dea71651467130fe266089d",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "11326c244583cc5b5b4f957303de7675b9ef3405",
+    "anchor": "3-december-2026--owner-approves-one-targeted-harness-retrieval-and-corrected-wsl-r1-validation"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_BINDING_R1_2026-12-03.json",
+    "blob_sha": "16e9db62f0be17b87c33cfe1ae1883296d9e86ca"
+  },
+  "publication_binding": {
+    "path": "docs/WSL_V21_LINUX_PUBLICATION_BINDING_R1_2026-12-03.json",
+    "blob_sha": "7c5a2a7386ad6038d4aaadba2c75d79c6d027824"
+  },
+  "issued_worker": {
+    "path": "tools/wsl_persistent_linux_validation_r1.py",
+    "blob_sha": "89839ac8b2b39f58973115ab6326d3e909ab9008",
+    "commit": "e86dec4f0f6b52103dea71651467130fe266089d"
+  },
+  "issued_publisher": {
+    "path": "tools/wsl_persistent_linux_publish_r1.py",
+    "blob_sha": "7cee4b9e3d45688c83d5e47fb1d1ab9c8bd4bd29",
+    "commit": "e86dec4f0f6b52103dea71651467130fe266089d"
+  },
+  "issued_wrapper": {
+    "path": "tools/wsl_persistent_linux_run_r1.ps1",
+    "blob_sha": "4c092ffa9a7192d566c3e7e94a38e31836ea1800",
+    "commit": "e86dec4f0f6b52103dea71651467130fe266089d"
+  },
+  "prior_stop": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "84d5de1ecca02c9f898c14c431c93a5a77bd5fe8"
+  },
+  "owner_report": {
+    "windows_syntax": "PASS",
+    "preflight_before": {
+      "syntax": "PASS",
+      "status": "HARNESS_MISSING",
+      "exit_code": 2,
+      "candidate": {
+        "files": 1872,
+        "unique_blobs": 1870
+      }
+    },
+    "invocation_reserved": true,
+    "harness_fetch_exit_code": 0,
+    "preflight_after": {
+      "syntax": "PASS",
+      "status": "PASS",
+      "exit_code": 0,
+      "candidate": {
+        "files": 1872,
+        "unique_blobs": 1870
+      },
+      "harness": {
+        "files": 1669,
+        "unique_blobs": 1667
+      }
+    },
+    "validation_stages": [
+      {
+        "stage": "harness_tree",
+        "status": "PASS"
+      },
+      {
+        "stage": "harness_listing",
+        "status": "PASS"
+      },
+      {
+        "stage": "harness_archive",
+        "status": "PASS"
+      },
+      {
+        "stage": "candidate_tree",
+        "status": "PASS"
+      },
+      {
+        "stage": "candidate_listing",
+        "status": "PASS"
+      },
+      {
+        "stage": "candidate_archive",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_venv",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_empty",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_pip",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_pip_inventory",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_resolve",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_install",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_check",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_full_inventory",
+        "status": "PASS"
+      },
+      {
+        "stage": "smoke_native",
+        "status": "PASS"
+      },
+      {
+        "stage": "admission_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "admission_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "app_inventory_before",
+        "status": "PASS"
+      },
+      {
+        "stage": "app_check",
+        "status": "PASS"
+      },
+      {
+        "stage": "app_native_before",
+        "status": "PASS"
+      },
+      {
+        "stage": "pillow_runtime",
+        "status": "PASS"
+      },
+      {
+        "stage": "combined_policy",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_1_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_1_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_2_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_2_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_3_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_3_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_4_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_4_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_5_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_5_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_6_collection",
+        "status": "PASS"
+      },
+      {
+        "stage": "backend_6_execution",
+        "status": "PASS"
+      },
+      {
+        "stage": "app_inventory_after",
+        "status": "PASS"
+      },
+      {
+        "stage": "app_native_after",
+        "status": "PASS"
+      }
+    ],
+    "validation_exit_code": 0,
+    "publication_exit_code": 0,
+    "terminal": "R1_COMPLETE",
+    "summary": {
+      "acceptance_credit": 0,
+      "admission": 19,
+      "attempt": 1,
+      "backend": 53,
+      "binding": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5",
+      "groups": [
+        6,
+        9,
+        21,
+        5,
+        8,
+        4
+      ],
+      "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+      "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+      "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-R1",
+      "promotion": "HELD",
+      "receipt_sha256": "111a1ff52d818145a9c40449f46615b3a1c5b6081d6a4449ff9063b61a18054c",
+      "schema": 1,
+      "scope": "OWNER_LOCAL_WSL_SYNTHETIC_NOT_HOSTED_ACCEPTANCE",
+      "source": "c3878a1de50d985345991e05ff0c4bd289506de1",
+      "status": "PASS",
+      "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+      "wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+      "worker": "89839ac8b2b39f58973115ab6326d3e909ab9008"
+    }
+  },
+  "github_readback": {
+    "issue": 17,
+    "issue_id": 6764119549,
+    "comment": 7373260855,
+    "owner_id": 141870024,
+    "owner_login": "Sonkhe-Shongwe",
+    "created_at": "2026-12-03T09:09:39Z",
+    "updated_at": "2026-12-03T09:09:39Z",
+    "comment_count": 1,
+    "body_matches_exact_canonical_summary": true,
+    "url": "https://github.com/Sonkhe-Shongwe/PilotODIN/issues/17#issuecomment-7373260855"
+  },
+  "backend_groups": [
+    {
+      "file": "tests/test_p4_persistent_owned_http.py",
+      "passed": 6,
+      "expected": 6
+    },
+    {
+      "file": "tests/test_p4_hybrid_integration.py",
+      "passed": 9,
+      "expected": 9
+    },
+    {
+      "file": "tests/test_p4_r03_verified_answers.py",
+      "passed": 21,
+      "expected": 21
+    },
+    {
+      "file": "tests/test_canvas_investigations.py",
+      "passed": 5,
+      "expected": 5
+    },
+    {
+      "file": "tests/test_build_e_autonomous_investigations.py",
+      "passed": 8,
+      "expected": 8
+    },
+    {
+      "file": "tests/test_c1_resource_autonomy.py",
+      "passed": 4,
+      "expected": 4
+    }
+  ],
+  "native_preservation": "PASS_INFERRED_FROM_EXACT_PINNED_WORKER_TERMINAL_AFTER_REQUIRED_BEFORE_AFTER_PREDICATES",
+  "environment": "Existing 49-package locked app + pip reused; fresh isolated seven-wheel smoke venv; prior retained wheel reused; historical macro rights unresolved; private compiled inputs only.",
+  "limitations": [
+    "Local test execution attested by owner output and authenticated exact receipt; private logs and full receipt bytes not independently accessed. Published digest binds private complete.json; no OS sandbox or billing attestation.",
+    "No hosted replacement, native desktop/model/CPU/physical/release evidence, no new dependency acquisition, no recompilation. Existing hosted failures and earlier 14/12/4 unchanged-pin results retained, not rerun.",
+    "Intelligence milestone 4 remains pending explicit qualifying combined-evidence disposition; no promotion, source or official acceptance credit."
+  ],
+  "bridge_credit": 1,
+  "bridge_milestones": [
+    6,
+    6
+  ],
+  "official_credit": 0,
+  "source_credit": 0,
+  "intelligence_credit": 0,
+  "recovery": "Consumed source retrieval, validation and publication. Disarm worker, publisher and wrapper; no replay, no duplicate issue or receipt. Preserve all private journals and prior failures."
+}

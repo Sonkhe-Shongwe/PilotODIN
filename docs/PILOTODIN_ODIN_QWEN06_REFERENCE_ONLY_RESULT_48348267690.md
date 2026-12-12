@@ -1,0 +1,25 @@
+# ODIN | Reference-only actual hosted result 48348267690
+
+9 December 2026. Operation P4-ODIN-QWEN06-REFERENCE-ONLY-20261209. Exact owner authority and write-ahead [activation](./PILOTODIN_ODIN_QWEN06_REFERENCE_ONLY_ACTIVATION_2026-12-09.md) 4a32af1d95d0e5cf46669f0b5f401658a3e45b72, starting live write-ahead HEAD b8219444d7f41547750d4e1751bcc376e12ad238, state adca62bfe993eca0af2fd448279424e336e26693, integrated product 88d5f01c278aac7267b8e5b4e8b918787c7c9cbe. One nonforce control update from 48a3914eae89436532d0cf84f803deadbf369a15 to af9b52f45b2463784855fda1d5367328dab56948 succeeded and was independently read back. Exactly one matching push run, [48348267690](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48348267690), workflow 443247064, run number66, job148461336584 qwen06_reference_only. Provider run and job completed failure, setup and complete job success, reference step failure. Artifact list empty. No retry, no extra activation.
+
+## Actual semantic evidence
+
+Selected actual terminal job log lines, not the echoed source:
+```text
+2026-12-09T16:22:53.4554448Z Current runner version: '2.338.2'
+2026-12-09T16:22:53.4602722Z Image: ubuntu-24.04
+2026-12-09T16:22:53.4603319Z Version: 20261129.29.1
+2026-12-09T16:22:57.3898234Z QWEN06_REFERENCE_HOST {"image":"20261129.29.1","python":"3.11.18"}
+2026-12-09T16:22:57.7577725Z QWEN06_REFERENCE_STOP {"stage":"ASSETS","reason":"SOURCE_LINK"}
+2026-12-09T16:22:57.7579384Z QWEN06_REFERENCE_SETTLEMENT {"stage":"ASSETS","scratch_removed":true,"model_weights":false,"inference":false,"integration":false,"exit":2}
+2026-12-09T16:22:57.7725191Z ##[error]Process completed with exit code 2.
+2026-12-09T16:22:57.7853241Z Cleaning up orphan processes
+```
+
+Actual host identity guard passed. First decisive stop SOURCE_LINK. Exact workflow 02beab1f71a2b1aef758c70b23ae79b149c74f28 executes this guard after both immutable revision/tree checks, both Apache-2.0 card declarations, exact Git blob and licence text checks of root LICENSE/README and any notice inputs; these preceding guards were reached/passed by code order, not individual emitted retained hashes. No ASSETS success receipt or individual file custody emitted. Source config/tokenizer downloads, raw model pointer check, wheel setup/installation and qualified reference calculations are after the failing guard and were not reached. No actual runtime parity, actual model response, product execution or new qualified reference. Prior owner tokenizer exact bytes remain verified separately. Cleanup receipt true; provider complete job and empty artifact list corroborate settlement. No weights/inference/integration; no paid resource requested, actual billing uninspected.
+
+## Diagnostic and next dependency
+
+Failing condition is `require(sr in ggcard or sr in compact(gi.get('cardData',{})).decode(),'SOURCE_LINK')`. It requires literal Qwen/Qwen3-0.6B in the README or cardData at exact GGUF revision. The failure means this condition was false; it is not a finding that the weights are corrupt, that the licence is invalid or that the source relationship is false. The [current official GGUF model card](https://huggingface.co/Qwen/Qwen3-0.6B-GGUF) independently displays the model tree with Qwen/Qwen3-0.6B as the finetuned model and this repository as quantized. That current relationship is supporting provenance, not immutable historical byte evidence. Exact historical README/commit endpoints remained inaccessible through agent browser. Do not invent the historical content, waive the source link, accept arbitrary name similarity, substitute a model or rerun unchanged. A subsequent causal correction proposal should use explicit publisher lineage at an independently pinned metadata revision and verify that revision identifies the same exact GGUF path, 639446688 bytes and retained SHA256 9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031 (and original model revision pointer), with Apache-2.0 source/notice continuity; emit each stage identity before failing rather than losing provenance receipts. If exact lineage cannot be established, stop. This is a proposed evidence route, not an authorized additional run. No automatic retry or new execution authority.
+
+One-use Linux grant consumed/disarmed, exact terminal outcome reconciled. Control ref remains candidate, parent/attempt guard prevents replay; do not reset. Original conditional Windows grant remains approved/unissued/unconsumed, no activation until all exact prerequisites. No pending runs/operations. Prior M01/06/08 suspended. Preserve all 165 detached refs and owner-local unknown, product and phase boundaries. P4 package03/12 previous/current2/4(50%), passed2/12, excepted0, official14/20(70%), source15/17(88.2%), D0/2, M01 parked6/8, C01-C04 16/16. New/reopened0, deltas0, max immediate formal credit0. Next named 03.3 actual quality/safety remains open. P4 active, P5 held, installer frozen, release uncertified. Original physical8GB, 2GiB admission floor, independent strict9/improved9/heldout4 and coexistence unchanged.

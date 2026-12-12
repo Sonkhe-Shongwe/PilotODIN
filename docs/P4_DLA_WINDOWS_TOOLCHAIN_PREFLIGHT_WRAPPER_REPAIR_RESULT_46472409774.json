@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-WRAPPER-REPAIR-20261130",
+  "state": "RECONCILED",
+  "outcome": "SUCCESS_23_OF_23_OBSERVED_NOT_ADMITTED_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "eed5bbd4756992c6d352b3729243fb4985e3cdf8",
+    "anchor": "30-november-2026--owner-authorises-wrapper-repair-and-one-use-windows-toolchain-preflight"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRAPPER_REPAIR_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "32038d878bf9ed9c47312660c739c7ad0744585b"
+  },
+  "draft": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED.DRAFT.yml",
+    "blob_sha": "148d7cf8b0fc3148388f13c8d56dd2e1c84ab4ee"
+  },
+  "prior_zero_job_failure": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_RESULT_46471422383.json",
+    "blob_sha": "e8de0350b5ddb4e503fbf83fd7440ce8709c85f1"
+  },
+  "original_failure": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_RESULT_46469501435.json",
+    "blob_sha": "6efbffd5067e19022aad32ca477c009d99d8e3dc"
+  },
+  "activation": {
+    "commit": "ab014f279180f17e3da1c8e73324d122af9b7882",
+    "tree": "2b3b49729b704470f9224a88b33a0cad77cf1ed6",
+    "workflow_path": ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml",
+    "workflow_blob": "6fc1c440be0e40b5317955593a2f724bb5e2279f",
+    "attempt": 1,
+    "prepublication_validation": {
+      "parser": "PyYAML 6.0.3; strict duplicate-key rejection and YAML 1.2-style boolean handling for on key",
+      "full_exact_candidate_parse": "PASS",
+      "parsed_trigger_job_guard_step_checks": "PASS",
+      "original_observation_script_unchanged": true,
+      "original_draft_blob": "148d7cf8b0fc3148388f13c8d56dd2e1c84ab4ee",
+      "validated_candidate_blob": "6fc1c440be0e40b5317955593a2f724bb5e2279f",
+      "candidate_bytes": 11584,
+      "parsed_script_sha256": "6493323c94b96d0242ba647a70a18103bde0692d2550f6b26e581372c2b967ab",
+      "published_blob_match": true
+    }
+  },
+  "provider": {
+    "run_id": 46472409774,
+    "job_id": 142037503337,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "job_status": "completed",
+    "job_conclusion": "success",
+    "runner_label": "windows-2025-vs2026",
+    "started_at": "2026-11-30T17:21:35Z",
+    "completed_at": "2026-11-30T17:21:43Z",
+    "job_seconds": 8,
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "Fixed-path tool identity observations only",
+        "number": 2,
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "number": 3,
+        "conclusion": "success"
+      }
+    ],
+    "artifact_count": 0,
+    "head_associated_run_count": 1
+  },
+  "observed_receipt": {
+    "schema": 1,
+    "scope": "DLA_WINDOWS_TOOLCHAIN_OBSERVATION_ONLY",
+    "status": "OBSERVED_ONLY_NOT_ADMITTED",
+    "run_id": "46472409774",
+    "run_attempt": "1",
+    "head": "ab014f279180f17e3da1c8e73324d122af9b7882",
+    "image_os": "win25-vs2026",
+    "image_version": "20261123.321.1",
+    "sdk": "10.0.26100.0",
+    "msvc": "14.52.37025",
+    "rights": "NOT_ADMITTED",
+    "full_dependency_closure": "NOT_EVALUATED",
+    "offline_build_enforcement": "NOT_EVALUATED",
+    "runtime_acceptance": "NOT_EVALUATED",
+    "failure_stage": null,
+    "failure_step": null,
+    "failure_code": null,
+    "rows": [
+      {
+        "id": "msvc_version_marker",
+        "relative": "VC\\Auxiliary\\Build\\Microsoft.VCToolsVersion.default.txt",
+        "bytes": 11,
+        "sha256": "ffd7b8b8e9100069d8c64df4984d8c6fef2087958dd4b91b7cc71d8468e46e8f",
+        "pe_file_version": null
+      },
+      {
+        "id": "clang",
+        "relative": "bin\\clang.exe",
+        "bytes": 101879296,
+        "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c",
+        "pe_file_version": "20.1.8.0"
+      },
+      {
+        "id": "clangxx",
+        "relative": "bin\\clang++.exe",
+        "bytes": 101879296,
+        "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c",
+        "pe_file_version": "20.1.8.0"
+      },
+      {
+        "id": "lld_link",
+        "relative": "bin\\lld-link.exe",
+        "bytes": 67509760,
+        "sha256": "6590ac0122cd5e11fcd05cc9cd5b7ad01cb89961487b9b81c4330fb59abcb5d9",
+        "pe_file_version": "20.1.8.0"
+      },
+      {
+        "id": "cmake",
+        "relative": "bin\\cmake.exe",
+        "bytes": 14083144,
+        "sha256": "c89a6846728928b703cf93db6028965087b1671e308ebaf3bc267cb6da7ef9f7",
+        "pe_file_version": "4.5.0.0"
+      },
+      {
+        "id": "ninja_vs_candidate",
+        "relative": "Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja\\ninja.exe",
+        "bytes": 3776568,
+        "sha256": "9546466f0feca6d62d7d4ea9b7fbc381f8e302cb7f02f4ce327a39d8577bb293",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_link",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "bytes": 3592544,
+        "sha256": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51",
+        "pe_file_version": "14.52.37029.0"
+      },
+      {
+        "id": "msvc_lib",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\lib.exe",
+        "bytes": 23376,
+        "sha256": "c691ebed32b6a69b0eeed3138ca3ccbceb43daeabc951e249fb075ebab463acf",
+        "pe_file_version": "14.52.37029.0"
+      },
+      {
+        "id": "msvc_vcvarsall",
+        "relative": "VC\\Auxiliary\\Build\\vcvarsall.bat",
+        "bytes": 10163,
+        "sha256": "693b4a30c7379e84d2675101a8d47178cf62f45df2e2f09be5c206107e9c9ca2",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_yvals_core",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\include\\yvals_core.h",
+        "bytes": 102282,
+        "sha256": "3bdd66ab7a6fc558bb9ecb9a5d15bdeaced9dd4a75488fe51852593cbb97ed70",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_vcruntime_h",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\include\\vcruntime.h",
+        "bytes": 11625,
+        "sha256": "8023e67ff61a073832dcce1c477b5b14837e52714e62c758f690c7e7a3be98de",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_release_crt_dynamic_import",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib",
+        "bytes": 8163522,
+        "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_release_crt_static",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcmt.lib",
+        "bytes": 6516864,
+        "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_cpp_dynamic_import",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcprt.lib",
+        "bytes": 6280454,
+        "sha256": "33036728ad5962dad8e28737d7c813790e760c17058765c9ac83bc9ed6a09793",
+        "pe_file_version": null
+      },
+      {
+        "id": "msvc_cpp_static",
+        "relative": "VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\libcpmt.lib",
+        "bytes": 24813370,
+        "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_windows_h",
+        "relative": "Include\\10.0.26100.0\\um\\Windows.h",
+        "bytes": 7511,
+        "sha256": "b337d661d03a4abefb7b86a2742ce1ad5d19b57cd8b858bd13e7bbcc1dbeeaaa",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_ucrt_corecrt_h",
+        "relative": "Include\\10.0.26100.0\\ucrt\\corecrt.h",
+        "bytes": 127273,
+        "sha256": "822e503b81dd7b3d7df93ca22fced3672a5154484fd42054d5941e619bcf6cbc",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_kernel32_lib",
+        "relative": "Lib\\10.0.26100.0\\um\\x64\\kernel32.lib",
+        "bytes": 311908,
+        "sha256": "842f5ce7ad8cf5aab7491b791e7968d2be510ae93f4019d3311797289399d221",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_ws2_32_lib",
+        "relative": "Lib\\10.0.26100.0\\um\\x64\\ws2_32.lib",
+        "bytes": 263492,
+        "sha256": "6919f635d58cbb78eca1a1d8cb27617ca674bdced820a54e40aa0fe9bccbff55",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_ucrt_dynamic",
+        "relative": "Lib\\10.0.26100.0\\ucrt\\x64\\ucrt.lib",
+        "bytes": 285588,
+        "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_ucrt_static",
+        "relative": "Lib\\10.0.26100.0\\ucrt\\x64\\libucrt.lib",
+        "bytes": 43370172,
+        "sha256": "c3a20426b5142bfd0848468a3b95c47440759f0391ef2764e5020672811803cb",
+        "pe_file_version": null
+      },
+      {
+        "id": "sdk_rc",
+        "relative": "bin\\10.0.26100.0\\x64\\rc.exe",
+        "bytes": 55736,
+        "sha256": "9e2ee68da28b3318f50a9f1008d64567a9b402bda384a007a9b71a3f16bd011b",
+        "pe_file_version": "10.0.26100.9457"
+      },
+      {
+        "id": "sdk_mt",
+        "relative": "bin\\10.0.26100.0\\x64\\mt.exe",
+        "bytes": 1976744,
+        "sha256": "fa74dd31612c78de40169599640fb955ef9ccb9f2dfabf80f100022ff1b8bc22",
+        "pe_file_version": "10.0.26100.9457"
+      }
+    ],
+    "total_bytes": 385040699
+  },
+  "qualification": {
+    "observations_completed": 23,
+    "observations_expected": 23,
+    "exact_ordered_ids_and_relative_paths": "MATCH",
+    "row_hash_format_and_file_bounds": "PASS",
+    "aggregate_byte_sum": 385040699,
+    "receipt_bytes": 5034,
+    "clangxx_observed": true,
+    "toolchain_admitted": false,
+    "full_dependency_closure": "NOT_EVALUATED",
+    "offline_enforcement": "NOT_EVALUATED",
+    "runtime_acceptance": "NOT_EVALUATED",
+    "new_acceptance_credit": 0,
+    "new_source_credit": 0
+  },
+  "scope": {
+    "one_job_observed": true,
+    "retries": 0,
+    "artifact_uploads": 0,
+    "script_acquisition_install_compile_or_runtime_launch": "No such operation in unchanged reviewed inspection step; no independent whole-host network or process audit",
+    "additional_expenditure": "R0 target: public standard hosted runner; no paid storage/resources requested; no independent billing statement"
+  },
+  "disarm": {
+    "action": "Delete exact activation workflow in same expected-HEAD non-force terminal checkpoint.",
+    "prior_workflows_unchanged": 137,
+    "replay_authorised": false
+  },
+  "next": "Use observed exact tool identities for separately authorised consolidated toolchain admission preparation: exact input closure, licence/rights, loader overlay, offline enforcement and output custody. Do not infer admission from observed versions or hashes. No acquisition, build, runtime, phase advance or further CI authorised."
+}

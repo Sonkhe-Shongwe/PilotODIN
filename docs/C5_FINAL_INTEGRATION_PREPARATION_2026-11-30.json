@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "operation": "C5-FINAL-INTEGRATION-PREPARATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "2f6fbfe3eb7c08db62e744642ccfdfd97db4fcd6",
+    "anchor": "30-november-2026--owner-approved-narrow-matching-profile-disposition-reconciliation"
+  },
+  "prepared_checkpoint": "d9beedb6b9db78d135307bc5a4dd413abf6b33b9",
+  "source_candidate": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+  "merge_base": "5c490f1f7a7ea1ba77441b25113be37678fbe09c",
+  "detached_candidate": {
+    "commit": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
+    "parent": "d9beedb6b9db78d135307bc5a4dd413abf6b33b9",
+    "ref_published": false
+  },
+  "paired_receipt": {
+    "path": "docs/C5_MATCHED_PROFILE_RECONCILIATION_2026-11-30.json",
+    "blob_sha": "3978e2285546372ade977a691b63502c75f67ab3"
+  },
+  "exact_delta": {
+    "modified": 55,
+    "added": 34,
+    "deleted": 0,
+    "unchanged_live_blobs": 1640,
+    "paths": [
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/requirements-test.txt",
+        "sha": "3254e52ba68ce80e46b663f6d9291dc134d8271c",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/requirements.txt",
+        "sha": "c3f0978a31913c60f88a21d6af277260402bfbe4",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/resource_routes.py",
+        "sha": "8a4206b107992b963d05a32fee55454a71d5f2de",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/verified_answers.py",
+        "sha": "50b5862cb708d272abc11b89d16c81f0ae02fcec",
+        "mode": "100644"
+      },
+      {
+        "path": "contracts/build_input_policy_v1.json",
+        "sha": "4199163f024864b4507c9f04133e7b08751bdefe",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/isolated-workspace.spec.ts",
+        "sha": "d15f8c8ff239cabf6069883e8e68ba2dbbe148d0",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/p4-real-http-review-queue.spec.ts",
+        "sha": "0994b1a59e064e192bd5c17fef2d52089153837a",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "sha": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/package.json",
+        "sha": "f221df76e7d1093f628bb0acd8c31153b4a66564",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/AIWorkspace.tsx",
+        "sha": "dea25bba10c02db6a36a448ee1698839fb7ede00",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/AssistantWorkspace.tsx",
+        "sha": "0ed34062364385c749287342ba408f7942c85696",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src/ExploreWorkspace.tsx",
+        "sha": "4b71f8b53421ac2710dfca5987042ad8c3c3a59e",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/tests/desktop-ai-boundaries.test.cjs",
+        "sha": "3fb0b5cf82ab2797311abfee360731aedfdefc8f",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/tests/linked-analytics-filters.test.cjs",
+        "sha": "e9d7d5e2e7f49fefef8c375c589731c0afac49c7",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/final_witnesses.py",
+        "sha": "5882a7779701c346ece9c5bea5f523567d7d64eb",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/profile_operations.py",
+        "sha": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pytest_receipt.py",
+        "sha": "d3b77f92b26805753abd903f4e02cf6041f5f264",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/python_stage.py",
+        "sha": "98449dd6526613e0470be8f6651f106f0e958381",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_python_stage.py",
+        "sha": "478b125abd9453a6f287f10b3241c9612baf5497",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_coordinator.py",
+        "sha": "e08613c454a16115a8228205e39ccdd73897f22a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_validation_witnesses.py",
+        "sha": "8e8bf5d7ecd9f36c0287cb93a48637a1e5a3d347",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_coordinator.py",
+        "sha": "88d49fc371ed28a09f274befd6bce64bab4e814a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/validation_witnesses.py",
+        "sha": "1b50dc2665f99e3f93c86b2b8581de36dfc8465f",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/graph_review.py",
+        "sha": "88571eb9773b313e7ea8612589807bd1b58ce270",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_frozen_chart_visuals.py",
+        "sha": "81a95ae4eb6c37090ed0e804d6b04d93710da6a1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_mixed_report_pagination.py",
+        "sha": "277197913198e28f8f316b2180c9503c3d7adfab",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_model_evidence_reports.py",
+        "sha": "3e31d69d857345f0dc20180ec7aea8a618043156",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_a4_quality_audit_reporting.py",
+        "sha": "df77bde462dc8c570e5997479bfe06aeae4aabef",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_build_e_persistent_reports.py",
+        "sha": "6c882cf1e43fb33ce0c698abcc52d91af5a4eb61",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c1_product_integration.py",
+        "sha": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c4_cloud_intent.py",
+        "sha": "f0d95be8ecf21b6a1ba7ef7a0df2295bc1e56802",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c5_build_input_preflight.py",
+        "sha": "2348471d93b889463bae54164b4210a304e80bc1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_explore_linked_filters.py",
+        "sha": "028dd75d7d1f8d8faf3be10e2d6f24272ffa7b3b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_explore_to_report_evidence.py",
+        "sha": "761a24a96f73dd66d3f08ceafad836f2145dc60b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_pagination.py",
+        "sha": "2a0c947e422f2041c4137c493f96d8ce1391147c",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_legacy_pdf_visual_source.py",
+        "sha": "5b97f8e333f32c7c9fde1903760d8ebdb8b5098e",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_mixed_report_devqa.py",
+        "sha": "df6bde27c953cb5f11133fbb53605c6f53af1bd1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_pdf_export_route_integration.py",
+        "sha": "d3b065f16fc6c3b740c0c37c22d15c15e5036b2b",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_pdf_unicode_context_devqa.py",
+        "sha": "068429367bd2568cf6e7cf9dd44de7b4af1c72e1",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p2_report_display_disclosure.py",
+        "sha": "446160845dda426303466472373c09d4ea7b5513",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_p4_r03_verified_answers.py",
+        "sha": "9ec51bd667f9ca363cc7369c48e6232f26c3a947",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_report_exhibit_render.py",
+        "sha": "0e9a14b6f8583dcf79851b4ffd3f8af471fef3fe",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/Run_P2_Legacy_PDF_Visual_Local.py",
+        "sha": "8714956d7c99178afee6456a8b6c5920cc6aa019",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/build_input_preflight.py",
+        "sha": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_actual_unicode_report_devqa.py",
+        "sha": "9c99a49f93356ff1b587bb07e1223967cee08c93",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_mixed_report_devqa.py",
+        "sha": "d71043ac5eadd8b8e874e8d8aa77c72586625bb8",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_cmap_scoped_devqa.py",
+        "sha": "4e8399a1c28fe0495c56222ccb0a9b7193402a15",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_font_coverage_probe.py",
+        "sha": "3815eebaa14c205b5898277cc64526aae1f23189",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_tounicode_research.py",
+        "sha": "e2da1edb1d1ea1716c69807345c2ee1a4e7864b0",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_unicode_context_devqa.py",
+        "sha": "50c1196bb9c258f3bbee94ef040c79f3497812f5",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/p2_pdf_visual_devqa.py",
+        "sha": "38ac832758f8a0265ecacb36a8e386d5040a1722",
+        "mode": "100644"
+      },
+      {
+        "path": ".gitattributes",
+        "sha": "9f4836e6addd0cec3a9e0500a51f6c16533e7e0d",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/e2e/c5-managed-browser.ts",
+        "sha": "88f7f870eaaacd98b36e38ff81da04cd15cd533c",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-intercepted.config.ts",
+        "sha": "6da41377f8eb11b90ced888724f79ac2c4fa285c",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-p1-real-http.config.ts",
+        "sha": "a8dcff48207b614af9250fb04e3b41f017941f5a",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/playwright.c5-p4-real-http.config.ts",
+        "sha": "6aa8676b86c346fd8010fa9f76be4250f32a4774",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_credits.cjs",
+        "sha": "ee24d39ea66ef1e7be8290d6fb83f9259edce592",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/chrome_route.py",
+        "sha": "53a335622ab2c53c94e802502b1d2da479600ab6",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_consolidated_readiness.PROPOSED.json",
+        "sha": "9271d92dc7b2cc32fb0822e9ce2ec24e27bc2c05",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json",
+        "sha": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_use.REVIEWED.json",
+        "sha": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_functional_workflow.DRAFT.yml",
+        "sha": "02ab23183bf013dd6b8753dc25dfc622c5a37d37",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_corrected_pillow_projection.PROPOSED.json",
+        "sha": "524c9c9608b6d7e0d39adefd952beca4c9518cc2",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/dev_vm_01_s2_preuse_projection_20261128.PROPOSED.json",
+        "sha": "d34f87e3a21cb03d47d446c91f737c1c89dac6e5",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_driver.py",
+        "sha": "6af93d6ec9982165d1001d201eb61806a21e07f1",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/functional_regression.py",
+        "sha": "941d7043def9fa702a828fc9ac203139a7175f87",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/hybrid_controls.py",
+        "sha": "c067cf8c8d674e43ee298b98862e64b6b1cecc1a",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/legacy_table_geometry.py",
+        "sha": "7964e603508aa4d9be23c3e0b660ec1c03c1d9fd",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_be030_glyph_geometry.py",
+        "sha": "3a890b94c3d51f57709984d6dd2770b5bc3a077e",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/legacy_geometry_candidate/test_legacy_table_geometry.py",
+        "sha": "53805ece0fe0a75f25ade64fb3089e0019bdd1ed",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/linux-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/linux_build_preflight.py",
+        "sha": "f3a82d4e73d3dd8f671d3012b5c9b1b085139570",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/notice_policy.py",
+        "sha": "ad012e1b2fe5c1e10ede0385d9b1cf0e56bf01be",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_binding.py",
+        "sha": "c2a8ee63a1498bb71cac86dc156d4b3c00fe598c",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/readiness_macro.py",
+        "sha": "e8b1b7021717d2670eef52c5cc3a67643c97c2eb",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_browser_fixture_isolation.py",
+        "sha": "512ae169e8f697ee0c5121063007e177385206ff",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_functional_driver.py",
+        "sha": "d344520396db38479df5bebab8a93199a498ca14",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/test_hybrid_controls.py",
+        "sha": "a8a7ad183a2b124b5b455e56f4de7489f107eeca",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/windows-x64-cp311-source-test.pillow-corrected.PROPOSED.txt",
+        "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_20261125.txt",
+        "sha": "30d347462aa29b4db9c7308079f231185f4c1703",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_metadata/historical_requirements_test_20261125.txt",
+        "sha": "0ed0b88920a281167cf1dc8a3ca038096bf1e7b8",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/c5_pdfium_fixture_helpers.py",
+        "sha": "15b6e000fb182034fdf174da8d3070bd9bf6a522",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c5_pdfium_inspection_equivalence.py",
+        "sha": "60fd899c00d04a8dd434579fda3d9adf2b867a24",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/pdf_legacy_table_geometry.py",
+        "sha": "000f80ff2a43500944895d0b396dbb64f968beaf",
+        "mode": "100644"
+      },
+      {
+        "path": "tools/pdf_test_inspection.py",
+        "sha": "d8a516c40ae2bb2c2b624d5b2881dfc6e58aefc3",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/main.py",
+        "sha": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+        "mode": "100644"
+      },
+      {
+        "path": "qa/c5_managed_dev/pillow_source_build.py",
+        "sha": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+        "mode": "100644"
+      }
+    ]
+  },
+  "overlap_resolution": {
+    "backend_main": {
+      "base": "4990c06b7946d1215f30684e39788195e2d44ed8",
+      "tested": "f89886651fc6d1c48e7e20d9c1353a50e90d1589",
+      "live": "b1095fb6a93ee5d57ff74bdf2c9d28e9cc32d1be",
+      "merged": "910a00f927c24d8a75c8d57100997c9beb1fd2f9",
+      "added_lines": 38,
+      "hunks": 7,
+      "base_reconstructed_exactly": true
+    },
+    "pillow": {
+      "live": "a2e24a39ca0c8e8ee84158a6b3d98d9e28aa18d7",
+      "selected": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+      "live_lines_preserved_after_tested_timeout_substitution": 185,
+      "candidate_lines": 241,
+      "timeout_old_seconds": 2400,
+      "timeout_tested_seconds": 3240
+    }
+  },
+  "guards": {
+    "machine_profiles": "4 BLOCKED (static policy verification)",
+    "policy_blob": "4199163f024864b4507c9f04133e7b08751bdefe",
+    "preflight_blob": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+    "disarmed_workflow_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+    "all_workflow_paths_unchanged": true,
+    "owner_project_deletion_preserved": true,
+    "lock_identities": [
+      {
+        "path": "backend/locks/linux-x64-cp311-source-test.txt",
+        "sha": "736a27560eccd492d817ccf26c56d3f0836c6ee4",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-production-build.txt",
+        "sha": "c28770c27a8e4add9037c1aeab20044880c4eaef",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/locks/windows-x64-cp311-source-test.txt",
+        "sha": "92303177614bf0fa659c51814298e293c4a9edf9",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "sha": "5ee5736f9672e117c981b97446376cfb907d27c6",
+        "mode": "100644"
+      },
+      {
+        "path": "frontend/src-tauri/Cargo.lock",
+        "sha": "f635ba1f8257266c242429e2b44ae94b039329b9",
+        "mode": "100644"
+      }
+    ]
+  },
+  "checklist_preparation": {
+    "governing_spec": {
+      "path": "docs/PILOTODIN_C5_REPRODUCIBLE_BUILD_INPUTS_IMPLEMENTATION_SPEC_2026-11-25.md",
+      "blob_sha": "3ebf3cdd19d61706cdb68599f1539da03b10cd13",
+      "anchor": "owner-approved-c5-delivery-checklist-26-november-2026"
+    },
+    "rows": [
+      {
+        "id": 1,
+        "scope": "Existing npm/Cargo locks",
+        "preparation": "Exact combined lock blobs recorded; final guard audit pending."
+      },
+      {
+        "id": 2,
+        "scope": "Fail-closed build safeguards",
+        "preparation": "All four profiles remain BLOCKED and disarmed workflow unchanged; integrated behavior not re-executed."
+      },
+      {
+        "id": 3,
+        "scope": "Python dependency lock review drafts",
+        "preparation": "Existing reviewed lock evidence retained."
+      },
+      {
+        "id": 4,
+        "scope": "Finalise three reviewed Python locks",
+        "preparation": "Exact lock definitions preserved/projected; no profile admission."
+      },
+      {
+        "id": 5,
+        "scope": "Verify development toolchain and compatibility",
+        "preparation": "Qualified exact-source Windows/Linux receipts retained."
+      },
+      {
+        "id": 6,
+        "scope": "Integrate standard dependency verification",
+        "preparation": "Qualified exact-source locked graph/actual-use evidence retained; no production cutover."
+      },
+      {
+        "id": 7,
+        "scope": "Verify development and source testing readiness",
+        "preparation": "Existing scoped synthetic readiness receipts retained."
+      },
+      {
+        "id": 8,
+        "scope": "Final regression and C5 closure",
+        "preparation": "OPEN: combined live/product tree is newly composed and has not executed; final guard and original checklist review plus authorised promotion remain."
+      }
+    ]
+  },
+  "verification": "Connector-side exact three-way blob/mode verification and static guard inspection. Original source candidate is the tested source, detached combined tree is not runtime-tested. No claim of native, owner, physical, release or production acceptance.",
+  "new_ci_runs": 0,
+  "phase_advanced": false,
+  "live_product_changed": false,
+  "score_changed": false
+}

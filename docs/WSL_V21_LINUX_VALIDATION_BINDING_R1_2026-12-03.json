@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-R1",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_WSL_VALIDATION",
+  "parent": "8234d401512853fef534eea0bddff1e00e1c6d6e",
+  "owner_instruction": "I approve one targeted retrieval of the missing harness commit da35086a, followed by one corrected WSL validation covering the original 19 admission and 53 backend tests, subject to successful source and syntax preflight. Retain the 100-minute validation limit, reuse existing dependencies and Issue #17, and permit one sanitised success receipt. Preserve all prior journals and original acceptance requirements. No new dependency acquisition, recompilation, promotion or replay. Maintain R0.",
+  "authority_ref": {
+    "blob_sha": "11326c244583cc5b5b4f957303de7675b9ef3405",
+    "anchor": "3-december-2026--owner-approves-one-targeted-harness-retrieval-and-corrected-wsl-r1-validation",
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md"
+  },
+  "preparation": {
+    "path": "docs/WSL_V21_LINUX_GIT_OBJECT_RECOVERY_R1_2026-12-03.json",
+    "blob_sha": "814f3a69d8d004075bb1fd93b56518b16bc4a41a"
+  },
+  "prior_stop": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "84d5de1ecca02c9f898c14c431c93a5a77bd5fe8"
+  },
+  "preflight": {
+    "path": "tools/wsl_persistent_linux_preflight_r1.py",
+    "blob_sha": "4d2b51260dc7af257531e399cf06726cf2c0245c"
+  },
+  "receipt_helper": {
+    "path": "tools/wsl_persistent_linux_receipt_r1.py",
+    "blob_sha": "28140697d9a4701d03945b466bcd5c77be023853"
+  },
+  "candidate": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "scope": "One source-only retrieval of exact missing harness commit da35086aedade7c6d8be7c1872ebe9c84613c773 from the existing GitHub repository via Windows Git, only if scrubbed read-only preflight confirms absent. No candidate refetch, dependency acquisition, branch/ref replacement, force push, checkout of detached sources, credential transfer into WSL, global trust/config changes, recompilation, repair, native rebuild, reinstall of retained application, sudo, owner data, native product/model/installer execution, hosted substitution or promotion. Ordinary reviewed ff-only synchronisation of active branch permitted. Verify exact harness tree 82a3c4ab332c9c20bec31faefdb5326af0582933 and 1669 files/all blob objects; verify existing candidate c3878a1de50d985345991e05ff0c4bd289506de1 tree 65e529e6cb63b18afd31593574a170c7c9ce339c and 1872 files/all blob objects. Syntax preflight, one new nonroot WSL validation attempt, distinct R1 journal, original 19+53 predicates, fresh isolated smoke venv with retained reviewed wheels and pip, existing app reused, 6000s batch cap, original disk/log/command limits. Existing issue 17 only, one sanitised owner-authenticated Windows gh PASS comment, no new issue, old receipt marker conflict refusal, no POST on failure; one enclosing PowerShell invocation with explicit failure gates and bounded clipboard. No replay of either attempt, no retry of uncertain fetch/post. Preserve historical macro rights unresolved, all licensing/security/acceptance/recovery requirements and prior journals. R0.",
+  "expected": [
+    19,
+    53
+  ],
+  "target": {
+    "number": 17,
+    "id": 6764119549
+  },
+  "limits": {
+    "attempts": 1,
+    "harness_fetches": 1,
+    "batch_seconds": 6000,
+    "collection_seconds": 180,
+    "execution_seconds": 300,
+    "log_bytes": 67108864,
+    "initial_disk_gib": 12,
+    "operating_disk_gib": 8,
+    "new_dependency_downloads": 0,
+    "hosted_jobs": 0
+  },
+  "recovery": "Write-once Windows R1 invocation reservation before any fetch or worker. No replay, no broad fetch, no automatic fetch in WSL. Keep original and R1 journals. No publication on failure."
+}

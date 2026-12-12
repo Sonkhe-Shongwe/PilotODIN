@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-BRIDGE-V2-STAGING-20261201",
+  "source_checkpoint": "fdb4e952efd1528ceff87842f39615e94db03da6",
+  "script": {
+    "path": "tools/wsl_bootstrap.py",
+    "blob_sha": "c7a2ff11e22b02742df42d279c178f6d2bef2178"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
+    "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
+  },
+  "evidence_kind": "OWNER_SUPPLIED_TERMINAL_SCREENSHOT_TRANSCRIPTION",
+  "evidence_date": "2026-12-01",
+  "observations": {
+    "physical_c_free_gb_reported": 160.76,
+    "prior_missing_script_refusal": "BEFORE_SCRIPT_EXECUTION",
+    "terminal_marker": "WSL STAGING COMPLETE",
+    "result": {
+      "acceptance_credit": 0,
+      "decision": "b36e81aaf1c6cc2f5c5df8abf2b6e37e5d7d0754",
+      "installation": "NOT_PERFORMED",
+      "manifest": "ea4de3f3123bba0f952b76327a3ab8f3d6d8e206",
+      "operation": "P4-WSL-BRIDGE-V2-STAGING-20261201",
+      "pillow": "HELD_SOURCE_BUILD",
+      "profile": "linux-x64-cp311-source-test",
+      "runtime_body": "SHA256_VERIFIED",
+      "runtime_provenance": "PENDING",
+      "runtime_sha256": "ef0764e884b5e123692281b91bf388f8ebfd0afb41d6a212bb4f2779e51abf0e",
+      "wheel_bytes": 96633637,
+      "wheels": [
+        49,
+        49
+      ]
+    },
+    "visible_verified_tail": [
+      22,
+      49
+    ]
+  },
+  "disposition": {
+    "staging": "PASS_OWNER_REPORTED",
+    "grant": "CONSUMED_NO_REPLAY",
+    "body_bytes": 145922011,
+    "installation": "HELD_PENDING_PROVENANCE",
+    "hosted_linux": "NOT_TESTED",
+    "promotion": "HELD",
+    "official_credit": 0,
+    "source_credit": 0
+  },
+  "limitations": [
+    "Terminal summary and visible tail reviewed against exact pinned source; no independent filesystem or per-archive evidence inspection.",
+    "49 files include pip and 48 application wheels, excluding Pillow. Runtime body verified by owner-local script, not cryptographic publisher provenance yet.",
+    "No installation, native build, Linux application tests or live automated v2 publication observed. No billing or independent egress attestation."
+  ]
+}

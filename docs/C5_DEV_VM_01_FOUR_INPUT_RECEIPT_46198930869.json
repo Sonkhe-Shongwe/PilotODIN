@@ -1,0 +1,397 @@
+{
+  "operation": "C5-DEV-VM-01-FOUR-MISSING-INPUTS-20261129",
+  "runner_image": "20261122.23.1",
+  "attempt": 1,
+  "reserved_gets": 4,
+  "reserved_bytes": 59594891,
+  "accepted_bytes": 22987379,
+  "records": [
+    {
+      "filename": "NotoSans[wdth,wght].ttf",
+      "bytes": 2049096,
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "facts": {
+        "git_blob_sha1": "75575046c015ff623a848096a15779867ba71453",
+        "source_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+      }
+    },
+    {
+      "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+      "bytes": 12608406,
+      "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+      "facts": {
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "members": 1184,
+        "native_count": 21,
+        "notices": [
+          {
+            "path": "numpy/ma/LICENSE",
+            "bytes": 1616,
+            "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy/random/LICENSE.md",
+            "bytes": 3582,
+            "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+            "terms_indicators": [
+              "bsd",
+              "redistribution and use",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy/_core/include/numpy/random/LICENSE.txt",
+            "bytes": 1039,
+            "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+            "terms_indicators": []
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+            "bytes": 45831,
+            "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+            "terms_indicators": [
+              "openblas",
+              "lapack",
+              "libgfortran",
+              "gcc runtime library exception",
+              "gnu general public license",
+              "bsd",
+              "intel",
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+            "bytes": 1523,
+            "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+            "bytes": 2314,
+            "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b",
+            "terms_indicators": [
+              "intel",
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+            "bytes": 1616,
+            "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+            "bytes": 3582,
+            "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a",
+            "terms_indicators": [
+              "bsd",
+              "redistribution and use",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+            "bytes": 2805,
+            "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e",
+            "terms_indicators": [
+              "redistribution and use",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+            "bytes": 2986,
+            "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa",
+            "terms_indicators": [
+              "redistribution and use",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+            "bytes": 1176,
+            "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f",
+            "terms_indicators": [
+              "mit license",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+            "bytes": 1540,
+            "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+            "bytes": 1253,
+            "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59",
+            "terms_indicators": [
+              "mit license",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+            "bytes": 340,
+            "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763",
+            "terms_indicators": []
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+            "bytes": 1039,
+            "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150",
+            "terms_indicators": []
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+            "bytes": 704,
+            "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0",
+            "terms_indicators": [
+              "bsd"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+            "bytes": 21155,
+            "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763",
+            "terms_indicators": [
+              "bsd",
+              "apache license",
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+            "bytes": 1441,
+            "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919",
+            "terms_indicators": [
+              "mit license",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+            "bytes": 1542,
+            "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb",
+            "terms_indicators": [
+              "bsd",
+              "intel",
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+            "bytes": 1573,
+            "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          }
+        ],
+        "selected_runtime_members": [
+          {
+            "path": "numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "bytes": 3703296,
+            "sha256": "4fb4c5d62a6bd766eea716350eaf5396580e33cf7dc159e305488d1b7d72dad2",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+                "python311.dll",
+                "msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+                "VCRUNTIME140.dll",
+                "VCRUNTIME140_1.dll",
+                "api-ms-win-crt-stdio-l1-1-0.dll",
+                "api-ms-win-crt-heap-l1-1-0.dll",
+                "api-ms-win-crt-runtime-l1-1-0.dll",
+                "api-ms-win-crt-math-l1-1-0.dll",
+                "api-ms-win-crt-utility-l1-1-0.dll",
+                "api-ms-win-crt-string-l1-1-0.dll",
+                "api-ms-win-crt-convert-l1-1-0.dll",
+                "api-ms-win-crt-time-l1-1-0.dll",
+                "api-ms-win-crt-environment-l1-1-0.dll",
+                "api-ms-win-crt-locale-l1-1-0.dll",
+                "KERNEL32.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          },
+          {
+            "path": "numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "bytes": 20415488,
+            "sha256": "63c857e738469261263c764a36be9436ebdeaa272e340a828f42047a97131080",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "KERNEL32.dll",
+                "api-ms-win-crt-conio-l1-1-0.dll",
+                "api-ms-win-crt-math-l1-1-0.dll",
+                "api-ms-win-crt-heap-l1-1-0.dll",
+                "api-ms-win-crt-stdio-l1-1-0.dll",
+                "api-ms-win-crt-utility-l1-1-0.dll",
+                "api-ms-win-crt-private-l1-1-0.dll",
+                "api-ms-win-crt-string-l1-1-0.dll",
+                "api-ms-win-crt-convert-l1-1-0.dll",
+                "api-ms-win-crt-environment-l1-1-0.dll",
+                "api-ms-win-crt-locale-l1-1-0.dll",
+                "api-ms-win-crt-runtime-l1-1-0.dll",
+                "api-ms-win-crt-time-l1-1-0.dll",
+                "api-ms-win-crt-filesystem-l1-1-0.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          },
+          {
+            "path": "numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "bytes": 575056,
+            "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "VCRUNTIME140.dll",
+                "VCRUNTIME140_1.dll",
+                "api-ms-win-crt-heap-l1-1-0.dll",
+                "api-ms-win-crt-runtime-l1-1-0.dll",
+                "api-ms-win-crt-string-l1-1-0.dll",
+                "api-ms-win-crt-locale-l1-1-0.dll",
+                "api-ms-win-crt-stdio-l1-1-0.dll",
+                "api-ms-win-crt-filesystem-l1-1-0.dll",
+                "api-ms-win-crt-time-l1-1-0.dll",
+                "api-ms-win-crt-environment-l1-1-0.dll",
+                "api-ms-win-crt-math-l1-1-0.dll",
+                "api-ms-win-crt-convert-l1-1-0.dll",
+                "api-ms-win-crt-utility-l1-1-0.dll",
+                "KERNEL32.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          }
+        ]
+      }
+    },
+    {
+      "filename": "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl",
+      "bytes": 8329877,
+      "sha256": "220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412",
+      "facts": {
+        "metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+        "members": 1077,
+        "native_count": 71,
+        "notices": [
+          {
+            "path": "scikit_learn-1.9.1.dist-info/licenses/COPYING",
+            "bytes": 2629,
+            "sha256": "014b1b1ad74cf00997f7081a1635c3c203cd70c08f39c13d9a39347fcd464979",
+            "terms_indicators": [
+              "bsd",
+              "microsoft",
+              "redistribution and use"
+            ]
+          },
+          {
+            "path": "sklearn/externals/array_api_compat/LICENSE",
+            "bytes": 1118,
+            "sha256": "464569596b7e6162762669e4e4d1fe8d2618c03901ca7ba36e2603415fb6865d",
+            "terms_indicators": [
+              "mit license",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "sklearn/externals/array_api_extra/LICENSE",
+            "bytes": 1118,
+            "sha256": "8b2e8a4aa8a98ed811f17be2807b1eb90dcb021c1e5a0304d784d0a24f4ee907",
+            "terms_indicators": [
+              "mit license",
+              "permission is hereby granted"
+            ]
+          },
+          {
+            "path": "sklearn/svm/src/liblinear/COPYRIGHT",
+            "bytes": 1517,
+            "sha256": "5e6d496ace27b9b277e2311f894c8100660e8c95ce909c1c1f1abb4702946415",
+            "terms_indicators": [
+              "redistribution and use"
+            ]
+          }
+        ],
+        "selected_runtime_members": [
+          {
+            "path": "sklearn/.libs/msvcp140.dll",
+            "bytes": 643512,
+            "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "VCRUNTIME140.dll",
+                "VCRUNTIME140_1.dll",
+                "api-ms-win-crt-heap-l1-1-0.dll",
+                "api-ms-win-crt-runtime-l1-1-0.dll",
+                "api-ms-win-crt-string-l1-1-0.dll",
+                "api-ms-win-crt-locale-l1-1-0.dll",
+                "api-ms-win-crt-stdio-l1-1-0.dll",
+                "api-ms-win-crt-filesystem-l1-1-0.dll",
+                "api-ms-win-crt-time-l1-1-0.dll",
+                "api-ms-win-crt-environment-l1-1-0.dll",
+                "api-ms-win-crt-math-l1-1-0.dll",
+                "api-ms-win-crt-convert-l1-1-0.dll",
+                "api-ms-win-crt-utility-l1-1-0.dll",
+                "KERNEL32.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          },
+          {
+            "path": "sklearn/.libs/vcomp140.dll",
+            "bytes": 212920,
+            "sha256": "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "KERNEL32.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          },
+          {
+            "path": "sklearn/utils/_openmp_helpers.cp311-win_amd64.pyd",
+            "bytes": 41984,
+            "sha256": "7a6e3c35f5f60c9b609bc7a046d49c7125011c7027e9513bbfad2e4ec61184ac",
+            "linkage": {
+              "machine": "AMD64",
+              "imports": [
+                "python311.dll",
+                "VCOMP140.DLL",
+                "VCRUNTIME140.dll",
+                "api-ms-win-crt-runtime-l1-1-0.dll",
+                "KERNEL32.dll"
+              ],
+              "delay_imports": []
+            },
+            "openblas_version_strings": []
+          }
+        ]
+      }
+    }
+  ],
+  "use_authorised": false,
+  "status": "REFUSED",
+  "failure": "S2_PE_IMPORT_SIZE"
+}

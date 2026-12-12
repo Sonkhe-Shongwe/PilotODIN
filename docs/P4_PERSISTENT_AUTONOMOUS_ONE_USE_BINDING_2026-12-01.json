@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "id": "P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201",
+  "source": "9bac0e2068efb58920dded211901a15b16205c8a",
+  "tree": "e3c501acc0b49aac5c80e6e72f9fd084febe521e",
+  "previous_candidate": "3774b5f771347b17ac940af377d58a791fe2a02e",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "9e10a68107df6916c974d1aea17ac59fcfad4ea6",
+    "anchor": "1-december-2026--owner-authorises-one-persistent-autonomous-validation"
+  },
+  "draft": {
+    "path": "docs/P4_PERSISTENT_AUTONOMOUS_ONE_USE_DRAFT_2026-12-01.yml.txt",
+    "blob_sha": "3db4b877f7dfed35aef3b21f159b1395c50d44a2"
+  },
+  "workflow": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "original_disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+    "placeholder": "__PREPARED_PARENT__",
+    "activation_message": "ci(p4): one approved persistent autonomous regression [P4-PERSISTENT-AUTONOMOUS-VALIDATION-ONCE-20261201]"
+  },
+  "source_pins": {
+    "backend/autonomous_analysis.py": "28686df95aa597bd3490211610d9d2801ab01484",
+    "backend/persistent_analysis.py": "d8d3b5c0fd763ef4f2cd17b077293974bef7a017",
+    "backend/autonomy.py": "ac0483a7d0b0fe0362fb6b741f39020f45d7a1b9",
+    "backend/reports.py": "2ac24b1291bc12496f04049f78d21979c0f5cc2e",
+    "frontend/src/InvestigationCanvas.tsx": "fb68f2db33ec92df3c499af1f0d077819e3b7c27",
+    "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
+    "backend/verified_answers.py": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79",
+    "tests/test_p4_autonomous_analysis.py": "c53af457f403b93388b1d4c5035e26422d07ba8e",
+    "tests/test_p4_persistent_analysis.py": "9097d8212b24e9b6a4357c838f2de6879ed653a4",
+    "tests/test_p4_persistent_owned_http.py": "7b7dce50590a8ae9a6badb933e0ad933404349b9",
+    "tests/test_p4_hybrid_integration.py": "e2019105532314c70bd198433db0349f23b5881b",
+    "tests/test_p4_r03_verified_answers.py": "9ec51bd667f9ca363cc7369c48e6232f26c3a947",
+    "tests/test_canvas_investigations.py": "263f8b4c78f9a626e7fb2017dbc55841cd594782",
+    "tests/test_build_e_autonomous_investigations.py": "327268aa16aaae1eb13582af0c3bdba37d620ef5",
+    "tests/test_c1_resource_autonomy.py": "93789651e64a0e6e20bd79ef1860cbfa648d8b77"
+  },
+  "exact_test_nodes": {
+    "tests/test_p4_autonomous_analysis.py": [
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_missingness_association",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_group_comparison_and_aggregation",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_denominator_comparison",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_unrecognised_or_unsafe_objectives_do_not_execute",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_step_budget_preserves_partial_receipts",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_resource_cancellation_deadline_refusals_before_calls",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_stale_after_call_is_not_published",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_cancel_after_call_does_not_publish_new_receipt",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_registry_refusal_unknown_label",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_drift_and_bad_arithmetic_refused",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_cross_step_coverage_not_just_shape",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_evidence_digest_scope_and_no_raw_rows",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_no_missing_is_valid_and_no_cause_is_claimed",
+      "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_group_cardinality_refusal"
+    ],
+    "tests/test_p4_persistent_analysis.py": [
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_persistent_completion_and_reopen",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_interruption_resumes_next_pending_step",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_cancel_during_calculation_does_not_publish",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_stale_during_calculation_does_not_publish",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_archive_refusal_rolls_back",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_budget_preserves_partial",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_deadline_before_computation",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_corrupt_prior_receipt_refuses",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_foreign_receipt_refuses",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_plan_drift_refuses",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_failed_insert_rolls_back_both_evidence_and_step",
+      "tests/test_p4_persistent_analysis.py::PersistentTests::test_explicit_mode_and_unsupported_objective"
+    ],
+    "tests/test_p4_persistent_owned_http.py": [
+      "tests/test_p4_persistent_owned_http.py::test_owned_http_completion_and_report_exclusion",
+      "tests/test_p4_persistent_owned_http.py::test_owned_resource_deferral_and_resume_no_duplicate",
+      "tests/test_p4_persistent_owned_http.py::test_owned_http_cancel_discards_uncommitted_evidence",
+      "tests/test_p4_persistent_owned_http.py::test_owned_stale_after_calculation_discards_evidence",
+      "tests/test_p4_persistent_owned_http.py::test_explicit_mode_refusal_and_existing_consent_gate",
+      "tests/test_p4_persistent_owned_http.py::test_owned_budget_preserves_partial_and_no_silent_replay"
+    ],
+    "tests/test_p4_hybrid_integration.py": [
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_summary_operations",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_reverse_rates_preserve_denominator",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_grouped_missingness_and_blank_group",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_follow_up_scope",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_unsupported_ambiguous_and_foreign",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_quoted_labels_are_data_not_instructions",
+      "tests/test_p4_hybrid_integration.py::HybridRegistryTests::test_existing_routes_retained",
+      "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_new_wording_and_provider_bypass",
+      "tests/test_p4_hybrid_integration.py::HybridHTTPTests::test_version_and_project_followup_isolation"
+    ],
+    "tests/test_p4_r03_verified_answers.py": [
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_discloses_bounded_column_coverage",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_missingness_overview_complete_and_empty_coverage",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_five_benchmark_answers_are_computed_through_the_api",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_unknown_column_and_label_do_not_invent_a_rate_or_count",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_grouped_missingness_and_denominators_on_owner_smoke_csv",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_follow_up_changes_only_one_filter_for_the_same_version",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_held_out_schema_paraphrases_and_ambiguous_short_names",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_training_status_uses_execution_evidence_and_current_project_version",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_explicit_model_requests_keep_provider_routing",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_offline_model_deferral_preserves_the_verified_filtered_answer",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_fallback_preserves_investigations_and_unrecognised_questions",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_provider_context_keeps_its_findings_when_quality_advances",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_candidate_floor_requires_the_isolated_desktop_profile",
+      "tests/test_p4_r03_verified_answers.py::VerifiedAnswersTests::test_qa_records_distinct_preflight_and_generation_observations",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_wide_prompt_keeps_question_and_metrics_without_cloud_continuation",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_local_transports_receive_complete_json_and_keep_local_prediction",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_saved_evaluation_only_sends_approved_aggregates",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_unfittable_required_context_uses_verified_fallback",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_individual_prediction_stays_local",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_hybrid_local_failure_never_sends_cloud_context",
+      "tests/test_p4_r03_verified_answers.py::CloudEvaluationPrivacyTests::test_consent_and_local_mode_still_gate_cloud_transport"
+    ],
+    "tests/test_canvas_investigations.py": [
+      "tests/test_canvas_investigations.py::test_new_investigation_starts_empty_and_resumes_after_reload",
+      "tests/test_canvas_investigations.py::test_compare_evidence_is_calculated_and_versioned",
+      "tests/test_canvas_investigations.py::test_invalid_tools_and_columns_never_create_artifacts",
+      "tests/test_canvas_investigations.py::test_quality_change_marks_prior_evidence_stale_and_rejects_new_run",
+      "tests/test_canvas_investigations.py::test_missing_id_bad_version_and_empty_objective_handled"
+    ],
+    "tests/test_build_e_autonomous_investigations.py": [
+      "tests/test_build_e_autonomous_investigations.py::test_multiple_real_tools_save_evidence_and_never_touch_original_file",
+      "tests/test_build_e_autonomous_investigations.py::test_receipt_deduplicates_even_after_same_step_retries",
+      "tests/test_build_e_autonomous_investigations.py::test_resume_after_disconnection_replays_a_pending_step_once",
+      "tests/test_build_e_autonomous_investigations.py::test_resume_reconciles_existing_receipt_without_duplicate",
+      "tests/test_build_e_autonomous_investigations.py::test_resume_pending_final_step_respects_single_step_budget",
+      "tests/test_build_e_autonomous_investigations.py::test_model_cannot_modify_data_with_change_objective",
+      "tests/test_build_e_autonomous_investigations.py::test_model_cannot_invent_tools_or_columns_or_parameters",
+      "tests/test_build_e_autonomous_investigations.py::test_cancel_during_planning_does_not_execute_tools"
+    ],
+    "tests/test_c1_resource_autonomy.py": [
+      "tests/test_c1_resource_autonomy.py::test_owned_start_and_exact_thread_reap",
+      "tests/test_c1_resource_autonomy.py::test_owned_resume_preserves_receipt_and_run_identity",
+      "tests/test_c1_resource_autonomy.py::test_owned_busy_resource_creates_no_run",
+      "tests/test_c1_resource_autonomy.py::test_owned_cancelled_resume_refusal_releases_control_and_data"
+    ]
+  },
+  "stage_a": 19,
+  "frontend_nodes": [
+    "frontend:offline_install",
+    "frontend:installed_lock_identity",
+    "frontend:typescript",
+    "frontend:vite_build"
+  ],
+  "limits": {
+    "jobs": 1,
+    "attempt": 1,
+    "runner": "ubuntu-24.04",
+    "minutes": 100,
+    "application_archive_uses": 80,
+    "application_gets": 77,
+    "application_accepted_bytes": 165099497,
+    "builder_gets": 10,
+    "builder_bytes": 38532016,
+    "builder_git_fetches": 2,
+    "chrome_gets": 0,
+    "uploads": 0,
+    "retries": 0
+  },
+  "promotion": "Only after exact terminal PASS, targeted source and test delta verification and trigger review; preserve live documentation/history, prior native/acceptance holds. No browser rendering claim.",
+  "limitations": "Prior successful Python-only workflow extended with previously reviewed exact npm frontend witness. Synthetic actual owned HTTP and SQLite, no native/model, browser, release, physical or full test suite qualification. No paid resources requested; account billing unverified."
+}

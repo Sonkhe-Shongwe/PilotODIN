@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-BUILD-20261202",
+  "source_commit": "7d0d4d193591052c9a6f43780b8b0c44dbb8e5be",
+  "script_blob": "bd51b78152eb669d1c82220661206591a345e5c7",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "STOP_NATIVE_COMMAND_FAILED",
+  "preflight": "PASS_40_OF_40",
+  "native_exit": 1,
+  "last_progress_seconds": 541,
+  "failure": {
+    "package": "harfbuzz",
+    "triplet": "pilotodin-x64-linux",
+    "version": "15.1.0#1",
+    "position": 12,
+    "total": 40,
+    "configuration": "PASS",
+    "command": "ninja install -v",
+    "command_exit": 1,
+    "log": "registry/buildtrees/harfbuzz/package-pilotodin-x64-linux-rel-out.log",
+    "reason": "BUILD_FAILED",
+    "root_cause": "UNKNOWN_COMPILER_LOG_REQUIRED"
+  },
+  "observed_preceding_packages": 11,
+  "actual_installed_graph": "UNKNOWN_PENDING_READ_ONLY_RECONCILIATION",
+  "cache_custody": "UNKNOWN_PENDING_READ_ONLY_RECONCILIATION",
+  "recovery": "PRESERVE_PRIVATE_NATIVE_JOURNAL_NO_REPLAY",
+  "pillow_build": "NOT_REACHED",
+  "official_credit": 0,
+  "source_credit": 0
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203-R1",
+  "legacy_candidate_operation": "P4-O1-BASELINE-20261203",
+  "status": "OWNER_REPORTED_ALREADY_RESERVED_OUTCOME_UNKNOWN",
+  "issued_head": "ef49933eda040b6834f96836938736b82a630b3c",
+  "owner_output": "O1_STOP=O1_ALREADY_RESERVED_NO_REPLAY",
+  "source": {
+    "path": "tools/o1_run_once.ps1",
+    "blob_sha": "693e81c21e047acfca28eb98761d928a47465146"
+  },
+  "gate": {
+    "path": "tools/o1_local_gate.py",
+    "blob_sha": "fb116325d2b20fe28b75b98042f7593848e5e328"
+  },
+  "activation": {
+    "path": "docs/P4_O1_EXECUTION_ACTIVATION_2026-12-03.json",
+    "blob_sha": "e6ca5c8257a44654f1689a66fe589ac9263ad43d"
+  },
+  "review": {
+    "path": "docs/P4_O1_REPLACEMENT_REVIEW_2026-12-03.json",
+    "blob_sha": "640761179cbde3bb8b57d75b12b41509e7b5be68"
+  },
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "interpretation": "The exact PowerShell launcher checks absence of the Windows invocation stage directory before ReadPreflight; reported STOP means that directory was observed present. Directory alone does not establish presence or identity of marker, whether exact source retrieval or WSL launch occurred, whether benchmark started, finished or failed. Earlier predecessor diagnostic showed absence, but no independent current local evidence. No replay or deletion.",
+  "next_evidence": "Bounded read-only recovery of Windows reservation binding and WSL launch/baseline reservation bindings, exact O1 process presence, stage-issued/exit records, profile receipt counts, completion/preservation existence and digest-bound sanitized terminal summary if present. No Git pull, checkout mutation, benchmark, gate execution, dependency or source acquisition, process termination, marker deletion, CI or promotion.",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      0,
+      5
+    ]
+  }
+}

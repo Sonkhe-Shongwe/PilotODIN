@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-R1",
+  "status": "HELD_CORRECTION_AWAITING_EXPLICIT_AUTHORITY",
+  "observed_head": "e6cff2d2ad94108d5f72803a4cec19b6e1c0440b",
+  "prior_operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "prior_stop": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "84d5de1ecca02c9f898c14c431c93a5a77bd5fe8"
+  },
+  "prior_diagnostic": {
+    "path": "docs/WSL_V21_LINUX_GIT_REVISION_DIAGNOSTIC_2026-12-03.json",
+    "blob_sha": "9c798346c8a3d8f6721ee999c5722367dd86fafc"
+  },
+  "owner_report": {
+    "original_command_matches": true,
+    "repository_accessible": true,
+    "sources": {
+      "harness": {
+        "commit_available": false,
+        "tree_matches": false,
+        "expected_files": 1669
+      },
+      "candidate": {
+        "commit_available": true,
+        "tree_matches": true,
+        "expected_files": 1872,
+        "observed_files": 1872,
+        "object_check_complete": true,
+        "missing_objects": 0
+      }
+    },
+    "terminal": "READ_ONLY_GIT_DIAGNOSTIC_COMPLETE",
+    "exit_code": 0
+  },
+  "conclusion": "Exact original argv digest matches; same repository accessible; missing local harness commit confirmed, candidate complete by owner read-only diagnostic. Remote identities independently verified in prior receipt. Earlier preflight failed to enforce successful revision resolution before invoking the worker. No dependency defect observed.",
+  "sources": {
+    "worker": {
+      "path": "tools/wsl_persistent_linux_validation_r1.py",
+      "blob_sha": "83ee38c42cf86f72cfcaaf4a733ba5acb8c10cfe"
+    },
+    "receipt_helper": {
+      "path": "tools/wsl_persistent_linux_receipt_r1.py",
+      "blob_sha": "28140697d9a4701d03945b466bcd5c77be023853"
+    },
+    "publisher": {
+      "path": "tools/wsl_persistent_linux_publish_r1.py",
+      "blob_sha": "65c22be5a241eabac444dffed1bcce4d79ab6479"
+    },
+    "preflight": {
+      "path": "tools/wsl_persistent_linux_preflight_r1.py",
+      "blob_sha": "4d2b51260dc7af257531e399cf06726cf2c0245c"
+    },
+    "prior_review": {
+      "path": "docs/WSL_V21_LINUX_VALIDATION_REVIEW_2026-12-03.json",
+      "blob_sha": "24b6f1ca793f2c73bfdabf58a633a4437fe9f957"
+    }
+  },
+  "target": {
+    "number": 17,
+    "id": 6764119549,
+    "state": "open",
+    "comments": 0
+  },
+  "changes": [
+    "New distinct operation ID and private journal paths; original disarmed worker/publisher unchanged",
+    "Explicit rev-parse --verify and bounded diagnostic patterns",
+    "Fixed exact existing issue 17 and refuse prior receipt marker",
+    "Read-only preflight verifies syntax, both exact trees, file counts and each blob type/identity before validation. Exit 2 only for missing harness after candidate verified."
+  ],
+  "limitations": [
+    "New R1 sources are static edits only; no claim of new helper test pass or local syntax check. Earlier 21/21 helper evidence belongs to previous implementation. Need syntax/held guard and wrapper preflight before invoking.",
+    "Exact Git fetch of an unadvertised SHA may be refused by server; stop and preserve evidence, do not retry or fetch broad history/ref. Fetch may necessarily transfer Git objects needed for requested commit, not dependencies.",
+    "PowerShell enclosing wrapper will be bound at issuance; no new invocation or source retrieval authorised by this record. No existing app reinstall, no acceptance credit."
+  ],
+  "proposed_scope": "One source-only retrieval of exact missing harness commit da35086aedade7c6d8be7c1872ebe9c84613c773 from the existing GitHub repository via Windows Git, only if scrubbed read-only preflight confirms absent. No candidate refetch, dependency acquisition, branch/ref replacement, force push, checkout of detached sources, credential transfer into WSL, global trust/config changes, recompilation, repair, native rebuild, reinstall of retained application, sudo, owner data, native product/model/installer execution, hosted substitution or promotion. Ordinary reviewed ff-only synchronisation of active branch permitted. Verify exact harness tree 82a3c4ab332c9c20bec31faefdb5326af0582933 and 1669 files/all blob objects; verify existing candidate c3878a1de50d985345991e05ff0c4bd289506de1 tree 65e529e6cb63b18afd31593574a170c7c9ce339c and 1872 files/all blob objects. Syntax preflight, one new nonroot WSL validation attempt, distinct R1 journal, original 19+53 predicates, fresh isolated smoke venv with retained reviewed wheels and pip, existing app reused, 6000s batch cap, original disk/log/command limits. Existing issue 17 only, one sanitised owner-authenticated Windows gh PASS comment, no new issue, old receipt marker conflict refusal, no POST on failure; one enclosing PowerShell invocation with explicit failure gates and bounded clipboard. No replay of either attempt, no retry of uncertain fetch/post. Preserve historical macro rights unresolved, all licensing/security/acceptance/recovery requirements and prior journals. R0.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

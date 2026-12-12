@@ -1,0 +1,11 @@
+name: C5 staged pipeline source regression (disarmed)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disarmed:
+    if: ${{ false }}
+    runs-on: windows-2022
+    steps:
+      - run: exit 1

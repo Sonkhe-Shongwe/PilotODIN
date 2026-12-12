@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201",
+  "preparation_commit": "a2a5e1c1a66449e19c142691576469e94b05e5e5",
+  "script": {
+    "path": "tools/wsl_native_archives.py",
+    "blob_sha": "2cb9c4c5d8b3f44b479e2a93c9ce1539bbe2d425"
+  },
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d0edd9a9fec9a8d247bd4b88b48ea141c5c6543b",
+    "anchor": "1-december-2026--owner-authorises-exact-ubuntu-2404-native-toolchain-transaction"
+  },
+  "evidence_kind": "OWNER_SCREENSHOT_FIXED_STOP_RECEIPT",
+  "result": {
+    "operation": "P4-WSL-V2-NATIVE-ARCHIVES-20261201",
+    "status": "STOP",
+    "reason": "ValueError",
+    "acceptance_credit": 0,
+    "exit_code": 1
+  },
+  "observed": "Git fetch completed; no VERIFIED progress lines visible. No terminal PASS receipt.",
+  "diagnosis": {
+    "source": "current_version: state, version = p.stdout.strip().split('\\t', 1)",
+    "independent_reproduction": "Linux container dpkg-query -W -f=${db:Status-Status}\\t${Version} autoconf-archive returned exit 0 and stdout 'not-installed\\t'; strip removes separator and split yields one element. This can cause ValueError before marker.",
+    "qualification": "Reproduced defect, likely exact owner failure; generic exception handler masked underlying exception and local marker/receipt/cache have not been inspected. Cannot prove no transfer from screenshot alone."
+  },
+  "disposition": "STOP_RECONCILED_FAILURE_ACQUISITION_CUSTODY_UNKNOWN_NO_REPLAY",
+  "next": "Read-only check marker, work directory, receipt and dpkg status of autoconf-archive. If absent and baseline confirmed, prepare corrected exact operation with regression checks and explicit diagnostics; no blind replay. If present preserve and reconcile individual bodies.",
+  "official_credit": 0,
+  "source_credit": 0
+}

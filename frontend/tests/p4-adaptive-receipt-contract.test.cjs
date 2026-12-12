@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../src/InvestigationCanvas.tsx'),'utf8');
+test('explicit adaptive mode stays model-free and preserves deterministic prefix',()=>{assert.match(source,/Adaptive: /);assert.match(source,/Deterministic: /);assert.match(source,/Adaptive investigation/);assert.match(source,/without language-model planning/);assert.match(source,/if\(isVerifiedObjective\(i\.objective\)\)return/);});
+test('new numerical receipt shape and unknown version fallback',()=>{assert.match(source,/verified-analysis\.v4-adaptive/);assert.match(source,/verified-analysis\.v1/);assert.match(source,/verified-analysis\.v2/);assert.match(source,/grouped_rate/);assert.match(source,/labelled_rows/);assert.match(source,/Structured presentation unavailable/);assert.match(source,/Advisory only/);});

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-FIXTURE-CORRECTED-20261130",
+  "state": "PREPARED",
+  "starting_head": "118efa68890b9f80a039c963ace95a5d1f2715eb",
+  "starting_tree": "d831443ca70f1fca6add3495a8b161adfd830186",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "87dd711a6dc4614ba79e3a7f0330414f73da09cf",
+    "anchor": "30-november-2026--owner-authorises-corrected-dev-ai-01-one-use-batch"
+  },
+  "proposal": {
+    "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+    "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+  },
+  "qa": {
+    "commit": "ba18c6d06e6bda4611e8a25d8413ad9dcdf7c5fe",
+    "tree": "9239f77f9fcc2e078c5f765e0fea003c5b558e09",
+    "script_blob": "8f84bf60b55dc92e1ff7896566f7705ff92f484c",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+    "fixture_blob": "ff99e74592bbfc24869928b558e7bf8a862d107c"
+  },
+  "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+  "scope": {
+    "runner": "windows-2025-vs2026",
+    "jobs": 1,
+    "timeout_minutes": 30,
+    "body_bytes": 248083830,
+    "metadata_bytes": 1048576,
+    "https_requests": 20,
+    "zip_expanded_bytes": 268435456,
+    "zip_members": 256,
+    "scratch_bytes": 1073741824,
+    "receipt_bytes": 65536,
+    "retries": 0,
+    "paid_resources": 0,
+    "production_acceptance": "NOT_EVALUATED"
+  },
+  "rights_review": {
+    "upstream_release_run": 46405673011,
+    "upstream_cpu_job": 141886853689,
+    "release_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "root_mit": "e7dca554bcb802f98408383a864404e3aa4eacca",
+    "openmp_license": "9907566382922012bef0c339f7b2b757c0f43e92",
+    "boringssl_build": "dfe94882d49b2d06d6cb53219963a8c0d7cbcf4c",
+    "boringssl_version": "0.20261105.0",
+    "boringssl_license": "37a5b7439bf6d245179326da069fa561e20067ef",
+    "disposition": "Source terms support private evaluation subject to actual pinned model declaration/notice and runtime OpenMP notice/import checks. Installed host CRT only, no redistribution; exact production rights not admitted. No actual binary or model bytes verified yet."
+  },
+  "activation": {
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "commit_message": "ci(p4): run corrected DEV-AI-01 once [P4-DEV-AI-01-FIXTURE-CORRECTED-20261130]",
+    "guard": "Exact branch, repository public, before write-ahead commit, after/head commit message and attempt 1; no forced/created/deleted push; one exact path. Full YAML validation before publication.",
+    "checkout_action": "11bd71901bbe5b1630ceea73d27597364c9af683",
+    "qa_commit": "ba18c6d06e6bda4611e8a25d8413ad9dcdf7c5fe"
+  },
+  "review": {
+    "workflows": 137,
+    "inventory_identical": true,
+    "prior_exact_path_trigger_review": true,
+    "other_matching_triggers": 0,
+    "queued": 0,
+    "in_progress": 0
+  },
+  "expected": "One fresh corrected source test batch; proceed directly to unchanged acquisition/evaluation if tests pass; reconcile/disarm; no retry.",
+  "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
+  "prior_terminal_receipt": {
+    "path": "docs/P4_DEV_AI_01_RESULT_46482391657.json",
+    "blob_sha": "9fdbd5ae4aaa08a93b6524dbf08c501b6abd05e0"
+  }
+}

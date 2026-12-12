@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "status": "O2_SCOPED_CORRECTNESS_VALIDATION_ACCEPTED_OWNER_REPORTED",
+  "operation": "P4-O2-VALIDATION-20261203",
+  "issued_head": "202caa2810dd69777396e77498318232ed789171",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "f231222110d3d6fc4be10e17ec5c0290916eb44d",
+    "anchor": "3-december-2026--owner-approves-one-exact-o2-validation-invocation"
+  },
+  "binding": {
+    "path": "docs/P4_O2_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "f6a54f7e9234cbf6397ce59876b93022199a26e3"
+  },
+  "review": {
+    "path": "docs/P4_O2_VALIDATION_EXECUTION_REVIEW_2026-12-03.json",
+    "blob_sha": "d261d48dba778da69c033a268eb1c0d301c8a32c"
+  },
+  "selector": {
+    "path": "docs/P4_O2_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "a51213e98498e4913a33920133bba63360974455"
+  },
+  "worker": {
+    "path": "tools/o2_held_validation_worker.py",
+    "blob_sha": "5ec81c52eff77ed8c6e87e747bc0505d90f2ccaf"
+  },
+  "held_controller": {
+    "path": "tools/o2_held_validation_controller.py",
+    "blob_sha": "11535c6b2f73ba09d626949fcf87f1d900244865"
+  },
+  "issued_sources": {
+    "activation": {
+      "path": "docs/P4_O2_VALIDATION_ACTIVATION_2026-12-03.json",
+      "blob_sha": "a08d7321feedc6903602e22389858b73e6476d5e"
+    },
+    "controller": {
+      "path": "tools/o2_active_validation_controller.py",
+      "blob_sha": "2a0e8ec38d2cef8856062599d2825c6a3b143f63"
+    },
+    "gate": {
+      "path": "tools/o2_local_gate.py",
+      "blob_sha": "c6b2f75e901c0de8459b42fa56a3a6170289d8e5"
+    },
+    "launcher": {
+      "path": "tools/o2_run_once.ps1",
+      "blob_sha": "302cde74e9bbd9806c7b21118d955d39911e1cff"
+    }
+  },
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "owner_terminal_events": [
+    {
+      "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+      "head": "202caa2810dd69777396e77498318232ed789171",
+      "missing": [
+        "2d97de5a09d8926f18d6df090403a219e39d679c"
+      ],
+      "operation": "P4-O2-VALIDATION-20261203",
+      "status": "MISSING_SOURCE",
+      "syntax": "ACTIVE_ONLY"
+    },
+    "PREFLIGHT_EXIT_CODE=2",
+    "O2_WINDOWS_INVOCATION_RESERVED",
+    "EXACT_SOURCE_FETCH_START",
+    "EXACT_SOURCE_FETCH_EXIT_CODE=0",
+    {
+      "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+      "head": "202caa2810dd69777396e77498318232ed789171",
+      "missing": [],
+      "operation": "P4-O2-VALIDATION-20261203",
+      "status": "PREFLIGHT_PASS",
+      "syntax": "PASS"
+    },
+    "PREFLIGHT_EXIT_CODE=0",
+    "O2_VALIDATION_START",
+    {
+      "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+      "head": "202caa2810dd69777396e77498318232ed789171",
+      "operation": "P4-O2-VALIDATION-20261203",
+      "status": "INVOCATION_RESERVED"
+    },
+    {
+      "exit_code": 0,
+      "operation": "P4-O2-VALIDATION-20261203",
+      "status": "CONTROLLER_EXIT"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_listing",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_listing",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_archive",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "candidate_archive",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_listing",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_listing",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_archive",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "baseline_archive",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_inventory_before",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_inventory_before",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_native_before",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_native_before",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "pillow_runtime",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "pillow_runtime",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "import_parity_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "import_parity_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "quality_transactions_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "quality_transactions_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "persistent_analytics_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "persistent_analytics_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "import_parity_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "import_parity_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "quality_transactions_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "quality_transactions_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "persistent_analytics_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "persistent_analytics_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_inventory_after",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_inventory_after",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_native_after",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O2-VALIDATION-20261203",
+      "stage": "app_native_after",
+      "status": "PASS"
+    },
+    {
+      "benchmark_runs": 0,
+      "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+      "groups": {
+        "import_parity": {
+          "collection_sha256": "a36efb049131abca4baab3e4261c318dc052e08cb0bbd1cfecb70c2987471b35",
+          "passed": 75,
+          "receipt_sha256": "52838cc05eb03a08b93ae03f015b10b719a719c1cf14efe5a5766a695014bf83",
+          "subtests": 0
+        },
+        "persistent_analytics": {
+          "collection_sha256": "cdb1510787b912d2090db5415a39cacae2a1589fa655e6b116fd9909928eac7a",
+          "passed": 32,
+          "receipt_sha256": "7041cf77264c6b27a578a66986f9fd5b116ad75e6cb25e2c1fd244dc4ea3c5f7",
+          "subtests": 24
+        },
+        "quality_transactions": {
+          "collection_sha256": "d048b153e3edf5799c5ff8e37c89c06a15e10d579f1fd4471aa1e117609187f4",
+          "passed": 29,
+          "receipt_sha256": "ebecc1db6d0b3f6b46b9b02e60cefa4371495569d054d5a27017f06b8ea0a20b",
+          "subtests": 0
+        }
+      },
+      "official_credit": 0,
+      "operation": "P4-O2-VALIDATION-20261203",
+      "optimisation_credit": 0,
+      "passed": 136,
+      "preserved": true,
+      "receipt_sha256": "7348859c0e66016a5818e55838db0cdf353f681fd4f388fb1a53acac1b749163",
+      "source_credit": 0,
+      "status": "VALIDATION_PASS",
+      "subtests": 24,
+      "tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1"
+    },
+    "O2_EXECUTION_EXIT_CODE=0",
+    "O2_VALIDATION_COMPLETE"
+  ],
+  "validation": {
+    "terminal_contract_matches": true,
+    "expected_source_only_fetch_candidate": true,
+    "fresh_retained_syntax_pass": true,
+    "command_stages_passed": 18,
+    "tests": 136,
+    "subtests": 24,
+    "collection_execution_identity": "Local gate verified exact collection SHA-256 parity and per-group execution receipt hashes, including no deselection/skips/xfail/errors, phase coverage and zero exits.",
+    "preservation": "Local gate verified private preservation receipt matches complete receipt and repaired wheel identity; before/after stages PASS.",
+    "complete_sha256": "7348859c0e66016a5818e55838db0cdf353f681fd4f388fb1a53acac1b749163",
+    "scope": "Owner-provided bounded terminal evidence checked against issued source and binding; not independent machine attestation, raw receipts not available remotely."
+  },
+  "disposition": "Consume/disarm one-use validation. Preserve exact historical sources and private journals. O2 correctness gate passed; no performance or promotion credit yet. No replay or new execution.",
+  "next": "Recommend one finite paired performance-comparison preparation using the original O1 workload/protocol with baseline cfdeb69f and exact validated O2 source candidate 2d97de5a. Reuse baseline evidence as historical reference, fresh matched A/B arms to mitigate temporal/environment noise; preserve independent facts/evidence parity, original guards, fallback overhead qualification and matched resource conditions. Exact workload, caps, fairness/order and acceptance thresholds must be reviewed in preparation before separate execution authority. No benchmark or product promotion under consumed validation authority.",
+  "limitations": "Generated-only local WSL correctness regression. No measured speed, memory improvement, real-world coverage, transformed-history performance, physical/native/hosted acceptance, billing attestation or new official/source credit. Prior O1 evidence unchanged.",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      1,
+      5
+    ]
+  }
+}

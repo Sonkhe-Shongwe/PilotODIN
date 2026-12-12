@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "SOURCE_PREPARED_UNISSUED_NOT_PRODUCTION_ADMITTED",
+  "product": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "starting_head": "f9a8b2f9a1ffc238330e9f508f34fa0395cbea7a",
+  "authority": {
+    "path": "docs/PILOTODIN_P4_PRODUCTION_KIT_PREPARATION_2026-12-09.md",
+    "blob_sha": "1240dcfb7e5668bb2e8f96b11e3c29377827c433"
+  },
+  "prior_graph": {
+    "path": "docs/PILOTODIN_P4_RL513_PRODUCTION_GRAPH_PROPOSED_2026-12-09.json",
+    "blob_sha": "7beb2fbf382e0143bbf19f5d4fcff6f7bf840757"
+  },
+  "openjpeg": {
+    "advisory": "GHSA-78g4-xqwv-q3g8 / OSV-2025-219",
+    "source_repo": "uclouvain/openjpeg",
+    "tag": "v2.5.4",
+    "tag_object": "bbbe3a092256511ec9056a7ad204f9db42a87264",
+    "source_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+    "fix_commit": "91d08b11a72764f6d199f32fa0c1b1abd4edc2ad",
+    "fix_parent": "8ac526236416b9c28f73d4684cf9e8a66f1d134e",
+    "path": "src/lib/openjp2/j2k.c",
+    "preimage_blob": "a2014c89b022e7fca1098e1204e3d689615ff636",
+    "postimage_blob": "ad76aca7da90dc9ddd8e106918d15ad4d6b57210",
+    "license_blob": "e8fa41040dfbe8be524cac5b1bb19d60c6eb0320",
+    "patch": {
+      "path": "docs/PILOTODIN_P4_OPENJPEG_OSV_2025_219.PROPOSED.patch",
+      "blob_sha": "1db1164e84eba072ba9e049502cf5c54dddf7fb0"
+    },
+    "validation": "Unique exact hunk applied to complete retained source; full resulting text equals exact upstream corrected blob; reverse exact. Not native compilation."
+  },
+  "overlay": {
+    "registry": "microsoft/vcpkg",
+    "revision": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "source_port": "ports/openjpeg",
+    "archive_sha512": "702a10e20caaf8209684ded7c9fcf32f5ba6a972cf2d9fcf2611cdc6a446d2c3bb60324205758e6b6f92278c8cf4ef0fbae511e6ffb45ed6e8df514db0c6ab25",
+    "port_recipe_preimage": "c09bf7ec1ee19e046fc9a976e97200652a8d5cba",
+    "port_manifest_blob": "09dac1337e5415c9ebc3d758bb95bb92fa28f50b",
+    "retained_patches": [
+      "6fb3b0caa49bbac3dd140fb638f884d34c4dde81",
+      "4cc471bb6b7536810796134581b3799efc2f8a80"
+    ],
+    "copy_complete_port_to_disposable_overlay": true,
+    "add_file": "pilotodin-osv-2025-219.diff",
+    "recipe_exact_preimage": "        third-party.diff\n)",
+    "recipe_exact_replacement": "        third-party.diff\n        pilotodin-osv-2025-219.diff\n)",
+    "recipe_proposed_text": "vcpkg_from_github(\n    OUT_SOURCE_PATH SOURCE_PATH\n    REPO uclouvain/openjpeg\n    REF \"v${VERSION}\"\n    SHA512 702a10e20caaf8209684ded7c9fcf32f5ba6a972cf2d9fcf2611cdc6a446d2c3bb60324205758e6b6f92278c8cf4ef0fbae511e6ffb45ed6e8df514db0c6ab25\n    HEAD_REF master\n    PATCHES\n        pkgconfig.diff\n        third-party.diff\n        pilotodin-osv-2025-219.diff\n)\n\nstring(COMPARE EQUAL \"${VCPKG_LIBRARY_LINKAGE}\" \"static\" BUILD_STATIC_LIBS)\n\nvcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS\n    FEATURES\n        \"jpip\"          BUILD_JPIP\n        \"tools\"         BUILD_CODEC\n        \"tools\"         BUILD_LUTS_GENERATOR\n)\n\nif(NOT VCPKG_TARGET_IS_WINDOWS AND \"tools\" IN_LIST FEATURES)\n    list(APPEND FEATURE_OPTIONS \n        -DBUILD_JPIP_SERVER=ON\n        \"-DFCGI_INCLUDE_DIR=${CURRENT_INSTALLED_DIR}/include/fastcgi\"\n    )\nendif()\n\nvcpkg_cmake_configure(\n    SOURCE_PATH \"${SOURCE_PATH}\"\n    OPTIONS\n        -DBUILD_DOC:BOOL=OFF\n        -DBUILD_STATIC_LIBS=${BUILD_STATIC_LIBS}\n        -DCMAKE_DISABLE_FIND_PACKAGE_Java=ON\n        -DOPENJPEG_INSTALL_SUBDIR=.\n        -DOPENJPEG_INSTALL_PACKAGE_DIR=share/openjpeg\n        ${FEATURE_OPTIONS}\n    MAYBE_UNUSED_VARIABLES\n        CMAKE_DISABLE_FIND_PACKAGE_Java\n)\n\nvcpkg_cmake_install()\nvcpkg_copy_pdbs()\nvcpkg_cmake_config_fixup()\nvcpkg_fixup_pkgconfig()\n\nset(TOOL_NAMES \"\")\nif(\"tools\" IN_LIST FEATURES)\n    list(APPEND TOOL_NAMES opj_compress opj_decompress opj_dump opj_dec_server opj_jpip_addxml opj_jpip_test opj_jpip_transcode)\nendif()\nif(TOOL_NAMES)\n    vcpkg_copy_tools(TOOL_NAMES ${TOOL_NAMES} AUTO_CLEAN)\nendif()\n\nif(VCPKG_TARGET_IS_WINDOWS AND NOT VCPKG_TARGET_IS_MINGW)\n    file(WRITE \"${CURRENT_PACKAGES_DIR}/include/openjpeg\\.h\" [[\n/* vcpkg VS legacy compatibility */\n#include \"openjpeg-2.5/openjpeg.h\"\n]])\n    file(WRITE \"${CURRENT_PACKAGES_DIR}/include/opj_config\\.h\" [[\n/* vcpkg VS legacy compatibility */\n#include \"openjpeg-2.5/opj_config.h\"\n]])\nendif()\n\nfile(READ \"${CURRENT_PACKAGES_DIR}/include/openjpeg-2.5/openjpeg\\.h\" OPENJPEG_H)\nif(VCPKG_LIBRARY_LINKAGE STREQUAL \"static\")\n    string(REPLACE \"defined(OPJ_STATIC)\" \"1\" OPENJPEG_H \"${OPENJPEG_H}\")\nelse()\n    string(REPLACE \"defined(OPJ_STATIC)\" \"0\" OPENJPEG_H \"${OPENJPEG_H}\")\nendif()\nstring(REPLACE \"defined(DLL_EXPORT)\" \"0\" OPENJPEG_H \"${OPENJPEG_H}\")\nfile(WRITE \"${CURRENT_PACKAGES_DIR}/include/openjpeg-2.5/openjpeg\\.h\" \"${OPENJPEG_H}\")\n\nfile(REMOVE_RECURSE \"${CURRENT_PACKAGES_DIR}/debug/include\")\n\nfile(INSTALL \"${CURRENT_PORT_DIR}/usage\" DESTINATION \"${CURRENT_PACKAGES_DIR}/share/${PORT}\")\nvcpkg_install_copyright(FILE_LIST \"${SOURCE_PATH}/LICENSE\")\n",
+    "only_registry_port_overlay": "openjpeg",
+    "builder_argument": "--overlay-ports=<owned scratch overlay root>",
+    "builder_path": "qa/c5_managed_dev/pillow_source_build.py",
+    "builder_blob": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+    "builder_edit": "Use the existing Windows-only build flow with exact owned overlay; retain source pin, port hashes, dynamic release triplet, all required features, private notices, existing bounds and no-cache behavior. No current builder changed."
+  },
+  "pillow": {
+    "repository": "python-pillow/Pillow",
+    "source_commit": "35a4496add72b26df649238d84a5be55a0b264ef",
+    "source_version": "13.1.0.dev0",
+    "version_blob": "78b5a7fdda941b3a7e2eb49e3b243bd589c7635e",
+    "license_blob": "c011511a4ab6bd2bc901608e6b4c0fad95fc410f",
+    "dependencies_blob": "6d574a4456b9fb608ed6fbf0dd3e9acca575d869",
+    "brotli_port": "abaeb1caa82cfc300714347fea5c1a436ac58d04",
+    "selected_wheel": null,
+    "requires_actual_metadata_and_graph_resolution": true
+  },
+  "fribidi": {
+    "repository": "fribidi/fribidi",
+    "version": "1.0.18",
+    "tag_object": "53ea4b3a5e8220b47eadb833f5c8fad4bfc0bf2b",
+    "source_commit": "15393e4937aa95bcf865d92143735746aeb654fa",
+    "source_sha512": "639b806d28416b9c6fd053ebe112cfc0bbcd6e19bb947a7ec2746ff7006e8f5f3815f04a231621c170a7316a88eb10b3a65e1e221a1ce1adf9ce71fda216645f",
+    "port_recipe_blob": "1ecac4b05086012c997b54161875365592be4030",
+    "port_manifest_blob": "04752b3d6af9a8fe53514312df1655abfd271936",
+    "port_patch_blob": "07368a08791bd906d375a278ac1a75dcb017a51e",
+    "copying_blob": "f6683e74e0f0130f246dbf7054f4cacc88ca84b0",
+    "unicode_readme_blob": "aa18f7175c4a46df644c7c6435ad95a8ad3cd724",
+    "rights": "Primary and Unicode notice sources verified; preserve exact source, registry modifications, build inputs and emitted component/notice mapping. Actual LGPL distribution compliance and replaceability/relinking under frozen engine layout unresolved; no redistribution."
+  },
+  "next_batch": {
+    "status": "PROPOSAL_ONLY_NO_EXECUTION_AUTHORITY",
+    "purpose": "one corrected Windows CP311 private generated-fixture source build and actual output inspection, including complete wheel identity, embedded METADATA, notices and emitted PE dependencies, corrected decoder provenance and safe positive codec tests; prepare exact one-use binding using prior build route before separate authority",
+    "bounds": "Reuse existing standard Windows hosted R0 same-job source build and prior bounded inputs; no paid resources, new host, public artifact upload, cache, cross-run transfer, owner data, product integration, installer or release. Final exact acquisition/toolchain/host bounds to be bound before issue.",
+    "required_output": [
+      "verify clean pinned source and exact unique port overlay, source archive hash, patched j2k.c matches upstream corrected blob before compilation",
+      "record actual CP311 Windows x64 wheel SHA256/size, METADATA/RECORD, native DLL identities, actual OpenJPEG and Brotli source-to-output evidence, normal trusted dependency path, no unrelated DLLs",
+      "all existing required codecs, safe generated JPEG2000 round-trip, imagequant disabled per retained builder; ReportLab 5.1.3 compatibility only after actual separately admitted inputs",
+      "component-specific licence/notice inventory and FriBidi complete corresponding-source recipe; resolve actual distribution mechanism before production",
+      "owned scratch/process settlement; no public redistribution; no reuse of old wheel digest"
+    ],
+    "stop": "Stop on exact input, rights, compile, inspection, or settlement failure. No blind retry. No formal credit."
+  },
+  "new_credit": 0
+}

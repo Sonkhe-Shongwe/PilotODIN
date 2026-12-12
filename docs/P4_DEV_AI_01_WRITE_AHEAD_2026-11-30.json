@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-B12864-GRANITE-20261130",
+  "state": "PREPARED",
+  "starting_head": "a9966ea316cf87a2cbd4deeb1d6b0143e3ae301b",
+  "starting_tree": "599e6ec0404439b3ba0ad896c722ebb25e1f66ce",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "0805c5bff83d62445fdb80e3e5e6d55d7ed6ba21",
+    "anchor": "30-november-2026--owner-adopts-dev-ai-01-and-one-bounded-batch"
+  },
+  "proposal": {
+    "path": "docs/P4_DLA_DEVELOPMENT_FIRST_BATCH_PROPOSED_2026-11-30.md",
+    "blob_sha": "c8aa64db6ea4dcc4d63c8ba976847f1f66a619a1"
+  },
+  "qa": {
+    "commit": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86",
+    "tree": "9df4588add764818b17952c49cf23aed6b34f11c",
+    "script_blob": "8f84bf60b55dc92e1ff7896566f7705ff92f484c",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
+  },
+  "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+  "scope": {
+    "runner": "windows-2025-vs2026",
+    "jobs": 1,
+    "timeout_minutes": 30,
+    "body_bytes": 248083830,
+    "metadata_bytes": 1048576,
+    "https_requests": 20,
+    "zip_expanded_bytes": 268435456,
+    "zip_members": 256,
+    "scratch_bytes": 1073741824,
+    "receipt_bytes": 65536,
+    "retries": 0,
+    "paid_resources": 0,
+    "production_acceptance": "NOT_EVALUATED"
+  },
+  "rights_review": {
+    "upstream_release_run": 46405673011,
+    "upstream_cpu_job": 141886853689,
+    "release_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "root_mit": "e7dca554bcb802f98408383a864404e3aa4eacca",
+    "openmp_license": "9907566382922012bef0c339f7b2b757c0f43e92",
+    "boringssl_build": "dfe94882d49b2d06d6cb53219963a8c0d7cbcf4c",
+    "boringssl_version": "0.20261105.0",
+    "boringssl_license": "37a5b7439bf6d245179326da069fa561e20067ef",
+    "disposition": "Source terms support private evaluation subject to actual pinned model declaration/notice and runtime OpenMP notice/import checks. Installed host CRT only, no redistribution; exact production rights not admitted. No actual binary or model bytes verified yet."
+  },
+  "activation": {
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "commit_message": "ci(p4): run DEV-AI-01 once [P4-DEV-AI-01-B12864-GRANITE-20261130]",
+    "guard": "Exact branch, repository public, before write-ahead commit, after/head commit message and attempt 1; no forced/created/deleted push; one exact path. Full YAML validation before publication.",
+    "checkout_action": "11bd71901bbe5b1630ceea73d27597364c9af683",
+    "qa_commit": "bb0ed868ba9c28866ccf4ad9ed51149ad3e62f86"
+  },
+  "review": {
+    "workflows": 137,
+    "inventory_identical": true,
+    "other_matching_triggers": 0,
+    "queued": 0,
+    "in_progress": 0,
+    "qa_runs": 0
+  },
+  "expected": "One job, source tests then bounded metadata/runtime/model intake and development-only five-case evaluation if mandatory gates pass; reconcile and disarm on any result, no retry.",
+  "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages."
+}
