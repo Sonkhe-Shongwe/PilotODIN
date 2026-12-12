@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-TAURI-HOST-06",
-  "before": "ea12e3c97b890201af11d3438553c5825a4688c5",
-  "candidate": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
-  "tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
+  "operation": "P4-PDP-06-ENDPOINT-METHOD-07",
+  "before": "15041e016eb091281b093f80958bee078ce8f717",
+  "candidate": "b2e1d9a8390739422513475389a2963e983f21e9",
+  "tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
     "qa/p4_production_kit/assembly_controller.py": "9bcd295e46db151fac50209f7842962a049bbdbf",
@@ -34,7 +34,7 @@
     "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
     "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
     "qa/p4_production_kit/rapid_responsiveness.ps1": "d5a33f17a881b1aec641d481607f90bb67e661e2",
-    "qa/p4_production_kit/rapid_quality_audit.py": "b4720b28f60d46f59e0d7dac83f7cf95c6977633",
+    "qa/p4_production_kit/rapid_quality_audit.py": "0aec1c8876a5205eb291f6ec77914368c82ec0f2",
     "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
     "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737",
     "qa/p4_production_kit/engine_openmp_selection.py": "3d8035facd8c54d3c08a2b54606b7bf3870e4af9",
@@ -62,6 +62,6 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3"
   },
   "scope": "Full affected uninstrumented private production-profile native crate compile, exact five changed Rust files and two reporting source projections, affected native tests, actual same-job engine/frontend/runtime/model packaging. No GUI, inference, installer, distribution, production promotion or formal credit.",
-  "timeout_minutes": 90,
-  "mode": "uninstrumented-private-kit-compile"
+  "timeout_minutes": 5,
+  "mode": "focused-independent-endpoint-method"
 }
