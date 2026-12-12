@@ -144,6 +144,30 @@ def self_test():
         from unittest.mock import patch
         with patch.object(type(p),"is_symlink",return_value=True):
             refused(p/row["file"],"SYMLINK")
+    # Emulate the observed Windows alias without needing symlink privilege.
+    with tempfile.TemporaryDirectory() as folder:
+        base=Path(folder); regular=base/"python.exe"; alias=base/"python3.exe"
+        regular.write_bytes(b"canonical"); alias.write_bytes(b"not-attributed")
+        from unittest.mock import patch
+        cls=type(base); real_is_symlink=cls.is_symlink
+        with patch.object(cls,"is_symlink",lambda p: p==alias or real_is_symlink(p)):
+            excluded=[]
+            need(host_asset_index(base,excluded)=={digest(b"canonical"):["python.exe"]},"FIXTURE_HOST_ALIAS_INDEX")
+            need(excluded==["python3.exe"],"FIXTURE_HOST_ALIAS_EXCLUDED")
+            try:
+                file_info(alias,"fixture-host-alias")
+            except ValueError as e:
+                need(str(e)=="FILE_SCOPE:fixture-host-alias:SYMLINK","FIXTURE_HOST_ALIAS_STRICT")
+            else:
+                raise ValueError("FIXTURE_HOST_ALIAS_NOT_REFUSED")
+            other=base/"unexpected.dll"; other.write_bytes(b"unexpected")
+        with patch.object(cls,"is_symlink",lambda p: p==alias or p==other or real_is_symlink(p)):
+            try:
+                host_asset_index(base,[])
+            except ValueError as e:
+                need(str(e)=="FILE_SCOPE:host-unexpected.dll:SYMLINK","FIXTURE_OTHER_ALIAS_STRICT")
+            else:
+                raise ValueError("FIXTURE_OTHER_ALIAS_NOT_REFUSED")
     print("FROZEN_CONTENT_FIXTURE_PASS",flush=True)
 
 def load_receipt(receipt_path):
@@ -153,16 +177,28 @@ def load_receipt(receipt_path):
     need(len(prior["rows"])==42 and prior["summary"]["notice_matches"]==92,"RIGHTS_RECEIPT_SCOPE")
     return prior
 
-def host_assets():
+def host_asset_index(base, excluded=None):
+    """Index regular managed-host files; never attribute bytes to a symlink."""
     host_index={}
-    base=Path(sys.base_prefix)
     for folder in (base,base/"DLLs"):
         if folder.is_dir():
             for p in sorted(folder.iterdir()):
-                if p.is_file() and p.suffix.lower() in NATIVE:
+                if p.suffix.lower() not in NATIVE:
+                    continue
+                # The actual managed Python runner exposes python3.exe as an
+                # alias. It is not a regular binary, and is not a source of
+                # archive bytes. Do not follow it or relax file_info.
+                if p==base/"python3.exe" and p.is_symlink():
+                    if excluded is not None:
+                        excluded.append("python3.exe")
+                    continue
+                if p.is_file():
                     role="host-"+p.name
                     host_index.setdefault(file_info(p,role)["sha256"],[]).append(p.relative_to(base).as_posix())
     return host_index
+
+def host_assets(excluded=None):
+    return host_asset_index(Path(sys.base_prefix),excluded)
 
 def preflight_inputs(archives,pillow,receipt_path):
     prior=load_receipt(receipt_path)
@@ -172,7 +208,8 @@ def preflight_inputs(archives,pillow,receipt_path):
              "WHEEL_IDENTITY:"+row["name"])
     need(file_info(Path(pillow["path"]),"pillow")=={k:pillow[k] for k in ("bytes","sha256")},
          "PILLOW_IDENTITY")
-    host_assets()
+    excluded=[]
+    host_assets(excluded)
     print("FROZEN_CONTENT_INPUT_PREFLIGHT_PASS",flush=True)
 
 def capture(engine, archives, pillow, receipt_path, out):
@@ -197,7 +234,8 @@ def capture(engine, archives, pillow, receipt_path, out):
         b=z.read(names[0]);need(b"===== fribidi =====" in b and b"===== freetype =====" in b,"PILLOW_NATIVE_NOTICES")
         rows=[{"path":names[0],**info(b)}]
     read_wheel(p,expected,rows,out,index,notices,"pillow")
-    host_index=host_assets()
+    excluded_host_aliases=[]
+    host_index=host_assets(excluded_host_aliases)
     license_file=Path(sys.base_prefix)/"LICENSE.txt"
     if license_file.is_file():
         notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
@@ -206,7 +244,7 @@ def capture(engine, archives, pillow, receipt_path, out):
     need(file_info(engine,"engine")==before,"ENGINE_DRIFT")
     report={"engine":before,"contents":observed,"notices":notices,
             "scope":"Private same-job QA evidence; conservative wheel notices, actual CArchive asset hashes; no release or redistribution admission",
-            "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
+            "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"redistribution_admitted":False}
     write_new(out/"inventory.json",(json.dumps(report,sort_keys=True,indent=1)+"\n").encode())
     assets=observed["assets"]
     summary={"engine":before,"toc_entries":len(observed["toc"]),"pyz_modules":observed["pyz_module_count"],
@@ -216,7 +254,7 @@ def capture(engine, archives, pillow, receipt_path, out):
              "unattributed":sum(x["classification"]=="UNATTRIBUTED" for x in assets),
              "unattributed_names":[x["path"] for x in assets if x["classification"]=="UNATTRIBUTED"][:40],
              "notice_files":len(notices),"inventory":file_info(out/"inventory.json","inventory"),
-             "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
+             "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"redistribution_admitted":False}
     print(json.dumps(summary,sort_keys=True),flush=True)
 
 if __name__=="__main__":
