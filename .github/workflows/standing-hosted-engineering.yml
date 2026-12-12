@@ -1,4 +1,4 @@
-name: RAPID focused frozen data attribution fixture
+name: RAPID actual frozen engine attribution
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '8d0330bb610fe932a7db32167a59c7ded2db4e6c' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): frozen data attribution fixture operation 66') && github.run_attempt == 1 }}
+          github.event.before == 'c8ff246322a52e779dda12c73701cecad1531182' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): frozen engine attribution operation 67') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 125
     steps:
-      - name: Verify exact source and run inert wheel data attribution fixtures
+      - name: Verify exact engine recipe and actual frozen content
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frozen-data-attribution-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-66' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'frozen-engine-attribution' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-67' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 125){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,12 +57,59 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          $fixture='qa/p4_production_kit/frozen_content_receipt.py'
-          if(@($request.pins.PSObject.Properties).Count -ne 1 -or $null -eq $request.pins.PSObject.Properties[$fixture]){throw 'PIN_COUNT_OR_SCOPE'}
+          if(@($request.pins.PSObject.Properties).Count -ne 25){throw 'PIN_COUNT'}
+          if(@($request.source_pins.PSObject.Properties).Count -ne 1){throw 'SOURCE_PIN_COUNT'}
+          $source='backend/dataset_publication.py'
+          $expected=$request.source_pins.PSObject.Properties[$source].Value
+          if($expected -cne '7e7b431af7f8d6e40e64c935bc44a9ecb95b997c'){throw 'SOURCE_PIN_SCOPE'}
+          $actual=& $git -C $candidate hash-object --no-filters -- $source
+          if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
+          $kit=Join-Path $candidate 'qa/p4_production_kit'
+          foreach($item in $request.pins.PSObject.Properties){
+            if($item.Name.EndsWith('.py')){
+              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $item.Name)
+              if($LASTEXITCODE -ne 0){throw 'RECIPE_SYNTAX'}
+            }
+          }
+          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
+          if($LASTEXITCODE -ne 0){throw 'FROZEN_FIXTURE_FAILED'}
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          $script=Join-Path $candidate $fixture
-          & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $script
-          if($LASTEXITCODE -ne 0){throw 'FIXTURE_SYNTAX'}
-          & $python -I -B $script --self-test
-          if($LASTEXITCODE -ne 0){throw 'FROZEN_DATA_FIXTURE_FAILED'}
-          Write-Output 'RAPID_FROZEN_DATA_FIXTURE_COMPLETE_NO_BUILD'
+          $runtime=Join-Path $kit 'assembly_runtime.ps1'
+          & $runtime -AdmissionOnly
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          $probe=@'
+          import json,os,sys
+          from pathlib import Path,PurePosixPath
+          from collections import Counter
+          sys.path.insert(0,sys.argv[1])
+          from rapid_windows_binding import Binding
+          from assembly_controller import OP,verify_engine,identity,require,checked_output
+          root=Path(sys.argv[2]).resolve(strict=True)
+          runner=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          binding=Binding(root,runner)
+          work=runner/(OP+"-engine")
+          require(not os.path.lexists(work),"ENGINE_SCRATCH_EXISTS")
+          binding.preflight(root,{"engine":work})
+          binding.components.runtime_admission()
+          receipt=binding.components.engine()
+          observed=verify_engine(work,receipt)
+          rights=receipt["rights"]
+          inv=checked_output(work,"engine/rights-evidence/inventory.json")
+          require(identity(inv)==rights["inventory"],"INVENTORY_IDENTITY")
+          report=json.loads(inv.read_text(encoding="utf-8"))
+          require(report["engine"]==observed["identity"]==rights["engine"] and report["redistribution_admitted"] is False and rights["redistribution_admitted"] is False,"RIGHTS_SCOPE")
+          assets=report["contents"]["assets"]
+          counts=Counter(x["classification"] for x in assets)
+          require(set(counts)<= {"WHEEL_MATCH","HOST_MATCH","WHEEL_DATA_MATCH","WHEEL_DATA_AMBIGUOUS","UNATTRIBUTED"},"CLASSIFICATION_SCOPE")
+          require(len(assets)==rights["assets"] and counts["WHEEL_MATCH"]==rights["wheel_matches"] and counts["HOST_MATCH"]==rights["host_matches"] and counts["WHEEL_DATA_MATCH"]==rights["data_matches"] and counts["WHEEL_DATA_AMBIGUOUS"]==rights["data_ambiguous"] and counts["UNATTRIBUTED"]+counts["WHEEL_DATA_AMBIGUOUS"]==rights["unattributed"] and rights["legacy_unattributed"]==rights["data_matches"]+rights["unattributed"],"COUNT_RECONCILIATION")
+          require(report["data_scan"]==rights["data_scan"],"SCAN_RECONCILIATION")
+          residual=[x for x in assets if x["classification"] in ("WHEEL_DATA_AMBIGUOUS","UNATTRIBUTED")]
+          suffixes=Counter(PurePosixPath(x["path"]).suffix.lower() or "(none)" for x in residual)
+          groups=Counter((x["path"].split("/")[0] if "/" in x["path"] else "(root)") for x in residual)
+          # Only bounded aggregate evidence and exact identities, no archive contents or host paths.
+          print("RAPID_ENGINE_ATTRIBUTION_ACTUAL "+json.dumps({"engine":observed["identity"],"inventory":rights["inventory"],"counts":dict(counts),"assets":len(assets),"legacy_unattributed":rights["legacy_unattributed"],"unattributed":rights["unattributed"],"data_scan":rights["data_scan"],"notice_files":rights["notice_files"],"pyz_modules":rights["pyz_modules"],"residual_suffixes":suffixes.most_common(24),"residual_groups":groups.most_common(24),"redistribution_admitted":False,"independent_full_descendant_settlement":False},sort_keys=True),flush=True)
+          '@
+          & $python -I -B -c $probe $kit $candidate
+          if($LASTEXITCODE -ne 0){throw 'ENGINE_ATTRIBUTION_FAILED'}
+          Write-Output 'RAPID_ENGINE_ATTRIBUTION_COMPLETE_NO_OUTPUT_TRANSFER'

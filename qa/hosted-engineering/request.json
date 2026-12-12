@@ -1,13 +1,40 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-66",
-  "before": "8d0330bb610fe932a7db32167a59c7ded2db4e6c",
+  "operation": "P4-D1-RAPID-WINDOWS-67",
+  "before": "c8ff246322a52e779dda12c73701cecad1531182",
   "candidate": "ce530ff9969da2c759ee473e92f9b5f7b8f50ad3",
   "tree": "6d5ee10ed2ead79239d89ac6f95da5b0116f02f9",
   "pins": {
-    "qa/p4_production_kit/frozen_content_receipt.py": "0c54c354ef307cef3a8898deeacb021421e90cb4"
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
+    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
+    "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
+    "qa/hosted-engineering/pillow-corrected/openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
+    "qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
+    "qa/p4_production_kit/assembly_controller.py": "481729291d79dc1be744365be0335a82a9479226",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/rapid_windows_binding.py": "521cfdde7b935bb41f05dda95f2ab197e52954a4",
+    "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
+    "qa/p4_production_kit/engine_handoff.py": "3fe78476146d2e503ff862b752a8d162e3961565",
+    "qa/p4_production_kit/frozen_content_receipt.py": "0c54c354ef307cef3a8898deeacb021421e90cb4",
+    "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
+    "qa/p4_production_kit/publisher_integrity.RECONCILED.json": "0f18cc38d362bd8fd178a595d8b883ee5ae9dd12",
+    "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
+    "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
+    "qa/p4_production_kit/retained_publisher_inspection.py": "de85da6e965eb5ea37a7fc3d94c024a8ff15e168",
+    "qa/p4_production_kit/exact_windows_wheel_paths.py": "5f6d4b22556fe46b56a2c0c9debcf1b4f0cca459",
+    "qa/p4_production_kit/setuptools_distinfo_policy.py": "6e52f4084b2ffc39ca83372611dfa454d1563c77",
+    "qa/p4_production_kit/wheel_archive_inspector.py": "aa5ab610d711fb8f9bc1fce1020c4999e53f3571",
+    "qa/p4_production_kit/wheel_archive_inspector_v2.py": "9bf91fb983bd354f0b6db20dbb4eec32c447f369",
+    "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
+    "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f"
   },
-  "scope": "Focused standard-library synthetic tests for exact frozen wheel data attribution, ambiguity, native exclusion and scan budget; no real engine, dependency install, component build, model, redistribution, production promotion or formal acceptance.",
-  "timeout_minutes": 5,
-  "mode": "frozen-data-attribution-fixture"
+  "source_pins": {
+    "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c"
+  },
+  "scope": "Actual frozen engine-only development and rights evidence on the operation66 classifier candidate; exact pinned private-use wheel/Pillow and engine recipe, early existing host/image/resource guards, old/new classifier fixtures, engine build and existing synthetic auth/lifecycle smoke, independently hash inventory and reconcile actual classification counts; no frontend/runtime/model/native shell build, cache, output transfer, redistribution, promotion or acceptance.",
+  "timeout_minutes": 125,
+  "mode": "frozen-engine-attribution"
 }
