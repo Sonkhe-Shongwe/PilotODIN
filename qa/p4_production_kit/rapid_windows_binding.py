@@ -390,6 +390,7 @@ class Binding:
         require(git_blob(lock) == LOCK and all(identity(Path(p)) == d for p,d in self.rust_identity.items()),
                 "BUILD_INPUT_DRIFT")
         self.cargo_env["CARGO_NET_OFFLINE"] = "true"
+        require("PILOTODIN_RAPID_PROFILE_WITNESS" not in self.cargo_env, "WITNESS_ENV_PREEXISTING")
         self.cargo_env["PILOTODIN_RAPID_PROFILE_WITNESS"] = "synthetic-operation-63"
         emit("WITNESS_BUILD_SCOPE", diagnostic_only=True, production_profile=True, release_qualified=False)
         self.run([self.cargo, "build", "--frozen", "--release", "--target", TARGET,

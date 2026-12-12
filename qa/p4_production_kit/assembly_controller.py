@@ -254,8 +254,9 @@ def assemble(runner, candidate, binding):
     binding.preflight(candidate, roots)
     # Model/notice and shell feasibility are admitted before expensive builds.
     binding.admit_inputs()
-    engine = verify_engine(roots['engine'], binding.engine())
+    # Verify the changed React/TypeScript witness before the expensive engine build.
     front = verify_frontend(roots['frontend'], binding.frontend())
+    engine = verify_engine(roots['engine'], binding.engine())
     runtime = runtime_output(roots['runtime'], binding.runtime())
     product = directory(roots['engine'], 'product')
     binding.verify_source(product, BASELINE)
