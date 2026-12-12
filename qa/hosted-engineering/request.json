@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-61",
-  "before": "7facc91b270c6926dae627361acea117483e9fb3",
-  "candidate": "1ebafeef7bd969eb2d726e53346bb636952428b4",
-  "tree": "59ae4a95336de562b49dc90eeaab2f4075826c1e",
+  "operation": "P4-D1-RAPID-WINDOWS-62",
+  "before": "774aee56b390462c1c72ec0f09abdbb44fc7f1f5",
+  "candidate": "1893feecdaad22323b1781818e07d3f5348700de",
+  "tree": "573a18c9ba281c5d1b6dd45af70d0d2abc333573",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "ae5f88cfdfa129b0e9ac595f1c15a6835ba89b86",
     "qa/p4_production_kit/assembly_controller.py": "6cd3ca93d9b8bfa9c65b9367534bcdc690bf71cc",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_profile_fixture.py": "5c5dfa40d4ac455b3989dbc08859b343ca0e221e",
-    "qa/p4_production_kit/rapid_profile_fixture.ps1": "b179996ea250768bacf53ccd9e16d4aa4854d13d",
+    "qa/p4_production_kit/rapid_profile_fixture.ps1": "382c290a2c4db15e916fd32df41e61e1c834311a",
     "qa/p4_production_kit/rapid_responsiveness.ps1": "1351e0296958241a1937a9cd1cd12af473d6ddcf",
     "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0"
   },

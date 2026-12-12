@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '7facc91b270c6926dae627361acea117483e9fb3' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): production profile fixture operation 61') && github.run_attempt == 1 }}
+          github.event.before == '774aee56b390462c1c72ec0f09abdbb44fc7f1f5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): production profile fixture operation 62') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 12
     steps:
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'production-profile-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-61' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 12){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'production-profile-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-62' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 12){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -66,7 +66,7 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'FIXTURE_SYNTAX'}
           $tokens=$null;$errors=$null
           $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_profile_fixture.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'FIXTURE_PS_SYNTAX'}
+          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("FIXTURE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'FIXTURE_PS_SYNTAX'}
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
           & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $probe
           if($LASTEXITCODE -ne 0){throw 'PROFILE_FIXTURE_FAILED'}
