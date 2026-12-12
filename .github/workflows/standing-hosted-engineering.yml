@@ -1,4 +1,4 @@
-name: RAPID corrected private analytics engine
+name: RAPID bounded private smoke diagnostic
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'a40691d02ff1779b4a93058ea4d03881557544be' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): corrected engine operation 78') && github.run_attempt == 1 }}
+          github.event.before == '03f591effe1aa56e2acdcc93b41a597f2715d3fe' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): bounded smoke diagnostic operation 79') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
-      - name: Build corrected engine and verify real numerical analytics
+      - name: Verify diagnostic fixtures then observe actual engine stages
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'private-corrected-engine-development' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-78' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'private-smoke-stage-diagnostic' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-79' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,7 +57,7 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          if(@($request.pins.PSObject.Properties).Count -ne 26){throw 'PIN_COUNT'}
+          if(@($request.pins.PSObject.Properties).Count -ne 27){throw 'PIN_COUNT'}
           if(@($request.source_pins.PSObject.Properties).Count -ne 2){throw 'SOURCE_PIN_COUNT'}
           $source='backend/dataset_publication.py'
           $expected=$request.source_pins.PSObject.Properties[$source].Value
@@ -66,7 +66,7 @@ jobs:
           if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
           $source='desktop/verify_packaged_engine.py'
           $expected=$request.source_pins.PSObject.Properties[$source].Value
-          if($expected -cne 'ddaa6ede61984aec96ebc4ba27f566908c38e71f'){throw 'SMOKE_PIN_SCOPE'}
+          if($expected -cne 'dcf0304b0c23196861799023b8970a2023bd7c30'){throw 'SMOKE_PIN_SCOPE'}
           $actual=& $git -C $candidate hash-object --no-filters -- $source
           if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SMOKE_PIN_MISMATCH'}
           $kit=Join-Path $candidate 'qa/p4_production_kit'
@@ -82,6 +82,9 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'SYSTEM_RUNTIME_FIXTURE_FAILED'}
           & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
           if($LASTEXITCODE -ne 0){throw 'FROZEN_FIXTURE_FAILED'}
+          & $python -I -B (Join-Path $kit 'test_private_smoke_diagnostics.py')
+          if($LASTEXITCODE -ne 0){throw 'PRIVATE_SMOKE_DIAGNOSTIC_FIXTURES_FAILED'}
+          Write-Output 'RAPID_PRIVATE_SMOKE_DIAGNOSTIC_FIXTURES_PASS'
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'ENGINE_HOST_SCOPE'}
