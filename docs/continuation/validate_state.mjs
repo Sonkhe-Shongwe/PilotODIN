@@ -202,6 +202,10 @@ function selectContinuationRoute(s,f,routes=[]){
     return out("HOLD_OWNER_HALT","Recorded owner pause or unresolved halt scope");
   if(f.authorityReviewed!==true||f.custodyReviewed!==true||f.risksReviewed!==true)
     return out("RESOLVE_SCOPE","Review exact live authority, unpublished work and risks");
+  if(s.operation.state==="PREPARED")
+    return out("REVIEW_PREPARED_OPERATION","Resolve the exact prepared operation through existing recovery rules before selecting a different route");
+  if(!["NONE","RECONCILED"].includes(s.operation.state))
+    return out("RECONCILE_UNVERIFIED","Unrecognised current operation state");
   if(!Array.isArray(routes)||routes.length===0)return out("REVIEW_ROUTES","No reviewed requirement routes supplied");
   const ids=new Set();
   for(const r of routes){
@@ -247,15 +251,17 @@ function validateIntegrationPlan(plan){
   const reuse=steps.findIndex(x=>x.kind==="reuse");
   if(reuse>=0)need(index("reuse_identity","guard")>=0&&index("reuse_identity","guard")<reuse,"Reuse needs prior identity/producer/rights/capacity guard");
   const focus=steps.findIndex(x=>x.kind==="focused_test"),build=steps.findIndex(x=>x.kind==="build"),integration=steps.findIndex(x=>x.kind==="integrate");
+  const lastPreparation=steps.reduce((last,x,i)=>["reuse","acquire","build","focused_test"].includes(x.kind)?i:last,-1);
+  const count=kind=>steps.filter(x=>x.kind===kind).length;
   need(focus>=0&&(build<0||focus<build)&&(integration<0||focus<integration),"Focused checks must precede build/integration");
-  need(integration>=0,"Missing named integration milestone");
+  need(count("integrate")===1&&lastPreparation<integration,"All preparation must precede the single named integration milestone");
   if(integration>=0){
     for(const id of ["host_at_use","rights_at_use","resource_at_use"]){
-      const i=index(id,"guard");need(i>=firstCost&&i<integration,"Missing at-use recheck: "+id);
+      const i=index(id,"guard");need(i>lastPreparation&&i<integration&&steps[i].policy==="RECHECK_AT_USE","Missing or stale at-use recheck: "+id);
     }
   }
   const verify=steps.findIndex(x=>x.kind==="verify"),settle=steps.findIndex(x=>x.kind==="reconcile");
-  need(verify>integration&&settle>verify&&settle===steps.length-1,"Verify and reconcile after integration");
+  need(count("verify")===1&&count("reconcile")===1&&verify>integration&&settle===verify+1&&settle===steps.length-1,"Single final verification immediately followed by reconciliation required");
   return errors;
 }
 
@@ -621,6 +627,10 @@ function selfTests(s,scoreText,hasPath,blobForPath){
   check("unproved independence blocks alternative",routeDecision(openState,{},[{...route,independentOfBlockedRoute:undefined}]).decision==="PARK_BLOCKED_ROUTES");
   check("wrong phase route rejected",routeDecision(openState,{},[{...route,phase:"P9"}]).decision==="REVIEW_ROUTES");
   check("route never grants authority",routeDecision(openState).authority_granted===false);
+  const preparedState=clone(openState);preparedState.operation.state="PREPARED";
+  check("prepared operation not displaced by another route",routeDecision(preparedState).decision==="REVIEW_PREPARED_OPERATION");
+  check("owner halt still supersedes prepared operation",routeDecision({...preparedState,task:{...preparedState.task,owner_directed_halt:{status:"OWNER_STOP_DOCUMENTATION_REVIEW"}}}).decision==="HOLD_OWNER_HALT");
+  check("unknown operation state cannot select route",routeDecision({...openState,operation:{...openState.operation,state:"UNRECOGNISED"}}).decision==="RECONCILE_UNVERIFIED");
   const guard=id=>({id,kind:"guard",policy:"RECHECK_AT_USE"});
   const plan={head:s.checkpoint.parent_sha,candidate:s.product.sha,recipe:s.product.sha,operation_id:"synthetic-plan",r0:true,authority_reviewed:true,no_replay:true,steps:[
     ...["head","authority","source","lock","host","licence","image","rights","resource","reuse_identity"].map(guard),
@@ -638,7 +648,15 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     ["missing operation identity",x=>x.operation_id=""],
     ["unsafe replay",x=>x.no_replay=false],
     ["not R0",x=>x.r0=false],
-    ["wrong candidate format",x=>x.candidate="unknown"]
+    ["wrong candidate format",x=>x.candidate="unknown"],
+    ["late build after verification",x=>x.steps.splice(x.steps.length-1,0,{id:"late-build",kind:"build"})],
+    ["late acquisition after integration",x=>x.steps.splice(x.steps.length-2,0,{id:"late-acquire",kind:"acquire"})],
+    ["late reuse after integration",x=>x.steps.splice(x.steps.length-2,0,{id:"late-reuse",kind:"reuse"})],
+    ["second integration",x=>x.steps.splice(x.steps.length-2,0,{id:"second-integration",kind:"integrate"})],
+    ["second verification",x=>x.steps.splice(x.steps.length-1,0,{id:"second-verify",kind:"verify"})],
+    ["early reconciliation",x=>x.steps.splice(x.steps.length-2,0,{id:"early-settle",kind:"reconcile"})],
+    ["stale at-use guard before preparation",x=>{const i=x.steps.findIndex(v=>v.id==="host_at_use");x.steps.splice(x.steps.findIndex(v=>v.id==="build"),0,x.steps.splice(i,1)[0])}],
+    ["at-use guard not rechecked",x=>x.steps.find(v=>v.id==="rights_at_use").policy="APPLICABLE"]
   ]){const bad=clone(plan);mutate(bad);check("integration plan rejects "+label,validateIntegrationPlan(bad).length>0)}
 
   return results;
