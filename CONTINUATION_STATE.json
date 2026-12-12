@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-TAURI-CHECK-02",
-    "parent_sha": "69d2d193e90052dd4cf1340bd83347694ce3e25f",
-    "previous_snapshot_sha": "69d2d193e90052dd4cf1340bd83347694ce3e25f",
-    "state": "PREPARED",
-    "scope": "Fresh bounded focused full test-target Windows typecheck; exact control prepared, not issued."
+    "parent_sha": "4e331fbe7bb2c17258992aaea7010d0635e0a000",
+    "previous_snapshot_sha": "4e331fbe7bb2c17258992aaea7010d0635e0a000",
+    "state": "ISSUED",
+    "scope": "Exact fresh focused Windows full-test-target check issued; provider run observed; terminal result not yet reconciled."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Corrected full test target still unverified; prior native kit admission and independent settlement remain open.",
+    "blocker": "Focused native check in progress; no test or full private kit acceptance yet.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact prepared focused control using expected-HEAD non-force update; reconcile actual provider run before any further activation.",
+    "next_action": "Reconcile exact focused Windows run 49030543181 and full test-target typecheck result; no further activation until terminal evidence.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "69d2d193e90052dd4cf1340bd83347694ce3e25f",
+      "baseline_head": "4e331fbe7bb2c17258992aaea7010d0635e0a000",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Focused full test-target check prepared; no runtime result, no credit.",
+      "reason": "Fresh compile-only Windows operation issued; no terminal evidence or credit.",
       "next_outcome": "Actual Windows cargo check of corrected full native test target before clean integrated build."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-TAURI-CHECK-02",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "69d2d193e90052dd4cf1340bd83347694ce3e25f",
     "source_sha": "f39089389e898480a66dcc57ad5aba86d64d4b91",
     "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
@@ -3219,7 +3219,10 @@
       "source_pins": 12,
       "lock_pins": 2,
       "reason": "Corrected ignored fixture needs complete test target typecheck; avoid unrelated engine, model and runtime work. Public standard Windows-2022, no upload/cache, 15-minute cap."
-    }
+    },
+    "activation_sha": "b2a8575ec9dc3b901f1875f9a8a90ac3bad3815f",
+    "provider_status": "in_progress",
+    "run_id": 49030543181
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3441,8 +3444,8 @@
       "candidate_sha": "f39089389e898480a66dcc57ad5aba86d64d4b91",
       "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "9951ed62729aa9955a3a248c0614f8386a21b845",
-      "activation": "PREPARED",
+      "control_head": "b2a8575ec9dc3b901f1875f9a8a90ac3bad3815f",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3508,7 +3511,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49030543181,
+      "sha": "b2a8575ec9dc3b901f1875f9a8a90ac3bad3815f",
+      "status": "IN_PROGRESS",
+      "scope": "Windows release-profile cargo check --tests, exact 16-path assembly projection, synthetic invalid compile-only assets; no executable/test launch, model download, inference, native kit, artifact upload or official credit."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
