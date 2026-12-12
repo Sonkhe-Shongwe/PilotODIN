@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-TAURI-03",
-    "parent_sha": "f5882a0c0c70fd99b97d00c8b52bb16fe1758e43",
-    "previous_snapshot_sha": "f5882a0c0c70fd99b97d00c8b52bb16fe1758e43",
-    "state": "ISSUED",
-    "scope": "Corrected native full affected tests and private kit operation issued; exact provider run observed; terminal result not reconciled."
+    "parent_sha": "f0bbe510b76b8f1be46c794c915d3bcfe4728d43",
+    "previous_snapshot_sha": "f0bbe510b76b8f1be46c794c915d3bcfe4728d43",
+    "state": "RECONCILED",
+    "scope": "Integrated native test loader failure reconciled; prior exact successful test-only manifest method recovered; current missing symbol unverified."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Corrected native full affected tests and private kit assembly in progress; independent safety/journey acceptance remains outstanding.",
+    "blocker": "Full native tests linked but Windows loader refused with 0xc0000139. Historical test-only v6 manifest fix exists; current exact binding not confirmed. Kit admission and independent settlement outstanding.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact corrected native integration run 49031626689 and actual test/private kit evidence; no further activation until terminal evidence.",
+    "next_action": "Review exact historical manifest-copy procedure and admit fresh focused full native test no-run/manifest check and ordinary affected test execution; no old restricted fixture replay or full kit rebuild until causal verification.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "02f79e44dea21ecca9f7aa573148509c145d0fcd",
-        "anchor": "12-december-2026--pdp-064-full-test-target-compile-only-pass"
+        "blob_sha": "ae3690f17272eae3ab78be7a9b9e1e41b93f6c6d",
+        "anchor": "13-december-2026--pdp-064-native-test-loader-failure-and-historical-correction-recovery"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "f5882a0c0c70fd99b97d00c8b52bb16fe1758e43",
+      "baseline_head": "f0bbe510b76b8f1be46c794c915d3bcfe4728d43",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Focused full target typecheck passed; fresh corrected integrated operation issued, no terminal test evidence or credit.",
-      "next_outcome": "Actual affected native tests and uninstrumented private kit integration."
+      "reason": "Native tests linked; Windows loader failed before execution. Known historical manifest remedy recovered but current applicability must be verified.",
+      "next_outcome": "Focused current test executable manifest/loader verification and actual ordinary affected native test counts."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-TAURI-03",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "8cb2e1eec7bc5df1cf0298c5033ed33bd3b0820d",
     "source_sha": "f39089389e898480a66dcc57ad5aba86d64d4b91",
     "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
@@ -3205,7 +3205,7 @@
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Fresh host and exact input guards, actual affected dataset/report/profile full-crate native test counts, release compilation, private kit identity/provenance and same-job handoff receipt; no independent safety/journey or formal acceptance inferred.",
-    "recovery": "Stop at first error; reconcile exact terminal log and settlement. No prior host reuse or blind replay.",
+    "recovery": "No replay. Recover historical test-copy manifest procedure; verify fresh current executable manifest/imports and focused ordinary affected tests before expensive kit build. Historical one-use grants remain consumed.",
     "prior_operation_archive": {
       "commit": "8cb2e1eec7bc5df1cf0298c5033ed33bd3b0820d",
       "path": "CONTINUATION_STATE.json",
@@ -3222,8 +3222,27 @@
       "reason": "Full corrected Windows test target typecheck passed. No retained admissible previous host or kit; fresh existing assembly needed for actual native test and private-kit milestone."
     },
     "activation_sha": "7355357e48b6665b31ae71b95a61246609feac72",
-    "provider_status": "in_progress",
-    "run_id": 49031626689
+    "provider_status": "completed",
+    "run_id": 49031626689,
+    "job_id": 150816757741,
+    "conclusion": "failure",
+    "outcome": "PRODUCTION_BUILD_AND_NATIVE_TEST_LINK_PASS_WINDOWS_LOADER_ENTRYPOINT_FAIL",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "ae3690f17272eae3ab78be7a9b9e1e41b93f6c6d",
+      "anchor": "13-december-2026--pdp-064-native-test-loader-failure-and-historical-correction-recovery"
+    },
+    "actual": {
+      "release_build_exit": 0,
+      "native_test_link": "PASS",
+      "test_process_exit": 3221225785,
+      "first_failure": "0xc0000139 STATUS_ENTRYPOINT_NOT_FOUND before dataset_file::tests bodies",
+      "engine_smoke": "13/13",
+      "runtime": "NO_MODEL_PASS",
+      "test_log_sha256": "8df98acafbd6fc381a7c86d94bf4ffb8b286c74c6f6ca4c054fb916f598079e8",
+      "settlement": "INDEPENDENT_FULL_DESCENDANT_AND_SCRATCH_NOT_ESTABLISHED",
+      "formal_credit": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3446,7 +3465,7 @@
       "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "7355357e48b6665b31ae71b95a61246609feac72",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3512,14 +3531,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49031626689,
-      "sha": "7355357e48b6665b31ae71b95a61246609feac72",
-      "status": "IN_PROGRESS",
-      "scope": "Fresh standard Windows full affected native tests and uninstrumented private kit build with corrected 16-path projection; same-job admitted Python engine/frontend/runtime and already configured pinned model packaging only; no GUI launch, inference, distribution, installer, transfer, promotion or formal credit."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5786,7 +5798,8 @@
     "E09-G-R2 backend startup failed, root cause unknown, no graphical/data custody proof or integration; candidate/run retained, no replay. P4 closure priority.",
     "PFC06 standard-account 01 terminal provider failure run49008694671: parent token verified, JOB_INVENTORY guard blocked before resume, 0/38 restricted results, exact job counts absent, independent job/GUI/handle/scratch/account/profile settlement unverified. Owner one-use consumed; no replay, no use of old host or inferred teardown.",
     "PFC06 standard-account correction run49009771314 terminal FAIL: parent exact1, child active4 expected2 (unknown extra roles), owned terminate TRUE and exact zero inventory observed but combined settlement false; restricted verified0/38; both primitive routes parked, no replay.",
-    "Tauri-01 run49025026763 terminal failure: production build passed, full crate test compilation E0308; no kit admission, independent full-descendant/scratch settlement not established; detached correction untested, no replay."
+    "Tauri-01 run49025026763 terminal failure: production build passed, full crate test compilation E0308; no kit admission, independent full-descendant/scratch settlement not established; detached correction untested, no replay.",
+    "Tauri-03 terminal native test loader 0xc0000139; prior E0308 resolved, historical Common Controls v6 copy-only remedy recovered, current exact symbol and applicability unverified; independent full settlement not established."
   ],
   "context": {
     "protocol": {
@@ -5842,8 +5855,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "02f79e44dea21ecca9f7aa573148509c145d0fcd",
-        "anchor": "12-december-2026--pdp-064-full-test-target-compile-only-pass"
+        "blob_sha": "ae3690f17272eae3ab78be7a9b9e1e41b93f6c6d",
+        "anchor": "13-december-2026--pdp-064-native-test-loader-failure-and-historical-correction-recovery"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
