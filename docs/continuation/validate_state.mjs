@@ -153,6 +153,112 @@ function startupProjection(s){
 // Historical lookup is read-only. The caller must fetch the exact Git
 // commit/path and supply its observed blob identity, not copy the expected
 // identity into an unverified response. No historical value is live authority.
+
+// First-stage projection: preserve actual uncertain operations verbatim. A terminal
+// operation's full recipe and historical receipts remain in the exact fetched state.
+// This is a routing view, not a capability, permission or independent observation.
+function compactStartupProjection(s){
+  const t=s.task,h=t.owner_directed_halt,a=s.authority,o=s.operation,r=a.rapid_development;
+  const pick=(x,keys)=>Object.fromEntries(keys.filter(k=>x&&Object.prototype.hasOwnProperty.call(x,k)).map(k=>[k,x[k]]));
+  const terminal=o.state==="RECONCILED";
+  return {
+    projection:"COMPACT_STARTUP_NOT_EXECUTION_AUTHORITY",schema_version:s.schema_version,
+    repository:s.repository,checkpoint:s.checkpoint,
+    product:pick(s.product,["sha","scope","source_candidate","accepted_evidence"]),
+    phase:s.phase,
+    task:{...pick(t,["id","status","scope","blocker","next_action_kind","next_action","read","fail_fast_preparation"]),
+      owner_directed_halt:h?pick(h,["status","current_scope","current_disposition","latest_stop"]):null},
+    operation:terminal?pick(o,["id","state","source_sha","candidate_tree","activation_sha","run_id","job_id","conclusion","outcome","receipt","recovery","actual","no_replay"]):o,
+    pending_operations:s.pending_operations,pending_runs:s.pending_runs,
+    authority:{...pick(a,["ordinary","preparation_only","restricted_active","forbidden","guards","consumed_disarmed_count"]),
+      rapid_development:r?pick(r,["state","active_phase","scope","scope_ref","separate_authority","candidate_sha","candidate_tree","control_branch","control_head","activation","r0","formal_acceptance_unchanged"]):null},
+    custody:{owner_local:s.unpublished.owner_local,detached_count:s.unpublished.detached.length,
+      risk_count:s.remaining_risks.length,detail_required_before_consequential_work:true},
+    context:{protocol:s.context.protocol,phase_accountability:s.context.phase_accountability,
+      latest_compaction:s.context.latest_compaction?pick(s.context.latest_compaction,["commit","path","blob_sha"]):null,
+      detail_pointers:["/authority","/operation","/task/p4_closure_register","/remaining_risks","/unpublished","/context"]}
+  };
+}
+
+// A fail-closed recommendation for an independently reviewed, ordered set of
+// existing requirement routes. Missing facts are not evidence. No dispatch.
+function selectContinuationRoute(s,f,routes=[]){
+  const out=(decision,reason,route=null)=>({decision,reason,route,authority_granted:false});
+  if(!s||!f||f.gitVerified!==true||f.stateValidated!==true||
+      !/^[0-9a-f]{40}$/.test(f.observedHead??"")||f.observedHead!==f.expectedHead)
+    return out("RECONCILE_UNVERIFIED","Live HEAD or state validation not established");
+  const uncertain=x=>["PREPARED","ISSUED","UNKNOWN"].includes(x?.state);
+  if(!Array.isArray(s.pending_runs)||!Array.isArray(s.pending_operations)||!Array.isArray(s.authority?.restricted_active))
+    return out("RECONCILE_UNVERIFIED","Missing live operation or permission lists");
+  if(s.pending_runs.length||s.pending_operations.some(uncertain)||["ISSUED","UNKNOWN"].includes(s.operation?.state)||
+      s.authority.restricted_active.some(x=>["ISSUED","UNKNOWN"].includes(x.state)))
+    return out("RECONCILE_PENDING","An outstanding operation or restricted authority requires reconciliation");
+  if(!s.task||!s.phase||!s.operation||f.haltScopeReviewed!==true)
+    return out("RECONCILE_UNVERIFIED","Exact halt and task scope must be reviewed");
+  const halt=s.task.owner_directed_halt;
+  // Historical/nonstandard halt states must be reviewed explicitly; an active
+  // recorded halt can never be overridden by a caller-supplied boolean.
+  if(String(halt?.status??"").startsWith("OWNER_STOP")||f.halted!==false)
+    return out("HOLD_OWNER_HALT","Recorded owner pause or unresolved halt scope");
+  if(f.authorityReviewed!==true||f.custodyReviewed!==true||f.risksReviewed!==true)
+    return out("RESOLVE_SCOPE","Review exact live authority, unpublished work and risks");
+  if(!Array.isArray(routes)||routes.length===0)return out("REVIEW_ROUTES","No reviewed requirement routes supplied");
+  const ids=new Set();
+  for(const r of routes){
+    if(!r||typeof r.id!=="string"||!r.id||ids.has(r.id)||r.phase!==s.phase.active||
+       typeof r.requirement!=="string"||!r.requirement||!Number.isSafeInteger(r.priority)||r.priority<0)
+      return out("REVIEW_ROUTES","Malformed, duplicate or wrong-phase route");
+    ids.add(r.id);
+  }
+  const sorted=[...routes].sort((a,b)=>a.priority-b.priority);
+  const selected=sorted.find(r=>r.existingRequirement===true&&r.requirementOpen===true&&
+    r.prerequisitesVerified===true&&r.authorityApplicable===true&&r.routeAdmitted===true&&
+    r.conflictsWithUnresolvedWork===false&&r.repeatOfConsumedOperation===false&&r.independentOfBlockedRoute===true);
+  return selected?out("SELECT_REVIEWED_ROUTE","Highest-priority reviewed feasible route; verify exact operation before execution",selected.id):
+    out("PARK_BLOCKED_ROUTES","No independently feasible authorised route evidenced");
+}
+
+// Machine-checkable ordering contract for a proposed consequential integration.
+// The executor must still observe authentic guard results and recheck them at use.
+// A passing plan is NOT evidence that a real host, licence or binary was admitted.
+function validateIntegrationPlan(plan){
+  const errors=[],need=(ok,msg)=>{if(!ok)errors.push(msg)};
+  const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
+  if(!plan||typeof plan!=="object")return ["Missing plan"];
+  need(sha(plan.head)&&sha(plan.candidate)&&sha(plan.recipe),"Plan must bind HEAD, candidate and recipe");
+  need(typeof plan.operation_id==="string"&&plan.operation_id.trim().length>0,"Missing operation identity");
+  need(plan.r0===true&&plan.authority_reviewed===true&&plan.no_replay===true,"R0, reviewed authority and no-replay required");
+  if(!Array.isArray(plan.steps))return [...errors,"Missing ordered steps"];
+  const steps=plan.steps,ids=new Set(),kinds=new Set(["guard","reuse","focused_test","acquire","build","integrate","verify","reconcile"]);
+  for(const step of steps){
+    need(step&&typeof step.id==="string"&&step.id.length>0&&!ids.has(step.id)&&kinds.has(step.kind),"Invalid or duplicate step");
+    if(step)ids.add(step.id);
+  }
+  if(errors.length)return errors;
+  const cheap=["head","authority","source","lock","host","licence","image","rights","resource"];
+  const firstCost=steps.findIndex(x=>["reuse","acquire","build","integrate"].includes(x.kind));
+  const index=(id,kind)=>steps.findIndex(x=>x.id===id&&x.kind===kind);
+  need(firstCost>=0,"No consequential integration step");
+  for(const id of cheap){
+    const i=index(id,"guard");
+    need(i>=0&&i<firstCost,"Missing early prerequisite: "+id);
+    if(i>=0)need(["RECHECK_AT_USE","APPLICABLE"].includes(steps[i].policy),"Guard needs explicit applicable/recheck policy: "+id);
+  }
+  const reuse=steps.findIndex(x=>x.kind==="reuse");
+  if(reuse>=0)need(index("reuse_identity","guard")>=0&&index("reuse_identity","guard")<reuse,"Reuse needs prior identity/producer/rights/capacity guard");
+  const focus=steps.findIndex(x=>x.kind==="focused_test"),build=steps.findIndex(x=>x.kind==="build"),integration=steps.findIndex(x=>x.kind==="integrate");
+  need(focus>=0&&(build<0||focus<build)&&(integration<0||focus<integration),"Focused checks must precede build/integration");
+  need(integration>=0,"Missing named integration milestone");
+  if(integration>=0){
+    for(const id of ["host_at_use","rights_at_use","resource_at_use"]){
+      const i=index(id,"guard");need(i>=firstCost&&i<integration,"Missing at-use recheck: "+id);
+    }
+  }
+  const verify=steps.findIndex(x=>x.kind==="verify"),settle=steps.findIndex(x=>x.kind==="reconcile");
+  need(verify>integration&&settle>verify&&settle===steps.length-1,"Verify and reconcile after integration");
+  return errors;
+}
+
 function historicalState(ref,observed){
   const sha=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
   if(!ref||!sha(ref.commit)||!sha(ref.blob_sha)||ref.path!=="CONTINUATION_STATE.json")
@@ -485,22 +591,74 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     check("AGME live diagnostic routing",diagnosticDecision(f.facts)===f.advisory);
     check("AGME startup exposes diagnostic routing",startupProjection(s).task.agme?.last_failure?.advisory===f.advisory);
   }
+
+  const compact=compactStartupProjection(s);
+  check("compact startup strictly smaller on live baseline",JSON.stringify(compact).length<JSON.stringify(startup).length);
+  check("compact startup retains exact pending, restricted authority and phase",
+    JSON.stringify(compact.pending_operations)===JSON.stringify(s.pending_operations)&&
+    JSON.stringify(compact.pending_runs)===JSON.stringify(s.pending_runs)&&
+    JSON.stringify(compact.authority.restricted_active)===JSON.stringify(s.authority.restricted_active)&&
+    JSON.stringify(compact.phase)===JSON.stringify(s.phase));
+  check("compact startup retains owner halt and detached count",compact.task.owner_directed_halt?.status===s.task.owner_directed_halt?.status&&compact.custody.detached_count===s.unpublished.detached.length);
+  check("compact startup keeps exact unknown operation",JSON.stringify(compactStartupProjection(uncertainFixture).operation)===JSON.stringify(uncertainFixture.operation));
+  check("compact startup requires detail before execution",compact.custody.detail_required_before_consequential_work===true&&compact.projection==="COMPACT_STARTUP_NOT_EXECUTION_AUTHORITY");
+  check("compact startup excludes large archives and risks",!("unpublished" in compact)&&!("remaining_risks" in compact)&&compact.context.detail_pointers.includes("/remaining_risks"));
+  const facts={gitVerified:true,stateValidated:true,observedHead:s.checkpoint.parent_sha,expectedHead:s.checkpoint.parent_sha,haltScopeReviewed:true,halted:false,authorityReviewed:true,custodyReviewed:true,risksReviewed:true};
+  const route={id:"fixture-a",phase:s.phase.active,requirement:"fixture requirement",priority:0,existingRequirement:true,requirementOpen:true,prerequisitesVerified:true,authorityApplicable:true,routeAdmitted:true,conflictsWithUnresolvedWork:false,repeatOfConsumedOperation:false,independentOfBlockedRoute:true};
+  const openState=clone(s);delete openState.task.owner_directed_halt;openState.pending_operations=[];openState.pending_runs=[];openState.operation.state="RECONCILED";openState.authority.restricted_active=[];
+  const routeDecision=(state,overrides={},rs=[route])=>selectContinuationRoute(state,{...facts,...overrides},rs);
+  check("route selection requires verified live head",routeDecision(openState,{observedHead:"0".repeat(40)}).decision==="RECONCILE_UNVERIFIED");
+  check("recorded halt overrides optimistic caller",routeDecision({...openState,task:{...openState.task,owner_directed_halt:{status:"OWNER_STOP_DOCUMENTATION_REVIEW"}}}).decision==="HOLD_OWNER_HALT");
+  check("pending work reconciled before halt",routeDecision({...openState,pending_runs:[{run_id:123}],task:{...openState.task,owner_directed_halt:{status:"OWNER_STOP_DOCUMENTATION_REVIEW"}}}).decision==="RECONCILE_PENDING");
+  check("missing exact authority stops route",routeDecision(openState,{authorityReviewed:false}).decision==="RESOLVE_SCOPE");
+  check("missing custody stops route",routeDecision(openState,{custodyReviewed:false}).decision==="RESOLVE_SCOPE");
+  check("missing risk review stops route",routeDecision(openState,{risksReviewed:false}).decision==="RESOLVE_SCOPE");
+  check("nearest feasible existing route selected",routeDecision(openState,{},[{...route,id:"fixture-b",priority:2},route]).route==="fixture-a");
+  check("blocked route permits independently feasible alternative",routeDecision(openState,{},[{...route,prerequisitesVerified:false},{...route,id:"fixture-b",priority:2}]).route==="fixture-b");
+  check("closed requirement not repeated",routeDecision(openState,{},[{...route,requirementOpen:false}]).decision==="PARK_BLOCKED_ROUTES");
+  check("consumed operation not repeated",routeDecision(openState,{},[{...route,repeatOfConsumedOperation:true}]).decision==="PARK_BLOCKED_ROUTES");
+  check("conflicting unpublished work blocks route",routeDecision(openState,{},[{...route,conflictsWithUnresolvedWork:true}]).decision==="PARK_BLOCKED_ROUTES");
+  check("unproved independence blocks alternative",routeDecision(openState,{},[{...route,independentOfBlockedRoute:undefined}]).decision==="PARK_BLOCKED_ROUTES");
+  check("wrong phase route rejected",routeDecision(openState,{},[{...route,phase:"P9"}]).decision==="REVIEW_ROUTES");
+  check("route never grants authority",routeDecision(openState).authority_granted===false);
+  const guard=id=>({id,kind:"guard",policy:"RECHECK_AT_USE"});
+  const plan={head:s.checkpoint.parent_sha,candidate:s.product.sha,recipe:s.product.sha,operation_id:"synthetic-plan",r0:true,authority_reviewed:true,no_replay:true,steps:[
+    ...["head","authority","source","lock","host","licence","image","rights","resource","reuse_identity"].map(guard),
+    {id:"focused",kind:"focused_test"},{id:"reuse",kind:"reuse"},{id:"build",kind:"build"},
+    ...["host_at_use","rights_at_use","resource_at_use"].map(guard),{id:"integrate",kind:"integrate"},{id:"verify",kind:"verify"},{id:"settle",kind:"reconcile"}]};
+  check("ordered integration plan admitted structurally",validateIntegrationPlan(plan).length===0);
+  for(const [label,mutate] of [
+    ["late licence guard",x=>x.steps.push(x.steps.splice(x.steps.findIndex(v=>v.id==="licence"),1)[0])],
+    ["missing host guard",x=>x.steps=x.steps.filter(v=>v.id!=="host")],
+    ["missing rights guard",x=>x.steps=x.steps.filter(v=>v.id!=="rights")],
+    ["missing reuse identity",x=>x.steps=x.steps.filter(v=>v.id!=="reuse_identity")],
+    ["missing at-use check",x=>x.steps=x.steps.filter(v=>v.id!=="host_at_use")],
+    ["missing focused tests",x=>x.steps=x.steps.filter(v=>v.kind!=="focused_test")],
+    ["missing reconciliation",x=>x.steps.pop()],
+    ["missing operation identity",x=>x.operation_id=""],
+    ["unsafe replay",x=>x.no_replay=false],
+    ["not R0",x=>x.r0=false],
+    ["wrong candidate format",x=>x.candidate="unknown"]
+  ]){const bad=clone(plan);mutate(bad);check("integration plan rejects "+label,validateIntegrationPlan(bad).length>0)}
+
   return results;
 }
 
-export {diagnosticDecision, validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition, inspectPinnedEvidence};
+export {compactStartupProjection, selectContinuationRoute, validateIntegrationPlan, diagnosticDecision, validateState, validateLiveReferences, recoveryDecision, selfTests, startupProjection, inspectCompactionSnapshot, recoverHistoricalField, validateRoutineDocumentationTransition, inspectPinnedEvidence};
 
 function main(){
   const root=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),"../.."));
   const local=p=>{const f=realpathSync(resolve(root,p));const rel=relative(root,f);if(rel===".."||rel.startsWith("../")||rel.startsWith("..\\")||isAbsolute(rel)||!statSync(f).isFile())throw Error("outside repository or not a regular file");return f};
   const read=(p,cap)=>{const f=local(p);if(statSync(f).size>cap)throw Error("file bound exceeded");return readFileSync(f,"utf8")};
   const exists=p=>{try{local(p);return true}catch{return false}};
-  const args=process.argv.slice(2);if(args.length>1||args.length===1&&!["--self-test","--startup"].includes(args[0]))throw Error("usage: node docs/continuation/validate_state.mjs [--self-test|--startup]");
+  const args=process.argv.slice(2);if(!(args.length===0||(args.length===1&&["--self-test","--startup","--startup-detail"].includes(args[0]))||(args.length===2&&args[0]==="--check-plan")))throw Error("usage: node docs/continuation/validate_state.mjs [--self-test|--startup|--startup-detail|--check-plan repository-relative.json]");
   const s=JSON.parse(read("CONTINUATION_STATE.json",262144));
   const score=read("docs/PROJECT_STATUS_CURRENT.md",2097152);
   const errors=validateState(s,score,exists);
   if(errors.length){console.error(errors.join("\n"));process.exitCode=1;return}
-  if(args[0]==="--startup"){console.log(JSON.stringify(startupProjection(s)));return}
+  if(args[0]==="--startup"){console.log(JSON.stringify(compactStartupProjection(s)));return}
+  if(args[0]==="--startup-detail"){console.log(JSON.stringify(startupProjection(s)));return}
+  if(args[0]==="--check-plan"){const problems=validateIntegrationPlan(JSON.parse(read(args[1],65536)));if(problems.length){console.error(problems.join("\n"));process.exitCode=1;return}console.log("PLAN_ORDER_OK (structural only; actual admission, live authority and runtime evidence separate)");return}
   console.log("STATE_STRUCTURE_OK (filesystem-only; exact Git fingerprints require a trusted HEAD tree; not CI, approval or acceptance proof)");
   if(args[0]==="--self-test"){const results=selfTests(s,score,exists);for(const r of results)console.log((r.pass?"PASS ":"FAIL ")+r.label);console.log(results.filter(r=>r.pass).length+"/"+results.length+" pure checks");if(results.some(r=>!r.pass))process.exitCode=1}
 }
