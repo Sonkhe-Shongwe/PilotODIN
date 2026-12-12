@@ -12,9 +12,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '768a3dd758712f1d6e03339dfd65ce1604c3eb55' && github.event.after == github.sha &&
+          github.event.before == 'bf06146b999af544aa314729c62d27d63c34c567' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): core HTTP refusals without PDF renderer 01') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): core HTTP truststore closure correction 02') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -49,9 +49,9 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '3efa4959a0cf9d094a94455bb0fd76dda2b5b666'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '846300e30e37c10f76754818ee37a70dad176b0f'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-HTTP-01' -or $req.before -cne '768a3dd758712f1d6e03339dfd65ce1604c3eb55' -or $req.candidate -cne 'e1350382e35931e86b4c3ab151e2841808d1b7fe' -or $req.tree -cne '9e9b76dbe808819308f7cf99308f3b431333e82c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-HTTP-02' -or $req.before -cne 'bf06146b999af544aa314729c62d27d63c34c567' -or $req.candidate -cne 'e1350382e35931e86b4c3ab151e2841808d1b7fe' -or $req.tree -cne '9e9b76dbe808819308f7cf99308f3b431333e82c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
@@ -66,7 +66,7 @@ jobs:
           root,src,rp=map(pathlib.Path,sys.argv[1:])
           req=json.loads(rp.read_text(encoding='utf-8'))
           lock=(src/'backend/locks/windows-x64-cp311-source-test.txt').read_text(encoding='utf-8')
-          assert len(req['wheels'])==37 and sys.version_info[:3]==(3,11,9)
+          assert len(req['wheels'])==38 and sys.version_info[:3]==(3,11,9)
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): raise RuntimeError('UNEXPECTED_REDIRECT')
           opener=urllib.request.build_opener(NoRedirect())
