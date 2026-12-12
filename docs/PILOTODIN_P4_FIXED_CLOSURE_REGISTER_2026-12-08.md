@@ -1,5 +1,7 @@
 # P4 | Fixed closure register and mandatory progress reporting
 
+**Current practical data protection scope (12 December, owner adopted):** [owner-adopted practical data-protection amendment](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--practical-data-protection-amendment). Supersedes only prospective PFC-A/C mapping below; 07.1 now earned1/5; preserve actual 07.2 journey, 08/09 PFC-B, PFC-D and historical incident/exception. Same IDs/denominators; 14/20,15/17,06 0/4,07 1/5,10 0/4,2/12 passed,0 exceptions. No new/reopened ID or credit on adoption. Prior exact register [5dac54b](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/5dac54bf20ae85af5c422e604220a8534af9b413/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md). NEXT estimate unknown until tested route established.
+
 **12 December 2026 personal-use scope amendment (owner adopted):** [owner-adopted personal-use directive](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--personal-use-and-portfolio-development-directive). Same fixed IDs and denominators; no credit on adoption. Qualify 07.1 for exact private-use production-equivalent Windows source/kit/profile and applicable rights at actual use/sharing, not hypothetical public redistribution. Preserve prior scoped 01/02 passes and all formal safety, model, physical, incident and signoff criteria. P8 personal delivery remains outside P4. Current planning estimates: 1 NEXT to 07.1 (0/5 to 1/5 if actually evidenced), ~4 to R02.5 (14/20 to 15/20 only if all predicates pass), low conditional; UNKNOWN if independent feasible route absent. Prior frozen wording and estimates remain at [c5946ce](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c5946ce50ae9be1344cb03b9277446efe936996d/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md).
 
 **9 December 2026 PFC scope version 2 (owner adopted):** [Owner adoption and exact primitive preparation](./PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md) adopts exact proposal §§2–4, PFC-A–C, PFC-D unchanged. Existing IDs/counts, official denominator and all historical results retained. Prior strict register [immutable](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/827e6fde66d9843ad34805fc901e65365526ad4a/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) blob cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad. Earlier language superseded only for prospective 06–10 mapping below; no equivalent original-scope pass, no credit on adoption, no new restricted authority. NI and G2 historical scope separate.
@@ -27,7 +29,7 @@ Score column is conditional cumulative official points on the full-pass route in
 | 03 | Actual model parity and analytical intelligence verification | R03.3 prerequisite; 01+02 or separately adopted equivalent route | 70 | BLOCKED, 0/4 |
 | 04 | Physical 8 GB offline AI acceptance | R03.3; 03 and exact physical admission | 75 | BLOCKED, 0/4 |
 | 05 | AI and analytics resource coexistence | R03.4; 04, W07/E2 | 80 | BLOCKED, 0/4 |
-| 06 | Prevention-first filesystem methodology qualification | R02.5/D2 prerequisite; PFC-A/C | 80 | BLOCKED, 0/4 |
+| 06 | Practical application-level data protection qualification | R02.5/D2 prerequisite; practical data protection | 80 | BLOCKED, 0/4 |
 | 07 | D1/D2 production-equivalent journey and filesystem acceptance | R02.5, D1/D2; 06 and exact production kit; coordinate 08/09 where necessary | 85 | BLOCKED, 0/5 |
 | 08 | Native disconnected and application-local boundary methodology | R02.6; PFC-B | 85 | BLOCKED, 0/4 |
 | 09 | Revised offline and IPC acceptance | R02.6 PFC-B; 08, qualifying complete production-equivalent journey | 90 | BLOCKED, 0/4 |
@@ -74,11 +76,11 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 06 | Filesystem method (4, current 0/4)
 
-06.1 complete independently observed scoped process/child lifetime; 06.2 independently effective physical write boundary/UDF and actual positive/negative access; 06.3 full scoped role/handle/delegate/alias coverage with calibration and settlement; 06.4 complete admitted prevention-first method with applicable authority and privacy. PFC-A/C; synthetic primitive is prerequisite only, no full checkpoint automatically. Historical G2 B01–B11 and 23 prohibited/4921 unresolved retained at old scope.
+06.1 actual application file-access/publication contract and focused independent tests of read-only import, managed immutable source, versioned working copy and allowed writes; 06.2 actual prohibited overwrite, path/redirect/alias, stale/consent and collision refusals with independent synthetic original identity/byte checks; 06.3 actual interrupted publication/recovery and owned process close/reopen/settlement controls, original preservation; 06.4 integrated reviewed practical method and complete affected tests on qualified Windows scope, with independent protection evidence, residuals and privacy. Application-level scope only, no OS-confinement claim; old G2/PFC failures preserved.
 
 ### 07 | Production journey / filesystem (5, current 0/5)
 
-07.1 exact uninstrumented production-equivalent personal-use Windows source/kit/profile and applicable actual-use/actual-sharing rights admitted without installer or guard bypass; no hypothetical public-binary redistribution qualification required; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 revised actual PFC-A safety evidence (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original scopes except exact adopted prospective PFC safety amendment; 07.5 revised R02.5 actual accepted receipt and settlement. Same production identity, no extra build merely for reporting.
+07.1 exact uninstrumented production-equivalent personal-use Windows source/kit/profile and applicable actual-use/actual-sharing rights admitted without installer or guard bypass; no hypothetical public-binary redistribution qualification required; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 actual adopted practical application-level safety evidence, independent synthetic original/protected endpoints and adverse workflow controls (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original functional scopes except exact adopted practical data-protection assurance amendment; 07.5 revised R02.5 actual accepted native journey and scoped owned settlement receipt. Same production identity, no extra build merely for reporting.
 
 ### 08 | Native network method (4, current 0/4)
 
@@ -90,7 +92,7 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 10 | Original-tree prospective preservation (4, current 0/4)
 
-10.1 credible prevention method and exact separate owner-device authority, validated workspace-only custody; 10.2 independent real original-tree endpoint manifests at required scope; 10.3 full scoped prevention interval/control/lifecycle and settlement under PFC-C; 10.4 revised R06.2 actual accepted receipt. No actual originals touched; no retroactive R06.1 credit or automatic exception eligibility.
+10.1 practical method qualified on disposable Windows and exact separate owner-device authority with workspace-only custody; 10.2 independently obtained real original-tree endpoint manifests; 10.3 actual authorised prospective session with synthetic positive/negative controls, matching real endpoints, observed owned lifecycle/recovery/settlement; 10.4 revised R06.2 actual accepted receipt. No destructive test on originals, retroactive credit or automatic historical exception; endpoint equality does not prove absence of transient OS writes.
 
 ### 11 | Historical incident (3, current 0/3)
 

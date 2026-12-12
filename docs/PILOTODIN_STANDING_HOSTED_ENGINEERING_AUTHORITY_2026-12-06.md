@@ -1,5 +1,7 @@
 # Standing Hosted Engineering Authority (SHEA)
 
+**12 December scope clarification:** [owner-adopted practical data-protection amendment](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--practical-data-protection-amendment) authorises revised prospective application-level assurance, not security/OS changes or owner-device execution. Ordinary synthetic application code/testing under standing scope, existing separate approval boundaries unchanged. No replay of consumed primitive grants, no promotion, model execution, installer or phase authority.
+
 **Scope clarification, 12 December 2026:** [owner-adopted personal-use directive](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--personal-use-and-portfolio-development-directive) removes hypothetical public distribution readiness from personal-use acceptance, not actual-use rights or trust guards. Standing engineering authority is unchanged; separate promotion, owner-device/data, security/OS, inference/fitting, method change, phase, installer and release decisions remain. No further execution grant or formal credit.
 
 ## 11 December 2026 | Owner full P4 engineering autonomy
