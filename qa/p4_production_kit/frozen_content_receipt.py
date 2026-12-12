@@ -281,13 +281,25 @@ def self_test():
             with zipfile.ZipFile(wheel) as z:
                 index_wheel_data(z,{x.filename:x for x in z.infolist()},package,data,budget)
         class PathReader:
-            toc={n:(0,9,9,0,"b") for n in ("a/zone/A","b/zone/A","same/path","c/9","zone/A","A/zone/A","a/zone/A.dll")}
+            toc={n:(0,9,9,0,"b") for n in ("a/zone/A","b/zone/A","same/path","c/9","zone/A","a/zone/A.dll")}
             def extract(self,name): return b"identical"
         rows={r["path"]:r for r in inspect(PathReader(),{},{},data)["assets"]}
         need(all(rows[n]["wheel_data_path_corroborated"] and rows[n]["classification"]=="WHEEL_DATA_AMBIGUOUS" for n in ("a/zone/A","b/zone/A","c/9")),"FIXTURE_EXACT_PATH")
         need(rows["same/path"]["wheel_data_exact_path_count"]==2 and not rows["same/path"]["wheel_data_path_corroborated"],"FIXTURE_PATH_COLLISION")
-        need(all(not rows[n]["wheel_data_path_corroborated"] for n in ("zone/A","A/zone/A","a/zone/A.dll")),"FIXTURE_PATH_NO_GUESS")
+        need(all(not rows[n]["wheel_data_path_corroborated"] for n in ("zone/A","a/zone/A.dll")),"FIXTURE_PATH_NO_GUESS")
         need(len(data[digest(b"identical")]["examples"])==8 and rows["c/9"]["wheel_data_exact_path_examples"]==["c/c/9"],"FIXTURE_PATH_BEYOND_EXAMPLES")
+        case_only=PathReader()
+        case_only.toc={"A/zone/A":(0,9,9,0,"b")}
+        case_row=inspect(case_only,{},{},data)["assets"][0]
+        need(not case_row["wheel_data_path_corroborated"],"FIXTURE_CASE_NO_GUESS")
+        duplicate=PathReader()
+        duplicate.toc={"a/zone/A":(0,9,9,0,"b"),"A/zone/A":(0,9,9,0,"b")}
+        try:
+            inspect(duplicate,{},{},data)
+        except ValueError as exc:
+            need(str(exc)=="CARCHIVE_DUPLICATE","FIXTURE_DUPLICATE_GUARD")
+        else:
+            raise ValueError("FIXTURE_DUPLICATE_NOT_REFUSED")
     print("FROZEN_DATA_PATH_FIXTURE_PASS",flush=True)
 
 def load_receipt(receipt_path):
