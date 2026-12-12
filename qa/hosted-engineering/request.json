@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-TAURI-KIT-05",
-  "before": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
+  "operation": "P4-PDP-06-TAURI-HOST-06",
+  "before": "ea12e3c97b890201af11d3438553c5825a4688c5",
   "candidate": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
   "tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
   "pins": {
