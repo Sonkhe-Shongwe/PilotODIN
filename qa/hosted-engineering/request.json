@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-58",
-  "before": "77075431b28f14a3dee1b9d1de4e393ee3291cee",
-  "candidate": "0fa883ef1b1fdac8e34d24642e1f6dec6b6508b5",
-  "tree": "824ee61c9c13f1c1cc1ae049ac2cfb364af2439a",
+  "operation": "P4-D1-RAPID-WINDOWS-59",
+  "before": "64631e9d13470d3cbc0791b73d09d7f0b0ec9d45",
+  "candidate": "fe2feeb49821cbae2ed3536be210c4918f1c7646",
+  "tree": "eac3f1af10d621730ff30e745f8958061ff9e75b",
   "pins": {
-    "qa/p4_production_kit/frozen_content_receipt.py": "65d79a75ed807aecb0e928130cd8eb5a523d99d3",
+    "qa/p4_production_kit/frozen_content_receipt.py": "c2bbe0c4847940e472f3504953d96047f69e36e2",
     "qa/p4_production_kit/engine_handoff.py": "3fe78476146d2e503ff862b752a8d162e3961565",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555"
   },
-  "scope": "Focused real Windows host, exact 42 publisher wheel content and notice copy, tiny synthetic PyInstaller reader only; no actual Pillow, product build, model, launch, cache, transfer, or formal acceptance",
+  "scope": "Causal managed python3.exe alias exclusion retest; same focused publisher and synthetic freezer admission. No product freeze/launch, actual Pillow, model, cache, transfer or formal credit.",
   "timeout_minutes": 10,
   "mode": "focused-content-admission",
-  "probe_blob": "262a89db2322262e1a23266f19070e99f88a7477"
+  "probe_blob": "2f13271596c6aa197dd9c8a8c47be0b774926465"
 }

@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '77075431b28f14a3dee1b9d1de4e393ee3291cee' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): focused content admission operation 58') && github.run_attempt == 1 }}
+          github.event.before == '64631e9d13470d3cbc0791b73d09d7f0b0ec9d45' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): focused content admission operation 59') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'focused-content-admission' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-58' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'focused-content-admission' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-59' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -61,7 +61,7 @@ jobs:
           $kit=Join-Path $candidate 'qa/p4_production_kit'
           $probe=Join-Path $control 'qa/hosted-engineering/focused_content_probe.py'
           $actual=& $git -C $control hash-object --no-filters -- 'qa/hosted-engineering/focused_content_probe.py'
-          if($LASTEXITCODE -ne 0 -or $actual -cne '262a89db2322262e1a23266f19070e99f88a7477' -or $request.probe_blob -cne $actual){throw 'PROBE_PIN'}
+          if($LASTEXITCODE -ne 0 -or $actual -cne '2f13271596c6aa197dd9c8a8c47be0b774926465' -or $request.probe_blob -cne $actual){throw 'PROBE_PIN'}
           & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $probe
           if($LASTEXITCODE -ne 0){throw 'PROBE_SYNTAX'}
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"

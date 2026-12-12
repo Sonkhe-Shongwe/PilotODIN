@@ -36,8 +36,11 @@ def main():
     sys.path.insert(0,str(kit))
     import frozen_content_receipt as receipt
     receipt.self_test()
-    host=receipt.host_assets()
-    emit("HOST_PASS",distinct_hashes=len(host),files=sum(map(len,host.values())),image=os.environ.get("ImageVersion"))
+    excluded=[]
+    host=receipt.host_assets(excluded)
+    need(excluded==["python3.exe"],"OBSERVED_HOST_ALIAS_NOT_REPRODUCED")
+    emit("HOST_PASS",distinct_hashes=len(host),files=sum(map(len,host.values())),
+         excluded_host_aliases=excluded,image=os.environ.get("ImageVersion"))
     plan=json.loads((kit/"python_inputs.PROPOSED.json").read_text(encoding="utf-8"))
     need(plan["profile"]=="windows-x64-cp311-production-build" and len(plan["rows"])==42
          and sum(row["bytes"] for row in plan["rows"])==80685861,"MANIFEST_SCOPE")
