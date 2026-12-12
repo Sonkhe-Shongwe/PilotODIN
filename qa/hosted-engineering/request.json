@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-TAURI-03",
-  "before": "b2a8575ec9dc3b901f1875f9a8a90ac3bad3815f",
+  "operation": "P4-PDP-06-TAURI-LOADER-04",
+  "before": "7355357e48b6665b31ae71b95a61246609feac72",
   "candidate": "f39089389e898480a66dcc57ad5aba86d64d4b91",
   "tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
   "pins": {
@@ -61,6 +61,6 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3"
   },
   "scope": "Full affected uninstrumented private production-profile native crate compile, exact five changed Rust files and two reporting source projections, affected native tests, actual same-job engine/frontend/runtime/model packaging. No GUI, inference, installer, distribution, production promotion or formal credit.",
-  "timeout_minutes": 90,
-  "mode": "uninstrumented-private-kit-compile"
+  "timeout_minutes": 15,
+  "mode": "native-test-manifest-focused"
 }
