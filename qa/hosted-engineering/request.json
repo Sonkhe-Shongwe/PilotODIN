@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-63",
-  "before": "86e9d3218310f3f0109807b8ee9a3c4dc4d2c5ed",
-  "candidate": "2049c4b099114eaea8e22dff311d8544f6b02e9b",
-  "tree": "bfae7408353a6392d06725418444c4df5534a5ef",
+  "operation": "P4-D1-RAPID-WINDOWS-64",
+  "before": "c540f99369e919fe39121fbd1d6e83d954960c9a",
+  "candidate": "0573734703d1f8ad5c3cef8e55bb97c2bc925329",
+  "tree": "8e580761dd64e074e4754a355386a3f0e6e633a2",
   "pins": {
-    "qa/p4_production_kit/rapid_windows_binding.py": "9d56e570144aa86155ffd932747c4e4b9ee1d480",
-    "qa/p4_production_kit/assembly_controller.py": "cd1aeedeb6ee1abb059e8404aee935097546730e",
+    "qa/p4_production_kit/rapid_windows_binding.py": "521cfdde7b935bb41f05dda95f2ab197e52954a4",
+    "qa/p4_production_kit/assembly_controller.py": "481729291d79dc1be744365be0335a82a9479226",
     "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
-    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
     "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0",
@@ -23,7 +23,7 @@
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555"
   },
-  "scope": "Actual same-job engine and production-profile resources, diagnostic-only compile-gated native witness (not distributable or formal equivalent), frontend typecheck first, fixed boot and close milestones, verified owned HWND and physical controls, native CSV picker/import/read-only Quality/Home/close/reopen, source hash and exact-path settlement; no inference, installer, cache, transfer or formal acceptance",
-  "timeout_minutes": 240,
-  "mode": "integrated-content-journey"
+  "scope": "Focused read-only host and cached-image admission of prepared early guard, no model/component acquisition/build, container launch, cache, transfer, installer, or formal acceptance; unchanged host license/build and digest gates; no retry of operation63.",
+  "timeout_minutes": 10,
+  "mode": "host-admission-only"
 }
