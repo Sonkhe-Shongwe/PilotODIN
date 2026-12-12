@@ -390,6 +390,8 @@ class Binding:
         require(git_blob(lock) == LOCK and all(identity(Path(p)) == d for p,d in self.rust_identity.items()),
                 "BUILD_INPUT_DRIFT")
         self.cargo_env["CARGO_NET_OFFLINE"] = "true"
+        self.cargo_env["PILOTODIN_RAPID_PROFILE_WITNESS"] = "synthetic-operation-63"
+        emit("WITNESS_BUILD_SCOPE", diagnostic_only=True, production_profile=True, release_qualified=False)
         self.run([self.cargo, "build", "--frozen", "--release", "--target", TARGET,
                   "--features", "tauri/custom-protocol", "--bin", "pilotodin-desktop"],
                  cwd=crate, seconds=3600, native=True, env=self.cargo_env)
@@ -417,7 +419,7 @@ class Binding:
             dst.parent.mkdir(parents=True, exist_ok=True)
             copy_exact(built, dst, identity(built))
         emit("DESKTOP_BUILD_PASS", binary=binary, locked=True, release=True,
-             identifier="com.pilotodin.studio", inference=False, installer=False)
+             identifier="com.pilotodin.studio", inference=False, installer=False, diagnostic_witness=True)
         # Independently hash every staged launch file against its source.
         launch_inventory = {}
         for src, built in copies:
@@ -428,7 +430,7 @@ class Binding:
         require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
         require(not (launch / "llama-runtime").exists(), "STATIC_PRIVATE_RUNTIME_PRESENT")
         emit("PRODUCTION_PROFILE_KIT_PASS", binary=binary, resources=launch_inventory,
-             desktop_launched=False, inference=False, installer=False, redistribution=False)
+             desktop_launched=False, inference=False, installer=False, redistribution=False, diagnostic_witness=True)
         # Private notice evidence stays outside the inference verifier's exact resources.
         rights_root = self.runner / (OP + "-engine") / "engine/rights-evidence"
         rights = json.loads((rights_root / "inventory.json").read_text(encoding="utf-8"))

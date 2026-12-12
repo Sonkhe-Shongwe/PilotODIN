@@ -537,6 +537,7 @@ export function UnifiedShell(){
     const profile=pane?.querySelector('.studio-feature-project p');
     if(profile&&profile.getBoundingClientRect().width>0&&profile.getBoundingClientRect().height>0&&
        profile.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv')await report('synthetic_profile_visible');
+    else seen.delete('synthetic_profile_visible');
     if(Array.from(pane?.querySelectorAll('strong')??[]).some(e=>e.textContent?.trim()==='Choose your next Quality action'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0))await report('quality_guide_visible');
     const controls:[string,Element|null|undefined][]=[
      ['home',document.querySelector('.po-new-project-action')],

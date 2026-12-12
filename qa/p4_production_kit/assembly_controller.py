@@ -36,7 +36,7 @@ PROJECTION = {
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "93bbd9a84cf0e1d39fc1f250b9662e049eb02728"
+        "bd26fdd84b615e447120b18a9869f4c58f449b0d"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -44,7 +44,7 @@ PROJECTION = {
     ],
     "frontend/src-tauri/src/lib.rs": [
         "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
-        "eae69071d3fcd392206c46be117394150f811cc4"
+        "7b169018c4203f8ebd07ba38bd72ebf854f98d4b"
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
@@ -67,7 +67,7 @@ ANALYTICS_FRONTEND_PROJECTION = {
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "93bbd9a84cf0e1d39fc1f250b9662e049eb02728"
+        "bd26fdd84b615e447120b18a9869f4c58f449b0d"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -75,7 +75,7 @@ ANALYTICS_FRONTEND_PROJECTION = {
     ],
     "frontend/src-tauri/src/lib.rs": [
         "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
-        "eae69071d3fcd392206c46be117394150f811cc4"
+        "7b169018c4203f8ebd07ba38bd72ebf854f98d4b"
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
