@@ -1,21 +1,71 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
-**Canonical execution discipline.** The 12 December owner-approved documentation reform adds the following ordering enforcement, not a new development framework or acceptance method. Engineering is paused per [live state](../CONTINUATION_STATE.json); no new run until explicit owner resumption. Original adopted decisions, source hierarchy and safeguards remain binding.
+**Canonical execution discipline.** The 12 December owner-approved documentation reform adds the following ordering enforcement, not a new development framework or acceptance method. The owner explicitly resumed ordinary P4 engineering on 12 December; [live state](../CONTINUATION_STATE.json) governs any current halt and pending operation. A new halt requires explicit owner resumption. Original adopted decisions, source hierarchy and safeguards remain binding.
 
-**Order for every consequential integration after resumption:**
-1. Verify actual live HEAD, active scope, candidate/recipe pins, host and relevant licensing/dependency/resource/rights prerequisites, no pending conflict. Run all cheap decisive read-only host/image admission checks before expensive downloads or builds; a failed guard stops the route. Recheck at use where the condition can change.
+**Order for every consequential integration within active authority:**
+1. Verify actual live HEAD, active scope, candidate/recipe pins, host and relevant licensing/dependency/resource/rights prerequisites, no pending conflict. Run cheap decisive read-only host/image admission checks applicable to the actual route before expensive downloads or builds; an applicable failed guard stops that route. Recheck at use where the condition can change.
 2. Determine reuse compatibility and eligibility for each component. Refuse missing identity, producer, rights or capacity evidence; do not invalidate an unchanged eligible component merely for a QA observer change.
 3. Run affected syntax, types, imports, contracts and smallest useful fixtures. Fix the first supported blocker, not an unrelated layer.
 4. Verify changed component, then integrate only at a justified capability milestone. Actual engine-connected journey, independent evidence and formal acceptance remain distinct.
 5. Reconcile actual result, first failure class and settlement, record one receipt and expected-HEAD checkpoint. Use the existing AGME retry/park limits and no replay. If a prerequisite cannot be qualified, park only that route and select a dependency-feasible authorised alternative.
    
-Operation63's existing Windows licence observation was delayed until after the engine build. The prepared correction invokes the same runtime host/image guards in read-only admission mode ahead of model provisioning and component builds, then rechecks at actual runtime use. No guard relaxed; source-only preparation, not a tested native fix. [Evidence and prepared candidate](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md).
+Historical operation63 (before the owner resumed): the existing Windows licence observation was delayed until after the engine build. The prepared correction invokes the same runtime host/image guards in read-only admission mode ahead of model provisioning and component builds, then rechecks at actual runtime use. No guard relaxed; source-only preparation, not a tested native fix. [Evidence and prepared candidate](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md).
 
 [Exact complete original](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/8ad3d3137e34873820c258b960fa67873482db35/docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) (commit `8ad3d3137e34873820c258b960fa67873482db35`, blob `3827dd0da62993f4c20a1c1d9a946eafb3013dfc`). No original text or decision is discarded. Historical headings below remain at their original anchors. A source link opens the exact archived lines; archived instructions are not renewed authority. If an older decision remains applicable, recover its exact text and read it in the context of later adopted amendments and the live hold. Historical line-range references must use their original revision, not new line numbers in this index.
 
+## 12 December 2026 | RAPID 2.0 proportionate engineering and requirement closure
+
+**Owner adoption:** The owner replied "i approve do ti" on 12 December 2026 to the formal RAPID 2.0 Proportionate Engineering and Requirement Closure proposal and documentation integration plan. Effective immediately. This is an operating-method refinement within RAPID 2.0 and AGME, not a new framework, phase, acceptance method, additional authority or altered product contract. The exact prior directive is preserved at [pre-amendment revision](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/7be6a72d7d906663d3e784b1ee3644628a7d576d/docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) (blob `e44ef495eef17a8d54c2e96cd503e0a8c1857322`).
+
+### 1. Purpose and governing principles
+
+Deliver a functional, reliable and complete product. Engineering infrastructure, security, diagnostics and documentation support delivery, not independent development programmes. Product first; proportionate effort and verification; controlled acceleration of related work; reuse working components, tests, infrastructure and evidence; evidence-based responses to demonstrated defects and material uncertainties; stop when the applicable requirement is satisfied.
+
+### 2. Continuation execution contract
+
+Each continuation targets the highest-value dependency-feasible authorised existing requirement or material acceptance prerequisite, with a named observable outcome and existing exit predicate. Consolidate relevant review, implementation, targeted tests, integration where warranted, actual outcome verification, evidence and checkpoint in one continuation where practicable. Do not split routine steps into artificial preparation, test or documentation turns. Preparation-only work is justified only when a material unresolved prerequisite actually prevents meaningful or safe implementation; identify the exact blocker and next executable action. A running hosted operation is reconciled before further activation or promotion; preserve interruption-safe state and existing non-conflicting work rules.
+
+### 3. Controlled integration and stability
+
+Retain the latest verified functional development baseline and one evolving candidate. Introduce coherent dependency-aware increments small enough to isolate failures and large enough to advance the named requirement. Do not rewrite, replace or invalidate working components without demonstrated technical or functional need. Reuse compatible retained outputs only under existing identity, producer, trust, rights and capacity rules; prior source/test success is not retained binary custody. Test affected components before dependent integration. Preserve recoverable checkpoints, historical evidence and unpublished work.
+
+### 4. Proportionate verification
+
+| Change scope | Expected verification |
+| --- | --- |
+| Documentation | Document consistency and continuation validation |
+| Minor source correction | Syntax, types, targeted regression |
+| Backend functionality | Relevant functional and integration tests |
+| Frontend functionality | Relevant component and user interaction tests |
+| Native integration | Windows compilation and affected native workflow |
+| Formal acceptance | Complete applicable independent acceptance evidence |
+| Production release | Existing release qualification and approval |
+
+Escalate only when affected functionality, material risk or the governing acceptance predicate requires it. Full application rebuilds are not the default for narrow changes. Consolidate compatible observations with separate evidence attribution; do not retest successful unchanged functionality without a relevant regression or distinct acceptance need.
+
+### 5. Security and assurance boundaries
+
+Security is integral to the product, not an indefinite parallel audit programme. Ordinary development applies safeguards relevant to actual execution and intended use; formal assurance and release apply their complete existing criteria. Do not introduce speculative requirements, unrelated runtime admission checks, repeated dependency investigations with sufficient applicable-use evidence, duplicate diagnostic infrastructure or automatic blockers for nonessential evidence. A private non-container engine build follows applicable managed Windows, source/lock/tool/resource/rights/trust safeguards; container-specific host licence observation and cached-image checks remain mandatory for the actual container-runtime route. No genuine licence obligation, security safeguard, authentication, consent, original-data protection or mandatory acceptance predicate may be waived. Release/redistribution rights must be established at their actual applicable scope; private development evidence does not admit production distribution.
+
+### 6. Failure recovery
+
+Retain AGME fail-fast, causal correction, retry/park limits and no replay. Classify product, harness, environment and evidence failures. Correct the smallest supported cause, never redesign working code merely because an unrelated environment fails. Preserve first failure and settlement, avoid unchanged retries and diagnostic expansion without material new evidence. Park only the blocked route within existing authority; advance independent dependency-feasible work if available.
+
+### 7. Requirement closure and reporting
+
+Each meaningful increment contributes to an existing requirement or necessary acceptance prerequisite. Prefer completing requirements to increasing diagnostic coverage. One coherent witness may satisfy multiple existing predicates only with their individual evidence and separate attribution. No new denominators, artificial milestones, partial percentage credits or invented acceptance. Report actual package/checks/passed/excepted, new/reopened IDs, official and source deltas, blocker and next checkpoint separately. Continuation counts are planning estimates, not promised executions or outcomes.
+
+### 8. Preserved constraints and immediate direction
+
+RAPID 2.0, AGME, standing autonomy and separate approval boundaries, fixed closure register and scorecard, existing acceptance methods and thresholds, R0, offline physical 8 GB, PFC-A–C/D, original-data/consent/trust protection, 06/08 limited read-only/bounded nonmutating methodology, Qwen3 1.7B packaging-only/static b12864, parked model work, native-004 owner-device hold, production promotion, installer, phase and release restrictions, GitHub continuity and evidence custody remain binding. No new execution permission or acceptance credit. Live halt and pending operation state take precedence.
+
+Operation76 [actual native functional pass](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48970506436) is the verified development baseline (candidate `847b15fab1ca6535f70c952b2b4cfcc0a2ab9549`, reconciled checkpoint `7be6a72d7d906663d3e784b1ee3644628a7d576d`). Native synthetic import, Quality cancel/approve/undo/restore, actual CSV/XLSX Save As, close/reopen and unchanged original passed; independent full descendant settlement, exact uninstrumented production equivalence and redistribution remain open; no retained eligible binary or formal credit. Do not repeat this journey solely for reporting. Prioritise the smallest dependency-feasible authorised 06 filesystem methodology and 07.1 production-kit prerequisites towards R02.5, then the required actual acceptance witness. Target the next five-point increase only on exact earned evidence. Official 14/20, source 15/17, package07 0/5, packages passed2/12 excepted0 unchanged.
+
+**Maximum meaningful progress with minimum necessary engineering complexity, while preserving product integrity and established acceptance requirements.**
+
 ## 11 December 2026 | RAPID persistent build infrastructure proposal
 
-Owner adopted bounded implementation and pilot scope only. [Exact cache authority](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#11-december-2026--bounded-persistent-cache-authority) owns R0, aggregate 8 GiB internal budget, actual usage/limit/provenance/size admission and no paid resources. Exact compatible source/recipe/lock/toolchain/platform/resource identities, trusted producer, manifest and actual size/hash checks before use; exact keys, no broad fallback, no unreviewed binaries, private data, profile, raw logs or secrets. Verify rights for the intended use before any public cache save, and actual available budget before each write; refuse unknowns. Native embedded assets and profile compatibility remain unqualified. Cache hit is not a functional pass. Actual component evidence lives in the [execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md); archive has measured pilot and design details. No storage use or acquisition during the owner pause.
+Owner adopted bounded implementation and pilot scope only. [Exact cache authority](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#11-december-2026--bounded-persistent-cache-authority) owns R0, aggregate 8 GiB internal budget, actual usage/limit/provenance/size admission and no paid resources. Exact compatible source/recipe/lock/toolchain/platform/resource identities, trusted producer, manifest and actual size/hash checks before use; exact keys, no broad fallback, no unreviewed binaries, private data, profile, raw logs or secrets. Verify rights for the intended use before any public cache save, and actual available budget before each write; refuse unknowns. Native embedded assets and profile compatibility remain unqualified. Cache hit is not a functional pass. Actual component evidence lives in the [execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md); archive has measured pilot and design details. Historical owner pause prohibited storage use or acquisition; live state and exact cache authority govern current use.
 
 ## 11 December 2026 | RAPID 2.0 hybrid engineering
 
@@ -31,7 +81,7 @@ Owner adoption: after the proposed RAPID 2.0 hybrid framework, the owner replied
 
 ## 10 December 2026 | RAPID development operating model
 
-The owner adopted RAPID operating scope, not a changed product contract. [Authority](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#10-december-2026--rapid-standing-development-authority) controls exact permissions. Make the smallest coherent functional increment in one designated candidate; build, demonstrate, correct and integrate at the appropriate verification scope. Product work takes priority over speculative infrastructure, exhaustive audits of disposable tools or repeated routine approvals. Historical percentages are illustrative, not metrics. Current live pause takes precedence.
+The owner adopted RAPID operating scope, not a changed product contract. [Authority](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md#10-december-2026--rapid-standing-development-authority) controls exact permissions. Make the smallest coherent functional increment in one designated candidate; build, demonstrate, correct and integrate at the appropriate verification scope. Product work takes priority over speculative infrastructure, exhaustive audits of disposable tools or repeated routine approvals. Historical percentages are illustrative, not metrics. Any live owner pause takes precedence.
 
 ### Operating modes (not new phases)
 
@@ -39,11 +89,11 @@ Development: smallest sufficient changed-scope functional test, normal locked-so
 
 ### Decision and execution discipline
 
-Use the [standing scope](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) and [continuation protocol](./continuation/PROTOCOL.md). One serial bounded public hosted route; exact candidate and recipe pins, normal trust and R0, no blind retry, no consumed grant replay. No paid resources, secrets, real data, consent/auth or OS/browser trust bypass. Separate owner-device, consequential security/OS, inference/fitting, production rights/promotion, method change, phase, installer and release decisions. The recorded owner pause blocks exercise of otherwise applicable standing scope.
+Use the [standing scope](./PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) and [continuation protocol](./continuation/PROTOCOL.md). One serial bounded public hosted route; exact candidate and recipe pins, normal trust and R0, no blind retry, no consumed grant replay. No paid resources, secrets, real data, consent/auth or OS/browser trust bypass. Separate owner-device, consequential security/OS, inference/fitting, production rights/promotion, method change, phase, installer and release decisions. A recorded active owner pause blocks exercise of otherwise applicable standing scope; the 12 December resumption is recorded in live state.
 
 ### Immediate product outcome
 
-After explicit resumption, prioritise the nearest dependency-feasible P4 acceptance prerequisite, beginning with D1/D2 and R02.5. Actual production-profile lifecycle and synthetic analytics import/Quality/close/reopen remain unresolved at the required scope; current candidate and blocker are in live state. Use existing exact packaging resources and b12864, Qwen3 1.7B body/notices packaging only; no inference. Formal 07.1/07.2–07.5 evidence and 06/08/10 prerequisites remain separate. A diagnostic or instrumented build is not an uninstrumented production-equivalent acceptance witness.
+After explicit resumption, prioritise the nearest dependency-feasible P4 acceptance prerequisite, beginning with D1/D2 and R02.5. Historical status at 10 December: actual production-profile lifecycle and synthetic analytics import/Quality/close/reopen were unresolved at the required scope. Operation76 subsequently passed the scoped development journey; formal qualification remains open and live state owns current blockers. Use existing exact packaging resources and b12864, Qwen3 1.7B body/notices packaging only; no inference. Formal 07.1/07.2–07.5 evidence and 06/08/10 prerequisites remain separate. A diagnostic or instrumented build is not an uninstrumented production-equivalent acceptance witness.
 
 ## 8 December 2026 | Progress-first proportional engineering
 
