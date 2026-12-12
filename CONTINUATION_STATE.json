@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-TAURI-HOST-06",
-    "parent_sha": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
-    "previous_snapshot_sha": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
-    "state": "RECONCILED",
-    "scope": "Fresh host qualified, integrated ordinary native tests 19/19 and complete uninstrumented private kit build PASS; independent integrated practical qualification and native journey pending."
+    "operation_id": "P4-PDP-06-ENDPOINT-METHOD-07",
+    "parent_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
+    "previous_snapshot_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
+    "state": "PREPARED",
+    "scope": "Independent read-only endpoint observer qualification prepared; exact QA-only candidate, not issued."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Integrated native tests and private kit build pass; actual independent integrated practical data-protection qualification, qualifying desktop journey and observed settlement remain outstanding. No retained usable kit.",
+    "blocker": "Existing diagnostic journey depends on compile-gated markers unavailable in uninstrumented production kit. Independent pre/post endpoint observation needs qualification; actual uninstrumented native input/observation and owned settlement remain outstanding.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Review exact existing operation76 native journey and practical independent endpoint witness methods, then select bounded authorised actual integrated 06.4 qualification and coordinated 07.2–07.5 journey on qualified scope. No report-only rebuild or old-host reuse.",
+    "next_action": "Issue exact prepared independent endpoint method control with non-force expected-head update; reconcile actual seven synthetic filesystem controls before native uninstrumented journey integration.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "8df0f218bcab91c76ea576b0ee2c132f193d6222",
+      "baseline_head": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Fresh host admission, actual 19 integrated tests, unchanged production binary and uninstrumented private kit build passed. Independent integrated protection and native journey evidence still required.",
-      "next_outcome": "Actual independent integrated practical protection qualification and qualifying native journey/settlement within authority."
+      "reason": "Integrated kit and 19 tests passed. One-path independent endpoint observer augmentation, bounded actual synthetic test prepared; uninstrumented observation gap prevents another full kit build now. No score movement.",
+      "next_outcome": "Actual independent endpoint observer fixture controls, then qualified native observation and integrated method."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3128,18 +3128,18 @@
     }
   },
   "operation": {
-    "id": "P4-PDP-06-TAURI-HOST-06",
-    "state": "RECONCILED",
-    "starting_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
-    "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
-    "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
-    "scope": "Fresh standard public Windows host, one bounded diagnostic with up to three read-only active Windows licence observations 15 seconds apart. Zero throughout refuses route; positive observation still requires unchanged original licence/build/Docker/cached-image admission and at-use recheck. Only then same-job manifest-corrected private kit and ordinary 19 native tests. No host reuse, OS/security/licensing changes, activation of Windows, ignored fixture, GUI, inference, installer, upload, promotion or acceptance credit.",
-    "expected_control_head": "ea12e3c97b890201af11d3438553c5825a4688c5",
-    "prepared_activation_sha": "15041e016eb091281b093f80958bee078ce8f717",
-    "prepared_control_tree": "5e8ad5059236e3a067e9161de93c1766325809f2",
+    "id": "P4-PDP-06-ENDPOINT-METHOD-07",
+    "state": "PREPARED",
+    "starting_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
+    "source_sha": "b2e1d9a8390739422513475389a2963e983f21e9",
+    "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
+    "scope": "Fresh standard Windows host, 5-minute bounded synthetic independent endpoint method test only. Existing audit augmented with read-only pre-import and paired original endpoint snapshots, exact synthetic source check, privacy-safe digests and seven actual filesystem controls. No app launch, old restricted fixture, model, build, runtime, owner data, OS/security change, transfer or formal credit.",
+    "expected_control_head": "15041e016eb091281b093f80958bee078ce8f717",
+    "prepared_activation_sha": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
+    "prepared_control_tree": "db3dd6d04beb1db6de4da9dedc2cce85a58bf386",
     "control_pins": {
-      "workflow": "55beab96acbf9fdecd036c32f0a204a76868a159",
-      "request": "053f4f5b609e2a22f3e97d35d15cb08bd113f35c"
+      "workflow": "2672b215331ad5441d1789318295cdc267f22203",
+      "request": "fb21c803aeb1bc67d332d43ea801d134c8ef985f"
     },
     "recipe_pins": {
       "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
@@ -3171,7 +3171,7 @@
       "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
       "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
       "qa/p4_production_kit/rapid_responsiveness.ps1": "d5a33f17a881b1aec641d481607f90bb67e661e2",
-      "qa/p4_production_kit/rapid_quality_audit.py": "b4720b28f60d46f59e0d7dac83f7cf95c6977633",
+      "qa/p4_production_kit/rapid_quality_audit.py": "0aec1c8876a5205eb291f6ec77914368c82ec0f2",
       "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
       "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737",
       "qa/p4_production_kit/engine_openmp_selection.py": "3d8035facd8c54d3c08a2b54606b7bf3870e4af9",
@@ -3205,100 +3205,21 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Actual fresh host readiness samples and unchanged existing admission guard result before acquisition; only if admitted actual affected test and production binary identity/kit evidence; provider terminal and settlement reconciliation.",
-    "recovery": "No replay of completed build, no old host reuse. Review existing journey/independent method for actual integrated practical protection evidence, qualifying native lifecycle and settlement. Fresh same-job kit only if needed for actual acceptance witness.",
+    "expected_evidence": "Actual source/lock/host pins, Python syntax, seven independent generated filesystem controls including distinct byte-identical identities, same-byte replacement, content/time changes and hardlink/alias refusal, tracked source unchanged, provider terminal result. Not actual product endpoint or desktop journey evidence.",
+    "recovery": "Stop on first failure, reconcile evidence; no unchanged replay. Keep prior integrated build and independent settlement limitations. Actual uninstrumented observation/physical input route remains unresolved.",
     "prior_operation_archive": {
-      "commit": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
+      "commit": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "df7902d6035a9a2bfab81a9678d15cf5b8253347",
+      "blob_sha": "41f19673a56435024040b991682f02bf23a8b4d6",
       "json_pointer": "/operation"
     },
     "preflight": {
       "route": "SELECT_REVIEWED_ROUTE",
-      "plan_validator": "PASS_STRUCTURAL_ONLY",
       "recipe_pins": 37,
       "source_pins": 12,
       "lock_pins": 2,
-      "prior_terminal_run": 49035664350,
-      "focused_native_tests_passed": 19,
-      "agme": "Bounded diagnostic for unknown environmental cause, distinct fresh host and readiness observations before unchanged original admission; previous independent full settlement not established and cannot authorise old-host reuse. Prior operation provider terminal before acquisition or runtime scratch; fresh route does not rely on previous outputs or settlement. Conservative diagnosticDecision RECONCILE_EVIDENCE for old independent settlement retained; not a waiver or retry authority.",
-      "reason": "Actual same runner image previously yielded active licence count1 and successful guard; latest count0. Distinguish fresh host readiness from persistent refusal with bounded read-only samples, without changing product/host configuration or relaxing guard."
-    },
-    "activation_sha": "15041e016eb091281b093f80958bee078ce8f717",
-    "provider_status": "completed",
-    "run_id": 49036255105,
-    "job_id": 150831695925,
-    "conclusion": "success",
-    "outcome": "INTEGRATED_NATIVE_TESTS_AND_UNINSTRUMENTED_PRIVATE_KIT_BUILD_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
-      "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
-    },
-    "actual": {
-      "host_readiness_sample": 1,
-      "active_windows_licenses": 1,
-      "cached_image_admitted": true,
-      "engine_smoke": "13/13",
-      "runtime": "NO_MODEL_PASS",
-      "ordinary_native_tests": {
-        "dataset": 4,
-        "report": 9,
-        "profile": 6,
-        "ignored": 1,
-        "failed": 0
-      },
-      "manifest_verified": true,
-      "production_binary_unchanged": true,
-      "kit_binary": {
-        "bytes": 13322240,
-        "sha256": "a010b139c1e464960bc15384cedcfc9396a101168b5f05faf9259271acb162ce"
-      },
-      "resources": {
-        "licenses/Qwen3-Apache-2.0-LICENSE.txt": {
-          "bytes": 11358,
-          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
-        },
-        "licenses/THIRD-PARTY-SOURCES.txt": {
-          "bytes": 484,
-          "sha256": "1a2fce2bbd196d150e63198e4113bb985a567310e9837d346fa56be4ac6eec47"
-        },
-        "licenses/llama.cpp-MIT-LICENSE.txt": {
-          "bytes": 1078,
-          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
-        },
-        "licenses/runtime-third-party-notices.txt": {
-          "bytes": 40792,
-          "sha256": "8aff6cf1740dadd2a3229ea202f54b798bbe073ccfb778ef89a1e1764b9eb928"
-        },
-        "models/model-manifest.json": {
-          "bytes": 358,
-          "sha256": "3cd70649394c164c95cbcf4acb42b3d5db647548f20d73aba3b626e4f5970526"
-        },
-        "models/qwen3-1.7b-q4_k_m.gguf": {
-          "bytes": 1282439264,
-          "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
-        },
-        "pilotodin-engine.exe": {
-          "bytes": 110763744,
-          "sha256": "6d48fb193c8b0b34a2d9704699d1d5ebe60b0049757798fcf45f196a7334fd8b"
-        },
-        "pilotodin-inference.exe": {
-          "bytes": 18662400,
-          "sha256": "892b3cccbff55d7a42d57d8bdd783653c8df6491476a510a865305bcaccbf5cc"
-        }
-      },
-      "engine_inventory": {
-        "bytes": 5635955,
-        "sha256": "8d4249901d1a02cd1a6dff98fb12d50ca16807c885c330375247c31f9e6f3a0b"
-      },
-      "notice_files": 98,
-      "desktop_launched": false,
-      "production_admitted": false,
-      "redistribution_admitted": false,
-      "output_transfer": false,
-      "settlement": "PROVIDER_TERMINAL_INDEPENDENT_FULL_DESCENDANT_AND_SCRATCH_NOT_ESTABLISHED",
-      "formal_credit": 0
+      "prior_integrated_run": 49036255105,
+      "reason": "Operation76 uses compile-gated explicit HWND/DOM/boot/close markers; existing UIA-only actual application route failed historically. Do not run that unchanged on the uninstrumented kit or rebuild solely for reporting. Qualify missing independent pre/post original identity observer first, via existing audit, seven bounded synthetic tests; no expensive acquisition/build or plan claiming integrated acceptance."
     }
   },
   "authority": {
@@ -3518,11 +3439,11 @@
         "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
       },
       "active_phase": "P4",
-      "candidate_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
-      "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
+      "candidate_sha": "b2e1d9a8390739422513475389a2963e983f21e9",
+      "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "15041e016eb091281b093f80958bee078ce8f717",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5859,6 +5780,20 @@
           "anchor": "13-december-2026--pdp-064-manifest-integration-host-admission-refusal"
         },
         "integration_receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
+          "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
+        }
+      },
+      {
+        "sha": "b2e1d9a8390739422513475389a2963e983f21e9",
+        "tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
+        "parent": "1cfc31c1fa8fee336be98df6bb4179787cc5332c",
+        "scope": "One-path QA-only independent endpoint observer augmentation; exact comparison against f38a604; intermediate preserved by ancestry. Captures distinct external/managed endpoint identities, size, mtime and SHA256 with exact existing synthetic input and bounded read-only SQLite discovery. Seven synthetic method controls prepared, not yet executed. Prior actual 19 integrated ordinary native tests and uninstrumented kit build remain evidence at unchanged product source.",
+        "pins": {
+          "qa/p4_production_kit/rapid_quality_audit.py": "0aec1c8876a5205eb291f6ec77914368c82ec0f2"
+        },
+        "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
           "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
