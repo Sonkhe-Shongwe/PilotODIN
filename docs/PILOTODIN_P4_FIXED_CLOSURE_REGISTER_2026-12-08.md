@@ -1,5 +1,7 @@
 # P4 | Fixed closure register and mandatory progress reporting
 
+**12 December 2026 personal-use scope amendment (owner adopted):** [owner-adopted personal-use directive](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--personal-use-and-portfolio-development-directive). Same fixed IDs and denominators; no credit on adoption. Qualify 07.1 for exact private-use production-equivalent Windows source/kit/profile and applicable rights at actual use/sharing, not hypothetical public redistribution. Preserve prior scoped 01/02 passes and all formal safety, model, physical, incident and signoff criteria. P8 personal delivery remains outside P4. Current planning estimates: 1 NEXT to 07.1 (0/5 to 1/5 if actually evidenced), ~4 to R02.5 (14/20 to 15/20 only if all predicates pass), low conditional; UNKNOWN if independent feasible route absent. Prior frozen wording and estimates remain at [c5946ce](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c5946ce50ae9be1344cb03b9277446efe936996d/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md).
+
 **9 December 2026 PFC scope version 2 (owner adopted):** [Owner adoption and exact primitive preparation](./PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md) adopts exact proposal §§2–4, PFC-A–C, PFC-D unchanged. Existing IDs/counts, official denominator and all historical results retained. Prior strict register [immutable](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/827e6fde66d9843ad34805fc901e65365526ad4a/docs/PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) blob cce4714f2a9bbf38c5a98f5dd3149bf4d98275ad. Earlier language superseded only for prospective 06–10 mapping below; no equivalent original-scope pass, no credit on adoption, no new restricted authority. NI and G2 historical scope separate.
 
 8 December 2026. Owner decision: "Adopt the fixed 12-package P4 closure roadmap and measurable prerequisite accountability framework. Establish and publish the authoritative closure register in GitHub, reconcile it against existing requirements and evidence, freeze the denominators, and enforce mandatory progress reporting after every continuation. Preserve all acceptance criteria, authority boundaries and existing engineering constraints."
@@ -56,7 +58,7 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 02 | Windows runtime (4, current 0/4)
 
-02.1 exact eligible runtime source/build and artifact identity with compatible CPU/profile; 02.2 full applicable redistribution/dependency/CRT/notices closure; 02.3 qualified constrained loader, exact operation-time modules, normal trust and offline route; 02.4 actual scoped safe admission/lifecycle/settlement of exact runtime. [B1](./PILOTODIN_SAI_S2_B1_PARITY_ADMISSION_2026-12-08.md): b10344 debug_nonredist OpenMP production redistribution blocked; other alternatives held, no blind acquisition/replay.
+02.1 exact eligible runtime source/build and artifact identity with compatible CPU/profile; 02.2 applicable actual-use and actual-sharing dependency/CRT/notices closure (public distribution-only obligations deferred; historical scoped pass preserved); 02.3 qualified constrained loader, exact operation-time modules, normal trust and offline route; 02.4 actual scoped safe admission/lifecycle/settlement of exact runtime. [B1](./PILOTODIN_SAI_S2_B1_PARITY_ADMISSION_2026-12-08.md): b10344 debug_nonredist OpenMP production redistribution blocked; other alternatives held, no blind acquisition/replay.
 
 ### 03 | Model parity and quality (4, current 0/4)
 
@@ -64,7 +66,7 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 04 | Physical offline AI (4, current 0/4)
 
-04.1 exact physical 8 GB Windows configuration, bundled input rights and offline admission with unchanged resource floors; 04.2 actual qualified cold/warm native runtime startup under required conditions; 04.3 independently verified offline answer and exact required safety/resource evidence; 04.4 R03.3 formal accepted receipt and settlement. [M0](./PILOTODIN_M0_FEASIBILITY_DECISION_2026-12-05.md) db5d1cdd307679c60817c8fbc665ab3186672979, official scorecard. No host/dev model substitute; model-neutral mapping preserved.
+04.1 exact physical 8 GB Windows configuration, bundled input rights applicable to personal use and actual sharing, and offline admission with unchanged resource floors; 04.2 actual qualified cold/warm native runtime startup under required conditions; 04.3 independently verified offline answer and exact required safety/resource evidence; 04.4 R03.3 formal accepted receipt and settlement. [M0](./PILOTODIN_M0_FEASIBILITY_DECISION_2026-12-05.md) db5d1cdd307679c60817c8fbc665ab3186672979, official scorecard. No host/dev model substitute; model-neutral mapping preserved.
 
 ### 05 | Coexistence (4, current 0/4)
 
@@ -76,7 +78,7 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 ### 07 | Production journey / filesystem (5, current 0/5)
 
-07.1 exact production-equivalent Windows source/kit/profile/rights admitted without installer or guard bypass; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 revised actual PFC-A safety evidence (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original scopes except exact adopted prospective PFC safety amendment; 07.5 revised R02.5 actual accepted receipt and settlement. Same production identity, no extra build merely for reporting.
+07.1 exact uninstrumented production-equivalent personal-use Windows source/kit/profile and applicable actual-use/actual-sharing rights admitted without installer or guard bypass; no hypothetical public-binary redistribution qualification required; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 revised actual PFC-A safety evidence (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original scopes except exact adopted prospective PFC safety amendment; 07.5 revised R02.5 actual accepted receipt and settlement. Same production identity, no extra build merely for reporting.
 
 ### 08 | Native network method (4, current 0/4)
 

@@ -1,4 +1,6 @@
 PilotODIN | Interim third-party notice navigation
+
+Personal-use and portfolio scope (owner adopted 12 December 2026): the project is non-commercial and intended for the owner's use and recruiter demonstrations. Public binary distribution is not planned. Apply applicable licences and notices to actual development, use and actual source/asset sharing. Distribution-only clearance and recipient delivery are deferred, not declared fulfilled. The intended non-commercial source-available first-party policy is not a new legal licence; exact licence text and existing grants require separate review. Third-party licences remain unchanged. See docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md, 12 December 2026 personal-use directive.
 12 December 2026
 
 Development evidence index only. NOT a complete distribution notice, SBOM,
@@ -70,7 +72,7 @@ Additional existing evidence locations (not a complete reviewed notice bundle):
   docs/PILOTODIN_P4_07_1_SYSTEM_RUNTIME_OPERATION77_2026-12-12.md
   docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md
 
-Remaining release blockers: exact frozen VCOMP140 identity/rights, residual
+Historical/deferred public-distribution and remaining applicable-use review items: exact frozen VCOMP140 identity/rights, residual
 source-member attribution, all applicable Python/Node/Rust/native/model/font
 and installer component terms and notices, final distributable inventory,
 physical/production qualification and explicit release approval. The private
