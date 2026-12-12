@@ -68,6 +68,18 @@ function validateState(s,scoreText,hasPath,blobForPath){
     const open=rows.filter(c=>c[c.length-2]==="0").map(c=>c[1]).sort();
     need(JSON.stringify(open)===JSON.stringify([...proj.open].sort()),"Open official checks disagree with scorecard");
     need(taskStates.includes(s.task.status)&&text(s.task.id)&&text(s.task.scope)&&text(s.task.next_action)&&Array.isArray(s.task.read)&&s.task.read.length>0,"Invalid active task");
+    // Optional for historical snapshots; current NEXT forecast is advisory, not authority.
+    const forecast=s.task.next_transparency;
+    if(forecast!==undefined){
+      const positive=x=>Number.isSafeInteger(x)&&x>0;
+      const range=x=>Array.isArray(x)&&x.length===2&&x.every(positive)&&x[0]<=x[1];
+      need(object(forecast)&&forecast.status==="PLANNING_ONLY"&&sha(forecast.baseline_head)&&text(forecast.reason)&&text(forecast.next_checkpoint)&&text(forecast.official_target),"Invalid NEXT planning record");
+      need(forecast.official_nexts===null||positive(forecast.official_nexts),"Invalid official NEXT estimate");
+      need(forecast.package_nexts===null||range(forecast.package_nexts),"Invalid package NEXT estimate");
+      need(Number.isSafeInteger(forecast.max_immediate_official_points)&&forecast.max_immediate_official_points>=0&&forecast.max_immediate_official_points%5===0&&forecast.max_immediate_official_points<=(proj.total-proj.earned)*5,"Invalid immediate official credit forecast");
+      need(forecast.from_earned===proj.earned&&forecast.target_earned===proj.earned+1&&proj.open.includes(forecast.official_target),"Stale NEXT official target; rebase planning after actual credit or remove at closure");
+      need(["BASELINE","REDUCED","UNCHANGED","INCREASED","UNFORECASTABLE","REBASED"].includes(forecast.movement),"Invalid NEXT forecast movement");
+    }
     if(s.task.status==="BLOCKED")need(text(s.task.blocker)&&["OWNER_DECISION","MISSING_EVIDENCE","MISSING_ACCESS","RECONCILE"].includes(s.task.next_action_kind),"Blocked task must name a decision/evidence/access/reconciliation");
     const ids=new Set();
     for(const op of [s.operation,...s.pending_operations]){
@@ -138,7 +150,7 @@ function startupProjection(s){
     task:{id:t.id,status:t.status,scope:t.scope,blocker:t.blocker,
       next_action_kind:t.next_action_kind,next_action:t.next_action,after:t.after,read:t.read,
       agme:t.p4_macro_execution?.execution_method??null,
-      fail_fast_preparation:t.fail_fast_preparation??null,
+      fail_fast_preparation:t.fail_fast_preparation??null,next_transparency:t.next_transparency??null,
       owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
     operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
     authority:{rapid_development:a.rapid_development??null,restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
@@ -166,7 +178,7 @@ function compactStartupProjection(s){
     repository:s.repository,checkpoint:s.checkpoint,
     product:pick(s.product,["sha","scope","source_candidate","accepted_evidence"]),
     phase:s.phase,
-    task:{...pick(t,["id","status","scope","blocker","next_action_kind","next_action","read","fail_fast_preparation"]),
+    task:{...pick(t,["id","status","scope","blocker","next_action_kind","next_action","read","fail_fast_preparation","next_transparency"]),
       owner_directed_halt:h?pick(h,["status","current_scope","current_disposition","latest_stop"]):null},
     operation:terminal?pick(o,["id","state","source_sha","candidate_tree","activation_sha","run_id","job_id","conclusion","outcome","receipt","recovery","actual","no_replay"]):o,
     pending_operations:s.pending_operations,pending_runs:s.pending_runs,
@@ -427,6 +439,19 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     ["terminal CI listed pending",x=>x.pending_runs.push({run_id:123,sha:x.product.sha,status:"SUCCESS",scope:"fixture"})]
   ];
   for(const [label,mutate,useRunFixture] of mutations){const v=clone(useRunFixture?runFixture:s);mutate(v);check(label,validateState(v,scoreText,hasPath).length>0)}
+  if(s.task.next_transparency){
+    check("compact startup preserves NEXT planning record",JSON.stringify(compactStartupProjection(s).task.next_transparency)===JSON.stringify(s.task.next_transparency));
+    check("detailed startup preserves NEXT planning record",JSON.stringify(startupProjection(s).task.next_transparency)===JSON.stringify(s.task.next_transparency));
+    for(const [label,mutate] of [
+      ["negative countdown refused",x=>x.official_nexts=-1],
+      ["reversed package range refused",x=>x.package_nexts=[3,1]],
+      ["stale official target refused",x=>x.from_earned--],
+      ["closed official target refused",x=>x.official_target="Core 1"],
+      ["invalid immediate points refused",x=>x.max_immediate_official_points=3]
+    ]){const fixture=clone(s);mutate(fixture.task.next_transparency);check(label,validateState(fixture,scoreText,hasPath).length>0)}
+    const unknown=clone(s);unknown.task.next_transparency.official_nexts=null;unknown.task.next_transparency.package_nexts=null;unknown.task.next_transparency.movement="UNFORECASTABLE";
+    check("unknown estimate accepted without invented count",validateState(unknown,scoreText,hasPath).length===0);
+  }
   // Connector/tree-backed checks are separate from filesystem-only CLI checks.
   if(typeof blobForPath==="function"){
     const stale=x=>{x.blob_sha="0".repeat(40)};
