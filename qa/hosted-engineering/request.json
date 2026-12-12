@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-69",
-  "before": "e91feb3a8b2ddfb083055e750587ab2fca120fb6",
-  "candidate": "68247982516574907f85a37c9e5d5cca54153ad2",
-  "tree": "e3c51d6e9badbe9f732eb948d0b164ecb41af3f4",
+  "operation": "P4-D1-RAPID-WINDOWS-70",
+  "before": "28a0c56a887c7b16f6f6c334a7e3c866d44ef5f9",
+  "candidate": "17456a40f1211ea972f7a674d92afb74d4ae62f4",
+  "tree": "c81401bfa9bbe88cdda47c72dd3be359998f9e4e",
   "pins": {
-    "qa/p4_production_kit/frozen_content_receipt.py": "1ecbcf81278235e311f7e38cb99c356c308c540e",
+    "qa/p4_production_kit/frozen_content_receipt.py": "b222389f553ed9d29b349c108302ee325d17a885",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609"
   },
-  "scope": "Focused exact-path attribution fixtures and actual locked pytz/tzdata wheel overlap evidence; read-only archive inspection, no install, engine or desktop build, model, cache, redistribution, production promotion or formal acceptance.",
+  "scope": "Focused exact-path attribution fixtures and actual locked pytz/tzdata wheel overlap evidence; read-only archive inspection, no install, engine or desktop build, model, cache, redistribution, production promotion or formal acceptance. Correct synthetic case-collision fixture only; preserve existing duplicate refusal.",
   "timeout_minutes": 5,
   "mode": "frozen-data-path-fixture"
 }

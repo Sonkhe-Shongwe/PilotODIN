@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'e91feb3a8b2ddfb083055e750587ab2fca120fb6' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): frozen data path fixture operation 69') && github.run_attempt == 1 }}
+          github.event.before == '28a0c56a887c7b16f6f6c334a7e3c866d44ef5f9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): frozen data path fixture operation 70') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frozen-data-path-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-69' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'frozen-data-path-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-70' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -80,7 +80,7 @@ jobs:
           data={}; native={}; notices=[]; budget=new_scan_budget()
           curl=Path(r"C:\Windows\System32\curl.exe")
           need(curl.is_file(),"MANAGED_CURL")
-          with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"],prefix="rapid69-") as tmp:
+          with tempfile.TemporaryDirectory(dir=os.environ["RUNNER_TEMP"],prefix="rapid70-") as tmp:
               root=Path(tmp); out=root/"notices"; out.mkdir()
               for name,row in sorted(selected.items()):
                   ref=refs[name]; arc=ref["archive"]; url=row["url"]
