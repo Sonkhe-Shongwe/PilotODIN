@@ -1,4 +1,4 @@
-name: PDP full affected Tauri native crate
+name: PDP focused full native test compilation
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'baeac5125794040d9ba97b9af789b9f162320258' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): full affected Tauri native crate 01') && github.run_attempt == 1 }}
+          github.event.before == '9951ed62729aa9955a3a248c0614f8386a21b845' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(pdp): focused native test check 02') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 15
     steps:
-      - name: Verify full affected native crate and private kit
+      - name: Check full Windows Rust test target without runnable assets
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'uninstrumented-private-kit-compile' -or $request.schema -ne 1 -or $request.operation -cne 'P4-PDP-06-TAURI-01' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 90){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'native-test-check-only' -or $request.schema -ne 1 -or $request.operation -cne 'P4-PDP-06-TAURI-CHECK-02' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 15){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -67,92 +67,58 @@ jobs:
             if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'LOCK_PIN_MISMATCH'}
           }
           Write-Output 'RAPID_EARLY_LOCK_PINS_PASS 2/2'
-          if(@($request.source_pins.PSObject.Properties).Count -ne 11){throw 'SOURCE_PIN_COUNT'}
-          foreach($path in @('backend/dataset_publication.py','backend/analytics.py','desktop/verify_packaged_engine.py','tests/test_correlation_matrix.py','backend/report_charts.py','backend/reports.py','frontend/src-tauri/src/dataset_file.rs','frontend/src-tauri/src/desktop_profile.rs','frontend/src-tauri/src/lib.rs','frontend/src-tauri/src/publication_boundary.rs','frontend/src-tauri/src/report_file.rs')){
+          if(@($request.source_pins.PSObject.Properties).Count -ne 12){throw 'SOURCE_PIN_COUNT'}
+          foreach($path in @('backend/dataset_publication.py','backend/analytics.py','desktop/verify_packaged_engine.py','tests/test_correlation_matrix.py','backend/report_charts.py','backend/reports.py','frontend/src-tauri/src/dataset_file.rs','frontend/src-tauri/src/desktop_profile.rs','frontend/src-tauri/src/lib.rs','frontend/src-tauri/src/publication_boundary.rs','frontend/src-tauri/src/report_file.rs','frontend/src-tauri/src/resource_integration_fixture.rs')){
             $expected=$request.source_pins.PSObject.Properties[$path].Value
             if($expected -cnotmatch '^[a-f0-9]{40}$'){throw 'SOURCE_PIN_SCOPE'}
             $actual=& $git -C $candidate hash-object --no-filters -- $path
             if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
           }
+          if($env:ImageVersion -cne '20261207.389.1'){throw 'HOST_IMAGE_DRIFT'}
+          $os=Get-CimInstance Win32_OperatingSystem
+          $lic=@(Get-CimInstance SoftwareLicensingProduct | Where-Object {$_.ApplicationID -eq '55c92734-d682-4d71-983e-d6ec3f16059f' -and $_.LicenseStatus -eq 1})
+          if($os.BuildNumber -cne '20348' -or $lic.Count -lt 1){throw 'WINDOWS_HOST_LICENCE'}
+          Write-Output 'PDP_FOCUSED_HOST_IMAGE_LICENCE_PASS'
           $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $binding=Join-Path $kit 'rapid_windows_binding.py'
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name.EndsWith('.py')){
-              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $item.Name)
-              if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_SYNTAX'}
-            }
-          }
-          foreach($test in @('test_assembly_controller.py','test_assembly_handoff.py','test_openmp_handoff.py','test_private_smoke_diagnostics.py')){
-            & $python -I -B -c "import runpy,sys;kit,script=sys.argv[1:];sys.path.insert(0,kit);sys.argv=[script];runpy.run_path(script,run_name='__main__')" $kit (Join-Path $kit $test)
-            if($LASTEXITCODE -ne 0){throw ('ASSEMBLY_FIXTURE_'+$test)}
-            Write-Output ('RAPID_ASSEMBLY_FIXTURE_PASS '+$test)
-          }
-          & $python -I -B (Join-Path $kit 'engine_system_runtime.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'SYSTEM_RUNTIME_FIXTURE'}
-          & $python -I -B (Join-Path $kit 'engine_openmp_selection.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'OPENMP_FIXTURE'}
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'assembly_runtime.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'RUNTIME_SYNTAX'}
-          foreach($file in @('engine_handoff.py','frozen_content_receipt.py','rapid_quality_audit.py')){
-            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $kit $file)
-            if($LASTEXITCODE -ne 0){throw 'CONTENT_SYNTAX'}
-          }
-          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'CONTENT_FIXTURE'}
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_responsiveness.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("SMOKE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'NATIVE_SMOKE_SYNTAX'}
           $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          $runtime=Join-Path $kit 'assembly_runtime.ps1'
-          & $runtime -AdmissionOnly
-          Write-Output 'RAPID_OUTER_EARLY_HOST_ADMISSION_PASS'
           $code=@'
-          import json,os,sys,re
+          import json,os,sys,re,shutil,tomllib
           from pathlib import Path
           sys.path.insert(0,sys.argv[1])
-          from assembly_controller import OP,assemble,identity,require,checked_output,private_compile_environment,verify_engine
-          from rapid_windows_binding import Binding,handoff_probe
-          from engine_system_runtime import OS_RUNTIME,resolve_system_runtime
-          from engine_openmp_selection import verify_frozen_assets
+          from assembly_controller import project_source,git_blob,identity,require,private_compile_environment,PROJECTION,ENGINE,RUNTIME
+          from rapid_windows_binding import Binding,TARGET,LOCK
           root=Path(sys.argv[2]).resolve(strict=True)
           runner=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-          private_compile_environment(os.environ,True)
-          good,refused=resolve_system_runtime()
-          require(good==OS_RUNTIME and not refused,"PRIVATE_RUNTIME_HOST_SCOPE")
-          print("RAPID_PRIVATE_SYSTEM_RUNTIME_HOST_PASS 44",flush=True)
-          handoff_probe(runner/"rapid-handoff-preflight")
-          result=assemble(runner,root,Binding(root,runner,uninstrumented_kit=True))
-          require(result["scope"]=="UNINSTRUMENTED_PRIVATE_KIT_BUILD_ONLY" and result["desktop_launched"] is False and result["redistribution"] is False,"KIT_SCOPE")
-          work=runner/(OP+"-engine")
-          receipt=json.loads(checked_output(work,"assembly-component-receipt.json").read_text(encoding="utf-8"))
-          observed=verify_engine(work,receipt)
-          inv=checked_output(work,"engine/rights-evidence/inventory.json")
-          require(identity(inv)==receipt["rights"]["inventory"],"INVENTORY_IDENTITY")
-          report=json.loads(inv.read_text(encoding="utf-8"))
-          require(report["engine"]==observed["identity"] and report["redistribution_admitted"] is False,"RIGHTS_SCOPE")
-          assets=report["contents"]["assets"]
-          locked=verify_frozen_assets(assets)
-          require(not any(x["path"].casefold() in OS_RUNTIME for x in assets),"BUNDLED_SYSTEM_RUNTIME")
-          smoke=json.loads(checked_output(work,"engine-smoke.json").read_text(encoding="utf-8"))
-          require(smoke=={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True,"analytics_fixture":{"rows":6,"columns":3,"pearson":1.0,"spearman":1.0,"missing_cells":0,"training":False}},"ACTUAL_ANALYTICS_RECEIPT")
-          origin=report["analysis_origins"]
-          counts={k:origin[k] for k in ("residual_counts","module_counts","residual_member_counts","module_member_counts","residual_refusal_reasons","module_refusal_reasons")}
-          print("RAPID_PRIVATE_KIT_PROVENANCE_COUNTS "+json.dumps(counts,sort_keys=True),flush=True)
-          for group in ("residual","modules"):
-              pending=[row for row in origin[group] if row["status"]=="SOURCE_OUTSIDE_SCOPE_OR_ALIAS"]
-              for row in pending[:32]:
-                  name=row["name"]
-                  safe=isinstance(name,str) and len(name)<=240 and re.fullmatch(r"[A-Za-z0-9_./+-]+",name) and not name.startswith("/") and ".." not in name.split("/")
-                  reason=row.get("source",{}).get("reason")
-                  if reason not in ("NONABSOLUTE","LEAF_ALIAS","RESOLVED_OUTSIDE_ADMITTED_ROOT"):
-                      reason="OTHER_NOT_EXPOSED"
-                  print("RAPID_PRIVATE_KIT_RESIDUAL "+json.dumps({"group":group,"name":name if safe else "WITHHELD","reason":reason},sort_keys=True),flush=True)
-              print("RAPID_PRIVATE_KIT_RESIDUAL_COUNT "+json.dumps({"group":group,"count":len(pending),"omitted":max(0,len(pending)-32)}),flush=True)
-          print("RAPID_PRIVATE_KIT_ACTUAL "+json.dumps({"kit":result,"engine":observed["identity"],"inventory":identity(inv),"assets":len(assets),"openmp":locked,"analytics":smoke,"independent_full_descendant_settlement":False,"redistribution_admitted":False,"production_admitted":False},sort_keys=True),flush=True)
+          b=Binding(root,runner,uninstrumented_kit=True)
+          b.preflight(root,None)
+          b.admit_toolchain()
+          require(len(PROJECTION)==16,"PROJECTION_COUNT")
+          product=b.work/"projection-baseline"
+          project_source(product,root)
+          crate=product/"frontend/src-tauri"
+          lock=crate/"Cargo.lock"
+          require(git_blob(lock)==LOCK,"CARGO_LOCK")
+          packages=tomllib.loads(lock.read_text(encoding="utf-8"))["package"]
+          for p in packages:
+              if "source" in p:
+                  require(p["source"]=="registry+https://github.com/rust-lang/crates.io-index" and re.fullmatch("[0-9a-f]{64}",p.get("checksum","")),"CARGO_REGISTRY_PIN")
+          require(all(git_blob(product/rel)==after for rel,(_,after) in PROJECTION.items()),"PROJECTION_DRIFT")
+          # Existing compile-only fixture approach: intentionally invalid bytes, never launch.
+          for rel in ("binaries/"+ENGINE,"binaries/"+RUNTIME,"resources/models/qwen3-1.7b-q4_k_m.gguf","resources/models/model-manifest.json"):
+              with (crate/rel).open("xb") as out:
+                  out.write(b"INVALID COMPILE ONLY")
+          dist=product/"frontend/dist"
+          dist.mkdir()
+          (dist/"index.html").write_text("<!doctype html><title>Compile only</title>",encoding="utf-8")
+          require(shutil.disk_usage(runner).free>=10*1024**3,"DISK_SPACE")
+          print("PDP_FOCUSED_SOURCE_LOCK_RIGHTS_SCOPE_PASS",len(packages),"previously reviewed locked graph; no new libraries or runtime",flush=True)
+          b.run([b.cargo,"fetch","--locked","--target",TARGET],cwd=crate,seconds=240,env=b.cargo_env)
+          require(git_blob(lock)==LOCK and all(identity(Path(p))==d for p,d in b.rust_identity.items()),"BUILD_INPUT_DRIFT")
+          b.cargo_env["CARGO_NET_OFFLINE"]="true"
+          b.cargo_env=private_compile_environment(b.cargo_env,True)
+          b.run([b.cargo,"check","--frozen","--release","--target",TARGET,"--features","tauri/custom-protocol","--tests"],cwd=crate,seconds=600,native=True,env=b.cargo_env)
+          require(git_blob(lock)==LOCK and all(git_blob(product/rel)==after for rel,(_,after) in PROJECTION.items()),"POST_CHECK_DRIFT")
+          print("PDP_FULL_CRATE_TEST_CHECK_PASS: Windows release-profile full test target typechecked; no tests executed, no runnable kit, no inference, no transfer",flush=True)
           '@
           & $python -I -B -c $code $kit $candidate
-          if($LASTEXITCODE -ne 0){throw 'PRIVATE_KIT_ASSEMBLY_FAILED'}
-          Write-Output 'RAPID_PRIVATE_KIT_COMPLETE_NO_OUTPUT_TRANSFER'
+          if($LASTEXITCODE -ne 0){throw 'PDP_FULL_CRATE_TEST_CHECK_FAILED'}
