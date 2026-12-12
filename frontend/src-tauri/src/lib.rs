@@ -140,8 +140,15 @@ fn consume_native_close_ticket(pending: &mut Option<String>, provided: &str) -> 
     true
 }
 
+// Fixed read-only diagnostics, enabled only in the disposable QA build.
+fn rapid_diagnostics(app: &AppHandle) -> bool {
+    app.config().identifier == "com.pilotodin.p4isolatednativedev" ||
+        (app.config().identifier == "com.pilotodin.studio" &&
+         option_env!("PILOTODIN_RAPID_PROFILE_WITNESS") == Some("synthetic-operation-63"))
+}
+
 fn trace_native_close(app: &AppHandle, stage: &str) {
-    if app.config().identifier == "com.pilotodin.p4isolatednativedev" {
+    if rapid_diagnostics(app) {
         eprintln!("RAPID_CLOSE_STAGE {}", stage);
     }
 }
@@ -170,14 +177,42 @@ fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width:
 }
 
 #[tauri::command]
+fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
+    if window.label() != "main" || !rapid_diagnostics(window.app_handle()) { return false; }
+    #[cfg(target_os = "windows")]
+    {
+        match window.hwnd() {
+            Ok(hwnd) => eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize),
+            Err(_) => return false,
+        }
+    }
+    true
+}
+
+#[tauri::command]
+fn record_native_target_probe(window: tauri::WebviewWindow, target: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
+    if !native_witness_enabled(window.clone()) { return Err("Not an isolated witness".into()); }
+    if !matches!(target.as_str(), "home" | "file" | "analyse" | "q_nav" | "q_overview") ||
+       width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
+        return Err("Invalid isolated target geometry".into());
+    }
+    let size = window.inner_size().map_err(|_| "Native viewport unavailable".to_string())?;
+    eprintln!("RAPID_TARGET_BOUNDS {} {} {} {} {} {} {}", target, x, y, width, height, size.width, size.height);
+    Ok(())
+}
+
+#[tauri::command]
 fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
     // Fixed, non-sensitive milestone markers only on the isolated witness.
-    if window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev" {
+    if rapid_diagnostics(window.app_handle()) {
+        #[cfg(windows)]
+        if let Ok(hwnd) = window.hwnd() { eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize); }
         match stage.as_str() {
             "starting" | "startup_close_ready" | "engine_health_ready" |
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
-            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" =>
+            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
+            "synthetic_profile_visible" | "quality_guide_visible" | "catalog_loading" | "catalog_failed" | "catalog_ready" | "witness_observer_error" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
@@ -1710,6 +1745,7 @@ pub fn run() {
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
             record_native_boot_stage, pending_native_close, record_native_home_probe,
+            native_witness_enabled, record_native_target_probe,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])

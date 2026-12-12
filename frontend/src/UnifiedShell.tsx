@@ -516,33 +516,49 @@ export function UnifiedShell(){
   }).catch(()=>setWarning('Native close protection could not be registered. Closing is blocked for safety.'));
   return()=>{disposed=true;stopPolling?.();unlisten?.()};
  },[]);
- // The isolated native witness observes the actual Home hit target, not
- // accessibility metadata. Production IPC accepts no geometry log.
+ // Disposable read-only witness; disabled by native host in normal production.
  useEffect(()=>{
   if(!isDesktop())return;
-  const timer=window.setTimeout(()=>{
-   const button=document.querySelector<HTMLButtonElement>('.po-new-project-action');
-   if(!button||button.disabled){void invoke<void>('record_native_boot_stage',{stage:'home_control_missing'}).catch(()=>{});return;}
-   const rect=button.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
-   if(rect.width<=0||rect.height<=0||!button.contains(document.elementFromPoint(cx,cy))){
-    void invoke<void>('record_native_boot_stage',{stage:'home_control_blocked'}).catch(()=>{});return;
-   }
-   const dpr=window.devicePixelRatio;
-   void invoke<void>('record_native_home_probe',{x:Math.round(cx*dpr),y:Math.round(cy*dpr),
-    width:Math.round(window.innerWidth*dpr),height:Math.round(window.innerHeight*dpr)}).catch(()=>{});
-  },2000);
-  return()=>window.clearTimeout(timer);
+  let disposed=false, busy=false, enabled=false;
+  const seen=new Set<string>();
+  const report=async(stage:string)=>{
+   if(!seen.has(stage)){await invoke<void>('record_native_boot_stage',{stage});seen.add(stage);}
+  };
+  const sample=async()=>{
+   if(disposed||busy||!enabled)return;
+   busy=true;
+   try{
+    const pane=document.querySelector('#po-current-workspace');
+    const text=(pane?.textContent??'');
+    if(text.includes('Checking available projects'))await report('catalog_loading');
+    if(text.includes('Project catalogue unavailable'))await report('catalog_failed');
+    if(pane?.querySelector('.upload-card')||pane?.querySelector('.studio-feature-project'))await report('catalog_ready');
+    if(pane?.querySelector('.upload-card'))await report('importer_open');
+    const profile=pane?.querySelector('.studio-feature-project p');
+    if(profile&&profile.getBoundingClientRect().width>0&&profile.getBoundingClientRect().height>0&&
+       profile.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv')await report('synthetic_profile_visible');
+    if(Array.from(pane?.querySelectorAll('strong')??[]).some(e=>e.textContent?.trim()==='Choose your next Quality action'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0))await report('quality_guide_visible');
+    const controls:[string,Element|null|undefined][]=[
+     ['home',document.querySelector('.po-new-project-action')],
+     ['file',pane?.querySelector('.upload-card button[aria-label="Choose dataset file"]')],
+     ['analyse',pane?.querySelector('.upload-card button.btn.primary')],
+     ['q_nav',document.querySelector('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]')],
+     ['q_overview',document.querySelector('nav[aria-label="Workspace navigation"] button[aria-label="Home"]')]
+    ];
+    for(const [target,el] of controls){
+     if(disposed||!(el instanceof HTMLButtonElement)||el.disabled)continue;
+     const rect=el.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+     if(rect.width<=0||rect.height<=0||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))continue;
+     const dpr=window.devicePixelRatio;
+     await invoke<void>('record_native_target_probe',{target,x:Math.round(x*dpr),y:Math.round(y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});
+    }
+   }catch{void report('witness_observer_error').catch(()=>{});}
+   finally{busy=false;}
+  };
+  void invoke<boolean>('native_witness_enabled').then(value=>{if(!disposed){enabled=value;void sample();}}).catch(()=>{});
+  const timer=window.setInterval(()=>void sample(),500);
+  return()=>{disposed=true;window.clearInterval(timer);};
  },[]);
- useEffect(()=>{
-  if(!isDesktop()||!workspaceReady||!newProjectOpen||active!=='overview')return;
-  const timer=window.setTimeout(()=>{
-   const input=document.querySelector<HTMLInputElement>('.upload-card input[type="file"]');
-   const card=input?.closest('.upload-card');
-   if(card&&card.getBoundingClientRect().width>0&&card.getBoundingClientRect().height>0)
-    void invoke<void>('record_native_boot_stage',{stage:'importer_open'}).catch(()=>{});
-  },250);
-  return()=>window.clearTimeout(timer);
- },[workspaceReady,newProjectOpen,active]);
  // Browser reload/navigation and WebView close (where supported) must ask before
  // losing live form edits. The user can stay and keep the mounted in-memory draft;
  // consenting to leave does not persist draft values or mutate the dataset.
