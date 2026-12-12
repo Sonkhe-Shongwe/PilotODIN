@@ -1,40 +1,43 @@
-name: PFC06 standard-account lifecycle correction
+name: PDP focused source protection
 on:
   push:
-    branches:
-      - qa/standing-hosted-engineering
-    paths:
-      - .github/workflows/standing-hosted-engineering.yml
-      - qa/hosted-engineering/request.json
+    branches: [qa/standing-hosted-engineering]
+    paths: [.github/workflows/standing-hosted-engineering.yml, qa/hosted-engineering/request.json]
 permissions: {}
+concurrency:
+  group: pilotodin-rapid-serial-development
+  cancel-in-progress: false
 jobs:
-  primitive:
+  protection:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'f733007d46cbe8df52fb29447940353e08897143' && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(pfc06): standard account correction 01') && github.run_attempt == 1 }}
+          github.event.before == 'bcb486ba5462076f291f51275b95650e22536e88' && github.event.after == github.sha &&
+          github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
+          startsWith(github.event.head_commit.message, 'ci(pdp): focused source protection 01') }}
     runs-on: windows-2022
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
-      - name: Exact source and host admission then bounded synthetic account test
+      - name: Exact locked focused source protection and recovery
         shell: pwsh
-        timeout-minutes: 5
         run: |
-          $ErrorActionPreference = 'Stop'
-          $ProgressPreference = 'SilentlyContinue'
-          if ($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:ImageOS -cne 'win22' -or $env:GITHUB_RUN_ATTEMPT -cne '1') { throw 'HOST_SCOPE' }
-          $git = 'C:\Program Files\Git\cmd\git.exe'
-          $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) { throw 'MANAGED_TOOLCHAIN' }
-          $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
-          if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or [Security.Principal.WindowsIdentity]::GetCurrent().IsSystem) {throw 'CONTROLLER_IDENTITY'}
-          if ([Environment]::OSVersion.Version.Build -ne 20348) {throw 'HOST_BUILD'}
-          $root=Join-Path $env:RUNNER_TEMP ('pfc06-control-'+[guid]::NewGuid().ToString('N'))
-          if(Test-Path -LiteralPath $root){throw 'SCRATCH_COLLISION'}
+          $ErrorActionPreference='Stop'
+          $ProgressPreference='SilentlyContinue'
+          if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:ImageOS -cne 'win22' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'HOST_SCOPE'}
+          $os=Get-CimInstance Win32_OperatingSystem
+          $licenses=@(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND LicenseStatus=1" | Where-Object {$_.Name -like 'Windows*'})
+          if($os.BuildNumber -ne '20348' -or $licenses.Count -lt 1){throw 'HOST_LICENSE'}
+          $git='C:\Program Files\Git\cmd\git.exe'
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)){throw 'MANAGED_TOOLCHAIN'}
+          $env:GIT_CONFIG_NOSYSTEM='1'
+          $env:GIT_CONFIG_GLOBAL='NUL'
+          $env:GIT_TERMINAL_PROMPT='0'
+          $env:GIT_LFS_SKIP_SMUDGE='1'
+          $root=Join-Path $env:RUNNER_TEMP ('pdp-'+[guid]::NewGuid().ToString('N'))
           New-Item -ItemType Directory -Path $root | Out-Null
-          function Fetch-Exact($dest,$sha) {
-            if($sha -cnotmatch '^[a-f0-9]{40}$'){throw 'SHA'}
+          function Fetch-Exact($dest,$sha){
+            if($sha -cnotmatch '^[a-f0-9]{40}$' -or (Test-Path -LiteralPath $dest)){throw 'CHECKOUT_SCOPE'}
             New-Item -ItemType Directory -Path $dest | Out-Null
             & $git -C $dest init --quiet
             if($LASTEXITCODE -ne 0){throw 'INIT'}
@@ -45,65 +48,99 @@ jobs:
           }
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
-          $reqPath='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl rev-parse "HEAD:$reqPath") -cne '872fcddeff94692c601c9bfe091ab4dd28d40c93'){throw 'REQUEST_PIN'}
-          $req=Get-Content -LiteralPath (Join-Path $ctl $reqPath) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'PFC06-STANDARD-ACCOUNT-CORR-01' -or $req.before -cne 'f733007d46cbe8df52fb29447940353e08897143' -or $req.candidate -cne 'd3b7e9fd208192ed125a79b381923288979de708' -or $req.tree -cne '2acb2dc1b47213a3b46b2aff2bf8129ebd579407' -or $req.timeout_minutes -ne 6 -or $req.mode -cne 'standard-account-primitive'){throw 'REQUEST_SCOPE'}
+          $rp='qa/hosted-engineering/request.json'
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '449ae7ad990d24480cfa3940267709f1f9d09a4c'){throw 'REQUEST_PIN'}
+          $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-SOURCE-01' -or $req.before -cne 'bcb486ba5462076f291f51275b95650e22536e88' -or $req.candidate -cne '3d586d55c81cd11cd663daee966993a7010176d1' -or $req.tree -cne 'bc758b1803cd5d6351e5327d3e0afe606cf39c3a' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
-          $expected=@{'qa/p4_pfc06_standard/standard_account_primitive.py'='ff26688f2df66bca1d88c4f8c0bd325514e3238c';'qa/p4_pfc06_standard/receipt_gate.py'='de46f559e6c6bd7414164b25360591854d9bd203'}
-          if(@($req.pins.PSObject.Properties).Count -ne 2){throw 'PIN_COUNT'}
-          foreach($p in $expected.Keys){
-            if($req.pins.PSObject.Properties[$p].Value -cne $expected[$p] -or (& $git -C $src rev-parse "HEAD:$p") -cne $expected[$p] -or (& $git hash-object (Join-Path $src $p)) -cne $expected[$p]){throw 'PIN_MISMATCH'}
+          if(@($req.pins.PSObject.Properties).Count -ne 20){throw 'PIN_COUNT'}
+          foreach($p in $req.pins.PSObject.Properties){
+            if($p.Name -cnotmatch '^(backend|tests|qa|frontend)/[a-zA-Z0-9_./-]+$' -or $p.Name -match '\.\.' -or $p.Value -cnotmatch '^[a-f0-9]{40}$' -or (& $git -C $src hash-object --no-filters -- $p.Name) -cne $p.Value){throw 'PIN_MISMATCH'}
           }
-          $dir=Join-Path $src 'qa/p4_pfc06_standard'
-          $preflight=@'
-          import ast, pathlib, sys, copy
-          root=pathlib.Path(sys.argv[1])
-          for name in ('standard_account_primitive.py','receipt_gate.py'):
-              ast.parse((root/name).read_text(encoding='utf-8'))
-          sys.path.insert(0,str(root))
-          from receipt_gate import expected,grade,exact_job_inventory
-          keys=('root_identity','alias_identity','parent_token','child_token','work_bytes','protected_unchanged','owned_job_empty','owned_handles_closed','owned_scratch_removed','owned_account_removed')
-          receipt={'calibration':expected(False),'parent':expected(True),'child':expected(True),'witness':dict.fromkeys(keys,True)}
-          assert grade(receipt)
-          n=1
-          for role in ('calibration','parent','child'):
-              for key in receipt[role]:
-                  for mode in ('wrong','missing'):
-                      row=copy.deepcopy(receipt)
-                      if mode=='wrong': row[role][key]=999
-                      else: del row[role][key]
-                      assert not grade(row)
-                      n+=1
-          for key in keys:
-              row=copy.deepcopy(receipt);row['witness'][key]=False;assert not grade(row);n+=1
-          print('PFC06_STANDARD_GATE_FIXTURES_PASS',n)
-          from itertools import product
-          ids=((),(11,),(22,),(11,22),(22,11),(11,11),(33,),(11,33),(11,22,33))
-          wants=(set(),{11},{22},{11,22},{33},{11,33})
-          m=0
-          for a,b,c in product(range(4),repeat=3):
-              for p in ids:
-                  for q in wants:
-                      answer=(a==b==c==len(p)==len(q)<=2 and len(set(p))==len(p) and set(p)==q)
-                      assert exact_job_inventory(a,b,c,p,q) is answer
-                      m+=1
-          for row in ((True,1,1,(11,),{11}),(1,1,True,(11,),{11}),(1,1,1,(True,),{11}),(1,1,1,[11],{11}),(1,1,1,(11,),[11]),(1,1,1,(0,),{0})):
-              assert not exact_job_inventory(*row)
-              m+=1
-          print('PFC06_STANDARD_INVENTORY_FIXTURES_PASS',m)
+          Write-Output 'PDP_HOST_SOURCE_PASS 20'
+          $code=@'
+          import hashlib,json,pathlib,sys,urllib.request,urllib.parse,zipfile,re
+          root,src,rp=map(pathlib.Path,sys.argv[1:])
+          req=json.loads(rp.read_text(encoding='utf-8'))
+          lock=(src/'backend/locks/windows-x64-cp311-source-test.txt').read_text(encoding='utf-8')
+          assert len(req['wheels'])==18 and sys.version_info[:3]==(3,11,9)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): raise RuntimeError('UNEXPECTED_REDIRECT')
+          opener=urllib.request.build_opener(NoRedirect())
+          wh=root/'wheels';wh.mkdir()
+          count=0; total=0; lines=[]
+          for row in req['wheels']:
+              name,ver,sha=row['name'],row['version'],row['sha256']
+              line=f'{name}=={ver} --hash=sha256:{sha}'
+              assert line in lock.splitlines()
+              url=urllib.parse.urlparse(row['url'])
+              assert url.scheme=='https' and url.netloc=='files.pythonhosted.org' and url.path.endswith('/'+row['filename'])
+              assert re.fullmatch(r'[a-zA-Z0-9_.+-]+\.whl',row['filename']) and 0<row['bytes']<40*1024*1024
+              target=wh/row['filename']
+              h=hashlib.sha256();n=0
+              with opener.open(row['url'],timeout=30) as response,target.open('xb') as out:
+                  while chunk:=response.read(1024*1024):
+                      n+=len(chunk); assert n<=row['bytes'];h.update(chunk);out.write(chunk)
+              assert n==row['bytes'] and h.hexdigest()==sha
+              with zipfile.ZipFile(target) as z:
+                  members=z.namelist()
+                  assert len(members)==len(set(m.casefold() for m in members))
+                  assert all(not m.startswith(('/','\\')) and '..' not in pathlib.PurePosixPath(m).parts and '\\' not in m for m in members)
+                  assert any(m.lower().endswith(('/metadata','/wheel')) for m in members)
+                  assert any(re.search(r'(?i)(license|licence|copying|notice)',m) for m in members)
+              lines.append(line); count+=1;total+=n
+          (root/'subset.txt').write_text('\n'.join(lines)+'\n',encoding='ascii')
+          print('PDP_EXACT_WHEELS',count,total,flush=True)
           '@
-          & $python -I -B -c $preflight $dir
-          if($LASTEXITCODE -ne 0){throw 'PRE_ARM_SOURCE_OR_GATE'}
-          Write-Output 'PFC06_STANDARD_HOST_SOURCE_ADMISSION_PASS'
-          $env:PFC06_ARMED='PFC06-STANDARD-ACCOUNT-CORR-01'
-          try {
-            & $python -I -B (Join-Path $dir 'standard_account_primitive.py') --controller
-            $code=$LASTEXITCODE
-          } finally {
-            Remove-Item Env:PFC06_ARMED -ErrorAction SilentlyContinue
-          }
-          if($code -ne 0){throw 'STANDARD_PRIMITIVE_BLOCKED'}
-          Write-Output 'PFC06_STANDARD_OPERATION_TERMINAL_PASS'
+          & $python -I -B -c $code $root $src (Join-Path $ctl $rp)
+          if($LASTEXITCODE -ne 0){throw 'WHEEL_ADMISSION'}
+          $venv=Join-Path $root 'venv'
+          & $python -I -B -m venv $venv
+          if($LASTEXITCODE -ne 0){throw 'VENV'}
+          $py=Join-Path $venv 'Scripts/python.exe'
+          & $py -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-cache-dir --only-binary=:all: --require-hashes --no-deps --find-links (Join-Path $root 'wheels') -r (Join-Path $root 'subset.txt')
+          if($LASTEXITCODE -ne 0){throw 'LOCKED_INSTALL'}
+          & $py -I -B -m pip --isolated check
+          if($LASTEXITCODE -ne 0){throw 'DEPENDENCY_CLOSURE'}
+          $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+          $env:PYTHONDONTWRITEBYTECODE='1'
+          $env:PILOTODIN_HOME=Join-Path $root 'collection'
+          $env:TEMP=Join-Path $root 'temp'
+          $env:TMP=$env:TEMP
+          New-Item -ItemType Directory -Path $env:TEMP | Out-Null
+          Set-Location $src
+          & $py -B -m pytest -q -p no:cacheprovider --tb=short tests/test_cf04_quality_commit_transaction.py tests/test_workspace_boundary.py -k 'not real_dataset'
+          if($LASTEXITCODE -ne 0){throw 'FOCUSED_PROTECTION_FAILURE'}
+          Write-Output 'PDP_FOCUSED_SOURCE_PASS'
+          $journey=@'
+          import hashlib,os,pathlib,sys
+          root=pathlib.Path(sys.argv[1]); src=root/'external-original.csv'
+          raw=('CustomerID,Region,Revenue\n'+''.join(f'{i:04d},{" Gauteng " if i<3 else "Gauteng"},{i+1}\n' for i in range(36))).encode()
+          with src.open('xb') as out: out.write(raw)
+          def stamp(p):
+              s=p.stat()
+              return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(p.read_bytes()).hexdigest()
+          before=stamp(src)
+          from backend.workspace_boundary import hold_process_workspace
+          home=hold_process_workspace(str(root/'journey'))
+          os.environ['PILOTODIN_HOME']=str(home)
+          from backend import storage,quality,quality_approvals as approvals,dataset_publication,data_exports
+          storage.init();quality._init_tables();approvals._init_tables()
+          with src.open('rb') as f: pid,_=dataset_publication.publish(src.name,'.csv',f.read())
+          managed=pathlib.Path(storage.get_project(pid)['dataset_path'])
+          assert not os.path.samefile(src,managed) and managed.read_bytes()==raw
+          managed_before=stamp(managed)
+          target=next(x for x in quality.snapshot(pid)['issues'] if x['kind']=='whitespace' and x['column']=='Region')
+          receipt=approvals.prepare(pid,approvals.ProposalRequest(operation='approve',expected_version=0,issue_id=target['id']))
+          result=approvals.commit(pid,approvals.ApprovalCommit(proposal_id=receipt['proposal_id'],proposal_hash=receipt['proposal_hash']))
+          assert result['version']==1
+          frame,version=quality.current_data(pid)
+          assert version==1 and all(x==x.strip() for x in frame['Region'])
+          assert stamp(src)==before and stamp(managed)==managed_before
+          print('PDP_INDEPENDENT_ORIGINAL_COPY_VERSION_PASS',flush=True)
+          '@
+          & $py -B -c $journey $root
+          if($LASTEXITCODE -ne 0){throw 'ORIGINAL_COPY_JOURNEY'}
+          Write-Output 'PDP_SOURCE_TERMINAL_PASS'
