@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-79",
-  "before": "03f591effe1aa56e2acdcc93b41a597f2715d3fe",
-  "candidate": "c37205feb57ce7d92dccbf00a35587a4362487c9",
-  "tree": "86cce620282a81a522be08fe59c050e11ee19938",
+  "operation": "P4-D1-RAPID-WINDOWS-80",
+  "before": "86cea69a6e51898771965b9cc9b51597359198c4",
+  "candidate": "2a3181b077657e2083b4eb7fc1f526035c81cd69",
+  "tree": "e311d5836a361b3028ed559d2847693bae9b2e17",
   "pins": {
-    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "8f58a2e652d941560bc1e7753409b2ed3fc4878a",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3dae36cc6bf0d19978a75131a40ac090b07a83a8",
     "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
     "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
     "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
@@ -17,7 +17,7 @@
     "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
     "qa/p4_production_kit/rapid_windows_binding.py": "a31b121a4cde24c9aa25523b1c55f4662bc28102",
     "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
-    "qa/p4_production_kit/engine_handoff.py": "f9e5120f893fdf89cb170edd7973af1231f104d2",
+    "qa/p4_production_kit/engine_handoff.py": "b84ed764d384aafc71298fc97b95dffa6f6dac33",
     "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/publisher_integrity.RECONCILED.json": "0f18cc38d362bd8fd178a595d8b883ee5ae9dd12",
@@ -35,9 +35,11 @@
   },
   "source_pins": {
     "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
-    "desktop/verify_packaged_engine.py": "dcf0304b0c23196861799023b8970a2023bd7c30"
+    "desktop/verify_packaged_engine.py": "dcf0304b0c23196861799023b8970a2023bd7c30",
+    "backend/analytics.py": "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
+    "tests/test_correlation_matrix.py": "26771ac507694ecdead3c8b8806314e48ce38357"
   },
-  "scope": "One bounded AGME diagnostic for operation78 unknown functional timeout: 6 focused stdlib fixtures before expensive work; unchanged private corrected engine recipe, actual 13-stage witness, unchanged timeout/auth/isolation/analytics/cleanup checks, preserve primary failure; actual existing private engine only, no training/inference, production rights/promotion, installer, full desktop, cache or transfer. No compatible retained binary. No speculative product fix.",
+  "scope": "First AGME causal correction of operation79 isolated Spearman timeout: pairwise float64 average-tie rank Pearson, preserve all API/rounding/exclusion/pair count rules and Pearson path; five exact locked source fixtures before freeze and existing diagnostic fixtures, actual frozen six-row analytics and unchanged 15s request bound. Private corrected engine only, no inference, training, full desktop, installer, redistribution, production promotion, cache or output transfer; no retained compatible binary.",
   "timeout_minutes": 35,
-  "mode": "private-smoke-stage-diagnostic"
+  "mode": "private-spearman-causal-correction"
 }

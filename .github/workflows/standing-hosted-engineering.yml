@@ -1,4 +1,4 @@
-name: RAPID bounded private smoke diagnostic
+name: RAPID Spearman causal correction
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '03f591effe1aa56e2acdcc93b41a597f2715d3fe' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): bounded smoke diagnostic operation 79') && github.run_attempt == 1 }}
+          github.event.before == '86cea69a6e51898771965b9cc9b51597359198c4' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): Spearman causal correction operation 80') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
-      - name: Verify diagnostic fixtures then observe actual engine stages
+      - name: Verify rank parity and actual corrected frozen engine
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'private-smoke-stage-diagnostic' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-79' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'private-spearman-causal-correction' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-80' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -58,7 +58,7 @@ jobs:
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
           if(@($request.pins.PSObject.Properties).Count -ne 27){throw 'PIN_COUNT'}
-          if(@($request.source_pins.PSObject.Properties).Count -ne 2){throw 'SOURCE_PIN_COUNT'}
+          if(@($request.source_pins.PSObject.Properties).Count -ne 4){throw 'SOURCE_PIN_COUNT'}
           $source='backend/dataset_publication.py'
           $expected=$request.source_pins.PSObject.Properties[$source].Value
           if($expected -cne '7e7b431af7f8d6e40e64c935bc44a9ecb95b997c'){throw 'SOURCE_PIN_SCOPE'}
@@ -69,6 +69,14 @@ jobs:
           if($expected -cne 'dcf0304b0c23196861799023b8970a2023bd7c30'){throw 'SMOKE_PIN_SCOPE'}
           $actual=& $git -C $candidate hash-object --no-filters -- $source
           if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SMOKE_PIN_MISMATCH'}
+          foreach($row in @(@{path='backend/analytics.py';sha='c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea'},@{path='tests/test_correlation_matrix.py';sha='26771ac507694ecdead3c8b8806314e48ce38357'})){
+            $expected=$request.source_pins.PSObject.Properties[$row.path].Value
+            if($expected -cne $row.sha){throw 'SPEARMAN_SOURCE_PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $row.path
+            if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SPEARMAN_SOURCE_PIN_MISMATCH'}
+            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $row.path)
+            if($LASTEXITCODE -ne 0){throw 'SPEARMAN_SOURCE_SYNTAX'}
+          }
           $kit=Join-Path $candidate 'qa/p4_production_kit'
           foreach($item in $request.pins.PSObject.Properties){
             if($item.Name.EndsWith('.py')){
@@ -129,6 +137,7 @@ jobs:
           adapter=PYTHON_ADAPTER.replace("module.build_for_assembly()","module.build_for_assembly(private_system_runtime=True)")
           require(adapter!=PYTHON_ADAPTER,"PRIVATE_ADAPTER_BINDING")
           binding.run([sys.executable,"-I","-B","-c",adapter,root/"qa/hosted-engineering/pillow-corrected","assembly_engine",work],cwd=root,seconds=1860,native=True)
+          require(binding.seq == 3,"ENGINE_COMMAND_SEQUENCE")
           receipt=json.loads(checked_output(work,"assembly-component-receipt.json").read_text(encoding="utf-8"))
           observed=verify_engine(work,receipt)
           rights=receipt["rights"]
