@@ -1,4 +1,4 @@
-name: PDP core HTTP refusals without PDF
+name: PDP owned POD1 lifecycle source witness
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,13 +12,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'bf06146b999af544aa314729c62d27d63c34c567' && github.event.after == github.sha &&
+          github.event.before == '67633ec0b4dfdd6d69154275a9b6e88c2be3a235' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): core HTTP truststore closure correction 02') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): owned POD1 lifecycle source witness 01') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Exact core HTTP and reporting separation
+      - name: Exact owned POD1 process lifecycle
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -49,24 +49,24 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '846300e30e37c10f76754818ee37a70dad176b0f'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne 'e792d9e49b4528db366d9a8a2e0b5330fb1d9f40'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-HTTP-02' -or $req.before -cne 'bf06146b999af544aa314729c62d27d63c34c567' -or $req.candidate -cne 'e1350382e35931e86b4c3ab151e2841808d1b7fe' -or $req.tree -cne '9e9b76dbe808819308f7cf99308f3b431333e82c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-LIFECYCLE-01' -or $req.before -cne '67633ec0b4dfdd6d69154275a9b6e88c2be3a235' -or $req.candidate -cne '33411f70f64433cf7902f543070b1d0bf971e57b' -or $req.tree -cne 'a97c39dded283ac77e3577f85c035b2fd43b882c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
-          if(@($req.pins.PSObject.Properties).Count -ne 27){throw 'PIN_COUNT'}
+          if(@($req.pins.PSObject.Properties).Count -ne 37){throw 'PIN_COUNT'}
           foreach($p in $req.pins.PSObject.Properties){
             if($p.Name -cnotmatch '^(backend|tests|qa|frontend)/[a-zA-Z0-9_./-]+$' -or $p.Name -match '\.\.' -or $p.Value -cnotmatch '^[a-f0-9]{40}$' -or (& $git -C $src hash-object --no-filters -- $p.Name) -cne $p.Value){throw 'PIN_MISMATCH'}
           }
-          Write-Output 'PDP_HTTP_HOST_SOURCE_PASS 27'
+          Write-Output 'PDP_LIFECYCLE_HOST_SOURCE_PASS 37'
           if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
           $code=@'
           import hashlib,json,pathlib,sys,urllib.request,urllib.parse,zipfile,re
           root,src,rp=map(pathlib.Path,sys.argv[1:])
           req=json.loads(rp.read_text(encoding='utf-8'))
           lock=(src/'backend/locks/windows-x64-cp311-source-test.txt').read_text(encoding='utf-8')
-          assert len(req['wheels'])==38 and sys.version_info[:3]==(3,11,9)
+          assert len(req['wheels'])==45 and sys.version_info[:3]==(3,11,9)
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self,*args,**kwargs): raise RuntimeError('UNEXPECTED_REDIRECT')
           opener=urllib.request.build_opener(NoRedirect())
@@ -74,7 +74,7 @@ jobs:
           count=0; total=0; lines=[]
           for row in req['wheels']:
               name,ver,sha=row['name'],row['version'],row['sha256']
-              line=f'{name}=={ver} --hash=sha256:{sha}'
+              line=f"{row.get('lock_name',name)}=={ver} --hash=sha256:{sha}"
               assert line in lock.splitlines()
               url=urllib.parse.urlparse(row['url'])
               assert url.scheme=='https' and url.netloc=='files.pythonhosted.org' and url.path.endswith('/'+row['filename'])
@@ -122,51 +122,6 @@ jobs:
           Set-Location $src
           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
           if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 1GB){throw 'SCRATCH_CAPACITY'}
-          $journey=@'
-          import hashlib,os,pathlib,sys,importlib.util
-          root=pathlib.Path(sys.argv[1])
-          from backend.workspace_boundary import hold_process_workspace,configure_process_scratch
-          home=hold_process_workspace(str(root/'report-separation'))
-          os.environ['PILOTODIN_HOME']=str(home)
-          configure_process_scratch(home)
-          assert importlib.util.find_spec('reportlab') is None and importlib.util.find_spec('PIL') is None
-          from backend import main,storage,quality
-          from tests.fixture_http import fixture_client
-          assert 'reportlab' not in sys.modules and 'PIL' not in sys.modules
-          print('PDP_MAIN_IMPORT_WITHOUT_PDF_PASS',flush=True)
-          raw=('OrderID,Region,Revenue,Optional\n'+''.join(f'{i:04d},{"North" if i<=12 else "north"},{20+i},{"" if i in (2,5,9) else "yes"}\n' for i in range(1,25))).encode()
-          external=root/'synthetic-source.csv'
-          with external.open('xb') as out:out.write(raw)
-          def stamp(p):
-              s=p.stat()
-              return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(p.read_bytes()).hexdigest()
-          before=stamp(external)
-          assert before[1]!=0
-          with fixture_client(main.app) as client:
-              response=client.post('/api/projects',files={'file':('synthetic.csv',external.read_bytes(),'text/csv')})
-              assert response.status_code==201,response.text
-              pid=response.json()['id']
-              managed=pathlib.Path(storage.get_project(pid)['dataset_path'])
-              original=stamp(managed)
-              assert original[1]!=0 and not os.path.samefile(managed,external) and managed.read_bytes()==raw
-              audit=client.post(f'/api/projects/{pid}/report-quality',json={'expected_version':0})
-              assert audit.status_code==201,audit.text
-              response=client.post(f'/api/projects/{pid}/reports',json={'title':'Basic verified quality report','narrative':'Human review of verified aggregate evidence.','evidence_ids':[audit.json()['id']]})
-              assert response.status_code==201,response.text
-              saved=response.json()
-              html=client.get(f"/api/reports/{saved['id']}/export/html")
-              assert html.status_code==200 and html.content[:15].lower()==b'<!doctype html>' and 'Basic verified quality report' in html.text and '24' in html.text
-              pdf=client.get(f"/api/reports/{saved['id']}/export/pdf")
-              assert pdf.status_code==503 and pdf.json()=={'detail':'PDF renderer unavailable'},pdf.text
-              assert client.get('/api/health').status_code==200
-              again=client.get(f"/api/reports/{saved['id']}")
-              assert again.status_code==200 and again.json()['revision']==saved['revision']
-              assert quality.current_version(pid)==0
-              assert stamp(external)==before and stamp(managed)==original
-          print('PDP_HTML_REPORT_AND_PDF_UNAVAILABLE_ISOLATION_PASS',flush=True)
-          '@
-          & $py -B -c $journey $root
-          if($LASTEXITCODE -ne 0){throw 'CORE_HTTP_IMPORT_OR_REPORT_SEPARATION'}
-          & $py -B -m pytest -q -x tests/test_workspace_boundary.py::WorkspaceBoundaryTests::test_owned_upload_rejects_existing_destination_and_preserves_bytes tests/test_workspace_boundary.py::WorkspaceBoundaryTests::test_owned_scratch_configuration_and_replacement_refusal tests/test_workspace_boundary.py::WorkspaceBoundaryTests::test_owned_publication_crash_recovery_after_lease_release
-          if($LASTEXITCODE -ne 0){throw 'HTTP_REFUSAL_OR_RECOVERY'}
-          Write-Output 'PDP_CORE_HTTP_TERMINAL_PASS'
+          & $py -B -m pytest -q -s -x tests/test_desktop_runner_process_smoke.py::test_owned_pod1_close_reopen_original_preservation
+          if($LASTEXITCODE -ne 0){throw 'OWNED_POD1_LIFECYCLE'}
+          Write-Output 'PDP_OWNED_LIFECYCLE_TERMINAL_PASS'
