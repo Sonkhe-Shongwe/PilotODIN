@@ -219,7 +219,33 @@ def analysis_roots(source):
             roots.append((role,Path(value)))
     return roots
 
-def capture_analysis_origins(analysis,observed,roots):
+def source_member_evidence(evidence, asset_index, data_index, notice_packages):
+    """Bind only an exact installed wheel member path and source-byte hash.
+    This is supporting provenance/notice evidence, never a rights decision.
+    """
+    if evidence["status"]!="SOURCE_HASHED":
+        return {"status":"SOURCE_NOT_HASHED"}
+    if evidence["root_role"]!="environment":
+        return {"status":"NON_WHEEL_ROOT"}
+    parts=evidence["relative_path"].split("/")
+    if len(parts)<3 or [x.casefold() for x in parts[:2]]!=["lib","site-packages"]:
+        return {"status":"NOT_INSTALLED_WHEEL_MEMBER"}
+    member="/".join(parts[2:])
+    sha=evidence["sha256"]
+    if PurePosixPath(member).suffix.lower() in NATIVE|FONT:
+        matches=[p for p in asset_index.get(sha,[]) if p.partition("/")[2]==member]
+    else:
+        matches=data_index.get(sha,{}).get("paths",{}).get(member,[])
+    matches=sorted(set(matches))
+    if len(matches)!=1:
+        return {"status":"AMBIGUOUS_LOCKED_MEMBER" if matches else "NO_EXACT_LOCKED_MEMBER",
+                "candidate_count":len(matches)}
+    package,_,member=matches[0].partition("/")
+    return {"status":"EXACT_LOCKED_WHEEL_MEMBER","package":package,"member":member,
+            "notice_status":"CAPTURED" if package in notice_packages else "NOT_CAPTURED"}
+
+
+def capture_analysis_origins(analysis,observed,roots,asset_index=None,data_index=None,notice_packages=()):
     identity=file_info(analysis,"analysis-toc",32*1024**2)
     body=analysis.read_bytes()
     need(info(body)==identity,"ANALYSIS_TOC_DRIFT")
@@ -229,14 +255,16 @@ def capture_analysis_origins(analysis,observed,roots):
     def source_evidence(source):
         nonlocal budget
         p=Path(source)
-        if not p.is_absolute() or p.is_symlink():
-            return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS"}
+        if not p.is_absolute():
+            return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS","reason":"NONABSOLUTE"}
+        if p.is_symlink():
+            return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS","reason":"LEAF_ALIAS"}
         try:
             target=p.resolve(strict=True)
             role,relative=next(((r,target.relative_to(root).as_posix())
                 for r,root in resolved if target.is_relative_to(root)),(None,None))
             if role is None:
-                return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS"}
+                return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS","reason":"RESOLVED_OUTSIDE_ADMITTED_ROOT"}
             if target not in cache:
                 st=target.stat()
                 if not stat.S_ISREG(st.st_mode):
@@ -255,7 +283,8 @@ def capture_analysis_origins(analysis,observed,roots):
             return {**out,"status":"NO_EXACT_ANALYSIS_DESTINATION" if not choices else "AMBIGUOUS_ANALYSIS_DESTINATION"}
         source,kind=next(iter(choices))
         evidence=source_evidence(source)
-        out.update({"analysis_type":kind,"source":evidence,"status":evidence["status"]})
+        out.update({"analysis_type":kind,"source":evidence,"status":evidence["status"],
+                    "source_member":source_member_evidence(evidence,asset_index or {},data_index or {},notice_packages)})
         if evidence["status"]=="SOURCE_HASHED":
             out["status"]=("COMPILED_SOURCE_REFERENCE_ONLY" if frozen is None else
                 ("EXACT_SOURCE_BYTES" if frozen=={k:evidence[k] for k in ("bytes","sha256")}
@@ -269,8 +298,20 @@ def capture_analysis_origins(analysis,observed,roots):
         for row in rows:
             key=row["status"];result[key]=result.get(key,0)+1
         return result
+    def supporting_counts(rows,key):
+        result={}
+        for row in rows:
+            item=row.get(key,{})
+            label=item.get("reason") if key=="source" else item.get("status")
+            if label is not None:
+                result[label]=result.get(label,0)+1
+        return result
     return {"analysis_toc":identity,"residual":residual,"modules":modules,
             "residual_counts":counts(residual),"module_counts":counts(modules),
+            "residual_member_counts":supporting_counts(residual,"source_member"),
+            "module_member_counts":supporting_counts(modules,"source_member"),
+            "residual_refusal_reasons":supporting_counts(residual,"source"),
+            "module_refusal_reasons":supporting_counts(modules,"source"),
             "source_files_hashed":len(cache),"source_bytes_hashed":budget,
             "redistribution_admitted":False}
 
@@ -315,8 +356,50 @@ def analysis_origin_fixture():
             raise ValueError("ANALYSIS_CODE_NOT_REFUSED")
     print("FROZEN_ANALYSIS_ORIGIN_FIXTURE_PASS",flush=True)
 
+
+def source_member_fixture():
+    with tempfile.TemporaryDirectory() as folder:
+        root=Path(folder).resolve(); env=root/"env"; installed=env/"Lib/site-packages/pkg"
+        installed.mkdir(parents=True)
+        py=installed/"demo.py"; py.write_bytes(b"source")
+        dll=installed/"native.dll"; dll.write_bytes(b"binary")
+        outside=root/"outside.py"; outside.write_bytes(b"other")
+        toc=root/"Analysis-00.toc"
+        toc.write_text(repr(([],[
+            ("pkg.demo",str(py),"PYMODULE"),("native.dll",str(dll),"BINARY"),
+            ("outside",str(outside),"PYMODULE"),("relative","pkg/demo.py","PYMODULE")
+        ])),encoding="utf-8")
+        asset={"path":"native.dll","classification":"UNATTRIBUTED",**info(b"binary")}
+        observed={"assets":[asset],"pyz_modules":["pkg.demo","outside","relative"]}
+        native={digest(b"binary"):["package/pkg/native.dll"]}
+        data={digest(b"source"):{"paths":{"pkg/demo.py":["package/pkg/demo.py"]}}}
+        report=capture_analysis_origins(toc,observed,[("environment",env)],native,data,{"package"})
+        need(report["residual"][0]["source_member"]=={"status":"EXACT_LOCKED_WHEEL_MEMBER",
+             "package":"package","member":"pkg/native.dll","notice_status":"CAPTURED"},"MEMBER_NATIVE")
+        module=report["modules"][0]
+        need(module["status"]=="COMPILED_SOURCE_REFERENCE_ONLY" and
+             module["source_member"]["status"]=="EXACT_LOCKED_WHEEL_MEMBER","MEMBER_COMPILED")
+        need(report["module_refusal_reasons"]=={"RESOLVED_OUTSIDE_ADMITTED_ROOT":1,"NONABSOLUTE":1},
+             "MEMBER_REFUSALS")
+        need(report["module_member_counts"]=={"EXACT_LOCKED_WHEEL_MEMBER":1,"SOURCE_NOT_HASHED":2},
+             "MEMBER_COUNTS")
+        source=module["source"]
+        need(source_member_evidence(source,native,data,set())["notice_status"]=="NOT_CAPTURED","MEMBER_NOTICE_MISSING")
+        need(source_member_evidence(source,native,{},set())["status"]=="NO_EXACT_LOCKED_MEMBER","MEMBER_NO_HASH")
+        wrong={digest(b"source"):{"paths":{"pkg/Demo.py":["package/pkg/Demo.py"]}}}
+        need(source_member_evidence(source,native,wrong,set())["status"]=="NO_EXACT_LOCKED_MEMBER","MEMBER_NO_CASE_GUESS")
+        ambiguous={digest(b"source"):{"paths":{"pkg/demo.py":["package/pkg/demo.py","other/pkg/demo.py"]}}}
+        need(source_member_evidence(source,native,ambiguous,set())["status"]=="AMBIGUOUS_LOCKED_MEMBER","MEMBER_AMBIGUITY")
+        need(source_member_evidence({**source,"root_role":"managed_python"},native,data,set())["status"]=="NON_WHEEL_ROOT",
+             "MEMBER_ROOT")
+        need(source_member_evidence({**source,"relative_path":"Scripts/demo.py"},native,data,set())["status"]=="NOT_INSTALLED_WHEEL_MEMBER",
+             "MEMBER_PATH")
+        need(str(root) not in json.dumps(report) and report["redistribution_admitted"] is False,"MEMBER_SCOPE")
+    print("FROZEN_SOURCE_MEMBER_FIXTURE_PASS",flush=True)
+
 def self_test():
     analysis_origin_fixture()
+    source_member_fixture()
     class Reader:
         toc={"example.dll":(0,3,3,0,"b"),"fonts/demo.ttf":(3,4,4,0,"x"),"PYZ.pyz":(7,1,1,0,"z")}
         def extract(self,name):
@@ -513,7 +596,8 @@ def capture(engine, archives, pillow, receipt_path, out, analysis=None, source=N
         notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
     reader=CArchiveReader(str(engine))
     observed=inspect(reader,index,host_index,data_index)
-    origin=(capture_analysis_origins(analysis,observed,analysis_roots(source))
+    origin=(capture_analysis_origins(analysis,observed,analysis_roots(source),index,data_index,
+                                     {n["package"] for n in notices})
             if analysis is not None and source is not None else None)
     need(file_info(engine,"engine")==before,"ENGINE_DRIFT")
     report={"engine":before,"contents":observed,"notices":notices,
