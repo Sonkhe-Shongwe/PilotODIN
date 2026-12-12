@@ -1,18 +1,29 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-59",
-  "before": "64631e9d13470d3cbc0791b73d09d7f0b0ec9d45",
+  "operation": "P4-D1-RAPID-WINDOWS-60",
+  "before": "63f27614661a1002486d923706cc771e9cc3824a",
   "candidate": "fe2feeb49821cbae2ed3536be210c4918f1c7646",
   "tree": "eac3f1af10d621730ff30e745f8958061ff9e75b",
   "pins": {
-    "qa/p4_production_kit/frozen_content_receipt.py": "c2bbe0c4847940e472f3504953d96047f69e36e2",
+    "qa/p4_production_kit/rapid_windows_binding.py": "9d76cb0df15d6c16a27630c9c781f9159b6424f8",
+    "qa/p4_production_kit/assembly_controller.py": "6cd3ca93d9b8bfa9c65b9367534bcdc690bf71cc",
+    "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
+    "qa/p4_production_kit/assembly_runtime.ps1": "6f238772c0003b3d051c2a9328db83cfa381a6de",
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "3f50ba48eacb2e26f6e90400384953bf9921a9ca",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
     "qa/p4_production_kit/engine_handoff.py": "3fe78476146d2e503ff862b752a8d162e3961565",
-    "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
+    "qa/p4_production_kit/frozen_content_receipt.py": "c2bbe0c4847940e472f3504953d96047f69e36e2",
     "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
+    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "62c22a7775f4ef8b415919b0078a82614ddebc91",
+    "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555"
   },
-  "scope": "Causal managed python3.exe alias exclusion retest; same focused publisher and synthetic freezer admission. No product freeze/launch, actual Pillow, model, cache, transfer or formal credit.",
-  "timeout_minutes": 10,
-  "mode": "focused-content-admission",
-  "probe_blob": "2f13271596c6aa197dd9c8a8c47be0b774926465"
+  "scope": "Same-job integrated production-profile build, current frozen engine CArchive asset inventory and private notice copies, existing engine authentication smoke, ordinary native file picker and synthetic import/read-only Quality/close/reopen, exact-path settlement observation; no model inference, installer, cache, output transfer or formal acceptance.",
+  "timeout_minutes": 240,
+  "mode": "integrated-content-journey"
 }
