@@ -67,7 +67,53 @@ def add_notice(out, package, path, data):
     write_new(out/name,data)
     return {"package":package,"source_path":path,"file":name,**info(data)}
 
-def read_wheel(path, expected, rows, out, asset_index, notices, package):
+# Data files can be frozen under CArchive type b as well as native assets.
+# A byte match establishes possible origin, not a redistribution licence.
+# Keep legacy native/font matching separate and cap all additional reads.
+MAX_ADDITIONAL_INDEX_BYTES=1024*1024**2
+MAX_ADDITIONAL_INDEX_ENTRIES=100000
+
+def index_wheel_data(z, names, package, data_index, scan_budget):
+    for n,e in sorted(names.items()):
+        if e.is_dir() or PurePosixPath(n).suffix.lower() in NATIVE|FONT:
+            continue
+        mode=(e.external_attr >> 16) & 0xffff
+        if stat.S_IFMT(mode) not in (0, stat.S_IFREG):
+            scan_budget["excluded_nonregular"]+=1
+            continue
+        if e.file_size==0:
+            # Empty content cannot distinguish provenance.
+            scan_budget["excluded_empty"]+=1
+            continue
+        if e.file_size>128*1024**2:
+            scan_budget["excluded_large"]+=1
+            continue
+        need(scan_budget["entries"]<MAX_ADDITIONAL_INDEX_ENTRIES and
+             scan_budget["bytes"]+e.file_size<=MAX_ADDITIONAL_INDEX_BYTES,
+             "WHEEL_DATA_INDEX_BUDGET")
+        h=hashlib.sha256(); total=0
+        with z.open(e) as stream:
+            while True:
+                chunk=stream.read(1024*1024)
+                if not chunk: break
+                total+=len(chunk)
+                need(total<=e.file_size,"WHEEL_DATA_SIZE")
+                h.update(chunk)
+        need(total==e.file_size,"WHEEL_DATA_SIZE")
+        scan_budget["entries"]+=1
+        scan_budget["bytes"]+=total
+        key=h.hexdigest()
+        # Keep bounded candidate examples, but count all matches.
+        row=data_index.setdefault(key,{"count":0,"examples":[]})
+        row["count"]+=1
+        if len(row["examples"])<8:
+            row["examples"].append(package+"/"+n)
+
+def new_scan_budget():
+    return {"entries":0,"bytes":0,"excluded_nonregular":0,
+            "excluded_empty":0,"excluded_large":0}
+
+def read_wheel(path, expected, rows, out, asset_index, notices, package, data_index=None, scan_budget=None):
     need(file_info(path,"wheel-"+package)==expected,"WHEEL_IDENTITY:"+package)
     with zipfile.ZipFile(path) as z:
         entries=z.infolist()
@@ -85,8 +131,11 @@ def read_wheel(path, expected, rows, out, asset_index, notices, package):
                 need(e.file_size<=128*1024**2,"WHEEL_ASSET_BOUND")
                 data=z.read(e)
                 asset_index.setdefault(digest(data),[]).append(package+"/"+n)
+        if data_index is not None:
+            need(scan_budget is not None,"WHEEL_DATA_BUDGET_MISSING")
+            index_wheel_data(z,names,package,data_index,scan_budget)
 
-def inspect(reader, asset_index, host_index):
+def inspect(reader, asset_index, host_index, data_index=None):
     toc=[]; assets=[]; module_count=0; seen=set()
     need(0<len(reader.toc)<=30000,"CARCHIVE_BOUND")
     for raw,entry in sorted(reader.toc.items()):
@@ -108,6 +157,13 @@ def inspect(reader, asset_index, host_index):
             row["wheel_matches"]=asset_index.get(row["sha256"],[])
             row["host_matches"]=host_index.get(row["sha256"],[])
             row["classification"]="WHEEL_MATCH" if row["wheel_matches"] else ("HOST_MATCH" if row["host_matches"] else "UNATTRIBUTED")
+            # Additional byte evidence is kept separate from native attribution.
+            # A data match cannot qualify a native asset or an ambiguous origin.
+            match=(data_index or {}).get(row["sha256"],{"count":0,"examples":[]})
+            row["wheel_data_matches"]=match["examples"]
+            row["wheel_data_match_count"]=match["count"]
+            if row["classification"]=="UNATTRIBUTED" and ext not in NATIVE|FONT and match["count"]:
+                row["classification"]="WHEEL_DATA_MATCH" if match["count"]==1 else "WHEEL_DATA_AMBIGUOUS"
             assets.append(row)
     return {"toc":toc,"assets":assets,"pyz_module_count":module_count}
 
@@ -168,7 +224,45 @@ def self_test():
                 need(str(e)=="FILE_SCOPE:host-unexpected.dll:SYMLINK","FIXTURE_OTHER_ALIAS_STRICT")
             else:
                 raise ValueError("FIXTURE_OTHER_ALIAS_NOT_REFUSED")
+    # A synthetic locked wheel with exact data bytes, duplicates, empty data,
+    # and a Unix symlink entry. Never extract or execute wheel members.
+    with tempfile.TemporaryDirectory() as folder:
+        p=Path(folder); wheel=p/"demo.whl"; out=p/"notices"; out.mkdir()
+        with zipfile.ZipFile(wheel,"w") as z:
+            z.writestr("demo/a.json",b"exact-data")
+            z.writestr("demo/b.txt",b"shared-data")
+            z.writestr("demo/c.txt",b"shared-data")
+            z.writestr("demo/empty.txt",b"")
+            z.writestr("demo/example.dll",b"dll")
+            alias=zipfile.ZipInfo("demo/alias.txt")
+            alias.create_system=3; alias.external_attr=(stat.S_IFLNK|0o777)<<16
+            z.writestr(alias,b"target")
+        data={}; native={}; budget=new_scan_budget()
+        read_wheel(wheel,file_info(wheel),[],out,native,[],"demo",data,budget)
+        need(budget=={"entries":3,"bytes":len(b"exact-data")+2*len(b"shared-data"),
+                      "excluded_nonregular":1,"excluded_empty":1,"excluded_large":0},"FIXTURE_DATA_BUDGET")
+        need(data[digest(b"exact-data")]["count"]==1 and data[digest(b"shared-data")]["count"]==2
+             and digest(b"target") not in data and digest(b"") not in data,"FIXTURE_DATA_INDEX")
+        class DataReader:
+            bodies={"a.json":b"exact-data","b.txt":b"shared-data","unknown.txt":b"unknown",
+                    "not-native.dll":b"exact-data","native.dll":b"dll"}
+            toc={n:(0,len(b),len(b),0,"b") for n,b in bodies.items()}
+            def extract(self,name): return self.bodies[name]
+        rows={r["path"]:r for r in inspect(DataReader(),native,{},data)["assets"]}
+        need(rows["a.json"]["classification"]=="WHEEL_DATA_MATCH" and
+             rows["b.txt"]["classification"]=="WHEEL_DATA_AMBIGUOUS" and
+             rows["unknown.txt"]["classification"]=="UNATTRIBUTED" and
+             rows["not-native.dll"]["classification"]=="UNATTRIBUTED" and
+             rows["native.dll"]["classification"]=="WHEEL_MATCH","FIXTURE_DATA_CLASSIFICATION")
+        denied=new_scan_budget(); denied["entries"]=MAX_ADDITIONAL_INDEX_ENTRIES
+        try:
+            read_wheel(wheel,file_info(wheel),[],out,{},[],"demo",{},denied)
+        except ValueError as exc:
+            need(str(exc)=="WHEEL_DATA_INDEX_BUDGET","FIXTURE_DATA_BUDGET_REFUSAL")
+        else:
+            raise ValueError("FIXTURE_DATA_BUDGET_NOT_REFUSED")
     print("FROZEN_CONTENT_FIXTURE_PASS",flush=True)
+    print("FROZEN_DATA_ATTRIBUTION_FIXTURE_PASS",flush=True)
 
 def load_receipt(receipt_path):
     raw=receipt_path.read_bytes()
@@ -219,11 +313,11 @@ def capture(engine, archives, pillow, receipt_path, out):
     before=file_info(engine,"engine")
     prior=load_receipt(receipt_path)
     out.mkdir()
-    index={}; notices=[]
+    index={}; notices=[]; data_index={}; scan_budget=new_scan_budget()
     for row in prior["rows"]:
         p=archives/row["archive"]["path"]
         expected={k:row["archive"][k] for k in ("bytes","sha256")}
-        read_wheel(p,expected,row["notice_files"]+row["additional_notice_candidates"],out,index,notices,row["name"])
+        read_wheel(p,expected,row["notice_files"]+row["additional_notice_candidates"],out,index,notices,row["name"],data_index,scan_budget)
     # Current Pillow wheel is locally produced; bind actual same-job identity.
     p=Path(pillow["path"])
     expected={k:pillow[k] for k in ("bytes","sha256")}
@@ -233,26 +327,30 @@ def capture(engine, archives, pillow, receipt_path, out):
         need(len(names)==1 and z.getinfo(names[0]).file_size<=4*1024**2,"PILLOW_NOTICE")
         b=z.read(names[0]);need(b"===== fribidi =====" in b and b"===== freetype =====" in b,"PILLOW_NATIVE_NOTICES")
         rows=[{"path":names[0],**info(b)}]
-    read_wheel(p,expected,rows,out,index,notices,"pillow")
+    read_wheel(p,expected,rows,out,index,notices,"pillow",data_index,scan_budget)
     excluded_host_aliases=[]
     host_index=host_assets(excluded_host_aliases)
     license_file=Path(sys.base_prefix)/"LICENSE.txt"
     if license_file.is_file():
         notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
     reader=CArchiveReader(str(engine))
-    observed=inspect(reader,index,host_index)
+    observed=inspect(reader,index,host_index,data_index)
     need(file_info(engine,"engine")==before,"ENGINE_DRIFT")
     report={"engine":before,"contents":observed,"notices":notices,
             "scope":"Private same-job QA evidence; conservative wheel notices, actual CArchive asset hashes; no release or redistribution admission",
-            "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"redistribution_admitted":False}
+            "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"data_scan":scan_budget,"redistribution_admitted":False}
     write_new(out/"inventory.json",(json.dumps(report,sort_keys=True,indent=1)+"\n").encode())
     assets=observed["assets"]
     summary={"engine":before,"toc_entries":len(observed["toc"]),"pyz_modules":observed["pyz_module_count"],
              "assets":len(assets),"fonts":sum(PurePosixPath(x["path"]).suffix.lower() in FONT for x in assets),
              "wheel_matches":sum(x["classification"]=="WHEEL_MATCH" for x in assets),
              "host_matches":sum(x["classification"]=="HOST_MATCH" for x in assets),
-             "unattributed":sum(x["classification"]=="UNATTRIBUTED" for x in assets),
-             "unattributed_names":[x["path"] for x in assets if x["classification"]=="UNATTRIBUTED"][:40],
+             "data_matches":sum(x["classification"]=="WHEEL_DATA_MATCH" for x in assets),
+             "data_ambiguous":sum(x["classification"]=="WHEEL_DATA_AMBIGUOUS" for x in assets),
+             "data_scan":scan_budget,
+             "legacy_unattributed":sum(x["classification"] not in ("WHEEL_MATCH","HOST_MATCH") for x in assets),
+             "unattributed":sum(x["classification"] in ("UNATTRIBUTED","WHEEL_DATA_AMBIGUOUS") for x in assets),
+             "unattributed_names":[x["path"] for x in assets if x["classification"] in ("UNATTRIBUTED","WHEEL_DATA_AMBIGUOUS")][:40],
              "notice_files":len(notices),"inventory":file_info(out/"inventory.json","inventory"),
              "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"redistribution_admitted":False}
     print(json.dumps(summary,sort_keys=True),flush=True)
