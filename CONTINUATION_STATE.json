@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-ENDPOINT-METHOD-07",
-    "parent_sha": "c339fa94b81354548655f576749b898428c7d0c3",
-    "previous_snapshot_sha": "c339fa94b81354548655f576749b898428c7d0c3",
-    "state": "ISSUED",
-    "scope": "Focused independent endpoint observer qualification issued; provider run observed; terminal result not reconciled."
+    "parent_sha": "592471651962011d7d8c27a854688489aa3de980",
+    "previous_snapshot_sha": "592471651962011d7d8c27a854688489aa3de980",
+    "state": "RECONCILED",
+    "scope": "Independent endpoint observer seven actual Windows synthetic controls PASS; actual application endpoint capture and uninstrumented native journey pending."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Independent endpoint method qualification pending; actual uninstrumented native input/observation and owned settlement remain outstanding.",
+    "blocker": "Independent endpoint method 7/7 synthetic controls passed; actual pre/post application capture and uninstrumented native input/observation/owned settlement remain unverified. Prior diagnostic marker-based driver incompatible with uninstrumented kit; historical UIA-only failure prevents blind replay.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact independent endpoint method run 49041371350; review actual seven synthetic filesystem controls before native uninstrumented observation integration.",
+    "next_action": "Select evidence-supported uninstrumented ordinary native observation/input route using existing source and native witnesses; integrate actual independent endpoint capture and owned lifecycle within authority before justified full native qualification. No prior host reuse, marker activation in production or report-only rebuild.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
-        "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
+        "blob_sha": "e04a4c3ca8f49110a93fbe50be91974671e194b3",
+        "anchor": "13-december-2026--pdp-064-independent-endpoint-method-synthetic-controls-pass"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "c339fa94b81354548655f576749b898428c7d0c3",
+      "baseline_head": "592471651962011d7d8c27a854688489aa3de980",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Focused independent endpoint observer operation issued, terminal evidence pending. No new credit.",
-      "next_outcome": "Actual independent endpoint observer fixture controls, then qualified native observation and integrated method."
+      "reason": "Independent endpoint observer seven Windows synthetic controls passed; actual uninstrumented native observation/input and actual app endpoint qualification outstanding.",
+      "next_outcome": "Qualified uninstrumented native observation and actual independent endpoint/lifecycle integration."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-ENDPOINT-METHOD-07",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
     "source_sha": "b2e1d9a8390739422513475389a2963e983f21e9",
     "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
@@ -3206,7 +3206,7 @@
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "Actual source/lock/host pins, Python syntax, seven independent generated filesystem controls including distinct byte-identical identities, same-byte replacement, content/time changes and hardlink/alias refusal, tracked source unchanged, provider terminal result. Not actual product endpoint or desktop journey evidence.",
-    "recovery": "Stop on first failure, reconcile evidence; no unchanged replay. Keep prior integrated build and independent settlement limitations. Actual uninstrumented observation/physical input route remains unresolved.",
+    "recovery": "No repeat of qualified synthetic controls solely for reporting. Address material uninstrumented native observation/input gap, then bind actual pre/post source/managed endpoint captures to real qualifying journey. Preserve old native QA approvals and unverified independent settlement.",
     "prior_operation_archive": {
       "commit": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
       "path": "CONTINUATION_STATE.json",
@@ -3223,7 +3223,26 @@
     },
     "activation_sha": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
     "provider_status": "completed",
-    "run_id": 49041371350
+    "run_id": 49041371350,
+    "job_id": 150848335439,
+    "conclusion": "success",
+    "outcome": "INDEPENDENT_ENDPOINT_METHOD_7_SYNTHETIC_CONTROLS_PASS",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "e04a4c3ca8f49110a93fbe50be91974671e194b3",
+      "anchor": "13-december-2026--pdp-064-independent-endpoint-method-synthetic-controls-pass"
+    },
+    "actual": {
+      "host_image": "20261207.389.1",
+      "active_windows_licenses": 1,
+      "synthetic_filesystem_tests_passed": 7,
+      "failed": 0,
+      "actual_app_capture": false,
+      "desktop_launched": false,
+      "tracked_source_unchanged": true,
+      "settlement": "TEST_TEMP_CLEANUP_RETURNED_PROVIDER_TERMINAL_INDEPENDENT_FULL_SETTLEMENT_NOT_ESTABLISHED",
+      "formal_credit": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3446,7 +3465,7 @@
       "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3512,14 +3531,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49041371350,
-      "sha": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
-      "status": "UNKNOWN",
-      "scope": "Fresh standard Windows host, 5-minute bounded synthetic independent endpoint method test only. Existing audit augmented with read-only pre-import and paired original endpoint snapshots, exact synthetic source check, privacy-safe digests and seven actual filesystem controls. No app launch, old restricted fixture, model, build, runtime, owner data, OS/security change, transfer or formal credit."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5799,7 +5811,7 @@
         "sha": "b2e1d9a8390739422513475389a2963e983f21e9",
         "tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
         "parent": "1cfc31c1fa8fee336be98df6bb4179787cc5332c",
-        "scope": "One-path QA-only independent endpoint observer augmentation; exact comparison against f38a604; intermediate preserved by ancestry. Captures distinct external/managed endpoint identities, size, mtime and SHA256 with exact existing synthetic input and bounded read-only SQLite discovery. Seven synthetic method controls prepared, not yet executed. Prior actual 19 integrated ordinary native tests and uninstrumented kit build remain evidence at unchanged product source.",
+        "scope": "One-path QA-only independent endpoint observer augmentation; exact comparison against f38a604; intermediate preserved by ancestry. Captures distinct external/managed endpoint identities, size, mtime and SHA256 with exact existing synthetic input and bounded read-only SQLite discovery. Seven synthetic method controls prepared, not yet executed. Prior actual 19 integrated ordinary native tests and uninstrumented kit build remain evidence at unchanged product source. Actual Windows synthetic observer 7/7 PASS; application capture and journey not exercised.",
         "pins": {
           "qa/p4_production_kit/rapid_quality_audit.py": "0aec1c8876a5205eb291f6ec77914368c82ec0f2"
         },
@@ -5807,6 +5819,11 @@
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
           "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
+        },
+        "endpoint_method_receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "e04a4c3ca8f49110a93fbe50be91974671e194b3",
+          "anchor": "13-december-2026--pdp-064-independent-endpoint-method-synthetic-controls-pass"
         }
       }
     ]
@@ -5888,8 +5905,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "f4f9878b7d7e3bb577a10e6558bfc7c4f13387d9",
-        "anchor": "13-december-2026--pdp-064-corrected-integrated-native-tests-and-private-kit-build-pass"
+        "blob_sha": "e04a4c3ca8f49110a93fbe50be91974671e194b3",
+        "anchor": "13-december-2026--pdp-064-independent-endpoint-method-synthetic-controls-pass"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
