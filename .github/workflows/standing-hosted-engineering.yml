@@ -1,4 +1,4 @@
-name: PDP direct original witness
+name: PDP focused native report refusal
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,13 +12,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '7f1b81ea303eee7db9c8d1934ed1bb341898ffd1' && github.event.after == github.sha &&
+          github.event.before == '4f6b8ec85d192088dcca2c09afc53f805b4d673a' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): direct original witness 02') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): focused native report refusal 01') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Exact locked independent original and working version witness
+      - name: Exact native report boundary tests
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -28,8 +28,7 @@ jobs:
           $licenses=@(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND LicenseStatus=1" | Where-Object {$_.Name -like 'Windows*'})
           if($os.BuildNumber -ne '20348' -or $licenses.Count -lt 1){throw 'HOST_LICENSE'}
           $git='C:\Program Files\Git\cmd\git.exe'
-          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)){throw 'MANAGED_TOOLCHAIN'}
+          if(!(Test-Path -LiteralPath $git -PathType Leaf)){throw 'MANAGED_TOOLCHAIN'}
           $env:GIT_CONFIG_NOSYSTEM='1'
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
@@ -49,107 +48,91 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne 'ac7affcd801168317e7c0b25cfa063db0b75aa21'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '731ef4f9c5b0d293661f233833514acc344eacfe'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-SOURCE-02' -or $req.before -cne '7f1b81ea303eee7db9c8d1934ed1bb341898ffd1' -or $req.candidate -cne '3d586d55c81cd11cd663daee966993a7010176d1' -or $req.tree -cne 'bc758b1803cd5d6351e5327d3e0afe606cf39c3a' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-REPORT-01' -or $req.before -cne '4f6b8ec85d192088dcca2c09afc53f805b4d673a' -or $req.candidate -cne '490c4f39e4a9631aa76a7c4d761b9c147e02ed00' -or $req.tree -cne 'cdcf301b24f67ae6a2cbd1537286b74f2c886450' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
-          if(@($req.pins.PSObject.Properties).Count -ne 22){throw 'PIN_COUNT'}
+          if(@($req.pins.PSObject.Properties).Count -ne 8){throw 'PIN_COUNT'}
           foreach($p in $req.pins.PSObject.Properties){
             if($p.Name -cnotmatch '^(backend|tests|qa|frontend)/[a-zA-Z0-9_./-]+$' -or $p.Name -match '\.\.' -or $p.Value -cnotmatch '^[a-f0-9]{40}$' -or (& $git -C $src hash-object --no-filters -- $p.Name) -cne $p.Value){throw 'PIN_MISMATCH'}
           }
-          Write-Output 'PDP_HOST_SOURCE_PASS 22'
+          Write-Output 'PDP_REPORT_HOST_SOURCE_PASS 8'
           if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
-          $code=@'
-          import hashlib,json,pathlib,sys,urllib.request,urllib.parse,zipfile,re
-          root,src,rp=map(pathlib.Path,sys.argv[1:])
-          req=json.loads(rp.read_text(encoding='utf-8'))
-          lock=(src/'backend/locks/windows-x64-cp311-source-test.txt').read_text(encoding='utf-8')
-          assert len(req['wheels'])==18 and sys.version_info[:3]==(3,11,9)
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*args,**kwargs): raise RuntimeError('UNEXPECTED_REDIRECT')
-          opener=urllib.request.build_opener(NoRedirect())
-          wh=root/'wheels';wh.mkdir()
-          count=0; total=0; lines=[]
-          for row in req['wheels']:
-              name,ver,sha=row['name'],row['version'],row['sha256']
-              line=f'{name}=={ver} --hash=sha256:{sha}'
-              assert line in lock.splitlines()
-              url=urllib.parse.urlparse(row['url'])
-              assert url.scheme=='https' and url.netloc=='files.pythonhosted.org' and url.path.endswith('/'+row['filename'])
-              assert re.fullmatch(r'[a-zA-Z0-9_.+-]+\.whl',row['filename']) and 0<row['bytes']<40*1024*1024
-              target=wh/row['filename']
-              h=hashlib.sha256();n=0
-              with opener.open(row['url'],timeout=30) as response,target.open('xb') as out:
-                  while chunk:=response.read(1024*1024):
-                      n+=len(chunk); assert n<=row['bytes'];h.update(chunk);out.write(chunk)
-              assert n==row['bytes'] and h.hexdigest()==sha
-              with zipfile.ZipFile(target) as z:
-                  members=z.namelist()
-                  assert len(members)==len(set(m.casefold() for m in members))
-                  assert all(not m.startswith(('/','\\')) and '..' not in pathlib.PurePosixPath(m).parts and '\\' not in m for m in members)
-                  assert any(m.lower().endswith(('/metadata','/wheel')) for m in members)
-                  assert any(re.search(r'(?i)(license|licence|copying|notice)',m) for m in members)
-              lines.append(line); count+=1;total+=n
-          (root/'subset.txt').write_text('\n'.join(lines)+'\n',encoding='ascii')
-          print('PDP_EXACT_WHEELS',count,total,flush=True)
-          '@
-          & $python -I -B -c $code $root $src (Join-Path $ctl $rp)
-          if($LASTEXITCODE -ne 0){throw 'WHEEL_ADMISSION'}
-          $venv=Join-Path $root 'venv'
-          & $python -I -B -m venv $venv
-          if($LASTEXITCODE -ne 0){throw 'VENV'}
-          $py=Join-Path $venv 'Scripts/python.exe'
-          & $py -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-cache-dir --only-binary=:all: --require-hashes --no-deps --find-links (Join-Path $root 'wheels') -r (Join-Path $root 'subset.txt')
-          if($LASTEXITCODE -ne 0){throw 'LOCKED_INSTALL'}
-          & $py -I -B -m pip --isolated check
-          if($LASTEXITCODE -ne 0){throw 'DEPENDENCY_CLOSURE'}
-          $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
-          $env:PYTHONDONTWRITEBYTECODE='1'
-          $env:PILOTODIN_HOME=Join-Path $root 'collection'
-          $env:TEMP=Join-Path $root 'temp'
-          $env:TMP=$env:TEMP
+          $tc=$req.toolchain
+          $rustc=Join-Path $env:USERPROFILE '.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe'
+          if(!(Test-Path -LiteralPath $rustc -PathType Leaf)){throw 'INSTALLED_RUSTC'}
+          $version=(& $rustc -vV | Out-String)
+          if($LASTEXITCODE -ne 0 -or $version -notmatch "(?m)^release: $([regex]::Escape($tc.rust_release))\s*$" -or $version -notmatch "(?m)^commit-hash: $($tc.rust_commit)\s*$" -or $version -notmatch '(?m)^host: x86_64-pc-windows-msvc\s*$'){throw 'RUST_IDENTITY'}
+          $stdlib=(& $rustc --print target-libdir --target x86_64-pc-windows-msvc).Trim()
+          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $stdlib -PathType Container) -or @(Get-ChildItem -LiteralPath $stdlib -Filter 'libstd-*.rlib').Count -lt 1){throw 'RUST_STDLIB'}
+          $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+          if(!(Test-Path -LiteralPath $vswhere -PathType Leaf)){throw 'VSWHERE'}
+          $vs=(& $vswhere -latest -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath).Trim()
+          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $vs -PathType Container)){throw 'VS_INSTALLATION'}
+          $vc=Join-Path $vs ('VC\Tools\MSVC\'+$tc.msvc)
+          $vcbin=Join-Path $vc 'bin\Hostx64\x64'
+          $linker=Join-Path $vcbin 'link.exe'
+          $sdk=Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10'
+          $sdklib=Join-Path $sdk ('Lib\'+$tc.sdk)
+          $sdkbin=Join-Path $sdk ('bin\'+$tc.sdk+'\x64')
+          if(!(Test-Path -LiteralPath $linker -PathType Leaf) -or (Get-Item -LiteralPath $linker).Length -ne $tc.linker_bytes -or (Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant() -cne $tc.linker_sha256){throw 'LINKER_PIN'}
+          foreach($p in @((Join-Path $sdklib 'um\x64\kernel32.lib'),(Join-Path $sdklib 'ucrt\x64\ucrt.lib'),(Join-Path $sdkbin 'rc.exe'),(Join-Path $vc 'lib\x64'))){if(!(Test-Path -LiteralPath $p)){throw 'SDK_CLOSURE'}}
+          $env:PATH="$vcbin;$sdkbin;$env:PATH"
+          $env:LIB="$vc\lib\x64;$sdklib\ucrt\x64;$sdklib\um\x64"
+          $env:TEMP=Join-Path $root 'temp';$env:TMP=$env:TEMP
           New-Item -ItemType Directory -Path $env:TEMP | Out-Null
-          Set-Location $src
-          & $py -B -c "import os; from backend.workspace_boundary import hold_process_workspace; os.environ['PILOTODIN_HOME']=str(hold_process_workspace(os.environ['PILOTODIN_HOME'])); from backend import storage,quality,quality_approvals,dataset_publication,data_exports; print('PDP_DIRECT_IMPORT_PREFLIGHT_PASS',flush=True)"
-          if($LASTEXITCODE -ne 0){throw 'DIRECT_IMPORT_PREFLIGHT'}
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
-          if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
-          $journey=@'
-          import hashlib,os,pathlib,sys
-          root=pathlib.Path(sys.argv[1]); src=root/'external-original.csv'
-          raw=('CustomerID,Region,Revenue\n'+''.join(f'{i:04d},{" Gauteng " if i<3 else "Gauteng"},{i+1}\n' for i in range(36))).encode()
-          with src.open('xb') as out: out.write(raw)
-          def stamp(p):
-              s=p.stat()
-              return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(p.read_bytes()).hexdigest()
-          before=stamp(src)
-          from backend.workspace_boundary import hold_process_workspace
-          home=hold_process_workspace(str(root/'journey'))
-          os.environ['PILOTODIN_HOME']=str(home)
-          from backend import storage,quality,quality_approvals as approvals,dataset_publication,data_exports
-          storage.init();quality._init_tables();approvals._init_tables()
-          with src.open('rb') as f: pid,_=dataset_publication.publish(src.name,'.csv',f.read())
-          managed=pathlib.Path(storage.get_project(pid)['dataset_path'])
-          assert not os.path.samefile(src,managed) and managed.read_bytes()==raw
-          managed_before=stamp(managed)
-          assert before[1] != 0 and managed_before[1] != 0
-          initial,initial_version=quality.current_data(pid)
-          assert initial_version==0 and sum(x!=x.strip() for x in initial['Region'])==3
-          print('PDP_ORIGINAL_DISTINCT_IDENTITIES_AND_V0_PASS',flush=True)
-          target=next(x for x in quality.snapshot(pid)['issues'] if x['kind']=='whitespace' and x['column']=='Region')
-          receipt=approvals.prepare(pid,approvals.ProposalRequest(operation='approve',expected_version=0,issue_id=target['id']))
-          result=approvals.commit(pid,approvals.ApprovalCommit(proposal_id=receipt['proposal_id'],proposal_hash=receipt['proposal_hash']))
-          assert result['version']==1
-          frame,version=quality.current_data(pid)
-          assert version==1 and all(x==x.strip() for x in frame['Region'])
-          assert len(frame)==36 and frame['Revenue'].tolist()==list(range(1,37))
-          historical=quality.data_at_version(pid,0)
-          assert historical.equals(initial)
-          assert stamp(src)==before and stamp(managed)==managed_before
-          print('PDP_INDEPENDENT_ORIGINAL_COPY_VERSION_PASS',flush=True)
+          $fixture=Join-Path $root 'fixture'
+          New-Item -ItemType Directory -Path $fixture | Out-Null
+          foreach($name in @('storage_boundary','desktop_profile','publication_boundary','report_file')){
+            $p='frontend/src-tauri/src/'+$name+'.rs'
+            $dest=Join-Path $fixture ($name+'.rs')
+            Copy-Item -LiteralPath (Join-Path $src $p) -Destination $dest
+            if((& $git -C $src hash-object --no-filters -- $dest) -cne $req.pins.$p){throw 'EXACT_FIXTURE_SOURCE'}
+          }
+          Write-Output 'PDP_REPORT_TOOLCHAIN_PASS'
+          $wrapper=@'
+          mod storage_boundary;
+          mod desktop_profile;
+          mod publication_boundary;
+          mod report_file;
+
+          #[test]
+          fn html_new_and_consented_replacement_use_exact_report_bytes() {
+              use std::fs;
+              let root=std::env::temp_dir().join(format!("pdp-report-html-{}",std::process::id()));
+              fs::create_dir(&root).unwrap();
+              let allowed=root.join("exports");let protected=root.join("protected");
+              fs::create_dir(&allowed).unwrap();fs::create_dir(&protected).unwrap();
+              let a=[allowed.clone()];let p=[protected.clone()];
+              let target=allowed.join("report.html");
+              let original=b"<!doctype html><html>first</html>";
+              let replacement=b"<!doctype html><html>second</html>";
+              let d=report_file::ReportDestination::admit(&target,"html",&a,&p).unwrap();
+              report_file::publish_report(&d,original,1,false).unwrap();drop(d);
+              assert_eq!(fs::read(&target).unwrap(),original);
+              let d=report_file::ReportDestination::admit(&target,"html",&a,&p).unwrap();
+              assert!(d.needs_confirmation());
+              assert!(report_file::publish_report(&d,replacement,2,false).is_err());
+              assert_eq!(fs::read(&target).unwrap(),original);
+              report_file::publish_report(&d,replacement,3,true).unwrap();drop(d);
+              assert_eq!(fs::read(&target).unwrap(),replacement);
+              assert!(report_file::ReportDestination::admit(&target,"pdf",&a,&p).is_err());
+              assert!(report_file::ReportDestination::admit(&protected.join("blocked.html"),"html",&a,&p).is_err());
+              assert!(!protected.join("blocked.html").exists());
+              fs::remove_dir_all(root).unwrap();
+          }
           '@
-          & $py -B -c $journey $root
-          if($LASTEXITCODE -ne 0){throw 'ORIGINAL_COPY_JOURNEY'}
-          Write-Output 'PDP_DIRECT_WITNESS_TERMINAL_PASS'
+          $wrapperPath=Join-Path $fixture 'witness.rs'
+          [IO.File]::WriteAllText($wrapperPath,$wrapper,[Text.UTF8Encoding]::new($false))
+          $exe=Join-Path $fixture 'witness.exe'
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
+          if((Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant() -cne $tc.linker_sha256){throw 'LINKER_AT_USE'}
+          if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
+          & $rustc --edition=2021 --test --target x86_64-pc-windows-msvc $wrapperPath -C "linker=$linker" -o $exe
+          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $exe -PathType Leaf)){throw 'REPORT_FIXTURE_COMPILE'}
+          Write-Output 'PDP_REPORT_FIXTURE_COMPILE_PASS'
+          & $exe --test-threads=1 --nocapture
+          if($LASTEXITCODE -ne 0){throw 'REPORT_FIXTURE_TESTS'}
+          Write-Output 'PDP_REPORT_REFUSALS_TERMINAL_PASS'
