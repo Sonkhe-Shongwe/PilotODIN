@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-TAURI-KIT-05",
-    "parent_sha": "0626bd6307e13538df917681832de803d6985ce1",
-    "previous_snapshot_sha": "0626bd6307e13538df917681832de803d6985ce1",
-    "state": "RECONCILED",
-    "scope": "Manifest-corrected kit operation stopped before acquisition on fresh host licence admission; focused native evidence preserved."
+    "operation_id": "P4-PDP-06-TAURI-HOST-06",
+    "parent_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
+    "previous_snapshot_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
+    "state": "PREPARED",
+    "scope": "One distinct bounded fresh hosted licence-readiness observation, conditional same-job original guard admission and integrated kit; not issued."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Fresh Windows container-runtime host licence observation zero; corrected integrated assembly did not start. Prior 19 ordinary focused native tests pass; current QA adaptation syntax/recipe fixtures pass, actual integration and independent settlement outstanding.",
+    "blocker": "Fresh host qualification and actual integrated kit pending; old independent settlement remains unverified.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Review AGME recovery limits and qualified fresh-host admission or an independently feasible authorised route; preserve licence guard and exact manifest-corrected candidate; no unchanged blind replay.",
+    "next_action": "Issue exact bounded fresh host readiness diagnostic and conditionally admitted same-job kit; reconcile actual host and terminal results, park route if repeated zero.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "0626bd6307e13538df917681832de803d6985ce1",
+      "baseline_head": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Focused native tests passed; QA integration preflight passed; fresh host licence guard refused before any acquisition/build.",
-      "next_outcome": "Qualified host admission or dependency-feasible independent route, then actual integrated native test/kit evidence."
+      "reason": "Environmental licence refusal; one distinct bounded fresh host readiness diagnostic with original fail-closed admission preserved. No score movement.",
+      "next_outcome": "Fresh positive admission and conditional actual private kit, or bounded refusal and route park."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3128,18 +3128,18 @@
     }
   },
   "operation": {
-    "id": "P4-PDP-06-TAURI-KIT-05",
-    "state": "RECONCILED",
-    "starting_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
+    "id": "P4-PDP-06-TAURI-HOST-06",
+    "state": "PREPARED",
+    "starting_sha": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
     "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
     "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
-    "scope": "Fresh standard Windows production-profile uninstrumented private kit assembly; full affected ordinary native tests via verified disposable Common Controls v6 test copy and unchanged production binary identity; exact previously admitted engine/frontend/static runtime and model packaging only. No production binary manifest patch, ignored test, GUI, model inference, installer, transfer, promotion or acceptance credit.",
-    "expected_control_head": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
-    "prepared_activation_sha": "ea12e3c97b890201af11d3438553c5825a4688c5",
-    "prepared_control_tree": "bdf0587a7584371cb68b9cbd92dc0a1d4d890af1",
+    "scope": "Fresh standard public Windows host, one bounded diagnostic with up to three read-only active Windows licence observations 15 seconds apart. Zero throughout refuses route; positive observation still requires unchanged original licence/build/Docker/cached-image admission and at-use recheck. Only then same-job manifest-corrected private kit and ordinary 19 native tests. No host reuse, OS/security/licensing changes, activation of Windows, ignored fixture, GUI, inference, installer, upload, promotion or acceptance credit.",
+    "expected_control_head": "ea12e3c97b890201af11d3438553c5825a4688c5",
+    "prepared_activation_sha": "15041e016eb091281b093f80958bee078ce8f717",
+    "prepared_control_tree": "5e8ad5059236e3a067e9161de93c1766325809f2",
     "control_pins": {
-      "workflow": "4c015b6fe926a08feffd0dca294818dee1749e34",
-      "request": "953e7cf4eba9da566f22de086ae28a5e85b68495"
+      "workflow": "55beab96acbf9fdecd036c32f0a204a76868a159",
+      "request": "053f4f5b609e2a22f3e97d35d15cb08bd113f35c"
     },
     "recipe_pins": {
       "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
@@ -3205,12 +3205,12 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Early Python and PowerShell syntax checks; exact source/lock/host/rights admission; full actual 4+9+6 ordinary native tests using staged production resources and disposable manifest copy; original test binary and production binary hashes unchanged; actual private kit inventory and terminal result.",
-    "recovery": "No unchanged replay or weakened guard. Review AGME recovery/park and genuine fresh qualified host admission or dependency-feasible independent authorised route. Preserve 19 focused native test passes.",
+    "expected_evidence": "Actual fresh host readiness samples and unchanged existing admission guard result before acquisition; only if admitted actual affected test and production binary identity/kit evidence; provider terminal and settlement reconciliation.",
+    "recovery": "One bounded readiness diagnostic only. Persistent zero or unexpected refusal parks this host route pending material new evidence; no unchanged replay. Previous terminal operation started no component acquisition/build, no old host reuse or inferred complete independent settlement.",
     "prior_operation_archive": {
-      "commit": "6614394a8b0769247154a7d70fffdbb69735ba71",
+      "commit": "84cf57bba9b87ec955dbf620c994a947161ec5e5",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "2a45f7a10af0c770fc4506be029034661c28246f",
+      "blob_sha": "df7902d6035a9a2bfab81a9678d15cf5b8253347",
       "json_pointer": "/operation"
     },
     "preflight": {
@@ -3219,33 +3219,10 @@
       "recipe_pins": 37,
       "source_pins": 12,
       "lock_pins": 2,
-      "focused_native_test_run": 49034494583,
+      "prior_terminal_run": 49035664350,
       "focused_native_tests_passed": 19,
-      "focused_native_tests_ignored": 1,
-      "reason": "Proven current test-only manifest procedure now integrated into existing binding; production kit must be assembled with actual staged resources; no retained admissible previous kit or host. Two-path QA change only; public standard Windows-2022 90-minute cap, zero cache/upload."
-    },
-    "activation_sha": "ea12e3c97b890201af11d3438553c5825a4688c5",
-    "provider_status": "completed",
-    "run_id": 49035664350,
-    "job_id": 150829792015,
-    "conclusion": "failure",
-    "outcome": "EARLY_HOST_LICENSE_ADMISSION_REFUSAL",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "2662be525905a7641e62f35fe04ae8a1daf171b8",
-      "anchor": "13-december-2026--pdp-064-manifest-integration-host-admission-refusal"
-    },
-    "actual": {
-      "active_windows_licenses": 0,
-      "windows_build": "20348",
-      "host_image": "20261207.389.1",
-      "first_failure": "HOST_LICENSE_OR_BUILD_NOT_OBSERVED",
-      "new_manifest_syntax": "PASS",
-      "component_build_started": false,
-      "actual_integrated_tests_started": false,
-      "previous_focused_tests_passed": 19,
-      "settlement": "PROVIDER_TERMINAL_CLEANUP_MARKER_INDEPENDENT_FULL_SETTLEMENT_NOT_ESTABLISHED",
-      "formal_credit": 0
+      "agme": "Bounded diagnostic for unknown environmental cause, distinct fresh host and readiness observations before unchanged original admission; previous independent full settlement not established and cannot authorise old-host reuse. Prior operation provider terminal before acquisition or runtime scratch; fresh route does not rely on previous outputs or settlement. Conservative diagnosticDecision RECONCILE_EVIDENCE for old independent settlement retained; not a waiver or retry authority.",
+      "reason": "Actual same runner image previously yielded active licence count1 and successful guard; latest count0. Distinguish fresh host readiness from persistent refusal with bounded read-only samples, without changing product/host configuration or relaxing guard."
     }
   },
   "authority": {
@@ -3469,7 +3446,7 @@
       "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "ea12e3c97b890201af11d3438553c5825a4688c5",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
