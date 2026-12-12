@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-TAURI-LOADER-04",
-    "parent_sha": "45a8d2f585314f6a1014f6827cb891aa0dbb7cd6",
-    "previous_snapshot_sha": "45a8d2f585314f6a1014f6827cb891aa0dbb7cd6",
-    "state": "RECONCILED",
-    "scope": "Focused current native manifest correction and 19 ordinary tests PASS; full kit admission pending."
+    "operation_id": "P4-PDP-06-TAURI-KIT-05",
+    "parent_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
+    "previous_snapshot_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
+    "state": "PREPARED",
+    "scope": "Fresh corrected private kit assembly prepared with exact test-only manifest QA integration; not issued."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Focused 19 ordinary native tests pass with verified disposable test manifest; full affected production-resource assembly and integrated qualification pending; independent settlement limitations retained.",
+    "blocker": "Full production-resource native execution and private kit admission unverified; independent settlement limitations retained.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Integrate verified test-only v6 manifest procedure in existing assembly QA binding and review fresh uninstrumented private kit execution, with focused checks before costly assembly.",
+    "next_action": "Issue exact prepared manifest-corrected private kit control using non-force expected-head update; reconcile actual integrated test counts and kit inventory.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "45a8d2f585314f6a1014f6827cb891aa0dbb7cd6",
+      "baseline_head": "6614394a8b0769247154a7d70fffdbb69735ba71",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Current focused test-copy manifest verified and 19 affected ordinary tests pass; full private kit still pending.",
-      "next_outcome": "Corrected existing assembly binding and actual full private kit integration with affected tests."
+      "reason": "Focused 19 ordinary native tests passed; test-only correction integrated into QA binding, fresh full assembly control prepared. No official/source credit.",
+      "next_outcome": "Actual native tests with real staged resources and complete uninstrumented private kit identity."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3128,21 +3128,21 @@
     }
   },
   "operation": {
-    "id": "P4-PDP-06-TAURI-LOADER-04",
-    "state": "RECONCILED",
-    "starting_sha": "b6cf9c9e17afc24d5fa00a2a2e2e1f40eed8058b",
-    "source_sha": "f39089389e898480a66dcc57ad5aba86d64d4b91",
-    "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
-    "scope": "Fresh standard Windows full release-profile library test no-run with invalid compile-only assets; inspect manifest and only if verified absent or lacking Common Controls apply historical v6 to disposable test copy, read back, verify original hash, execute three ordinary dataset/report/profile test filters. No ignored fixture, GUI, inference, engine/model/runtime build, production change, OS change, transfer or formal credit.",
-    "expected_control_head": "7355357e48b6665b31ae71b95a61246609feac72",
-    "prepared_activation_sha": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
-    "prepared_control_tree": "650a570834714414c4f6157f8dba5dd20e6c9f5b",
+    "id": "P4-PDP-06-TAURI-KIT-05",
+    "state": "PREPARED",
+    "starting_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
+    "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
+    "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
+    "scope": "Fresh standard Windows production-profile uninstrumented private kit assembly; full affected ordinary native tests via verified disposable Common Controls v6 test copy and unchanged production binary identity; exact previously admitted engine/frontend/static runtime and model packaging only. No production binary manifest patch, ignored test, GUI, model inference, installer, transfer, promotion or acceptance credit.",
+    "expected_control_head": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
+    "prepared_activation_sha": "ea12e3c97b890201af11d3438553c5825a4688c5",
+    "prepared_control_tree": "bdf0587a7584371cb68b9cbd92dc0a1d4d890af1",
     "control_pins": {
-      "workflow": "e97855fcb3cd503f40035d6435f0504ce10ca106",
-      "request": "c9c82ece13bf887b13f8ca4287e14a04fca673b2"
+      "workflow": "4c015b6fe926a08feffd0dca294818dee1749e34",
+      "request": "953e7cf4eba9da566f22de086ae28a5e85b68495"
     },
     "recipe_pins": {
-      "qa/p4_production_kit/rapid_windows_binding.py": "8180638e971db1b0ae13447617083f14e70e9c2a",
+      "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
       "qa/p4_production_kit/assembly_controller.py": "9bcd295e46db151fac50209f7842962a049bbdbf",
       "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
       "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
@@ -3178,6 +3178,7 @@
       "qa/p4_production_kit/test_openmp_handoff.py": "642a436f6228c8b1bc1acb6b59420dc3e9cdc000",
       "qa/p4_production_kit/test_assembly_controller.py": "0b7dc19ea163bcc5c4965eca26e2b02b574071c5",
       "qa/p4_production_kit/test_assembly_handoff.py": "c8d537caf8b43786c60e29fc9974fd99b0ce2f8a",
+      "qa/p4_production_kit/rapid_native_test_manifest.ps1": "0899fae10b47b7415b75e64509768caa7ab188f9",
       "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
       "desktop/verify_packaged_engine.py": "dcf0304b0c23196861799023b8970a2023bd7c30",
       "backend/analytics.py": "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
@@ -3204,52 +3205,24 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Exact source/lock/host, actual full native test link, manifest absence or missing dependency, verified v6 test-only copy and unchanged original hash, actual ordinary test module counts and terminal result. No independent production acceptance inferred.",
-    "recovery": "Reuse verified test-copy manifest procedure in existing assembly QA binding; fresh host, no ignored fixture, no production binary change. No replay.",
+    "expected_evidence": "Early Python and PowerShell syntax checks; exact source/lock/host/rights admission; full actual 4+9+6 ordinary native tests using staged production resources and disposable manifest copy; original test binary and production binary hashes unchanged; actual private kit inventory and terminal result.",
+    "recovery": "Stop on first actual error; reconcile provider state, first failure and independent settlement. No blind replay, prior host reuse or inherited restricted fixture approval.",
     "prior_operation_archive": {
-      "commit": "b6cf9c9e17afc24d5fa00a2a2e2e1f40eed8058b",
+      "commit": "6614394a8b0769247154a7d70fffdbb69735ba71",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "caf661da94602aaa50b04f25715fb87ba3aeb503",
+      "blob_sha": "2a45f7a10af0c770fc4506be029034661c28246f",
       "json_pointer": "/operation"
     },
     "preflight": {
       "route": "SELECT_REVIEWED_ROUTE",
       "plan_validator": "PASS_STRUCTURAL_ONLY",
-      "recipe_pins": 36,
+      "recipe_pins": 37,
       "source_pins": 12,
       "lock_pins": 2,
-      "historical_workflow": {
-        "commit": "05dcc9027842ce3a48aee877b3cb0735026cc5dd",
-        "path": ".github/workflows/p4-c1-c2-owned-host-once.yml",
-        "blob_sha": "19b0f6d4cd67de7ed85702ddfc2820963da1f602"
-      },
-      "historical_run": 45506268334,
-      "reason": "Adapt previously successful strict test-copy manifest method, never the historical ignored fixture or approval. Standard public Windows-2022, 15-minute cap, zero cache/upload."
-    },
-    "activation_sha": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
-    "provider_status": "completed",
-    "run_id": 49034494583,
-    "job_id": 150826008570,
-    "conclusion": "success",
-    "outcome": "CURRENT_TEST_ONLY_MANIFEST_CORRECTION_AND_19_NATIVE_TESTS_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "79479a71da15ae316aafcd96292b9e7766869ed0",
-      "anchor": "13-december-2026--pdp-064-focused-native-loader-correction-and-ordinary-tests-pass"
-    },
-    "actual": {
-      "native_test_link_exit": 0,
-      "manifest_original": "ABSENT",
-      "test_copy_manifest": "V6_READBACK_PASS",
-      "original_sha256": "c4165252639016cb83269a99c078cd717e5e7bbc7ce3123aed8f7709c6b8e1f0",
-      "copy_sha256": "d320ee8ea4d117e52697e1ebf4ed1e4a0826d0fe1152414ce8c2214755dbf67e",
-      "dataset_passed": 4,
-      "dataset_ignored": 1,
-      "report_passed": 9,
-      "profile_passed": 6,
-      "failed": 0,
-      "settlement": "OWNED_TEST_TEMP_EMPTY_PROVIDER_TERMINAL_INDEPENDENT_FULL_DESCENDANT_AND_SCRATCH_NOT_ESTABLISHED",
-      "formal_credit": 0
+      "focused_native_test_run": 49034494583,
+      "focused_native_tests_passed": 19,
+      "focused_native_tests_ignored": 1,
+      "reason": "Proven current test-only manifest procedure now integrated into existing binding; production kit must be assembled with actual staged resources; no retained admissible previous kit or host. Two-path QA change only; public standard Windows-2022 90-minute cap, zero cache/upload."
     }
   },
   "authority": {
@@ -3469,11 +3442,11 @@
         "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
       },
       "active_phase": "P4",
-      "candidate_sha": "f39089389e898480a66dcc57ad5aba86d64d4b91",
-      "candidate_tree": "a4506f17fda5f20bcd7c17c39fc05bad88948ae8",
+      "candidate_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
+      "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5785,6 +5758,21 @@
           "anchor": "12-december-2026--pdp-064-full-test-target-compile-only-pass"
         },
         "native_test_receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "79479a71da15ae316aafcd96292b9e7766869ed0",
+          "anchor": "13-december-2026--pdp-064-focused-native-loader-correction-and-ordinary-tests-pass"
+        }
+      },
+      {
+        "sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
+        "tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
+        "parent": "d21947d5f779b0fbf5bb7a6daf2abd852912c554",
+        "scope": "Two-path QA-only assembly manifest integration; exact compare against f390893 verified. Intermediate d21947d preserved by ancestry. Existing Cargo hardlink-aware staging used to verify production binary identity before/after tests. Focused predecessor passed 19 ordinary native tests; integrated binding not executed yet.",
+        "pins": {
+          "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
+          "qa/p4_production_kit/rapid_native_test_manifest.ps1": "0899fae10b47b7415b75e64509768caa7ab188f9"
+        },
+        "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
           "blob_sha": "79479a71da15ae316aafcd96292b9e7766869ed0",
           "anchor": "13-december-2026--pdp-064-focused-native-loader-correction-and-ordinary-tests-pass"
