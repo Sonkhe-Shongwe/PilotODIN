@@ -1,4 +1,4 @@
-name: PDP focused native report refusal
+name: PDP affected dataset shared boundary
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,13 +12,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '4f6b8ec85d192088dcca2c09afc53f805b4d673a' && github.event.after == github.sha &&
+          github.event.before == '18af362e8171705b023d0ec6ec478f44375402aa' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): focused native report refusal 01') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): affected dataset shared boundary 01') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Exact native report boundary tests
+      - name: Affected native dataset and report boundary tests
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -48,9 +48,9 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '731ef4f9c5b0d293661f233833514acc344eacfe'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '61dfef7bad290379fb58d0c63f5054ce466e7e24'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-REPORT-01' -or $req.before -cne '4f6b8ec85d192088dcca2c09afc53f805b4d673a' -or $req.candidate -cne '490c4f39e4a9631aa76a7c4d761b9c147e02ed00' -or $req.tree -cne 'cdcf301b24f67ae6a2cbd1537286b74f2c886450' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-DATASET-01' -or $req.before -cne '18af362e8171705b023d0ec6ec478f44375402aa' -or $req.candidate -cne 'e60282958cd2222c3eacb7d61dd097872cdd86f6' -or $req.tree -cne 'e02acbd91eadeca92de41880bc2d57795d9d9de4' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
@@ -58,7 +58,7 @@ jobs:
           foreach($p in $req.pins.PSObject.Properties){
             if($p.Name -cnotmatch '^(backend|tests|qa|frontend)/[a-zA-Z0-9_./-]+$' -or $p.Name -match '\.\.' -or $p.Value -cnotmatch '^[a-f0-9]{40}$' -or (& $git -C $src hash-object --no-filters -- $p.Name) -cne $p.Value){throw 'PIN_MISMATCH'}
           }
-          Write-Output 'PDP_REPORT_HOST_SOURCE_PASS 8'
+          Write-Output 'PDP_DATASET_HOST_SOURCE_PASS 8'
           if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
           $tc=$req.toolchain
           $rustc=Join-Path $env:USERPROFILE '.rustup\toolchains\stable-x86_64-pc-windows-msvc\bin\rustc.exe'
@@ -85,54 +85,141 @@ jobs:
           New-Item -ItemType Directory -Path $env:TEMP | Out-Null
           $fixture=Join-Path $root 'fixture'
           New-Item -ItemType Directory -Path $fixture | Out-Null
-          foreach($name in @('storage_boundary','desktop_profile','publication_boundary','report_file')){
+          foreach($name in @('storage_boundary','desktop_profile','publication_boundary','report_file','dataset_file')){
             $p='frontend/src-tauri/src/'+$name+'.rs'
             $dest=Join-Path $fixture ($name+'.rs')
             Copy-Item -LiteralPath (Join-Path $src $p) -Destination $dest
             if((& $git -C $src hash-object --no-filters -- $dest) -cne $req.pins.$p){throw 'EXACT_FIXTURE_SOURCE'}
           }
-          Write-Output 'PDP_REPORT_TOOLCHAIN_PASS'
+          Write-Output 'PDP_DATASET_TOOLCHAIN_PASS'
+          $cargo=Join-Path (Split-Path -Parent $rustc) 'cargo.exe'
+          if(!(Test-Path -LiteralPath $cargo -PathType Leaf) -or (& $cargo --version) -cnotmatch '^cargo 1\.100\.1 \(3acc79c0c 2026-11-05\)$' -or $LASTEXITCODE -ne 0){throw 'CARGO_IDENTITY'}
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if(!(Test-Path -LiteralPath $python -PathType Leaf)){throw 'PYTHON_LOCK_REVIEW'}
+          $env:CARGO_HOME=Join-Path $root 'cargo-home'
+          $env:CARGO_TARGET_DIR=Join-Path $root 'cargo-target'
+          $env:CARGO_BUILD_JOBS='2'
+          $env:CARGO_NET_RETRY='0'
+          $env:CARGO_HTTP_TIMEOUT='90'
+          $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL='sparse'
+          $env:RUSTC=$rustc
+          $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker
+          $manifest=@'
+          [package]
+          name = "pilotodin-boundary-fixture"
+          version = "0.0.0"
+          edition = "2021"
+          publish = false
+          [lib]
+          path = "witness.rs"
+          [dependencies]
+          sha2 = "=0.10.9"
+          uuid = { version = "=1.29.3", features = ["v4"] }
+          '@
+          [IO.File]::WriteAllText((Join-Path $fixture 'Cargo.toml'),$manifest,[Text.UTF8Encoding]::new($false))
           $wrapper=@'
           mod storage_boundary;
           mod desktop_profile;
           mod publication_boundary;
           mod report_file;
-
-          #[test]
-          fn html_new_and_consented_replacement_use_exact_report_bytes() {
-              use std::fs;
-              let root=std::env::temp_dir().join(format!("pdp-report-html-{}",std::process::id()));
-              fs::create_dir(&root).unwrap();
-              let allowed=root.join("exports");let protected=root.join("protected");
-              fs::create_dir(&allowed).unwrap();fs::create_dir(&protected).unwrap();
-              let a=[allowed.clone()];let p=[protected.clone()];
-              let target=allowed.join("report.html");
-              let original=b"<!doctype html><html>first</html>";
-              let replacement=b"<!doctype html><html>second</html>";
-              let d=report_file::ReportDestination::admit(&target,"html",&a,&p).unwrap();
-              report_file::publish_report(&d,original,1,false).unwrap();drop(d);
-              assert_eq!(fs::read(&target).unwrap(),original);
-              let d=report_file::ReportDestination::admit(&target,"html",&a,&p).unwrap();
-              assert!(d.needs_confirmation());
-              assert!(report_file::publish_report(&d,replacement,2,false).is_err());
-              assert_eq!(fs::read(&target).unwrap(),original);
-              report_file::publish_report(&d,replacement,3,true).unwrap();drop(d);
-              assert_eq!(fs::read(&target).unwrap(),replacement);
-              assert!(report_file::ReportDestination::admit(&target,"pdf",&a,&p).is_err());
-              assert!(report_file::ReportDestination::admit(&protected.join("blocked.html"),"html",&a,&p).is_err());
-              assert!(!protected.join("blocked.html").exists());
-              fs::remove_dir_all(root).unwrap();
-          }
+          mod dataset_file;
           '@
-          $wrapperPath=Join-Path $fixture 'witness.rs'
-          [IO.File]::WriteAllText($wrapperPath,$wrapper,[Text.UTF8Encoding]::new($false))
-          $exe=Join-Path $fixture 'witness.exe'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
-          if((Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant() -cne $tc.linker_sha256){throw 'LINKER_AT_USE'}
-          if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
-          & $rustc --edition=2021 --test --target x86_64-pc-windows-msvc $wrapperPath -C "linker=$linker" -o $exe
-          if($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath $exe -PathType Leaf)){throw 'REPORT_FIXTURE_COMPILE'}
-          Write-Output 'PDP_REPORT_FIXTURE_COMPILE_PASS'
-          & $exe --test-threads=1 --nocapture
-          if($LASTEXITCODE -ne 0){throw 'REPORT_FIXTURE_TESTS'}
-          Write-Output 'PDP_REPORT_REFUSALS_TERMINAL_PASS'
+          [IO.File]::WriteAllText((Join-Path $fixture 'witness.rs'),$wrapper,[Text.UTF8Encoding]::new($false))
+          $lock=Join-Path $src 'frontend/src-tauri/Cargo.lock'
+          $review=@'
+          import hashlib,pathlib,re,sys,tomllib,tarfile
+          source,fixture,home=map(pathlib.Path,sys.argv[1:4])
+          mode=sys.argv[4]
+          text=source.read_text(encoding="utf-8")
+          rows=tomllib.loads(text)["package"]
+          indexed={(p["name"],p["version"]):p for p in rows}
+          root=next(p for p in rows if p["name"]=="pilotodin-desktop")
+          selected={}
+          def visit(dep):
+              bits=dep.split()
+              matches=[p for p in rows if p["name"]==bits[0] and (len(bits)==1 or p["version"]==bits[1])]
+              assert len(matches)==1, "AMBIGUOUS_LOCK_EDGE"
+              p=matches[0];key=(p["name"],p["version"])
+              if key in selected:return
+              assert p.get("source")=="registry+https://github.com/rust-lang/crates.io-index" and re.fullmatch("[0-9a-f]{64}",p["checksum"])
+              selected[key]=p
+              for edge in p.get("dependencies",[]):visit(edge)
+          deps=[x for x in root["dependencies"] if x.split()[0] in ("sha2","uuid")]
+          assert len(deps)==2
+          for d in deps:visit(d)
+          assert len(selected)==35
+          target=fixture/"Cargo.lock"
+          if mode=="seed":
+              blocks=text.split("[[package]]")
+              out=[blocks[0]]
+              for b in blocks[1:]:
+                  p=tomllib.loads("[[package]]"+b)["package"][0]
+                  if (p["name"],p["version"]) in selected:out.append("[[package]]"+b)
+              out.append('[[package]]\nname = "pilotodin-boundary-fixture"\nversion = "0.0.0"\ndependencies = [\n "sha2",\n "uuid",\n]\n')
+              target.write_text("".join(out),encoding="utf-8",newline="\n")
+              print("PDP_DATASET_LOCK_SEED",len(selected),flush=True)
+          else:
+              actual=tomllib.loads(target.read_text(encoding="utf-8"))["package"]
+              retained={}
+              for p in actual:
+                  k=(p["name"],p["version"])
+                  if k==("pilotodin-boundary-fixture","0.0.0"):
+                      assert "source" not in p
+                      continue
+                  old=selected[k]
+                  assert p.get("source")==old["source"] and p.get("checksum")==old["checksum"],"UNPINNED_LOCK"
+                  retained[k]=p
+              assert 0<len(retained)<=35
+              assert ("sha2","0.10.9") in retained and ("uuid","1.29.3") in retained
+              print("PDP_DATASET_LOCK_VERIFIED",len(retained),flush=True)
+              if mode=="archives":
+                  found=set()
+                  for archive in home.glob("registry/cache/*/*.crate"):
+                      assert archive.stat().st_size<=16*1024*1024
+                      match=[k for k in retained if archive.name==f"{k[0]}-{k[1]}.crate"]
+                      assert len(match)==1,"UNPLANNED_ARCHIVE"
+                      k=match[0];assert k not in found;found.add(k)
+                      assert hashlib.sha256(archive.read_bytes()).hexdigest()==retained[k]["checksum"]
+                      with tarfile.open(archive,"r:gz") as t:
+                          members=t.getmembers()
+                          assert len(members)<=12000
+                          prefix=f"{k[0]}-{k[1]}/"
+                          assert all(m.name.startswith(prefix) and ".." not in pathlib.PurePosixPath(m.name).parts and (m.isfile() or m.isdir()) for m in members)
+                          raw=t.extractfile(prefix+"Cargo.toml").read()
+                          meta=tomllib.loads(raw.decode("utf-8"))["package"]
+                          assert (meta["name"],meta["version"])==k
+                          lic=meta.get("license","")
+                          tokens=re.findall(r"[A-Za-z0-9][A-Za-z0-9.+-]*",lic)
+                          permitted={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","Unicode-3.0","Unicode-DFS-2016","Zlib","0BSD","Unlicense","CC0-1.0","AND","OR"}
+                          assert tokens and all(x in permitted for x in tokens),("LICENCE_SCOPE",k,lic)
+                          notices=[m for m in members if m.isfile() and 0<m.size<=1024*1024 and re.search(r"(^|/)(LICENSE|LICENCE|COPYING|NOTICE)([._-]|$)",m.name,re.I)]
+                          assert notices,("NOTICE_MISSING",k)
+                  assert found and ("sha2","0.10.9") in found and ("uuid","1.29.3") in found
+                  print("PDP_DATASET_ARCHIVE_RIGHTS_PASS",len(found),flush=True)
+          '@
+          $reviewPath=Join-Path $fixture 'review_lock.py'
+          [IO.File]::WriteAllText($reviewPath,$review,[Text.UTF8Encoding]::new($false))
+          & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME seed
+          if($LASTEXITCODE -ne 0){throw 'LOCK_SEED'}
+          Push-Location $fixture
+          try {
+            # Registry metadata only; archive acquisition is permitted only
+            # after the resolved projection has been checked against the exact product lock.
+            & $cargo update --workspace
+            if($LASTEXITCODE -ne 0){throw 'PROJECTED_METADATA'}
+            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME resolved
+            if($LASTEXITCODE -ne 0){throw 'PROJECTED_LOCK'}
+            & $cargo fetch --locked --target x86_64-pc-windows-msvc
+            if($LASTEXITCODE -ne 0){throw 'EXACT_CRATE_FETCH'}
+            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME archives
+            if($LASTEXITCODE -ne 0){throw 'ARCHIVE_RIGHTS_OR_IDENTITY'}
+            if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
+            if((Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant() -cne $tc.linker_sha256){throw 'LINKER_AT_USE'}
+            if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 1GB){throw 'SCRATCH_CAPACITY'}
+            $env:CARGO_NET_OFFLINE='true'
+            & $cargo test --frozen --target x86_64-pc-windows-msvc --lib -- --test-threads=1 --nocapture
+            if($LASTEXITCODE -ne 0){throw 'AFFECTED_DATASET_TESTS'}
+            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME archives
+            if($LASTEXITCODE -ne 0){throw 'POST_LOCK_DRIFT'}
+          } finally {Pop-Location}
+          Write-Output 'PDP_DATASET_INTEGRATION_TERMINAL_PASS'
