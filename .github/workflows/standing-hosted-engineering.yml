@@ -12,9 +12,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '85fe193d99a16c516903b7b06f6b290f9dc57fa9' && github.event.after == github.sha &&
+          github.event.before == '7406678a98a60b3d7ab95bc85b5868bafbe413ba' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): generated XLSX backend-native boundary 01') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): generated XLSX backend-native boundary 02') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -48,9 +48,9 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '1143cb7bbb146b8409d5a073ae7e94b59f014c9d'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne 'ed32bbe0a1a9f5d37daa0e376d66347850d68869'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-XLSX-01' -or $req.before -cne '85fe193d99a16c516903b7b06f6b290f9dc57fa9' -or $req.candidate -cne '33411f70f64433cf7902f543070b1d0bf971e57b' -or $req.tree -cne 'a97c39dded283ac77e3577f85c035b2fd43b882c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-XLSX-02' -or $req.before -cne '7406678a98a60b3d7ab95bc85b5868bafbe413ba' -or $req.candidate -cne '33411f70f64433cf7902f543070b1d0bf971e57b' -or $req.tree -cne 'a97c39dded283ac77e3577f85c035b2fd43b882c' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
@@ -160,9 +160,13 @@ jobs:
             if($LASTEXITCODE -ne 0){throw 'BACKEND_XLSX_WITNESS'}
           } finally {Pop-Location}
           $fx=$env:PILOTODIN_B5_FIXTURE_DIR
-          $manifest=Get-Content -LiteralPath (Join-Path $fx 'manifest.json') -Raw | ConvertFrom-Json
+          $xlsxManifest=Get-Content -LiteralPath (Join-Path $fx 'manifest.json') -Raw | ConvertFrom-Json
           $payload=Join-Path $fx 'Generated_cleaned_v0.xlsx'
-          if($manifest.source_sha -cne $req.candidate -or $manifest.filename -cne 'Generated_cleaned_v0.xlsx' -or $manifest.classification -cne 'synthetic-only; not Windows acceptance' -or $manifest.sha256 -cnotmatch '^[a-f0-9]{64}
+          if($xlsxManifest.source_sha -cne $req.candidate -or $xlsxManifest.filename -cne 'Generated_cleaned_v0.xlsx' -or $xlsxManifest.classification -cne 'synthetic-only; not Windows acceptance' -or $xlsxManifest.sha256 -cnotmatch '^[a-f0-9]{64}$' -or $xlsxManifest.size -le 0 -or $xlsxManifest.size -gt 1MB -or (Get-Item -LiteralPath $payload).Length -ne $xlsxManifest.size -or (Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant() -cne $xlsxManifest.sha256){throw 'XLSX_MANIFEST'}
+          $env:PILOTODIN_B5_XLSX_FIXTURE=$payload
+          $env:PILOTODIN_B5_XLSX_SHA256=$xlsxManifest.sha256
+          Write-Output ('PDP_XLSX_BACKEND_MANIFEST_PASS '+$xlsxManifest.size+' '+$xlsxManifest.sha256)
+          $env:CARGO_HOME=Join-Path $root 'cargo-home'
           $env:CARGO_TARGET_DIR=Join-Path $root 'cargo-target'
           $env:CARGO_BUILD_JOBS='2'
           $env:CARGO_NET_RETRY='0'
@@ -288,138 +292,7 @@ jobs:
             & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME archives
             if($LASTEXITCODE -ne 0){throw 'POST_LOCK_DRIFT'}
           } finally {Pop-Location}
-          if((Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.sha256){throw 'XLSX_FIXTURE_CHANGED'}
+          if((Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant() -cne $xlsxManifest.sha256){throw 'XLSX_FIXTURE_CHANGED'}
           Remove-Item -LiteralPath $payload,(Join-Path $fx 'manifest.json')
           Remove-Item -LiteralPath $fx
           Write-Output 'PDP_XLSX_BACKEND_NATIVE_TERMINAL_PASS'
- -or $manifest.size -le 0 -or $manifest.size -gt 1MB -or (Get-Item -LiteralPath $payload).Length -ne $manifest.size -or (Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.sha256){throw 'XLSX_MANIFEST'}
-          $env:PILOTODIN_B5_XLSX_FIXTURE=$payload
-          $env:PILOTODIN_B5_XLSX_SHA256=$manifest.sha256
-          Write-Output ('PDP_XLSX_BACKEND_MANIFEST_PASS '+$manifest.size+' '+$manifest.sha256)
-          $env:CARGO_HOME=Join-Path $root 'cargo-home'
-          $env:CARGO_TARGET_DIR=Join-Path $root 'cargo-target'
-          $env:CARGO_BUILD_JOBS='2'
-          $env:CARGO_NET_RETRY='0'
-          $env:CARGO_HTTP_TIMEOUT='90'
-          $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL='sparse'
-          $env:RUSTC=$rustc
-          $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=$linker
-          $manifest=@'
-          [package]
-          name = "pilotodin-boundary-fixture"
-          version = "0.0.0"
-          edition = "2021"
-          publish = false
-          [lib]
-          path = "witness.rs"
-          [dependencies]
-          sha2 = "=0.10.9"
-          uuid = { version = "=1.29.3", features = ["v4"] }
-          '@
-          [IO.File]::WriteAllText((Join-Path $fixture 'Cargo.toml'),$manifest,[Text.UTF8Encoding]::new($false))
-          $wrapper=@'
-          mod storage_boundary;
-          mod desktop_profile;
-          mod publication_boundary;
-          mod report_file;
-          mod dataset_file;
-          '@
-          [IO.File]::WriteAllText((Join-Path $fixture 'witness.rs'),$wrapper,[Text.UTF8Encoding]::new($false))
-          $lock=Join-Path $src 'frontend/src-tauri/Cargo.lock'
-          $review=@'
-          import hashlib,pathlib,re,sys,tomllib,tarfile
-          source,fixture,home=map(pathlib.Path,sys.argv[1:4])
-          mode=sys.argv[4]
-          text=source.read_text(encoding="utf-8")
-          rows=tomllib.loads(text)["package"]
-          indexed={(p["name"],p["version"]):p for p in rows}
-          root=next(p for p in rows if p["name"]=="pilotodin-desktop")
-          selected={}
-          def visit(dep):
-              bits=dep.split()
-              matches=[p for p in rows if p["name"]==bits[0] and (len(bits)==1 or p["version"]==bits[1])]
-              assert len(matches)==1, "AMBIGUOUS_LOCK_EDGE"
-              p=matches[0];key=(p["name"],p["version"])
-              if key in selected:return
-              assert p.get("source")=="registry+https://github.com/rust-lang/crates.io-index" and re.fullmatch("[0-9a-f]{64}",p["checksum"])
-              selected[key]=p
-              for edge in p.get("dependencies",[]):visit(edge)
-          deps=[x for x in root["dependencies"] if x.split()[0] in ("sha2","uuid")]
-          assert len(deps)==2
-          for d in deps:visit(d)
-          assert len(selected)==35
-          target=fixture/"Cargo.lock"
-          if mode=="seed":
-              blocks=text.split("[[package]]")
-              out=[blocks[0]]
-              for b in blocks[1:]:
-                  p=tomllib.loads("[[package]]"+b)["package"][0]
-                  if (p["name"],p["version"]) in selected:out.append("[[package]]"+b)
-              out.append('[[package]]\nname = "pilotodin-boundary-fixture"\nversion = "0.0.0"\ndependencies = [\n "sha2",\n "uuid",\n]\n')
-              target.write_text("".join(out),encoding="utf-8",newline="\n")
-              print("PDP_DATASET_LOCK_SEED",len(selected),flush=True)
-          else:
-              actual=tomllib.loads(target.read_text(encoding="utf-8"))["package"]
-              retained={}
-              for p in actual:
-                  k=(p["name"],p["version"])
-                  if k==("pilotodin-boundary-fixture","0.0.0"):
-                      assert "source" not in p
-                      continue
-                  old=selected[k]
-                  assert p.get("source")==old["source"] and p.get("checksum")==old["checksum"],"UNPINNED_LOCK"
-                  retained[k]=p
-              assert 0<len(retained)<=35
-              assert ("sha2","0.10.9") in retained and ("uuid","1.29.3") in retained
-              print("PDP_DATASET_LOCK_VERIFIED",len(retained),flush=True)
-              if mode=="archives":
-                  found=set()
-                  for archive in home.glob("registry/cache/*/*.crate"):
-                      assert archive.stat().st_size<=16*1024*1024
-                      match=[k for k in retained if archive.name==f"{k[0]}-{k[1]}.crate"]
-                      assert len(match)==1,"UNPLANNED_ARCHIVE"
-                      k=match[0];assert k not in found;found.add(k)
-                      assert hashlib.sha256(archive.read_bytes()).hexdigest()==retained[k]["checksum"]
-                      with tarfile.open(archive,"r:gz") as t:
-                          members=t.getmembers()
-                          assert len(members)<=12000
-                          prefix=f"{k[0]}-{k[1]}/"
-                          assert all(m.name.startswith(prefix) and ".." not in pathlib.PurePosixPath(m.name).parts and (m.isfile() or m.isdir()) for m in members)
-                          raw=t.extractfile(prefix+"Cargo.toml").read()
-                          meta=tomllib.loads(raw.decode("utf-8"))["package"]
-                          assert (meta["name"],meta["version"])==k
-                          lic=meta.get("license","")
-                          tokens=re.findall(r"[A-Za-z0-9][A-Za-z0-9.+-]*",lic)
-                          permitted={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","Unicode-3.0","Unicode-DFS-2016","Zlib","0BSD","Unlicense","CC0-1.0","AND","OR"}
-                          assert tokens and all(x in permitted for x in tokens),("LICENCE_SCOPE",k,lic)
-                          notices=[m for m in members if m.isfile() and 0<m.size<=1024*1024 and re.search(r"(^|/)(LICENSE|LICENCE|COPYING|NOTICE)([._-]|$)",m.name,re.I)]
-                          assert notices,("NOTICE_MISSING",k)
-                  assert found and ("sha2","0.10.9") in found and ("uuid","1.29.3") in found
-                  print("PDP_DATASET_ARCHIVE_RIGHTS_PASS",len(found),flush=True)
-          '@
-          $reviewPath=Join-Path $fixture 'review_lock.py'
-          [IO.File]::WriteAllText($reviewPath,$review,[Text.UTF8Encoding]::new($false))
-          & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME seed
-          if($LASTEXITCODE -ne 0){throw 'LOCK_SEED'}
-          Push-Location $fixture
-          try {
-            # Registry metadata only; archive acquisition is permitted only
-            # after the resolved projection has been checked against the exact product lock.
-            & $cargo update --workspace
-            if($LASTEXITCODE -ne 0){throw 'PROJECTED_METADATA'}
-            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME resolved
-            if($LASTEXITCODE -ne 0){throw 'PROJECTED_LOCK'}
-            & $cargo fetch --locked --target x86_64-pc-windows-msvc
-            if($LASTEXITCODE -ne 0){throw 'EXACT_CRATE_FETCH'}
-            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME archives
-            if($LASTEXITCODE -ne 0){throw 'ARCHIVE_RIGHTS_OR_IDENTITY'}
-            if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
-            if((Get-FileHash -LiteralPath $linker -Algorithm SHA256).Hash.ToLowerInvariant() -cne $tc.linker_sha256){throw 'LINKER_AT_USE'}
-            if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 1GB){throw 'SCRATCH_CAPACITY'}
-            $env:CARGO_NET_OFFLINE='true'
-            & $cargo test --frozen --target x86_64-pc-windows-msvc --lib -- --test-threads=1 --nocapture
-            if($LASTEXITCODE -ne 0){throw 'AFFECTED_DATASET_TESTS'}
-            & $python -I -B $reviewPath $lock $fixture $env:CARGO_HOME archives
-            if($LASTEXITCODE -ne 0){throw 'POST_LOCK_DRIFT'}
-          } finally {Pop-Location}
-          Write-Output 'PDP_DATASET_INTEGRATION_TERMINAL_PASS'
