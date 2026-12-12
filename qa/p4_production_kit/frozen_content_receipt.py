@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import sys
 import tempfile
 import zipfile
@@ -36,15 +37,28 @@ def path_name(value):
     need(not p.is_absolute() and all(x not in ("",".","..") and ":" not in x for x in name.split("/")),"MEMBER_PATH")
     return name
 
-def file_info(p):
-    need(p.is_file() and not p.is_symlink() and p.stat().st_size<=256*1024**2,"FILE_SCOPE")
+MAX_FILE_BYTES=256*1024**2
+
+def file_info(p, role="file", limit=MAX_FILE_BYTES):
+    # Fixed role labels only, never absolute host paths in failure messages.
+    need(0<limit<=MAX_FILE_BYTES,"FILE_LIMIT")
+    need(re.fullmatch(r"[a-zA-Z0-9_.-]{1,160}",role) is not None,"FILE_ROLE")
+    need(not p.is_symlink(),f"FILE_SCOPE:{role}:SYMLINK")
+    try:
+        observed=p.stat()
+    except FileNotFoundError:
+        raise ValueError(f"FILE_SCOPE:{role}:MISSING") from None
+    except OSError:
+        raise ValueError(f"FILE_SCOPE:{role}:STAT_FAILED") from None
+    need(stat.S_ISREG(observed.st_mode),f"FILE_SCOPE:{role}:NOT_REGULAR")
+    need(observed.st_size<=limit,f"FILE_SCOPE:{role}:SIZE_{observed.st_size}_LIMIT_{limit}")
     with p.open("rb") as f:
-        return {"bytes":p.stat().st_size,"sha256":hashlib.file_digest(f,"sha256").hexdigest()}
+        return {"bytes":observed.st_size,"sha256":hashlib.file_digest(f,"sha256").hexdigest()}
 
 def write_new(path, body):
     with path.open("xb") as f:
         f.write(body)
-    need(file_info(path)==info(body),"COPY_IDENTITY")
+    need(file_info(path,"notice-or-inventory")==info(body),"COPY_IDENTITY")
 
 def add_notice(out, package, path, data):
     need(re.fullmatch("[a-z0-9_.-]+",package) and 0<len(data)<=4*1024**2,"NOTICE_SCOPE")
@@ -54,7 +68,7 @@ def add_notice(out, package, path, data):
     return {"package":package,"source_path":path,"file":name,**info(data)}
 
 def read_wheel(path, expected, rows, out, asset_index, notices, package):
-    need(file_info(path)==expected,"WHEEL_IDENTITY")
+    need(file_info(path,"wheel-"+package)==expected,"WHEEL_IDENTITY:"+package)
     with zipfile.ZipFile(path) as z:
         entries=z.infolist()
         need(len(entries)<=30000 and sum(x.file_size for x in entries)<=512*1024**2,"WHEEL_BOUND")
@@ -117,16 +131,56 @@ def self_test():
     with tempfile.TemporaryDirectory() as folder:
         p=Path(folder); row=add_notice(p,"demo","demo/LICENSE",b"notice")
         need(file_info(p/row["file"])==info(b"notice"),"FIXTURE_NOTICE")
+        def refused(path, reason, limit=MAX_FILE_BYTES):
+            try:
+                file_info(path,"fixture",limit)
+            except ValueError as e:
+                need(str(e)==f"FILE_SCOPE:fixture:{reason}","FIXTURE_SCOPE_REASON")
+            else:
+                raise ValueError("FIXTURE_SCOPE_NOT_REFUSED")
+        refused(p/"absent","MISSING")
+        refused(p,"NOT_REGULAR")
+        refused(p/row["file"],"SIZE_6_LIMIT_5",5)
+        from unittest.mock import patch
+        with patch.object(type(p),"is_symlink",return_value=True):
+            refused(p/row["file"],"SYMLINK")
     print("FROZEN_CONTENT_FIXTURE_PASS",flush=True)
+
+def load_receipt(receipt_path):
+    raw=receipt_path.read_bytes()
+    need(blob(raw)==PIN,"RIGHTS_RECEIPT_PIN")
+    prior=json.loads(raw)
+    need(len(prior["rows"])==42 and prior["summary"]["notice_matches"]==92,"RIGHTS_RECEIPT_SCOPE")
+    return prior
+
+def host_assets():
+    host_index={}
+    base=Path(sys.base_prefix)
+    for folder in (base,base/"DLLs"):
+        if folder.is_dir():
+            for p in sorted(folder.iterdir()):
+                if p.is_file() and p.suffix.lower() in NATIVE:
+                    role="host-"+p.name
+                    host_index.setdefault(file_info(p,role)["sha256"],[]).append(p.relative_to(base).as_posix())
+    return host_index
+
+def preflight_inputs(archives,pillow,receipt_path):
+    prior=load_receipt(receipt_path)
+    for row in prior["rows"]:
+        expected={k:row["archive"][k] for k in ("bytes","sha256")}
+        need(file_info(archives/row["archive"]["path"],"wheel-"+row["name"])==expected,
+             "WHEEL_IDENTITY:"+row["name"])
+    need(file_info(Path(pillow["path"]),"pillow")=={k:pillow[k] for k in ("bytes","sha256")},
+         "PILLOW_IDENTITY")
+    host_assets()
+    print("FROZEN_CONTENT_INPUT_PREFLIGHT_PASS",flush=True)
 
 def capture(engine, archives, pillow, receipt_path, out):
     from PyInstaller.archive.readers import CArchiveReader
     from importlib.metadata import version
     need(version("pyinstaller")=="6.22.3","FREEZER_VERSION")
-    raw=receipt_path.read_bytes()
-    need(blob(raw)==PIN,"RIGHTS_RECEIPT_PIN")
-    prior=json.loads(raw)
-    need(len(prior["rows"])==42 and prior["summary"]["notice_matches"]==92,"RIGHTS_RECEIPT_SCOPE")
+    before=file_info(engine,"engine")
+    prior=load_receipt(receipt_path)
     out.mkdir()
     index={}; notices=[]
     for row in prior["rows"]:
@@ -136,27 +190,20 @@ def capture(engine, archives, pillow, receipt_path, out):
     # Current Pillow wheel is locally produced; bind actual same-job identity.
     p=Path(pillow["path"])
     expected={k:pillow[k] for k in ("bytes","sha256")}
-    need(file_info(p)==expected,"PILLOW_IDENTITY")
+    need(file_info(p,"pillow")==expected,"PILLOW_IDENTITY")
     with zipfile.ZipFile(p) as z:
         names=[n for n in z.namelist() if n.endswith(".dist-info/licenses/LICENSE")]
         need(len(names)==1 and z.getinfo(names[0]).file_size<=4*1024**2,"PILLOW_NOTICE")
         b=z.read(names[0]);need(b"===== fribidi =====" in b and b"===== freetype =====" in b,"PILLOW_NATIVE_NOTICES")
         rows=[{"path":names[0],**info(b)}]
     read_wheel(p,expected,rows,out,index,notices,"pillow")
-    host_index={}
-    base=Path(sys.base_prefix)
-    for folder in (base,base/"DLLs"):
-        if folder.is_dir():
-            for p in sorted(folder.iterdir()):
-                if p.is_file() and p.suffix.lower() in NATIVE:
-                    host_index.setdefault(file_info(p)["sha256"],[]).append(p.relative_to(base).as_posix())
-    license_file=base/"LICENSE.txt"
+    host_index=host_assets()
+    license_file=Path(sys.base_prefix)/"LICENSE.txt"
     if license_file.is_file():
         notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
-    before=file_info(engine)
     reader=CArchiveReader(str(engine))
     observed=inspect(reader,index,host_index)
-    need(file_info(engine)==before,"ENGINE_DRIFT")
+    need(file_info(engine,"engine")==before,"ENGINE_DRIFT")
     report={"engine":before,"contents":observed,"notices":notices,
             "scope":"Private same-job QA evidence; conservative wheel notices, actual CArchive asset hashes; no release or redistribution admission",
             "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
@@ -168,13 +215,15 @@ def capture(engine, archives, pillow, receipt_path, out):
              "host_matches":sum(x["classification"]=="HOST_MATCH" for x in assets),
              "unattributed":sum(x["classification"]=="UNATTRIBUTED" for x in assets),
              "unattributed_names":[x["path"] for x in assets if x["classification"]=="UNATTRIBUTED"][:40],
-             "notice_files":len(notices),"inventory":file_info(out/"inventory.json"),
+             "notice_files":len(notices),"inventory":file_info(out/"inventory.json","inventory"),
              "cpython_notice_present":license_file.is_file(),"redistribution_admitted":False}
     print(json.dumps(summary,sort_keys=True),flush=True)
 
 if __name__=="__main__":
     if sys.argv[1:]==["--self-test"]:
         self_test()
+    elif len(sys.argv)==5 and sys.argv[1]=="--preflight":
+        preflight_inputs(Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]))
     else:
         need(len(sys.argv)==6,"ARGUMENTS")
         capture(Path(sys.argv[1]),Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]),Path(sys.argv[5]))

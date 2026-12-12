@@ -84,11 +84,14 @@ def consume(plan, records, build_receipt, inspection_output, kit, source, work, 
     smoke = run([python, "-I", "-B", "-c", "import sys,json;sys.path.insert(0,sys.argv[1]);from python_kit import reportlab_smoke;print(json.dumps(reportlab_smoke()))", Path(kit.__file__).resolve().parent], cwd=work, seconds=90)
     need(json.loads(smoke)["status"] == "GENERATED_IMAGE_PDF_PASS", "PDF_CONSUMER")
     font = json.loads(run([python, "-I", "-B", source / "tools/p2_pdf_release_bundle_preflight.py"], cwd=work, seconds=60))
-    run(freeze_args(python, source, work, font), cwd=work, seconds=900, native=True)
-    engine = work / "dist/pilotodin-engine.exe"
     script = Path(__file__).resolve().with_name("frozen_content_receipt.py")
     receipt = script.with_name("python_rights_inventory_48892540616.json")
     actual_pillow = {**pillow, "path": str(wheel_root / pillow["filename"])}
+    admitted = run([python, "-I", "-B", script, "--preflight", archives, json.dumps(actual_pillow),
+                    receipt], cwd=work, seconds=180)
+    need("FROZEN_CONTENT_INPUT_PREFLIGHT_PASS" in admitted.splitlines(), "CONTENT_INPUT_PREFLIGHT")
+    run(freeze_args(python, source, work, font), cwd=work, seconds=900, native=True)
+    engine = work / "dist/pilotodin-engine.exe"
     captured = run([python, "-I", "-B", script, engine, archives, json.dumps(actual_pillow),
                     receipt, work / "rights-evidence"], cwd=work, seconds=180)
     rights = json.loads(captured)
