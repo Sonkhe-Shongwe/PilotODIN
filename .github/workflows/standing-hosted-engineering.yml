@@ -1,4 +1,4 @@
-name: PDP focused source protection
+name: PDP direct original witness
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,13 +12,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'bcb486ba5462076f291f51275b95650e22536e88' && github.event.after == github.sha &&
+          github.event.before == '7f1b81ea303eee7db9c8d1934ed1bb341898ffd1' && github.event.after == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): focused source protection 01') }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): direct original witness 02') }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Exact locked focused source protection and recovery
+      - name: Exact locked independent original and working version witness
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -49,17 +49,18 @@ jobs:
           $ctl=Join-Path $root 'control'
           Fetch-Exact $ctl $env:GITHUB_SHA
           $rp='qa/hosted-engineering/request.json'
-          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne '449ae7ad990d24480cfa3940267709f1f9d09a4c'){throw 'REQUEST_PIN'}
+          if((& $git -C $ctl hash-object --no-filters -- $rp) -cne 'ac7affcd801168317e7c0b25cfa063db0b75aa21'){throw 'REQUEST_PIN'}
           $req=Get-Content -LiteralPath (Join-Path $ctl $rp) -Raw | ConvertFrom-Json
-          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-SOURCE-01' -or $req.before -cne 'bcb486ba5462076f291f51275b95650e22536e88' -or $req.candidate -cne '3d586d55c81cd11cd663daee966993a7010176d1' -or $req.tree -cne 'bc758b1803cd5d6351e5327d3e0afe606cf39c3a' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($req.schema -ne 1 -or $req.operation -cne 'P4-PDP-06-SOURCE-02' -or $req.before -cne '7f1b81ea303eee7db9c8d1934ed1bb341898ffd1' -or $req.candidate -cne '3d586d55c81cd11cd663daee966993a7010176d1' -or $req.tree -cne 'bc758b1803cd5d6351e5327d3e0afe606cf39c3a' -or $req.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
           $src=Join-Path $root 'source'
           Fetch-Exact $src $req.candidate
           if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
-          if(@($req.pins.PSObject.Properties).Count -ne 20){throw 'PIN_COUNT'}
+          if(@($req.pins.PSObject.Properties).Count -ne 22){throw 'PIN_COUNT'}
           foreach($p in $req.pins.PSObject.Properties){
             if($p.Name -cnotmatch '^(backend|tests|qa|frontend)/[a-zA-Z0-9_./-]+$' -or $p.Name -match '\.\.' -or $p.Value -cnotmatch '^[a-f0-9]{40}$' -or (& $git -C $src hash-object --no-filters -- $p.Name) -cne $p.Value){throw 'PIN_MISMATCH'}
           }
-          Write-Output 'PDP_HOST_SOURCE_PASS 20'
+          Write-Output 'PDP_HOST_SOURCE_PASS 22'
+          if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
           $code=@'
           import hashlib,json,pathlib,sys,urllib.request,urllib.parse,zipfile,re
           root,src,rp=map(pathlib.Path,sys.argv[1:])
@@ -111,9 +112,10 @@ jobs:
           $env:TMP=$env:TEMP
           New-Item -ItemType Directory -Path $env:TEMP | Out-Null
           Set-Location $src
-          & $py -B -m pytest -q -p no:cacheprovider --tb=short tests/test_cf04_quality_commit_transaction.py tests/test_workspace_boundary.py -k 'not real_dataset'
-          if($LASTEXITCODE -ne 0){throw 'FOCUSED_PROTECTION_FAILURE'}
-          Write-Output 'PDP_FOCUSED_SOURCE_PASS'
+          & $py -B -c "import os; from backend.workspace_boundary import hold_process_workspace; os.environ['PILOTODIN_HOME']=str(hold_process_workspace(os.environ['PILOTODIN_HOME'])); from backend import storage,quality,quality_approvals,dataset_publication,data_exports; print('PDP_DIRECT_IMPORT_PREFLIGHT_PASS',flush=True)"
+          if($LASTEXITCODE -ne 0){throw 'DIRECT_IMPORT_PREFLIGHT'}
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:ImageOS -cne 'win22'){throw 'HOST_AT_USE'}
+          if((Get-PSDrive -Name ([IO.Path]::GetPathRoot($root).Substring(0,1))).Free -lt 512MB){throw 'SCRATCH_CAPACITY'}
           $journey=@'
           import hashlib,os,pathlib,sys
           root=pathlib.Path(sys.argv[1]); src=root/'external-original.csv'
@@ -132,15 +134,22 @@ jobs:
           managed=pathlib.Path(storage.get_project(pid)['dataset_path'])
           assert not os.path.samefile(src,managed) and managed.read_bytes()==raw
           managed_before=stamp(managed)
+          assert before[1] != 0 and managed_before[1] != 0
+          initial,initial_version=quality.current_data(pid)
+          assert initial_version==0 and sum(x!=x.strip() for x in initial['Region'])==3
+          print('PDP_ORIGINAL_DISTINCT_IDENTITIES_AND_V0_PASS',flush=True)
           target=next(x for x in quality.snapshot(pid)['issues'] if x['kind']=='whitespace' and x['column']=='Region')
           receipt=approvals.prepare(pid,approvals.ProposalRequest(operation='approve',expected_version=0,issue_id=target['id']))
           result=approvals.commit(pid,approvals.ApprovalCommit(proposal_id=receipt['proposal_id'],proposal_hash=receipt['proposal_hash']))
           assert result['version']==1
           frame,version=quality.current_data(pid)
           assert version==1 and all(x==x.strip() for x in frame['Region'])
+          assert len(frame)==36 and frame['Revenue'].tolist()==list(range(1,37))
+          historical=quality.data_at_version(pid,0)
+          assert historical.equals(initial)
           assert stamp(src)==before and stamp(managed)==managed_before
           print('PDP_INDEPENDENT_ORIGINAL_COPY_VERSION_PASS',flush=True)
           '@
           & $py -B -c $journey $root
           if($LASTEXITCODE -ne 0){throw 'ORIGINAL_COPY_JOURNEY'}
-          Write-Output 'PDP_SOURCE_TERMINAL_PASS'
+          Write-Output 'PDP_DIRECT_WITNESS_TERMINAL_PASS'
