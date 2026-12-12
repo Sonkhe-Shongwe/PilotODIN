@@ -370,3 +370,54 @@ def test_archived_stale_project_denies_forged_receipt_before_lookup(case,monkeyp
         assert con.execute('SELECT COUNT(*) FROM quality_approval_receipts WHERE project_id=?',(pid,)).fetchone()[0]==0
     assert audit_counts(pid)==(0,1)
     assert path.read_bytes()==raw
+
+
+def test_import_review_refuse_undo_restore_and_versioned_exports(case):
+    """One connected source-mode journey using the real publication and receipt APIs."""
+    import csv
+    import openpyxl
+    from backend import dataset_publication, data_exports
+
+    _, _, raw = case
+    pid, _ = dataset_publication.publish("journey.csv", ".csv", raw)
+    source = Path(storage.get_project(pid)["dataset_path"])
+    assert source.read_bytes() == raw
+    assert quality.current_version(pid) == 0
+    target = issue(pid, "whitespace", "Region")
+    receipt = make_receipt(pid, issue_id=target["id"])
+    with pytest.raises(quality.QualityError) as exc:
+        approvals.commit(pid, approvals.ApprovalCommit(
+            proposal_id=receipt["proposal_id"], proposal_hash="0"*64))
+    assert exc.value.status == 403 and not receipt_consumed(pid, receipt)
+    assert quality.current_version(pid) == 0 and source.read_bytes() == raw
+    result = commit(pid, receipt)
+    action = result["applied"][0]["id"]
+    assert result["version"] == 1 and receipt_consumed(pid, receipt)
+    with pytest.raises(quality.QualityError):
+        commit(pid, receipt)
+    assert commit(pid, make_receipt(pid, "undo", version=1, action_id=action))["version"] == 2
+    assert quality.data_at_version(pid, 2)["Region"].str.startswith(" ").sum() == 3
+    assert commit(pid, make_receipt(pid, "restore", version=2, target_version=1))["version"] == 3
+    assert quality.current_data(pid)[0]["Region"].str.startswith(" ").sum() == 0
+    history = quality.history(pid)
+    assert [(v["version"], v["event"]) for v in history["versions"]] == [
+        (0, "original"), (1, "apply"), (2, "undo"), (3, "restore")]
+    csv_path, _, count, version = data_exports.prepare(
+        pid, data_exports.ExportRequest(version=3, format="csv"))
+    assert (count, version) == (36, 3)
+    with csv_path.open(encoding="utf-8-sig", newline="") as stream:
+        current = list(csv.DictReader(stream))
+    assert [r["CustomerID"] for r in current] == [f"{i:04d}" for i in range(36)]
+    assert all(r["Region"] == r["Region"].strip() for r in current)
+    xlsx_path, _, count, version = data_exports.prepare(
+        pid, data_exports.ExportRequest(version=0, format="xlsx"))
+    assert (count, version) == (36, 0)
+    book = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+    try:
+        historical = list(book.active.values)
+        assert historical[0] == ("CustomerID", "Region", "Revenue")
+        assert historical[19][:2] == ("0018", " Gauteng ")
+    finally:
+        book.close()
+    assert source.read_bytes() == raw
+    assert quality.current_version(pid) == 3
