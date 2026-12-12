@@ -1,0 +1,79 @@
+PilotODIN | Interim third-party notice navigation
+12 December 2026
+
+Development evidence index only. NOT a complete distribution notice, SBOM,
+license grant, or permission to redistribute any PilotODIN artifact. Original
+third-party copyright and license texts remain in their exact existing files.
+This file does not replace those terms. No PilotODIN project-wide license has
+been selected in this maintenance exercise. The project LICENSE decision is
+separate. Public repository visibility is not evidence of redistribution rights.
+
+Observed source snapshot: 48ea54a47d5a7ff1d181a7073d862ad03e09e893
+The following retained documents were reopened and their Git blob identities
+checked. Component labels describe the retained text or evidence, not proof
+that it covers all frozen bytes or that the component is in every build.
+
+Inter font (SIL Open Font License 1.1)
+  frontend/public/licenses/inter-OFL.txt
+  Git blob 40589daa9de8bc96606292ea0be712ff0f0626eb
+
+Manrope font (SIL Open Font License 1.1)
+  frontend/public/licenses/manrope-OFL.txt
+  Git blob 462280f3e4037df1839fba6cdee11d0980d3f0a9
+
+Tauri plugin shell 2.6.0 SPDX record (SPDX metadata)
+  third_party/tauri-plugin-shell-2.6.0/LICENSE.spdx
+  Git blob cdd0df5ad76e63d23a80834469609c1d8109ff2e
+
+Tauri plugin shell Apache text (Apache-2.0 text)
+  third_party/tauri-plugin-shell-2.6.0/LICENSE_APACHE-2.0
+  Git blob 4947287f7b5ccb5d1e8b7b2d3aa5d89f322c160d
+
+Tauri plugin shell MIT text (MIT text)
+  third_party/tauri-plugin-shell-2.6.0/LICENSE_MIT
+  Git blob 4d75472566358fac0eed03625b37d1837a33dfe2
+
+pyelftools construct build evidence (Retained upstream copyright and permission text)
+  docs/third_party/wsl_pillow_builder/pyelftools-construct-LICENSE.txt
+  Git blob 6529f04a89800852262ac1929ed13820b0572f82
+
+vcpkg-tool build evidence (MIT text)
+  docs/third_party/wsl_pillow_builder/vcpkg-tool-LICENSE.txt
+  Git blob 37eb258373db2b3e91059c2fde40fefaa57acadc
+
+vcpkg-tool third-party evidence (Upstream third-party notice)
+  docs/third_party/wsl_pillow_builder/vcpkg-tool-NOTICE.txt
+  Git blob 3d26b1b4b5fb106f1f5524e429425a280b4d6322
+
+llama.cpp selected source (Evidence only)
+  docs/evidence/m01_b4_rights_2026_12_08/LLAMA_NOTICES.txt
+  Git blob 42ae5d7a421806bef2ad96b4e58126c047edffe1
+
+LLVM selected source (Evidence only)
+  docs/evidence/m01_b4_rights_2026_12_08/LLVM_NOTICES.txt
+  Git blob bc7859352cc66c82349f00c9bb57b6111239d55a
+
+MinGW selected source (Evidence only)
+  docs/evidence/m01_b4_rights_2026_12_08/MINGW_NOTICES.txt
+  Git blob e03e2c124df2d65f2e9f0b9be322b0b433aa1052
+
+Desktop resource placeholder (Compile-only placeholder, not a release notice)
+  frontend/src-tauri/resources/licenses/README.md
+  Git blob efeea7fde601b89d3825d7df4b5f43db064bedd6
+
+Additional existing evidence locations (not a complete reviewed notice bundle):
+  docs/C5_PUBLIC_REPOSITORY_LICENCE_EVIDENCE_REVIEW_2026-11-26.md
+  qa/p4_production_kit/python_rights_inventory_48892540616.json
+  qa/p4_production_kit/upstream_notice_inventory_48889365047.json
+  qa/p4_production_kit/sdk_notice_inventory_48890597241.json
+  docs/PILOTODIN_P4_07_1_FROZEN_DLL_DISPOSITION_2026-12-12.md
+  docs/PILOTODIN_P4_07_1_SYSTEM_RUNTIME_OPERATION77_2026-12-12.md
+  docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md
+
+Remaining release blockers: exact frozen VCOMP140 identity/rights, residual
+source-member attribution, all applicable Python/Node/Rust/native/model/font
+and installer component terms and notices, final distributable inventory,
+physical/production qualification and explicit release approval. The private
+engine operation80 removed 44 OS-provided libraries and retained VCOMP140;
+its successful test does not establish redistribution permission. Do not
+substitute this file for the actual license/notice bundle of a named release.

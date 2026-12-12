@@ -21,6 +21,7 @@ Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exa
 | Formal progress | [Scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [fixed register](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) |
 | Roadmap | [Functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [consolidation mandate](./PILOTODIN_STRATEGIC_CONSOLIDATION_2026-12-09.md) |
 | Operational continuity | [Live state](../CONTINUATION_STATE.json), [v2 protocol](./continuation/PROTOCOL.md), [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) |
+| Governance documents | [Interim notice index](../NOTICE), [interim security reporting guidance](../SECURITY.md); project LICENSE decision remains outstanding |
 | Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
 
 ## Current authoritative route, in reading order
