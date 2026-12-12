@@ -22,11 +22,11 @@ Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exa
 | Roadmap | [Functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [consolidation mandate](./PILOTODIN_STRATEGIC_CONSOLIDATION_2026-12-09.md) |
 | Operational continuity | [Live state](../CONTINUATION_STATE.json), [v2 protocol](./continuation/PROTOCOL.md), [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) |
 | Governance documents | [Interim notice index](../NOTICE), [interim security reporting guidance](../SECURITY.md); project LICENSE decision remains outstanding |
-| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
+| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#12-december-2026--active-route-integrity-and-evidence-compaction-audit), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
 
 ## Current authoritative route, in reading order
 
-Live state only. Retrieve exact active pins and sections; use historical receipts only for a named need. [Full pre-consolidation index](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c3323cd69661aebebd6cceb8f6f3377b1b849548/docs/DOCUMENTATION_INDEX.md) (blob 4abbe6f5cd1653e0e80e2025dd298fdb447e0125) preserves all prior links and catalogue.
+For current progress and routing, use the live state; the fixed register defines predicates and historical baselines, not a competing current-status ledger. The scorecard owns formal acceptance. Execution receipt headings and archived line links preserve historical evidence without mandatory startup reading. Earlier forecasts, package baseline counts and consumed approvals are historical. Retrieve exact active pins and sections; use historical receipts only for a named need. [Full pre-consolidation index](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c3323cd69661aebebd6cceb8f6f3377b1b849548/docs/DOCUMENTATION_INDEX.md) (blob 4abbe6f5cd1653e0e80e2025dd298fdb447e0125) preserves all prior links and catalogue.
 
 ## Historical development and native evidence references
 
