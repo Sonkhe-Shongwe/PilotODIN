@@ -242,7 +242,7 @@ class Binding:
         require(0 < path.stat().st_size <= maximum, "DOWNLOAD_BYTES")
         return identity(path)
 
-    def admit_inputs(self):
+    def admit_toolchain(self):
         # Bind the existing provider-managed compiler, not a moving download.
         rustup = Path(shutil.which("rustup") or "")
         require(rustup.is_file(), "RUSTUP_MISSING")
@@ -297,6 +297,8 @@ class Binding:
         projection_changes(baseline, self.candidate)
         require(git_blob(self.candidate / "backend/dataset_publication.py") == "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c", "EARLY_ENGINE_CORRECTION_PIN")
         emit("PRODUCTION_PROJECTION_ADMITTED", paths=len(PROJECTION))
+    def admit_inputs(self):
+        self.admit_toolchain()
         self.model = self.work / MODEL_FILE
         metadata = self.work / "model-publisher.json"
         self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
