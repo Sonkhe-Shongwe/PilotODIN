@@ -18,7 +18,18 @@ async fn rapid_profile_fixture(window: tauri::WebviewWindow, stage: String,
         || width > 16384 || height > 16384 || x >= width || y >= height {
         return Err("Fixture scope".into());
     }
-    verify_effective_desktop_profile(&window).await?;
+    if let Err(error) = verify_effective_desktop_profile(&window).await {
+        let reason = match error.as_str() {
+            "Effective WebView2 profile differs from the owned workspace" => "PROFILE_MISMATCH",
+            "Effective WebView2 profile verification timed out" => "PROFILE_TIMEOUT",
+            "Effective WebView2 profile interface unavailable" => "PROFILE_INTERFACE",
+            "Effective WebView2 profile unavailable" => "PROFILE_UNAVAILABLE",
+            "Desktop profile storage is unavailable or unsafe" => "PROFILE_UNSAFE",
+            _ => "PROFILE_OTHER",
+        };
+        eprintln!("RAPID_PROFILE_FIXTURE_REFUSED {}", reason);
+        return Err(error);
+    }
     let hwnd = window.hwnd().map_err(|_| "Fixture HWND unavailable")?;
     eprintln!("RAPID_PROFILE_FIXTURE {} {} {} {} {} {}", stage, hwnd.0 as usize, x, y, width, height);
     Ok(())
