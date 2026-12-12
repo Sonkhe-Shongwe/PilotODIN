@@ -1,158 +1,95 @@
-name: RAPID uninstrumented private kit
+name: PFC06 standard-account primitive
 on:
   push:
     branches:
       - qa/standing-hosted-engineering
     paths:
+      - .github/workflows/standing-hosted-engineering.yml
       - qa/hosted-engineering/request.json
 permissions: {}
-concurrency:
-  group: pilotodin-rapid-serial-development
-  cancel-in-progress: false
 jobs:
-  integrated:
+  primitive:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c460215ce96afccca168112a8c13b702ffef88ef' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): uninstrumented private kit operation 83') && github.run_attempt == 1 }}
+          github.event.before == '280c802f392ccdb4d01bbea7e38f7dd7cd09af87' && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(pfc06): standard account primitive 01') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 6
     steps:
-      - name: Verify and compile exact uninstrumented private kit
+      - name: Exact source and host admission then bounded synthetic account test
         shell: pwsh
+        timeout-minutes: 5
         run: |
           $ErrorActionPreference = 'Stop'
-          $git = 'C:\Program Files\Git\bin\git.exe'
+          $ProgressPreference = 'SilentlyContinue'
+          if ($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:ImageOS -cne 'win22' -or $env:GITHUB_RUN_ATTEMPT -cne '1') { throw 'HOST_SCOPE' }
+          $git = 'C:\Program Files\Git\cmd\git.exe'
           $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) {throw 'MANAGED_HOST'}
-          $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
-          $env:GIT_CONFIG_NOSYSTEM='1'
-          $env:GIT_CONFIG_GLOBAL='NUL'
-          $env:GIT_TERMINAL_PROMPT='0'
-          $env:GIT_LFS_SKIP_SMUDGE='1'
-          function Checkout-Exact([string]$Root,[string]$Sha) {
-            if($Sha -cnotmatch '^[a-f0-9]{40}$' -or (Test-Path -LiteralPath $Root)){throw 'CHECKOUT_SCOPE'}
-            New-Item -ItemType Directory -Path $Root | Out-Null
-            & $git -C $Root init --quiet
-            if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
-            & $git -C $Root config --local core.autocrlf false
-            if($LASTEXITCODE -ne 0){throw 'GIT_CONFIG'}
-            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $Sha
-            if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
-            & $git -C $Root checkout --quiet --detach FETCH_HEAD
-            if($LASTEXITCODE -ne 0 -or (& $git -C $Root rev-parse HEAD) -cne $Sha){throw 'GIT_HEAD'}
+          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) { throw 'MANAGED_TOOLCHAIN' }
+          $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+          if (!$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -or [Security.Principal.WindowsIdentity]::GetCurrent().IsSystem) {throw 'CONTROLLER_IDENTITY'}
+          if ([Environment]::OSVersion.Version.Build -ne 20348) {throw 'HOST_BUILD'}
+          $root=Join-Path $env:RUNNER_TEMP ('pfc06-control-'+[guid]::NewGuid().ToString('N'))
+          if(Test-Path -LiteralPath $root){throw 'SCRATCH_COLLISION'}
+          New-Item -ItemType Directory -Path $root | Out-Null
+          function Fetch-Exact($dest,$sha) {
+            if($sha -cnotmatch '^[a-f0-9]{40}$'){throw 'SHA'}
+            New-Item -ItemType Directory -Path $dest | Out-Null
+            & $git -C $dest init --quiet
+            if($LASTEXITCODE -ne 0){throw 'INIT'}
+            & $git -C $dest -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $sha
+            if($LASTEXITCODE -ne 0){throw 'FETCH'}
+            & $git -C $dest -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+            if($LASTEXITCODE -ne 0 -or (& $git -C $dest rev-parse HEAD) -cne $sha){throw 'HEAD'}
           }
-          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'rapid-candidate'
-          Checkout-Exact $control $env:GITHUB_SHA
-          $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
-          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'uninstrumented-private-kit-compile' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-83' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 90){throw 'REQUEST_SCOPE'}
-          Checkout-Exact $candidate $request.candidate
-          $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
-          if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
-            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
+          $ctl=Join-Path $root 'control'
+          Fetch-Exact $ctl $env:GITHUB_SHA
+          $reqPath='qa/hosted-engineering/request.json'
+          if((& $git -C $ctl rev-parse "HEAD:$reqPath") -cne 'ebc9fcc3342f5bf1ec0ff709f6d776e162708354'){throw 'REQUEST_PIN'}
+          $req=Get-Content -LiteralPath (Join-Path $ctl $reqPath) -Raw | ConvertFrom-Json
+          if($req.schema -ne 1 -or $req.operation -cne 'PFC06-STANDARD-ACCOUNT-01' -or $req.before -cne '280c802f392ccdb4d01bbea7e38f7dd7cd09af87' -or $req.candidate -cne '4c2575f336146ef0c420a0a30585742551492f5a' -or $req.tree -cne '250aabdeb40e9f5bf403d1edbf88dec2cc4d3156' -or $req.timeout_minutes -ne 6 -or $req.mode -cne 'standard-account-primitive'){throw 'REQUEST_SCOPE'}
+          $src=Join-Path $root 'source'
+          Fetch-Exact $src $req.candidate
+          if((& $git -C $src rev-parse 'HEAD^{tree}') -cne $req.tree){throw 'SOURCE_TREE'}
+          $expected=@{'qa/p4_pfc06_standard/standard_account_primitive.py'='3292c4615f3f0dd6595323bd3d935a42c5f8d3ab';'qa/p4_pfc06_standard/receipt_gate.py'='ad10b902318adaf84d7996a390fe462d541d6cc7'}
+          if(@($req.pins.PSObject.Properties).Count -ne 2){throw 'PIN_COUNT'}
+          foreach($p in $expected.Keys){
+            if($req.pins.PSObject.Properties[$p].Value -cne $expected[$p] -or (& $git -C $src rev-parse "HEAD:$p") -cne $expected[$p] -or (& $git hash-object (Join-Path $src $p)) -cne $expected[$p]){throw 'PIN_MISMATCH'}
           }
-          if(@($request.pins.PSObject.Properties).Count -ne 36){throw 'PIN_COUNT'}
-          $lockPaths=@('frontend/package-lock.json','frontend/src-tauri/Cargo.lock')
-          if(@($request.lock_pins.PSObject.Properties).Count -ne 2){throw 'LOCK_PIN_COUNT'}
-          foreach($path in $lockPaths){
-            $expected=$request.lock_pins.PSObject.Properties[$path].Value
-            if($expected -cnotmatch '^[a-f0-9]{40}$'){throw 'LOCK_PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $path
-            if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'LOCK_PIN_MISMATCH'}
-          }
-          Write-Output 'RAPID_EARLY_LOCK_PINS_PASS 2/2'
-          if(@($request.source_pins.PSObject.Properties).Count -ne 4){throw 'SOURCE_PIN_COUNT'}
-          foreach($path in @('backend/dataset_publication.py','backend/analytics.py','desktop/verify_packaged_engine.py','tests/test_correlation_matrix.py')){
-            $expected=$request.source_pins.PSObject.Properties[$path].Value
-            if($expected -cnotmatch '^[a-f0-9]{40}$'){throw 'SOURCE_PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $path
-            if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
-          }
-          $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $binding=Join-Path $kit 'rapid_windows_binding.py'
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name.EndsWith('.py')){
-              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $item.Name)
-              if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_SYNTAX'}
-            }
-          }
-          foreach($test in @('test_assembly_controller.py','test_assembly_handoff.py','test_openmp_handoff.py','test_private_smoke_diagnostics.py')){
-            & $python -I -B -c "import runpy,sys;kit,script=sys.argv[1:];sys.path.insert(0,kit);sys.argv=[script];runpy.run_path(script,run_name='__main__')" $kit (Join-Path $kit $test)
-            if($LASTEXITCODE -ne 0){throw ('ASSEMBLY_FIXTURE_'+$test)}
-            Write-Output ('RAPID_ASSEMBLY_FIXTURE_PASS '+$test)
-          }
-          & $python -I -B (Join-Path $kit 'engine_system_runtime.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'SYSTEM_RUNTIME_FIXTURE'}
-          & $python -I -B (Join-Path $kit 'engine_openmp_selection.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'OPENMP_FIXTURE'}
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'assembly_runtime.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){throw 'RUNTIME_SYNTAX'}
-          foreach($file in @('engine_handoff.py','frozen_content_receipt.py','rapid_quality_audit.py')){
-            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $kit $file)
-            if($LASTEXITCODE -ne 0){throw 'CONTENT_SYNTAX'}
-          }
-          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'CONTENT_FIXTURE'}
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_responsiveness.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("SMOKE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'NATIVE_SMOKE_SYNTAX'}
-          $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          $runtime=Join-Path $kit 'assembly_runtime.ps1'
-          & $runtime -AdmissionOnly
-          Write-Output 'RAPID_OUTER_EARLY_HOST_ADMISSION_PASS'
-          $code=@'
-          import json,os,sys,re
-          from pathlib import Path
-          sys.path.insert(0,sys.argv[1])
-          from assembly_controller import OP,assemble,identity,require,checked_output,private_compile_environment,verify_engine
-          from rapid_windows_binding import Binding,handoff_probe
-          from engine_system_runtime import OS_RUNTIME,resolve_system_runtime
-          from engine_openmp_selection import verify_frozen_assets
-          root=Path(sys.argv[2]).resolve(strict=True)
-          runner=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-          private_compile_environment(os.environ,True)
-          good,refused=resolve_system_runtime()
-          require(good==OS_RUNTIME and not refused,"PRIVATE_RUNTIME_HOST_SCOPE")
-          print("RAPID_PRIVATE_SYSTEM_RUNTIME_HOST_PASS 44",flush=True)
-          handoff_probe(runner/"rapid-handoff-preflight")
-          result=assemble(runner,root,Binding(root,runner,uninstrumented_kit=True))
-          require(result["scope"]=="UNINSTRUMENTED_PRIVATE_KIT_BUILD_ONLY" and result["desktop_launched"] is False and result["redistribution"] is False,"KIT_SCOPE")
-          work=runner/(OP+"-engine")
-          receipt=json.loads(checked_output(work,"assembly-component-receipt.json").read_text(encoding="utf-8"))
-          observed=verify_engine(work,receipt)
-          inv=checked_output(work,"engine/rights-evidence/inventory.json")
-          require(identity(inv)==receipt["rights"]["inventory"],"INVENTORY_IDENTITY")
-          report=json.loads(inv.read_text(encoding="utf-8"))
-          require(report["engine"]==observed["identity"] and report["redistribution_admitted"] is False,"RIGHTS_SCOPE")
-          assets=report["contents"]["assets"]
-          locked=verify_frozen_assets(assets)
-          require(not any(x["path"].casefold() in OS_RUNTIME for x in assets),"BUNDLED_SYSTEM_RUNTIME")
-          smoke=json.loads(checked_output(work,"engine-smoke.json").read_text(encoding="utf-8"))
-          require(smoke=={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True,"analytics_fixture":{"rows":6,"columns":3,"pearson":1.0,"spearman":1.0,"missing_cells":0,"training":False}},"ACTUAL_ANALYTICS_RECEIPT")
-          origin=report["analysis_origins"]
-          counts={k:origin[k] for k in ("residual_counts","module_counts","residual_member_counts","module_member_counts","residual_refusal_reasons","module_refusal_reasons")}
-          print("RAPID_PRIVATE_KIT_PROVENANCE_COUNTS "+json.dumps(counts,sort_keys=True),flush=True)
-          for group in ("residual","modules"):
-              pending=[row for row in origin[group] if row["status"]=="SOURCE_OUTSIDE_SCOPE_OR_ALIAS"]
-              for row in pending[:32]:
-                  name=row["name"]
-                  safe=isinstance(name,str) and len(name)<=240 and re.fullmatch(r"[A-Za-z0-9_./+-]+",name) and not name.startswith("/") and ".." not in name.split("/")
-                  reason=row.get("source",{}).get("reason")
-                  if reason not in ("NONABSOLUTE","LEAF_ALIAS","RESOLVED_OUTSIDE_ADMITTED_ROOT"):
-                      reason="OTHER_NOT_EXPOSED"
-                  print("RAPID_PRIVATE_KIT_RESIDUAL "+json.dumps({"group":group,"name":name if safe else "WITHHELD","reason":reason},sort_keys=True),flush=True)
-              print("RAPID_PRIVATE_KIT_RESIDUAL_COUNT "+json.dumps({"group":group,"count":len(pending),"omitted":max(0,len(pending)-32)}),flush=True)
-          print("RAPID_PRIVATE_KIT_ACTUAL "+json.dumps({"kit":result,"engine":observed["identity"],"inventory":identity(inv),"assets":len(assets),"openmp":locked,"analytics":smoke,"independent_full_descendant_settlement":False,"redistribution_admitted":False,"production_admitted":False},sort_keys=True),flush=True)
+          $dir=Join-Path $src 'qa/p4_pfc06_standard'
+          $preflight=@'
+          import ast, pathlib, sys, copy
+          root=pathlib.Path(sys.argv[1])
+          for name in ('standard_account_primitive.py','receipt_gate.py'):
+              ast.parse((root/name).read_text(encoding='utf-8'))
+          sys.path.insert(0,str(root))
+          from receipt_gate import expected,grade
+          keys=('root_identity','alias_identity','parent_token','child_token','work_bytes','protected_unchanged','owned_job_empty','owned_handles_closed','owned_scratch_removed','owned_account_removed')
+          receipt={'calibration':expected(False),'parent':expected(True),'child':expected(True),'witness':dict.fromkeys(keys,True)}
+          assert grade(receipt)
+          n=1
+          for role in ('calibration','parent','child'):
+              for key in receipt[role]:
+                  for mode in ('wrong','missing'):
+                      row=copy.deepcopy(receipt)
+                      if mode=='wrong': row[role][key]=999
+                      else: del row[role][key]
+                      assert not grade(row)
+                      n+=1
+          for key in keys:
+              row=copy.deepcopy(receipt);row['witness'][key]=False;assert not grade(row);n+=1
+          print('PFC06_STANDARD_GATE_FIXTURES_PASS',n)
           '@
-          & $python -I -B -c $code $kit $candidate
-          if($LASTEXITCODE -ne 0){throw 'PRIVATE_KIT_ASSEMBLY_FAILED'}
-          Write-Output 'RAPID_PRIVATE_KIT_COMPLETE_NO_OUTPUT_TRANSFER'
+          & $python -I -B -c $preflight $dir
+          if($LASTEXITCODE -ne 0){throw 'PRE_ARM_SOURCE_OR_GATE'}
+          Write-Output 'PFC06_STANDARD_HOST_SOURCE_ADMISSION_PASS'
+          $env:PFC06_ARMED='PFC06-STANDARD-ACCOUNT-01'
+          try {
+            & $python -I -B (Join-Path $dir 'standard_account_primitive.py') --controller
+            $code=$LASTEXITCODE
+          } finally {
+            Remove-Item Env:PFC06_ARMED -ErrorAction SilentlyContinue
+          }
+          if($code -ne 0){throw 'STANDARD_PRIMITIVE_BLOCKED'}
+          Write-Output 'PFC06_STANDARD_OPERATION_TERMINAL_PASS'
