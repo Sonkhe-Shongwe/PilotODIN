@@ -1,4 +1,4 @@
-name: RAPID focused host admission
+name: RAPID instrumented production profile journey
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c540f99369e919fe39121fbd1d6e83d954960c9a' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): focused host admission operation 64') && github.run_attempt == 1 }}
+          github.event.before == '0176588a653be5651b47aeff6464a6eca6eadf01' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): integrated content journey operation 65') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 240
     steps:
-      - name: Verify exact candidate and read-only runtime host admission
+      - name: Verify production-profile diagnostic witness and actual analytics journey
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'host-admission-only' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-64' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'integrated-content-journey' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-65' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -58,6 +58,15 @@ jobs:
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
           if(@($request.pins.PSObject.Properties).Count -ne 17){throw 'PIN_COUNT'}
+          $lockPaths=@('frontend/package-lock.json','frontend/src-tauri/Cargo.lock')
+          if(@($request.lock_pins.PSObject.Properties).Count -ne 2){throw 'LOCK_PIN_COUNT'}
+          foreach($path in $lockPaths){
+            $expected=$request.lock_pins.PSObject.Properties[$path].Value
+            if($expected -cnotmatch '^[a-f0-9]{40}$'){throw 'LOCK_PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $path
+            if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'LOCK_PIN_MISMATCH'}
+          }
+          Write-Output 'RAPID_EARLY_LOCK_PINS_PASS 2/2'
           $kit=Join-Path $candidate 'qa/p4_production_kit'
           $binding=Join-Path $kit 'rapid_windows_binding.py'
           foreach($item in @($binding,(Join-Path $kit 'assembly_controller.py'),(Join-Path $kit 'assembly_frontend.py'),(Join-Path $candidate 'qa/hosted-engineering/pillow-corrected/assembly_engine.py'))){
@@ -81,4 +90,7 @@ jobs:
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
           $runtime=Join-Path $kit 'assembly_runtime.ps1'
           & $runtime -AdmissionOnly
-          Write-Output 'RAPID_HOST_ADMISSION_ONLY_COMPLETE_NO_COMPONENT_BUILD'
+          Write-Output 'RAPID_OUTER_EARLY_HOST_ADMISSION_PASS'
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
+          Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'

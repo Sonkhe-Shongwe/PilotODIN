@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-64",
-  "before": "c540f99369e919fe39121fbd1d6e83d954960c9a",
+  "operation": "P4-D1-RAPID-WINDOWS-65",
+  "before": "0176588a653be5651b47aeff6464a6eca6eadf01",
   "candidate": "0573734703d1f8ad5c3cef8e55bb97c2bc925329",
   "tree": "8e580761dd64e074e4754a355386a3f0e6e633a2",
   "pins": {
@@ -23,7 +23,11 @@
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555"
   },
-  "scope": "Focused read-only host and cached-image admission of prepared early guard, no model/component acquisition/build, container launch, cache, transfer, installer, or formal acceptance; unchanged host license/build and digest gates; no retry of operation63.",
-  "timeout_minutes": 10,
-  "mode": "host-admission-only"
+  "scope": "Actual integrated synthetic production-profile diagnostic desktop journey on exact fail-fast candidate; unchanged early host and cached image guard before model/component acquisition, lock pins and existing rights/resource guards; no retained eligible binary, no cache/transfer, no inference, installer, redistribution, formal acceptance or promotion. Actual native startup/CSV import/analytics/read-only Quality/Home/close/reopen, exact-path settlement. Stop first failed guard.",
+  "timeout_minutes": 240,
+  "mode": "integrated-content-journey",
+  "lock_pins": {
+    "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
+    "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
+  }
 }
