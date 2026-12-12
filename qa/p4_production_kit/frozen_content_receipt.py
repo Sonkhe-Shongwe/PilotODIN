@@ -3,7 +3,9 @@
 No extraction to executable paths, code execution from the archive, rights
 approval, or product mutation. The private QA bundle is not a release kit.
 """
+import ast
 import hashlib
+import os
 import io
 import json
 from pathlib import Path, PurePosixPath
@@ -139,7 +141,7 @@ def read_wheel(path, expected, rows, out, asset_index, notices, package, data_in
             index_wheel_data(z,names,package,data_index,scan_budget)
 
 def inspect(reader, asset_index, host_index, data_index=None):
-    toc=[]; assets=[]; module_count=0; seen=set()
+    toc=[]; assets=[]; module_count=0; modules=[]; seen=set()
     need(0<len(reader.toc)<=30000,"CARCHIVE_BOUND")
     for raw,entry in sorted(reader.toc.items()):
         name=path_name(raw)
@@ -152,6 +154,10 @@ def inspect(reader, asset_index, host_index, data_index=None):
             # Only read embedded table of contents; never unmarshal a code entry.
             pyz=reader.open_embedded_archive(raw)
             module_count+=len(pyz.toc)
+            need(module_count<=30000,"PYZ_MODULE_BOUND")
+            for module in sorted(pyz.toc):
+                need(isinstance(module,str) and 0<len(module)<=1024,"PYZ_MODULE_NAME")
+                modules.append(module)
         ext=PurePosixPath(name).suffix.lower()
         if kind=="b" or ext in NATIVE|FONT:
             body=reader.extract(raw)
@@ -174,9 +180,143 @@ def inspect(reader, asset_index, host_index, data_index=None):
             if row["classification"]=="UNATTRIBUTED" and ext not in NATIVE|FONT and match["count"]:
                 row["classification"]="WHEEL_DATA_MATCH" if match["count"]==1 else "WHEEL_DATA_AMBIGUOUS"
             assets.append(row)
-    return {"toc":toc,"assets":assets,"pyz_module_count":module_count}
+    return {"toc":toc,"assets":assets,"pyz_module_count":module_count,"pyz_modules":modules}
+
+# PyInstaller's generated Analysis TOC records the build-time inputs, including
+# binaries collected from the host and source files compiled into the PYZ.
+# Exact destination linkage is supporting origin evidence, not rights approval
+# or byte equivalence for transformed/compiled output. Never evaluate code.
+def analysis_index(body):
+    need(len(body)<=32*1024**2,"ANALYSIS_TOC_BOUND")
+    value=ast.literal_eval(body.decode("utf-8"))
+    need(isinstance(value,(list,tuple)),"ANALYSIS_TOC_SHAPE")
+    index={}; entries=0
+    for section in value:
+        if not isinstance(section,(list,tuple)):
+            continue
+        for row in section:
+            if not (isinstance(row,(list,tuple)) and len(row)==3 and
+                    all(isinstance(x,str) for x in row)):
+                continue
+            dest,source,kind=row
+            if kind not in ("BINARY","EXTENSION","DATA","PYMODULE"):
+                continue
+            need(0<len(source)<=4096,"ANALYSIS_SOURCE_NAME")
+            key=("module",dest) if kind=="PYMODULE" else ("asset",path_name(dest))
+            entries+=1
+            need(entries<=100000,"ANALYSIS_TOC_ENTRIES")
+            index.setdefault(key,set()).add((source,kind))
+    need(entries>0,"ANALYSIS_TOC_EMPTY")
+    return index
+
+def analysis_roots(source):
+    roots=[("product",source),("environment",Path(sys.prefix)),
+           ("managed_python",Path(sys.base_prefix))]
+    for name,role in (("SystemRoot","windows"),("ProgramFiles","program_files"),
+                      ("ProgramFiles(x86)","program_files_x86")):
+        value=os.environ.get(name)
+        if value:
+            roots.append((role,Path(value)))
+    return roots
+
+def capture_analysis_origins(analysis,observed,roots):
+    identity=file_info(analysis,"analysis-toc",32*1024**2)
+    body=analysis.read_bytes()
+    need(info(body)==identity,"ANALYSIS_TOC_DRIFT")
+    index=analysis_index(body)
+    resolved=[(role,p.resolve()) for role,p in roots if p.is_absolute()]
+    cache={}; budget=0
+    def source_evidence(source):
+        nonlocal budget
+        p=Path(source)
+        if not p.is_absolute() or p.is_symlink():
+            return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS"}
+        try:
+            target=p.resolve(strict=True)
+            role,relative=next(((r,target.relative_to(root).as_posix())
+                for r,root in resolved if target.is_relative_to(root)),(None,None))
+            if role is None:
+                return {"status":"SOURCE_OUTSIDE_SCOPE_OR_ALIAS"}
+            if target not in cache:
+                st=target.stat()
+                if not stat.S_ISREG(st.st_mode):
+                    return {"status":"SOURCE_NOT_REGULAR"}
+                if st.st_size>MAX_FILE_BYTES or budget+st.st_size>512*1024**2:
+                    return {"status":"SOURCE_BUDGET_REFUSED"}
+                budget+=st.st_size
+                cache[target]=file_info(target,"analysis-source")
+            return {"status":"SOURCE_HASHED","root_role":role,"relative_path":relative,**cache[target]}
+        except (OSError,ValueError,RuntimeError):
+            return {"status":"SOURCE_UNREADABLE"}
+    def link(namespace,name,frozen=None):
+        choices=index.get((namespace,name),set())
+        out={"name":name,"analysis_candidates":len(choices)}
+        if len(choices)!=1:
+            return {**out,"status":"NO_EXACT_ANALYSIS_DESTINATION" if not choices else "AMBIGUOUS_ANALYSIS_DESTINATION"}
+        source,kind=next(iter(choices))
+        evidence=source_evidence(source)
+        out.update({"analysis_type":kind,"source":evidence,"status":evidence["status"]})
+        if evidence["status"]=="SOURCE_HASHED":
+            out["status"]=("COMPILED_SOURCE_REFERENCE_ONLY" if frozen is None else
+                ("EXACT_SOURCE_BYTES" if frozen=={k:evidence[k] for k in ("bytes","sha256")}
+                 else "SOURCE_BYTES_DIFFER"))
+        return out
+    residual=[link("asset",x["path"],{k:x[k] for k in ("bytes","sha256")})
+              for x in observed["assets"] if x["classification"] in ("WHEEL_DATA_AMBIGUOUS","UNATTRIBUTED")]
+    modules=[link("module",name) for name in observed["pyz_modules"]]
+    def counts(rows):
+        result={}
+        for row in rows:
+            key=row["status"];result[key]=result.get(key,0)+1
+        return result
+    return {"analysis_toc":identity,"residual":residual,"modules":modules,
+            "residual_counts":counts(residual),"module_counts":counts(modules),
+            "source_files_hashed":len(cache),"source_bytes_hashed":budget,
+            "redistribution_admitted":False}
+
+def analysis_origin_fixture():
+    with tempfile.TemporaryDirectory() as folder:
+        root=Path(folder); inputs=root/"inputs";inputs.mkdir()
+        dll=inputs/"demo.dll";dll.write_bytes(b"binary")
+        py=inputs/"demo.py";py.write_bytes(b"source")
+        other=inputs/"other.py";other.write_bytes(b"other")
+        toc=root/"Analysis-00.toc"
+        rows=[("demo.dll",str(dll),"BINARY"),("demo.py",str(py),"DATA"),
+              ("duplicate.py",str(py),"DATA"),("duplicate.py",str(other),"DATA"),
+              ("demo",str(py),"PYMODULE"),("Demo",str(other),"PYMODULE"),
+              ("outside.py",str(py),"DATA"),("ignored",str(py),"PYSOURCE")]
+        toc.write_text(repr(([],rows)),encoding="utf-8")
+        def asset(name,data):
+            return {"path":name,"classification":"UNATTRIBUTED",**info(data)}
+        observed={"assets":[asset("demo.dll",b"binary"),asset("demo.py",b"transformed"),
+                   asset("duplicate.py",b"source"),asset("DEMO.dll",b"binary"),
+                   asset("missing",b"x")],"pyz_modules":["demo","Demo","absent"]}
+        report=capture_analysis_origins(toc,observed,[("fixture",inputs)])
+        need(report["residual_counts"]=={"EXACT_SOURCE_BYTES":1,"SOURCE_BYTES_DIFFER":1,
+             "AMBIGUOUS_ANALYSIS_DESTINATION":1,"NO_EXACT_ANALYSIS_DESTINATION":2},"ANALYSIS_ASSET_FIXTURE")
+        need(report["module_counts"]=={"COMPILED_SOURCE_REFERENCE_ONLY":2,
+             "NO_EXACT_ANALYSIS_DESTINATION":1},"ANALYSIS_MODULE_FIXTURE")
+        need(report["source_files_hashed"]==3 and report["redistribution_admitted"] is False,
+             "ANALYSIS_SCOPE_FIXTURE")
+        need(str(inputs) not in json.dumps(report),"ANALYSIS_ABSOLUTE_PATH_FIXTURE")
+        denied=capture_analysis_origins(toc,observed,[])
+        need(denied["residual_counts"]["SOURCE_OUTSIDE_SCOPE_OR_ALIAS"]==2,"ANALYSIS_ROOT_FIXTURE")
+        try:
+            analysis_index(repr(([("../escape",str(py),"DATA")],)).encode())
+        except ValueError as exc:
+            need(str(exc)=="MEMBER_PATH","ANALYSIS_TRAVERSAL_FIXTURE")
+        else:
+            raise ValueError("ANALYSIS_TRAVERSAL_NOT_REFUSED")
+        try:
+            analysis_index(b"__import__('os').getcwd()")
+        except ValueError:
+            pass
+        else:
+            raise ValueError("ANALYSIS_CODE_NOT_REFUSED")
+    print("FROZEN_ANALYSIS_ORIGIN_FIXTURE_PASS",flush=True)
 
 def self_test():
+    analysis_origin_fixture()
     class Reader:
         toc={"example.dll":(0,3,3,0,"b"),"fonts/demo.ttf":(3,4,4,0,"x"),"PYZ.pyz":(7,1,1,0,"z")}
         def extract(self,name):
@@ -344,7 +484,7 @@ def preflight_inputs(archives,pillow,receipt_path):
     host_assets(excluded)
     print("FROZEN_CONTENT_INPUT_PREFLIGHT_PASS",flush=True)
 
-def capture(engine, archives, pillow, receipt_path, out):
+def capture(engine, archives, pillow, receipt_path, out, analysis=None, source=None):
     from PyInstaller.archive.readers import CArchiveReader
     from importlib.metadata import version
     need(version("pyinstaller")=="6.22.3","FREEZER_VERSION")
@@ -373,10 +513,13 @@ def capture(engine, archives, pillow, receipt_path, out):
         notices.append(add_notice(out,"cpython","LICENSE.txt",license_file.read_bytes()))
     reader=CArchiveReader(str(engine))
     observed=inspect(reader,index,host_index,data_index)
+    origin=(capture_analysis_origins(analysis,observed,analysis_roots(source))
+            if analysis is not None and source is not None else None)
     need(file_info(engine,"engine")==before,"ENGINE_DRIFT")
     report={"engine":before,"contents":observed,"notices":notices,
             "scope":"Private same-job QA evidence; conservative wheel notices, actual CArchive asset hashes; no release or redistribution admission",
             "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"data_scan":scan_budget,"redistribution_admitted":False}
+    report["analysis_origins"]=origin
     write_new(out/"inventory.json",(json.dumps(report,sort_keys=True,indent=1)+"\n").encode())
     assets=observed["assets"]
     summary={"engine":before,"toc_entries":len(observed["toc"]),"pyz_modules":observed["pyz_module_count"],
@@ -392,6 +535,8 @@ def capture(engine, archives, pillow, receipt_path, out):
              "unattributed_names":[x["path"] for x in assets if x["classification"] in ("UNATTRIBUTED","WHEEL_DATA_AMBIGUOUS")][:40],
              "notice_files":len(notices),"inventory":file_info(out/"inventory.json","inventory"),
              "cpython_notice_present":license_file.is_file(),"excluded_host_aliases":excluded_host_aliases,"redistribution_admitted":False}
+    summary["analysis_origins"]=(None if origin is None else {k:origin[k] for k in
+        ("analysis_toc","residual_counts","module_counts","source_files_hashed","source_bytes_hashed","redistribution_admitted")})
     print(json.dumps(summary,sort_keys=True),flush=True)
 
 if __name__=="__main__":
@@ -400,5 +545,6 @@ if __name__=="__main__":
     elif len(sys.argv)==5 and sys.argv[1]=="--preflight":
         preflight_inputs(Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]))
     else:
-        need(len(sys.argv)==6,"ARGUMENTS")
-        capture(Path(sys.argv[1]),Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]),Path(sys.argv[5]))
+        need(len(sys.argv) in (6,8),"ARGUMENTS")
+        capture(Path(sys.argv[1]),Path(sys.argv[2]),json.loads(sys.argv[3]),Path(sys.argv[4]),Path(sys.argv[5]),
+                *(Path(x) for x in sys.argv[6:]))

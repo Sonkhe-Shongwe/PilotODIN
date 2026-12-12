@@ -93,7 +93,8 @@ def consume(plan, records, build_receipt, inspection_output, kit, source, work, 
     run(freeze_args(python, source, work, font), cwd=work, seconds=900, native=True)
     engine = work / "dist/pilotodin-engine.exe"
     captured = run([python, "-I", "-B", script, engine, archives, json.dumps(actual_pillow),
-                    receipt, work / "rights-evidence"], cwd=work, seconds=180)
+                    receipt, work / "rights-evidence", work / "freeze-work/pilotodin-engine/Analysis-00.toc",
+                    source], cwd=work, seconds=180)
     rights = json.loads(captured)
     need(rights["engine"] == {k: artifact_identity(engine)[k] for k in ("bytes", "sha256")}
          and rights["redistribution_admitted"] is False, "FROZEN_RIGHTS_IDENTITY")
