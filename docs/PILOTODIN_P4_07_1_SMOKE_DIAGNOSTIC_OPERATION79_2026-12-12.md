@@ -9,3 +9,34 @@ One serial 35-minute job. Reconcile terminal result and exact stage markers befo
 ## Issuance and live observation
 
 Exact nonforce control activation confirmed; [run 48986773713](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48986773713), job 150671956084, provider/job in_progress, setup success, diagnostic/build step in_progress. No observed fixture or actual engine stage result yet. One outstanding operation, not terminal reconciliation. Next continuation must inspect actual terminal stage markers and first failure or successful functional receipt before any further activation. 261 detached records retained. Official14/20, source15/17, 07 0/5, 06 0/4, D0/2, packages2/12, excepted0, no new/reopened IDs.
+
+## Terminal result: bounded diagnostic PASS, actual Spearman request FAIL
+
+[Run 48986773713](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/48986773713), job 150671956084, completed/failure. All six diagnostic tests passed, existing eight runtime and five frozen-content fixtures passed, exact 44 loader resolutions and corrected freeze passed. Actual engine and inventory identities from complete subobjects of truncated build marker: {"engine":{"bytes":110761598,"filename":"pilotodin-engine.exe","sha256":"66c724e4cd1c82b794c7eda8434041cc8a44a4bc9bb1784eb433b8e527aab22b"},"selection":{"bundled_os_runtime":0,"openmp":{"bytes":213072,"sha256":"f96f3a14d88d8846f31f3ab38a490304ce7d6e4f70fae4304c63e59c7aea2d30"},"redistribution_admitted":false,"removed":44},"inventory":{"bytes":5636384,"sha256":"2ed942e489306e4bdb2f94c5ee4e876e38f7eb42d21ce183d7c083fc5712407a"},"asset_count":4002}. No final outer inventory or full smoke receipt. Exact actual stage markers, de-duplicated:
+
+```
+READINESS START 0 NONE
+READINESS PASS 2750 NONE
+WRONG_TOKEN START 0 NONE
+WRONG_TOKEN PASS 0 NONE
+AUTH_HEALTH START 0 NONE
+AUTH_HEALTH PASS 15 NONE
+WRONG_ORIGIN START 0 NONE
+WRONG_ORIGIN PASS 15 NONE
+PROJECT_LIST START 0 NONE
+PROJECT_LIST PASS 0 NONE
+STORAGE START 0 NONE
+STORAGE PASS 0 NONE
+CSV_IMPORT START 0 NONE
+CSV_IMPORT PASS 156 NONE
+OVERVIEW START 0 NONE
+OVERVIEW PASS 15 NONE
+PEARSON START 0 NONE
+PEARSON PASS 30 NONE
+SPEARMAN START 0 NONE
+SPEARMAN FAIL 15015 TIMEOUT
+CLEANUP START 0 NONE
+CLEANUP PASS 78 NONE
+```
+
+Command85 failed; diagnostic {"bytes_observed":1061,"bytes_sampled":1061,"candidate_error_count":0,"command_id":85,"complete_file":true,"failed_ports":[],"first_candidate_line":null,"line_count":23,"lines":[{"line":19,"text":"RAPID_SMOKE_STAGE SPEARMAN START 0 NONE"},{"line":20,"text":"RAPID_SMOKE_STAGE SPEARMAN FAIL 15015 TIMEOUT"},{"line":21,"text":"RAPID_SMOKE_STAGE CLEANUP START 0 NONE"},{"line":22,"text":"RAPID_SMOKE_STAGE CLEANUP PASS 78 NONE"},{"line":23,"text":"PACKAGED ENGINE CHECK FAILED: Packaged engine smoke verification failed: timed out; check process startup and configuration"}],"native_steps":[],"omitted_lines_in_sample":18,"root_cause":"UNDETERMINED","sample_sha256":"23d7b59d74da97badc96deb0c1ac4786a35b0c109acd5de3e3501d64e9ef90c8","truncated":true}. Readiness, auth, origin, projects, storage, CSV import, overview and Pearson verified. Spearman request first failed at 15015ms; cleanup passed in 78ms but owner-disconnect and listener-stop stages not reached. Provider terminated orphan vctip; independent descendant settlement unknown, no retained engine. Underlying low-level hang cause not proved. Source inspection: backend/analytics.py blob 5f06cfff46dc03b8fded76c883ca776e91c550bb at candidate and pinned product baseline invokes pandas Series.corr(method='spearman') on pairwise-complete data; pandas Spearman uses scipy.stats.spearmanr; equivalent average-tie ranks followed by Pearson on the same pairwise data can avoid that distinct lazy stats path, without changing the API/rounding or scientific definition. This is a supported targeted alternative, not proof of a particular DLL or scipy import failure. Verify reference parity with ties, missing/nonfinite values, constants, too few pairs, negative and nonlinear relations, pairwise counts, identifier exclusions, unchanged Pearson and no scipy.stats import during rank path; then actual frozen private engine with same 15s limit. One first causal correction per AGME; diagnostic consumed, no unchanged rerun. Prior native76 unchanged. Formal production/rights and independent lifecycle blockers remain. Official14/20, source15/17, 07 0/5, 06 0/4, D0/2, packages2/12 excepted0, no new/reopened IDs. 261 detached records preserved.
