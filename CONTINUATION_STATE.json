@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-TAURI-KIT-05",
-    "parent_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
-    "previous_snapshot_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
-    "state": "PREPARED",
-    "scope": "Fresh corrected private kit assembly prepared with exact test-only manifest QA integration; not issued."
+    "parent_sha": "dc6aa8e70c880f1778c5d14f8c84d46e898496df",
+    "previous_snapshot_sha": "dc6aa8e70c880f1778c5d14f8c84d46e898496df",
+    "state": "ISSUED",
+    "scope": "Manifest-corrected production-profile private kit and native test operation issued; exact provider run observed; terminal result not reconciled."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Full production-resource native execution and private kit admission unverified; independent settlement limitations retained.",
+    "blocker": "Manifest-corrected private kit assembly in progress; actual integrated test and kit acceptance evidence outstanding; independent settlement limitations retained.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact prepared manifest-corrected private kit control using non-force expected-head update; reconcile actual integrated test counts and kit inventory.",
+    "next_action": "Reconcile exact manifest-corrected native private-kit run 49035664350; review actual affected tests, unchanged production identity and complete kit inventory before further activation.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "6614394a8b0769247154a7d70fffdbb69735ba71",
+      "baseline_head": "dc6aa8e70c880f1778c5d14f8c84d46e898496df",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Focused 19 ordinary native tests passed; test-only correction integrated into QA binding, fresh full assembly control prepared. No official/source credit.",
+      "reason": "Focused 19 ordinary tests PASS; QA-only manifest integration issued on fresh host; terminal evidence pending, no credit.",
       "next_outcome": "Actual native tests with real staged resources and complete uninstrumented private kit identity."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-TAURI-KIT-05",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "6614394a8b0769247154a7d70fffdbb69735ba71",
     "source_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
     "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
@@ -3223,7 +3223,10 @@
       "focused_native_tests_passed": 19,
       "focused_native_tests_ignored": 1,
       "reason": "Proven current test-only manifest procedure now integrated into existing binding; production kit must be assembled with actual staged resources; no retained admissible previous kit or host. Two-path QA change only; public standard Windows-2022 90-minute cap, zero cache/upload."
-    }
+    },
+    "activation_sha": "ea12e3c97b890201af11d3438553c5825a4688c5",
+    "provider_status": "completed",
+    "run_id": 49035664350
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3445,8 +3448,8 @@
       "candidate_sha": "f38a6043952497ba52e0a75eefe5ef1adbdce3fe",
       "candidate_tree": "1a5ba2a762d94137353fa97427edd4126f1598aa",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "f32b7dfd192a8065a2e2403f0133d854fe90d095",
-      "activation": "PREPARED",
+      "control_head": "ea12e3c97b890201af11d3438553c5825a4688c5",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3512,7 +3515,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49035664350,
+      "sha": "ea12e3c97b890201af11d3438553c5825a4688c5",
+      "status": "UNKNOWN",
+      "scope": "Fresh standard Windows production-profile uninstrumented private kit assembly; full affected ordinary native tests via verified disposable Common Controls v6 test copy and unchanged production binary identity; exact previously admitted engine/frontend/static runtime and model packaging only. No production binary manifest patch, ignored test, GUI, model inference, installer, transfer, promotion or acceptance credit."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
