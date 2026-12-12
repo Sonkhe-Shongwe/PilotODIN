@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-67",
-  "before": "c8ff246322a52e779dda12c73701cecad1531182",
+  "operation": "P4-D1-RAPID-WINDOWS-68",
+  "before": "b0d565a0de4b4ac00ff43ae0925a464284d5ad18",
   "candidate": "ce530ff9969da2c759ee473e92f9b5f7b8f50ad3",
   "tree": "6d5ee10ed2ead79239d89ac6f95da5b0116f02f9",
   "pins": {
@@ -34,7 +34,7 @@
   "source_pins": {
     "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c"
   },
-  "scope": "Actual frozen engine-only development and rights evidence on the operation66 classifier candidate; exact pinned private-use wheel/Pillow and engine recipe, early existing host/image/resource guards, old/new classifier fixtures, engine build and existing synthetic auth/lifecycle smoke, independently hash inventory and reconcile actual classification counts; no frontend/runtime/model/native shell build, cache, output transfer, redistribution, promotion or acceptance.",
+  "scope": "Actual frozen engine-only development and rights evidence on the operation66 classifier candidate; exact pinned private-use wheel/Pillow and engine recipe, early existing host/image/resource guards, old/new classifier fixtures, engine build and existing synthetic auth/lifecycle smoke, independently hash inventory and reconcile actual classification counts; no frontend/runtime/model/native shell build, cache, output transfer, redistribution, promotion or acceptance. Correct operation67 wrapper ordering only: set exact operation identity before existing host guard. No replay or guard change.",
   "timeout_minutes": 125,
   "mode": "frozen-engine-attribution"
 }
