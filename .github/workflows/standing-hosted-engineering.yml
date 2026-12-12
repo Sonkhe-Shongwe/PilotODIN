@@ -1,4 +1,4 @@
-name: RAPID actual frozen member and redist evidence
+name: RAPID private engine development
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'ca3df02458d020fdd7d0709adbffc8af318d6679' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): frozen member rights operation 73') && github.run_attempt == 1 }}
+          github.event.before == '5d080c436de40ba58b200b348da31db7774c3ea3' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): private engine development operation 74') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - name: Verify actual frozen source-member and redist evidence
+      - name: Build and smoke private analytics engine
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'frozen-member-rights-evidence' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-73' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 30){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'private-engine-development' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-74' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 30){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -76,8 +76,12 @@ jobs:
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          $runtime=Join-Path $kit 'assembly_runtime.ps1'
-          & $runtime -AdmissionOnly
+          # Engine-only private development: no Docker or runtime image is used.
+          # Full runtime admission remains unchanged in the shared assembly path.
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'ENGINE_HOST_SCOPE'}
+          $os=Get-CimInstance Win32_OperatingSystem
+          if($os.BuildNumber -ne '20348' -or $os.Caption -notmatch 'Windows Server 2022 (Standard|Datacenter)'){throw 'ENGINE_HOST_PROFILE'}
+          Write-Output ('RAPID_ENGINE_HOST_PROFILE '+(@{build=[string]$os.BuildNumber;edition=[string]$os.Caption;image=$env:ImageVersion;scope='PRIVATE_NON_CONTAINER_ENGINE';runtime_admission='NOT_APPLICABLE';redistribution=$false}|ConvertTo-Json -Compress))
           $probe=@'
           import json,os,sys,re,tempfile
           from pathlib import Path,PurePosixPath
@@ -141,7 +145,8 @@ jobs:
           work=runner/(OP+"-engine")
           require(not os.path.lexists(work),"ENGINE_SCRATCH_EXISTS")
           binding.preflight(root,{"engine":work})
-          binding.components.runtime_admission()
+          require(binding.env.get("RUNNER_OS")=="Windows" and binding.env.get("RUNNER_ENVIRONMENT")=="github-hosted","ENGINE_HOST_RECHECK")
+          print("RAPID_PRIVATE_ENGINE_ADMISSION_PASS",flush=True)
           dirs=redist_dirs()
           print("RAPID_REDIST_LAYOUT_ADMISSION "+json.dumps({"directories":dict(Counter(role for role,_ in dirs)),"scope":"EXISTING_X64_LAYOUTS_ONLY","redistribution_admitted":False},sort_keys=True),flush=True)
           receipt=binding.components.engine()

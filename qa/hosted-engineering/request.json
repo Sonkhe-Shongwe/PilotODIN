@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-73",
-  "before": "ca3df02458d020fdd7d0709adbffc8af318d6679",
+  "operation": "P4-D1-RAPID-WINDOWS-74",
+  "before": "5d080c436de40ba58b200b348da31db7774c3ea3",
   "candidate": "d149fbe59c48731e6c87a1b9cfb086c92d70a625",
   "tree": "4bd15e0f43a28ba420ccf52d51e4cbbeb18165d7",
   "pins": {
@@ -34,7 +34,7 @@
   "source_pins": {
     "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c"
   },
-  "scope": "Actual engine-only build to bind previously verified source-member changes to frozen binary, reconcile wheel/notice associations, source refusal reasons, and compare residual DLL bytes to bounded existing SDK/VC redistributable candidates. No retained compatible engine/inventory; no frontend/native shell/model/runtime build, cache, upload, redistribution, product promotion or formal acceptance. Existing host, licence, image and resource guards repeated. Read-only redist comparison does not prove permission.",
+  "scope": "Owner-approved scope correction after operation73: ordinary private engine build and existing smoke with same-job already prepared source-member and redist evidence, no container runtime use. Existing engine host, provider, tool, lock, source, trust, rights and resource guards retained. Container-specific activation and cached-image admission not applicable to this private non-container operation; no change to shared runtime gate or formal 07.1 admission. No redistribution, installer, frontend, native shell, inference, model, container, cache or output transfer.",
   "timeout_minutes": 30,
-  "mode": "frozen-member-rights-evidence"
+  "mode": "private-engine-development"
 }
