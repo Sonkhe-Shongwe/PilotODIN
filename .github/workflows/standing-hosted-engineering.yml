@@ -1,4 +1,4 @@
-name: RAPID private engine development
+name: RAPID Quality source functionality
 on:
   push:
     branches:
@@ -14,205 +14,104 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '5d080c436de40ba58b200b348da31db7774c3ea3' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): private engine development operation 74') && github.run_attempt == 1 }}
-    runs-on: windows-2022
-    timeout-minutes: 30
+          github.event.before == '937278e7c9f56301c5857594377fb007d0eeb485' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): Quality source functionality operation 75') && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Build and smoke private analytics engine
-        shell: pwsh
+      - name: Verify real Quality and export functionality
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          $git = 'C:\Program Files\Git\bin\git.exe'
-          $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) {throw 'MANAGED_HOST'}
-          $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
-          $env:GIT_CONFIG_NOSYSTEM='1'
-          $env:GIT_CONFIG_GLOBAL='NUL'
-          $env:GIT_TERMINAL_PROMPT='0'
-          $env:GIT_LFS_SKIP_SMUDGE='1'
-          function Checkout-Exact([string]$Root,[string]$Sha) {
-            if($Sha -cnotmatch '^[a-f0-9]{40}$' -or (Test-Path -LiteralPath $Root)){throw 'CHECKOUT_SCOPE'}
-            New-Item -ItemType Directory -Path $Root | Out-Null
-            & $git -C $Root init --quiet
-            if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
-            & $git -C $Root config --local core.autocrlf false
-            if($LASTEXITCODE -ne 0){throw 'GIT_CONFIG'}
-            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $Sha
-            if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
-            & $git -C $Root checkout --quiet --detach FETCH_HEAD
-            if($LASTEXITCODE -ne 0 -or (& $git -C $Root rev-parse HEAD) -cne $Sha){throw 'GIT_HEAD'}
+          set -euo pipefail
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
+          export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+          unset PYTHONPATH PYTHONHOME HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy GH_TOKEN GITHUB_TOKEN
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$(uname -m)" = x86_64
+          . /etc/os-release
+          test "$VERSION_ID" = 24.04
+          py=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
+          test -x "$py"
+          test "$(sha256sum "$py" | cut -d' ' -f1)" = f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
+          control="$RUNNER_TEMP/rapid-control"
+          root="$RUNNER_TEMP/rapid-candidate"
+          work="$RUNNER_TEMP/rapid-quality-75"
+          checkout_exact() {
+            test ! -e "$1"
+            mkdir "$1"
+            /usr/bin/git -C "$1" init --quiet
+            /usr/bin/git -C "$1" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$2"
+            /usr/bin/git -C "$1" checkout --quiet --detach FETCH_HEAD
+            test "$(/usr/bin/git -C "$1" rev-parse HEAD)" = "$2"
           }
-          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'rapid-candidate'
-          Checkout-Exact $control $env:GITHUB_SHA
-          $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
-          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'private-engine-development' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-74' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 30){throw 'REQUEST_SCOPE'}
-          Checkout-Exact $candidate $request.candidate
-          $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
-          if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
-            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
-          }
-          if(@($request.pins.PSObject.Properties).Count -ne 25){throw 'PIN_COUNT'}
-          if(@($request.source_pins.PSObject.Properties).Count -ne 1){throw 'SOURCE_PIN_COUNT'}
-          $source='backend/dataset_publication.py'
-          $expected=$request.source_pins.PSObject.Properties[$source].Value
-          if($expected -cne '7e7b431af7f8d6e40e64c935bc44a9ecb95b997c'){throw 'SOURCE_PIN_SCOPE'}
-          $actual=& $git -C $candidate hash-object --no-filters -- $source
-          if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
-          $kit=Join-Path $candidate 'qa/p4_production_kit'
-          foreach($item in $request.pins.PSObject.Properties){
-            if($item.Name.EndsWith('.py')){
-              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $item.Name)
-              if($LASTEXITCODE -ne 0){throw 'RECIPE_SYNTAX'}
-            }
-          }
-          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
-          if($LASTEXITCODE -ne 0){throw 'FROZEN_FIXTURE_FAILED'}
-          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          $env:RAPID_CANDIDATE=$request.candidate
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          # Engine-only private development: no Docker or runtime image is used.
-          # Full runtime admission remains unchanged in the shared assembly path.
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'ENGINE_HOST_SCOPE'}
-          $os=Get-CimInstance Win32_OperatingSystem
-          if($os.BuildNumber -ne '20348' -or $os.Caption -notmatch 'Windows Server 2022 (Standard|Datacenter)'){throw 'ENGINE_HOST_PROFILE'}
-          Write-Output ('RAPID_ENGINE_HOST_PROFILE '+(@{build=[string]$os.BuildNumber;edition=[string]$os.Caption;image=$env:ImageVersion;scope='PRIVATE_NON_CONTAINER_ENGINE';runtime_admission='NOT_APPLICABLE';redistribution=$false}|ConvertTo-Json -Compress))
-          $probe=@'
-          import json,os,sys,re,tempfile
-          from pathlib import Path,PurePosixPath
-          from collections import Counter
-          sys.path.insert(0,sys.argv[1])
-          from rapid_windows_binding import Binding
-          from assembly_controller import OP,verify_engine,identity,require,checked_output
-          from frozen_content_receipt import file_info
-          # Only known SDK/VC redist layouts under existing approved Program Files roots.
-          # No global walk, new root grant, binary copying or release admission.
-          def scoped_dir(p,root):
-              try:
-                  return p.is_dir() and not p.is_symlink() and p.resolve(strict=True).is_relative_to(root)
-              except (OSError,RuntimeError):
-                  return False
-          def versions(p,root):
-              if not scoped_dir(p,root): return []
-              rows=[x for x in p.iterdir() if re.fullmatch(r"\d+(?:\.\d+){1,4}",x.name) and scoped_dir(x,root)]
-              require(len(rows)<=32,"REDIST_VERSION_BOUND")
-              return sorted(rows)
-          def redist_dirs():
-              rows=set()
-              for env in ("ProgramFiles","ProgramFiles(x86)"):
-                  raw=os.environ.get(env)
-                  if not raw: continue
-                  base=Path(raw).resolve(strict=True)
-                  sdk=base/"Windows Kits/10/Redist"
-                  for p in [sdk,*versions(sdk,base)]:
-                      d=p/"ucrt/DLLs/x64"
-                      if scoped_dir(d,base): rows.add(("SDK_UCRT",d.resolve(strict=True)))
-                  for edition in ("BuildTools","Enterprise","Professional","Community"):
-                      ms=base/"Microsoft Visual Studio/2022"/edition/"VC/Redist/MSVC"
-                      for version in versions(ms,base):
-                          for family in ("Microsoft.VC143.CRT","Microsoft.VC143.OpenMP","Microsoft.VC142.CRT","Microsoft.VC142.OpenMP"):
-                              d=version/"x64"/family
-                              if scoped_dir(d,base): rows.add(("VC_REDIST",d.resolve(strict=True)))
-              require(len(rows)<=128,"REDIST_DIR_BOUND")
-              return sorted(rows)
-          def compare_redist(asset,dirs):
-              name=PurePosixPath(asset["path"]).name
-              require(re.fullmatch(r"[a-zA-Z0-9_.-]+\.dll",name,re.I) is not None,"REDIST_NAME")
-              matches=set(); seen=0
-              for role,d in dirs:
-                  p=d/name
-                  if not p.is_file() or p.is_symlink(): continue
-                  require(p.resolve(strict=True).parent==d,"REDIST_FILE_SCOPE")
-                  seen+=1
-                  info=file_info(p,"redist-candidate",32*1024**2)
-                  if info=={k:asset[k] for k in ("bytes","sha256")}: matches.add(role)
-              return {"name":name,"candidate_files":seen,"exact_roles":sorted(matches)}
-          with tempfile.TemporaryDirectory() as tmp:
-              d=Path(tmp).resolve(); p=d/"sample.dll";p.write_bytes(b"fixture")
-              a={"path":"sample.dll",**file_info(p,"fixture")}
-              require(compare_redist(a,[("SDK_UCRT",d)])["exact_roles"]==["SDK_UCRT"],"REDIST_FIXTURE_MATCH")
-              require(compare_redist({**a,"sha256":"0"*64},[("SDK_UCRT",d)])["exact_roles"]==[],"REDIST_FIXTURE_MISMATCH")
-              require(compare_redist({**a,"path":"absent.dll"},[("SDK_UCRT",d)])["candidate_files"]==0,"REDIST_FIXTURE_ABSENT")
-          print("RAPID_REDIST_COMPARISON_FIXTURE_PASS",flush=True)
-          root=Path(sys.argv[2]).resolve(strict=True)
-          runner=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-          binding=Binding(root,runner)
-          work=runner/(OP+"-engine")
-          require(not os.path.lexists(work),"ENGINE_SCRATCH_EXISTS")
-          binding.preflight(root,{"engine":work})
-          require(binding.env.get("RUNNER_OS")=="Windows" and binding.env.get("RUNNER_ENVIRONMENT")=="github-hosted","ENGINE_HOST_RECHECK")
-          print("RAPID_PRIVATE_ENGINE_ADMISSION_PASS",flush=True)
-          dirs=redist_dirs()
-          print("RAPID_REDIST_LAYOUT_ADMISSION "+json.dumps({"directories":dict(Counter(role for role,_ in dirs)),"scope":"EXISTING_X64_LAYOUTS_ONLY","redistribution_admitted":False},sort_keys=True),flush=True)
-          receipt=binding.components.engine()
-          observed=verify_engine(work,receipt)
-          rights=receipt["rights"]
-          inv=checked_output(work,"engine/rights-evidence/inventory.json")
-          require(identity(inv)==rights["inventory"],"INVENTORY_IDENTITY")
-          report=json.loads(inv.read_text(encoding="utf-8"))
-          require(report["engine"]==observed["identity"]==rights["engine"] and report["redistribution_admitted"] is False and rights["redistribution_admitted"] is False,"RIGHTS_SCOPE")
-          assets=report["contents"]["assets"]
-          counts=Counter(x["classification"] for x in assets)
-          require(set(counts)<= {"WHEEL_MATCH","HOST_MATCH","WHEEL_DATA_MATCH","WHEEL_DATA_AMBIGUOUS","UNATTRIBUTED"},"CLASSIFICATION_SCOPE")
-          require(len(assets)==rights["assets"] and counts["WHEEL_MATCH"]==rights["wheel_matches"] and counts["HOST_MATCH"]==rights["host_matches"] and counts["WHEEL_DATA_MATCH"]==rights["data_matches"] and counts["WHEEL_DATA_AMBIGUOUS"]==rights["data_ambiguous"] and counts["UNATTRIBUTED"]+counts["WHEEL_DATA_AMBIGUOUS"]==rights["unattributed"] and rights["legacy_unattributed"]==rights["data_matches"]+rights["unattributed"],"COUNT_RECONCILIATION")
-          require(report["data_scan"]==rights["data_scan"],"SCAN_RECONCILIATION")
-          residual=[x for x in assets if x["classification"] in ("WHEEL_DATA_AMBIGUOUS","UNATTRIBUTED")]
-          suffixes=Counter(PurePosixPath(x["path"]).suffix.lower() or "(none)" for x in residual)
-          groups=Counter((x["path"].split("/")[0] if "/" in x["path"] else "(root)") for x in residual)
-          origin=report["analysis_origins"]
-          require(isinstance(origin,dict) and origin["redistribution_admitted"] is False,"ORIGIN_SCOPE")
-          summary=rights["analysis_origins"]
-          require(summary=={k:origin[k] for k in ("analysis_toc","residual_counts","module_counts","source_files_hashed","source_bytes_hashed","redistribution_admitted")},"ORIGIN_SUMMARY")
-          residual_origin=origin["residual"]; module_origin=origin["modules"]
-          require([x["name"] for x in residual_origin]==[x["path"] for x in residual] and [x["name"] for x in module_origin]==report["contents"]["pyz_modules"],"ORIGIN_IDENTITY")
-          require(len(module_origin)==rights["pyz_modules"] and len(residual_origin)==rights["unattributed"],"ORIGIN_POPULATION")
-          require(dict(Counter(x["status"] for x in residual_origin))==origin["residual_counts"] and dict(Counter(x["status"] for x in module_origin))==origin["module_counts"],"ORIGIN_COUNT")
-          for x in residual_origin+module_origin:
-              source=x.get("source",{})
-              if source.get("status")=="SOURCE_HASHED":
-                  require(source["root_role"] in ("product","environment","managed_python","windows","program_files","program_files_x86") and not PurePosixPath(source["relative_path"]).is_absolute() and ":" not in source["relative_path"],"ORIGIN_PATH_SCOPE")
-          by_asset={x["path"]:x for x in residual}
-          for x in residual_origin:
-              if x["status"] in ("EXACT_SOURCE_BYTES","SOURCE_BYTES_DIFFER"):
-                  source=x["source"]; frozen=by_asset[x["name"]]
-                  equal=all(source[k]==frozen[k] for k in ("bytes","sha256"))
-                  require(equal==(x["status"]=="EXACT_SOURCE_BYTES"),"ORIGIN_BYTE_STATUS")
-          dll=[x for x in residual_origin if PurePosixPath(x["name"]).suffix.lower()==".dll"]
-          require(origin["source_files_hashed"]>0 and origin["module_counts"].get("COMPILED_SOURCE_REFERENCE_ONLY",0)>0,"ORIGIN_ACTUAL_EVIDENCE")
-          print("RAPID_FROZEN_ANALYSIS_ORIGIN_ACTUAL "+json.dumps({"engine":observed["identity"],"inventory":rights["inventory"],"assets":len(assets),"residual":len(residual_origin),"pyz_modules":len(module_origin),"path_corroborated":sum(x["wheel_data_path_corroborated"] for x in residual),"analysis":summary,"dll_count":len(dll),"dll_status":dict(Counter(x["status"] for x in dll)),"dll_source_roles":dict(Counter(x.get("source",{}).get("root_role","unresolved") for x in dll)),"redistribution_admitted":False,"independent_full_descendant_settlement":False},sort_keys=True),flush=True)
-          # Independent reconciliation of new source-member and refusal observations.
-          notices={x["package"] for x in report["notices"]}
-          for rows,prefix in ((residual_origin,"residual"),(module_origin,"module")):
-              require(dict(Counter(x["source_member"]["status"] for x in rows if "source_member" in x))==origin[prefix+"_member_counts"],"MEMBER_COUNT")
-              require(dict(Counter(x["source"]["reason"] for x in rows if "reason" in x.get("source",{})))==origin[prefix+"_refusal_reasons"],"REFUSAL_COUNT")
-              for x in rows:
-                  m=x.get("source_member",{})
-                  if m.get("status")=="EXACT_LOCKED_WHEEL_MEMBER":
-                      require(x["source"]["status"]=="SOURCE_HASHED" and x["source"]["root_role"]=="environment","MEMBER_SOURCE_SCOPE")
-                      require(m["member"]=="/".join(x["source"]["relative_path"].split("/")[2:]),"MEMBER_PATH")
-                      require((m["notice_status"]=="CAPTURED")== (m["package"] in notices),"NOTICE_BINDING")
-          require(origin["module_member_counts"].get("EXACT_LOCKED_WHEEL_MEMBER",0)>0,"ACTUAL_LOCKED_MEMBER_EVIDENCE")
-          require(len(dll)<=128,"REDIST_ASSET_BOUND")
-          redist=[compare_redist(by_asset[x["name"]],dirs) for x in dll]
-          print("RAPID_FROZEN_MEMBER_RIGHTS_EVIDENCE "+json.dumps({
-              "engine":observed["identity"],"inventory":rights["inventory"],
-              "residual_member_counts":origin["residual_member_counts"],"module_member_counts":origin["module_member_counts"],
-              "residual_refusal_reasons":origin["residual_refusal_reasons"],"module_refusal_reasons":origin["module_refusal_reasons"],
-              "residual_notice_status":dict(Counter(x["source_member"]["notice_status"] for x in residual_origin if "notice_status" in x.get("source_member",{}))),
-              "module_notice_status":dict(Counter(x["source_member"]["notice_status"] for x in module_origin if "notice_status" in x.get("source_member",{}))),
-              "redist_dlls":len(redist),"redist_exact":sum(bool(x["exact_roles"]) for x in redist),
-              "redist_candidates_present":sum(x["candidate_files"]>0 for x in redist),
-              "redist_roles":dict(Counter(role for x in redist for role in x["exact_roles"])),
-              "redist_unmatched_names":[x["name"] for x in redist if not x["exact_roles"]],
-              "redistribution_admitted":False,"independent_full_descendant_settlement":False},sort_keys=True),flush=True)
-          # Only bounded aggregate evidence and exact identities, no archive contents or host paths.
-          print("RAPID_ENGINE_ATTRIBUTION_ACTUAL "+json.dumps({"engine":observed["identity"],"inventory":rights["inventory"],"counts":dict(counts),"assets":len(assets),"legacy_unattributed":rights["legacy_unattributed"],"unattributed":rights["unattributed"],"data_scan":rights["data_scan"],"notice_files":rights["notice_files"],"pyz_modules":rights["pyz_modules"],"residual_suffixes":suffixes.most_common(24),"residual_groups":groups.most_common(24),"redistribution_admitted":False,"independent_full_descendant_settlement":False},sort_keys=True),flush=True)
-          '@
-          & $python -I -B -c $probe $kit $candidate
-          if($LASTEXITCODE -ne 0){throw 'ENGINE_ATTRIBUTION_FAILED'}
-          Write-Output 'RAPID_FROZEN_MEMBER_RIGHTS_COMPLETE_NO_OUTPUT_TRANSFER'
+          checkout_exact "$control" "$GITHUB_SHA"
+          checkout_exact "$root" "571fa86b997ca1b15d4a97fde57c1b088561391e"
+          test "$(/usr/bin/git -C "$root" rev-parse 'HEAD^{tree}')" = "22b48010754aae5aef05de0560e2f90156fe71cc"
+          mkdir "$work"
+          "$py" -I -B - "$control" "$root" "$work" <<'PY'
+          import hashlib,json,os,pathlib,re,shutil,subprocess,sys,urllib.request,zipfile
+          from urllib.parse import urlsplit
+          from email.parser import BytesParser
+          control,root,work=map(pathlib.Path,sys.argv[1:])
+          def need(x,label):
+              if not x: raise RuntimeError(label)
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def gitblob(p):
+              b=p.read_bytes(); return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+          request=json.loads((control/"qa/hosted-engineering/request.json").read_text())
+          event=json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          need(request["schema"]==1 and request["operation"]=="P4-D1-RAPID-QUALITY-75" and request["before"]==event["before"] and request["candidate"]=="571fa86b997ca1b15d4a97fde57c1b088561391e" and request["tree"]=="22b48010754aae5aef05de0560e2f90156fe71cc" and request["mode"]=="quality-source-functional","REQUEST")
+          need(len(request["pins"])==10 and all(gitblob(root/p)==h for p,h in request["pins"].items()),"PIN")
+          for p in request["pins"]:
+              if p.endswith(".py"): compile((root/p).read_bytes(),p,"exec")
+          need(shutil.disk_usage(work).free>=2*1024**3,"RESOURCE")
+          cat=json.loads((root/"docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json").read_text())
+          lock=(root/"backend/locks/linux-x64-cp311-source-test.txt").read_text()
+          names=set(request["selected"])
+          rows=[r for r in cat["packages"] if r["kind"]=="wheel" and r["name"] in names]
+          need(len(rows)==len(names)==17,"PACKAGE_SCOPE")
+          pip=next(r for r in cat["packages"] if r["kind"]=="pip")
+          for r in rows:
+              need(r["name"]+"=="+r["version"]+" --hash=sha256:"+r["sha256"] in lock,"LOCK")
+          for r in [pip,*rows]:
+              need(r["review"]["use"]==r["review"]["security"]==r["review"]["licence_use"]=="REVIEWED" and r["review"]["sha256"]==r["sha256"] and urlsplit(r["url"]).hostname=="files.pythonhosted.org" and r["url"].startswith("https://files.pythonhosted.org/") and r["url"].endswith("/"+r["filename"]) and re.fullmatch(r"[A-Za-z0-9_.-]+\.whl",r["filename"]),"RIGHTS_OR_URL")
+          print("RAPID_QUALITY_INPUT_ADMISSION_PASS",flush=True)
+          wheels=work/"wheels"; wheels.mkdir()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+          for r in [pip,*rows]:
+              p=wheels/r["filename"]
+              with opener.open(urllib.request.Request(r["url"],headers={"Accept-Encoding":"identity"}),timeout=30) as response:
+                  need(response.status==200 and response.geturl()==r["url"],"TRANSPORT")
+                  body=response.read(r["bytes"]+1)
+              need(len(body)==r["bytes"] and sha(body)==r["sha256"],"ARCHIVE_IDENTITY")
+              p.write_bytes(body)
+              with zipfile.ZipFile(p) as z:
+                  entries=z.namelist()
+                  meta=[n for n in entries if n.count("/")==1 and n.endswith(".dist-info/METADATA")]
+                  need(len(meta)==1 and len(entries)==len(set(entries)),"METADATA_ROOT")
+                  data=z.read(meta[0]); expected=r.get("metadata_sha256") or r["review"]["wheel_expectation"]["metadata_sha256"]
+                  need(sha(data)==expected,"METADATA")
+                  md=BytesParser().parsebytes(data)
+                  need(md["Version"]==r["version"] and re.sub("[-_.]+","-",md["Name"]).lower()==r.get("name","pip"),"WHEEL_NAME")
+                  notices=[n for n in entries if not n.endswith("/") and re.search(r"(?:^|/)(?:licen[cs]es?|copying|notice|authors)(?:[._/-]|$)",n,re.I)]
+                  need(bool(notices),"NOTICE")
+                  for name,digest in r["review"]["required_notice_sha256"].items():
+                      need(sha(z.read(name))==digest,"NOTICE_IDENTITY")
+          print("RAPID_QUALITY_ARCHIVES_PASS",len(rows)+1,flush=True)
+          (work/"lock.txt").write_text("\n".join(r["name"]+"=="+r["version"]+" --hash=sha256:"+r["sha256"] for r in rows)+"\n")
+          (work/"pip.txt").write_text("pip=="+pip["version"]+" --hash=sha256:"+pip["sha256"]+"\n")
+          PY
+          "$py" -I -B -m venv "$work/venv"
+          vp="$work/venv/bin/python"
+          "$vp" -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-cache-dir --find-links "$work/wheels" -r "$work/pip.txt"
+          "$vp" -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-cache-dir --find-links "$work/wheels" -r "$work/lock.txt"
+          "$vp" -I -B -m pip --isolated --disable-pip-version-check check
+          export PILOTODIN_HOME="$work/collection-home"
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          cd "$root"
+          "$vp" -B -m pytest -q --tb=short -p no:cacheprovider --basetemp "$work/pytest" tests/test_cf04_quality_commit_transaction.py tests/test_cf04_quality_preview_transaction.py tests/test_b5_export_publication.py tests/test_b5_bounded_export_writer.py
+          echo RAPID_QUALITY_SOURCE_FUNCTIONAL_PASS
