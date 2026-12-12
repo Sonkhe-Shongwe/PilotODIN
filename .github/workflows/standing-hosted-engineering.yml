@@ -1,4 +1,4 @@
-name: RAPID private system-runtime selection
+name: RAPID corrected private analytics engine
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'e2469d4a4da02cc6c757e1b3dcf1481b71c4c02d' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): system runtime operation 77') && github.run_attempt == 1 }}
+          github.event.before == 'a40691d02ff1779b4a93058ea4d03881557544be' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): corrected engine operation 78') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 35
     steps:
-      - name: Verify private runtime selection and actual system availability
+      - name: Build corrected engine and verify real numerical analytics
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'private-system-runtime-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-77' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 10){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'private-corrected-engine-development' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-78' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,82 +57,93 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          if(@($request.pins.PSObject.Properties).Count -ne 3){throw 'PIN_COUNT'}
+          if(@($request.pins.PSObject.Properties).Count -ne 26){throw 'PIN_COUNT'}
+          if(@($request.source_pins.PSObject.Properties).Count -ne 2){throw 'SOURCE_PIN_COUNT'}
+          $source='backend/dataset_publication.py'
+          $expected=$request.source_pins.PSObject.Properties[$source].Value
+          if($expected -cne '7e7b431af7f8d6e40e64c935bc44a9ecb95b997c'){throw 'SOURCE_PIN_SCOPE'}
+          $actual=& $git -C $candidate hash-object --no-filters -- $source
+          if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SOURCE_PIN_MISMATCH'}
+          $source='desktop/verify_packaged_engine.py'
+          $expected=$request.source_pins.PSObject.Properties[$source].Value
+          if($expected -cne 'ddaa6ede61984aec96ebc4ba27f566908c38e71f'){throw 'SMOKE_PIN_SCOPE'}
+          $actual=& $git -C $candidate hash-object --no-filters -- $source
+          if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'SMOKE_PIN_MISMATCH'}
           $kit=Join-Path $candidate 'qa/p4_production_kit'
-          $script=Join-Path $kit 'engine_system_runtime.py'
-          $handoff=Join-Path $kit 'engine_handoff.py'
-          foreach($file in @($script,$handoff)){
-            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $file
-            if($LASTEXITCODE -ne 0){throw 'FIXTURE_SYNTAX'}
+          foreach($item in $request.pins.PSObject.Properties){
+            if($item.Name.EndsWith('.py')){
+              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $item.Name)
+              if($LASTEXITCODE -ne 0){throw 'RECIPE_SYNTAX'}
+            }
           }
-          & $python -I -B $script --self-test
+          & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $candidate $source)
+          if($LASTEXITCODE -ne 0){throw 'SMOKE_SYNTAX'}
+          & $python -I -B (Join-Path $kit 'engine_system_runtime.py') --self-test
           if($LASTEXITCODE -ne 0){throw 'SYSTEM_RUNTIME_FIXTURE_FAILED'}
+          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
+          if($LASTEXITCODE -ne 0){throw 'FROZEN_FIXTURE_FAILED'}
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'ENGINE_HOST_SCOPE'}
+          $os=Get-CimInstance Win32_OperatingSystem
+          if($os.BuildNumber -ne '20348' -or $os.Caption -notmatch 'Windows Server 2022 (Standard|Datacenter)'){throw 'ENGINE_HOST_PROFILE'}
+          Write-Output ('RAPID_ENGINE_HOST_PROFILE '+(@{build=[string]$os.BuildNumber;edition=[string]$os.Caption;image=$env:ImageVersion;scope='PRIVATE_NON_CONTAINER_ENGINE';runtime_admission='NOT_APPLICABLE';redistribution=$false}|ConvertTo-Json -Compress))
+          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
           $probe=@'
-          import sys
+          import json,os,sys,tempfile
           from pathlib import Path
-          import tempfile
           sys.path.insert(0,sys.argv[1])
+          from rapid_windows_binding import Binding
+          from assembly_controller import OP,verify_engine,identity,require,checked_output,PYTHON_ADAPTER
+          from engine_system_runtime import OS_RUNTIME,resolve_system_runtime
           import engine_handoff as h
           font={"state":"NOT_APPROVED_LEGACY_ENGINE_ONLY","include_font_resources":False,"sidecar_pdf_unicode":"DISABLED","release_approval":"NOT_GRANTED"}
           with tempfile.TemporaryDirectory() as tmp:
               work=Path(tmp).resolve()
               calls=[]
-              def run(args,**kw):
+              def fake_run(args,**kw):
                   calls.append((args,kw))
                   if len(calls)==1:
                       (work/"pilotodin-engine.spec").write_text("a = Analysis(['main.py'])\npyz = PYZ(a.pure)\nexe = EXE(pyz, a.binaries, a.datas, name='pilotodin-engine')\n",encoding="utf-8")
-              h.freeze_private_system_runtime("python",work,work,font,run)
-              assert len(calls)==2
-              assert "--onefile" in calls[0][0] and "--collect-all" in calls[0][0]
-              assert "--distpath" not in calls[0][0] and "--workpath" not in calls[0][0]
-              assert calls[1][0][-1]==work/"pilotodin-engine-private-runtime.spec"
-              assert calls[1][1]["native"] is True
-              source=(work/"pilotodin-engine-private-runtime.spec").read_text(encoding="utf-8")
-              assert source.index("a.binaries,") < source.index("exe = EXE")
-              assert "resolve_system_runtime" in source and "filter_binaries" in source
-              assert (work/"pilotodin-engine.spec").read_text(encoding="utf-8").startswith("a = Analysis")
+                      return ""
+                  return "PILOT_SYSTEM_RUNTIME_REMOVED 44\n"
+              require(h.freeze_private_system_runtime("python",work,work,font,fake_run)==44,"SPEC_FIXTURE_COUNT")
+              require(len(calls)==2 and calls[1][0][-1]==work/"pilotodin-engine.spec","SPEC_FIXTURE_BASENAME")
+              require((work/"pilotodin-engine-original.spec").read_text(encoding="utf-8").startswith("a = Analysis"),"SPEC_FIXTURE_ORIGINAL")
+              source=(work/"pilotodin-engine.spec").read_text(encoding="utf-8")
+              require(source.index("a.binaries,")<source.index("exe = EXE"),"SPEC_FIXTURE_ORDER")
           print("RAPID_PRIVATE_ENGINE_SPEC_HANDOFF_FIXTURE_PASS",flush=True)
+          root=Path(sys.argv[2]).resolve(strict=True)
+          runner=Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          binding=Binding(root,runner)
+          work=runner/(OP+"-engine")
+          require(not os.path.lexists(work),"ENGINE_SCRATCH_EXISTS")
+          binding.preflight(root,{"engine":work})
+          good,refused=resolve_system_runtime()
+          require(good==OS_RUNTIME and not refused,"PRIVATE_RUNTIME_HOST_SCOPE")
+          print("RAPID_PRIVATE_SYSTEM_RUNTIME_HOST_PASS 44",flush=True)
+          require(binding.env.get("RUNNER_OS")=="Windows" and binding.env.get("RUNNER_ENVIRONMENT")=="github-hosted","ENGINE_HOST_RECHECK")
+          adapter=PYTHON_ADAPTER.replace("module.build_for_assembly()","module.build_for_assembly(private_system_runtime=True)")
+          require(adapter!=PYTHON_ADAPTER,"PRIVATE_ADAPTER_BINDING")
+          binding.run([sys.executable,"-I","-B","-c",adapter,root/"qa/hosted-engineering/pillow-corrected","assembly_engine",work],cwd=root,seconds=1860,native=True)
+          receipt=json.loads(checked_output(work,"assembly-component-receipt.json").read_text(encoding="utf-8"))
+          observed=verify_engine(work,receipt)
+          rights=receipt["rights"]
+          inv=checked_output(work,"engine/rights-evidence/inventory.json")
+          require(identity(inv)==rights["inventory"],"INVENTORY_IDENTITY")
+          report=json.loads(inv.read_text(encoding="utf-8"))
+          require(report["engine"]==observed["identity"]==rights["engine"] and report["redistribution_admitted"] is False and rights["redistribution_admitted"] is False,"RIGHTS_SCOPE")
+          assets=report["contents"]["assets"]
+          require(not any(x["path"].casefold() in OS_RUNTIME for x in assets),"BUNDLED_SYSTEM_RUNTIME")
+          vcomp=[x for x in assets if x["path"].casefold()=="vcomp140.dll"]
+          require(len(vcomp)==1,"OPENMP_PRESERVED")
+          actual={k:vcomp[0][k] for k in ("bytes","sha256")}
+          selection=receipt["private_system_runtime"]
+          require(selection=={"removed":44,"bundled_os_runtime":0,"openmp":actual,"redistribution_admitted":False},"RUNTIME_SELECTION_RECEIPT")
+          smoke=json.loads(checked_output(work,"engine-smoke.json").read_text(encoding="utf-8"))
+          require(smoke=={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True,"analytics_fixture":{"rows":6,"columns":3,"pearson":1.0,"spearman":1.0,"missing_cells":0,"training":False}},"ACTUAL_ANALYTICS_RECEIPT")
+          print("RAPID_PRIVATE_CORRECTED_ENGINE_ACTUAL "+json.dumps({"engine":observed["identity"],"inventory":rights["inventory"],"assets":len(assets),"runtime_selection":selection,"analytics":smoke,"independent_full_descendant_settlement":False,"redistribution_admitted":False},sort_keys=True),flush=True)
           '@
-          & $python -I -B -c $probe $kit
-          if($LASTEXITCODE -ne 0){throw 'PRIVATE_SPEC_HANDOFF_FIXTURE_FAILED'}
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'ENGINE_HOST_SCOPE'}
-          $os=Get-CimInstance Win32_OperatingSystem
-          if($os.BuildNumber -ne '20348' -or $os.Caption -notmatch 'Windows Server 2022 (Standard|Datacenter)'){throw 'ENGINE_HOST_PROFILE'}
-          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          & $python -I -B $script --host-check
-          if($LASTEXITCODE -ne 0){throw 'SYSTEM_RUNTIME_HOST_FAILED'}
-          # Reuse admitted VC redist families; no copy or loading of candidates.
-          $rows=@()
-          foreach($base in @($env:ProgramFiles,[Environment]::GetEnvironmentVariable('ProgramFiles(x86)'))){
-            if(!$base){continue}
-            foreach($edition in @('BuildTools','Enterprise','Professional','Community')){
-              $root=Join-Path $base "Microsoft Visual Studio/2022/$edition/VC/Redist/MSVC"
-              if(!(Test-Path -LiteralPath $root -PathType Container)){continue}
-              $versions=@(Get-ChildItem -LiteralPath $root -Directory | Where-Object {$_.Name -match '^\d+(?:\.\d+){1,4}$' -and !($_.Attributes -band [IO.FileAttributes]::ReparsePoint)})
-              if($versions.Count -gt 32){throw 'REDIST_VERSION_BOUND'}
-              foreach($version in $versions){
-                foreach($family in @('Microsoft.VC143.OpenMP','Microsoft.VC142.OpenMP')){
-                  $file=Join-Path $version.FullName "x64/$family/vcomp140.dll"
-                  if(!(Test-Path -LiteralPath $file -PathType Leaf)){continue}
-                  $item=Get-Item -LiteralPath $file
-                  if(($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $item.Length -le 0 -or $item.Length -gt 32MB){throw 'OPENMP_FILE_SCOPE'}
-                  $stream=[IO.File]::OpenRead($item.FullName)
-                  try{
-                    $reader=[IO.BinaryReader]::new($stream)
-                    if($reader.ReadUInt16() -ne 0x5A4D){throw 'OPENMP_MZ'}
-                    $stream.Position=0x3C
-                    $offset=$reader.ReadUInt32()
-                    if($offset -gt $stream.Length-24){throw 'OPENMP_PE_BOUND'}
-                    $stream.Position=$offset
-                    if($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0x8664){throw 'OPENMP_PE_X64'}
-                  }finally{$stream.Dispose()}
-                  $sha=(Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
-                  $sig=Get-AuthenticodeSignature -LiteralPath $item.FullName
-                  $rows+=@{family=$family;toolset=$version.Name;bytes=$item.Length;sha256=$sha;file_version=[string]$item.VersionInfo.FileVersion;signature=[string]$sig.Status;microsoft_signer=($null -ne $sig.SignerCertificate -and $sig.SignerCertificate.Subject -match '(^|,\s*)O=Microsoft Corporation(,|$)')}
-                }
-              }
-            }
-          }
-          if($rows.Count -gt 128){throw 'OPENMP_POPULATION_BOUND'}
-          Write-Output ('RAPID_OPENMP_CANDIDATE_EVIDENCE '+(@{candidates=@($rows);count=$rows.Count;redistribution_admitted=$false;loaded=$false}|ConvertTo-Json -Depth 5 -Compress))
-          Write-Output 'RAPID_PRIVATE_SYSTEM_RUNTIME_COMPLETE_NO_BUILD'
+          & $python -I -B -c $probe $kit $candidate
+          if($LASTEXITCODE -ne 0){throw 'PRIVATE_CORRECTED_ENGINE_FAILED'}
+          Write-Output 'RAPID_PRIVATE_CORRECTED_ENGINE_COMPLETE_NO_OUTPUT_TRANSFER'

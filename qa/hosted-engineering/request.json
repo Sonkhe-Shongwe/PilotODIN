@@ -1,15 +1,42 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-77",
-  "before": "e2469d4a4da02cc6c757e1b3dcf1481b71c4c02d",
-  "candidate": "aa53a3b5173d2778ff0ac055fac1a0e7f3838b6a",
-  "tree": "53a6cd9e167336d26853c1e334ef4f8fdd3c9296",
+  "operation": "P4-D1-RAPID-WINDOWS-78",
+  "before": "a40691d02ff1779b4a93058ea4d03881557544be",
+  "candidate": "492bbec09d3d777dc4d4ddd7bbf244fd333b4bc3",
+  "tree": "49f0e0cf7185bcc1dc3c185796699da7b21501f6",
   "pins": {
-    "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
-    "qa/p4_production_kit/engine_handoff.py": "81993ac923379aeda571c24fadb92a05120290ed",
-    "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9"
+    "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "8f58a2e652d941560bc1e7753409b2ed3fc4878a",
+    "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
+    "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+    "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "5ae4d5f12e819cb892a793b2a31abea218078a7c",
+    "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
+    "qa/hosted-engineering/pillow-corrected/openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
+    "qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
+    "qa/p4_production_kit/assembly_controller.py": "eae40f312c91a0a3c45bbf8dfada7256483c16e7",
+    "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+    "qa/p4_production_kit/rapid_windows_binding.py": "a31b121a4cde24c9aa25523b1c55f4662bc28102",
+    "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
+    "qa/p4_production_kit/engine_handoff.py": "f9e5120f893fdf89cb170edd7973af1231f104d2",
+    "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
+    "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
+    "qa/p4_production_kit/publisher_integrity.RECONCILED.json": "0f18cc38d362bd8fd178a595d8b883ee5ae9dd12",
+    "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
+    "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
+    "qa/p4_production_kit/retained_publisher_inspection.py": "de85da6e965eb5ea37a7fc3d94c024a8ff15e168",
+    "qa/p4_production_kit/exact_windows_wheel_paths.py": "5f6d4b22556fe46b56a2c0c9debcf1b4f0cca459",
+    "qa/p4_production_kit/setuptools_distinfo_policy.py": "6e52f4084b2ffc39ca83372611dfa454d1563c77",
+    "qa/p4_production_kit/wheel_archive_inspector.py": "aa5ab610d711fb8f9bc1fce1020c4999e53f3571",
+    "qa/p4_production_kit/wheel_archive_inspector_v2.py": "9bf91fb983bd354f0b6db20dbb4eec32c447f369",
+    "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
+    "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
+    "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b"
   },
-  "scope": "Focused private engine runtime selection, generated-spec handoff fixture, actual System32 availability and read-only x64 VCOMP candidate identity. No build, binary copy, dependency acquisition, model, redistribution, installer, cache, transfer, promotion, or formal acceptance.",
-  "timeout_minutes": 10,
-  "mode": "private-system-runtime-fixture"
+  "source_pins": {
+    "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
+    "desktop/verify_packaged_engine.py": "ddaa6ede61984aec96ebc4ba27f566908c38e71f"
+  },
+  "scope": "Actual private non-container engine build using opt-in exact 44-library runtime selection, frozen inventory and preserved VCOMP bytes; authenticated synthetic CSV import, means and Pearson/Spearman correlation, existing smoke and owner-disconnect. No model training/inference, redistribution, installer, full desktop, cache, transfer or promotion. Existing locked wheel and source rights preflight preserved.",
+  "timeout_minutes": 35,
+  "mode": "private-corrected-engine-development"
 }
