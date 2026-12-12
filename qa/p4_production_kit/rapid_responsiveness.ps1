@@ -456,7 +456,7 @@ function Run-Export {
 }
 function Run-Quality {
  Click-Quality 'q_nav'
- Wait-For {if('quality_nav_trusted' -in @(Boot-Stages)){$true}} 10 'QUALITY_TRUSTED_NAV_NOT_OBSERVED'|Out-Null
+ # Checked native click and actual version marker prove navigation; no simulated consent.
  Quality-Version 0
  Click-Quality 'q_review'
  Click-Quality 'q_cancel'
@@ -515,6 +515,7 @@ function Engine-Settled {
  return $matches.Count -eq 0
 }
 if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN' -or $env:GITHUB_REF -cne 'refs/heads/qa/standing-hosted-engineering' -or $env:GITHUB_RUN_ID -cnotmatch '^[0-9]+$'){throw 'EXPORT_HOST_SCOPE'}
+if((Test-Path (Join-Path $env:LOCALAPPDATA 'com.pilotodin.studio')) -or (Test-Path (Join-Path $env:APPDATA 'com.pilotodin.studio'))){throw 'PROFILE_EXISTS'}
 $docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
 if(!$docs -or $docs -ine (Join-Path $env:USERPROFILE 'Documents') -or !(Test-Path -LiteralPath $docs -PathType Container)){throw 'EXPORT_DOCUMENTS_SCOPE'}
 for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}}
@@ -602,7 +603,7 @@ try {
  Write-Output 'RAPID_SMOKE_REOPEN_PROFILE_OBSERVED rows=24 columns=4 completeness=99.0 source_unchanged=true'
  $stage='quality-reopen'
  Click-Quality 'q_nav'
- Wait-For {if('quality_nav_trusted' -in @(Boot-Stages)){$true}} 10 'QUALITY_REOPEN_TRUSTED_NAV_NOT_OBSERVED'|Out-Null
+ # Reopened session must independently observe v3.
  Quality-Version 3
  Write-Output 'RAPID_SMOKE_QUALITY_REOPEN version=3'
  $stage='final-close'
@@ -613,6 +614,9 @@ try {
  $stage='quality-audit-reopen'
  $secondAudit=Audit-Quality
  if($firstAudit -cne $secondAudit){throw 'QUALITY_REOPEN_AUDIT_DRIFT'}
+ $ownedPaths=@($Exe,(Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'),(Join-Path (Split-Path $Exe) 'pilotodin-inference.exe'))
+ Wait-For {if(!@(Get-CimInstance Win32_Process|Where-Object {$_.ExecutablePath -in $ownedPaths}).Count){$true}} 20 'EXACT_PATH_PROCESSES_NOT_SETTLED'|Out-Null
+ Write-Output 'RAPID_SMOKE_EXACT_PATH_SETTLED'
  Write-Output 'RAPID_SMOKE_JOURNEY_PASS both_sessions_closed=true source_unchanged=true quality_version=3 independent_audit=true native_exports=true'
  $passed=$true
 } catch {

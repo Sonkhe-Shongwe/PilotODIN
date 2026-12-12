@@ -105,7 +105,11 @@ def main():
     scratch = Path(sys.argv[1])
     need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding", "QUALITY_SCRATCH_SCOPE")
     owned(scratch, runner)
-    profile = owned(scratch / "app-profile", scratch)
+    # Exact production-profile app-local directory; the hosted fixture requires
+    # it to be absent before launch. No other profile is searched.
+    local = Path(os.environ["LOCALAPPDATA"])
+    need(local.is_absolute() and local.resolve(strict=True) == local, "QUALITY_LOCAL_ROOT")
+    profile = owned(local / "com.pilotodin.studio", local)
     source = owned(scratch / "rapid_synthetic_revenue.csv", scratch)
     need(source.is_file() and source.stat().st_size <= 65536, "QUALITY_SOURCE_SCOPE")
     raw = source.read_bytes()
@@ -116,18 +120,8 @@ def main():
         rows.append(f"C{i+1:04d},{seg},{(i+1)*7},{group}")
     need(raw == ("\n".join(rows) + "\n").encode(), "QUALITY_SOURCE_BYTES")
     digest = hashlib.sha256(raw).hexdigest()
-    dbs = []
-    # Only traverse the shallow application profile, not the browser cache.
-    for here, dirs, files in os.walk(profile, followlinks=False):
-        p = Path(here)
-        owned(p, profile)
-        dirs[:] = [d for d in dirs if d != "webview" and len(p.relative_to(profile).parts) < 5]
-        for name in dirs:
-            owned(p / name, profile)
-        if "pilotodin.sqlite3" in files:
-            dbs.append(owned(p / "pilotodin.sqlite3", profile))
-    need(len(dbs) == 1 and dbs[0].parent.name == "data", "QUALITY_DATABASE_IDENTITY")
-    db = dbs[0]
+    db = owned(profile / "data" / "pilotodin.sqlite3", profile)
+    need(db.is_file(), "QUALITY_DATABASE_IDENTITY")
     need(db.stat().st_size <= 32 * 1024 * 1024, "QUALITY_DATABASE_BOUND")
     con = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
     try:

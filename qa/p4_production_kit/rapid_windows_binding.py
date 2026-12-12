@@ -445,18 +445,21 @@ class Binding:
         copy_exact(rights_root / "inventory.json", evidence / "inventory.json",
                    identity(rights_root / "inventory.json"))
         emit("PRIVATE_NOTICE_HANDOFF", files=len(rights["notices"]), redistribution=False)
-        scratch = self.work / "native-smoke"
-        scratch.mkdir()
         output = self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
-                           self.candidate / "qa/p4_production_kit/rapid_desktop_smoke.ps1",
-                           "-Exe", launch_exe, "-Scratch", scratch], seconds=900)
-        require("RAPID_SMOKE_REOPEN_PASS" in output and "RAPID_SMOKE_QUALITY_READ_OBSERVED" in output
-                and "RAPID_SMOKE_EXACT_PATH_SETTLED" in output, "NATIVE_SMOKE_CONTRACT")
+                           self.candidate / "qa/p4_production_kit/rapid_responsiveness.ps1",
+                           "-Exe", launch_exe, "-Scratch", self.work,
+                           "-AuditPython", sys.executable,
+                           "-AuditScript", self.candidate / "qa/p4_production_kit/rapid_quality_audit.py"],
+                          seconds=900, native=True)
+        require("RAPID_SMOKE_JOURNEY_PASS" in output and "RAPID_SMOKE_EXACT_PATH_SETTLED" in output
+                and "RAPID_SMOKE_EXPORT_CANCEL_PASS" in output and "RAPID_SMOKE_EXPORT_CSV_SAVED" in output
+                and "RAPID_SMOKE_EXPORT_XLSX_SAVED" in output, "NATIVE_QUALITY_JOURNEY_CONTRACT")
+        require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
         emit("PRODUCTION_PROFILE_JOURNEY_PASS", startup=True, import_profile=True,
-             quality_read=True, close_reopen=True, exact_path_settled=True,
+             quality_versions=True, native_exports=True, close_reopen=True, exact_path_settled=True,
              independent_full_descendant_settlement=False, inference=False, installer=False,
              redistribution=False)
-        return {"binary": binary, "scope": "unpackaged production-profile analytics import, read-only Quality and close/reopen smoke", "inference": False}
+        return {"binary": binary, "scope": "unpackaged production-profile analytics Quality approval/cancel/undo/restore/export and close/reopen", "inference": False}
 
     def settle(self, roots, result):
         # Do not delete profiles or foreign data. Provider owns runner teardown.

@@ -79,6 +79,86 @@ const primaryExitMessage=(current:View)=>current==='deliver'
  :PRIMARY_CANVAS_EXIT_MESSAGE;
 
 /** One persistent desktop shell. Tabs and layouts are scoped to a project, not to its data. */
+// Read-only synthetic Quality witness, adapted from the isolated native journey.
+function observeNativeQuality(){
+ const pane=document.querySelector('#po-current-workspace');
+ const nav=document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]');
+ const quality=pane?.querySelector('.quality-page');
+ const filename=pane?.querySelector('.head-label')?.textContent?.trim()==='rapid_synthetic_revenue.csv';
+ const route=location.hash==='#/studio/quality';
+ const selected=nav?.getAttribute('aria-current')==='page';
+ const version=quality?.querySelector('.quality-banner-cta .pill')?.textContent?.trim().match(/^WORKING VERSION ([0-3])$/)?.[1];
+ const error=!!quality?.querySelector('.alert-error');
+ const dialog=document.querySelector<HTMLElement>('.quality-approval-dialog[aria-label="Review exact dataset change"]');
+ const targets:Record<string,{x:number;y:number}>={};
+ let exportStage:string|null=null;
+ const point=(target:string,el:HTMLElement|null,p?:{x:number;y:number})=>{
+  if(!el)return;
+  const r=el.getBoundingClientRect(),x=p?.x??r.left+r.width/2,y=p?.y??r.top+r.height/2;
+  if(r.width>0&&r.height>0&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&el.contains(document.elementFromPoint(x,y)))targets[target]={x,y};
+ };
+ const button=(root:Element,selector:string,label:string)=>{
+  const matches=Array.from(root.querySelectorAll<HTMLButtonElement>(selector)).filter(b=>!b.disabled&&b.textContent?.trim()===label);
+  return matches.length===1?matches[0]:null;
+ };
+ const stage=!route?'quality_route_pending':!selected?'quality_selection_pending':!quality?'quality_pane_pending':!filename?'quality_filename_mismatch':error?'quality_read_error':version===undefined?'quality_version_pending':dialog?'quality_modal_open':'quality_v'+version;
+ if(!route){
+  const profile=pane?.querySelector('.studio-feature-project p')?.textContent?.trim()==='24 records · 4 fields · rapid_synthetic_revenue.csv';
+  if(profile&&nav&&!nav.disabled)point('q_nav',nav);
+ }else if(selected&&quality&&filename&&!error&&version!==undefined){
+  if(dialog){
+   const exact=Array.from(dialog.querySelectorAll('p')).some(p=>p.textContent?.trim()===`Working version: v${version} · Changed cells: 1`);
+   const kind=dialog.querySelector('.quality-approval-steps strong')?.textContent?.trim();
+   if(exact&&version==='0'&&kind==='trim_whitespace'){
+    const cancel=dialog.querySelector<HTMLButtonElement>('button[aria-label="Cancel approval"]');
+    if(cancel&&!cancel.disabled)point('q_cancel',cancel);
+    point('q_approve0',button(dialog,'button','Approve these changes'));
+   }else if(exact&&version==='1'&&kind==='undo')point('q_approve1',button(dialog,'button','Approve these changes'));
+   else if(exact&&version==='2'&&kind==='restore')point('q_approve2',button(dialog,'button','Approve these changes'));
+  }else{
+   if(version==='0')point('q_review',button(quality,'.quality-banner-cta button','Review 1 safe fixes'));
+   if(version==='1'){
+    point('q_history',button(quality,'.quality-filters button','History'));
+    point('q_undo',button(quality,'.history-entry button','Undo'));
+   }
+   if(version==='2'){
+    const entries=Array.from(quality.querySelectorAll('.history-entry')).filter(e=>e.querySelector('strong')?.textContent?.trim()==='Version 1 · apply');
+    if(entries.length===1)point('q_restore1',button(entries[0],'button','Restore'));
+   }
+   const main=pane?.querySelector<HTMLElement>('.studio-main');
+   if(main){
+    const r=main.getBoundingClientRect(),x=Math.min(r.right-18,innerWidth-20),y=Math.max(r.top+20,Math.min(r.top+r.height*.7,innerHeight-20));
+    const hit=document.elementFromPoint(x,y);
+    let scroller:Element|null=hit;
+    while(scroller&&scroller!==main){
+     const style=getComputedStyle(scroller);
+     if(/auto|scroll/.test(style.overflowY)&&scroller.scrollHeight>scroller.clientHeight+2)break;
+     scroller=scroller.parentElement;
+    }
+    if(scroller===main)point('q_scroll',main,{x,y});
+   }
+   if(version==='3'){
+    point('q_overview',document.querySelector<HTMLButtonElement>('nav[aria-label="Workspace navigation"] button[aria-label="Home"]'));
+    const section=quality.querySelector('section[aria-label="Export cleaned data"]');
+    const versionSelect=section?.querySelector<HTMLSelectElement>('select:has(option[value="3"])');
+    const formatSelect=section?.querySelector<HTMLSelectElement>('select:has(option[value="xlsx"])');
+    const filter=section?.querySelector<HTMLSelectElement>('select:has(option[value="Segment"])');
+    if(section&&versionSelect&&!versionSelect.disabled&&formatSelect&&!formatSelect.disabled&&filter?.value===''&&!section.querySelector('input[type="checkbox"]:checked')){
+     if(versionSelect.value==='3')point('q_export_version3',versionSelect);
+     if(formatSelect.value==='csv')point('q_export_format_csv',formatSelect);
+     if(versionSelect.value==='3'&&formatSelect.value==='csv')point('q_export_csv3',button(section,'button','Export dataset'));
+     if(versionSelect.value==='0'&&formatSelect.value==='xlsx')point('q_export_xlsx0',button(section,'button','Export dataset'));
+    }
+    const notices=Array.from(quality.querySelectorAll('.quality-notice')).map(n=>n.textContent?.trim());
+    if(notices.includes('Dataset Save As cancelled. No destination file was written.'))exportStage='export_cancelled';
+    if(notices.includes('Saved rapid_current_v3.csv. Your original dataset remains unchanged.'))exportStage='export_saved_csv3';
+    if(notices.includes('Saved rapid_historical_v0.xlsx. Your original dataset remains unchanged.'))exportStage='export_saved_xlsx0';
+   }
+  }
+ }
+ return {stage,targets,exportStage};
+}
+
 export function UnifiedShell(){
  const [active,setActive]=useState<View>(routeView);
  const [motionReduced,setMotionReduced]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
@@ -536,21 +616,27 @@ export function UnifiedShell(){
     if(pane?.querySelector('.upload-card'))await report('importer_open');
     const profile=pane?.querySelector('.studio-feature-project p');
     if(profile&&profile.getBoundingClientRect().width>0&&profile.getBoundingClientRect().height>0&&
-       profile.textContent?.trim()==='3 records · 2 fields · rapid_synthetic_revenue.csv')await report('synthetic_profile_visible');
+       profile.textContent?.trim()==='24 records · 4 fields · rapid_synthetic_revenue.csv')await report('synthetic_profile_visible');
     else seen.delete('synthetic_profile_visible');
     if(Array.from(pane?.querySelectorAll('strong')??[]).some(e=>e.textContent?.trim()==='Choose your next Quality action'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0))await report('quality_guide_visible');
     const controls:[string,Element|null|undefined][]=[
      ['home',document.querySelector('.po-new-project-action')],
      ['file',pane?.querySelector('.upload-card button[aria-label="Choose dataset file"]')],
-     ['analyse',pane?.querySelector('.upload-card button.btn.primary')],
-     ['q_nav',document.querySelector('nav[aria-label="Workspace navigation"] button[aria-label="Quality"]')],
-     ['q_overview',document.querySelector('nav[aria-label="Workspace navigation"] button[aria-label="Home"]')]
+     ['analyse',pane?.querySelector('.upload-card button.btn.primary')]
     ];
     for(const [target,el] of controls){
      if(disposed||!(el instanceof HTMLButtonElement)||el.disabled)continue;
      const rect=el.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2;
      if(rect.width<=0||rect.height<=0||x<0||y<0||x>=innerWidth||y>=innerHeight||!el.contains(document.elementFromPoint(x,y)))continue;
      const dpr=window.devicePixelRatio;
+     await invoke<void>('record_native_target_probe',{target,x:Math.round(x*dpr),y:Math.round(y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});
+    }
+    const quality=observeNativeQuality();
+    await report(quality.stage);
+    if(quality.exportStage)await report(quality.exportStage);
+    const dpr=window.devicePixelRatio;
+    for(const [target,{x,y}] of Object.entries(quality.targets)){
+     if(disposed)break;
      await invoke<void>('record_native_target_probe',{target,x:Math.round(x*dpr),y:Math.round(y*dpr),width:Math.round(innerWidth*dpr),height:Math.round(innerHeight*dpr)});
     }
    }catch{void report('witness_observer_error').catch(()=>{});}
