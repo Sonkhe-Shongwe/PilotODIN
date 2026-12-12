@@ -1,4 +1,4 @@
-name: RAPID Quality source functionality
+name: RAPID native Quality journey
 on:
   push:
     branches:
@@ -14,104 +14,83 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '937278e7c9f56301c5857594377fb007d0eeb485' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): Quality source functionality operation 75') && github.run_attempt == 1 }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
+          github.event.before == '4bf62506153b3e63dfeda90d8cfd90119270cdea' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): integrated Quality journey operation 76') && github.run_attempt == 1 }}
+    runs-on: windows-2022
+    timeout-minutes: 90
     steps:
-      - name: Verify real Quality and export functionality
-        shell: bash
+      - name: Build and exercise native Quality and export journey
+        shell: pwsh
         run: |
-          set -euo pipefail
-          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
-          export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
-          unset PYTHONPATH PYTHONHOME HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy GH_TOKEN GITHUB_TOKEN
-          test "$RUNNER_ENVIRONMENT" = github-hosted
-          test "$RUNNER_OS" = Linux
-          test "$RUNNER_ARCH" = X64
-          test "$(uname -m)" = x86_64
-          . /etc/os-release
-          test "$VERSION_ID" = 24.04
-          py=/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11
-          test -x "$py"
-          test "$(sha256sum "$py" | cut -d' ' -f1)" = f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044
-          control="$RUNNER_TEMP/rapid-control"
-          root="$RUNNER_TEMP/rapid-candidate"
-          work="$RUNNER_TEMP/rapid-quality-75"
-          checkout_exact() {
-            test ! -e "$1"
-            mkdir "$1"
-            /usr/bin/git -C "$1" init --quiet
-            /usr/bin/git -C "$1" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$2"
-            /usr/bin/git -C "$1" checkout --quiet --detach FETCH_HEAD
-            test "$(/usr/bin/git -C "$1" rev-parse HEAD)" = "$2"
+          $ErrorActionPreference = 'Stop'
+          $git = 'C:\Program Files\Git\bin\git.exe'
+          $python = 'C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if (!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)) {throw 'MANAGED_HOST'}
+          $env:PATH = 'C:\Program Files\Git\bin;' + $env:PATH
+          $env:GIT_CONFIG_NOSYSTEM='1'
+          $env:GIT_CONFIG_GLOBAL='NUL'
+          $env:GIT_TERMINAL_PROMPT='0'
+          $env:GIT_LFS_SKIP_SMUDGE='1'
+          function Checkout-Exact([string]$Root,[string]$Sha) {
+            if($Sha -cnotmatch '^[a-f0-9]{40}$' -or (Test-Path -LiteralPath $Root)){throw 'CHECKOUT_SCOPE'}
+            New-Item -ItemType Directory -Path $Root | Out-Null
+            & $git -C $Root init --quiet
+            if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
+            & $git -C $Root config --local core.autocrlf false
+            if($LASTEXITCODE -ne 0){throw 'GIT_CONFIG'}
+            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $Sha
+            if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
+            & $git -C $Root checkout --quiet --detach FETCH_HEAD
+            if($LASTEXITCODE -ne 0 -or (& $git -C $Root rev-parse HEAD) -cne $Sha){throw 'GIT_HEAD'}
           }
-          checkout_exact "$control" "$GITHUB_SHA"
-          checkout_exact "$root" "571fa86b997ca1b15d4a97fde57c1b088561391e"
-          test "$(/usr/bin/git -C "$root" rev-parse 'HEAD^{tree}')" = "22b48010754aae5aef05de0560e2f90156fe71cc"
-          mkdir "$work"
-          "$py" -I -B - "$control" "$root" "$work" <<'PY'
-          import hashlib,json,os,pathlib,re,shutil,subprocess,sys,urllib.request,zipfile
-          from urllib.parse import urlsplit
-          from email.parser import BytesParser
-          control,root,work=map(pathlib.Path,sys.argv[1:])
-          def need(x,label):
-              if not x: raise RuntimeError(label)
-          def sha(b): return hashlib.sha256(b).hexdigest()
-          def gitblob(p):
-              b=p.read_bytes(); return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
-          request=json.loads((control/"qa/hosted-engineering/request.json").read_text())
-          event=json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-          need(request["schema"]==1 and request["operation"]=="P4-D1-RAPID-QUALITY-75" and request["before"]==event["before"] and request["candidate"]=="571fa86b997ca1b15d4a97fde57c1b088561391e" and request["tree"]=="22b48010754aae5aef05de0560e2f90156fe71cc" and request["mode"]=="quality-source-functional","REQUEST")
-          need(len(request["pins"])==10 and all(gitblob(root/p)==h for p,h in request["pins"].items()),"PIN")
-          for p in request["pins"]:
-              if p.endswith(".py"): compile((root/p).read_bytes(),p,"exec")
-          need(shutil.disk_usage(work).free>=2*1024**3,"RESOURCE")
-          cat=json.loads((root/"docs/evidence/SHEA_NI_A_DEPENDENCY_CATALOGUE_2026-12-06.json").read_text())
-          lock=(root/"backend/locks/linux-x64-cp311-source-test.txt").read_text()
-          names=set(request["selected"])
-          rows=[r for r in cat["packages"] if r["kind"]=="wheel" and r["name"] in names]
-          need(len(rows)==len(names)==17,"PACKAGE_SCOPE")
-          pip=next(r for r in cat["packages"] if r["kind"]=="pip")
-          for r in rows:
-              need(r["name"]+"=="+r["version"]+" --hash=sha256:"+r["sha256"] in lock,"LOCK")
-          for r in [pip,*rows]:
-              need(r["review"]["use"]==r["review"]["security"]==r["review"]["licence_use"]=="REVIEWED" and r["review"]["sha256"]==r["sha256"] and urlsplit(r["url"]).hostname=="files.pythonhosted.org" and r["url"].startswith("https://files.pythonhosted.org/") and r["url"].endswith("/"+r["filename"]) and re.fullmatch(r"[A-Za-z0-9_.-]+\.whl",r["filename"]),"RIGHTS_OR_URL")
-          print("RAPID_QUALITY_INPUT_ADMISSION_PASS",flush=True)
-          wheels=work/"wheels"; wheels.mkdir()
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self,*a,**k): return None
-          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
-          for r in [pip,*rows]:
-              p=wheels/r["filename"]
-              with opener.open(urllib.request.Request(r["url"],headers={"Accept-Encoding":"identity"}),timeout=30) as response:
-                  need(response.status==200 and response.geturl()==r["url"],"TRANSPORT")
-                  body=response.read(r["bytes"]+1)
-              need(len(body)==r["bytes"] and sha(body)==r["sha256"],"ARCHIVE_IDENTITY")
-              p.write_bytes(body)
-              with zipfile.ZipFile(p) as z:
-                  entries=z.namelist()
-                  meta=[n for n in entries if n.count("/")==1 and n.endswith(".dist-info/METADATA")]
-                  need(len(meta)==1 and len(entries)==len(set(entries)),"METADATA_ROOT")
-                  data=z.read(meta[0]); expected=r.get("metadata_sha256") or r["review"]["wheel_expectation"]["metadata_sha256"]
-                  need(sha(data)==expected,"METADATA")
-                  md=BytesParser().parsebytes(data)
-                  need(md["Version"]==r["version"] and re.sub("[-_.]+","-",md["Name"]).lower()==r.get("name","pip"),"WHEEL_NAME")
-                  notices=[n for n in entries if not n.endswith("/") and re.search(r"(?:^|/)(?:licen[cs]es?|copying|notice|authors)(?:[._/-]|$)",n,re.I)]
-                  need(bool(notices),"NOTICE")
-                  for name,digest in r["review"]["required_notice_sha256"].items():
-                      need(sha(z.read(name))==digest,"NOTICE_IDENTITY")
-          print("RAPID_QUALITY_ARCHIVES_PASS",len(rows)+1,flush=True)
-          (work/"lock.txt").write_text("\n".join(r["name"]+"=="+r["version"]+" --hash=sha256:"+r["sha256"] for r in rows)+"\n")
-          (work/"pip.txt").write_text("pip=="+pip["version"]+" --hash=sha256:"+pip["sha256"]+"\n")
-          PY
-          "$py" -I -B -m venv "$work/venv"
-          vp="$work/venv/bin/python"
-          "$vp" -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-cache-dir --find-links "$work/wheels" -r "$work/pip.txt"
-          "$vp" -I -B -m pip --isolated --disable-pip-version-check install --no-index --no-deps --require-hashes --only-binary=:all: --no-cache-dir --find-links "$work/wheels" -r "$work/lock.txt"
-          "$vp" -I -B -m pip --isolated --disable-pip-version-check check
-          export PILOTODIN_HOME="$work/collection-home"
-          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-          cd "$root"
-          "$vp" -B -m pytest -q --tb=short -p no:cacheprovider --basetemp "$work/pytest" tests/test_cf04_quality_commit_transaction.py tests/test_cf04_quality_preview_transaction.py tests/test_b5_export_publication.py tests/test_b5_bounded_export_writer.py
-          echo RAPID_QUALITY_SOURCE_FUNCTIONAL_PASS
+          $control=Join-Path $env:RUNNER_TEMP 'rapid-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'rapid-candidate'
+          Checkout-Exact $control $env:GITHUB_SHA
+          $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
+          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
+          if($request.mode -cne 'integrated-quality-journey' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-76' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 90){throw 'REQUEST_SCOPE'}
+          Checkout-Exact $candidate $request.candidate
+          $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
+          if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
+          foreach($item in $request.pins.PSObject.Properties){
+            if($item.Name -cnotmatch '^qa/[a-zA-Z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
+            if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
+          }
+          if(@($request.pins.PSObject.Properties).Count -ne 30){throw 'PIN_COUNT'}
+          $lockPaths=@('frontend/package-lock.json','frontend/src-tauri/Cargo.lock')
+          if(@($request.lock_pins.PSObject.Properties).Count -ne 2){throw 'LOCK_PIN_COUNT'}
+          foreach($path in $lockPaths){
+            $expected=$request.lock_pins.PSObject.Properties[$path].Value
+            if($expected -cnotmatch '^[a-f0-9]{40}$'){throw 'LOCK_PIN_SCOPE'}
+            $actual=& $git -C $candidate hash-object --no-filters -- $path
+            if($LASTEXITCODE -ne 0 -or $actual -cne $expected){throw 'LOCK_PIN_MISMATCH'}
+          }
+          Write-Output 'RAPID_EARLY_LOCK_PINS_PASS 2/2'
+          $kit=Join-Path $candidate 'qa/p4_production_kit'
+          $binding=Join-Path $kit 'rapid_windows_binding.py'
+          foreach($item in @($binding,(Join-Path $kit 'assembly_controller.py'),(Join-Path $kit 'assembly_frontend.py'),(Join-Path $candidate 'qa/hosted-engineering/pillow-corrected/assembly_engine.py'))){
+            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $item
+            if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_SYNTAX'}
+          }
+          $tokens=$null;$errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'assembly_runtime.ps1'),[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'RUNTIME_SYNTAX'}
+          foreach($file in @('engine_handoff.py','frozen_content_receipt.py','rapid_quality_audit.py')){
+            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $kit $file)
+            if($LASTEXITCODE -ne 0){throw 'CONTENT_SYNTAX'}
+          }
+          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
+          if($LASTEXITCODE -ne 0){throw 'CONTENT_FIXTURE'}
+          $tokens=$null;$errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_responsiveness.ps1'),[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("SMOKE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'NATIVE_SMOKE_SYNTAX'}
+          $env:RAPID_CANDIDATE=$request.candidate
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
+          $runtime=Join-Path $kit 'assembly_runtime.ps1'
+          & $runtime -AdmissionOnly
+          Write-Output 'RAPID_OUTER_EARLY_HOST_ADMISSION_PASS'
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
+          Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
