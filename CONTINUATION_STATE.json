@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-ENDPOINT-METHOD-07",
-    "parent_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
-    "previous_snapshot_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
-    "state": "PREPARED",
-    "scope": "Independent read-only endpoint observer qualification prepared; exact QA-only candidate, not issued."
+    "parent_sha": "c339fa94b81354548655f576749b898428c7d0c3",
+    "previous_snapshot_sha": "c339fa94b81354548655f576749b898428c7d0c3",
+    "state": "ISSUED",
+    "scope": "Focused independent endpoint observer qualification issued; provider run observed; terminal result not reconciled."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Existing diagnostic journey depends on compile-gated markers unavailable in uninstrumented production kit. Independent pre/post endpoint observation needs qualification; actual uninstrumented native input/observation and owned settlement remain outstanding.",
+    "blocker": "Independent endpoint method qualification pending; actual uninstrumented native input/observation and owned settlement remain outstanding.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact prepared independent endpoint method control with non-force expected-head update; reconcile actual seven synthetic filesystem controls before native uninstrumented journey integration.",
+    "next_action": "Reconcile exact independent endpoint method run 49041371350; review actual seven synthetic filesystem controls before native uninstrumented observation integration.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
+      "baseline_head": "c339fa94b81354548655f576749b898428c7d0c3",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Integrated kit and 19 tests passed. One-path independent endpoint observer augmentation, bounded actual synthetic test prepared; uninstrumented observation gap prevents another full kit build now. No score movement.",
+      "reason": "Focused independent endpoint observer operation issued, terminal evidence pending. No new credit.",
       "next_outcome": "Actual independent endpoint observer fixture controls, then qualified native observation and integrated method."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-ENDPOINT-METHOD-07",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "ae7e14907a2b27644985f0baa2ddeabc8be71909",
     "source_sha": "b2e1d9a8390739422513475389a2963e983f21e9",
     "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
@@ -3220,7 +3220,10 @@
       "lock_pins": 2,
       "prior_integrated_run": 49036255105,
       "reason": "Operation76 uses compile-gated explicit HWND/DOM/boot/close markers; existing UIA-only actual application route failed historically. Do not run that unchanged on the uninstrumented kit or rebuild solely for reporting. Qualify missing independent pre/post original identity observer first, via existing audit, seven bounded synthetic tests; no expensive acquisition/build or plan claiming integrated acceptance."
-    }
+    },
+    "activation_sha": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
+    "provider_status": "completed",
+    "run_id": 49041371350
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3442,8 +3445,8 @@
       "candidate_sha": "b2e1d9a8390739422513475389a2963e983f21e9",
       "candidate_tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "15041e016eb091281b093f80958bee078ce8f717",
-      "activation": "PREPARED",
+      "control_head": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3509,7 +3512,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49041371350,
+      "sha": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
+      "status": "UNKNOWN",
+      "scope": "Fresh standard Windows host, 5-minute bounded synthetic independent endpoint method test only. Existing audit augmented with read-only pre-import and paired original endpoint snapshots, exact synthetic source check, privacy-safe digests and seven actual filesystem controls. No app launch, old restricted fixture, model, build, runtime, owner data, OS/security change, transfer or formal credit."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
