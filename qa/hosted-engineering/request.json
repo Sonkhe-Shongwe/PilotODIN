@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-D1-RAPID-WINDOWS-81",
-  "before": "e48e4ed19f0fa6b793fc9907a25fd5e9d40c5882",
+  "operation": "P4-D1-RAPID-WINDOWS-82",
+  "before": "ec5323856e33bced37fec03bb329f327021cd7cb",
   "candidate": "0411b5e2121380ac0bfb2c4a4d159390e17559ef",
   "tree": "66c4c9ea059fb7a74badb3d6794095049fc943b2",
   "pins": {
@@ -41,7 +41,7 @@
     "backend/analytics.py": "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
     "tests/test_correlation_matrix.py": "26771ac507694ecdead3c8b8806314e48ce38357"
   },
-  "scope": "One private engine assembly with early exact locked scikit-learn wheel/member/notice/native loader verification, 14 focused source and mocked fixtures, post-freeze exact OpenMP inventory witness and existing affected analytics smoke. No retained compatible binary; no production equivalence or redistribution admission, full desktop, model/inference, training, installer, promotion, cache or output transfer.",
+  "scope": "First causal correction of operation81 unittest launcher positional-argv failure; six actual handoff fixture bodies, exact locked wheel/member/notice/native loader, post-freeze inventory and existing affected private analytics smoke. Same exact candidate and safeguards. No production equivalence, redistribution, model/inference, training, full desktop, installer, promotion, cache or output transfer.",
   "timeout_minutes": 35,
   "mode": "private-locked-openmp-native-verification"
 }

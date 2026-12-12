@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'e48e4ed19f0fa6b793fc9907a25fd5e9d40c5882' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): locked OpenMP native verification operation 81') && github.run_attempt == 1 }}
+          github.event.before == 'ec5323856e33bced37fec03bb329f327021cd7cb' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): locked OpenMP launcher correction operation 82') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'private-locked-openmp-native-verification' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-81' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'private-locked-openmp-native-verification' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-82' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 35){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -95,7 +95,7 @@ jobs:
           Write-Output 'RAPID_PRIVATE_SMOKE_DIAGNOSTIC_FIXTURES_PASS'
           & $python -I -B (Join-Path $kit 'engine_openmp_selection.py') --self-test
           if($LASTEXITCODE -ne 0){throw 'LOCKED_OPENMP_FIXTURES_FAILED'}
-          & $python -I -B -c "import runpy,sys;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit (Join-Path $kit 'test_openmp_handoff.py')
+          & $python -I -B -c "import runpy,sys;kit,script=sys.argv[1:];sys.path.insert(0,kit);sys.argv=[script];runpy.run_path(script,run_name='__main__')" $kit (Join-Path $kit 'test_openmp_handoff.py')
           if($LASTEXITCODE -ne 0){throw 'LOCKED_OPENMP_HANDOFF_FIXTURES_FAILED'}
           Write-Output 'RAPID_LOCKED_OPENMP_HANDOFF_FIXTURES_PASS 6'
           $env:RAPID_CANDIDATE=$request.candidate
