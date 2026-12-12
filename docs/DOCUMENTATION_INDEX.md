@@ -6,7 +6,7 @@
 
 ## Active versus historical classification
 
-Start [AGENTS](../AGENTS.md) → [live state](../CONTINUATION_STATE.json) → exact task.read. [Current execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) owns dated evidence. Local manual Save As, actual Rust publication and receipt tests, and signed component handoff passed (handoff owner-reported; broker replies simulated); frontend completion mock 22/22. Operation33 was issued and observed running with a mandatory positive Save gate before assembly. No terminal result or new acceptance credit established. Do not repeat successful fixtures. Live state owns current operation and next action. Index is discovery, not authority.
+Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exact task.read. The state owns the live halt and current operation; [execution receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md) owns dated results. The [decision index](./ENGINEERING_DECISIONS_CURRENT.md) and [Package C evidence](./PILOTODIN_PACKAGE_C_EVIDENCE_2026-11-24.md) preserve historical headings and exact original source-line links. Do not read historical indexes as startup work orders. See the [reform receipt](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md).
 
 ## Active documentation navigation and health
 

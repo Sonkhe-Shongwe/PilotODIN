@@ -102,6 +102,23 @@ function validateState(s,scoreText,hasPath,blobForPath){
       for(const r of ni.source_assets??[])need(!('path' in r)&&safePath(r.upstream_path)&&r.repository===s.repository.name&&r.revision===ni.sha&&sha(r.blob_sha),"Invalid detached NI-A source reference");
     }
     for(const path of s.context.archive.paths)need(safePath(path)&&hasPath(path),"Missing compatibility path: "+path);
+    // Owner-adopted 12 December documentation reform: protect the recorded
+    // pause and immutable archive navigation; actual Git history verification
+    // remains the caller's responsibility. No additional execution grant.
+    if(s.context.documentation_reform){
+      const reform=s.context.documentation_reform;
+      const refs=reform.archived_documents;
+      need(Array.isArray(refs)&&refs.length>0&&new Set(refs.map(x=>x.path)).size===refs.length&&
+        refs.every(x=>safePath(x.path)&&sha(x.commit)&&sha(x.blob_sha)), "Malformed or duplicate document archive reference");
+      const prior=reform.original_state;
+      need(object(prior)&&prior.path==="CONTINUATION_STATE.json"&&sha(prior.commit)&&sha(prior.blob_sha),"Missing reform original state identity");
+      if(s.task.owner_directed_halt?.status==="OWNER_STOP_DOCUMENTATION_REVIEW"){
+        need(s.task.status==="BLOCKED"&&s.task.next_action_kind==="OWNER_DECISION","Owner documentation pause requires blocked task and explicit resumption");
+        const p=s.task.fail_fast_preparation;
+        if(p)need(p.state==="DETACHED_NOT_EXECUTED"&&sha(p.candidate)&&sha(p.tree)&&!p.activation_sha&&!p.run_id&&
+          s.unpublished.detached.some(x=>x.sha===p.candidate),"Paused fail-fast preparation cannot be activated or lose custody");
+      }
+    }
     if(typeof blobForPath==="function")errors.push(...validateLiveReferences(s,blobForPath));
   }catch(e){errors.push("Malformed state structure: "+String(e.message))}
   return errors;
@@ -121,6 +138,7 @@ function startupProjection(s){
     task:{id:t.id,status:t.status,scope:t.scope,blocker:t.blocker,
       next_action_kind:t.next_action_kind,next_action:t.next_action,after:t.after,read:t.read,
       agme:t.p4_macro_execution?.execution_method??null,
+      fail_fast_preparation:t.fail_fast_preparation??null,
       owner_directed_halt:h?{status:h.status,current_scope:h.current_scope,current_disposition:h.current_disposition}:null},
     operation:s.operation,pending_operations:s.pending_operations,pending_runs:s.pending_runs,
     authority:{rapid_development:a.rapid_development??null,restricted_active:a.restricted_active,ordinary:a.ordinary,preparation_only:a.preparation_only,
@@ -313,6 +331,21 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     for(const [label,mutate] of checks){
       const fixture=clone(s);mutate(fixture);
       check(label,validateLiveReferences(fixture,blobForPath).length>0);
+    }
+  }
+  if(s.context.documentation_reform){
+    for(const [label,mutate] of [
+      ["reform malformed archive identity refused",x=>x.context.documentation_reform.archived_documents[0].commit="fake"],
+      ["reform duplicate archive path refused",x=>x.context.documentation_reform.archived_documents.push(x.context.documentation_reform.archived_documents[0])],
+      ["reform missing original state refused",x=>delete x.context.documentation_reform.original_state]
+    ]){const fixture=clone(s);mutate(fixture);check(label,validateState(fixture,scoreText,hasPath).length>0)}
+    if(s.task.owner_directed_halt?.status==="OWNER_STOP_DOCUMENTATION_REVIEW"){
+      const resumed=clone(s);resumed.task.status="READY";check("owner pause cannot silently become ready",validateState(resumed,scoreText,hasPath).some(x=>x.includes("Owner documentation pause")));
+      if(s.task.fail_fast_preparation){
+        const issued=clone(s);issued.task.fail_fast_preparation.activation_sha="1".repeat(40);check("paused preparation cannot be activated",validateState(issued,scoreText,hasPath).some(x=>x.includes("Paused fail-fast preparation")));
+        const lost=clone(s);lost.unpublished.detached=lost.unpublished.detached.filter(x=>x.sha!==s.task.fail_fast_preparation.candidate);check("paused preparation custody cannot disappear",validateState(lost,scoreText,hasPath).some(x=>x.includes("Paused fail-fast preparation")));
+        check("startup exposes exact fail-fast preparation",JSON.stringify(startupProjection(s).task.fail_fast_preparation)===JSON.stringify(s.task.fail_fast_preparation));
+      }
     }
   }
   const startup=startupProjection(s);

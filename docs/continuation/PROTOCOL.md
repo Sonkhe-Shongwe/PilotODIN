@@ -8,6 +8,8 @@
 
 Adopted for repository continuity only, under owner request 26 November 2026. No product, acceptance, evidence-method, phase or restricted-operation authority changes. The original v1 protocol remains accessible at its existing path and immutable pre-migration snapshot; v2 supersedes its startup reading order and live-state ownership only. All substantive safeguards remain binding.
 
+**12 December 2026 reform:** The owner pause overrides otherwise applicable standing scope. Consolidate, validate and prepare the admitted correction only; no hosted activation or local execution until explicit owner resumption. The active directive owns preflight order; no expensive component acquisition/build until cheap decisive host/licence/image admission succeeds. Retain exact archived document commit/blob and source lines, plus every live/uncertain authority, detached record and risk. A historical index heading is navigation to exact archived text, not a replacement for a governing obligation. Recover original bytes before using old line ranges or historical pins. At each meaningful checkpoint verify the existing pure validator, live pins, relative paths, authority/hold and actual operation status; do not create another audit ledger or run CI simply to check documentation.
+
 ## Ownership
 
 - AGENTS.md: permanent entry point, non-negotiable rules. CONTINUATION_STATE.json: sole live operational state, next action, pending operations/runs and current permission status. It contains a derived score projection, not acceptance authority.
