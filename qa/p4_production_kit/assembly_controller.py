@@ -232,6 +232,14 @@ class ComponentRunner:
     def frontend(self):
         return self.python_component('frontend', 'qa/p4_production_kit', 'assembly_frontend', 1020)
 
+    def runtime_admission(self):
+        # The same exact host/image guards run again in the normal runtime build.
+        script = checked_output(self.candidate, 'qa/p4_production_kit/assembly_runtime.ps1')
+        output = self.run([self.pwsh, '-NoProfile', '-NonInteractive', '-File', script, '-AdmissionOnly'],
+                          cwd=self.candidate, seconds=120)
+        require(sum(line.startswith('M01_HOST_ADMISSION_PASS ') for line in output.splitlines()) == 1,
+                'RUNTIME_ADMISSION_RECEIPT_MISSING')
+
     def runtime(self):
         script = checked_output(self.candidate, 'qa/p4_production_kit/assembly_runtime.ps1')
         self.run([self.pwsh, '-NoProfile', '-NonInteractive', '-File', script],

@@ -1,3 +1,4 @@
+param([switch]$AdmissionOnly)
 $ErrorActionPreference = 'Stop'
 # Prepared assembly adapter. No workflow is bound or activated.
 if($env:PILLOW_OPERATION -cne 'P4-D1-STATIC-ASSEMBLY-01' -or $env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN' -or $env:GITHUB_REF -cne 'refs/heads/qa/standing-hosted-engineering'){throw 'ASSEMBLY_HOST_SCOPE'}
@@ -31,6 +32,10 @@ $im=@((Dock @('image','inspect',$image)|ConvertFrom-Json))[0]
 $matchingDigests=@($im.RepoDigests|Where-Object {$_ -eq $expected})
 Emit 'M01_CACHED_IMAGE' @{repoDigestMatch=($matchingDigests.Count -eq 1);imageId=$im.Id;os=$im.Os;osVersion=$im.OsVersion;arch=$im.Architecture}
 Require ($matchingDigests.Count -eq 1 -and $im.Os -eq 'windows' -and $im.Architecture -eq 'amd64' -and $im.OsVersion -match '^10\.0\.20348\.' -and $im.Id -match '^sha256:[0-9a-f]{64}$') 'CACHED_IMAGE_IDENTITY_NOT_ADMITTED'
+if($AdmissionOnly){
+  Emit 'M01_HOST_ADMISSION_PASS' @{scope='READ_ONLY_HOST_AND_CACHED_IMAGE';build=[string]$os.BuildNumber;activeWindowsLicenses=$licenses.Count;cachedImageVerified=$true}
+  return
+}
 $stage='scratch'
 $root=Join-Path $env:RUNNER_TEMP 'P4-D1-STATIC-ASSEMBLY-01-runtime'
 Require (!(Test-Path -LiteralPath $root)) 'SCRATCH_EXISTS'

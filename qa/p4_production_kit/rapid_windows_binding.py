@@ -199,7 +199,7 @@ class Binding:
         data = log.read_bytes()
         output = data.decode("utf-8", errors="replace")
         for line in output.splitlines():
-            if re.match(r"^(PILLOW_(?:HOST|RESULT|ENGINE|SETTLEMENT)|FRONTEND_(?:RESULT|DIST|SETTLEMENT)|M01_(?:RUNTIME_QUALIFICATION|SETTLEMENT|RUNTIME_SAME_JOB_HANDOFF_READY)|RAPID_SMOKE_)", line):
+            if re.match(r"^(PILLOW_(?:HOST|RESULT|ENGINE|SETTLEMENT)|FRONTEND_(?:RESULT|DIST|SETTLEMENT)|M01_(?:HOST_ADMISSION_PASS|RUNTIME_QUALIFICATION|SETTLEMENT|RUNTIME_SAME_JOB_HANDOFF_READY)|RAPID_SMOKE_)", line):
                 print(line[:3000], flush=True)
         emit("COMMAND_END", id=self.seq, exit=p.returncode, bytes=len(data),
              sha256=hashlib.sha256(data).hexdigest())
@@ -299,6 +299,7 @@ class Binding:
         emit("PRODUCTION_PROJECTION_ADMITTED", paths=len(PROJECTION))
     def admit_inputs(self):
         self.admit_toolchain()
+        self.components.runtime_admission()
         self.model = self.work / MODEL_FILE
         metadata = self.work / "model-publisher.json"
         self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
