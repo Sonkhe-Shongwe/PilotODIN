@@ -104,7 +104,10 @@ def index_wheel_data(z, names, package, data_index, scan_budget):
         scan_budget["bytes"]+=total
         key=h.hexdigest()
         # Keep bounded candidate examples, but count all matches.
-        row=data_index.setdefault(key,{"count":0,"examples":[]})
+        row=data_index.setdefault(key,{"count":0,"examples":[],"paths":{}})
+        # Exact archive paths, not basenames or suffix guesses. The total number
+        # of indexed path entries is bounded by MAX_ADDITIONAL_INDEX_ENTRIES.
+        row["paths"].setdefault(n,[]).append(package+"/"+n)
         row["count"]+=1
         if len(row["examples"])<8:
             row["examples"].append(package+"/"+n)
@@ -162,6 +165,12 @@ def inspect(reader, asset_index, host_index, data_index=None):
             match=(data_index or {}).get(row["sha256"],{"count":0,"examples":[]})
             row["wheel_data_matches"]=match["examples"]
             row["wheel_data_match_count"]=match["count"]
+            exact=match.get("paths",{}).get(name,[]) if ext not in NATIVE|FONT else []
+            row["wheel_data_exact_path_count"]=len(exact)
+            row["wheel_data_exact_path_examples"]=exact[:8]
+            # Corroboration only: keep the legacy ambiguity classification;
+            # neither a path nor a byte match proves build provenance or rights.
+            row["wheel_data_path_corroborated"]=(row["classification"]=="UNATTRIBUTED" and match["count"]>1 and len(exact)==1)
             if row["classification"]=="UNATTRIBUTED" and ext not in NATIVE|FONT and match["count"]:
                 row["classification"]="WHEEL_DATA_MATCH" if match["count"]==1 else "WHEEL_DATA_AMBIGUOUS"
             assets.append(row)
@@ -263,6 +272,23 @@ def self_test():
             raise ValueError("FIXTURE_DATA_BUDGET_NOT_REFUSED")
     print("FROZEN_CONTENT_FIXTURE_PASS",flush=True)
     print("FROZEN_DATA_ATTRIBUTION_FIXTURE_PASS",flush=True)
+    with tempfile.TemporaryDirectory() as folder:
+        p=Path(folder); data={}; budget=new_scan_budget()
+        for package,paths in (("a",["a/zone/A","same/path","a/other"]),("b",["b/zone/A","same/path"]),("c",["c/"+str(i) for i in range(10)])):
+            wheel=p/(package+".whl")
+            with zipfile.ZipFile(wheel,"w") as z:
+                for name in paths: z.writestr(name,b"identical")
+            with zipfile.ZipFile(wheel) as z:
+                index_wheel_data(z,{x.filename:x for x in z.infolist()},package,data,budget)
+        class PathReader:
+            toc={n:(0,9,9,0,"b") for n in ("a/zone/A","b/zone/A","same/path","c/9","zone/A","A/zone/A","a/zone/A.dll")}
+            def extract(self,name): return b"identical"
+        rows={r["path"]:r for r in inspect(PathReader(),{},{},data)["assets"]}
+        need(all(rows[n]["wheel_data_path_corroborated"] and rows[n]["classification"]=="WHEEL_DATA_AMBIGUOUS" for n in ("a/zone/A","b/zone/A","c/9")),"FIXTURE_EXACT_PATH")
+        need(rows["same/path"]["wheel_data_exact_path_count"]==2 and not rows["same/path"]["wheel_data_path_corroborated"],"FIXTURE_PATH_COLLISION")
+        need(all(not rows[n]["wheel_data_path_corroborated"] for n in ("zone/A","A/zone/A","a/zone/A.dll")),"FIXTURE_PATH_NO_GUESS")
+        need(len(data[digest(b"identical")]["examples"])==8 and rows["c/9"]["wheel_data_exact_path_examples"]==["c/c/9"],"FIXTURE_PATH_BEYOND_EXAMPLES")
+    print("FROZEN_DATA_PATH_FIXTURE_PASS",flush=True)
 
 def load_receipt(receipt_path):
     raw=receipt_path.read_bytes()
@@ -347,6 +373,7 @@ def capture(engine, archives, pillow, receipt_path, out):
              "host_matches":sum(x["classification"]=="HOST_MATCH" for x in assets),
              "data_matches":sum(x["classification"]=="WHEEL_DATA_MATCH" for x in assets),
              "data_ambiguous":sum(x["classification"]=="WHEEL_DATA_AMBIGUOUS" for x in assets),
+             "ambiguous_exact_path_corroborated":sum(x["wheel_data_path_corroborated"] for x in assets),
              "data_scan":scan_budget,
              "legacy_unattributed":sum(x["classification"] not in ("WHEEL_MATCH","HOST_MATCH") for x in assets),
              "unattributed":sum(x["classification"] in ("UNATTRIBUTED","WHEEL_DATA_AMBIGUOUS") for x in assets),
