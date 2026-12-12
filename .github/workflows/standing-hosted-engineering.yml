@@ -1,4 +1,4 @@
-name: RAPID production profile fixture
+name: RAPID instrumented production profile journey
 on:
   push:
     branches:
@@ -14,12 +14,12 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '774aee56b390462c1c72ec0f09abdbb44fc7f1f5' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(rapid): production profile fixture operation 62') && github.run_attempt == 1 }}
+          github.event.before == '86e9d3218310f3f0109807b8ee9a3c4dc4d2c5ed' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): integrated content journey operation 63') && github.run_attempt == 1 }}
     runs-on: windows-2022
-    timeout-minutes: 12
+    timeout-minutes: 240
     steps:
-      - name: Verify actual production profile and owned native window
+      - name: Verify production-profile diagnostic witness and actual analytics journey
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -48,7 +48,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'production-profile-fixture' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-62' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 12){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'integrated-content-journey' -or $request.schema -ne 1 -or $request.operation -cne 'P4-D1-RAPID-WINDOWS-63' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 240){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -57,17 +57,28 @@ jobs:
             $actual=& $git -C $candidate hash-object --no-filters -- $item.Name
             if($LASTEXITCODE -ne 0 -or $actual -cne $item.Value){throw 'PIN_MISMATCH'}
           }
-          if(@($request.pins.PSObject.Properties).Count -ne 7){throw 'PIN_COUNT'}
+          if(@($request.pins.PSObject.Properties).Count -ne 17){throw 'PIN_COUNT'}
           $kit=Join-Path $candidate 'qa/p4_production_kit'
+          $binding=Join-Path $kit 'rapid_windows_binding.py'
+          foreach($item in @($binding,(Join-Path $kit 'assembly_controller.py'),(Join-Path $kit 'assembly_frontend.py'),(Join-Path $candidate 'qa/hosted-engineering/pillow-corrected/assembly_engine.py'))){
+            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $item
+            if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_SYNTAX'}
+          }
+          $tokens=$null;$errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'assembly_runtime.ps1'),[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){throw 'RUNTIME_SYNTAX'}
+          foreach($file in @('engine_handoff.py','frozen_content_receipt.py')){
+            & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $kit $file)
+            if($LASTEXITCODE -ne 0){throw 'CONTENT_SYNTAX'}
+          }
+          & $python -I -B (Join-Path $kit 'frozen_content_receipt.py') --self-test
+          if($LASTEXITCODE -ne 0){throw 'CONTENT_FIXTURE'}
+          $tokens=$null;$errors=$null
+          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_desktop_smoke.ps1'),[ref]$tokens,[ref]$errors)
+          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("SMOKE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'NATIVE_SMOKE_SYNTAX'}
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          $probe=Join-Path $kit 'rapid_profile_fixture.py'
-          & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $probe
-          if($LASTEXITCODE -ne 0){throw 'FIXTURE_SYNTAX'}
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $kit 'rapid_profile_fixture.ps1'),[ref]$tokens,[ref]$errors)
-          if($errors.Count -ne 0){foreach($e in $errors){Write-Output ("FIXTURE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'FIXTURE_PS_SYNTAX'}
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
-          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $probe
-          if($LASTEXITCODE -ne 0){throw 'PROFILE_FIXTURE_FAILED'}
+          & $python -I -B -c "import sys,runpy;sys.path.insert(0,sys.argv[1]);runpy.run_path(sys.argv[2],run_name='__main__')" $kit $binding
+          if($LASTEXITCODE -ne 0){throw 'ASSEMBLY_FAILED'}
           Write-Output 'RAPID_PROVIDER_JOB_BODY_COMPLETE_NO_OUTPUT_TRANSFER'
