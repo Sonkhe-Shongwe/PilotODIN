@@ -46,6 +46,8 @@ export function assemblyRecovery(root,kit,config){
   ]};
   // Pin opt-in in the durable plan so changing the config cannot skip evidence.
   if(config.componentCapture===true)plan.componentCapture=true;
+  check(typeof (config.componentInputBinding??false)==='boolean'&&(!config.componentInputBinding||config.componentCapture===true),'COMPONENT_INPUT_SCOPE');
+  if(config.componentInputBinding===true)plan.componentInputBinding=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -55,6 +57,43 @@ export function assemblyRecovery(root,kit,config){
 // rechecks them before compilation. This receipt never authorises reuse.
 const componentStages=['frontend','engine','runtime','resources'];
 const componentKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===keys;
+
+// The source/tool observation is evidence only. Compute the digest independently
+// from canonical, bounded receipt fields; the native binding still owns guards.
+const inputStages=[...componentStages,'kit','qa'];
+const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':
+  value!==null&&typeof value==='object'?'{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}':JSON.stringify(value);
+function observedReceipt(root){
+  const name='component-inputs.json',stamp=fileStamp(root,name);
+  check(stamp.bytes>0&&stamp.bytes<=16384,'COMPONENT_INPUT_RECEIPT_BOUND');
+  const v=JSON.parse(readFileSync(join(root,name),'utf8'));
+  check(componentKeys(v,'componentFingerprints|componentReuseAdmitted|evidence|runtimeToolchainQualified|schema|scope')&&v.schema===1&&v.scope==='OBSERVED_INPUT_EVIDENCE_ONLY'&&v.runtimeToolchainQualified===false&&v.componentReuseAdmitted===false,'COMPONENT_OBSERVATION_SCOPE');
+  const e=v.evidence;
+  check(componentKeys(e,'control|host|sourceFingerprints|tools')&&hex(e.control)&&componentKeys(e.sourceFingerprints,'engine|frontend|kit|qa|resources|runtime')&&Object.values(e.sourceFingerprints).every(hex),'COMPONENT_OBSERVATION_SOURCE');
+  check(componentKeys(e.tools,'cargo|cl|git|linker|node|pwsh|python|rc|rustc')&&Object.values(e.tools).every(hex),'COMPONENT_OBSERVATION_TOOLS');
+  check(componentKeys(e.host,'arch|image|os|pythonVersion')&&e.host.os==='Windows'&&e.host.arch==='X64'&&Object.values(e.host).every(x=>typeof x==='string'&&/^[A-Za-z0-9_.-]{1,96}$/.test(x)),'COMPONENT_OBSERVATION_HOST');
+  check(componentKeys(v.componentFingerprints,'engine|frontend|kit|qa|resources|runtime')&&inputStages.every(stage=>v.componentFingerprints[stage]===hash(canonical({stage,source:e.sourceFingerprints[stage],tools:e.tools,host:e.host,control:e.control}))),'COMPONENT_OBSERVATION_FINGERPRINT');
+  check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_INPUT_RECEIPT_DRIFT');
+  return {value:v,stamp};
+}
+export function recordComponentInputs(r,root,config){
+  check(config.componentInputBinding===true&&r.plan.componentInputBinding===true&&!r.state.terminal&&r.current('kit').status==='running'&&!r.state.events.some(e=>e.kind==='component-inputs'||e.kind==='component-capture'),'COMPONENT_INPUT_ORDER');
+  const {value,stamp}=observedReceipt(root);
+  check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
+  r.change('component-inputs','kit',()=>{},{
+    receipt:stamp,componentFingerprints:value.componentFingerprints,reuseAdmitted:false
+  });
+}
+function componentBinding(r,root,config,stage){
+  check((config.componentInputBinding===true)===(r.plan.componentInputBinding===true),'COMPONENT_INPUT_PLAN_DRIFT');
+  if(config.componentInputBinding!==true)return config.kitFingerprint;
+  const rows=r.state.events.filter(e=>e.kind==='component-inputs');
+  check(rows.length===1&&rows[0].reuseAdmitted===false,'COMPONENT_INPUTS_UNVERIFIED');
+  const {value,stamp}=observedReceipt(root);
+  check(value.evidence.control===config.kitFingerprint&&JSON.stringify(rows[0].receipt)===JSON.stringify(stamp)&&canonical(rows[0].componentFingerprints)===canonical(value.componentFingerprints),'COMPONENT_INPUT_RECEIPT_DRIFT');
+  return value.componentFingerprints[stage];
+}
+
 export function recordComponent(r,root,config,stage){
   check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current('kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
   const prior=r.state.events.filter(e=>e.kind==='component-capture');
@@ -62,7 +101,7 @@ export function recordComponent(r,root,config,stage){
   const name='component-'+stage+'.json',stamp=fileStamp(root,name);
   check(stamp.bytes>0&&stamp.bytes<=1024*1024,'COMPONENT_RECEIPT_BOUND');
   const value=JSON.parse(readFileSync(join(root,name),'utf8'));
-  check(componentKeys(value,'bytes|files|inputBinding|manifestSha256|reuseAdmitted|schema|stage')&&value.schema===1&&value.stage===stage&&value.inputBinding===config.kitFingerprint&&value.reuseAdmitted===false,'COMPONENT_RECEIPT_SCOPE');
+  check(componentKeys(value,'bytes|files|inputBinding|manifestSha256|reuseAdmitted|schema|stage')&&value.schema===1&&value.stage===stage&&value.inputBinding===componentBinding(r,root,config,stage)&&value.reuseAdmitted===false,'COMPONENT_RECEIPT_SCOPE');
   check(Array.isArray(value.files)&&value.files.length>0&&value.files.length<=8192,'COMPONENT_ENTRY_BOUND');
   const seen=new Set();let total=0;
   for(const row of value.files){
@@ -81,7 +120,7 @@ export function verifyComponentReceipts(r,root,config){
   check((config.componentCapture===true)===(r.plan.componentCapture===true),'COMPONENT_CAPTURE_PLAN_DRIFT');
   if(config.componentCapture!==true)return;
   const rows=r.state.events.filter(e=>e.kind==='component-capture');
-  check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===config.kitFingerprint&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
+  check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===componentBinding(r,root,config,e.component)&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
 }
 
 // Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
@@ -94,6 +133,7 @@ function main(){
   const r=assemblyRecovery(root,join(resolve(root),'desktop-launch'),config);
   if(verb==='begin-kit')r.start('kit');
   else if(verb==='complete-kit'){verifyComponentReceipts(r,resolve(root),config);r.complete('kit');}
+  else if(verb==='record-component-inputs')recordComponentInputs(r,resolve(root),config);
   else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
   else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}

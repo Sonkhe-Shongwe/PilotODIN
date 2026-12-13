@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 class AssemblyCheckpoint:
-    def __init__(self, binding, node, bridge, config):
+    def __init__(self, binding, node, bridge, config, *, observe_inputs=None):
         if binding.uninstrumented_kit is not True or config.get('syntheticCorrection') is not False:
             raise ValueError('PRIVATE_ASSEMBLY_SCOPE')
         self.binding = binding
@@ -15,6 +15,11 @@ class AssemblyCheckpoint:
         self.config = dict(config)
         self.work = Path(binding.work)
         self.capture = None
+        self.observe_inputs = observe_inputs
+        if (type(config.get('componentInputBinding', False)) is not bool or
+                config.get('componentInputBinding', False) != callable(observe_inputs) or
+                config.get('componentInputBinding') and not config.get('componentCapture')):
+            raise ValueError('COMPONENT_INPUT_SCOPE')
         if type(config.get('componentCapture', False)) is not bool:
             raise ValueError('COMPONENT_CAPTURE_SCOPE')
         if not self.node.is_absolute() or not self.bridge.is_absolute():
@@ -33,11 +38,24 @@ class AssemblyCheckpoint:
         if self.config.get('componentCapture'):
             from rapid_component_capture import ComponentCapture
             self.capture = ComponentCapture(self.work.parent, self.work, self.config['kitFingerprint'],
-                                            lambda stage: self.command('record-component-' + stage))
+                                            lambda stage: self.command('record-component-' + stage),
+                                            require_observed=self.config.get('componentInputBinding', False))
 
     def __getattr__(self, name):
         return getattr(self.binding, name)
 
+
+    def admit_inputs(self):
+        result = self.binding.admit_inputs()
+        if self.observe_inputs is not None:
+            if self.capture is None:
+                raise RuntimeError('COMPONENT_CAPTURE_REQUIRED')
+            self.capture.bind_observed(self.observe_inputs())
+        return result
+
+    def check_observed_inputs(self):
+        if self.observe_inputs is not None:
+            self.capture.verify_observed(self.observe_inputs())
 
     def frontend(self):
         receipt = self.binding.frontend()
@@ -99,6 +117,7 @@ class AssemblyCheckpoint:
         return result
 
     def compile_and_verify(self, product, manifest):
+        self.check_observed_inputs()
         if self.capture is not None:
             self.capture.verify()
         return self.binding.compile_and_verify(product, manifest)
@@ -125,6 +144,7 @@ class AssemblyCheckpoint:
     def verify(self, native_verification):
         # Callback must include all existing at-use host/rights/resource checks,
         # actual graphical journey, independent endpoints and lifecycle checks.
+        self.check_observed_inputs()
         self.command('begin-qa')
         try:
             result = native_verification()

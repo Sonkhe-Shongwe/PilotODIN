@@ -41,16 +41,50 @@ def stamp(root, path):
 
 
 class ComponentCapture:
-    def __init__(self, runner, work, input_binding, record):
+    def __init__(self, runner, work, input_binding, record, *, require_observed=False):
         self.runner, self.work = map(Path, (runner, work))
         require(self.runner.is_absolute() and self.runner.resolve(strict=True) == self.runner and self.work.parent == self.runner and self.work.resolve(strict=True) == self.work, 'COMPONENT_ROOT_SCOPE')
         require(isinstance(input_binding, str) and re.fullmatch(r'[a-f0-9]{64}', input_binding), 'COMPONENT_INPUT_BINDING')
         self.input_binding = input_binding
         self.record = record
         self.receipts = {}
+        require(type(require_observed) is bool, 'COMPONENT_INPUT_SCOPE')
+        self.require_observed = require_observed
+        self.observed = None
+
+    def bind_observed(self, evidence):
+        require(self.require_observed and self.observed is None and not self.receipts, 'COMPONENT_INPUT_ORDER')
+        require(evidence.get('scope') == 'OBSERVED_INPUT_EVIDENCE_ONLY' and
+                evidence.get('runtimeToolchainQualified') is False and
+                evidence.get('componentReuseAdmitted') is False, 'COMPONENT_OBSERVATION_SCOPE')
+        fingerprints = evidence.get('componentFingerprints', {})
+        require(set(fingerprints) == set(STAGES) | {'kit', 'qa'} and
+                all(isinstance(v, str) and re.fullmatch(r'[a-f0-9]{64}', v) for v in fingerprints.values()), 'COMPONENT_OBSERVATION_FINGERPRINT')
+        body = canonical(evidence)
+        require(len(body) <= 16384, 'COMPONENT_INPUT_RECEIPT_BOUND')
+        with (self.work / 'component-inputs.json').open('xb') as stream:
+            stream.write(body)
+            stream.flush()
+            os.fsync(stream.fileno())
+        self.record('inputs')
+        self.observed = json.loads(body)
+
+    def verify_observed(self, evidence):
+        require(self.require_observed and self.observed is not None, 'COMPONENT_INPUTS_UNVERIFIED')
+        path = self.work / 'component-inputs.json'
+        stamp(self.runner, path)
+        require(canonical(evidence) == canonical(self.observed) == path.read_bytes(), 'COMPONENT_INPUT_DRIFT')
+        return True
+
+    def stage_binding(self, stage):
+        if not self.require_observed:
+            return self.input_binding
+        require(self.observed is not None, 'COMPONENT_INPUTS_UNVERIFIED')
+        return self.observed['componentFingerprints'][stage]
 
     def capture(self, stage, entries):
         require(len(self.receipts) < len(STAGES) and stage == STAGES[len(self.receipts)], 'COMPONENT_ORDER')
+        input_binding = self.stage_binding(stage)
         require(isinstance(entries, dict) and 0 < len(entries) <= 8192, 'COMPONENT_ENTRY_BOUND')
         rows = []
         seen = set()
@@ -64,7 +98,7 @@ class ComponentCapture:
         rows.sort(key=lambda x: x['path'])
         total = sum(x['bytes'] for x in rows)
         require(0 < total <= MAX_BYTES, 'COMPONENT_BYTES_BOUND')
-        receipt = {'schema': 1, 'stage': stage, 'inputBinding': self.input_binding,
+        receipt = {'schema': 1, 'stage': stage, 'inputBinding': input_binding,
                    'files': rows, 'bytes': total, 'manifestSha256': hashlib.sha256(canonical(rows)).hexdigest(),
                    'reuseAdmitted': False}
         path = self.work / ('component-' + stage + '.json')
