@@ -1,6 +1,6 @@
 # PilotODIN | Documentation index
 
-**Latest navigation (13 December):** [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) owns the design; its initial proof-status statements are dated design baseline, not current implementation status. [Recovery evidence navigation](#rapid-recovery-evidence) links actual scoped proof and failures. [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--recovery-stage-evidence-and-continuity-health) records the navigation and startup audit. [Live state](../CONTINUATION_STATE.json) owns actual task/operation; no design or historical evidence grants activation.
+**Latest navigation (13 December):** [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) owns the design; its initial proof-status statements are dated design baseline, not current implementation status. [Recovery evidence navigation](#rapid-recovery-evidence) links actual scoped proof and failures. [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--extended-continuity-evidence-and-original-requirements-assurance) records the navigation and startup audit. [Live state](../CONTINUATION_STATE.json) owns actual task/operation; no design or historical evidence grants activation.
 
 ## RAPID 2.0 hybrid active route (11 December 2026)
 
@@ -17,7 +17,7 @@ Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exa
 | Responsibility | Single active owner |
 | --- | --- |
 | Product requirements | [Reconstructed master](./PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md) + exact original obligations and owner decisions |
-| Current product | [24 capability families](./PILOTODIN_PRODUCT_CAPABILITY_REGISTER_C01_2026-12-09.md), [evidence/requirements mapping](./PILOTODIN_C01_REQUIREMENTS_EVIDENCE_RECONCILIATION_2026-12-09.md) |
+| Current product | [24 capability families](./PILOTODIN_PRODUCT_CAPABILITY_REGISTER_C01_2026-12-09.md), [evidence/requirements mapping](./PILOTODIN_C01_REQUIREMENTS_EVIDENCE_RECONCILIATION_2026-12-09.md), [original-to-open P4 trace](./PILOTODIN_C01_REQUIREMENTS_EVIDENCE_RECONCILIATION_2026-12-09.md#13-december-2026--original-requirements-to-open-p4-acceptance-trace) |
 | Target ODIN design | [Adopted architecture](./PILOTODIN_C02_TARGET_PRODUCT_AND_ODIN_ARCHITECTURE_PROPOSAL_2026-12-09.md), [migration/dispositions](./PILOTODIN_C02_DISPOSITION_AND_MIGRATION_PROPOSAL_2026-12-09.md); [technical performance history](./PILOTODIN_LOCAL_INTELLIGENCE_ARCHITECTURE_AND_PERFORMANCE_SPEC_CURRENT.md) |
 | Authority and decision precedence | [Owner-adopted 9 December target](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#9-december-2026--owner-adopts-reconstructed-master-and-adaptive-odin-design), [phase policy](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md), [directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md) |
 | Formal progress | [Scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [fixed register](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md) |
