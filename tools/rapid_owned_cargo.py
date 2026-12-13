@@ -369,12 +369,48 @@ def recovery_build_binding():
             require(evidence['output']=={'bytes':size,'sha256':sha},'RUNTIME_CONTAINER_OUTPUT_DRIFT')
             return path
 
+        def verify_cargo_settlement(self):
+            from rapid_native_settlement import exclusive_digest
+            from rapid_owned_compiler_cleanup import file_identity
+            from rapid_windows_binding import cargo_aliases,LOCK,OP,git_blob
+            require(set(getattr(self,'_cargo_receipts',{}))=={'build','test'},'PRODUCT_CARGO_RECEIPTS')
+            target=Path(self.cargo_env['CARGO_TARGET_DIR'])
+            for kind,(saved,value) in self._cargo_receipts.items():
+                receipt=self.work/('owned-cargo-'+kind+'.json')
+                require(exclusive_digest(self.work,receipt)==saved,'PRODUCT_CARGO_RECEIPT_DRIFT')
+                require(value['scope']=='OWNED_CARGO_COMMAND_ONLY' and value['kind']==kind
+                        and value['rootExit']==0 and value['repeatedZero'] is True
+                        and value['proof']['lock']==LOCK,'PRODUCT_CARGO_SETTLEMENT')
+                proof=value['proof'];exe=target/proof['output']['selected']
+                require(pe_proof(exe,target,cargo_aliases,file_identity)==proof['output'],'PRODUCT_CARGO_OUTPUT_DRIFT')
+                log=proof['log']
+                require(exclusive_digest(self.work,self.work/('owned-cargo-'+kind+'.log'))
+                        ==(log['bytes'],log['sha256']),'PRODUCT_CARGO_LOG_DRIFT')
+            lock=self.runner/(OP+'-engine')/'product/frontend/src-tauri/Cargo.lock'
+            require(git_blob(lock)==LOCK,'PRODUCT_CARGO_LOCK_DRIFT')
+            return True
+
         def run(self, argv, cwd=None, seconds=120, native=False, env=None):
             args=list(map(str,argv))
             if hasattr(self,'cargo') and Path(args[0])==self.cargo and len(args)>1 and args[1] in ('build','test'):
                 require(native is True and env is self.cargo_env and self.uninstrumented_kit,'CARGO_BINDING_SCOPE')
                 command_kind(args[1:]); verify_managed_compiler(self)
                 seconds=min(seconds,int(self.deadline-time.monotonic()))
-                return run_owned_cargo(self,args,cwd,seconds,env)
-            return super().run(argv,cwd=cwd,seconds=seconds,native=native,env=env)
+                output=run_owned_cargo(self,args,cwd,seconds,env)
+                from rapid_native_settlement import exclusive_digest
+                kind=command_kind(args[1:]);receipt=self.work/('owned-cargo-'+kind+'.json')
+                saved=exclusive_digest(self.work,receipt)
+                value=json.loads(receipt.read_text(encoding='utf-8'))
+                require(exclusive_digest(self.work,receipt)==saved,'PRODUCT_CARGO_RECEIPT_DRIFT')
+                if not hasattr(self,'_cargo_receipts'):self._cargo_receipts={}
+                require(kind not in self._cargo_receipts,'PRODUCT_CARGO_REPLAY')
+                self._cargo_receipts[kind]=(saved,value)
+                return output
+            base=super().run
+            if (native is True and len(args)==9 and Path(args[0])==self.pwsh
+                    and args[1:4]==['-NoProfile','-NonInteractive','-File']
+                    and Path(args[4])==self.candidate/'qa/p4_production_kit/rapid_native_test_manifest.ps1'):
+                return self._sample_component('native-test-manifest',
+                    lambda:base(argv,cwd=cwd,seconds=seconds,native=native,env=env))
+            return base(argv,cwd=cwd,seconds=seconds,native=native,env=env)
     return CargoBinding

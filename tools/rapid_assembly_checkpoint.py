@@ -235,7 +235,10 @@ class AssemblyCheckpoint:
             self.capture.verify()
         if self.stage_execution:
             self.command('assert-kit-running')
-        return self.binding.compile_and_verify(product, manifest)
+        result=self.binding.compile_and_verify(product, manifest)
+        if self.owned_cargo_build:
+            self.binding.verify_cargo_settlement()
+        return result
 
     def assemble(self, assemble, runner, candidate):
         # Existing assemble calls preflight and all existing guard/build/settle methods.
@@ -267,6 +270,8 @@ class AssemblyCheckpoint:
             self.capture.verify()
         self.verify_frontend_provenance()
         self.verify_runtime_provenance()
+        if self.owned_cargo_build:
+            self.binding.verify_cargo_settlement()
         self.command('verify-kit')
         state = json.loads((self.work / 'assembly-recovery.json').read_text(encoding='utf-8'))
         if state['terminal'] or state['stages']['qa']['status'] != 'running':
@@ -314,6 +319,8 @@ class AssemblyCheckpoint:
         self.capture.verify()
         self.verify_frontend_provenance()
         self.verify_runtime_provenance()
+        if self.owned_cargo_build:
+            self.binding.verify_cargo_settlement()
         if self.hot_observation(audit_endpoints) != observation:
             raise RuntimeError('NATIVE_HOT_ENDPOINT_DRIFT')
         if self.settlement_witness.observe() != self.settlement_witness.result:
@@ -340,6 +347,8 @@ class AssemblyCheckpoint:
                 self.capture.verify()
             self.verify_frontend_provenance()
             self.verify_runtime_provenance()
+            if self.owned_cargo_build:
+                self.binding.verify_cargo_settlement()
             if self.settlement_witness_required:
                 if self.settlement_witness is None:
                     raise RuntimeError('NATIVE_SETTLEMENT_WITNESS_MISSING')
