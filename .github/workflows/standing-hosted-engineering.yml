@@ -1,4 +1,4 @@
-name: RAPID corrected console host acquisition qualification
+name: RAPID recovered native source checkout
 on:
   push:
     branches:
@@ -10,17 +10,17 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  candidate-inputs:
+  named-source:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '22388359eaac9b9f8407f58dbef2fec72ea6e0ad' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '344ce158f09df15ce0bf77531cce03112f722d54' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify corrected console host acquisition' }}
+          github.event.head_commit.message == 'ci(rapid): verify recovered native named checkout' }}
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Verify exact npm acquisition and positive process settlement
+      - name: Verify named source and exact worktree bytes
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -30,56 +30,42 @@ jobs:
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
-          $env:PYTHONDONTWRITEBYTECODE='1'
           $git=Join-Path $env:ProgramFiles 'Git\cmd\git.exe'
           $gitItem=Get-Item -LiteralPath $git
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           & $git --version
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          function Checkout-Exact([string]$Root,[string]$Sha,[string]$Tree) {
-            if(Test-Path -LiteralPath $Root){throw 'OWNED_SCRATCH'}
-            New-Item -ItemType Directory -Path $Root | Out-Null
-            & $git -C $Root init --quiet
-            & $git -C $Root config --local core.autocrlf false
-            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git refs/heads/qa/standing-hosted-engineering
-            & $git -C $Root checkout --quiet --detach FETCH_HEAD
-            if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
-            if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
-          }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-ACQUISITION-QUALIFICATION-03-control'
-          Checkout-Exact $source $env:GITHUB_SHA ''
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '76f8f0b3c604171e84961b8b997129f72efb860f'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '39915fd51483965c542d8202fb0d85a6431677f8'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne '24e9b786671d927fba3d4a45030e5431aafc1601'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_engine_resource_provenance.py) -cne '9504fd8a7debec9062a1806832e6961f2a61e3a6'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1) -cne '950ec0049eed6fac305fea20e963b60aa7ee51e7'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '5ad2dd757b8285dc48862448d190133c07688154'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '7e264218d8b6e759318de4fb73ab2b3043239f17'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne 'dc7d6814b98cf36aa1a8952fb53a7de6db077ff7'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'd7deca1b654fda6da2686ffa2b21d9a07cf64699'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd78e340581b4a4e1d42e73c44e28c270a0865eab'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne 'fa03488c6add361bedf0a4ae2caa07bdd47f945d'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '7954db9f4176439a37cc00395c6fb69958f51cbc'){throw 'CONTROL_PIN'}
-          $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
-          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-FRONTEND-ACQUISITION-QUALIFICATION-03' -or $request.before -cne $event.before -or $request.source -cne '225fe2dcc673ead4c7003dd2a984f16107925191'){throw 'REQUEST_SCOPE'}
-          if($request.mode -cne 'NAMED_REF_ACQUISITION_ONLY' -or $request.custody -cne '22388359eaac9b9f8407f58dbef2fec72ea6e0ad'){throw 'REQUEST_IDENTITY'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/acquisition-inputs/assembly_frontend.py) -cne '02de2bf3241a7706355d3bba96153d2c72ba31b8'){throw 'ACQUISITION_INPUT_PIN'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/acquisition-inputs/package-lock.json) -cne '5ee5736f9672e117c981b97446376cfb907d27c6'){throw 'ACQUISITION_INPUT_PIN'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/acquisition-inputs/desktop_inputs.RECONCILED.json) -cne '809f6bf74eb23a374d4ff3a685dcbb1f117ceab0'){throw 'ACQUISITION_INPUT_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition_qualification.py) -cne '22b9330cfb09efc004791500ddd6404809720c25'){throw 'CONTROL_PIN'}
-          Write-Output "RAPID_ACQUISITION_NAMED_CHECKOUT_PASS head=$env:GITHUB_SHA pins=3"
-          Push-Location (Join-Path $source 'tools')
-          try { & $python -B -m unittest -v test_rapid_native_settlement rapid_frontend_acquisition } finally { Pop-Location }
-          $pwsh=(Get-Process -Id $PID).Path
-          & $python -I -B (Join-Path $source 'tools/rapid_frontend_acquisition_qualification.py') $source $env:RUNNER_TEMP $pwsh
-          if($LASTEXITCODE -ne 0){throw 'ACQUISITION_QUALIFICATION_FAILED'}
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NAMED-SOURCE-CHECKOUT-01'
+          if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
+          New-Item -ItemType Directory -Path $root | Out-Null
+          & $git -C $root init --quiet
+          & $git -C $root config --local core.autocrlf false
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git refs/heads/archive/p4-native-source-recovery-20261214
+          & $git -C $root checkout --quiet --detach FETCH_HEAD
+          if((& $git -C $root rev-parse HEAD) -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'CHECKOUT_IDENTITY'}
+          if(& $git -C $root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
+          $verify = @'
+          import hashlib, json, os, pathlib, subprocess, sys
+          root=pathlib.Path(sys.argv[1]); git=sys.argv[2]
+          pins={"qa/p4_production_kit/rapid_windows_binding.py":"31b7da8515c55a2dae3a52d200fdc327d2db9f1e","qa/p4_production_kit/assembly_controller.py":"9bcd295e46db151fac50209f7842962a049bbdbf","qa/p4_production_kit/assembly_frontend.py":"02de2bf3241a7706355d3bba96153d2c72ba31b8","qa/p4_production_kit/assembly_runtime.ps1":"7de0751797782fa2932a12bdb4e4b74341ae40d8","qa/hosted-engineering/pillow-corrected/assembly_engine.py":"81433c1572f8982a7af49c1321137543e1451aee","qa/p4_production_kit/assembly_handoff.py":"76a54b7d6fdc822400329fe54dc3d71a2924e0a9","qa/p4_production_kit/desktop_inputs.RECONCILED.json":"809f6bf74eb23a374d4ff3a685dcbb1f117ceab0","qa/hosted-engineering/pillow-corrected/diagnostic_runner.py":"a017882b26348c5546aa45d03b84ddfc3feebb97","qa/hosted-engineering/pillow-corrected/diagnostic_capture.py":"5db3969c5e3d14ffc9302d760d7fafa3f21dd00d","qa/hosted-engineering/pillow-corrected/cleanup_owned.py":"518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8","qa/hosted-engineering/pillow-corrected/build.py":"74132571493b2b3d424e32f170921718c7d9b533","qa/p4_production_kit/engine_handoff.py":"574ab23b5fd4f5e04dc8472e56536539728fe742","qa/p4_production_kit/frozen_content_receipt.py":"ca002630d8415901d9fbceaea983a42b066ce7cf","qa/p4_production_kit/python_rights_inventory_48892540616.json":"4025791b808b124ad788d3619a841a18082ff609","qa/p4_production_kit/rapid_desktop_smoke.ps1":"e7c252da62c6c4109a70e8bf1495fa0ca2ef2380","qa/p4_production_kit/python_inputs.PROPOSED.json":"bcc0053a7d443669c5e0a8acf40343255dcf78b9","qa/p4_production_kit/python_kit.py":"d456c1047f3c24f40860be8e74ea457964e07555","qa/hosted-engineering/pillow-corrected/inspect_wheel.py":"1bc69cf4a79655fd03aa6eefd78da855584edaf3","qa/hosted-engineering/pillow-corrected/openjpeg.diff":"1db1164e84eba072ba9e049502cf5c54dddf7fb0","qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake":"c605b74f17bc798baed8aa725d79df9c09b348f4","qa/p4_production_kit/publisher_integrity.RECONCILED.json":"0f18cc38d362bd8fd178a595d8b883ee5ae9dd12","qa/p4_production_kit/retained_publisher_inspection.py":"de85da6e965eb5ea37a7fc3d94c024a8ff15e168","qa/p4_production_kit/exact_windows_wheel_paths.py":"5f6d4b22556fe46b56a2c0c9debcf1b4f0cca459","qa/p4_production_kit/setuptools_distinfo_policy.py":"6e52f4084b2ffc39ca83372611dfa454d1563c77","qa/p4_production_kit/wheel_archive_inspector.py":"aa5ab610d711fb8f9bc1fce1020c4999e53f3571","qa/p4_production_kit/wheel_archive_inspector_v2.py":"9bf91fb983bd354f0b6db20dbb4eec32c447f369","qa/p4_production_kit/wheel_archive_inspector_v3.py":"b22c9dac92539dd5a3ebc4442629d63fc7999737","qa/p4_production_kit/wheel_archive_inspector_v4.py":"5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f","qa/p4_production_kit/rapid_responsiveness.ps1":"d5a33f17a881b1aec641d481607f90bb67e661e2","qa/p4_production_kit/rapid_quality_audit.py":"b2cabebf1d268cbbe4873800d7a73eb79f40e3f1","qa/p4_production_kit/engine_system_runtime.py":"5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b","qa/p4_production_kit/test_private_smoke_diagnostics.py":"43d5faa8c96209620b7933a73248da2c01b83737","qa/p4_production_kit/engine_openmp_selection.py":"3d8035facd8c54d3c08a2b54606b7bf3870e4af9","qa/p4_production_kit/test_openmp_handoff.py":"642a436f6228c8b1bc1acb6b59420dc3e9cdc000","qa/p4_production_kit/test_assembly_controller.py":"0b7dc19ea163bcc5c4965eca26e2b02b574071c5","qa/p4_production_kit/test_assembly_handoff.py":"c8d537caf8b43786c60e29fc9974fd99b0ce2f8a","qa/p4_production_kit/rapid_native_test_manifest.ps1":"0899fae10b47b7415b75e64509768caa7ab188f9","qa/p4_production_kit/test_quality_receipt_audit.py":"537cd9d50c94240a9694374c199d294bf86c1ed2","qa/p4_production_kit/test_pdp_import_stages.ps1":"7d381118a3ab1b6fd0ac6ad03ddca1414ec3a2a2","frontend/package-lock.json":"5ee5736f9672e117c981b97446376cfb907d27c6","frontend/src-tauri/Cargo.lock":"f635ba1f8257266c242429e2b44ae94b039329b9","backend/dataset_publication.py":"7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","desktop/verify_packaged_engine.py":"dcf0304b0c23196861799023b8970a2023bd7c30","backend/analytics.py":"c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea","tests/test_correlation_matrix.py":"26771ac507694ecdead3c8b8806314e48ce38357","backend/report_charts.py":"5b5ec3e4feea71f1d7cd9aaf3f1d265098daaef8","backend/reports.py":"98174675a718ea2c22d4ea853ab0cac9490baa20","frontend/src-tauri/src/dataset_file.rs":"2f43a6eb6660daee8e17dca5ae2ecc4c09faaef5","frontend/src-tauri/src/desktop_profile.rs":"31c5c6639ce69d5527d954d67f64acbc63c8fd1a","frontend/src-tauri/src/lib.rs":"bbe1ef2d603ef74cb597a2d5885ed6359ed7d115","frontend/src-tauri/src/publication_boundary.rs":"873f081e0622e8bdae08076134473e6c34fd9219","frontend/src-tauri/src/report_file.rs":"af597da443c51fe502a481fb842accd1ebcd012a","frontend/src-tauri/src/resource_integration_fixture.rs":"cda092efd246dc90a9771d6d86a96aa41ee154f3","backend/quality_approvals.py":"ece056905087db04dc66d87d81a7940e65e57d71"}
+          raw=subprocess.check_output([git,'-C',str(root),'ls-tree','-r','-z','HEAD'])
+          entries={}
+          for rec in raw.split(b'\0'):
+              if not rec: continue
+              meta,path=rec.split(b'\t',1); mode,kind,digest=meta.decode('ascii').split()
+              name=path.decode('utf-8')
+              if mode!='100644' or kind!='blob' or name in entries or name.startswith('.github/workflows/'): raise SystemExit('TREE_SCOPE')
+              p=root.joinpath(*name.split('/'))
+              if not p.is_file() or p.is_symlink(): raise SystemExit('WORKTREE_FILE_TYPE')
+              data=p.read_bytes()
+              observed=hashlib.sha1(('blob '+str(len(data))+'\0').encode('ascii')+data).hexdigest()
+              if observed!=digest: raise SystemExit('WORKTREE_BLOB_MISMATCH '+name)
+              entries[name]=digest
+          if len(entries)!=2597 or len(pins)!=54 or any(entries.get(k)!=v for k,v in pins.items()): raise SystemExit('PIN_OR_COUNT_MISMATCH')
+          print('RAPID_NAMED_SOURCE_CHECKOUT_PASS '+json.dumps({'files':len(entries),'pins':len(pins),'workflows':0,'build':False,'formalCredit':0},sort_keys=True))
+          '@
+          $verify | & $python -I -B - $root $git
+          if($LASTEXITCODE -ne 0){throw 'WORKTREE_VERIFICATION_FAILED'}
+          if(& $git -C $root status --porcelain --untracked-files=all){throw 'FINAL_CHECKOUT_DIRTY'}
+          Write-Output 'RAPID_NAMED_SOURCE_TERMINAL_PASS checkout-only; no build or product execution'
