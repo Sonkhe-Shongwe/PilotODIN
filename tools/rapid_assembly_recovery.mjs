@@ -1,8 +1,8 @@
 // Bridge for the admitted assembly/QA boundary; uses the existing RAPID journal.
-import { Recovery, journal, fileStamp } from './rapid_recovery.mjs';
+import { Recovery, journal, fileStamp, nativeStageGraph } from './rapid_recovery.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const check=(ok,code)=>{if(!ok)throw Error(code);};
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -44,22 +44,210 @@ export function assemblyRecovery(root,kit,config){
     {id:'kit',deps:[],fingerprint:config.kitFingerprint,outputs:['kit'],correctionPaths:[]},
     {id:'qa',deps:['kit'],fingerprint:config.qaFingerprint,outputs:['qa-receipt.json'],correctionPaths:config.syntheticCorrection?['expected.txt']:[]}
   ]};
+  // Pin opt-in in the durable plan so changing the config cannot skip evidence.
+  if(config.componentCapture===true)plan.componentCapture=true;
+  check(typeof (config.componentInputBinding??false)==='boolean'&&(!config.componentInputBinding||config.componentCapture===true),'COMPONENT_INPUT_SCOPE');
+  if(config.componentInputBinding===true)plan.componentInputBinding=true;
+  check(typeof (config.componentStageExecution??false)==='boolean'&&(!config.componentStageExecution||config.componentInputBinding===true&&!config.syntheticCorrection),'COMPONENT_EXECUTION_SCOPE');
+  if(config.componentStageExecution===true){
+    const {value,stamp}=observedReceipt(root);
+    check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
+    plan.componentStageExecution=true;
+    plan.componentInputReceipt=stamp;
+    plan.stages=Object.entries(nativeStageGraph).map(([id,deps])=>({id,deps:[...deps],
+      fingerprint:value.componentFingerprints[id],outputs:[id==='kit'?'kit':id==='qa'?'qa-receipt.json':'component-'+id+'.json'],correctionPaths:[]}));
+  }
+  check(typeof (config.nativeOwnedJob??false)==='boolean'&&(!config.nativeOwnedJob||!config.syntheticCorrection),'NATIVE_JOB_SCOPE');
+  if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
+  check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
+  if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
+  check(typeof (config.frontendProvenance??false)==='boolean'&&(!config.frontendProvenance||config.componentStageExecution===true),'FRONTEND_PROVENANCE_SCOPE');
+  if(config.frontendProvenance===true)plan.frontendProvenance=true;
+  check(typeof (config.engineResourceProvenance??false)==='boolean'&&(!config.engineResourceProvenance||config.componentStageExecution===true),'ENGINE_RESOURCE_PROVENANCE_SCOPE');
+  if(config.engineResourceProvenance===true)plan.engineResourceProvenance=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
+
+// Fixed same-job evidence only; subordinate events in the existing journal.
+// The trusted Python capture independently hashes actual handoff files and
+// rechecks them before compilation. This receipt never authorises reuse.
+const componentStages=['frontend','engine','runtime','resources'];
+const componentKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===keys;
+
+// The source/tool observation is evidence only. Compute the digest independently
+// from canonical, bounded receipt fields; the native binding still owns guards.
+const inputStages=[...componentStages,'kit','qa'];
+const canonical=value=>Array.isArray(value)?'['+value.map(canonical).join(',')+']':
+  value!==null&&typeof value==='object'?'{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+canonical(value[k])).join(',')+'}':JSON.stringify(value);
+function observedReceipt(root){
+  const name='component-inputs.json',stamp=fileStamp(root,name);
+  check(stamp.bytes>0&&stamp.bytes<=16384,'COMPONENT_INPUT_RECEIPT_BOUND');
+  const v=JSON.parse(readFileSync(join(root,name),'utf8'));
+  check(componentKeys(v,'componentFingerprints|componentReuseAdmitted|evidence|runtimeToolchainQualified|schema|scope')&&v.schema===1&&v.scope==='OBSERVED_INPUT_EVIDENCE_ONLY'&&v.runtimeToolchainQualified===false&&v.componentReuseAdmitted===false,'COMPONENT_OBSERVATION_SCOPE');
+  const e=v.evidence;
+  check(componentKeys(e,'control|host|sourceFingerprints|tools')&&hex(e.control)&&componentKeys(e.sourceFingerprints,'engine|frontend|kit|qa|resources|runtime')&&Object.values(e.sourceFingerprints).every(hex),'COMPONENT_OBSERVATION_SOURCE');
+  check(componentKeys(e.tools,'cargo|cl|git|linker|node|pwsh|python|rc|rustc')&&Object.values(e.tools).every(hex),'COMPONENT_OBSERVATION_TOOLS');
+  check(componentKeys(e.host,'arch|image|os|pythonVersion')&&e.host.os==='Windows'&&e.host.arch==='X64'&&Object.values(e.host).every(x=>typeof x==='string'&&/^[A-Za-z0-9_.-]{1,96}$/.test(x)),'COMPONENT_OBSERVATION_HOST');
+  check(componentKeys(v.componentFingerprints,'engine|frontend|kit|qa|resources|runtime')&&inputStages.every(stage=>v.componentFingerprints[stage]===hash(canonical({stage,source:e.sourceFingerprints[stage],tools:e.tools,host:e.host,control:e.control}))),'COMPONENT_OBSERVATION_FINGERPRINT');
+  check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_INPUT_RECEIPT_DRIFT');
+  return {value:v,stamp};
+}
+export function recordComponentInputs(r,root,config){
+  check(config.componentInputBinding===true&&r.plan.componentInputBinding===true&&!r.state.terminal&&(r.plan.componentStageExecution===true?Object.values(r.state.stages).every(s=>s.status==='pending'):r.current('kit').status==='running')&&!r.state.events.some(e=>e.kind==='component-inputs'||e.kind==='component-capture'),'COMPONENT_INPUT_ORDER');
+  const {value,stamp}=observedReceipt(root);
+  check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
+  r.change('component-inputs','kit',()=>{},{
+    receipt:stamp,componentFingerprints:value.componentFingerprints,reuseAdmitted:false
+  });
+}
+function componentBinding(r,root,config,stage){
+  check((config.componentInputBinding===true)===(r.plan.componentInputBinding===true),'COMPONENT_INPUT_PLAN_DRIFT');
+  if(config.componentInputBinding!==true)return config.kitFingerprint;
+  const rows=r.state.events.filter(e=>e.kind==='component-inputs');
+  check(rows.length===1&&rows[0].reuseAdmitted===false,'COMPONENT_INPUTS_UNVERIFIED');
+  const {value,stamp}=observedReceipt(root);
+  check(value.evidence.control===config.kitFingerprint&&JSON.stringify(rows[0].receipt)===JSON.stringify(stamp)&&canonical(rows[0].componentFingerprints)===canonical(value.componentFingerprints),'COMPONENT_INPUT_RECEIPT_DRIFT');
+  return value.componentFingerprints[stage];
+}
+
+export function recordComponent(r,root,config,stage){
+  check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current(r.plan.componentStageExecution===true?stage:'kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
+  const prior=r.state.events.filter(e=>e.kind==='component-capture');
+  check(prior.length<componentStages.length&&stage===componentStages[prior.length],'COMPONENT_ORDER');
+  const name='component-'+stage+'.json',stamp=fileStamp(root,name);
+  check(stamp.bytes>0&&stamp.bytes<=1024*1024,'COMPONENT_RECEIPT_BOUND');
+  const value=JSON.parse(readFileSync(join(root,name),'utf8'));
+  check(componentKeys(value,'bytes|files|inputBinding|manifestSha256|reuseAdmitted|schema|stage')&&value.schema===1&&value.stage===stage&&value.inputBinding===componentBinding(r,root,config,stage)&&value.reuseAdmitted===false,'COMPONENT_RECEIPT_SCOPE');
+  check(Array.isArray(value.files)&&value.files.length>0&&value.files.length<=8192,'COMPONENT_ENTRY_BOUND');
+  const seen=new Set();let total=0;
+  for(const row of value.files){
+    check(componentKeys(row,'bytes|path|sha256')&&typeof row.path==='string'&&row.path.length<=512&&row.path.split('/').every(x=>/^[A-Za-z0-9_.@+ -]+$/.test(x)&&x!=='.'&&x!=='..')&&Number.isSafeInteger(row.bytes)&&row.bytes>0&&hex(row.sha256),'COMPONENT_FILE_SCOPE');
+    const k=row.path.toLowerCase();check(!seen.has(k),'COMPONENT_DUPLICATE');seen.add(k);total+=row.bytes;
+    check(total<=8*1024**3,'COMPONENT_BYTES_BOUND');
+  }
+  if(stage==='frontend'&&r.plan.frontendProvenance===true){
+    const prefix=basename(resolve(root))+'/';
+    const rows=value.files.filter(x=>x.path===prefix+'frontend-provenance.json');
+    check(rows.length===1,'FRONTEND_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,'frontend-provenance.json');
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===rows[0].bytes&&receipt.sha256===rows[0].sha256,'FRONTEND_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,'frontend-provenance.json'),'utf8'));
+    check(proof.schema===1&&proof.scope==='FRONTEND_SAME_JOB_PROVENANCE_ONLY'&&proof.candidate===r.plan.candidate&&proof.componentReuseAdmitted===false&&proof.frontendToolchainQualified===false,'FRONTEND_PROVENANCE_RECEIPT_SCOPE');
+    check(Object.keys(proof.archives??{}).length===31&&Object.keys(proof.tools??{}).sort().join('|')==='node.exe|node_modules/npm/bin/npm-cli.js'&&proof.evidence?.inputCount===31&&proof.evidence?.noticeCount===30,'FRONTEND_PROVENANCE_EVIDENCE');
+    const log=proof.commandLog;
+    check(componentKeys(log,'bytes|path|sha256')&&typeof log.path==='string'&&log.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(log.path.slice(prefix.length))&&Number.isSafeInteger(log.bytes)&&log.bytes>0&&log.bytes<=64*1024**2&&hex(log.sha256),'FRONTEND_PROVENANCE_LOG_SCOPE');
+    check(value.files.some(x=>canonical(x)===canonical(log))&&canonical({...fileStamp(root,log.path.slice(prefix.length)),path:log.path})===canonical(log),'FRONTEND_PROVENANCE_LOG_DRIFT');
+    check(canonical(fileStamp(root,'frontend-provenance.json'))===canonical(receipt),'FRONTEND_PROVENANCE_DRIFT');
+  }
+  if((stage==='engine'||stage==='resources')&&r.plan.engineResourceProvenance===true){
+    const prefix=basename(resolve(root))+'/', name=stage+'-provenance.json';
+    const rows=value.files.filter(x=>x.path===prefix+name);
+    check(rows.length===1,'ENGINE_RESOURCE_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,name);
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===rows[0].bytes&&receipt.sha256===rows[0].sha256,'ENGINE_RESOURCE_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,name),'utf8'));
+    check(componentKeys(proof,'componentReuseAdmitted|evidence|files|fullQualification|schema|scope')&&proof.schema===1&&proof.scope===stage.toUpperCase()+'_SAME_JOB_PROVENANCE_ONLY'&&proof.fullQualification===false&&proof.componentReuseAdmitted===false,'ENGINE_RESOURCE_PROVENANCE_SCOPE');
+    check(Array.isArray(proof.files)&&proof.files.length===(stage==='engine'?52:10)&&new Set(proof.files.map(x=>x.path.toLowerCase())).size===proof.files.length&&proof.files.every(x=>value.files.some(y=>canonical(x)===canonical(y))),'ENGINE_RESOURCE_PROVENANCE_FILES');
+    if(stage==='engine'){
+      check(proof.evidence?.archiveCount===45&&proof.evidence?.publisherCount===42&&proof.evidence?.fullSettlement===false&&proof.evidence?.smokePassed===true,'ENGINE_PROVENANCE_EVIDENCE');
+      const logs=proof.files.filter(x=>x.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(x.path.slice(prefix.length)));
+      check(logs.length===1&&canonical({...fileStamp(root,logs[0].path.slice(prefix.length)),path:logs[0].path})===canonical(logs[0]),'ENGINE_PROVENANCE_LOG_DRIFT');
+    }else{
+      check(proof.evidence?.derivedNoticeCount===9&&proof.evidence?.inference===false&&proof.evidence?.publisherRevision==='daeb8e2d528a760970442092f6bf1e55c3b659eb','RESOURCE_PROVENANCE_EVIDENCE');
+    }
+    check(canonical(fileStamp(root,name))===canonical(receipt),'ENGINE_RESOURCE_PROVENANCE_DRIFT');
+  }
+  if(stage==='runtime'&&r.plan.runtimeProvenance===true){
+    const prefix=basename(resolve(root))+'/';
+    const provenance=value.files.filter(x=>x.path===prefix+'runtime-provenance.json');
+    check(provenance.length===1,'RUNTIME_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,'runtime-provenance.json');
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===provenance[0].bytes&&receipt.sha256===provenance[0].sha256,'RUNTIME_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,'runtime-provenance.json'),'utf8'));
+    check(componentKeys(proof,'commandLog|componentReuseAdmitted|evidence|runtimeToolchainQualified|schema|scope')&&proof.schema===1&&proof.scope==='STATIC_RUNTIME_SAME_JOB_PROVENANCE_ONLY'&&proof.componentReuseAdmitted===false&&proof.runtimeToolchainQualified===false,'RUNTIME_PROVENANCE_RECEIPT_SCOPE');
+    const log=proof.commandLog;
+    check(componentKeys(log,'bytes|path|sha256')&&typeof log.path==='string'&&log.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(log.path.slice(prefix.length))&&Number.isSafeInteger(log.bytes)&&log.bytes>0&&log.bytes<=64*1024**2&&hex(log.sha256),'RUNTIME_PROVENANCE_LOG_SCOPE');
+    check(value.files.some(x=>canonical(x)===canonical(log))&&canonical({...fileStamp(root,log.path.slice(prefix.length)),path:log.path})===canonical(log),'RUNTIME_PROVENANCE_LOG_DRIFT');
+    check(canonical(fileStamp(root,'runtime-provenance.json'))===canonical(receipt),'RUNTIME_PROVENANCE_DRIFT');
+  }
+  check(value.bytes===total&&value.manifestSha256===hash(JSON.stringify(value.files.map(x=>({bytes:x.bytes,path:x.path,sha256:x.sha256})))),'COMPONENT_MANIFEST_DRIFT');
+  check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_RECEIPT_DRIFT');
+  r.change('component-capture',r.plan.componentStageExecution===true?stage:'kit',()=>{},{
+    component:stage,inputBinding:value.inputBinding,manifestSha256:value.manifestSha256,
+    files:value.files.length,bytes:total,receipt:stamp,reuseAdmitted:false
+  });
+  if(r.plan.componentStageExecution===true)r.complete(stage);
+}
+export function verifyComponentReceipts(r,root,config){
+  check((config.componentCapture===true)===(r.plan.componentCapture===true),'COMPONENT_CAPTURE_PLAN_DRIFT');
+  if(config.componentCapture!==true)return;
+  const rows=r.state.events.filter(e=>e.kind==='component-capture');
+  check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===componentBinding(r,root,config,e.component)&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
+}
+
+// Record a scoped actual observer result, never a correction admission.
+export function recordNativeJob(r,root){
+  check(r.plan.nativeOwnedJob===true&&!r.state.terminal&&r.current('qa').status==='running'&&!r.state.events.some(e=>e.kind==='native-job'),'NATIVE_JOB_ORDER');
+  const stamp=fileStamp(root,'native-job-observation.json');
+  check(stamp.bytes>0&&stamp.bytes<=8192,'NATIVE_JOB_RECEIPT_BOUND');
+  const v=JSON.parse(readFileSync(join(root,stamp.path),'utf8'));
+  check(componentKeys(v,'endpointsQualified|exitCode|externalRolesQualified|identity|recoverable|repeatedZero|retainedHandles|schema|scope|scratchQualified|session|status|total')&&v.schema===1&&v.scope==='OWNED_JOB_OBSERVATION_ONLY'&&v.session===1&&v.externalRolesQualified===false&&v.endpointsQualified===false&&v.scratchQualified===false&&v.recoverable===false,'NATIVE_JOB_RECEIPT_SCOPE');
+  const i=v.identity,p=r.plan,k=r.verified('kit');
+  check(componentKeys(i,'attempt|candidate|kitManifest|operation|run|startSequence|tree')&&['operation','run','attempt','candidate','tree'].every(x=>i[x]===p[x])&&i.startSequence===r.state.sequence&&r.state.events.at(-1)?.kind==='start'&&r.state.events.at(-1)?.stage==='qa'&&canonical(i.kitManifest)===canonical(k.manifest),'NATIVE_JOB_RECEIPT_IDENTITY');
+  check(Number.isSafeInteger(v.retainedHandles)&&v.retainedHandles>=0&&v.retainedHandles<=64&&
+    (v.total===null||Number.isSafeInteger(v.total)&&v.total>=0&&v.total<=64)&&
+    (v.exitCode===null||Number.isSafeInteger(v.exitCode)&&v.exitCode>=0&&v.exitCode<=0xffffffff)&&
+    (v.status==='UNKNOWN'&&v.repeatedZero===false||v.status==='OBSERVED_DRAIN'&&v.repeatedZero===true&&v.total>=1&&v.retainedHandles>=1&&v.retainedHandles<=v.total&&v.exitCode!==null),'NATIVE_JOB_OBSERVATION');
+  check(canonical(fileStamp(root,stamp.path))===canonical(stamp),'NATIVE_JOB_RECEIPT_DRIFT');
+  r.change('native-job','qa',()=>{},{receipt:stamp,observation:v.status,exitCode:v.exitCode,total:v.total,retainedHandles:v.retainedHandles,fullSettlement:false});
+}
+function verifyNativeJob(r,root){
+  if(r.plan.nativeOwnedJob!==true)return;
+  const events=r.state.events.filter(e=>e.kind==='native-job');
+  check(events.length===1&&events[0].observation==='OBSERVED_DRAIN'&&events[0].exitCode===0&&events[0].fullSettlement===false&&canonical(events[0].receipt)===canonical(fileStamp(root,'native-job-observation.json')),'NATIVE_JOB_SUCCESS_UNVERIFIED');
+}
+
 // Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
 function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
   const cfgPath=join(resolve(root),'assembly-recovery-config.json');fileStamp(root,'assembly-recovery-config.json');
   check(lstatSync(cfgPath).size<=8192,'ASSEMBLY_CONFIG_BOUND');const config=JSON.parse(readFileSync(cfgPath,'utf8'));
   check(config.syntheticCorrection===false,'NATIVE_CORRECTION_NOT_ADMITTED');
+  check(typeof (config.componentCapture??false)==='boolean','COMPONENT_CAPTURE_SCOPE');
   const r=assemblyRecovery(root,join(resolve(root),'desktop-launch'),config);
-  if(verb==='begin-kit')r.start('kit');
-  else if(verb==='complete-kit')r.complete('kit');
+  if(verb==='begin-kit'){
+    if(r.plan.componentStageExecution===true)verifyComponentReceipts(r,resolve(root),config);
+    r.start('kit');
+  }
+  else if(/^begin-component-(frontend|engine|runtime|resources)$/.test(verb)){
+    check(r.plan.componentStageExecution===true,'COMPONENT_EXECUTION_NOT_ADMITTED');
+    const stage=verb.slice('begin-component-'.length);
+    componentBinding(r,resolve(root),config,stage);
+    const i=componentStages.indexOf(stage);
+    check(componentStages.slice(0,i).every(k=>r.current(k).status==='verified')&&
+      componentStages.slice(i+1).every(k=>r.current(k).status==='pending'),'COMPONENT_EXECUTION_ORDER');
+    r.start(stage);
+  }
+  else if(verb==='assert-kit-running'){
+    check(r.plan.componentStageExecution===true&&!r.state.terminal&&r.current('kit').status==='running','KIT_STAGE_NOT_RUNNING');
+    verifyComponentReceipts(r,resolve(root),config);
+    check(r.current('kit').key===r.key('kit'),'KIT_STAGE_INPUT_DRIFT');
+  }
+  else if(verb==='fail-assembly'){
+    check(r.plan.componentStageExecution===true,'COMPONENT_EXECUTION_NOT_ADMITTED');
+    const running=r.plan.stages.find(s=>r.current(s.id).status==='running');
+    if(running)r.fail(running.id,'UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
+    else r.abort();
+  }
+  else if(verb==='complete-kit'){verifyComponentReceipts(r,resolve(root),config);r.complete('kit');}
+  else if(verb==='record-component-inputs')recordComponentInputs(r,resolve(root),config);
+  else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
-  else if(verb==='begin-qa')r.start('qa');
+  else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
   else if(verb==='fail-qa')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');
-  else if(verb==='complete-qa'){r.complete('qa');r.finish();}
+  else if(verb==='record-native-job')recordNativeJob(r,resolve(root));
+  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');
   else throw Error('ASSEMBLY_VERB');
   console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));

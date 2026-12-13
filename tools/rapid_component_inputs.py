@@ -1,0 +1,144 @@
+"""Source identity for frozen native assembly; never admits retained binaries."""
+import ast
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+STAGES = ('frontend', 'engine', 'runtime', 'resources', 'kit', 'qa')
+QA_ONLY = frozenset({
+    'qa/p4_production_kit/rapid_desktop_smoke.ps1',
+    'qa/p4_production_kit/rapid_quality_audit.py',
+})
+CONTROLLER = 'qa/p4_production_kit/assembly_controller.py'
+STUDIO = 'frontend/src/StudioHome.tsx'
+
+
+def require(ok, code):
+    if not ok:
+        raise ValueError(code)
+
+
+def sha(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def oid(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{40}', value) is not None
+
+
+def blob(text):
+    data = text.encode('utf-8')
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+
+
+def projections(controller):
+    names = {'BASELINE', 'PROJECTION', 'ANALYTICS_FRONTEND_PROJECTION'}
+    rows = {}
+    for node in ast.parse(controller).body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id in names:
+                    require(target.id not in rows, 'DUPLICATE_PROJECTION')
+                    rows[target.id] = ast.literal_eval(node.value)
+    require(set(rows) == names and oid(rows['BASELINE']), 'PROJECTION_SCHEMA')
+    return rows
+
+
+def source_identities(*, request, baseline, candidate, controller, require_studio=False):
+    """Verified Git-tree inventories are caller inputs, not live admission facts.
+
+    Each inventory binds full Git tree identity and all regular blob identities.
+    Shared recipe inputs deliberately invalidate every build component until a
+    narrower reviewed dependency contract exists. Excludes only the two known
+    post-build witness scripts. Actual toolchain, host, runtime and output
+    identity remain independently required; source fingerprints are not keys.
+    """
+    for inv in (baseline, candidate):
+        require(oid(inv.get('commit')) and oid(inv.get('tree')) and inv.get('complete') is True, 'TREE_IDENTITY')
+        require(isinstance(inv.get('files'), dict) and all(isinstance(k, str) and oid(v) for k, v in inv['files'].items()), 'TREE_FILES')
+    require(candidate['commit'] == request['candidate'] and candidate['tree'] == request['tree'], 'CANDIDATE_IDENTITY')
+    parsed = projections(controller)
+    require(parsed['BASELINE'] == baseline['commit'], 'BASELINE_IDENTITY')
+    groups = [request[k] for k in ('pins', 'source_pins', 'lock_pins')]
+    pins = {}
+    for group in groups:
+        require(isinstance(group, dict) and group, 'PIN_SCOPE')
+        for path, expected in group.items():
+            require(oid(expected) and candidate['files'].get(path) == expected and pins.get(path, expected) == expected, 'PIN_DRIFT')
+            pins[path] = expected
+    require(pins.get(CONTROLLER) == blob(controller), 'CONTROLLER_IDENTITY')
+    maps = {name: parsed[name] for name in ('PROJECTION', 'ANALYTICS_FRONTEND_PROJECTION')}
+    for mapping in maps.values():
+        require(isinstance(mapping, dict) and mapping, 'PROJECTION_SCHEMA')
+        for path, pair in mapping.items():
+            require(isinstance(pair, (list, tuple)) and len(pair) == 2 and (pair[0] is None or oid(pair[0])) and oid(pair[1]), 'PROJECTION_SCHEMA')
+            require(baseline['files'].get(path) == pair[0] and candidate['files'].get(path) == pair[1], 'PROJECTION_DRIFT')
+    if require_studio or baseline['files'].get(STUDIO) != candidate['files'].get(STUDIO):
+        require(all(STUDIO in mapping for mapping in maps.values()) and maps['PROJECTION'][STUDIO] == maps['ANALYTICS_FRONTEND_PROJECTION'][STUDIO], 'STUDIO_PROJECTION_REQUIRED')
+    shared = {k: v for k, v in pins.items() if k not in QA_ONLY}
+    qa = {k: v for k, v in pins.items() if k in QA_ONLY}
+    require(set(qa) == QA_ONLY, 'QA_PIN_SCOPE')
+    base = {'commit': baseline['commit'], 'tree': baseline['tree']}
+    # Refuse silent invalidation gaps for unpinned candidate files. Only the
+    # exact two post-build QA scripts are excluded; all other changes invalidate
+    # every build source identity until a narrower recipe contract is qualified.
+    candidate_scope = {k: [candidate.get('modes', {}).get(k, '100644'), v]
+                       for k, v in candidate['files'].items() if k not in QA_ONLY}
+    # A changed frozen shared recipe conservatively invalidates all components.
+    # The baseline includes transitively loaded product files and locked inputs.
+    sources = {stage: sha({'stage': stage, 'baseline': base, 'shared': shared, 'maps': maps, 'candidateScope': candidate_scope}) for stage in STAGES[:-1]}
+    sources['qa'] = sha({'stage': 'qa', 'kitSource': sources['kit'], 'journey': request['journey'], 'qa': qa,
+                         'qaModes': {k: candidate.get('modes', {}).get(k, '100644') for k in QA_ONLY}})
+    return {'schema': 1, 'scope': 'SOURCE_IDENTITY_ONLY', 'sourceFingerprints': sources,
+            'sourcePins': len(pins), 'projectionCounts': {k: len(v) for k, v in maps.items()},
+            'componentReuseAdmitted': False, 'runtimeToolchainQualified': False, 'formalCredit': 0}
+
+
+def git_inventory(root, git, expected_commit, expected_tree=None):
+    """Read the exact clean local checkout using the already admitted Git tool."""
+    root, git = Path(root), Path(git)
+    require(root.is_absolute() and root.resolve(strict=True) == root and
+            git.is_absolute() and git.resolve(strict=True) == git and git.is_file(), 'INVENTORY_SCOPE')
+    require(oid(expected_commit) and (expected_tree is None or oid(expected_tree)), 'INVENTORY_EXPECTED_IDENTITY')
+    def read(*args):
+        return subprocess.check_output([str(git), '-C', str(root), *args], timeout=30)
+    def head():
+        return read('rev-parse', 'HEAD').decode('ascii').strip(), read('rev-parse', 'HEAD^{tree}').decode('ascii').strip()
+    commit, tree = head()
+    require(commit == expected_commit and oid(tree) and (expected_tree is None or tree == expected_tree), 'INVENTORY_IDENTITY')
+    require(not read('status', '--porcelain', '--untracked-files=all'), 'INVENTORY_DIRTY')
+    raw = read('ls-tree', '-r', '-z', '--full-tree', 'HEAD')
+    require(0 < len(raw) <= 8 * 1024**2 and raw.endswith(b'\0'), 'INVENTORY_BOUND')
+    files, modes, seen = {}, {}, set()
+    for entry in raw[:-1].split(b'\0'):
+        meta, path = entry.split(b'\t', 1)
+        mode, kind, digest = meta.decode('ascii').split(' ')
+        name = path.decode('ascii')
+        require(mode in ('100644', '100755') and kind == 'blob' and oid(digest), 'INVENTORY_ENTRY_SCOPE')
+        require(0 < len(name) <= 512 and all(p not in ('', '.', '..') and re.fullmatch(r'[ -~]+', p) and ':' not in p and chr(92) not in p for p in name.split('/')), 'INVENTORY_PATH')
+        require(name.casefold() not in seen and len(files) < 16384, 'INVENTORY_DUPLICATE_OR_BOUND')
+        seen.add(name.casefold()); files[name] = digest; modes[name] = mode
+    require(head() == (commit, tree) and not read('status', '--porcelain', '--untracked-files=all'), 'INVENTORY_DRIFT')
+    return {'commit': commit, 'tree': tree, 'complete': True, 'files': files, 'modes': modes}
+
+
+def bind_observed_inputs(source, tools, host, control):
+    """Bind observed common tool and host facts, not complete reuse eligibility."""
+    def hex64(value):
+        return isinstance(value, str) and re.fullmatch('[a-f0-9]{64}', value) is not None
+    require(source.get('scope') == 'SOURCE_IDENTITY_ONLY' and source.get('componentReuseAdmitted') is False, 'BIND_SOURCE_SCOPE')
+    fingerprints = source.get('sourceFingerprints', {})
+    require(set(fingerprints) == set(STAGES) and all(hex64(v) for v in fingerprints.values()), 'BIND_SOURCE_FINGERPRINT')
+    required = {'git', 'node', 'python', 'pwsh', 'cargo', 'rustc', 'linker', 'cl', 'rc'}
+    require(set(tools) == required and all(hex64(v) for v in tools.values()), 'BIND_TOOL_SCOPE')
+    require(set(host) == {'os', 'arch', 'image', 'pythonVersion'} and
+            host['os'] == 'Windows' and host['arch'] == 'X64' and
+            all(isinstance(v, str) and re.fullmatch(r'[A-Za-z0-9_.-]{1,96}', v) for v in host.values()), 'BIND_HOST_SCOPE')
+    require(hex64(control), 'BIND_CONTROL_SCOPE')
+    evidence = {'sourceFingerprints': fingerprints, 'tools': tools, 'host': host, 'control': control}
+    return {'schema': 1, 'scope': 'OBSERVED_INPUT_EVIDENCE_ONLY', 'evidence': evidence,
+            'componentFingerprints': {stage: sha({'stage': stage, 'source': fingerprints[stage],
+                                                 'tools': tools, 'host': host, 'control': control}) for stage in STAGES},
+            'runtimeToolchainQualified': False, 'componentReuseAdmitted': False}

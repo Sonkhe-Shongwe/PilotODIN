@@ -79,7 +79,7 @@ export class Recovery {
   key(k){const p=this.spec(k),s=this.current(k);return digest(JSON.stringify({stage:k,fingerprint:s.fingerprint,dependencies:p.deps.map(d=>{const a=this.verified(d);return [d,a.key,a.manifest];})}));}
   ready(k){this.open();const s=this.current(k);check(['pending','invalidated'].includes(s.status),'STAGE_NOT_READY');check(!Object.values(this.state.stages).some(x=>['running','failed'].includes(x.status)),'STAGE_CONFLICT');return this.key(k);}
   start(k){const key=this.ready(k),inputs=this.spec(k).correctionPaths.map(x=>this.stamp(x));return this.change('start',k,n=>{n.stages[k].status='running';n.stages[k].key=key;n.stages[k].inputs=inputs;});}
-  complete(k){this.open();const s=this.current(k);check(s.status==='running'&&s.key===this.key(k),'STAGE_NOT_RUNNING');const manifest=this.spec(k).outputs.map(x=>this.stamp(x));return this.change('complete',k,n=>Object.assign(n.stages[k],{status:'verified',manifest,producer:{operation:this.plan.operation,run:this.plan.run,attempt:this.plan.attempt,candidate:this.plan.candidate,tree:this.plan.tree}}));}
+  complete(k){this.open();const s=this.current(k);check(s.status==='running'&&s.key===this.key(k),'STAGE_NOT_RUNNING');check(same(s.inputs,this.spec(k).correctionPaths.map(x=>this.stamp(x))),'QA_INPUT_DRIFT');const manifest=this.spec(k).outputs.map(x=>this.stamp(x));return this.change('complete',k,n=>Object.assign(n.stages[k],{status:'verified',manifest,producer:{operation:this.plan.operation,run:this.plan.run,attempt:this.plan.attempt,candidate:this.plan.candidate,tree:this.plan.tree}}));}
   fail(k,code,settlement){this.open();check(this.current(k).status==='running','STAGE_NOT_RUNNING');check(id(code),'FAILURE_CODE');const recoverable=code==='QA_ASSERTION'&&settlement==='OBSERVED_SETTLED'&&this.spec(k).correctionPaths.length>0&&this.state.corrections<this.plan.maxCorrections;
     return this.change('failure',k,n=>{n.stages[k].status='failed';n.stages[k].failure={code,settlement,sequence:n.sequence+1,deadline:this.now()+this.plan.windowMs};if(!recoverable)n.terminal=true;},{code,settlement});}
   expire(k){this.open();const s=this.current(k);check(s.status==='failed'&&this.now()>s.failure.deadline,'RECOVERY_NOT_EXPIRED');return this.change('expired',k,n=>{n.terminal=true;});}
@@ -102,4 +102,141 @@ export class Recovery {
     const manifest=p.outputs.map(x=>this.stamp(x));check(same(manifest,receipt.manifest),'RESTORE_OUTPUT_DRIFT');
     return this.change('restore',k,n=>Object.assign(n.stages[k],{status:'restored',key,manifest,producer:clone(receipt.producer)}));}
   finish(){this.open();for(const s of this.plan.stages)this.verified(s.id);return this.change('finish',null,n=>{n.terminal=true;});}
+}
+
+// Native recovery admission planning. This does not restore, dispatch or grant
+// authority; the existing Recovery.restore/verified and binding own actual use.
+// Input fingerprints must be computed independently for the complete component
+// recipe/toolchain/locks/source/resources, not inferred merely from a path diff.
+export const nativeStageGraph = Object.freeze({
+  frontend: [], engine: [], runtime: [], resources: ['runtime'],
+  kit: ['frontend','engine','runtime','resources'], qa: ['kit']
+});
+export function planNativeResume(input) {
+  const names=Object.keys(nativeStageGraph);
+  const {current,previous,retained,mode,run,settlement}=input??{};
+  check(['HOT','WARM','COLD'].includes(mode)&&id(run),'NATIVE_RESUME_SCOPE');
+  check(['OBSERVED_SETTLED','NO_SESSION_STARTED','UNKNOWN'].includes(settlement),'NATIVE_RESUME_SETTLEMENT');
+  check(current&&previous&&retained&&typeof retained==='object'&&!Array.isArray(retained),'NATIVE_RESUME_INPUT');
+  check(Object.keys(current).length===names.length&&names.every(k=>hash(current[k])),'NATIVE_RESUME_FINGERPRINT');
+  check(Object.keys(previous).every(k=>names.includes(k)&&hash(previous[k]))&&Object.keys(retained).every(k=>names.includes(k)),'NATIVE_RESUME_INPUT');
+  const rows={}, blocked=settlement==='UNKNOWN'&&mode!=='COLD';
+  for(const k of names){
+    const deps=nativeStageGraph[k];
+    const changed=previous[k]!==current[k];
+    const dependencyChanged=deps.some(d=>rows[d].invalidated);
+    const invalidated=changed||dependencyChanged;
+    const receipt=retained[k];
+    let action='BUILD',reason=changed?'INPUT_CHANGED':dependencyChanged?'DEPENDENCY_INVALIDATED':'NO_ADMITTED_OUTPUT';
+    if(k==='qa'){action='VERIFY';reason=invalidated?'AFFECTED_VERIFICATION':'FRESH_VERIFICATION_REQUIRED';}
+    else if(blocked){action='BLOCKED';reason='UNKNOWN_SETTLEMENT';}
+    else if(!invalidated&&mode!=='COLD'&&receipt){
+      // A downstream output is eligible only if every dependency has a
+      // verified retained output; a dependency build cannot be assumed identical.
+      const depsRetained=deps.every(d=>['REUSE','RESTORE'].includes(rows[d].action));
+      const identity=receipt.fingerprint===current[k]&&id(receipt.producerRun)&&
+        hash(receipt.manifestSha256)&&Number.isSafeInteger(receipt.bytes)&&receipt.bytes>0&&
+        receipt.bytes<=8*1024**3&&receipt.integrityVerified===true&&receipt.provenanceVerified===true&&
+        receipt.rightsVerified===true&&receipt.settlementVerified===true;
+      if(!depsRetained){reason='DEPENDENCY_OUTPUT_NOT_RETAINED';}
+      else if(!identity){reason='OUTPUT_ADMISSION_INCOMPLETE';}
+      else if(mode==='HOT'&&receipt.producerRun===run&&receipt.sameJobVerified===true){
+        action='REUSE';reason='COMPATIBLE_SAME_JOB_OUTPUT';
+      }else if(mode==='WARM'&&receipt.producerRun!==run&&receipt.storageAdmitted===true&&
+        receipt.sharingAdmitted===true&&receipt.capacityVerified===true&&receipt.exactKeyVerified===true){
+        action='RESTORE';reason='COMPATIBLE_CROSS_RUN_OUTPUT';
+      }else{reason='RETENTION_SCOPE_NOT_ADMITTED';}
+    }
+    if(blocked&&k==='qa'){action='BLOCKED';reason='UNKNOWN_SETTLEMENT';}
+    rows[k]={action,reason,invalidated};
+  }
+  // Aggregate retained bytes are an additional planning bound, not a live
+  // provider capacity observation. Do not suggest partial restore on overflow.
+  const restoreBytes=names.filter(k=>rows[k].action==='RESTORE').reduce((n,k)=>n+retained[k].bytes,0);
+  check(restoreBytes<=8*1024**3,'NATIVE_RESUME_AGGREGATE_BOUND');
+  return {scope:'NATIVE_RESUME_PLAN_ONLY',mode,stages:rows,
+    earliest:names.find(k=>['BUILD','VERIFY','BLOCKED'].includes(rows[k].action))??null,
+    restoreBytes,executionAuthorized:false,formalCredit:0};
+}
+
+// Execute the already admitted stage graph with trusted, synchronous adapters.
+// This deliberately does not make an advisory plan or a receipt into authority.
+// Caller owns actual host, rights, storage and settlement observations, including
+// each materializer's confinement to fresh owned scratch and failure cleanup.
+export function executeRecoveryStages(recovery,{build,retained,restore={},admitRestore,settlement}={}){
+  const r=recovery;
+  r.open();
+  check(typeof build==='function'&&typeof retained==='function'&&typeof settlement==='function'&&
+    restore&&typeof restore==='object'&&!Array.isArray(restore),'EXECUTOR_ADAPTER_SCOPE');
+  const stages=r.plan.stages;
+  check(stages.every((s,i)=>s.id!=='qa'||i===stages.length-1)&&
+    Object.keys(restore).every(k=>k!=='qa'&&stages.some(s=>s.id===k)),'EXECUTOR_STAGE_SCOPE');
+  const settled=stage=>{
+    const value=settlement(stage);
+    check(value==='OBSERVED_SETTLED'||value==='NO_SESSION_STARTED','EXECUTOR_UNKNOWN_SETTLEMENT');
+    return value;
+  };
+  const actions=[];
+  // No inferred recovery from a failed/running stage. An exact correction or
+  // independent terminal reconciliation must already have occurred.
+  check(!Object.values(r.state.stages).some(s=>['running','failed'].includes(s.status)),'EXECUTOR_STAGE_CONFLICT');
+  try{
+    for(const spec of stages){
+      const k=spec.id;
+      settled(k);
+      const current=r.current(k);
+      if(['verified','restored'].includes(current.status)){
+        // QA always executes on a new/resumed verification path.
+        check(k!=='qa','EXECUTOR_FRESH_QA_REQUIRED');
+        const verified=clone(r.verified(k));
+        check(typeof verified.producer.run==='string'&&
+          (current.status==='restored'||(verified.producer.run===r.plan.run&&
+           verified.producer.operation===r.plan.operation&&verified.producer.attempt===r.plan.attempt&&
+           verified.producer.candidate===r.plan.candidate&&verified.producer.tree===r.plan.tree)),'EXECUTOR_RETAINED_PRODUCER');
+        check(retained(k,clone(verified))===true,'EXECUTOR_RETAINED_NOT_ADMITTED');
+        settled(k);
+        check(same(clone(r.verified(k)),verified),'EXECUTOR_RETAINED_STATE_DRIFT');
+        r.change('reuse',k,()=>{},{key:verified.key,producer:verified.producer});
+        actions.push({stage:k,action:'REUSE'});
+        continue;
+      }
+      const entry=Object.hasOwn(restore,k)?restore[k]:undefined;
+      if(entry!==undefined){
+        const key=r.ready(k);
+        check(entry&&typeof entry.materialize==='function'&&entry.receipt&&
+          entry.receipt.stage===k&&entry.receipt.key===key&&entry.receipt.producer&&
+          id(entry.receipt.producer.run)&&entry.receipt.producer.run!==r.plan.run&&
+          typeof admitRestore==='function','EXECUTOR_RESTORE_SCOPE');
+        const receipt=clone(entry.receipt);
+        // Admission must precede any output writes; no implicit fallback build.
+        check(admitRestore(k,clone(receipt))===true,'EXECUTOR_RESTORE_NOT_ADMITTED');
+        settled(k);
+        check(entry.materialize(clone(receipt))===true,'EXECUTOR_RESTORE_NOT_MATERIALIZED');
+        settled(k);
+        r.restore(k,receipt,c=>same(c,receipt)&&admitRestore(k,clone(c))===true);
+        r.verified(k);
+        actions.push({stage:k,action:'RESTORE'});
+        continue;
+      }
+      r.start(k);
+      try{
+        check(build(k)===true,'EXECUTOR_BUILD_NOT_VERIFIED');
+        settled(k);
+        r.complete(k);
+        r.verified(k);
+      }catch(error){
+        // Keep the first exception. Never retry an unknown or partial build.
+        if(!r.state.terminal&&r.current(k).status==='running'){
+          try{r.fail(k,'UNCLASSIFIED_STAGE_FAILURE','UNKNOWN');}catch{}
+        }
+        throw error;
+      }
+      actions.push({stage:k,action:k==='qa'?'VERIFY':'BUILD'});
+    }
+    return {actions,formalCredit:0};
+  }catch(error){
+    // A refused retained output/partial restore is terminal for this run.
+    if(!r.state.terminal){try{r.abort();}catch{}}
+    throw error;
+  }
 }
