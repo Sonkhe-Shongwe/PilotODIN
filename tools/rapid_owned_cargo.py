@@ -405,6 +405,48 @@ def recovery_build_binding():
                 require(kind not in self._cargo_receipts,'PRODUCT_CARGO_REPLAY')
                 self._cargo_receipts[kind]=(saved,value)
                 return output
+            # Only the exact private engine adapter receives the scoped inner compiler runner.
+            from assembly_controller import component_adapter, OP
+            if self.uninstrumented_kit and len(args)==8 and args[6]=='assembly_engine':
+                require(native is True and Path(args[0])==Path(self.components.python)
+                    and cwd==self.candidate and env is None and args[1:4]==['-I','-B','-c']
+                    and args[4]==component_adapter('engine',True)
+                    and Path(args[5])==self.candidate/'qa/hosted-engineering/pillow-corrected'
+                    and Path(args[7])==self.runner/(OP+'-engine'),'ENGINE_OUTER_COMMAND_SCOPE')
+                verify_managed_compiler(self)
+                linker=Path(self.cargo_env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
+                folder=Path(args[5])
+                marker='module=__import__(sys.argv[2])'
+                require(args[4].count(marker)==1,'ENGINE_ADAPTER_MARKER')
+                prefix=('sys.path.insert(0,'+repr(str(Path(__file__).resolve().parent))+')\n'
+                        +'from rapid_owned_engine import install_engine_runner\n'
+                        +'install_engine_runner(Path('+repr(str(folder))+'),Path('+repr(str(linker.with_name('vctip.exe')))+'),Path('+repr(str(linker))+'),Path('+repr(str(self.pwsh))+'))\n')
+                args[4]=args[4].replace(marker,prefix+marker,1)
+                output=super().run(args,cwd=cwd,seconds=seconds,native=native,env=env)
+                rows=[json.loads(line.removeprefix('PILLOW_SETTLEMENT ')) for line in output.splitlines()
+                      if line.startswith('PILLOW_SETTLEMENT ')]
+                require(len(rows)==1,'ENGINE_COMPILER_RECEIPT_COUNT')
+                value=rows[0]
+                require(value['scope']=='PINNED_PILLOW_NATIVE_BUILD' and value['rootExit']==0
+                        and value['repeatedZero'] is True and value['externalSettlement']['cleanSamples']==2
+                        and value['externalSettlement']['survivors']==0 and value['fullProductSettlement'] is False
+                        and value['formalCredit']==0,'ENGINE_COMPILER_RECEIPT_SCOPE')
+                from rapid_owned_engine import WHEEL
+                from rapid_native_settlement import exclusive_digest
+                root=self.runner/(OP+'-engine');native_build=root/'native-build'
+                for path,key in ((native_build/'wheelhouse'/WHEEL,'wheel'),
+                                 (native_build/'build-receipt.json','receipt')):
+                    size,digest=exclusive_digest(native_build,path)
+                    require(value['proof']['output'][key]=={'bytes':size,'sha256':digest},
+                            'ENGINE_COMPILER_HANDOFF_DRIFT')
+                logs=list(root.glob('owned-native-command-*.log'))
+                require(len(logs)==1,'ENGINE_COMPILER_LOG_COUNT')
+                size,digest=exclusive_digest(root,logs[0])
+                require(value['proof']['log']=={'bytes':size,'sha256':digest},'ENGINE_COMPILER_LOG_DRIFT')
+                require(not hasattr(self,'_engine_compiler_receipt'),'ENGINE_COMPILER_REPLAY')
+                self._engine_compiler_receipt=value
+                print('RAPID_PRODUCT_ENGINE_COMPILER_HANDOFF_PASS '+json.dumps(value,sort_keys=True),flush=True)
+                return output
             base=super().run
             if (native is True and len(args)==9 and Path(args[0])==self.pwsh
                     and args[1:4]==['-NoProfile','-NonInteractive','-File']
