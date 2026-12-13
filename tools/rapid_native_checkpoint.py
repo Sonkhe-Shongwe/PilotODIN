@@ -1,0 +1,93 @@
+"""Bind the RAPID checkpoint to the existing private kit assembly recipe.
+This is not native correction authority. Unknown native failures stay terminal.
+"""
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+from rapid_assembly_checkpoint import AssemblyCheckpoint
+
+
+def require(ok, why):
+    if not ok:
+        raise RuntimeError(why)
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def file_digest(path):
+    p = Path(path)
+    require(p.is_absolute() and p.resolve(strict=True) == p and p.is_file(), 'RECOVERY_INPUT_SCOPE')
+    before = p.stat()
+    with p.open('rb') as f:
+        value = hashlib.file_digest(f, 'sha256').hexdigest()
+    after = p.stat()
+    require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==
+            (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), 'RECOVERY_INPUT_DRIFT')
+    return value
+
+
+class NativeCheckpoint:
+    def __init__(self, binding, candidate, control, git, node, request, *, run, activation):
+        self.binding = binding
+        self.candidate, self.control, self.git, self.node = map(Path, (candidate, control, git, node))
+        self.request = json.loads(json.dumps(request))
+        self.activation = activation
+        self.run = run
+        self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
+        require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
+        require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
+        self.initial = self.snapshot()
+        config = dict(operation=request['operation'], run=run, attempt=1,
+                      candidate=request['candidate'], tree=request['tree'],
+                      kitFingerprint=digest(self.initial['build']),
+                      qaFingerprint=digest(self.initial['qa']), syntheticCorrection=False)
+        self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config)
+
+    def git_read(self, root, *args):
+        return subprocess.check_output([str(self.git), '-C', str(root), *args], timeout=30).decode().strip()
+
+    def snapshot(self):
+        req = self.request
+        for root, expected in ((self.candidate, req['candidate']), (self.control, self.activation)):
+            require(root.is_absolute() and root.resolve(strict=True) == root, 'RECOVERY_ROOT_SCOPE')
+            require(self.git_read(root, 'rev-parse', 'HEAD') == expected, 'RECOVERY_HEAD_DRIFT')
+            require(not self.git_read(root, 'status', '--porcelain', '--untracked-files=no'), 'RECOVERY_TRACKED_DRIFT')
+        require(self.git_read(self.candidate, 'rev-parse', 'HEAD^{tree}') == req['tree'], 'RECOVERY_TREE_DRIFT')
+        require(self.git_read(self.control, 'rev-parse', 'HEAD^{tree}'), 'RECOVERY_CONTROL_TREE')
+        pins = {}
+        for group in ('pins', 'source_pins', 'lock_pins'):
+            for p, expected in req[group].items():
+                require(re.fullmatch(r'[a-zA-Z0-9_./-]+', p) and all(x not in ('', '.', '..') for x in p.split('/')), 'RECOVERY_PIN_PATH')
+                require(re.fullmatch(r'[a-f0-9]{40}', expected), 'RECOVERY_PIN_FORMAT')
+                require(self.git_read(self.candidate, 'hash-object', '--no-filters', '--', p) == expected, 'RECOVERY_PIN_DRIFT')
+                pins[p] = file_digest(self.candidate / p)
+        control_files = ['.github/workflows/standing-hosted-engineering.yml', 'qa/hosted-engineering/request.json',
+                         'tools/rapid_native_checkpoint.py', 'tools/rapid_assembly_checkpoint.py',
+                         'tools/rapid_assembly_recovery.mjs', 'tools/rapid_recovery.mjs']
+        controls = {p: file_digest(self.control / p) for p in control_files}
+        # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
+        return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
+                          'control': self.activation, 'control_files': controls,
+                          'node': file_digest(self.node), 'git': file_digest(self.git)},
+                'qa': {'journey': req['journey'], 'pins': pins, 'control_files': controls}}
+
+    def check_inputs(self):
+        require(self.snapshot() == self.initial, 'RECOVERY_AT_USE_DRIFT')
+
+    def assemble(self, assemble, runner):
+        self.check_inputs()
+        result = self.checkpoint.assemble(assemble, runner, self.candidate)
+        self.check_inputs()
+        return result
+
+    def verify(self, native_verification):
+        self.check_inputs()
+        def checked():
+            value = native_verification()
+            self.check_inputs()
+            return value
+        return self.checkpoint.verify(checked)
