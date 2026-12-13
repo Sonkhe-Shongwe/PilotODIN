@@ -1,12 +1,17 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-OWNED-JOB-02",
-  "scope": "Focused Windows synthetic independent owned-job residual and drain observation; no product build, native product launch, privilege or security change, cache, transfer, or dependency acquisition; exact managed Git cmd path corrects 01 pre-fixture control failure",
-  "source": "429adfee2bcec0c20d06e74eb682a575643e911d",
-  "expected_control_parent": "3c4a26eae31908e3193f76c74b667ef957bec04c",
+  "operation": "P4-RAPID-NATIVE-JOB-JOURNAL-01",
+  "scope": "Focused Windows synthetic command and existing QA journal integration, five cases; no PilotODIN build/launch, security change, model, cache, transfer or dependency acquisition",
+  "source": "bbb7b60d9e7be95faa4784176d37627319e6321a",
+  "expected_control_parent": "cd90362aaf094015b01dc1c0d5e8287f034bc8b4",
   "pins": {
+    "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
+    "tools/rapid_assembly_checkpoint.py": "152f989f6ae218d40d00fc05c2fdcc281e528d80",
+    "tools/rapid_native_checkpoint.py": "574fb3fb6e92a1ca79af22478d9abf6872ecee53",
+    "tools/rapid_assembly_recovery.mjs": "8ab43552cbda05add4e9627d66db2925cedd48c4",
+    "tools/test_rapid_native_job_journal.py": "984eae5598b398c9a1d42d5559ae281f5b5598e0",
     "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
-    "tools/test_rapid_owned_job_observer.py": "bb9bb204617f445da4b4288649a73b52b2a415bd"
+    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375"
   },
   "permissions": {},
   "timeout_minutes": 5
