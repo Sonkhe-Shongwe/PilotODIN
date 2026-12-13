@@ -1,4 +1,4 @@
-name: RAPID owned compiler helper cleanup 01
+name: RAPID owned Cargo qualification 01
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '06f2bf6d1134b41cee3b1f3ee02673dd232d5a53' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'f596d742de25ea55d99f7a4bde99efd0a8f7ab4e' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify exact owned compiler helper cleanup' }}
+          github.event.head_commit.message == 'ci(rapid): qualify owned Cargo commands on exact offline fixture' }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Qualify exact compiler helper cleanup before product acquisition
+      - name: Qualify exact Cargo commands without product acquisition
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -37,13 +37,13 @@ jobs:
           & $git --version
           $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OWNED-COMPILER-CLEANUP-01-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-CARGO-QUALIFICATION-01-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 398ced6667006eb1fd36514f28c85b3fe54bc585
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne '398ced6667006eb1fd36514f28c85b3fe54bc585'){throw 'SOURCE_HEAD'}
+          if((& $git -C $root rev-parse HEAD) -cne 'b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33'){throw 'SOURCE_HEAD'}
           if((& $git -C $root hash-object --no-filters -- docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) -cne '0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne '34eda118858bfc7ce9689fa6fae837e52c24d39d'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_compiler_cleanup.py) -cne '5e3d038cdd5893eb911715439a30bbf4cc9f21ff'){throw 'SOURCE_PIN'}
@@ -51,11 +51,19 @@ jobs:
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne 'b5f290d2664286a8b0af23f1a60b3e9d7e05ff05'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_build_observer.py) -cne '522a6af41f4ed6b58a173e5fe11bd475110ff679'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '610233362e93ee6e28101688dada32d2eb54a2fc'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_cargo.py) -cne 'f3e6fe5878e7be609c86e78ceed4659cc7d404ef'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_cargo_qualification.py) -cne '0ba06bcb75e1bd8999406b2730bd9f8ca686a265'){throw 'SOURCE_PIN'}
+          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne '1b5593bead284b47a9bb61b8fa266eeeab3006a9'){throw 'SOURCE_TREE'}
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_COMPILER_CLEANUP_SOURCE_PINS_PASS count=7'
+          Write-Output 'RAPID_CARGO_SOURCE_PINS_PASS count=12'
           $pwsh=(Get-Command pwsh.exe -CommandType Application).Source
           $rustup=(Get-Command rustup.exe -CommandType Application).Source
           $rustc=(& $rustup which --toolchain stable-x86_64-pc-windows-msvc rustc).Trim()
+          $cargo=(& $rustup which --toolchain stable-x86_64-pc-windows-msvc cargo).Trim()
+          if((& $cargo --version) -notmatch '^cargo 1\.100\.1 '){throw 'CARGO_VERSION'}
           $ver=(& $rustc -vV) -join "\n"
           if($ver -notmatch 'commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf' -or $ver -notmatch 'host: x86_64-pc-windows-msvc'){throw 'RUST_PIN'}
           $pf=[Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
@@ -70,7 +78,7 @@ jobs:
           $sdk=Join-Path $pf 'Windows Kits\10'
           $sdkver='10.0.26100.0'
           $sdkbin=Join-Path $sdk "bin\$sdkver\x64"
-          foreach($item in @($linker,$helper,$rustc)){
+          foreach($item in @($linker,$helper,$rustc,$cargo)){
             $f=Get-Item -LiteralPath $item
             if($f.PSIsContainer -or ($f.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_TOOL_SCOPE'}
           }
@@ -80,23 +88,30 @@ jobs:
           Write-Output ('RAPID_COMPILER_HELPER_SIGNATURE_PASS sha256='+$env:RAPID_VERIFIED_HELPER_SHA256)
           $env:PATH="$vcbin;$sdkbin;$env:PATH"
           $env:LIB="$(Join-Path $vc 'lib\x64');$(Join-Path $sdk "Lib\$sdkver\ucrt\x64");$(Join-Path $sdk "Lib\$sdkver\um\x64")"
-          $work=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OWNED-COMPILER-CLEANUP-01'
-          if(Test-Path -LiteralPath $work){throw 'OWNED_SCRATCH'}
-          New-Item -ItemType Directory -Path $work | Out-Null
+          if($env:RAPID_VERIFIED_HELPER_SHA256 -cne 'c344a9dba77c62d271abb0a982486cfc9ae26b1f96dda6f5ec02703ff55526e6'){throw 'HELPER_HASH'}
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-CARGO-QUALIFICATION-01-candidate'
+          if(Test-Path -LiteralPath $candidate){throw 'OWNED_SCRATCH'}
+          New-Item -ItemType Directory -Path $candidate | Out-Null
+          & $git -C $candidate init --quiet
+          & $git -C $candidate -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 38fbbf51bda90dbe63ddb1171c6535a1c89d67fa
+          & $git -C $candidate -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          if((& $git -C $candidate rev-parse HEAD) -cne '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' -or (& $git -C $candidate rev-parse 'HEAD^{tree}') -cne '22a28e3e265643d15a9e6f54a79eac9e6ca20105'){throw 'CANDIDATE_IDENTITY'}
+          if((& $git -C $candidate hash-object --no-filters -- qa/p4_production_kit/rapid_windows_binding.py) -cne '31b7da8515c55a2dae3a52d200fdc327d2db9f1e'){throw 'CANDIDATE_BINDING_PIN'}
+          if(& $git -C $candidate status --porcelain --untracked-files=no){throw 'CANDIDATE_DRIFT'}
+          if((Get-Item -LiteralPath $env:RUNNER_TEMP).PSDrive.Free -lt 2GB){throw 'RESOURCE_SCOPE'}
           Push-Location (Join-Path $root 'tools')
-          try { & $python -B -m unittest -v test_rapid_owned_compiler_cleanup } finally { Pop-Location }
+          try { & $python -B -m unittest -v test_rapid_owned_compiler_cleanup test_rapid_owned_build_observer test_rapid_owned_cargo } finally { Pop-Location }
+          $env:RAPID_SOURCE_SHA='b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33'
+          $env:RAPID_SOURCE_TREE='1b5593bead284b47a9bb61b8fa266eeeab3006a9'
           $code=@'
-          import json,os,sys
+          import sys
           from pathlib import Path
-          root,work,pwsh,rustc,linker,helper=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
+          root,candidate,runner,pwsh,cargo,rustc,linker=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
+          sys.path.insert(0,str(candidate/'qa/p4_production_kit'))
           sys.path.insert(0,str(root/'tools'))
-          from rapid_owned_compiler_cleanup import compile_probe
-          print('RAPID_COMPILER_CLEANUP_ACTUAL_START productBuild=false',flush=True)
-          result=compile_probe(work,dict(os.environ),pwsh,rustc,linker,helper)
-          print('RAPID_COMPILER_CLEANUP_ACTUAL_RESULT '+json.dumps(result,sort_keys=True),flush=True)
-          if result['helperTerminated'] is not True:
-              raise RuntimeError('HELPER_TERMINATION_NOT_EXERCISED')
-          print('RAPID_COMPILER_CLEANUP_TERMINAL_PASS productBuild=false formalCredit=0',flush=True)
+          from rapid_cargo_qualification import main
+          main(runner,pwsh,cargo,rustc,linker)
           '@
-          & $python -I -B -c $code $root $work $pwsh $rustc $linker $helper
+          & $python -I -B -c $code $root $candidate $env:RUNNER_TEMP $pwsh $cargo $rustc $linker
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
+          if(& $git -C $candidate status --porcelain --untracked-files=no){throw 'CANDIDATE_DRIFT'}
