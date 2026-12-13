@@ -405,6 +405,24 @@ def recovery_build_binding():
                 require(kind not in self._cargo_receipts,'PRODUCT_CARGO_REPLAY')
                 self._cargo_receipts[kind]=(saved,value)
                 return output
+            # Only the exact private engine adapter receives the scoped inner compiler runner.
+            from assembly_controller import component_adapter, OP
+            if self.uninstrumented_kit and len(args)==8 and args[6]=='assembly_engine':
+                require(native is True and Path(args[0])==Path(self.components.python)
+                    and cwd==self.candidate and env is None and args[1:4]==['-I','-B','-c']
+                    and args[4]==component_adapter('engine',True)
+                    and Path(args[5])==self.candidate/'qa/hosted-engineering/pillow-corrected'
+                    and Path(args[7])==self.runner/(OP+'-engine'),'ENGINE_OUTER_COMMAND_SCOPE')
+                verify_managed_compiler(self)
+                linker=Path(self.cargo_env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
+                folder=Path(args[5])
+                marker='module=__import__(sys.argv[2])'
+                require(args[4].count(marker)==1,'ENGINE_ADAPTER_MARKER')
+                prefix=('sys.path.insert(0,'+repr(str(Path(__file__).resolve().parent))+')\n'
+                        +'from rapid_owned_engine import install_engine_runner\n'
+                        +'install_engine_runner(Path('+repr(str(folder))+'),Path('+repr(str(linker.with_name('vctip.exe')))+'),Path('+repr(str(linker))+'),Path('+repr(str(self.pwsh))+'))\n')
+                args[4]=args[4].replace(marker,prefix+marker,1)
+                return super().run(args,cwd=cwd,seconds=seconds,native=native,env=env)
             base=super().run
             if (native is True and len(args)==9 and Path(args[0])==self.pwsh
                     and args[1:4]==['-NoProfile','-NonInteractive','-File']
