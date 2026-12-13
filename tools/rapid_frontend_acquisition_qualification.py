@@ -63,7 +63,7 @@ try:
             emit('START',{'index':index,'package':row['id'],'attempt':attempt})
             remaining=int(deadline-time.monotonic())
             require(remaining>=1,'ACQUISITION_DEADLINE')
-            value=owned_attempt(command(row['url'],scratch/'body',row['bytes']),work,scratch,env,remaining)
+            value=owned_attempt(command(row['url'],scratch/'body',row['bytes']),work,scratch,env,remaining,pwsh)
             emit('ATTEMPT',{'index':index,'attempt':attempt,**value})
             external=await_stage_settlement(baseline,sample)
             emit('EXTERNAL',{'index':index,'attempt':attempt,**external})
