@@ -119,6 +119,7 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
   const [projects,setProjects]=useState<{id:string;name:string;filename:string}[]>([]);
   const [page,setPage]=useState<Stage>(()=>embeddedStage??requestedStudioStage());
   const [file,setFile]=useState<File|null>(null);
+  const datasetFileInput=useRef<HTMLInputElement>(null);
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState('');
   const [target,setTarget]=useState('');
@@ -606,7 +607,7 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
         {busy&&<div className="operation-status" role="status" aria-live="polite"><LoaderCircle size={16} className="spin"/><span>{busy==='train'?'Submitting training experiment…':busy==='select'?'Selecting and validating model…':busy==='predict'?'Computing prediction…':'Working…'}</span></div>}
         {error&&<div className="alert-error"><AlertCircle size={18}/><span>{error}</span><button onClick={()=>setError('')}>Dismiss</button></div>}
         {((!project&&page!=='ai_settings')||showUpload)&&<section className="landing">{project&&<button className="studio-cancel-upload" onClick={()=>{setUploadOpen(false);setFile(null);onNewProjectClose?.()}} aria-label="Cancel new dataset">Cancel upload <X size={16}/></button>}<div className="hero-flag"><Sparkles size={16}/> INTELLIGENT DATA SCIENCE</div><h1>Turn raw data into<br/><em>predictive intelligence.</em></h1><p>Upload a dataset, explore its structure, compare machine learning models and build a working prediction tool. All on your own machine.</p>
-          <div className="upload-card"><div className="upload-visual"><UploadCloud size={30}/></div><h3>Start with your dataset</h3><p>CSV or Excel • Up to 40 MB • First worksheet used</p><label className="file-choose"><input type="file" accept=".csv,.xlsx" onChange={(e:any)=>setFile(e.target.files?.[0]??null)}/>{file?file.name:'Choose a file'}</label><button className="btn primary" disabled={!file||loading} onClick={()=>void startUpload()}>{loading?<LoaderCircle className="spin" size={16}/>:<ArrowRight size={16}/>} {loading?'Analysing dataset…':'Analyse dataset'}</button></div>
+          <div className="upload-card"><div className="upload-visual"><UploadCloud size={30}/></div><h3>Start with your dataset</h3><p>CSV or Excel • Up to 40 MB • First worksheet used</p><input ref={datasetFileInput} type="file" accept=".csv,.xlsx" hidden onChange={e=>setFile(e.target.files?.[0]??null)}/><button type="button" className="file-choose" aria-label="Choose dataset file" onClick={()=>datasetFileInput.current?.click()}>{file?file.name:'Choose a file'}</button><button className="btn primary" disabled={!file||loading} onClick={()=>void startUpload()}>{loading?<LoaderCircle className="spin" size={16}/>:<ArrowRight size={16}/>} {loading?'Analysing dataset…':'Analyse dataset'}</button></div>
           <div className="landing-notes"><span><ShieldCheck size={16}/> Files stay on your machine</span><span><Database size={16}/> Real Python ML pipelines</span><span><LockKeyhole size={16}/> Cloud AI requires explicit opt-in</span></div>
         </section>}
         {page==='ai_settings'&&!showUpload&&<AISettings/>}

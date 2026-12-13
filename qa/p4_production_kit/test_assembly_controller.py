@@ -132,6 +132,27 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(calls[1][0][-2], 'assembly_frontend')
         self.assertEqual(calls[2][0], ['pwsh', '-NoProfile', '-NonInteractive', '-File', script])
 
+    def test_locked_engine_adapter_is_explicit(self):
+        self.assertEqual(c.component_adapter("engine"), c.PYTHON_ADAPTER)
+        self.assertEqual(c.component_adapter("frontend", True), c.PYTHON_ADAPTER)
+        adapter = c.component_adapter("engine", True)
+        self.assertIn("module.build_for_assembly(private_system_runtime=True, private_locked_openmp=True)", adapter)
+        self.assertNotIn("module.build_for_assembly()", adapter)
+        compile(adapter, "<locked-assembly-adapter>", "exec")
+        with self.assertRaisesRegex(ValueError, "LOCKED_ASSEMBLY_SCOPE"):
+            c.component_adapter("engine", 1)
+
+    def test_uninstrumented_compile_environment(self):
+        env = {"PATH": "inert", "CARGO_NET_OFFLINE": "true"}
+        self.assertEqual(c.private_compile_environment(env, True), env)
+        self.assertEqual(c.private_compile_environment(env)["PILOTODIN_RAPID_PROFILE_WITNESS"], "synthetic-operation-63")
+        self.assertNotIn("PILOTODIN_RAPID_PROFILE_WITNESS", env)
+        for key in ("PILOTODIN_RAPID_PROFILE_WITNESS", "pilotodin_rapid_profile_witness"):
+            with self.assertRaisesRegex(ValueError, "WITNESS_ENV_PREEXISTING"):
+                c.private_compile_environment({key: "unexpected"}, True)
+        with self.assertRaisesRegex(ValueError, "UNINSTRUMENTED_SCOPE"):
+            c.private_compile_environment(env, 1)
+
     def test_existing_scratch_refused(self):
         (self.root / (c.OP + '-engine')).mkdir()
         with self.assertRaisesRegex(ValueError, 'ASSEMBLY_SCRATCH_EXISTS'):

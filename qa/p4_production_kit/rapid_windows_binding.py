@@ -13,7 +13,8 @@ import time
 import tomllib
 
 from assembly_controller import (BASELINE, OP, ComponentRunner, assemble,
-                                 copy_exact, git_blob, identity, require, PROJECTION, projection_changes)
+                                 copy_exact, git_blob, identity, require, PROJECTION, projection_changes,
+                                 private_compile_environment)
 
 MODEL_REV = "daeb8e2d528a760970442092f6bf1e55c3b659eb"
 MODEL_REPO = "ggml-org/Qwen3-1.7B-GGUF"
@@ -161,7 +162,9 @@ def handoff_probe(root):
 
 
 class Binding:
-    def __init__(self, candidate, runner):
+    def __init__(self, candidate, runner, *, uninstrumented_kit=False):
+        require(type(uninstrumented_kit) is bool, "UNINSTRUMENTED_SCOPE")
+        self.uninstrumented_kit = uninstrumented_kit
         self.candidate, self.runner = candidate, runner
         self.work = runner / (OP + "-binding")
         self.deadline = time.monotonic() + 13800
@@ -175,7 +178,8 @@ class Binding:
                         PILLOW_OPERATION=OP, PYTHONDONTWRITEBYTECODE="1",
                         PATH=str(GIT.parent) + os.pathsep + self.env["PATH"])
         self.pwsh = Path(shutil.which("pwsh") or "")
-        self.components = ComponentRunner(candidate, runner, sys.executable, self.pwsh, self.run)
+        self.components = ComponentRunner(candidate, runner, sys.executable, self.pwsh, self.run,
+                                          locked_openmp=uninstrumented_kit)
 
     def run(self, argv, cwd=None, seconds=120, native=False, env=None):
         seconds = min(seconds, int(self.deadline - time.monotonic()))
@@ -199,7 +203,7 @@ class Binding:
         data = log.read_bytes()
         output = data.decode("utf-8", errors="replace")
         for line in output.splitlines():
-            if re.match(r"^(PILLOW_(?:HOST|RESULT|ENGINE|SETTLEMENT)|FRONTEND_(?:RESULT|DIST|SETTLEMENT)|M01_(?:RUNTIME_QUALIFICATION|SETTLEMENT|RUNTIME_SAME_JOB_HANDOFF_READY)|RAPID_SMOKE_)", line):
+            if re.match(r"^(PILLOW_(?:HOST|RESULT|ENGINE|SETTLEMENT)|FRONTEND_(?:RESULT|DIST|SETTLEMENT)|M01_(?:HOST_ADMISSION_PASS|RUNTIME_QUALIFICATION|SETTLEMENT|RUNTIME_SAME_JOB_HANDOFF_READY)|RAPID_SMOKE_)", line):
                 print(line[:3000], flush=True)
         emit("COMMAND_END", id=self.seq, exit=p.returncode, bytes=len(data),
              sha256=hashlib.sha256(data).hexdigest())
@@ -242,7 +246,7 @@ class Binding:
         require(0 < path.stat().st_size <= maximum, "DOWNLOAD_BYTES")
         return identity(path)
 
-    def admit_inputs(self):
+    def admit_toolchain(self):
         # Bind the existing provider-managed compiler, not a moving download.
         rustup = Path(shutil.which("rustup") or "")
         require(rustup.is_file(), "RUSTUP_MISSING")
@@ -296,7 +300,15 @@ class Binding:
         require(self.run([GIT, "rev-parse", "HEAD"], cwd=baseline) == BASELINE, "EARLY_BASELINE_HEAD")
         projection_changes(baseline, self.candidate)
         require(git_blob(self.candidate / "backend/dataset_publication.py") == "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c", "EARLY_ENGINE_CORRECTION_PIN")
+        for rel,before,after in (
+            ("backend/report_charts.py","766f18caa5f154648cede680752336c9116fdf54","5b5ec3e4feea71f1d7cd9aaf3f1d265098daaef8"),
+            ("backend/reports.py","54395f3bc9beb240551bb5c7c68678affaa8a64d","98174675a718ea2c22d4ea853ab0cac9490baa20"),
+        ):
+            require(git_blob(baseline/rel)==before and git_blob(self.candidate/rel)==after,"EARLY_REPORT_PROJECTION")
         emit("PRODUCTION_PROJECTION_ADMITTED", paths=len(PROJECTION))
+    def admit_inputs(self):
+        self.admit_toolchain()
+        self.components.runtime_admission()
         self.model = self.work / MODEL_FILE
         metadata = self.work / "model-publisher.json"
         self.download("https://huggingface.co/api/models/" + MODEL_REPO + "/revision/" + MODEL_REV,
@@ -319,7 +331,9 @@ class Binding:
         emit("MODEL_CUSTODY", model=MODEL, revision=MODEL_REV, license="Apache-2.0", inference=False)
 
     def engine(self):
-        return self.components.engine()
+        result = self.components.engine()
+        emit("FROZEN_CONTENT", **result["rights"])
+        return result
 
     def frontend(self):
         return self.components.frontend()
@@ -329,7 +343,19 @@ class Binding:
 
     def verify_source(self, product, expected):
         require(self.run([GIT, "-C", product, "rev-parse", "HEAD"]) == expected, "PRODUCT_HEAD")
-        require(self.run([GIT, "-C", product, "status", "--porcelain", "--untracked-files=no"]) == "M backend/dataset_publication.py", "ENGINE_CORRECTION_SCOPE")
+        expected_changes = {"M backend/dataset_publication.py"}
+        if self.uninstrumented_kit:
+            expected_changes.update({"M backend/analytics.py","M backend/reports.py","M backend/report_charts.py"})
+            for rel,digest in (
+                ("backend/report_charts.py","5b5ec3e4feea71f1d7cd9aaf3f1d265098daaef8"),
+                ("backend/reports.py","98174675a718ea2c22d4ea853ab0cac9490baa20"),
+            ):
+                require(git_blob(product/rel)==digest,"REPORT_CORRECTION_IDENTITY")
+            require(git_blob(product / "backend/analytics.py") == "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
+                    "ANALYTICS_CORRECTION_IDENTITY")
+        actual_changes = self.run([GIT, "-C", product, "status", "--porcelain", "--untracked-files=no"]).splitlines()
+        require(len(actual_changes) == len(expected_changes) and
+                {line.strip() for line in actual_changes} == expected_changes, "ENGINE_CORRECTION_SCOPE")
         require(git_blob(product / "backend/dataset_publication.py") == "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c", "ENGINE_CORRECTION_IDENTITY")
         projection_changes(product, self.candidate)
 
@@ -386,10 +412,53 @@ class Binding:
         require(git_blob(lock) == LOCK and all(identity(Path(p)) == d for p,d in self.rust_identity.items()),
                 "BUILD_INPUT_DRIFT")
         self.cargo_env["CARGO_NET_OFFLINE"] = "true"
+        self.cargo_env = private_compile_environment(self.cargo_env, self.uninstrumented_kit)
+        emit("WITNESS_BUILD_SCOPE", diagnostic_only=not self.uninstrumented_kit,
+             production_profile=True, release_qualified=False)
         self.run([self.cargo, "build", "--frozen", "--release", "--target", TARGET,
                   "--features", "tauri/custom-protocol", "--bin", "pilotodin-desktop"],
                  cwd=crate, seconds=3600, native=True, env=self.cargo_env)
         require(git_blob(lock) == LOCK, "CARGO_LOCK_DRIFT")
+        if self.uninstrumented_kit:
+            # Production assets staged; only the generated library test copy gets
+            # the verified v6 manifest. Never patch or launch the product binary.
+            release_root = Path(self.cargo_env["CARGO_TARGET_DIR"]) / TARGET / "release"
+            production_exe = release_root / "pilotodin-desktop.exe"
+            production_hash = stage_cargo_binary(production_exe, self.work / "desktop-before-test.exe",
+                                                 Path(self.cargo_env["CARGO_TARGET_DIR"]))
+            output = self.run([self.cargo,"test","--frozen","--release","--target",TARGET,
+                               "--features","tauri/custom-protocol","--lib","--no-run",
+                               "--message-format=json"],cwd=crate,seconds=1200,native=True,env=self.cargo_env)
+            rows = []
+            for line in output.splitlines():
+                if line.startswith("{"):
+                    row = json.loads(line)
+                    if (row.get("reason")=="compiler-artifact"
+                            and row.get("target",{}).get("name")=="pilotodin_desktop"
+                            and row.get("profile",{}).get("test") is True and row.get("executable")):
+                        rows.append(row["executable"])
+            require(len(set(rows))==1,"TEST_EXECUTABLE_COUNT")
+            original = Path(rows[0]).resolve(strict=True)
+            require(original.is_relative_to(Path(self.cargo_env["CARGO_TARGET_DIR"]))
+                    and original.is_file() and re.fullmatch(r"pilotodin_desktop-[a-f0-9]+\.exe",original.name)
+                    and original != production_exe,"TEST_EXECUTABLE_SCOPE")
+            original_hash = identity(original)
+            script = self.candidate / "qa/p4_production_kit/rapid_native_test_manifest.ps1"
+            output = self.run([self.pwsh,"-NoProfile","-NonInteractive","-File",script,
+                               "-Root",self.work,"-Original",original],cwd=crate,seconds=180,
+                              native=True,env=self.cargo_env)
+            require("PDP_NATIVE_TEST_MANIFEST_TERMINAL_PASS" in output
+                    and "C1-FIXTURE-MANIFEST-V6-VERIFIED" in output,"TEST_MANIFEST_RECEIPT")
+            for module, count, ignored in (("dataset_file::tests",4,1),
+                                            ("report_file::tests",9,0),
+                                            ("desktop_profile::tests",6,0)):
+                matches = re.findall(r"^PDP_AFFECTED_NATIVE_TEST_PASS "+re.escape(module)+
+                                     r" passed=(\d+) ignored=(\d+)\s*$",output,re.M)
+                require(matches==[(str(count),str(ignored))],"FULL_CRATE_TEST_SCOPE")
+                emit("PDP_FULL_CRATE_TEST_PASS",module=module,passed=count,ignored=ignored)
+            require(identity(original)==original_hash and git_blob(lock)==LOCK,"POST_TEST_IDENTITY_DRIFT")
+            emit("PDP_NATIVE_MANIFEST_VERIFIED",original=original_hash,
+                 ordinary_tests=19,ignored=1)
         release = Path(self.cargo_env["CARGO_TARGET_DIR"]) / TARGET / "release"
         exe = release / "pilotodin-desktop.exe"
         require(exe.is_file(), "DESKTOP_BINARY_MISSING")
@@ -408,13 +477,16 @@ class Binding:
         launch.mkdir()
         launch_exe = launch / exe.name
         binary = stage_cargo_binary(exe, launch_exe, Path(self.cargo_env["CARGO_TARGET_DIR"]))
+        if self.uninstrumented_kit:
+            require(binary==production_hash,"PRODUCTION_BINARY_POST_TEST_DRIFT")
+            emit("PDP_PRODUCTION_BINARY_UNCHANGED", identity=binary)
         for _, built in copies:
             dst = launch / built.relative_to(release)
             dst.parent.mkdir(parents=True, exist_ok=True)
             copy_exact(built, dst, identity(built))
         emit("DESKTOP_BUILD_PASS", binary=binary, locked=True, release=True,
-             identifier="com.pilotodin.studio", inference=False, installer=False)
-        # Prior production-profile UIA navigation failed; do not replay it.
+             identifier="com.pilotodin.studio", inference=False, installer=False,
+             diagnostic_witness=not self.uninstrumented_kit)
         # Independently hash every staged launch file against its source.
         launch_inventory = {}
         for src, built in copies:
@@ -425,8 +497,45 @@ class Binding:
         require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
         require(not (launch / "llama-runtime").exists(), "STATIC_PRIVATE_RUNTIME_PRESENT")
         emit("PRODUCTION_PROFILE_KIT_PASS", binary=binary, resources=launch_inventory,
-             desktop_launched=False, inference=False, installer=False, redistribution=False)
-        return {"binary": binary, "scope": "unpackaged production-profile release compile and verified resource staging, no desktop launch", "inference": False}
+             desktop_launched=False, inference=False, installer=False, redistribution=False,
+             diagnostic_witness=not self.uninstrumented_kit)
+        # Private notice evidence stays outside the inference verifier's exact resources.
+        rights_root = self.runner / (OP + "-engine") / "engine/rights-evidence"
+        rights = json.loads((rights_root / "inventory.json").read_text(encoding="utf-8"))
+        require(rights["engine"] == launch_inventory["pilotodin-engine.exe"], "LAUNCH_RIGHTS_IDENTITY")
+        evidence = launch / "third-party-review"
+        evidence.mkdir()
+        for row in rights["notices"]:
+            copy_exact(rights_root / row["file"], evidence / row["file"],
+                       {k: row[k] for k in ("bytes", "sha256")})
+        copy_exact(rights_root / "inventory.json", evidence / "inventory.json",
+                   identity(rights_root / "inventory.json"))
+        emit("PRIVATE_NOTICE_HANDOFF", files=len(rights["notices"]), redistribution=False)
+        if self.uninstrumented_kit:
+            # Compile-only private candidate. Do not run the diagnostic journey
+            # against an uninstrumented binary or imply rights/admission.
+            from engine_openmp_selection import verify_frozen_assets
+            locked = verify_frozen_assets(rights["contents"]["assets"])
+            emit("UNINSTRUMENTED_PRIVATE_KIT_BUILT", binary=binary, resources=launch_inventory,
+                 locked_openmp=locked, desktop_launched=False, redistribution=False,
+                 production_admitted=False, formal_credit=0)
+            return {"binary": binary, "scope": "UNINSTRUMENTED_PRIVATE_KIT_BUILD_ONLY",
+                    "inference": False, "desktop_launched": False, "redistribution": False}
+        output = self.run([self.pwsh, "-NoProfile", "-NonInteractive", "-File",
+                           self.candidate / "qa/p4_production_kit/rapid_responsiveness.ps1",
+                           "-Exe", launch_exe, "-Scratch", self.work,
+                           "-AuditPython", sys.executable,
+                           "-AuditScript", self.candidate / "qa/p4_production_kit/rapid_quality_audit.py"],
+                          seconds=900, native=True)
+        require("RAPID_SMOKE_JOURNEY_PASS" in output and "RAPID_SMOKE_EXACT_PATH_SETTLED" in output
+                and "RAPID_SMOKE_EXPORT_CANCEL_PASS" in output and "RAPID_SMOKE_EXPORT_CSV_SAVED" in output
+                and "RAPID_SMOKE_EXPORT_XLSX_SAVED" in output, "NATIVE_QUALITY_JOURNEY_CONTRACT")
+        require(identity(launch_exe) == binary, "LAUNCH_BINARY_DRIFT")
+        emit("PRODUCTION_PROFILE_JOURNEY_PASS", startup=True, import_profile=True,
+             quality_versions=True, native_exports=True, close_reopen=True, exact_path_settled=True,
+             independent_full_descendant_settlement=False, inference=False, installer=False,
+             redistribution=False)
+        return {"binary": binary, "scope": "unpackaged production-profile analytics Quality approval/cancel/undo/restore/export and close/reopen", "inference": False}
 
     def settle(self, roots, result):
         # Do not delete profiles or foreign data. Provider owns runner teardown.

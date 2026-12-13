@@ -26,6 +26,209 @@ def owned(path, root):
              "QUALITY_REPARSE_POINT")
     return path
 
+
+def endpoint_record(path, root):
+    """Independent, bounded read-only endpoint stamp; never emit raw identifiers."""
+    path = owned(path, root)
+    before = path.lstat()
+    def stamp(st):
+        need(stat.S_ISREG(st.st_mode) and st.st_nlink == 1 and
+             st.st_ino != 0 and st.st_dev != 0 and
+             not getattr(st, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+             "QUALITY_ENDPOINT_IDENTITY")
+        need(0 < st.st_size <= 65536, "QUALITY_ENDPOINT_BOUND")
+        return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_nlink)
+    identity = stamp(before)
+    with path.open("rb") as stream:
+        need(stamp(os.fstat(stream.fileno())) == identity, "QUALITY_ENDPOINT_OPEN_DRIFT")
+        raw = stream.read(65537)
+        need(len(raw) == before.st_size and stamp(os.fstat(stream.fileno())) == identity,
+             "QUALITY_ENDPOINT_READ_DRIFT")
+    need(stamp(owned(path, root).lstat()) == identity, "QUALITY_ENDPOINT_PATH_DRIFT")
+    digest = hashlib.sha256(raw).hexdigest()
+    return {"endpoint_sha256": hashlib.sha256(json.dumps(
+                [*identity, digest], separators=(",", ":")).encode()).hexdigest(),
+            "bytes": len(raw), "sha256": digest}, identity[:2]
+
+
+def endpoint_pair(source, source_root, managed, managed_root):
+    external, external_id = endpoint_record(source, source_root)
+    original, managed_id = endpoint_record(managed, managed_root)
+    need(external_id != managed_id and external["sha256"] == original["sha256"]
+         and external["bytes"] == original["bytes"], "QUALITY_ENDPOINT_PAIR")
+    return {"external": external, "managed": original}
+
+
+def endpoint_host_scope():
+    need(os.name == "nt" and os.environ.get("GITHUB_ACTIONS") == "true" and
+         os.environ.get("GITHUB_RUN_ATTEMPT") == "1" and
+         os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
+         os.environ.get("GITHUB_REPOSITORY") == "Sonkhe-Shongwe/PilotODIN" and
+         os.environ.get("GITHUB_REF") == "refs/heads/qa/standing-hosted-engineering",
+         "QUALITY_ENDPOINT_HOST_SCOPE")
+
+
+def synthetic_source_bytes():
+    rows = ["OrderID,Segment,Amount,ReviewGroup"]
+    for i in range(24):
+        seg = " North " if i == 2 else ("North" if i % 2 == 0 else "South")
+        group = "" if i == 4 else ("Green" if i % 2 == 0 else "Blue")
+        rows.append(f"C{i+1:04d},{seg},{(i+1)*7},{group}")
+    return ("\n".join(rows) + "\n").encode()
+
+
+def checked_approval_receipts(rows):
+    """Independently corroborate each persisted receipt's identity and payload digest.
+
+    A matching digest is consistency evidence, not an authenticated audit log.
+    The backend stores the SHA-256 of the exact UTF-8 payload_json bytes.
+    """
+    seen = set()
+    evidence = []
+    for proposal_id, version, digest, encoded, consumed in rows:
+        need(isinstance(proposal_id, str) and re.fullmatch(r"[a-f0-9]{48}", proposal_id)
+             and proposal_id not in seen, "QUALITY_APPROVAL_ID")
+        seen.add(proposal_id)
+        need(isinstance(encoded, str) and isinstance(digest, str)
+             and re.fullmatch(r"[a-f0-9]{64}", digest)
+             and hashlib.sha256(encoded.encode("utf-8")).hexdigest() == digest,
+             "QUALITY_APPROVAL_HASH")
+        payload = json.loads(encoded)
+        need(isinstance(payload, dict) and payload.get("expected_version") == version
+             and isinstance(payload.get("review_binding"), str)
+             and re.fullmatch(r"[a-f0-9]{64}", payload["review_binding"]),
+             "QUALITY_APPROVAL_BINDING")
+        evidence.append((version, payload, consumed))
+    return evidence
+
+
+def endpoint_capture(mode, scratch):
+    endpoint_host_scope()
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding",
+         "QUALITY_SCRATCH_SCOPE")
+    owned(scratch, runner)
+    source = owned(scratch / "rapid_synthetic_revenue.csv", scratch)
+    expected = synthetic_source_bytes()
+    external, _ = endpoint_record(source, scratch)
+    need(external["bytes"] == len(expected) and external["sha256"] == hashlib.sha256(expected).hexdigest(),
+         "QUALITY_SOURCE_BYTES")
+    if mode == "--endpoint-source":
+        return {"external": external}
+    local = Path(os.environ["LOCALAPPDATA"])
+    need(local.is_absolute() and local.resolve(strict=True) == local, "QUALITY_LOCAL_ROOT")
+    profile = owned(local / "com.pilotodin.studio", local)
+    db = owned(profile / "data" / "pilotodin.sqlite3", profile)
+    need(db.is_file() and db.stat().st_size <= 32 * 1024 * 1024, "QUALITY_DATABASE_BOUND")
+    con = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
+    try:
+        con.execute("PRAGMA query_only=ON")
+        con.execute("BEGIN")
+        rows = con.execute("SELECT filename,dataset_path FROM projects").fetchall()
+        need(len(rows) == 1 and rows[0][0] == source.name, "QUALITY_PROJECT_IDENTITY")
+        managed = owned(Path(rows[0][1]), profile)
+        need(managed.parent == db.parent / "datasets" and
+             re.fullmatch(r"[a-f0-9]{32}\.csv", managed.name) is not None,
+             "QUALITY_ORIGINAL_SCOPE")
+        pair = endpoint_pair(source, scratch, managed, profile)
+        need(pair["external"] == external, "QUALITY_ENDPOINT_PATH_DRIFT")
+        if mode != "--endpoint-pair":
+            pid_rows = con.execute("SELECT id FROM projects").fetchall()
+            need(len(pid_rows) == 1 and re.fullmatch(r"[a-f0-9]{32}", pid_rows[0][0]), "QUALITY_PROJECT_ID")
+            pid = pid_rows[0][0]
+            version = 1 if mode == "--endpoint-v1" else 0
+            need(con.execute("SELECT original_sha256,current_version FROM quality_state WHERE project_id=?", (pid,)).fetchall()
+                 == [(external["sha256"],version)], "QUALITY_CURRENT_VERSION")
+            receipts = con.execute("SELECT proposal_id,expected_version,proposal_hash,payload_json,consumed_at FROM quality_approval_receipts WHERE project_id=?", (pid,)).fetchall()
+            checked = checked_approval_receipts(receipts)
+            evidence = sorted((v,payload["operation"],bool(consumed)) for v,payload,consumed in checked)
+            expected = {"--endpoint-v0":[], "--endpoint-v0-cancel":[(0,"autopilot",False)],
+                        "--endpoint-v0-review":[(0,"autopilot",False)]*2,
+                        "--endpoint-v1":[(0,"autopilot",False),(0,"autopilot",True)]}
+            need(evidence == expected[mode], "QUALITY_RECEIPTS")
+            for _, payload, _ in checked:
+                steps = payload["steps"]
+                need(payload["project_id"] == pid and payload["expected_version"] == 0
+                     and len(steps) == 1 and steps[0]["affected_rows"] == 1
+                     and steps[0]["proposal"]["kind"] == "trim_whitespace"
+                     and steps[0]["proposal"]["column"] == "Segment", "QUALITY_EXACT_APPROVAL_SCOPE")
+
+            actions = con.execute("SELECT id,kind,column_name,source,affected_rows FROM quality_actions WHERE project_id=?", (pid,)).fetchall()
+            history = [(v,event,json.loads(ops)) for v,event,ops in con.execute("SELECT version,event,operations_json FROM quality_versions WHERE project_id=? ORDER BY version",(pid,))]
+            if version == 1:
+                need(len(actions)==1 and actions[0][1:]==("trim_whitespace","Segment","explicit_receipt",1), "QUALITY_ACTION")
+                need(history == [(0,"original",[]),(1,"apply",[actions[0][0]])], "QUALITY_HISTORY")
+            else:
+                need(not actions and history == [(0,"original",[])], "QUALITY_HISTORY")
+            pair["quality_version"] = version
+        return pair
+    finally:
+        con.close()
+
+
+def endpoint_self_test():
+    """Actual NTFS controls in a fresh disposable root, not product acceptance."""
+    import tempfile
+    import unittest
+    endpoint_host_scope()
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    class Tests(unittest.TestCase):
+        def setUp(self):
+            self.tmp = tempfile.TemporaryDirectory(prefix="pilotodin-endpoint-", dir=runner)
+            self.addCleanup(self.tmp.cleanup)
+            self.root = Path(self.tmp.name).resolve(strict=True)
+            self.external = self.root / "external.csv"
+            self.managed = self.root / "managed.csv"
+            self.raw = b"OrderID,Amount\n1,7\n"
+            for file in (self.external, self.managed):
+                file.write_bytes(self.raw)
+        def pair(self):
+            return endpoint_pair(self.external, self.root, self.managed, self.root)
+        def test_distinct_equal_content_and_stability(self):
+            before = self.pair()
+            self.assertEqual(before, self.pair())
+            self.assertEqual(before["external"]["sha256"], before["managed"]["sha256"])
+            self.assertNotEqual(before["external"]["endpoint_sha256"],
+                                before["managed"]["endpoint_sha256"])
+        def test_content_mutation_refused(self):
+            self.managed.write_bytes(b"OrderID,Amount\n1,8\n")
+            with self.assertRaisesRegex(RuntimeError, "QUALITY_ENDPOINT_PAIR"):
+                self.pair()
+        def test_same_bytes_replacement_detected(self):
+            before = self.pair()
+            replacement = self.root / "replacement.csv"
+            replacement.write_bytes(self.raw)
+            os.replace(replacement, self.managed)
+            after = self.pair()
+            self.assertNotEqual(before["managed"]["endpoint_sha256"],
+                                after["managed"]["endpoint_sha256"])
+            self.assertEqual(before["managed"]["sha256"], after["managed"]["sha256"])
+        def test_hardlink_refused(self):
+            os.link(self.external, self.root / "alias.csv")
+            with self.assertRaisesRegex(RuntimeError, "QUALITY_ENDPOINT_IDENTITY"):
+                self.pair()
+        def test_same_endpoint_refused(self):
+            with self.assertRaisesRegex(RuntimeError, "QUALITY_ENDPOINT_PAIR"):
+                endpoint_pair(self.external, self.root, self.external, self.root)
+        def test_empty_and_out_of_scope_refused(self):
+            self.managed.write_bytes(b"")
+            with self.assertRaisesRegex(RuntimeError, "QUALITY_ENDPOINT_BOUND"):
+                self.pair()
+            other = self.root / "other"
+            other.mkdir()
+            with self.assertRaisesRegex(RuntimeError, "QUALITY_PATH_SCOPE"):
+                endpoint_record(self.external, other)
+        def test_timestamp_change_detected(self):
+            before = self.pair()
+            info = self.managed.stat()
+            os.utime(self.managed, ns=(info.st_atime_ns, info.st_mtime_ns - 2000000000))
+            self.assertNotEqual(before["managed"]["endpoint_sha256"],
+                                self.pair()["managed"]["endpoint_sha256"])
+    result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))
+    need(result.wasSuccessful() and result.testsRun == 7, "QUALITY_ENDPOINT_SELF_TEST")
+    print("PDP_INDEPENDENT_ENDPOINT_METHOD_FIXTURES_PASS 7", flush=True)
+
+
 def decoded_xlsx(raw):
     """Independent bounded OOXML read, not the product's writer."""
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -105,29 +308,18 @@ def main():
     scratch = Path(sys.argv[1])
     need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding", "QUALITY_SCRATCH_SCOPE")
     owned(scratch, runner)
-    profile = owned(scratch / "app-profile", scratch)
+    # Exact production-profile app-local directory; the hosted fixture requires
+    # it to be absent before launch. No other profile is searched.
+    local = Path(os.environ["LOCALAPPDATA"])
+    need(local.is_absolute() and local.resolve(strict=True) == local, "QUALITY_LOCAL_ROOT")
+    profile = owned(local / "com.pilotodin.studio", local)
     source = owned(scratch / "rapid_synthetic_revenue.csv", scratch)
     need(source.is_file() and source.stat().st_size <= 65536, "QUALITY_SOURCE_SCOPE")
     raw = source.read_bytes()
-    rows = ["OrderID,Segment,Amount,ReviewGroup"]
-    for i in range(24):
-        seg = " North " if i == 2 else ("North" if i % 2 == 0 else "South")
-        group = "" if i == 4 else ("Green" if i % 2 == 0 else "Blue")
-        rows.append(f"C{i+1:04d},{seg},{(i+1)*7},{group}")
-    need(raw == ("\n".join(rows) + "\n").encode(), "QUALITY_SOURCE_BYTES")
+    need(raw == synthetic_source_bytes(), "QUALITY_SOURCE_BYTES")
     digest = hashlib.sha256(raw).hexdigest()
-    dbs = []
-    # Only traverse the shallow application profile, not the browser cache.
-    for here, dirs, files in os.walk(profile, followlinks=False):
-        p = Path(here)
-        owned(p, profile)
-        dirs[:] = [d for d in dirs if d != "webview" and len(p.relative_to(profile).parts) < 5]
-        for name in dirs:
-            owned(p / name, profile)
-        if "pilotodin.sqlite3" in files:
-            dbs.append(owned(p / "pilotodin.sqlite3", profile))
-    need(len(dbs) == 1 and dbs[0].parent.name == "data", "QUALITY_DATABASE_IDENTITY")
-    db = dbs[0]
+    db = owned(profile / "data" / "pilotodin.sqlite3", profile)
+    need(db.is_file(), "QUALITY_DATABASE_IDENTITY")
     need(db.stat().st_size <= 32 * 1024 * 1024, "QUALITY_DATABASE_BOUND")
     con = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
     try:
@@ -149,11 +341,14 @@ def main():
         history = con.execute("SELECT version,event,operations_json FROM quality_versions WHERE project_id=? ORDER BY version", (pid,)).fetchall()
         actual = [(v, event, json.loads(ops)) for v,event,ops in history]
         need(actual == [(0,"original",[]),(1,"apply",[action]),(2,"undo",[]),(3,"restore",[action])], "QUALITY_HISTORY")
-        receipts = con.execute("SELECT expected_version,payload_json,consumed_at FROM quality_approval_receipts WHERE project_id=?", (pid,)).fetchall()
-        evidence = sorted((v,json.loads(payload)["operation"],bool(consumed)) for v,payload,consumed in receipts)
+        receipts = con.execute("SELECT proposal_id,expected_version,proposal_hash,payload_json,consumed_at FROM quality_approval_receipts WHERE project_id=?", (pid,)).fetchall()
+        checked = checked_approval_receipts(receipts)
+        need(all(payload.get("project_id") == pid for _,payload,_ in checked), "QUALITY_APPROVAL_BINDING")
+        evidence = sorted((v,payload["operation"],bool(consumed)) for v,payload,consumed in checked)
         need(evidence == [(0,"autopilot",False),(0,"autopilot",True),(1,"undo",True),(2,"restore",True)], "QUALITY_RECEIPTS")
+        endpoints=endpoint_pair(source,scratch,original,profile)
         exports=verify_exports(con,pid,Path(sys.argv[2]),list(csv.reader(io.StringIO(raw.decode("utf-8"),newline=""))),db)
-        print(json.dumps({"version":3,"versions":4,"consumed":3,"cancelled":1,"sha256":digest,"exports":exports,
+        print(json.dumps({"version":3,"versions":4,"consumed":3,"cancelled":1,"sha256":digest,"exports":exports,"endpoints":endpoints,
                           "history_sha256":hashlib.sha256(json.dumps(actual,separators=(",",":")).encode()).hexdigest()},
                          sort_keys=True))
     finally:
@@ -161,7 +356,12 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if sys.argv[1:] == ["--endpoint-self-test"]:
+            endpoint_self_test()
+        elif len(sys.argv) == 3 and sys.argv[1] in ("--endpoint-source", "--endpoint-pair", "--endpoint-v0", "--endpoint-v0-cancel", "--endpoint-v0-review", "--endpoint-v1"):
+            print(json.dumps(endpoint_capture(sys.argv[1],Path(sys.argv[2])),sort_keys=True))
+        else:
+            main()
     except Exception as exc:
         print("RAPID_SMOKE_QUALITY_AUDIT_STOP " + (str(exc) if re.fullmatch(r"QUALITY_[A-Z_]+",str(exc)) else type(exc).__name__),file=sys.stderr)
         sys.exit(1)

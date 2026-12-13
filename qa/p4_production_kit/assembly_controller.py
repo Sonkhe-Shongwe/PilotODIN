@@ -10,6 +10,11 @@ from assembly_handoff import checked_output, identity, require, verify_engine, v
 OP = 'P4-D1-STATIC-ASSEMBLY-01'
 BASELINE = '88d5f01c278aac7267b8e5b4e8b918787c7c9cbe'
 PROJECTION = {
+    "frontend/src-tauri/src/resource_integration_fixture.rs": ["c110c60638ec34eae3d18df102c0d6ff067a4ff7", "cda092efd246dc90a9771d6d86a96aa41ee154f3"],
+    "frontend/src-tauri/src/dataset_file.rs": ["daacb767113b1406580256864710ef7bb44a68d9", "2f43a6eb6660daee8e17dca5ae2ecc4c09faaef5"],
+    "frontend/src-tauri/src/desktop_profile.rs": ["6d91128503dc05cf34d2b2be6ba5b30a09b81a2d", "31c5c6639ce69d5527d954d67f64acbc63c8fd1a"],
+    "frontend/src-tauri/src/publication_boundary.rs": [None, "873f081e0622e8bdae08076134473e6c34fd9219"],
+    "frontend/src-tauri/src/report_file.rs": ["e9086f05df3f572ce0d27f7fcccc19ee2c5833d9", "af597da443c51fe502a481fb842accd1ebcd012a"],
     "desktop/verify_inference_assets.py": [
         "ca74928616b07bd3e603713983b8f6a666536333",
         "0d69a8da989f720e845aa7c4dfcbdcb234d87988"
@@ -26,13 +31,17 @@ PROJECTION = {
         "0dcf6b0650efb2da8c94e55653df5134980f2f10",
         "d2d75c7c55ebe3fed386c46ba3d7e298acd5c052"
     ],
+    "frontend/src/App.tsx": [
+        "e8327b7329608a65ef31b3afbfddcda8d31bb480",
+        "a9798e3d54e28faff486b8063978960f55736c83"
+    ],
     "frontend/src/main.tsx": [
         "2586c24eaadf028d09978c4f98779bea31f448e6",
         "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "a174efdbc6ef25f43550e1525d683262a983eab6"
+        "311b88db988d7626367815da472a6e358f47f534"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -40,7 +49,7 @@ PROJECTION = {
     ],
     "frontend/src-tauri/src/lib.rs": [
         "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
-        "eae69071d3fcd392206c46be117394150f811cc4"
+        "bbe1ef2d603ef74cb597a2d5885ed6359ed7d115"
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
@@ -53,13 +62,17 @@ PROJECTION = {
 }
 # Same exact frontend source used by the full production-profile assembly.
 ANALYTICS_FRONTEND_PROJECTION = {
+    "frontend/src/App.tsx": [
+        "e8327b7329608a65ef31b3afbfddcda8d31bb480",
+        "a9798e3d54e28faff486b8063978960f55736c83"
+    ],
     "frontend/src/main.tsx": [
         "2586c24eaadf028d09978c4f98779bea31f448e6",
         "b3e3bc3cadbaee00a8389bb71e1baf5becd8b3eb"
     ],
     "frontend/src/UnifiedShell.tsx": [
         "73766da6f829e8242b3299e9b4d21ea98d212881",
-        "a174efdbc6ef25f43550e1525d683262a983eab6"
+        "311b88db988d7626367815da472a6e358f47f534"
     ],
     "frontend/src/nativeCloseConsent.ts": [
         "a7b067d7251f8452d9ac3c29f54247c5ed41efe2",
@@ -67,7 +80,7 @@ ANALYTICS_FRONTEND_PROJECTION = {
     ],
     "frontend/src-tauri/src/lib.rs": [
         "fbb3763dbcb74b39e1f8a066d41df4c5f3650c5d",
-        "eae69071d3fcd392206c46be117394150f811cc4"
+        "bbe1ef2d603ef74cb597a2d5885ed6359ed7d115"
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
@@ -206,15 +219,37 @@ with (work/'assembly-component-receipt.json').open('x',encoding='utf-8') as f:
 """
 
 
+def component_adapter(name, locked_openmp=False):
+    require(type(locked_openmp) is bool, "LOCKED_ASSEMBLY_SCOPE")
+    if not locked_openmp or name != "engine":
+        return PYTHON_ADAPTER
+    original = "module.build_for_assembly()"
+    require(PYTHON_ADAPTER.count(original) == 1, "LOCKED_ASSEMBLY_ADAPTER")
+    return PYTHON_ADAPTER.replace(original,
+        "module.build_for_assembly(private_system_runtime=True, private_locked_openmp=True)", 1)
+
+
+def private_compile_environment(environment, uninstrumented=False):
+    require(type(uninstrumented) is bool, "UNINSTRUMENTED_SCOPE")
+    require(not any(k.upper() == "PILOTODIN_RAPID_PROFILE_WITNESS" for k in environment),
+            "WITNESS_ENV_PREEXISTING")
+    result = dict(environment)
+    if not uninstrumented:
+        result["PILOTODIN_RAPID_PROFILE_WITNESS"] = "synthetic-operation-63"
+    return result
+
+
 class ComponentRunner:
-    def __init__(self, candidate, runner, python, pwsh, run):
+    def __init__(self, candidate, runner, python, pwsh, run, *, locked_openmp=False):
+        require(type(locked_openmp) is bool, 'LOCKED_ASSEMBLY_SCOPE')
+        self.locked_openmp = locked_openmp
         self.candidate, self.runner = Path(candidate), Path(runner)
         self.python, self.pwsh, self.run = python, pwsh, run
 
     def python_component(self, name, folder, module, seconds):
         root = self.runner / (OP + '-' + name)
         path = directory(self.candidate, folder)
-        self.run([self.python, '-I', '-B', '-c', PYTHON_ADAPTER, path, module, root],
+        self.run([self.python, '-I', '-B', '-c', component_adapter(name, self.locked_openmp), path, module, root],
                  cwd=self.candidate, seconds=seconds, native=True)
         return read_receipt(root, 'assembly-component-receipt.json')
 
@@ -223,6 +258,14 @@ class ComponentRunner:
 
     def frontend(self):
         return self.python_component('frontend', 'qa/p4_production_kit', 'assembly_frontend', 1020)
+
+    def runtime_admission(self):
+        # The same exact host/image guards run again in the normal runtime build.
+        script = checked_output(self.candidate, 'qa/p4_production_kit/assembly_runtime.ps1')
+        output = self.run([self.pwsh, '-NoProfile', '-NonInteractive', '-File', script, '-AdmissionOnly'],
+                          cwd=self.candidate, seconds=120)
+        require(sum(line.startswith('M01_HOST_ADMISSION_PASS ') for line in output.splitlines()) == 1,
+                'RUNTIME_ADMISSION_RECEIPT_MISSING')
 
     def runtime(self):
         script = checked_output(self.candidate, 'qa/p4_production_kit/assembly_runtime.ps1')
@@ -246,8 +289,9 @@ def assemble(runner, candidate, binding):
     binding.preflight(candidate, roots)
     # Model/notice and shell feasibility are admitted before expensive builds.
     binding.admit_inputs()
-    engine = verify_engine(roots['engine'], binding.engine())
+    # Verify the changed React/TypeScript witness before the expensive engine build.
     front = verify_frontend(roots['frontend'], binding.frontend())
+    engine = verify_engine(roots['engine'], binding.engine())
     runtime = runtime_output(roots['runtime'], binding.runtime())
     product = directory(roots['engine'], 'product')
     binding.verify_source(product, BASELINE)

@@ -38,7 +38,12 @@ def builder_metadata(z,name,version):
     md=BytesParser().parsebytes(z.read(matches[0]))
     need(md.get("Name","").lower().replace("_","-")==name and md.get("Version")==version,"BUILDER_METADATA")
     return md
-def build_for_assembly():
+def build_for_assembly(*, private_system_runtime=False, private_locked_openmp=False, pdf_request=None):
+    need(pdf_request is None or (type(pdf_request) is dict and not private_system_runtime and not private_locked_openmp), 'PDF_SOURCE_SCOPE')
+    need(type(private_system_runtime) is bool, 'PRIVATE_RUNTIME_SCOPE')
+    need(private_locked_openmp is False or
+         (private_locked_openmp is True and private_system_runtime is True),
+         'LOCKED_OPENMP_PRIVATE_ONLY')
     need(os.name=="nt" and os.environ.get("GITHUB_ACTIONS")=="true" and
          os.environ.get("GITHUB_REPOSITORY")=="Sonkhe-Shongwe/PilotODIN" and
          os.environ.get("GITHUB_REF")=="refs/heads/qa/standing-hosted-engineering" and
@@ -93,6 +98,57 @@ def build_for_assembly():
     try:
         archives=work/"archives"
         archives.mkdir()
+        early_openmp = None
+        if private_locked_openmp:
+            # Check the exact applicable member before the remaining acquisitions.
+            kit_root = ROOT.parents[1] / "p4_production_kit"
+            plan = json.loads((kit_root / "python_inputs.PROPOSED.json").read_text(encoding="utf-8"))
+            rows = [r for r in plan["rows"] if r["name"] == "scikit-learn"]
+            need(len(rows) == 1, "OPENMP_WHEEL_ROW")
+            row = rows[0]
+            need(row["filename"] == "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl"
+                 and row["sha256"] == "220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412"
+                 and row["bytes"] == 8329877, "OPENMP_WHEEL_PIN")
+            early_openmp = archives / row["filename"]
+            get(row["url"], early_openmp, row["bytes"], row["sha256"])
+            member = "sklearn/.libs/vcomp140.dll"
+            notice = "scikit_learn-1.9.1.dist-info/licenses/COPYING"
+            with zipfile.ZipFile(early_openmp) as z:
+                need(z.namelist().count(member) == z.namelist().count(notice) == 1,
+                     "OPENMP_ARCHIVE_MEMBERS")
+                need(z.getinfo(member).file_size == 212920 and z.getinfo(notice).file_size == 2629,
+                     "OPENMP_MEMBER_BOUNDS")
+                body, terms = z.read(member), z.read(notice)
+                need(hashlib.sha256(body).hexdigest() == "95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"
+                     and hashlib.sha256(terms).hexdigest() == "014b1b1ad74cf00997f7081a1635c3c203cd70c08f39c13d9a39347fcd464979",
+                     "OPENMP_MEMBER_NOTICE_PIN")
+            # Only this exact member in owned, same-job private scratch.
+            selected = work / "openmp-preflight" / "vcomp140.dll"
+            selected.parent.mkdir()
+            with selected.open("xb") as stream:
+                stream.write(body)
+            probe = run([sys.executable, "-I", "-B", "-c",
+                         "import ctypes,json,runpy,sys;from pathlib import Path;"
+                         "p=Path(sys.argv[1]);m=runpy.run_path(sys.argv[2]);ident=m['identity'](p);"
+                         "dll=ctypes.WinDLL(str(p),winmode=0x1100);"
+                         "k=ctypes.WinDLL('kernel32',winmode=0x800,use_last_error=True);"
+                         "k.GetModuleFileNameW.argtypes=(ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_uint);"
+                         "k.GetModuleFileNameW.restype=ctypes.c_uint;"
+                         "b=ctypes.create_unicode_buffer(32768);n=k.GetModuleFileNameW(dll._handle,b,len(b));"
+                         "m['require'](0<n<len(b) and Path(b.value).resolve(strict=True)==p,'OPENMP_MAPPED_IDENTITY');"
+                         "dll.omp_get_max_threads.restype=ctypes.c_int;"
+                         "dll.omp_get_num_procs.restype=ctypes.c_int;"
+                         "threads=dll.omp_get_max_threads();procs=dll.omp_get_num_procs();"
+                         "m['require'](threads>0 and procs>0,'OPENMP_QUERY');"
+                         "k.FreeLibrary.argtypes=(ctypes.c_void_p,);k.FreeLibrary.restype=ctypes.c_int;"
+                         "m['require'](bool(k.FreeLibrary(dll._handle)),'OPENMP_HANDLE_RELEASE');"
+                         "print(json.dumps({'identity':ident,'mapped_exact':True,'queries_positive':True,'handle_released':True,'redistribution_admitted':False}),flush=True)",
+                         selected, kit_root / "engine_openmp_selection.py"], seconds=60)
+            observed = json.loads(probe)
+            need(observed == {"identity":{"bytes":212920,"sha256":"95d4ce4a6802d1e18b5e0e1722cc30ea72ca7e033f83828f05c0b7b993fe7cbf"},
+                              "mapped_exact":True,"queries_positive":True,"handle_released":True,"redistribution_admitted":False},
+                 "OPENMP_PRIVATE_LOADER_RECEIPT")
+            emit("ENGINE_OPENMP_PRIVATE_PREFLIGHT", observed)
         for name,version,file,size,digest,url in ROWS:
             wheel=archives/file
             get(url,wheel,size,digest)
@@ -121,7 +177,10 @@ def build_for_assembly():
         builder_names={row[2] for row in ROWS}
         for row in plan["rows"]:
             file=archives/row["filename"]
-            if row["filename"] not in builder_names:
+            if early_openmp is not None and file == early_openmp:
+                need(file.is_file() and file.stat().st_size == row["bytes"] and sha(file) == row["sha256"],
+                     "OPENMP_ARCHIVE_RECHECK")
+            elif row["filename"] not in builder_names:
                 get(row["url"],file,row["bytes"],row["sha256"])
         evidence=json.loads((ROOT.parents[1]/'p4_production_kit'/'publisher_integrity.RECONCILED.json').read_text(encoding='utf-8'))
         inspector=RetainedInspection(plan,evidence)
@@ -130,6 +189,9 @@ def build_for_assembly():
         for receipt in publisher_receipts:
             emit("PUBLISHER_ROW",receipt)
         emit("PUBLISHER_PREFLIGHT",{"graph":graph,"count":len(publisher_receipts),"bytes":plan["publisher_bytes"],"expanded":inspector.expanded,"notice_bytes":inspector.notices})
+        if pdf_request is not None:
+            from pdf_source_witness import prepare
+            test_rows=prepare(pdf_request, ROOT.parents[2], plan, archives, get)
         product=work/"product"
         checkout("Sonkhe-Shongwe/PilotODIN","88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",product)
         need(run([git,"rev-parse","HEAD^{tree}"],product).strip()=="9c03adee1c02622a8693f59f9742c22b8b9bacee","PRODUCT_TREE")
@@ -140,6 +202,25 @@ def build_for_assembly():
         original.write_bytes(corrected.read_bytes())
         need(blob(original)=="7e7b431af7f8d6e40e64c935bc44a9ecb95b997c","DATASET_CORRECTION_PROJECTION")
         emit("ENGINE_SOURCE_CORRECTION",{"path":rel,"blob":blob(original)})
+        if private_system_runtime:
+            rel="backend/analytics.py"
+            original=product/rel
+            corrected=ROOT.parents[2]/rel
+            need(blob(original)=="5f06cfff46dc03b8fded76c883ca776e91c550bb" and blob(corrected)=="c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea","ANALYTICS_CORRECTION_PIN")
+            original.write_bytes(corrected.read_bytes())
+            need(blob(original)=="c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea","ANALYTICS_CORRECTION_PROJECTION")
+            emit("ENGINE_SOURCE_CORRECTION",{"path":rel,"blob":blob(original)})
+        if private_system_runtime:
+            for rel,before,after in (
+                ("backend/report_charts.py","766f18caa5f154648cede680752336c9116fdf54","5b5ec3e4feea71f1d7cd9aaf3f1d265098daaef8"),
+                ("backend/reports.py","54395f3bc9beb240551bb5c7c68678affaa8a64d","98174675a718ea2c22d4ea853ab0cac9490baa20"),
+            ):
+                original=product/rel
+                corrected=ROOT.parents[2]/rel
+                need(blob(original)==before and blob(corrected)==after,"PDF_REPORT_SOURCE_PIN")
+                original.write_bytes(corrected.read_bytes())
+                need(blob(original)==after,"PDF_REPORT_SOURCE_PROJECTION")
+                emit("ENGINE_SOURCE_CORRECTION",{"path":rel,"blob":blob(original)})
         source,registry=work/"pillow",work/"vcpkg"
         checkout("python-pillow/Pillow","35a4496add72b26df649238d84a5be55a0b264ef",source)
         checkout("microsoft/vcpkg","ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",registry)
@@ -184,20 +265,36 @@ def build_for_assembly():
             if line.startswith("PILLOW_"):
                 print(line,flush=True)
         need("PILLOW_INSPECTION_PASS" in probe,"INSPECTION_PASS")
+        if pdf_request is not None:
+            from pdf_source_witness import finish
+            temp=work/"pdf-test-temp"
+            temp.mkdir()
+            env.update(TEMP=str(temp),TMP=str(temp))
+            _, actual_graph, actual_pillow=python_kit.complete(plan,publisher_records,wheel.parent,b,probe)
+            result=finish(ROOT.parents[2],work,archives,wheel,actual_pillow,test_rows,sys.executable,run)
+            emit("PDF_SOURCE_RESULT",{"graph":actual_graph,"pillow":actual_pillow,"result":result,"redistribution":False,"independent_full_descendant_settlement":"NOT_ESTABLISHED"})
+            return work,result
         temp=work/"engine-temp"
         temp.mkdir()
         env.update(TEMP=str(temp),TMP=str(temp),PYINSTALLER_CONFIG_DIR=str(work/"pyinstaller-cache"))
-        result=engine_handoff.consume(plan,publisher_records,b,probe,python_kit,product,work/"engine",archives,wheel.parent,sys.executable,run)
+        result=engine_handoff.consume(plan,publisher_records,b,probe,python_kit,product,work/"engine",archives,wheel.parent,sys.executable,run,private_system_runtime=private_system_runtime,private_locked_openmp=private_locked_openmp)
         emit("ENGINE_BUILD",result)
         exe=work/"engine"/"dist"/"pilotodin-engine.exe"
         engine_python=work/"engine"/"venv"/"Scripts"/"python.exe"
         pe_probe=run([engine_python,"-I","-B","-c","import pefile,sys; p=pefile.PE(sys.argv[1],fast_load=True); assert p.FILE_HEADER.Machine==0x8664; p.close(); print('ENGINE_PE_X64_PASS')",exe],seconds=60)
         need("ENGINE_PE_X64_PASS" in pe_probe.splitlines(),"ENGINE_PE_MACHINE")
         smoke_receipt=work/"engine-smoke.json"
-        smoke=run([engine_python,"-I","-B",product/"desktop"/"verify_packaged_engine.py","--exe",exe,"--startup-seconds","100","--result-json",smoke_receipt],cwd=product,seconds=200)
+        smoke_script = (ROOT.parents[2] if private_system_runtime else product)/"desktop"/"verify_packaged_engine.py"
+        smoke_args = [engine_python,"-I","-B",smoke_script,"--exe",exe,"--startup-seconds","100","--result-json",smoke_receipt]
+        if private_system_runtime:
+            smoke_args += ["--private-analytics"]
+        smoke=run(smoke_args,cwd=product,seconds=220)
         need("PACKAGED ENGINE CHECK PASSED:" in smoke,"ENGINE_SMOKE_MARKER")
         observed=json.loads(smoke_receipt.read_text(encoding="utf-8"))
-        need(observed=={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True},"ENGINE_SMOKE_RESULT")
+        expected_smoke={"passed":True,"auth_required":True,"wrong_origin_rejected":True,"user_storage_isolated":True,"model_started":False,"owner_disconnect_stops_engine":True}
+        if private_system_runtime:
+            expected_smoke["analytics_fixture"]={"rows":6,"columns":3,"pearson":1.0,"spearman":1.0,"missing_cells":0,"training":False}
+        need(observed==expected_smoke,"ENGINE_SMOKE_RESULT")
         emit("ENGINE_SMOKE",observed)
         # Keep the exact current-job executable, lock and receipts for the
         # downstream assembly consumer. The outer controller owns settlement.

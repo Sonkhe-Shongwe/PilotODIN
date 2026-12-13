@@ -12,6 +12,7 @@ from diagnostic_capture import extract, MAX_INPUT
 PORT_FILE_CAP = 256 * 1024
 PORT_NAME = re.compile(r'[a-z0-9][a-z0-9-]{0,79}\Z')
 LOG_NAME = re.compile(r'(?:config|configure|build|install|patch|extract|stdout|stderr|cmake|meson)[a-zA-Z0-9_.-]{0,150}\.log\Z', re.I)
+SMOKE_MARKER = re.compile(r'^RAPID_SMOKE_STAGE (?:READINESS|WRONG_TOKEN|AUTH_HEALTH|WRONG_ORIGIN|PROJECT_LIST|STORAGE|CSV_IMPORT|OVERVIEW|PEARSON|SPEARMAN|OWNER_DISCONNECT|LISTENER_STOP|CLEANUP) (?:START|PASS|FAIL) \d{1,8} (?:NONE|TIMEOUT|HTTP_ERROR|OS_ERROR|CONTRACT|OTHER)$')
 NATIVE_MARKER = re.compile(r'^PILLOW_NATIVE_STEP (vcpkg|wheel|repair) (START|PASS|TIMEOUT|EXIT -?\d{1,10})$')
 
 
@@ -122,6 +123,12 @@ def run_command(work, argv, cwd, env, seconds, command_id, emit, native=False):
         if child.returncode != 0 and reason is None:
             reason = 'COMMAND_FAILED'
         emit('COMMAND', {'command_id':command_id,'exe':Path(args[0]).name,'exit':child.returncode,'elapsed_ms':int((time.monotonic()-started)*1000),'log_sha256':hashlib.sha256(raw).hexdigest() if complete else None,'bytes':size,'reason':reason,'descendants':'NOT_INDEPENDENTLY_VERIFIED'})
+        stage_lines = [line for line in raw.decode('utf-8', 'replace').splitlines()
+                       if SMOKE_MARKER.fullmatch(line)]
+        if len(stage_lines) > 26:
+            raise ValueError('SMOKE_STAGE_BOUND')
+        for line in stage_lines:
+            print(line, flush=True)
         if reason is not None:
             summary = describe(raw,complete,size)
             emit('DIAGNOSTIC', {'command_id':command_id,**summary})
