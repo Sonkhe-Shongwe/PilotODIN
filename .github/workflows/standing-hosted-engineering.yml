@@ -1,4 +1,4 @@
-name: RAPID native assembly stages 01
+name: RAPID QA input identity 01
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'fc68c3ff7aa1120f8f711fbc0672867bef4ceb95' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'be1595bab74d46f5851b09696e343287a130d8f9' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify native assembly stage binding' }}
+          github.event.head_commit.message == 'ci(rapid): verify QA completion input identity' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -36,22 +36,22 @@ jobs:
           python3 --version
           cc --version | head -n 1
           python3 -c 'import sys,hashlib; assert sys.version_info >= (3,11) and hasattr(hashlib,"file_digest")'
-          root="$RUNNER_TEMP/P4-RAPID-NATIVE-STAGES-01-source"
+          root="$RUNNER_TEMP/P4-RAPID-QA-INPUT-01-source"
           test ! -e "$root"
           mkdir "$root"
           git -C "$root" init --quiet
-          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git ff72922c885d24c00706f14f0fe91df6dc9f6ef0
+          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 3b070ce150150cd0a1fde30b279b138bd0e313f4
           git -C "$root" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          test "$(git -C "$root" rev-parse HEAD)" = ff72922c885d24c00706f14f0fe91df6dc9f6ef0
+          test "$(git -C "$root" rev-parse HEAD)" = 3b070ce150150cd0a1fde30b279b138bd0e313f4
           cd "$root"
-          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = 232f7ae12954a14f45f1d17c28c4ac356bf052b0
+          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = 4ab0528ded37d8055729a48ff0db2ed932584375
           test "$(git hash-object --no-filters -- tools/rapid_recovery_channel.mjs)" = c2b7864b2e76564e92786a74ce2608ff3c138f8c
           test "$(git hash-object --no-filters -- tools/rapid_assembly_recovery.mjs)" = d0fd3c965b7648f2313a186b8b9c0416ac44c6bf
           test "$(git hash-object --no-filters -- tools/rapid_assembly_checkpoint.py)" = 547dca1599aec87da4415b451347d19e23316c66
           test "$(git hash-object --no-filters -- tools/rapid_native_checkpoint.py)" = d70dcd6e8668283379d521b1f2b329524fc41954
           test "$(git hash-object --no-filters -- tools/rapid_component_capture.py)" = 64e36a82ed37f987fce630bd52155782bc4e1802
           test "$(git hash-object --no-filters -- tools/rapid_component_inputs.py)" = 8263ee88ab224e644890d7f477a387fc8276674f
-          test "$(git hash-object --no-filters -- tools/test_rapid_recovery.mjs)" = b84a904f276cc2ef2ede391c4a22a7305fbde1c9
+          test "$(git hash-object --no-filters -- tools/test_rapid_recovery.mjs)" = dbca7668b1576115d6e5c6a1866bd5d939248b22
           test "$(git hash-object --no-filters -- tools/test_rapid_recovery_channel.mjs)" = b6e470035a67a804ac577960c595497794d7ffeb
           test "$(git hash-object --no-filters -- tools/test_rapid_assembly_recovery.mjs)" = f467bde5e34857236eebfffa6537f79d1c5890fe
           test "$(git hash-object --no-filters -- tools/test_rapid_native_resume_plan.mjs)" = 008f161df8961fc6c33bbfa4dfe86d71e88c0346
