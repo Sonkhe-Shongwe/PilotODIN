@@ -1,17 +1,27 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-WEBVIEW-FRAGMENTATION-01",
-  "scope": "Four synthetic static WebView2 windows, actual five separate DOM text nodes vs one composed node, exact same observer, wrong/mixed refusal controls; no product build or launch, transfer/cache/artifacts",
-  "source": "a41a72761db9b87ec4fd1312d65df34f22cd6d91",
+  "operation": "P4-RAPID-RECOVERY-REGRESSION-01",
+  "scope": "Exact source-only recovery regression, synthetic fixtures, managed Linux Node/Python/C compiler, no actual product build, cache, artifacts, external dependency acquisition or native execution",
+  "source": "cfe9e8c06e79ab5e78c14ae7512ab122d3947706",
+  "expected_control_parent": "d3a21a8f3e4655f6016aaaac652f855a95cee604",
   "pins": {
-    "qa/recovery-review/rapid_webview_fragmentation_probe.ps1": "ddd5535adf6618b10867c5ed0f6a434c48ebc47d",
-    "qa/recovery-review/rapid_desktop_smoke.ps1": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380"
+    "tools/rapid_recovery.mjs": "4f7c362a399f9d04e9ca103011a0b511907db022",
+    "tools/rapid_recovery_channel.mjs": "c2b7864b2e76564e92786a74ce2608ff3c138f8c",
+    "tools/rapid_assembly_recovery.mjs": "ca56441d6a1dd543465716dd7b79cfdb6f1e753f",
+    "tools/rapid_assembly_checkpoint.py": "23aa7e24d95e10a3ddc0dcb2700613eb64e2c264",
+    "tools/rapid_native_checkpoint.py": "fa819d535f67468034668a827807057869ff0a7e",
+    "tools/rapid_component_capture.py": "10cc64744ff1b13a610742421ac7debadc7687da",
+    "tools/rapid_component_inputs.py": "8c7379d27d0f534f5a363af888028731cf088534",
+    "tools/test_rapid_recovery.mjs": "b84a904f276cc2ef2ede391c4a22a7305fbde1c9",
+    "tools/test_rapid_recovery_channel.mjs": "b6e470035a67a804ac577960c595497794d7ffeb",
+    "tools/test_rapid_assembly_recovery.mjs": "f467bde5e34857236eebfffa6537f79d1c5890fe",
+    "tools/test_rapid_native_resume_plan.mjs": "997d73f32fb44761b3192940f8d57187c17d0606",
+    "tools/test_rapid_component_journal.mjs": "c5f42a2582d9022732db27d2f62f676aa255aebc",
+    "tools/test_rapid_assembly_checkpoint.py": "a002c5271442b28f485cd08b1d9d4293a9e1c50d",
+    "tools/test_rapid_native_checkpoint.py": "d084c13f1caa9fb984b1afe521139d8f060d08dc",
+    "tools/test_rapid_component_capture.py": "8a7f3802e9bfda244fb35d9c17e0f0f2f9aa936d",
+    "tools/test_rapid_component_inputs.py": "b940e6cfb0f74ea312e0bab022309fc3634b3ddd"
   },
-  "expected_control_parent": "3d2d214ef9b16d8c8e8a1cd3163c0f49049fd558",
   "permissions": {},
-  "timeout_minutes": 9,
-  "sdk": {
-    "version": "1.0.2903.40",
-    "sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74"
-  }
+  "timeout_minutes": 5
 }

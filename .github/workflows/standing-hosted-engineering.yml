@@ -1,4 +1,4 @@
-name: RAPID WebView2 profile fragmentation 01
+name: RAPID recovery source regression 01
 on:
   push:
     branches:
@@ -10,51 +10,62 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  profile:
+  recovery-regression:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '3d2d214ef9b16d8c8e8a1cd3163c0f49049fd558' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd3a21a8f3e4655f6016aaaac652f855a95cee604' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): WebView2 profile fragmentation control 01' }}
-    runs-on: windows-2022
-    timeout-minutes: 9
+          github.event.head_commit.message == 'ci(rapid): exact recovery source regression 01' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - name: Verify exact inputs and real synthetic profile observation
-        shell: pwsh
+      - name: Verify exact recovery sources and run affected regressions
+        shell: bash
         run: |
-          $ErrorActionPreference='Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'HOST_SCOPE'}
-          $git='C:\Program Files\Git\bin\git.exe'
-          if(!(Test-Path -LiteralPath $git -PathType Leaf)){throw 'MANAGED_GIT'}
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WEBVIEW-FRAGMENTATION-01-source'
-          if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
-          New-Item -ItemType Directory -Path $root | Out-Null
-          $env:GIT_CONFIG_NOSYSTEM='1'
-          $env:GIT_CONFIG_GLOBAL='NUL'
-          $env:GIT_TERMINAL_PROMPT='0'
-          $env:GIT_LFS_SKIP_SMUDGE='1'
-          if(@(Get-ChildItem Env:|Where-Object {$_.Name -like 'WEBVIEW2_*'}).Count){throw 'WEBVIEW_OVERRIDE'}
-          $os=Get-CimInstance Win32_OperatingSystem
-          if($os.BuildNumber -ne '20348'){throw 'HOST_BUILD'}
-          $lic=@(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND LicenseStatus=1" | Where-Object {$_.Name -like 'Windows*'})
-          if(!$lic.Count){throw 'HOST_LICENCE'}
-          if((Get-PSDrive C).Free -lt 2GB){throw 'HOST_DISK'}
-          foreach($p in @('C:\Windows\System32\curl.exe','C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe')){if(!(Test-Path -LiteralPath $p -PathType Leaf)){throw 'MANAGED_TOOL'}}
-          $dotnet=(Get-Command dotnet.exe -CommandType Application).Source
-          if($dotnet -notmatch '^C:\\Program Files\\dotnet\\dotnet.exe$'){throw 'DOTNET_SCOPE'}
-          & $git -C $root init --quiet
-          if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
-          if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
-          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
-          $pins=@{'qa/recovery-review/rapid_webview_fragmentation_probe.ps1'='ddd5535adf6618b10867c5ed0f6a434c48ebc47d';'qa/recovery-review/rapid_desktop_smoke.ps1'='e7c252da62c6c4109a70e8bf1495fa0ca2ef2380'}
-          foreach($p in $pins.Keys){
-            if((& $git -C $root hash-object --no-filters -- $p) -cne $pins[$p]){throw 'SOURCE_PIN'}
-            $tokens=$null;$errors=$null
-            $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root $p),[ref]$tokens,[ref]$errors)
-            if($errors.Count){foreach($e in $errors){Write-Output ("PROFILE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'PROFILE_PARSE'}
-          }
-          Write-Output 'PROFILE_HOST_SOURCE_ADMISSION_PASS'
-          & (Join-Path $root 'qa/recovery-review/rapid_webview_fragmentation_probe.ps1') -Scratch (Join-Path $env:RUNNER_TEMP 'P4-RAPID-WEBVIEW-FRAGMENTATION-01') -ProductSmoke (Join-Path $root 'qa/recovery-review/rapid_desktop_smoke.ps1')
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = Sonkhe-Shongwe/PilotODIN
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
+          unset NODE_OPTIONS NODE_PATH PYTHONPATH PYTHONHOME
+          command -v git node python3 cc
+          node --version
+          python3 --version
+          cc --version | head -n 1
+          python3 -c 'import sys,hashlib; assert sys.version_info >= (3,11) and hasattr(hashlib,"file_digest")'
+          root="$RUNNER_TEMP/P4-RAPID-RECOVERY-REGRESSION-01-source"
+          test ! -e "$root"
+          mkdir "$root"
+          git -C "$root" init --quiet
+          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git cfe9e8c06e79ab5e78c14ae7512ab122d3947706
+          git -C "$root" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$root" rev-parse HEAD)" = cfe9e8c06e79ab5e78c14ae7512ab122d3947706
+          cd "$root"
+          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = 4f7c362a399f9d04e9ca103011a0b511907db022
+          test "$(git hash-object --no-filters -- tools/rapid_recovery_channel.mjs)" = c2b7864b2e76564e92786a74ce2608ff3c138f8c
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_recovery.mjs)" = ca56441d6a1dd543465716dd7b79cfdb6f1e753f
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_checkpoint.py)" = 23aa7e24d95e10a3ddc0dcb2700613eb64e2c264
+          test "$(git hash-object --no-filters -- tools/rapid_native_checkpoint.py)" = fa819d535f67468034668a827807057869ff0a7e
+          test "$(git hash-object --no-filters -- tools/rapid_component_capture.py)" = 10cc64744ff1b13a610742421ac7debadc7687da
+          test "$(git hash-object --no-filters -- tools/rapid_component_inputs.py)" = 8c7379d27d0f534f5a363af888028731cf088534
+          test "$(git hash-object --no-filters -- tools/test_rapid_recovery.mjs)" = b84a904f276cc2ef2ede391c4a22a7305fbde1c9
+          test "$(git hash-object --no-filters -- tools/test_rapid_recovery_channel.mjs)" = b6e470035a67a804ac577960c595497794d7ffeb
+          test "$(git hash-object --no-filters -- tools/test_rapid_assembly_recovery.mjs)" = f467bde5e34857236eebfffa6537f79d1c5890fe
+          test "$(git hash-object --no-filters -- tools/test_rapid_native_resume_plan.mjs)" = 997d73f32fb44761b3192940f8d57187c17d0606
+          test "$(git hash-object --no-filters -- tools/test_rapid_component_journal.mjs)" = c5f42a2582d9022732db27d2f62f676aa255aebc
+          test "$(git hash-object --no-filters -- tools/test_rapid_assembly_checkpoint.py)" = a002c5271442b28f485cd08b1d9d4293a9e1c50d
+          test "$(git hash-object --no-filters -- tools/test_rapid_native_checkpoint.py)" = d084c13f1caa9fb984b1afe521139d8f060d08dc
+          test "$(git hash-object --no-filters -- tools/test_rapid_component_capture.py)" = 8a7f3802e9bfda244fb35d9c17e0f0f2f9aa936d
+          test "$(git hash-object --no-filters -- tools/test_rapid_component_inputs.py)" = b940e6cfb0f74ea312e0bab022309fc3634b3ddd
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo RAPID_RECOVERY_SOURCE_PINS_PASS count=16
+          node --test tools/test_rapid_recovery.mjs tools/test_rapid_recovery_channel.mjs tools/test_rapid_assembly_recovery.mjs tools/test_rapid_native_resume_plan.mjs tools/test_rapid_component_journal.mjs
+          echo RAPID_RECOVERY_NODE_REGRESSION_PASS
+          cd tools
+          python3 -B -m unittest -v test_rapid_assembly_checkpoint test_rapid_native_checkpoint test_rapid_component_capture test_rapid_component_inputs
+          echo RAPID_RECOVERY_PYTHON_REGRESSION_PASS
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo RAPID_RECOVERY_REGRESSION_TERMINAL_PASS productBuild=false formalCredit=0
