@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-OBSERVER-CONTROLS-09",
-    "parent_sha": "43ed95b7b2748471d6a6a632973fa522d251bbc6",
-    "previous_snapshot_sha": "43ed95b7b2748471d6a6a632973fa522d251bbc6",
-    "state": "RECONCILED",
-    "scope": "Focused observer control 09 terminal PASS 12/12 synthetic exact gap AST and interop compilation; real live lifecycle/failure settlement not established; native retry remains blocked."
+    "operation_id": "P4-PDP-06-LIVE-OBSERVER-10",
+    "parent_sha": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
+    "previous_snapshot_sha": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
+    "state": "PREPARED",
+    "scope": "Fresh public standard Windows bounded owned synthetic parent/child pwsh process controls, exact corrected observer and failure receipt AST, real CIM, native retained handles, cooperative exit, baseline and exited-root refusals. No PilotODIN app, model, dependency acquisition, full build, owner data/device, cache, paid resources, OS/security change or artifact upload. Historical native run08 settlement UNKNOWN preserved; native retry blocked."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Gap branch synthetic controls pass, but actual CIM/native process observation and failure-path settlement unverified; run08 independent full descendant settlement unresolved.",
+    "blocker": "Native run08 historical settlement unresolved; only independent synthetic process controls admitted.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Select admitted independent fresh synthetic live process-observer and failure-path verification, including retained handles and actual settlement; reassess native run08 unresolved settlement disposition before native journey. No full build replay.",
+    "next_action": "Issue exact prepared live observer controls 10 and reconcile actual bounded synthetic process and retained-handle evidence.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "43ed95b7b2748471d6a6a632973fa522d251bbc6",
+      "baseline_head": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "12 exact synthetic controls passed and interop compiled, reducing uncertainty in gap control logic; live process discovery and failure settlement remain unverified and native route blocked, no formal or source credit.",
-      "next_outcome": "Independent real synthetic process observer/failure-path controls and historical settlement review before native retry."
+      "reason": "Focused live synthetic controls selected; no new earned credit until actual evidence and remaining native blockers resolved.",
+      "next_outcome": "Actual live owned synthetic parent/child CIM and retained-handle settlement controls."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3128,18 +3128,18 @@
     }
   },
   "operation": {
-    "id": "P4-PDP-06-OBSERVER-CONTROLS-09",
-    "state": "RECONCILED",
-    "starting_sha": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
+    "id": "P4-PDP-06-LIVE-OBSERVER-10",
+    "state": "PREPARED",
+    "starting_sha": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
     "source_sha": "e920f1c8f11e3be947476e35df82540d408540b7",
     "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
-    "scope": "Independent fresh public standard Windows synthetic fixture controls of exact corrected PowerShell identity-gap AST and interop compilation only; 12 positive/negative cases, no PilotODIN launch, model, dependency acquisition, full build, owner device, security change, cache or artifact upload. Historical run08 full descendant settlement remains UNKNOWN; native retry blocked. No replay.",
-    "expected_control_head": "57f689c94473288140bb64ac715e1831879f60af",
-    "prepared_activation_sha": "5915584609e8ec95b8a2492e0a14da936216f4df",
-    "prepared_control_tree": "ad1884d9d3282d5dbf9c49553cdbd2f00a1db076",
+    "scope": "Fresh public standard Windows bounded owned synthetic parent/child pwsh process controls, exact corrected observer and failure receipt AST, real CIM, native retained handles, cooperative exit, baseline and exited-root refusals. No PilotODIN app, model, dependency acquisition, full build, owner data/device, cache, paid resources, OS/security change or artifact upload. Historical native run08 settlement UNKNOWN preserved; native retry blocked.",
+    "expected_control_head": "5915584609e8ec95b8a2492e0a14da936216f4df",
+    "prepared_activation_sha": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
+    "prepared_control_tree": "62f0ba8ab8efed87a76d16ac590f38f30ee97e9f",
     "control_pins": {
-      "workflow": "7712eb464c9d43b2a1605bf0e4512b97c0edee51",
-      "request": "6ac86d3bd1262647e44b3c6eebda9f80e3d4342a"
+      "workflow": "f33fb2bffad56c6b1a3dfcd304de27cf621fee19",
+      "request": "3d53b2a4553ee540f7f83b3301781956caa68932"
     },
     "recipe_pins": {
       "qa/p4_production_kit/rapid_desktop_smoke.ps1": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5"
@@ -3155,60 +3155,21 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Exact source/tree and source blob verification; PowerShell parse and existing interop compile, 12 synthetic identity-gap AST fixture checks with strict expected errors and query counts. Terminal provider result and no app launch; no native live identity or full settlement credit.",
-    "recovery": "Do not repeat passed synthetic cases solely for reporting. Independent live owned synthetic observer and failure-path controls only if admitted; preserve historical native settlement unknown and hold on full retry.",
+    "expected_evidence": "Exact source and AST extraction; actual owned root/child CIM and native retained identity, preexisting and exited-root refusal, exact failure block zero known unsettled handles; fixture root/child exit and provider result. Shared pwsh path count not exclusive, no historical or full descendant credit.",
+    "recovery": "Cooperative owned release signal, bounded child/root self-exit, retained handle observations and disposal, terminal provider reconciliation; no replay and preserve historical unresolved run08.",
     "prior_operation_archive": {
-      "commit": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
+      "commit": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "b92b7e6f8d6fb1ff326e9c3e8d54336d9cff3eb8",
+      "blob_sha": "015bca37c43fa0d544b80c9383ede7fac1c8309b",
       "json_pointer": "/operation"
     },
     "preflight": {
       "route": "SELECT_REVIEWED_ROUTE",
-      "scope": "Independent nonmutating synthetic controls; no consequential integration step, plan validator not applicable",
-      "historical_settlement": "UNVERIFIED_PRESERVED",
-      "recovery_decision_native": "RECONCILE_EVIDENCE",
       "state_validator": "PASS",
-      "public_standard_windows": true,
-      "other_workflow_manual_only": true
-    },
-    "activation_sha": "5915584609e8ec95b8a2492e0a14da936216f4df",
-    "provider_status": "completed",
-    "run_id": 49063296626,
-    "job_id": 150919695509,
-    "conclusion": "success",
-    "outcome": "SYNTHETIC_OBSERVER_GAP_CONTROLS_12_OF_12_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "feff94af3509651c7fcf9ddbf4ed46dc76db7963",
-      "anchor": "13-december-2026--pdp-06-observer-controls-09-synthetic-pass"
-    },
-    "actual": {
-      "synthetic_controls_passed": 12,
-      "synthetic_controls_failed": 0,
-      "case_names": [
-        "complete",
-        "path-recovers",
-        "path-recovers-third",
-        "persistent-missing",
-        "missing-birth-no-witness",
-        "missing-birth-retained-witness-branch-only",
-        "absent",
-        "ambiguous",
-        "parent-drift",
-        "name-drift",
-        "birth-drift",
-        "path-drift"
-      ],
-      "source_pin": "PASS",
-      "powershell_parse": "PASS",
-      "interop_compile": "PASS",
-      "actual_live_cim": false,
-      "native_app_launched": false,
-      "full_build": false,
-      "actual_failure_settlement_branch": false,
-      "settlement": "PROVIDER_TERMINAL_NO_APP_LAUNCH_SYNTHETIC_SCOPE; INDEPENDENT_FULL_DESCENDANT_SCRATCH_NOT_MEASURED; RUN08_UNKNOWN_PRESERVED",
-      "formal_credit": 0
+      "scope": "independent bounded synthetic actual Windows process controls, no expensive integration step",
+      "historical_settlement": "UNKNOWN_PRESERVED",
+      "other_workflow_manual_only": true,
+      "public_standard_windows": true
     }
   },
   "authority": {
@@ -3432,7 +3393,7 @@
       "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "5915584609e8ec95b8a2492e0a14da936216f4df",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5844,6 +5805,12 @@
         "tree": "ad1884d9d3282d5dbf9c49553cdbd2f00a1db076",
         "parent": "57f689c94473288140bb64ac715e1831879f60af",
         "scope": "Prepared exact focused observer controls 09, synthetic-only, no app launch, no acceptance credit; activation must match write-ahead record."
+      },
+      {
+        "sha": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
+        "tree": "62f0ba8ab8efed87a76d16ac590f38f30ee97e9f",
+        "parent": "5915584609e8ec95b8a2492e0a14da936216f4df",
+        "scope": "Prepared focused live observer 10, owned synthetic process only; not native product or formal acceptance."
       }
     ]
   },
