@@ -1,18 +1,19 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-PROVENANCE-01",
-  "scope": "Focused standard public Windows frontend provenance filesystem/parser and actual Python-to-Node journal fixtures; no product build, runtime acquisition, model, cache or transfer",
-  "source": "d2721dea64dce75bc61a150be13b2023df2b64d2",
-  "expected_control_parent": "730af9e2f49af2d985a6a6569d9b5192fd6f7fda",
+  "operation": "P4-RAPID-ENGINE-RESOURCE-PROVENANCE-01",
+  "scope": "Focused standard public Windows engine/resource provenance filesystem/parser and actual Python-to-Node journal fixtures; no product build, runtime acquisition, model, cache or transfer",
+  "source": "a2fedf3fa25129e9ed44c85cde26132f8678616f",
+  "expected_control_parent": "ff1b4936cc760c8475a5b31facce77c4d1938339",
   "pins": {
-    "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e",
-    "tools/test_rapid_frontend_provenance.py": "b7ec680d332a6a30b8a65957a6d13ed4ea00ffab",
-    "tools/rapid_assembly_checkpoint.py": "2eb25d9ab49a32e87aaf9640ceeaf5fd41a44888",
-    "tools/rapid_native_checkpoint.py": "dc49faa17da1f8477f9e2a7599e6a9d6fb2a8105",
-    "tools/rapid_assembly_recovery.mjs": "5c8a1f7391c75941efa622134664f035c8f65c88",
+    "tools/rapid_engine_resource_provenance.py": "9504fd8a7debec9062a1806832e6961f2a61e3a6",
+    "tools/test_rapid_engine_resource_provenance.py": "243415257bc30fa906ac2432fb6006f5745a8cbc",
+    "tools/rapid_assembly_checkpoint.py": "00a4af6d0d16a35f33d8a9944007a804c91bbc0c",
+    "tools/rapid_native_checkpoint.py": "71ad15aa0b577d2efa96be5a4f0ec608e93afc8b",
+    "tools/rapid_assembly_recovery.mjs": "1a2be64902276079894d56adfc1251a6c5905a46",
     "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
     "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
-    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375"
+    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375",
+    "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e"
   },
   "permissions": {},
   "timeout_minutes": 5
