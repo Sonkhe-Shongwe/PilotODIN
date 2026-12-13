@@ -1,7 +1,7 @@
 import os
 import unittest
 from pathlib import Path
-from rapid_owned_engine import exact_helpers, observe_engine_child
+from rapid_owned_engine import exact_helpers, observe_engine_child, root_completion
 
 class HelperPolicy(unittest.TestCase):
     def test_exact_set(self):
@@ -30,6 +30,13 @@ class HelperPolicy(unittest.TestCase):
             lambda h:witnesses[h//100][1],lambda h,t:258))
 
 class ObservationPolicy(unittest.TestCase):
+    def test_root_completion_is_independent(self):
+        self.assertIsNone(root_completion(lambda h,t:258,lambda h:99,200))
+        self.assertEqual(root_completion(lambda h,t:0,lambda h:0,200),0)
+        with self.assertRaisesRegex(RuntimeError,'ENGINE_COMPILER_NONZERO'):
+            root_completion(lambda h,t:0,lambda h:1,200)
+        with self.assertRaisesRegex(RuntimeError,'ENGINE_ROOT_WAIT'):
+            root_completion(lambda h,t:0xffffffff,lambda h:0,200)
     def test_unknown_permanent_and_no_termination(self):
         from types import SimpleNamespace
         status=[258];calls=[];stats={}
