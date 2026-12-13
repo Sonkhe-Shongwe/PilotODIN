@@ -11,7 +11,7 @@ import stat
 import struct
 import time
 
-from rapid_owned_cargo import HELPER, LINKER, build_scratch_stamp, child_exited, observe_child_identity, require
+from rapid_owned_cargo import HELPER, LINKER, build_scratch_stamp, require
 
 BUILD_BLOB = '74132571493b2b3d424e32f170921718c7d9b533'
 DIAGNOSTIC_BLOB = 'a017882b26348c5546aa45d03b84ddfc3feebb97'
@@ -39,6 +39,42 @@ def exact_helpers(ids, witnesses, helper, root_birth, member, read, wait):
             return False
     return all(wait(handle,0)==0 for pid,(handle,_) in witnesses.items() if pid not in ids)
 
+def observe_engine_child(job, child, handle, identity, wait, known, stats, *, first):
+    """A retained owned handle can be observed without being termination-eligible.
+    An image refusal permanently removes eligibility for this handle; only
+    positive natural exit and stable zero accounting settle it. No PID fallback.
+    """
+    status=wait(handle,0)
+    require(status in (0,258) and identity.pid(handle)==child,'ENGINE_CHILD_HANDLE')
+    if first or status==258:
+        require(job.contains(handle),'ENGINE_CHILD_MEMBERSHIP')
+    if status==0:
+        return None if first else known
+    if not first and known is None:
+        return None
+    try:
+        observed=identity.read(handle)
+    except RuntimeError as exc:
+        if str(exc)!='COMPILER_PROCESS_IMAGE':raise
+        after=wait(handle,0)
+        require(after in (0,258),'ENGINE_CHILD_WAIT')
+        if after==258:require(job.contains(handle),'ENGINE_CHILD_MEMBERSHIP')
+        key=f'{getattr(exc,"winerror",-1)}:{status}:{after}'
+        stats[key]=stats.get(key,0)+1
+        return None
+    require(observed[0]==child and (first or observed==known),'ENGINE_CHILD_DRIFT')
+    return observed
+
+
+def root_completion(wait, exit_code, handle):
+    status=wait(handle,0)
+    require(status in (0,258),'ENGINE_ROOT_WAIT')
+    if status==258:return None
+    code=exit_code(handle)
+    require(code==0,'ENGINE_COMPILER_NONZERO')
+    return code
+
+
 def admitted_host(env):
     require(os.name=='nt' and all(env.get(k)==v for k,v in {
         'GITHUB_ACTIONS':'true','RUNNER_ENVIRONMENT':'github-hosted','RUNNER_OS':'Windows',
@@ -57,7 +93,7 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
     from rapid_owned_compiler_cleanup import Identity, file_identity, ACCESS, WAIT
     from rapid_native_settlement import process_snapshot, reject_survivors, exclusive_digest
     runner=admitted_host(env)
-    require(scope in ('TINY_MANAGED_C_FIXTURE','PINNED_PILLOW_NATIVE_BUILD')
+    require(scope in ('TINY_MANAGED_C_FIXTURE','PINNED_PILLOW_NATIVE_BUILD','MULTI_CHILD_OBSERVATION','CONSOLIDATED_COMPILER_LIFECYCLE')
             and cwd.is_relative_to(runner) and log.is_relative_to(runner)
             and not os.path.lexists(log) and 1<=seconds<=3300,'ENGINE_COMPILER_SCOPE')
     require(helper==linker.with_name('vctip.exe') and file_identity(helper)==HELPER
@@ -71,7 +107,7 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
     root=Path(args[0]);root_file=file_identity(root)
     baseline=process_snapshot(pwsh,env,cwd);reject_survivors(baseline,baseline)
     job=OwnedBuildObservation();identity=Identity()
-    ph=th=term=None;witnesses={};resumed=False;grace=None;pre=None;terminated=0;drained=False
+    ph=th=term=None;witnesses={};resumed=False;grace=None;pre=None;terminated=0;drained=False;image_refusals={};root_exit=None;last_counts=None;output_recorded=False
     try:
         with log.open('xb') as out,open(os.devnull,'rb') as inp:
             handles=[msvcrt.get_osfhandle(f.fileno()) for f in (inp,out)]
@@ -105,36 +141,41 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
             except RuntimeError as exc:
                 if str(exc)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
                 time.sleep(.05);continue
+            last_counts=(total,active,ids)
             for child in ids:
                 if child==pid:continue
                 if child in witnesses:
                     handle,ident=witnesses[child]
-                    if ident is None or win.WaitForSingleObject(handle,0)==0:
-                        require(child_exited(job,child,handle,win.WaitForSingleObject),'ENGINE_CHILD_DRIFT')
-                    else:
-                        observe_child_identity(job,child,handle,win.WaitForSingleObject,identity.read,ident)
+                    observed=observe_engine_child(job,child,handle,identity,win.WaitForSingleObject,
+                                                  ident,image_refusals,first=False)
+                    witnesses[child]=(handle,observed)
                     continue
                 try:handle=win.OpenProcess(ACCESS,False,child)
                 except OSError:
                     require(child not in job.snapshot()[2],'ENGINE_CHILD_OPEN')
                     continue
                 try:
-                    require(job.contains(handle),'ENGINE_CHILD_MEMBERSHIP')
-                    ident=observe_child_identity(job,child,handle,win.WaitForSingleObject,identity.read)
+                    ident=observe_engine_child(job,child,handle,identity,win.WaitForSingleObject,
+                                               None,image_refusals,first=True)
                     require(ident is None or ident[1]>=root_id[1],'ENGINE_CHILD_BIRTH')
                     witnesses[child]=(handle,ident)
                 except BaseException:win.CloseHandle(handle);raise
-            if win.WaitForSingleObject(ph,0)==0:
-                require(win.GetExitCodeProcess(ph)==0,'ENGINE_COMPILER_NONZERO')
+            if root_completion(win.WaitForSingleObject,win.GetExitCodeProcess,ph)==0:
+                if root_exit is None:
+                    root_exit=0
+                    print('RAPID_ENGINE_ROOT_COMPLETION '+json.dumps({'scope':scope,'rootExit':0,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
                 if active==0 and job.observed_drained([x[0] for x in witnesses.values()],1):
                     drained=True;break
-                if exact_helpers(ids,witnesses,helper,root_id[1],job.contains,identity.read,win.WaitForSingleObject):
+                if scope!='MULTI_CHILD_OBSERVATION' and exact_helpers(ids,witnesses,helper,root_id[1],job.contains,identity.read,win.WaitForSingleObject):
                     key=(total,ids)
                     if grace is None or grace[0]!=key:
                         grace=(key,time.monotonic());time.sleep(.05);continue
                     if time.monotonic()-grace[1]<5:time.sleep(.05);continue
                     candidate=verified_output()
-                    if pre is None:pre=candidate
+                    if pre is None:
+                        pre=candidate
+                        print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':pre,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
+                        output_recorded=True
                     require(candidate==pre and job.snapshot()==(total,active,ids)
                             and win.GetExitCodeProcess(ph)==0,'ENGINE_CLEANUP_OUTPUT_OR_JOB_DRIFT')
                     child=ids[0];handle,ident=witnesses[child]
@@ -148,13 +189,24 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
                     terminated+=1;win.CloseHandle(term);term=None;grace=None
                 else:grace=None
             time.sleep(.05)
-        require(drained,'ENGINE_COMPILER_DRAIN_TIMEOUT')
+        if not drained:
+            # Preserve diagnostic evidence, never admit a reusable component.
+            if root_exit==0 and not output_recorded:
+                try:
+                    candidate=verified_output()
+                except (RuntimeError,OSError,ValueError,KeyError) as exc:
+                    print('RAPID_ENGINE_OUTPUT_NOT_ADMITTED '+json.dumps({'scope':scope,'errorType':type(exc).__name__},sort_keys=True),flush=True)
+                else:
+                    print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':candidate,'settlement':'UNKNOWN'},sort_keys=True),flush=True)
+            require(False,'ENGINE_COMPILER_DRAIN_TIMEOUT')
         post=verified_output()
         require(pre is None or pre==post,'ENGINE_COMPILER_POST_CLEANUP_DRIFT')
+        if not output_recorded:
+            print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':post,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
         # Retain independent owned/output proof even when an external observation refuses.
         print('RAPID_ENGINE_OWNED_DRAIN '+json.dumps({'scope':scope,'rootExit':0,
             'helpersTerminated':terminated,'total':total,'retainedHandles':1+len(witnesses),
-            'repeatedZero':True,'proof':post,'externalSettlement':'NOT_YET_VERIFIED'},
+            'repeatedZero':True,'proof':post,'imageRefusals':image_refusals,'externalSettlement':'NOT_YET_VERIFIED'},
             sort_keys=True),flush=True)
         from rapid_native_settlement import await_stage_settlement
         external=await_stage_settlement(baseline,lambda:process_snapshot(pwsh,env,cwd))
@@ -162,9 +214,18 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
                 'ENGINE_COMPILER_FINAL_SETTLEMENT')
         reject_survivors(baseline,process_snapshot(pwsh,env,cwd))
         return {'scope':scope,'rootExit':0,'helpersTerminated':terminated,'total':total,
-            'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'externalSettlement':external,
+            'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'imageRefusals':image_refusals,'externalSettlement':external,
             'fullProductSettlement':False,'formalCredit':0}
     finally:
+        active_ids=() if last_counts is None else last_counts[2]
+        active_unknown=sum(child not in witnesses or witnesses[child][1] is None for child in active_ids if child!=pid) if last_counts is not None else None
+        active_helpers=sum(child in witnesses and witnesses[child][1] is not None and witnesses[child][1][2]==os.path.normcase(str(helper)) for child in active_ids)
+        print('RAPID_ENGINE_IMAGE_OBSERVATIONS '+json.dumps({'scope':scope,'refusals':image_refusals,
+              'retainedHandles':len(witnesses),'ownedDrain':drained,'rootExit':root_exit,
+              'lastTotal':None if last_counts is None else last_counts[0],
+              'lastActive':None if last_counts is None else last_counts[1],
+              'lastActiveUnknown':active_unknown,'lastActiveKnownHelpers':active_helpers,
+              'helpersTerminated':terminated},sort_keys=True),flush=True)
         if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
             win.TerminateProcess(ph,1);win.WaitForSingleObject(ph,5000)
         for h in (*[x[0] for x in witnesses.values()],term,th,ph):
@@ -192,6 +253,39 @@ def fixture(cl,linker,helper,pwsh,work,env):
         return {'bytes':size,'sha256':digest,'scratch':inventory(work)}
     return _owned([str(cl),'/nologo','/O2','/MD','/Fo'+str(obj),'/Fe'+str(exe),str(src)],
                   work,env,work/'compile.log',90,helper,linker,pwsh,proof,scope='TINY_MANAGED_C_FIXTURE')
+
+def observation_fixture(python,cl,linker,helper,pwsh,work,env):
+    """Consolidated actual nested workload; exact authorised helper cleanup only."""
+    from rapid_native_settlement import exclusive_digest,inventory
+    from rapid_owned_compiler_cleanup import file_identity
+    runner=admitted_host(env)
+    require(work==runner/'P4-RAPID-ENGINE-CONSOLIDATED-LIFECYCLE-01' and work.is_dir()
+            and not any(work.iterdir()) and cl==linker.with_name('cl.exe'),'ENGINE_OBSERVATION_SCOPE')
+    src=work/'probe.c';src.write_bytes(b'int probe(void) { return 7; }\n')
+    script=work/'probe.py'
+    script.write_text("""import subprocess,sys,time
+from pathlib import Path
+root=Path(sys.argv[1]);cl=sys.argv[2]
+for batch in range(6):
+    children=[subprocess.Popen([sys.executable,'-I','-B','-c','pass']) for _ in range(8)]
+    children.append(subprocess.Popen([cl,'/nologo','/c','/Fo'+str(root/f'probe-{batch}.obj'),str(root/'probe.c')]))
+    assert all(code==0 for code in [p.wait(timeout=30) for p in children])
+(root/'complete.txt').write_bytes(b'48 python children, 6 compiler children, complete')
+""",encoding='utf-8')
+    source=file_identity(cl)
+    def proof():
+        require(file_identity(cl)==source,'ENGINE_OBSERVATION_CL_DRIFT')
+        expected=b'48 python children, 6 compiler children, complete'
+        require(exclusive_digest(work,work/'complete.txt')==(len(expected),hashlib.sha256(expected).hexdigest()),
+                'ENGINE_OBSERVATION_COMPLETION')
+        objects=[exclusive_digest(work,work/f'probe-{k}.obj') for k in range(6)]
+        require(all(n>0 for n,_ in objects),'ENGINE_OBSERVATION_OBJECT')
+        return {'objects':[{'bytes':n,'sha256':d} for n,d in objects],'scratch':inventory(work)}
+    result=_owned([str(python),'-I','-B',str(script),str(work),str(cl)],
+                  work,env,work/'compile.log',120,helper,linker,pwsh,proof,scope='CONSOLIDATED_COMPILER_LIFECYCLE')
+    require(result['total']>=55 and result['rootExit']==0 and result['repeatedZero'] is True,'ENGINE_OBSERVATION_ACCOUNTING')
+    return result
+
 
 def install_engine_runner(folder,helper,linker,pwsh):
     """Bind only the exact original inner build.py call; all other calls unchanged."""
