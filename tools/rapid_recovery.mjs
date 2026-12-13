@@ -103,3 +103,58 @@ export class Recovery {
     return this.change('restore',k,n=>Object.assign(n.stages[k],{status:'restored',key,manifest,producer:clone(receipt.producer)}));}
   finish(){this.open();for(const s of this.plan.stages)this.verified(s.id);return this.change('finish',null,n=>{n.terminal=true;});}
 }
+
+// Native recovery admission planning. This does not restore, dispatch or grant
+// authority; the existing Recovery.restore/verified and binding own actual use.
+// Input fingerprints must be computed independently for the complete component
+// recipe/toolchain/locks/source/resources, not inferred merely from a path diff.
+const nativeStageGraph = Object.freeze({
+  frontend: [], engine: [], runtime: [], resources: [],
+  kit: ['frontend','engine','runtime','resources'], qa: ['kit']
+});
+export function planNativeResume(input) {
+  const names=Object.keys(nativeStageGraph);
+  const {current,previous,retained,mode,run,settlement}=input??{};
+  check(['HOT','WARM','COLD'].includes(mode)&&id(run),'NATIVE_RESUME_SCOPE');
+  check(['OBSERVED_SETTLED','NO_SESSION_STARTED','UNKNOWN'].includes(settlement),'NATIVE_RESUME_SETTLEMENT');
+  check(current&&previous&&retained&&typeof retained==='object'&&!Array.isArray(retained),'NATIVE_RESUME_INPUT');
+  check(Object.keys(current).length===names.length&&names.every(k=>hash(current[k])),'NATIVE_RESUME_FINGERPRINT');
+  check(Object.keys(previous).every(k=>names.includes(k)&&hash(previous[k]))&&Object.keys(retained).every(k=>names.includes(k)),'NATIVE_RESUME_INPUT');
+  const rows={}, blocked=settlement==='UNKNOWN'&&mode!=='COLD';
+  for(const k of names){
+    const deps=nativeStageGraph[k];
+    const changed=previous[k]!==current[k];
+    const dependencyChanged=deps.some(d=>rows[d].invalidated);
+    const invalidated=changed||dependencyChanged;
+    const receipt=retained[k];
+    let action='BUILD',reason=changed?'INPUT_CHANGED':dependencyChanged?'DEPENDENCY_INVALIDATED':'NO_ADMITTED_OUTPUT';
+    if(k==='qa'){action='VERIFY';reason=invalidated?'AFFECTED_VERIFICATION':'FRESH_VERIFICATION_REQUIRED';}
+    else if(blocked){action='BLOCKED';reason='UNKNOWN_SETTLEMENT';}
+    else if(!invalidated&&mode!=='COLD'&&receipt){
+      // A downstream output is eligible only if every dependency has a
+      // verified retained output; a dependency build cannot be assumed identical.
+      const depsRetained=deps.every(d=>['REUSE','RESTORE'].includes(rows[d].action));
+      const identity=receipt.fingerprint===current[k]&&id(receipt.producerRun)&&
+        hash(receipt.manifestSha256)&&Number.isSafeInteger(receipt.bytes)&&receipt.bytes>0&&
+        receipt.bytes<=8*1024**3&&receipt.integrityVerified===true&&receipt.provenanceVerified===true&&
+        receipt.rightsVerified===true&&receipt.settlementVerified===true;
+      if(!depsRetained){reason='DEPENDENCY_OUTPUT_NOT_RETAINED';}
+      else if(!identity){reason='OUTPUT_ADMISSION_INCOMPLETE';}
+      else if(mode==='HOT'&&receipt.producerRun===run&&receipt.sameJobVerified===true){
+        action='REUSE';reason='COMPATIBLE_SAME_JOB_OUTPUT';
+      }else if(mode==='WARM'&&receipt.producerRun!==run&&receipt.storageAdmitted===true&&
+        receipt.sharingAdmitted===true&&receipt.capacityVerified===true&&receipt.exactKeyVerified===true){
+        action='RESTORE';reason='COMPATIBLE_CROSS_RUN_OUTPUT';
+      }else{reason='RETENTION_SCOPE_NOT_ADMITTED';}
+    }
+    if(blocked&&k==='qa'){action='BLOCKED';reason='UNKNOWN_SETTLEMENT';}
+    rows[k]={action,reason,invalidated};
+  }
+  // Aggregate retained bytes are an additional planning bound, not a live
+  // provider capacity observation. Do not suggest partial restore on overflow.
+  const restoreBytes=names.filter(k=>rows[k].action==='RESTORE').reduce((n,k)=>n+retained[k].bytes,0);
+  check(restoreBytes<=8*1024**3,'NATIVE_RESUME_AGGREGATE_BOUND');
+  return {scope:'NATIVE_RESUME_PLAN_ONLY',mode,stages:rows,
+    earliest:names.find(k=>['BUILD','VERIFY','BLOCKED'].includes(rows[k].action))??null,
+    restoreBytes,executionAuthorized:false,formalCredit:0};
+}
