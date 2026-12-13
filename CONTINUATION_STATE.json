@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-RAPID-NATIVE-HOT-POST-CLOSE-01",
-    "parent_sha": "2bc29daf4a5963dd17ba802ebd9cadc352aa7148",
-    "previous_snapshot_sha": "2bc29daf4a5963dd17ba802ebd9cadc352aa7148",
-    "state": "RECONCILED",
-    "scope": "Post-close HOT binding real graph regression 31/31 PASS; native qualification outstanding"
+    "operation_id": "P4-RAPID-ACTUAL-HOT-POST-CLOSE-01",
+    "parent_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
+    "previous_snapshot_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
+    "state": "PREPARED",
+    "scope": "Actual post-close HOT qualification write-ahead, guarded before acquisition"
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "Immediate P4 recovery qualification gate supporting 06.4/07.2 and R02.5 before expensive ordinary native integration.",
-    "blocker": "Native HOT binding graph fixture PASS; actual product settlement and at-use correction proof pending. Historical compiler survivor risk requires early admission check. No retained kit, full settlement or live external correction.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Independently admit one actual post-close scoped HOT qualification with exact prior integrated assembly, cheap managed compiler survivor guard before acquisition, all existing host and input guards, actual independent settlement, fixed reviewed assertion correction and earliest QA resume with five verified stage reuses. Stop on first refusal; no unchanged integration replay or unknown failure recovery.",
+    "blocker": "Actual post-close HOT qualification prepared; managed compiler natural settlement and actual witness admission pending.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Verify exact prepared activation and issue once; reconcile early admission refusal or actual scoped HOT correction/QA resume.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -302,6 +302,10 @@
       {
         "path": "docs/PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
         "blob_sha": "c1f5c1f24302ad1aabc9253e4a7d98978882d025"
+      },
+      {
+        "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
+        "blob_sha": "85eda2f65ea2449048bda61e0a08c93c3bc9c43c"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -4781,22 +4785,46 @@
             "formal_credit": 0,
             "artifacts": 0
           }
+        },
+        "actual_qualification": {
+          "status": "PREPARED",
+          "intent": {
+            "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
+            "blob_sha": "85eda2f65ea2449048bda61e0a08c93c3bc9c43c"
+          },
+          "activation": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
+          "source": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
+          "full_settlement": false,
+          "live_external_correction": false
         }
       }
     }
   },
   "operation": {
-    "id": "P4-RAPID-NATIVE-HOT-POST-CLOSE-01",
-    "state": "RECONCILED",
-    "starting_sha": "dc52163a3eccebc54831d65939de1f61ec174a5c",
-    "source_sha": "dc52163a3eccebc54831d65939de1f61ec174a5c",
-    "scope": "Exact real Python-to-Node six-stage correction/resume fixture and refusal regression. Tiny compiled executable, mock native witness/audit, no product build or launch, model, transfer, cache, live external correction or formal credit.",
-    "expected_control_head": "067b3c717875e6843873c3b25189730128f928f5",
-    "prepared_activation_sha": "539e41ed8d9c48677194d1408ec1ba6d2328310c",
-    "prepared_control_tree": "487652f4620fdd1268254f317a0b0fe95054275b",
+    "id": "P4-RAPID-ACTUAL-HOT-POST-CLOSE-01",
+    "state": "PREPARED",
+    "starting_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
+    "source_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
+    "scope": "Actual bounded post-close native HOT engineering qualification, only if cheap managed compiler survivor admission passes. Existing 54 candidate pins and six-stage provenance; one actual private kit, synthetic native import and normal close, independent sampled settlement and endpoint audit, pre-reviewed fixed 23 to 24 supplementary assertion, five same-job stage reuses, read-only QA resume. No native relaunch, live external correction, full settlement or cross-run compatibility inference, public transfer, inference, formal credit or retry.",
+    "expected_control_head": "539e41ed8d9c48677194d1408ec1ba6d2328310c",
+    "prepared_activation_sha": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
+    "prepared_control_tree": "9b3f928559a17597c876dde0bd67fc17795ff713",
     "control_pins": {
-      ".github/workflows/standing-hosted-engineering.yml": "c838faa731849b47dc3599c750d2b3b4b999f8ab",
-      "qa/hosted-engineering/request.json": "58c4de371f3dd28166087572ea3e3bca349eb0b7"
+      "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
+      "tools/rapid_native_checkpoint.py": "c66ab213d4742f4e430f1fcc28eafb9c66274a45",
+      "tools/rapid_assembly_checkpoint.py": "8e649f99d38704402c37f9686d2b062c93baa811",
+      "tools/rapid_assembly_recovery.mjs": "39915fd51483965c542d8202fb0d85a6431677f8",
+      "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375",
+      "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
+      "tools/rapid_runtime_provenance.py": "24e9b786671d927fba3d4a45030e5431aafc1601",
+      "tools/rapid_engine_resource_provenance.py": "9504fd8a7debec9062a1806832e6961f2a61e3a6",
+      "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e",
+      "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
+      "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
+      "qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1": "950ec0049eed6fac305fea20e963b60aa7ee51e7",
+      "tools/rapid_native_settlement.py": "b5f290d2664286a8b0af23f1a60b3e9d7e05ff05",
+      ".github/workflows/standing-hosted-engineering.yml": "f1e27abc87ca502d2a41f46c6ac5064c8e1cdb22",
+      "qa/hosted-engineering/request.json": "5c9b58f79c7977358a2ffa65d9784bf6dab69837"
     },
     "authority_ref": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
@@ -4807,61 +4835,23 @@
     "no_replay": true,
     "intended_paths": [
       ".github/workflows/standing-hosted-engineering.yml",
-      "qa/hosted-engineering/request.json"
+      "qa/hosted-engineering/request.json",
+      "tools/rapid_assembly_checkpoint.py",
+      "tools/rapid_assembly_recovery.mjs",
+      "tools/rapid_native_checkpoint.py",
+      "tools/rapid_native_settlement.py"
     ],
-    "recovery": "Reconcile exact affected graph regression before native admission.",
-    "expected_evidence": "11 source pins, 27 Python-to-Node and 4 Node cases, one assertion correction and five stage reuses in positive fixture.",
+    "recovery": "One actual scoped qualification only after early compiler survivor guard; reconcile first refusal or actual terminal evidence; no native replay.",
+    "expected_evidence": "Early owned compiler probe before product acquisition; six actual stage manifests, positive scoped native settlement/endpoint proof, one pre-reviewed correction, five reuses and zero rebuild/relaunch; no full settlement or remote correction claim.",
     "prior_operation_archive": {
-      "commit": "dc52163a3eccebc54831d65939de1f61ec174a5c",
+      "commit": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "d5caede1dbec71835e809f027e73ce7bdc534490",
+      "blob_sha": "c2af8853f011cd6f166526eba4082e0670b621e0",
       "json_pointer": "/operation"
     },
     "intent": {
-      "path": "docs/PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
-      "blob_sha": "13cb86cde3860a4fdbd71169c7b45776b0edbc3a"
-    },
-    "run_id": 49145697001,
-    "job_id": 151180716945,
-    "activation_sha": "539e41ed8d9c48677194d1408ec1ba6d2328310c",
-    "provider_status": "success",
-    "terminal_result_observed": true,
-    "outcome": "NATIVE_HOT_POST_CLOSE_BINDING_GRAPH_REGRESSION_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
-      "blob_sha": "c1f5c1f24302ad1aabc9253e4a7d98978882d025"
-    },
-    "actual": {
-      "source_pins": [
-        11,
-        11
-      ],
-      "node_cases": [
-        4,
-        4
-      ],
-      "python_node_cases": [
-        27,
-        27
-      ],
-      "new_hot_cases": [
-        6,
-        6
-      ],
-      "total_cases": [
-        31,
-        31
-      ],
-      "fixture_correction_count": 1,
-      "fixture_build_starts": 5,
-      "fixture_reuses": 5,
-      "fixture_rebuilds": 0,
-      "fixture_native_session_mocked": true,
-      "actual_native_hot": false,
-      "full_settlement": false,
-      "live_external_correction": false,
-      "formal_credit": 0,
-      "artifacts": 0
+      "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
+      "blob_sha": "85eda2f65ea2449048bda61e0a08c93c3bc9c43c"
     }
   },
   "authority": {
@@ -5085,7 +5075,7 @@
       "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "539e41ed8d9c48677194d1408ec1ba6d2328310c",
-      "activation": "CONSUMED_NATIVE_HOT_POST_CLOSE_01_SUCCESS",
+      "activation": "PREPARED_ACTUAL_HOT_POST_CLOSE_01",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
