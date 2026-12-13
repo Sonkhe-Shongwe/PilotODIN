@@ -1,12 +1,13 @@
 {
-  "operation": "P4-RAPID-ENGINE-OWNED-COMPILE-01",
-  "before": "bc0149131d5514deed34e5d80a6eabbd90f7e6a0",
-  "source": "f6d7832094c6dabf5e7c790d804f13eb72be4a48",
-  "tree": "450daae85cbc8a4824c68b9467271ccd852fcd43",
+  "operation": "P4-RAPID-ENGINE-OWNED-COMPILE-02",
+  "before": "d04297ed91b3485384be8415314f6b13c08c965f",
+  "source": "9cd5e3f9c106e61a0a979969a57f8b6d5de34dcf",
+  "tree": "8484680ed24d79ea14a6925751cba0570b8b6e45",
   "pins": {
-    "tools/rapid_owned_engine.py": "a12e684bac710161f53a9bcf6b806467c8df3675",
+    "tools/rapid_owned_engine.py": "ead27af9a667629cce2543f4f65f7a32e540e343",
     "tools/rapid_owned_cargo.py": "35bfc536a81e07c2dafad92cca27a87cac3a69e6",
-    "tools/test_rapid_owned_engine.py": "348be810fd09efb996d6c55c435eb00b24945f05"
+    "tools/test_rapid_owned_engine.py": "348be810fd09efb996d6c55c435eb00b24945f05",
+    "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699"
   },
-  "scope": "Actual tiny managed C compile using newly bound exact retained-handle helper cleanup; refusal controls, repeated zero, output and scratch; no product build or formal credit"
+  "scope": "Distinct causal bounded natural external settlement after actual scoped owned compiler drain; no product build, no ignored identities or formal credit"
 }

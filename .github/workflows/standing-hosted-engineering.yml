@@ -1,4 +1,4 @@
-name: RAPID bounded engine compiler cleanup qualification
+name: RAPID bounded external engine compiler settlement
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'bc0149131d5514deed34e5d80a6eabbd90f7e6a0' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd04297ed91b3485384be8415314f6b13c08c965f' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify exact owned engine compiler cleanup' }}
+          github.event.head_commit.message == 'ci(rapid): qualify bounded external engine compiler settlement' }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -37,13 +37,13 @@ jobs:
           & $git --version
           $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-OWNED-COMPILE-01-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-OWNED-COMPILE-02-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git f6d7832094c6dabf5e7c790d804f13eb72be4a48
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 9cd5e3f9c106e61a0a979969a57f8b6d5de34dcf
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'f6d7832094c6dabf5e7c790d804f13eb72be4a48' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne '450daae85cbc8a4824c68b9467271ccd852fcd43'){throw 'SOURCE_IDENTITY'}
+          if((& $git -C $root rev-parse HEAD) -cne '9cd5e3f9c106e61a0a979969a57f8b6d5de34dcf' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne '8484680ed24d79ea14a6925751cba0570b8b6e45'){throw 'SOURCE_IDENTITY'}
           if(& $git -C $root status --porcelain --untracked-files=all){throw 'SOURCE_DIRTY'}
           if((& $git -C $root hash-object --no-filters -- docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) -cne '0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '5ad2dd757b8285dc48862448d190133c07688154'){throw 'SOURCE_PIN'}
@@ -52,10 +52,11 @@ jobs:
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne '34eda118858bfc7ce9689fa6fae837e52c24d39d'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'a12e684bac710161f53a9bcf6b806467c8df3675'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'ead27af9a667629cce2543f4f65f7a32e540e343'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '35bfc536a81e07c2dafad92cca27a87cac3a69e6'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '348be810fd09efb996d6c55c435eb00b24945f05'){throw 'SOURCE_PIN'}
-          Write-Output 'RAPID_ENGINE_COMPILER_PINS_PASS count=10'
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'd7deca1b654fda6da2686ffa2b21d9a07cf64699'){throw 'SOURCE_PIN'}
+          Write-Output 'RAPID_ENGINE_COMPILER_PINS_PASS count=11'
           $pwsh=(Get-Command pwsh.exe -CommandType Application).Source
           $pf=[Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
           $vswhere=Join-Path $pf 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -94,7 +95,8 @@ jobs:
           for name in ('rapid_owned_engine.py','rapid_owned_cargo.py','test_rapid_owned_engine.py'):
               ast.parse((tools/name).read_text(encoding='utf-8'))
           from test_rapid_owned_engine import HelperPolicy
-          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(HelperPolicy))
+          suite=unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(HelperPolicy),unittest.defaultTestLoader.loadTestsFromName('test_rapid_native_settlement')])
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
           if not result.wasSuccessful():raise RuntimeError('ENGINE_COMPILER_POLICY_TEST')
           from rapid_owned_engine import fixture,FIXTURE
           from rapid_owned_compiler_cleanup import file_identity
