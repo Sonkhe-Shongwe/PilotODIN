@@ -71,7 +71,52 @@ def owned_attempt(args, work, scratch, env, seconds):
                 except RuntimeError as exc:
                     if str(exc)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
                     time.sleep(.05);continue
-                require(total==1 and ids in ((),(pid,)),'ACQUISITION_UNEXPECTED_CHILD')
+                if not (total==1 and ids in ((),(pid,))):
+                    # Diagnostic only: never accept or reuse this refused attempt.
+                    # Inspect only actual job members; never terminate resumed work.
+                    first={'total':total,'active':active,'listed':len(ids),'rootListed':pid in ids,
+                           'rootSignalled':win.WaitForSingleObject(ph,0)==0}
+                    print('RAPID_ACQUISITION_FIRST_REFUSAL '+json.dumps(first,sort_keys=True),flush=True)
+                    witnesses={}; unknown=False; final=None
+                    try:
+                        until=min(end,time.monotonic()+25)
+                        while True:
+                            for child in ids:
+                                if child==pid or child in witnesses:continue
+                                try:
+                                    h=win.OpenProcess(0x00101000,False,child)
+                                except OSError as exc:
+                                    unknown=True
+                                    print('RAPID_ACQUISITION_CHILD_UNAVAILABLE '+json.dumps({'error':getattr(exc,'winerror',None)},sort_keys=True),flush=True)
+                                    continue
+                                try:
+                                    ident=Identity().read(h)
+                                    require(ident[0]==child and job.contains(h),'ACQUISITION_CHILD_IDENTITY')
+                                    witnesses[child]=h
+                                    print('RAPID_ACQUISITION_CHILD_IDENTITY '+json.dumps({
+                                        'image':Path(ident[2]).name,'birth':str(ident[1]),
+                                        'imagePathSha256':hashlib.sha256(ident[2].encode()).hexdigest(),
+                                        'member':True,'signalled':win.WaitForSingleObject(h,0)==0},sort_keys=True),flush=True)
+                                except Exception as exc:
+                                    unknown=True;win.CloseHandle(h)
+                                    print('RAPID_ACQUISITION_CHILD_REFUSED '+json.dumps({'type':type(exc).__name__,'error':getattr(exc,'winerror',None)},sort_keys=True),flush=True)
+                            if time.monotonic()>=until:break
+                            if active==0 and win.WaitForSingleObject(ph,0)==0:
+                                known=(total==1+len(witnesses) and not unknown)
+                                final={'total':total,'known':1+len(witnesses),'rootExit':win.GetExitCodeProcess(ph),
+                                       'allIdentitiesObserved':known,'repeatedZero':job.observed_drained(list(witnesses.values()),total)}
+                                break
+                            time.sleep(.1)
+                            try:total,active,ids=job.snapshot()
+                            except RuntimeError as exc:
+                                if str(exc)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
+                                unknown=True;break
+                    except Exception as exc:
+                        print('RAPID_ACQUISITION_REFUSAL_OBSERVER_ERROR '+json.dumps({'type':type(exc).__name__},sort_keys=True),flush=True)
+                    finally:
+                        for h in witnesses.values():win.CloseHandle(h)
+                    print('RAPID_ACQUISITION_REFUSAL_OBSERVATION '+json.dumps({'final':final,'accepted':False},sort_keys=True),flush=True)
+                    raise RuntimeError('ACQUISITION_UNEXPECTED_CHILD')
                 if win.WaitForSingleObject(ph,0)==0 and active==0 and job.observed_drained([],1):
                     code=win.GetExitCodeProcess(ph);drained=True;break
                 time.sleep(.05)

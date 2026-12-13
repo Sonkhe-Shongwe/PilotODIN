@@ -1,7 +1,8 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-CLOSURE-05",
-  "before": "0506d1e387226e1be72983b0fffc6539c369e72a",
+  "operation": "P4-RAPID-FRONTEND-ACQUISITION-QUALIFICATION-01",
+  "before": "a19650303dd21e88eacdc46449ec544618e6360c",
+  "source": "def68674524169bdb2a4a9f45afa8315f05f701b",
   "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "pins": {
@@ -45,10 +46,6 @@
     "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
     "qa/p4_production_kit/test_pdp_import_stages.ps1": "7d381118a3ab1b6fd0ac6ad03ddca1414ec3a2a2"
   },
-  "lock_pins": {
-    "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
-    "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
-  },
   "source_pins": {
     "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
     "desktop/verify_packaged_engine.py": "dcf0304b0c23196861799023b8970a2023bd7c30",
@@ -64,19 +61,13 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Corrected macro2 fresh execution: exact pinned npm acquisition with one retry per URL, two per stage only for settled TLS exit35; no trust change or unknown reuse. Original compiler qualification, native settlement and scoped HOT selective recovery unchanged.",
-  "timeout_minutes": 90,
-  "mode": "uninstrumented-private-kit-compile",
-  "journey": "RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY",
-  "expected_control_parent": "0506d1e387226e1be72983b0fffc6539c369e72a",
-  "source": "13aa05f679ad678804b9a9c5f07d85bd00cc6f36",
-  "component_capture": true,
-  "component_inputs": true,
-  "component_stage_execution": true,
-  "runtime_provenance": true,
-  "engine_resource_provenance": true,
-  "frontend_provenance": true,
-  "native_owned_job": true,
+  "lock_pins": {
+    "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
+    "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
+  },
+  "scope": "one-use owner-approved isolated exact npm archive acquisition, positive settlement, no build or model",
+  "timeout_minutes": 10,
+  "mode": "ACQUISITION_ONLY",
   "control_pins": {
     "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
     "tools/rapid_native_checkpoint.py": "a35eb5c7ba25a3a6b05cf56517123c49c5b00885",
@@ -97,19 +88,8 @@
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699",
     "tools/rapid_owned_engine.py": "d78e340581b4a4e1d42e73c44e28c270a0865eab",
     "tools/test_rapid_owned_engine.py": "fa03488c6add361bedf0a4ae2caa07bdd47f945d",
-    "tools/rapid_frontend_acquisition.py": "fe42bdfe21d24224a0544d7764f29464d1e2cdb7"
+    "tools/rapid_frontend_acquisition.py": "0e39475802d3df0c22c1f6b38b9d35c0eff72c10",
+    "tools/rapid_frontend_acquisition_qualification.py": "6daeec88f123aec187243ad8267155c06335707b"
   },
-  "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
-  "native_settlement_witness": true,
-  "native_hot_post_close": true,
-  "hot_review": {
-    "scope": "FIXED_SYNTHETIC_ASSERTION_ONLY",
-    "before": "23",
-    "after": "24",
-    "nativeRelaunch": false
-  },
-  "source_tree": "705b236f2d8dabea4fa912d5aed5308a311179ea",
-  "owned_cargo_build": true,
-  "prior_failed_run": 49165058727,
-  "macro1_run": 49164200341
+  "prior_failed_run": 49166154514
 }
