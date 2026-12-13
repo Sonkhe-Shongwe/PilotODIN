@@ -1,7 +1,7 @@
 // Bridge for the admitted assembly/QA boundary; uses the existing RAPID journal.
 import { Recovery, journal, fileStamp, nativeStageGraph } from './rapid_recovery.mjs';
 import { createHash } from 'node:crypto';
-import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync } from 'node:fs';
+import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync, existsSync, writeFileSync, fsyncSync, renameSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const check=(ok,code)=>{if(!ok)throw Error(code);};
@@ -61,6 +61,9 @@ export function assemblyRecovery(root,kit,config){
   if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
   check(typeof (config.nativeSettlementWitness??false)==='boolean'&&(!config.nativeSettlementWitness||config.nativeOwnedJob===true),'NATIVE_SETTLEMENT_SCOPE');
   if(config.nativeSettlementWitness===true)plan.nativeSettlementWitness=true;
+  check(typeof (config.nativeHotPostClose??false)==='boolean'&&(!config.nativeHotPostClose||config.nativeSettlementWitness===true&&config.componentStageExecution===true&&!config.syntheticCorrection),'NATIVE_HOT_SCOPE');
+  if(config.nativeHotPostClose===true){plan.nativeHotPostClose=true;plan.stages.at(-1).correctionPaths=['expected.txt'];}
+
   check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
   if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
   check(typeof (config.frontendProvenance??false)==='boolean'&&(!config.frontendProvenance||config.componentStageExecution===true),'FRONTEND_PROVENANCE_SCOPE');
@@ -232,7 +235,68 @@ function verifyNativeSettlement(r,root){
   check(events.length===1&&events[0].sampledOnly===true&&events[0].fullSettlement===false&&canonical(events[0].receipt)===canonical(fileStamp(root,'native-post-close-settlement.json'))&&canonical(events[0].source)===canonical(fileStamp(root,'rapid_synthetic_revenue.csv')),'NATIVE_SETTLEMENT_WITNESS_UNVERIFIED');
 }
 
-// Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
+// Exact pre-reviewed synthetic assertion, never a correction to real product QA.
+// No new native session, no remote command or general correction admission.
+function hotProof(r,root){
+  check(r.plan.nativeHotPostClose===true&&!r.state.terminal,'NATIVE_HOT_SCOPE');
+  verifyNativeJob(r,root);verifyNativeSettlement(r,root);
+  const source=fileStamp(root,'rapid_synthetic_revenue.csv');
+  check(source.bytes===533&&source.sha256==='c3dc6ef24f791c1ce1dea7f2de2de8e4f6d05d64f18aea5519475d27608043d2','NATIVE_HOT_EXACT_SYNTHETIC_SOURCE');
+  const stamp=fileStamp(root,'native-hot-observation.json');
+  check(stamp.bytes>0&&stamp.bytes<=8192,'NATIVE_HOT_OBSERVATION_BOUND');
+  const p=JSON.parse(readFileSync(join(root,stamp.path),'utf8'));
+  const job=JSON.parse(readFileSync(join(root,'native-job-observation.json'),'utf8'));
+  check(componentKeys(p,'columns|external|identity|managed|rows|schema|scope')&&p.schema===1&&p.scope==='ACTUAL_POST_CLOSE_ENDPOINT_ASSERTION_ONLY'&&p.rows===24&&p.columns===4&&canonical(p.identity)===canonical(job.identity),'NATIVE_HOT_OBSERVATION_SCOPE');
+  for(const v of [p.external,p.managed])check(componentKeys(v,'bytes|endpoint_sha256|sha256')&&v.bytes===source.bytes&&v.sha256===source.sha256&&hex(v.endpoint_sha256),'NATIVE_HOT_ENDPOINT_SCOPE');
+  check(p.external.endpoint_sha256!==p.managed.endpoint_sha256,'NATIVE_HOT_ENDPOINT_ALIAS');
+  check(canonical(stamp)===canonical(fileStamp(root,stamp.path)),'NATIVE_HOT_OBSERVATION_DRIFT');
+  r.verified('kit');
+  return {stamp,source};
+}
+export function failNativeHotAssertion(r,root){
+  check(r.plan.nativeHotPostClose===true&&r.current('qa').status==='running'&&r.state.corrections===0&&!r.state.events.some(e=>e.kind==='native-hot-observation'),'NATIVE_HOT_FIRST_ASSERTION_ORDER');
+  const proof=hotProof(r,root),expected=fileStamp(root,'expected.txt');
+  check(expected.bytes===2&&expected.sha256===hash('23')&&canonical(r.current('qa').inputs)==canonical([expected]),'NATIVE_HOT_EXPECTED_INPUT');
+  r.change('native-hot-observation','qa',()=>{},{...proof,scope:'POST_CLOSE_READ_ONLY_ASSERTION',fullSettlement:false});
+  // Native command, independently checked endpoints and scoped settlement all
+  // succeeded. Only this supplementary assertion fails; no unknown native
+  // failure is recoverable, and the correction never launches a process.
+  r.fail('qa','QA_ASSERTION','OBSERVED_SETTLED');
+}
+export function applyNativeHotCorrection(r,root){
+  check(r.plan.nativeHotPostClose===true&&r.current('qa').status==='failed'&&r.state.corrections===0,'NATIVE_HOT_CORRECTION_ORDER');
+  const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
+  check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source),'NATIVE_HOT_OBSERVATION_DRIFT');
+  const s=r.current('qa'),p=r.plan,f=s.failure,expected=fileStamp(root,'expected.txt');
+  check(f?.code==='QA_ASSERTION'&&f.settlement==='OBSERVED_SETTLED'&&r.now()<=f.deadline&&expected.sha256===hash('23')&&canonical(s.inputs)===canonical([expected]),'NATIVE_HOT_NOT_RECOVERABLE');
+  const receipt={operation:p.operation,run:p.run,attempt:p.attempt,candidate:p.candidate,tree:p.tree,stage:'qa',sequence:r.state.sequence+1,failureSequence:f.sequence,previousFingerprint:s.fingerprint,nextFingerprint:hash('24'),changes:[{path:'expected.txt',before:hash('23'),after:hash('24')}]};
+  // The immutable plan admits only the predetermined 23 -> 24 fixture value.
+  // This is not a live external review, and no arbitrary value/code is accepted.
+  const tmp=join(root,'expected.txt.next');check(!existsSync(tmp),'NATIVE_HOT_INTERRUPTED');
+  const fd=openSync(tmp,'wx',0o600);try{writeFileSync(fd,'24');fsyncSync(fd);}finally{closeSync(fd);}
+  renameSync(tmp,join(root,'expected.txt'));
+  r.correct('qa',receipt,c=>canonical(c)===canonical(receipt));
+}
+export function beginNativeHotResume(r,root,config){
+  check(r.plan.nativeHotPostClose===true&&r.current('qa').status==='invalidated'&&r.state.corrections===1,'NATIVE_HOT_RESUME_ORDER');
+  const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
+  check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source)&&fileStamp(root,'expected.txt').sha256===hash('24'),'NATIVE_HOT_RESUME_DRIFT');
+  verifyComponentReceipts(r,root,config);
+  const stages=['frontend','engine','runtime','resources','kit'];
+  for(const stage of stages){
+    const v=r.verified(stage);
+    check(r.state.events.filter(e=>e.kind==='start'&&e.stage===stage).length===1&&v.producer.run===r.plan.run&&v.producer.operation===r.plan.operation,'NATIVE_HOT_REUSE_PRODUCER');
+  }
+  for(const stage of stages){const v=r.verified(stage);r.change('reuse',stage,()=>{},{key:v.key,producer:v.producer});}
+  r.start('qa');
+}
+function verifyNativeHotComplete(r,root){
+  if(r.plan.nativeHotPostClose!==true)return;
+  const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
+  check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source)&&r.state.corrections===1&&r.state.events.filter(e=>e.kind==='start'&&e.stage==='qa').length===2&&r.state.events.filter(e=>e.kind==='reuse').length===5&&fileStamp(root,'expected.txt').sha256===hash('24'),'NATIVE_HOT_COMPLETION_UNVERIFIED');
+}
+
+// Fixed verbs; ordinary native failures cannot apply corrections.
 function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
   const cfgPath=join(resolve(root),'assembly-recovery-config.json');fileStamp(root,'assembly-recovery-config.json');
@@ -269,10 +333,13 @@ function main(){
   else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
   else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
-  else if(verb==='fail-qa')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');
+  else if(verb==='fail-qa'){if(r.current('qa').status==='running')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');else if(r.plan.nativeHotPostClose===true&&!r.state.terminal)r.abort();else throw Error('STAGE_NOT_RUNNING');}
+  else if(verb==='fail-native-hot-assertion')failNativeHotAssertion(r,resolve(root));
+  else if(verb==='apply-native-hot-correction')applyNativeHotCorrection(r,resolve(root));
+  else if(verb==='begin-native-hot-resume')beginNativeHotResume(r,resolve(root),config);
   else if(verb==='record-native-job')recordNativeJob(r,resolve(root));
   else if(verb==='record-native-settlement')recordNativeSettlement(r,resolve(root));
-  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));verifyNativeSettlement(r,resolve(root));r.complete('qa');r.finish();}
+  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));verifyNativeSettlement(r,resolve(root));verifyNativeHotComplete(r,resolve(root));r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');
   else throw Error('ASSEMBLY_VERB');
   console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));

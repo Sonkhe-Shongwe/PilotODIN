@@ -2,6 +2,9 @@
 No dispatch, permission grant, correction transport or deletion. Binding owns guards.
 """
 import json
+import csv
+import hashlib
+import os
 from pathlib import Path
 
 
@@ -43,6 +46,9 @@ class AssemblyCheckpoint:
         self.stage_execution = config.get('componentStageExecution', False)
         if type(self.stage_execution) is not bool or (self.stage_execution and not config.get('componentInputBinding')):
             raise ValueError('COMPONENT_EXECUTION_SCOPE')
+        self.hot_post_close = config.get('nativeHotPostClose', False)
+        if type(self.hot_post_close) is not bool or (self.hot_post_close and not (self.settlement_witness_required and self.stage_execution)):
+            raise ValueError('NATIVE_HOT_SCOPE')
         if not self.node.is_absolute() or not self.bridge.is_absolute():
             raise ValueError('EXACT_TOOL_PATHS')
 
@@ -55,6 +61,9 @@ class AssemblyCheckpoint:
         self.binding.preflight(candidate, roots)
         with (self.work / 'assembly-recovery-config.json').open('x', encoding='utf-8') as f:
             json.dump(self.config, f, sort_keys=True)
+        if self.hot_post_close:
+            with (self.work / 'expected.txt').open('xb') as f:
+                f.write(b'23'); f.flush(); os.fsync(f.fileno())
         if not self.stage_execution:
             self.command('begin-kit')
         if self.config.get('componentCapture'):
@@ -273,7 +282,40 @@ class AssemblyCheckpoint:
         self.command('record-native-job')
         return result
 
-    def verify(self, native_verification):
+    def hot_observation(self, audit_endpoints):
+        if not callable(audit_endpoints):
+            raise RuntimeError('NATIVE_HOT_AUDIT_REQUIRED')
+        pair = audit_endpoints()
+        source = self.work / 'rapid_synthetic_revenue.csv'
+        raw = source.read_bytes()
+        if len(raw) != 533 or hashlib.sha256(raw).hexdigest() != 'c3dc6ef24f791c1ce1dea7f2de2de8e4f6d05d64f18aea5519475d27608043d2':
+            raise RuntimeError('NATIVE_HOT_EXACT_SYNTHETIC_SOURCE')
+        rows = list(csv.reader(raw.decode('utf-8').splitlines()))
+        if len(rows) != 25 or not all(len(row) == 4 for row in rows) or set(pair) != {'external', 'managed'}:
+            raise RuntimeError('NATIVE_HOT_ENDPOINT_SCOPE')
+        for endpoint in pair.values():
+            if (set(endpoint) != {'bytes', 'sha256', 'endpoint_sha256'} or endpoint['bytes'] != len(raw)
+                    or endpoint['sha256'] != hashlib.sha256(raw).hexdigest()):
+                raise RuntimeError('NATIVE_HOT_ENDPOINT_SCOPE')
+        if pair['external']['endpoint_sha256'] == pair['managed']['endpoint_sha256']:
+            raise RuntimeError('NATIVE_HOT_ENDPOINT_ALIAS')
+        return dict(schema=1, scope='ACTUAL_POST_CLOSE_ENDPOINT_ASSERTION_ONLY',
+                    identity=self.settlement_witness.identity, rows=len(rows)-1, columns=4, **pair)
+
+    def recheck_hot(self, audit_endpoints, observation):
+        self.check_observed_inputs()
+        self.capture.verify()
+        self.verify_frontend_provenance()
+        self.verify_runtime_provenance()
+        if self.hot_observation(audit_endpoints) != observation:
+            raise RuntimeError('NATIVE_HOT_ENDPOINT_DRIFT')
+        if self.settlement_witness.observe() != self.settlement_witness.result:
+            raise RuntimeError('NATIVE_HOT_SETTLEMENT_DRIFT')
+        with (self.work / 'native-post-close-settlement.json').open(encoding='utf-8') as f:
+            if json.load(f) != self.settlement_witness.result:
+                raise RuntimeError('NATIVE_HOT_SETTLEMENT_RECEIPT_DRIFT')
+
+    def verify(self, native_verification, *, audit_endpoints=None):
         # Callback must include all existing at-use host/rights/resource checks,
         # actual graphical journey, independent endpoints and lifecycle checks.
         self.check_observed_inputs()
@@ -296,8 +338,23 @@ class AssemblyCheckpoint:
                     raise RuntimeError('NATIVE_SETTLEMENT_WITNESS_MISSING')
                 self.settlement_witness.capture()
                 self.command('record-native-settlement')
+            if self.hot_post_close:
+                observation = self.hot_observation(audit_endpoints)
+                with (self.work / 'native-hot-observation.json').open('x', encoding='utf-8') as f:
+                    json.dump(observation, f, sort_keys=True)
+                    f.flush(); os.fsync(f.fileno())
+                self.recheck_hot(audit_endpoints, observation)
+                self.command('fail-native-hot-assertion')
+                self.recheck_hot(audit_endpoints, observation)
+                self.command('apply-native-hot-correction')
+                self.recheck_hot(audit_endpoints, observation)
+                self.command('begin-native-hot-resume')
+                self.recheck_hot(audit_endpoints, observation)
+                if (self.work / 'expected.txt').read_bytes() != b'24':
+                    raise RuntimeError('NATIVE_HOT_CORRECTED_ASSERTION')
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
-                json.dump({'scope': 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)
+                json.dump({'scope': 'POST_CLOSE_READ_ONLY_HOT_QUALIFICATION' if self.hot_post_close
+                           else 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)
             self.command('complete-qa')
             return result
         except Exception:

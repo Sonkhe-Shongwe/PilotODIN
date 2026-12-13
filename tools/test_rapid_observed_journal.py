@@ -299,4 +299,133 @@ class ObservedJournalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'COMPONENT_EXECUTION_SCOPE'):
             AssemblyCheckpoint(self.binding,NODE,BRIDGE,{**self.config,'componentInputBinding':False,'componentStageExecution':True})
 
+
+    def hot_fixture(self):
+        self.config.update(nativeOwnedJob=True,nativeSettlementWitness=True,nativeHotPostClose=True)
+        calls,assemble=self.graph_fixture()
+        self.checkpoint.assemble(assemble,self.root,self.root)
+        work=self.binding.work
+        self.binding.env={}
+        self.binding.pwsh=Path('/fixture/pwsh')
+        # Exact independently specified synthetic source. Actual Windows lifecycle
+        # is mocked here; the six-stage journal and tiny executable are real.
+        rows=['OrderID,Segment,Amount,ReviewGroup']
+        for i in range(24):
+            seg=' North ' if i==2 else ('North' if i%2==0 else 'South')
+            group='' if i==4 else ('Green' if i%2==0 else 'Blue')
+            rows.append(f'C{i+1:04d},{seg},{(i+1)*7},{group}')
+        raw=('\n'.join(rows)+'\n').encode()
+        source=work/'rapid_synthetic_revenue.csv'
+        digest=hashlib.sha256(raw).hexdigest()
+        self.assertEqual(digest,'c3dc6ef24f791c1ce1dea7f2de2de8e4f6d05d64f18aea5519475d27608043d2')
+        pair={k:{'bytes':len(raw),'sha256':digest,'endpoint_sha256':x*64}
+              for k,x in [('external','a'),('managed','b')]}
+        runs=[]
+        class Witness:
+            def __init__(self, work, env, pwsh, identity):
+                self.work=work;self.identity=identity;self.result=None
+            def observe(self):
+                return dict(schema=1,scope='NATIVE_POST_CLOSE_SAMPLED_SETTLEMENT_ONLY',
+                            identity=self.identity,ownedJobDrain=True,newSurvivors=0,
+                            profileInventories=[{'entries':1,'bytes':len(raw),'sha256':digest}],
+                            source={'bytes':len(raw),'sha256':digest},fullSettlement=False,recoveryAdmitted=False)
+            def capture(self):
+                self.result=self.observe()
+                (self.work/'native-post-close-settlement.json').write_text(json.dumps(self.result))
+                return self.result
+        def owned(argv, *, work, env, seconds, session, journal_identity):
+            runs.append(session)
+            self.assertEqual(subprocess.check_output([work/'desktop-launch/app'],text=True).strip(),'42')
+            source.write_bytes(raw)
+            proof=dict(schema=1,scope='OWNED_JOB_OBSERVATION_ONLY',identity=journal_identity,session=1,
+                       status='OBSERVED_DRAIN',total=2,retainedHandles=2,exitCode=0,repeatedZero=True,
+                       externalRolesQualified=False,endpointsQualified=False,scratchQualified=False,recoverable=False)
+            (work/'native-job-observation.json').write_text(json.dumps(proof))
+            return 0,'actual fixture executable returned'
+        patch.dict(sys.modules,{'rapid_native_job_session':SimpleNamespace(run_owned_qa=owned),
+                                'rapid_native_settlement':SimpleNamespace(NativeSettlementWitness=Witness)}).start()
+        def qa():
+            return self.checkpoint.run_owned_qa([],seconds=10)[0]==0
+        def audit():
+            return json.loads(json.dumps(pair))
+        return calls,runs,qa,audit
+
+    def test_hot_graph_correction_and_resume_skips_five_builds(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        before=self.state()['stages']['kit']['manifest']
+        self.assertTrue(self.checkpoint.verify(qa,audit_endpoints=audit))
+        s=self.state();events=s['events']
+        self.assertTrue(s['terminal'])
+        self.assertEqual(s['corrections'],1)
+        self.assertEqual(s['stages']['kit']['manifest'],before)
+        self.assertEqual(calls,['frontend','engine','runtime','resources','kit'])
+        self.assertEqual(runs,[1])
+        self.assertEqual([e['stage'] for e in events if e['kind']=='reuse'],[*STAGES,'kit'])
+        self.assertEqual([e['stage'] for e in events if e['kind']=='start'],[*STAGES,'kit','qa','qa'])
+        self.assertEqual([e['code'] for e in events if e['kind']=='failure'],['QA_ASSERTION'])
+        self.assertEqual((self.binding.work/'expected.txt').read_bytes(),b'24')
+        self.assertEqual(self.binding.builds,1)
+
+    def test_hot_unknown_native_failure_never_corrects(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        with self.assertRaisesRegex(RuntimeError,'NATIVE_VERIFICATION_NOT_PASSED'):
+            self.checkpoint.verify(lambda:False,audit_endpoints=audit)
+        s=self.state()
+        self.assertTrue(s['terminal']);self.assertEqual(s['corrections'],0)
+        self.assertEqual(s['stages']['qa']['failure']['settlement'],'UNKNOWN')
+        self.assertEqual(runs,[])
+
+    def test_hot_missing_settlement_refuses_correction(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        def failed():
+            qa()
+            def refuse():
+                raise RuntimeError('SETTLEMENT_EXCLUSIVE_OPEN')
+            self.checkpoint.settlement_witness.capture=refuse
+            return True
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_EXCLUSIVE_OPEN'):
+            self.checkpoint.verify(failed,audit_endpoints=audit)
+        self.assertTrue(self.state()['terminal']);self.assertEqual(self.state()['corrections'],0)
+
+    def test_hot_endpoint_drift_before_correction_aborts(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        count=0
+        def changed():
+            nonlocal count
+            count+=1
+            v=audit()
+            if count>=3:v['managed']['endpoint_sha256']='d'*64
+            return v
+        with self.assertRaisesRegex(RuntimeError,'NATIVE_HOT_ENDPOINT_DRIFT'):
+            self.checkpoint.verify(qa,audit_endpoints=changed)
+        self.assertTrue(self.state()['terminal']);self.assertEqual(self.state()['corrections'],0)
+        self.assertEqual((self.binding.work/'expected.txt').read_bytes(),b'23')
+
+    def test_hot_wrong_input_refuses_correction(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        def changed():
+            result=qa()
+            (self.binding.work/'expected.txt').write_bytes(b'22')
+            return result
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.checkpoint.verify(changed,audit_endpoints=audit)
+        self.assertTrue(self.state()['terminal']);self.assertEqual(self.state()['corrections'],0)
+        self.assertEqual((self.binding.work/'expected.txt').read_bytes(),b'22')
+
+    def test_hot_recheck_after_correction_rejects_drift(self):
+        calls,runs,qa,audit=self.hot_fixture()
+        count=0
+        def changed():
+            nonlocal count
+            count+=1
+            v=audit()
+            if count>=4:v['managed']['endpoint_sha256']='d'*64
+            return v
+        with self.assertRaisesRegex(RuntimeError,'NATIVE_HOT_ENDPOINT_DRIFT'):
+            self.checkpoint.verify(qa,audit_endpoints=changed)
+        s=self.state()
+        self.assertTrue(s['terminal']);self.assertEqual(s['corrections'],1)
+        self.assertFalse((self.binding.work/'qa-receipt.json').exists())
+        self.assertEqual(self.binding.builds,1)
+
 if __name__=='__main__':unittest.main(verbosity=2)
