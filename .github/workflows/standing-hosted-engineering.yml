@@ -1,4 +1,4 @@
-name: RAPID multi-child compiler observation
+name: RAPID consolidated compiler lifecycle
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '07ff1ce677b79becbfd9966e0ea27ca2478494c6' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd286b071a13e6f538b76964718953fc5ce615471' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify multi-child compiler observation and natural settlement' }}
+          github.event.head_commit.message == 'ci(rapid): qualify consolidated compiler lifecycle' }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Verify actual nested compiler process observation; no product acquisition
+      - name: Verify combined actual compiler observation, exact helper cleanup and settlement
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -38,13 +38,13 @@ jobs:
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           if((Get-FileHash -LiteralPath $python -Algorithm SHA256).Hash.ToLowerInvariant() -cne '5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec'){throw 'PYTHON_PIN'}
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-CHILD-OBSERVATION-01-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-CONSOLIDATED-LIFECYCLE-01-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 5d531dc5c1c338b8af6501a96cbdefd6b0a46026
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git e366f3ad9508b2a65afdd52771be4c895c5689a2
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne '5d531dc5c1c338b8af6501a96cbdefd6b0a46026' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne 'c22ac804e627a4e52906c8705c1e324631927636'){throw 'SOURCE_IDENTITY'}
+          if((& $git -C $root rev-parse HEAD) -cne 'e366f3ad9508b2a65afdd52771be4c895c5689a2' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne 'af505bca36d66d6a25115ea0b960f81082f208dc'){throw 'SOURCE_IDENTITY'}
           if(& $git -C $root status --porcelain --untracked-files=all){throw 'SOURCE_DIRTY'}
           if((& $git -C $root hash-object --no-filters -- docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) -cne '0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '5ad2dd757b8285dc48862448d190133c07688154'){throw 'SOURCE_PIN'}
@@ -53,9 +53,9 @@ jobs:
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne 'dc7d6814b98cf36aa1a8952fb53a7de6db077ff7'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'f184a880618fb62f3556a33b3af31ba46ffc2b10'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd78e340581b4a4e1d42e73c44e28c270a0865eab'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '88e6bb24f5e2f45a2fd2aad58cd6c91248c1669e'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '49f653c2d3cd302a7f9be0f5b06e89f4698b6ce1'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne 'fa03488c6add361bedf0a4ae2caa07bdd47f945d'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'd7deca1b654fda6da2686ffa2b21d9a07cf64699'){throw 'SOURCE_PIN'}
           Write-Output 'RAPID_ENGINE_COMPILER_PINS_PASS count=11'
           $pwsh=(Get-Command pwsh.exe -CommandType Application).Source
@@ -101,7 +101,7 @@ jobs:
           if not result.wasSuccessful():raise RuntimeError('ENGINE_COMPILER_POLICY_TEST')
           from rapid_owned_engine import observation_fixture
           from rapid_owned_compiler_cleanup import file_identity
-          work=runner/'P4-RAPID-ENGINE-CHILD-OBSERVATION-01';work.mkdir()
+          work=runner/'P4-RAPID-ENGINE-CONSOLIDATED-LIFECYCLE-01';work.mkdir()
           env=dict(os.environ)
           for k in tuple(env):
               if k.upper() in ('CL','_CL_','LINK','_LINK_','GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','SSH_AUTH_SOCK'):
@@ -110,7 +110,7 @@ jobs:
           value=observation_fixture(Path(sys.executable).resolve(strict=True),cl,linker,helper,pwsh,work,env)
           if file_identity(cl)!=before or value['rootExit']!=0 or value['repeatedZero'] is not True:
               raise RuntimeError('ENGINE_OBSERVATION_FINAL_PROOF')
-          print('RAPID_ENGINE_CHILD_OBSERVATION_QUALIFICATION '+json.dumps(value,sort_keys=True),flush=True)
+          print('RAPID_ENGINE_CONSOLIDATED_LIFECYCLE_QUALIFICATION '+json.dumps(value,sort_keys=True),flush=True)
           '@
           & $python -I -B -c $code $root $env:RUNNER_TEMP $pwsh $cl $linker $helper
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'SOURCE_DRIFT'}

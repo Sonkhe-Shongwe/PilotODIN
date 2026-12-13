@@ -1,8 +1,8 @@
 {
-  "operation": "P4-RAPID-ENGINE-CHILD-OBSERVATION-01",
-  "before": "07ff1ce677b79becbfd9966e0ea27ca2478494c6",
-  "source": "5d531dc5c1c338b8af6501a96cbdefd6b0a46026",
-  "tree": "c22ac804e627a4e52906c8705c1e324631927636",
+  "operation": "P4-RAPID-ENGINE-CONSOLIDATED-LIFECYCLE-01",
+  "before": "d286b071a13e6f538b76964718953fc5ce615471",
+  "source": "e366f3ad9508b2a65afdd52771be4c895c5689a2",
+  "tree": "af505bca36d66d6a25115ea0b960f81082f208dc",
   "pins": {
     "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
     "tools/rapid_native_settlement.py": "5ad2dd757b8285dc48862448d190133c07688154",
@@ -11,10 +11,10 @@
     "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
     "tools/rapid_owned_compiler_cleanup.py": "dc7d6814b98cf36aa1a8952fb53a7de6db077ff7",
     "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
-    "tools/rapid_owned_engine.py": "f184a880618fb62f3556a33b3af31ba46ffc2b10",
+    "tools/rapid_owned_engine.py": "d78e340581b4a4e1d42e73c44e28c270a0865eab",
     "tools/rapid_owned_cargo.py": "88e6bb24f5e2f45a2fd2aad58cd6c91248c1669e",
-    "tools/test_rapid_owned_engine.py": "49f653c2d3cd302a7f9be0f5b06e89f4698b6ce1",
+    "tools/test_rapid_owned_engine.py": "fa03488c6add361bedf0a4ae2caa07bdd47f945d",
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699"
   },
-  "scope": "One bounded distinct actual multi-child managed compiler observation; no link, no termination, no product acquisition. Capture aggregate Win32 image refusal codes and wait status; natural exit only; no inferred historical settlement."
+  "scope": "Owner-adopted macro 1; combine real nested compiler workload with already authorised exact owned helper cleanup after positive root/output checks. Independent root/output evidence, unchanged unknown/foreign refusal, natural drain or exact helper cleanup, repeated-zero and external settlement. No product acquisition or formal credit."
 }
