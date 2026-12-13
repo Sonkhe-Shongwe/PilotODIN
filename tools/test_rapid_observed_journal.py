@@ -263,6 +263,29 @@ class ObservedJournalTests(unittest.TestCase):
             self.checkpoint.verify(lambda:self.fail('QA must not run'))
         self.assertEqual(self.state()['stages']['qa']['status'],'pending')
 
+    def test_graph_post_qa_engine_drift_refused(self):
+        calls,assemble=self.graph_fixture()
+        self.checkpoint.assemble(assemble,self.root,self.root)
+        def qa():
+            (self.root/'fixture-engine/engine/app.exe').write_bytes(b'drift')
+            return True
+        with self.assertRaisesRegex(RuntimeError,'COMPONENT_OUTPUT_DRIFT'):
+            self.checkpoint.verify(qa)
+        self.assertFalse((self.binding.work/'qa-receipt.json').exists())
+        self.assertTrue(self.state()['terminal'])
+        self.assertEqual(self.state()['stages']['qa']['failure']['settlement'],'UNKNOWN')
+
+    def test_graph_post_qa_resource_drift_refused(self):
+        calls,assemble=self.graph_fixture()
+        self.checkpoint.assemble(assemble,self.root,self.root)
+        def qa():
+            (self.root/'model').write_bytes(b'drift')
+            return True
+        with self.assertRaisesRegex(RuntimeError,'COMPONENT_OUTPUT_DRIFT'):
+            self.checkpoint.verify(qa)
+        self.assertFalse((self.binding.work/'qa-receipt.json').exists())
+        self.assertTrue(self.state()['terminal'])
+
     def test_graph_config_downgrade_refused(self):
         calls,assemble=self.graph_fixture()
         self.prepare()

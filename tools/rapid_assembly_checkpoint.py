@@ -279,6 +279,9 @@ class AssemblyCheckpoint:
             result = native_verification()
             if result is not True:
                 raise RuntimeError('NATIVE_VERIFICATION_NOT_PASSED')
+            self.check_observed_inputs()
+            if self.stage_execution:
+                self.capture.verify()
             self.verify_frontend_provenance()
             self.verify_runtime_provenance()
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
