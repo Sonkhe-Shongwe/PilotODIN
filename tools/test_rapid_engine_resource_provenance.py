@@ -2,8 +2,12 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import shutil
+import subprocess
 import unittest
 from unittest.mock import patch
+from rapid_component_capture import ComponentCapture
+from rapid_component_inputs import bind_observed_inputs
 from rapid_engine_resource_provenance import (engine_provenance, resource_provenance, expected_archives,
     PILLOW,VCPKG,MODEL,MODEL_REV,MODEL_FILE,SOURCE_NOTICES,TOOL_NOTICES,SMOKE)
 
@@ -122,5 +126,53 @@ class ProvenanceTests(unittest.TestCase):
     def test_resource_model_identity_refusal(self):
         self.resource_fixture();self.expected['model']={'bytes':1,'sha256':'a'*64}
         with self.assertRaisesRegex(RuntimeError,'RESOURCE_MODEL_SCOPE'):self.resource_capture()
+
+    def journal(self):
+        cfg=dict(operation='engine-resource-fixture',run='123',attempt=1,candidate='a'*40,tree='b'*40,
+                 kitFingerprint='c'*64,qaFingerprint='d'*64,syntheticCorrection=False,
+                 componentCapture=True,componentInputBinding=True,componentStageExecution=True,engineResourceProvenance=True)
+        cfg_path=self.work/'assembly-recovery-config.json'
+        self.json(cfg_path,cfg)
+        bridge=Path(__file__).resolve().with_name('rapid_assembly_recovery.mjs')
+        node=Path(shutil.which('node')).resolve()
+        def run(verb):
+            return subprocess.check_output([str(node),str(bridge),str(self.work),verb],stderr=subprocess.STDOUT,text=True,timeout=30)
+        cap=ComponentCapture(self.root,self.work,cfg['kitFingerprint'],lambda s:run('record-component-'+s),require_observed=True)
+        source={'scope':'SOURCE_IDENTITY_ONLY','componentReuseAdmitted':False,
+                'sourceFingerprints':{k:'a'*64 for k in ('frontend','engine','runtime','resources','kit','qa')}}
+        tools={k:'b'*64 for k in ('git','node','python','pwsh','cargo','rustc','linker','cl','rc')}
+        host={'os':'Windows','arch':'X64','image':'fixture','pythonVersion':'3.11.9'}
+        cap.bind_observed(bind_observed_inputs(source,tools,host,cfg['kitFingerprint']))
+        run('begin-component-frontend')
+        cap.capture('frontend',{self.write(self.root/'front-fixture',b'front'):None})
+        run('begin-component-engine')
+        return cap,cfg,cfg_path,run
+
+    def test_journal_engine_resource_capture(self):
+        self.engine_fixture();self.resource_fixture()
+        cap,cfg,path,run=self.journal()
+        cap.capture('engine',self.engine_capture())
+        run('begin-component-runtime')
+        cap.capture('runtime',{self.write(self.runtime/'runtime-fixture',b'runtime'):None})
+        run('begin-component-resources')
+        cap.capture('resources',self.resource_capture())
+        state=json.loads((self.work/'assembly-recovery.json').read_text())
+        self.assertTrue(state['plan']['engineResourceProvenance'])
+        self.assertEqual(state['stages']['engine']['status'],'verified')
+        self.assertEqual(state['stages']['resources']['status'],'verified')
+        self.assertTrue(cap.verify())
+
+    def test_journal_refuses_missing_engine_proof(self):
+        self.engine_fixture();cap,cfg,path,run=self.journal()
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            cap.capture('engine',{self.log:None})
+        self.assertIn('ENGINE_RESOURCE_PROVENANCE_REQUIRED',caught.exception.output)
+
+    def test_journal_refuses_config_downgrade(self):
+        cap,cfg,path,run=self.journal()
+        cfg['engineResourceProvenance']=False
+        self.json(path,cfg)
+        with self.assertRaises(subprocess.CalledProcessError):
+            run('begin-component-runtime')
 
 if __name__=='__main__':unittest.main(verbosity=2)
