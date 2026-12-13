@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-OBSERVER-CONTROLS-09",
-  "mode": "observer-controls-only",
-  "before": "57f689c94473288140bb64ac715e1831879f60af",
+  "operation": "P4-PDP-06-LIVE-OBSERVER-10",
+  "mode": "live-observer-only",
+  "before": "5915584609e8ec95b8a2492e0a14da936216f4df",
   "candidate": "e920f1c8f11e3be947476e35df82540d408540b7",
   "tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
   "smoke_blob": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5",

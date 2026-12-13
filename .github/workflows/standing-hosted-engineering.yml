@@ -1,4 +1,4 @@
-name: PDP focused observer controls 09
+name: PDP live owned observer 10
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,13 +12,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '57f689c94473288140bb64ac715e1831879f60af' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '5915584609e8ec95b8a2492e0a14da936216f4df' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): focused observer controls 09') && github.run_attempt == 1 }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): live owned observer 10') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - name: Exact synthetic identity controls, no app launch
+      - name: Actual owned synthetic process and retained handle controls
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
@@ -29,7 +29,7 @@ jobs:
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
-          $root=Join-Path $env:RUNNER_TEMP 'rapid-observer-controls-09'
+          $root=Join-Path $env:RUNNER_TEMP 'rapid-live-observer-10'
           if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
           New-Item -ItemType Directory -Path $root|Out-Null
           & $git -C $root init --quiet
@@ -37,7 +37,7 @@ jobs:
           & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse FETCH_HEAD) -cne $env:GITHUB_SHA){throw 'CONTROL_HEAD'}
           $req=(& $git -C $root show "FETCH_HEAD:qa/hosted-engineering/request.json")|ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $req.operation -cne 'P4-PDP-06-OBSERVER-CONTROLS-09' -or $req.mode -cne 'observer-controls-only' -or $req.before -cne '57f689c94473288140bb64ac715e1831879f60af' -or $req.candidate -cne 'e920f1c8f11e3be947476e35df82540d408540b7' -or $req.tree -cne '44b0db9ed555efc560ee573f7cd75f1b92365e8e' -or $req.smoke_blob -cne '26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5' -or $req.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($LASTEXITCODE -ne 0 -or $req.operation -cne 'P4-PDP-06-LIVE-OBSERVER-10' -or $req.mode -cne 'live-observer-only' -or $req.before -cne '5915584609e8ec95b8a2492e0a14da936216f4df' -or $req.candidate -cne 'e920f1c8f11e3be947476e35df82540d408540b7' -or $req.tree -cne '44b0db9ed555efc560ee573f7cd75f1b92365e8e' -or $req.smoke_blob -cne '26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5' -or $req.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $req.candidate
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse FETCH_HEAD) -cne $req.candidate -or (& $git -C $root rev-parse 'FETCH_HEAD^{tree}') -cne $req.tree){throw 'CANDIDATE_HEAD_TREE'}
           $relative='qa/p4_production_kit/rapid_desktop_smoke.ps1'
@@ -51,35 +51,71 @@ jobs:
           $ast=[System.Management.Automation.Language.Parser]::ParseFile($source,[ref]$tokens,[ref]$errors)
           if($errors.Count){throw 'SOURCE_PARSE'}
           & $source -Exe 'unused' -Scratch 'unused' -InteropOnly
-          $nodes=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.IfStatementAst] -and $n.Extent.Text.StartsWith('if(!$row.CreationDate -or !$row.ExecutablePath){') -and $n.Extent.Text.Contains('RAPID_PDP_IDENTITY_GAP')},$true))
-          if($nodes.Count -ne 1){throw 'EXACT_CONTROL_AST'}
-          $gap=[scriptblock]::Create($nodes[0].Extent.Text)
-          function Row($birth,$image,[int]$parent=42,[string]$name='msedgewebview2.exe'){
-            [pscustomobject]@{ProcessId=73;ParentProcessId=$parent;Name=$name;CreationDate=$birth;ExecutablePath=$image}
+          $observer=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Observe-Owned'},$true))
+          $failure=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.IfStatementAst] -and $n.Extent.Text.StartsWith('if(!$passed){') -and $n.Extent.Text.Contains('RAPID_PDP_FAILURE_SETTLEMENT_OBSERVED')},$true))
+          if($observer.Count -ne 1 -or $failure.Count -ne 1){throw 'EXACT_OBSERVER_AST'}
+          . ([scriptblock]::Create($observer[0].Extent.Text))
+          $failureBlock=[scriptblock]::Create($failure[0].Extent.Text)
+          $Exe=(Get-Process -Id $PID).Path
+          if((Split-Path $Exe -Leaf) -ine 'pwsh.exe'){throw 'FIXTURE_HOST_EXE'}
+          $env:RAPID_FIXTURE_EXE=$Exe
+          $env:RAPID_FIXTURE_READY=Join-Path $root 'fixture-ready'
+          $env:RAPID_FIXTURE_RELEASE=Join-Path $root 'fixture-release'
+          $childCode=@'
+          $deadline=[datetime]::UtcNow.AddSeconds(35)
+          while(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE) -and [datetime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
+          if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE)){exit 11}
+          '@
+          $env:RAPID_FIXTURE_CHILD=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($childCode))
+          $parentCode=@'
+          $ErrorActionPreference='Stop'
+          $child=Start-Process -FilePath $env:RAPID_FIXTURE_EXE -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$env:RAPID_FIXTURE_CHILD) -NoNewWindow -PassThru
+          [IO.File]::WriteAllText($env:RAPID_FIXTURE_READY,[string]$child.Id)
+          if(!$child.WaitForExit(45000)){exit 12}
+          exit $child.ExitCode
+          '@
+          $parentEncoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($parentCode))
+          $baseline=@{};foreach($row in Get-CimInstance Win32_Process){$baseline[[int]$row.ProcessId]=$true}
+          $handles=@{};$app=$null;$childProcess=$null;$passed=$false
+          try{
+            $app=Start-Process -FilePath $Exe -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$parentEncoded) -NoNewWindow -PassThru
+            $deadline=[datetime]::UtcNow.AddSeconds(15)
+            while(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_READY) -and !$app.HasExited -and [datetime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
+            if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_READY) -or $app.HasExited){throw 'FIXTURE_READY'}
+            $childId=[int]([IO.File]::ReadAllText($env:RAPID_FIXTURE_READY))
+            if($childId -le 0 -or $baseline.ContainsKey($childId) -or $childId -eq $app.Id){throw 'FIXTURE_CHILD_ID'}
+            $childRow=Get-CimInstance Win32_Process -Filter ('ProcessId='+$childId)
+            if(!$childRow -or [int]$childRow.ParentProcessId -ne $app.Id -or $childRow.ExecutablePath -ine $Exe){throw 'FIXTURE_PARENT_LINK'}
+            $childProcess=Get-Process -Id $childId
+            $owned=Observe-Owned
+            if(!$owned.ContainsKey([int]$app.Id) -or !$owned.ContainsKey($childId) -or !$handles.ContainsKey([int]$app.Id) -or !$handles.ContainsKey($childId) -or $handles[[int]$app.Id].Settled() -or $handles[$childId].Settled()){throw 'LIVE_OWNED_DISCOVERY'}
+            Write-Output ('PDP_LIVE_CONTROL_PASS discovery handles='+$handles.Count)
+            $null=Observe-Owned
+            Write-Output 'PDP_LIVE_CONTROL_PASS retained-live-identity'
+            $baseline[[int]$app.Id]=$true
+            $reason='NONE'
+            try{$null=Observe-Owned}catch{$reason=$_.Exception.Message}finally{$baseline.Remove([int]$app.Id)}
+            if($reason -cne 'PDP_PROCESS_PREEXISTING'){throw ('BASELINE_REFUSAL '+$reason)}
+            Write-Output 'PDP_LIVE_CONTROL_PASS preexisting-refusal'
+            [IO.File]::WriteAllText($env:RAPID_FIXTURE_RELEASE,'release')
+            $failureOutput=@(& $failureBlock 6>&1)
+            $failureOutput|ForEach-Object {Write-Output ([string]$_)}
+            if(!$app.WaitForExit(10000) -or !$childProcess.WaitForExit(10000) -or $app.ExitCode -ne 0){throw 'FIXTURE_EXIT'}
+            if(@($handles.Values|Where-Object {!$_.Settled()}).Count){throw 'RETAINED_HANDLES_NOT_SETTLED'}
+            if(!($failureOutput -match 'RAPID_PDP_FAILURE_SETTLEMENT_OBSERVED knownHandles=\d+ unsettled=0 exactPathRemaining=\d+ completeDescendantSettlement=UNVERIFIED')){throw 'FAILURE_SETTLEMENT_RECEIPT'}
+            Write-Output 'PDP_LIVE_CONTROL_PASS failure-path-known-handles-settled'
+            $reason='NONE';try{$null=Observe-Owned}catch{$reason=$_.Exception.Message}
+            if($reason -cne 'PDP_DESKTOP_NOT_LIVE'){throw ('EXITED_REFUSAL '+$reason)}
+            Write-Output 'PDP_LIVE_CONTROL_PASS exited-root-refusal'
+            $passed=$true
+          }finally{
+            if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE)){[IO.File]::WriteAllText($env:RAPID_FIXTURE_RELEASE,'release')}
+            if($app){$rootExit=$app.WaitForExit(50000);Write-Output ('PDP_LIVE_FIXTURE_ROOT_EXIT '+$rootExit)}
+            if($childProcess){$childExit=$childProcess.WaitForExit(50000);Write-Output ('PDP_LIVE_FIXTURE_CHILD_EXIT '+$childExit)}
+            if($handles.Count){$unsettled=@($handles.Values|Where-Object {!$_.Settled()}).Count;Write-Output ('PDP_LIVE_FIXTURE_FINAL_KNOWN_HANDLES_UNSETTLED '+$unsettled)}
+            foreach($handle in $handles.Values){$handle.Dispose()}
+            if($childProcess){$childProcess.Dispose()}
+            if($app){$app.Dispose()}
           }
-          $birth=[datetime]'2026-01-01T00:00:00Z';$image='C:\synthetic\msedgewebview2.exe'
-          $full=Row $birth $image
-          function Fixture([string]$label,$initial,[object[]]$responses,[bool]$known,[string]$expected,[int]$queries){
-            $id=73;$row=$initial;$handles=@{};if($known){$handles[73]=$true}
-            $script:fixtureQueries=0
-            function Start-Sleep {param([int]$Milliseconds) if($Milliseconds -ne 150){throw 'RETRY_DELAY'}}
-            function Get-CimInstance {param($ClassName,$Filter) if($ClassName -cne 'Win32_Process' -or $Filter -cne 'ProcessId=73'){throw 'QUERY_SCOPE'}; $script:fixtureQueries++; if($script:fixtureQueries -gt $responses.Count){throw 'QUERY_OVERFLOW'}; $response=$responses[$script:fixtureQueries-1]; if($null -ne $response){$response}}
-            $observed='PASS'
-            try{. $gap}catch{$observed=$_.Exception.Message}
-            if($observed -cne $expected -or $script:fixtureQueries -ne $queries){throw ('FIXTURE_FAIL '+$label+' observed='+$observed+' queries='+$script:fixtureQueries)}
-            if($expected -ceq 'PASS' -and (!$row.CreationDate -or !$row.ExecutablePath)){throw ('FIXTURE_INCOMPLETE '+$label)}
-            Write-Output ('PDP_OBSERVER_FIXTURE_PASS '+$label)
-          }
-          Fixture 'complete' $full @() $false 'PASS' 0
-          Fixture 'path-recovers' (Row $birth $null) @($full) $false 'PASS' 1
-          Fixture 'path-recovers-third' (Row $birth $null) @((Row $birth $null),(Row $birth $null),$full) $false 'PASS' 3
-          Fixture 'persistent-missing' (Row $birth $null) @((Row $birth $null),(Row $birth $null),(Row $birth $null)) $false 'PDP_PROCESS_IDENTITY_UNAVAILABLE' 3
-          Fixture 'missing-birth-no-witness' (Row $null $image) @($full) $false 'PDP_PROCESS_IDENTITY_INITIAL_BIRTH_UNAVAILABLE' 1
-          Fixture 'missing-birth-retained-witness-branch-only' (Row $null $image) @($full) $true 'PASS' 1
-          Fixture 'absent' (Row $birth $null) @($null) $false 'PDP_PROCESS_IDENTITY_REQUERY_ABSENT_OR_AMBIGUOUS' 1
-          Fixture 'ambiguous' (Row $birth $null) @(,@($full,$full)) $false 'PDP_PROCESS_IDENTITY_REQUERY_ABSENT_OR_AMBIGUOUS' 1
-          Fixture 'parent-drift' (Row $birth $null) @((Row $birth $image 99)) $false 'PDP_PROCESS_IDENTITY_REQUERY_DRIFT' 1
-          Fixture 'name-drift' (Row $birth $null) @((Row $birth $image 42 'other.exe')) $false 'PDP_PROCESS_IDENTITY_REQUERY_DRIFT' 1
-          Fixture 'birth-drift' (Row $birth $null) @((Row ($birth.AddSeconds(1)) $image)) $false 'PDP_PROCESS_IDENTITY_REQUERY_DRIFT' 1
-          Fixture 'path-drift' (Row $null $image) @((Row $birth 'C:\synthetic\other.exe')) $true 'PDP_PROCESS_IDENTITY_REQUERY_DRIFT' 1
-          Write-Output 'PDP_OBSERVER_CONTROLS_PASS 12/12; mock identity gap branch only; native app and full settlement NOT VERIFIED'
+          if(!$passed -or !$rootExit -or !$childExit -or $unsettled -ne 0){throw 'FIXTURE_FINAL_SETTLEMENT'}
+          Write-Output 'PDP_LIVE_OBSERVER_CONTROLS_PASS 5/5; known synthetic root/child only; shared pwsh path inventory not exclusive; historical run08 and native app not verified'
