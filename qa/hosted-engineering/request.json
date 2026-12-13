@@ -1,21 +1,22 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-RUNTIME-PROVENANCE-01",
-  "scope": "Focused real Windows filesystem/parser runtime provenance ten fixture tests and five affected command journal cases, JS bridge syntax; no actual runtime build, model, product launch, cache or transfer",
-  "source": "071935804ecfd83cca372b419b7a00d4745d72de",
-  "expected_control_parent": "2a1a3d76d4c897bb5ee8cb61522c41ae2649f7da",
+  "operation": "P4-RAPID-RUNTIME-PROVENANCE-02",
+  "scope": "Focused standard public Windows component capture, runtime provenance and affected native journal regression; no runtime/product build, native launch, model, cache or transfer",
+  "source": "b1cb0b11d047692d90453a78c0819d5bfcdd3fd3",
+  "expected_control_parent": "40d9dea619335fa4637d7bc4a07ac966c3f87c59",
   "pins": {
     "tools/rapid_runtime_provenance.py": "24e9b786671d927fba3d4a45030e5431aafc1601",
     "tools/test_rapid_runtime_provenance.py": "c570a3284a24c89be46d391ee34a538ddbc0440d",
     "tools/rapid_assembly_checkpoint.py": "273848dd75a23bb80b6a1324a5e58106812cc3a6",
     "tools/rapid_native_checkpoint.py": "09d117a78da674cca580b02bedfdf6e41da77d13",
     "tools/rapid_assembly_recovery.mjs": "bb585fc64441762c6e13f726fae44ee8860c11b8",
-    "tools/rapid_component_capture.py": "64e36a82ed37f987fce630bd52155782bc4e1802",
+    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
     "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
     "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375",
     "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
     "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
-    "tools/test_rapid_native_job_journal.py": "984eae5598b398c9a1d42d5559ae281f5b5598e0"
+    "tools/test_rapid_native_job_journal.py": "984eae5598b398c9a1d42d5559ae281f5b5598e0",
+    "tools/test_rapid_component_capture.py": "9b901f02be7f36be2846954420b2712182b48338"
   },
   "permissions": {},
   "timeout_minutes": 5
