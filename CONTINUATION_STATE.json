@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-RAPID-ACTUAL-HOT-POST-CLOSE-01",
-    "parent_sha": "9745c1d12474033348cc48747fd89c82eeb59dd9",
-    "previous_snapshot_sha": "9745c1d12474033348cc48747fd89c82eeb59dd9",
-    "state": "ISSUED",
-    "scope": "Actual scoped HOT qualification issued, early compiler guard not yet observed"
+    "parent_sha": "d6680b6ed97a0ee09a66764a7602ed6029ceae08",
+    "previous_snapshot_sha": "d6680b6ed97a0ee09a66764a7602ed6029ceae08",
+    "state": "RECONCILED",
+    "scope": "Early compiler admission refused; actual HOT not attempted; concrete owner-dependent scope decision"
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "Immediate P4 recovery qualification gate supporting 06.4/07.2 and R02.5 before expensive ordinary native integration.",
-    "blocker": "Actual scoped HOT qualification issued; early admission and actual terminal result unobserved.",
+    "blocker": "Actual early owned compiler probe timed out (NATIVE_JOB_DRAIN_TIMEOUT); provider cleanup vctip; product build avoided. Existing no-resumed-process-termination boundary and no verified invocation-local prevention block positive native recovery settlement.",
     "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Reconcile run 49146114365/job151182064659, verify actual early compiler guard and either first refusal or actual one correction, five stage reuses, zero rebuilds and zero relaunch. No new activation until reconciliation.",
+    "next_action": "Obtain exact owner decision on narrowly scoped disposable hosted owned compiler telemetry-helper cleanup, or independently admit a materially distinct compatible route. No automatic retry, no orphan exclusion or weakened settlement. If authorised, qualify retained-handle exact image/birth/job identity, positive root/non-helper completion, output and post-cleanup repeated-zero and scratch checks in tiny actual compile before product acquisition.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -304,8 +304,8 @@
         "blob_sha": "c1f5c1f24302ad1aabc9253e4a7d98978882d025"
       },
       {
-        "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
-        "blob_sha": "85eda2f65ea2449048bda61e0a08c93c3bc9c43c"
+        "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
+        "blob_sha": "60aeaceff2ad9e8bc3b4d6358d3a5aeeade5d72d"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -3006,7 +3006,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "9745c1d12474033348cc48747fd89c82eeb59dd9",
+      "baseline_head": "d6680b6ed97a0ee09a66764a7602ed6029ceae08",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -3016,8 +3016,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Actual HOT qualification issued with fail-fast compiler role guard; no new earned milestone before actual evidence.",
-      "next_outcome": "Actual scoped native correction and selective resume or exact early admission refusal."
+      "reason": "Early compiler admission refusal avoids costly build; no earned milestone or formal credit.",
+      "next_outcome": "Exact scoped cleanup authority decision, then actual bounded compiler settlement qualification if authorised."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -4722,7 +4722,7 @@
         }
       },
       "native_hot_post_close": {
-        "status": "ACTUAL_GRAPH_FIXTURE_PASS_NATIVE_QUALIFICATION_PENDING",
+        "status": "GRAPH_FIXTURE_PASS_ACTUAL_COMPILER_ADMISSION_BLOCKED",
         "receipt": {
           "path": "docs/PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_BINDING_2026-12-13.md",
           "blob_sha": "1fe101c6d14c4a698cd88337649f0a29a7d7862c"
@@ -4787,7 +4787,7 @@
           }
         },
         "actual_qualification": {
-          "status": "ISSUED",
+          "status": "TERMINAL_ADMISSION_REFUSED",
           "intent": {
             "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_INTENT_2026-12-13.md",
             "blob_sha": "85eda2f65ea2449048bda61e0a08c93c3bc9c43c"
@@ -4798,15 +4798,42 @@
           "live_external_correction": false,
           "run_id": 49146114365,
           "job_id": 151182064659,
-          "provider_status": "in_progress",
-          "terminal_result_observed": false
+          "provider_status": "failure",
+          "terminal_result_observed": true,
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
+            "blob_sha": "60aeaceff2ad9e8bc3b4d6358d3a5aeeade5d72d"
+          },
+          "actual": {
+            "provider": "completed/failure",
+            "candidate_pins": [
+              54,
+              54
+            ],
+            "host_admitted": true,
+            "cached_image_admitted": true,
+            "interop_pass": true,
+            "handoff_probe_pass": true,
+            "early_compiler_probe_started": true,
+            "early_compiler_probe_seconds": 45,
+            "first_failure": "NATIVE_JOB_DRAIN_TIMEOUT",
+            "settlement": "UNKNOWN",
+            "provider_cleanup_vctip": true,
+            "compiler_exit_observed": false,
+            "compiler_output_verified": false,
+            "product_build_started": false,
+            "product_dependency_acquisition_started": false,
+            "actual_native_hot": false,
+            "formal_credit": 0,
+            "artifacts": 0
+          }
         }
       }
     }
   },
   "operation": {
     "id": "P4-RAPID-ACTUAL-HOT-POST-CLOSE-01",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
     "source_sha": "7a40d48194b18664d0ab66ab146b7d4e6b8e8ebc",
     "scope": "Actual bounded post-close native HOT engineering qualification, only if cheap managed compiler survivor admission passes. Existing 54 candidate pins and six-stage provenance; one actual private kit, synthetic native import and normal close, independent sampled settlement and endpoint audit, pre-reviewed fixed 23 to 24 supplementary assertion, five same-job stage reuses, read-only QA resume. No native relaunch, live external correction, full settlement or cross-run compatibility inference, public transfer, inference, formal credit or retry.",
@@ -4860,8 +4887,36 @@
     "run_id": 49146114365,
     "job_id": 151182064659,
     "activation_sha": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
-    "provider_status": "in_progress",
-    "terminal_result_observed": false
+    "provider_status": "failure",
+    "terminal_result_observed": true,
+    "outcome": "EARLY_COMPILER_DRAIN_ADMISSION_REFUSED_NO_PRODUCT_BUILD",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
+      "blob_sha": "60aeaceff2ad9e8bc3b4d6358d3a5aeeade5d72d"
+    },
+    "actual": {
+      "provider": "completed/failure",
+      "candidate_pins": [
+        54,
+        54
+      ],
+      "host_admitted": true,
+      "cached_image_admitted": true,
+      "interop_pass": true,
+      "handoff_probe_pass": true,
+      "early_compiler_probe_started": true,
+      "early_compiler_probe_seconds": 45,
+      "first_failure": "NATIVE_JOB_DRAIN_TIMEOUT",
+      "settlement": "UNKNOWN",
+      "provider_cleanup_vctip": true,
+      "compiler_exit_observed": false,
+      "compiler_output_verified": false,
+      "product_build_started": false,
+      "product_dependency_acquisition_started": false,
+      "actual_native_hot": false,
+      "formal_credit": 0,
+      "artifacts": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -5084,7 +5139,7 @@
       "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
-      "activation": "ISSUED_ACTUAL_HOT_POST_CLOSE_01",
+      "activation": "CONSUMED_ACTUAL_HOT_POST_CLOSE_01_EARLY_REFUSAL",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5160,14 +5215,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49146114365,
-      "sha": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
-      "status": "IN_PROGRESS",
-      "scope": "Actual bounded post-close native HOT engineering qualification, only if cheap managed compiler survivor admission passes. Existing 54 candidate pins and six-stage provenance; one actual private kit, synthetic native import and normal close, independent sampled settlement and endpoint audit, pre-reviewed fixed 23 to 24 supplementary assertion, five same-job stage reuses, read-only QA resume. No native relaunch, live external correction, full settlement or cross-run compatibility inference, public transfer, inference, formal credit or retry."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -7894,6 +7942,10 @@
       {
         "path": "docs/PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
         "blob_sha": "c1f5c1f24302ad1aabc9253e4a7d98978882d025"
+      },
+      {
+        "path": "docs/PILOTODIN_P4_ACTUAL_HOT_POST_CLOSE_01_TERMINAL_2026-12-13.md",
+        "blob_sha": "60aeaceff2ad9e8bc3b4d6358d3a5aeeade5d72d"
       }
     ],
     "archive": {
