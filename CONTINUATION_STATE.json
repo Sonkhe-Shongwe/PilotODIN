@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-07-NATIVE-RECOVERY-12",
-    "parent_sha": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
-    "previous_snapshot_sha": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
-    "state": "ISSUED",
-    "scope": "Owner-approved corrected native recovery 12 issued on fresh public Windows scope, exact provider run bound; historical run08 failure and unknown settlement preserved."
+    "parent_sha": "86575c10338a55b5de882eca4323dd250637bfa2",
+    "previous_snapshot_sha": "86575c10338a55b5de882eca4323dd250637bfa2",
+    "state": "RECONCILED",
+    "scope": "Provider terminal failure reconciled; observed handles settled, complete descendant and scratch settlement unverified; one-use consumed, no replay or credit."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "VERIFYING",
+    "status": "BLOCKED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Historical run08 settlement remains UNKNOWN by explicit owner-approved prospective disposition; fresh actual native evidence pending.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact owner-approved native recovery 12 run 49078096831, inspect first failure or actual native endpoints/receipt/lifecycle and current-run settlement; no replay or further activation before reconciliation.",
+    "blocker": "Native recovery12 terminal UIA failure; exact failed wait and product/harness cause unknown. One-use consumed; complete descendant/scratch settlement unverified, historical run08 UNKNOWN preserved.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Read-only exact source review of native selection and the two Analyse-stage UIA waits; determine whether a distinct evidence-supported, independently admitted route is available. No replay, new activation or expensive integration absent required recovery disposition and applicable authority.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
-        "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
+        "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
+        "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
+      "baseline_head": "86575c10338a55b5de882eca4323dd250637bfa2",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Owner-approved fresh corrected native route activated; exact run pending, no earned credit. Historical failure and unknown full settlement preserved.",
-      "next_outcome": "Actual uninstrumented native import/Quality v1/reopen and scoped independent endpoint/receipt/lifecycle evidence."
+      "reason": "Recovery12 reached native UI but failed generic Analyse-stage UIA wait; no earned check, no qualified next native route and full settlement unverified. No countdown decrement.",
+      "next_outcome": "Identify actual failed wait/selection cause from exact source and admissible evidence, then review distinct route and recovery disposition; no blind replay."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3127,7 +3127,7 @@
       "html_verified": true
     },
     "recovery_decision": {
-      "status": "OWNER_APPROVED_ONE_FRESH_VERIFICATION_ISSUED_NO_REPLAY",
+      "status": "ONE_FRESH_VERIFICATION_CONSUMED_TERMINAL_FAILURE",
       "historical_run_id": 49059436082,
       "historical_job_id": 150907253249,
       "historical_activation_sha": "57f689c94473288140bb64ac715e1831879f60af",
@@ -3167,12 +3167,18 @@
       "approved_activation": "886ac437c68c736433996df3367c190ed4da0ed2",
       "disposition": "Historical failure and unknown settlement preserved; one prospective fresh isolated native verification under current guards. No old host/activation reuse, no retrospective credit, no separate authority change.",
       "run_id": 49078096831,
-      "activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2"
+      "activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2",
+      "terminal_receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
+        "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
+      },
+      "current_run_settlement": "KNOWN_HANDLES_SETTLED_FULL_DESCENDANT_AND_SCRATCH_UNVERIFIED"
     }
   },
   "operation": {
     "id": "P4-PDP-07-NATIVE-RECOVERY-12",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
     "source_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
     "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
@@ -3367,9 +3373,36 @@
       "other_workflow_manual_only": true
     },
     "activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2",
-    "provider_status": "in_progress",
+    "provider_status": "failure",
     "run_id": 49078096831,
-    "job_id": 150966661441
+    "job_id": 150966661441,
+    "outcome": "TERMINAL_FAILURE_UIA_CONTROL_NOT_OBSERVED_PARTIAL_OBSERVED_SETTLEMENT",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
+      "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
+    },
+    "terminal_run": {
+      "run_id": 49078096831,
+      "job_id": 150966661441,
+      "attempt": 1,
+      "artifacts": 0,
+      "first_failure": "PDP_UIA_CONTROL_NOT_OBSERVED",
+      "stage": "analyse",
+      "command": 29,
+      "known_handles": 10,
+      "unsettled_known": 0,
+      "exact_path_remaining": 0,
+      "full_descendant_settlement": "UNVERIFIED",
+      "scratch_settlement": "UNKNOWN",
+      "formal_credit": 0
+    },
+    "terminal_prior": {
+      "commit": "86575c10338a55b5de882eca4323dd250637bfa2",
+      "path": "CONTINUATION_STATE.json",
+      "blob_sha": "c1d6f604e155935ca97a6f7d53e2267e81e83cc7",
+      "json_pointer": "/operation"
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3592,7 +3625,7 @@
       "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "886ac437c68c736433996df3367c190ed4da0ed2",
-      "activation": "ISSUED",
+      "activation": "CONSUMED_TERMINAL_FAILURE_NO_REPLAY",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3658,14 +3691,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49078096831,
-      "sha": "886ac437c68c736433996df3367c190ed4da0ed2",
-      "status": "IN_PROGRESS",
-      "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -6061,7 +6087,17 @@
         "sha": "886ac437c68c736433996df3367c190ed4da0ed2",
         "tree": "2b770ab8500aa51b2a7d5022ea78e74ac5d1b641",
         "parent": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-        "scope": "Owner-approved exact fresh corrected native verification 12 control; one prospective activation only; no old host replay, promotion or retrospective credit."
+        "scope": "Owner-approved exact fresh corrected native verification 12 control; one prospective activation only; no old host replay, promotion or retrospective credit.",
+        "terminal_result": {
+          "status": "FAILURE",
+          "run_id": 49078096831,
+          "job_id": 150966661441,
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+            "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
+            "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
+          }
+        }
       }
     ]
   },
@@ -6088,7 +6124,8 @@
     "Tauri-03 terminal native test loader 0xc0000139; prior E0308 resolved, historical Common Controls v6 copy-only remedy recovered, current exact symbol and applicability unverified; independent full settlement not established.",
     "KIT-05 fresh host activeWindowsLicenses=0; applicable container-runtime admission refused before acquisition. No unchanged replay/guard weakening; previous 19 focused native tests PASS and actual private kit integration unverified.",
     "Native import 08 run49059436082 terminal FAIL during analyse, missing CIM identity; exact process/field and independent full descendant/scratch settlement unknown; desktop exit observed only. Detached correction untested; no replay, no prior host reuse.",
-    "Run08 retained provider evidence exhausted: terminal failure attempt1, zero artifacts, desktop exit only; full descendant/scratch and exact missing CIM identity UNKNOWN. Original route PARKED under AGME; no replay, no retroactive success. Distinct independently admissible route only."
+    "Run08 retained provider evidence exhausted: terminal failure attempt1, zero artifacts, desktop exit only; full descendant/scratch and exact missing CIM identity UNKNOWN. Original route PARKED under AGME; no replay, no retroactive success. Distinct independently admissible route only.",
+    "Native recovery12 terminal failure run49078096831, generic UIA wait at analyse; known handles10/10 settled, exact path remaining0, complete descendant/scratch unverified. No import pair, Quality or reopen receipt. One-use consumed; no replay or inferred settlement."
   ],
   "context": {
     "protocol": {
@@ -6144,8 +6181,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
-        "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
+        "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
+        "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
