@@ -54,6 +54,8 @@ class NativeCheckpoint:
         require(type(self.frontend_provenance) is bool and (not self.frontend_provenance or self.stage_execution), 'FRONTEND_PROVENANCE_SCOPE')
         self.owned_job = request.get('native_owned_job', False)
         require(type(self.owned_job) is bool and (not self.owned_job or self.stage_execution), 'NATIVE_JOB_SCOPE')
+        self.settlement_witness = request.get('native_settlement_witness', False)
+        require(type(self.settlement_witness) is bool and (not self.settlement_witness or self.owned_job), 'NATIVE_SETTLEMENT_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
         require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
         require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
@@ -76,6 +78,8 @@ class NativeCheckpoint:
             config['frontendProvenance'] = True
         if self.owned_job:
             config['nativeOwnedJob'] = True
+        if self.settlement_witness:
+            config['nativeSettlementWitness'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
                                              observe_inputs=self.observe_component_inputs if self.bind_component_inputs else None)
 
@@ -112,6 +116,8 @@ class NativeCheckpoint:
             control_files.append('tools/rapid_frontend_provenance.py')
         if self.owned_job:
             control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])
+        if self.settlement_witness:
+            control_files.append('tools/rapid_native_settlement.py')
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,

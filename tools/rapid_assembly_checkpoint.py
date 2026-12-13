@@ -36,6 +36,10 @@ class AssemblyCheckpoint:
         self.owned_job = config.get('nativeOwnedJob', False)
         if type(self.owned_job) is not bool:
             raise ValueError('NATIVE_JOB_SCOPE')
+        self.settlement_witness = None
+        self.settlement_witness_required = config.get('nativeSettlementWitness', False)
+        if type(self.settlement_witness_required) is not bool or (self.settlement_witness_required and not self.owned_job):
+            raise ValueError('NATIVE_SETTLEMENT_SCOPE')
         self.stage_execution = config.get('componentStageExecution', False)
         if type(self.stage_execution) is not bool or (self.stage_execution and not config.get('componentInputBinding')):
             raise ValueError('COMPONENT_EXECUTION_SCOPE')
@@ -253,6 +257,9 @@ class AssemblyCheckpoint:
             raise RuntimeError('NATIVE_JOB_STAGE')
         identity = {k: state['plan'][k] for k in ('operation', 'run', 'attempt', 'candidate', 'tree')}
         identity.update(startSequence=state['sequence'], kitManifest=state['stages']['kit']['manifest'])
+        if self.settlement_witness_required:
+            from rapid_native_settlement import NativeSettlementWitness
+            self.settlement_witness = NativeSettlementWitness(self.work, self.binding.env, self.binding.pwsh, identity)
         try:
             result = run_owned_qa(argv, work=self.work, env=self.binding.env, seconds=seconds,
                                   session=1, journal_identity=identity)
@@ -284,6 +291,11 @@ class AssemblyCheckpoint:
                 self.capture.verify()
             self.verify_frontend_provenance()
             self.verify_runtime_provenance()
+            if self.settlement_witness_required:
+                if self.settlement_witness is None:
+                    raise RuntimeError('NATIVE_SETTLEMENT_WITNESS_MISSING')
+                self.settlement_witness.capture()
+                self.command('record-native-settlement')
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
                 json.dump({'scope': 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)
             self.command('complete-qa')

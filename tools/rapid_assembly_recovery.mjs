@@ -59,6 +59,8 @@ export function assemblyRecovery(root,kit,config){
   }
   check(typeof (config.nativeOwnedJob??false)==='boolean'&&(!config.nativeOwnedJob||!config.syntheticCorrection),'NATIVE_JOB_SCOPE');
   if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
+  check(typeof (config.nativeSettlementWitness??false)==='boolean'&&(!config.nativeSettlementWitness||config.nativeOwnedJob===true),'NATIVE_SETTLEMENT_SCOPE');
+  if(config.nativeSettlementWitness===true)plan.nativeSettlementWitness=true;
   check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
   if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
   check(typeof (config.frontendProvenance??false)==='boolean'&&(!config.frontendProvenance||config.componentStageExecution===true),'FRONTEND_PROVENANCE_SCOPE');
@@ -208,6 +210,28 @@ function verifyNativeJob(r,root){
   check(events.length===1&&events[0].observation==='OBSERVED_DRAIN'&&events[0].exitCode===0&&events[0].fullSettlement===false&&canonical(events[0].receipt)===canonical(fileStamp(root,'native-job-observation.json')),'NATIVE_JOB_SUCCESS_UNVERIFIED');
 }
 
+// Independent sampled post-close evidence. No full settlement or recovery grant.
+export function recordNativeSettlement(r,root){
+  check(r.plan.nativeSettlementWitness===true&&!r.state.terminal&&r.current('qa').status==='running'&&!r.state.events.some(e=>e.kind==='native-settlement'),'NATIVE_SETTLEMENT_ORDER');
+  verifyNativeJob(r,root);
+  const job=JSON.parse(readFileSync(join(root,'native-job-observation.json'),'utf8'));
+  const receipt=fileStamp(root,'native-post-close-settlement.json');
+  check(receipt.bytes>0&&receipt.bytes<=8192,'NATIVE_SETTLEMENT_RECEIPT_BOUND');
+  const v=JSON.parse(readFileSync(join(root,receipt.path),'utf8'));
+  check(componentKeys(v,'fullSettlement|identity|newSurvivors|ownedJobDrain|profileInventories|recoveryAdmitted|schema|scope|source')&&v.schema===1&&v.scope==='NATIVE_POST_CLOSE_SAMPLED_SETTLEMENT_ONLY'&&v.ownedJobDrain===true&&v.newSurvivors===0&&v.fullSettlement===false&&v.recoveryAdmitted===false&&canonical(v.identity)===canonical(job.identity),'NATIVE_SETTLEMENT_RECEIPT_SCOPE');
+  const profiles=v.profileInventories;
+  check(Array.isArray(profiles)&&profiles.length>=1&&profiles.length<=2&&profiles[0]!==null&&profiles[0]?.entries>0&&profiles.every(x=>x===null||componentKeys(x,'bytes|entries|sha256')&&Number.isSafeInteger(x.bytes)&&x.bytes>=0&&x.bytes<=512*1024**2&&Number.isSafeInteger(x.entries)&&x.entries>=0&&x.entries<=8192&&hex(x.sha256)),'NATIVE_SETTLEMENT_PROFILE_SCOPE');
+  const source=fileStamp(root,'rapid_synthetic_revenue.csv');
+  check(componentKeys(v.source,'bytes|sha256')&&source.bytes>0&&v.source.bytes===source.bytes&&v.source.sha256===source.sha256,'NATIVE_SETTLEMENT_SOURCE_DRIFT');
+  check(canonical(fileStamp(root,receipt.path))===canonical(receipt),'NATIVE_SETTLEMENT_RECEIPT_DRIFT');
+  r.change('native-settlement','qa',()=>{},{receipt,source,sampledOnly:true,fullSettlement:false});
+}
+function verifyNativeSettlement(r,root){
+  if(r.plan.nativeSettlementWitness!==true)return;
+  const events=r.state.events.filter(e=>e.kind==='native-settlement');
+  check(events.length===1&&events[0].sampledOnly===true&&events[0].fullSettlement===false&&canonical(events[0].receipt)===canonical(fileStamp(root,'native-post-close-settlement.json'))&&canonical(events[0].source)===canonical(fileStamp(root,'rapid_synthetic_revenue.csv')),'NATIVE_SETTLEMENT_WITNESS_UNVERIFIED');
+}
+
 // Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
 function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
@@ -247,7 +271,8 @@ function main(){
   else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
   else if(verb==='fail-qa')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');
   else if(verb==='record-native-job')recordNativeJob(r,resolve(root));
-  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));r.complete('qa');r.finish();}
+  else if(verb==='record-native-settlement')recordNativeSettlement(r,resolve(root));
+  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));verifyNativeSettlement(r,resolve(root));r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');
   else throw Error('ASSEMBLY_VERB');
   console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));
