@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-07-NATIVE-IMPORT-08",
-    "parent_sha": "8570b29b9635fdc82e26bed53cb1a5b9d0155390",
-    "previous_snapshot_sha": "8570b29b9635fdc82e26bed53cb1a5b9d0155390",
-    "state": "PREPARED",
-    "scope": "Actual ordinary uninstrumented native import Quality cancel/approve v1 and owned close/reopen prepared; no launch yet."
+    "parent_sha": "4ca5044a0a443310210a94c32a5ceb7dd6fe6b65",
+    "previous_snapshot_sha": "4ca5044a0a443310210a94c32a5ceb7dd6fe6b65",
+    "state": "ISSUED",
+    "scope": "Actual uninstrumented native import/Quality v1/reopen witness issued; exact provider run observed; terminal result not reconciled."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Actual uninstrumented window/accessibility input and independent app endpoint captures remain unverified until native execution; broader 06.4/07 journey and prior settlement limitations remain.",
+    "blocker": "Actual uninstrumented native import/Quality and independent observed lifecycle evidence pending; broader 06.4/07 journey remains open.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact prepared uninstrumented native import/Quality v1 witness and reconcile actual independent endpoint and observed lifecycle results.",
+    "next_action": "Reconcile exact uninstrumented native import/Quality v1/reopen run 49059436082; verify actual native observation, independent endpoints, receipts and retained handle settlement before further activation.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "8570b29b9635fdc82e26bed53cb1a5b9d0155390",
+      "baseline_head": "4ca5044a0a443310210a94c32a5ceb7dd6fe6b65",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNCHANGED",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Independent endpoint observer controls pass; distinct actual uninstrumented observation and native import/Quality v1/reopen witness prepared. No score movement.",
+      "reason": "Fresh uninstrumented native journey witness issued, terminal evidence pending. No new formal credit.",
       "next_outcome": "Actual uninstrumented ordinary window/input and independent app protection plus observed normal lifecycle receipts."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-07-NATIVE-IMPORT-08",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "8570b29b9635fdc82e26bed53cb1a5b9d0155390",
     "source_sha": "fde9b30c90658e8e94edd9ca2e219926aed5d3ac",
     "candidate_tree": "9a43acf1aebde6b000b4c875eee13e67d3e6fc14",
@@ -3222,7 +3222,10 @@
       "prior_integrated_run": 49036255105,
       "prior_endpoint_run": 49041371350,
       "reason": "Earlier operation76 marker-driven successful journey cannot observe uninstrumented app; earlier UIA-only top-level route failed. Distinct owned top-level/native render-child accessibility query and process identity/actual input plus independent endpoint receipts target real import and Quality mutation/reopen, not build-only reporting. No retained admissible kit; same-job fresh assembly is necessary. 90-minute public standard runner cap, zero cache/upload."
-    }
+    },
+    "activation_sha": "57f689c94473288140bb64ac715e1831879f60af",
+    "provider_status": "in_progress",
+    "run_id": 49059436082
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3444,8 +3447,8 @@
       "candidate_sha": "fde9b30c90658e8e94edd9ca2e219926aed5d3ac",
       "candidate_tree": "9a43acf1aebde6b000b4c875eee13e67d3e6fc14",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
-      "activation": "PREPARED",
+      "control_head": "57f689c94473288140bb64ac715e1831879f60af",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3511,7 +3514,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49059436082,
+      "sha": "57f689c94473288140bb64ac715e1831879f60af",
+      "status": "IN_PROGRESS",
+      "scope": "Fresh standard public Windows host, exact previously qualified uninstrumented private kit assembly with existing actual rights/host/image/lock safeguards, early native observer interop compile before expensive build. Actual ordinary Windows top-level and WebView2 render-child accessibility observation, checked physical input, synthetic 24-row import, version0 review cancellation and exact one-cell Segment trim approval v1, independent external/managed identity and bytes plus read-only approval/history/receipt evidence, normal close/reopen and retained observed-process handle settlement. No diagnostic markers or debugger, no inference, no old one-use grants, no owner device/data, no installer, transfer, production promotion or formal acceptance. Undo/restore/exports and broader adverse journeys not claimed."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
