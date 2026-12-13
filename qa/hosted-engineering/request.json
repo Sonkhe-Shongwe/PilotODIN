@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-INTEGRATION-02",
-  "before": "658d8118fb5316814df3843c41a1c225af8c9eae",
+  "operation": "P4-RAPID-NATIVE-INTEGRATION-03",
+  "before": "0eefde9a8d4f3c115e87ab7fde40820c7d2c51cc",
   "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "pins": {
@@ -64,7 +64,7 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Distinct integrated native whole-kit checkpoint and original import/Quality/reopen witness; independent parser-qualified managed Docker conditional start only once if stopped, original at-use safeguards. No live native correction, no public output/cache/model inference/owner device/promotion. No automatic formal credit.",
+  "scope": "Distinct causal correction of inherited second-step environment assignment order, exact previous native integration scope and all admission gates preserved; no replay, native live correction, output transfer, cache write, inference, owner device or promotion.",
   "timeout_minutes": 90,
   "mode": "uninstrumented-private-kit-compile",
   "journey": "UNINSTRUMENTED_IMPORT_QUALITY_V1_REOPEN"
