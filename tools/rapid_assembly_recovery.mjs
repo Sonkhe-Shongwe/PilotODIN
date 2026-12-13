@@ -63,6 +63,8 @@ export function assemblyRecovery(root,kit,config){
   if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
   check(typeof (config.frontendProvenance??false)==='boolean'&&(!config.frontendProvenance||config.componentStageExecution===true),'FRONTEND_PROVENANCE_SCOPE');
   if(config.frontendProvenance===true)plan.frontendProvenance=true;
+  check(typeof (config.engineResourceProvenance??false)==='boolean'&&(!config.engineResourceProvenance||config.componentStageExecution===true),'ENGINE_RESOURCE_PROVENANCE_SCOPE');
+  if(config.engineResourceProvenance===true)plan.engineResourceProvenance=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -137,6 +139,24 @@ export function recordComponent(r,root,config,stage){
     check(componentKeys(log,'bytes|path|sha256')&&typeof log.path==='string'&&log.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(log.path.slice(prefix.length))&&Number.isSafeInteger(log.bytes)&&log.bytes>0&&log.bytes<=64*1024**2&&hex(log.sha256),'FRONTEND_PROVENANCE_LOG_SCOPE');
     check(value.files.some(x=>canonical(x)===canonical(log))&&canonical({...fileStamp(root,log.path.slice(prefix.length)),path:log.path})===canonical(log),'FRONTEND_PROVENANCE_LOG_DRIFT');
     check(canonical(fileStamp(root,'frontend-provenance.json'))===canonical(receipt),'FRONTEND_PROVENANCE_DRIFT');
+  }
+  if((stage==='engine'||stage==='resources')&&r.plan.engineResourceProvenance===true){
+    const prefix=basename(resolve(root))+'/', name=stage+'-provenance.json';
+    const rows=value.files.filter(x=>x.path===prefix+name);
+    check(rows.length===1,'ENGINE_RESOURCE_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,name);
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===rows[0].bytes&&receipt.sha256===rows[0].sha256,'ENGINE_RESOURCE_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,name),'utf8'));
+    check(componentKeys(proof,'componentReuseAdmitted|evidence|files|fullQualification|schema|scope')&&proof.schema===1&&proof.scope===stage.toUpperCase()+'_SAME_JOB_PROVENANCE_ONLY'&&proof.fullQualification===false&&proof.componentReuseAdmitted===false,'ENGINE_RESOURCE_PROVENANCE_SCOPE');
+    check(Array.isArray(proof.files)&&proof.files.length===(stage==='engine'?52:10)&&new Set(proof.files.map(x=>x.path.toLowerCase())).size===proof.files.length&&proof.files.every(x=>value.files.some(y=>canonical(x)===canonical(y))),'ENGINE_RESOURCE_PROVENANCE_FILES');
+    if(stage==='engine'){
+      check(proof.evidence?.archiveCount===45&&proof.evidence?.publisherCount===42&&proof.evidence?.fullSettlement===false&&proof.evidence?.smokePassed===true,'ENGINE_PROVENANCE_EVIDENCE');
+      const logs=proof.files.filter(x=>x.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(x.path.slice(prefix.length)));
+      check(logs.length===1&&canonical({...fileStamp(root,logs[0].path.slice(prefix.length)),path:logs[0].path})===canonical(logs[0]),'ENGINE_PROVENANCE_LOG_DRIFT');
+    }else{
+      check(proof.evidence?.derivedNoticeCount===9&&proof.evidence?.inference===false&&proof.evidence?.publisherRevision==='daeb8e2d528a760970442092f6bf1e55c3b659eb','RESOURCE_PROVENANCE_EVIDENCE');
+    }
+    check(canonical(fileStamp(root,name))===canonical(receipt),'ENGINE_RESOURCE_PROVENANCE_DRIFT');
   }
   if(stage==='runtime'&&r.plan.runtimeProvenance===true){
     const prefix=basename(resolve(root))+'/';

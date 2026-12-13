@@ -48,6 +48,8 @@ class NativeCheckpoint:
         require(type(self.stage_execution) is bool and (not self.stage_execution or self.bind_component_inputs), 'COMPONENT_EXECUTION_SCOPE')
         self.runtime_provenance = request.get('runtime_provenance', False)
         require(type(self.runtime_provenance) is bool and (not self.runtime_provenance or self.stage_execution), 'RUNTIME_PROVENANCE_SCOPE')
+        self.engine_resource_provenance = request.get('engine_resource_provenance', False)
+        require(type(self.engine_resource_provenance) is bool and (not self.engine_resource_provenance or self.stage_execution), 'ENGINE_RESOURCE_PROVENANCE_SCOPE')
         self.frontend_provenance = request.get('frontend_provenance', False)
         require(type(self.frontend_provenance) is bool and (not self.frontend_provenance or self.stage_execution), 'FRONTEND_PROVENANCE_SCOPE')
         self.owned_job = request.get('native_owned_job', False)
@@ -68,6 +70,8 @@ class NativeCheckpoint:
             config['componentStageExecution'] = True
         if self.runtime_provenance:
             config['runtimeProvenance'] = True
+        if self.engine_resource_provenance:
+            config['engineResourceProvenance'] = True
         if self.frontend_provenance:
             config['frontendProvenance'] = True
         if self.owned_job:
@@ -102,7 +106,9 @@ class NativeCheckpoint:
             control_files.append('tools/rapid_component_inputs.py')
         if self.runtime_provenance:
             control_files.append('tools/rapid_runtime_provenance.py')
-        if self.frontend_provenance:
+        if self.engine_resource_provenance:
+            control_files.append('tools/rapid_engine_resource_provenance.py')
+        if self.frontend_provenance or self.engine_resource_provenance:
             control_files.append('tools/rapid_frontend_provenance.py')
         if self.owned_job:
             control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])

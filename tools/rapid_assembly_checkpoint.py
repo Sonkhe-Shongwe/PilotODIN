@@ -30,6 +30,9 @@ class AssemblyCheckpoint:
         if type(self.frontend_provenance_required) is not bool or (self.frontend_provenance_required and not config.get('componentStageExecution')):
             raise ValueError('FRONTEND_PROVENANCE_SCOPE')
         self.frontend_provenance = None
+        self.engine_resource_provenance = config.get('engineResourceProvenance', False)
+        if type(self.engine_resource_provenance) is not bool or (self.engine_resource_provenance and not config.get('componentStageExecution')):
+            raise ValueError('ENGINE_RESOURCE_PROVENANCE_SCOPE')
         self.owned_job = config.get('nativeOwnedJob', False)
         if type(self.owned_job) is not bool:
             raise ValueError('NATIVE_JOB_SCOPE')
@@ -103,6 +106,7 @@ class AssemblyCheckpoint:
 
     def engine(self):
         self.begin_component('engine')
+        before = self.binding.seq if self.engine_resource_provenance else None
         receipt = self.binding.engine()
         if self.capture is not None:
             from assembly_controller import OP
@@ -121,6 +125,16 @@ class AssemblyCheckpoint:
                 if path in entries:
                     raise RuntimeError('COMPONENT_DUPLICATE_NOTICE')
                 entries[path] = {k: row[k] for k in ('bytes', 'sha256')}
+            if self.engine_resource_provenance:
+                from rapid_engine_resource_provenance import engine_provenance
+                if self.binding.seq != before + 1:
+                    raise RuntimeError('ENGINE_COMMAND_SEQUENCE')
+                log = self.work / ('command-%03d.log' % self.binding.seq)
+                proof = engine_provenance(self.work.parent, self.work, root, Path(self.binding.candidate), log, receipt)
+                for path, observed in proof.items():
+                    if path in entries and entries[path] not in (None, observed):
+                        raise RuntimeError('ENGINE_PROVENANCE_CONFLICT')
+                    entries[path] = observed
             self.capture.capture('engine', entries)
         return receipt
 
@@ -178,6 +192,13 @@ class AssemblyCheckpoint:
                 if path in entries:
                     raise RuntimeError('COMPONENT_DUPLICATE_NOTICE')
                 entries[path] = expected['notices'][name]
+            if self.engine_resource_provenance:
+                from rapid_engine_resource_provenance import resource_provenance
+                proof = resource_provenance(self.work.parent, self.work, runtime.parents[2], model, notices, expected)
+                for path, observed in proof.items():
+                    if path in entries:
+                        raise RuntimeError('RESOURCE_PROVENANCE_CONFLICT')
+                    entries[path] = observed
             self.capture.capture('resources', entries)
         if self.stage_execution:
             # The existing controller stages the product immediately after
