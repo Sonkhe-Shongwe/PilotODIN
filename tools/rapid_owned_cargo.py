@@ -96,7 +96,7 @@ def build_scratch_stamp(target, exclusive_check=None):
     return {'entries':len(rows),'bytes':total,'metadataSha256':hashlib.sha256(json.dumps(sorted(rows),separators=(',',':')).encode()).hexdigest()}
 
 
-def run_owned_cargo(binding, args, cwd, seconds, env):
+def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
     """Only two reviewed commands from the admitted candidate; no general kill."""
     import ctypes as C
     from ctypes import wintypes as W
@@ -110,15 +110,26 @@ def run_owned_cargo(binding, args, cwd, seconds, env):
 
     kind=command_kind(args[1:]); work=binding.work; runner=binding.runner
     require(os.name=='nt' and C.sizeof(C.c_void_p)==8 and all(env.get(k)==v for k,v in {'GITHUB_ACTIONS':'true','RUNNER_ENVIRONMENT':'github-hosted','RUNNER_OS':'Windows','RUNNER_ARCH':'X64','GITHUB_REPOSITORY':'Sonkhe-Shongwe/PilotODIN','GITHUB_REF':'refs/heads/qa/standing-hosted-engineering','GITHUB_RUN_ATTEMPT':'1'}.items()),'CARGO_HOST')
-    require(runner==Path(env['RUNNER_TEMP']).resolve(strict=True) and work==runner/(OP+'-binding') and work.resolve(strict=True)==work,'CARGO_WORK_SCOPE')
-    crate=runner/(OP+'-engine')/'product'/'frontend'/'src-tauri'
+    require(type(qualification) is bool and runner==Path(env['RUNNER_TEMP']).resolve(strict=True) and work.resolve(strict=True)==work,'CARGO_WORK_SCOPE')
+    if qualification:
+        from rapid_cargo_qualification import FIXTURE_OPERATION, verify_fixture
+        fixture=runner/FIXTURE_OPERATION
+        require(work==fixture/'binding','CARGO_QUALIFICATION_WORK_SCOPE')
+        crate=fixture/'crate'
+        lock_pin=verify_fixture(crate)
+    else:
+        require(work==runner/(OP+'-binding'),'CARGO_WORK_SCOPE')
+        crate=runner/(OP+'-engine')/'product'/'frontend'/'src-tauri'
+        lock_pin=LOCK
     require(cwd==crate and crate.resolve(strict=True)==crate,'CARGO_CRATE_SCOPE')
+    def verify_lock():
+        return git_blob(crate/'Cargo.lock')==lock_pin and (not qualification or verify_fixture(crate)==lock_pin)
     cargo=Path(args[0]); rustc=Path(env['RUSTC']); linker=Path(env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER']); helper=linker.with_name('vctip.exe')
     require(cargo==binding.cargo and rustc==binding.rustc and cargo.parent==rustc.parent and cargo.name.lower()=='cargo.exe' and rustc.name.lower()=='rustc.exe' and linker.name.lower()=='link.exe','CARGO_TOOL_SCOPE')
     require(file_identity(linker)==LINKER and file_identity(helper)==HELPER and env.get('RAPID_VERIFIED_HELPER_SHA256')==HELPER['sha256'],'CARGO_COMPILER_PIN')
     require(set(binding.rust_identity)=={str(cargo),str(rustc)} and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_RUST_PIN')
     target=Path(env['CARGO_TARGET_DIR']); lock=crate/'Cargo.lock'
-    require(target==work/'cargo-target' and Path(env['CARGO_HOME'])==work/'cargo-home' and env.get('CARGO_NET_OFFLINE')=='true' and env.get('CARGO_BUILD_JOBS')=='2' and git_blob(lock)==LOCK,'CARGO_INPUT_SCOPE')
+    require(target==work/'cargo-target' and Path(env['CARGO_HOME'])==work/'cargo-home' and env.get('CARGO_NET_OFFLINE')=='true' and env.get('CARGO_BUILD_JOBS')=='2' and verify_lock(),'CARGO_INPUT_SCOPE')
     require(type(seconds) is int and 1<=seconds<=3600,'CARGO_TIME_BOUND')
     baseline=process_snapshot(binding.pwsh,env,work); reject_survivors(baseline,baseline)
     log=work/('owned-cargo-'+kind+'.log'); receipt=work/('owned-cargo-'+kind+'.json')
@@ -139,14 +150,14 @@ def run_owned_cargo(binding, args, cwd, seconds, env):
         after=path.lstat()
         require((before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns,before.st_nlink)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns,after.st_nlink),'CARGO_SCRATCH_DRIFT')
     def proof():
-        require(git_blob(lock)==LOCK and file_identity(linker)==LINKER and file_identity(helper)==HELPER and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_INPUT_DRIFT')
+        require(verify_lock() and file_identity(linker)==LINKER and file_identity(helper)==HELPER and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_INPUT_DRIFT')
         size,sha=exclusive_digest(work,log)
         require(size<=MAX_LOG,'CARGO_LOG_BOUND')
         output=log.read_text(encoding='utf-8',errors='strict')
         path=output_path(output,target,kind)
         result=pe_proof(path,target,cargo_aliases,file_identity)
         require(exclusive_digest(work,log)==(size,sha),'CARGO_LOG_DRIFT')
-        return {'output':result,'log':{'bytes':size,'sha256':sha},'lock':LOCK,'scratch':build_scratch_stamp(target,exclusive_check)}
+        return {'output':result,'log':{'bytes':size,'sha256':sha},'lock':lock_pin,'scratch':build_scratch_stamp(target,exclusive_check)}
     try:
         with log.open('xb') as out, open(os.devnull,'rb') as inp:
             handles=[msvcrt.get_osfhandle(f.fileno()) for f in (inp,out)]
@@ -205,7 +216,7 @@ def run_owned_cargo(binding, args, cwd, seconds, env):
         reject_survivors(baseline,process_snapshot(binding.pwsh,env,work));time.sleep(.25)
         require(proof()==post and job.observed_drained([x[0] for x in witnesses.values()],1),'CARGO_FINAL_SETTLEMENT')
         reject_survivors(baseline,process_snapshot(binding.pwsh,env,work))
-        value={'scope':'OWNED_CARGO_COMMAND_ONLY','kind':kind,'rootExit':root_exit,'helperTerminated':cleanup,'total':total,'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'fullSettlement':False,'formalCredit':0}
+        value={'scope':'OWNED_CARGO_FIXTURE_ONLY' if qualification else 'OWNED_CARGO_COMMAND_ONLY','kind':kind,'rootExit':root_exit,'helperTerminated':cleanup,'total':total,'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'fullSettlement':False,'formalCredit':0}
         with receipt.open('x',encoding='utf-8') as f:json.dump(value,f,sort_keys=True);f.flush();os.fsync(f.fileno())
         print('RAPID_OWNED_CARGO_RESULT '+json.dumps(value,sort_keys=True),flush=True)
         return log.read_text(encoding='utf-8',errors='strict').strip()
