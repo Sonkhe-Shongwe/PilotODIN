@@ -1,4 +1,4 @@
-name: RAPID runtime provenance 03
+name: RAPID frontend provenance 01
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '3077833b8cf133966f402026337d531207c738f7' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '730af9e2f49af2d985a6a6569d9b5192fd6f7fda' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): bind isolated test launcher to pinned tools' }}
+          github.event.head_commit.message == 'ci(rapid): verify frontend provenance and durable journal' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - name: Exercise runtime provenance and affected Windows journal cases
+      - name: Exercise frontend provenance and durable journal cases
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -37,36 +37,28 @@ jobs:
           & $git --version
           $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-RUNTIME-PROVENANCE-03-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-PROVENANCE-01-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 24a0c5c561e5a4cfeedd12a5fbf8846b03094f29
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git d2721dea64dce75bc61a150be13b2023df2b64d2
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne '24a0c5c561e5a4cfeedd12a5fbf8846b03094f29'){throw 'SOURCE_HEAD'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne '24e9b786671d927fba3d4a45030e5431aafc1601'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_runtime_provenance.py) -cne 'c570a3284a24c89be46d391ee34a538ddbc0440d'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '273848dd75a23bb80b6a1324a5e58106812cc3a6'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '09d117a78da674cca580b02bedfdf6e41da77d13'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne 'bb585fc64441762c6e13f726fae44ee8860c11b8'){throw 'SOURCE_PIN'}
+          if((& $git -C $root rev-parse HEAD) -cne 'd2721dea64dce75bc61a150be13b2023df2b64d2'){throw 'SOURCE_HEAD'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_frontend_provenance.py) -cne 'b7ec680d332a6a30b8a65957a6d13ed4ea00ffab'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '2eb25d9ab49a32e87aaf9640ceeaf5fd41a44888'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'dc49faa17da1f8477f9e2a7599e6a9d6fb2a8105'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '5c8a1f7391c75941efa622134664f035c8f65c88'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_job_journal.py) -cne '984eae5598b398c9a1d42d5559ae281f5b5598e0'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_component_capture.py) -cne '9b901f02be7f36be2846954420b2712182b48338'){throw 'SOURCE_PIN'}
-          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne '4f8a8d185215bf5d79f44f79c4ac4bf0aab2b74b'){throw 'SOURCE_TREE'}
+          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne '6266f437b4fa3eee01dd24315cd6103d6ce8b67a'){throw 'SOURCE_TREE'}
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_RUNTIME_PROVENANCE_SOURCE_PINS_PASS count=12'
+          Write-Output 'RAPID_FRONTEND_PROVENANCE_SOURCE_PINS_PASS count=8'
           $node=(Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
           & $node --check (Join-Path $root 'tools/rapid_assembly_recovery.mjs')
           $launch='import pathlib,runpy,sys; root=pathlib.Path(sys.argv[1]).resolve(strict=True); target=root / sys.argv[2]; assert target.parent == root and target.is_file(); sys.path.insert(0,str(root)); sys.argv=[str(target)]; runpy.run_path(str(target),run_name="__main__")'
-          & $python -I -B -c $launch (Join-Path $root 'tools') 'test_rapid_component_capture.py'
-          if($LASTEXITCODE -ne 0){throw 'COMPONENT_STAMP_REGRESSION_FAILED'}
-          & $python -I -B -c $launch (Join-Path $root 'tools') 'test_rapid_runtime_provenance.py'
-          if($LASTEXITCODE -ne 0){throw 'RUNTIME_PROVENANCE_FIXTURE_FAILED'}
-          & $python -I -B -c $launch (Join-Path $root 'tools') 'test_rapid_native_job_journal.py'
-          if($LASTEXITCODE -ne 0){throw 'NATIVE_JOB_JOURNAL_FAILED'}
+          & $python -I -B -c $launch (Join-Path $root 'tools') 'test_rapid_frontend_provenance.py'
+          if($LASTEXITCODE -ne 0){throw 'FRONTEND_PROVENANCE_FAILED'}
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_RUNTIME_PROVENANCE_TERMINAL_PASS cases=29 productBuild=false formalCredit=0'
+          Write-Output 'RAPID_FRONTEND_PROVENANCE_TERMINAL_PASS cases=12 productBuild=false formalCredit=0'
