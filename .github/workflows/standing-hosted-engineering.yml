@@ -1,4 +1,4 @@
-name: RAPID owned job observation 01
+name: RAPID owned job observation 02
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '2f9041edfe7f4080c02b6f04aae0c954eb62ef52' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '3c4a26eae31908e3193f76c74b667ef957bec04c' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify independent owned-job observation' }}
+          github.event.head_commit.message == 'ci(rapid): correct owned-job fixture Git selection' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -31,10 +31,13 @@ jobs:
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
           $env:PYTHONDONTWRITEBYTECODE='1'
-          $git=(Get-Command git.exe -CommandType Application).Source
+          $git=Join-Path $env:ProgramFiles 'Git\cmd\git.exe'
+          $gitItem=Get-Item -LiteralPath $git
+          if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
+          & $git --version
           $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OWNED-JOB-01-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OWNED-JOB-02-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet

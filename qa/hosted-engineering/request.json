@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-OWNED-JOB-01",
-  "scope": "Focused Windows synthetic independent owned-job residual and drain observation; no product build, native product launch, privilege or security change, cache, transfer, or dependency acquisition",
+  "operation": "P4-RAPID-OWNED-JOB-02",
+  "scope": "Focused Windows synthetic independent owned-job residual and drain observation; no product build, native product launch, privilege or security change, cache, transfer, or dependency acquisition; exact managed Git cmd path corrects 01 pre-fixture control failure",
   "source": "429adfee2bcec0c20d06e74eb682a575643e911d",
-  "expected_control_parent": "2f9041edfe7f4080c02b6f04aae0c954eb62ef52",
+  "expected_control_parent": "3c4a26eae31908e3193f76c74b667ef957bec04c",
   "pins": {
     "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
     "tools/test_rapid_owned_job_observer.py": "bb9bb204617f445da4b4288649a73b52b2a415bd"
