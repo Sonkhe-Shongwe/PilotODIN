@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-ACQUISITION-QUALIFICATION-02",
-  "before": "470e05f632e565eb239d5cafd68184ccd6745412",
-  "source": "85141ebec69935b9074a4bdf39939e10ca80061a",
-  "custody": "470e05f632e565eb239d5cafd68184ccd6745412",
-  "custody_tree": "b8a2f93f45fca9f6eebe8a72bf43a5c98c45d0ab",
+  "operation": "P4-RAPID-FRONTEND-ACQUISITION-QUALIFICATION-03",
+  "before": "22388359eaac9b9f8407f58dbef2fec72ea6e0ad",
+  "source": "225fe2dcc673ead4c7003dd2a984f16107925191",
+  "custody": "22388359eaac9b9f8407f58dbef2fec72ea6e0ad",
+  "custody_tree": "db0ea5dfb88fab642ea9d1988b0b1048fab5ace8",
   "historical_candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "historical_candidate_tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "input_pins": {
@@ -12,7 +12,7 @@
     "qa/recovery-review/acquisition-inputs/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
     "qa/recovery-review/acquisition-inputs/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0"
   },
-  "scope": "one-use owner-approved exact npm archive acquisition from recovered named-ref inputs; no full candidate, install, compiler, model or desktop",
+  "scope": "one-use owner-approved corrected console-host accounting with recovered exact npm input pins; no full candidate, install, compiler, model or desktop",
   "timeout_minutes": 10,
   "mode": "NAMED_REF_ACQUISITION_ONLY",
   "control_pins": {
@@ -35,11 +35,12 @@
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699",
     "tools/rapid_owned_engine.py": "d78e340581b4a4e1d42e73c44e28c270a0865eab",
     "tools/test_rapid_owned_engine.py": "fa03488c6add361bedf0a4ae2caa07bdd47f945d",
-    "tools/rapid_frontend_acquisition.py": "0e39475802d3df0c22c1f6b38b9d35c0eff72c10",
-    "tools/rapid_frontend_acquisition_qualification.py": "a5342094be205661d9d62de0ced695c5dd0015c0"
+    "tools/rapid_frontend_acquisition.py": "7954db9f4176439a37cc00395c6fb69958f51cbc",
+    "tools/rapid_frontend_acquisition_qualification.py": "22b9330cfb09efc004791500ddd6404809720c25"
   },
   "prior_failed_runs": [
     49166154514,
-    49168260098
+    49168260098,
+    49169824596
   ]
 }
