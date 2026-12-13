@@ -1,4 +1,4 @@
-name: RAPID HOT recovery pilot 01
+name: RAPID focused observer fixture 01
 on:
   push:
     branches:
@@ -10,66 +10,52 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  hot:
+  fixture:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'bdc4f03921c0fc97300d96acc2a9a1e75ca43bce' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          github.event.head_commit.message == 'ci(rapid): HOT pilot 01' && github.run_attempt == 1 }}
+          github.event.before == '5afbf50b8a017ab69ba2eda03086e8abf76dee22' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
+          github.event.head_commit.message == 'ci(rapid): focused observer fixture 01' }}
     runs-on: windows-2022
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
-      - name: Admit managed host and exact pilot source
+      - name: Exact source admission and PowerShell fixture
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:RUNNER_OS -cne 'Windows'){throw 'HOST_SCOPE'}
-          $git = 'C:\Program Files\Git\bin\git.exe'
-          $node = (Get-Command node.exe -CommandType Application).Source
-          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $node -PathType Leaf) -or $node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'MANAGED_TOOL_SCOPE'}
-          & $node --version
-          if($LASTEXITCODE -ne 0){throw 'NODE_VERSION'}
-          $base = Join-Path $env:RUNNER_TEMP 'P4-RAPID-HOT-PILOT-01'
-          if(Test-Path -LiteralPath $base){throw 'PILOT_SCRATCH_EXISTS'}
-          New-Item -ItemType Directory -Path $base | Out-Null
-          $src = Join-Path $base 'source'
-          New-Item -ItemType Directory -Path $src | Out-Null
+          $ErrorActionPreference='Stop'
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'HOST_SCOPE'}
+          $git='C:\Program Files\Git\bin\git.exe'
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)){throw 'MANAGED_TOOL_SCOPE'}
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OBSERVER-FIXTURE-01'
+          if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
+          New-Item -ItemType Directory -Path $root | Out-Null
           $env:GIT_CONFIG_NOSYSTEM='1'
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
-          & $git -C $src init --quiet
+          & $git -C $root init --quiet
           if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
-          & $git -C $src -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
           if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
-          & $git -C $src -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if($LASTEXITCODE -ne 0 -or (& $git -C $src rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
-          $pins = @{'tools/rapid_recovery.mjs'='3ac3ffd369b4abeb1044c561225fcd2644d64c7c'; 'tools/rapid_recovery_channel.mjs'='c2b7864b2e76564e92786a74ce2608ff3c138f8c'}
-          foreach($p in $pins.Keys){if((& $git -C $src hash-object --no-filters $p) -cne $pins[$p]){throw 'SOURCE_PIN'}}
-          foreach($p in @('rapid_recovery.mjs','rapid_recovery_channel.mjs','rapid_hot_pilot.mjs')){& $node --check (Join-Path $src ('tools/'+$p));if($LASTEXITCODE -ne 0){throw 'SYNTAX'}}
-          Write-Output 'RAPID_HOT_HOST_SOURCE_PASS'
-      - name: Compile once and observe deliberate QA failure
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $p=Join-Path $env:RUNNER_TEMP 'P4-RAPID-HOT-PILOT-01/source/tools/rapid_hot_pilot.mjs'
-          & node.exe $p prepare
-          if($LASTEXITCODE -ne 0){throw 'PREPARE_FAILED'}
-      - name: RAPID recovery waiting for reviewed QA correction
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $p=Join-Path $env:RUNNER_TEMP 'P4-RAPID-HOT-PILOT-01/source/tools/rapid_hot_pilot.mjs'
-          & node.exe $p wait
-          if($LASTEXITCODE -ne 0){throw 'RECOVERY_WAIT_FAILED'}
-      - name: Verify actual resumed QA and unchanged binary
-        shell: pwsh
-        run: |
-          $ErrorActionPreference='Stop'
-          $p=Join-Path $env:RUNNER_TEMP 'P4-RAPID-HOT-PILOT-01/source/tools/rapid_hot_pilot.mjs'
-          & node.exe $p verify
-          if($LASTEXITCODE -ne 0){throw 'RESUME_FAILED'}
-          $exe=Join-Path $env:RUNNER_TEMP 'P4-RAPID-HOT-PILOT-01/work/rapid-hot-pilot.exe'
-          $remaining=@(Get-CimInstance Win32_Process -Filter "Name='rapid-hot-pilot.exe'" | Where-Object {$_.ExecutablePath -eq $exe})
-          if($remaining.Count -ne 0){throw 'PILOT_PROCESS_REMAINS'}
-          Write-Output 'RAPID_HOT_EXACT_PATH_SETTLED'
+          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
+          $pins=@{'qa/recovery-review/rapid_desktop_smoke.ps1'='e7c252da62c6c4109a70e8bf1495fa0ca2ef2380';'qa/recovery-review/test_pdp_import_stages.ps1'='7d381118a3ab1b6fd0ac6ad03ddca1414ec3a2a2'}
+          foreach($p in $pins.Keys){if((& $git -C $root hash-object --no-filters -- $p) -cne $pins[$p]){throw 'SOURCE_PIN'}}
+          $smoke=Join-Path $root 'qa/recovery-review/rapid_desktop_smoke.ps1'
+          $fixture=Join-Path $root 'qa/recovery-review/test_pdp_import_stages.ps1'
+          foreach($p in @($smoke,$fixture)){
+            $tokens=$null;$errors=$null
+            $null=[System.Management.Automation.Language.Parser]::ParseFile($p,[ref]$tokens,[ref]$errors)
+            if($errors.Count){foreach($e in $errors){Write-Output ("OBSERVER_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'OBSERVER_PARSE'}
+          }
+          Write-Output 'OBSERVER_EXACT_SOURCE_PARSE_PASS'
+          & $smoke -Exe $python -Scratch $root -InteropOnly
+          $actual=@(& $fixture -SmokePath $smoke)
+          $actual | Write-Output
+          foreach($case in @('dialog','available','click','active','filename','none')){
+            if(@($actual | Where-Object {$_ -ceq ('PDP_IMPORT_STAGE_CONTROL_PASS '+$case)}).Count -ne 1){throw 'OBSERVER_CASE_MISSING'}
+          }
+          if('PDP_IMPORT_ENDPOINT_ORDER_CONTROL_PASS' -cnotin $actual -or 'PDP_IMPORT_AFFECTED_CONTROLS_PASS' -cnotin $actual){throw 'OBSERVER_RECEIPT_MISSING'}
+          Write-Output 'OBSERVER_FIXTURE_TERMINAL_PASS cases=6 order=1 interop=1 realUI=false productBuild=false formalCredit=0'
