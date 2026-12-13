@@ -1,4 +1,4 @@
-name: RAPID focused observer fixture 01
+name: RAPID WebView2 profile witness 01
 on:
   push:
     branches:
@@ -10,52 +10,51 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  fixture:
+  profile:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '5afbf50b8a017ab69ba2eda03086e8abf76dee22' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'c35f5aa2643a9234dc75b79b6bdecb4280c69e21' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): focused observer fixture 01' }}
+          github.event.head_commit.message == 'ci(rapid): WebView2 profile witness 01' }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 9
     steps:
-      - name: Exact source admission and PowerShell fixture
+      - name: Verify exact inputs and real synthetic profile observation
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'HOST_SCOPE'}
           $git='C:\Program Files\Git\bin\git.exe'
-          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)){throw 'MANAGED_TOOL_SCOPE'}
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-OBSERVER-FIXTURE-01'
+          if(!(Test-Path -LiteralPath $git -PathType Leaf)){throw 'MANAGED_GIT'}
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WEBVIEW-PROFILE-01-source'
           if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:GIT_CONFIG_NOSYSTEM='1'
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
+          if(@(Get-ChildItem Env:|Where-Object {$_.Name -like 'WEBVIEW2_*'}).Count){throw 'WEBVIEW_OVERRIDE'}
+          $os=Get-CimInstance Win32_OperatingSystem
+          if($os.BuildNumber -ne '20348'){throw 'HOST_BUILD'}
+          $lic=@(Get-CimInstance SoftwareLicensingProduct -Filter "ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f' AND LicenseStatus=1" | Where-Object {$_.Name -like 'Windows*'})
+          if(!$lic.Count){throw 'HOST_LICENCE'}
+          if((Get-PSDrive C).Free -lt 2GB){throw 'HOST_DISK'}
+          foreach($p in @('C:\Windows\System32\curl.exe','C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe')){if(!(Test-Path -LiteralPath $p -PathType Leaf)){throw 'MANAGED_TOOL'}}
+          $dotnet=(Get-Command dotnet.exe -CommandType Application).Source
+          if($dotnet -notmatch '^C:\\Program Files\\dotnet\\dotnet.exe$'){throw 'DOTNET_SCOPE'}
           & $git -C $root init --quiet
           if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
           & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
           if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
-          $pins=@{'qa/recovery-review/rapid_desktop_smoke.ps1'='e7c252da62c6c4109a70e8bf1495fa0ca2ef2380';'qa/recovery-review/test_pdp_import_stages.ps1'='7d381118a3ab1b6fd0ac6ad03ddca1414ec3a2a2'}
-          foreach($p in $pins.Keys){if((& $git -C $root hash-object --no-filters -- $p) -cne $pins[$p]){throw 'SOURCE_PIN'}}
-          $smoke=Join-Path $root 'qa/recovery-review/rapid_desktop_smoke.ps1'
-          $fixture=Join-Path $root 'qa/recovery-review/test_pdp_import_stages.ps1'
-          foreach($p in @($smoke,$fixture)){
+          $pins=@{'qa/recovery-review/rapid_webview_profile_probe.ps1'='943ec76ff4a038111e9e198f7698ed800bc230be';'qa/recovery-review/rapid_desktop_smoke.ps1'='e7c252da62c6c4109a70e8bf1495fa0ca2ef2380'}
+          foreach($p in $pins.Keys){
+            if((& $git -C $root hash-object --no-filters -- $p) -cne $pins[$p]){throw 'SOURCE_PIN'}
             $tokens=$null;$errors=$null
-            $null=[System.Management.Automation.Language.Parser]::ParseFile($p,[ref]$tokens,[ref]$errors)
-            if($errors.Count){foreach($e in $errors){Write-Output ("OBSERVER_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'OBSERVER_PARSE'}
+            $null=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root $p),[ref]$tokens,[ref]$errors)
+            if($errors.Count){foreach($e in $errors){Write-Output ("PROFILE_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'PROFILE_PARSE'}
           }
-          Write-Output 'OBSERVER_EXACT_SOURCE_PARSE_PASS'
-          & $smoke -Exe $python -Scratch $root -InteropOnly
-          $actual=@(& $fixture -SmokePath $smoke)
-          $actual | Write-Output
-          foreach($case in @('dialog','available','click','active','filename','none')){
-            if(@($actual | Where-Object {$_ -ceq ('PDP_IMPORT_STAGE_CONTROL_PASS '+$case)}).Count -ne 1){throw 'OBSERVER_CASE_MISSING'}
-          }
-          if('PDP_IMPORT_ENDPOINT_ORDER_CONTROL_PASS' -cnotin $actual -or 'PDP_IMPORT_AFFECTED_CONTROLS_PASS' -cnotin $actual){throw 'OBSERVER_RECEIPT_MISSING'}
-          Write-Output 'OBSERVER_FIXTURE_TERMINAL_PASS cases=6 order=1 interop=1 realUI=false productBuild=false formalCredit=0'
+          Write-Output 'PROFILE_HOST_SOURCE_ADMISSION_PASS'
+          & (Join-Path $root 'qa/recovery-review/rapid_webview_profile_probe.ps1') -Scratch (Join-Path $env:RUNNER_TEMP 'P4-RAPID-WEBVIEW-PROFILE-01') -ProductSmoke (Join-Path $root 'qa/recovery-review/rapid_desktop_smoke.ps1')

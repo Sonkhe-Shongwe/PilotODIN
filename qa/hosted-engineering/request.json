@@ -1,13 +1,17 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-OBSERVER-FIXTURE-01",
-  "scope": "Exact reviewed PowerShell parse, managed interop compile and mocked stage/order controls only. No product launch or build, no cache/artifacts.",
-  "source": "e167979f1b289a13a69fb2af55c2537b47122680",
+  "operation": "P4-RAPID-WEBVIEW-PROFILE-01",
+  "scope": "Three synthetic static rendered pages, real owned UIA, exact prior WebView2 SDK archive, no product build or launch, no transfer/cache/artifacts",
+  "source": "045d0bec1edbef5c28806daf967d1d02e5a00325",
   "pins": {
-    "qa/recovery-review/rapid_desktop_smoke.ps1": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
-    "qa/recovery-review/test_pdp_import_stages.ps1": "7d381118a3ab1b6fd0ac6ad03ddca1414ec3a2a2"
+    "qa/recovery-review/rapid_webview_profile_probe.ps1": "943ec76ff4a038111e9e198f7698ed800bc230be",
+    "qa/recovery-review/rapid_desktop_smoke.ps1": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380"
   },
-  "expected_control_parent": "5afbf50b8a017ab69ba2eda03086e8abf76dee22",
+  "expected_control_parent": "c35f5aa2643a9234dc75b79b6bdecb4280c69e21",
   "permissions": {},
-  "timeout_minutes": 5
+  "timeout_minutes": 9,
+  "sdk": {
+    "version": "1.0.2903.40",
+    "sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74"
+  }
 }
