@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-RAPID-OWNED-COMPILER-CLEANUP-BINDING-01",
-    "parent_sha": "5ed4b967a57085478248fc3785c57bb93506f18d",
-    "previous_snapshot_sha": "5ed4b967a57085478248fc3785c57bb93506f18d",
-    "state": "RECONCILED",
-    "scope": "Owner cleanup authority and narrow owned compiler qualification implementation"
+    "operation_id": "P4-RAPID-OWNED-COMPILER-CLEANUP-01",
+    "parent_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
+    "previous_snapshot_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
+    "state": "PREPARED",
+    "scope": "Tiny actual compiler cleanup qualification write-ahead"
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "Immediate P4 recovery qualification gate supporting 06.4/07.2 and R02.5 before expensive ordinary native integration.",
-    "blocker": "Owner decision resolved; exact tiny compiler cleanup mechanism implemented, actual qualification pending.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Run one real managed Windows tiny owned compiler link and cleanup qualification; require exact helper image/identity, root success, verified output and repeated-zero/independent scratch checks. No product build.",
+    "blocker": "Owner authority recorded, narrow implementation published; actual tiny compile cleanup prepared.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Verify exact prepared activation, issue once and reconcile actual tiny compiler cleanup or first refusal.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -315,6 +315,10 @@
       {
         "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_BINDING_2026-12-13.md",
         "blob_sha": "6077228b64c8bb891eb6e38cec82f2c3bcacd149"
+      },
+      {
+        "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_01_INTENT_2026-12-13.md",
+        "blob_sha": "df4f3905c79f63b3f2043341abfc322b91703e14"
       }
     ],
     "geometry_equivalent_proposal": {
@@ -4853,38 +4857,55 @@
           "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
           "tools/rapid_owned_compiler_cleanup.py": "34eda118858bfc7ce9689fa6fae837e52c24d39d",
           "tools/test_rapid_owned_compiler_cleanup.py": "5e3d038cdd5893eb911715439a30bbf4cc9f21ff"
+        },
+        "qualification": {
+          "status": "PREPARED",
+          "intent": {
+            "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_01_INTENT_2026-12-13.md",
+            "blob_sha": "df4f3905c79f63b3f2043341abfc322b91703e14"
+          },
+          "activation": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+          "source": "398ced6667006eb1fd36514f28c85b3fe54bc585"
         }
       }
     }
   },
   "operation": {
-    "id": "P4-RAPID-OWNED-COMPILER-CLEANUP-BINDING-01",
-    "state": "RECONCILED",
-    "starting_sha": "5ed4b967a57085478248fc3785c57bb93506f18d",
-    "source_sha": "5ed4b967a57085478248fc3785c57bb93506f18d",
-    "outcome": "OWNER_AUTHORITY_RECORDED_COMPILER_CLEANUP_IMPLEMENTED_PENDING_ACTUAL_PROBE",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_BINDING_2026-12-13.md",
-      "blob_sha": "6077228b64c8bb891eb6e38cec82f2c3bcacd149"
+    "id": "P4-RAPID-OWNED-COMPILER-CLEANUP-01",
+    "state": "PREPARED",
+    "starting_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
+    "source_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
+    "scope": "Actual tiny exact managed Rust/MSVC compile, independently verified signed vctip retained-handle cleanup only after root exit0 and validated PE/scratch, repeated zero and actual executable result. No product build, external/foreign process cleanup, OS/security changes, cache, transfer or formal credit.",
+    "expected_control_head": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
+    "prepared_activation_sha": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+    "prepared_control_tree": "95e8731c49cd884d5f17092b09b2702bb6621d4a",
+    "control_pins": {
+      ".github/workflows/standing-hosted-engineering.yml": "49df1a70e5c9fcb7606c8adfbfed8f8ef066c6a4",
+      "qa/hosted-engineering/request.json": "84c573d3d480b734cba7907e1ce821948027a945"
     },
-    "actual": {
-      "source_pins": {
-        "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
-        "tools/rapid_owned_compiler_cleanup.py": "34eda118858bfc7ce9689fa6fae837e52c24d39d",
-        "tools/test_rapid_owned_compiler_cleanup.py": "5e3d038cdd5893eb911715439a30bbf4cc9f21ff"
-      },
-      "actual_compile": false,
-      "formal_credit": 0
+    "authority_ref": {
+      "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
+      "blob_sha": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
+      "anchor": "13-december-2026--exact-owned-compiler-helper-cleanup-authority"
     },
+    "reconcile_before_retry": true,
+    "no_replay": true,
+    "intended_paths": [
+      ".github/workflows/standing-hosted-engineering.yml",
+      "qa/hosted-engineering/request.json"
+    ],
+    "recovery": "Reconcile exact tiny compiler cleanup result before any product acquisition.",
+    "expected_evidence": "Seven source pins, refusal gate test, signed helper, root exit0, actual exact owned helper termination, unchanged output/scratch, repeated-zero, actual executable output.",
     "prior_operation_archive": {
-      "commit": "5ed4b967a57085478248fc3785c57bb93506f18d",
+      "commit": "398ced6667006eb1fd36514f28c85b3fe54bc585",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "a55e9e9256b91ce2eca0d2515a0c48700f519d09",
+      "blob_sha": "aa3afe10a5559252853874d6ad3a37c434489d31",
       "json_pointer": "/operation"
     },
-    "no_replay": true,
-    "reconcile_before_retry": true,
-    "recovery": "Execute actual tiny compiler-only qualification before product acquisition."
+    "intent": {
+      "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_01_INTENT_2026-12-13.md",
+      "blob_sha": "df4f3905c79f63b3f2043341abfc322b91703e14"
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -5107,7 +5128,7 @@
       "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
-      "activation": "CONSUMED_ACTUAL_HOT_POST_CLOSE_01_EARLY_REFUSAL",
+      "activation": "PREPARED_OWNED_COMPILER_CLEANUP_01",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
