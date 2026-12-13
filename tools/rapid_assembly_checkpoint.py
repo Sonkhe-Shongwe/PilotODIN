@@ -26,6 +26,10 @@ class AssemblyCheckpoint:
         if type(self.runtime_provenance_required) is not bool or (self.runtime_provenance_required and not config.get('componentStageExecution')):
             raise ValueError('RUNTIME_PROVENANCE_SCOPE')
         self.runtime_provenance = None
+        self.frontend_provenance_required = config.get('frontendProvenance', False)
+        if type(self.frontend_provenance_required) is not bool or (self.frontend_provenance_required and not config.get('componentStageExecution')):
+            raise ValueError('FRONTEND_PROVENANCE_SCOPE')
+        self.frontend_provenance = None
         self.owned_job = config.get('nativeOwnedJob', False)
         if type(self.owned_job) is not bool:
             raise ValueError('NATIVE_JOB_SCOPE')
@@ -75,6 +79,7 @@ class AssemblyCheckpoint:
 
     def frontend(self):
         self.begin_component('frontend')
+        before = self.binding.seq if self.frontend_provenance_required else None
         receipt = self.binding.frontend()
         if self.capture is not None:
             from assembly_controller import OP
@@ -83,6 +88,16 @@ class AssemblyCheckpoint:
             front = verify_frontend(root, receipt)
             entries = {checked_output(front['path'], name): row for name, row in front['files'].items()}
             entries[checked_output(root, 'assembly-component-receipt.json')] = None
+            if self.frontend_provenance_required:
+                from rapid_frontend_provenance import FrontendProvenance
+                if self.binding.seq != before + 1:
+                    raise RuntimeError('FRONTEND_COMMAND_SEQUENCE')
+                log = self.work / ('command-%03d.log' % self.binding.seq)
+                plan = Path(self.binding.candidate) / 'qa/p4_production_kit/desktop_inputs.RECONCILED.json'
+                self.frontend_provenance = FrontendProvenance(self.work.parent, self.work, root, plan, log,
+                                                              self.config['candidate'], receipt)
+                entries[self.frontend_provenance.capture()] = None
+                entries[log] = None
             self.capture.capture('frontend', entries)
         return receipt
 
@@ -130,6 +145,12 @@ class AssemblyCheckpoint:
             self.capture.capture('runtime', entries)
         return receipt
 
+    def verify_frontend_provenance(self):
+        if self.frontend_provenance_required:
+            if self.frontend_provenance is None:
+                raise RuntimeError('FRONTEND_PROVENANCE_MISSING')
+            self.frontend_provenance.verify()
+
     def verify_runtime_provenance(self):
         if self.runtime_provenance_required:
             if self.runtime_provenance is None:
@@ -166,6 +187,7 @@ class AssemblyCheckpoint:
         return result
 
     def compile_and_verify(self, product, manifest):
+        self.verify_frontend_provenance()
         self.verify_runtime_provenance()
         self.check_observed_inputs()
         if self.capture is not None:
@@ -182,6 +204,7 @@ class AssemblyCheckpoint:
                     or result.get('desktop_launched') is not False
                     or result.get('redistribution') is not False):
                 raise RuntimeError('PRIVATE_KIT_SCOPE')
+            self.verify_frontend_provenance()
             self.verify_runtime_provenance()
             self.command('complete-kit')
             return result
@@ -201,6 +224,7 @@ class AssemblyCheckpoint:
         self.check_observed_inputs()
         if self.stage_execution:
             self.capture.verify()
+        self.verify_frontend_provenance()
         self.verify_runtime_provenance()
         self.command('verify-kit')
         state = json.loads((self.work / 'assembly-recovery.json').read_text(encoding='utf-8'))
@@ -227,12 +251,14 @@ class AssemblyCheckpoint:
         self.check_observed_inputs()
         if self.stage_execution:
             self.capture.verify()
+        self.verify_frontend_provenance()
         self.verify_runtime_provenance()
         self.command('begin-qa')
         try:
             result = native_verification()
             if result is not True:
                 raise RuntimeError('NATIVE_VERIFICATION_NOT_PASSED')
+            self.verify_frontend_provenance()
             self.verify_runtime_provenance()
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
                 json.dump({'scope': 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)

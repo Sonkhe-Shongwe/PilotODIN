@@ -61,6 +61,8 @@ export function assemblyRecovery(root,kit,config){
   if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
   check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
   if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
+  check(typeof (config.frontendProvenance??false)==='boolean'&&(!config.frontendProvenance||config.componentStageExecution===true),'FRONTEND_PROVENANCE_SCOPE');
+  if(config.frontendProvenance===true)plan.frontendProvenance=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -121,6 +123,20 @@ export function recordComponent(r,root,config,stage){
     check(componentKeys(row,'bytes|path|sha256')&&typeof row.path==='string'&&row.path.length<=512&&row.path.split('/').every(x=>/^[A-Za-z0-9_.@+ -]+$/.test(x)&&x!=='.'&&x!=='..')&&Number.isSafeInteger(row.bytes)&&row.bytes>0&&hex(row.sha256),'COMPONENT_FILE_SCOPE');
     const k=row.path.toLowerCase();check(!seen.has(k),'COMPONENT_DUPLICATE');seen.add(k);total+=row.bytes;
     check(total<=8*1024**3,'COMPONENT_BYTES_BOUND');
+  }
+  if(stage==='frontend'&&r.plan.frontendProvenance===true){
+    const prefix=basename(resolve(root))+'/';
+    const rows=value.files.filter(x=>x.path===prefix+'frontend-provenance.json');
+    check(rows.length===1,'FRONTEND_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,'frontend-provenance.json');
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===rows[0].bytes&&receipt.sha256===rows[0].sha256,'FRONTEND_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,'frontend-provenance.json'),'utf8'));
+    check(proof.schema===1&&proof.scope==='FRONTEND_SAME_JOB_PROVENANCE_ONLY'&&proof.candidate===r.plan.candidate&&proof.componentReuseAdmitted===false&&proof.frontendToolchainQualified===false,'FRONTEND_PROVENANCE_RECEIPT_SCOPE');
+    check(Object.keys(proof.archives??{}).length===31&&Object.keys(proof.tools??{}).sort().join('|')==='node.exe|node_modules/npm/bin/npm-cli.js'&&proof.evidence?.inputCount===31&&proof.evidence?.noticeCount===30,'FRONTEND_PROVENANCE_EVIDENCE');
+    const log=proof.commandLog;
+    check(componentKeys(log,'bytes|path|sha256')&&typeof log.path==='string'&&log.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(log.path.slice(prefix.length))&&Number.isSafeInteger(log.bytes)&&log.bytes>0&&log.bytes<=64*1024**2&&hex(log.sha256),'FRONTEND_PROVENANCE_LOG_SCOPE');
+    check(value.files.some(x=>canonical(x)===canonical(log))&&canonical({...fileStamp(root,log.path.slice(prefix.length)),path:log.path})===canonical(log),'FRONTEND_PROVENANCE_LOG_DRIFT');
+    check(canonical(fileStamp(root,'frontend-provenance.json'))===canonical(receipt),'FRONTEND_PROVENANCE_DRIFT');
   }
   if(stage==='runtime'&&r.plan.runtimeProvenance===true){
     const prefix=basename(resolve(root))+'/';
