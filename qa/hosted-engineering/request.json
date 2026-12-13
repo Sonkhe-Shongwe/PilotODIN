@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-CLOSURE-04",
-  "before": "4cd409b3bb7de1ac2d9d7f35d41811acce2809a7",
+  "operation": "P4-RAPID-NATIVE-CLOSURE-05",
+  "before": "0506d1e387226e1be72983b0fffc6539c369e72a",
   "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Owner-adopted macro2 after actual consolidated compiler lifecycle pass run49164200341. Actual native engine binding, independent wheel/receipt/log proof, integrated component settlement and fixed HOT post-close assertion selective resume. No fixture replay, no WARM, no formal credit.",
+  "scope": "Corrected macro2 fresh execution: exact pinned npm acquisition with one retry per URL, two per stage only for settled TLS exit35; no trust change or unknown reuse. Original compiler qualification, native settlement and scoped HOT selective recovery unchanged.",
   "timeout_minutes": 90,
   "mode": "uninstrumented-private-kit-compile",
   "journey": "RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY",
-  "expected_control_parent": "4cd409b3bb7de1ac2d9d7f35d41811acce2809a7",
-  "source": "38cc8dbdee856ead7e1af6fcb4c180ded2e32008",
+  "expected_control_parent": "0506d1e387226e1be72983b0fffc6539c369e72a",
+  "source": "13aa05f679ad678804b9a9c5f07d85bd00cc6f36",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -91,12 +91,13 @@
     "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
     "qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1": "950ec0049eed6fac305fea20e963b60aa7ee51e7",
     "tools/rapid_native_settlement.py": "5ad2dd757b8285dc48862448d190133c07688154",
-    "tools/rapid_owned_cargo.py": "88e6bb24f5e2f45a2fd2aad58cd6c91248c1669e",
+    "tools/rapid_owned_cargo.py": "7e264218d8b6e759318de4fb73ab2b3043239f17",
     "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
     "tools/rapid_owned_compiler_cleanup.py": "dc7d6814b98cf36aa1a8952fb53a7de6db077ff7",
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699",
     "tools/rapid_owned_engine.py": "d78e340581b4a4e1d42e73c44e28c270a0865eab",
-    "tools/test_rapid_owned_engine.py": "fa03488c6add361bedf0a4ae2caa07bdd47f945d"
+    "tools/test_rapid_owned_engine.py": "fa03488c6add361bedf0a4ae2caa07bdd47f945d",
+    "tools/rapid_frontend_acquisition.py": "fe42bdfe21d24224a0544d7764f29464d1e2cdb7"
   },
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
   "native_settlement_witness": true,
@@ -107,8 +108,8 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "d86dcb08d62b7082b16675fe3929760e75692dd5",
+  "source_tree": "705b236f2d8dabea4fa912d5aed5308a311179ea",
   "owned_cargo_build": true,
-  "prior_failed_run": 49161991277,
+  "prior_failed_run": 49165058727,
   "macro1_run": 49164200341
 }

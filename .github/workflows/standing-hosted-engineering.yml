@@ -1,4 +1,4 @@
-name: RAPID macro2 consolidated native integration and HOT recovery
+name: RAPID macro2 native integration with bounded acquisition recovery
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '4cd409b3bb7de1ac2d9d7f35d41811acce2809a7' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '0506d1e387226e1be72983b0fffc6539c369e72a' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify consolidated native integration and HOT recovery' }}
+          github.event.head_commit.message == 'ci(rapid): qualify native recovery with bounded npm TLS acquisition' }}
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
@@ -47,8 +47,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-CLOSURE-04-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-CLOSURE-04-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-CLOSURE-05-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-CLOSURE-05-candidate'
           Checkout-Exact $source $env:GITHUB_SHA ''
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
@@ -63,16 +63,17 @@ jobs:
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1) -cne '950ec0049eed6fac305fea20e963b60aa7ee51e7'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '5ad2dd757b8285dc48862448d190133c07688154'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '88e6bb24f5e2f45a2fd2aad58cd6c91248c1669e'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '7e264218d8b6e759318de4fb73ab2b3043239f17'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne 'dc7d6814b98cf36aa1a8952fb53a7de6db077ff7'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'd7deca1b654fda6da2686ffa2b21d9a07cf64699'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd78e340581b4a4e1d42e73c44e28c270a0865eab'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne 'fa03488c6add361bedf0a4ae2caa07bdd47f945d'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne 'fe42bdfe21d24224a0544d7764f29464d1e2cdb7'){throw 'CONTROL_PIN'}
           Checkout-Exact $candidate '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' '22a28e3e265643d15a9e6f54a79eac9e6ca20105'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-NATIVE-CLOSURE-04' -or $request.before -cne $event.before -or $request.source -cne '38cc8dbdee856ead7e1af6fcb4c180ded2e32008'){throw 'REQUEST_SCOPE'}
+          if($request.operation -cne 'P4-RAPID-NATIVE-CLOSURE-05' -or $request.before -cne $event.before -or $request.source -cne '13aa05f679ad678804b9a9c5f07d85bd00cc6f36'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' -or $request.tree -cne '22a28e3e265643d15a9e6f54a79eac9e6ca20105'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -92,7 +93,7 @@ jobs:
           & $node --check (Join-Path $source 'tools/rapid_recovery.mjs')
           # Verify changed settlement controls on the actual Windows host before acquisition.
           Push-Location (Join-Path $source 'tools')
-          try { & $python -B -m unittest -v test_rapid_native_settlement test_rapid_owned_engine } finally { Pop-Location }
+          try { & $python -B -m unittest -v test_rapid_native_settlement test_rapid_owned_engine rapid_frontend_acquisition } finally { Pop-Location }
           # Verify actual PowerShell parser and interop before acquisition.
           $tokens=$null;$parseErrors=$null
           [void][System.Management.Automation.Language.Parser]::ParseFile($probe,[ref]$tokens,[ref]$parseErrors)
