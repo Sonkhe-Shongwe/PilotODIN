@@ -14,6 +14,9 @@ class AssemblyCheckpoint:
         self.bridge = Path(bridge)
         self.config = dict(config)
         self.work = Path(binding.work)
+        self.capture = None
+        if type(config.get('componentCapture', False)) is not bool:
+            raise ValueError('COMPONENT_CAPTURE_SCOPE')
         if not self.node.is_absolute() or not self.bridge.is_absolute():
             raise ValueError('EXACT_TOOL_PATHS')
 
@@ -27,9 +30,78 @@ class AssemblyCheckpoint:
         with (self.work / 'assembly-recovery-config.json').open('x', encoding='utf-8') as f:
             json.dump(self.config, f, sort_keys=True)
         self.command('begin-kit')
+        if self.config.get('componentCapture'):
+            from rapid_component_capture import ComponentCapture
+            self.capture = ComponentCapture(self.work.parent, self.work, self.config['kitFingerprint'],
+                                            lambda stage: self.command('record-component-' + stage))
 
     def __getattr__(self, name):
         return getattr(self.binding, name)
+
+
+    def frontend(self):
+        receipt = self.binding.frontend()
+        if self.capture is not None:
+            from assembly_controller import OP
+            from assembly_handoff import verify_frontend, checked_output
+            root = self.work.parent / (OP + '-frontend')
+            front = verify_frontend(root, receipt)
+            entries = {checked_output(front['path'], name): row for name, row in front['files'].items()}
+            entries[checked_output(root, 'assembly-component-receipt.json')] = None
+            self.capture.capture('frontend', entries)
+        return receipt
+
+    def engine(self):
+        receipt = self.binding.engine()
+        if self.capture is not None:
+            from assembly_controller import OP
+            from assembly_handoff import verify_engine, checked_output
+            root = self.work.parent / (OP + '-engine')
+            engine = verify_engine(root, receipt)
+            inv = checked_output(root, 'engine/rights-evidence/inventory.json')
+            rights = json.loads(inv.read_text(encoding='utf-8'))
+            if rights['engine'] != engine['identity'] or rights['redistribution_admitted'] is not False:
+                raise RuntimeError('COMPONENT_ENGINE_RIGHTS_SCOPE')
+            entries = {engine['path']: engine['identity'], inv: None,
+                       checked_output(root, 'assembly-component-receipt.json'): None,
+                       checked_output(root, 'engine-smoke.json'): None}
+            for row in rights['notices']:
+                path = checked_output(inv.parent, row['file'])
+                if path in entries:
+                    raise RuntimeError('COMPONENT_DUPLICATE_NOTICE')
+                entries[path] = {k: row[k] for k in ('bytes', 'sha256')}
+            self.capture.capture('engine', entries)
+        return receipt
+
+    def runtime(self):
+        receipt = self.binding.runtime()
+        if self.capture is not None:
+            from assembly_controller import OP, runtime_output
+            from assembly_handoff import checked_output
+            root = self.work.parent / (OP + '-runtime')
+            path, expected = runtime_output(root, receipt)
+            self.capture.capture('runtime', {path: expected,
+                checked_output(root, 'assembly-runtime-receipt.json'): None})
+        return receipt
+
+    def resources(self, runtime_identity):
+        result = self.binding.resources(runtime_identity)
+        if self.capture is not None:
+            model, notices, expected, _ = result
+            if set(notices) != set(expected['notices']) or runtime_identity != expected['server']:
+                raise RuntimeError('COMPONENT_RESOURCE_SCOPE')
+            entries = {model: expected['model']}
+            for name, path in notices.items():
+                if path in entries:
+                    raise RuntimeError('COMPONENT_DUPLICATE_NOTICE')
+                entries[path] = expected['notices'][name]
+            self.capture.capture('resources', entries)
+        return result
+
+    def compile_and_verify(self, product, manifest):
+        if self.capture is not None:
+            self.capture.verify()
+        return self.binding.compile_and_verify(product, manifest)
 
     def assemble(self, assemble, runner, candidate):
         # Existing assemble calls preflight and all existing guard/build/settle methods.

@@ -44,20 +44,59 @@ export function assemblyRecovery(root,kit,config){
     {id:'kit',deps:[],fingerprint:config.kitFingerprint,outputs:['kit'],correctionPaths:[]},
     {id:'qa',deps:['kit'],fingerprint:config.qaFingerprint,outputs:['qa-receipt.json'],correctionPaths:config.syntheticCorrection?['expected.txt']:[]}
   ]};
+  // Pin opt-in in the durable plan so changing the config cannot skip evidence.
+  if(config.componentCapture===true)plan.componentCapture=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
+
+// Fixed same-job evidence only; subordinate events in the existing journal.
+// The trusted Python capture independently hashes actual handoff files and
+// rechecks them before compilation. This receipt never authorises reuse.
+const componentStages=['frontend','engine','runtime','resources'];
+const componentKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===keys;
+export function recordComponent(r,root,config,stage){
+  check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current('kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
+  const prior=r.state.events.filter(e=>e.kind==='component-capture');
+  check(prior.length<componentStages.length&&stage===componentStages[prior.length],'COMPONENT_ORDER');
+  const name='component-'+stage+'.json',stamp=fileStamp(root,name);
+  check(stamp.bytes>0&&stamp.bytes<=1024*1024,'COMPONENT_RECEIPT_BOUND');
+  const value=JSON.parse(readFileSync(join(root,name),'utf8'));
+  check(componentKeys(value,'bytes|files|inputBinding|manifestSha256|reuseAdmitted|schema|stage')&&value.schema===1&&value.stage===stage&&value.inputBinding===config.kitFingerprint&&value.reuseAdmitted===false,'COMPONENT_RECEIPT_SCOPE');
+  check(Array.isArray(value.files)&&value.files.length>0&&value.files.length<=8192,'COMPONENT_ENTRY_BOUND');
+  const seen=new Set();let total=0;
+  for(const row of value.files){
+    check(componentKeys(row,'bytes|path|sha256')&&typeof row.path==='string'&&row.path.length<=512&&row.path.split('/').every(x=>/^[A-Za-z0-9_.@+ -]+$/.test(x)&&x!=='.'&&x!=='..')&&Number.isSafeInteger(row.bytes)&&row.bytes>0&&hex(row.sha256),'COMPONENT_FILE_SCOPE');
+    const k=row.path.toLowerCase();check(!seen.has(k),'COMPONENT_DUPLICATE');seen.add(k);total+=row.bytes;
+    check(total<=8*1024**3,'COMPONENT_BYTES_BOUND');
+  }
+  check(value.bytes===total&&value.manifestSha256===hash(JSON.stringify(value.files.map(x=>({bytes:x.bytes,path:x.path,sha256:x.sha256})))),'COMPONENT_MANIFEST_DRIFT');
+  check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_RECEIPT_DRIFT');
+  r.change('component-capture','kit',()=>{},{
+    component:stage,inputBinding:value.inputBinding,manifestSha256:value.manifestSha256,
+    files:value.files.length,bytes:total,receipt:stamp,reuseAdmitted:false
+  });
+}
+export function verifyComponentReceipts(r,root,config){
+  check((config.componentCapture===true)===(r.plan.componentCapture===true),'COMPONENT_CAPTURE_PLAN_DRIFT');
+  if(config.componentCapture!==true)return;
+  const rows=r.state.events.filter(e=>e.kind==='component-capture');
+  check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===config.kitFingerprint&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
+}
+
 // Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
 function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
   const cfgPath=join(resolve(root),'assembly-recovery-config.json');fileStamp(root,'assembly-recovery-config.json');
   check(lstatSync(cfgPath).size<=8192,'ASSEMBLY_CONFIG_BOUND');const config=JSON.parse(readFileSync(cfgPath,'utf8'));
   check(config.syntheticCorrection===false,'NATIVE_CORRECTION_NOT_ADMITTED');
+  check(typeof (config.componentCapture??false)==='boolean','COMPONENT_CAPTURE_SCOPE');
   const r=assemblyRecovery(root,join(resolve(root),'desktop-launch'),config);
   if(verb==='begin-kit')r.start('kit');
-  else if(verb==='complete-kit')r.complete('kit');
+  else if(verb==='complete-kit'){verifyComponentReceipts(r,resolve(root),config);r.complete('kit');}
+  else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
-  else if(verb==='begin-qa')r.start('qa');
+  else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
   else if(verb==='fail-qa')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');
   else if(verb==='complete-qa'){r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');

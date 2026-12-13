@@ -37,6 +37,8 @@ class NativeCheckpoint:
         self.request = json.loads(json.dumps(request))
         self.activation = activation
         self.run = run
+        self.capture_components = request.get('component_capture', False)
+        require(type(self.capture_components) is bool, 'COMPONENT_CAPTURE_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
         require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
         require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
@@ -45,6 +47,8 @@ class NativeCheckpoint:
                       candidate=request['candidate'], tree=request['tree'],
                       kitFingerprint=digest(self.initial['build']),
                       qaFingerprint=digest(self.initial['qa']), syntheticCorrection=False)
+        if self.capture_components:
+            config['componentCapture'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config)
 
     def git_read(self, root, *args):
@@ -68,6 +72,8 @@ class NativeCheckpoint:
         control_files = ['.github/workflows/standing-hosted-engineering.yml', 'qa/hosted-engineering/request.json',
                          'tools/rapid_native_checkpoint.py', 'tools/rapid_assembly_checkpoint.py',
                          'tools/rapid_assembly_recovery.mjs', 'tools/rapid_recovery.mjs']
+        if self.capture_components:
+            control_files.append('tools/rapid_component_capture.py')
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
