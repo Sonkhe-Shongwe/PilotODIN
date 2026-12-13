@@ -44,6 +44,8 @@ class NativeCheckpoint:
         require(type(self.capture_components) is bool, 'COMPONENT_CAPTURE_SCOPE')
         self.bind_component_inputs = request.get('component_inputs', False)
         require(type(self.bind_component_inputs) is bool and (not self.bind_component_inputs or self.capture_components), 'COMPONENT_INPUT_SCOPE')
+        self.stage_execution = request.get('component_stage_execution', False)
+        require(type(self.stage_execution) is bool and (not self.stage_execution or self.bind_component_inputs), 'COMPONENT_EXECUTION_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
         require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
         require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
@@ -56,6 +58,8 @@ class NativeCheckpoint:
             config['componentCapture'] = True
         if self.bind_component_inputs:
             config['componentInputBinding'] = True
+        if self.stage_execution:
+            config['componentStageExecution'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
                                              observe_inputs=self.observe_component_inputs if self.bind_component_inputs else None)
 

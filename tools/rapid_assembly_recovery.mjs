@@ -1,5 +1,5 @@
 // Bridge for the admitted assembly/QA boundary; uses the existing RAPID journal.
-import { Recovery, journal, fileStamp } from './rapid_recovery.mjs';
+import { Recovery, journal, fileStamp, nativeStageGraph } from './rapid_recovery.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -48,6 +48,15 @@ export function assemblyRecovery(root,kit,config){
   if(config.componentCapture===true)plan.componentCapture=true;
   check(typeof (config.componentInputBinding??false)==='boolean'&&(!config.componentInputBinding||config.componentCapture===true),'COMPONENT_INPUT_SCOPE');
   if(config.componentInputBinding===true)plan.componentInputBinding=true;
+  check(typeof (config.componentStageExecution??false)==='boolean'&&(!config.componentStageExecution||config.componentInputBinding===true&&!config.syntheticCorrection),'COMPONENT_EXECUTION_SCOPE');
+  if(config.componentStageExecution===true){
+    const {value,stamp}=observedReceipt(root);
+    check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
+    plan.componentStageExecution=true;
+    plan.componentInputReceipt=stamp;
+    plan.stages=Object.entries(nativeStageGraph).map(([id,deps])=>({id,deps:[...deps],
+      fingerprint:value.componentFingerprints[id],outputs:[id==='kit'?'kit':id==='qa'?'qa-receipt.json':'component-'+id+'.json'],correctionPaths:[]}));
+  }
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -77,7 +86,7 @@ function observedReceipt(root){
   return {value:v,stamp};
 }
 export function recordComponentInputs(r,root,config){
-  check(config.componentInputBinding===true&&r.plan.componentInputBinding===true&&!r.state.terminal&&r.current('kit').status==='running'&&!r.state.events.some(e=>e.kind==='component-inputs'||e.kind==='component-capture'),'COMPONENT_INPUT_ORDER');
+  check(config.componentInputBinding===true&&r.plan.componentInputBinding===true&&!r.state.terminal&&(r.plan.componentStageExecution===true?Object.values(r.state.stages).every(s=>s.status==='pending'):r.current('kit').status==='running')&&!r.state.events.some(e=>e.kind==='component-inputs'||e.kind==='component-capture'),'COMPONENT_INPUT_ORDER');
   const {value,stamp}=observedReceipt(root);
   check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
   r.change('component-inputs','kit',()=>{},{
@@ -95,7 +104,7 @@ function componentBinding(r,root,config,stage){
 }
 
 export function recordComponent(r,root,config,stage){
-  check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current('kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
+  check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current(r.plan.componentStageExecution===true?stage:'kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
   const prior=r.state.events.filter(e=>e.kind==='component-capture');
   check(prior.length<componentStages.length&&stage===componentStages[prior.length],'COMPONENT_ORDER');
   const name='component-'+stage+'.json',stamp=fileStamp(root,name);
@@ -111,10 +120,11 @@ export function recordComponent(r,root,config,stage){
   }
   check(value.bytes===total&&value.manifestSha256===hash(JSON.stringify(value.files.map(x=>({bytes:x.bytes,path:x.path,sha256:x.sha256})))),'COMPONENT_MANIFEST_DRIFT');
   check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_RECEIPT_DRIFT');
-  r.change('component-capture','kit',()=>{},{
+  r.change('component-capture',r.plan.componentStageExecution===true?stage:'kit',()=>{},{
     component:stage,inputBinding:value.inputBinding,manifestSha256:value.manifestSha256,
     files:value.files.length,bytes:total,receipt:stamp,reuseAdmitted:false
   });
+  if(r.plan.componentStageExecution===true)r.complete(stage);
 }
 export function verifyComponentReceipts(r,root,config){
   check((config.componentCapture===true)===(r.plan.componentCapture===true),'COMPONENT_CAPTURE_PLAN_DRIFT');
@@ -131,7 +141,30 @@ function main(){
   check(config.syntheticCorrection===false,'NATIVE_CORRECTION_NOT_ADMITTED');
   check(typeof (config.componentCapture??false)==='boolean','COMPONENT_CAPTURE_SCOPE');
   const r=assemblyRecovery(root,join(resolve(root),'desktop-launch'),config);
-  if(verb==='begin-kit')r.start('kit');
+  if(verb==='begin-kit'){
+    if(r.plan.componentStageExecution===true)verifyComponentReceipts(r,resolve(root),config);
+    r.start('kit');
+  }
+  else if(/^begin-component-(frontend|engine|runtime|resources)$/.test(verb)){
+    check(r.plan.componentStageExecution===true,'COMPONENT_EXECUTION_NOT_ADMITTED');
+    const stage=verb.slice('begin-component-'.length);
+    componentBinding(r,resolve(root),config,stage);
+    const i=componentStages.indexOf(stage);
+    check(componentStages.slice(0,i).every(k=>r.current(k).status==='verified')&&
+      componentStages.slice(i+1).every(k=>r.current(k).status==='pending'),'COMPONENT_EXECUTION_ORDER');
+    r.start(stage);
+  }
+  else if(verb==='assert-kit-running'){
+    check(r.plan.componentStageExecution===true&&!r.state.terminal&&r.current('kit').status==='running','KIT_STAGE_NOT_RUNNING');
+    verifyComponentReceipts(r,resolve(root),config);
+    check(r.current('kit').key===r.key('kit'),'KIT_STAGE_INPUT_DRIFT');
+  }
+  else if(verb==='fail-assembly'){
+    check(r.plan.componentStageExecution===true,'COMPONENT_EXECUTION_NOT_ADMITTED');
+    const running=r.plan.stages.find(s=>r.current(s.id).status==='running');
+    if(running)r.fail(running.id,'UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
+    else r.abort();
+  }
   else if(verb==='complete-kit'){verifyComponentReceipts(r,resolve(root),config);r.complete('kit');}
   else if(verb==='record-component-inputs')recordComponentInputs(r,resolve(root),config);
   else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));

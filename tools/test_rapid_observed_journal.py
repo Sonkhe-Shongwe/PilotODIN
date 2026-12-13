@@ -153,4 +153,127 @@ class ObservedJournalTests(unittest.TestCase):
         self.assertEqual(calls,[identity])
         self.assertNotIn('resources',self.checkpoint.capture.receipts)
 
+    def graph_fixture(self):
+        self.config['componentStageExecution']=True
+        self.checkpoint=AssemblyCheckpoint(self.binding,NODE,BRIDGE,self.config,observe_inputs=self.observe)
+        calls=[]
+        def put(path,body):
+            p=self.root/path
+            p.parent.mkdir(parents=True,exist_ok=True)
+            p.write_bytes(body)
+            return p,{'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+        def frontend():
+            calls.append('frontend')
+            p,i=put('fixture-frontend/dist/app.js',b'frontend')
+            put('fixture-frontend/assembly-component-receipt.json',b'front receipt')
+            return {'path':p.parent,'files':{p.name:i}}
+        def engine():
+            calls.append('engine')
+            p,i=put('fixture-engine/engine/app.exe',b'engine')
+            n,ni=put('fixture-engine/engine/rights-evidence/notice.txt',b'notice')
+            put('fixture-engine/engine/rights-evidence/inventory.json',json.dumps({'engine':i,'redistribution_admitted':False,'notices':[{'file':n.name,**ni}]}).encode())
+            put('fixture-engine/assembly-component-receipt.json',b'engine receipt')
+            put('fixture-engine/engine-smoke.json',b'engine smoke')
+            return {'path':p,'identity':i}
+        def runtime():
+            calls.append('runtime')
+            p,i=put('fixture-runtime/build/bin/llama-server.exe',b'runtime')
+            put('fixture-runtime/assembly-runtime-receipt.json',b'runtime receipt')
+            return p,i
+        def resources(identity):
+            calls.append('resources')
+            model,mi=put('model',b'model')
+            notice,ni=put('notice',b'notice')
+            return model,{'notice':notice},{'server':identity,'model':mi,'notices':{'notice':ni}},None
+        def compile_kit(product,manifest):
+            calls.append('kit')
+            return self.binding.build()
+        self.binding.frontend=frontend
+        self.binding.engine=engine
+        self.binding.runtime=runtime
+        self.binding.resources=resources
+        self.binding.compile_and_verify=compile_kit
+        controller=SimpleNamespace(OP='fixture',runtime_output=lambda root,receipt:receipt)
+        handoff=SimpleNamespace(verify_frontend=lambda root,receipt:receipt,
+                                verify_engine=lambda root,receipt:receipt,
+                                checked_output=lambda root,name:root/name)
+        self.addCleanup(patch.stopall)
+        patch.dict(sys.modules,{'assembly_controller':controller,'assembly_handoff':handoff}).start()
+        def assemble(runner,candidate,binding):
+            binding.preflight(candidate,{})
+            binding.admit_inputs()
+            binding.frontend()
+            binding.engine()
+            _,identity=binding.runtime()
+            binding.resources(identity)
+            return binding.compile_and_verify(candidate,{})
+        return calls,assemble
+
+    def test_graph_real_adapter_stage_boundaries(self):
+        calls,assemble=self.graph_fixture()
+        self.checkpoint.assemble(assemble,self.root,self.root)
+        s=self.state()
+        self.assertEqual(calls,['frontend','engine','runtime','resources','kit'])
+        self.assertEqual([x['id'] for x in s['plan']['stages']],[*STAGES,'kit','qa'])
+        self.assertEqual(next(x['deps'] for x in s['plan']['stages'] if x['id']=='resources'),['runtime'])
+        self.assertEqual([e['stage'] for e in s['events'] if e['kind']=='complete'],[*STAGES,'kit'])
+        self.assertEqual([e['stage'] for e in s['events'] if e['kind']=='start'],[*STAGES,'kit'])
+        self.assertTrue(self.checkpoint.verify(lambda:subprocess.check_output([self.binding.work/'desktop-launch/app'],text=True).strip()=='42'))
+        self.assertTrue(self.state()['terminal'])
+        self.assertEqual(self.binding.builds,1)
+
+    def test_graph_failed_component_terminal_and_no_downstream_build(self):
+        calls,assemble=self.graph_fixture()
+        def fail():
+            calls.append('engine')
+            raise RuntimeError('first engine failure')
+        self.binding.engine=fail
+        with self.assertRaisesRegex(RuntimeError,'first engine failure'):
+            self.checkpoint.assemble(assemble,self.root,self.root)
+        s=self.state()
+        self.assertTrue(s['terminal'])
+        self.assertEqual(s['stages']['frontend']['status'],'verified')
+        self.assertEqual(s['stages']['engine']['failure']['settlement'],'UNKNOWN')
+        self.assertEqual(s['stages']['runtime']['status'],'pending')
+        self.assertEqual(calls,['frontend','engine'])
+        self.assertEqual(self.binding.builds,0)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.checkpoint.command('begin-component-engine')
+
+    def test_graph_duplicate_build_refused_before_callback(self):
+        calls,assemble=self.graph_fixture()
+        self.prepare()
+        self.checkpoint.frontend()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.checkpoint.frontend()
+        self.assertEqual(calls,['frontend'])
+
+    def test_graph_out_of_order_refused_before_callback(self):
+        calls,assemble=self.graph_fixture()
+        self.prepare()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.checkpoint.runtime()
+        self.assertEqual(calls,[])
+
+    def test_graph_component_drift_stops_qa(self):
+        calls,assemble=self.graph_fixture()
+        self.checkpoint.assemble(assemble,self.root,self.root)
+        (self.root/'fixture-runtime/build/bin/llama-server.exe').write_bytes(b'drift')
+        with self.assertRaisesRegex(RuntimeError,'COMPONENT_OUTPUT_DRIFT'):
+            self.checkpoint.verify(lambda:self.fail('QA must not run'))
+        self.assertEqual(self.state()['stages']['qa']['status'],'pending')
+
+    def test_graph_config_downgrade_refused(self):
+        calls,assemble=self.graph_fixture()
+        self.prepare()
+        self.checkpoint.frontend()
+        path=self.binding.work/'assembly-recovery-config.json'
+        path.write_text(json.dumps({**self.config,'componentStageExecution':False}))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.checkpoint.command('begin-kit')
+
+    def test_graph_requires_observed_inputs(self):
+        with self.assertRaisesRegex(ValueError,'COMPONENT_EXECUTION_SCOPE'):
+            AssemblyCheckpoint(self.binding,NODE,BRIDGE,{**self.config,'componentInputBinding':False,'componentStageExecution':True})
+
 if __name__=='__main__':unittest.main(verbosity=2)

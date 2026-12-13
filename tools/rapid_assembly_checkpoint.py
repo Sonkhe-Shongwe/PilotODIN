@@ -22,6 +22,9 @@ class AssemblyCheckpoint:
             raise ValueError('COMPONENT_INPUT_SCOPE')
         if type(config.get('componentCapture', False)) is not bool:
             raise ValueError('COMPONENT_CAPTURE_SCOPE')
+        self.stage_execution = config.get('componentStageExecution', False)
+        if type(self.stage_execution) is not bool or (self.stage_execution and not config.get('componentInputBinding')):
+            raise ValueError('COMPONENT_EXECUTION_SCOPE')
         if not self.node.is_absolute() or not self.bridge.is_absolute():
             raise ValueError('EXACT_TOOL_PATHS')
 
@@ -34,7 +37,8 @@ class AssemblyCheckpoint:
         self.binding.preflight(candidate, roots)
         with (self.work / 'assembly-recovery-config.json').open('x', encoding='utf-8') as f:
             json.dump(self.config, f, sort_keys=True)
-        self.command('begin-kit')
+        if not self.stage_execution:
+            self.command('begin-kit')
         if self.config.get('componentCapture'):
             from rapid_component_capture import ComponentCapture
             self.capture = ComponentCapture(self.work.parent, self.work, self.config['kitFingerprint'],
@@ -57,7 +61,13 @@ class AssemblyCheckpoint:
         if self.observe_inputs is not None:
             self.capture.verify_observed(self.observe_inputs())
 
+    def begin_component(self, stage):
+        if self.stage_execution:
+            self.check_observed_inputs()
+            self.command('begin-component-' + stage)
+
     def frontend(self):
+        self.begin_component('frontend')
         receipt = self.binding.frontend()
         if self.capture is not None:
             from assembly_controller import OP
@@ -70,6 +80,7 @@ class AssemblyCheckpoint:
         return receipt
 
     def engine(self):
+        self.begin_component('engine')
         receipt = self.binding.engine()
         if self.capture is not None:
             from assembly_controller import OP
@@ -92,6 +103,7 @@ class AssemblyCheckpoint:
         return receipt
 
     def runtime(self):
+        self.begin_component('runtime')
         receipt = self.binding.runtime()
         if self.capture is not None:
             from assembly_controller import OP, runtime_output
@@ -109,6 +121,7 @@ class AssemblyCheckpoint:
             # Resources are assembled using the actual runtime server identity,
             # so admit that exact captured output before resource acquisition.
             self.capture.verify_output('runtime', runtime, runtime_identity)
+        self.begin_component('resources')
         result = self.binding.resources(runtime_identity)
         if self.capture is not None:
             self.capture.verify_output('runtime', runtime, runtime_identity)
@@ -121,12 +134,19 @@ class AssemblyCheckpoint:
                     raise RuntimeError('COMPONENT_DUPLICATE_NOTICE')
                 entries[path] = expected['notices'][name]
             self.capture.capture('resources', entries)
+        if self.stage_execution:
+            # The existing controller stages the product immediately after
+            # this callback returns. Record kit start before those writes.
+            self.capture.verify()
+            self.command('begin-kit')
         return result
 
     def compile_and_verify(self, product, manifest):
         self.check_observed_inputs()
         if self.capture is not None:
             self.capture.verify()
+        if self.stage_execution:
+            self.command('assert-kit-running')
         return self.binding.compile_and_verify(product, manifest)
 
     def assemble(self, assemble, runner, candidate):
@@ -143,7 +163,7 @@ class AssemblyCheckpoint:
             # Do not infer settlement or allow native recovery from an unknown failure.
             if (self.work / 'assembly-recovery.json').is_file():
                 try:
-                    self.command('fail-kit')
+                    self.command('fail-assembly' if self.stage_execution else 'fail-kit')
                 except Exception:
                     pass  # Preserve first failure; interrupted journal stops reuse.
             raise
@@ -152,6 +172,8 @@ class AssemblyCheckpoint:
         # Callback must include all existing at-use host/rights/resource checks,
         # actual graphical journey, independent endpoints and lifecycle checks.
         self.check_observed_inputs()
+        if self.stage_execution:
+            self.capture.verify()
         self.command('begin-qa')
         try:
             result = native_verification()

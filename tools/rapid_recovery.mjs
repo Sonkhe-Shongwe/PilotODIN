@@ -108,7 +108,7 @@ export class Recovery {
 // authority; the existing Recovery.restore/verified and binding own actual use.
 // Input fingerprints must be computed independently for the complete component
 // recipe/toolchain/locks/source/resources, not inferred merely from a path diff.
-const nativeStageGraph = Object.freeze({
+export const nativeStageGraph = Object.freeze({
   frontend: [], engine: [], runtime: [], resources: ['runtime'],
   kit: ['frontend','engine','runtime','resources'], qa: ['kit']
 });
