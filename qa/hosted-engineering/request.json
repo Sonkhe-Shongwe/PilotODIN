@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-DOCKER-SERVICE-RECOVERY-01",
-  "before": "478b6f58b4313a855e1584cce225ca3b542ee17a",
-  "source": "3dd097f950846d80fa394cb5d2f6a41c94b4f7d2",
-  "scope": "Fresh managed Docker service start once only if stopped, after identity/host/licence/local context guards; no product build, cache, artifact, config or owner device changes",
+  "operation": "P4-RAPID-DOCKER-SERVICE-RECOVERY-02",
+  "before": "1b209e956fccb72d3b82b873ba082279ce9f5037",
+  "source": "ce284003aaa8ca3cfeb2ebfa1713f1a21a9c547b",
+  "scope": "Distinct source-derived exact service-name correction; one conditional service start, host only, no product/cache/artifact/config",
   "permissions": {},
   "timeout_minutes": 5,
-  "pin": "d8b10f58a1262f386ebc7d2a65b08ab82797a977"
+  "pin": "a4ae379f85ad439723e13987db91c31c53ad3d7a"
 }

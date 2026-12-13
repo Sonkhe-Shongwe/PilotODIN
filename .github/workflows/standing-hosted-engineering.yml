@@ -1,4 +1,4 @@
-name: RAPID bounded Docker service recovery 01
+name: RAPID bounded Docker service recovery 02
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,9 +12,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '478b6f58b4313a855e1584cce225ca3b542ee17a' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '1b209e956fccb72d3b82b873ba082279ce9f5037' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): bounded Docker service recovery 01' }}
+          github.event.head_commit.message == 'ci(rapid): bounded Docker service recovery 02' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -24,7 +24,7 @@ jobs:
           $ErrorActionPreference='Stop'
           $git='C:\Program Files\Git\bin\git.exe'
           if(!(Test-Path -LiteralPath $git -PathType Leaf) -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted'){throw 'MANAGED_HOST'}
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-DOCKER-SERVICE-RECOVERY-01'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-DOCKER-SERVICE-RECOVERY-02'
           if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
           New-Item -ItemType Directory -Path $root | Out-Null
           $env:GIT_CONFIG_NOSYSTEM='1'
@@ -37,8 +37,8 @@ jobs:
           if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
-          $p='qa/recovery-review/rapid_docker_service_recovery.ps1'
-          if((& $git -C $root hash-object --no-filters -- $p) -cne 'd8b10f58a1262f386ebc7d2a65b08ab82797a977'){throw 'DIAGNOSTIC_PIN'}
+          $p='qa/recovery-review/rapid_docker_service_recovery_02.ps1'
+          if((& $git -C $root hash-object --no-filters -- $p) -cne 'a4ae379f85ad439723e13987db91c31c53ad3d7a'){throw 'DIAGNOSTIC_PIN'}
           $script=Join-Path $root $p
           $tokens=$null;$errors=$null
           $null=[System.Management.Automation.Language.Parser]::ParseFile($script,[ref]$tokens,[ref]$errors)
