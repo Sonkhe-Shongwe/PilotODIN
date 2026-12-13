@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-RUNTIME-PROVENANCE-02",
+  "operation": "P4-RAPID-RUNTIME-PROVENANCE-03",
   "scope": "Focused standard public Windows component capture, runtime provenance and affected native journal regression; no runtime/product build, native launch, model, cache or transfer",
-  "source": "b1cb0b11d047692d90453a78c0819d5bfcdd3fd3",
-  "expected_control_parent": "40d9dea619335fa4637d7bc4a07ac966c3f87c59",
+  "source": "24a0c5c561e5a4cfeedd12a5fbf8846b03094f29",
+  "expected_control_parent": "3077833b8cf133966f402026337d531207c738f7",
   "pins": {
     "tools/rapid_runtime_provenance.py": "24e9b786671d927fba3d4a45030e5431aafc1601",
     "tools/test_rapid_runtime_provenance.py": "c570a3284a24c89be46d391ee34a538ddbc0440d",
