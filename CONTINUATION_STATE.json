@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-QUALITY-RECEIPTS-11",
-    "parent_sha": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
-    "previous_snapshot_sha": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
+    "parent_sha": "fa9507c45150e8560a62b0656cfca1a658287037",
+    "previous_snapshot_sha": "fa9507c45150e8560a62b0656cfca1a658287037",
     "state": "RECONCILED",
-    "scope": "Quality receipt integrity 11 terminal PASS 8/8, exact source pins; original native run08 parked with unknown historical settlement. No acceptance credit."
+    "scope": "Material route review: canonical recovery RECONCILE_EVIDENCE and route PARK_BLOCKED_ROUTES; no independently feasible authorised route evidenced. Exact residual historical settlement recovery decision required; last terminal passing receipt preserved."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "BLOCKED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Run08 original native route parked, no retained artifacts or independent full historical settlement. Focused observer and receipt checks pass, full app journey unverified. PFC08 eligible disconnected GUI route absent.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Review distinct dependency-feasible actual native journey route and exact non-conflict/settlement disposition, or state concrete remaining authority/access decision if none. No replay, repeated passing diagnostic controls or speculative QA expansion.",
+    "blocker": "Run08 terminal FAILURE, zero artifacts; historical full descendant/scratch settlement UNKNOWN. Canonical diagnostic RECONCILE_EVIDENCE; no distinct dependency-feasible admitted route: PFC08 disconnected GUI route absent, owner-device and physical model scopes held. Ordinary standing authority does not waive this unresolved recovery prerequisite.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Obtain explicit bounded recovery disposition, then if adopted review new isolated corrected native candidate and applicable route/plan, with complete current-run evidence and settlement. No replay, repeated passing fixtures or speculative QA expansion.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
+      "baseline_head": "fa9507c45150e8560a62b0656cfca1a658287037",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Independent receipt integrity gap corrected and 8 controls passed; old native route evidence exhausted and parked, no accepted actual integrated journey. No credit or reliable estimate.",
-      "next_outcome": "Distinct eligible actual native journey route or concrete material decision, without replay."
+      "reason": "Canonical recovery and route review found no admitted independent path; exact material owner recovery disposition identified. No new implementation or test, no credit.",
+      "next_outcome": "Explicit bounded historical settlement disposition, then exact admitted fresh native verification if feasible."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3125,6 +3125,37 @@
       "runtime_verified": true,
       "actual_pdf_render_verified": false,
       "html_verified": true
+    },
+    "recovery_decision": {
+      "status": "OWNER_DECISION_REQUIRED_NOT_GRANTED",
+      "historical_run_id": 49059436082,
+      "historical_job_id": 150907253249,
+      "historical_activation_sha": "57f689c94473288140bb64ac715e1831879f60af",
+      "historical_result": "TERMINAL_FAILURE_ZERO_ARTIFACTS_FULL_SETTLEMENT_UNKNOWN",
+      "diagnostic": "RECONCILE_EVIDENCE",
+      "route": "PARK_BLOCKED_ROUTES",
+      "proposed_disposition": "Explicit recovery disposition for terminal failed hosted native run08: preserve unknown historical full descendant/scratch settlement, permit one fresh independently admitted corrected hosted native development verification on a new disposable runner, never reuse old host or activation, require actual current-run guards and positive owned settlement, no retrospective PASS, no formal method/threshold or separate permission change. No execution unless disposition is adopted and exact route/plan/admission requirements are satisfied.",
+      "reviewed_candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+      "reviewed_candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
+      "alternatives": [
+        {
+          "requirement": "R02.5",
+          "blocker": "Unresolved historical settlement; fresh corrected test not independent of parked route."
+        },
+        {
+          "requirement": "R02.6",
+          "blocker": "No admitted disconnected GUI route."
+        },
+        {
+          "requirement": "R06.2",
+          "blocker": "Qualifying method and distinct owner-device authority absent."
+        },
+        {
+          "requirement": "R03.3/R03.4",
+          "blocker": "Physical offline 8 GiB and model scope not authorised/admitted."
+        }
+      ],
+      "no_new_grant": true
     }
   },
   "operation": {
