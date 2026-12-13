@@ -103,8 +103,15 @@ class AssemblyCheckpoint:
         return receipt
 
     def resources(self, runtime_identity):
+        if self.capture is not None:
+            from assembly_controller import OP
+            runtime = self.work.parent / (OP + '-runtime') / 'build/bin/llama-server.exe'
+            # Resources are assembled using the actual runtime server identity,
+            # so admit that exact captured output before resource acquisition.
+            self.capture.verify_output('runtime', runtime, runtime_identity)
         result = self.binding.resources(runtime_identity)
         if self.capture is not None:
+            self.capture.verify_output('runtime', runtime, runtime_identity)
             model, notices, expected, _ = result
             if set(notices) != set(expected['notices']) or runtime_identity != expected['server']:
                 raise RuntimeError('COMPONENT_RESOURCE_SCOPE')

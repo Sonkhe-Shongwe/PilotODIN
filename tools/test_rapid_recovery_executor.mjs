@@ -12,7 +12,7 @@ const names=['frontend','engine','runtime','resources','kit','qa'];
 function fixture(t){
  const root=mkdtempSync(join(tmpdir(),'rapid-execute-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
  const plan={operation:'fixture',run:'run1',attempt:1,candidate:'1'.repeat(40),tree:'2'.repeat(40),windowMs:240000,maxCorrections:1,
- stages:names.map(id=>({id,deps:id==='kit'?names.slice(0,4):id==='qa'?['kit']:[],fingerprint:hash(id),outputs:[id+'.out'],correctionPaths:id==='qa'?['expected.txt']:[]}))};
+ stages:names.map(id=>({id,deps:id==='kit'?names.slice(0,4):id==='qa'?['kit']:id==='resources'?['runtime']:[],fingerprint:hash(id),outputs:[id+'.out'],correctionPaths:id==='qa'?['expected.txt']:[]}))};
  const open=(p=plan,ledger='recovery.json')=>new Recovery(p,journal(root,ledger),x=>fileStamp(root,x));
  const put=(p,x)=>writeFileSync(join(root,p),x);
  const built=[];
@@ -94,4 +94,13 @@ test('QA cannot restore a cached pass',t=>{
  const f=fixture(t);const r=f.open();
  assert.throws(()=>executeRecoveryStages(r,{...f.adapters,restore:{qa:{}}}),/EXECUTOR_STAGE_SCOPE/);
  assert.deepEqual(f.built,[]);
+});
+
+test('changed runtime refuses stale resource restoration before materialization',t=>{
+ const f=fixture(t);const old=f.open();f.seed(old);
+ const g=fixture(t);const next=JSON.parse(JSON.stringify(f.plan));next.run='run2';next.stages[2].fingerprint=hash('changed runtime');
+ const r=g.open(next),prior=old.verified('resources');let writes=0;
+ const restore={resources:{receipt:{stage:'resources',key:prior.key,producer:prior.producer,manifest:prior.manifest},materialize:()=>{writes++;return true;}}};
+ assert.throws(()=>executeRecoveryStages(r,{...g.adapters,restore,admitRestore:()=>true}),/EXECUTOR_RESTORE_SCOPE/);
+ assert.equal(writes,0);assert.deepEqual(g.built,['frontend','engine','runtime']);assert.equal(r.state.terminal,true);
 });

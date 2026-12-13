@@ -109,7 +109,7 @@ export class Recovery {
 // Input fingerprints must be computed independently for the complete component
 // recipe/toolchain/locks/source/resources, not inferred merely from a path diff.
 const nativeStageGraph = Object.freeze({
-  frontend: [], engine: [], runtime: [], resources: [],
+  frontend: [], engine: [], runtime: [], resources: ['runtime'],
   kit: ['frontend','engine','runtime','resources'], qa: ['kit']
 });
 export function planNativeResume(input) {

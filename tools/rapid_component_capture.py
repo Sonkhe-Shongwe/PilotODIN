@@ -112,12 +112,28 @@ class ComponentCapture:
         self.receipts[stage] = receipt
         return receipt
 
+    def verify_stage(self, stage):
+        require(stage in STAGES and stage in self.receipts, 'COMPONENT_STAGE_UNVERIFIED')
+        receipt = self.receipts[stage]
+        path = self.work / ('component-' + stage + '.json')
+        stamp(self.runner, path)
+        require(path.read_bytes() == canonical(receipt), 'COMPONENT_RECEIPT_DRIFT')
+        for row in receipt['files']:
+            require(stamp(self.runner, self.runner / row['path']) == row, 'COMPONENT_OUTPUT_DRIFT')
+        return receipt
+
+    def verify_output(self, stage, path, expected):
+        receipt = self.verify_stage(stage)
+        path = Path(path)
+        require(path.is_absolute() and path.is_relative_to(self.runner), 'COMPONENT_PATH_SCOPE')
+        name = path.relative_to(self.runner).as_posix()
+        rows = [row for row in receipt['files'] if row['path'] == name]
+        require(len(rows) == 1 and expected == {k: rows[0][k] for k in ('bytes', 'sha256')},
+                'COMPONENT_DEPENDENCY_OUTPUT')
+        return True
+
     def verify(self):
         require(tuple(self.receipts) == STAGES, 'COMPONENTS_INCOMPLETE')
-        for stage, receipt in self.receipts.items():
-            path = self.work / ('component-' + stage + '.json')
-            stamp(self.runner, path)
-            require(path.read_bytes() == canonical(receipt), 'COMPONENT_RECEIPT_DRIFT')
-            for row in receipt['files']:
-                require(stamp(self.runner, self.runner / row['path']) == row, 'COMPONENT_OUTPUT_DRIFT')
+        for stage in STAGES:
+            self.verify_stage(stage)
         return True

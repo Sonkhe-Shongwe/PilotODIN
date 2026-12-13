@@ -1,5 +1,9 @@
 """Real Python-to-Node observed-input journal integration, synthetic files only."""
 import json
+import hashlib
+import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 import subprocess
 import tempfile
 import unittest
@@ -87,5 +91,66 @@ class ObservedJournalTests(unittest.TestCase):
         path.write_text(json.dumps(altered))
         with self.assertRaises(subprocess.CalledProcessError):
             self.checkpoint.command('verify-kit')
+
+    def resource_fixture(self):
+        self.prepare()
+        capture=self.checkpoint.capture
+        for stage in ('frontend','engine'):
+            p=self.root/stage
+            p.write_bytes(b'component')
+            capture.capture(stage,{p:None})
+        runtime=self.root/'fixture-runtime/build/bin/llama-server.exe'
+        runtime.parent.mkdir(parents=True)
+        runtime.write_bytes(b'runtime')
+        identity={'bytes':7,'sha256':hashlib.sha256(b'runtime').hexdigest()}
+        capture.capture('runtime',{runtime:identity})
+        model=self.root/'model'
+        model.write_bytes(b'model')
+        notice=self.root/'notice'
+        notice.write_bytes(b'notice')
+        expected={'server':identity,'model':{'bytes':5,'sha256':hashlib.sha256(b'model').hexdigest()},
+                  'notices':{'runtime-notice':{'bytes':6,'sha256':hashlib.sha256(b'notice').hexdigest()}}}
+        calls=[]
+        def resources(received):
+            calls.append(received)
+            return model,{'runtime-notice':notice},expected,None
+        self.binding.resources=resources
+        return runtime,identity,calls
+
+    def test_resources_require_exact_captured_runtime(self):
+        runtime,identity,calls=self.resource_fixture()
+        with patch.dict(sys.modules,{'assembly_controller':SimpleNamespace(OP='fixture')}):
+            self.checkpoint.resources(identity)
+        self.assertEqual(calls,[identity])
+        self.assertTrue(self.checkpoint.capture.verify())
+
+    def test_wrong_runtime_refused_before_resource_acquisition(self):
+        runtime,identity,calls=self.resource_fixture()
+        with patch.dict(sys.modules,{'assembly_controller':SimpleNamespace(OP='fixture')}):
+            with self.assertRaisesRegex(RuntimeError,'COMPONENT_DEPENDENCY_OUTPUT'):
+                self.checkpoint.resources({**identity,'sha256':'0'*64})
+        self.assertEqual(calls,[])
+
+    def test_changed_runtime_refused_before_resource_acquisition(self):
+        runtime,identity,calls=self.resource_fixture()
+        runtime.write_bytes(b'changed')
+        with patch.dict(sys.modules,{'assembly_controller':SimpleNamespace(OP='fixture')}):
+            with self.assertRaisesRegex(RuntimeError,'COMPONENT_OUTPUT_DRIFT'):
+                self.checkpoint.resources(identity)
+        self.assertEqual(calls,[])
+
+    def test_runtime_drift_during_resource_acquisition_refused(self):
+        runtime,identity,calls=self.resource_fixture()
+        previous=self.binding.resources
+        def resources(received):
+            result=previous(received)
+            runtime.write_bytes(b'changed')
+            return result
+        self.binding.resources=resources
+        with patch.dict(sys.modules,{'assembly_controller':SimpleNamespace(OP='fixture')}):
+            with self.assertRaisesRegex(RuntimeError,'COMPONENT_OUTPUT_DRIFT'):
+                self.checkpoint.resources(identity)
+        self.assertEqual(calls,[identity])
+        self.assertNotIn('resources',self.checkpoint.capture.receipts)
 
 if __name__=='__main__':unittest.main(verbosity=2)
