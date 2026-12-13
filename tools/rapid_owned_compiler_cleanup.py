@@ -62,7 +62,13 @@ class Identity:
         self.pid.argtypes=[W.HANDLE];self.pid.restype=W.DWORD
     def read(self,h):
         v=C.create_unicode_buffer(32768);n=W.DWORD(len(v))
-        require(self.image(h,0,v,C.byref(n)) and 0<n.value<len(v),'COMPILER_PROCESS_IMAGE')
+        C.set_last_error(0)
+        ok=self.image(h,0,v,C.byref(n))
+        error=C.get_last_error()
+        if not ok or not 0<n.value<len(v):
+            exc=RuntimeError('COMPILER_PROCESS_IMAGE')
+            exc.winerror=error if not ok else 0
+            raise exc
         times=[W.FILETIME() for _ in range(4)]
         require(self.times(h,*(C.byref(x) for x in times)),'COMPILER_PROCESS_BIRTH')
         birth=(times[0].dwHighDateTime<<32)|times[0].dwLowDateTime
