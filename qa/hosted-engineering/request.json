@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-ACTUAL-RUNTIME-01",
-  "scope": "Actual isolated static b12864 runtime and pinned packaging-only model/notice resources. Existing Windows host licence and cached image guards, exact no-network build, no-model lifecycle and independent actual runtime/resource provenance. No frontend/engine/desktop rebuild, inference, cross-run reuse, public cache or transfer. No journal stage advancement outside existing assembly order.",
+  "operation": "P4-RAPID-ACTUAL-ENGINE-01",
+  "scope": "Actual isolated frozen Windows analytics engine, locked Python/native package provenance and private-use rights, managed toolchain observation, actual packaged synthetic analytics/auth/origin/disconnect smoke and independent same-job output manifests. No frontend/runtime/desktop rebuild, model acquisition/inference, public cache/transfer, full settlement or assembly stage advancement.",
   "source": "58329f9cbb40b745edd61c043618082b62d13a1e",
-  "expected_control_parent": "5f2fdbf814d3b745fb32885acdd86d139c03a2f6",
+  "expected_control_parent": "f0fc71ba5c3377ba478039555a51a2f3872e6491",
   "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "baseline": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -19,5 +19,5 @@
     "qa/recovery-review/native-integration-01.request.review.json": "37983ef69978c329bdc83c523a1bb3e54ff2139b"
   },
   "permissions": {},
-  "timeout_minutes": 55
+  "timeout_minutes": 90
 }

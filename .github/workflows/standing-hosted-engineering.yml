@@ -1,4 +1,4 @@
-name: RAPID actual runtime and resources 01
+name: RAPID actual frozen engine 01
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '5f2fdbf814d3b745fb32885acdd86d139c03a2f6' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'f0fc71ba5c3377ba478039555a51a2f3872e6491' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify actual runtime and resources' }}
+          github.event.head_commit.message == 'ci(rapid): qualify actual frozen engine' }}
     runs-on: windows-2022
-    timeout-minutes: 55
+    timeout-minutes: 90
     steps:
-      - name: Qualify actual static runtime and packaging resources
+      - name: Qualify actual frozen analytics engine
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -47,8 +47,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-RUNTIME-01-source'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-RUNTIME-01-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-ENGINE-01-source'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-ENGINE-01-candidate'
           Checkout-Exact $source '58329f9cbb40b745edd61c043618082b62d13a1e' '08dfd744f3756b942be529412d66f72d64d91f74'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '71ad15aa0b577d2efa96be5a4f0ec608e93afc8b'){throw 'CONTROL_PIN'}
@@ -87,16 +87,15 @@ jobs:
           assert all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA'))
           b=Binding(candidate,runner,uninstrumented_kit=True)
           assert not b.work.exists()
-          from assembly_controller import OP,runtime_output
-          from rapid_runtime_provenance import RuntimeProvenance
-          from rapid_engine_resource_provenance import resource_provenance
+          from assembly_controller import OP
+          from assembly_handoff import verify_engine,checked_output
+          from rapid_engine_resource_provenance import engine_provenance
           from rapid_component_capture import stamp,canonical
           roots={n:runner/(OP+'-'+n) for n in ('frontend','engine','runtime')}
           assert not any(p.exists() for p in roots.values())
           b.preflight(candidate,roots)
-          # Existing admission checks source projection, host licence and exact cached
-          # image before any pinned packaging model acquisition. No inference.
-          b.admit_inputs()
+          # Engine-only admission: no runtime container or model acquisition.
+          b.admit_toolchain()
           baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
           current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
           controller=(candidate/CONTROLLER).read_bytes().decode('utf-8')
@@ -114,51 +113,42 @@ jobs:
           observed=bind_observed_inputs(result,tools,host,control)
           assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
           print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
-          # Scope-specific actual component observation. The full assembly journal
-          # deliberately requires frontend and engine first; never fabricate them.
+          # Independent engine-only handoff; never fabricate earlier journal stages.
           before=b.seq
-          receipt=b.runtime()
+          receipt=b.engine()
           assert b.seq==before+1
-          runtime=roots['runtime']
-          exe,expected=runtime_output(runtime,receipt)
+          root=roots['engine']
+          engine=verify_engine(root,receipt)
+          inv=checked_output(root,'engine/rights-evidence/inventory.json')
+          rights=json.loads(inv.read_text(encoding='utf-8'))
+          assert rights['engine']==engine['identity'] and rights['redistribution_admitted'] is False
+          entries={engine['path']:engine['identity'],inv:None,
+                   checked_output(root,'assembly-component-receipt.json'):None,
+                   checked_output(root,'engine-smoke.json'):None}
+          for row in rights['notices']:
+              p=checked_output(inv.parent,row['file'])
+              assert p not in entries
+              entries[p]={k:row[k] for k in ('bytes','sha256')}
           log=b.work/('command-%03d.log'%b.seq)
-          proof=RuntimeProvenance(runner,b.work,runtime,log,expected)
-          proof.capture()
-          proof.verify()
-          initial=stamp(runner,exe)
-          data=json.loads(proof.path.read_text(encoding='utf-8'))
-          assert data['evidence']['qualification']['noModel'] is True
-          assert data['evidence']['settlement']['remaining']==0
-          assert len(data['evidence']['tools'])==5 and len(data['evidence']['assets'])==3
-          print('RAPID_ACTUAL_RUNTIME_PASS '+json.dumps({'output':expected,'tools':5,'assets':3,
-                'proofSha256':stamp(runner,proof.path)['sha256'],'noModel':True,'ownedContainersRemaining':0,
-                'componentReuseAdmitted':False,'fullSettlement':False,'journalStageAdvanced':False},sort_keys=True),flush=True)
-          model,notices,expected_resources,assets=b.resources(expected)
-          assert expected_resources['server']==expected and assets.expected_receipt(expected_resources)['schema_version']==2
-          rows=resource_provenance(runner,b.work,runtime,model,notices,expected_resources)
-          rows[model]=expected_resources['model']
-          for name,p in notices.items():
-              assert p not in rows
-              rows[p]=expected_resources['notices'][name]
-          assert len(rows)==16
-          # Existing component stamp semantics, independent reobservation.
-          actual={p:stamp(runner,p) for p in rows}
-          assert all({k:v[k] for k in ('bytes','sha256')}==rows[p] for p,v in actual.items())
-          with model.open('rb') as stream:
-              assert stream.read(4)==b'GGUF'
-          proof.verify()
-          assert stamp(runner,exe)==initial
-          assert all(stamp(runner,p)==v for p,v in actual.items())
+          proof=engine_provenance(runner,b.work,root,candidate,log,receipt)
+          for p,identity in proof.items():
+              assert p not in entries or entries[p] in (None,identity)
+              entries[p]=identity
+          observed_files={p:stamp(runner,p) for p in entries}
+          assert all(entries[p] is None or {k:v[k] for k in ('bytes','sha256')}==entries[p] for p,v in observed_files.items())
+          assert verify_engine(root,receipt)==engine
+          assert all(stamp(runner,p)==v for p,v in observed_files.items())
           fresh=source_identities(request=req,baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee'),
                    candidate=git_inventory(candidate,GIT,req['candidate'],req['tree']),controller=(candidate/CONTROLLER).read_bytes().decode('utf-8'))
           assert bind_observed_inputs(fresh,{k:file_digest(v) for k,v in paths.items()},host,control)==observed
-          print('RAPID_ACTUAL_RESOURCES_PASS '+json.dumps({'model':expected_resources['model'],'finalNotices':4,
-                'derivedNotices':9,'manifestFiles':len(actual),'runtimeDependency':expected,
-                'proofSha256':stamp(runner,b.work/'resources-provenance.json')['sha256'],
-                'manifestSha256':hashlib.sha256(canonical(sorted(actual.values(),key=lambda r:r['path']))).hexdigest(),
-                'inference':False,'journalStageAdvanced':False,'componentReuseAdmitted':False,
-                'fullSettlement':False,'formalCredit':0},sort_keys=True),flush=True)
+          assert not roots['frontend'].exists() and not roots['runtime'].exists()
+          print('RAPID_ACTUAL_ENGINE_PASS '+json.dumps({'engine':engine['identity'],'archives':45,'publisherCount':42,
+                'rightsNotices':len(rights['notices']),'manifestFiles':len(observed_files),
+                'manifestSha256':hashlib.sha256(canonical(sorted(observed_files.values(),key=lambda r:r['path']))).hexdigest(),
+                'proofSha256':stamp(runner,b.work/'engine-provenance.json')['sha256'],
+                'smokePassed':True,'managedToolsObserved':9,'redistribution':False,'modelAcquired':False,
+                'journalStageAdvanced':False,'componentReuseAdmitted':False,'fullSettlement':False,'formalCredit':0},sort_keys=True),flush=True)
           '@
           & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
-          if($LASTEXITCODE -ne 0){throw 'ACTUAL_RUNTIME_RESOURCES_FAILED'}
-          Write-Output 'RAPID_ACTUAL_RUNTIME_RESOURCES_TERMINAL_PASS formalCredit=0'
+          if($LASTEXITCODE -ne 0){throw 'ACTUAL_ENGINE_FAILED'}
+          Write-Output 'RAPID_ACTUAL_ENGINE_TERMINAL_PASS formalCredit=0'
