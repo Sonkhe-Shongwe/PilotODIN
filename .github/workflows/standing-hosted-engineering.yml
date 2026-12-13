@@ -1,4 +1,4 @@
-name: RAPID integrated recovery settlement 01
+name: RAPID independent native settlement witness
 on:
   push:
     branches:
@@ -10,17 +10,17 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  candidate-inputs:
+  native-job-journal:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '685e41951b34439961d9f40cad104863ef691e19' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '0714eb2fec5769c6187b176c4f30fcc4cb0546f4' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify integrated native recovery settlement' }}
+          github.event.head_commit.message == 'ci(rapid): verify independent native settlement witness' }}
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 5
     steps:
-      - name: Qualify actual integrated recovery graph and native settlement
+      - name: Verify actual Windows settlement and journal controls
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -35,132 +35,34 @@ jobs:
           $gitItem=Get-Item -LiteralPath $git
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           & $git --version
-          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          function Checkout-Exact([string]$Root,[string]$Sha,[string]$Tree) {
-            if(Test-Path -LiteralPath $Root){throw 'OWNED_SCRATCH'}
-            New-Item -ItemType Directory -Path $Root | Out-Null
-            & $git -C $Root init --quiet
-            & $git -C $Root config --local core.autocrlf false
-            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $Sha
-            & $git -C $Root checkout --quiet --detach FETCH_HEAD
-            if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
-            if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
-          }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-INTEGRATED-RECOVERY-SETTLEMENT-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-INTEGRATED-RECOVERY-SETTLEMENT-01-candidate'
-          Checkout-Exact $source $env:GITHUB_SHA ''
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '71ad15aa0b577d2efa96be5a4f0ec608e93afc8b'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '59e501b72844d51251bb44a7a950c6d5a3d8114f'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '1a2be64902276079894d56adfc1251a6c5905a46'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne '24e9b786671d927fba3d4a45030e5431aafc1601'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_engine_resource_provenance.py) -cne '9504fd8a7debec9062a1806832e6961f2a61e3a6'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1) -cne '950ec0049eed6fac305fea20e963b60aa7ee51e7'){throw 'CONTROL_PIN'}
-          Checkout-Exact $candidate '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' '22a28e3e265643d15a9e6f54a79eac9e6ca20105'
-          $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
-          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-INTEGRATED-RECOVERY-SETTLEMENT-01' -or $request.before -cne $event.before -or $request.source -cne 'c53ef6865656292e1933a0ad2f4019117fd2e7a6'){throw 'REQUEST_SCOPE'}
-          if($request.candidate -cne '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' -or $request.tree -cne '22a28e3e265643d15a9e6f54a79eac9e6ca20105'){throw 'REQUEST_IDENTITY'}
-          $count=0
-          foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
-            foreach($item in $group.PSObject.Properties){
-              if($item.Name -cnotmatch '^[A-Za-z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-              if((& $git -C $candidate hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CANDIDATE_PIN'}
-              $count++
-            }
-          }
-          if($count -ne 54){throw 'PIN_COUNT'}
-          Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=22a28e3e265643d15a9e6f54a79eac9e6ca20105'
-          $env:RAPID_CANDIDATE=$request.candidate
-          $probe=Join-Path $source 'qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-POST-CLOSE-SETTLEMENT-01-source'
+          if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
+          New-Item -ItemType Directory -Path $root | Out-Null
+          & $git -C $root init --quiet
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git b85adda62ceaf4c189d2a04d585f9c9adb30562a
+          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          if((& $git -C $root rev-parse HEAD) -cne 'b85adda62ceaf4c189d2a04d585f9c9adb30562a'){throw 'SOURCE_HEAD'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne 'b5f290d2664286a8b0af23f1a60b3e9d7e05ff05'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'ba576c478724661550f4db7d8ee2f011b9336472'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '0592880c69ff6e66d74a92bfc3aa6f8f4f6c5273'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '0afb35e12fabfb5297676149f3def0793fd01c5f'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne 'a1c4a7c69446fd82dfe03c19aafaf9111015805d'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement_journal.mjs) -cne '098963a81f4973db31fe73f61eec58ef76e2818d'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_job_journal.py) -cne '984eae5598b398c9a1d42d5559ae281f5b5598e0'){throw 'SOURCE_PIN'}
+          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
+          Write-Output 'RAPID_NATIVE_SETTLEMENT_SOURCE_PINS_PASS count=11'
           $node=(Get-Command node.exe -CommandType Application).Source
-          if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'NODE_SCOPE'}
-          & $node --check (Join-Path $source 'tools/rapid_assembly_recovery.mjs')
-          & $node --check (Join-Path $source 'tools/rapid_recovery.mjs')
-          # Verify actual PowerShell parser and interop before acquisition.
-          $tokens=$null;$parseErrors=$null
-          [void][System.Management.Automation.Language.Parser]::ParseFile($probe,[ref]$tokens,[ref]$parseErrors)
-          if($parseErrors.Count){throw 'PROBE_PARSE'}
-          & $probe -InteropOnly -Exe $probe -Scratch $env:RUNNER_TEMP
-          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
-          & (Join-Path $candidate 'qa/p4_production_kit/assembly_runtime.ps1') -AdmissionOnly
-          $code=@'
-          import hashlib,json,os,re,shutil,sys,time
-          from pathlib import Path
-          control,candidate,runner=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:4])
-          node=Path(sys.argv[4]).resolve(strict=True)
-          sys.path.insert(0,str(candidate/'qa/p4_production_kit'))
-          sys.path.insert(0,str(control/'tools'))
-          from assembly_controller import OP,assemble,identity,require,private_compile_environment,verify_engine,checked_output
-          from rapid_windows_binding import Binding,GIT,handoff_probe
-          from engine_system_runtime import OS_RUNTIME,resolve_system_runtime
-          from rapid_native_checkpoint import NativeCheckpoint
-          from rapid_component_capture import stamp
-          req=json.loads((control/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
-          probe=control/'qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1'
-          original=candidate/'qa/p4_production_kit/rapid_desktop_smoke.ps1'
-          def blob(p):
-              raw=p.read_bytes()
-              return hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
-          require(blob(original)==req['probe_source_blob'] and blob(probe)==req['control_pins']['qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1'],'PROBE_IDENTITY')
-          require(sys.version_info[:3]==(3,11,9) and shutil.disk_usage(runner).free>=10*1024**3,'RESOURCE_SCOPE')
-          private_compile_environment(os.environ,True)
-          good,refused=resolve_system_runtime()
-          require(good==OS_RUNTIME and not refused,'PRIVATE_RUNTIME_HOST_SCOPE')
-          require(all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA')),'PROFILE_EXISTS')
-          handoff_probe(runner/'rapid-handoff-preflight')
-          binding=Binding(candidate,runner,uninstrumented_kit=True)
-          checkpoint=NativeCheckpoint(binding,candidate,control,GIT,node,req,run=os.environ['GITHUB_RUN_ID'],activation=os.environ['GITHUB_SHA'])
-          def evidence(label):
-              p=binding.work/'assembly-recovery.json'
-              if not p.is_file():
-                  print('RAPID_INTEGRATED_RECOVERY_NO_JOURNAL '+label,flush=True)
-                  return None
-              state=json.loads(p.read_text(encoding='utf-8'))
-              print('RAPID_INTEGRATED_RECOVERY_JOURNAL '+json.dumps({'label':label,'sequence':state['sequence'],'terminal':state['terminal'],'corrections':state['corrections'],'stages':{k:{'status':v['status'],'manifest':v.get('manifest'),'failure':v.get('failure')} for k,v in state['stages'].items()},'componentReceipts':[{'stage':e['component'],'files':e['files'],'bytes':e['bytes'],'manifestSha256':e['manifestSha256']} for e in state['events'] if e['kind']=='component-capture'],'buildStarts':sum(e['kind']=='start' and e['stage']=='kit' for e in state['events'])},sort_keys=True),flush=True)
-              return state
-          try:
-              result=checkpoint.assemble(assemble,runner)
-              state=evidence('integrated_kit_verified')
-              require(state and all(state['stages'][k]['status']=='verified' for k in ('frontend','engine','runtime','resources','kit')) and state['stages']['qa']['status']=='pending','INTEGRATED_GRAPH')
-              require(result['scope']=='UNINSTRUMENTED_PRIVATE_KIT_BUILD_ONLY' and result['desktop_launched'] is False and result['redistribution'] is False,'KIT_SCOPE')
-              def verify_probe():
-                  launch=binding.work/'desktop-launch'
-                  exe=launch/'pilotodin-desktop.exe'
-                  require(identity(exe)==result['binary'] and blob(probe)==req['control_pins']['qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1'],'NATIVE_USE_IDENTITY')
-                  binding.run([binding.pwsh,'-NoProfile','-NonInteractive','-File',candidate/'qa/p4_production_kit/assembly_runtime.ps1','-AdmissionOnly'],seconds=120)
-                  good,refused=resolve_system_runtime()
-                  require(good==OS_RUNTIME and not refused and binding.deadline-time.monotonic()>=900 and shutil.disk_usage(runner).free>=128*1024**2,'NATIVE_AT_USE_SCOPE')
-                  audit=candidate/'qa/p4_production_kit/rapid_quality_audit.py'
-                  print('RAPID_RECOVERY_NATIVE_AT_USE_ADMISSION_PASS',flush=True)
-                  code,output=checkpoint.checkpoint.run_owned_qa([binding.pwsh,'-NoProfile','-NonInteractive','-File',probe,'-Exe',exe,'-Scratch',binding.work,'-UninstrumentedImport','-AuditPython',Path(sys.executable).resolve(strict=True),'-AuditScript',audit],seconds=900)
-                  observation=json.loads((binding.work/'native-job-observation.json').read_text(encoding='utf-8'))
-                  print('RAPID_RECOVERY_NATIVE_JOB_OBSERVATION '+json.dumps(observation,sort_keys=True),flush=True)
-                  for line in output.splitlines():
-                      if line.startswith(('RAPID_SMOKE_PDP_','RAPID_RECOVERY_PROBE_','RAPID_PDP_FAILURE_SETTLEMENT_')):
-                          print(line[:3000],flush=True)
-                  require(code==0 and observation['status']=='OBSERVED_DRAIN' and observation['repeatedZero'] is True,'NATIVE_PROBE_DRAIN')
-                  require(output.splitlines().count('RAPID_RECOVERY_PROBE_IMPORT_CLOSE_PASS rows=24 columns=4 formalCredit=0')==1,'NATIVE_PROBE_MARKER')
-                  pairs=[json.loads(x.removeprefix('RAPID_RECOVERY_PROBE_ENDPOINTS ')) for x in output.splitlines() if x.startswith('RAPID_RECOVERY_PROBE_ENDPOINTS ')]
-                  require(len(pairs)==1,'NATIVE_PROBE_ENDPOINT_MARKER')
-                  after=json.loads(binding.run([Path(sys.executable).resolve(strict=True),'-I','-B',audit,'--endpoint-pair',binding.work],seconds=60))
-                  require(after==pairs[0] and identity(exe)==result['binary'],'NATIVE_POST_DRAIN_ENDPOINT_DRIFT')
-                  print('RAPID_RECOVERY_NATIVE_SETTLEMENT_SCOPED_PASS '+json.dumps({'ownedJobDrain':True,'endpointPairUnchanged':True,'normalClose':True,'externalRolesQualified':False,'scratchQualified':False,'fullSettlement':False,'hotCorrection':False,'warmRestore':False,'formalCredit':0},sort_keys=True),flush=True)
-                  return True
-              require(checkpoint.verify(verify_probe) is True,'RECOVERY_PROBE_RESULT')
-              state=evidence('scoped_recovery_probe_complete')
-              require(state['terminal'] and all(v['status']=='verified' for v in state['stages'].values()) and sum(e['kind']=='start' and e['stage']=='kit' for e in state['events'])==1,'RECOVERY_PROBE_JOURNAL')
-              print('RAPID_INTEGRATED_RECOVERY_SETTLEMENT_SCOPED_TERMINAL_PASS formalCredit=0',flush=True)
-          except Exception:
-              try:evidence('first_failure')
-              except Exception:print('RAPID_INTEGRATED_RECOVERY_EVIDENCE_UNAVAILABLE',flush=True)
-              raise
-          '@
-          & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP $node
-          if($LASTEXITCODE -ne 0){throw 'INTEGRATED_RECOVERY_SETTLEMENT_FAILED'}
+          & $node --test (Join-Path $root 'tools/test_rapid_native_settlement_journal.mjs')
+          Push-Location (Join-Path $root 'tools')
+          try {
+            & $python -B -m unittest -v test_rapid_native_settlement
+            & $python -I -B (Join-Path $root 'tools/test_rapid_native_job_journal.py')
+          } finally { Pop-Location }
+          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
+          Write-Output 'RAPID_NATIVE_SETTLEMENT_TERMINAL_PASS productBuild=false formalCredit=0'
