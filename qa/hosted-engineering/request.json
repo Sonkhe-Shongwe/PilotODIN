@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-RECOVERY-REGRESSION-02",
-  "scope": "Exact observed-input binding and full affected recovery source regression, tiny synthetic fixtures, no product build, native launch, cache, artifact, external dependency acquisition or transfer",
-  "source": "4c8ca4573e11c0e40b483cb16c4a424e5523b84b",
-  "expected_control_parent": "3044931ccce8555e019f05f126e0ee0627ed280c",
+  "operation": "P4-RAPID-RECOVERY-EXECUTOR-01",
+  "scope": "Executable stage recovery exact source regression, synthetic C build and distinct local scratch restoration only; no actual product build, native launch, cache, artifact, external dependency acquisition or transfer",
+  "source": "1a0aeb6e9dc60fd5b2ed94440c4be274abb8f907",
+  "expected_control_parent": "2bd3c704afe07d8b990d7b81424d28ee0845224f",
   "pins": {
-    "tools/rapid_recovery.mjs": "4f7c362a399f9d04e9ca103011a0b511907db022",
+    "tools/rapid_recovery.mjs": "c8cb7c7c7259da5998d86c95657c3995255fb6f2",
     "tools/rapid_recovery_channel.mjs": "c2b7864b2e76564e92786a74ce2608ff3c138f8c",
     "tools/rapid_assembly_recovery.mjs": "b740c4e1d936a5ebf09eb2ecadafeb7d03670402",
     "tools/rapid_assembly_checkpoint.py": "7a0c30d3e7d815c812ea2c12fe6a723ea6d29584",
@@ -23,7 +23,8 @@
     "tools/test_rapid_component_inputs.py": "b940e6cfb0f74ea312e0bab022309fc3634b3ddd",
     "tools/test_rapid_bound_inputs.py": "3ce3f0ac6e4f59fb433f7b5c76af61d5e2d24eab",
     "tools/test_rapid_observed_capture.py": "9caa046cae19113de336ae8a96ab07ee4d2d59f6",
-    "tools/test_rapid_observed_journal.py": "8e339c59f0274f6d507d1e5237bc6d7b3a7a5163"
+    "tools/test_rapid_observed_journal.py": "8e339c59f0274f6d507d1e5237bc6d7b3a7a5163",
+    "tools/test_rapid_recovery_executor.mjs": "9f8ae4ceabb3827d66ea9f9cb01bc28732257890"
   },
   "permissions": {},
   "timeout_minutes": 5
