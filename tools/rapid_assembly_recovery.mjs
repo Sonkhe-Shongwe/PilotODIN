@@ -57,6 +57,8 @@ export function assemblyRecovery(root,kit,config){
     plan.stages=Object.entries(nativeStageGraph).map(([id,deps])=>({id,deps:[...deps],
       fingerprint:value.componentFingerprints[id],outputs:[id==='kit'?'kit':id==='qa'?'qa-receipt.json':'component-'+id+'.json'],correctionPaths:[]}));
   }
+  check(typeof (config.nativeOwnedJob??false)==='boolean'&&(!config.nativeOwnedJob||!config.syntheticCorrection),'NATIVE_JOB_SCOPE');
+  if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -133,6 +135,28 @@ export function verifyComponentReceipts(r,root,config){
   check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===componentBinding(r,root,config,e.component)&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
 }
 
+// Record a scoped actual observer result, never a correction admission.
+export function recordNativeJob(r,root){
+  check(r.plan.nativeOwnedJob===true&&!r.state.terminal&&r.current('qa').status==='running'&&!r.state.events.some(e=>e.kind==='native-job'),'NATIVE_JOB_ORDER');
+  const stamp=fileStamp(root,'native-job-observation.json');
+  check(stamp.bytes>0&&stamp.bytes<=8192,'NATIVE_JOB_RECEIPT_BOUND');
+  const v=JSON.parse(readFileSync(join(root,stamp.path),'utf8'));
+  check(componentKeys(v,'endpointsQualified|exitCode|externalRolesQualified|identity|recoverable|repeatedZero|retainedHandles|schema|scope|scratchQualified|session|status|total')&&v.schema===1&&v.scope==='OWNED_JOB_OBSERVATION_ONLY'&&v.session===1&&v.externalRolesQualified===false&&v.endpointsQualified===false&&v.scratchQualified===false&&v.recoverable===false,'NATIVE_JOB_RECEIPT_SCOPE');
+  const i=v.identity,p=r.plan,k=r.verified('kit');
+  check(componentKeys(i,'attempt|candidate|kitManifest|operation|run|startSequence|tree')&&['operation','run','attempt','candidate','tree'].every(x=>i[x]===p[x])&&i.startSequence===r.state.sequence&&r.state.events.at(-1)?.kind==='start'&&r.state.events.at(-1)?.stage==='qa'&&canonical(i.kitManifest)===canonical(k.manifest),'NATIVE_JOB_RECEIPT_IDENTITY');
+  check(Number.isSafeInteger(v.retainedHandles)&&v.retainedHandles>=0&&v.retainedHandles<=64&&
+    (v.total===null||Number.isSafeInteger(v.total)&&v.total>=0&&v.total<=64)&&
+    (v.exitCode===null||Number.isSafeInteger(v.exitCode)&&v.exitCode>=0&&v.exitCode<=0xffffffff)&&
+    (v.status==='UNKNOWN'&&v.repeatedZero===false||v.status==='OBSERVED_DRAIN'&&v.repeatedZero===true&&v.total>=1&&v.retainedHandles>=1&&v.retainedHandles<=v.total&&v.exitCode!==null),'NATIVE_JOB_OBSERVATION');
+  check(canonical(fileStamp(root,stamp.path))===canonical(stamp),'NATIVE_JOB_RECEIPT_DRIFT');
+  r.change('native-job','qa',()=>{},{receipt:stamp,observation:v.status,exitCode:v.exitCode,total:v.total,retainedHandles:v.retainedHandles,fullSettlement:false});
+}
+function verifyNativeJob(r,root){
+  if(r.plan.nativeOwnedJob!==true)return;
+  const events=r.state.events.filter(e=>e.kind==='native-job');
+  check(events.length===1&&events[0].observation==='OBSERVED_DRAIN'&&events[0].exitCode===0&&events[0].fullSettlement===false&&canonical(events[0].receipt)===canonical(fileStamp(root,'native-job-observation.json')),'NATIVE_JOB_SUCCESS_UNVERIFIED');
+}
+
 // Fixed verbs for a trusted Python caller; native mode cannot apply corrections.
 function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
@@ -171,7 +195,8 @@ function main(){
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
   else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
   else if(verb==='fail-qa')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');
-  else if(verb==='complete-qa'){r.complete('qa');r.finish();}
+  else if(verb==='record-native-job')recordNativeJob(r,resolve(root));
+  else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');
   else throw Error('ASSEMBLY_VERB');
   console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));

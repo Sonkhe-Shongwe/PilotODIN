@@ -22,6 +22,9 @@ class AssemblyCheckpoint:
             raise ValueError('COMPONENT_INPUT_SCOPE')
         if type(config.get('componentCapture', False)) is not bool:
             raise ValueError('COMPONENT_CAPTURE_SCOPE')
+        self.owned_job = config.get('nativeOwnedJob', False)
+        if type(self.owned_job) is not bool:
+            raise ValueError('NATIVE_JOB_SCOPE')
         self.stage_execution = config.get('componentStageExecution', False)
         if type(self.stage_execution) is not bool or (self.stage_execution and not config.get('componentInputBinding')):
             raise ValueError('COMPONENT_EXECUTION_SCOPE')
@@ -167,6 +170,32 @@ class AssemblyCheckpoint:
                 except Exception:
                     pass  # Preserve first failure; interrupted journal stops reuse.
             raise
+
+    def run_owned_qa(self, argv, *, seconds):
+        if not self.owned_job:
+            raise RuntimeError('NATIVE_JOB_NOT_ADMITTED')
+        from rapid_native_job_session import run_owned_qa
+        self.check_observed_inputs()
+        if self.stage_execution:
+            self.capture.verify()
+        self.command('verify-kit')
+        state = json.loads((self.work / 'assembly-recovery.json').read_text(encoding='utf-8'))
+        if state['terminal'] or state['stages']['qa']['status'] != 'running':
+            raise RuntimeError('NATIVE_JOB_STAGE')
+        identity = {k: state['plan'][k] for k in ('operation', 'run', 'attempt', 'candidate', 'tree')}
+        identity.update(startSequence=state['sequence'], kitManifest=state['stages']['kit']['manifest'])
+        try:
+            result = run_owned_qa(argv, work=self.work, env=self.binding.env, seconds=seconds,
+                                  session=1, journal_identity=identity)
+        except Exception:
+            try:
+                if (self.work / 'native-job-observation.json').is_file():
+                    self.command('record-native-job')
+            except Exception:
+                pass  # Preserve first execution failure; outer verify fails closed.
+            raise
+        self.command('record-native-job')
+        return result
 
     def verify(self, native_verification):
         # Callback must include all existing at-use host/rights/resource checks,

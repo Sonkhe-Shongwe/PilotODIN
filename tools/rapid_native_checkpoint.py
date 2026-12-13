@@ -46,6 +46,8 @@ class NativeCheckpoint:
         require(type(self.bind_component_inputs) is bool and (not self.bind_component_inputs or self.capture_components), 'COMPONENT_INPUT_SCOPE')
         self.stage_execution = request.get('component_stage_execution', False)
         require(type(self.stage_execution) is bool and (not self.stage_execution or self.bind_component_inputs), 'COMPONENT_EXECUTION_SCOPE')
+        self.owned_job = request.get('native_owned_job', False)
+        require(type(self.owned_job) is bool and (not self.owned_job or self.stage_execution), 'NATIVE_JOB_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
         require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
         require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
@@ -60,6 +62,8 @@ class NativeCheckpoint:
             config['componentInputBinding'] = True
         if self.stage_execution:
             config['componentStageExecution'] = True
+        if self.owned_job:
+            config['nativeOwnedJob'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
                                              observe_inputs=self.observe_component_inputs if self.bind_component_inputs else None)
 
@@ -88,6 +92,8 @@ class NativeCheckpoint:
             control_files.append('tools/rapid_component_capture.py')
         if self.bind_component_inputs:
             control_files.append('tools/rapid_component_inputs.py')
+        if self.owned_job:
+            control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
@@ -126,6 +132,21 @@ class NativeCheckpoint:
     def assemble(self, assemble, runner):
         self.check_inputs()
         result = self.checkpoint.assemble(assemble, runner, self.candidate)
+        self.check_inputs()
+        return result
+
+    def run_owned_qa(self, *, seconds=900):
+        # Exact ordinary native smoke command only, no caller-provided argv.
+        require(self.owned_job and type(seconds) is int and 1 <= seconds <= 900, 'NATIVE_JOB_SCOPE')
+        self.check_inputs()
+        exe = Path(self.binding.work) / 'desktop-launch/pilotodin-desktop.exe'
+        script = self.candidate / 'qa/p4_production_kit/rapid_desktop_smoke.ps1'
+        audit = self.candidate / 'qa/p4_production_kit/rapid_quality_audit.py'
+        for p in (script, audit):
+            require(str(p.relative_to(self.candidate)).replace(os.sep, '/') in self.request['pins'], 'NATIVE_JOB_SCRIPT_PIN')
+        result = self.checkpoint.run_owned_qa([self.binding.pwsh, '-NoProfile', '-NonInteractive', '-File', script,
+            '-Exe', exe, '-Scratch', self.binding.work, '-UninstrumentedImport',
+            '-AuditPython', Path(sys.executable).resolve(strict=True), '-AuditScript', audit], seconds=seconds)
         self.check_inputs()
         return result
 
