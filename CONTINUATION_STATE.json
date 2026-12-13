@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-OBSERVER-CONTROLS-09",
-    "parent_sha": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
-    "previous_snapshot_sha": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
-    "state": "PREPARED",
-    "scope": "Independent fresh public standard Windows synthetic fixture controls of exact corrected PowerShell identity-gap AST and interop compilation only; 12 positive/negative cases, no PilotODIN launch, model, dependency acquisition, full build, owner device, security change, cache or artifact upload. Historical run08 full descendant settlement remains UNKNOWN; native retry blocked. No replay."
+    "parent_sha": "b1ba36b5bf36413546df8a7725e93545dfca23d9",
+    "previous_snapshot_sha": "b1ba36b5bf36413546df8a7725e93545dfca23d9",
+    "state": "ISSUED",
+    "scope": "Independent focused observer controls 09 issued; provider run bound. Historical run08 settlement remains unverified; no native app launch or full build authorised by this operation."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "PREPARED",
+    "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
     "blocker": "Native journey blocked by unknown historical settlement and exact missing process field; independent synthetic controls only.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact independent synthetic observer controls 09, reconcile its terminal result; retain run08 settlement unknown and native journey hold.",
+    "next_action": "Reconcile exact focused observer controls run 49063296626, inspect source pin, interop compile and 12 fixture results; no replay or native journey activation.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
+      "baseline_head": "b1ba36b5bf36413546df8a7725e93545dfca23d9",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Independent focused controls selected; no test outcome yet, prior native route remains blocked.",
+      "reason": "Independent focused observer controls issued; terminal evidence pending, native settlement remains unresolved.",
       "next_outcome": "12 exact synthetic branch controls and interop compilation; terminal evidence."
     },
     "personal_use_scope": {
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-OBSERVER-CONTROLS-09",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "a0210c6dc0a5d6d89a4e26862f8dc71593ae8ae1",
     "source_sha": "e920f1c8f11e3be947476e35df82540d408540b7",
     "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
@@ -3171,7 +3171,10 @@
       "state_validator": "PASS",
       "public_standard_windows": true,
       "other_workflow_manual_only": true
-    }
+    },
+    "activation_sha": "5915584609e8ec95b8a2492e0a14da936216f4df",
+    "provider_status": "in_progress",
+    "run_id": 49063296626
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3393,8 +3396,8 @@
       "candidate_sha": "e920f1c8f11e3be947476e35df82540d408540b7",
       "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "57f689c94473288140bb64ac715e1831879f60af",
-      "activation": "PREPARED",
+      "control_head": "5915584609e8ec95b8a2492e0a14da936216f4df",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3460,7 +3463,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49063296626,
+      "sha": "5915584609e8ec95b8a2492e0a14da936216f4df",
+      "status": "IN_PROGRESS",
+      "scope": "Independent fresh public standard Windows synthetic fixture controls of exact corrected PowerShell identity-gap AST and interop compilation only; 12 positive/negative cases, no PilotODIN launch, model, dependency acquisition, full build, owner device, security change, cache or artifact upload. Historical run08 full descendant settlement remains UNKNOWN; native retry blocked. No replay."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
