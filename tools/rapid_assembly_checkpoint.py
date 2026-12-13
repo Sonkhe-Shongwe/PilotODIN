@@ -29,6 +29,9 @@ class AssemblyCheckpoint:
         if type(self.runtime_provenance_required) is not bool or (self.runtime_provenance_required and not config.get('componentStageExecution')):
             raise ValueError('RUNTIME_PROVENANCE_SCOPE')
         self.runtime_provenance = None
+        self.owned_cargo_build = config.get('ownedCargoBuild',False)
+        if type(self.owned_cargo_build) is not bool or (self.owned_cargo_build and not self.runtime_provenance_required):
+            raise ValueError('OWNED_CARGO_BUILD_SCOPE')
         self.frontend_provenance_required = config.get('frontendProvenance', False)
         if type(self.frontend_provenance_required) is not bool or (self.frontend_provenance_required and not config.get('componentStageExecution')):
             raise ValueError('FRONTEND_PROVENANCE_SCOPE')
@@ -169,6 +172,8 @@ class AssemblyCheckpoint:
                 self.runtime_provenance = RuntimeProvenance(self.work.parent, self.work, root, log, expected)
                 entries[self.runtime_provenance.capture()] = None
                 entries[log] = None
+            if self.owned_cargo_build:
+                entries[self.binding.verify_container_settlement()] = None
             self.capture.capture('runtime', entries)
         return receipt
 
@@ -183,6 +188,8 @@ class AssemblyCheckpoint:
             if self.runtime_provenance is None:
                 raise RuntimeError('RUNTIME_PROVENANCE_MISSING')
             self.runtime_provenance.verify()
+        if self.owned_cargo_build:
+            self.binding.verify_container_settlement()
 
     def resources(self, runtime_identity):
         self.verify_runtime_provenance()

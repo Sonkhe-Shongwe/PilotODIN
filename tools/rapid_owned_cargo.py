@@ -4,6 +4,7 @@ The existing candidate Binding is untouched; opt in via CargoBinding only.
 Ordinary QA is never routed here. No native/release acceptance is implied.
 """
 import hashlib
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -266,6 +267,37 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
         job.close()
 
 
+def verify_managed_compiler(binding):
+    """Repeat exact managed tool and Authenticode admission, not a fixture build."""
+    import subprocess
+    from rapid_owned_compiler_cleanup import file_identity
+    env=binding.cargo_env
+    linker=Path(env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
+    helper=linker.with_name('vctip.exe')
+    require(file_identity(linker)==LINKER and file_identity(helper)==HELPER,'CARGO_COMPILER_PIN')
+    require(set(binding.rust_identity)=={str(binding.cargo),str(binding.rustc)}
+            and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_RUST_PIN')
+    search=env['PATH'].split(os.pathsep)
+    require(len(search)>=2 and Path(search[0])==linker.parent
+            and linker.parent.parent.parent.parent.name=='14.44.35207'
+            and Path(search[1]).parent.name=='10.0.26100.0','CARGO_MANAGED_TOOLCHAIN_SCOPE')
+    rust=subprocess.check_output([str(binding.rustc),'-vV'],env=env,cwd=binding.work,timeout=30,text=True)
+    version=subprocess.check_output([str(binding.cargo),'--version'],env=env,cwd=binding.work,timeout=30,text=True)
+    require('commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf' in rust
+            and 'host: '+TARGET in rust and re.match(r'^cargo 1\.100\.1 ',version),'CARGO_MANAGED_TOOLCHAIN_VERSION')
+    sig_env=dict(env);sig_env['RAPID_HELPER_PATH']=str(helper)
+    script=("$ErrorActionPreference='Stop'; $s=Get-AuthenticodeSignature -LiteralPath $env:RAPID_HELPER_PATH; "
+            "if($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch '(?:^|, )O=Microsoft Corporation(?:,|$)'){throw 'HELPER_SIGNATURE'}; "
+            "(Get-FileHash -LiteralPath $env:RAPID_HELPER_PATH -Algorithm SHA256).Hash.ToLowerInvariant()")
+    observed=subprocess.check_output([str(binding.pwsh),'-NoProfile','-NonInteractive','-Command',script],
+                                     env=sig_env,cwd=binding.work,timeout=30,text=True).strip()
+    require(observed==HELPER['sha256'] and file_identity(helper)==HELPER
+            and file_identity(linker)==LINKER,'CARGO_HELPER_SIGNATURE')
+    env['RAPID_VERIFIED_HELPER_SHA256']=observed
+    print('RAPID_PRODUCT_COMPILER_ADMISSION_PASS '+observed,flush=True)
+
+
+@lru_cache(maxsize=1)
 def recovery_build_binding():
     """Return exact candidate Binding subclass; preserve all unrelated paths."""
     import importlib.util
@@ -275,11 +307,74 @@ def recovery_build_binding():
     require(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()=='31b7da8515c55a2dae3a52d200fdc327d2db9f1e','CARGO_BINDING_SOURCE_PIN')
     from rapid_windows_binding import Binding
     class CargoBinding(Binding):
+        def admit_toolchain(self):
+            super().admit_toolchain()
+            verify_managed_compiler(self)
+
+        def _sample_component(self, stage, action):
+            from rapid_native_settlement import process_snapshot,reject_survivors
+            before=process_snapshot(self.pwsh,self.env,self.work);reject_survivors(before,before)
+            value=action()
+            after=process_snapshot(self.pwsh,self.env,self.work);reject_survivors(before,after)
+            time.sleep(.25)
+            after2=process_snapshot(self.pwsh,self.env,self.work);reject_survivors(before,after2)
+            print('RAPID_BUILD_STAGE_SETTLED '+json.dumps({'stage':stage,'samples':2,
+                  'survivors':0,'scope':'SAMPLED_HOST_ROLE_SETTLEMENT_ONLY'},sort_keys=True),flush=True)
+            return value
+
+        def frontend(self):
+            return self._sample_component('frontend',super().frontend)
+
+        def engine(self):
+            return self._sample_component('engine',super().engine)
+
+        def runtime(self):
+            import shutil
+            from rapid_native_settlement import container_inventory,container_settled,exclusive_digest
+            from rapid_windows_binding import OP
+            docker=Path(shutil.which('docker.exe',path=self.env['PATH']) or '').resolve(strict=True)
+            name='pilotodin-m01-build-'+self.env['GITHUB_RUN_ID']
+            require(re.fullmatch(r'pilotodin-m01-build-[0-9]+',name),'RUNTIME_CONTAINER_NAME')
+            before=container_inventory(docker,self.env,self.work)
+            container_settled(before,before,name)
+            value=self._sample_component('runtime',super().runtime)
+            container_settled(before,container_inventory(docker,self.env,self.work),name)
+            time.sleep(.25)
+            container_settled(before,container_inventory(docker,self.env,self.work),name)
+            root=self.runner/(OP+'-runtime')
+            exe=root/'build/bin/llama-server.exe'
+            size,sha=exclusive_digest(root,exe)
+            require(value['bytes']==size and value['sha256']==sha,'RUNTIME_CONTAINER_OUTPUT_DRIFT')
+            evidence={'scope':'INDEPENDENT_LOCAL_CONTAINER_SETTLEMENT','samples':2,
+                      'beforeCount':len(before),'afterCount':len(before),'ownedAbsent':True,
+                      'inventorySha256':hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest(),
+                      'output':{'bytes':size,'sha256':sha}}
+            self._container_baseline=(docker,before,name,evidence)
+            path=self.work/'runtime-container-settlement.json'
+            with path.open('x',encoding='utf-8') as f:
+                json.dump(evidence,f,sort_keys=True);f.flush();os.fsync(f.fileno())
+            print('RAPID_RUNTIME_CONTAINER_SETTLEMENT '+json.dumps(evidence,sort_keys=True),flush=True)
+            return value
+
+        def verify_container_settlement(self):
+            from rapid_native_settlement import container_inventory,container_settled,exclusive_digest
+            from rapid_windows_binding import OP
+            require(hasattr(self,'_container_baseline'),'RUNTIME_CONTAINER_SETTLEMENT_MISSING')
+            docker,before,name,evidence=self._container_baseline
+            container_settled(before,container_inventory(docker,self.env,self.work),name)
+            path=self.work/'runtime-container-settlement.json'
+            require(json.loads(path.read_text(encoding='utf-8'))==evidence,'RUNTIME_CONTAINER_RECEIPT_DRIFT')
+            root=self.runner/(OP+'-runtime')
+            size,sha=exclusive_digest(root,root/'build/bin/llama-server.exe')
+            require(evidence['output']=={'bytes':size,'sha256':sha},'RUNTIME_CONTAINER_OUTPUT_DRIFT')
+            return path
+
         def run(self, argv, cwd=None, seconds=120, native=False, env=None):
             args=list(map(str,argv))
             if hasattr(self,'cargo') and Path(args[0])==self.cargo and len(args)>1 and args[1] in ('build','test'):
                 require(native is True and env is self.cargo_env and self.uninstrumented_kit,'CARGO_BINDING_SCOPE')
-                command_kind(args[1:]); seconds=min(seconds,int(self.deadline-time.monotonic()))
+                command_kind(args[1:]); verify_managed_compiler(self)
+                seconds=min(seconds,int(self.deadline-time.monotonic()))
                 return run_owned_cargo(self,args,cwd,seconds,env)
             return super().run(argv,cwd=cwd,seconds=seconds,native=native,env=env)
     return CargoBinding

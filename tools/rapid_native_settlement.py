@@ -61,6 +61,52 @@ def process_snapshot(pwsh, env, work):
             'SETTLEMENT_PROCESS_RESPONSE')
     return checked_process_rows(value['rows'],value['self'])
 
+def container_rows(body):
+    """Strict complete local daemon inventory; empty is a valid observation."""
+    require(isinstance(body,bytes) and len(body)<=512*1024,'RUNTIME_CONTAINER_INVENTORY_BOUND')
+    result={}
+    for row in body.decode('utf-8',errors='strict').splitlines():
+        ident,sep,name=row.partition('|')
+        require(sep=='|' and re.fullmatch(r'[a-f0-9]{64}',ident)
+                and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,254}',name)
+                and ident not in result and name not in result.values(),'RUNTIME_CONTAINER_INVENTORY_SCHEMA')
+        result[ident]=name
+    require(len(result)<=2048,'RUNTIME_CONTAINER_INVENTORY_BOUND')
+    return result
+
+
+def container_settled(before, after, name):
+    require(re.fullmatch(r'pilotodin-m01-build-[0-9]+',name),'RUNTIME_CONTAINER_NAME')
+    require(name not in before.values() and name not in after.values(),'RUNTIME_OWNED_CONTAINER_REMAINS')
+    require(before==after,'RUNTIME_CONTAINER_INVENTORY_DRIFT')
+    return True
+
+
+def container_inventory(docker, env, work):
+    # Same provider-managed Docker as the existing admitted runtime; never
+    # contact a remote daemon, create, stop or remove anything here.
+    docker=Path(docker);work=Path(work)
+    require(os.name=='nt' and docker.is_absolute() and docker.resolve(strict=True)==docker
+            and docker.name.lower()=='docker.exe' and stat.S_ISREG(docker.lstat().st_mode)
+            and not getattr(docker.lstat(),'st_file_attributes',0)&0x400,'RUNTIME_CONTAINER_TOOL_SCOPE')
+    require(env.get('GITHUB_ACTIONS')=='true' and env.get('RUNNER_ENVIRONMENT')=='github-hosted'
+            and env.get('GITHUB_REPOSITORY')=='Sonkhe-Shongwe/PilotODIN'
+            and env.get('GITHUB_REF')=='refs/heads/qa/standing-hosted-engineering'
+            and env.get('GITHUB_RUN_ATTEMPT')=='1','RUNTIME_CONTAINER_HOST_SCOPE')
+    clean={k:v for k,v in env.items() if k.upper() not in
+           ('DOCKER_HOST','DOCKER_CONTEXT','DOCKER_TLS_VERIFY','DOCKER_CERT_PATH',
+            'GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','HUGGING_FACE_HUB_TOKEN',
+            'HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','SSH_AUTH_SOCK')}
+    def read(*args):
+        return subprocess.check_output([str(docker),'--context','default',*args],
+                                       cwd=work,env=clean,timeout=30)
+    require(read('context','inspect','default','--format','{{.Endpoints.docker.Host}}').strip()
+            ==b'npipe:////./pipe/docker_engine','RUNTIME_CONTAINER_DAEMON')
+    require(read('info','--format','{{.OSType}}|{{.Architecture}}').strip()
+            in (b'windows|amd64',b'windows|x86_64'),'RUNTIME_CONTAINER_PLATFORM')
+    return container_rows(read('container','ls','-a','--no-trunc','--format','{{.ID}}|{{.Names}}'))
+
+
 def plain(root, path):
     require(path.is_absolute() and path.is_relative_to(root), 'SETTLEMENT_PATH_SCOPE')
     cursor = root

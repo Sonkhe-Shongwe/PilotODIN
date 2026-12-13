@@ -15,6 +15,26 @@ class SettlementTests(unittest.TestCase):
             rows=process_snapshot(pwsh,dict(os.environ),Path(td).resolve())
             self.assertIn(os.getpid(),rows)
             self.assertGreater(len(rows),0)
+    def test_container_complete_inventory(self):
+        from rapid_native_settlement import container_rows,container_settled
+        self.assertEqual(container_rows(b''),{})
+        rows=container_rows(('a'*64+'|existing\n').encode())
+        self.assertTrue(container_settled(rows,rows,'pilotodin-m01-build-123'))
+    def test_container_invalid_inventory(self):
+        from rapid_native_settlement import container_rows
+        for body in (b'bad|name',('a'*64+'|x\n'+'a'*64+'|y').encode(),
+                     ('a'*64+'|x\n'+'b'*64+'|x').encode()):
+            with self.assertRaisesRegex(RuntimeError,'RUNTIME_CONTAINER_INVENTORY_SCHEMA'):
+                container_rows(body)
+    def test_container_owned_survivor_refused(self):
+        from rapid_native_settlement import container_settled
+        with self.assertRaisesRegex(RuntimeError,'RUNTIME_OWNED_CONTAINER_REMAINS'):
+            container_settled({}, {'a'*64:'pilotodin-m01-build-123'},'pilotodin-m01-build-123')
+    def test_container_foreign_inventory_drift_refused(self):
+        from rapid_native_settlement import container_settled
+        for before,after in (({}, {'a'*64:'foreign'}),({'a'*64:'foreign'},{})):
+            with self.assertRaisesRegex(RuntimeError,'RUNTIME_CONTAINER_INVENTORY_DRIFT'):
+                container_settled(before,after,'pilotodin-m01-build-123')
     def test_identity_and_exclusions(self):
         rows=[{'pid':0,'birth':'','name':'Idle'},{'pid':4,'birth':'','name':'System'},
               {'pid':18,'birth':'2','name':'pwsh.exe'},{'pid':21,'birth':'3','name':'service.exe'}]
