@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-07-NATIVE-RECOVERY-12",
-  "before": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-  "candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
-  "tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
+  "operation": "P4-PDP-07-NATIVE-RECOVERY-13",
+  "before": "886ac437c68c736433996df3367c190ed4da0ed2",
+  "candidate": "0b06eea9cebde297eee48c0b423d92ef3307eeec",
+  "tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
     "qa/p4_production_kit/assembly_controller.py": "9bcd295e46db151fac50209f7842962a049bbdbf",
@@ -19,7 +19,7 @@
     "qa/p4_production_kit/engine_handoff.py": "574ab23b5fd4f5e04dc8472e56536539728fe742",
     "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
     "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
-    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5",
+    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "e72df6a8ce2a34fa6c3869dd757ae87cf3738731",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
     "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
@@ -42,7 +42,8 @@
     "qa/p4_production_kit/test_assembly_controller.py": "0b7dc19ea163bcc5c4965eca26e2b02b574071c5",
     "qa/p4_production_kit/test_assembly_handoff.py": "c8d537caf8b43786c60e29fc9974fd99b0ce2f8a",
     "qa/p4_production_kit/rapid_native_test_manifest.ps1": "0899fae10b47b7415b75e64509768caa7ab188f9",
-    "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2"
+    "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
+    "qa/p4_production_kit/test_pdp_import_stages.ps1": "397d6127c0360396b6ad66ace5562c6b7a14e8d5"
   },
   "lock_pins": {
     "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
@@ -63,7 +64,7 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone.",
+  "scope": "One owner-approved prospective corrected native verification; preserve run08 and run12 failure and unresolved full settlement. Require focused import-stage and redacted diagnostics controls before expensive build; unchanged product, rights, host, lock, independent endpoints, owned lifecycle and existing acceptance. No replay, host reuse, inference, owner device, promotion, installer or distribution.",
   "timeout_minutes": 90,
   "mode": "uninstrumented-private-kit-compile",
   "journey": "UNINSTRUMENTED_IMPORT_QUALITY_V1_REOPEN"
