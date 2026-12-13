@@ -56,6 +56,13 @@ class NativeCheckpoint:
         require(type(self.owned_job) is bool and (not self.owned_job or self.stage_execution), 'NATIVE_JOB_SCOPE')
         self.settlement_witness = request.get('native_settlement_witness', False)
         require(type(self.settlement_witness) is bool and (not self.settlement_witness or self.owned_job), 'NATIVE_SETTLEMENT_SCOPE')
+        self.owned_cargo_build = request.get('owned_cargo_build', False)
+        require(type(self.owned_cargo_build) is bool and (not self.owned_cargo_build or
+                self.settlement_witness and self.runtime_provenance and self.stage_execution),
+                'OWNED_CARGO_BUILD_SCOPE')
+        if self.owned_cargo_build:
+            from rapid_owned_cargo import recovery_build_binding
+            require(type(binding) is recovery_build_binding(),'OWNED_CARGO_BUILD_BINDING')
         self.hot_post_close = request.get('native_hot_post_close', False)
         require(type(self.hot_post_close) is bool and (not self.hot_post_close or
                 self.settlement_witness and self.stage_execution and self.frontend_provenance and
@@ -88,6 +95,8 @@ class NativeCheckpoint:
             config['nativeOwnedJob'] = True
         if self.settlement_witness:
             config['nativeSettlementWitness'] = True
+        if self.owned_cargo_build:
+            config['ownedCargoBuild'] = True
         if self.hot_post_close:
             config['nativeHotPostClose'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
@@ -128,6 +137,9 @@ class NativeCheckpoint:
             control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])
         if self.settlement_witness:
             control_files.append('tools/rapid_native_settlement.py')
+        if self.owned_cargo_build:
+            control_files.extend(['tools/rapid_owned_cargo.py','tools/rapid_owned_build_observer.py',
+                                  'tools/rapid_owned_compiler_cleanup.py'])
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
