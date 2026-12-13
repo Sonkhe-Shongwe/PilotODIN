@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-07-NATIVE-RECOVERY-13",
-    "parent_sha": "b159dd16bc050a3b775265c6cba7646d3a0d4e90",
-    "previous_snapshot_sha": "b159dd16bc050a3b775265c6cba7646d3a0d4e90",
-    "state": "ISSUED",
-    "scope": "Owner-approved recovery13 activated once; exact provider run observed; focused controls and actual native result pending reconciliation."
+    "parent_sha": "0f971fb61c0d59ea7102fe9abda981a6eed83a8f",
+    "previous_snapshot_sha": "0f971fb61c0d59ea7102fe9abda981a6eed83a8f",
+    "state": "RECONCILED",
+    "scope": "Recovery13 terminal profile observer failure; focused controls passed and active project observed, independent endpoints not reached, known handles settled, full settlement unverified; no replay or credit."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "VERIFYING",
-    "scope": "06.4 integrated practical data protection prerequisite; corrected native recovery 13 staged.",
-    "blocker": "Exact fresh recovery13 provider run observed; affected Windows control results and native journey remain pending. Historical run08/run12 failures and unresolved full settlement retained.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact run49085881076 and first failure or focused controls plus actual native import/Quality/reopen and independent endpoints/observed settlement; no replay or further activation before reconciliation.",
+    "status": "BLOCKED",
+    "scope": "06.4 integrated practical data protection; repeated native profile-observer route parked.",
+    "blocker": "Recovery13 one-use consumed; active project observed but combined profile name not found and independent endpoint audit not reached; full descendant/scratch settlement unverified.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Review existing independent endpoint audit ordering and distinct real UI profile/metrics witness against 06.4/07.2 criteria; no further dependent full build or activation absent genuinely distinct admitted route and required authority. Preserve all three failures.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "d4c14b255fd7ce2bfa1e9131fe0d76f011d53163",
-        "anchor": "13-december-2026--owner-approved-bounded-corrected-native-recovery-13"
+        "blob_sha": "0208551a3437cfe0fbd804d3a18bd052a8938416",
+        "anchor": "13-december-2026--native-recovery-13-terminal-profile-observer-failure"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "b159dd16bc050a3b775265c6cba7646d3a0d4e90",
+      "baseline_head": "0f971fb61c0d59ea7102fe9abda981a6eed83a8f",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Corrected recovery13 activated exactly once; actual focused controls and native journey pending, no earned credit or countdown change.",
-      "next_outcome": "Reconcile provider run49085881076; require focused control results before build and actual native endpoints/receipt/lifecycle before any credit."
+      "reason": "Actual active project and failed exact profile observer isolated; independent audit not reached, no acceptance or qualified next route. No countdown reduction.",
+      "next_outcome": "Review distinct independently admissible verification route and existing endpoint audit ordering, no further full rebuild without applicable scope."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3192,7 +3192,7 @@
         "proposed": "Distinct stage evidence and existing safe target diagnostics; prospective independent admission and explicit recovery disposition required."
       },
       "recovery13": {
-        "status": "OWNER_APPROVED_ONE_FRESH_VERIFICATION_ISSUED",
+        "status": "ONE_FRESH_VERIFICATION_CONSUMED_TERMINAL_FAILURE",
         "owner_reply": "I approve the bounded corrected native verification route. Preserve both historical failures and unresolved settlement, correct the identified verification defects, verify the affected controls before integration, and proceed under all existing safety and acceptance requirements.",
         "receipt": {
           "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
@@ -3208,13 +3208,21 @@
         "formal_credit": 0,
         "no_replay": true,
         "run_id": 49085881076,
-        "provider_status": "in_progress"
+        "provider_status": "failure",
+        "terminal_receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "0208551a3437cfe0fbd804d3a18bd052a8938416",
+          "anchor": "13-december-2026--native-recovery-13-terminal-profile-observer-failure"
+        },
+        "current_run_settlement": "KNOWN_HANDLES_SETTLED_FULL_DESCENDANT_AND_SCRATCH_UNVERIFIED",
+        "diagnostic": "PROFILE_OBSERVER_MISMATCH_LEADING_HYPOTHESIS",
+        "route": "PARK_BLOCKED_ROUTES"
       }
     }
   },
   "operation": {
     "id": "P4-PDP-07-NATIVE-RECOVERY-13",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "8d437fa8287d0d086541b0ed863d9a4ece754592",
     "source_sha": "0b06eea9cebde297eee48c0b423d92ef3307eeec",
     "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
@@ -3410,9 +3418,39 @@
       "affected_controls": "PENDING_BEFORE_BUILD"
     },
     "activation_sha": "bdc4f03921c0fc97300d96acc2a9a1e75ca43bce",
-    "provider_status": "in_progress",
+    "provider_status": "failure",
     "run_id": 49085881076,
-    "job_id": 150991083142
+    "job_id": 150991083142,
+    "outcome": "TERMINAL_FAILURE_PROFILE_OBSERVER_ACTIVE_PROJECT_OBSERVED_ENDPOINTS_NOT_REACHED",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "0208551a3437cfe0fbd804d3a18bd052a8938416",
+      "anchor": "13-december-2026--native-recovery-13-terminal-profile-observer-failure"
+    },
+    "terminal_run": {
+      "run_id": 49085881076,
+      "job_id": 150991083142,
+      "attempt": 1,
+      "artifacts": 0,
+      "first_failure": "PDP_IMPORT_PROFILE_NOT_OBSERVED",
+      "stage": "import-profile",
+      "command": 29,
+      "focused_controls": "PASS",
+      "active_project_observed": true,
+      "independent_endpoint_pair": "NOT_REACHED",
+      "known_handles": 10,
+      "unsettled_known": 0,
+      "exact_path_remaining": 0,
+      "full_descendant_settlement": "UNVERIFIED",
+      "scratch_settlement": "UNKNOWN",
+      "formal_credit": 0
+    },
+    "terminal_prior": {
+      "commit": "0f971fb61c0d59ea7102fe9abda981a6eed83a8f",
+      "path": "CONTINUATION_STATE.json",
+      "blob_sha": "792043e65b98071670dc5842e1dfcd0287cdba2c",
+      "json_pointer": "/operation"
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3635,7 +3673,7 @@
       "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "bdc4f03921c0fc97300d96acc2a9a1e75ca43bce",
-      "activation": "ISSUED",
+      "activation": "CONSUMED_TERMINAL_FAILURE_NO_REPLAY",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3701,14 +3739,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49085881076,
-      "sha": "bdc4f03921c0fc97300d96acc2a9a1e75ca43bce",
-      "status": "IN_PROGRESS",
-      "scope": "One owner-approved prospective corrected native verification; preserve run08 and run12 failure and unresolved full settlement. Require focused import-stage and redacted diagnostics controls before expensive build; unchanged product, rights, host, lock, independent endpoints, owned lifecycle and existing acceptance. No replay, host reuse, inference, owner device, promotion, installer or distribution."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -6126,7 +6157,17 @@
         "sha": "bdc4f03921c0fc97300d96acc2a9a1e75ca43bce",
         "tree": "4227ccfa16f4eb2a360c22c6b4b6223706262e25",
         "parent": "886ac437c68c736433996df3367c190ed4da0ed2",
-        "scope": "Exact one-use owner-approved recovery13 control; no activation until verified write-ahead."
+        "scope": "Exact one-use owner-approved recovery13 control; no activation until verified write-ahead.",
+        "terminal_result": {
+          "status": "FAILURE",
+          "run_id": 49085881076,
+          "job_id": 150991083142,
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+            "blob_sha": "0208551a3437cfe0fbd804d3a18bd052a8938416",
+            "anchor": "13-december-2026--native-recovery-13-terminal-profile-observer-failure"
+          }
+        }
       }
     ]
   },
@@ -6154,7 +6195,8 @@
     "KIT-05 fresh host activeWindowsLicenses=0; applicable container-runtime admission refused before acquisition. No unchanged replay/guard weakening; previous 19 focused native tests PASS and actual private kit integration unverified.",
     "Native import 08 run49059436082 terminal FAIL during analyse, missing CIM identity; exact process/field and independent full descendant/scratch settlement unknown; desktop exit observed only. Detached correction untested; no replay, no prior host reuse.",
     "Run08 retained provider evidence exhausted: terminal failure attempt1, zero artifacts, desktop exit only; full descendant/scratch and exact missing CIM identity UNKNOWN. Original route PARKED under AGME; no replay, no retroactive success. Distinct independently admissible route only.",
-    "Native recovery12 terminal failure run49078096831, generic UIA wait at analyse; known handles10/10 settled, exact path remaining0, complete descendant/scratch unverified. No import pair, Quality or reopen receipt. One-use consumed; no replay or inferred settlement."
+    "Native recovery12 terminal failure run49078096831, generic UIA wait at analyse; known handles10/10 settled, exact path remaining0, complete descendant/scratch unverified. No import pair, Quality or reopen receipt. One-use consumed; no replay or inferred settlement.",
+    "Recovery13 run49085881076 terminal failure at import-profile; focused controls pass, active project and filename observed, independent endpoint audit not reached, known handles10/10 settled, complete descendant/scratch unverified. One-use consumed, repeated route parked; no replay or inferred import/settlement."
   ],
   "context": {
     "protocol": {
@@ -6210,8 +6252,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "d4c14b255fd7ce2bfa1e9131fe0d76f011d53163",
-        "anchor": "13-december-2026--owner-approved-bounded-corrected-native-recovery-13"
+        "blob_sha": "0208551a3437cfe0fbd804d3a18bd052a8938416",
+        "anchor": "13-december-2026--native-recovery-13-terminal-profile-observer-failure"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
