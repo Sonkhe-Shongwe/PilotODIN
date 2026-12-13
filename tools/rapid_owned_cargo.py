@@ -1,0 +1,236 @@
+"""Exact Cargo build/test output and owned helper settlement for RAPID.
+
+The existing candidate Binding is untouched; opt in via CargoBinding only.
+Ordinary QA is never routed here. No native/release acceptance is implied.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import struct
+import time
+
+TARGET = 'x86_64-pc-windows-msvc'
+BUILD = ('build','--frozen','--release','--target',TARGET,'--features','tauri/custom-protocol','--bin','pilotodin-desktop')
+TEST = ('test','--frozen','--release','--target',TARGET,'--features','tauri/custom-protocol','--lib','--no-run','--message-format=json')
+LINKER = {'bytes':3252616,'sha256':'49a5df25c3182a22684375b1d62a025016deffccea247894fe5ca2c85610c6a6'}
+HELPER = {'bytes':335288,'sha256':'c344a9dba77c62d271abb0a982486cfc9ae26b1f96dda6f5ec02703ff55526e6'}
+MAX_LOG = 64*1024**2
+
+
+def require(ok, reason):
+    if not ok:
+        raise RuntimeError(reason)
+
+
+def command_kind(args):
+    args = tuple(args)
+    require(args in (BUILD,TEST),'CARGO_COMMAND_SCOPE')
+    return 'build' if args == BUILD else 'test'
+
+
+def output_path(log, target, kind):
+    """Cargo JSON, positive terminal result and exact selected executable."""
+    require(kind in ('build','test') and len(log) <= MAX_LOG,'CARGO_OUTPUT_BOUND')
+    rows = [json.loads(line) for line in log.splitlines() if line.startswith('{')]
+    finished = [row for row in rows if row.get('reason')=='build-finished']
+    require(len(finished)==1 and finished[0].get('success') is True and rows[-1]==finished[0], 'CARGO_BUILD_FINISHED')
+    matches=[]
+    release=target/TARGET/'release'
+    for row in rows:
+        if row.get('reason')!='compiler-artifact' or not row.get('executable'):
+            continue
+        name=row.get('target',{}).get('name'); test=row.get('profile',{}).get('test')
+        if (kind=='build' and name=='pilotodin-desktop' and test is False) or (kind=='test' and name=='pilotodin_desktop' and test is True):
+            path=Path(row['executable'])
+            require(path.is_absolute() and path.resolve(strict=True)==path,'CARGO_OUTPUT_PATH')
+            if kind=='build':
+                require(path==release/'pilotodin-desktop.exe','CARGO_BUILD_OUTPUT')
+            else:
+                require(path.parent==release/'deps' and re.fullmatch(r'pilotodin_desktop-[a-f0-9]+\.exe',path.name),'CARGO_TEST_OUTPUT')
+            matches.append(path)
+    require(len(matches)==1,'CARGO_EXECUTABLE_COUNT')
+    return matches[0]
+
+
+def pe_proof(path, target, aliases, digest):
+    info=path.lstat()
+    require(path.is_relative_to(target) and path.resolve(strict=True)==path and stat.S_ISREG(info.st_mode) and not getattr(info,'st_file_attributes',0)&0x400 and info.st_nlink in (1,2),'CARGO_PE_SCOPE')
+    names=aliases(path,target,2) if info.st_nlink==2 else [path]
+    require(len(set(names))==info.st_nlink and path in names and all(p.is_relative_to(target) and p.resolve(strict=True)==p and os.path.samefile(p,path) for p in names),'CARGO_PE_ALIASES')
+    first=digest(path)
+    with path.open('rb') as f:
+        head=f.read(64)
+        require(len(head)==64 and head[:2]==b'MZ','CARGO_PE_MZ')
+        off=struct.unpack_from('<I',head,60)[0]
+        require(64<=off<=first['bytes']-24,'CARGO_PE_OFFSET')
+        f.seek(off)
+        require(f.read(6)==b'PE\0\0\x64\x86','CARGO_PE_X64')
+    require(all(digest(p)==first for p in names),'CARGO_PE_DRIFT')
+    require(path.lstat().st_nlink==info.st_nlink,'CARGO_PE_LINK_DRIFT')
+    return {'identity':first,'aliases':sorted(p.relative_to(target).as_posix() for p in names)}
+
+
+def build_scratch_stamp(target, exclusive_check=None):
+    """Bounded complete metadata inventory, not an all-file byte witness.
+
+    Exact produced executable, Cargo.lock and command log are byte-checked
+    separately. Full product scratch/other roles still require independent
+    settlement. Refuse aliases/reparse points in directory traversal.
+    """
+    require(target.is_absolute() and target.resolve(strict=True)==target and target.is_dir() and not getattr(target.lstat(),'st_file_attributes',0)&0x400,'CARGO_TARGET_SCOPE')
+    rows=[]; total=0
+    def onerror(exc):
+        raise exc
+    for root, dirs, files in os.walk(target,followlinks=False,onerror=onerror):
+        for name in sorted(dirs+files):
+            p=Path(root)/name; i=p.lstat()
+            require(not stat.S_ISLNK(i.st_mode) and not getattr(i,'st_file_attributes',0)&0x400 and (stat.S_ISDIR(i.st_mode) or stat.S_ISREG(i.st_mode)),'CARGO_SCRATCH_ALIAS')
+            if stat.S_ISREG(i.st_mode) and exclusive_check is not None:
+                exclusive_check(p)
+            total+=i.st_size if stat.S_ISREG(i.st_mode) else 0
+            rows.append([p.relative_to(target).as_posix(),i.st_mode,i.st_size,i.st_mtime_ns,i.st_ctime_ns,i.st_nlink,i.st_ino,i.st_dev])
+            require(len(rows)<=65536 and total<=32*1024**3,'CARGO_SCRATCH_BOUND')
+    return {'entries':len(rows),'bytes':total,'metadataSha256':hashlib.sha256(json.dumps(sorted(rows),separators=(',',':')).encode()).hexdigest()}
+
+
+def run_owned_cargo(binding, args, cwd, seconds, env):
+    """Only two reviewed commands from the admitted candidate; no general kill."""
+    import ctypes as C
+    from ctypes import wintypes as W
+    import msvcrt
+    import subprocess
+    import _winapi as win
+    from rapid_owned_build_observer import OwnedBuildObservation
+    from rapid_owned_compiler_cleanup import Identity, file_identity, cleanup_allowed, WAIT, ACCESS
+    from rapid_native_settlement import exclusive_digest, process_snapshot, reject_survivors
+    from rapid_windows_binding import cargo_aliases, OP, LOCK, git_blob
+
+    kind=command_kind(args[1:]); work=binding.work; runner=binding.runner
+    require(os.name=='nt' and C.sizeof(C.c_void_p)==8 and all(env.get(k)==v for k,v in {'GITHUB_ACTIONS':'true','RUNNER_ENVIRONMENT':'github-hosted','RUNNER_OS':'Windows','RUNNER_ARCH':'X64','GITHUB_REPOSITORY':'Sonkhe-Shongwe/PilotODIN','GITHUB_REF':'refs/heads/qa/standing-hosted-engineering','GITHUB_RUN_ATTEMPT':'1'}.items()),'CARGO_HOST')
+    require(runner==Path(env['RUNNER_TEMP']).resolve(strict=True) and work==runner/(OP+'-binding') and work.resolve(strict=True)==work,'CARGO_WORK_SCOPE')
+    crate=runner/(OP+'-engine')/'product'/'frontend'/'src-tauri'
+    require(cwd==crate and crate.resolve(strict=True)==crate,'CARGO_CRATE_SCOPE')
+    cargo=Path(args[0]); rustc=Path(env['RUSTC']); linker=Path(env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER']); helper=linker.with_name('vctip.exe')
+    require(cargo==binding.cargo and rustc==binding.rustc and cargo.parent==rustc.parent and cargo.name.lower()=='cargo.exe' and rustc.name.lower()=='rustc.exe' and linker.name.lower()=='link.exe','CARGO_TOOL_SCOPE')
+    require(file_identity(linker)==LINKER and file_identity(helper)==HELPER and env.get('RAPID_VERIFIED_HELPER_SHA256')==HELPER['sha256'],'CARGO_COMPILER_PIN')
+    require(set(binding.rust_identity)=={str(cargo),str(rustc)} and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_RUST_PIN')
+    target=Path(env['CARGO_TARGET_DIR']); lock=crate/'Cargo.lock'
+    require(target==work/'cargo-target' and Path(env['CARGO_HOME'])==work/'cargo-home' and env.get('CARGO_NET_OFFLINE')=='true' and env.get('CARGO_BUILD_JOBS')=='2' and git_blob(lock)==LOCK,'CARGO_INPUT_SCOPE')
+    require(type(seconds) is int and 1<=seconds<=3600,'CARGO_TIME_BOUND')
+    baseline=process_snapshot(binding.pwsh,env,work); reject_survivors(baseline,baseline)
+    log=work/('owned-cargo-'+kind+'.log'); receipt=work/('owned-cargo-'+kind+'.json')
+    require(not os.path.lexists(log) and not os.path.lexists(receipt),'CARGO_ALREADY_STARTED')
+    cmd=list(args) + (['--message-format=json'] if kind=='build' else [])
+    job=OwnedBuildObservation(); identity=Identity(); ph=th=term=None; witnesses={}; resumed=False; drain=False; cleanup=False; grace=None; pre=None; total=None; root_exit=None
+    def exclusive_check(path):
+        # Positive read-only exclusive-open witness for every regular target
+        # file, independent of process accounting. No deletion or writes.
+        k=C.WinDLL('kernel32',use_last_error=True)
+        create=k.CreateFileW;create.argtypes=[W.LPCWSTR,W.DWORD,W.DWORD,C.c_void_p,W.DWORD,W.DWORD,W.HANDLE];create.restype=W.HANDLE
+        close=k.CloseHandle;close.argtypes=[W.HANDLE];close.restype=W.BOOL
+        before=path.lstat()
+        require(path.resolve(strict=True)==path and not getattr(before,'st_file_attributes',0)&0x400,'CARGO_SCRATCH_PATH_DRIFT')
+        h=create(str(path),0x80000000,0,None,3,0x00200000,None)
+        require(h not in (None,C.c_void_p(-1).value),'CARGO_SCRATCH_EXCLUSIVE_OPEN')
+        require(close(h),'CARGO_SCRATCH_CLOSE')
+        after=path.lstat()
+        require((before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns,before.st_nlink)==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns,after.st_nlink),'CARGO_SCRATCH_DRIFT')
+    def proof():
+        require(git_blob(lock)==LOCK and file_identity(linker)==LINKER and file_identity(helper)==HELPER and all(file_identity(Path(p))==d for p,d in binding.rust_identity.items()),'CARGO_INPUT_DRIFT')
+        size,sha=exclusive_digest(work,log)
+        require(size<=MAX_LOG,'CARGO_LOG_BOUND')
+        output=log.read_text(encoding='utf-8',errors='strict')
+        path=output_path(output,target,kind)
+        result=pe_proof(path,target,cargo_aliases,file_identity)
+        require(exclusive_digest(work,log)==(size,sha),'CARGO_LOG_DRIFT')
+        return {'output':result,'log':{'bytes':size,'sha256':sha},'lock':LOCK,'scratch':build_scratch_stamp(target,exclusive_check)}
+    try:
+        with log.open('xb') as out, open(os.devnull,'rb') as inp:
+            handles=[msvcrt.get_osfhandle(f.fileno()) for f in (inp,out)]
+            startup=subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESTDHANDLES,hStdInput=handles[0],hStdOutput=handles[1],hStdError=handles[1],lpAttributeList={'handle_list':handles})
+            try:
+                for h in handles:os.set_handle_inheritable(h,True)
+                ph,th,pid,_=win.CreateProcess(str(cargo),subprocess.list2cmdline(cmd),None,None,True,4|0x08000000,env,str(crate),startup)
+            finally:
+                for h in handles:os.set_handle_inheritable(h,False)
+            job.admit_suspended_root(ph,pid); root_id=identity.read(ph)
+            require(root_id[2]==os.path.normcase(str(cargo)),'CARGO_ROOT_IDENTITY')
+            resume=C.WinDLL('kernel32',use_last_error=True).ResumeThread; resume.argtypes=[W.HANDLE]; resume.restype=W.DWORD
+            require(resume(th)==1,'CARGO_RESUME'); resumed=True; win.CloseHandle(th);th=None
+        # Parent's log handle is closed; child inherits only explicit stdio.
+        end=time.monotonic()+seconds
+        while time.monotonic()<end:
+            require(log.stat().st_size<=MAX_LOG,'CARGO_LOG_BOUND')
+            try:total,active,ids=job.snapshot()
+            except RuntimeError as exc:
+                if str(exc)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
+                time.sleep(.05);continue
+            for child in ids:
+                if child==pid:continue
+                if child in witnesses:
+                    h,ident=witnesses[child]
+                    require(win.WaitForSingleObject(h,0)==WAIT and identity.read(h)==ident,'CARGO_CHILD_DRIFT')
+                    continue
+                try:h=win.OpenProcess(ACCESS,False,child)
+                except OSError:
+                    # A short-lived child can exit between the two samples.
+                    # Never infer its individual identity or terminate it.
+                    require(child not in job.snapshot()[2],'CARGO_CHILD_OPEN')
+                    continue
+                try:
+                    require(job.contains(h),'CARGO_CHILD_MEMBERSHIP'); ident=identity.read(h)
+                    require(ident[0]==child and ident[1]>=root_id[1],'CARGO_CHILD_BIRTH'); witnesses[child]=(h,ident)
+                except BaseException:win.CloseHandle(h);raise
+            if win.WaitForSingleObject(ph,0)==0:
+                root_exit=win.GetExitCodeProcess(ph);require(root_exit==0,'CARGO_ROOT_NONZERO')
+                if active==0 and job.observed_drained([x[0] for x in witnesses.values()],1):drain=True;break
+                if active==1 and ids[0] in witnesses:
+                    child=ids[0]; h,ident=witnesses[child]
+                    if ident[2]!=os.path.normcase(str(helper)) or any(win.WaitForSingleObject(x[0],0)!=0 for k,x in witnesses.items() if k!=child):grace=None;time.sleep(.05);continue
+                    if grace is None or grace[0]!=(total,child):grace=((total,child),time.monotonic());time.sleep(.05);continue
+                    if time.monotonic()-grace[1]<5:time.sleep(.05);continue
+                    pre=proof()
+                    term=win.OpenProcess(ACCESS|1,False,child)
+                    stable,_,live=job.snapshot()
+                    require(cleanup_allowed(root_exit=root_exit,active=live,helper_pid=child,total=total,stable_total=stable,member=job.contains(term) and job.contains(h),identity_match=identity.read(term)==identity.read(h)==ident and win.WaitForSingleObject(term,0)==WAIT,output_match=proof()==pre),'CARGO_CLEANUP_REFUSED')
+                    require(not cleanup and job.snapshot()==(total,1,(child,)) and job.contains(term) and identity.read(term)==ident and win.WaitForSingleObject(term,0)==WAIT,'CARGO_CLEANUP_FINAL_GUARD')
+                    win.TerminateProcess(term,0);require(win.WaitForSingleObject(term,5000)==0,'CARGO_HELPER_NOT_SETTLED');cleanup=True;win.CloseHandle(term);term=None
+                else:grace=None
+            time.sleep(.05)
+        require(drain and root_exit==0,'CARGO_DRAIN_TIMEOUT')
+        post=proof();require(pre is None or pre==post,'CARGO_POST_CLEANUP_DRIFT')
+        reject_survivors(baseline,process_snapshot(binding.pwsh,env,work));time.sleep(.25)
+        require(proof()==post and job.observed_drained([x[0] for x in witnesses.values()],1),'CARGO_FINAL_SETTLEMENT')
+        reject_survivors(baseline,process_snapshot(binding.pwsh,env,work))
+        value={'scope':'OWNED_CARGO_COMMAND_ONLY','kind':kind,'rootExit':root_exit,'helperTerminated':cleanup,'total':total,'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'fullSettlement':False,'formalCredit':0}
+        with receipt.open('x',encoding='utf-8') as f:json.dump(value,f,sort_keys=True);f.flush();os.fsync(f.fileno())
+        print('RAPID_OWNED_CARGO_RESULT '+json.dumps(value,sort_keys=True),flush=True)
+        return log.read_text(encoding='utf-8',errors='strict').strip()
+    finally:
+        if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
+            win.TerminateProcess(ph,1);win.WaitForSingleObject(ph,5000)
+        for h in (*[x[0] for x in witnesses.values()],term,th,ph):
+            if h is not None:win.CloseHandle(h)
+        job.close()
+
+
+def recovery_build_binding():
+    """Return exact candidate Binding subclass; preserve all unrelated paths."""
+    import importlib.util
+    spec=importlib.util.find_spec('rapid_windows_binding')
+    require(spec is not None and spec.origin is not None,'CARGO_BINDING_IMPORT')
+    data=Path(spec.origin).read_bytes()
+    require(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()=='31b7da8515c55a2dae3a52d200fdc327d2db9f1e','CARGO_BINDING_SOURCE_PIN')
+    from rapid_windows_binding import Binding
+    class CargoBinding(Binding):
+        def run(self, argv, cwd=None, seconds=120, native=False, env=None):
+            args=list(map(str,argv))
+            if hasattr(self,'cargo') and Path(args[0])==self.cargo and len(args)>1 and args[1] in ('build','test'):
+                require(native is True and env is self.cargo_env and self.uninstrumented_kit,'CARGO_BINDING_SCOPE')
+                command_kind(args[1:]); seconds=min(seconds,int(self.deadline-time.monotonic()))
+                return run_owned_cargo(self,args,cwd,seconds,env)
+            return super().run(argv,cwd=cwd,seconds=seconds,native=native,env=env)
+    return CargoBinding
