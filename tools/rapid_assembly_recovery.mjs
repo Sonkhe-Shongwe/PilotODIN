@@ -2,7 +2,7 @@
 import { Recovery, journal, fileStamp, nativeStageGraph } from './rapid_recovery.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const check=(ok,code)=>{if(!ok)throw Error(code);};
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -59,6 +59,8 @@ export function assemblyRecovery(root,kit,config){
   }
   check(typeof (config.nativeOwnedJob??false)==='boolean'&&(!config.nativeOwnedJob||!config.syntheticCorrection),'NATIVE_JOB_SCOPE');
   if(config.nativeOwnedJob===true)plan.nativeOwnedJob=true;
+  check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
+  if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -119,6 +121,19 @@ export function recordComponent(r,root,config,stage){
     check(componentKeys(row,'bytes|path|sha256')&&typeof row.path==='string'&&row.path.length<=512&&row.path.split('/').every(x=>/^[A-Za-z0-9_.@+ -]+$/.test(x)&&x!=='.'&&x!=='..')&&Number.isSafeInteger(row.bytes)&&row.bytes>0&&hex(row.sha256),'COMPONENT_FILE_SCOPE');
     const k=row.path.toLowerCase();check(!seen.has(k),'COMPONENT_DUPLICATE');seen.add(k);total+=row.bytes;
     check(total<=8*1024**3,'COMPONENT_BYTES_BOUND');
+  }
+  if(stage==='runtime'&&r.plan.runtimeProvenance===true){
+    const prefix=basename(resolve(root))+'/';
+    const provenance=value.files.filter(x=>x.path===prefix+'runtime-provenance.json');
+    check(provenance.length===1,'RUNTIME_PROVENANCE_REQUIRED');
+    const receipt=fileStamp(root,'runtime-provenance.json');
+    check(receipt.bytes>0&&receipt.bytes<=65536&&receipt.bytes===provenance[0].bytes&&receipt.sha256===provenance[0].sha256,'RUNTIME_PROVENANCE_DRIFT');
+    const proof=JSON.parse(readFileSync(join(root,'runtime-provenance.json'),'utf8'));
+    check(componentKeys(proof,'commandLog|componentReuseAdmitted|evidence|runtimeToolchainQualified|schema|scope')&&proof.schema===1&&proof.scope==='STATIC_RUNTIME_SAME_JOB_PROVENANCE_ONLY'&&proof.componentReuseAdmitted===false&&proof.runtimeToolchainQualified===false,'RUNTIME_PROVENANCE_RECEIPT_SCOPE');
+    const log=proof.commandLog;
+    check(componentKeys(log,'bytes|path|sha256')&&typeof log.path==='string'&&log.path.startsWith(prefix)&&/^command-[0-9]+\.log$/.test(log.path.slice(prefix.length))&&Number.isSafeInteger(log.bytes)&&log.bytes>0&&log.bytes<=64*1024**2&&hex(log.sha256),'RUNTIME_PROVENANCE_LOG_SCOPE');
+    check(value.files.some(x=>canonical(x)===canonical(log))&&canonical({...fileStamp(root,log.path.slice(prefix.length)),path:log.path})===canonical(log),'RUNTIME_PROVENANCE_LOG_DRIFT');
+    check(canonical(fileStamp(root,'runtime-provenance.json'))===canonical(receipt),'RUNTIME_PROVENANCE_DRIFT');
   }
   check(value.bytes===total&&value.manifestSha256===hash(JSON.stringify(value.files.map(x=>({bytes:x.bytes,path:x.path,sha256:x.sha256})))),'COMPONENT_MANIFEST_DRIFT');
   check(JSON.stringify(fileStamp(root,name))===JSON.stringify(stamp),'COMPONENT_RECEIPT_DRIFT');

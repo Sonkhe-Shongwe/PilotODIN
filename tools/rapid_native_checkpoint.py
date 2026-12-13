@@ -46,6 +46,8 @@ class NativeCheckpoint:
         require(type(self.bind_component_inputs) is bool and (not self.bind_component_inputs or self.capture_components), 'COMPONENT_INPUT_SCOPE')
         self.stage_execution = request.get('component_stage_execution', False)
         require(type(self.stage_execution) is bool and (not self.stage_execution or self.bind_component_inputs), 'COMPONENT_EXECUTION_SCOPE')
+        self.runtime_provenance = request.get('runtime_provenance', False)
+        require(type(self.runtime_provenance) is bool and (not self.runtime_provenance or self.stage_execution), 'RUNTIME_PROVENANCE_SCOPE')
         self.owned_job = request.get('native_owned_job', False)
         require(type(self.owned_job) is bool and (not self.owned_job or self.stage_execution), 'NATIVE_JOB_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
@@ -62,6 +64,8 @@ class NativeCheckpoint:
             config['componentInputBinding'] = True
         if self.stage_execution:
             config['componentStageExecution'] = True
+        if self.runtime_provenance:
+            config['runtimeProvenance'] = True
         if self.owned_job:
             config['nativeOwnedJob'] = True
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
@@ -92,6 +96,8 @@ class NativeCheckpoint:
             control_files.append('tools/rapid_component_capture.py')
         if self.bind_component_inputs:
             control_files.append('tools/rapid_component_inputs.py')
+        if self.runtime_provenance:
+            control_files.append('tools/rapid_runtime_provenance.py')
         if self.owned_job:
             control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])
         controls = {p: file_digest(self.control / p) for p in control_files}

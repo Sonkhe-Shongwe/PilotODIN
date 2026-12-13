@@ -22,6 +22,10 @@ class AssemblyCheckpoint:
             raise ValueError('COMPONENT_INPUT_SCOPE')
         if type(config.get('componentCapture', False)) is not bool:
             raise ValueError('COMPONENT_CAPTURE_SCOPE')
+        self.runtime_provenance_required = config.get('runtimeProvenance', False)
+        if type(self.runtime_provenance_required) is not bool or (self.runtime_provenance_required and not config.get('componentStageExecution')):
+            raise ValueError('RUNTIME_PROVENANCE_SCOPE')
+        self.runtime_provenance = None
         self.owned_job = config.get('nativeOwnedJob', False)
         if type(self.owned_job) is not bool:
             raise ValueError('NATIVE_JOB_SCOPE')
@@ -107,17 +111,33 @@ class AssemblyCheckpoint:
 
     def runtime(self):
         self.begin_component('runtime')
+        before = self.binding.seq if self.runtime_provenance_required else None
         receipt = self.binding.runtime()
         if self.capture is not None:
             from assembly_controller import OP, runtime_output
             from assembly_handoff import checked_output
             root = self.work.parent / (OP + '-runtime')
             path, expected = runtime_output(root, receipt)
-            self.capture.capture('runtime', {path: expected,
-                checked_output(root, 'assembly-runtime-receipt.json'): None})
+            entries = {path: expected, checked_output(root, 'assembly-runtime-receipt.json'): None}
+            if self.runtime_provenance_required:
+                from rapid_runtime_provenance import RuntimeProvenance
+                if self.binding.seq != before + 1:
+                    raise RuntimeError('RUNTIME_COMMAND_SEQUENCE')
+                log = self.work / ('command-%03d.log' % self.binding.seq)
+                self.runtime_provenance = RuntimeProvenance(self.work.parent, self.work, root, log, expected)
+                entries[self.runtime_provenance.capture()] = None
+                entries[log] = None
+            self.capture.capture('runtime', entries)
         return receipt
 
+    def verify_runtime_provenance(self):
+        if self.runtime_provenance_required:
+            if self.runtime_provenance is None:
+                raise RuntimeError('RUNTIME_PROVENANCE_MISSING')
+            self.runtime_provenance.verify()
+
     def resources(self, runtime_identity):
+        self.verify_runtime_provenance()
         if self.capture is not None:
             from assembly_controller import OP
             runtime = self.work.parent / (OP + '-runtime') / 'build/bin/llama-server.exe'
@@ -126,6 +146,7 @@ class AssemblyCheckpoint:
             self.capture.verify_output('runtime', runtime, runtime_identity)
         self.begin_component('resources')
         result = self.binding.resources(runtime_identity)
+        self.verify_runtime_provenance()
         if self.capture is not None:
             self.capture.verify_output('runtime', runtime, runtime_identity)
             model, notices, expected, _ = result
@@ -145,6 +166,7 @@ class AssemblyCheckpoint:
         return result
 
     def compile_and_verify(self, product, manifest):
+        self.verify_runtime_provenance()
         self.check_observed_inputs()
         if self.capture is not None:
             self.capture.verify()
@@ -160,6 +182,7 @@ class AssemblyCheckpoint:
                     or result.get('desktop_launched') is not False
                     or result.get('redistribution') is not False):
                 raise RuntimeError('PRIVATE_KIT_SCOPE')
+            self.verify_runtime_provenance()
             self.command('complete-kit')
             return result
         except Exception:
@@ -178,6 +201,7 @@ class AssemblyCheckpoint:
         self.check_observed_inputs()
         if self.stage_execution:
             self.capture.verify()
+        self.verify_runtime_provenance()
         self.command('verify-kit')
         state = json.loads((self.work / 'assembly-recovery.json').read_text(encoding='utf-8'))
         if state['terminal'] or state['stages']['qa']['status'] != 'running':
@@ -203,11 +227,13 @@ class AssemblyCheckpoint:
         self.check_observed_inputs()
         if self.stage_execution:
             self.capture.verify()
+        self.verify_runtime_provenance()
         self.command('begin-qa')
         try:
             result = native_verification()
             if result is not True:
                 raise RuntimeError('NATIVE_VERIFICATION_NOT_PASSED')
+            self.verify_runtime_provenance()
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
                 json.dump({'scope': 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)
             self.command('complete-qa')
