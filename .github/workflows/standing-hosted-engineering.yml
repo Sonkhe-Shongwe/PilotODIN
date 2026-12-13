@@ -1,4 +1,4 @@
-name: RAPID engine resource provenance 01
+name: RAPID actual frontend 01
 on:
   push:
     branches:
@@ -10,17 +10,17 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  runtime-provenance:
+  candidate-inputs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'ff1b4936cc760c8475a5b31facce77c4d1938339' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '8fa6175f26287323e048d6e2533b9f4ce28a2358' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify engine resource provenance and journal' }}
+          github.event.head_commit.message == 'ci(rapid): qualify actual frontend recovery handoff' }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 25
     steps:
-      - name: Exercise engine resource provenance and durable journal cases
+      - name: Qualify actual release frontend and recovery handoff
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -35,31 +35,133 @@ jobs:
           $gitItem=Get-Item -LiteralPath $git
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           & $git --version
-          $python=(Get-Command python.exe -CommandType Application).Source
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-RESOURCE-PROVENANCE-01-source'
-          if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
-          New-Item -ItemType Directory -Path $root | Out-Null
-          & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git a2fedf3fa25129e9ed44c85cde26132f8678616f
-          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'a2fedf3fa25129e9ed44c85cde26132f8678616f'){throw 'SOURCE_HEAD'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_engine_resource_provenance.py) -cne '9504fd8a7debec9062a1806832e6961f2a61e3a6'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_engine_resource_provenance.py) -cne '243415257bc30fa906ac2432fb6006f5745a8cbc'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '00a4af6d0d16a35f33d8a9944007a804c91bbc0c'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '71ad15aa0b577d2efa96be5a4f0ec608e93afc8b'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '1a2be64902276079894d56adfc1251a6c5905a46'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'SOURCE_PIN'}
-          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne 'b09acb3dd3126b50810f83a5707c267b80fec1c9'){throw 'SOURCE_TREE'}
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_ENGINE_RESOURCE_PROVENANCE_SOURCE_PINS_PASS count=9'
-          $node=(Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
-          & $node --check (Join-Path $root 'tools/rapid_assembly_recovery.mjs')
-          $launch='import pathlib,runpy,sys; root=pathlib.Path(sys.argv[1]).resolve(strict=True); target=root / sys.argv[2]; assert target.parent == root and target.is_file(); sys.path.insert(0,str(root)); sys.argv=[str(target)]; runpy.run_path(str(target),run_name="__main__")'
-          & $python -I -B -c $launch (Join-Path $root 'tools') 'test_rapid_engine_resource_provenance.py'
-          if($LASTEXITCODE -ne 0){throw 'ENGINE_RESOURCE_PROVENANCE_FAILED'}
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_ENGINE_RESOURCE_PROVENANCE_TERMINAL_PASS cases=13 productBuild=false formalCredit=0'
+          function Checkout-Exact([string]$Root,[string]$Sha,[string]$Tree) {
+            if(Test-Path -LiteralPath $Root){throw 'OWNED_SCRATCH'}
+            New-Item -ItemType Directory -Path $Root | Out-Null
+            & $git -C $Root init --quiet
+            & $git -C $Root config --local core.autocrlf false
+            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $Sha
+            & $git -C $Root checkout --quiet --detach FETCH_HEAD
+            if((& $git -C $Root rev-parse HEAD) -cne $Sha -or (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree){throw 'CHECKOUT_IDENTITY'}
+            if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
+          }
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-FRONTEND-01-source'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-FRONTEND-01-candidate'
+          Checkout-Exact $source '1ffb34936a87fda952d5f223a346574e82034974' '77bdf75f0d3551e64a03a59c2fea33f634a15afd'
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '71ad15aa0b577d2efa96be5a4f0ec608e93afc8b'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '00a4af6d0d16a35f33d8a9944007a804c91bbc0c'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '1a2be64902276079894d56adfc1251a6c5905a46'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/native-integration-01.request.review.json) -cne '37983ef69978c329bdc83c523a1bb3e54ff2139b'){throw 'CONTROL_PIN'}
+          Checkout-Exact $candidate '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' '22a28e3e265643d15a9e6f54a79eac9e6ca20105'
+          $request=Get-Content -LiteralPath (Join-Path $source 'qa/recovery-review/native-integration-01.request.review.json') -Raw | ConvertFrom-Json
+          if($request.candidate -cne '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' -or $request.tree -cne '22a28e3e265643d15a9e6f54a79eac9e6ca20105'){throw 'REQUEST_IDENTITY'}
+          $count=0
+          foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
+            foreach($item in $group.PSObject.Properties){
+              if($item.Name -cnotmatch '^[A-Za-z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+              if((& $git -C $candidate hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CANDIDATE_PIN'}
+              $count++
+            }
+          }
+          if($count -ne 54){throw 'PIN_COUNT'}
+          Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=22a28e3e265643d15a9e6f54a79eac9e6ca20105'
+          $env:RAPID_CANDIDATE=$request.candidate
+          $code=@'
+          import hashlib,json,os,platform,shutil,sys
+          from pathlib import Path
+          source,candidate,runner=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
+          sys.path.insert(0,str(source/'tools'))
+          from rapid_component_inputs import git_inventory,source_identities,bind_observed_inputs,CONTROLLER
+          from rapid_native_checkpoint import file_digest
+          req=json.loads((source/'qa/recovery-review/native-integration-01.request.review.json').read_text(encoding='utf-8'))
+          sys.path.insert(0,str(candidate/'qa/p4_production_kit'))
+          from rapid_windows_binding import Binding,GIT,BASELINE
+          assert BASELINE=='88d5f01c278aac7267b8e5b4e8b918787c7c9cbe' and sys.version_info[:3]==(3,11,9)
+          assert not any(k.startswith('WEBVIEW2_') or k in ('PILOTODIN_HOME','TAURI_CONFIG') for k in os.environ)
+          assert shutil.disk_usage(runner).free>=10*1024**3
+          assert all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA'))
+          b=Binding(candidate,runner,uninstrumented_kit=True)
+          assert not b.work.exists()
+          from rapid_assembly_checkpoint import AssemblyCheckpoint
+          from assembly_controller import OP
+          # Applicable private frontend rights are pinned and rechecked by the exact builder.
+          plan=json.loads((candidate/'qa/p4_production_kit/desktop_inputs.RECONCILED.json').read_text(encoding='utf-8'))
+          from assembly_frontend import validate
+          assert len(validate(json.loads((candidate/'frontend/package-lock.json').read_text(encoding='utf-8')),plan))==30
+          assert all('Private disposable generated-fixture development use only, no redistribution, owner data, model, desktop or installer work.' in x['prior_review']['scope'] and x['prior_review']['licence_basis']==x['declared_license'] for x in plan['npm']['rows'])
+          assert sum(x['bytes'] for x in plan['npm']['rows'])+plan['npm']['node']['bytes']<512*1024**2
+          # Only the frontend; runtime image/licence and model admission are not applicable.
+          roots={n:runner/(OP+'-'+n) for n in ('frontend','engine','runtime')}
+          assert not any(p.exists() for p in roots.values())
+          b.preflight(candidate,roots)
+          b.admit_toolchain()
+          baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
+          current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
+          controller=(candidate/CONTROLLER).read_bytes().decode('utf-8')
+          result=source_identities(request=req,baseline=baseline,candidate=current,controller=controller)
+          assert result['sourcePins']==54 and len(current['files'])==2743
+          print('RAPID_NATIVE_SOURCE_IDENTITIES_PASS '+json.dumps({'candidateFiles':len(current['files']),'baselineFiles':len(baseline['files']),'source':result},sort_keys=True),flush=True)
+          linker=Path(b.cargo_env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
+          search=b.cargo_env['PATH'].split(os.pathsep)
+          node=Path(shutil.which('node') or '').resolve(strict=True)
+          paths={'git':GIT,'node':node,'python':Path(sys.executable).resolve(strict=True),'pwsh':b.pwsh,'cargo':b.cargo,'rustc':b.rustc,'linker':linker,'cl':linker.parent/'cl.exe','rc':Path(search[1])/'rc.exe'}
+          tools={k:file_digest(v) for k,v in paths.items()}
+          assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
+          host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
+          control=hashlib.sha256(('1ffb34936a87fda952d5f223a346574e82034974:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          observed=bind_observed_inputs(result,tools,host,control)
+          assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
+          print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
+          # Initialize the actual adapter in component-only scope. Never issue kit or QA.
+          from rapid_component_capture import ComponentCapture,canonical
+          cfg=dict(operation='P4-RAPID-ACTUAL-FRONTEND-01',run=os.environ['GITHUB_RUN_ID'],attempt=1,candidate=req['candidate'],
+                   tree=req['tree'],kitFingerprint=control,qaFingerprint=hashlib.sha256(b'not-admitted').hexdigest(),
+                   syntheticCorrection=False,componentCapture=True,componentInputBinding=True,
+                   componentStageExecution=True,frontendProvenance=True)
+          def observe():
+              # Check the exact source inventory and common tool bytes at use.
+              bsource=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
+              csource=git_inventory(candidate,GIT,req['candidate'],req['tree'])
+              fresh=source_identities(request=req,baseline=bsource,candidate=csource,controller=(candidate/CONTROLLER).read_bytes().decode('utf-8'))
+              return bind_observed_inputs(fresh,{k:file_digest(v) for k,v in paths.items()},host,control)
+          a=AssemblyCheckpoint(b,node,source/'tools/rapid_assembly_recovery.mjs',cfg,observe_inputs=observe)
+          # Existing binding preflight already ran to observe toolchain before journal admission.
+          with (b.work/'assembly-recovery-config.json').open('x',encoding='utf-8') as f:json.dump(cfg,f,sort_keys=True)
+          a.capture=ComponentCapture(runner,b.work,control,lambda stage:a.command('record-component-'+stage),require_observed=True)
+          a.capture.bind_observed(observed)
+          try:
+              out=a.frontend()
+              a.check_observed_inputs()
+              a.verify_frontend_provenance()
+              manifest=a.capture.verify_stage('frontend')
+              proof=json.loads((b.work/'frontend-provenance.json').read_text(encoding='utf-8'))
+              state=json.loads((b.work/'assembly-recovery.json').read_text(encoding='utf-8'))
+              assert state['stages']['frontend']['status']=='verified' and not state['terminal']
+              assert all(state['stages'][k]['status']=='pending' for k in ('engine','runtime','resources','kit','qa'))
+              assert proof['evidence']['inputCount']==31 and proof['evidence']['noticeCount']==30
+              assert len(proof['tools'])==2 and not proof['componentReuseAdmitted']
+              # Deliberately terminalize this bounded component operation; no claim of kit/QA completion.
+              a.command('fail-assembly')
+              terminal=json.loads((b.work/'assembly-recovery.json').read_text(encoding='utf-8'))
+              assert terminal['terminal'] and terminal['events'][-1]['kind']=='abort' and terminal['stages']['frontend']['status']=='verified'
+              print('RAPID_ACTUAL_FRONTEND_PASS '+json.dumps({'distFiles':out['count'],'distBytes':out['bytes'],
+                   'installed':out['installed'],'archives':31,'notices':30,'tools':2,
+                   'manifestSha256':manifest['manifestSha256'],'manifestFiles':len(manifest['files']),
+                   'stage':'verified','journalTerminal':True,'otherStages':'pending','reuseAdmitted':False,
+                   'fullSettlement':False,'desktopBuilt':False,'formalCredit':0},sort_keys=True),flush=True)
+          except BaseException:
+              try:
+                  a.command('fail-assembly')
+              except Exception:
+                  pass
+              raise
+          '@
+          & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
+          if($LASTEXITCODE -ne 0){throw 'ACTUAL_FRONTEND_FAILED'}
+          Write-Output 'RAPID_ACTUAL_FRONTEND_TERMINAL_PASS formalCredit=0'

@@ -1,20 +1,24 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-ENGINE-RESOURCE-PROVENANCE-01",
-  "scope": "Focused standard public Windows engine/resource provenance filesystem/parser and actual Python-to-Node journal fixtures; no product build, runtime acquisition, model, cache or transfer",
-  "source": "a2fedf3fa25129e9ed44c85cde26132f8678616f",
-  "expected_control_parent": "ff1b4936cc760c8475a5b31facce77c4d1938339",
+  "operation": "P4-RAPID-ACTUAL-FRONTEND-01",
+  "scope": "Actual private disposable release frontend component and same-job recovery journal proof only; exact current candidate, pinned Node/npm, offline npm package closure, type/build and output provenance. No desktop, engine/runtime build, model, public cache or transfer. No claim of full settlement or cross-run reuse.",
+  "source": "1ffb34936a87fda952d5f223a346574e82034974",
+  "expected_control_parent": "8fa6175f26287323e048d6e2533b9f4ce28a2358",
+  "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
+  "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
+  "baseline": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "baseline_tree": "9c03adee1c02622a8693f59f9742c22b8b9bacee",
+  "candidate_pin_count": 54,
   "pins": {
-    "tools/rapid_engine_resource_provenance.py": "9504fd8a7debec9062a1806832e6961f2a61e3a6",
-    "tools/test_rapid_engine_resource_provenance.py": "243415257bc30fa906ac2432fb6006f5745a8cbc",
-    "tools/rapid_assembly_checkpoint.py": "00a4af6d0d16a35f33d8a9944007a804c91bbc0c",
-    "tools/rapid_native_checkpoint.py": "71ad15aa0b577d2efa96be5a4f0ec608e93afc8b",
-    "tools/rapid_assembly_recovery.mjs": "1a2be64902276079894d56adfc1251a6c5905a46",
-    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
     "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
+    "tools/rapid_native_checkpoint.py": "71ad15aa0b577d2efa96be5a4f0ec608e93afc8b",
+    "tools/rapid_assembly_checkpoint.py": "00a4af6d0d16a35f33d8a9944007a804c91bbc0c",
+    "tools/rapid_assembly_recovery.mjs": "1a2be64902276079894d56adfc1251a6c5905a46",
     "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375",
-    "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e"
+    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
+    "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e",
+    "qa/recovery-review/native-integration-01.request.review.json": "37983ef69978c329bdc83c523a1bb3e54ff2139b"
   },
   "permissions": {},
-  "timeout_minutes": 5
+  "timeout_minutes": 25
 }
