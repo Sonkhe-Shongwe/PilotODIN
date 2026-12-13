@@ -1,4 +1,4 @@
-name: RAPID runtime-dependent resources 01
+name: RAPID native assembly stages 01
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c09d32cbd54d33d724d207c17c51c22110c11d8c' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'fc68c3ff7aa1120f8f711fbc0672867bef4ceb95' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify runtime-dependent resource recovery' }}
+          github.event.head_commit.message == 'ci(rapid): verify native assembly stage binding' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -36,19 +36,19 @@ jobs:
           python3 --version
           cc --version | head -n 1
           python3 -c 'import sys,hashlib; assert sys.version_info >= (3,11) and hasattr(hashlib,"file_digest")'
-          root="$RUNNER_TEMP/P4-RAPID-RUNTIME-DEPENDENCY-01-source"
+          root="$RUNNER_TEMP/P4-RAPID-NATIVE-STAGES-01-source"
           test ! -e "$root"
           mkdir "$root"
           git -C "$root" init --quiet
-          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git 1a668000e58b7895e340748a9f87e876e5fa2db4
+          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git ff72922c885d24c00706f14f0fe91df6dc9f6ef0
           git -C "$root" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          test "$(git -C "$root" rev-parse HEAD)" = 1a668000e58b7895e340748a9f87e876e5fa2db4
+          test "$(git -C "$root" rev-parse HEAD)" = ff72922c885d24c00706f14f0fe91df6dc9f6ef0
           cd "$root"
-          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = eaa489c5a1ab2dd2803327fd21b7d423fa0cad32
+          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = 232f7ae12954a14f45f1d17c28c4ac356bf052b0
           test "$(git hash-object --no-filters -- tools/rapid_recovery_channel.mjs)" = c2b7864b2e76564e92786a74ce2608ff3c138f8c
-          test "$(git hash-object --no-filters -- tools/rapid_assembly_recovery.mjs)" = b740c4e1d936a5ebf09eb2ecadafeb7d03670402
-          test "$(git hash-object --no-filters -- tools/rapid_assembly_checkpoint.py)" = 363fadb9b8a2e16e613cfb914875a24ccd240697
-          test "$(git hash-object --no-filters -- tools/rapid_native_checkpoint.py)" = 623c71b9c23898c1bb27f7abb3cb80cb5776a56e
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_recovery.mjs)" = d0fd3c965b7648f2313a186b8b9c0416ac44c6bf
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_checkpoint.py)" = 547dca1599aec87da4415b451347d19e23316c66
+          test "$(git hash-object --no-filters -- tools/rapid_native_checkpoint.py)" = d70dcd6e8668283379d521b1f2b329524fc41954
           test "$(git hash-object --no-filters -- tools/rapid_component_capture.py)" = 64e36a82ed37f987fce630bd52155782bc4e1802
           test "$(git hash-object --no-filters -- tools/rapid_component_inputs.py)" = 8263ee88ab224e644890d7f477a387fc8276674f
           test "$(git hash-object --no-filters -- tools/test_rapid_recovery.mjs)" = b84a904f276cc2ef2ede391c4a22a7305fbde1c9
@@ -62,14 +62,14 @@ jobs:
           test "$(git hash-object --no-filters -- tools/test_rapid_component_inputs.py)" = b940e6cfb0f74ea312e0bab022309fc3634b3ddd
           test "$(git hash-object --no-filters -- tools/test_rapid_bound_inputs.py)" = 3ce3f0ac6e4f59fb433f7b5c76af61d5e2d24eab
           test "$(git hash-object --no-filters -- tools/test_rapid_observed_capture.py)" = 9caa046cae19113de336ae8a96ab07ee4d2d59f6
-          test "$(git hash-object --no-filters -- tools/test_rapid_observed_journal.py)" = cff7ea4b1f593064d2a279b5df9bb6f0e47e2614
+          test "$(git hash-object --no-filters -- tools/test_rapid_observed_journal.py)" = 7557ecdd95ebfbf93d147312c62c35d3dd978700
           test "$(git hash-object --no-filters -- tools/test_rapid_recovery_executor.mjs)" = 153054dfd68d61fba730a59b899cc72c72154d6e
           test -z "$(git status --porcelain --untracked-files=no)"
           echo RAPID_RECOVERY_SOURCE_PINS_PASS count=20
-          node --test tools/test_rapid_native_resume_plan.mjs tools/test_rapid_recovery_executor.mjs
+          node --test tools/test_rapid_recovery.mjs tools/test_rapid_recovery_channel.mjs tools/test_rapid_assembly_recovery.mjs tools/test_rapid_native_resume_plan.mjs tools/test_rapid_component_journal.mjs tools/test_rapid_recovery_executor.mjs
           echo RAPID_RECOVERY_NODE_REGRESSION_PASS
           cd tools
-          python3 -B -m unittest -v test_rapid_assembly_checkpoint test_rapid_component_capture test_rapid_observed_capture test_rapid_observed_journal
+          python3 -B -m unittest -v test_rapid_assembly_checkpoint test_rapid_native_checkpoint test_rapid_component_capture test_rapid_component_inputs test_rapid_bound_inputs test_rapid_observed_capture test_rapid_observed_journal
           echo RAPID_RECOVERY_PYTHON_REGRESSION_PASS
           test -z "$(git status --porcelain --untracked-files=no)"
           echo RAPID_RECOVERY_REGRESSION_TERMINAL_PASS productBuild=false formalCredit=0
