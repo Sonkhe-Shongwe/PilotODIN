@@ -1,6 +1,6 @@
 # PilotODIN | Documentation index
 
-**Latest navigation (13 December):** [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) is the single design owner for hot/warm/cold recovery, admission and proof sequence. [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--recovery-first-documentation-and-continuity-audit) records verification and conflicts. [Live state](../CONTINUATION_STATE.json) owns actual blocked task/operation; [recovery13 terminal receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#13-december-2026--native-recovery-13-terminal-profile-observer-failure) owns failure evidence. Design is not activation or permission.
+**Latest navigation (13 December):** [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) owns the design; its initial proof-status statements are dated design baseline, not current implementation status. [Recovery evidence navigation](#rapid-recovery-evidence) links actual scoped proof and failures. [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--recovery-evidence-navigation-and-active-run-documentation-health) records the navigation and startup audit. [Live state](../CONTINUATION_STATE.json) owns actual task/operation; no design or historical evidence grants activation.
 
 ## RAPID 2.0 hybrid active route (11 December 2026)
 
@@ -29,6 +29,22 @@ Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exa
 ## Current authoritative route, in reading order
 
 For current progress and routing, use the live state; the fixed register defines predicates and historical baselines, not a competing current-status ledger. The scorecard owns formal acceptance. Execution receipt headings and archived line links preserve historical evidence without mandatory startup reading. Earlier forecasts, package baseline counts and consumed approvals are historical. Retrieve exact active pins and sections; use historical receipts only for a named need. [Full pre-consolidation index](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c3323cd69661aebebd6cceb8f6f3377b1b849548/docs/DOCUMENTATION_INDEX.md) (blob 4abbe6f5cd1653e0e80e2025dd298fdb447e0125) preserves all prior links and catalogue.
+
+## RAPID recovery evidence
+
+Read by need, not as a mandatory sequential startup list. The original design describes the initial baseline; dated receipts establish later scoped outcomes. The [live state](../CONTINUATION_STATE.json) is the only current operation ledger. Provider success, source proof, native witness and formal acceptance are distinct.
+
+| Capability or decision | Exact evidence and limitation |
+| --- | --- |
+| Recovery controller and channel | [Controller local proof](./PILOTODIN_P4_RECOVERY_CONTROLLER_LOCAL_PROOF_2026-12-13.md), [channel proof](./PILOTODIN_P4_RECOVERY_CHANNEL_LOCAL_PROOF_2026-12-13.md), [channel review](./PILOTODIN_P4_RECOVERY_CHANNEL_REVIEW_2026-12-13.md). |
+| HOT synthetic pilot | [Actual Windows live correction](./PILOTODIN_P4_HOT_PILOT_01_LIVE_CORRECTION_2026-12-13.md): same job, one compile, zero rebuilds, unchanged binary; not native PilotODIN correction. |
+| Whole-kit and native binding | [Assembly adapter](./PILOTODIN_P4_ASSEMBLY_RECOVERY_ADAPTER_LOCAL_PROOF_2026-12-13.md), [native binding](./PILOTODIN_P4_NATIVE_RECOVERY_BINDING_LOCAL_PROOF_2026-12-13.md): 62/62 combined local tests, exact Git-bound synthetic proof; Windows real-kit cost/durability and correction remain unqualified by these receipts. |
+| Observer and candidate | [Affected fixtures](./PILOTODIN_P4_OBSERVER_FIXTURE_01_TERMINAL_2026-12-13.md), [WebView2 profile fixture](./PILOTODIN_P4_WEBVIEW_PROFILE_01_TERMINAL_2026-12-13.md), [candidate custody](./PILOTODIN_P4_NATIVE_CANDIDATE_CUSTODY_2026-12-13.md). No substitution for original visible native journey. |
+| Docker admission | [Initial integration refusal](./PILOTODIN_P4_NATIVE_INTEGRATION_01_TERMINAL_2026-12-13.md), [diagnostic](./PILOTODIN_P4_DOCKER_ADMISSION_DIAG_01_TERMINAL_2026-12-13.md), [provider provenance](./PILOTODIN_P4_DOCKER_PROVENANCE_ROUTE_DISPOSITION_2026-12-13.md), [bounded owner approval](./PILOTODIN_P4_DOCKER_SERVICE_RECOVERY_01_INTENT_2026-12-13.md), [service predicate refusal](./PILOTODIN_P4_DOCKER_SERVICE_RECOVERY_01_TERMINAL_2026-12-13.md), [parse refusal](./PILOTODIN_P4_DOCKER_SERVICE_RECOVERY_02_TERMINAL_2026-12-13.md), [independent PowerShell parser pass](./PILOTODIN_P4_RECOVERY_PARSER_01_TERMINAL_2026-12-13.md). |
+| Native integration | [Integration02 terminal receipt](./PILOTODIN_P4_NATIVE_INTEGRATION_02_TERMINAL_2026-12-13.md) proves actual managed Docker admission and affected controls, then second-step scope refusal before assembly; [integration03 intent](./PILOTODIN_P4_NATIVE_INTEGRATION_03_INTENT_2026-12-13.md) records distinct correction, not terminal evidence. Inspect live state and actual provider before continuing. |
+| WARM and COLD | [Design and historical frontend reuse](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission). Current compatible producer, sharing rights and fresh capacity required for persistent reuse; no private kit transfer. COLD rebuild only when justified. |
+| Historical failures and original scope | [Recovery13 terminal evidence](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#13-december-2026--native-recovery-13-terminal-profile-observer-failure); [scorecard](./PROJECT_STATUS_CURRENT.md#p4-engineering-scorecard), [fixed register](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md). No change to acceptance or prior unknown settlement. |
+
 
 ## Historical development and native evidence references
 
