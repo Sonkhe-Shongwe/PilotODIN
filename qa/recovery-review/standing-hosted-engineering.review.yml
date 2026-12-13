@@ -14,8 +14,8 @@ jobs:
     if: >-
       ${{ false && github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '886ac437c68c736433996df3367c190ed4da0ed2' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): corrected native recovery 13') && github.run_attempt == 1 }}
+          github.event.before == 'df1090ee0a907720055507e591fddad4509a38c9' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          startsWith(github.event.head_commit.message, 'ci(rapid): native integration 01 review only') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
@@ -49,7 +49,7 @@ jobs:
           Checkout-Exact $control $env:GITHUB_SHA
           $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.mode -cne 'uninstrumented-private-kit-compile' -or $request.schema -ne 1 -or $request.operation -cne 'P4-PDP-07-NATIVE-RECOVERY-13' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 90 -or $request.journey -cne 'UNINSTRUMENTED_IMPORT_QUALITY_V1_REOPEN'){throw 'REQUEST_SCOPE'}
+          if($request.mode -cne 'uninstrumented-private-kit-compile' -or $request.schema -ne 1 -or $request.operation -cne 'P4-RAPID-NATIVE-INTEGRATION-01-REVIEW' -or $request.before -cne $event.before -or $request.timeout_minutes -ne 90 -or $request.journey -cne 'UNINSTRUMENTED_IMPORT_QUALITY_V1_REOPEN'){throw 'REQUEST_SCOPE'}
           Checkout-Exact $candidate $request.candidate
           $tree=& $git -C $candidate rev-parse 'HEAD^{tree}'
           if($LASTEXITCODE -ne 0 -or $tree -cne $request.tree){throw 'CANDIDATE_TREE'}
@@ -115,7 +115,7 @@ jobs:
           Write-Output 'PDP_NATIVE_OBSERVER_PREFLIGHT_PASS'
           $stageTests=@(& (Join-Path $kit 'test_pdp_import_stages.ps1') -SmokePath (Join-Path $kit 'rapid_desktop_smoke.ps1'))
           $stageTests | Write-Output
-          if('PDP_IMPORT_AFFECTED_CONTROLS_PASS' -cnotin $stageTests){throw 'PDP_IMPORT_AFFECTED_CONTROLS_FAILED'}
+          if('PDP_IMPORT_AFFECTED_CONTROLS_PASS' -cnotin $stageTests -or 'PDP_IMPORT_ENDPOINT_ORDER_CONTROL_PASS' -cnotin $stageTests){throw 'PDP_IMPORT_AFFECTED_CONTROLS_FAILED'}
           $env:RAPID_CANDIDATE=$request.candidate
           $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
           Write-Output "RAPID_REQUEST_ADMITTED $($request.operation) candidate=$($request.candidate) tree=$tree"
@@ -138,6 +138,18 @@ jobs:
           if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'RECOVERY_NODE_SCOPE'}
           & $node -e "if(Number(process.versions.node.split('.')[0])<22)process.exit(1)"
           if($LASTEXITCODE -ne 0){throw 'RECOVERY_NODE_VERSION'}
+          $recoveryPins=@{'tools/rapid_native_checkpoint.py'='1b095594aad06141f524ed5466c9e8ec42c1bae9';'tools/rapid_assembly_checkpoint.py'='f024ba4129f04d6e7d04c9c88c3e12fe4b49407d';'tools/rapid_assembly_recovery.mjs'='77a31304d0284f933cc6df32f3c31812f28e5f51';'tools/rapid_recovery.mjs'='3ac3ffd369b4abeb1044c561225fcd2644d64c7c'}
+          foreach($p in $recoveryPins.Keys){
+            if((& $git -C $control hash-object --no-filters -- $p) -cne $recoveryPins[$p] -or $LASTEXITCODE -ne 0){throw 'RECOVERY_SOURCE_PIN'}
+            if($p.EndsWith('.py')){
+              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" (Join-Path $control $p)
+              if($LASTEXITCODE -ne 0){throw 'RECOVERY_PYTHON_SYNTAX'}
+            }else{
+              & $node --check (Join-Path $control $p)
+              if($LASTEXITCODE -ne 0){throw 'RECOVERY_NODE_SYNTAX'}
+            }
+          }
+          Write-Output 'RECOVERY_EXACT_ADAPTER_PINS_PASS 4/4'
           $env:RAPID_RECOVERY_CONTROL=$control
           $env:RAPID_RECOVERY_NODE=$node
           $env:RAPID_RECOVERY_GIT=$git
@@ -207,7 +219,7 @@ jobs:
                                   "-AuditPython",sys.executable,"-AuditScript",root/"qa/p4_production_kit/rapid_quality_audit.py"],seconds=900,native=True)
               for marker in ("RAPID_SMOKE_PDP_EXTERNAL_BASELINE_CAPTURED","RAPID_SMOKE_PDP_DIALOG_DISMISSED",
                              "RAPID_SMOKE_PDP_ANALYSE_ENABLED_OBSERVED","RAPID_SMOKE_PDP_ANALYSE_CLICK_RETURNED",
-                             "RAPID_SMOKE_PDP_IMPORT_PROFILE_OBSERVED","RAPID_SMOKE_PDP_NATIVE_IMPORT_ENDPOINTS_PASS",
+                             "RAPID_SMOKE_PDP_ACTIVE_PROJECT_FILENAME_OBSERVED","RAPID_SMOKE_PDP_NATIVE_IMPORT_ENDPOINTS_PASS","RAPID_SMOKE_PDP_IMPORT_PROFILE_OBSERVED",
                              "RAPID_SMOKE_PDP_QUALITY_CANCEL_PASS version=0","RAPID_SMOKE_PDP_QUALITY_APPROVAL_PASS version=1",
                              "RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session=first","RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session=reopen",
                              "RAPID_SMOKE_PDP_UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS"):
