@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-LIVE-OBSERVER-10",
-  "mode": "live-observer-only",
-  "before": "5915584609e8ec95b8a2492e0a14da936216f4df",
-  "candidate": "e920f1c8f11e3be947476e35df82540d408540b7",
-  "tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
-  "smoke_blob": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5",
+  "operation": "P4-PDP-06-QUALITY-RECEIPTS-11",
+  "mode": "quality-receipt-controls-only",
+  "before": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
+  "candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+  "tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
+  "pins": {
+    "qa/p4_production_kit/rapid_quality_audit.py": "b2cabebf1d268cbbe4873800d7a73eb79f40e3f1",
+    "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
+    "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
+  },
   "timeout_minutes": 5
 }

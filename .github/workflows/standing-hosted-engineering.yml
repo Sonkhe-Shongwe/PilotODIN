@@ -1,4 +1,4 @@
-name: PDP live owned observer 10
+name: PDP Quality approval receipt controls 11
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -12,24 +12,25 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '5915584609e8ec95b8a2492e0a14da936216f4df' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false &&
-          startsWith(github.event.head_commit.message, 'ci(pdp): live owned observer 10') && github.run_attempt == 1 }}
+          startsWith(github.event.head_commit.message, 'ci(pdp): quality receipt controls 11') && github.run_attempt == 1 }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - name: Actual owned synthetic process and retained handle controls
+      - name: Exact SQLite approval audit controls
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'HOST_SCOPE'}
           $git='C:\Program Files\Git\bin\git.exe'
-          if(!(Test-Path -LiteralPath $git -PathType Leaf)){throw 'GIT_MISSING'}
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
+          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or !(Test-Path -LiteralPath $python -PathType Leaf)){throw 'MANAGED_TOOLS'}
           $env:GIT_CONFIG_NOSYSTEM='1'
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
-          $root=Join-Path $env:RUNNER_TEMP 'rapid-live-observer-10'
+          $root=Join-Path $env:RUNNER_TEMP 'rapid-quality-receipt-11'
           if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
           New-Item -ItemType Directory -Path $root|Out-Null
           & $git -C $root init --quiet
@@ -37,85 +38,27 @@ jobs:
           & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse FETCH_HEAD) -cne $env:GITHUB_SHA){throw 'CONTROL_HEAD'}
           $req=(& $git -C $root show "FETCH_HEAD:qa/hosted-engineering/request.json")|ConvertFrom-Json
-          if($LASTEXITCODE -ne 0 -or $req.operation -cne 'P4-PDP-06-LIVE-OBSERVER-10' -or $req.mode -cne 'live-observer-only' -or $req.before -cne '5915584609e8ec95b8a2492e0a14da936216f4df' -or $req.candidate -cne 'e920f1c8f11e3be947476e35df82540d408540b7' -or $req.tree -cne '44b0db9ed555efc560ee573f7cd75f1b92365e8e' -or $req.smoke_blob -cne '26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5' -or $req.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
+          if($LASTEXITCODE -ne 0 -or $req.operation -cne 'P4-PDP-06-QUALITY-RECEIPTS-11' -or $req.mode -cne 'quality-receipt-controls-only' -or $req.before -cne 'f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9' -or $req.candidate -cne 'a8eecea2b37d259b72aa84b6d6daec3275491025' -or $req.tree -cne 'fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a' -or $req.timeout_minutes -ne 5){throw 'REQUEST_SCOPE'}
           & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $req.candidate
           if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse FETCH_HEAD) -cne $req.candidate -or (& $git -C $root rev-parse 'FETCH_HEAD^{tree}') -cne $req.tree){throw 'CANDIDATE_HEAD_TREE'}
-          $relative='qa/p4_production_kit/rapid_desktop_smoke.ps1'
-          if((& $git -C $root rev-parse "FETCH_HEAD:$relative") -cne $req.smoke_blob){throw 'SOURCE_PIN'}
-          $source=Join-Path $root 'observer.ps1'
-          $sourceLines=@(& $git -C $root show "FETCH_HEAD:$relative")
-          if($LASTEXITCODE -ne 0){throw 'SOURCE_READ'}
-          [IO.File]::WriteAllText($source,($sourceLines -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
-          if($LASTEXITCODE -ne 0 -or (& $git -C $root hash-object --no-filters $source) -cne $req.smoke_blob){throw 'SOURCE_BYTES'}
-          $tokens=$null;$errors=$null
-          $ast=[System.Management.Automation.Language.Parser]::ParseFile($source,[ref]$tokens,[ref]$errors)
-          if($errors.Count){throw 'SOURCE_PARSE'}
-          & $source -Exe 'unused' -Scratch 'unused' -InteropOnly
-          $observer=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Observe-Owned'},$true))
-          $failure=@($ast.FindAll({param($n) $n -is [System.Management.Automation.Language.IfStatementAst] -and $n.Extent.Text.StartsWith('if(!$passed){') -and $n.Extent.Text.Contains('RAPID_PDP_FAILURE_SETTLEMENT_OBSERVED')},$true))
-          if($observer.Count -ne 1 -or $failure.Count -ne 1){throw 'EXACT_OBSERVER_AST'}
-          . ([scriptblock]::Create($observer[0].Extent.Text))
-          $failureBlock=[scriptblock]::Create($failure[0].Extent.Text)
-          $Exe=(Get-Process -Id $PID).Path
-          if((Split-Path $Exe -Leaf) -ine 'pwsh.exe'){throw 'FIXTURE_HOST_EXE'}
-          $env:RAPID_FIXTURE_EXE=$Exe
-          $env:RAPID_FIXTURE_READY=Join-Path $root 'fixture-ready'
-          $env:RAPID_FIXTURE_RELEASE=Join-Path $root 'fixture-release'
-          $childCode=@'
-          $deadline=[datetime]::UtcNow.AddSeconds(35)
-          while(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE) -and [datetime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
-          if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE)){exit 11}
-          '@
-          $env:RAPID_FIXTURE_CHILD=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($childCode))
-          $parentCode=@'
-          $ErrorActionPreference='Stop'
-          $child=Start-Process -FilePath $env:RAPID_FIXTURE_EXE -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$env:RAPID_FIXTURE_CHILD) -NoNewWindow -PassThru
-          [IO.File]::WriteAllText($env:RAPID_FIXTURE_READY,[string]$child.Id)
-          if(!$child.WaitForExit(45000)){exit 12}
-          exit $child.ExitCode
-          '@
-          $parentEncoded=[Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($parentCode))
-          $baseline=@{};foreach($row in Get-CimInstance Win32_Process){$baseline[[int]$row.ProcessId]=$true}
-          $handles=@{};$app=$null;$childProcess=$null;$passed=$false
-          try{
-            $app=Start-Process -FilePath $Exe -ArgumentList @('-NoProfile','-NonInteractive','-EncodedCommand',$parentEncoded) -NoNewWindow -PassThru
-            $deadline=[datetime]::UtcNow.AddSeconds(15)
-            while(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_READY) -and !$app.HasExited -and [datetime]::UtcNow -lt $deadline){Start-Sleep -Milliseconds 100}
-            if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_READY) -or $app.HasExited){throw 'FIXTURE_READY'}
-            $childId=[int]([IO.File]::ReadAllText($env:RAPID_FIXTURE_READY))
-            if($childId -le 0 -or $baseline.ContainsKey($childId) -or $childId -eq $app.Id){throw 'FIXTURE_CHILD_ID'}
-            $childRow=Get-CimInstance Win32_Process -Filter ('ProcessId='+$childId)
-            if(!$childRow -or [int]$childRow.ParentProcessId -ne $app.Id -or $childRow.ExecutablePath -ine $Exe){throw 'FIXTURE_PARENT_LINK'}
-            $childProcess=Get-Process -Id $childId
-            $owned=Observe-Owned
-            if(!$owned.ContainsKey([int]$app.Id) -or !$owned.ContainsKey($childId) -or !$handles.ContainsKey([int]$app.Id) -or !$handles.ContainsKey($childId) -or $handles[[int]$app.Id].Settled() -or $handles[$childId].Settled()){throw 'LIVE_OWNED_DISCOVERY'}
-            Write-Output ('PDP_LIVE_CONTROL_PASS discovery handles='+$handles.Count)
-            $null=Observe-Owned
-            Write-Output 'PDP_LIVE_CONTROL_PASS retained-live-identity'
-            $baseline[[int]$app.Id]=$true
-            $reason='NONE'
-            try{$null=Observe-Owned}catch{$reason=$_.Exception.Message}finally{$baseline.Remove([int]$app.Id)}
-            if($reason -cne 'PDP_PROCESS_PREEXISTING'){throw ('BASELINE_REFUSAL '+$reason)}
-            Write-Output 'PDP_LIVE_CONTROL_PASS preexisting-refusal'
-            [IO.File]::WriteAllText($env:RAPID_FIXTURE_RELEASE,'release')
-            $failureOutput=@(& $failureBlock 6>&1)
-            $failureOutput|ForEach-Object {Write-Output ([string]$_)}
-            if(!$app.WaitForExit(10000) -or !$childProcess.WaitForExit(10000) -or $app.ExitCode -ne 0){throw 'FIXTURE_EXIT'}
-            if(@($handles.Values|Where-Object {!$_.Settled()}).Count){throw 'RETAINED_HANDLES_NOT_SETTLED'}
-            if(!($failureOutput -match 'RAPID_PDP_FAILURE_SETTLEMENT_OBSERVED knownHandles=\d+ unsettled=0 exactPathRemaining=\d+ completeDescendantSettlement=UNVERIFIED')){throw 'FAILURE_SETTLEMENT_RECEIPT'}
-            Write-Output 'PDP_LIVE_CONTROL_PASS failure-path-known-handles-settled'
-            $reason='NONE';try{$null=Observe-Owned}catch{$reason=$_.Exception.Message}
-            if($reason -cne 'PDP_DESKTOP_NOT_LIVE'){throw ('EXITED_REFUSAL '+$reason)}
-            Write-Output 'PDP_LIVE_CONTROL_PASS exited-root-refusal'
-            $passed=$true
-          }finally{
-            if(!(Test-Path -LiteralPath $env:RAPID_FIXTURE_RELEASE)){[IO.File]::WriteAllText($env:RAPID_FIXTURE_RELEASE,'release')}
-            if($app){$rootExit=$app.WaitForExit(50000);Write-Output ('PDP_LIVE_FIXTURE_ROOT_EXIT '+$rootExit)}
-            if($childProcess){$childExit=$childProcess.WaitForExit(50000);Write-Output ('PDP_LIVE_FIXTURE_CHILD_EXIT '+$childExit)}
-            if($handles.Count){$unsettled=@($handles.Values|Where-Object {!$_.Settled()}).Count;Write-Output ('PDP_LIVE_FIXTURE_FINAL_KNOWN_HANDLES_UNSETTLED '+$unsettled)}
-            foreach($handle in $handles.Values){$handle.Dispose()}
-            if($childProcess){$childProcess.Dispose()}
-            if($app){$app.Dispose()}
+          $expected=@{
+            'qa/p4_production_kit/rapid_quality_audit.py'='b2cabebf1d268cbbe4873800d7a73eb79f40e3f1'
+            'qa/p4_production_kit/test_quality_receipt_audit.py'='537cd9d50c94240a9694374c199d294bf86c1ed2'
+            'backend/quality_approvals.py'='ece056905087db04dc66d87d81a7940e65e57d71'
           }
-          if(!$passed -or !$rootExit -or !$childExit -or $unsettled -ne 0){throw 'FIXTURE_FINAL_SETTLEMENT'}
-          Write-Output 'PDP_LIVE_OBSERVER_CONTROLS_PASS 5/5; known synthetic root/child only; shared pwsh path inventory not exclusive; historical run08 and native app not verified'
+          if(@($req.pins.PSObject.Properties).Count -ne 3){throw 'PIN_COUNT'}
+          foreach($relative in $expected.Keys){
+            if($req.pins.PSObject.Properties[$relative].Value -cne $expected[$relative] -or (& $git -C $root rev-parse "FETCH_HEAD:$relative") -cne $expected[$relative]){throw 'SOURCE_PIN'}
+            if($relative.StartsWith('qa/')){
+              $source=Join-Path $root (Split-Path $relative -Leaf)
+              $sourceLines=@(& $git -C $root show "FETCH_HEAD:$relative")
+              if($LASTEXITCODE -ne 0){throw 'SOURCE_READ'}
+              [IO.File]::WriteAllText($source,($sourceLines -join "`n")+"`n",[Text.UTF8Encoding]::new($false))
+              if((& $git -C $root hash-object --no-filters $source) -cne $expected[$relative]){throw 'SOURCE_BYTES'}
+              & $python -I -B -c "import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_bytes(),str(p),'exec')" $source
+              if($LASTEXITCODE -ne 0){throw 'SOURCE_SYNTAX'}
+            }
+          }
+          Write-Output 'PDP_QUALITY_RECEIPT_SOURCE_PINS_PASS 3/3'
+          & $python -I -B -c "import runpy,sys; sys.path.insert(0,sys.argv[1]); runpy.run_path(sys.argv[1]+'/test_quality_receipt_audit.py',run_name='__main__')" $root
+          if($LASTEXITCODE -ne 0){throw 'QUALITY_RECEIPT_CONTROLS_FAILED'}
