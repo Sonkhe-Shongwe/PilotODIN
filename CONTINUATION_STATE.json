@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-QUALITY-RECEIPTS-11",
-    "parent_sha": "fa9507c45150e8560a62b0656cfca1a658287037",
-    "previous_snapshot_sha": "fa9507c45150e8560a62b0656cfca1a658287037",
-    "state": "RECONCILED",
-    "scope": "Material route review: canonical recovery RECONCILE_EVIDENCE and route PARK_BLOCKED_ROUTES; no independently feasible authorised route evidenced. Exact residual historical settlement recovery decision required; last terminal passing receipt preserved."
+    "operation_id": "P4-PDP-07-NATIVE-RECOVERY-12",
+    "parent_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
+    "previous_snapshot_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
+    "state": "PREPARED",
+    "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Run08 terminal FAILURE, zero artifacts; historical full descendant/scratch settlement UNKNOWN. Canonical diagnostic RECONCILE_EVIDENCE; no distinct dependency-feasible admitted route: PFC08 disconnected GUI route absent, owner-device and physical model scopes held. Ordinary standing authority does not waive this unresolved recovery prerequisite.",
-    "next_action_kind": "OWNER_DECISION",
-    "next_action": "Obtain explicit bounded recovery disposition, then if adopted review new isolated corrected native candidate and applicable route/plan, with complete current-run evidence and settlement. No replay, repeated passing fixtures or speculative QA expansion.",
+    "blocker": "Historical run08 settlement remains UNKNOWN by explicit owner-approved prospective disposition; fresh actual native evidence pending.",
+    "next_action_kind": "RECONCILE",
+    "next_action": "Issue exact owner-approved fresh corrected native recovery 12 and reconcile actual guard, import, receipt, protection, lifecycle and terminal evidence.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
-        "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
+        "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
+        "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "fa9507c45150e8560a62b0656cfca1a658287037",
+      "baseline_head": "16d169143ba23f7df02763cb571f05a830fb7c15",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Canonical recovery and route review found no admitted independent path; exact material owner recovery disposition identified. No new implementation or test, no credit.",
-      "next_outcome": "Explicit bounded historical settlement disposition, then exact admitted fresh native verification if feasible."
+      "reason": "Owner explicitly approved bounded recovery disposition; fresh corrected native route structurally selected and planned; actual guard/results pending, no earned points.",
+      "next_outcome": "Actual uninstrumented native import/Quality v1/reopen and scoped independent endpoint/receipt/lifecycle evidence."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3127,7 +3127,7 @@
       "html_verified": true
     },
     "recovery_decision": {
-      "status": "OWNER_DECISION_REQUIRED_NOT_GRANTED",
+      "status": "OWNER_APPROVED_ONE_FRESH_CORRECTED_VERIFICATION",
       "historical_run_id": 49059436082,
       "historical_job_id": 150907253249,
       "historical_activation_sha": "57f689c94473288140bb64ac715e1831879f60af",
@@ -3155,32 +3155,96 @@
           "blocker": "Physical offline 8 GiB and model scope not authorised/admitted."
         }
       ],
-      "no_new_grant": true
+      "no_new_grant": true,
+      "owner_reply": "I approve the bounded recovery disposition. Preserve the historical failure and unknown settlement, and proceed with a fresh corrected native verification under all existing safety and acceptance requirements.",
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+        "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
+        "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
+      },
+      "approved_operation": "P4-PDP-07-NATIVE-RECOVERY-12",
+      "approved_candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+      "approved_activation": "886ac437c68c736433996df3367c190ed4da0ed2",
+      "disposition": "Historical failure and unknown settlement preserved; one prospective fresh isolated native verification under current guards. No old host/activation reuse, no retrospective credit, no separate authority change."
     }
   },
   "operation": {
-    "id": "P4-PDP-06-QUALITY-RECEIPTS-11",
-    "state": "RECONCILED",
-    "starting_sha": "f8ca46de706f19bae6226cbdafddc8122202deaa",
+    "id": "P4-PDP-07-NATIVE-RECOVERY-12",
+    "state": "PREPARED",
+    "starting_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
     "source_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
     "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
-    "scope": "Independent fresh standard public Windows synthetic SQLite receipt audit integrity test, exact QA candidate only. Backend persists hash of exact payload UTF-8 and 48-hex proposal ID, review binding 64 hex; auditor now checks consistency and distinct IDs in both capture and complete audit. Eight unit controls, no app launch, actual owner DB, dependencies, model, full build, paid storage, upload, security change or new formal acceptance method. Historical run08 remains terminal failed; no artifacts, desktop exit observed, full descendant/scratch unknown, park original route, no replay. PFC08 offline route remains parked absent actual eligible disconnected Windows route.",
-    "expected_control_head": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
-    "prepared_activation_sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-    "prepared_control_tree": "1adc4ea9c324020862f05ef6f88626f63711a215",
+    "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone.",
+    "expected_control_head": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
+    "prepared_activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2",
+    "prepared_control_tree": "2b770ab8500aa51b2a7d5022ea78e74ac5d1b641",
     "control_pins": {
-      "workflow": "3c86e19279ccf2c32291d659c3fc263f255e2a3f",
-      "request": "602b4ef5e247026ced71a02f0e0d02bbbca5faf1"
+      "workflow": "9e725fd470d78e56f3170711540fcecaa5c62029",
+      "request": "fba0fffc9c577150a897e4497282a3700246e39b"
     },
     "recipe_pins": {
+      "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
+      "qa/p4_production_kit/assembly_controller.py": "9bcd295e46db151fac50209f7842962a049bbdbf",
+      "qa/p4_production_kit/assembly_frontend.py": "02de2bf3241a7706355d3bba96153d2c72ba31b8",
+      "qa/p4_production_kit/assembly_runtime.ps1": "7de0751797782fa2932a12bdb4e4b74341ae40d8",
+      "qa/hosted-engineering/pillow-corrected/assembly_engine.py": "81433c1572f8982a7af49c1321137543e1451aee",
+      "qa/p4_production_kit/assembly_handoff.py": "76a54b7d6fdc822400329fe54dc3d71a2924e0a9",
+      "qa/p4_production_kit/desktop_inputs.RECONCILED.json": "809f6bf74eb23a374d4ff3a685dcbb1f117ceab0",
+      "qa/hosted-engineering/pillow-corrected/diagnostic_runner.py": "a017882b26348c5546aa45d03b84ddfc3feebb97",
+      "qa/hosted-engineering/pillow-corrected/diagnostic_capture.py": "5db3969c5e3d14ffc9302d760d7fafa3f21dd00d",
+      "qa/hosted-engineering/pillow-corrected/cleanup_owned.py": "518ba8a02ee7f05da2f470c8cb2a21e4fd1ae4c8",
+      "qa/hosted-engineering/pillow-corrected/build.py": "74132571493b2b3d424e32f170921718c7d9b533",
+      "qa/p4_production_kit/engine_handoff.py": "574ab23b5fd4f5e04dc8472e56536539728fe742",
+      "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
+      "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
+      "qa/p4_production_kit/rapid_desktop_smoke.ps1": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5",
+      "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
+      "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
+      "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
+      "qa/hosted-engineering/pillow-corrected/openjpeg.diff": "1db1164e84eba072ba9e049502cf5c54dddf7fb0",
+      "qa/hosted-engineering/pillow-corrected/portfile.PROPOSED.cmake": "c605b74f17bc798baed8aa725d79df9c09b348f4",
+      "qa/p4_production_kit/publisher_integrity.RECONCILED.json": "0f18cc38d362bd8fd178a595d8b883ee5ae9dd12",
+      "qa/p4_production_kit/retained_publisher_inspection.py": "de85da6e965eb5ea37a7fc3d94c024a8ff15e168",
+      "qa/p4_production_kit/exact_windows_wheel_paths.py": "5f6d4b22556fe46b56a2c0c9debcf1b4f0cca459",
+      "qa/p4_production_kit/setuptools_distinfo_policy.py": "6e52f4084b2ffc39ca83372611dfa454d1563c77",
+      "qa/p4_production_kit/wheel_archive_inspector.py": "aa5ab610d711fb8f9bc1fce1020c4999e53f3571",
+      "qa/p4_production_kit/wheel_archive_inspector_v2.py": "9bf91fb983bd354f0b6db20dbb4eec32c447f369",
+      "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
+      "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
+      "qa/p4_production_kit/rapid_responsiveness.ps1": "d5a33f17a881b1aec641d481607f90bb67e661e2",
       "qa/p4_production_kit/rapid_quality_audit.py": "b2cabebf1d268cbbe4873800d7a73eb79f40e3f1",
-      "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
+      "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
+      "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737",
+      "qa/p4_production_kit/engine_openmp_selection.py": "3d8035facd8c54d3c08a2b54606b7bf3870e4af9",
+      "qa/p4_production_kit/test_openmp_handoff.py": "642a436f6228c8b1bc1acb6b59420dc3e9cdc000",
+      "qa/p4_production_kit/test_assembly_controller.py": "0b7dc19ea163bcc5c4965eca26e2b02b574071c5",
+      "qa/p4_production_kit/test_assembly_handoff.py": "c8d537caf8b43786c60e29fc9974fd99b0ce2f8a",
+      "qa/p4_production_kit/rapid_native_test_manifest.ps1": "0899fae10b47b7415b75e64509768caa7ab188f9",
+      "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2"
+    },
+    "source_pins": {
+      "backend/dataset_publication.py": "7e7b431af7f8d6e40e64c935bc44a9ecb95b997c",
+      "desktop/verify_packaged_engine.py": "dcf0304b0c23196861799023b8970a2023bd7c30",
+      "backend/analytics.py": "c59f9e104bedbe6283c6a2be92d4e34cf8ad01ea",
+      "tests/test_correlation_matrix.py": "26771ac507694ecdead3c8b8806314e48ce38357",
+      "backend/report_charts.py": "5b5ec3e4feea71f1d7cd9aaf3f1d265098daaef8",
+      "backend/reports.py": "98174675a718ea2c22d4ea853ab0cac9490baa20",
+      "frontend/src-tauri/src/dataset_file.rs": "2f43a6eb6660daee8e17dca5ae2ecc4c09faaef5",
+      "frontend/src-tauri/src/desktop_profile.rs": "31c5c6639ce69d5527d954d67f64acbc63c8fd1a",
+      "frontend/src-tauri/src/lib.rs": "bbe1ef2d603ef74cb597a2d5885ed6359ed7d115",
+      "frontend/src-tauri/src/publication_boundary.rs": "873f081e0622e8bdae08076134473e6c34fd9219",
+      "frontend/src-tauri/src/report_file.rs": "af597da443c51fe502a481fb842accd1ebcd012a",
+      "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
       "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
     },
+    "lock_pins": {
+      "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
+      "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
+    },
     "authority_ref": {
-      "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-      "blob_sha": "960c13e770b1569ee3f9e72a9e6e89b513f722d5",
-      "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
+      "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
     },
     "reconcile_before_retry": true,
     "no_replay": true,
@@ -3188,54 +3252,117 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "3 exact Git source pins, 2 Python syntax checks, 8 actual SQLite mock-receipt integrity controls, terminal provider result; no product acceptance or native historical settlement proof.",
-    "recovery": "No repeat of passing controls solely for reporting. Original run08 terminal failed, zero artifacts; preserve independent full descendant/scratch settlement unknown, no replay or old host access. Select only a distinct nonconflicting dependency-feasible actual native route with applicable disposition/authority; otherwise state exact material decision/blocker.",
+    "expected_evidence": "Exact fresh host/rights/lock/source and affected tests, actual uninstrumented import24x4, immutable external and managed pair, cancel v0 and approval v1 with receipt integrity, both normal close/reopen observed handles settled and exact-path absence, kit bytes unchanged; report scope and residuals. No formal credit absent all criteria.",
+    "recovery": "One approved fresh attempt only. Reconcile exact provider and actual first failure or scoped pass and settlement; preserve run08 historical UNKNOWN, no replay or old host access.",
     "prior_operation_archive": {
-      "commit": "f8ca46de706f19bae6226cbdafddc8122202deaa",
+      "commit": "16d169143ba23f7df02763cb571f05a830fb7c15",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "e7d34f09de230439f59b02c7c21c070f95e58366",
+      "blob_sha": "f9a54ebd2b2866a63cb33ae56c1a8fd9aa2a7d54",
       "json_pointer": "/operation"
     },
     "preflight": {
       "route": "SELECT_REVIEWED_ROUTE",
+      "plan_validator": "PASS",
       "state_validator": "PASS",
-      "scope": "independent synthetic SQLite QA controls only; no integration step",
-      "historical_settlement": "TERMINAL_FAILURE_ZERO_ARTIFACTS_UNKNOWN_FULL_SETTLEMENT_PARKED",
-      "other_workflow_manual_only": true,
-      "public_standard_windows": true
-    },
-    "activation_sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-    "provider_status": "completed",
-    "run_id": 49065519507,
-    "job_id": 150926800931,
-    "conclusion": "success",
-    "outcome": "SYNTHETIC_SQLITE_QUALITY_RECEIPT_INTEGRITY_8_OF_8_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
-      "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
-    },
-    "actual": {
-      "controls_passed": 8,
-      "controls_failed": 0,
-      "case_names": [
-        "test_bad_identity_refused",
-        "test_digest_mutation_refused",
-        "test_duplicate_identity_refused",
-        "test_malformed_binding_refused",
-        "test_missing_binding_refused",
-        "test_payload_mutation_refused",
-        "test_valid_distinct_cancelled_and_consumed",
-        "test_version_mismatch_refused"
-      ],
-      "source_pins_passed": 3,
-      "python_syntax_passed": 2,
-      "actual_synthetic_sqlite": true,
-      "full_endpoint_audit_executed": false,
-      "native_app_launched": false,
-      "full_build": false,
-      "settlement": "PROVIDER_TERMINAL_IN_MEMORY_SQLITE_TEST_CLEANUP; INDEPENDENT_HOST_SCRATCH_DESCENDANTS_NOT_MEASURED; RUN08_UNKNOWN_PARKED",
-      "formal_credit": 0
+      "pins_verified": 53,
+      "plan": {
+        "head": "16d169143ba23f7df02763cb571f05a830fb7c15",
+        "candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+        "recipe": "9e725fd470d78e56f3170711540fcecaa5c62029",
+        "operation_id": "P4-PDP-07-NATIVE-RECOVERY-12",
+        "r0": true,
+        "authority_reviewed": true,
+        "no_replay": true,
+        "steps": [
+          {
+            "id": "head",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "authority",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "source",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "lock",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "host",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "licence",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "image",
+            "kind": "guard",
+            "policy": "APPLICABLE"
+          },
+          {
+            "id": "rights",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "resource",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "affected-fixtures-and-native-interop",
+            "kind": "focused_test"
+          },
+          {
+            "id": "locked-inputs-and-private-assembly",
+            "kind": "acquire"
+          },
+          {
+            "id": "same-job-private-kit",
+            "kind": "build"
+          },
+          {
+            "id": "host_at_use",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "rights_at_use",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "resource_at_use",
+            "kind": "guard",
+            "policy": "RECHECK_AT_USE"
+          },
+          {
+            "id": "native-import-quality-v1-reopen",
+            "kind": "integrate"
+          },
+          {
+            "id": "independent-endpoint-receipt-and-observed-settlement",
+            "kind": "verify"
+          },
+          {
+            "id": "terminal-provider-and-evidence-reconciliation",
+            "kind": "reconcile"
+          }
+        ]
+      },
+      "old_settlement": "UNKNOWN_PRESERVED_OWNER_DISPOSITION",
+      "public_standard_windows": true,
+      "other_workflow_manual_only": true
     }
   },
   "authority": {
@@ -3459,7 +3586,7 @@
       "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5916,6 +6043,12 @@
         "tree": "1adc4ea9c324020862f05ef6f88626f63711a215",
         "parent": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
         "scope": "Prepared independent Quality receipt audit 11, synthetic SQLite only, no native or acceptance credit."
+      },
+      {
+        "sha": "886ac437c68c736433996df3367c190ed4da0ed2",
+        "tree": "2b770ab8500aa51b2a7d5022ea78e74ac5d1b641",
+        "parent": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
+        "scope": "Owner-approved exact fresh corrected native verification 12 control; one prospective activation only; no old host replay, promotion or retrospective credit."
       }
     ]
   },
@@ -5998,8 +6131,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
-        "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
+        "blob_sha": "98455da879a592b4baa70ae84ddf32e989cce32b",
+        "anchor": "13-december-2026--owner-approved-bounded-native-recovery-12"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
