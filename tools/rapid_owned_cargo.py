@@ -96,6 +96,27 @@ def build_scratch_stamp(target, exclusive_check=None):
     return {'entries':len(rows),'bytes':total,'metadataSha256':hashlib.sha256(json.dumps(sorted(rows),separators=(',',':')).encode()).hexdigest()}
 
 
+def child_exited(job, child, handle, wait):
+    """Accept only a positively signaled retained handle and two absent samples."""
+    return (wait(handle,0)==0 and child not in job.snapshot()[2]
+            and wait(handle,0)==0 and child not in job.snapshot()[2])
+
+
+def observe_child_identity(job, child, handle, wait, read, known=None):
+    # A completed short-lived child may lose its image before the read. It
+    # remains a retained handle, never an eligible unknown termination target.
+    if child_exited(job,child,handle,wait):
+        return known
+    try:
+        observed=read(handle)
+    except RuntimeError as exc:
+        if str(exc)=='COMPILER_PROCESS_IMAGE' and child_exited(job,child,handle,wait):
+            return known
+        raise
+    require(observed[0]==child and (known is None or observed==known),'CARGO_CHILD_DRIFT')
+    return observed
+
+
 def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
     """Only two reviewed commands from the admitted candidate; no general kill."""
     import ctypes as C
@@ -183,7 +204,11 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
                 if child==pid:continue
                 if child in witnesses:
                     h,ident=witnesses[child]
-                    require(win.WaitForSingleObject(h,0)==WAIT and identity.read(h)==ident,'CARGO_CHILD_DRIFT')
+                    if ident is None or win.WaitForSingleObject(h,0)==0:
+                        require(child_exited(job,child,h,win.WaitForSingleObject),'CARGO_CHILD_DRIFT')
+                    else:
+                        require(win.WaitForSingleObject(h,0)==WAIT,'CARGO_CHILD_DRIFT')
+                        observe_child_identity(job,child,h,win.WaitForSingleObject,identity.read,ident)
                     continue
                 try:h=win.OpenProcess(ACCESS,False,child)
                 except OSError:
@@ -192,15 +217,17 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
                     require(child not in job.snapshot()[2],'CARGO_CHILD_OPEN')
                     continue
                 try:
-                    require(job.contains(h),'CARGO_CHILD_MEMBERSHIP'); ident=identity.read(h)
-                    require(ident[0]==child and ident[1]>=root_id[1],'CARGO_CHILD_BIRTH'); witnesses[child]=(h,ident)
+                    require(job.contains(h),'CARGO_CHILD_MEMBERSHIP')
+                    ident=observe_child_identity(job,child,h,win.WaitForSingleObject,identity.read)
+                    require(ident is None or ident[1]>=root_id[1],'CARGO_CHILD_BIRTH')
+                    witnesses[child]=(h,ident)
                 except BaseException:win.CloseHandle(h);raise
             if win.WaitForSingleObject(ph,0)==0:
                 root_exit=win.GetExitCodeProcess(ph);require(root_exit==0,'CARGO_ROOT_NONZERO')
                 if active==0 and job.observed_drained([x[0] for x in witnesses.values()],1):drain=True;break
                 if active==1 and ids[0] in witnesses:
                     child=ids[0]; h,ident=witnesses[child]
-                    if ident[2]!=os.path.normcase(str(helper)) or any(win.WaitForSingleObject(x[0],0)!=0 for k,x in witnesses.items() if k!=child):grace=None;time.sleep(.05);continue
+                    if ident is None or ident[2]!=os.path.normcase(str(helper)) or any(win.WaitForSingleObject(x[0],0)!=0 for k,x in witnesses.items() if k!=child):grace=None;time.sleep(.05);continue
                     if grace is None or grace[0]!=(total,child):grace=((total,child),time.monotonic());time.sleep(.05);continue
                     if time.monotonic()-grace[1]<5:time.sleep(.05);continue
                     pre=proof()
