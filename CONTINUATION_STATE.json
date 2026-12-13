@@ -5,11 +5,11 @@
     "branch": "feature/live-dev-workspace-20261023"
   },
   "checkpoint": {
-    "operation_id": "P4-PDP-06-LIVE-OBSERVER-10",
-    "parent_sha": "52c72a89441c628c5c277348c6b8d50480769371",
-    "previous_snapshot_sha": "52c72a89441c628c5c277348c6b8d50480769371",
-    "state": "RECONCILED",
-    "scope": "Live observer 10 terminal PASS 5/5, actual synthetic root/child and two known handles settled; full historical/native settlement unknown preserved."
+    "operation_id": "P4-PDP-06-QUALITY-RECEIPTS-11",
+    "parent_sha": "f8ca46de706f19bae6226cbdafddc8122202deaa",
+    "previous_snapshot_sha": "f8ca46de706f19bae6226cbdafddc8122202deaa",
+    "state": "PREPARED",
+    "scope": "Independent fresh standard public Windows synthetic SQLite receipt audit integrity test, exact QA candidate only. Backend persists hash of exact payload UTF-8 and 48-hex proposal ID, review binding 64 hex; auditor now checks consistency and distinct IDs in both capture and complete audit. Eight unit controls, no app launch, actual owner DB, dependencies, model, full build, paid storage, upload, security change or new formal acceptance method. Historical run08 remains terminal failed; no artifacts, desktop exit observed, full descendant/scratch unknown, park original route, no replay. PFC08 offline route remains parked absent actual eligible disconnected Windows route."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "BLOCKED",
+    "status": "PREPARED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Observer 12 synthetic and 5 live owned synthetic controls pass; actual prior native run08 full descendant/scratch settlement and offending identity unknown. Full native app protection journey not verified.",
+    "blocker": "Run08 terminal failed, no retained artifacts; exact process/field and full historical settlement unknowable from retained evidence. Original native route parked. No admitted distinct PFC08 disconnected route.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile run08 unresolved settlement through actual retained evidence and governing AGME recovery disposition; select highest-value independently feasible existing P4 requirement route. No old host access, blind replay or repeated observer tests.",
+    "next_action": "Issue independent Quality receipt integrity controls 11 and reconcile actual results.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "52c72a89441c628c5c277348c6b8d50480769371",
+      "baseline_head": "f8ca46de706f19bae6226cbdafddc8122202deaa",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Five live synthetic observer controls passed with both known handles settled, but native run08 settlement remains unresolved; no acceptance credit or reliable estimate.",
-      "next_outcome": "Evidence-supported historical settlement disposition or independently feasible existing P4 prerequisite; only then admitted native journey."
+      "reason": "Original native failure historical evidence exhausted (no artifacts); separate concrete audit consistency gap found and corrected in detached QA candidate; tests pending. No official credit.",
+      "next_outcome": "Actual independent eight receipt integrity controls; preserve native route hold."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3128,21 +3128,23 @@
     }
   },
   "operation": {
-    "id": "P4-PDP-06-LIVE-OBSERVER-10",
-    "state": "RECONCILED",
-    "starting_sha": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
-    "source_sha": "e920f1c8f11e3be947476e35df82540d408540b7",
-    "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
-    "scope": "Fresh public standard Windows bounded owned synthetic parent/child pwsh process controls, exact corrected observer and failure receipt AST, real CIM, native retained handles, cooperative exit, baseline and exited-root refusals. No PilotODIN app, model, dependency acquisition, full build, owner data/device, cache, paid resources, OS/security change or artifact upload. Historical native run08 settlement UNKNOWN preserved; native retry blocked.",
-    "expected_control_head": "5915584609e8ec95b8a2492e0a14da936216f4df",
-    "prepared_activation_sha": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
-    "prepared_control_tree": "62f0ba8ab8efed87a76d16ac590f38f30ee97e9f",
+    "id": "P4-PDP-06-QUALITY-RECEIPTS-11",
+    "state": "PREPARED",
+    "starting_sha": "f8ca46de706f19bae6226cbdafddc8122202deaa",
+    "source_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+    "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
+    "scope": "Independent fresh standard public Windows synthetic SQLite receipt audit integrity test, exact QA candidate only. Backend persists hash of exact payload UTF-8 and 48-hex proposal ID, review binding 64 hex; auditor now checks consistency and distinct IDs in both capture and complete audit. Eight unit controls, no app launch, actual owner DB, dependencies, model, full build, paid storage, upload, security change or new formal acceptance method. Historical run08 remains terminal failed; no artifacts, desktop exit observed, full descendant/scratch unknown, park original route, no replay. PFC08 offline route remains parked absent actual eligible disconnected Windows route.",
+    "expected_control_head": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
+    "prepared_activation_sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
+    "prepared_control_tree": "1adc4ea9c324020862f05ef6f88626f63711a215",
     "control_pins": {
-      "workflow": "f33fb2bffad56c6b1a3dfcd304de27cf621fee19",
-      "request": "3d53b2a4553ee540f7f83b3301781956caa68932"
+      "workflow": "3c86e19279ccf2c32291d659c3fc263f255e2a3f",
+      "request": "602b4ef5e247026ced71a02f0e0d02bbbca5faf1"
     },
     "recipe_pins": {
-      "qa/p4_production_kit/rapid_desktop_smoke.ps1": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5"
+      "qa/p4_production_kit/rapid_quality_audit.py": "b2cabebf1d268cbbe4873800d7a73eb79f40e3f1",
+      "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
+      "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
     },
     "authority_ref": {
       "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
@@ -3155,55 +3157,21 @@
       ".github/workflows/standing-hosted-engineering.yml",
       "qa/hosted-engineering/request.json"
     ],
-    "expected_evidence": "Exact source and AST extraction; actual owned root/child CIM and native retained identity, preexisting and exited-root refusal, exact failure block zero known unsettled handles; fixture root/child exit and provider result. Shared pwsh path count not exclusive, no historical or full descendant credit.",
-    "recovery": "No repeat of passed fixtures solely for reporting. Reconcile historical run08 settlement using available evidence and applicable recovery disposition; do not infer old host settlement from fresh fixture. Native retry only after admitted route; independent material prerequisite if feasible.",
+    "expected_evidence": "3 exact Git source pins, 2 Python syntax checks, 8 actual SQLite mock-receipt integrity controls, terminal provider result; no product acceptance or native historical settlement proof.",
+    "recovery": "Reconcile exact terminal result; stop on failed guard. Park original native run08 due no retained artifacts/full settlement evidence; no old host access or replay. New independent QA receipt scope only. Preserve unknown original incident/settlement.",
     "prior_operation_archive": {
-      "commit": "f46e0feedd94471924cb101cb5dcc8952b4045c0",
+      "commit": "f8ca46de706f19bae6226cbdafddc8122202deaa",
       "path": "CONTINUATION_STATE.json",
-      "blob_sha": "015bca37c43fa0d544b80c9383ede7fac1c8309b",
+      "blob_sha": "e7d34f09de230439f59b02c7c21c070f95e58366",
       "json_pointer": "/operation"
     },
     "preflight": {
       "route": "SELECT_REVIEWED_ROUTE",
       "state_validator": "PASS",
-      "scope": "independent bounded synthetic actual Windows process controls, no expensive integration step",
-      "historical_settlement": "UNKNOWN_PRESERVED",
+      "scope": "independent synthetic SQLite QA controls only; no integration step",
+      "historical_settlement": "TERMINAL_FAILURE_ZERO_ARTIFACTS_UNKNOWN_FULL_SETTLEMENT_PARKED",
       "other_workflow_manual_only": true,
       "public_standard_windows": true
-    },
-    "activation_sha": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
-    "provider_status": "completed",
-    "run_id": 49064826838,
-    "job_id": 150924561612,
-    "conclusion": "success",
-    "outcome": "LIVE_SYNTHETIC_OBSERVER_5_OF_5_PASS",
-    "receipt": {
-      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-      "blob_sha": "2911b7e91c460c2fa40f3ae50e8d83a6e2558bd8",
-      "anchor": "13-december-2026--pdp-06-live-observer-10-owned-process-pass"
-    },
-    "actual": {
-      "live_controls_passed": 5,
-      "live_controls_failed": 0,
-      "case_names": [
-        "discovery handles=2",
-        "retained-live-identity",
-        "preexisting-refusal",
-        "failure-path-known-handles-settled",
-        "exited-root-refusal"
-      ],
-      "interop_compile": "PASS",
-      "actual_live_cim": true,
-      "known_handles": 2,
-      "known_handles_unsettled": 0,
-      "fixture_root_exit": true,
-      "fixture_child_exit": true,
-      "shared_exact_path_remaining": 1,
-      "actual_failure_settlement_branch": true,
-      "native_app_launched": false,
-      "full_build": false,
-      "settlement": "OWNED_SYNTHETIC_ROOT_CHILD_AND_KNOWN_HANDLES_SETTLED; FULL_DESCENDANT_SCRATCH_NOT_ESTABLISHED; RUN08_UNKNOWN_PRESERVED",
-      "formal_credit": 0
     }
   },
   "authority": {
@@ -3423,11 +3391,11 @@
         "anchor": "11-december-2026--owner-full-p4-engineering-autonomy"
       },
       "active_phase": "P4",
-      "candidate_sha": "e920f1c8f11e3be947476e35df82540d408540b7",
-      "candidate_tree": "44b0db9ed555efc560ee573f7cd75f1b92365e8e",
+      "candidate_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+      "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
-      "activation": "RECONCILED",
+      "activation": "PREPARED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5856,6 +5824,23 @@
         "tree": "62f0ba8ab8efed87a76d16ac590f38f30ee97e9f",
         "parent": "5915584609e8ec95b8a2492e0a14da936216f4df",
         "scope": "Prepared focused live observer 10, owned synthetic process only; not native product or formal acceptance."
+      },
+      {
+        "sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+        "tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
+        "parent": "e920f1c8f11e3be947476e35df82540d408540b7",
+        "scope": "QA-only receipt digest/identity and review-binding consistency controls, 2 paths, no product changes or new acceptance method.",
+        "pins": {
+          "qa/p4_production_kit/rapid_quality_audit.py": "b2cabebf1d268cbbe4873800d7a73eb79f40e3f1",
+          "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
+          "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
+        }
+      },
+      {
+        "sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
+        "tree": "1adc4ea9c324020862f05ef6f88626f63711a215",
+        "parent": "f3b439cb62befb5a63417c81b7f74cbbc6fb2bd9",
+        "scope": "Prepared independent Quality receipt audit 11, synthetic SQLite only, no native or acceptance credit."
       }
     ]
   },
