@@ -1,4 +1,4 @@
-name: RAPID independent native settlement witness
+name: RAPID post-close HOT correction 01
 on:
   push:
     branches:
@@ -10,59 +10,56 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  native-job-journal:
+  recovery-regression:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '0714eb2fec5769c6187b176c4f30fcc4cb0546f4' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '067b3c717875e6843873c3b25189730128f928f5' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify independent native settlement witness' }}
-    runs-on: windows-2022
+          github.event.head_commit.message == 'ci(rapid): verify post-close HOT correction and selective resume' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Verify actual Windows settlement and journal controls
-        shell: pwsh
+      - name: Verify exact recovery sources and run affected regressions
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN'){throw 'HOST_SCOPE'}
-          $env:GIT_CONFIG_NOSYSTEM='1'
-          $env:GIT_CONFIG_GLOBAL='NUL'
-          $env:GIT_TERMINAL_PROMPT='0'
-          $env:GIT_LFS_SKIP_SMUDGE='1'
-          $env:PYTHONDONTWRITEBYTECODE='1'
-          $git=Join-Path $env:ProgramFiles 'Git\cmd\git.exe'
-          $gitItem=Get-Item -LiteralPath $git
-          if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
-          & $git --version
-          $python=(Get-Command python.exe -CommandType Application).Source
-          & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-POST-CLOSE-SETTLEMENT-01-source'
-          if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
-          New-Item -ItemType Directory -Path $root | Out-Null
-          & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git b85adda62ceaf4c189d2a04d585f9c9adb30562a
-          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'b85adda62ceaf4c189d2a04d585f9c9adb30562a'){throw 'SOURCE_HEAD'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne 'b5f290d2664286a8b0af23f1a60b3e9d7e05ff05'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'ba576c478724661550f4db7d8ee2f011b9336472'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '0592880c69ff6e66d74a92bfc3aa6f8f4f6c5273'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '0afb35e12fabfb5297676149f3def0793fd01c5f'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne 'a1c4a7c69446fd82dfe03c19aafaf9111015805d'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_settlement_journal.mjs) -cne '098963a81f4973db31fe73f61eec58ef76e2818d'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_job_journal.py) -cne '984eae5598b398c9a1d42d5559ae281f5b5598e0'){throw 'SOURCE_PIN'}
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_NATIVE_SETTLEMENT_SOURCE_PINS_PASS count=11'
-          $node=(Get-Command node.exe -CommandType Application).Source
-          & $node --test (Join-Path $root 'tools/test_rapid_native_settlement_journal.mjs')
-          Push-Location (Join-Path $root 'tools')
-          try {
-            & $python -B -m unittest -v test_rapid_native_settlement
-            & $python -I -B (Join-Path $root 'tools/test_rapid_native_job_journal.py')
-          } finally { Pop-Location }
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_NATIVE_SETTLEMENT_TERMINAL_PASS productBuild=false formalCredit=0'
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REPOSITORY" = Sonkhe-Shongwe/PilotODIN
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1 PYTHONDONTWRITEBYTECODE=1
+          unset NODE_OPTIONS NODE_PATH PYTHONPATH PYTHONHOME
+          command -v git node python3 cc
+          node --version
+          python3 --version
+          cc --version | head -n 1
+          python3 -c 'import sys,hashlib; assert sys.version_info >= (3,11) and hasattr(hashlib,"file_digest")'
+          root="$RUNNER_TEMP/P4-RAPID-NATIVE-HOT-POST-CLOSE-01-source"
+          test ! -e "$root"
+          mkdir "$root"
+          git -C "$root" init --quiet
+          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git dc52163a3eccebc54831d65939de1f61ec174a5c
+          git -C "$root" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$root" rev-parse HEAD)" = dc52163a3eccebc54831d65939de1f61ec174a5c
+          cd "$root"
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_recovery.mjs)" = 39915fd51483965c542d8202fb0d85a6431677f8
+          test "$(git hash-object --no-filters -- tools/rapid_assembly_checkpoint.py)" = 8e649f99d38704402c37f9686d2b062c93baa811
+          test "$(git hash-object --no-filters -- tools/rapid_native_checkpoint.py)" = c66ab213d4742f4e430f1fcc28eafb9c66274a45
+          test "$(git hash-object --no-filters -- tools/test_rapid_observed_journal.py)" = 51c2e7e8d231ae549d6b941dda3b61da79fe9421
+          test "$(git hash-object --no-filters -- tools/rapid_recovery.mjs)" = 4ab0528ded37d8055729a48ff0db2ed932584375
+          test "$(git hash-object --no-filters -- tools/rapid_component_capture.py)" = a44e6a7414867268981a6aa5fb1d748d05cd6861
+          test "$(git hash-object --no-filters -- tools/rapid_component_inputs.py)" = 8263ee88ab224e644890d7f477a387fc8276674f
+          test "$(git hash-object --no-filters -- tools/rapid_native_settlement.py)" = b5f290d2664286a8b0af23f1a60b3e9d7e05ff05
+          test "$(git hash-object --no-filters -- tools/test_rapid_assembly_checkpoint.py)" = a002c5271442b28f485cd08b1d9d4293a9e1c50d
+          test "$(git hash-object --no-filters -- tools/test_rapid_component_inputs.py)" = b940e6cfb0f74ea312e0bab022309fc3634b3ddd
+          test "$(git hash-object --no-filters -- tools/test_rapid_native_settlement_journal.mjs)" = 098963a81f4973db31fe73f61eec58ef76e2818d
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo RAPID_NATIVE_HOT_SOURCE_PINS_PASS count=11
+          node --check tools/rapid_assembly_recovery.mjs
+          node --test tools/test_rapid_native_settlement_journal.mjs
+          cd tools
+          python3 -B -m unittest -v test_rapid_assembly_checkpoint test_rapid_observed_journal
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo RAPID_NATIVE_HOT_BINDING_TERMINAL_PASS productBuild=false formalCredit=0
