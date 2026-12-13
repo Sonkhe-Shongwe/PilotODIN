@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-07-NATIVE-RECOVERY-12",
-    "parent_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
-    "previous_snapshot_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
-    "state": "PREPARED",
-    "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone."
+    "parent_sha": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
+    "previous_snapshot_sha": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
+    "state": "ISSUED",
+    "scope": "Owner-approved corrected native recovery 12 issued on fresh public Windows scope, exact provider run bound; historical run08 failure and unknown settlement preserved."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "PREPARED",
+    "status": "VERIFYING",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
     "blocker": "Historical run08 settlement remains UNKNOWN by explicit owner-approved prospective disposition; fresh actual native evidence pending.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Issue exact owner-approved fresh corrected native recovery 12 and reconcile actual guard, import, receipt, protection, lifecycle and terminal evidence.",
+    "next_action": "Reconcile exact owner-approved native recovery 12 run 49078096831, inspect first failure or actual native endpoints/receipt/lifecycle and current-run settlement; no replay or further activation before reconciliation.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "16d169143ba23f7df02763cb571f05a830fb7c15",
+      "baseline_head": "d7fc4bc58a2607012c0c022dd2cf2cf8107b5538",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,7 +2918,7 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Owner explicitly approved bounded recovery disposition; fresh corrected native route structurally selected and planned; actual guard/results pending, no earned points.",
+      "reason": "Owner-approved fresh corrected native route activated; exact run pending, no earned credit. Historical failure and unknown full settlement preserved.",
       "next_outcome": "Actual uninstrumented native import/Quality v1/reopen and scoped independent endpoint/receipt/lifecycle evidence."
     },
     "personal_use_scope": {
@@ -3127,7 +3127,7 @@
       "html_verified": true
     },
     "recovery_decision": {
-      "status": "OWNER_APPROVED_ONE_FRESH_CORRECTED_VERIFICATION",
+      "status": "OWNER_APPROVED_ONE_FRESH_VERIFICATION_ISSUED_NO_REPLAY",
       "historical_run_id": 49059436082,
       "historical_job_id": 150907253249,
       "historical_activation_sha": "57f689c94473288140bb64ac715e1831879f60af",
@@ -3165,12 +3165,14 @@
       "approved_operation": "P4-PDP-07-NATIVE-RECOVERY-12",
       "approved_candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
       "approved_activation": "886ac437c68c736433996df3367c190ed4da0ed2",
-      "disposition": "Historical failure and unknown settlement preserved; one prospective fresh isolated native verification under current guards. No old host/activation reuse, no retrospective credit, no separate authority change."
+      "disposition": "Historical failure and unknown settlement preserved; one prospective fresh isolated native verification under current guards. No old host/activation reuse, no retrospective credit, no separate authority change.",
+      "run_id": 49078096831,
+      "activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2"
     }
   },
   "operation": {
     "id": "P4-PDP-07-NATIVE-RECOVERY-12",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "16d169143ba23f7df02763cb571f05a830fb7c15",
     "source_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
     "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
@@ -3363,7 +3365,11 @@
       "old_settlement": "UNKNOWN_PRESERVED_OWNER_DISPOSITION",
       "public_standard_windows": true,
       "other_workflow_manual_only": true
-    }
+    },
+    "activation_sha": "886ac437c68c736433996df3367c190ed4da0ed2",
+    "provider_status": "in_progress",
+    "run_id": 49078096831,
+    "job_id": 150966661441
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3585,8 +3591,8 @@
       "candidate_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
       "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-      "activation": "PREPARED",
+      "control_head": "886ac437c68c736433996df3367c190ed4da0ed2",
+      "activation": "ISSUED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3652,7 +3658,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49078096831,
+      "sha": "886ac437c68c736433996df3367c190ed4da0ed2",
+      "status": "IN_PROGRESS",
+      "scope": "One owner-approved fresh corrected uninstrumented native import/Quality v1/reopen journey on disposable Windows. Exact production profile, unchanged rights/host/lock guards, observed owned settlement. Historical run08 remains failed with full settlement UNKNOWN. No old activation/host reuse, inference, owner-device, installer, public distribution, promotion or formal credit by execution alone."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
