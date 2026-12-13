@@ -1,4 +1,4 @@
-name: RAPID native job journal binding
+name: RAPID native candidate inputs 01
 on:
   push:
     branches:
@@ -10,17 +10,17 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  native-job-journal:
+  candidate-inputs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'cd90362aaf094015b01dc1c0d5e8287f034bc8b4' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '43f988a4df33c791f663222e73db63445a43f497' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify native job journal binding' }}
+          github.event.head_commit.message == 'ci(rapid): qualify native candidate and common inputs' }}
     runs-on: windows-2022
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Exercise five actual Windows command journal cases
+      - name: Verify exact native candidate and common toolchain inputs
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -35,25 +35,75 @@ jobs:
           $gitItem=Get-Item -LiteralPath $git
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           & $git --version
-          $python=(Get-Command python.exe -CommandType Application).Source
+          $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-JOB-JOURNAL-01-source'
-          if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
-          New-Item -ItemType Directory -Path $root | Out-Null
-          & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git bbb7b60d9e7be95faa4784176d37627319e6321a
-          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'bbb7b60d9e7be95faa4784176d37627319e6321a'){throw 'SOURCE_HEAD'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '152f989f6ae218d40d00fc05c2fdcc281e528d80'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '574fb3fb6e92a1ca79af22478d9abf6872ecee53'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '8ab43552cbda05add4e9627d66db2925cedd48c4'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_native_job_journal.py) -cne '984eae5598b398c9a1d42d5559ae281f5b5598e0'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_NATIVE_JOB_SOURCE_PINS_PASS count=7'
-          & $python -I -B (Join-Path $root 'tools/test_rapid_native_job_journal.py')
-          if($LASTEXITCODE -ne 0){throw 'NATIVE_JOB_JOURNAL_FAILED'}
-          if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_NATIVE_JOB_JOURNAL_TERMINAL_PASS cases=5 productBuild=false formalCredit=0'
+          function Checkout-Exact([string]$Root,[string]$Sha,[string]$Tree) {
+            if(Test-Path -LiteralPath $Root){throw 'OWNED_SCRATCH'}
+            New-Item -ItemType Directory -Path $Root | Out-Null
+            & $git -C $Root init --quiet
+            & $git -C $Root config --local core.autocrlf false
+            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $Sha
+            & $git -C $Root checkout --quiet --detach FETCH_HEAD
+            if((& $git -C $Root rev-parse HEAD) -cne $Sha -or (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree){throw 'CHECKOUT_IDENTITY'}
+            if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
+          }
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-CANDIDATE-INPUTS-01-source'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-CANDIDATE-INPUTS-01-candidate'
+          Checkout-Exact $source '61c551c492b3c3990ce8c6341e96268dc4aaa832' '8de782ff1709e4a1ce366e4b1f1937b45ebd0129'
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '574fb3fb6e92a1ca79af22478d9abf6872ecee53'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '152f989f6ae218d40d00fc05c2fdcc281e528d80'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/native-integration-01.request.review.json) -cne '37983ef69978c329bdc83c523a1bb3e54ff2139b'){throw 'CONTROL_PIN'}
+          Checkout-Exact $candidate '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' '22a28e3e265643d15a9e6f54a79eac9e6ca20105'
+          $request=Get-Content -LiteralPath (Join-Path $source 'qa/recovery-review/native-integration-01.request.review.json') -Raw | ConvertFrom-Json
+          if($request.candidate -cne '38fbbf51bda90dbe63ddb1171c6535a1c89d67fa' -or $request.tree -cne '22a28e3e265643d15a9e6f54a79eac9e6ca20105'){throw 'REQUEST_IDENTITY'}
+          $count=0
+          foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
+            foreach($item in $group.PSObject.Properties){
+              if($item.Name -cnotmatch '^[A-Za-z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
+              if((& $git -C $candidate hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CANDIDATE_PIN'}
+              $count++
+            }
+          }
+          if($count -ne 54){throw 'PIN_COUNT'}
+          Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=22a28e3e265643d15a9e6f54a79eac9e6ca20105'
+          $code=@'
+          import hashlib,json,os,platform,shutil,sys
+          from pathlib import Path
+          source,candidate,runner=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
+          sys.path.insert(0,str(source/'tools'))
+          from rapid_component_inputs import git_inventory,source_identities,bind_observed_inputs,CONTROLLER
+          from rapid_native_checkpoint import file_digest
+          req=json.loads((source/'qa/recovery-review/native-integration-01.request.review.json').read_text(encoding='utf-8'))
+          sys.path.insert(0,str(candidate/'qa/p4_production_kit'))
+          from rapid_windows_binding import Binding,GIT,BASELINE
+          assert BASELINE=='88d5f01c278aac7267b8e5b4e8b918787c7c9cbe' and sys.version_info[:3]==(3,11,9)
+          assert not any(k.startswith('WEBVIEW2_') or k in ('PILOTODIN_HOME','TAURI_CONFIG') for k in os.environ)
+          assert shutil.disk_usage(runner).free>=10*1024**3
+          assert all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA'))
+          b=Binding(candidate,runner,uninstrumented_kit=True)
+          assert not b.work.exists()
+          b.work.mkdir()
+          # Existing managed-toolchain/projection routine only, no preflight downloads.
+          b.admit_toolchain()
+          baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
+          current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
+          controller=(candidate/CONTROLLER).read_bytes().decode('utf-8')
+          result=source_identities(request=req,baseline=baseline,candidate=current,controller=controller)
+          assert result['sourcePins']==54 and len(current['files'])==2743
+          print('RAPID_NATIVE_SOURCE_IDENTITIES_PASS '+json.dumps({'candidateFiles':len(current['files']),'baselineFiles':len(baseline['files']),'source':result},sort_keys=True),flush=True)
+          linker=Path(b.cargo_env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
+          search=b.cargo_env['PATH'].split(os.pathsep)
+          node=Path(shutil.which('node') or '').resolve(strict=True)
+          paths={'git':GIT,'node':node,'python':Path(sys.executable).resolve(strict=True),'pwsh':b.pwsh,'cargo':b.cargo,'rustc':b.rustc,'linker':linker,'cl':linker.parent/'cl.exe','rc':Path(search[1])/'rc.exe'}
+          tools={k:file_digest(v) for k,v in paths.items()}
+          assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
+          host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
+          control=hashlib.sha256(('61c551c492b3c3990ce8c6341e96268dc4aaa832:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          observed=bind_observed_inputs(result,tools,host,control)
+          assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
+          print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
+          '@
+          & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
+          if($LASTEXITCODE -ne 0){throw 'NATIVE_INPUT_OBSERVATION_FAILED'}
+          Write-Output 'RAPID_NATIVE_INPUTS_TERMINAL_PASS runtimeToolchainQualified=false productBuild=false formalCredit=0'

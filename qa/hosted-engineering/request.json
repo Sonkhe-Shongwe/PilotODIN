@@ -1,18 +1,20 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-JOB-JOURNAL-01",
-  "scope": "Focused Windows synthetic command and existing QA journal integration, five cases; no PilotODIN build/launch, security change, model, cache, transfer or dependency acquisition",
-  "source": "bbb7b60d9e7be95faa4784176d37627319e6321a",
-  "expected_control_parent": "cd90362aaf094015b01dc1c0d5e8287f034bc8b4",
+  "operation": "P4-RAPID-CANDIDATE-INPUTS-01",
+  "scope": "Read-only exact corrected native candidate checkout, projection baseline and common toolchain observation using existing source identity and Binding.admit_toolchain routines; no native build, launch, model, runtime acquisition, cache or transfer",
+  "source": "61c551c492b3c3990ce8c6341e96268dc4aaa832",
+  "expected_control_parent": "43f988a4df33c791f663222e73db63445a43f497",
+  "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
+  "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
+  "baseline": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "baseline_tree": "9c03adee1c02622a8693f59f9742c22b8b9bacee",
+  "candidate_pin_count": 54,
   "pins": {
-    "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
-    "tools/rapid_assembly_checkpoint.py": "152f989f6ae218d40d00fc05c2fdcc281e528d80",
+    "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
     "tools/rapid_native_checkpoint.py": "574fb3fb6e92a1ca79af22478d9abf6872ecee53",
-    "tools/rapid_assembly_recovery.mjs": "8ab43552cbda05add4e9627d66db2925cedd48c4",
-    "tools/test_rapid_native_job_journal.py": "984eae5598b398c9a1d42d5559ae281f5b5598e0",
-    "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
-    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375"
+    "tools/rapid_assembly_checkpoint.py": "152f989f6ae218d40d00fc05c2fdcc281e528d80",
+    "qa/recovery-review/native-integration-01.request.review.json": "37983ef69978c329bdc83c523a1bb3e54ff2139b"
   },
   "permissions": {},
-  "timeout_minutes": 5
+  "timeout_minutes": 8
 }
