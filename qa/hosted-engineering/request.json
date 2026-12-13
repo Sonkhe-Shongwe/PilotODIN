@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-CARGO-QUALIFICATION-01",
-  "scope": "Exact no-acquisition synthetic Cargo build/test using shared owned supervisor, distinct fixed fixture lock, output/alias and settlement checks, execute both fixture binaries. No product build, model, transfer, cache, general process termination or formal credit.",
-  "source": "b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33",
-  "source_tree": "1b5593bead284b47a9bb61b8fa266eeeab3006a9",
+  "operation": "P4-RAPID-CARGO-QUALIFICATION-02",
+  "scope": "Fresh corrected exact offline Cargo fixture after reconciled run49152816890; same command and output guards, new retained child race correction and nine focused tests. Fixture only; no product build, model, cache, transfer or formal credit.",
+  "source": "c1da7e3200bcda80bbdfe5427034db12d7cea54e",
+  "source_tree": "86ee56a7a824350666357770374cb001d4e97cd0",
   "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "candidate_tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
-  "expected_control_parent": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+  "expected_control_parent": "ea53ed18b75cff84247215bdc23197d1943c8862",
   "pins": {
     "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
     "tools/rapid_owned_compiler_cleanup.py": "34eda118858bfc7ce9689fa6fae837e52c24d39d",
@@ -17,9 +17,10 @@
     "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
     "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
     "tools/test_rapid_owned_build_observer.py": "522a6af41f4ed6b58a173e5fe11bd475110ff679",
-    "tools/rapid_owned_cargo.py": "610233362e93ee6e28101688dada32d2eb54a2fc",
+    "tools/rapid_owned_cargo.py": "56b674c537e8ca3eb7c68e26dbb8c294f8cdad88",
     "tools/test_rapid_owned_cargo.py": "f3e6fe5878e7be609c86e78ceed4659cc7d404ef",
-    "tools/rapid_cargo_qualification.py": "0ba06bcb75e1bd8999406b2730bd9f8ca686a265"
+    "tools/rapid_cargo_qualification.py": "0ba06bcb75e1bd8999406b2730bd9f8ca686a265",
+    "tools/test_rapid_owned_cargo_child_race.py": "d2f6cec6f7d95cf9de718506159c7e9df38b2924"
   },
   "timeout_minutes": 10,
   "permissions": {},
@@ -27,5 +28,6 @@
     "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
     "blob_sha": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
     "anchor": "13-december-2026--exact-owned-compiler-helper-cleanup-authority"
-  }
+  },
+  "prior_failed_run": 49152816890
 }

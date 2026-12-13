@@ -1,4 +1,4 @@
-name: RAPID owned Cargo qualification 01
+name: RAPID owned Cargo qualification 02 corrected child observation
 on:
   push:
     branches:
@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'f596d742de25ea55d99f7a4bde99efd0a8f7ab4e' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'ea53ed18b75cff84247215bdc23197d1943c8862' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify owned Cargo commands on exact offline fixture' }}
+          github.event.head_commit.message == 'ci(rapid): qualify corrected Cargo child observation' }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
@@ -41,9 +41,9 @@ jobs:
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git c1da7e3200bcda80bbdfe5427034db12d7cea54e
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33'){throw 'SOURCE_HEAD'}
+          if((& $git -C $root rev-parse HEAD) -cne 'c1da7e3200bcda80bbdfe5427034db12d7cea54e'){throw 'SOURCE_HEAD'}
           if((& $git -C $root hash-object --no-filters -- docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) -cne '0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne '34eda118858bfc7ce9689fa6fae837e52c24d39d'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_compiler_cleanup.py) -cne '5e3d038cdd5893eb911715439a30bbf4cc9f21ff'){throw 'SOURCE_PIN'}
@@ -53,12 +53,13 @@ jobs:
           if((& $git -C $root hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_build_observer.py) -cne '522a6af41f4ed6b58a173e5fe11bd475110ff679'){throw 'SOURCE_PIN'}
-          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '610233362e93ee6e28101688dada32d2eb54a2fc'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '56b674c537e8ca3eb7c68e26dbb8c294f8cdad88'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_cargo.py) -cne 'f3e6fe5878e7be609c86e78ceed4659cc7d404ef'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_cargo_qualification.py) -cne '0ba06bcb75e1bd8999406b2730bd9f8ca686a265'){throw 'SOURCE_PIN'}
-          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne '1b5593bead284b47a9bb61b8fa266eeeab3006a9'){throw 'SOURCE_TREE'}
+          if((& $git -C $root rev-parse 'HEAD^{tree}') -cne '86ee56a7a824350666357770374cb001d4e97cd0'){throw 'SOURCE_TREE'}
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'TRACKED_DRIFT'}
-          Write-Output 'RAPID_CARGO_SOURCE_PINS_PASS count=12'
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_cargo_child_race.py) -cne 'd2f6cec6f7d95cf9de718506159c7e9df38b2924'){throw 'SOURCE_PIN'}
+          Write-Output 'RAPID_CARGO_SOURCE_PINS_PASS count=13'
           $pwsh=(Get-Command pwsh.exe -CommandType Application).Source
           $rustup=(Get-Command rustup.exe -CommandType Application).Source
           $rustc=(& $rustup which --toolchain stable-x86_64-pc-windows-msvc rustc).Trim()
@@ -100,9 +101,9 @@ jobs:
           if(& $git -C $candidate status --porcelain --untracked-files=no){throw 'CANDIDATE_DRIFT'}
           if((Get-Item -LiteralPath $env:RUNNER_TEMP).PSDrive.Free -lt 2GB){throw 'RESOURCE_SCOPE'}
           Push-Location (Join-Path $root 'tools')
-          try { & $python -B -m unittest -v test_rapid_owned_compiler_cleanup test_rapid_owned_build_observer test_rapid_owned_cargo } finally { Pop-Location }
-          $env:RAPID_SOURCE_SHA='b8ad147dd00ea7cbdf76f0ef26871bcd4681bf33'
-          $env:RAPID_SOURCE_TREE='1b5593bead284b47a9bb61b8fa266eeeab3006a9'
+          try { & $python -B -m unittest -v test_rapid_owned_compiler_cleanup test_rapid_owned_build_observer test_rapid_owned_cargo test_rapid_owned_cargo_child_race } finally { Pop-Location }
+          $env:RAPID_SOURCE_SHA='c1da7e3200bcda80bbdfe5427034db12d7cea54e'
+          $env:RAPID_SOURCE_TREE='86ee56a7a824350666357770374cb001d4e97cd0'
           $code=@'
           import sys
           from pathlib import Path
