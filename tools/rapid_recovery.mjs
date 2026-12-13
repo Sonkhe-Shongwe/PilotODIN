@@ -1,0 +1,105 @@
+// RAPID stage recovery. Subordinate to CONTINUATION_STATE; no dispatch or authority grant.
+import { createHash } from 'node:crypto';
+import { existsSync, lstatSync, readFileSync, realpathSync, openSync, writeFileSync, fsyncSync, closeSync, renameSync } from 'node:fs';
+import { resolve, relative, isAbsolute, dirname } from 'node:path';
+const digest = b => createHash('sha256').update(b).digest('hex');
+const hash = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+const id = x => typeof x === 'string' && /^[a-zA-Z0-9_-]{1,96}$/.test(x);
+const check = (condition, code) => { if (!condition) throw Error(code); };
+const clone = x => JSON.parse(JSON.stringify(x));
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+const safe = p => typeof p === 'string' && p.length <= 240 && p.split('/').every(x => /^[a-zA-Z0-9_.-]+$/.test(x) && x !== '.' && x !== '..');
+const scoped = (root,p) => {
+  check(safe(p),'PATH_SCOPE');
+  let q = root;
+  for (const part of p.split('/')) { q = resolve(q,part); if (existsSync(q)) check(!lstatSync(q).isSymbolicLink(),'PATH_ALIAS'); }
+  const rel = relative(root,q);
+  check(rel && !rel.startsWith('..') && !isAbsolute(rel),'PATH_SCOPE');
+  return q;
+};
+export function fileStamp(root,p) {
+  const q = scoped(realpathSync(root),p), st = lstatSync(q);
+  check(st.isFile() && st.nlink === 1 && st.size <= 512*1024*1024,'FILE_SCOPE');
+  const bytes = readFileSync(q), after = lstatSync(q);
+  check(st.dev === after.dev && st.ino === after.ino && st.size === after.size && st.mtimeMs === after.mtimeMs && bytes.length === st.size,'FILE_DRIFT');
+  return {path:p,bytes:bytes.length,sha256:digest(bytes)};
+}
+// Exclusive trusted runner owns this scratch root and is the only writer.
+// A leftover .next is never overwritten: stop and reconcile after interruption.
+export function journal(root,name='recovery.json') {
+  root=realpathSync(root); const path=scoped(root,name), temp=scoped(root,name+'.next');
+  const load=()=>{
+    check(!existsSync(temp),'JOURNAL_INTERRUPTED');
+    if (!existsSync(path)) return null;
+    scoped(root,name);
+    check(lstatSync(path).isFile() && lstatSync(path).nlink===1 && lstatSync(path).size <= 1024*1024,'JOURNAL_SCOPE');
+    return JSON.parse(readFileSync(path,'utf8'));
+  };
+  return {load, save(expected,next){
+    check(same(load(),expected),'JOURNAL_CONFLICT');
+    const body=JSON.stringify(next); check(Buffer.byteLength(body)<=1024*1024,'JOURNAL_BOUND');
+    const fd=openSync(temp,'wx',0o600);
+    try {writeFileSync(fd,body);fsyncSync(fd);} finally {closeSync(fd);}
+    renameSync(temp,path);
+    // Directory flush is available on POSIX; Windows provider qualification remains separate.
+    if(process.platform!=='win32'){const d=openSync(dirname(path),'r');try{fsyncSync(d);}finally{closeSync(d);}}
+  }};
+}
+function validatePlan(p) {
+  check(id(p.operation)&&id(p.run)&&Number.isSafeInteger(p.attempt)&&p.attempt>0&&/^[a-f0-9]{40}$/.test(p.candidate)&&/^[a-f0-9]{40}$/.test(p.tree),'PLAN_IDENTITY');
+  check(Number.isSafeInteger(p.windowMs)&&p.windowMs>0&&p.windowMs<=300000&&Number.isSafeInteger(p.maxCorrections)&&p.maxCorrections>0&&p.maxCorrections<=3,'RECOVERY_BOUND');
+  check(Array.isArray(p.stages)&&p.stages.length>0&&p.stages.length<=32,'PLAN_STAGES');
+  const seen=new Set(), outputs=new Set();
+  for(const s of p.stages){
+    check(id(s.id)&&!seen.has(s.id)&&hash(s.fingerprint)&&Array.isArray(s.deps)&&new Set(s.deps).size===s.deps.length&&s.deps.every(x=>seen.has(x)),'PLAN_GRAPH');
+    check(Array.isArray(s.outputs)&&s.outputs.length>0&&s.outputs.length<=64&&s.outputs.every(x=>safe(x)&&!outputs.has(x))&&new Set(s.outputs).size===s.outputs.length,'PLAN_OUTPUTS');
+    check(Array.isArray(s.correctionPaths)&&s.correctionPaths.length<=16&&s.correctionPaths.every(safe)&&new Set(s.correctionPaths).size===s.correctionPaths.length,'PLAN_CORRECTION_SCOPE');
+    seen.add(s.id);s.outputs.forEach(x=>outputs.add(x));
+  }
+  check(p.stages.every(s=>s.correctionPaths.every(x=>!outputs.has(x))),'PLAN_OUTPUT_CORRECTION_ALIAS');
+}
+// Adapters are trusted caller code, not model/job-supplied commands. No shell or network here.
+export class Recovery {
+  constructor(plan,store,stamp,now=Date.now){
+    validatePlan(plan);this.plan=clone(plan);this.store=store;this.stamp=stamp;this.now=now;
+    const prior=store.load();
+    if(prior){check(same(prior.plan,plan),'PLAN_DRIFT');this.state=prior;this.validate();}
+    else {this.state={plan:clone(plan),sequence:0,corrections:0,terminal:false,stages:Object.fromEntries(plan.stages.map(s=>[s.id,{status:'pending',fingerprint:s.fingerprint,manifest:null,producer:null}])),events:[]};store.save(null,this.state);}
+  }
+  validate(){const s=this.state;
+    check(Number.isSafeInteger(s.sequence)&&s.sequence>=0&&Number.isSafeInteger(s.corrections)&&s.corrections>=0&&s.corrections<=this.plan.maxCorrections&&typeof s.terminal==='boolean'&&Array.isArray(s.events)&&s.events.length===s.sequence&&s.events.every((e,i)=>e.sequence===i+1),'JOURNAL_SEQUENCE');
+    check(Object.keys(s.stages).length===this.plan.stages.length&&this.plan.stages.every(p=>{const a=s.stages[p.id];return a&&hash(a.fingerprint)&&['pending','running','verified','restored','failed','invalidated'].includes(a.status);}), 'JOURNAL_STAGES');
+    check(Object.values(s.stages).filter(x=>x.status==='running').length<=1,'JOURNAL_RUNNING');
+  }
+  spec(k){const s=this.plan.stages.find(x=>x.id===k);check(s,'UNKNOWN_STAGE');return s;}
+  change(kind,k,fn,detail={}){const prior=this.state,n=clone(prior);fn(n);n.events.push({sequence:++n.sequence,kind,stage:k,time:this.now(),...clone(detail)});this.store.save(prior,n);this.state=n;return clone(n);}
+  open(){check(!this.state.terminal,'TERMINAL');}
+  current(k){return this.state.stages[this.spec(k).id];}
+  verified(k){const s=this.current(k),p=this.spec(k);check(['verified','restored'].includes(s.status)&&s.manifest&&s.producer,'DEPENDENCY_UNVERIFIED');check(same(s.manifest,p.outputs.map(x=>this.stamp(x))),'OUTPUT_DRIFT');for(const d of p.deps)this.verified(d);return s;}
+  key(k){const p=this.spec(k),s=this.current(k);return digest(JSON.stringify({stage:k,fingerprint:s.fingerprint,dependencies:p.deps.map(d=>{const a=this.verified(d);return [d,a.key,a.manifest];})}));}
+  ready(k){this.open();const s=this.current(k);check(['pending','invalidated'].includes(s.status),'STAGE_NOT_READY');check(!Object.values(this.state.stages).some(x=>['running','failed'].includes(x.status)),'STAGE_CONFLICT');return this.key(k);}
+  start(k){const key=this.ready(k),inputs=this.spec(k).correctionPaths.map(x=>this.stamp(x));return this.change('start',k,n=>{n.stages[k].status='running';n.stages[k].key=key;n.stages[k].inputs=inputs;});}
+  complete(k){this.open();const s=this.current(k);check(s.status==='running'&&s.key===this.key(k),'STAGE_NOT_RUNNING');const manifest=this.spec(k).outputs.map(x=>this.stamp(x));return this.change('complete',k,n=>Object.assign(n.stages[k],{status:'verified',manifest,producer:{operation:this.plan.operation,run:this.plan.run,attempt:this.plan.attempt,candidate:this.plan.candidate,tree:this.plan.tree}}));}
+  fail(k,code,settlement){this.open();check(this.current(k).status==='running','STAGE_NOT_RUNNING');check(id(code),'FAILURE_CODE');const recoverable=code==='QA_ASSERTION'&&settlement==='OBSERVED_SETTLED'&&this.spec(k).correctionPaths.length>0&&this.state.corrections<this.plan.maxCorrections;
+    return this.change('failure',k,n=>{n.stages[k].status='failed';n.stages[k].failure={code,settlement,sequence:n.sequence+1,deadline:this.now()+this.plan.windowMs};if(!recoverable)n.terminal=true;},{code,settlement});}
+  expire(k){this.open();const s=this.current(k);check(s.status==='failed'&&this.now()>s.failure.deadline,'RECOVERY_NOT_EXPIRED');return this.change('expired',k,n=>{n.terminal=true;});}
+  abort(){this.open();return this.change('abort',null,n=>{n.terminal=true;});}
+  // A caller must verify an exact reviewed correction against its trusted control channel.
+  // Review function returns true only for an admitted receipt; no command is applied here.
+  correct(k,c,review){this.open();const s=this.current(k),p=this.spec(k),f=s.failure;
+    check(s.status==='failed'&&f.code==='QA_ASSERTION'&&f.settlement==='OBSERVED_SETTLED','NOT_RECOVERABLE');
+    check(this.now()<=f.deadline&&this.state.corrections<this.plan.maxCorrections,'RECOVERY_EXPIRED');
+    check(c.operation===this.plan.operation&&c.run===this.plan.run&&c.attempt===this.plan.attempt&&c.candidate===this.plan.candidate&&c.tree===this.plan.tree&&c.stage===k&&c.sequence===this.state.sequence+1&&c.failureSequence===f.sequence,'CORRECTION_IDENTITY');
+    check(c.previousFingerprint===s.fingerprint&&hash(c.nextFingerprint)&&c.nextFingerprint!==s.fingerprint&&Array.isArray(c.changes)&&c.changes.length>0&&c.changes.length<=p.correctionPaths.length,'CORRECTION_FINGERPRINT');
+    check(new Set(c.changes.map(x=>x.path)).size===c.changes.length&&c.changes.every(x=>p.correctionPaths.includes(x.path)&&hash(x.before)&&hash(x.after)&&x.before!==x.after&&s.inputs.some(y=>y.path===x.path&&y.sha256===x.before)&&this.stamp(x.path).sha256===x.after),'CORRECTION_PATH_HASH');
+    check(s.inputs.every(x=>c.changes.some(y=>y.path===x.path)||same(x,this.stamp(x.path))),'UNREVIEWED_INPUT_DRIFT');
+    check(typeof review==='function'&&review(clone(c))===true,'CORRECTION_NOT_ADMITTED');
+    for(const d of p.deps)this.verified(d);
+    const invalid=new Set([k]);for(const a of this.plan.stages)if(a.deps.some(d=>invalid.has(d)))invalid.add(a.id);
+    return this.change('correction',k,n=>{n.corrections++;for(const a of invalid){const old=n.stages[a];n.stages[a]={status:'invalidated',fingerprint:a===k?c.nextFingerprint:old.fingerprint,manifest:null,producer:null};}},{correction:c});}
+  // Caller must already have admitted storage/sharing, producer and exact restore.
+  restore(k,receipt,admit){const key=this.ready(k),p=this.spec(k);check(receipt.key===key&&receipt.stage===k&&receipt.producer&&receipt.producer.run!==this.plan.run&&typeof admit==='function'&&admit(clone(receipt))===true,'RESTORE_NOT_ADMITTED');
+    const manifest=p.outputs.map(x=>this.stamp(x));check(same(manifest,receipt.manifest),'RESTORE_OUTPUT_DRIFT');
+    return this.change('restore',k,n=>Object.assign(n.stages[k],{status:'restored',key,manifest,producer:clone(receipt.producer)}));}
+  finish(){this.open();for(const s of this.plan.stages)this.verified(s.id);return this.change('finish',null,n=>{n.terminal=true;});}
+}
