@@ -17,7 +17,7 @@ BUILD_BLOB = '74132571493b2b3d424e32f170921718c7d9b533'
 DIAGNOSTIC_BLOB = 'a017882b26348c5546aa45d03b84ddfc3feebb97'
 ASSEMBLY_BLOB = '81433c1572f8982a7af49c1321137543e1451aee'
 WHEEL = 'pillow-13.1.0.dev0-cp311-cp311-win_amd64.whl'
-FIXTURE = 'P4-RAPID-ENGINE-OWNED-COMPILE-01'
+FIXTURE = 'P4-RAPID-ENGINE-OWNED-COMPILE-02'
 PRODUCT = 'P4-D1-STATIC-ASSEMBLY-01-engine'
 MAX_LOG = 8 * 1024**2
 
@@ -151,12 +151,18 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
         require(drained,'ENGINE_COMPILER_DRAIN_TIMEOUT')
         post=verified_output()
         require(pre is None or pre==post,'ENGINE_COMPILER_POST_CLEANUP_DRIFT')
-        reject_survivors(baseline,process_snapshot(pwsh,env,cwd));time.sleep(.25)
+        # Retain independent owned/output proof even when an external observation refuses.
+        print('RAPID_ENGINE_OWNED_DRAIN '+json.dumps({'scope':scope,'rootExit':0,
+            'helpersTerminated':terminated,'total':total,'retainedHandles':1+len(witnesses),
+            'repeatedZero':True,'proof':post,'externalSettlement':'NOT_YET_VERIFIED'},
+            sort_keys=True),flush=True)
+        from rapid_native_settlement import await_stage_settlement
+        external=await_stage_settlement(baseline,lambda:process_snapshot(pwsh,env,cwd))
         require(verified_output()==post and job.observed_drained([x[0] for x in witnesses.values()],1),
                 'ENGINE_COMPILER_FINAL_SETTLEMENT')
         reject_survivors(baseline,process_snapshot(pwsh,env,cwd))
         return {'scope':scope,'rootExit':0,'helpersTerminated':terminated,'total':total,
-            'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,
+            'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'externalSettlement':external,
             'fullProductSettlement':False,'formalCredit':0}
     finally:
         if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
