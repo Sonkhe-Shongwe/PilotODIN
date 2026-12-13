@@ -32,6 +32,18 @@ try{
   test('warm exact admitted output restored',()=>{warm.restore('build',receipt,()=>true);assert.equal(warm.current('build').status,'restored');assert.equal(builds,1);});
   test('changed stage fingerprint refuses stale cache',()=>{const p3={...plan,run:'run3',stages:[{...plan.stages[0],fingerprint:h},...plan.stages.slice(1)]};const x=open(p3,'changed.json');assert.throws(()=>x.restore('build',receipt,()=>true),/RESTORE_NOT_ADMITTED/);});
   test('unknown settlement terminal',()=>{warm.start('qa');warm.fail('qa','QA_ASSERTION','UNKNOWN');assert.equal(warm.state.terminal,true);assert.throws(()=>warm.correct('qa',c,()=>true),/TERMINAL/);});
+  test('unreviewed QA input drift cannot complete',()=>{
+    const x=open(p2,'qa-input-drift.json');x.restore('build',receipt,()=>true);x.start('qa');
+    const seq=x.state.sequence;put('expected.txt','43');
+    try{assert.throws(()=>x.complete('qa'),/QA_INPUT_DRIFT/);assert.equal(x.state.sequence,seq);assert.equal(x.current('qa').status,'running');}
+    finally{put('expected.txt','42');}
+  });
+  test('missing QA correction input cannot complete',()=>{
+    const x=open(p2,'qa-input-missing.json');x.restore('build',receipt,()=>true);x.start('qa');
+    const seq=x.state.sequence;rmSync(join(root,'expected.txt'));
+    try{assert.throws(()=>x.complete('qa'));assert.equal(x.state.sequence,seq);assert.equal(x.current('qa').status,'running');}
+    finally{put('expected.txt','42');}
+  });
   test('output drift refused',()=>{put('app','tampered');assert.throws(()=>warm.verified('build'),/OUTPUT_DRIFT/);});
   test('path traversal refused',()=>assert.throws(()=>stamp('../outside'),/PATH_SCOPE/));
   test('symlink refused',()=>{symlinkSync(join(root,'expected.txt'),join(root,'alias'));assert.throws(()=>stamp('alias'),/PATH_ALIAS/);});
