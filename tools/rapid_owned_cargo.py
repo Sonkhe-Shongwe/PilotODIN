@@ -49,7 +49,18 @@ def output_path(log, target, kind):
             if kind=='build':
                 require(path==release/'pilotodin-desktop.exe','CARGO_BUILD_OUTPUT')
             else:
-                require(path.parent==release/'deps' and re.fullmatch(r'pilotodin_desktop-[a-f0-9]+\.exe',path.name),'CARGO_TEST_OUTPUT')
+                # Match the original candidate contract: Cargo owns layout;
+                # select exactly its named library test, not an assumed deps path.
+                valid=(path.is_relative_to(target) and path.is_file()
+                       and re.fullmatch(r'pilotodin_desktop-[a-f0-9]+\.exe',path.name)
+                       and path!=release/'pilotodin-desktop.exe')
+                if not valid:
+                    print('RAPID_CARGO_TEST_OUTPUT_REFUSED '+json.dumps({
+                        'insideTarget':path.is_relative_to(target),
+                        'relative':path.relative_to(target).as_posix() if path.is_relative_to(target) else None,
+                        'file':path.is_file(),
+                    },sort_keys=True),flush=True)
+                require(valid,'CARGO_TEST_OUTPUT')
             matches.append(path)
     require(len(matches)==1,'CARGO_EXECUTABLE_COUNT')
     return matches[0]
@@ -70,7 +81,7 @@ def pe_proof(path, target, aliases, digest):
         require(f.read(6)==b'PE\0\0\x64\x86','CARGO_PE_X64')
     require(all(digest(p)==first for p in names),'CARGO_PE_DRIFT')
     require(path.lstat().st_nlink==info.st_nlink,'CARGO_PE_LINK_DRIFT')
-    return {'identity':first,'aliases':sorted(p.relative_to(target).as_posix() for p in names)}
+    return {'identity':first,'selected':path.relative_to(target).as_posix(),'aliases':sorted(p.relative_to(target).as_posix() for p in names)}
 
 
 def build_scratch_stamp(target, exclusive_check=None):

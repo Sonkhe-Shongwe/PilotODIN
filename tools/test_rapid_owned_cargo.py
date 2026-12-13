@@ -32,6 +32,24 @@ class CargoProofTests(unittest.TestCase):
     def test_wrong_target_refused(self):self.assertRaisesRegex(RuntimeError,'CARGO_EXECUTABLE_COUNT',output_path,self.record(name='other'),self.root,'build')
     def test_wrong_path_refused(self):self.assertRaisesRegex(RuntimeError,'CARGO_BUILD_OUTPUT',output_path,self.record(path=self.testexe),self.root,'build')
     def test_test_output_scope(self):self.assertRaisesRegex(RuntimeError,'CARGO_TEST_OUTPUT',output_path,self.record(path=self.exe,test=True),self.root,'test')
+    def test_nested_test_output(self):
+        nested=self.release/'build'/'pilotodin-desktop'/'a1b2'/'out'/self.testexe.name
+        nested.parent.mkdir(parents=True);nested.write_bytes(self.testexe.read_bytes())
+        self.assertEqual(output_path(self.record(path=nested,test=True),self.root,'test'),nested)
+        self.assertEqual(pe_proof(nested,self.root,None,self.digest)['selected'],nested.relative_to(self.root).as_posix())
+    def test_test_outside_target_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            foreign=Path(temp).resolve()/self.testexe.name;foreign.write_bytes(self.testexe.read_bytes())
+            with self.assertRaisesRegex(RuntimeError,'CARGO_TEST_OUTPUT'):
+                output_path(self.record(path=foreign,test=True),self.root,'test')
+    def test_test_directory_refused(self):
+        directory=self.release/'pilotodin_desktop-abcdef.exe';directory.mkdir()
+        with self.assertRaisesRegex(RuntimeError,'CARGO_TEST_OUTPUT'):
+            output_path(self.record(path=directory,test=True),self.root,'test')
+    def test_test_unhashed_name_refused(self):
+        wrong=self.release/'pilotodin_desktop.exe';wrong.write_bytes(self.testexe.read_bytes())
+        with self.assertRaisesRegex(RuntimeError,'CARGO_TEST_OUTPUT'):
+            output_path(self.record(path=wrong,test=True),self.root,'test')
     def test_pe(self):self.assertEqual(pe_proof(self.exe,self.root,None,self.digest)['identity'],self.digest(self.exe))
     def test_pe_bad_machine(self):
         data=bytearray(self.exe.read_bytes());data[132:134]=b'\x4c\x01';self.exe.write_bytes(data)
