@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-DOCKER-SERVICE-RECOVERY-02",
-  "before": "1b209e956fccb72d3b82b873ba082279ce9f5037",
-  "source": "ce284003aaa8ca3cfeb2ebfa1713f1a21a9c547b",
-  "scope": "Distinct source-derived exact service-name correction; one conditional service start, host only, no product/cache/artifact/config",
+  "operation": "P4-RAPID-RECOVERY-PARSER-01",
+  "before": "7ff12bc0ce578e10c5d0b6131a46f9c6981ab0ab",
+  "source": "11a2c24a8882ad809b9d8afb30e45e27e28bcff9",
+  "scope": "Independent Linux managed PowerShell parse-only and .NET regex controls; no target execution, Docker or service action, cache/artifact",
   "permissions": {},
   "timeout_minutes": 5,
-  "pin": "a4ae379f85ad439723e13987db91c31c53ad3d7a"
+  "pin": "de5384ac478103cd25bd6ebadfd2dcbd8345e62f"
 }

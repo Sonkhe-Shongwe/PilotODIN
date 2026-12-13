@@ -1,4 +1,4 @@
-name: RAPID bounded Docker service recovery 02
+name: RAPID independent PowerShell parser proof 01
 on:
   push:
     branches: [qa/standing-hosted-engineering]
@@ -8,41 +8,68 @@ concurrency:
   group: pilotodin-rapid-serial-development
   cancel-in-progress: false
 jobs:
-  diagnostic:
+  parser:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '1b209e956fccb72d3b82b873ba082279ce9f5037' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
-          github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): bounded Docker service recovery 02' }}
-    runs-on: windows-2022
+          github.event.before == '7ff12bc0ce578e10c5d0b6131a46f9c6981ab0ab' && github.event.after == github.sha &&
+          github.event.head_commit.id == github.sha && github.event.forced == false && github.event.deleted == false &&
+          github.run_attempt == 1 && github.event.head_commit.message == 'ci(rapid): independent PowerShell parser proof 01' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Admit existing managed Docker service and cached image
+      - name: Fetch exact parser inputs without executing them
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          test "$RUNNER_ARCH" = X64
+          root="$RUNNER_TEMP/P4-RAPID-RECOVERY-PARSER-01"
+          test ! -e "$root"
+          mkdir "$root"
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
+          git -C "$root" init --quiet
+          git -C "$root" -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git "$GITHUB_SHA"
+          git -C "$root" -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
+          test "$(git -C "$root" rev-parse HEAD)" = "$GITHUB_SHA"
+          cd "$root"
+          test "$(git hash-object --no-filters qa/recovery-review/rapid_docker_service_recovery.ps1)" = d8b10f58a1262f386ebc7d2a65b08ab82797a977
+          test "$(git hash-object --no-filters qa/recovery-review/rapid_docker_service_recovery_02.ps1)" = a4ae379f85ad439723e13987db91c31c53ad3d7a
+          test "$(git hash-object --no-filters qa/recovery-review/rapid_docker_service_recovery_02_corrected_review.ps1)" = de5384ac478103cd25bd6ebadfd2dcbd8345e62f
+          echo RAPID_PARSER_INPUT_PINS_PASS
+      - name: Parse all three inputs and test exact managed command predicate
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
-          $git='C:\Program Files\Git\bin\git.exe'
-          if(!(Test-Path -LiteralPath $git -PathType Leaf) -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted'){throw 'MANAGED_HOST'}
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-DOCKER-SERVICE-RECOVERY-02'
-          if(Test-Path -LiteralPath $root){throw 'SCRATCH_EXISTS'}
-          New-Item -ItemType Directory -Path $root | Out-Null
-          $env:GIT_CONFIG_NOSYSTEM='1'
-          $env:GIT_CONFIG_GLOBAL='NUL'
-          $env:GIT_TERMINAL_PROMPT='0'
-          $env:GIT_LFS_SKIP_SMUDGE='1'
-          & $git -C $root init --quiet
-          if($LASTEXITCODE -ne 0){throw 'GIT_INIT'}
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags 'https://github.com/Sonkhe-Shongwe/PilotODIN.git' $env:GITHUB_SHA
-          if($LASTEXITCODE -ne 0){throw 'GIT_FETCH'}
-          & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if($LASTEXITCODE -ne 0 -or (& $git -C $root rev-parse HEAD) -cne $env:GITHUB_SHA){throw 'GIT_HEAD'}
-          $p='qa/recovery-review/rapid_docker_service_recovery_02.ps1'
-          if((& $git -C $root hash-object --no-filters -- $p) -cne 'a4ae379f85ad439723e13987db91c31c53ad3d7a'){throw 'DIAGNOSTIC_PIN'}
-          $script=Join-Path $root $p
-          $tokens=$null;$errors=$null
-          $null=[System.Management.Automation.Language.Parser]::ParseFile($script,[ref]$tokens,[ref]$errors)
-          if($errors.Count){foreach($e in $errors){Write-Output ("DIAGNOSTIC_PARSE_ERROR "+$e.ErrorId+" line="+$e.Extent.StartLineNumber)};throw 'DIAGNOSTIC_PARSE'}
-          Write-Output 'RAPID_DOCKER_DIAGNOSTIC_SOURCE_PASS'
-          & $script
-          if($LASTEXITCODE -ne 0){throw 'DOCKER_ADMISSION_REFUSED'}
+          if(!$IsLinux -or $PSVersionTable.PSVersion.Major -ne 7 -or ![Environment]::Is64BitProcess){throw 'PARSER_HOST'}
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-RECOVERY-PARSER-01'
+          $cases=@(
+            @{name='previous_parsed';file='rapid_docker_service_recovery.ps1';expectValid=$true},
+            @{name='historical_broken';file='rapid_docker_service_recovery_02.ps1';expectValid=$false},
+            @{name='corrected_review';file='rapid_docker_service_recovery_02_corrected_review.ps1';expectValid=$true}
+          )
+          $corrected=$null
+          foreach($c in $cases){
+            $tokens=$null;$errors=$null
+            $ast=[System.Management.Automation.Language.Parser]::ParseFile((Join-Path $root ('qa/recovery-review/'+$c.file)),[ref]$tokens,[ref]$errors)
+            $valid=$errors.Count -eq 0
+            Write-Output ('RAPID_PARSER_CASE '+(ConvertTo-Json -Compress @{name=$c.name;valid=$valid;errors=$errors.Count}))
+            if($valid -ne $c.expectValid){throw 'PARSER_EXPECTATION'}
+            if($c.name -eq 'corrected_review'){$corrected=$ast}
+          }
+          $starts=@($corrected.FindAll({param($n) $n -is [System.Management.Automation.Language.CommandAst] -and $n.GetCommandName() -eq 'Start-Service'},$true))
+          if($starts.Count -ne 1 -or $starts[0].Extent.Text -cne 'Start-Service -Name docker -ErrorAction Stop'){throw 'SERVICE_START_AST'}
+          $assignments=@($corrected.FindAll({param($n) $n -is [System.Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -ceq '$commandPattern'},$true))
+          $expected='$commandPattern=''^(?:"''+$escaped+''"|''+$escaped+'')\s+--run-service\s+--service-name\s+docker\s*$'''
+          if($assignments.Count -ne 1 -or $assignments[0].Extent.Text -cne $expected){throw 'PATTERN_AST_DRIFT'}
+          $dockerd='C:\Windows\System32\dockerd.exe'
+          $escaped=[regex]::Escape($dockerd)
+          $commandPattern='^(?:"'+$escaped+'"|'+$escaped+')\s+--run-service\s+--service-name\s+docker\s*$'
+          foreach($sample in @("$dockerd --run-service --service-name docker",('"' + $dockerd + '" --run-service --service-name docker'))){
+            if($sample -notmatch $commandPattern){throw 'PATTERN_POSITIVE'}
+          }
+          foreach($sample in @("$dockerd --run-service --service-name other","$dockerd --run-service --service-name docker -H tcp://0.0.0.0:2375","$dockerd --run-service","C:\Temp\dockerd.exe --run-service --service-name docker")){
+            if($sample -match $commandPattern){throw 'PATTERN_NEGATIVE'}
+          }
+          Write-Output ('RAPID_PARSER_PROOF_PASS '+(ConvertTo-Json -Compress @{version=$PSVersionTable.PSVersion.ToString();parseCases=3;positive=2;negative=4;targetExecuted=$false;dockerQueried=$false;serviceChanged=$false}))
