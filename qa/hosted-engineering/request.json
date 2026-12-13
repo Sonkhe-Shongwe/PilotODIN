@@ -1,23 +1,19 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-ACTUAL-ENGINE-01",
-  "scope": "Actual isolated frozen Windows analytics engine, locked Python/native package provenance and private-use rights, managed toolchain observation, actual packaged synthetic analytics/auth/origin/disconnect smoke and independent same-job output manifests. No frontend/runtime/desktop rebuild, model acquisition/inference, public cache/transfer, full settlement or assembly stage advancement.",
-  "source": "58329f9cbb40b745edd61c043618082b62d13a1e",
-  "expected_control_parent": "f0fc71ba5c3377ba478039555a51a2f3872e6491",
-  "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
-  "tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
-  "baseline": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
-  "baseline_tree": "9c03adee1c02622a8693f59f9742c22b8b9bacee",
-  "candidate_pin_count": 54,
+  "operation": "P4-RAPID-FINAL-GUARD-REGRESSION-01",
+  "scope": "Exact affected Python-to-Node final QA guard regression; synthetic fixtures and tiny C compile only. No product build, native launch, model, cache, transfer or extra dependency acquisition.",
+  "source": "f40699a9d451c2e653c6e44e4af34b40077262f5",
+  "expected_control_parent": "e2ddc18f28a8dae937b242424adca20a6e0a6864",
   "pins": {
-    "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
-    "tools/rapid_native_checkpoint.py": "71ad15aa0b577d2efa96be5a4f0ec608e93afc8b",
+    "tools/rapid_assembly_checkpoint.py": "59e501b72844d51251bb44a7a950c6d5a3d8114f",
+    "tools/test_rapid_observed_journal.py": "9bc02a17eeeac80e8cd8afb530765eb30353348b",
     "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
-    "tools/rapid_runtime_provenance.py": "24e9b786671d927fba3d4a45030e5431aafc1601",
-    "tools/rapid_engine_resource_provenance.py": "9504fd8a7debec9062a1806832e6961f2a61e3a6",
-    "tools/rapid_frontend_provenance.py": "480d37bfab25b1e8fa9703c610ce0a0ebcb8688e",
-    "qa/recovery-review/native-integration-01.request.review.json": "37983ef69978c329bdc83c523a1bb3e54ff2139b"
+    "tools/rapid_component_inputs.py": "8263ee88ab224e644890d7f477a387fc8276674f",
+    "tools/rapid_assembly_recovery.mjs": "1a2be64902276079894d56adfc1251a6c5905a46",
+    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375",
+    "tools/test_rapid_assembly_checkpoint.py": "a002c5271442b28f485cd08b1d9d4293a9e1c50d",
+    "tools/test_rapid_component_inputs.py": "b940e6cfb0f74ea312e0bab022309fc3634b3ddd"
   },
   "permissions": {},
-  "timeout_minutes": 90
+  "timeout_minutes": 5
 }
