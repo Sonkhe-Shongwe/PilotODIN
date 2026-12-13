@@ -1,5 +1,7 @@
 # PilotODIN | Documentation index
 
+**Latest navigation (13 December):** [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) is the single design owner for hot/warm/cold recovery, admission and proof sequence. [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--recovery-first-documentation-and-continuity-audit) records verification and conflicts. [Live state](../CONTINUATION_STATE.json) owns actual blocked task/operation; [recovery13 terminal receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#13-december-2026--native-recovery-13-terminal-profile-observer-failure) owns failure evidence. Design is not activation or permission.
+
 ## RAPID 2.0 hybrid active route (11 December 2026)
 
 The 11 December heading is retained for existing links. The active route is governed by the [12 December proportionate engineering refinement](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#12-december-2026--rapid-20-proportionate-engineering-and-requirement-closure); prior engineering rules remain applicable where not superseded.
@@ -22,7 +24,7 @@ Start [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), then exa
 | Roadmap | [Functional roadmap](./PILOTODIN_CONSOLIDATED_ROADMAP_COMPLEXITY_LAST.md), [consolidation mandate](./PILOTODIN_STRATEGIC_CONSOLIDATION_2026-12-09.md) |
 | Operational continuity | [Live state](../CONTINUATION_STATE.json), [v2 protocol](./continuation/PROTOCOL.md), [migration handoff](./TAB_MIGRATION_HANDOFF_CURRENT.md) |
 | Governance documents | [Interim notice index](../NOTICE), [interim security reporting guidance](../SECURITY.md); project LICENSE decision remains outstanding |
-| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#12-december-2026--active-route-integrity-and-evidence-compaction-audit), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
+| Documentation health | [C01 dependency audit](./PILOTODIN_C01_DEPENDENCY_DOCUMENTATION_AUDIT_2026-12-09.md), [Latest documentation audit](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#13-december-2026--recovery-first-documentation-and-continuity-audit), [C03 validation and health](./PILOTODIN_C03_VALIDATION_AND_HEALTH_2026-12-09.md), [prior health rubric](./DOCUMENTATION_HEALTH_P4_CLOSURE_AUDIT_2026-12-08.md) |
 
 ## Current authoritative route, in reading order
 
