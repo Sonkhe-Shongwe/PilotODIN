@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-07-NATIVE-RECOVERY-12",
-    "parent_sha": "86575c10338a55b5de882eca4323dd250637bfa2",
-    "previous_snapshot_sha": "86575c10338a55b5de882eca4323dd250637bfa2",
+    "parent_sha": "81a5672a42a07d7588bb1fb954ac8d544ee9e8df",
+    "previous_snapshot_sha": "81a5672a42a07d7588bb1fb954ac8d544ee9e8df",
     "state": "RECONCILED",
-    "scope": "Provider terminal failure reconciled; observed handles settled, complete descendant and scratch settlement unverified; one-use consumed, no replay or credit."
+    "scope": "Exact source and successful baseline comparison isolated native harness observability gap; runtime cause unverified; no new execution or credit."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -133,10 +133,10 @@
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "BLOCKED",
-    "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Native recovery12 terminal UIA failure; exact failed wait and product/harness cause unknown. One-use consumed; complete descendant/scratch settlement unverified, historical run08 UNKNOWN preserved.",
-    "next_action_kind": "MISSING_EVIDENCE",
-    "next_action": "Read-only exact source review of native selection and the two Analyse-stage UIA waits; determine whether a distinct evidence-supported, independently admitted route is available. No replay, new activation or expensive integration absent required recovery disposition and applicable authority.",
+    "scope": "06.4 integrated practical data protection prerequisite; native recovery source isolation completed, no admitted replacement route.",
+    "blocker": "Native UIA failure remains ambiguous (enabled Analyse vs profile confirmation); consumed recovery12 and unresolved full settlement prevent another dependent activation.",
+    "next_action_kind": "OWNER_DECISION",
+    "next_action": "Resolve whether to permit a distinct prospective recovery under existing safeguards after source-supported observability correction, or explicitly park native route pending independent evidence. No replay or host reuse; no activation on generic NEXT.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
-        "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
+        "blob_sha": "7bba1243e06b5f1a7efe955f2d334a0048972650",
+        "anchor": "13-december-2026--native-recovery-12-source-isolation"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "86575c10338a55b5de882eca4323dd250637bfa2",
+      "baseline_head": "81a5672a42a07d7588bb1fb954ac8d544ee9e8df",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Recovery12 reached native UI but failed generic Analyse-stage UIA wait; no earned check, no qualified next native route and full settlement unverified. No countdown decrement.",
-      "next_outcome": "Identify actual failed wait/selection cause from exact source and admissible evidence, then review distinct route and recovery disposition; no blind replay."
+      "reason": "Source review narrowed failure to two generic UIA waits; actual runtime cause and independent route remain unverified. No earned credit or countdown reduction.",
+      "next_outcome": "Owner disposition for distinct prospective native recovery or independently admitted alternative; if granted, correct only evidence boundary and verify before integration."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3173,7 +3173,24 @@
         "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
         "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
       },
-      "current_run_settlement": "KNOWN_HANDLES_SETTLED_FULL_DESCENDANT_AND_SCRATCH_UNVERIFIED"
+      "current_run_settlement": "KNOWN_HANDLES_SETTLED_FULL_DESCENDANT_AND_SCRATCH_UNVERIFIED",
+      "source_isolation": {
+        "status": "COMPLETE_SOURCE_REVIEW_RUNTIME_CAUSE_UNVERIFIED",
+        "receipt": {
+          "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+          "blob_sha": "7bba1243e06b5f1a7efe955f2d334a0048972650",
+          "anchor": "13-december-2026--native-recovery-12-source-isolation"
+        },
+        "baseline": "847b15fab1ca6535f70c952b2b4cfcc0a2ab9549",
+        "candidate": "a8eecea2b37d259b72aa84b6d6daec3275491025",
+        "frontend_changed_blobs": 0,
+        "backend_changed_blobs": 3,
+        "native_changed_blobs": 6,
+        "exact_harness": "26160dcf3e9f04e2d3cc68d5b690959cbcbc90d5",
+        "new_activation": false,
+        "formal_credit": 0,
+        "proposed": "Distinct stage evidence and existing safe target diagnostics; prospective independent admission and explicit recovery disposition required."
+      }
     }
   },
   "operation": {
@@ -6181,8 +6198,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "b4024203a9ccd461835f32fd0e4affc4eea7069d",
-        "anchor": "13-december-2026--native-recovery-12-terminal-uia-failure"
+        "blob_sha": "7bba1243e06b5f1a7efe955f2d334a0048972650",
+        "anchor": "13-december-2026--native-recovery-12-source-isolation"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
