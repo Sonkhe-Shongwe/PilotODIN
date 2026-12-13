@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "operation": "P4-PDP-06-ENDPOINT-METHOD-07",
-  "before": "15041e016eb091281b093f80958bee078ce8f717",
-  "candidate": "b2e1d9a8390739422513475389a2963e983f21e9",
-  "tree": "0c9806dd3f185ce8f26628ac9ab2c05d94776435",
+  "operation": "P4-PDP-07-NATIVE-IMPORT-08",
+  "before": "a8258032fc7e410960c85c2b6d24f05b97fb069a",
+  "candidate": "fde9b30c90658e8e94edd9ca2e219926aed5d3ac",
+  "tree": "9a43acf1aebde6b000b4c875eee13e67d3e6fc14",
   "pins": {
     "qa/p4_production_kit/rapid_windows_binding.py": "31b7da8515c55a2dae3a52d200fdc327d2db9f1e",
     "qa/p4_production_kit/assembly_controller.py": "9bcd295e46db151fac50209f7842962a049bbdbf",
@@ -19,7 +19,7 @@
     "qa/p4_production_kit/engine_handoff.py": "574ab23b5fd4f5e04dc8472e56536539728fe742",
     "qa/p4_production_kit/frozen_content_receipt.py": "ca002630d8415901d9fbceaea983a42b066ce7cf",
     "qa/p4_production_kit/python_rights_inventory_48892540616.json": "4025791b808b124ad788d3619a841a18082ff609",
-    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "5735de4119df84487b9627b7b963bcb6685b91d8",
+    "qa/p4_production_kit/rapid_desktop_smoke.ps1": "3e63b468d43039886650dd5358037a4c0c3cf782",
     "qa/p4_production_kit/python_inputs.PROPOSED.json": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
     "qa/p4_production_kit/python_kit.py": "d456c1047f3c24f40860be8e74ea457964e07555",
     "qa/hosted-engineering/pillow-corrected/inspect_wheel.py": "1bc69cf4a79655fd03aa6eefd78da855584edaf3",
@@ -34,7 +34,7 @@
     "qa/p4_production_kit/wheel_archive_inspector_v3.py": "b22c9dac92539dd5a3ebc4442629d63fc7999737",
     "qa/p4_production_kit/wheel_archive_inspector_v4.py": "5fdf6c312701cc2dbdb38c7c1c5f48c1a0dfe48f",
     "qa/p4_production_kit/rapid_responsiveness.ps1": "d5a33f17a881b1aec641d481607f90bb67e661e2",
-    "qa/p4_production_kit/rapid_quality_audit.py": "0aec1c8876a5205eb291f6ec77914368c82ec0f2",
+    "qa/p4_production_kit/rapid_quality_audit.py": "9e4fb53380eb65accef15c8e743fee1a3895b245",
     "qa/p4_production_kit/engine_system_runtime.py": "5e5c53dc6223df29e6ae60463c07c3c15b0f1c0b",
     "qa/p4_production_kit/test_private_smoke_diagnostics.py": "43d5faa8c96209620b7933a73248da2c01b83737",
     "qa/p4_production_kit/engine_openmp_selection.py": "3d8035facd8c54d3c08a2b54606b7bf3870e4af9",
@@ -62,6 +62,7 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3"
   },
   "scope": "Full affected uninstrumented private production-profile native crate compile, exact five changed Rust files and two reporting source projections, affected native tests, actual same-job engine/frontend/runtime/model packaging. No GUI, inference, installer, distribution, production promotion or formal credit.",
-  "timeout_minutes": 5,
-  "mode": "focused-independent-endpoint-method"
+  "timeout_minutes": 90,
+  "mode": "uninstrumented-private-kit-compile",
+  "journey": "UNINSTRUMENTED_IMPORT_QUALITY_V1_REOPEN"
 }
