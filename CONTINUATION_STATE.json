@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-RAPID-OWNED-COMPILER-CLEANUP-01",
-    "parent_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
-    "previous_snapshot_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
-    "state": "PREPARED",
-    "scope": "Tiny actual compiler cleanup qualification write-ahead"
+    "parent_sha": "55c56ab431171239647b6fc572fa7cc52364fafb",
+    "previous_snapshot_sha": "55c56ab431171239647b6fc572fa7cc52364fafb",
+    "state": "ISSUED",
+    "scope": "Owner-authorised tiny exact compiler cleanup qualification issued"
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -134,9 +134,9 @@
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
     "status": "IN_PROGRESS",
     "scope": "Immediate P4 recovery qualification gate supporting 06.4/07.2 and R02.5 before expensive ordinary native integration.",
-    "blocker": "Owner authority recorded, narrow implementation published; actual tiny compile cleanup prepared.",
-    "next_action_kind": "RECONCILE",
-    "next_action": "Verify exact prepared activation, issue once and reconcile actual tiny compiler cleanup or first refusal.",
+    "blocker": "Actual tiny compiler cleanup qualification issued; terminal evidence unobserved.",
+    "next_action_kind": "MISSING_EVIDENCE",
+    "next_action": "Reconcile run 49149822625/job151193916325, actual exact helper termination, compiler exit0, verified output and settlement or first refusal. No product acquisition until reconciled.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -3019,7 +3019,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "d6680b6ed97a0ee09a66764a7602ed6029ceae08",
+      "baseline_head": "55c56ab431171239647b6fc572fa7cc52364fafb",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -3029,8 +3029,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Early compiler admission refusal avoids costly build; no earned milestone or formal credit.",
-      "next_outcome": "Exact scoped cleanup authority decision, then actual bounded compiler settlement qualification if authorised."
+      "reason": "Explicit owner authority resolved; actual tiny compiler cleanup qualification issued; no earned formal milestone before evidence.",
+      "next_outcome": "Actual narrow compiler helper settlement or first concrete refusal."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -4859,20 +4859,24 @@
           "tools/test_rapid_owned_compiler_cleanup.py": "5e3d038cdd5893eb911715439a30bbf4cc9f21ff"
         },
         "qualification": {
-          "status": "PREPARED",
+          "status": "ISSUED",
           "intent": {
             "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_01_INTENT_2026-12-13.md",
             "blob_sha": "df4f3905c79f63b3f2043341abfc322b91703e14"
           },
           "activation": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
-          "source": "398ced6667006eb1fd36514f28c85b3fe54bc585"
+          "source": "398ced6667006eb1fd36514f28c85b3fe54bc585",
+          "run_id": 49149822625,
+          "job_id": 151193916325,
+          "provider_status": "in_progress",
+          "terminal_result_observed": false
         }
       }
     }
   },
   "operation": {
     "id": "P4-RAPID-OWNED-COMPILER-CLEANUP-01",
-    "state": "PREPARED",
+    "state": "ISSUED",
     "starting_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
     "source_sha": "398ced6667006eb1fd36514f28c85b3fe54bc585",
     "scope": "Actual tiny exact managed Rust/MSVC compile, independently verified signed vctip retained-handle cleanup only after root exit0 and validated PE/scratch, repeated zero and actual executable result. No product build, external/foreign process cleanup, OS/security changes, cache, transfer or formal credit.",
@@ -4905,7 +4909,12 @@
     "intent": {
       "path": "docs/PILOTODIN_P4_OWNED_COMPILER_CLEANUP_01_INTENT_2026-12-13.md",
       "blob_sha": "df4f3905c79f63b3f2043341abfc322b91703e14"
-    }
+    },
+    "run_id": 49149822625,
+    "job_id": 151193916325,
+    "activation_sha": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+    "provider_status": "in_progress",
+    "terminal_result_observed": false
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -5127,8 +5136,8 @@
       "candidate_sha": "0b06eea9cebde297eee48c0b423d92ef3307eeec",
       "candidate_tree": "9ca4d60e54eb210c8fdb0e3b9001b9d0547c1880",
       "control_branch": "qa/standing-hosted-engineering",
-      "control_head": "06f2bf6d1134b41cee3b1f3ee02673dd232d5a53",
-      "activation": "PREPARED_OWNED_COMPILER_CLEANUP_01",
+      "control_head": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+      "activation": "ISSUED_OWNED_COMPILER_CLEANUP_01",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -5214,7 +5223,14 @@
       }
     }
   },
-  "pending_runs": [],
+  "pending_runs": [
+    {
+      "run_id": 49149822625,
+      "sha": "f596d742de25ea55d99f7a4bde99efd0a8f7ab4e",
+      "status": "IN_PROGRESS",
+      "scope": "Actual tiny exact managed Rust/MSVC compile, independently verified signed vctip retained-handle cleanup only after root exit0 and validated PE/scratch, repeated zero and actual executable result. No product build, external/foreign process cleanup, OS/security changes, cache, transfer or formal credit."
+    }
+  ],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
