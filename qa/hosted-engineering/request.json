@@ -1,25 +1,12 @@
 {
-  "schema": 1,
-  "operation": "P4-RAPID-ENGINE-OWNERSHIP-DIAGNOSTIC-01",
-  "scope": "One bounded representative managed C compile with exact fresh owned job and read-only external process observation; no product/model acquisition, no resumed-process termination, historical engine settlement UNKNOWN.",
-  "source": "e71ae6295eea0c2f922eb3aca6e4dd18b8451e6e",
-  "source_tree": "c173fb1bee7b11199ef34bcf413898698cce36d2",
-  "expected_control_parent": "5f792bf69bbe8bb8c9aef351db7fbea578e899e7",
+  "operation": "P4-RAPID-ENGINE-OWNED-COMPILE-01",
+  "before": "bc0149131d5514deed34e5d80a6eabbd90f7e6a0",
+  "source": "f6d7832094c6dabf5e7c790d804f13eb72be4a48",
+  "tree": "450daae85cbc8a4824c68b9467271ccd852fcd43",
   "pins": {
-    "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
-    "tools/rapid_native_settlement.py": "5ad2dd757b8285dc48862448d190133c07688154",
-    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
-    "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
-    "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
-    "tools/rapid_owned_compiler_cleanup.py": "34eda118858bfc7ce9689fa6fae837e52c24d39d",
-    "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac"
+    "tools/rapid_owned_engine.py": "a12e684bac710161f53a9bcf6b806467c8df3675",
+    "tools/rapid_owned_cargo.py": "35bfc536a81e07c2dafad92cca27a87cac3a69e6",
+    "tools/test_rapid_owned_engine.py": "348be810fd09efb996d6c55c435eb00b24945f05"
   },
-  "prior_failed_run": 49157196616,
-  "timeout_minutes": 10,
-  "permissions": {},
-  "owner_authority": {
-    "path": "docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md",
-    "blob_sha": "0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f",
-    "anchor": "13-december-2026--exact-owned-compiler-helper-cleanup-authority"
-  }
+  "scope": "Actual tiny managed C compile using newly bound exact retained-handle helper cleanup; refusal controls, repeated zero, output and scratch; no product build or formal credit"
 }

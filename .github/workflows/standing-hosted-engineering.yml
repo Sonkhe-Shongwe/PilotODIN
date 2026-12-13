@@ -1,4 +1,4 @@
-name: RAPID bounded engine compiler ownership diagnostic
+name: RAPID bounded engine compiler cleanup qualification
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '5f792bf69bbe8bb8c9aef351db7fbea578e899e7' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'bc0149131d5514deed34e5d80a6eabbd90f7e6a0' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): diagnose scoped engine compiler process ownership' }}
+          github.event.head_commit.message == 'ci(rapid): qualify exact owned engine compiler cleanup' }}
     runs-on: windows-2022
     timeout-minutes: 10
     steps:
-      - name: Observe representative managed C compile and process ownership; no product acquisition
+      - name: Verify scoped owned compiler cleanup and refusal controls; no product acquisition
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -37,13 +37,13 @@ jobs:
           & $git --version
           $python=(Get-Command python.exe -CommandType Application).Source
           & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-OWNERSHIP-DIAGNOSTIC-01-source'
+          $root=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ENGINE-OWNED-COMPILE-01-source'
           if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $root | Out-Null
           & $git -C $root init --quiet
-          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git e71ae6295eea0c2f922eb3aca6e4dd18b8451e6e
+          & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git f6d7832094c6dabf5e7c790d804f13eb72be4a48
           & $git -C $root -c core.autocrlf=false checkout --quiet --detach FETCH_HEAD
-          if((& $git -C $root rev-parse HEAD) -cne 'e71ae6295eea0c2f922eb3aca6e4dd18b8451e6e' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne 'c173fb1bee7b11199ef34bcf413898698cce36d2'){throw 'SOURCE_IDENTITY'}
+          if((& $git -C $root rev-parse HEAD) -cne 'f6d7832094c6dabf5e7c790d804f13eb72be4a48' -or (& $git -C $root rev-parse 'HEAD^{tree}') -cne '450daae85cbc8a4824c68b9467271ccd852fcd43'){throw 'SOURCE_IDENTITY'}
           if(& $git -C $root status --porcelain --untracked-files=all){throw 'SOURCE_DIRTY'}
           if((& $git -C $root hash-object --no-filters -- docs/PILOTODIN_STANDING_HOSTED_ENGINEERING_AUTHORITY_2026-12-06.md) -cne '0fb5388570fa59afc50f0cd1fafc5cc8d6e8683f'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '5ad2dd757b8285dc48862448d190133c07688154'){throw 'SOURCE_PIN'}
@@ -52,7 +52,10 @@ jobs:
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne '34eda118858bfc7ce9689fa6fae837e52c24d39d'){throw 'SOURCE_PIN'}
           if((& $git -C $root hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'SOURCE_PIN'}
-          Write-Output 'RAPID_ENGINE_DIAGNOSTIC_PINS_PASS count=7'
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'a12e684bac710161f53a9bcf6b806467c8df3675'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne '35bfc536a81e07c2dafad92cca27a87cac3a69e6'){throw 'SOURCE_PIN'}
+          if((& $git -C $root hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '348be810fd09efb996d6c55c435eb00b24945f05'){throw 'SOURCE_PIN'}
+          Write-Output 'RAPID_ENGINE_COMPILER_PINS_PASS count=10'
           $pwsh=(Get-Command pwsh.exe -CommandType Application).Source
           $pf=[Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
           $vswhere=Join-Path $pf 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -84,123 +87,27 @@ jobs:
           if((Get-Item -LiteralPath $env:RUNNER_TEMP).PSDrive.Free -lt 2GB){throw 'RESOURCE_SCOPE'}
           $env:INCLUDE="$(Join-Path $vc 'include');$(Join-Path $sdk "Include\$sdkver\ucrt");$(Join-Path $sdk "Include\$sdkver\shared");$(Join-Path $sdk "Include\$sdkver\um")"
           $code=@'
-          import ctypes as C, json, os, subprocess, time, sys, msvcrt, hashlib
-          from ctypes import wintypes as W
+          import ast,json,os,sys,unittest
           from pathlib import Path
-          import _winapi as win
           source,runner,pwsh,cl,linker,helper=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
-          sys.path.insert(0,str(source/'tools'))
-          from rapid_native_settlement import process_snapshot,reject_survivors,exclusive_digest
-          from rapid_owned_build_observer import OwnedBuildObservation
-          from rapid_owned_compiler_cleanup import Identity,file_identity,ACCESS,WAIT
-          from rapid_owned_job_observer import require
-          work=runner/'P4-RAPID-ENGINE-OWNERSHIP-DIAGNOSTIC-01';work.mkdir()
+          tools=source/'tools';sys.path.insert(0,str(tools))
+          for name in ('rapid_owned_engine.py','rapid_owned_cargo.py','test_rapid_owned_engine.py'):
+              ast.parse((tools/name).read_text(encoding='utf-8'))
+          from test_rapid_owned_engine import HelperPolicy
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(HelperPolicy))
+          if not result.wasSuccessful():raise RuntimeError('ENGINE_COMPILER_POLICY_TEST')
+          from rapid_owned_engine import fixture,FIXTURE
+          from rapid_owned_compiler_cleanup import file_identity
+          work=runner/FIXTURE;work.mkdir()
           env=dict(os.environ)
           for k in tuple(env):
               if k.upper() in ('CL','_CL_','LINK','_LINK_','GH_TOKEN','GITHUB_TOKEN','HF_TOKEN','HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','SSH_AUTH_SOCK'):
                   env.pop(k)
-          require(file_identity(helper)['sha256']=='c344a9dba77c62d271abb0a982486cfc9ae26b1f96dda6f5ec02703ff55526e6','HELPER_PIN')
-          admitted={str(p):file_identity(p) for p in (cl,linker,helper)}
-          def sample():return process_snapshot(pwsh,env,work)
-          before=sample();reject_survivors(before,before)
-          idle=set()
-          for _ in range(10):
-              snap=sample();idle.update((pid,identity) for pid,identity in snap.items() if before.get(pid)!=identity)
-              time.sleep(.5)
-          print('RAPID_ENGINE_DIAGNOSTIC_IDLE '+json.dumps({'newIdentities':len(idle),'samples':10}),flush=True)
-          src=work/'fixture.c';src.write_bytes(b'int main(void) { return 0; }\n')
-          exe=work/'fixture.exe';obj=work/'fixture.obj'
-          args=[str(cl),'/nologo','/O2','/MD','/Fo'+str(obj),'/Fe'+str(exe),str(src)]
-          job=OwnedBuildObservation();identity=Identity();ph=th=None;resumed=False;owned={};external={};uncertain=set()
-          root_exit=None;root_time=None;total=None;active=None;drained=False
-          def classify(path):
-              p=os.path.normcase(str(path))
-              if p==os.path.normcase(str(helper)):return 'EXACT_MANAGED_VCTIP'
-              if p==os.path.normcase(str(linker)):return 'EXACT_MANAGED_LINKER'
-              if p==os.path.normcase(str(cl)):return 'EXACT_MANAGED_CL'
-              return 'OTHER_IMAGE'
-          def count(rows):
-              out={}
-              for k in rows:out[k]=out.get(k,0)+1
-              return out
-          try:
-              with (work/'compile.log').open('xb') as out,open(os.devnull,'rb') as inp:
-                  handles=[msvcrt.get_osfhandle(x.fileno()) for x in (inp,out)]
-                  startup=subprocess.STARTUPINFO(dwFlags=subprocess.STARTF_USESTDHANDLES,
-                      hStdInput=handles[0],hStdOutput=handles[1],hStdError=handles[1],lpAttributeList={'handle_list':handles})
-                  try:
-                      for q in handles:os.set_handle_inheritable(q,True)
-                      ph,th,pid,_=win.CreateProcess(str(cl),subprocess.list2cmdline(args),None,None,True,4|0x08000000,env,str(work),startup)
-                  finally:
-                      for q in handles:os.set_handle_inheritable(q,False)
-                  job.admit_suspended_root(ph,pid)
-                  root_id=identity.read(ph);require(root_id[2]==os.path.normcase(str(cl)),'DIAGNOSTIC_ROOT_IMAGE')
-                  resume=C.WinDLL('kernel32',use_last_error=True).ResumeThread
-                  resume.argtypes=[W.HANDLE];resume.restype=W.DWORD
-                  require(resume(th)==1,'DIAGNOSTIC_RESUME');resumed=True;win.CloseHandle(th);th=None
-                  end=time.monotonic()+65
-                  while time.monotonic()<end:
-                      try:total,active,ids=job.snapshot()
-                      except RuntimeError as e:
-                          if str(e)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
-                          time.sleep(.05);continue
-                      now=time.monotonic()
-                      if root_time is None and win.WaitForSingleObject(ph,0)==0:
-                          root_time=now;root_exit=win.GetExitCodeProcess(ph)
-                      for child in ids:
-                          if child==pid or child in owned:continue
-                          q=None
-                          try:
-                              q=win.OpenProcess(ACCESS,False,child)
-                              if job.contains(q):
-                                  ident=identity.read(q)
-                                  if ident[0]==child and ident[1]>=root_id[1]:
-                                      owned[child]=(q,ident,classify(ident[2]));q=None
-                              else:uncertain.add(child)
-                          except (OSError,RuntimeError):uncertain.add(child)
-                          finally:
-                              if q is not None:win.CloseHandle(q)
-                      snap=sample()
-                      for child,row in snap.items():
-                          if before.get(child)==row or child==pid:continue
-                          if child in owned:
-                              q,ident,category=owned[child]
-                              if win.WaitForSingleObject(q,0)==WAIT and job.contains(q) and identity.read(q)==ident:
-                                  continue
-                          # Confirm external membership only with exact retained
-                          # handle, image/creation identity, and same WMI identity.
-                          q=None
-                          try:
-                              q=win.OpenProcess(ACCESS,False,child)
-                              ident=identity.read(q)
-                              ticks=int(row[0])-504911232000000000
-                              if ident[0]==child and ident[1]//10==ticks//10 and Path(ident[2]).name.casefold()==row[1] and not job.contains(q) and win.WaitForSingleObject(q,0)==WAIT:
-                                  external[(child,row)]=classify(ident[2])
-                              else:uncertain.add(child)
-                          except (OSError,RuntimeError):uncertain.add(child)
-                          finally:
-                              if q is not None:win.CloseHandle(q)
-                      if root_time is not None and now-root_time>=30:break
-                      time.sleep(.2)
-                  total,active,ids=job.snapshot()
-                  drained=active==0 and root_exit==0 and job.observed_drained([x[0] for x in owned.values()],1)
-                  live_owned=[x[2] for x in owned.values() if win.WaitForSingleObject(x[0],0)==WAIT and job.contains(x[0]) and identity.read(x[0])==x[1]]
-                  require(root_exit==0 and exe.is_file() and obj.is_file(),'DIAGNOSTIC_COMPILE_NOT_COMPLETE')
-                  size,sha=exclusive_digest(work,exe)
-                  require(size>512 and exe.read_bytes()[:2]==b'MZ','DIAGNOSTIC_OUTPUT')
-                  require(all(file_identity(Path(p))==v for p,v in admitted.items()),'DIAGNOSTIC_TOOL_DRIFT')
-                  value={'scope':'REPRESENTATIVE_MANAGED_C_COMPILE_ONLY','rootExit':root_exit,'jobTotal':total,'jobActive':active,
-                         'ownedObserved':count(x[2] for x in owned.values()),'ownedLiveAfterRoot':count(live_owned),
-                         'externalObserved':count(external.values()),'unclassifiedCount':len(uncertain),
-                         'idleNewIdentities':len(idle),'repeatedZero':drained,'output':{'bytes':size,'sha256':sha},
-                         'terminationPerformed':False,'productBuild':False,'historicalEngineSettlement':'UNKNOWN','formalCredit':0}
-                  print('RAPID_ENGINE_OWNERSHIP_DIAGNOSTIC '+json.dumps(value,sort_keys=True),flush=True)
-          finally:
-              if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
-                  win.TerminateProcess(ph,1);win.WaitForSingleObject(ph,5000)
-              for q in (*[v[0] for v in owned.values()],th,ph):
-                  if q is not None:win.CloseHandle(q)
-              job.close()
+          before=file_identity(cl)
+          value=fixture(cl,linker,helper,pwsh,work,env)
+          if file_identity(cl)!=before or value['rootExit']!=0 or value['repeatedZero'] is not True:
+              raise RuntimeError('ENGINE_FIXTURE_FINAL_PROOF')
+          print('RAPID_ENGINE_OWNED_COMPILER_QUALIFICATION '+json.dumps(value,sort_keys=True),flush=True)
           '@
           & $python -I -B -c $code $root $env:RUNNER_TEMP $pwsh $cl $linker $helper
           if(& $git -C $root status --porcelain --untracked-files=no){throw 'SOURCE_DRIFT'}
