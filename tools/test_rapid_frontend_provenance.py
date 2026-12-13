@@ -3,9 +3,13 @@ import hashlib
 import json
 from pathlib import Path
 import tempfile
+import shutil
+import subprocess
 import unittest
 import zipfile
 from rapid_frontend_provenance import FrontendProvenance, NODE_PREFIX, TOOL_FILES
+from rapid_component_capture import ComponentCapture
+from rapid_component_inputs import bind_observed_inputs
 
 class FrontendProvenanceTests(unittest.TestCase):
     def setUp(self):
@@ -75,5 +79,47 @@ class FrontendProvenanceTests(unittest.TestCase):
     def test_receipt_drift(self):
         self.p.capture();self.p.path.write_text('{}')
         with self.assertRaisesRegex(RuntimeError,'FRONTEND_PROVENANCE_DRIFT'):self.p.verify()
+
+    def journal(self):
+        bridge=Path(__file__).resolve().with_name('rapid_assembly_recovery.mjs')
+        node=Path(shutil.which('node')).resolve()
+        cfg=dict(operation='frontend-fixture',run='123',attempt=1,candidate=self.candidate,tree='b'*40,
+                 kitFingerprint='c'*64,qaFingerprint='d'*64,syntheticCorrection=False,
+                 componentCapture=True,componentInputBinding=True,componentStageExecution=True,frontendProvenance=True)
+        cfg_path=self.work/'assembly-recovery-config.json'
+        cfg_path.write_text(json.dumps(cfg),encoding='utf-8')
+        def run(verb):
+            return subprocess.check_output([str(node),str(bridge),str(self.work),verb],stderr=subprocess.STDOUT,text=True,timeout=30)
+        cap=ComponentCapture(self.root,self.work,cfg['kitFingerprint'],lambda s:run('record-component-'+s),require_observed=True)
+        source={'scope':'SOURCE_IDENTITY_ONLY','componentReuseAdmitted':False,
+                'sourceFingerprints':{k:'a'*64 for k in ('frontend','engine','runtime','resources','kit','qa')}}
+        tools={k:'b'*64 for k in ('git','node','python','pwsh','cargo','rustc','linker','cl','rc')}
+        host={'os':'Windows','arch':'X64','image':'fixture','pythonVersion':'3.11.9'}
+        cap.bind_observed(bind_observed_inputs(source,tools,host,cfg['kitFingerprint']))
+        run('begin-component-frontend')
+        return cap,cfg,cfg_path,run
+
+    def test_journal_records_provenance(self):
+        cap,cfg,path,run=self.journal()
+        proof=self.p.capture()
+        cap.capture('frontend',{proof:None,self.log:None})
+        state=json.loads((self.work/'assembly-recovery.json').read_text())
+        self.assertTrue(state['plan']['frontendProvenance'])
+        self.assertEqual(state['stages']['frontend']['status'],'verified')
+
+    def test_journal_refuses_missing_provenance(self):
+        cap,cfg,path,run=self.journal()
+        with self.assertRaises(subprocess.CalledProcessError) as caught:
+            cap.capture('frontend',{self.log:None})
+        self.assertIn('FRONTEND_PROVENANCE_REQUIRED',caught.exception.output)
+        state=json.loads((self.work/'assembly-recovery.json').read_text())
+        self.assertEqual(state['stages']['frontend']['status'],'running')
+
+    def test_journal_refuses_config_downgrade(self):
+        cap,cfg,path,run=self.journal()
+        cfg['frontendProvenance']=False
+        path.write_text(json.dumps(cfg),encoding='utf-8')
+        with self.assertRaises(subprocess.CalledProcessError):
+            run('begin-component-engine')
 
 if __name__=='__main__':unittest.main(verbosity=2)
