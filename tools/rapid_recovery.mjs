@@ -158,3 +158,85 @@ export function planNativeResume(input) {
     earliest:names.find(k=>['BUILD','VERIFY','BLOCKED'].includes(rows[k].action))??null,
     restoreBytes,executionAuthorized:false,formalCredit:0};
 }
+
+// Execute the already admitted stage graph with trusted, synchronous adapters.
+// This deliberately does not make an advisory plan or a receipt into authority.
+// Caller owns actual host, rights, storage and settlement observations, including
+// each materializer's confinement to fresh owned scratch and failure cleanup.
+export function executeRecoveryStages(recovery,{build,retained,restore={},admitRestore,settlement}={}){
+  const r=recovery;
+  r.open();
+  check(typeof build==='function'&&typeof retained==='function'&&typeof settlement==='function'&&
+    restore&&typeof restore==='object'&&!Array.isArray(restore),'EXECUTOR_ADAPTER_SCOPE');
+  const stages=r.plan.stages;
+  check(stages.every((s,i)=>s.id!=='qa'||i===stages.length-1)&&
+    Object.keys(restore).every(k=>k!=='qa'&&stages.some(s=>s.id===k)),'EXECUTOR_STAGE_SCOPE');
+  const settled=stage=>{
+    const value=settlement(stage);
+    check(value==='OBSERVED_SETTLED'||value==='NO_SESSION_STARTED','EXECUTOR_UNKNOWN_SETTLEMENT');
+    return value;
+  };
+  const actions=[];
+  // No inferred recovery from a failed/running stage. An exact correction or
+  // independent terminal reconciliation must already have occurred.
+  check(!Object.values(r.state.stages).some(s=>['running','failed'].includes(s.status)),'EXECUTOR_STAGE_CONFLICT');
+  try{
+    for(const spec of stages){
+      const k=spec.id;
+      settled(k);
+      const current=r.current(k);
+      if(['verified','restored'].includes(current.status)){
+        // QA always executes on a new/resumed verification path.
+        check(k!=='qa','EXECUTOR_FRESH_QA_REQUIRED');
+        const verified=clone(r.verified(k));
+        check(typeof verified.producer.run==='string'&&
+          (current.status==='restored'||(verified.producer.run===r.plan.run&&
+           verified.producer.operation===r.plan.operation&&verified.producer.attempt===r.plan.attempt&&
+           verified.producer.candidate===r.plan.candidate&&verified.producer.tree===r.plan.tree)),'EXECUTOR_RETAINED_PRODUCER');
+        check(retained(k,clone(verified))===true,'EXECUTOR_RETAINED_NOT_ADMITTED');
+        settled(k);
+        check(same(clone(r.verified(k)),verified),'EXECUTOR_RETAINED_STATE_DRIFT');
+        r.change('reuse',k,()=>{},{key:verified.key,producer:verified.producer});
+        actions.push({stage:k,action:'REUSE'});
+        continue;
+      }
+      const entry=Object.hasOwn(restore,k)?restore[k]:undefined;
+      if(entry!==undefined){
+        const key=r.ready(k);
+        check(entry&&typeof entry.materialize==='function'&&entry.receipt&&
+          entry.receipt.stage===k&&entry.receipt.key===key&&entry.receipt.producer&&
+          id(entry.receipt.producer.run)&&entry.receipt.producer.run!==r.plan.run&&
+          typeof admitRestore==='function','EXECUTOR_RESTORE_SCOPE');
+        const receipt=clone(entry.receipt);
+        // Admission must precede any output writes; no implicit fallback build.
+        check(admitRestore(k,clone(receipt))===true,'EXECUTOR_RESTORE_NOT_ADMITTED');
+        settled(k);
+        check(entry.materialize(clone(receipt))===true,'EXECUTOR_RESTORE_NOT_MATERIALIZED');
+        settled(k);
+        r.restore(k,receipt,c=>same(c,receipt)&&admitRestore(k,clone(c))===true);
+        r.verified(k);
+        actions.push({stage:k,action:'RESTORE'});
+        continue;
+      }
+      r.start(k);
+      try{
+        check(build(k)===true,'EXECUTOR_BUILD_NOT_VERIFIED');
+        settled(k);
+        r.complete(k);
+        r.verified(k);
+      }catch(error){
+        // Keep the first exception. Never retry an unknown or partial build.
+        if(!r.state.terminal&&r.current(k).status==='running'){
+          try{r.fail(k,'UNCLASSIFIED_STAGE_FAILURE','UNKNOWN');}catch{}
+        }
+        throw error;
+      }
+      actions.push({stage:k,action:k==='qa'?'VERIFY':'BUILD'});
+    }
+    return {actions,formalCredit:0};
+  }catch(error){
+    // A refused retained output/partial restore is terminal for this run.
+    if(!r.state.terminal){try{r.abort();}catch{}}
+    throw error;
+  }
+}
