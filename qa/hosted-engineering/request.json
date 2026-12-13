@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-DOCKER-ADMISSION-DIAG-01",
-  "before": "27be08b07ead289dbcf384d690c24cc3c6c9b320",
-  "source": "4247b23f4c9fa4c9d1bc5e0c9ce2735f3d950f94",
-  "scope": "Read-only Docker classification only; no build, service/config change, image pull, cache, artifact or product launch",
+  "operation": "P4-RAPID-DOCKER-SERVICE-RECOVERY-01",
+  "before": "478b6f58b4313a855e1584cce225ca3b542ee17a",
+  "source": "3dd097f950846d80fa394cb5d2f6a41c94b4f7d2",
+  "scope": "Fresh managed Docker service start once only if stopped, after identity/host/licence/local context guards; no product build, cache, artifact, config or owner device changes",
   "permissions": {},
   "timeout_minutes": 5,
-  "pin": "ad2a03f2e8a72a216bef6aa33e690b79d27bd443"
+  "pin": "d8b10f58a1262f386ebc7d2a65b08ab82797a977"
 }
