@@ -6,10 +6,10 @@
   },
   "checkpoint": {
     "operation_id": "P4-PDP-06-QUALITY-RECEIPTS-11",
-    "parent_sha": "d49e8c8ae3ebc76f20636b3e7e124b8ba3f4ac72",
-    "previous_snapshot_sha": "d49e8c8ae3ebc76f20636b3e7e124b8ba3f4ac72",
-    "state": "ISSUED",
-    "scope": "Independent synthetic Quality receipt integrity controls issued, exact provider run bound. Native run08 parked with historical settlement unknown."
+    "parent_sha": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
+    "previous_snapshot_sha": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
+    "state": "RECONCILED",
+    "scope": "Quality receipt integrity 11 terminal PASS 8/8, exact source pins; original native run08 parked with unknown historical settlement. No acceptance credit."
   },
   "product": {
     "sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
@@ -132,11 +132,11 @@
   },
   "task": {
     "id": "P4-D1-RAPID-INTEGRATED-WINDOWS-DEVELOPMENT",
-    "status": "VERIFYING",
+    "status": "BLOCKED",
     "scope": "06.4 integrated reviewed practical data protection method and complete affected tests on qualified Windows scope.",
-    "blocker": "Run08 terminal failed, no retained artifacts; exact process/field and full historical settlement unknowable from retained evidence. Original native route parked. No admitted distinct PFC08 disconnected route.",
+    "blocker": "Run08 original native route parked, no retained artifacts or independent full historical settlement. Focused observer and receipt checks pass, full app journey unverified. PFC08 eligible disconnected GUI route absent.",
     "next_action_kind": "RECONCILE",
-    "next_action": "Reconcile exact Quality receipt integrity controls run 49065519507, verify 3 source pins and 8 actual SQLite controls. No replay or native route activation.",
+    "next_action": "Review distinct dependency-feasible actual native journey route and exact non-conflict/settlement disposition, or state concrete remaining authority/access decision if none. No replay, repeated passing diagnostic controls or speculative QA expansion.",
     "after": [
       "Complete practical 06 and qualifying 07.2–07.5 native journey with independently checked original endpoints, refusals, recovery and observed owned lifecycle.",
       "Retain PFC-B/D, owner-device/native-004 hold, R06.1 historical disposition and distinct exception/phase/installer/release approvals."
@@ -169,8 +169,8 @@
       },
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "2911b7e91c460c2fa40f3ae50e8d83a6e2558bd8",
-        "anchor": "13-december-2026--pdp-06-live-observer-10-owned-process-pass"
+        "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
+        "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
       },
       {
         "path": "docs/PILOTODIN_P4_07_1_SPEARMAN_CORRECTION_OPERATION80_2026-12-12.md",
@@ -2908,7 +2908,7 @@
     },
     "next_transparency": {
       "status": "PLANNING_ONLY",
-      "baseline_head": "d49e8c8ae3ebc76f20636b3e7e124b8ba3f4ac72",
+      "baseline_head": "597706ec544bcd892dc47cc0051fa343e06d5ff3",
       "from_earned": 14,
       "target_earned": 15,
       "official_target": "R02.5",
@@ -2918,8 +2918,8 @@
       "max_immediate_official_points": 0,
       "movement": "UNFORECASTABLE",
       "confidence": "LOW_CONDITIONAL",
-      "reason": "Independent Quality receipt controls issued, terminal evidence pending. Historical native route remains parked.",
-      "next_outcome": "Actual independent eight receipt integrity controls; preserve native route hold."
+      "reason": "Independent receipt integrity gap corrected and 8 controls passed; old native route evidence exhausted and parked, no accepted actual integrated journey. No credit or reliable estimate.",
+      "next_outcome": "Distinct eligible actual native journey route or concrete material decision, without replay."
     },
     "personal_use_scope": {
       "status": "OWNER_ADOPTED",
@@ -3129,7 +3129,7 @@
   },
   "operation": {
     "id": "P4-PDP-06-QUALITY-RECEIPTS-11",
-    "state": "ISSUED",
+    "state": "RECONCILED",
     "starting_sha": "f8ca46de706f19bae6226cbdafddc8122202deaa",
     "source_sha": "a8eecea2b37d259b72aa84b6d6daec3275491025",
     "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
@@ -3158,7 +3158,7 @@
       "qa/hosted-engineering/request.json"
     ],
     "expected_evidence": "3 exact Git source pins, 2 Python syntax checks, 8 actual SQLite mock-receipt integrity controls, terminal provider result; no product acceptance or native historical settlement proof.",
-    "recovery": "Reconcile exact terminal result; stop on failed guard. Park original native run08 due no retained artifacts/full settlement evidence; no old host access or replay. New independent QA receipt scope only. Preserve unknown original incident/settlement.",
+    "recovery": "No repeat of passing controls solely for reporting. Original run08 terminal failed, zero artifacts; preserve independent full descendant/scratch settlement unknown, no replay or old host access. Select only a distinct nonconflicting dependency-feasible actual native route with applicable disposition/authority; otherwise state exact material decision/blocker.",
     "prior_operation_archive": {
       "commit": "f8ca46de706f19bae6226cbdafddc8122202deaa",
       "path": "CONTINUATION_STATE.json",
@@ -3175,7 +3175,37 @@
     },
     "activation_sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
     "provider_status": "completed",
-    "run_id": 49065519507
+    "run_id": 49065519507,
+    "job_id": 150926800931,
+    "conclusion": "success",
+    "outcome": "SYNTHETIC_SQLITE_QUALITY_RECEIPT_INTEGRITY_8_OF_8_PASS",
+    "receipt": {
+      "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+      "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
+      "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
+    },
+    "actual": {
+      "controls_passed": 8,
+      "controls_failed": 0,
+      "case_names": [
+        "test_bad_identity_refused",
+        "test_digest_mutation_refused",
+        "test_duplicate_identity_refused",
+        "test_malformed_binding_refused",
+        "test_missing_binding_refused",
+        "test_payload_mutation_refused",
+        "test_valid_distinct_cancelled_and_consumed",
+        "test_version_mismatch_refused"
+      ],
+      "source_pins_passed": 3,
+      "python_syntax_passed": 2,
+      "actual_synthetic_sqlite": true,
+      "full_endpoint_audit_executed": false,
+      "native_app_launched": false,
+      "full_build": false,
+      "settlement": "PROVIDER_TERMINAL_IN_MEMORY_SQLITE_TEST_CLEANUP; INDEPENDENT_HOST_SCRATCH_DESCENDANTS_NOT_MEASURED; RUN08_UNKNOWN_PARKED",
+      "formal_credit": 0
+    }
   },
   "authority": {
     "ordinary": "RAPID owner-adopted standing revocable development: routine source work, trusted locked dependency provisioning, standard public hosted Windows/Linux builds including unpackaged native shell, synthetic functional execution and owned lifecycle, bounded causal corrections/retests and non-force integration into the designated development candidate; no separate routine approval. Existing pinned Qwen3 1.7B body/notices for packaging only and hardened b12864 assembly. Maintain normal trust, applicable-use rights, source/lock identity, R0, isolated owned scratch and actual operation reconciliation.",
@@ -3398,7 +3428,7 @@
       "candidate_tree": "fb2a24ab76a98a117ca7d88694ad7cc7ae5c2f4a",
       "control_branch": "qa/standing-hosted-engineering",
       "control_head": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-      "activation": "ISSUED",
+      "activation": "RECONCILED",
       "scope": "Ordinary implementation, trusted lock-pinned dependency acquisition/install, disposable hosted Windows/Linux compilation including unpackaged shell, synthetic analytics-only functional launch/tests and owned lifecycle, correction/retest, same-job integration into one development candidate. Existing Qwen3 1.7B pinned body/notices and b12864 packaging only. No repeated owner approval inside this scope.",
       "separate_authority": "Production promotion, owner device/data, model quality/fitting/inference, OS/security changes beyond ordinary isolated provisioning, spending, destructive operations, acceptance method change, phase advance, installer and release.",
       "r0": true,
@@ -3464,14 +3494,7 @@
       }
     }
   },
-  "pending_runs": [
-    {
-      "run_id": 49065519507,
-      "sha": "a9019f420ed5ba07d4ae06c0e1bd86f8aec0df09",
-      "status": "UNKNOWN",
-      "scope": "Independent fresh standard public Windows synthetic SQLite receipt audit integrity test, exact QA candidate only. Backend persists hash of exact payload UTF-8 and 48-hex proposal ID, review binding 64 hex; auditor now checks consistency and distinct IDs in both capture and complete audit. Eight unit controls, no app launch, actual owner DB, dependencies, model, full build, paid storage, upload, security change or new formal acceptance method. Historical run08 remains terminal failed; no artifacts, desktop exit observed, full descendant/scratch unknown, park original route, no replay. PFC08 offline route remains parked absent actual eligible disconnected Windows route."
-    }
-  ],
+  "pending_runs": [],
   "pending_operations": [],
   "unpublished": {
     "owner_local": "UNINSPECTED_PRESERVE; never infer clean or publish",
@@ -5844,6 +5867,17 @@
           "qa/p4_production_kit/rapid_quality_audit.py": "b2cabebf1d268cbbe4873800d7a73eb79f40e3f1",
           "qa/p4_production_kit/test_quality_receipt_audit.py": "537cd9d50c94240a9694374c199d294bf86c1ed2",
           "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
+        },
+        "focused_verification": {
+          "run_id": 49065519507,
+          "job_id": 150926800931,
+          "status": "SYNTHETIC_SQLITE_RECEIPT_CONTROLS_8_OF_8_PASS",
+          "receipt": {
+            "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
+            "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
+            "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
+          },
+          "limitations": "Helper controls only, not full app audit, no independently authenticated history or native settlement."
         }
       },
       {
@@ -5876,7 +5910,8 @@
     "Tauri-01 run49025026763 terminal failure: production build passed, full crate test compilation E0308; no kit admission, independent full-descendant/scratch settlement not established; detached correction untested, no replay.",
     "Tauri-03 terminal native test loader 0xc0000139; prior E0308 resolved, historical Common Controls v6 copy-only remedy recovered, current exact symbol and applicability unverified; independent full settlement not established.",
     "KIT-05 fresh host activeWindowsLicenses=0; applicable container-runtime admission refused before acquisition. No unchanged replay/guard weakening; previous 19 focused native tests PASS and actual private kit integration unverified.",
-    "Native import 08 run49059436082 terminal FAIL during analyse, missing CIM identity; exact process/field and independent full descendant/scratch settlement unknown; desktop exit observed only. Detached correction untested; no replay, no prior host reuse."
+    "Native import 08 run49059436082 terminal FAIL during analyse, missing CIM identity; exact process/field and independent full descendant/scratch settlement unknown; desktop exit observed only. Detached correction untested; no replay, no prior host reuse.",
+    "Run08 retained provider evidence exhausted: terminal failure attempt1, zero artifacts, desktop exit only; full descendant/scratch and exact missing CIM identity UNKNOWN. Original route PARKED under AGME; no replay, no retroactive success. Distinct independently admissible route only."
   ],
   "context": {
     "protocol": {
@@ -5932,8 +5967,8 @@
     "evidence": [
       {
         "path": "docs/PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md",
-        "blob_sha": "2911b7e91c460c2fa40f3ae50e8d83a6e2558bd8",
-        "anchor": "13-december-2026--pdp-06-live-observer-10-owned-process-pass"
+        "blob_sha": "8d370729b1d14b2f17a5cb992f946b71bc26eff2",
+        "anchor": "13-december-2026--pdp-06-quality-receipts-11-integrity-pass"
       },
       {
         "path": "docs/PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md",
