@@ -35,6 +35,29 @@ class SettlementTests(unittest.TestCase):
         for before,after in (({}, {'a'*64:'foreign'}),({'a'*64:'foreign'},{})):
             with self.assertRaisesRegex(RuntimeError,'RUNTIME_CONTAINER_INVENTORY_DRIFT'):
                 container_settled(before,after,'pilotodin-m01-build-123')
+    def stage_samples(self, rows):
+        from rapid_native_settlement import await_stage_settlement
+        tick=[0]
+        calls=[0]
+        def sample():
+            i=calls[0];calls[0]+=1
+            return rows[min(i,len(rows)-1)]
+        def pause(seconds):tick[0]+=seconds
+        return await_stage_settlement({1:('1','base.exe')},sample,clock=lambda:tick[0],pause=pause)
+    def test_stage_transient_natural_exit(self):
+        base={1:('1','base.exe')};extra={**base,2:('2','transient.exe')}
+        self.assertEqual(self.stage_samples([extra,base,base]),
+                         {'samples':3,'cleanSamples':2,'transientIdentities':1,'survivors':0})
+    def test_stage_two_consecutive_clean_required(self):
+        base={1:('1','base.exe')};extra={**base,2:('2','transient.exe')}
+        self.assertEqual(self.stage_samples([base,extra,base,base])['samples'],4)
+    def test_stage_persistent_survivor_refused(self):
+        for name in ('unknown.exe','vctip.exe'):
+            with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT'):
+                self.stage_samples([{1:('1','base.exe'),2:('2',name)}])
+    def test_stage_recycled_identity_refused(self):
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT'):
+            self.stage_samples([{1:('2','base.exe')}])
     def test_identity_and_exclusions(self):
         rows=[{'pid':0,'birth':'','name':'Idle'},{'pid':4,'birth':'','name':'System'},
               {'pid':18,'birth':'2','name':'pwsh.exe'},{'pid':21,'birth':'3','name':'service.exe'}]

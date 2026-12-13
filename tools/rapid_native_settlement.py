@@ -61,6 +61,38 @@ def process_snapshot(pwsh, env, work):
             'SETTLEMENT_PROCESS_RESPONSE')
     return checked_process_rows(value['rows'],value['self'])
 
+def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep):
+    """Bounded natural exit opportunity; require two consecutive clean samples.
+    Never alter baseline, ignore a survivor, or terminate a process.
+    """
+    reject_survivors(before,before)
+    deadline=clock()+30
+    consecutive=0
+    observations=0
+    observed_new=set()
+    while clock()<deadline and observations<60:
+        after=sample(); observations+=1
+        if clock()>deadline:
+            break
+        new={(pid,identity) for pid,identity in after.items() if before.get(pid)!=identity}
+        observed_new.update(new)
+        roles=sum(name in ROLE_NAMES for _,name in after.values())
+        if not new and not roles:
+            reject_survivors(before,after)
+            consecutive+=1
+            if consecutive==2:
+                return {'samples':observations,'cleanSamples':2,'transientIdentities':len(observed_new),'survivors':0}
+        else:
+            consecutive=0
+        if clock()+.5>=deadline:
+            break
+        pause(.5)
+    print('RAPID_STAGE_SETTLEMENT_REFUSED '+json.dumps({
+        'samples':observations,'observedNewIdentities':len(observed_new),
+        'cleanSamples':consecutive},sort_keys=True),flush=True)
+    raise RuntimeError('SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT')
+
+
 def container_rows(body):
     """Strict complete local daemon inventory; empty is a valid observation."""
     require(isinstance(body,bytes) and len(body)<=512*1024,'RUNTIME_CONTAINER_INVENTORY_BOUND')
