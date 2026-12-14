@@ -1,4 +1,4 @@
-name: RAPID retained runtime link closure no-build qualification
+name: RAPID native external HOT review qualification
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '9f6efe300ea3507c7218a0611eb510fe5a765163' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '78e39a112f97bfc65cc8c14a21bf71d24eb43088' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify retained runtime link closure without build' }}
+          github.event.head_commit.message == 'ci(rapid): qualify native external review without product build' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - name: Verify runtime link closure using real Windows file identity
+      - name: Verify native external review and affected QA resumption
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -36,7 +36,7 @@ jobs:
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info[:3] == (3,11,9) and struct.calcsize("P") == 8'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-RUNTIME-LINK-CLOSURE-01-control'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-HOT-EXTERNAL-01-control'
           if(Test-Path -LiteralPath $source){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $source | Out-Null
           & $git -C $source init --quiet
@@ -47,28 +47,26 @@ jobs:
           if(& $git -C $source status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-RUNTIME-LINK-CLOSURE-01' -or $request.before -cne $event.before -or $request.source -cne '3c3281f121464913950c9ffd43995befe23833f2' -or $request.mode -cne 'RUNTIME_LINK_CLOSURE_NO_BUILD'){throw 'REQUEST_SCOPE'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne 'a13478f629dde9baf7d50c4d1e4e00c8cbfebd80'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne 'a9156cf7bc27fd76ca9da2a560e55cf67e036737'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_runtime_provenance.py) -cne '1816c8c75131d7c8e53770c1a53a5380961f92d6'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
-          Write-Output 'RAPID_RUNTIME_LINK_EXACT_PINS 4/4'
-          $code=@'
-          import pathlib, sys, unittest
-          root=pathlib.Path(sys.argv[1]).resolve(strict=True)
-          sys.path.insert(0,str(root/'tools'))
-          for name in ('rapid_runtime_provenance.py','rapid_assembly_checkpoint.py','test_rapid_runtime_provenance.py','rapid_component_capture.py'):
-              path=root/'tools'/name
-              compile(path.read_bytes(),str(path),'exec')
-          print('RAPID_RUNTIME_LINK_SYNTAX 4/4',flush=True)
-          import test_rapid_runtime_provenance as tests
-          suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
-          result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.testsRun!=19 or result.skipped:
-              raise SystemExit('RUNTIME_LINK_CLOSURE_TEST_FAILURE')
-          print('RAPID_RUNTIME_LINK_REGRESSION_PASS 19/19',flush=True)
-          '@
-          & $python -I -B -c $code $source
-          if($LASTEXITCODE -ne 0){throw 'RUNTIME_LINK_CLOSURE_FAILED'}
+          if($request.operation -cne 'P4-RAPID-NATIVE-HOT-EXTERNAL-01' -or $request.before -cne $event.before -or $request.source -cne '763632b8944193d8f1ca2c59896dbadc43ae5c3d' -or $request.mode -cne 'NATIVE_HOT_EXTERNAL_NO_BUILD'){throw 'REQUEST_SCOPE'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery_channel.mjs) -cne '31aa4902d5bbe9621e08588a10eeb3f15eca84a3'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '408f2356eee7c25f67be8b7b7d5c7f919f6332f2'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '68bc02fe1bd7d32c244d4e8f43dcbcd52de148bd'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '0b7ef4dc85cd7f7dcc9d6b330615c002f17e842d'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_hot_external.mjs) -cne 'b2aeb2b3f9413f3fe84ad01cf64337f5ec8d1d50'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'SOURCE_PIN'}
+          Write-Output 'RAPID_NATIVE_HOT_EXTERNAL_EXACT_PINS 6/6'
+          $node=(Get-Command node.exe -CommandType Application).Source
+          if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'NODE_SCOPE'}
+          $item=Get-Item -LiteralPath $node
+          if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'NODE_SCOPE'}
+          foreach($key in @('NODE_OPTIONS','NODE_PATH')){Remove-Item "Env:$key" -ErrorAction SilentlyContinue}
+          & $node -e 'if(Number(process.versions.node.split(".")[0])<22)throw Error("NODE_VERSION")'
+          foreach($name in @('rapid_recovery.mjs','rapid_recovery_channel.mjs','rapid_assembly_recovery.mjs','test_rapid_native_hot_external.mjs')){
+            & $node --check (Join-Path $source ('tools/'+$name))
+          }
+          & $python -I -B -c 'import pathlib,sys; r=pathlib.Path(sys.argv[1]); [compile((r/"tools"/n).read_bytes(),n,"exec") for n in ("rapid_native_checkpoint.py","rapid_assembly_checkpoint.py")]' $source
+          Write-Output 'RAPID_NATIVE_HOT_EXTERNAL_SYNTAX 6/6'
+          & $node --test --test-reporter=tap (Join-Path $source 'tools/test_rapid_native_hot_external.mjs')
+          if($LASTEXITCODE -ne 0){throw 'NATIVE_HOT_EXTERNAL_TEST_FAILURE'}
           if(& $git -C $source status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY_AFTER'}
-          Write-Output 'RAPID_RUNTIME_LINK_CLOSURE_TERMINAL_PASS noBuild=true actualRuntime=false formalCredit=0'
+          Write-Output 'RAPID_NATIVE_HOT_EXTERNAL_TERMINAL_PASS noBuild=true mockedTransport=true actualProduct=false formalCredit=0'

@@ -1,13 +1,15 @@
 {
-  "operation": "P4-RAPID-RUNTIME-LINK-CLOSURE-01",
-  "before": "9f6efe300ea3507c7218a0611eb510fe5a765163",
-  "source": "3c3281f121464913950c9ffd43995befe23833f2",
-  "mode": "RUNTIME_LINK_CLOSURE_NO_BUILD",
-  "scope": "M7 exact retained runtime link evidence; focused Windows file-backed fixtures; no runtime build/model/cache/artifact or formal credit",
+  "operation": "P4-RAPID-NATIVE-HOT-EXTERNAL-01",
+  "before": "78e39a112f97bfc65cc8c14a21bf71d24eb43088",
+  "source": "763632b8944193d8f1ca2c59896dbadc43ae5c3d",
+  "mode": "NATIVE_HOT_EXTERNAL_NO_BUILD",
+  "scope": "M9 existing reviewed channel bound to native journal; real Windows filesystem and mocked transport/receipts; no product build/cache/artifact/credit",
   "pins": {
-    "tools/rapid_runtime_provenance.py": "a13478f629dde9baf7d50c4d1e4e00c8cbfebd80",
-    "tools/rapid_assembly_checkpoint.py": "a9156cf7bc27fd76ca9da2a560e55cf67e036737",
-    "tools/test_rapid_runtime_provenance.py": "1816c8c75131d7c8e53770c1a53a5380961f92d6",
-    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861"
+    "tools/rapid_recovery_channel.mjs": "31aa4902d5bbe9621e08588a10eeb3f15eca84a3",
+    "tools/rapid_assembly_recovery.mjs": "408f2356eee7c25f67be8b7b7d5c7f919f6332f2",
+    "tools/rapid_assembly_checkpoint.py": "68bc02fe1bd7d32c244d4e8f43dcbcd52de148bd",
+    "tools/rapid_native_checkpoint.py": "0b7ef4dc85cd7f7dcc9d6b330615c002f17e842d",
+    "tools/test_rapid_native_hot_external.mjs": "b2aeb2b3f9413f3fe84ad01cf64337f5ec8d1d50",
+    "tools/rapid_recovery.mjs": "4ab0528ded37d8055729a48ff0db2ed932584375"
   }
 }
