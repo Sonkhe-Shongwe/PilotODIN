@@ -71,6 +71,55 @@ class SettlementEvidence(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, '^SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT$'):
             self.stage([{1: ('2', 'base.exe')}], fail)
 
+    def test_outer_component_refusal_carries_redacted_stage_evidence(self):
+        from unittest.mock import patch
+        from rapid_owned_cargo import sample_component_settlement
+        import rapid_native_settlement as settlement
+        base={1:('1','base.exe')}
+        rows=iter([base]+[{**base,2:('2','node.exe'),3:('3','private-name.exe')}]*60)
+        ticks=[0.0]
+        def pause(seconds): ticks[0]+=seconds
+        def await_test(before, sample, *, on_refusal):
+            self.assertEqual(before,base)
+            return await_stage_settlement(before,sample,clock=lambda:ticks[0],
+                pause=pause,on_refusal=on_refusal)
+        out=io.StringIO()
+        actions=[]
+        with patch.object(settlement,'await_stage_settlement',side_effect=await_test):
+            with contextlib.redirect_stdout(out):
+                with self.assertRaisesRegex(RuntimeError,'^SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT$'):
+                    sample_component_settlement('frontend',lambda:actions.append(1),lambda:next(rows))
+        self.assertEqual(actions,[1])
+        lines=out.getvalue().splitlines()
+        self.assertEqual(len(lines),2)
+        self.assertTrue(lines[1].startswith('RAPID_BUILD_STAGE_SETTLEMENT_REFUSED '))
+        evidence=json.loads(lines[1].split(' ',1)[1])
+        self.assertEqual(evidence['stage'],'frontend')
+        self.assertEqual(evidence['cleanSamples'],0)
+        self.assertEqual(evidence['lastByBucket'],{'frontend_tool':1,'other':1})
+        self.assertEqual(evidence['longestConsecutiveSamplesByBucket'],{'frontend_tool':60,'other':60})
+        self.assertNotIn('private-name.exe',lines[1])
+        self.assertNotIn('node.exe',lines[1])
+
+    def test_outer_component_positive_guard_preserves_value_and_samples(self):
+        from unittest.mock import patch
+        from rapid_owned_cargo import sample_component_settlement
+        import rapid_native_settlement as settlement
+        base={1:('1','base.exe')}
+        rows=iter([base,base,base])
+        value=object()
+        def await_test(before, sample, *, on_refusal):
+            tick=[0.0]
+            return await_stage_settlement(before,sample,clock=lambda:tick[0],
+                pause=lambda seconds:tick.__setitem__(0,tick[0]+seconds),on_refusal=on_refusal)
+        with patch.object(settlement,'await_stage_settlement',side_effect=await_test):
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertIs(sample_component_settlement('frontend',lambda:value,lambda:next(rows)),value)
+        self.assertTrue(out.getvalue().startswith('RAPID_BUILD_STAGE_SETTLED '))
+        self.assertNotIn('REFUSED',out.getvalue())
+        with self.assertRaises(StopIteration):next(rows)
+
     def test_marker_transport_preserves_exact_json(self):
         payload = {'scope': SCOPE, 'rootExit': 0, 'proof': {'sha256': 'a'*64, 'bytes': 100}}
         for event in ('ROOT_COMPLETION', 'OUTPUT_VERIFIED', 'OWNED_DRAIN', 'IMAGE_OBSERVATIONS',

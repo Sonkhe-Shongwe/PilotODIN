@@ -297,6 +297,21 @@ def verify_managed_compiler(binding):
 
 
 @lru_cache(maxsize=1)
+def sample_component_settlement(stage, action, sample):
+    """Retain redacted first-refusal evidence without changing settlement."""
+    from rapid_native_settlement import reject_survivors, await_stage_settlement
+    require(stage in ('frontend','engine','runtime'),'COMPONENT_STAGE_SCOPE')
+    before=sample();reject_survivors(before,before)
+    value=action()
+    def refusal(details):
+        print('RAPID_BUILD_STAGE_SETTLEMENT_REFUSED '+json.dumps(
+            {'stage':stage,**details},sort_keys=True),flush=True)
+    evidence=await_stage_settlement(before,sample,on_refusal=refusal)
+    print('RAPID_BUILD_STAGE_SETTLED '+json.dumps({'stage':stage,**evidence,
+          'scope':'SAMPLED_HOST_ROLE_SETTLEMENT_ONLY'},sort_keys=True),flush=True)
+    return value
+
+
 def recovery_build_binding():
     """Return exact candidate Binding subclass; preserve all unrelated paths."""
     import importlib.util
@@ -311,14 +326,9 @@ def recovery_build_binding():
             verify_managed_compiler(self)
 
         def _sample_component(self, stage, action):
-            from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
-            sample=lambda:process_snapshot(self.pwsh,self.env,self.work)
-            before=sample();reject_survivors(before,before)
-            value=action()
-            evidence=await_stage_settlement(before,sample)
-            print('RAPID_BUILD_STAGE_SETTLED '+json.dumps({'stage':stage,**evidence,
-                  'scope':'SAMPLED_HOST_ROLE_SETTLEMENT_ONLY'},sort_keys=True),flush=True)
-            return value
+            from rapid_native_settlement import process_snapshot
+            return sample_component_settlement(stage,action,
+                lambda:process_snapshot(self.pwsh,self.env,self.work))
 
         def frontend(self):
             return self._sample_component('frontend',super().frontend)
