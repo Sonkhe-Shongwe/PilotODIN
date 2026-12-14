@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-WARM-CONSUMER-02",
-  "before": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
+  "operation": "P4-RAPID-WARM-NATIVE-INTEGRATION-01",
+  "before": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Fresh exact frontend restore and verified handoff with original pre-input settlement baseline and bounded refusal diagnostics; no rebuild, cache write or native QA.",
-  "timeout_minutes": 15,
-  "mode": "FRONTEND_WARM_CONSUMER",
-  "journey": "NONE",
-  "expected_control_parent": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
-  "source": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
+  "scope": "Actual native assembly and native verification using exact fresh WARM frontend; isolated compatibility scratch, original admission baseline, no frontend rebuild, cache save or HOT credit.",
+  "timeout_minutes": 90,
+  "mode": "WARM_NATIVE_INTEGRATION",
+  "journey": "RECOVERY_WARM_NATIVE_RESUMPTION",
+  "expected_control_parent": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
+  "source": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -103,18 +103,14 @@
     "tools/rapid_native_process_probe.py": "b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf",
     "tools/test_rapid_native_process_probe.py": "7b913d468d8fdb84739d79619e868ebe9459f298",
     "tools/test_rapid_component_inputs.py": "2d9b38255f84846e2a706e81ec09a00cc5de912e",
-    "tools/rapid_frontend_warm_stage.py": "235e463c26dd075440a2e5041e6c320c9f62a6ce"
+    "tools/rapid_frontend_warm_stage.py": "235e463c26dd075440a2e5041e6c320c9f62a6ce",
+    "tools/rapid_warm_native_checkpoint.py": "c73bcff5802b7ebbacb0087b5d001a73584e848f",
+    "tools/rapid_warm_native_bridge.mjs": "2256e261caf806502160cdb5d4bed4d22f642c81"
   },
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
   "native_settlement_witness": true,
   "native_hot_post_close": false,
-  "hot_review": {
-    "scope": "FIXED_SYNTHETIC_ASSERTION_ONLY",
-    "before": "23",
-    "after": "24",
-    "nativeRelaunch": false
-  },
-  "source_tree": "737340283e5ae357648b1c28285d7ad34ba44066",
+  "source_tree": "db14f139f949f75f9641e3490521a3a9bf70d80d",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -155,5 +151,23 @@
   "handoff_sha256": "b7864ef00a65fa623188a6abaddcb3a9f6be9a441bb7c9cebc9cce429af93e0a",
   "stage_recipe_sha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
   "producer_terminal_receipt": "b9d3e45ed611f60cc23b99e05af3222ea6da0f57",
-  "previous_consumer_run": 49379182459
+  "previous_consumer_run": 49379182459,
+  "warm_frontend": {
+    "cacheId": 12123506840,
+    "cacheKey": "rapid-frontend-native-v1-23ed7daa95b08050a1eeae0c739e61981301ae8b9ebf0ab9f6b9b203ccebae15",
+    "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
+    "distBytes": 1299238,
+    "distFiles": 21,
+    "handoffSha256": "b7864ef00a65fa623188a6abaddcb3a9f6be9a441bb7c9cebc9cce429af93e0a",
+    "manifestSha256": "ce7036c06e43cec9234b9a0a6def1f28c933b9b50770e10427b1c6666cff40e8",
+    "noticePackages": 30,
+    "payloadBytes": 1565791,
+    "producerActivation": "a6d8d949a01b6908725d46a908fb20d39eb68337",
+    "producerAttempt": 1,
+    "producerOperation": "P4-RAPID-FRONTEND-WARM-PRODUCER-02",
+    "producerRun": "49377726149",
+    "provenanceSha256": "a069d1f001a04b19f1c673d9765f7159cee8f3ef0988c16bfe643c3c33414ca5",
+    "stageRecipeSha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
+    "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29"
+  }
 }
