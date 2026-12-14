@@ -66,6 +66,31 @@ def observe_engine_child(job, child, handle, identity, wait, known, stats, *, fi
     return observed
 
 
+def require_child_absent(job, child, deadline, *, clock=time.monotonic, pause=time.sleep):
+    """Recheck an OpenProcess failure; only a stable absent PID is admissible.
+
+    A changing inventory is not absence. Retry observation only, within the
+    original command deadline and a one-second/20-sample local bound.
+    """
+    end = min(deadline, clock() + 1.0)
+    for _ in range(20):
+        if clock() >= end:
+            break
+        try:
+            _, _, ids = job.snapshot()
+        except RuntimeError as exc:
+            if str(exc) != 'OWNED_JOB_INVENTORY_UNSTABLE':
+                raise
+            if clock() + .05 >= end:
+                break
+            pause(.05)
+            continue
+        require(clock() < end, 'ENGINE_CHILD_OPEN_RECHECK_TIMEOUT')
+        require(child not in ids, 'ENGINE_CHILD_OPEN')
+        return
+    raise RuntimeError('ENGINE_CHILD_OPEN_RECHECK_TIMEOUT')
+
+
 def root_completion(wait, exit_code, handle):
     status=wait(handle,0)
     require(status in (0,258),'ENGINE_ROOT_WAIT')
@@ -152,7 +177,7 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
                     continue
                 try:handle=win.OpenProcess(ACCESS,False,child)
                 except OSError:
-                    require(child not in job.snapshot()[2],'ENGINE_CHILD_OPEN')
+                    require_child_absent(job,child,end)
                     continue
                 try:
                     ident=observe_engine_child(job,child,handle,identity,win.WaitForSingleObject,
