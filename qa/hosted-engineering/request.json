@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-WARM-NATIVE-INTEGRATION-02",
-  "before": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
+  "operation": "P4-RAPID-WARM-NATIVE-INTEGRATION-03",
+  "before": "1971c9ff5a6739818aa831a4edd54958b63b841e",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,11 +64,11 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Corrected module check invocation; same actual native assembly and verification using exact WARM frontend, disjoint scratch and existing guards; no rebuild or cache save.",
+  "scope": "One bounded complete reobservation of inconsistent provider run count/list; identical native candidate, exact WARM frontend, disjoint scratch and existing guards; no frontend rebuild or cache save.",
   "timeout_minutes": 90,
   "mode": "WARM_NATIVE_INTEGRATION",
   "journey": "RECOVERY_WARM_NATIVE_RESUMPTION",
-  "expected_control_parent": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
+  "expected_control_parent": "1971c9ff5a6739818aa831a4edd54958b63b841e",
   "source": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
   "component_capture": true,
   "component_inputs": true,
@@ -170,5 +170,5 @@
     "stageRecipeSha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
     "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29"
   },
-  "previous_native_integration_run": 49386620857
+  "previous_native_integration_run": 49387188491
 }

@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '39e643a7d4b99e4d8a320235056057436cdd6ba4' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '1971c9ff5a6739818aa831a4edd54958b63b841e' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): correct native WARM module check invocation' }}
+          github.event.head_commit.message == 'ci(rapid): bound incomplete serial inventory reobservation' }}
     runs-on: windows-2022
     timeout-minutes: 90
     permissions:
@@ -38,30 +38,43 @@ jobs:
           try {
             # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
             # Restricted settings API is not called; live complete inventory is mandatory.
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $stage='inventory'
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $stage=$status
-              $reason='RUN_INVENTORY_HTTP_OR_TRANSPORT'
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              $reason='RUN_INVENTORY_RESPONSE'
-              if($null -eq $runs -or $null -eq $runs.PSObject.Properties['total_count'] -or $null -eq $runs.PSObject.Properties['workflow_runs'] -or $null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){throw 'RUN_INVENTORY_RESPONSE'}
-              $rows=@($runs.workflow_runs)
-              $total=[long]$runs.total_count
-              $reason='RUN_INVENTORY_INCOMPLETE'
-              if($total -gt 100 -or $rows.Count -ne $total){Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count)";throw 'RUN_INVENTORY_INCOMPLETE'}
-              $own=0; $other=0
-              $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-              foreach($row in $rows){
-                $reason='RUN_INVENTORY_IDENTITY'
-                if($null -eq $row -or [string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){throw 'RUN_INVENTORY_IDENTITY'}
-                if([string]::Equals([string]$row.id,$selfRun,[System.StringComparison]::Ordinal)){$own++}else{$other++}
+            # One bounded fresh complete sweep for a count/list inconsistency only.
+            # Discard all prior observations; retain strict identity and other-run refusal.
+            :inventoryObservation for($observation=1;$observation -le 2;$observation++){
+              $stage='usage'
+              $reason='CACHE_USAGE_OBSERVATION'
+              $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+              $stage='inventory'
+              $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+              foreach($status in @('in_progress','queued','waiting','pending','requested')){
+                $stage=$status
+                $reason='RUN_INVENTORY_HTTP_OR_TRANSPORT'
+                $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+                $reason='RUN_INVENTORY_RESPONSE'
+                if($null -eq $runs -or $null -eq $runs.PSObject.Properties['total_count'] -or $null -eq $runs.PSObject.Properties['workflow_runs'] -or $null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){throw 'RUN_INVENTORY_RESPONSE'}
+                $rows=@($runs.workflow_runs)
+                $total=[long]$runs.total_count
+                $own=0; $other=0
+                $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+                foreach($row in $rows){
+                  $reason='RUN_INVENTORY_IDENTITY'
+                  if($null -eq $row -or [string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){throw 'RUN_INVENTORY_IDENTITY'}
+                  if([string]::Equals([string]$row.id,$selfRun,[System.StringComparison]::Ordinal)){$own++}else{$other++}
+                }
+                Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) own=$own other=$other"
+                $reason='OTHER_ACTIVE_RUN'
+                if($other -ne 0){throw 'OTHER_ACTIVE_RUN'}
+                $reason='RUN_INVENTORY_INCOMPLETE'
+                if($total -gt 100 -or $rows.Count -ne $total){
+                  Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) observation=$observation"
+                  if($total -gt 100 -or $observation -eq 2){throw 'RUN_INVENTORY_INCOMPLETE'}
+                  Write-Output "RAPID_CACHE_RUN_REOBSERVE stage=$stage reason=RUN_INVENTORY_INCOMPLETE next=2"
+                  Start-Sleep -Seconds 2
+                  continue inventoryObservation
+                }
+                $reason='NONE'
               }
-              Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) own=$own other=$other"
-              $reason='OTHER_ACTIVE_RUN'
-              if($other -ne 0){throw 'OTHER_ACTIVE_RUN'}
-              $reason='NONE'
+              break inventoryObservation
             }
             $stage='validate_inventory'
             $reason='CACHE_INVENTORY_VALIDATION'
@@ -116,11 +129,11 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-control'
-          $precheck=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-compatibility'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-control'
+          $precheck=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-compatibility'
           if(Test-Path -LiteralPath $precheck){throw 'OWNED_COMPATIBILITY_SCRATCH'}
           New-Item -ItemType Directory -Path $precheck | Out-Null
-          $candidate=Join-Path $precheck 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-candidate'
+          $candidate=Join-Path $precheck 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-candidate'
           Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne 'e328ab224eca458c9b0e8e0efa9405f7533cb576'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
@@ -154,7 +167,7 @@ jobs:
           Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.schema -ne 1 -or $request.mode -cne 'WARM_NATIVE_INTEGRATION' -or $request.operation -cne 'P4-RAPID-WARM-NATIVE-INTEGRATION-02' -or $request.before -cne $event.before -or $request.source -cne '39e643a7d4b99e4d8a320235056057436cdd6ba4'){throw 'REQUEST_SCOPE'}
+          if($request.schema -ne 1 -or $request.mode -cne 'WARM_NATIVE_INTEGRATION' -or $request.operation -cne 'P4-RAPID-WARM-NATIVE-INTEGRATION-03' -or $request.before -cne $event.before -or $request.source -cne '39e643a7d4b99e4d8a320235056057436cdd6ba4'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -287,7 +300,7 @@ jobs:
           '@
           & $python -I -B -c $code $source $candidate $precheck
           if($LASTEXITCODE -ne 0){throw 'WARM_INPUT_REFUSED'}
-          $nativeCandidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-candidate'
+          $nativeCandidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-candidate'
           if(Test-Path -LiteralPath $nativeCandidate){throw 'OWNED_NATIVE_CANDIDATE'}
           if((Get-Item -LiteralPath $candidate).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'CANDIDATE_ALIAS'}
           [IO.Directory]::Move($candidate,$nativeCandidate)
@@ -313,8 +326,8 @@ jobs:
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
           $env:PYTHONDONTWRITEBYTECODE='1'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-02-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-WARM-NATIVE-INTEGRATION-03-candidate'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           $node=(Get-Command node.exe -CommandType Application).Source
           if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'NODE_SCOPE'}
@@ -354,7 +367,7 @@ jobs:
           require(sys.version_info[:3]==(3,11,9) and shutil.disk_usage(runner).free>=10*1024**3,'RESOURCE_SCOPE')
           require(os.environ['EXACT_HIT']=='true' and os.environ['GITHUB_RUN_ID']!=req['warm_frontend']['producerRun'],'WARM_EXACT_HIT')
           require(candidate.parent==runner and not os.path.lexists(runner/(OP+'-binding')),'WARM_NATIVE_SCRATCH')
-          require((runner/'P4-RAPID-WARM-NATIVE-INTEGRATION-02-compatibility'/(OP+'-binding')).is_dir() and not os.path.lexists(runner/'P4-RAPID-WARM-NATIVE-INTEGRATION-02-compatibility'/'P4-RAPID-WARM-NATIVE-INTEGRATION-02-candidate'),'WARM_COMPATIBILITY_SCRATCH')
+          require((runner/'P4-RAPID-WARM-NATIVE-INTEGRATION-03-compatibility'/(OP+'-binding')).is_dir() and not os.path.lexists(runner/'P4-RAPID-WARM-NATIVE-INTEGRATION-03-compatibility'/'P4-RAPID-WARM-NATIVE-INTEGRATION-03-candidate'),'WARM_COMPATIBILITY_SCRATCH')
           require(not any(os.path.lexists(runner/(OP+'-'+k)) for k in ('frontend','engine','runtime')),'WARM_NATIVE_ROOTS')
           for k in list(os.environ):
               if k.upper().startswith(('NPM_CONFIG_','NODE_OPTIONS','NODE_PATH')): os.environ.pop(k)
