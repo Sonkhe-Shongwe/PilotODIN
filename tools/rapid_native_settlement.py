@@ -274,10 +274,13 @@ class NativeSettlementWitness:
             reject_survivors(self.before,final)
         except RuntimeError:
             # Do not wait/rebase after inspecting scratch: preserve the final strict refusal.
-            diagnostics=SettlementDiagnostics(self.before)
-            diagnostics.observe({(pid,identity) for pid,identity in final.items()
-                                 if self.before.get(pid)!=identity})
-            print('RAPID_NATIVE_POST_CLOSE_FINAL_REFUSED '+json.dumps(diagnostics.summary(),sort_keys=True),flush=True)
+            try:
+                diagnostics=SettlementDiagnostics(self.before)
+                diagnostics.observe({(pid,identity) for pid,identity in final.items()
+                                     if self.before.get(pid)!=identity})
+                print('RAPID_NATIVE_POST_CLOSE_FINAL_REFUSED '+json.dumps(diagnostics.summary(),sort_keys=True),flush=True)
+            except Exception:
+                pass  # Diagnostic failure cannot replace the original refusal.
             raise
         return {'schema':1,'scope':'NATIVE_POST_CLOSE_SAMPLED_SETTLEMENT_ONLY',
                 'identity':self.identity,'ownedJobDrain':True,'newSurvivors':0,

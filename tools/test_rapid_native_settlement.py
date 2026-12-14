@@ -182,6 +182,70 @@ class SettlementTests(unittest.TestCase):
             self.post_close_fixture([{1:('1','base.exe')}],bad_job=True)
         self.assertEqual(self.post_close_checks,[])
 
+    def test_post_close_diagnostic_failure_preserves_refusal(self):
+        from unittest.mock import patch
+        base={1:('1','base.exe')}
+        with patch('builtins.print',side_effect=OSError('fixture')):
+            with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_NEW_SURVIVING_PROCESS'):
+                self.post_close_fixture([base,base,{**base,2:('2','unknown.exe')}])
+
+    @unittest.skipUnless(os.name=='nt','Windows native observer and exclusive handle fixture')
+    def test_live_post_close_witness_natural_child(self):
+        # Real native sampling and exclusive scratch I/O; synthetic job receipt
+        # exercises this witness only, never actual PilotODIN settlement/admission.
+        import hashlib
+        import json
+        import subprocess
+        import sys
+        from unittest.mock import patch
+        import rapid_native_settlement as module
+        with tempfile.TemporaryDirectory() as td:
+            work=Path(td).resolve()
+            witness=module.NativeSettlementWitness.__new__(module.NativeSettlementWitness)
+            witness.work=work;witness.env=dict(os.environ)
+            witness.pwsh=Path(shutil.which('pwsh')).resolve(strict=True)
+            witness.identity={'run':'controlled-fixture'}
+            profile=work/'profile';profile.mkdir()
+            (profile/'value').write_bytes(b'one')
+            source=work/'rapid_synthetic_revenue.csv';source.write_bytes(b'fixture')
+            witness.profiles=[profile]
+            receipt=dict(schema=1,scope='OWNED_JOB_OBSERVATION_ONLY',identity=witness.identity,
+                         session=1,status='OBSERVED_DRAIN',exitCode=0,
+                         repeatedZero=True,total=2,retainedHandles=2)
+            (work/'native-job-observation.json').write_text(json.dumps(receipt),encoding='utf-8')
+            sample=module.process_snapshot
+            baseline=sample(witness.pwsh,witness.env,work)
+            module.reject_survivors(baseline,baseline)
+            witness.before=baseline.copy()
+            child=subprocess.Popen([sys.executable,'-I','-B','-c','import time; time.sleep(3)'],
+                                   cwd=work,creationflags=subprocess.CREATE_NO_WINDOW)
+            seen=[]
+            try:
+                live=sample(witness.pwsh,witness.env,work)
+                self.assertIn(child.pid,live)
+                identity=live[child.pid]
+                self.assertNotEqual(baseline.get(child.pid),identity)
+                self.assertIsNone(child.poll())
+                with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_NEW_SURVIVING_PROCESS'):
+                    module.reject_survivors(baseline,live)
+                def record(*args):
+                    observed=sample(*args)
+                    seen.append(observed.get(child.pid)==identity)
+                    return observed
+                with patch.object(module,'process_snapshot',side_effect=record):
+                    value=witness.observe()
+                self.assertIn(True,seen)
+                self.assertEqual(child.wait(timeout=10),0)
+                self.assertEqual(witness.before,baseline)
+                self.assertEqual(value['source'],{'bytes':7,'sha256':hashlib.sha256(b'fixture').hexdigest()})
+                self.assertEqual(value['profileInventories'],[module.inventory(profile)])
+                self.assertFalse(value['fullSettlement'])
+                self.assertFalse(value['recoveryAdmitted'])
+                print('RAPID_POST_CLOSE_LIVE_WITNESS_PASS syntheticJobReceipt=true actualProduct=false formalCredit=0',flush=True)
+            finally:
+                child.wait(timeout=10)  # controlled natural exit only, no process termination
+
+
 if __name__=='__main__':
     if os.name!='nt':
         raise SystemExit('WINDOWS_FIXTURE_REQUIRED')
