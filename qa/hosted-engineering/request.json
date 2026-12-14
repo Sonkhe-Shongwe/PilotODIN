@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-WARM-NATIVE-INTEGRATION-01",
-  "before": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
+  "operation": "P4-RAPID-WARM-NATIVE-INTEGRATION-02",
+  "before": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Actual native assembly and native verification using exact fresh WARM frontend; isolated compatibility scratch, original admission baseline, no frontend rebuild, cache save or HOT credit.",
+  "scope": "Corrected module check invocation; same actual native assembly and verification using exact WARM frontend, disjoint scratch and existing guards; no rebuild or cache save.",
   "timeout_minutes": 90,
   "mode": "WARM_NATIVE_INTEGRATION",
   "journey": "RECOVERY_WARM_NATIVE_RESUMPTION",
-  "expected_control_parent": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
-  "source": "b7f5fac9ff10c2fae89af020e3a163e337dc8a33",
+  "expected_control_parent": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
+  "source": "39e643a7d4b99e4d8a320235056057436cdd6ba4",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -110,7 +110,7 @@
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
   "native_settlement_witness": true,
   "native_hot_post_close": false,
-  "source_tree": "db14f139f949f75f9641e3490521a3a9bf70d80d",
+  "source_tree": "043ff5205ee88730c30c6d5c041ebc3117ce0984",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -169,5 +169,6 @@
     "provenanceSha256": "a069d1f001a04b19f1c673d9765f7159cee8f3ef0988c16bfe643c3c33414ca5",
     "stageRecipeSha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
     "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29"
-  }
+  },
+  "previous_native_integration_run": 49386620857
 }
