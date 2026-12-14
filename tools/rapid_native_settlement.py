@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 from rapid_component_capture import canonical, require
+from rapid_settlement_diagnostics import SettlementDiagnostics
 
 MAX_BYTES = 512 * 1024**2
 MAX_FILES = 8192
@@ -61,7 +62,8 @@ def process_snapshot(pwsh, env, work):
             'SETTLEMENT_PROCESS_RESPONSE')
     return checked_process_rows(value['rows'],value['self'])
 
-def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep):
+def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep,
+                           on_refusal=None):
     """Bounded natural exit opportunity; require two consecutive clean samples.
     Never alter baseline, ignore a survivor, or terminate a process.
     """
@@ -70,12 +72,15 @@ def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.s
     consecutive=0
     observations=0
     observed_new=set()
+    diagnostics=SettlementDiagnostics(before) if on_refusal is not None else None
     while clock()<deadline and observations<60:
         after=sample(); observations+=1
         if clock()>deadline:
             break
         new={(pid,identity) for pid,identity in after.items() if before.get(pid)!=identity}
         observed_new.update(new)
+        if diagnostics is not None:
+            diagnostics.observe(new)
         roles=sum(name in ROLE_NAMES for _,name in after.values())
         if not new and not roles:
             reject_survivors(before,after)
@@ -87,9 +92,15 @@ def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.s
         if clock()+.5>=deadline:
             break
         pause(.5)
-    print('RAPID_STAGE_SETTLEMENT_REFUSED '+json.dumps({
-        'samples':observations,'observedNewIdentities':len(observed_new),
-        'cleanSamples':consecutive},sort_keys=True),flush=True)
+    failure={'samples':observations,'observedNewIdentities':len(observed_new),
+             'cleanSamples':consecutive}
+    print('RAPID_STAGE_SETTLEMENT_REFUSED '+json.dumps(failure,sort_keys=True),flush=True)
+    if diagnostics is not None:
+        try:
+            on_refusal({**failure,**diagnostics.summary()})
+        except Exception:
+            # Diagnostics cannot replace the original settlement refusal.
+            print('RAPID_STAGE_DIAGNOSTICS_UNAVAILABLE',flush=True)
     raise RuntimeError('SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT')
 
 
