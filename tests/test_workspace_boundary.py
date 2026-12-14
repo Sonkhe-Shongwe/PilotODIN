@@ -413,13 +413,21 @@ home = hold_process_workspace(sys.argv[1])
 os.environ["PILOTODIN_HOME"] = str(home)
 from backend import main, storage
 from tests.fixture_http import fixture_client
+import hashlib
+assert 'reportlab' not in sys.modules and 'PIL' not in sys.modules
 uid = "a" * 32
 target = home / "datasets" / (uid + ".csv")
 target.write_bytes(b"original")
+def stamp(path):
+    s=path.stat()
+    return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(path.read_bytes()).hexdigest()
+before=stamp(target)
+assert before[1] != 0
 with patch.object(storage, "uid", return_value=uid):
     response = fixture_client(main.app).post("/api/projects", files={"file": ("new.csv", b"A,B\n1,2\n", "text/csv")})
 assert response.status_code == 422, response.text
 assert target.read_bytes() == b"original"
+assert stamp(target)==before
 assert not target.with_name(target.name + ".uploading").exists()
 assert storage.list_projects() == []
 """
@@ -545,6 +553,14 @@ configure_process_scratch(home)
 from backend import main, storage
 from tests.fixture_http import fixture_client
 scratch = home / "backend-temp"
+import hashlib
+original = home.parent / "external.csv"
+original.write_bytes(b"a,b\n1,2\n")
+def stamp(path):
+    s=path.stat()
+    return s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,hashlib.sha256(path.read_bytes()).hexdigest()
+before=stamp(original)
+assert before[1] != 0
 assert Path(tempfile.gettempdir()) == scratch
 assert all(os.environ[key] == str(scratch) for key in ("TEMP","TMP","TMPDIR","JOBLIB_TEMP_FOLDER"))
 with tempfile.NamedTemporaryFile() as handle:
@@ -569,6 +585,7 @@ else:
     assert response.status_code == 503, response.text
 assert not list((home / "datasets").iterdir())
 assert not list(scratch.iterdir())
+assert stamp(original)==before
 """
         result = subprocess.run(
             [sys.executable, "-B", "-c", code, str(self.home)],

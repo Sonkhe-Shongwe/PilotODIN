@@ -70,6 +70,8 @@ fn actual_owned_pipe_job_and_writer_lifecycle() {
     let root = fixture_base.join(format!("owned-host-{}", uuid::Uuid::new_v4()));
     fs::create_dir(&root).unwrap();
     assert_eq!(root.canonicalize().unwrap().parent(), Some(base_identity.as_path()));
+    let report_protected = root.join("report-protected");
+    fs::create_dir(&report_protected).unwrap();
     let python = PathBuf::from(std::env::var_os("PILOTODIN_C1_C2_FIXTURE_PYTHON").unwrap());
     assert!(ordinary_drive(&python) && python.is_file());
     let repo = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().parent().unwrap();
@@ -121,7 +123,10 @@ fn actual_owned_pipe_job_and_writer_lifecycle() {
             mark(&path,"report-entered");
             wait_file(&path,"report-return")?;
             *entered = true;
-            write_verified_report(&path.join("synthetic.pdf"),"pdf",b"%PDF-1.7\n%%EOF")
+            let destination = crate::report_file::ReportDestination::admit(
+                &path.join("synthetic.pdf"), "pdf", &[path.clone()], &[report_protected])
+                .map_err(|error| error.to_string())?;
+            write_verified_report(&destination, b"%PDF-1.7\n%%EOF", false)
         })).unwrap().recv().unwrap();
         report_tx.send(result).unwrap();
     });

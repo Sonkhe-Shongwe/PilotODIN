@@ -20,6 +20,7 @@ use tauri_plugin_dialog::DialogExt;
 
 mod report_file;
 mod storage_boundary;
+mod publication_boundary;
 mod desktop_profile;
 mod dataset_file;
 mod dataset_attestation;
@@ -140,8 +141,15 @@ fn consume_native_close_ticket(pending: &mut Option<String>, provided: &str) -> 
     true
 }
 
+// Fixed read-only diagnostics, enabled only in the disposable QA build.
+fn rapid_diagnostics(app: &AppHandle) -> bool {
+    app.config().identifier == "com.pilotodin.p4isolatednativedev" ||
+        (app.config().identifier == "com.pilotodin.studio" &&
+         option_env!("PILOTODIN_RAPID_PROFILE_WITNESS") == Some("synthetic-operation-63"))
+}
+
 fn trace_native_close(app: &AppHandle, stage: &str) {
-    if app.config().identifier == "com.pilotodin.p4isolatednativedev" {
+    if rapid_diagnostics(app) {
         eprintln!("RAPID_CLOSE_STAGE {}", stage);
     }
 }
@@ -170,14 +178,49 @@ fn record_native_home_probe(window: tauri::WebviewWindow, x: u32, y: u32, width:
 }
 
 #[tauri::command]
+fn native_witness_enabled(window: tauri::WebviewWindow) -> bool {
+    if window.label() != "main" || !rapid_diagnostics(window.app_handle()) { return false; }
+    #[cfg(target_os = "windows")]
+    {
+        match window.hwnd() {
+            Ok(hwnd) => eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize),
+            Err(_) => return false,
+        }
+    }
+    true
+}
+
+#[tauri::command]
+fn record_native_target_probe(window: tauri::WebviewWindow, target: String, x: u32, y: u32, width: u32, height: u32) -> Result<(), String> {
+    if !native_witness_enabled(window.clone()) { return Err("Not an isolated witness".into()); }
+    if !matches!(target.as_str(), "home" | "file" | "analyse" | "q_nav" | "q_overview" |
+        "q_review" | "q_cancel" | "q_approve0" | "q_approve1" | "q_approve2" |
+        "q_history" | "q_undo" | "q_restore1" | "q_scroll" |
+        "q_export_version3" | "q_export_format_csv" | "q_export_csv3" | "q_export_xlsx0") ||
+       width == 0 || height == 0 || width > 16384 || height > 16384 || x >= width || y >= height {
+        return Err("Invalid isolated target geometry".into());
+    }
+    let size = window.inner_size().map_err(|_| "Native viewport unavailable".to_string())?;
+    eprintln!("RAPID_TARGET_BOUNDS {} {} {} {} {} {} {}", target, x, y, width, height, size.width, size.height);
+    Ok(())
+}
+
+#[tauri::command]
 fn record_native_boot_stage(window: tauri::WebviewWindow, stage: String) -> Result<(), String> {
     if window.label() != "main" { return Err("Unexpected desktop window".into()); }
     // Fixed, non-sensitive milestone markers only on the isolated witness.
-    if window.app_handle().config().identifier == "com.pilotodin.p4isolatednativedev" {
+    if rapid_diagnostics(window.app_handle()) {
+        #[cfg(windows)]
+        if let Ok(hwnd) = window.hwnd() { eprintln!("RAPID_WITNESS_HWND {}", hwnd.0 as usize); }
         match stage.as_str() {
             "starting" | "startup_close_ready" | "engine_health_ready" |
             "startup_failed" | "workspace_handoff" | "workspace_close_ready" |
-            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" =>
+            "home_control_missing" | "home_control_blocked" | "home_trusted_click" | "importer_open" |
+            "synthetic_profile_visible" | "quality_guide_visible" | "catalog_loading" | "catalog_failed" | "catalog_ready" | "witness_observer_error" |
+            "quality_v0" | "quality_v1" | "quality_v2" | "quality_v3" |
+            "quality_route_pending" | "quality_selection_pending" | "quality_pane_pending" |
+            "quality_filename_mismatch" | "quality_read_error" | "quality_version_pending" | "quality_modal_open" |
+            "export_cancelled" | "export_saved_csv3" | "export_saved_xlsx0" =>
                 eprintln!("RAPID_BOOT_STAGE {}", stage),
             _ => return Err("Unexpected boot stage".into()),
         }
@@ -1415,8 +1458,16 @@ async fn save_report_as(app: AppHandle, request: Request<'_>)
     // Blocking native dialogs must not run on the application's UI thread.
     // Spawn one blocking worker, then report the exact outcome to Deliver.
     let work = move |entered_publication: &mut bool| -> Result<NativeReportSave, String> {
+        let (allowed,protected)=dataset_destination_roots(&app)?;
+        let mut root_pins=Vec::new();
+        for root in allowed.iter().chain(&protected) {
+            let mut pin=storage_boundary::DirectoryPins::default();
+            pin.admit_existing(root)?;
+            root_pins.push(pin);
+        }
         let dialog = app.dialog().file()
             .set_title("Save PilotODIN report")
+            .set_directory(allowed[0].clone())
             .set_file_name(filename);
         let chosen = if format == "pdf" {
             dialog.add_filter("PDF document", &["pdf"]).blocking_save_file()
@@ -1428,13 +1479,36 @@ async fn save_report_as(app: AppHandle, request: Request<'_>)
                 .map_err(|_| "The selected Save As location is not a local file".to_string())?,
             None => return Ok(NativeReportSave { status: "cancelled", filename: None }),
         };
-        // Only the OS dialog may choose the destination. Never accept a path
-        // from JavaScript. Standard Save As handles overwrite confirmation.
+        // Capture the exact guarded destination before a separate explicit
+        // replacement decision. A late collision cannot inherit consent.
+        for pin in &root_pins {pin.verify()?;}
+        let (allowed_now,protected_now)=dataset_destination_roots(&app)?;
+        if allowed_now!=allowed || protected_now!=protected {
+            return Err("Report destination roots changed; export again".into());
+        }
+        let destination=report_file::ReportDestination::admit(&path,&format,&allowed_now,&protected_now)
+            .map_err(|e|format!("Could not admit report destination: {e}"))?;
+        let replace_confirmed=if destination.needs_confirmation() {
+            let name=path.file_name().and_then(|n|n.to_str()).ok_or("Invalid report name")?;
+            let accepted=app.dialog().message(format!("Replace the existing report {name}?"))
+                .title("PilotODIN - Confirm report replacement")
+                .kind(tauri_plugin_dialog::MessageDialogKind::Warning)
+                .buttons(tauri_plugin_dialog::MessageDialogButtons::OkCancelCustom(
+                    "Replace report".into(), "Cancel".into()))
+                .blocking_show();
+            if !accepted {return Ok(NativeReportSave{status:"cancelled",filename:None});}
+            true
+        } else {false};
+        for pin in &root_pins {pin.verify()?;}
+        let (allowed_final,protected_final)=dataset_destination_roots(&app)?;
+        if allowed_final!=allowed || protected_final!=protected {
+            return Err("Report destination roots changed; export again".into());
+        }
         let state = app.state::<DesktopState>();
         let _publication = state.launch_gate.lock().map_err(|_| "Desktop publication unavailable")?;
         ensure_desktop_admission(&app, &state)?;
         *entered_publication = true;
-        write_verified_report(&path, &format, &bytes)
+        write_verified_report(&destination, &bytes, replace_confirmed)
     };
     #[cfg(windows)]
     if let Some(ticket) = ticket {
@@ -1444,15 +1518,11 @@ async fn save_report_as(app: AppHandle, request: Request<'_>)
         .await.map_err(|_| "The native Save As task could not finish".to_string())?
 }
 
-fn write_verified_report(path: &Path, format: &str, bytes: &[u8])
-    -> Result<NativeReportSave, String> {
-    if !path.extension().and_then(|ext| ext.to_str())
-        .map(|ext| ext.eq_ignore_ascii_case(format)).unwrap_or(false) {
-        return Err("Save As extension differs from the report format".into());
-    }
-    report_file::publish_report(path, bytes, uuid::Uuid::new_v4().as_u128())
+fn write_verified_report(destination: &report_file::ReportDestination, bytes: &[u8],
+    replace_confirmed: bool) -> Result<NativeReportSave, String> {
+    report_file::publish_report(destination, bytes, uuid::Uuid::new_v4().as_u128(), replace_confirmed)
         .map_err(|e| format!("Could not save report to the selected location: {e}"))?;
-    let filename = path.file_name().and_then(|name| name.to_str()).map(str::to_owned);
+    let filename = destination.path().file_name().and_then(|name| name.to_str()).map(str::to_owned);
     Ok(NativeReportSave { status: "saved", filename })
 }
 
@@ -1515,6 +1585,8 @@ mod report_save_tests {
     fn native_writer_preserves_raw_pdf_and_fallback_html_on_disk() {
         let root = std::env::temp_dir().join(format!("pilotodin-report-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir(&root).unwrap();
+        let protected=root.join("protected");
+        std::fs::create_dir(&protected).unwrap();
         let result = (|| -> Result<(), String> {
             let pdf = include_bytes!("../../public/p2-native-fixtures/report.pdf");
             let html = include_bytes!("../../public/p2-native-fixtures/report.html");
@@ -1526,12 +1598,14 @@ mod report_save_tests {
                 let target = root.join(&filename);
                 let bytes = report_save_bytes(&body)?;
                 check_report_payload(format, &filename, &bytes)?;
-                let saved = write_verified_report(&target, format, &bytes)?;
+                let destination=super::report_file::ReportDestination::admit(&target,format,&[root.clone()],&[protected.clone()])
+                    .map_err(|e|e.to_string())?;
+                let saved = write_verified_report(&destination, &bytes, false)?;
                 assert_eq!(saved.status, "saved");
                 assert_eq!(saved.filename.as_deref(), Some(filename.as_str()));
                 assert_eq!(std::fs::read(target).unwrap(), original);
                 let wrong_extension = root.join("unwritten.txt");
-                assert!(write_verified_report(&wrong_extension, format, &bytes).is_err());
+                assert!(super::report_file::ReportDestination::admit(&wrong_extension,format,&[root.clone()],&[protected.clone()]).is_err());
                 assert!(!wrong_extension.exists());
             }
             Ok(())
@@ -1710,6 +1784,7 @@ pub fn run() {
             launch_backend, launch_bundled_ai, save_report_as, save_dataset_as,
             resolve_native_close_request, confirm_native_close, confirm_native_project_switch,
             record_native_boot_stage, pending_native_close, record_native_home_probe,
+            native_witness_enabled, record_native_target_probe,
             acknowledge_n12_no_cdp_close_listener_ready,
             finish_p3_w5_synthetic_qa, confirm_native_deliver_exit
         ])

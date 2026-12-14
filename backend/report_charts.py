@@ -9,8 +9,6 @@ from __future__ import annotations
 from html import escape
 import math
 
-from reportlab.graphics.shapes import Drawing, Rect, Line, String, Circle
-from reportlab.lib import colors
 
 SUPPORTED = {"bar": 12, "histogram": 24, "line": 18}
 
@@ -171,6 +169,8 @@ def pdf_chart(spec: dict, width: float = 500.0, *, unicode_context=None,
     Ordinary saved reports still take the original chart code path. The
     Unicode context is dormant until release fonts receive independent approval.
     """
+    from reportlab.graphics.shapes import Drawing, Rect, Line, String, Circle
+    from reportlab.lib import colors
     if unicode_context is not None:
         try:
             from .pdf_unicode_seam import UnicodePDFContext

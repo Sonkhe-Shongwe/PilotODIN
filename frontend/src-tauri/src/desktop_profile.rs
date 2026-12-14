@@ -68,6 +68,15 @@ mod windows {
         Ok((info.attributes,info.links))
     }
 
+    // Test-only endpoint oracle uses the existing ABI declaration, not FileIdInfo.
+    #[cfg(test)]
+    pub(crate) fn endpoint_identity(file: &File) -> (u64,u64) {
+        let mut information=std::mem::MaybeUninit::<FileInformation>::uninit();
+        assert_ne!(unsafe {GetFileInformationByHandle(file.as_raw_handle(),information.as_mut_ptr())},0);
+        let info=unsafe {information.assume_init()};
+        (info.volume_serial as u64, ((info.index_high as u64)<<32)|info.index_low as u64)
+    }
+
     pub fn check_named_file(info: &fs::Metadata) -> Result<(), String> {
         if !info.is_file() || info.file_type().is_symlink()
             || info.file_attributes() & 0x400 != 0 || info.len() != 0 {
@@ -135,6 +144,13 @@ mod windows {
 
 #[cfg(windows)]
 pub(crate) use windows::file_attributes_and_links;
+#[cfg(all(windows,test))]
+pub(crate) use windows::endpoint_identity;
+#[cfg(all(unix,test))]
+pub(crate) fn endpoint_identity(file: &File) -> (u64,u64) {
+    use std::os::unix::fs::MetadataExt;
+    let info=file.metadata().unwrap(); (info.dev(),info.ino())
+}
 
 #[cfg(not(windows))]
 mod windows {
