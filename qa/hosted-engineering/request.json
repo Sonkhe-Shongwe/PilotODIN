@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-WARM-CONSUMER-01",
-  "before": "a6d8d949a01b6908725d46a908fb20d39eb68337",
+  "operation": "P4-RAPID-FRONTEND-WARM-CONSUMER-02",
+  "before": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Fresh exact frontend cache restore and verified frontend handoff, zero frontend build starts; no cache write, engine/runtime/model or native QA.",
+  "scope": "Fresh exact frontend restore and verified handoff with original pre-input settlement baseline and bounded refusal diagnostics; no rebuild, cache write or native QA.",
   "timeout_minutes": 15,
   "mode": "FRONTEND_WARM_CONSUMER",
   "journey": "NONE",
-  "expected_control_parent": "a6d8d949a01b6908725d46a908fb20d39eb68337",
-  "source": "a6d8d949a01b6908725d46a908fb20d39eb68337",
+  "expected_control_parent": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
+  "source": "d3e257eb69ff2785990e03cfa860a1b9efbd2497",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -114,7 +114,7 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "579372899a59d7a554f3937525d109b8266f8d7d",
+  "source_tree": "737340283e5ae357648b1c28285d7ad34ba44066",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -154,5 +154,6 @@
   "provenance_sha256": "a069d1f001a04b19f1c673d9765f7159cee8f3ef0988c16bfe643c3c33414ca5",
   "handoff_sha256": "b7864ef00a65fa623188a6abaddcb3a9f6be9a441bb7c9cebc9cce429af93e0a",
   "stage_recipe_sha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
-  "producer_terminal_receipt": "b9d3e45ed611f60cc23b99e05af3222ea6da0f57"
+  "producer_terminal_receipt": "b9d3e45ed611f60cc23b99e05af3222ea6da0f57",
+  "previous_consumer_run": 49379182459
 }

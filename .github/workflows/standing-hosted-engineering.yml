@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'a6d8d949a01b6908725d46a908fb20d39eb68337' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd3e257eb69ff2785990e03cfa860a1b9efbd2497' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): verify exact fresh frontend WARM restoration' }}
+          github.event.head_commit.message == 'ci(rapid): bind original pre-input WARM settlement baseline' }}
     runs-on: windows-2022
     timeout-minutes: 15
     permissions:
@@ -116,8 +116,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-01-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-02-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-02-candidate'
           Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne 'e328ab224eca458c9b0e8e0efa9405f7533cb576'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
@@ -149,7 +149,7 @@ jobs:
           Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_CONSUMER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-CONSUMER-01' -or $request.before -cne $event.before -or $request.source -cne 'a6d8d949a01b6908725d46a908fb20d39eb68337'){throw 'REQUEST_SCOPE'}
+          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_CONSUMER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-CONSUMER-02' -or $request.before -cne $event.before -or $request.source -cne 'd3e257eb69ff2785990e03cfa860a1b9efbd2497'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -196,6 +196,10 @@ jobs:
           plan_data=json.loads(plan.read_text(encoding='utf-8'))
           assert len(plan_data['npm']['rows'])==30 and all(r['declared_license'] in LICENSES for r in plan_data['npm']['rows']), 'CACHE_LICENSE_SCOPE'
           assert plan_data['npm']['npm_version']=='10.9.9'
+          from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
+          sample=lambda:process_snapshot(b.pwsh,b.env,b.work)
+          original=sample();reject_survivors(original,original)
+          print('RAPID_WARM_ORIGINAL_PRE_INPUT_BASELINE_CAPTURED',flush=True)
           current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
           assert {k:v for k,v in current['files'].items() if k.startswith('frontend/public/')}==req['public_pins'], 'CACHE_PUBLIC_SOURCE_SCOPE'
           b.preflight(candidate,roots)
@@ -215,7 +219,7 @@ jobs:
           tools={k:file_digest(v) for k,v in paths.items()}
           assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
           host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-          control=hashlib.sha256(('a6d8d949a01b6908725d46a908fb20d39eb68337:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          control=hashlib.sha256(('d3e257eb69ff2785990e03cfa860a1b9efbd2497:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
           observed=bind_observed_inputs(result,tools,host,control)
           assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
           print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
@@ -228,10 +232,7 @@ jobs:
           print('RAPID_FRONTEND_WARM_INPUTS_PASS '+json.dumps({'key':warm['key'],'recipeCount':len(recipe),'stagingRecipeSha256':stage_recipe},sort_keys=True),flush=True)
           assert warm['key']==req['cache_key'] and stage_recipe==req['stage_recipe_sha256'], 'WARM_CURRENT_COMPATIBILITY'
           assert not os.path.lexists(runner/'rapid-frontend-cache-v1')
-          from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
-          sample=lambda:process_snapshot(b.pwsh,b.env,b.work)
-          original=sample();reject_survivors(original,original)
-          clean=await_stage_settlement(original,sample)
+          clean=await_stage_settlement(original,sample,on_refusal=lambda details:print('RAPID_WARM_PRE_RESTORE_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
           assert clean['cleanSamples']==2 and clean['survivors']==0
           context={'warm':warm,'observed':observed,'paths':{k:str(v) for k,v in paths.items()},'source':str(source),'candidate':str(candidate),'baseline':str(b.work/'projection-baseline'),'stage_recipe':stage_recipe,'plan_sha256':file_digest(plan),'curl':str(curl)}
           context_path=runner/'rapid-frontend-consumer-context.json'
@@ -258,8 +259,8 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-01-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-02-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-CONSUMER-02-candidate'
           $code=@'
           import hashlib,json,os,platform,shutil,sys,time
           from pathlib import Path
@@ -330,7 +331,7 @@ jobs:
           observed=verify_frontend(handoff,m['receipt'])
           assert observed['files']==front['files'] and verify_staged(root,req['cache_key'],req['manifest_sha256'],req['payload_bytes'])
           assert reobserve()==warm
-          final=await_stage_settlement(initial,sample)
+          final=await_stage_settlement(initial,sample,on_refusal=lambda details:print('RAPID_WARM_HANDOFF_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
           assert final['cleanSamples']==2 and final['survivors']==0
           print('RAPID_FRONTEND_WARM_RESTORE_PASS '+json.dumps({'producer':req['producer_run'],'consumer':int(os.environ['GITHUB_RUN_ID']),'cache_id':req['cache_id'],'key':req['cache_key'],'manifest_sha256':req['manifest_sha256'],'payload_bytes':req['payload_bytes'],'dist_files':len(observed['files']),'dist_bytes':m['receipt']['bytes'],'notice_packages':len(m['notices']),'frontendBuildStarts':0,'frontendHandoffVerified':True,'exactHit':True,'save':False,'settlement':final,'nativeVerificationResumed':False,'formalCredit':0,'verifySeconds':round(time.monotonic()-start,3)},sort_keys=True),flush=True)
           '@
