@@ -108,25 +108,12 @@ def build_scratch_stamp(target, exclusive_check=None):
     return {'entries':len(rows),'bytes':total,'metadataSha256':hashlib.sha256(json.dumps(sorted(rows),separators=(',',':')).encode()).hexdigest()}
 
 
-def child_exited(job, child, handle, wait):
-    """Accept only a positively signaled retained handle and two absent samples."""
-    return (wait(handle,0)==0 and child not in job.snapshot()[2]
-            and wait(handle,0)==0 and child not in job.snapshot()[2])
-
-
-def observe_child_identity(job, child, handle, wait, read, known=None):
-    # A completed short-lived child may lose its image before the read. It
-    # remains a retained handle, never an eligible unknown termination target.
-    if child_exited(job,child,handle,wait):
-        return known
-    try:
-        observed=read(handle)
-    except RuntimeError as exc:
-        if str(exc)=='COMPILER_PROCESS_IMAGE' and child_exited(job,child,handle,wait):
-            return known
-        raise
-    require(observed[0]==child and (known is None or observed==known),'CARGO_CHILD_DRIFT')
-    return observed
+def observe_child_identity(job, child, handle, identity, wait, known, stats, *, first):
+    """Reuse the qualified engine retained-handle policy, never grant identity
+    after a refusal, and require natural exit for unknown children.
+    """
+    from rapid_owned_engine import observe_engine_child
+    return observe_engine_child(job,child,handle,identity,wait,known,stats,first=first)
 
 
 def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
@@ -137,6 +124,7 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
     import subprocess
     import _winapi as win
     from rapid_owned_build_observer import OwnedBuildObservation
+    from rapid_owned_engine import require_child_absent
     from rapid_owned_compiler_cleanup import Identity, file_identity, cleanup_allowed, WAIT, ACCESS
     from rapid_native_settlement import exclusive_digest, process_snapshot, reject_survivors
     from rapid_windows_binding import cargo_aliases, OP, LOCK, git_blob
@@ -168,7 +156,7 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
     log=work/('owned-cargo-'+kind+'.log'); receipt=work/('owned-cargo-'+kind+'.json')
     require(not os.path.lexists(log) and not os.path.lexists(receipt),'CARGO_ALREADY_STARTED')
     cmd=list(args) + (['--message-format=json'] if kind=='build' else [])
-    job=OwnedBuildObservation(); identity=Identity(); ph=th=term=None; witnesses={}; resumed=False; drain=False; cleanup=False; grace=None; pre=None; total=None; root_exit=None
+    job=OwnedBuildObservation(); identity=Identity(); ph=th=term=None; witnesses={}; resumed=False; drain=False; cleanup=False; grace=None; pre=None; total=None; root_exit=None; image_refusals={}; last_counts=None
     def exclusive_check(path):
         # Positive read-only exclusive-open witness for every regular target
         # file, independent of process accounting. No deletion or writes.
@@ -212,25 +200,23 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
             except RuntimeError as exc:
                 if str(exc)!='OWNED_JOB_INVENTORY_UNSTABLE':raise
                 time.sleep(.05);continue
+            last_counts=(total,active,ids)
             for child in ids:
                 if child==pid:continue
                 if child in witnesses:
                     h,ident=witnesses[child]
-                    if ident is None or win.WaitForSingleObject(h,0)==0:
-                        require(child_exited(job,child,h,win.WaitForSingleObject),'CARGO_CHILD_DRIFT')
-                    else:
-                        require(win.WaitForSingleObject(h,0)==WAIT,'CARGO_CHILD_DRIFT')
-                        observe_child_identity(job,child,h,win.WaitForSingleObject,identity.read,ident)
+                    observed=observe_child_identity(job,child,h,identity,win.WaitForSingleObject,
+                                                    ident,image_refusals,first=False)
+                    witnesses[child]=(h,observed)
                     continue
                 try:h=win.OpenProcess(ACCESS,False,child)
                 except OSError:
-                    # A short-lived child can exit between the two samples.
-                    # Never infer its individual identity or terminate it.
-                    require(child not in job.snapshot()[2],'CARGO_CHILD_OPEN')
+                    # Unstable inventory is not proof of absence.
+                    require_child_absent(job,child,end)
                     continue
                 try:
-                    require(job.contains(h),'CARGO_CHILD_MEMBERSHIP')
-                    ident=observe_child_identity(job,child,h,win.WaitForSingleObject,identity.read)
+                    ident=observe_child_identity(job,child,h,identity,win.WaitForSingleObject,
+                                                 None,image_refusals,first=True)
                     require(ident is None or ident[1]>=root_id[1],'CARGO_CHILD_BIRTH')
                     witnesses[child]=(h,ident)
                 except BaseException:win.CloseHandle(h);raise
@@ -239,7 +225,7 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
                 if active==0 and job.observed_drained([x[0] for x in witnesses.values()],1):drain=True;break
                 if active==1 and ids[0] in witnesses:
                     child=ids[0]; h,ident=witnesses[child]
-                    if ident is None or ident[2]!=os.path.normcase(str(helper)) or any(win.WaitForSingleObject(x[0],0)!=0 for k,x in witnesses.items() if k!=child):grace=None;time.sleep(.05);continue
+                    if ident is None or ident[2]!=os.path.normcase(str(helper)) or win.WaitForSingleObject(h,0)!=WAIT or any(win.WaitForSingleObject(x[0],0)!=0 for k,x in witnesses.items() if k!=child):grace=None;time.sleep(.05);continue
                     if grace is None or grace[0]!=(total,child):grace=((total,child),time.monotonic());time.sleep(.05);continue
                     if time.monotonic()-grace[1]<5:time.sleep(.05);continue
                     pre=proof()
@@ -255,11 +241,24 @@ def run_owned_cargo(binding, args, cwd, seconds, env, *, qualification=False):
         reject_survivors(baseline,process_snapshot(binding.pwsh,env,work));time.sleep(.25)
         require(proof()==post and job.observed_drained([x[0] for x in witnesses.values()],1),'CARGO_FINAL_SETTLEMENT')
         reject_survivors(baseline,process_snapshot(binding.pwsh,env,work))
-        value={'scope':'OWNED_CARGO_FIXTURE_ONLY' if qualification else 'OWNED_CARGO_COMMAND_ONLY','kind':kind,'rootExit':root_exit,'helperTerminated':cleanup,'total':total,'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'fullSettlement':False,'formalCredit':0}
+        value={'scope':'OWNED_CARGO_FIXTURE_ONLY' if qualification else 'OWNED_CARGO_COMMAND_ONLY','kind':kind,'rootExit':root_exit,'helperTerminated':cleanup,'total':total,'retainedHandles':1+len(witnesses),'repeatedZero':True,'proof':post,'imageRefusals':image_refusals,'fullSettlement':False,'formalCredit':0}
         with receipt.open('x',encoding='utf-8') as f:json.dump(value,f,sort_keys=True);f.flush();os.fsync(f.fileno())
         print('RAPID_OWNED_CARGO_RESULT '+json.dumps(value,sort_keys=True),flush=True)
         return log.read_text(encoding='utf-8',errors='strict').strip()
     finally:
+        try:
+            print('RAPID_CARGO_IMAGE_OBSERVATIONS '+json.dumps({
+                'kind':kind,'refusals':image_refusals,'retainedHandles':len(witnesses),
+                'ownedDrain':drain,'rootExit':root_exit,'helperTerminated':cleanup,
+                'lastTotal':None if last_counts is None else last_counts[0],
+                'lastActive':None if last_counts is None else last_counts[1],
+                'lastActiveUnknown':None if last_counts is None else sum(
+                    child!=pid and (child not in witnesses or witnesses[child][1] is None)
+                    for child in last_counts[2]),
+            },sort_keys=True),flush=True)
+        except (OSError,ValueError):
+            # Diagnostic output must not prevent owned handle cleanup.
+            pass
         if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
             win.TerminateProcess(ph,1);win.WaitForSingleObject(ph,5000)
         for h in (*[x[0] for x in witnesses.values()],term,th,ph):

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-CLOSURE-08",
-  "before": "4f94f9490e5242e970015ddc1962f510d3d52558",
+  "operation": "P4-RAPID-NATIVE-CLOSURE-09",
+  "before": "3366cf3d0e15b1fafe3d61c893df12c12d39027c",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Distinct integrated route after actual engine/frontend component settlement PASS; original admission baseline sampled before actual existing inputs and checked after admission and immediately before frontend; no guard relaxation; actual native recovery and existing fixed post-close assertion only, no live external correction claim or cache/transfer.",
+  "scope": "Distinct Cargo retained-handle observation correction for actual kit failure, exact unchanged product candidate; full affected Windows regressions before acquisition, original admission baseline and all at-use guards unchanged. Existing fixed post-close assertion only; no live external HOT claim, transfer or cache.",
   "timeout_minutes": 90,
   "mode": "uninstrumented-private-kit-compile",
   "journey": "RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY",
-  "expected_control_parent": "4f94f9490e5242e970015ddc1962f510d3d52558",
-  "source": "4f94f9490e5242e970015ddc1962f510d3d52558",
+  "expected_control_parent": "3366cf3d0e15b1fafe3d61c893df12c12d39027c",
+  "source": "3366cf3d0e15b1fafe3d61c893df12c12d39027c",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -91,7 +91,7 @@
     "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
     "qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1": "950ec0049eed6fac305fea20e963b60aa7ee51e7",
     "tools/rapid_native_settlement.py": "b17570dddb3bf61da4cec0ad825dbe599dd5badc",
-    "tools/rapid_owned_cargo.py": "7e264218d8b6e759318de4fb73ab2b3043239f17",
+    "tools/rapid_owned_cargo.py": "c6daef48e046b916b54d02a5d5f9c4944306d17c",
     "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
     "tools/rapid_owned_compiler_cleanup.py": "dc7d6814b98cf36aa1a8952fb53a7de6db077ff7",
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699",
@@ -101,7 +101,9 @@
     "tools/rapid_settlement_diagnostics.py": "4a6a07a7f7f7d6da302ce156f4cceeb01df667d0",
     "tools/test_rapid_settlement_diagnostics.py": "3f025e4a089e156e4479dae403e7b2754a149b9b",
     "tools/rapid_native_process_probe.py": "b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf",
-    "tools/test_rapid_native_process_probe.py": "7b913d468d8fdb84739d79619e868ebe9459f298"
+    "tools/test_rapid_native_process_probe.py": "7b913d468d8fdb84739d79619e868ebe9459f298",
+    "tools/test_rapid_owned_cargo_child_race.py": "f647466ef2816812985ffa054d87a3c24dca3d51",
+    "tools/test_rapid_owned_cargo.py": "55aa69cc3cf9d25a107f5b8187e190279fe01606"
   },
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
   "native_settlement_witness": true,
@@ -112,9 +114,9 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "28e35a768690b6e927be0ac9afcfbcdeca420318",
+  "source_tree": "85edda12ba75ade358866d448bc0650a2e487049",
   "owned_cargo_build": true,
-  "prior_failed_run": 49348975116,
+  "prior_failed_run": 49356806606,
   "macro1_run": 49164200341,
   "original_candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "original_tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
