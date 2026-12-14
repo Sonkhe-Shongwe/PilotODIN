@@ -58,13 +58,18 @@ export function applyCorrection(recovery,root,activation,envelope){
   return recovery.correct('qa',c,actual=>same(actual,c));
 }
 // Monotonic bounded polling; no runner writes to GitHub, no status token.
-export async function waitForCorrection(recovery,root,activation,{read=githubRead,sleep=ms=>new Promise(r=>setTimeout(r,ms)),monotonic=()=>performance.now(),emit=console.log}={}){
+export async function waitForEnvelope(recovery,activation,{read=githubRead,sleep=ms=>new Promise(r=>setTimeout(r,ms)),monotonic=()=>performance.now(),emit=console.log,review=()=>true}={}){
   const s=recovery.current('qa');check(!recovery.state.terminal&&s.status==='failed'&&s.failure.code==='QA_ASSERTION'&&s.failure.settlement==='OBSERVED_SETTLED','WAIT_STATE');
   const remaining=Math.min(240000,s.failure.deadline-recovery.now());check(remaining>0,'WAIT_EXPIRED');const end=monotonic()+remaining;
   emit(JSON.stringify({kind:'RAPID_RECOVERY_WAIT',operation:recovery.plan.operation,run:recovery.plan.run,attempt:recovery.plan.attempt,stage:'qa',failureSequence:s.failure.sequence,sequence:recovery.state.sequence+1}));
   try{for(let polls=0;polls<16&&monotonic()<end&&recovery.now()<=s.failure.deadline;polls++){
     const envelope=await readCorrection(read,activation);check(monotonic()<end&&recovery.now()<=s.failure.deadline,'WAIT_EXPIRED');
-    if(envelope){applyCorrection(recovery,root,activation,envelope);emit(JSON.stringify({kind:'RAPID_RECOVERY_ACCEPTED',commit:envelope.head,sequence:recovery.state.sequence}));return envelope.head;}
+    if(envelope){validateReceipt(recovery,activation,envelope);check(review(envelope)===true,'RECEIPT_REVIEW_SCOPE');return envelope;}
     await sleep(Math.min(15000,Math.max(0,end-monotonic())));
   }throw Error('WAIT_EXPIRED');}catch(e){if(!recovery.state.terminal)recovery.abort();throw e;}
+}
+
+// Existing pilot API: preserve one bounded correction and terminal refusal.
+export async function waitForCorrection(recovery,root,activation,options={}){
+  try{const envelope=await waitForEnvelope(recovery,activation,options);applyCorrection(recovery,root,activation,envelope);(options.emit??console.log)(JSON.stringify({kind:'RAPID_RECOVERY_ACCEPTED',commit:envelope.head,sequence:recovery.state.sequence}));return envelope.head;}catch(e){if(!recovery.state.terminal)recovery.abort();throw e;}
 }

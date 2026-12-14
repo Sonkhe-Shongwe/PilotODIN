@@ -63,12 +63,15 @@ class NativeCheckpoint:
         if self.owned_cargo_build:
             from rapid_owned_cargo import recovery_build_binding
             require(type(binding) is recovery_build_binding(),'OWNED_CARGO_BUILD_BINDING')
+        self.hot_external = request.get('native_hot_external', False)
+        require(type(self.hot_external) is bool,'NATIVE_HOT_EXTERNAL_SCOPE')
         self.hot_post_close = request.get('native_hot_post_close', False)
+        require(not self.hot_external or self.hot_post_close is True,'NATIVE_HOT_EXTERNAL_SCOPE')
         require(type(self.hot_post_close) is bool and (not self.hot_post_close or
                 self.settlement_witness and self.stage_execution and self.frontend_provenance and
                 self.runtime_provenance and self.engine_resource_provenance and
                 request['journey'] == 'RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY' and
-                request.get('hot_review') == {'scope': 'FIXED_SYNTHETIC_ASSERTION_ONLY',
+                request.get('hot_review') == {'scope': ('LIVE_EXTERNAL_SYNTHETIC_ASSERTION_ONLY' if self.hot_external else 'FIXED_SYNTHETIC_ASSERTION_ONLY'),
                                               'before': '23', 'after': '24',
                                               'nativeRelaunch': False}), 'NATIVE_HOT_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
@@ -99,6 +102,8 @@ class NativeCheckpoint:
             config['ownedCargoBuild'] = True
         if self.hot_post_close:
             config['nativeHotPostClose'] = True
+        if self.hot_external:
+            config['nativeHotExternal'] = activation
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
                                              observe_inputs=self.observe_component_inputs if self.bind_component_inputs else None)
 
@@ -140,6 +145,10 @@ class NativeCheckpoint:
         if self.owned_cargo_build:
             control_files.extend(['tools/rapid_owned_cargo.py','tools/rapid_owned_build_observer.py',
                                   'tools/rapid_owned_compiler_cleanup.py'])
+        if self.hot_external:
+            control_files.append('tools/rapid_recovery_channel.mjs')
+            for path in ('tools/rapid_recovery_channel.mjs','tools/rapid_assembly_recovery.mjs','tools/rapid_assembly_checkpoint.py','tools/rapid_native_checkpoint.py'):
+                require(self.git_read(self.control,'hash-object','--no-filters','--',path)==req['control_pins'][path],'NATIVE_HOT_EXTERNAL_PIN')
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
