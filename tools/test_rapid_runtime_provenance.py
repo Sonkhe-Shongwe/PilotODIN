@@ -56,7 +56,7 @@ class RuntimeProvenanceTests(unittest.TestCase):
                                       sha256=sha if i<6 else None))
             self.link_rows.append(('M01_B4_LINK_ARCHIVE',dict(relative=rel,kind=kind,reason='verified_members',
                   missing=[],candidateCount=1,tableCount=1,memberCount=1,members=['fixture.obj'],sha256=sha)))
-        self.recipe.write_text("  $expectedArchives=ConvertFrom-Json -InputObject '"+json.dumps(self.archives)+"'\\n",encoding='utf-8')
+        self.recipe.write_text("  $expectedArchives=ConvertFrom-Json -InputObject '"+json.dumps(self.archives)+"'\n",encoding='utf-8')
         self.map=self.runtime/'llama-server.map';self.map.write_bytes(b'link map fixture')
         map_stamp=stamp(self.root,self.map)
         self.rows.extend(self.link_rows)
