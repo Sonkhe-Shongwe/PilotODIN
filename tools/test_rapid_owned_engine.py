@@ -1,7 +1,7 @@
 import os
 import unittest
 from pathlib import Path
-from rapid_owned_engine import exact_helpers, observe_engine_child, root_completion
+from rapid_owned_engine import exact_helpers, observe_engine_child, root_completion, require_child_absent
 
 class HelperPolicy(unittest.TestCase):
     def test_exact_set(self):
@@ -77,5 +77,48 @@ class ObservationPolicy(unittest.TestCase):
         identity=SimpleNamespace(pid=lambda h:2,read=refusal)
         job=SimpleNamespace(contains=lambda h:True)
         self.assertIsNone(observe_engine_child(job,2,200,identity,lambda h,t:258,(2,20,'vctip.exe'),{},first=False))
+
+class ChildOpenRecheckPolicy(unittest.TestCase):
+    def check(self, samples, *, deadline=10.0):
+        from types import SimpleNamespace
+        now = [0.0]
+        calls = []
+        def snapshot():
+            calls.append(1)
+            value = next(samples)
+            if isinstance(value, Exception):
+                raise value
+            return value
+        def pause(seconds):
+            now[0] += seconds
+        require_child_absent(SimpleNamespace(snapshot=snapshot), 2, deadline,
+                             clock=lambda: now[0], pause=pause)
+        return len(calls)
+
+    def test_stable_absent(self):
+        self.assertEqual(self.check(iter([(3,1,(1,))])), 1)
+
+    def test_unstable_then_absent(self):
+        self.assertEqual(self.check(iter([RuntimeError('OWNED_JOB_INVENTORY_UNSTABLE'),
+                                          (3,1,(1,))])), 2)
+
+    def test_unstable_then_still_active_refused(self):
+        with self.assertRaisesRegex(RuntimeError, '^ENGINE_CHILD_OPEN
+):
+            self.check(iter([RuntimeError('OWNED_JOB_INVENTORY_UNSTABLE'), (3,2,(1,2))]))
+
+    def test_repeated_instability_refused(self):
+        from itertools import repeat
+        with self.assertRaisesRegex(RuntimeError, 'ENGINE_CHILD_OPEN_RECHECK_TIMEOUT'):
+            self.check(repeat(RuntimeError('OWNED_JOB_INVENTORY_UNSTABLE')))
+
+    def test_original_deadline_refused(self):
+        with self.assertRaisesRegex(RuntimeError, 'ENGINE_CHILD_OPEN_RECHECK_TIMEOUT'):
+            self.check(iter([]), deadline=0.0)
+
+    def test_other_query_error_not_retried(self):
+        with self.assertRaisesRegex(RuntimeError, 'OWNED_JOB_QUERY'):
+            self.check(iter([RuntimeError('OWNED_JOB_QUERY')]))
+
 
 if __name__=='__main__':unittest.main()
