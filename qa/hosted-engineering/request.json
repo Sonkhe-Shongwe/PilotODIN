@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NATIVE-CLOSURE-06",
-  "before": "e85db07c9da0020ad5fde9675dfea4e2e7f462db",
+  "operation": "P4-RAPID-NESTED-ACQUISITION-DIAGNOSTIC-01",
+  "before": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Fresh independently admitted native recovery qualification on verified named archive; corrected console-host accounting, exact owned compiler scope, existing scoped post-close HOT selective recovery. No cross-run reuse or historical replay.",
-  "timeout_minutes": 90,
-  "mode": "uninstrumented-private-kit-compile",
-  "journey": "RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY",
-  "expected_control_parent": "e85db07c9da0020ad5fde9675dfea4e2e7f462db",
-  "source": "e85db07c9da0020ad5fde9675dfea4e2e7f462db",
+  "scope": "Bounded actual nested frontend prefix through command62, original guard unchanged; no model, install or build. Diagnostic only.",
+  "timeout_minutes": 10,
+  "mode": "NESTED_PREFIX_DIAGNOSTIC_ONLY",
+  "journey": "NONE",
+  "expected_control_parent": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
+  "source": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -101,14 +101,14 @@
   },
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
   "native_settlement_witness": true,
-  "native_hot_post_close": true,
+  "native_hot_post_close": false,
   "hot_review": {
     "scope": "FIXED_SYNTHETIC_ASSERTION_ONLY",
     "before": "23",
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "065be2ae89e82331c5e228e45c0af713c7e0d982",
+  "source_tree": "5039449f9c4bfa56b1002ab272e878cd46cbe0a4",
   "owned_cargo_build": true,
   "prior_failed_run": 49166154514,
   "macro1_run": 49164200341,
@@ -116,5 +116,7 @@
   "original_tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
   "named_archive": "archive/p4-native-source-recovery-20261214",
   "source_checkout_run": 49178790095,
-  "acquisition_qualification_run": 49170775422
+  "acquisition_qualification_run": 49170775422,
+  "diagnostic_pin": "fcbd3156dd47b735e72f09cbb658bb8bc2f610c2",
+  "diagnostic_max_command": 62
 }
