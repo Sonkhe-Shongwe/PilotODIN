@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-WARM-PRODUCER-02",
-  "before": "732e28b7fabb98c38b8b283887750a67df0c1aca",
+  "operation": "P4-RAPID-FRONTEND-WARM-CONSUMER-01",
+  "before": "a6d8d949a01b6908725d46a908fb20d39eb68337",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Corrected active-run inventory response and refusal reporting; same bounded settled frontend WARM producer, no other component or native execution.",
-  "timeout_minutes": 30,
-  "mode": "FRONTEND_WARM_PRODUCER",
+  "scope": "Fresh exact frontend cache restore and verified frontend handoff, zero frontend build starts; no cache write, engine/runtime/model or native QA.",
+  "timeout_minutes": 15,
+  "mode": "FRONTEND_WARM_CONSUMER",
   "journey": "NONE",
-  "expected_control_parent": "732e28b7fabb98c38b8b283887750a67df0c1aca",
-  "source": "732e28b7fabb98c38b8b283887750a67df0c1aca",
+  "expected_control_parent": "a6d8d949a01b6908725d46a908fb20d39eb68337",
+  "source": "a6d8d949a01b6908725d46a908fb20d39eb68337",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -114,7 +114,7 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "7479bde940ce506bcbd0f93999f76ca0add43f7e",
+  "source_tree": "579372899a59d7a554f3937525d109b8266f8d7d",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -142,5 +142,17 @@
   },
   "owner_settings_receipt": "53f6de4a36bdbf92ffe6e5b0774ef2fbdf73b125",
   "previous_successful_frontend_run": 49355462518,
-  "previous_producer_run": 49376502554
+  "previous_producer_run": 49376502554,
+  "producer_run": 49377726149,
+  "producer_activation": "a6d8d949a01b6908725d46a908fb20d39eb68337",
+  "cache_id": 12123506840,
+  "cache_key": "rapid-frontend-native-v1-23ed7daa95b08050a1eeae0c739e61981301ae8b9ebf0ab9f6b9b203ccebae15",
+  "manifest_sha256": "ce7036c06e43cec9234b9a0a6def1f28c933b9b50770e10427b1c6666cff40e8",
+  "payload_bytes": 1565791,
+  "dist_files": 21,
+  "dist_bytes": 1299238,
+  "provenance_sha256": "a069d1f001a04b19f1c673d9765f7159cee8f3ef0988c16bfe643c3c33414ca5",
+  "handoff_sha256": "b7864ef00a65fa623188a6abaddcb3a9f6be9a441bb7c9cebc9cce429af93e0a",
+  "stage_recipe_sha256": "8d0c57172f021eb8953e9402826694fd0d531919d6f6d6b2fb52729919dfed2e",
+  "producer_terminal_receipt": "b9d3e45ed611f60cc23b99e05af3222ea6da0f57"
 }
