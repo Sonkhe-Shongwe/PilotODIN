@@ -18,6 +18,9 @@ PLAN='809f6bf74eb23a374d4ff3a685dcbb1f117ceab0'
 OP='P4-D1-STATIC-ASSEMBLY-01'
 CURL=Path(r'C:\Windows\System32\curl.exe')
 CURL_SHA='73d24149ff289afc49ec41f08918ef9faa727d39ad993e929757dc2ddafab805'
+# Detached from the console only, NOT from a job. Preserve suspended start,
+# explicit inherited stdio handles and assignment before resume. No breakaway.
+ACQUISITION_CREATION_FLAGS=0x00000004 | 0x00000008
 
 def blob(path):
     raw=path.read_bytes()
@@ -92,7 +95,7 @@ def owned_attempt(args, work, scratch, env, seconds, pwsh):
             try:
                 for handle in handles:os.set_handle_inheritable(handle,True)
                 ph,th,pid,_=win.CreateProcess(str(CURL),subprocess.list2cmdline(args),None,None,
-                    True,4|0x08000000,env,str(work),startup)
+                    True,ACQUISITION_CREATION_FLAGS,env,str(work),startup)
             finally:
                 for handle in handles:os.set_handle_inheritable(handle,False)
             job.admit_suspended_root(ph,pid)
@@ -128,7 +131,15 @@ def owned_attempt(args, work, scratch, env, seconds, pwsh):
                         'imagePathSha256':CONSOLE_PATH_HASH,'imageSha256':console_file['sha256'],
                         'imageBytes':console_file['bytes'],'microsoftSignatureVerified':True,
                         'member':True,'birthNotBeforeRoot':True},sort_keys=True),flush=True)
-                require(complete_accounting(total,active,ids,pid,witnesses),'ACQUISITION_UNOBSERVED_MEMBER')
+                if not complete_accounting(total,active,ids,pid,witnesses):
+                    # Bounded counts only. Never expose PID, process path, URL or data.
+                    print('RAPID_ACQUISITION_ACCOUNTING_REFUSED '+json.dumps({
+                        'total':total,'active':active,'listed':len(ids),
+                        'retained':1+len(witnesses),'rootListed':pid in ids,
+                        'rootSignaled':win.WaitForSingleObject(ph,0)==0,
+                        'unknownActive':sum(x!=pid and x not in witnesses for x in ids),
+                        'consoleDetached':True,'settlement':'UNKNOWN'},sort_keys=True),flush=True)
+                    raise RuntimeError('ACQUISITION_UNOBSERVED_MEMBER')
                 if win.WaitForSingleObject(ph,0)==0 and active==0:
                     retained=[h for h,_ in witnesses.values()]
                     if job.observed_drained(retained,total):
@@ -230,6 +241,9 @@ class RetryPolicy(unittest.TestCase):
         self.assertEqual(args[args.index('--max-redirs')+1],'0')
 
 class ConsoleAccountingPolicy(unittest.TestCase):
+    def test_console_detachment_preserves_suspended_job_assignment(self):
+        self.assertEqual(ACQUISITION_CREATION_FLAGS,0x0000000c)
+        self.assertFalse(ACQUISITION_CREATION_FLAGS & (0x01000000|0x08000000|0x00000010))
     def test_exact_role_and_birth(self):
         root=(10,100,r'c:\windows\system32\curl.exe')
         child=(20,101,r'c:\windows\system32\conhost.exe')
