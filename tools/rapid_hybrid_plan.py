@@ -104,10 +104,21 @@ def plan(root, head, target, task, baselines):
     incident = state.get("task", {}).get("local_native", {}).get("fourth", {})
     held = incident.get("local_relaunch_held") is not False
     verify(root, target)
+    from rapid_local_migration_binding import binding, route as migration_route
+    target_tree = git(root, "rev-parse", target+"^{tree}").decode().strip()
+    migration = binding(state, target, target_tree)
     results = {}
     for name, base in baselines.items():
         verify(root, base)
         results[name] = classify(name, diff(root, base, target))
+    # Migration planning never routes to hosted execution or grants local authority.
+    if migration is not None:
+        preferred, budget = migration_route(task, held)
+        return {"schema": 1, "scope": "READ_ONLY_LOCAL_FIRST_PLAN", "sourceHead": head,
+                "candidate": target, "baselines": baselines, "components": results,
+                "localNativeHold": held, "retainedCompatibilityVerified": False,
+                "migrationBinding": migration, "preferredRoute": preferred,
+                "targetMinutes": budget, "executionAuthorised": False, "formalCredit": 0}
     # Actual compatibility evidence must be verified by the existing build tools, not this planner.
     preferred, budget = route(task, held, False)
     # Immutable historical observation, not an assertion about current cache availability.

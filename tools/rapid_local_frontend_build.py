@@ -159,6 +159,9 @@ def main():
     need(git("rev-parse", "HEAD") == args.expected_head, "HEAD_MISMATCH")
     need(git("branch", "--show-current") == "feature/live-dev-workspace-20261023", "BRANCH")
     need(not git("status", "--porcelain"), "WORKTREE_NOT_CLEAN")
+    state = json.loads(git("show", args.expected_head+":CONTINUATION_STATE.json"))
+    need(state.get("task", {}).get("local_first_migration", {}).get("hosted_activation")
+         != "SUSPENDED_DURING_MIGRATION", "MIGRATION_LEGACY_FRONTEND_HELD")
     need(subprocess.run(["git", "check-ignore", "-q", "--", ".pilotodin-local/desktop/probe"], cwd=ROOT).returncode == 0, "WORKSPACE_NOT_IGNORED")
     for item in (LOCAL, LOCAL / "desktop", FRONT, FRONT / "node_modules"):
         plain(item, True)

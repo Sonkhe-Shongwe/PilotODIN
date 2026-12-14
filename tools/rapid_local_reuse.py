@@ -217,6 +217,8 @@ def main():
         need(git(ROOT, "rev-parse", "HEAD").decode().strip() == args.expected_head and git(ROOT, "branch", "--show-current").decode().strip() == BRANCH, "HEAD_OR_BRANCH")
         need(not git(ROOT, "status", "--porcelain"), "WORKTREE_NOT_CLEAN")
         state = json.loads(git(ROOT, "show", args.expected_head+":CONTINUATION_STATE.json"))
+        need(state.get("task", {}).get("local_first_migration", {}).get("hosted_activation")
+             != "SUSPENDED_DURING_MIGRATION", "MIGRATION_LEGACY_REUSE_HELD")
         need(state["authority"]["rapid_development"]["candidate_sha"] == target, "CANDIDATE_MISMATCH")
         need(state["task"]["hybrid"]["local_reuse"]["candidate"] == target, "LOCAL_SCOPE_MISMATCH")
         need(not state.get("pending_runs"), "PENDING_HOSTED_RUN")

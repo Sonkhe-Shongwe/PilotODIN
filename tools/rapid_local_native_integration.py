@@ -105,6 +105,11 @@ def main():
     need(diag.git("rev-parse","HEAD")==args.expected_head, "HEAD_MISMATCH")
     need(diag.git("branch","--show-current")=="feature/live-dev-workspace-20261023", "BRANCH")
     need(not diag.git("status","--porcelain"), "WORKTREE_NOT_CLEAN")
+    state = json.loads(diag.git("show", args.expected_head+":CONTINUATION_STATE.json"))
+    need(state.get("task", {}).get("local_first_migration", {}).get("hosted_activation")
+         != "SUSPENDED_DURING_MIGRATION", "MIGRATION_LEGACY_NATIVE_HELD")
+    need(state.get("task", {}).get("local_native", {}).get("fourth", {}).get("local_relaunch_held") is False,
+         "NATIVE004_STATE_HOLD")
     # Owner reported a forced PC restart after native-004 became unresponsive.
     # Do not relaunch or rebuild on this device until that incident is reconciled.
     need(not os.path.lexists(LOCAL/"desktop/native-004"),"NATIVE004_POST_RESET_HOLD")

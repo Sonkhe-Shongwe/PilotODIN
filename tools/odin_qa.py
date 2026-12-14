@@ -332,6 +332,12 @@ def main():
     require(args.argument is not None if args.command in ('test', 'sync') else
             args.argument is None or args.command == 'logs', 'Invalid command arguments')
     controller_check()
+    # The old C5 sandbox is not the current migration candidate. Preserve
+    # inspection of historical receipts, but refuse new mutations on this route.
+    if args.command in ('init', 'sync', 'test') and line(CONTROL, 'branch', '--show-current') == 'feature/live-dev-workspace-20261023':
+        state = json.loads(git(CONTROL, 'show', 'HEAD:CONTINUATION_STATE.json'))
+        require(state.get('task', {}).get('local_first_migration', {}).get('hosted_activation')
+                != 'SUSPENDED_DURING_MIGRATION', 'MIGRATION_LEGACY_QA_HELD')
     root = sandbox_root()
     if args.command == 'init':
         initialise(root)

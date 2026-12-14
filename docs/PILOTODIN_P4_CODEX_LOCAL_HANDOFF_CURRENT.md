@@ -2,6 +2,8 @@
 
 15 December 2026. Final preparation macro. **Prepared, not execution-admitted.** Open in the existing PilotODIN checkout on Windows. Codex Local is the next executor, not a new grant. Do not start a hosted workflow or rebuild merely for documentation. Owner native-004 relaunch/build restriction remains active; no inferred approval from migration. Save work, close unnecessary applications selected by owner, keep terminal and required connectivity available before any separately authorised intensive work. R0, one heavy lane, original resource floors, rights/trust and actual settlement remain mandatory.
 
+**Post-M04 rationalisation:** [phase and tooling decision](PILOTODIN_LOCAL_FIRST_RATIONALISATION_2026-12-15.md) owns the active versus historical route. The live branch now carries the exact M03 migration planner/guards and `odin plan EXACT_LIVE_HEAD EXACT_CANDIDATE` is the read-only source route, using a verified retained C5 interpreter only if present. Legacy local build, freezer, native integration and C5 QA mutation routes remain held; no ready-to-run replacement build pipeline is claimed. Actual qualification and any specific method decision remain separate.
+
 ## 1. Exact source custody
 
 - Development branch feature/live-dev-workspace-20261023, prior verified checkpoint 56b5e4f2946557f3d5f52a6f0f373345f3d4e10c. For the actual handoff, independently verify the published live HEAD against ChatGPT's final receipt; do not use the prior checkpoint as latest. Live AGENTS/state are authoritative, never the older state on the candidate branch.
