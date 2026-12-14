@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-WARM-PRODUCER-01",
-  "before": "dd665a291f4e5663964ef20cc1e7951602c50f82",
+  "operation": "P4-RAPID-FRONTEND-WARM-PRODUCER-02",
+  "before": "732e28b7fabb98c38b8b283887750a67df0c1aca",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Distinct settled frontend-only output retention, exact current WARM input identity, publisher notices, live R0/inventory guards, <=16MiB; no other component or native execution.",
+  "scope": "Corrected active-run inventory response and refusal reporting; same bounded settled frontend WARM producer, no other component or native execution.",
   "timeout_minutes": 30,
   "mode": "FRONTEND_WARM_PRODUCER",
   "journey": "NONE",
-  "expected_control_parent": "dd665a291f4e5663964ef20cc1e7951602c50f82",
-  "source": "dd665a291f4e5663964ef20cc1e7951602c50f82",
+  "expected_control_parent": "732e28b7fabb98c38b8b283887750a67df0c1aca",
+  "source": "732e28b7fabb98c38b8b283887750a67df0c1aca",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -114,7 +114,7 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "da0c305085541e0d07c18d87589f74c87081a587",
+  "source_tree": "7479bde940ce506bcbd0f93999f76ca0add43f7e",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -141,5 +141,6 @@
     "frontend/public/pilotodin-wordmark.svg": "f98b9e07b639f603e1d2e71cc4a370b024fa9e01"
   },
   "owner_settings_receipt": "53f6de4a36bdbf92ffe6e5b0774ef2fbdf73b125",
-  "previous_successful_frontend_run": 49355462518
+  "previous_successful_frontend_run": 49355462518,
+  "previous_producer_run": 49376502554
 }

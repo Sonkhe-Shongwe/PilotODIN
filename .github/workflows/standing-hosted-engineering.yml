@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'dd665a291f4e5663964ef20cc1e7951602c50f82' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '732e28b7fabb98c38b8b283887750a67df0c1aca' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify bounded frontend WARM producer' }}
+          github.event.head_commit.message == 'ci(rapid): correct bounded WARM producer inventory observation' }}
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -32,6 +32,9 @@ jobs:
           $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
           $stage='usage'
+          $reason='NONE'
+          $selfRun=[string]$env:GITHUB_RUN_ID
+          if($selfRun -cnotmatch '^[1-9][0-9]*$'){throw 'RUN_SELF_IDENTITY'}
           try {
             # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
             # Restricted settings API is not called; live complete inventory is mandatory.
@@ -40,11 +43,28 @@ jobs:
             $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
             foreach($status in @('in_progress','queued','waiting','pending','requested')){
               $stage=$status
+              $reason='RUN_INVENTORY_HTTP_OR_TRANSPORT'
               $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
+              $reason='RUN_INVENTORY_RESPONSE'
+              if($null -eq $runs -or $null -eq $runs.PSObject.Properties['total_count'] -or $null -eq $runs.PSObject.Properties['workflow_runs'] -or $null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){throw 'RUN_INVENTORY_RESPONSE'}
+              $rows=@($runs.workflow_runs)
+              $total=[long]$runs.total_count
+              $reason='RUN_INVENTORY_INCOMPLETE'
+              if($total -gt 100 -or $rows.Count -ne $total){Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count)";throw 'RUN_INVENTORY_INCOMPLETE'}
+              $own=0; $other=0
+              $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+              foreach($row in $rows){
+                $reason='RUN_INVENTORY_IDENTITY'
+                if($null -eq $row -or [string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){throw 'RUN_INVENTORY_IDENTITY'}
+                if([string]::Equals([string]$row.id,$selfRun,[System.StringComparison]::Ordinal)){$own++}else{$other++}
+              }
+              Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) own=$own other=$other"
+              $reason='OTHER_ACTIVE_RUN'
+              if($other -ne 0){throw 'OTHER_ACTIVE_RUN'}
+              $reason='NONE'
             }
             $stage='validate_inventory'
+            $reason='CACHE_INVENTORY_VALIDATION'
             if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
             if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
             [long]$sum=0
@@ -56,7 +76,13 @@ jobs:
             $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
             if($observed -gt (8GB-32MB)){throw 'CACHE_INTERNAL_BUDGET'}
             Write-Output "RAPID_CACHE_PREBUILD_PASS owner_observed_eviction_limit_gb=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=33554432"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
+          } catch {
+            $kind=$_.Exception.GetType().Name
+            $http=''
+            if($_.Exception.PSObject.Properties['Response'] -and $null -ne $_.Exception.Response){$http=[string]$_.Exception.Response.StatusCode}
+            Write-Output "RAPID_CACHE_ADMISSION_STOP stage=$stage reason=$reason type=$kind status=$http"
+            throw 'CACHE_PREFLIGHT_REFUSED'
+          }
       - name: Verify actual frontend build, settlement and bounded staging
         id: build
         shell: pwsh
@@ -85,8 +111,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-01-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-02-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-02-candidate'
           Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne 'e328ab224eca458c9b0e8e0efa9405f7533cb576'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
@@ -118,7 +144,7 @@ jobs:
           Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_PRODUCER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-PRODUCER-01' -or $request.before -cne $event.before -or $request.source -cne 'dd665a291f4e5663964ef20cc1e7951602c50f82'){throw 'REQUEST_SCOPE'}
+          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_PRODUCER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-PRODUCER-02' -or $request.before -cne $event.before -or $request.source -cne '732e28b7fabb98c38b8b283887750a67df0c1aca'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -187,7 +213,7 @@ jobs:
           tools={k:file_digest(v) for k,v in paths.items()}
           assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
           host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-          control=hashlib.sha256(('dd665a291f4e5663964ef20cc1e7951602c50f82:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          control=hashlib.sha256(('732e28b7fabb98c38b8b283887750a67df0c1aca:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
           observed=bind_observed_inputs(result,tools,host,control)
           assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
           print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
@@ -262,6 +288,9 @@ jobs:
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
           if($env:CACHE_KEY -cnotmatch '^rapid-frontend-native-v1-[0-9a-f]{64}$' -or $env:PAYLOAD_BYTES -cnotmatch '^[0-9]+$' -or [long]$env:PAYLOAD_BYTES -le 0 -or [long]$env:PAYLOAD_BYTES -gt 16MB){throw 'CACHE_BUILD_OUTPUT'}
           $stage='usage'
+          $reason='NONE'
+          $selfRun=[string]$env:GITHUB_RUN_ID
+          if($selfRun -cnotmatch '^[1-9][0-9]*$'){throw 'RUN_SELF_IDENTITY'}
           try {
             # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
             # Restricted settings API is not called; live complete inventory is mandatory.
@@ -270,11 +299,28 @@ jobs:
             $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
             foreach($status in @('in_progress','queued','waiting','pending','requested')){
               $stage=$status
+              $reason='RUN_INVENTORY_HTTP_OR_TRANSPORT'
               $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              if($runs.total_count -gt 100 -or $null -eq $runs.workflow_runs -or @($runs.workflow_runs).Count -ne $runs.total_count){throw 'RUN_INVENTORY_INCOMPLETE'}
-              if(@($runs.workflow_runs|Where-Object { [string]$_.id -ne $env:GITHUB_RUN_ID }).Count -ne 0){throw 'OTHER_ACTIVE_RUN'}
+              $reason='RUN_INVENTORY_RESPONSE'
+              if($null -eq $runs -or $null -eq $runs.PSObject.Properties['total_count'] -or $null -eq $runs.PSObject.Properties['workflow_runs'] -or $null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){throw 'RUN_INVENTORY_RESPONSE'}
+              $rows=@($runs.workflow_runs)
+              $total=[long]$runs.total_count
+              $reason='RUN_INVENTORY_INCOMPLETE'
+              if($total -gt 100 -or $rows.Count -ne $total){Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count)";throw 'RUN_INVENTORY_INCOMPLETE'}
+              $own=0; $other=0
+              $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+              foreach($row in $rows){
+                $reason='RUN_INVENTORY_IDENTITY'
+                if($null -eq $row -or [string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){throw 'RUN_INVENTORY_IDENTITY'}
+                if([string]::Equals([string]$row.id,$selfRun,[System.StringComparison]::Ordinal)){$own++}else{$other++}
+              }
+              Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) own=$own other=$other"
+              $reason='OTHER_ACTIVE_RUN'
+              if($other -ne 0){throw 'OTHER_ACTIVE_RUN'}
+              $reason='NONE'
             }
             $stage='validate_inventory'
+            $reason='CACHE_INVENTORY_VALIDATION'
             if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
             if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
             [long]$sum=0
@@ -287,7 +333,13 @@ jobs:
             $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
             if($observed -gt (8GB-32MB)){throw 'CACHE_INTERNAL_BUDGET'}
             Write-Output "RAPID_CACHE_ADMISSION_PASS owner_observed_eviction_limit_gb=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=33554432"
-          } catch { Write-Output ('RAPID_CACHE_ADMISSION_STOP stage='+$stage+' type='+$_.Exception.GetType().Name+' status='+[string]$_.Exception.Response.StatusCode);throw 'CACHE_PREFLIGHT_REFUSED' }
+          } catch {
+            $kind=$_.Exception.GetType().Name
+            $http=''
+            if($_.Exception.PSObject.Properties['Response'] -and $null -ne $_.Exception.Response){$http=[string]$_.Exception.Response.StatusCode}
+            Write-Output "RAPID_CACHE_ADMISSION_STOP stage=$stage reason=$reason type=$kind status=$http"
+            throw 'CACHE_PREFLIGHT_REFUSED'
+          }
       - name: Reverify exact staged frontend before save
         shell: pwsh
         env:
@@ -297,8 +349,8 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-01-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-02-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-02-candidate'
           $root=Join-Path $env:RUNNER_TEMP 'rapid-frontend-cache-v1'
           & $python -I -B -c 'import os,sys; from pathlib import Path; sys.path[:0]=sys.argv[1:3]; from rapid_frontend_warm_stage import verify_staged; assert verify_staged(Path(sys.argv[3]),os.environ["CACHE_KEY"],os.environ["MANIFEST_SHA256"],int(os.environ["PAYLOAD_BYTES"]))' (Join-Path $source 'tools') (Join-Path $candidate 'qa/p4_production_kit') $root
           if($LASTEXITCODE -ne 0){throw 'CACHE_STAGED_REVERIFY'}
