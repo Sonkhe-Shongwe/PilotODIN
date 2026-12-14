@@ -254,7 +254,12 @@ class NativeSettlementWitness:
         require(0<path.stat().st_size<=8192,'SETTLEMENT_JOB_RECEIPT_BOUND')
         value=json.loads(path.read_text(encoding='utf-8'))
         job_witness(value,self.identity)
-        reject_survivors(self.before,process_snapshot(self.pwsh,self.env,self.work))
+        # Keep the original pre-launch baseline; allow only bounded natural exit.
+        # A successful drain does not replace the independent scratch and final checks.
+        await_stage_settlement(self.before,
+                               lambda:process_snapshot(self.pwsh,self.env,self.work),
+                               on_refusal=lambda details:print(
+                                   'RAPID_NATIVE_POST_CLOSE_DRAIN_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
         profiles=[inventory(p) for p in self.profiles]
         require(profiles[0] is not None and profiles[0]['entries']>0,'SETTLEMENT_PROFILE_MISSING')
         source=self.work/'rapid_synthetic_revenue.csv'
@@ -264,7 +269,16 @@ class NativeSettlementWitness:
         require(profiles==[inventory(p) for p in self.profiles]
                 and (size,digest)==exclusive_digest(self.work,source),
                 'SETTLEMENT_SCRATCH_DRIFT')
-        reject_survivors(self.before,process_snapshot(self.pwsh,self.env,self.work))
+        final=process_snapshot(self.pwsh,self.env,self.work)
+        try:
+            reject_survivors(self.before,final)
+        except RuntimeError:
+            # Do not wait/rebase after inspecting scratch: preserve the final strict refusal.
+            diagnostics=SettlementDiagnostics(self.before)
+            diagnostics.observe({(pid,identity) for pid,identity in final.items()
+                                 if self.before.get(pid)!=identity})
+            print('RAPID_NATIVE_POST_CLOSE_FINAL_REFUSED '+json.dumps(diagnostics.summary(),sort_keys=True),flush=True)
+            raise
         return {'schema':1,'scope':'NATIVE_POST_CLOSE_SAMPLED_SETTLEMENT_ONLY',
                 'identity':self.identity,'ownedJobDrain':True,'newSurvivors':0,
                 'profileInventories':profiles,'source':{'bytes':size,'sha256':digest},

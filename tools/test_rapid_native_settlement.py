@@ -112,6 +112,76 @@ class SettlementTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'JOB_DRAIN'):
                 job_witness({**value,key:val},{'run':'1'})
 
+    def post_close_fixture(self, rows, *, scratch_drift=False, bad_job=False):
+        from unittest.mock import patch
+        import rapid_native_settlement as module
+        base={1:('1','base.exe')}
+        witness=module.NativeSettlementWitness.__new__(module.NativeSettlementWitness)
+        witness.before=base.copy()
+        witness.env={};witness.pwsh=Path('unused')
+        witness.identity={'run':'fixture'}
+        with tempfile.TemporaryDirectory() as td:
+            witness.work=Path(td)
+            witness.profiles=[witness.work/'profile']
+            receipt=dict(schema=1,scope='OWNED_JOB_OBSERVATION_ONLY',identity=witness.identity,
+                         session=1,status='OBSERVED_DRAIN',exitCode=1 if bad_job else 0,
+                         repeatedZero=True,total=2,retainedHandles=2)
+            import json
+            (witness.work/'native-job-observation.json').write_text(json.dumps(receipt),encoding='utf-8')
+            tick=[0];index=[0];checks=[]
+            def sample(*args):
+                i=index[0];index[0]+=1;checks.append('sample')
+                return rows[min(i,len(rows)-1)]
+            def pause(seconds):tick[0]+=seconds
+            actual_drain=module.await_stage_settlement
+            def drain(before, sample, *, on_refusal):
+                self.assertEqual(before,base)
+                return actual_drain(before,sample,clock=lambda:tick[0],pause=pause,on_refusal=on_refusal)
+            def inspect(path):
+                checks.append('scratch')
+                return {'entries':1,'bytes':3,'sha256':'a' if not scratch_drift or checks.count('scratch')==1 else 'b'}
+            with patch.object(module,'process_snapshot',side_effect=sample), \
+                 patch.object(module,'await_stage_settlement',side_effect=drain), \
+                 patch.object(module,'inventory',side_effect=inspect), \
+                 patch.object(module,'exclusive_digest',return_value=(3,'digest')), \
+                 patch.object(module.time,'sleep',side_effect=pause):
+                try:
+                    result=witness.observe()
+                    return result,checks
+                finally:
+                    self.assertEqual(witness.before,base)
+                    self.post_close_checks=checks
+
+    def test_post_close_transient_drains_before_scratch(self):
+        base={1:('1','base.exe')};extra={**base,2:('2','transient.exe')}
+        result,checks=self.post_close_fixture([extra,base,base,base])
+        self.assertEqual(checks,['sample','sample','sample','scratch','scratch','sample'])
+        self.assertTrue(result['ownedJobDrain'])
+        self.assertFalse(result['fullSettlement'])
+        self.assertFalse(result['recoveryAdmitted'])
+
+    def test_post_close_persistent_refuses_before_scratch(self):
+        base={1:('1','base.exe')}
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT'):
+            self.post_close_fixture([{**base,2:('2','unknown.exe')}])
+        self.assertNotIn('scratch',self.post_close_checks)
+
+    def test_post_close_final_new_identity_refused(self):
+        base={1:('1','base.exe')}
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_NEW_SURVIVING_PROCESS'):
+            self.post_close_fixture([base,base,{**base,2:('2','unknown.exe')}])
+        self.assertEqual(self.post_close_checks,['sample','sample','scratch','scratch','sample'])
+
+    def test_post_close_scratch_drift_refused(self):
+        base={1:('1','base.exe')}
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_SCRATCH_DRIFT'):
+            self.post_close_fixture([base,base,base],scratch_drift=True)
+
+    def test_post_close_invalid_job_refused_before_sampling(self):
+        with self.assertRaisesRegex(RuntimeError,'SETTLEMENT_JOB_DRAIN'):
+            self.post_close_fixture([{1:('1','base.exe')}],bad_job=True)
+        self.assertEqual(self.post_close_checks,[])
+
 if __name__=='__main__':
     if os.name!='nt':
         raise SystemExit('WINDOWS_FIXTURE_REQUIRED')
