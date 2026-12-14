@@ -100,7 +100,7 @@ class WarmFrontendHandoff:
 class WarmAssemblyCheckpoint(AssemblyCheckpoint):
     def __init__(self, binding, node, bridge, config, *, observe_inputs, handoff):
         super().__init__(binding,node,bridge,config,observe_inputs=observe_inputs)
-        require(self.frontend_provenance_required and self.stage_execution and not self.hot_post_close,'WARM_NATIVE_SCOPE')
+        require(self.frontend_provenance_required and self.stage_execution and (not self.hot_post_close or self.hot_external is not None),'WARM_NATIVE_SCOPE')
         self.handoff=handoff
 
     def frontend(self):
@@ -117,7 +117,7 @@ class WarmNativeCheckpoint(NativeCheckpoint):
         # This receipt is supplied only by the pinned current provider-admission
         # workflow, not the restored cache or a cached producer assertion.
         require(live_admission=={'consumerRun':run,'consumerActivation':activation,'cacheId':request['warm_frontend']['cacheId'],'cacheKey':request['warm_frontend']['cacheKey'],'producerRun':request['warm_frontend']['producerRun'],'exactHit':True},'WARM_LIVE_ADMISSION')
-        require(request.get('frontend_provenance') is True and request.get('component_stage_execution') is True and request.get('native_hot_post_close') is False,'WARM_NATIVE_SCOPE')
+        require(request.get('frontend_provenance') is True and request.get('component_stage_execution') is True and (request.get('native_hot_post_close') is False or request.get('native_hot_post_close') is True and request.get('native_hot_external') is True),'WARM_NATIVE_SCOPE')
         super().__init__(binding,candidate,control,git,node,request,run=run,activation=activation)
         config=dict(self.checkpoint.config,warmFrontend=self.request['warm_frontend'])
         handoff=WarmFrontendHandoff(binding,self.control,self.request,self.observe_component_inputs,run,activation,live_admission)

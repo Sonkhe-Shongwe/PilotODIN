@@ -149,7 +149,7 @@ def bind_observed_inputs(source, tools, host, control):
 FRONTEND_WARM_CONTROLS = frozenset('tools/' + p for p in (
     'rapid_component_inputs.py', 'rapid_native_checkpoint.py',
     'rapid_assembly_checkpoint.py', 'rapid_assembly_recovery.mjs',
-    'rapid_recovery.mjs', 'rapid_component_capture.py',
+    'rapid_recovery.mjs', 'rapid_recovery_channel.mjs', 'rapid_component_capture.py',
     'rapid_runtime_provenance.py', 'rapid_engine_resource_provenance.py',
     'rapid_frontend_provenance.py', 'rapid_owned_job_observer.py',
     'rapid_native_job_session.py', 'rapid_native_settlement.py',

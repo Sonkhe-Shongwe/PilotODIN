@@ -1,5 +1,6 @@
 // Bridge for the admitted assembly/QA boundary; uses the existing RAPID journal.
 import { Recovery, journal, fileStamp, nativeStageGraph } from './rapid_recovery.mjs';
+import { waitForEnvelope, readCorrection, validateReceipt, applyCorrection, githubRead } from './rapid_recovery_channel.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync, lstatSync, fstatSync, realpathSync, openSync, readSync, closeSync, readFileSync, existsSync, writeFileSync, fsyncSync, renameSync } from 'node:fs';
 import { join, resolve, dirname, basename } from 'node:path';
@@ -63,6 +64,8 @@ export function assemblyRecovery(root,kit,config){
   if(config.nativeSettlementWitness===true)plan.nativeSettlementWitness=true;
   check(typeof (config.nativeHotPostClose??false)==='boolean'&&(!config.nativeHotPostClose||config.nativeSettlementWitness===true&&config.componentStageExecution===true&&!config.syntheticCorrection),'NATIVE_HOT_SCOPE');
   if(config.nativeHotPostClose===true){plan.nativeHotPostClose=true;plan.stages.at(-1).correctionPaths=['expected.txt'];}
+  check(config.nativeHotExternal===undefined||config.nativeHotPostClose===true&&typeof config.nativeHotExternal==='string'&&/^[a-f0-9]{40}$/.test(config.nativeHotExternal),'NATIVE_HOT_EXTERNAL_SCOPE');
+  if(config.nativeHotExternal!==undefined)plan.nativeHotExternal=config.nativeHotExternal;
 
   check(typeof (config.runtimeProvenance??false)==='boolean'&&(!config.runtimeProvenance||config.componentStageExecution===true),'RUNTIME_PROVENANCE_SCOPE');
   if(config.runtimeProvenance===true)plan.runtimeProvenance=true;
@@ -71,7 +74,7 @@ export function assemblyRecovery(root,kit,config){
   check(typeof (config.engineResourceProvenance??false)==='boolean'&&(!config.engineResourceProvenance||config.componentStageExecution===true),'ENGINE_RESOURCE_PROVENANCE_SCOPE');
   if(config.engineResourceProvenance===true)plan.engineResourceProvenance=true;
   if(config.warmFrontend!==undefined){
-    check(plan.frontendProvenance===true&&plan.componentStageExecution===true&&!plan.nativeHotPostClose,'WARM_NATIVE_SCOPE');
+    check(plan.frontendProvenance===true&&plan.componentStageExecution===true&&(!plan.nativeHotPostClose||plan.nativeHotExternal!==undefined),'WARM_NATIVE_SCOPE');
     validateWarmAdmission(config.warmFrontend,plan);
     plan.warmFrontend=config.warmFrontend;
   }
@@ -309,7 +312,7 @@ export function failNativeHotAssertion(r,root){
   r.fail('qa','QA_ASSERTION','OBSERVED_SETTLED');
 }
 export function applyNativeHotCorrection(r,root){
-  check(r.plan.nativeHotPostClose===true&&r.current('qa').status==='failed'&&r.state.corrections===0,'NATIVE_HOT_CORRECTION_ORDER');
+  check(r.plan.nativeHotExternal===undefined&&r.plan.nativeHotPostClose===true&&r.current('qa').status==='failed'&&r.state.corrections===0,'NATIVE_HOT_CORRECTION_ORDER');
   const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
   check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source),'NATIVE_HOT_OBSERVATION_DRIFT');
   const s=r.current('qa'),p=r.plan,f=s.failure,expected=fileStamp(root,'expected.txt');
@@ -322,27 +325,82 @@ export function applyNativeHotCorrection(r,root){
   renameSync(tmp,join(root,'expected.txt'));
   r.correct('qa',receipt,c=>canonical(c)===canonical(receipt));
 }
+// External review is a separate, immutable one-use mode. Only the existing
+// 23 -> 24 supplementary assertion can be corrected; no arbitrary value/code.
+// Waiting never writes expected.txt. The Python adapter independently rechecks
+// the actual endpoints, process/scratch witness and manifests before applying.
+function reviewNativeEnvelope(r,root,envelope){
+  const activation=r.plan.nativeHotExternal;
+  check(typeof activation==='string'&&r.plan.nativeHotPostClose===true,'NATIVE_HOT_EXTERNAL_SCOPE');
+  const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
+  check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source),'NATIVE_HOT_OBSERVATION_DRIFT');
+  const change=validateReceipt(r,activation,envelope);
+  check(envelope.receipt.expected==='24'&&envelope.receipt.before===hash('23')&&envelope.receipt.after===hash('24')&&fileStamp(root,'expected.txt').sha256===hash('23'),'NATIVE_HOT_EXTERNAL_VALUE');
+  return change;
+}
+export async function waitNativeHotReview(r,root,config,options={}){
+  try{
+    check(r.plan.nativeHotExternal!==undefined&&r.plan.nativeHotExternal===config.nativeHotExternal,'NATIVE_HOT_EXTERNAL_SCOPE');
+    const path=join(root,'native-hot-review.json');
+    check(!existsSync(path),'NATIVE_HOT_REVIEW_ALREADY_PRESENT');
+    verifyComponentReceipts(r,root,config);
+    const envelope=await waitForEnvelope(r,r.plan.nativeHotExternal,{...options,review:value=>{
+      verifyComponentReceipts(r,root,config);reviewNativeEnvelope(r,root,value);return true;
+    }});
+    reviewNativeEnvelope(r,root,envelope);
+    const fd=openSync(path,'wx',0o600);try{writeFileSync(fd,JSON.stringify(envelope));fsyncSync(fd);}finally{closeSync(fd);}
+    check(fileStamp(root,'expected.txt').sha256===hash('23')&&r.current('qa').status==='failed','NATIVE_HOT_WAIT_MUTATED');
+    return envelope.head;
+  }catch(e){if(!r.state.terminal)r.abort();throw e;}
+}
+export async function applyNativeHotReview(r,root,config,{read=githubRead}={}){
+  try{
+    check(r.plan.nativeHotExternal!==undefined&&r.plan.nativeHotExternal===config.nativeHotExternal,'NATIVE_HOT_EXTERNAL_SCOPE');
+    verifyComponentReceipts(r,root,config);
+    const name='native-hot-review.json',stamp=fileStamp(root,name);
+    check(stamp.bytes>0&&stamp.bytes<=8192,'NATIVE_HOT_REVIEW_BOUND');
+    const envelope=JSON.parse(readFileSync(join(root,name),'utf8'));
+    const current=await readCorrection(read,r.plan.nativeHotExternal);
+    check(current&&canonical(current)===canonical(envelope)&&canonical(fileStamp(root,name))===canonical(stamp),'NATIVE_HOT_REVIEW_DRIFT');
+    verifyComponentReceipts(r,root,config);reviewNativeEnvelope(r,root,envelope);
+    applyCorrection(r,root,r.plan.nativeHotExternal,envelope);
+    r.change('native-hot-external-review','qa',()=>{},{commit:envelope.head,receipt:stamp,correctionSequence:r.state.sequence});
+    return envelope.head;
+  }catch(e){if(!r.state.terminal)r.abort();throw e;}
+}
+function verifyExternalReview(r,root){
+  if(r.plan.nativeHotExternal===undefined)return;
+  const rows=r.state.events.filter(e=>e.kind==='native-hot-external-review');
+  const correction=r.state.events.filter(e=>e.kind==='correction');
+  check(rows.length===1&&correction.length===1&&rows[0].correctionSequence===correction[0].sequence&&rows[0].sequence===correction[0].sequence+1&&canonical(rows[0].receipt)===canonical(fileStamp(root,'native-hot-review.json')),'NATIVE_HOT_EXTERNAL_REVIEW_UNVERIFIED');
+}
+
 export function beginNativeHotResume(r,root,config){
   check(r.plan.nativeHotPostClose===true&&r.current('qa').status==='invalidated'&&r.state.corrections===1,'NATIVE_HOT_RESUME_ORDER');
   const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
   check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source)&&fileStamp(root,'expected.txt').sha256===hash('24'),'NATIVE_HOT_RESUME_DRIFT');
   verifyComponentReceipts(r,root,config);
+  verifyExternalReview(r,root);
   const stages=['frontend','engine','runtime','resources','kit'];
   for(const stage of stages){
     const v=r.verified(stage);
-    check(r.state.events.filter(e=>e.kind==='start'&&e.stage===stage).length===1&&v.producer.run===r.plan.run&&v.producer.operation===r.plan.operation,'NATIVE_HOT_REUSE_PRODUCER');
+    if(stage==='frontend'&&r.plan.warmFrontend!==undefined){
+      const w=r.plan.warmFrontend;
+      check(v.status==='restored'&&v.producer.run===w.producerRun&&v.producer.operation===w.producerOperation&&r.state.events.filter(e=>e.kind==='restore'&&e.stage===stage).length===1&&r.state.events.filter(e=>e.kind==='start'&&e.stage===stage).length===0,'NATIVE_HOT_WARM_PRODUCER');
+    }else check(r.state.events.filter(e=>e.kind==='start'&&e.stage===stage).length===1&&v.producer.run===r.plan.run&&v.producer.operation===r.plan.operation,'NATIVE_HOT_REUSE_PRODUCER');
   }
   for(const stage of stages){const v=r.verified(stage);r.change('reuse',stage,()=>{},{key:v.key,producer:v.producer});}
   r.start('qa');
 }
 function verifyNativeHotComplete(r,root){
   if(r.plan.nativeHotPostClose!==true)return;
+  verifyExternalReview(r,root);
   const proof=hotProof(r,root),event=r.state.events.find(e=>e.kind==='native-hot-observation');
   check(event&&canonical(event.stamp)===canonical(proof.stamp)&&canonical(event.source)===canonical(proof.source)&&r.state.corrections===1&&r.state.events.filter(e=>e.kind==='start'&&e.stage==='qa').length===2&&r.state.events.filter(e=>e.kind==='reuse').length===5&&fileStamp(root,'expected.txt').sha256===hash('24'),'NATIVE_HOT_COMPLETION_UNVERIFIED');
 }
 
 // Fixed verbs; ordinary native failures cannot apply corrections.
-function main(){
+async function main(){
   const [root,verb,...rest]=process.argv.slice(2);check(root&&rest.length===0,'ASSEMBLY_ARGUMENTS');
   const cfgPath=join(resolve(root),'assembly-recovery-config.json');fileStamp(root,'assembly-recovery-config.json');
   check(lstatSync(cfgPath).size<=8192,'ASSEMBLY_CONFIG_BOUND');const config=JSON.parse(readFileSync(cfgPath,'utf8'));
@@ -382,6 +440,8 @@ function main(){
   else if(verb==='fail-qa'){if(r.current('qa').status==='running')r.fail('qa','UNCLASSIFIED_NATIVE_FAILURE','UNKNOWN');else if(r.plan.nativeHotPostClose===true&&!r.state.terminal)r.abort();else throw Error('STAGE_NOT_RUNNING');}
   else if(verb==='fail-native-hot-assertion')failNativeHotAssertion(r,resolve(root));
   else if(verb==='apply-native-hot-correction')applyNativeHotCorrection(r,resolve(root));
+  else if(verb==='wait-native-hot-review')await waitNativeHotReview(r,resolve(root),config);
+  else if(verb==='apply-native-hot-review')await applyNativeHotReview(r,resolve(root),config);
   else if(verb==='begin-native-hot-resume')beginNativeHotResume(r,resolve(root),config);
   else if(verb==='record-native-job')recordNativeJob(r,resolve(root));
   else if(verb==='record-native-settlement')recordNativeSettlement(r,resolve(root));
@@ -390,4 +450,4 @@ function main(){
   else throw Error('ASSEMBLY_VERB');
   console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{main();}catch(e){console.error('ASSEMBLY_RECOVERY_STOP '+e.message);process.exitCode=1;}}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){main().catch(e=>{console.error('ASSEMBLY_RECOVERY_STOP '+e.message);process.exitCode=1;});}
