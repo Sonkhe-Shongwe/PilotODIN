@@ -1,0 +1,85 @@
+# PilotODIN | Resume Engine fixed closure roadmap
+
+**Purpose and scope (14 December 2026).** The owner's current sole engineering focus is completion of the Resume Engine. The owner asked for the complete dependency tree, transparent NEXT reporting and documentation-health improvement; this document consolidates the existing feature-freeze closure instruction and qualification gate, not a new framework, feature, milestone, approval, acceptance method or denominator. The [owner-adopted gate](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--owner-adopted-recovery-qualification-gate) remains normative. The [closure-only instruction](./PILOTODIN_P4_OWNED_CARGO_TEST_QUALIFICATION_03_TERMINAL_2026-12-13.md) freezes the existing ten engineering milestones. [Live state](../CONTINUATION_STATE.json), /task/recovery_qualification_gate/engine_tracker, is the sole mutable completion ledger; /operation and /pending_runs own execution. This is the single navigation and definition of the remaining engineering dependency tree. Status examples below are dated, not live routing instructions.
+
+## 1. Fixed finish line and exclusions
+
+Finish the recovery controller that preserves verified work, resumes from the earliest necessary stage and avoids rebuilding unaffected eligible components. Stop dedicated Resume Engine development when the existing ten milestones and five actual qualification predicates are satisfied, then use it for its intended purpose. No automatic phase advance, formal P4 credit or production promotion. Ordinary PilotODIN notification/features, model work, installer, P5 and unrelated audits are outside this closure scope. Essential defect corrections and integration of existing capabilities are in scope; do not add M11, new acceptance gates or change thresholds to obtain a pass.
+
+R0, existing public standard hosted route, single serial activation, applicable trust/rights, 8 GiB aggregate cache ceiling, original-data protection, actual process/output/scratch settlement, separate owner-device/native-004/OS/security/model/production/installer/release authority remain unchanged. Never continue HOT/WARM through UNKNOWN settlement, infer ownership from a name, kill unclassified processes, expose private-use binaries or transfer owner data. No provider or storage expansion without the applicable decision. A completed runner is not a resumable memory session.
+
+## 2. Established foundation and score interpretation
+
+Baseline at verified development HEAD `770512f2d867d403c1089e633ba92b4b510937f2`, 14 December: engineering 6/10 (60%, equally weighted milestone count only), actual native exit criteria 0/5 (0%). Neither is effort remaining, elapsed time, probability, native acceptance or release readiness. The five exit criteria are the gate's existing predicates, not extra engineering milestones. The six completed milestones cover the established planning, fingerprinting, manifest capture, recovery controller, scoped six-stage graph and component verification foundation; these are descriptive summaries, not a retrospective redefinition of M1–M6. Reuse exact evidence at its actual scope; revisit only when a relevant changed input or demonstrated defect invalidates it. No routine repeat of passing standalone fixtures.
+
+| Established evidence | Scope and limitation |
+| --- | --- |
+| Dependency graph, fingerprints and recovery planning | [Initial gate implementation](./PILOTODIN_P4_RECOVERY_QUALIFICATION_GATE_2026-12-13.md); [native stage source](./PILOTODIN_P4_RECOVERY_NATIVE_STAGE_EXECUTION_2026-12-13.md). Synthetic/source controls, not actual native reuse. |
+| Recovery controller and bounded channel | [Actual synthetic HOT pilot](./PILOTODIN_P4_HOT_PILOT_01_LIVE_CORRECTION_2026-12-13.md): one compile, zero rebuilds; not actual PilotODIN correction. |
+| Four component scopes and six-stage graph | [Integrated scoped result](./PILOTODIN_P4_INTEGRATED_RECOVERY_SETTLEMENT_01_TERMINAL_2026-12-13.md): all six verified in one run, scoped owned drain and protected endpoints. Full transitive compatibility, external roles/scratch, correction and cross-run eligibility not established. |
+| Historical frontend WARM | [Recovery-first design and receipts](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission), actual producer/consumer at historical input scope; current compatible bytes/capacity/rights not established. |
+| Settlement correction | [No-build Windows evidence](./PILOTODIN_P4_ENGINE_SETTLEMENT_EVIDENCE_01_TERMINAL_2026-12-14.md): 39/39 tests and idle two clean samples; not proof of actual workload settlement. |
+
+## 3. Remaining fixed milestones and known dependencies
+
+Status words below distinguish historic scoped proof, unresolved predicates and the dated active operation. The lists are the known subrequirements of M7–M10, not separately scored work packages or mandatory standalone runs. Dependencies may be discharged together by a single qualifying execution. Preserve actual first failures, classify newly discovered defects under the affected existing milestone, and avoid expanding the scope to hypothetical failure modes.
+
+### M7. Full integrated compatibility and admission
+
+- Reuse historic actual four component scopes, nine common tool identities, six source fingerprints, actual desktop compile and same-job six-stage graph6/6. Those scoped results are positive; do not repeat them merely for a report.
+- Qualify the actual corrected engine compiler root/output/owned and external settlement, smoke, frozen output manifest/provenance and final original-baseline stage settlement at exact at-use source/recipe/tool/host identities. Handoff04 was the scoped attempt; compiler/output/owned drain evidence now retained but external settlement refused, smoke and frozen handoff not reached. This is a shared prerequisite with M8, not an extra milestone.
+- Close the remaining full transitive toolchain/input/lock/recipe/resource/rights compatibility admission contract across frontend, engine, runtime, resources, kit and QA. Validate actual runtime/container/image/tool inputs and dependencies; reobserve unchanged component bytes/provenance and common inputs at final handoff/QA. A historical matching marker or separate-run receipt is not a complete at-use proof.
+- **Exit:** independently verified complete compatibility and stage/component identities and manifests at the actual use boundary, with no invented reusable bytes. Retain [compatibility guard evidence](./PILOTODIN_P4_NATIVE_COMPATIBILITY_AND_FINAL_GUARD_2026-12-13.md). Same-job graph pass already exists; only affected remaining predicates require actual proof.
+
+### M8. Complete native process/data/output settlement
+
+- Reuse verified scoped native owned drain, protected source/managed endpoint pair, frontend acquisition controls, tiny compiler/Cargo fixtures, corrected diagnostics; none alone establishes product-wide settlement.
+- Qualify actual compiler/root and descendant lifecycle, exact approved helper cleanup only if all existing conditions hold, independent external process roles against original baseline, actual runtime container and affected stage settlement, protected endpoint identity/bytes and scratch/output integrity. Preserve observed positive completion, exact manifests and repeat checks after close; no provider cleanup as independent proof.
+- Distinguish failure of observation from proven product failure. The [native closure06](./PILOTODIN_P4_NATIVE_CLOSURE_06_TERMINAL_2026-12-14.md) and [engine handoff03](./PILOTODIN_P4_ACTUAL_ENGINE_OWNED_HANDOFF_03_TERMINAL_2026-12-14.md) remain historical UNKNOWN; name categories from corrected logs are diagnostic only, not ownership or permission.
+- **Exit:** independently positive scoped process, data and output settlement for the actual recovery boundary; all original guards hold, and no unknown settlement is treated as recoverable. M7/M8 evidence can be earned jointly; no unconditional replay.
+
+### M9. Actual HOT correction and selective resumption
+
+- Reuse the existing controller, channel, assembly journal and [native post-close binding](./PILOTODIN_P4_NATIVE_HOT_POST_CLOSE_BINDING_2026-12-13.md), including already-qualified synthetic pilot. Pre-reviewed fixed fixture and actual externally reviewed live correction are distinct; use only an admitted reviewed correction route meeting the governing gate, not an arbitrary command or simulated receipt. If actual channel/admission remains unavailable, name that blocker.
+- Within the admitted actual PilotODIN session, record verified component manifests before a bounded recoverable QA failure; classify it with positive settlement and preserved original data; admit exact reviewed correction, including run/attempt/sequence, allowed paths, expected hashes and expiry. Recheck output and endpoint identity before/after correction.
+- Resume only affected stage(s) and dependent outputs; demonstrate unchanged eligible build outputs and actual skipped unaffected rebuilds with stage journal and counters. The existing post-close supplementary assertion is not a replacement for original native acceptance; a QA-only correction alone is not proof of all component-input invalidation.
+- Demonstrate representative actual changed input invalidates affected component(s) and dependent outputs only, with unaffected eligible builds demonstrably skipped; can be combined with M10 if that is the admitted dependency-feasible route. No repeat synthetic fixture merely to improve counts.
+- **Exit:** actual same-job reviewed recovery, positive settlement, exact preserved outputs, selective invalidation/resume proof, and native verification resumed from earliest necessary stage. Record actual remaining predicate if selective invalidation is completed with the WARM leg instead; do not count M9 before all its fixed predicates are earned.
+
+### M10. Actual WARM restoration
+
+- Identify a currently compatible, independently eligible shareable component and exact producer/recipe/toolchain/input/manifests. Historical frontend reuse is the leading scoped candidate, not guaranteed current eligibility. Private-use engine/kit public transfer remains prohibited; full private-kit cross-run reuse is not presumed. Only retain what existing authority and rights allow.
+- Recheck live capacity, complete inventory, R0/8 GiB ceiling, sharing rights, trusted producer and exact cache key before save. Retain admitted verified outputs before downstream failure/expiry. No broader fallback, arbitrary binaries or assumption that earlier disposable runners retained files.
+- Restore in a distinct fresh run, validate all at-use input/byte/provenance/rights/resource guards, demonstrate selective reuse/skipped unaffected builds and actual earliest-needed native resumption. No credit for a cache hit alone.
+- **Exit:** actual PilotODIN fresh-run restoration and resumed verification with independently admitted compatible output; if a mandatory route is infeasible under existing authority, keep it open and identify the specific owner decision required. No silent reduction of the gate.
+
+## 4. The five existing actual exit criteria
+
+| Gate predicate (existing directive) | Evidence dependency |
+| --- | --- |
+| 1. Verified stage/component identities and manifests before downstream failure | M7 plus actual recovery-session capture (M9/M10). |
+| 2. Same-job bounded reviewed correction and resume with unchanged eligible outputs and positive settlement | M8/M9. |
+| 3. Fresh-run restore of independently admitted compatible retained outputs | M10, exact producer/rights/capacity/toolchain/manifest. |
+| 4. Changed inputs invalidate affected components/dependent outputs only; unaffected eligible builds skipped | M9/M10 actual selective invalidation and stage/build counters, not synthetic-only. |
+| 5. Actual native verification resumes from earliest necessary stage with existing safeguards | M8/M9/M10 actual end-to-end proof. |
+
+All five must pass actual evidence; these are a crosswalk, not additional work gates. No partial points or double counting. If a predicate cannot be proved, show its exact blocker, not 100%.
+
+## 5. Execution plan and uncertainty
+
+Conditional target: three meaningful macro outcomes, not a promise of three user turns or three hosted runs. (A) close M7/M8 together (conditional engineering 80%); (B) M9 HOT/selective resume (conditional 90%); (C) M10 WARM (conditional 100%, five gate predicates verified). Where selective input change is demonstrated in C, credit M9 only when earned. Reconcile the currently issued operation first; do not launch another while unresolved. Consolidate compatible proof steps, preserve actual prior results, review the existing ordered integration plan and at-use gates before costly work. No new standalone build merely to reproduce a passing graph or diagnostic. A cold build only when independently admitted and necessary for a named actual qualification outcome; no automatic replay.
+
+Known risks at baseline: (i) actual corrected engine settlement may fail, leaving survivor/output evidence or scope unresolved; (ii) actual integrated frontend/compiler/runtime/container/external/scratch settlement and full compatibility remain unqualified despite scoped passes; (iii) actual reviewed correction transport and native recoverability have not yet been proved; (iv) WARM eligibility/capacity/rights/current-compatible retained output may be unavailable, especially private-use artifacts. These are known dependencies inside M7–M10, not surprise new milestones. If a new defect is discovered, map it to its existing predicate, state causal evidence and minimum correction/test scope, and update the conditional forecast. Apply existing AGME retry/park limits; no unchanged retry or diagnostic expansion absent material evidence. If an existing mandatory predicate is infeasible, report it and seek only the required decision. Do not hide uncertainty or change acceptance. Remaining NEXT count is UNKNOWN unless a defensible conditional forecast can be supported.
+
+Dated active-run reference: [handoff04 run49235386865](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/49235386865), [intent](./PILOTODIN_P4_ACTUAL_ENGINE_OWNED_HANDOFF_04_INTENT_2026-12-14.md). The provider completed/failure during this review; [terminal receipt](./PILOTODIN_P4_ACTUAL_ENGINE_OWNED_HANDOFF_04_TERMINAL_2026-12-14.md) records root exit0, verified inner wheel/receipt/log/scratch proof, owned drain and one observer-host-category new identity persisting through all 37 independent samples. Exact identity/ownership/cause and full settlement UNKNOWN; no frozen engine handoff. This narrows M8 without adding any milestone. Only live state/provider reconciliation owns subsequent results. A successful engine-only run advances shared M7/M8 prerequisites, not automatic milestone closure, integrated settlement, HOT or WARM. No transferable output assumed.
+
+## 6. Mandatory Resume Engine NEXT accountability
+
+In addition to the existing [fixed register NEXT accountability](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md#5-owner-adopted-next-transparency-and-countdown), every Resume Engine continuation (including failed, pending or documentation-only) reports:
+- Starting/current engineering milestone count out of 10 and actual gate count out of 5, deltas and exactly earned IDs/predicates. Keep live ledger as sole mutable source; count milestones only when their existing exit conditions are met.
+- M7–M10 status and the affected existing dependency: target versus observed result, actual evidence scope and what remains. State known open risks and distinguish newly discovered defect from added requirement. New requirements/gates/denominators default zero under feature freeze; no unapproved expansion.
+- Conditional macro outcomes remaining versus estimated NEXTs/hosted runs (not interchangeable); reason for unchanged/reduced/increased/unforecastable estimate, max immediate official credit, exact next executable outcome and stop condition. Never decrement just because NEXT was typed or a diagnostic passed.
+- If blocked, identify exact missing evidence, material constraint or required decision; avoid routine approvals within standing scope. If an issued operation is pending, report it and reconcile before new activation. Preserve source/evidence, unknown settlement and custody.
+- Report official P4 acceptance and package targets separately for existing accountability only; do not redirect work to unrelated product requirements during Resume Engine closure. Once the existing gate is fully earned, report completion and return to the authorised P4 route; do not extend this project indefinitely.
+
+No change to authority, source/product, fixed register, formal acceptance or active execution by this documentation. [Evidence navigation](./DOCUMENTATION_INDEX.md#rapid-recovery-evidence) and [continuation protocol](./continuation/PROTOCOL.md) locate receipts and exact recovery pointers.
