@@ -47,20 +47,10 @@ def reject_survivors(before, after):
     return True
 
 def process_snapshot(pwsh, env, work):
-    # Only local WMI read. The child excludes its own exact PID; no process
-    # names, command lines, paths or process IDs appear in published receipts.
-    code = "$ErrorActionPreference='Stop'; $self=$PID; " \
-           "$rows=@(Get-CimInstance Win32_Process | ForEach-Object {" \
-           "[ordered]@{pid=[int]$_.ProcessId;birth=if($_.CreationDate){" \
-           "[string]$_.CreationDate.ToUniversalTime().Ticks}else{''};name=[string]$_.Name}}); " \
-           "ConvertTo-Json -InputObject ([ordered]@{self=$self;rows=$rows}) -Compress -Depth 4"
-    raw = subprocess.check_output([str(pwsh),'-NoProfile','-NonInteractive','-Command',code],
-                                  cwd=work,env=env,timeout=30)
-    require(0 < len(raw) <= 512*1024, 'SETTLEMENT_PROCESS_RESPONSE')
-    value = json.loads(raw)
-    require(set(value) == {'self','rows'} and type(value['self']) is int and value['self'] > 0,
-            'SETTLEMENT_PROCESS_RESPONSE')
-    return checked_process_rows(value['rows'],value['self'])
+    """Use qualified in-process sampling throughout; no WMI fallback or baseline mixing."""
+    from rapid_native_process_probe import native_snapshot
+    return native_snapshot()
+
 
 def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep,
                            on_refusal=None):
