@@ -8,6 +8,7 @@ from pathlib import Path
 from rapid_native_checkpoint import NativeCheckpoint, file_digest, require
 from rapid_assembly_checkpoint import AssemblyCheckpoint
 from rapid_component_inputs import FRONTEND_WARM_CONTROLS, FRONTEND_WARM_CONFIG, frontend_warm_identity
+from rapid_frontend_reviewed_reuse import reviewed_frontend_warm_identity
 from rapid_frontend_warm_stage import verify_staged, managed_tool_identity, inventory, LICENSES
 from rapid_native_settlement import process_snapshot, reject_survivors, await_stage_settlement
 from assembly_handoff import checked_output, verify_frontend
@@ -49,7 +50,9 @@ class WarmFrontendHandoff:
                     'buildConfig':FRONTEND_WARM_CONFIG,'environmentOverridesAbsent':True}
         # The current observation includes the new consumer control identity;
         # only the existing run-independent producer contract is used for the cache key.
-        warm = frontend_warm_identity(source, observed, recipe, frontend)
+        warm = (reviewed_frontend_warm_identity(source, observed, recipe, frontend, self.request)
+                if 'frontend_compatibility_review' in self.request else
+                frontend_warm_identity(source, observed, recipe, frontend))
         require(warm['key'] == w['cacheKey'] and file_digest(self.control / STAGING) == w['stageRecipeSha256'], 'WARM_CURRENT_INPUT_DRIFT')
         require(verify_staged(self.cache,w['cacheKey'],w['manifestSha256'],w['payloadBytes']), 'WARM_CACHE_VERIFY')
         m = json.loads(checked_output(self.cache,'manifest.json').read_bytes())
@@ -128,7 +131,10 @@ class WarmNativeCheckpoint(NativeCheckpoint):
 
     def snapshot(self):
         value=super().snapshot()
-        for path in (ADAPTER,BRIDGE,STAGING):
+        controls = (ADAPTER,BRIDGE,STAGING)
+        if 'frontend_compatibility_review' in self.request:
+            controls += ('tools/rapid_frontend_reviewed_reuse.py',)
+        for path in controls:
             require(self.git_read(self.control,'hash-object','--no-filters','--',path)==self.request['control_pins'][path],'WARM_ADAPTER_PIN')
             sha=file_digest(self.control/path)
             value['build']['control_files'][path]=sha
