@@ -12,6 +12,7 @@ import struct
 import time
 
 from rapid_owned_cargo import HELPER, LINKER, build_scratch_stamp, require
+from rapid_settlement_diagnostics import engine_marker
 
 BUILD_BLOB = '74132571493b2b3d424e32f170921718c7d9b533'
 DIAGNOSTIC_BLOB = 'a017882b26348c5546aa45d03b84ddfc3feebb97'
@@ -188,7 +189,7 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
             if root_completion(win.WaitForSingleObject,win.GetExitCodeProcess,ph)==0:
                 if root_exit is None:
                     root_exit=0
-                    print('RAPID_ENGINE_ROOT_COMPLETION '+json.dumps({'scope':scope,'rootExit':0,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
+                    engine_marker(scope,'ROOT_COMPLETION',{'scope':scope,'rootExit':0,'settlement':'NOT_YET_VERIFIED'})
                 if active==0 and job.observed_drained([x[0] for x in witnesses.values()],1):
                     drained=True;break
                 if scope!='MULTI_CHILD_OBSERVATION' and exact_helpers(ids,witnesses,helper,root_id[1],job.contains,identity.read,win.WaitForSingleObject):
@@ -199,7 +200,7 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
                     candidate=verified_output()
                     if pre is None:
                         pre=candidate
-                        print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':pre,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
+                        engine_marker(scope,'OUTPUT_VERIFIED',{'scope':scope,'proof':pre,'settlement':'NOT_YET_VERIFIED'})
                         output_recorded=True
                     require(candidate==pre and job.snapshot()==(total,active,ids)
                             and win.GetExitCodeProcess(ph)==0,'ENGINE_CLEANUP_OUTPUT_OR_JOB_DRIFT')
@@ -220,21 +221,22 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
                 try:
                     candidate=verified_output()
                 except (RuntimeError,OSError,ValueError,KeyError) as exc:
-                    print('RAPID_ENGINE_OUTPUT_NOT_ADMITTED '+json.dumps({'scope':scope,'errorType':type(exc).__name__},sort_keys=True),flush=True)
+                    engine_marker(scope,'OUTPUT_NOT_ADMITTED',{'scope':scope,'errorType':type(exc).__name__})
                 else:
-                    print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':candidate,'settlement':'UNKNOWN'},sort_keys=True),flush=True)
+                    engine_marker(scope,'OUTPUT_VERIFIED',{'scope':scope,'proof':candidate,'settlement':'UNKNOWN'})
             require(False,'ENGINE_COMPILER_DRAIN_TIMEOUT')
         post=verified_output()
         require(pre is None or pre==post,'ENGINE_COMPILER_POST_CLEANUP_DRIFT')
         if not output_recorded:
-            print('RAPID_ENGINE_OUTPUT_VERIFIED '+json.dumps({'scope':scope,'proof':post,'settlement':'NOT_YET_VERIFIED'},sort_keys=True),flush=True)
+            engine_marker(scope,'OUTPUT_VERIFIED',{'scope':scope,'proof':post,'settlement':'NOT_YET_VERIFIED'})
         # Retain independent owned/output proof even when an external observation refuses.
-        print('RAPID_ENGINE_OWNED_DRAIN '+json.dumps({'scope':scope,'rootExit':0,
+        engine_marker(scope,'OWNED_DRAIN',{'scope':scope,'rootExit':0,
             'helpersTerminated':terminated,'total':total,'retainedHandles':1+len(witnesses),
-            'repeatedZero':True,'proof':post,'imageRefusals':image_refusals,'externalSettlement':'NOT_YET_VERIFIED'},
-            sort_keys=True),flush=True)
+            'repeatedZero':True,'proof':post,'imageRefusals':image_refusals,'externalSettlement':'NOT_YET_VERIFIED'})
         from rapid_native_settlement import await_stage_settlement
-        external=await_stage_settlement(baseline,lambda:process_snapshot(pwsh,env,cwd))
+        external=await_stage_settlement(baseline,lambda:process_snapshot(pwsh,env,cwd),
+            on_refusal=(lambda details:engine_marker(scope,'STAGE_SETTLEMENT_REFUSED',
+                {'engineScope':scope,**details})) if scope=='PINNED_PILLOW_NATIVE_BUILD' else None)
         require(verified_output()==post and job.observed_drained([x[0] for x in witnesses.values()],1),
                 'ENGINE_COMPILER_FINAL_SETTLEMENT')
         reject_survivors(baseline,process_snapshot(pwsh,env,cwd))
@@ -245,12 +247,12 @@ def _owned(args, cwd, env, log, seconds, helper, linker, pwsh, proof, *, scope):
         active_ids=() if last_counts is None else last_counts[2]
         active_unknown=sum(child not in witnesses or witnesses[child][1] is None for child in active_ids if child!=pid) if last_counts is not None else None
         active_helpers=sum(child in witnesses and witnesses[child][1] is not None and witnesses[child][1][2]==os.path.normcase(str(helper)) for child in active_ids)
-        print('RAPID_ENGINE_IMAGE_OBSERVATIONS '+json.dumps({'scope':scope,'refusals':image_refusals,
+        engine_marker(scope,'IMAGE_OBSERVATIONS',{'scope':scope,'refusals':image_refusals,
               'retainedHandles':len(witnesses),'ownedDrain':drained,'rootExit':root_exit,
               'lastTotal':None if last_counts is None else last_counts[0],
               'lastActive':None if last_counts is None else last_counts[1],
               'lastActiveUnknown':active_unknown,'lastActiveKnownHelpers':active_helpers,
-              'helpersTerminated':terminated},sort_keys=True),flush=True)
+              'helpersTerminated':terminated})
         if ph is not None and not resumed and win.WaitForSingleObject(ph,0)==WAIT:
             win.TerminateProcess(ph,1);win.WaitForSingleObject(ph,5000)
         for h in (*[x[0] for x in witnesses.values()],term,th,ph):

@@ -16,6 +16,7 @@ import time
 from pathlib import Path
 
 from rapid_component_capture import canonical, require
+from rapid_settlement_diagnostics import SettlementDiagnostics
 
 MAX_BYTES = 512 * 1024**2
 MAX_FILES = 8192
@@ -46,22 +47,13 @@ def reject_survivors(before, after):
     return True
 
 def process_snapshot(pwsh, env, work):
-    # Only local WMI read. The child excludes its own exact PID; no process
-    # names, command lines, paths or process IDs appear in published receipts.
-    code = "$ErrorActionPreference='Stop'; $self=$PID; " \
-           "$rows=@(Get-CimInstance Win32_Process | ForEach-Object {" \
-           "[ordered]@{pid=[int]$_.ProcessId;birth=if($_.CreationDate){" \
-           "[string]$_.CreationDate.ToUniversalTime().Ticks}else{''};name=[string]$_.Name}}); " \
-           "ConvertTo-Json -InputObject ([ordered]@{self=$self;rows=$rows}) -Compress -Depth 4"
-    raw = subprocess.check_output([str(pwsh),'-NoProfile','-NonInteractive','-Command',code],
-                                  cwd=work,env=env,timeout=30)
-    require(0 < len(raw) <= 512*1024, 'SETTLEMENT_PROCESS_RESPONSE')
-    value = json.loads(raw)
-    require(set(value) == {'self','rows'} and type(value['self']) is int and value['self'] > 0,
-            'SETTLEMENT_PROCESS_RESPONSE')
-    return checked_process_rows(value['rows'],value['self'])
+    """Use qualified in-process sampling throughout; no WMI fallback or baseline mixing."""
+    from rapid_native_process_probe import native_snapshot
+    return native_snapshot()
 
-def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep):
+
+def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.sleep,
+                           on_refusal=None):
     """Bounded natural exit opportunity; require two consecutive clean samples.
     Never alter baseline, ignore a survivor, or terminate a process.
     """
@@ -70,12 +62,15 @@ def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.s
     consecutive=0
     observations=0
     observed_new=set()
+    diagnostics=SettlementDiagnostics(before) if on_refusal is not None else None
     while clock()<deadline and observations<60:
         after=sample(); observations+=1
         if clock()>deadline:
             break
         new={(pid,identity) for pid,identity in after.items() if before.get(pid)!=identity}
         observed_new.update(new)
+        if diagnostics is not None:
+            diagnostics.observe(new)
         roles=sum(name in ROLE_NAMES for _,name in after.values())
         if not new and not roles:
             reject_survivors(before,after)
@@ -87,9 +82,15 @@ def await_stage_settlement(before, sample, *, clock=time.monotonic, pause=time.s
         if clock()+.5>=deadline:
             break
         pause(.5)
-    print('RAPID_STAGE_SETTLEMENT_REFUSED '+json.dumps({
-        'samples':observations,'observedNewIdentities':len(observed_new),
-        'cleanSamples':consecutive},sort_keys=True),flush=True)
+    failure={'samples':observations,'observedNewIdentities':len(observed_new),
+             'cleanSamples':consecutive}
+    print('RAPID_STAGE_SETTLEMENT_REFUSED '+json.dumps(failure,sort_keys=True),flush=True)
+    if diagnostics is not None:
+        try:
+            on_refusal({**failure,**diagnostics.summary()})
+        except Exception:
+            # Diagnostics cannot replace the original settlement refusal.
+            print('RAPID_STAGE_DIAGNOSTICS_UNAVAILABLE',flush=True)
     raise RuntimeError('SETTLEMENT_STAGE_NATURAL_DRAIN_TIMEOUT')
 
 
