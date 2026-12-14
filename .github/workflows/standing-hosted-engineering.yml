@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '9b4073f6fcbd438a549e98fa1bbd3f5a1109ba21' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '7c9ac338952fdacf326da1724325c7203c35fba0' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify corrected native post-close witness without build' }}
+          github.event.head_commit.message == 'ci(rapid): correct exact post-close diagnostic source pin' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
@@ -36,7 +36,7 @@ jobs:
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info[:3] == (3,11,9) and struct.calcsize("P") == 8'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-01-control'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02-control'
           if(Test-Path -LiteralPath $source){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $source | Out-Null
           & $git -C $source init --quiet
@@ -47,10 +47,10 @@ jobs:
           if(& $git -C $source status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-01' -or $request.before -cne $event.before -or $request.source -cne '3ebf4e3c08e65b03cd60f16752be6060f7bb3de1' -or $request.mode -cne 'POST_CLOSE_WITNESS_NO_BUILD'){throw 'REQUEST_SCOPE'}
+          if($request.operation -cne 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02' -or $request.before -cne $event.before -or $request.source -cne '3ebf4e3c08e65b03cd60f16752be6060f7bb3de1' -or $request.mode -cne 'POST_CLOSE_WITNESS_NO_BUILD'){throw 'REQUEST_SCOPE'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '229d17a1df522c0f163bc70058d4e7508a47371e'){throw 'SOURCE_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne '3eb30ce4135238c4dda4adedf6ced16441b423c7'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7d6da302ce156f4cceeb01df667d0'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7f7d6da302ce156f4cceeb01df667d0'){throw 'SOURCE_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_process_probe.py) -cne 'b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf'){throw 'SOURCE_PIN'}
           Write-Output 'RAPID_POST_CLOSE_EXACT_SOURCE_PINS 5/5'

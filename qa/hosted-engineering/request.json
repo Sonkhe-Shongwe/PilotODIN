@@ -1,13 +1,13 @@
 {
-  "operation": "P4-RAPID-NATIVE-POST-CLOSE-WITNESS-01",
-  "before": "9b4073f6fcbd438a549e98fa1bbd3f5a1109ba21",
+  "operation": "P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02",
+  "before": "7c9ac338952fdacf326da1724325c7203c35fba0",
   "source": "3ebf4e3c08e65b03cd60f16752be6060f7bb3de1",
   "mode": "POST_CLOSE_WITNESS_NO_BUILD",
   "scope": "M8 affected post-close witness, actual Windows controlled natural-exit child and exclusive synthetic scratch only; no build/cache/artifact/product/credit",
   "pins": {
     "tools/rapid_native_settlement.py": "229d17a1df522c0f163bc70058d4e7508a47371e",
     "tools/test_rapid_native_settlement.py": "3eb30ce4135238c4dda4adedf6ced16441b423c7",
-    "tools/rapid_settlement_diagnostics.py": "4a6a07a7f7d6da302ce156f4cceeb01df667d0",
+    "tools/rapid_settlement_diagnostics.py": "4a6a07a7f7f7d6da302ce156f4cceeb01df667d0",
     "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
     "tools/rapid_native_process_probe.py": "b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf"
   }
