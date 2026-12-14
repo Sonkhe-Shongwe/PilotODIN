@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-NESTED-ACQUISITION-DIAGNOSTIC-01",
-  "before": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
+  "operation": "P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-01",
+  "before": "be72a39817f3b31f559834ab5eda0a31d3720413",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Bounded actual nested frontend prefix through command62, original guard unchanged; no model, install or build. Diagnostic only.",
-  "timeout_minutes": 10,
-  "mode": "NESTED_PREFIX_DIAGNOSTIC_ONLY",
+  "scope": "Distinct actual frozen engine-only compiler lifecycle, current corrected owned engine runner, independent engine output/provenance and sampled stage settlement; no frontend, model, runtime, kit or QA; no public binary transfer, cache or reuse. Not a replay of native closure06.",
+  "timeout_minutes": 90,
+  "mode": "OWNED_ENGINE_COMPONENT_ONLY",
   "journey": "NONE",
-  "expected_control_parent": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
-  "source": "70c5ff83e40bfb52e071c0d67b84cbd151b5b02c",
+  "expected_control_parent": "be72a39817f3b31f559834ab5eda0a31d3720413",
+  "source": "be72a39817f3b31f559834ab5eda0a31d3720413",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -108,7 +108,7 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "5039449f9c4bfa56b1002ab272e878cd46cbe0a4",
+  "source_tree": "abc798d4654384a73779cf35efcc8542317ea54e",
   "owned_cargo_build": true,
   "prior_failed_run": 49166154514,
   "macro1_run": 49164200341,
@@ -117,6 +117,7 @@
   "named_archive": "archive/p4-native-source-recovery-20261214",
   "source_checkout_run": 49178790095,
   "acquisition_qualification_run": 49170775422,
-  "diagnostic_pin": "fcbd3156dd47b735e72f09cbb658bb8bc2f610c2",
-  "diagnostic_max_command": 62
+  "prior_engine_pass": 49136903219,
+  "prior_compiler_fixture": 49164200341,
+  "prior_diagnostic": 49202953510
 }
