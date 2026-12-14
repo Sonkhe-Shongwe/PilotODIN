@@ -103,8 +103,7 @@ class ChildOpenRecheckPolicy(unittest.TestCase):
                                           (3,1,(1,))])), 2)
 
     def test_unstable_then_still_active_refused(self):
-        with self.assertRaisesRegex(RuntimeError, '^ENGINE_CHILD_OPEN
-):
+        with self.assertRaisesRegex(RuntimeError, '^ENGINE_CHILD_OPEN$'):
             self.check(iter([RuntimeError('OWNED_JOB_INVENTORY_UNSTABLE'), (3,2,(1,2))]))
 
     def test_repeated_instability_refused(self):

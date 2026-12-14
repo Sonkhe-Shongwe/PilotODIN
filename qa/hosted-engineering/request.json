@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-02",
-  "before": "963735c20edca6daa01065b3b21eab89e6a80ceb",
+  "operation": "P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-03",
+  "before": "74dc9734d91b92f5cfe6f0540a8c6d990939af50",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Fresh causally corrected engine-only native compiler handoff; bounded stable-absence child-open recheck, same strict output/owned/external settlement; no frontend/model/runtime/kit/QA or output transfer.",
+  "scope": "Actual corrected engine-only qualification, repaired exact test syntax; affected tests before compile, unchanged settlement/output and ownership. No frontend/model/runtime/kit/QA, no cache/transfer.",
   "timeout_minutes": 90,
   "mode": "OWNED_ENGINE_COMPONENT_ONLY",
   "journey": "NONE",
-  "expected_control_parent": "963735c20edca6daa01065b3b21eab89e6a80ceb",
-  "source": "963735c20edca6daa01065b3b21eab89e6a80ceb",
+  "expected_control_parent": "74dc9734d91b92f5cfe6f0540a8c6d990939af50",
+  "source": "74dc9734d91b92f5cfe6f0540a8c6d990939af50",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -96,7 +96,7 @@
     "tools/rapid_owned_compiler_cleanup.py": "dc7d6814b98cf36aa1a8952fb53a7de6db077ff7",
     "tools/test_rapid_native_settlement.py": "d7deca1b654fda6da2686ffa2b21d9a07cf64699",
     "tools/rapid_owned_engine.py": "0dc55cde9e28f04d627451544d756947c6dde2d1",
-    "tools/test_rapid_owned_engine.py": "9850fb48d68f9d3770e92117d9c4b1b1a32a26ab",
+    "tools/test_rapid_owned_engine.py": "9dca77019824fa284f27f7e52f90ad4b310fa48b",
     "tools/rapid_frontend_acquisition.py": "7954db9f4176439a37cc00395c6fb69958f51cbc"
   },
   "probe_source_blob": "e7c252da62c6c4109a70e8bf1495fa0ca2ef2380",
@@ -108,9 +108,9 @@
     "after": "24",
     "nativeRelaunch": false
   },
-  "source_tree": "dbccd40706c5fce1d59eed85484dc5c2743b31f9",
+  "source_tree": "5ed40e354e4313a6d1af1e30ce12db8b0e548e63",
   "owned_cargo_build": true,
-  "prior_failed_run": 49203606541,
+  "prior_failed_run": 49227309223,
   "macro1_run": 49164200341,
   "original_candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
   "original_tree": "22a28e3e265643d15a9e6f54a79eac9e6ca20105",
@@ -120,5 +120,6 @@
   "prior_engine_pass": 49136903219,
   "prior_compiler_fixture": 49164200341,
   "prior_diagnostic": 49202953510,
-  "correction_checkpoint": "50df08e938ad9d343a53b8d321f183aeaaffdcad"
+  "correction_checkpoint": "97432634208bcc89db8196b8eeede89e354eb153",
+  "prior_compiler_failure_run": 49203606541
 }
