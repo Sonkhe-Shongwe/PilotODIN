@@ -169,7 +169,8 @@ class AssemblyCheckpoint:
                 if self.binding.seq != before + 1:
                     raise RuntimeError('RUNTIME_COMMAND_SEQUENCE')
                 log = self.work / ('command-%03d.log' % self.binding.seq)
-                self.runtime_provenance = RuntimeProvenance(self.work.parent, self.work, root, log, expected)
+                self.runtime_provenance = RuntimeProvenance(self.work.parent, self.work, root, log, expected,
+                                                            Path(self.binding.candidate) / 'qa/p4_production_kit/assembly_runtime.ps1')
                 entries[self.runtime_provenance.capture()] = None
                 entries[log] = None
             if self.owned_cargo_build:
