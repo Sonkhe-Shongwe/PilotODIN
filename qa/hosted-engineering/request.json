@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "operation": "P4-RAPID-FRONTEND-WARM-PRODUCER-03",
-  "before": "c34ac8fde1ae1069ec9335bf9fc745ce9882a825",
+  "operation": "P4-RAPID-FRONTEND-WARM-PRODUCER-04",
+  "before": "d5f73f61139c810243e05735df8cdc1a6aceba20",
   "candidate": "28d3cc625dd66bef13c15a6b354d44206c48d40a",
   "tree": "0275f51f5fa5312f4abde288987b8dc58f808a29",
   "pins": {
@@ -64,12 +64,12 @@
     "frontend/src-tauri/src/resource_integration_fixture.rs": "cda092efd246dc90a9771d6d86a96aa41ee154f3",
     "backend/quality_approvals.py": "ece056905087db04dc66d87d81a7940e65e57d71"
   },
-  "scope": "Current frontend WARM producer for combined externally reviewed native HOT route; old exact cache key incompatible after reviewed control changes. Two affected composition tests only; actual frontend build and verified allowlisted output/notice staging and save; no other component, model or private binary transfer.",
+  "scope": "Distinct causal correction: console-detached exact curl launch with same suspended job assignment, signed-helper identity, full cumulative accounting and drain; bounded redacted refusal counts. Current frontend-only producer, no other components/model/native product execution.",
   "timeout_minutes": 30,
   "mode": "FRONTEND_WARM_PRODUCER",
   "journey": "NONE",
-  "expected_control_parent": "c34ac8fde1ae1069ec9335bf9fc745ce9882a825",
-  "source": "f94ec7f064bd7803cf86d208e1c717e32606f626",
+  "expected_control_parent": "d5f73f61139c810243e05735df8cdc1a6aceba20",
+  "source": "f76cecc24c07c5ec998cc6ec03ee02ccc7b5fece",
   "component_capture": true,
   "component_inputs": true,
   "component_stage_execution": true,
@@ -97,7 +97,7 @@
     "tools/test_rapid_native_settlement.py": "3eb30ce4135238c4dda4adedf6ced16441b423c7",
     "tools/rapid_owned_engine.py": "d89def78561d49e2ed2985d4b306a4a05d086012",
     "tools/test_rapid_owned_engine.py": "9dca77019824fa284f27f7e52f90ad4b310fa48b",
-    "tools/rapid_frontend_acquisition.py": "3eadb2209e456edc9faee750f6edc5a2cd44a9d0",
+    "tools/rapid_frontend_acquisition.py": "0712e6ae49113e417f338d59826f4efa336429b5",
     "tools/rapid_settlement_diagnostics.py": "4a6a07a7f7f7d6da302ce156f4cceeb01df667d0",
     "tools/test_rapid_settlement_diagnostics.py": "3f025e4a089e156e4479dae403e7b2754a149b9b",
     "tools/rapid_native_process_probe.py": "b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf",
@@ -113,7 +113,7 @@
   "native_settlement_witness": true,
   "native_hot_post_close": false,
   "hot_review": null,
-  "source_tree": "2603ca1d1e09d0383c9388f25089626d1ea71ada",
+  "source_tree": "c2b197aa5a694014c0a08e86bb08ffd67ce0c78e",
   "owned_cargo_build": true,
   "prior_failed_run": 49348975116,
   "macro1_run": 49164200341,
@@ -141,5 +141,6 @@
   },
   "owner_settings_receipt": "53f6de4a36bdbf92ffe6e5b0774ef2fbdf73b125",
   "previous_successful_frontend_run": 49355462518,
-  "previous_producer_run": 49377726149
+  "previous_producer_run": 49407438930,
+  "prior_acquisition_failure_run": 49407438930
 }

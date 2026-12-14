@@ -14,9 +14,9 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'c34ac8fde1ae1069ec9335bf9fc745ce9882a825' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd5f73f61139c810243e05735df8cdc1a6aceba20' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): produce current compatible frontend for combined native recovery' }}
+          github.event.head_commit.message == 'ci(rapid): verify console-detached frontend acquisition and current producer' }}
     runs-on: windows-2022
     timeout-minutes: 30
     permissions:
@@ -111,8 +111,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-03-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-03-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-04-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-04-candidate'
           Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '09f79f5125f7a08b71b5d581c3a165376034fa4e'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '0b7ef4dc85cd7f7dcc9d6b330615c002f17e842d'){throw 'CONTROL_PIN'}
@@ -133,7 +133,7 @@ jobs:
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne '3eb30ce4135238c4dda4adedf6ced16441b423c7'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd89def78561d49e2ed2985d4b306a4a05d086012'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '9dca77019824fa284f27f7e52f90ad4b310fa48b'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '3eadb2209e456edc9faee750f6edc5a2cd44a9d0'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '0712e6ae49113e417f338d59826f4efa336429b5'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7f7d6da302ce156f4cceeb01df667d0'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_settlement_diagnostics.py) -cne '3f025e4a089e156e4479dae403e7b2754a149b9b'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_process_probe.py) -cne 'b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf'){throw 'CONTROL_PIN'}
@@ -148,7 +148,7 @@ jobs:
           Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_PRODUCER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-PRODUCER-03' -or $request.before -cne $event.before -or $request.source -cne 'f94ec7f064bd7803cf86d208e1c717e32606f626'){throw 'REQUEST_SCOPE'}
+          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_PRODUCER' -or $request.operation -cne 'P4-RAPID-FRONTEND-WARM-PRODUCER-04' -or $request.before -cne $event.before -or $request.source -cne 'f76cecc24c07c5ec998cc6ec03ee02ccc7b5fece'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -160,17 +160,8 @@ jobs:
           }
           if($count -ne 54){throw 'PIN_COUNT'}
           Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=0275f51f5fa5312f4abde288987b8dc58f808a29'
-          $node=(Get-Command node.exe -CommandType Application).Source
-          if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'NODE_SCOPE'}
-          $item=Get-Item -LiteralPath $node
-          if($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'NODE_SCOPE'}
-          foreach($key in @('NODE_OPTIONS','NODE_PATH')){Remove-Item "Env:$key" -ErrorAction SilentlyContinue}
-          & $node -e 'if(Number(process.versions.node.split(".")[0])<22)throw Error("NODE_VERSION")'
-          & $node --check (Join-Path $source 'tools/rapid_warm_native_bridge.mjs')
-          & $python -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' (Join-Path $source 'tools/rapid_component_inputs.py') (Join-Path $source 'tools/rapid_warm_native_checkpoint.py')
-          & $node --test --test-reporter=tap (Join-Path $source 'tools/test_rapid_warm_hot_composition.mjs')
-          if($LASTEXITCODE -ne 0){throw 'WARM_HOT_COMPOSITION_REFUSED'}
-          Write-Output 'RAPID_WARM_HOT_COMPOSITION_PASS'
+          & $python -I -B -c 'import pathlib,sys,unittest; root=pathlib.Path(sys.argv[1]); p=root/"tools"/"rapid_frontend_acquisition.py"; compile(p.read_bytes(),str(p),"exec"); sys.path.insert(0,str(root/"tools")); import rapid_frontend_acquisition as m; suite=unittest.defaultTestLoader.loadTestsFromModule(m); r=unittest.TextTestRunner(verbosity=2).run(suite); assert r.wasSuccessful() and r.testsRun==6 and not r.skipped' $source
+          Write-Output 'RAPID_ACQUISITION_AFFECTED_POLICY_PASS 6/6'
           $env:RAPID_CANDIDATE=$request.candidate
           $code=@'
           import hashlib,json,os,platform,shutil,sys
@@ -224,7 +215,7 @@ jobs:
           tools={k:file_digest(v) for k,v in paths.items()}
           assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
           host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-          control=hashlib.sha256(('c34ac8fde1ae1069ec9335bf9fc745ce9882a825:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          control=hashlib.sha256(('d5f73f61139c810243e05735df8cdc1a6aceba20:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
           observed=bind_observed_inputs(result,tools,host,control)
           assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
           print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
@@ -243,7 +234,21 @@ jobs:
           reject_survivors(stage_before,stage_before)
           assert shutil.disk_usage(runner).free>=10*1024**3
           before=b.seq
-          receipt=b.frontend()
+          try:
+              receipt=b.frontend()
+          except Exception:
+              # Bounded redacted refusal counts from the actual child log.
+              try:
+                  p=b.work/('command-%03d.log'%b.seq)
+                  if p.is_file() and p.stat().st_size<=64*1024**2:
+                      matches=[x for x in p.read_text(encoding='utf-8',errors='strict').splitlines() if x.startswith('RAPID_ACQUISITION_ACCOUNTING_REFUSED ')]
+                      if len(matches)==1 and len(matches[0])<=512:
+                          v=json.loads(matches[0].split(' ',1)[1])
+                          assert set(v)=={'total','active','listed','retained','rootListed','rootSignaled','unknownActive','consoleDetached','settlement'}
+                          assert v['settlement']=='UNKNOWN' and v['consoleDetached'] is True
+                          print('RAPID_FRONTEND_CAUSAL_ACCOUNTING_REFUSAL '+json.dumps(v,sort_keys=True),flush=True)
+              except Exception:print('RAPID_FRONTEND_ACCOUNTING_DIAGNOSTIC_UNAVAILABLE',flush=True)
+              raise
           assert b.seq==before+1
           root=roots['frontend']
           front=verify_frontend(root,receipt)
@@ -360,8 +365,8 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-03-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-03-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-04-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-WARM-PRODUCER-04-candidate'
           $root=Join-Path $env:RUNNER_TEMP 'rapid-frontend-cache-v1'
           & $python -I -B -c 'import os,sys; from pathlib import Path; sys.path[:0]=sys.argv[1:3]; from rapid_frontend_warm_stage import verify_staged; assert verify_staged(Path(sys.argv[3]),os.environ["CACHE_KEY"],os.environ["MANIFEST_SHA256"],int(os.environ["PAYLOAD_BYTES"]))' (Join-Path $source 'tools') (Join-Path $candidate 'qa/p4_production_kit') $root
           if($LASTEXITCODE -ne 0){throw 'CACHE_STAGED_REVERIFY'}
