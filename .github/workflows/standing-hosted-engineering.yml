@@ -1,4 +1,4 @@
-name: RAPID native post-close witness no-build qualification
+name: RAPID retained runtime link closure no-build qualification
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '7c9ac338952fdacf326da1724325c7203c35fba0' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == '9f6efe300ea3507c7218a0611eb510fe5a765163' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): correct exact post-close diagnostic source pin' }}
+          github.event.head_commit.message == 'ci(rapid): qualify retained runtime link closure without build' }}
     runs-on: windows-2022
     timeout-minutes: 5
     steps:
-      - name: Verify exact settlement source and read-only observer
+      - name: Verify runtime link closure using real Windows file identity
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -36,7 +36,7 @@ jobs:
           if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
           & $python -I -B -c 'import sys,struct; assert sys.version_info[:3] == (3,11,9) and struct.calcsize("P") == 8'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02-control'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-RUNTIME-LINK-CLOSURE-01-control'
           if(Test-Path -LiteralPath $source){throw 'OWNED_SCRATCH'}
           New-Item -ItemType Directory -Path $source | Out-Null
           & $git -C $source init --quiet
@@ -47,39 +47,28 @@ jobs:
           if(& $git -C $source status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02' -or $request.before -cne $event.before -or $request.source -cne '3ebf4e3c08e65b03cd60f16752be6060f7bb3de1' -or $request.mode -cne 'POST_CLOSE_WITNESS_NO_BUILD'){throw 'REQUEST_SCOPE'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '229d17a1df522c0f163bc70058d4e7508a47371e'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne '3eb30ce4135238c4dda4adedf6ced16441b423c7'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7f7d6da302ce156f4cceeb01df667d0'){throw 'SOURCE_PIN'}
+          if($request.operation -cne 'P4-RAPID-RUNTIME-LINK-CLOSURE-01' -or $request.before -cne $event.before -or $request.source -cne '3c3281f121464913950c9ffd43995befe23833f2' -or $request.mode -cne 'RUNTIME_LINK_CLOSURE_NO_BUILD'){throw 'REQUEST_SCOPE'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne 'a13478f629dde9baf7d50c4d1e4e00c8cbfebd80'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne 'a9156cf7bc27fd76ca9da2a560e55cf67e036737'){throw 'SOURCE_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_runtime_provenance.py) -cne '1816c8c75131d7c8e53770c1a53a5380961f92d6'){throw 'SOURCE_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'SOURCE_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_process_probe.py) -cne 'b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf'){throw 'SOURCE_PIN'}
-          Write-Output 'RAPID_POST_CLOSE_EXACT_SOURCE_PINS 5/5'
+          Write-Output 'RAPID_RUNTIME_LINK_EXACT_PINS 4/4'
           $code=@'
-          import sys, pathlib, unittest, os
+          import pathlib, sys, unittest
           root=pathlib.Path(sys.argv[1]).resolve(strict=True)
           sys.path.insert(0,str(root/'tools'))
-          names=('rapid_native_settlement.py','test_rapid_native_settlement.py','rapid_settlement_diagnostics.py','rapid_component_capture.py','rapid_native_process_probe.py')
-          for name in names:
+          for name in ('rapid_runtime_provenance.py','rapid_assembly_checkpoint.py','test_rapid_runtime_provenance.py','rapid_component_capture.py'):
               path=root/'tools'/name
               compile(path.read_bytes(),str(path),'exec')
-          print('RAPID_POST_CLOSE_EXACT_SYNTAX 5/5',flush=True)
-          from test_rapid_native_settlement import SettlementTests
-          tests=('test_post_close_transient_drains_before_scratch',
-                 'test_post_close_persistent_refuses_before_scratch',
-                 'test_post_close_final_new_identity_refused',
-                 'test_post_close_scratch_drift_refused',
-                 'test_post_close_invalid_job_refused_before_sampling',
-                 'test_post_close_diagnostic_failure_preserves_refusal',
-                 'test_live_post_close_witness_natural_child',
-                 'test_real_windows_inventory_and_zero_length',
-                 'test_real_windows_exclusive_handle_refusal')
-          suite=unittest.TestSuite(SettlementTests(name) for name in tests)
+          print('RAPID_RUNTIME_LINK_SYNTAX 4/4',flush=True)
+          import test_rapid_runtime_provenance as tests
+          suite=unittest.defaultTestLoader.loadTestsFromModule(tests)
           result=unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.wasSuccessful() or result.testsRun!=9 or result.skipped:
-              raise SystemExit('POST_CLOSE_WITNESS_REGRESSION_FAILURE')
-          print('RAPID_POST_CLOSE_REGRESSION_PASS 9/9',flush=True)
+          if not result.wasSuccessful() or result.testsRun!=19 or result.skipped:
+              raise SystemExit('RUNTIME_LINK_CLOSURE_TEST_FAILURE')
+          print('RAPID_RUNTIME_LINK_REGRESSION_PASS 19/19',flush=True)
           '@
           & $python -I -B -c $code $source
-          if($LASTEXITCODE -ne 0){throw 'POST_CLOSE_WITNESS_FAILED'}
+          if($LASTEXITCODE -ne 0){throw 'RUNTIME_LINK_CLOSURE_FAILED'}
           if(& $git -C $source status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY_AFTER'}
-          Write-Output 'RAPID_POST_CLOSE_WITNESS_TERMINAL_PASS noBuild=true actualProduct=false formalCredit=0'
+          Write-Output 'RAPID_RUNTIME_LINK_CLOSURE_TERMINAL_PASS noBuild=true actualRuntime=false formalCredit=0'

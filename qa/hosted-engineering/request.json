@@ -1,14 +1,13 @@
 {
-  "operation": "P4-RAPID-NATIVE-POST-CLOSE-WITNESS-02",
-  "before": "7c9ac338952fdacf326da1724325c7203c35fba0",
-  "source": "3ebf4e3c08e65b03cd60f16752be6060f7bb3de1",
-  "mode": "POST_CLOSE_WITNESS_NO_BUILD",
-  "scope": "M8 affected post-close witness, actual Windows controlled natural-exit child and exclusive synthetic scratch only; no build/cache/artifact/product/credit",
+  "operation": "P4-RAPID-RUNTIME-LINK-CLOSURE-01",
+  "before": "9f6efe300ea3507c7218a0611eb510fe5a765163",
+  "source": "3c3281f121464913950c9ffd43995befe23833f2",
+  "mode": "RUNTIME_LINK_CLOSURE_NO_BUILD",
+  "scope": "M7 exact retained runtime link evidence; focused Windows file-backed fixtures; no runtime build/model/cache/artifact or formal credit",
   "pins": {
-    "tools/rapid_native_settlement.py": "229d17a1df522c0f163bc70058d4e7508a47371e",
-    "tools/test_rapid_native_settlement.py": "3eb30ce4135238c4dda4adedf6ced16441b423c7",
-    "tools/rapid_settlement_diagnostics.py": "4a6a07a7f7f7d6da302ce156f4cceeb01df667d0",
-    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861",
-    "tools/rapid_native_process_probe.py": "b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf"
+    "tools/rapid_runtime_provenance.py": "a13478f629dde9baf7d50c4d1e4e00c8cbfebd80",
+    "tools/rapid_assembly_checkpoint.py": "a9156cf7bc27fd76ca9da2a560e55cf67e036737",
+    "tools/test_rapid_runtime_provenance.py": "1816c8c75131d7c8e53770c1a53a5380961f92d6",
+    "tools/rapid_component_capture.py": "a44e6a7414867268981a6aa5fb1d748d05cd6861"
   }
 }
