@@ -1,4 +1,4 @@
-name: RAPID actual engine handoff with native observer
+name: RAPID independent frontend handoff
 on:
   push:
     branches:
@@ -14,13 +14,13 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '6207cdf9d07237a6373fe3a38a64d30db076a103' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'c1b95ba7a37eda4910935275a861d3f858ccb4b7' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify actual engine handoff with native observer' }}
+          github.event.head_commit.message == 'ci(rapid): qualify independent frontend handoff with native observer' }}
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
-      - name: Verify real engine owned compiler and independent handoff
+      - name: Verify actual frontend build and native settlement
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -47,8 +47,8 @@ jobs:
             if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
             if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-05-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-05-candidate'
+          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-FRONTEND-HANDOFF-01-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-ACTUAL-FRONTEND-HANDOFF-01-candidate'
           Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
           if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '8263ee88ab224e644890d7f477a387fc8276674f'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne 'a35eb5c7ba25a3a6b05cf56517123c49c5b00885'){throw 'CONTROL_PIN'}
@@ -69,16 +69,16 @@ jobs:
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne 'd7deca1b654fda6da2686ffa2b21d9a07cf64699'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd89def78561d49e2ed2985d4b306a4a05d086012'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '9dca77019824fa284f27f7e52f90ad4b310fa48b'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '7954db9f4176439a37cc00395c6fb69958f51cbc'){throw 'CONTROL_PIN'}
+          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '3eadb2209e456edc9faee750f6edc5a2cd44a9d0'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7f7d6da302ce156f4cceeb01df667d0'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_settlement_diagnostics.py) -cne '3f025e4a089e156e4479dae403e7b2754a149b9b'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/rapid_native_process_probe.py) -cne 'b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf'){throw 'CONTROL_PIN'}
           if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_process_probe.py) -cne '7b913d468d8fdb84739d79619e868ebe9459f298'){throw 'CONTROL_PIN'}
-          Write-Output 'RAPID_ENGINE_CONTROL_PINS 24/24'
+          Write-Output 'RAPID_FRONTEND_CONTROL_PINS 24/24'
           Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
           $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
           $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.operation -cne 'P4-RAPID-ACTUAL-ENGINE-OWNED-HANDOFF-05' -or $request.before -cne $event.before -or $request.source -cne '6207cdf9d07237a6373fe3a38a64d30db076a103'){throw 'REQUEST_SCOPE'}
+          if($request.operation -cne 'P4-RAPID-ACTUAL-FRONTEND-HANDOFF-01' -or $request.before -cne $event.before -or $request.source -cne 'c1b95ba7a37eda4910935275a861d3f858ccb4b7'){throw 'REQUEST_SCOPE'}
           if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
           $count=0
           foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
@@ -92,7 +92,7 @@ jobs:
           Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=0275f51f5fa5312f4abde288987b8dc58f808a29'
           & $python -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' (Join-Path $source 'tools/rapid_owned_engine.py') (Join-Path $source 'tools/test_rapid_owned_engine.py') (Join-Path $source 'tools/rapid_native_settlement.py') (Join-Path $source 'tools/rapid_settlement_diagnostics.py') (Join-Path $source 'tools/test_rapid_settlement_diagnostics.py') (Join-Path $source 'tools/test_rapid_native_settlement.py')
           Push-Location (Join-Path $source 'tools')
-          try { & $python -B -m unittest -v test_rapid_native_settlement test_rapid_owned_engine test_rapid_settlement_diagnostics } finally { Pop-Location }
+          try { & $python -B -m unittest -v test_rapid_native_settlement test_rapid_settlement_diagnostics rapid_frontend_acquisition } finally { Pop-Location }
           & $python -I -B -c 'import sys,unittest.mock as m; sys.path.insert(0,sys.argv[1]); import rapid_native_settlement as s; import rapid_native_process_probe as p; v={123:("1","probe.exe")}; patch=m.patch.object(p,"native_snapshot",return_value=v); f=patch.start(); assert s.process_snapshot(None,None,None) is v and f.call_count==1; patch.stop(); print("RAPID_NATIVE_OBSERVER_ROUTING_PASS")' (Join-Path $source 'tools')
           $env:RAPID_CANDIDATE=$request.candidate
           $code=@'
@@ -134,56 +134,45 @@ jobs:
           tools={k:file_digest(v) for k,v in paths.items()}
           assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
           host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-          control=hashlib.sha256(('6207cdf9d07237a6373fe3a38a64d30db076a103:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
+          control=hashlib.sha256(('c1b95ba7a37eda4910935275a861d3f858ccb4b7:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
           observed=bind_observed_inputs(result,tools,host,control)
           assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
           print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
-          # Independent engine-only handoff; never fabricate earlier journal stages.
+          # Independent actual frontend output; no model, engine, runtime, kit or QA.
           from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
+          from rapid_frontend_provenance import FrontendProvenance
+          from assembly_handoff import verify_frontend,checked_output
           stage_before=process_snapshot(b.pwsh,b.env,b.work)
           reject_survivors(stage_before,stage_before)
           assert shutil.disk_usage(runner).free>=10*1024**3
           before=b.seq
-          receipt=b.engine()
+          receipt=b.frontend()
           assert b.seq==before+1
-          compiler=getattr(b,'_engine_compiler_receipt',None)
-          assert compiler is not None and compiler['scope']=='PINNED_PILLOW_NATIVE_BUILD' and compiler['rootExit']==0 and compiler['repeatedZero'] is True
-          assert compiler['externalSettlement']['cleanSamples']==2 and compiler['externalSettlement']['survivors']==0 and compiler['formalCredit']==0
-          root=roots['engine']
-          engine=verify_engine(root,receipt)
-          inv=checked_output(root,'engine/rights-evidence/inventory.json')
-          rights=json.loads(inv.read_text(encoding='utf-8'))
-          assert rights['engine']==engine['identity'] and rights['redistribution_admitted'] is False
-          entries={engine['path']:engine['identity'],inv:None,
-                   checked_output(root,'assembly-component-receipt.json'):None,
-                   checked_output(root,'engine-smoke.json'):None}
-          for row in rights['notices']:
-              p=checked_output(inv.parent,row['file'])
-              assert p not in entries
-              entries[p]={k:row[k] for k in ('bytes','sha256')}
+          root=roots['frontend']
+          front=verify_frontend(root,receipt)
           log=b.work/('command-%03d.log'%b.seq)
-          proof=engine_provenance(runner,b.work,root,candidate,log,receipt)
-          for p,identity in proof.items():
-              assert p not in entries or entries[p] in (None,identity)
-              entries[p]=identity
+          plan=candidate/'qa/p4_production_kit/desktop_inputs.RECONCILED.json'
+          proof=FrontendProvenance(runner,b.work,root,plan,log,req['candidate'],receipt)
+          proof_path=proof.capture()
+          entries={checked_output(front['path'],name):row for name,row in front['files'].items()}
+          entries[checked_output(root,'assembly-component-receipt.json')]=None
+          entries[proof_path]=None
+          entries[log]=None
           observed_files={p:stamp(runner,p) for p in entries}
           assert all(entries[p] is None or {k:v[k] for k in ('bytes','sha256')}==entries[p] for p,v in observed_files.items())
-          assert verify_engine(root,receipt)==engine
+          assert proof.verify() and verify_frontend(root,receipt)==front
           assert all(stamp(runner,p)==v for p,v in observed_files.items())
-          # Recheck original independent stage baseline after proof reads; never compare final to itself.
-          final_settlement=await_stage_settlement(stage_before,lambda:process_snapshot(b.pwsh,b.env,b.work),on_refusal=lambda details:print('RAPID_ENGINE_FINAL_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
-          assert final_settlement['cleanSamples']==2 and final_settlement['survivors']==0
           fresh=source_identities(request=req,baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee'),
                    candidate=git_inventory(candidate,GIT,req['candidate'],req['tree']),controller=(candidate/CONTROLLER).read_bytes().decode('utf-8'))
           assert bind_observed_inputs(fresh,{k:file_digest(v) for k,v in paths.items()},host,control)==observed
-          assert not roots['frontend'].exists() and not roots['runtime'].exists()
-          print('RAPID_ACTUAL_ENGINE_PASS '+json.dumps({'engine':engine['identity'],'archives':45,'publisherCount':42,
-                'rightsNotices':len(rights['notices']),'manifestFiles':len(observed_files),
-                'manifestSha256':hashlib.sha256(canonical(sorted(observed_files.values(),key=lambda r:r['path']))).hexdigest(),
-                'proofSha256':stamp(runner,b.work/'engine-provenance.json')['sha256'],
-                'smokePassed':True,'managedToolsObserved':9,'redistribution':False,'modelAcquired':False,
-                'journalStageAdvanced':False,'componentReuseAdmitted':False,'fullSettlement':False,'ownedCompilerQualified':True,'compilerReceipt':compiler,'finalStageSettlement':final_settlement,'formalCredit':0},sort_keys=True),flush=True)
+          final=await_stage_settlement(stage_before,lambda:process_snapshot(b.pwsh,b.env,b.work),on_refusal=lambda details:print('RAPID_FRONTEND_FINAL_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
+          assert final['cleanSamples']==2 and final['survivors']==0
+          assert not roots['engine'].exists() and not roots['runtime'].exists()
+          print('RAPID_ACTUAL_FRONTEND_PASS '+json.dumps({'distFiles':len(front['files']),'distBytes':receipt['bytes'],'installed':receipt['installed'],
+              'manifestFiles':len(observed_files),'manifestSha256':hashlib.sha256(canonical(sorted(observed_files.values(),key=lambda r:r['path']))).hexdigest(),
+              'provenanceSha256':stamp(runner,proof_path)['sha256'],'archiveCount':31,'noticePackages':30,'finalStageSettlement':final,
+              'componentReuseAdmitted':False,'modelAcquired':False,'engineExecuted':False,'fullSettlement':False,'formalCredit':0},sort_keys=True),flush=True)
           '@
           & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
-          if($LASTEXITCODE -ne 0){throw 'ACTUAL_ENGINE_FAILED'}
-          Write-Output 'RAPID_ACTUAL_OWNED_ENGINE_TERMINAL_PASS formalCredit=0'
+          if($LASTEXITCODE -ne 0){throw 'ACTUAL_FRONTEND_FAILED'}
+          Write-Output 'RAPID_ACTUAL_FRONTEND_TERMINAL_PASS formalCredit=0'

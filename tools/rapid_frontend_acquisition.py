@@ -193,7 +193,8 @@ def install(folder,pwsh):
             value=owned_attempt(command(row['url'],scratch/'body',row['bytes']),
                                 work,scratch,env,left,pwsh)
             emit('ACQUISITION_ATTEMPT',{'command_id':command_id,'attempt':attempt,**value})
-            external=await_stage_settlement(baseline,sample)
+            external=await_stage_settlement(baseline,sample,
+                on_refusal=lambda details:emit('ACQUISITION_EXTERNAL_REFUSED',{'command_id':command_id,'attempt':attempt,**details}))
             emit('ACQUISITION_EXTERNAL',{'command_id':command_id,'attempt':attempt,**external})
             if value['exit']==0:
                 body=scratch/'body';require(value['body'] is not None and value['body']['bytes']==row['bytes'],'ACQUISITION_BODY_SIZE')
