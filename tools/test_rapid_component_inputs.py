@@ -67,4 +67,76 @@ class FingerprintTests(unittest.TestCase):
         x=fixture();x['request']['lock_pins']['frontend/package-lock.json']='f'*40
         with self.assertRaisesRegex(ValueError,'PIN_DRIFT'):source_identities(**x)
 
+class WarmIdentityTests(unittest.TestCase):
+    def setUp(self):
+        from rapid_component_inputs import FRONTEND_WARM_CONTROLS, FRONTEND_WARM_CONFIG
+        self.source = source_identities(**fixture())
+        self.tools = dict.fromkeys(('git','node','python','pwsh','cargo','rustc','linker','cl','rc'), 'a'*64)
+        self.host = {'os':'Windows','arch':'X64','image':'20261207.389.1','pythonVersion':'3.11.9'}
+        self.recipe = dict.fromkeys(FRONTEND_WARM_CONTROLS, 'b'*64)
+        self.frontend = {'curlSha256':'c'*64,'nodeArchiveSha256':'d'*64,'npmVersion':'10.9.9',
+                         'buildConfig':FRONTEND_WARM_CONFIG,'environmentOverridesAbsent':True}
+
+    def observed(self, control='e'*64):
+        from rapid_component_inputs import bind_observed_inputs
+        return bind_observed_inputs(self.source,self.tools,self.host,control)
+
+    def identity(self, control='e'*64):
+        from rapid_component_inputs import frontend_warm_identity
+        return frontend_warm_identity(self.source,self.observed(control),self.recipe,self.frontend)
+
+    def test_distinct_activation_same_inputs(self):
+        self.assertNotEqual(self.observed()['componentFingerprints']['frontend'],
+                            self.observed('f'*64)['componentFingerprints']['frontend'])
+        self.assertEqual(self.identity(),self.identity('f'*64))
+        self.assertFalse(self.identity()['componentReuseAdmitted'])
+        self.assertEqual(self.identity()['formalCredit'],0)
+
+    def test_qa_only_change_keeps_frontend_identity(self):
+        first=self.identity()['key'];x=fixture();path=sorted(QA_ONLY)[0]
+        x['candidate']['files'][path]=x['request']['pins'][path]='c'*40
+        self.source=source_identities(**x)
+        self.assertEqual(first,self.identity()['key'])
+
+    def test_changed_source_invalidates(self):
+        first=self.identity()['key'];x=fixture()
+        x['candidate']['files']['qa/engine.py']=x['request']['pins']['qa/engine.py']='c'*40
+        self.source=source_identities(**x)
+        self.assertNotEqual(first,self.identity()['key'])
+
+    def test_tool_host_recipe_and_lock_changes_invalidate(self):
+        first=self.identity()['key']
+        for mapping,key,value in ((self.tools,'python','f'*64),(self.host,'image','20261214.1'),
+                                  (self.recipe,sorted(self.recipe)[0],'f'*64),
+                                  (self.frontend,'nodeArchiveSha256','f'*64),
+                                  (self.frontend,'curlSha256','f'*64),
+                                  (self.frontend,'npmVersion','10.9.10')):
+            with self.subTest(key=key):
+                old=mapping[key];mapping[key]=value
+                self.assertNotEqual(first,self.identity()['key'])
+                mapping[key]=old
+
+    def test_missing_or_extra_recipe_refused(self):
+        path=sorted(self.recipe)[0];digest=self.recipe.pop(path)
+        with self.assertRaisesRegex(ValueError,'WARM_RECIPE_SCOPE'):self.identity()
+        self.recipe[path]=digest;self.recipe['unexpected.py']='b'*64
+        with self.assertRaisesRegex(ValueError,'WARM_RECIPE_SCOPE'):self.identity()
+
+    def test_env_override_and_missing_input_refused(self):
+        self.frontend['environmentOverridesAbsent']=False
+        with self.assertRaisesRegex(ValueError,'WARM_FRONTEND_INPUT_SCOPE'):self.identity()
+        self.frontend['environmentOverridesAbsent']=True;del self.frontend['curlSha256']
+        with self.assertRaisesRegex(ValueError,'WARM_FRONTEND_INPUT_SCOPE'):self.identity()
+
+    def test_observation_drift_and_claimed_admission_refused(self):
+        from rapid_component_inputs import frontend_warm_identity
+        for field in ('componentReuseAdmitted','runtimeToolchainQualified'):
+            seen=deepcopy(self.observed());seen[field]=True
+            with self.assertRaisesRegex(ValueError,'WARM_OBSERVED_DRIFT'):
+                frontend_warm_identity(self.source,seen,self.recipe,self.frontend)
+        seen=deepcopy(self.observed());seen['componentFingerprints']['frontend']='f'*64
+        with self.assertRaisesRegex(ValueError,'WARM_OBSERVED_DRIFT'):
+            frontend_warm_identity(self.source,seen,self.recipe,self.frontend)
+
+
 if __name__=='__main__':unittest.main(verbosity=2)

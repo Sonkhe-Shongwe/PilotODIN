@@ -142,3 +142,55 @@ def bind_observed_inputs(source, tools, host, control):
             'componentFingerprints': {stage: sha({'stage': stage, 'source': fingerprints[stage],
                                                  'tools': tools, 'host': host, 'control': control}) for stage in STAGES},
             'runtimeToolchainQualified': False, 'componentReuseAdmitted': False}
+
+# All executable controls in the currently reviewed native recipe. The
+# operation-specific workflow/request and activation stay bound by the
+# existing same-job guard, not by this cross-run comparison identity.
+FRONTEND_WARM_CONTROLS = frozenset('tools/' + p for p in (
+    'rapid_component_inputs.py', 'rapid_native_checkpoint.py',
+    'rapid_assembly_checkpoint.py', 'rapid_assembly_recovery.mjs',
+    'rapid_recovery.mjs', 'rapid_component_capture.py',
+    'rapid_runtime_provenance.py', 'rapid_engine_resource_provenance.py',
+    'rapid_frontend_provenance.py', 'rapid_owned_job_observer.py',
+    'rapid_native_job_session.py', 'rapid_native_settlement.py',
+    'rapid_owned_cargo.py', 'rapid_owned_build_observer.py',
+    'rapid_owned_compiler_cleanup.py', 'rapid_owned_engine.py',
+    'rapid_frontend_acquisition.py', 'rapid_settlement_diagnostics.py',
+    'rapid_native_process_probe.py',
+))
+FRONTEND_WARM_CONFIG = 'locked offline npm ci --ignore-scripts, tsc --noEmit, vite build; no env overrides'
+
+
+def frontend_warm_identity(source, observed, recipe, frontend):
+    """Compare current frontend input identities across distinct activations.
+
+    Callers must independently verify source trees, recipe bytes, managed
+    tools, locked inputs and the effective build environment. This is not
+    producer provenance, permission to save/restore, settlement or reuse
+    admission. Existing same-job activation checks remain mandatory.
+    """
+    def hex64(v):
+        return isinstance(v, str) and re.fullmatch('[a-f0-9]{64}', v) is not None
+    require(isinstance(observed, dict) and isinstance(observed.get('evidence'), dict),
+            'WARM_OBSERVED_SCOPE')
+    evidence = observed['evidence']
+    require(set(evidence) == {'sourceFingerprints', 'tools', 'host', 'control'},
+            'WARM_OBSERVED_SCOPE')
+    require(observed == bind_observed_inputs(source, evidence['tools'], evidence['host'],
+                                            evidence['control']), 'WARM_OBSERVED_DRIFT')
+    require(isinstance(recipe, dict) and set(recipe) == FRONTEND_WARM_CONTROLS
+            and all(hex64(v) for v in recipe.values()), 'WARM_RECIPE_SCOPE')
+    require(isinstance(frontend, dict) and set(frontend) == {
+        'curlSha256', 'nodeArchiveSha256', 'npmVersion', 'buildConfig', 'environmentOverridesAbsent'
+    } and hex64(frontend['curlSha256']) and hex64(frontend['nodeArchiveSha256'])
+        and isinstance(frontend['npmVersion'], str)
+        and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', frontend['npmVersion'])
+        and frontend['buildConfig'] == FRONTEND_WARM_CONFIG
+        and frontend['environmentOverridesAbsent'] is True, 'WARM_FRONTEND_INPUT_SCOPE')
+    inputs = {'schema': 1, 'component': 'frontend',
+              'sourceFingerprint': evidence['sourceFingerprints']['frontend'],
+              'host': evidence['host'], 'tools': evidence['tools'],
+              'recipe': recipe, 'frontend': frontend}
+    return {'schema': 1, 'scope': 'FRONTEND_WARM_INPUT_IDENTITY_ONLY',
+            'key': 'rapid-frontend-native-v1-' + sha(inputs), 'inputs': inputs,
+            'componentReuseAdmitted': False, 'formalCredit': 0}
