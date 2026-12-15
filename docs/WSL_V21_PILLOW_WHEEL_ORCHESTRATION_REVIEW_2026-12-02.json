@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-ORCHESTRATION-REVIEW-20261202",
+  "parent": "acf75a312d289a3a08fbc01b9fa3d41dfc81a147",
+  "status": "HELD_PIPELINE_REVIEW_HELPERS_15_OF_15_PASS",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_orchestration.py",
+    "blob_sha": "f35804b2a26410c6c1ccf0deea7852b77ad67fc6"
+  },
+  "helper": {
+    "path": "tools/wsl_pillow_wheel_review.py",
+    "blob_sha": "c8c03112c44b3565c048e55ab58dbb8e72cf705b"
+  },
+  "tests": {
+    "path": "tools/test_wsl_pillow_wheel_review.py",
+    "blob_sha": "5dca89c431728d86e34ff474cd3136ba5d2bedbd"
+  },
+  "findings": {
+    "upstream_tree": {
+      "commit": "35a4496add72b26df649238d84a5be55a0b264ef",
+      "tree": "efacd555548932a38a589c26b76d62f9d07e239c",
+      "entries": 1819,
+      "regular_blobs": 1818,
+      "regular_mode_100644": 1776,
+      "executable_mode_100755": 42,
+      "gitlinks": 1,
+      "gitlink_path": "wheels/multibuild",
+      "gitlink_commit": "c893f305c6066b6d940e10d3333be8cb27fa3947",
+      "regular_bytes": 73459000,
+      "largest_blob_bytes": 9933474,
+      "pyproject_blob": "d978f394324f634099f3eaf68947d250308b45a2",
+      "manifest_blob": "28bab70609ee29e95874a43fbc3ee3b4070a9fe4",
+      "gitmodules_blob": "80d5ab16c7087cea5a21636fe887511782b325c1",
+      "disposition": "Original source copier would reject exact gitlink. Pinned manifest prunes wheels, build backend is _custom_build with setuptools and pybind11; omit only exact gitlink, no checkout/acquisition. Preserve pinned tree listing identity and verify all 1818 regular blobs."
+    },
+    "runtime": "Original strict 0700 check on archive payload root could reject legitimate 0755 mode inside 0700 container. Narrowly require private parent, owned non-group/other-writable payload root and contained owned executable. No broad custody relaxation.",
+    "output": "Original polling regular-file log size could overshoot cap. Separate pipe-drain helper enforces strict combined byte cap without restricting build artifact file sizes, terminates process group on timeout/cap/failure and records intent/failure; failure exit code may be null, no replay."
+  },
+  "verification": {
+    "environment": "Assistant isolated Linux container, synthetic generated fixtures; exact helper/test Git blob identities matched published blobs.",
+    "passed": 15,
+    "total": 15,
+    "cases": [
+      "exact gitlink exclusion",
+      "unknown gitlink refusal",
+      "missing gitlink refusal",
+      "path escape refusal",
+      "duplicate refusal",
+      "submodule member refusal",
+      "symlink refusal",
+      "0755 payload root under private parent",
+      "writable payload refusal",
+      "escaping executable refusal",
+      "stdout/stderr success",
+      "strict combined log cap",
+      "timeout",
+      "nonzero exit",
+      "artifact size independent of log cap"
+    ],
+    "limitations": "Only new helper functions tested. Revised complete orchestrator statically patched, not executed or syntax-tested as a whole; existing controller tests 10/10 separate. Actual runtime installed-file integrity, source build, pkg-config/linker semantics and exact application installation remain unverified. Process-group control not a network/filesystem sandbox. No host disk guarantee."
+  },
+  "licence": {
+    "status": "HELD_UNRESOLVED",
+    "sources": [
+      "https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=748983",
+      "https://miroslav.suchy.cz/fedora/spdx-reports/xcb-util-xrm.html"
+    ],
+    "review": "Historical Debian source/submodule discussion confirms provenance but does not grant rights; ScanCode report provides no licence finding for the two exact macro filenames. Existing historical 3 aclocal markers and no selected configure markers are not proof of full non-use. No blanket licence inference. Treat this as external rights decision, not repeated generic scans. Private build remains held until a documented permissible scope or compliant alternative is established."
+  },
+  "next": "Complete integrated fixture validation of revised held orchestrator and exact pure predicate bindings; obtain applicable rights disposition or owner-approved compliant alternative; no new generic diagnostic, no native rebuild or execution while held.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

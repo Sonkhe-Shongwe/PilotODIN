@@ -1,0 +1,457 @@
+{
+  "run_id": 46236260867,
+  "job_id": 141262852595,
+  "activation_sha": "393b2bf0b0975c1a8db4f7436fbc6e50b49b8d22",
+  "source_sha": "3afcce96fa9701afc724be64e240d126555246d8",
+  "tree": "17d3b410b033b5a1dc447828aef309120ca7e359",
+  "workflow_blob": "e8865275b53b4b37a3d84a6d6f56bac0938a9046",
+  "attempt": 1,
+  "conclusion": "success",
+  "result": {
+    "source": "3afcce96fa9701afc724be64e240d126555246d8",
+    "attempt": 1,
+    "stage_a": "PASS_19_OF_19",
+    "native_sha256": "42d87f68957d745ce9377dfb1d8d63691e19082a7ec29ff421d22779d3142b29",
+    "counts": {
+      "archive_uses": 50,
+      "requests": 51,
+      "body_bytes": 93430951,
+      "publisher_response_bytes": 4017,
+      "cleanup": "OWNED_SCRATCH_REMOVED"
+    },
+    "observation": {
+      "kind": "DIAGNOSTIC_ONLY",
+      "page_count": 3,
+      "predicates": {
+        "release_status": true,
+        "release_pins": true,
+        "release_reference": true,
+        "signature": true,
+        "three_pages": true,
+        "nonblank": true,
+        "required_text": true,
+        "chart_page": true,
+        "observation_page": false,
+        "metric_header": false,
+        "methodology": true,
+        "page_labels": true
+      },
+      "chart_pages": [
+        3
+      ],
+      "legacy_observation_pages": [],
+      "legacy_metric_pages": [],
+      "observation_heading_pages": [
+        2,
+        3
+      ],
+      "original_tests": {
+        "run": 2,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "geometry": [
+        {
+          "page": 1,
+          "width": 595.276,
+          "height": 841.89,
+          "matches": [
+            {
+              "token": "Measure",
+              "bounds": [
+                55.555,
+                514.13,
+                83.868,
+                519.582
+              ]
+            },
+            {
+              "token": "Verified value",
+              "bounds": [
+                309.668,
+                514.04,
+                354.765,
+                519.582
+              ]
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "width": 595.276,
+          "height": 841.89,
+          "matches": [
+            {
+              "token": "Measure",
+              "bounds": [
+                55.555,
+                140.13,
+                83.868,
+                145.583
+              ]
+            },
+            {
+              "token": "Measure",
+              "bounds": [
+                55.555,
+                649.13,
+                83.868,
+                654.583
+              ]
+            },
+            {
+              "token": "Verified value",
+              "bounds": [
+                309.668,
+                140.04,
+                354.765,
+                145.583
+              ]
+            },
+            {
+              "token": "Verified value",
+              "bounds": [
+                309.668,
+                649.04,
+                354.765,
+                654.583
+              ]
+            },
+            {
+              "token": "Verified observations",
+              "bounds": [
+                49,
+                357.536,
+                180.586,
+                367.143
+              ]
+            },
+            {
+              "token": "West",
+              "bounds": [
+                55.108,
+                413.556,
+                75.439,
+                420.099
+              ]
+            },
+            {
+              "token": "South",
+              "bounds": [
+                55.405,
+                438.448,
+                77.905,
+                445.099
+              ]
+            },
+            {
+              "token": "North",
+              "bounds": [
+                55.684,
+                463.556,
+                76.393,
+                470.099
+              ]
+            },
+            {
+              "token": "East",
+              "bounds": [
+                55.711,
+                488.556,
+                72.946,
+                495.099
+              ]
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "width": 595.276,
+          "height": 841.89,
+          "matches": [
+            {
+              "token": "Label",
+              "bounds": [
+                55.548,
+                426.13,
+                72.82,
+                431.582
+              ]
+            },
+            {
+              "token": "Value",
+              "bounds": [
+                309.668,
+                426.13,
+                328.508,
+                431.582
+              ]
+            },
+            {
+              "token": "Measure",
+              "bounds": [
+                55.555,
+                56.13,
+                83.868,
+                61.583
+              ]
+            },
+            {
+              "token": "Verified value",
+              "bounds": [
+                309.668,
+                56.04,
+                354.765,
+                61.583
+              ]
+            },
+            {
+              "token": "Verified observations",
+              "bounds": [
+                49,
+                395.536,
+                180.586,
+                405.143
+              ]
+            },
+            {
+              "token": "Saved chart visualization",
+              "bounds": [
+                49.468,
+                168.536,
+                203.453,
+                178.156
+              ]
+            },
+            {
+              "token": "Methodology and limitations",
+              "bounds": [
+                49.923,
+                689.692,
+                224.617,
+                701.717
+              ]
+            },
+            {
+              "token": "West",
+              "bounds": [
+                150.395,
+                333.988,
+                166.208,
+                339.077
+              ]
+            },
+            {
+              "token": "West",
+              "bounds": [
+                55.108,
+                448.556,
+                75.439,
+                455.099
+              ]
+            },
+            {
+              "token": "South",
+              "bounds": [
+                260.023,
+                333.904,
+                277.523,
+                339.077
+              ]
+            },
+            {
+              "token": "South",
+              "bounds": [
+                55.405,
+                467.448,
+                77.905,
+                474.099
+              ]
+            },
+            {
+              "token": "North",
+              "bounds": [
+                371.397,
+                333.988,
+                387.504,
+                339.077
+              ]
+            },
+            {
+              "token": "North",
+              "bounds": [
+                55.684,
+                486.556,
+                76.393,
+                493.099
+              ]
+            },
+            {
+              "token": "East",
+              "bounds": [
+                483.541,
+                333.988,
+                496.946,
+                339.077
+              ]
+            },
+            {
+              "token": "East",
+              "bounds": [
+                55.711,
+                505.556,
+                72.946,
+                512.099
+              ]
+            },
+            {
+              "token": "710.0",
+              "bounds": [
+                310.061,
+                448.529,
+                331.724,
+                455.099
+              ]
+            },
+            {
+              "token": "405.0",
+              "bounds": [
+                309.755,
+                467.529,
+                331.724,
+                474.099
+              ]
+            },
+            {
+              "token": "380.0",
+              "bounds": [
+                310.016,
+                486.529,
+                331.724,
+                493.108
+              ]
+            },
+            {
+              "token": "310.0",
+              "bounds": [
+                310.016,
+                505.529,
+                331.724,
+                512.108
+              ]
+            }
+          ]
+        }
+      ],
+      "geometry_status": "OBSERVED_NOT_ADJUDICATED"
+    },
+    "acceptance": "NOT_ADJUDICATED"
+  },
+  "assessment": {
+    "status": "DIAGNOSTIC_EVIDENCE_ONLY",
+    "finding": "Physical chart/table co-location and ordered exact observation rows on page 3; both newline-based header predicates false. Evidence supports extraction-format incompatibility for this fixture, not a renderer pagination defect. Original test still fails; no method change or C5 acceptance.",
+    "page3_headers": {
+      "label": [
+        55.548,
+        426.13,
+        72.82,
+        431.582
+      ],
+      "value": [
+        309.668,
+        426.13,
+        328.508,
+        431.582
+      ],
+      "measure": [
+        55.555,
+        56.13,
+        83.868,
+        61.583
+      ],
+      "verified_value": [
+        309.668,
+        56.04,
+        354.765,
+        61.583
+      ]
+    },
+    "rows": [
+      {
+        "label": "West",
+        "value": "710.0",
+        "label_bounds": [
+          55.108,
+          448.556,
+          75.439,
+          455.099
+        ],
+        "value_bounds": [
+          310.061,
+          448.529,
+          331.724,
+          455.099
+        ]
+      },
+      {
+        "label": "South",
+        "value": "405.0",
+        "label_bounds": [
+          55.405,
+          467.448,
+          77.905,
+          474.099
+        ],
+        "value_bounds": [
+          309.755,
+          467.529,
+          331.724,
+          474.099
+        ]
+      },
+      {
+        "label": "North",
+        "value": "380.0",
+        "label_bounds": [
+          55.684,
+          486.556,
+          76.393,
+          493.099
+        ],
+        "value_bounds": [
+          310.016,
+          486.529,
+          331.724,
+          493.108
+        ]
+      },
+      {
+        "label": "East",
+        "value": "310.0",
+        "label_bounds": [
+          55.711,
+          505.556,
+          72.946,
+          512.099
+        ],
+        "value_bounds": [
+          310.016,
+          505.529,
+          331.724,
+          512.108
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "fresh_gets": 51,
+    "fresh_archive_body_bytes": 93430951,
+    "actual_publisher_response_bytes": 4017,
+    "reserved_publisher_cap": 65536,
+    "cumulative_gets": 169,
+    "cumulative_archive_body_bytes": 307014496,
+    "cumulative_publisher_response_cap": 327680
+  },
+  "approval": "CONSUMED_NO_RETRY"
+}

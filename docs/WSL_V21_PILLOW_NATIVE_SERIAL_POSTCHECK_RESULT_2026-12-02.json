@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_POSTCHECK",
+  "source_commit": "621fa3b6ef61924f23ea6083dbd49d2c1d53ebaa",
+  "worker": {
+    "path": "tools/wsl_pillow_native_serial_v2.py",
+    "blob_sha": "ca6a576e137d046087079bf58ca374e91dc6e2cc"
+  },
+  "preflight_plan": 29,
+  "native_log_plan": 29,
+  "installed_graph": {
+    "packages": 40,
+    "host": 10,
+    "target": 30,
+    "status_sha256": "5be6e1e3bde13e619e5646ac18ac061b2588466a610013f7127f014c67ab0c7a"
+  },
+  "preserved_files": 265,
+  "package_lists": 11,
+  "original_cache_bodies": 11,
+  "helper": {
+    "original_blob": "0351f271a4d5f78c6f21aeea3eed72785ecbaaed",
+    "patched_blob": "3789069b71dd7a95990befe89bbe98bc3cbaba96"
+  },
+  "snapshot": {
+    "files": 254,
+    "bytes": 3504671
+  },
+  "prefix": {
+    "include": true,
+    "lib": true
+  },
+  "notice_inventory": {
+    "nonempty_verified": 0,
+    "nonempty_two_link_regular_owner_match": 35,
+    "empty_two_link": [
+      "xcb-util-m4:pilotodin-x64-linux"
+    ],
+    "absent": [
+      "libiconv:x64-linux",
+      "libiconv:pilotodin-x64-linux",
+      "pthread:pilotodin-x64-linux",
+      "pthreads:pilotodin-x64-linux"
+    ],
+    "disposition": "Inventory ran but no notice was admitted. Strict raw single-link predicate rejects all 36 present files. Exact original post-build exception remains unobserved."
+  },
+  "recipe_review": {
+    "repository": "microsoft/vcpkg",
+    "revision": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "pins": {
+      "libiconv": "357e8c7ff3259e05a1100f9844be6937b5adecd6",
+      "pthread": "9aefc82414d12559b5d1b39a39141663d17a4607",
+      "pthreads": "682ffa0993dc2c6ee5dcc251d5320791ba9e99e7",
+      "xcb-util-m4": "90869f4d70cd5c30aa51aca6be0b396d4aaa8415"
+    },
+    "findings": "Linux libiconv returns after copying vcpkg wrapper; pthread empty; pthreads non-Windows empty; xcb-util-m4 installs upstream m4 files then touches empty copyright. No licence waiver; inspect actual listfiles and pinned upstream source archive."
+  },
+  "disposition": "Exact native graph 40/40 and specified preservation checks PASS, licensing/custody remains open. No rebuild or replay. Next read-only fixed notice alias/hash and source evidence collection; no application install or acceptance credit.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

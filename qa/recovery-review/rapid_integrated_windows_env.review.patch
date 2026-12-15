@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/standing-hosted-engineering.yml b/.github/workflows/standing-hosted-engineering.yml
+--- a/.github/workflows/standing-hosted-engineering.yml
++++ b/.github/workflows/standing-hosted-engineering.yml
+@@ -128,6 +128,9 @@ jobs:
+           from rapid_native_checkpoint import NativeCheckpoint,run_local_producer
+           from rapid_native_settlement import ROLE_NAMES,process_snapshot
+           req=json.loads((control/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
++          for k in list(os.environ):
++              if k.upper().startswith(('NPM_CONFIG_','NODE_OPTIONS','NODE_PATH')):
++                  os.environ.pop(k)
+           require(not any(k.upper().startswith(('VITE_','PILOTODIN_','NPM_CONFIG_','NODE_OPTIONS','NODE_PATH'))
+                           for k in os.environ),'NATIVE_ENV_OVERRIDE')
+           private_compile_environment(os.environ,True)

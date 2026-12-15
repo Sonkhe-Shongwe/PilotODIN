@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "operation": "C5-CORRECTED-TARGETED-INTEGRATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "5e1838f3a325dc2ccd803357ef9be01cdd630c65",
+    "anchor": "30-november-2026--owner-approves-one-corrected-targeted-c5-integration-attempt"
+  },
+  "preparation": {
+    "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_PREPARATION_2026-11-30.json",
+    "blob_sha": "ff7bdda5b3c9522afd3a4d6b63f4b0429dd40dac"
+  },
+  "write_ahead": {
+    "commit": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+    "receipt": {
+      "path": "docs/C5_CORRECTED_TARGETED_INTEGRATION_WRITE_AHEAD_2026-11-30.json",
+      "blob_sha": "aab41de199701cdfd43cc56e2d55d556557ea5f3"
+    }
+  },
+  "activation": {
+    "commit": "ec07e7d8d07dd2ae38441f35284e36e0408e1f0d",
+    "parent": "69b01689f8b8ee7036c298c942edb99658a4b1dc",
+    "workflow_blob": "cc91296eb005beaa406d323ab53d1b1dbb613736",
+    "draft_blob": "c21836cf6125fab5b57ca973a7895e31e11c61e9",
+    "only_changed_path": ".github/workflows/c5-staged-pipeline-regression-once.yml"
+  },
+  "source": {
+    "commit": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "harness": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "harness_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
+  },
+  "run": {
+    "id": 46424823473,
+    "attempt": 1,
+    "job_id": 141868977186,
+    "platform": "ubuntu-24.04",
+    "event": "push",
+    "created_at": "2026-11-30T13:05:06Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "job_status": "in_progress",
+    "job_conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "number": 4,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 7,
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 8,
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  },
+  "bounds": {
+    "jobs": 1,
+    "profiles": [
+      "ubuntu-24.04"
+    ],
+    "job_minutes": 100,
+    "driver_seconds": 5580,
+    "source_build_seconds": 3240,
+    "build_process_seconds": 3300,
+    "postbuild_seconds": 2340,
+    "replacements": 0,
+    "transfer_retries_direct": 0,
+    "application_direct_gets": 77,
+    "application_direct_bytes": 126400985,
+    "application_archive_uses": 80,
+    "application_accepted_max_bytes": 165099497,
+    "builder_direct_gets_including_redirects": 10,
+    "builder_direct_archive_max_bytes": 38532016,
+    "conditional_chrome_gets": 4,
+    "conditional_chrome_max_bytes": 155231488,
+    "source_git_fetches": 2,
+    "checkout_actions": 2,
+    "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+    "apt_total_seconds": 240,
+    "apt_update_seconds_max": 180,
+    "apt_download_seconds_each_max": 60,
+    "apt_https_timeout_seconds": 15,
+    "apt_download_packages_max": 2,
+    "apt_archive_bytes_each_max_after_download": 1048576,
+    "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
+  },
+  "disposition": "ISSUED_ONE_ATTEMPT_NO_RETRY; approval unavailable for reuse. Terminal evidence not adjudicated. Reconcile exact terminal outcome and disarm. No promotion."
+}

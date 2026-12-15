@@ -1,0 +1,197 @@
+"""One-use DAI synthetic backend worker. Run only via the bound Windows coordinator."""
+import fcntl, hashlib, importlib.metadata as metadata, json, os, pathlib, platform
+import pwd, re, selectors, signal, stat, subprocess, sys, sysconfig, tarfile, time
+import xml.etree.ElementTree as ET
+P=pathlib.Path
+OP="P4-DAI-3-VALIDATION-20261204"
+ROOT_NAME="dai-3-validation-20261204"
+MANIFEST="qa/c5_managed_dev/dev_vm_01_functional_inputs.PROPOSED.json"
+GROUPS=["test_p4_dai_report_evidence.py","test_p4_persistent_owned_http.py::test_owned_http_completion_and_verified_report_admission","test_build_e_persistent_reports.py","test_dai3_generated_report.py"]
+CAP=2*1024**2
+def need(condition, label):
+    if not condition: raise RuntimeError(label)
+def sha(data): return hashlib.sha256(data).hexdigest()
+def blob(data): return hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+def emit(key,value): print(str(key)+"="+str(value),flush=True)
+def private(p):
+    s=p.lstat()
+    need(p.resolve()==p and stat.S_ISDIR(s.st_mode) and s.st_uid==os.getuid() and not s.st_mode&0o077,"PRIVATE_CUSTODY")
+    return p
+def regular(p,cap):
+    s=p.lstat()
+    need(stat.S_ISREG(s.st_mode) and p.resolve()==p and s.st_size<=cap,"FILE_CUSTODY")
+    return p.read_bytes()
+def safe_name(s):
+    return (s and len(s)<=500 and all(x not in ("",".","..") for x in s.split("/"))
+        and not any(ord(c)<32 or c in '\\:<>|"*?' for c in s) and not s.startswith("/")
+        and all(not x.endswith((" ",".")) and not re.fullmatch(r"(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?",x) for x in s.split("/")))
+def unpack_raw(win,src,expected_count,expected_bytes,profile_pin=None):
+    raw=regular(win/"manifest.json",CAP)
+    rows=json.loads(raw)
+    need(isinstance(rows,list) and len(rows)==expected_count,"TREE_COUNT")
+    folded=set()
+    for row in rows:
+        name=row["path"]
+        need(isinstance(name,str) and safe_name(name) and name.casefold() not in folded and row["mode"] in ("100644","100755") and
+             re.fullmatch("[0-9a-f]{40}",row["sha"]) and type(row["size"]) is int and 0<=row["size"]<=CAP,"TREE_MEMBER")
+        folded.add(name.casefold())
+    need(sum(x["size"] for x in rows)==expected_bytes and expected_bytes<=64*1024**2,"TREE_TOTAL")
+    payload=win/"candidate.raw"
+    data=regular(payload,64*1024**2)
+    need(len(data)==expected_bytes,"RAW_SIZE")
+    offset=0
+    for row in rows:
+        block=data[offset:offset+row["size"]]
+        need(len(block)==row["size"] and blob(block)==row["sha"],"RAW_BLOB")
+        offset+=row["size"]
+    need(offset==len(data),"RAW_COVERAGE")
+    # Only create destinations after every byte has passed independent verification.
+    src.mkdir(mode=0o700)
+    offset=0
+    for row in rows:
+        name=row["path"]
+        block=data[offset:offset+row["size"]];offset+=row["size"]
+        dest=src/name
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with dest.open("xb") as out:out.write(block)
+        if name.startswith("frontend/"):
+            other=win/name
+            other.parent.mkdir(parents=True,exist_ok=True)
+            with other.open("xb") as out:out.write(block)
+    if profile_pin is not None:
+        need(blob(regular(src/MANIFEST,CAP))==profile_pin,"PROFILE_MANIFEST")
+    emit("SOURCE_BLOBS",len(rows))
+def norm(s):return re.sub(r"[-_.]+","-",s).lower()
+def inventory(venv,runtime,src):
+    need(platform.python_implementation()=="CPython" and sys.version_info[:3]==(3,11,18) and platform.machine()=="x86_64","PYTHON_PROFILE")
+    site=P(sysconfig.get_path("purelib")).resolve()
+    need(P(sys.prefix).resolve()==venv and P(sys.base_prefix).resolve()==runtime and site.is_relative_to(venv),"PYTHON_PREFIX")
+    exe=P(sys.executable).resolve()
+    baseexe=(runtime/"bin/python3.11").resolve()
+    need(exe.is_relative_to(venv) and baseexe.is_relative_to(runtime) and exe.is_file() and baseexe.is_file(),"PYTHON_EXECUTABLE")
+    exehash=sha(exe.read_bytes())
+    need(exehash==sha(baseexe.read_bytes()),"PYTHON_RUNTIME_IDENTITY")
+    profiles=json.loads(regular(src/MANIFEST,CAP))["profiles"]
+    profile=next(p for p in profiles if p["id"]=="linux-x64-cp311-source-test")
+    expected={norm(w["name"]):(w["version"],w["metadata_sha256"]) for w in profile["wheels"]}
+    need(len(expected)==49 and "pillow" in expected and "pip" not in expected,"PROFILE_COUNT")
+    expected["pillow"]=(expected["pillow"][0],"9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b")
+    expected["pip"]=("26.3","ad63a8564cd158c8de9e6a912e92776b4abc56cfa2d8286ef4c35bfb9cb9e439")
+    actual={}
+    for d in metadata.distributions(path=[str(site)]):
+        files=[f for f in d.files or [] if re.fullmatch(r"[^/]+\.dist-info/METADATA",str(f))]
+        need(len(files)==1,"PACKAGE_METADATA")
+        p=P(d.locate_file(files[0]))
+        need(p.resolve().is_relative_to(site),"PACKAGE_ORIGIN")
+        key=norm(d.metadata["Name"])
+        need(key not in actual,"DUPLICATE_PACKAGE")
+        actual[key]=(d.version,sha(regular(p,CAP)))
+    need(actual==expected,"PYTHON_METADATA_MISMATCH")
+    return exehash,actual
+def run_group(src,scratch,filename,index,deadline,venv):
+    base=scratch/("group-"+str(index));base.mkdir(mode=0o700)
+    for p in ("home","data","tmp","config","cache"): (base/p).mkdir(mode=0o700)
+    env={"PATH":str(venv/"bin")+":/usr/bin:/bin","HOME":str(base/"home"),
+        "PILOTODIN_HOME":str(base/"data"),"TMPDIR":str(base/"tmp"),
+        "XDG_CONFIG_HOME":str(base/"config"),"XDG_CACHE_HOME":str(base/"cache"),
+        "LANG":"C.UTF-8","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1",
+        "PYTHONNOUSERSITE":"1","PYTEST_DISABLE_PLUGIN_AUTOLOAD":"1",
+        "OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1"}
+    xml=base/"junit.xml"
+    end=min(deadline,time.monotonic()+120)
+    proc=subprocess.Popen([str(venv/"bin/python"),"-B","-m","pytest","-x","-q","-p","no:cacheprovider",
+        "--junitxml="+str(xml),"tests/"+filename],cwd=src,env=env,stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+    total=0;settled=False
+    try:
+        with (base/"test.log").open("xb") as log, selectors.DefaultSelector() as sel:
+            sel.register(proc.stdout,selectors.EVENT_READ)
+            while sel.get_map() or proc.poll() is None:
+                need(time.monotonic()<end,"BACKEND_TIMEOUT")
+                for key,_ in sel.select(.1):
+                    data=os.read(key.fd,min(65536,CAP-total+1))
+                    if not data:sel.unregister(key.fd);continue
+                    total+=len(data);need(total<=CAP,"BACKEND_LOG_CAP");log.write(data)
+        rc=proc.wait(timeout=2)
+        try:os.killpg(proc.pid,0)
+        except ProcessLookupError:settled=True
+        need(settled,"BACKEND_SETTLEMENT_UNKNOWN")
+        if xml.is_file():
+            root=ET.fromstring(regular(xml,CAP));suites=[root] if root.tag=="testsuite" else list(root.findall("testsuite"))
+            totals={k:sum(int(s.get(k,"0")) for s in suites) for k in ("tests","failures","errors","skipped")}
+            passed=totals["tests"]-totals["failures"]-totals["errors"]-totals["skipped"]
+            emit("BACKEND_GROUP",filename+" tests="+str(totals["tests"])+" passed="+str(passed)+" failed="+str(totals["failures"])+" errors="+str(totals["errors"])+" skipped="+str(totals["skipped"]))
+            for case in root.iter("testcase"):
+                if case.find("failure") is not None or case.find("error") is not None:
+                    name=case.get("name","unknown")
+                    emit("FIRST_FAILED_TEST",name if re.fullmatch(r"[A-Za-z0-9_\[\]-]{1,160}",name) else "RETAINED_IN_PRIVATE_JUNIT")
+                    break
+            need(rc==0 and totals["tests"]>0 and passed==totals["tests"],"BACKEND_TEST_FAILURE")
+        else:raise RuntimeError("BACKEND_NO_JUNIT")
+        return passed
+    finally:
+        if proc.poll() is None:
+            try:os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            try:proc.wait(timeout=4)
+            except subprocess.TimeoutExpired:emit("BACKEND_SETTLEMENT","UNKNOWN")
+        proc.stdout.close()
+
+def prior_snapshot(base):
+    names=sorted(p.name for p in base.iterdir() if "dai" in p.name.lower() and p.name!=ROOT_NAME)
+    need(names==["dai-split-validation-r3-20261203","dai-split-validation-r4-20261203"],"PRIOR_DAI_WSL_MARKERS")
+    out=[]
+    for name in names:
+        p=private(base/name)
+        st=p.stat()
+        out.append((name,st.st_ino,st.st_mtime_ns,sorted(x.name for x in p.iterdir())))
+    need(not out[0][-1],"R3_WSL_UNEXPECTED_ARTIFACT")
+    need("candidate" in out[1][-1] and all("group-"+str(i) in out[1][-1] for i in range(1,9)),"R4_WSL_EVIDENCE_LAYOUT")
+    return out
+def main():
+    need(len(sys.argv)==2 and os.getuid()!=0 and platform.system()=="Linux","WORKER_ARGUMENTS")
+    win=P(sys.argv[1]).resolve(strict=True)
+    need(win.name=="PilotODIN-DAI-3-VALIDATION-20261204","WINDOWS_SCRATCH")
+    base=private(P(pwd.getpwuid(os.getuid()).pw_dir)/"PilotODIN-DevBridge-v2")
+    app=private(base/"pillow-wheel-retained-app-20261203")
+    venv=(app/"app/venv").resolve(strict=True)
+    runtime=(base/"runtime-cp31118-20261124/python").resolve(strict=True)
+    need(venv==app/"app/venv" and runtime==base/"runtime-cp31118-20261124/python","RETAINED_PATHS")
+    lock=base/"stage.lock"
+    need(regular(lock,2)==b"1\n","STAGE_LOCK")
+    with lock.open("rb") as guard:
+        fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        prior=prior_snapshot(base)
+        scratch=base/ROOT_NAME
+        scratch.mkdir(mode=0o700)
+        emit("WSL_ATTEMPT_RESERVED","YES")
+        src=scratch/"candidate"
+        unpack_raw(win,src,2112,30185600,"ea4de3f3123bba0f952b76327a3ab8f3d6d8e206")
+        before=inventory(venv,runtime,src)
+        emit("WSL_METADATA_ADMISSION","PASS_50_PACKAGES")
+        need(blob(regular(src/"tools/pdf_test_inspection.py",CAP))=="d8a516c40ae2bb2c2b624d5b2881dfc6e58aefc3","PDF_INSPECTOR_BLOB")
+        raw=regular(win/"dai3_generated_report.py",CAP)
+        with (src/"tests"/"test_dai3_generated_report.py").open("xb") as out:out.write(raw)
+        total=0
+        try:
+            deadline=time.monotonic()+480
+            for idx,name in enumerate(GROUPS,1):
+                total+=run_group(src,scratch,name,idx,deadline,venv)
+        finally:
+            need(inventory(venv,runtime,src)==before,"WSL_RETAINED_METADATA_DRIFT")
+            emit("WSL_RETAINED_METADATA","UNCHANGED")
+            need(prior_snapshot(base)==prior,"PRIOR_WSL_PRESERVATION_DRIFT")
+            emit("PRIOR_WSL_PRESERVATION","UNCHANGED")
+        rows=json.loads(regular(win/"manifest.json",CAP))
+        for row in rows:
+            need(blob(regular(src/row["path"],CAP))==row["sha"],"SOURCE_BLOB_DRIFT")
+        need(regular(src/"tests"/"test_dai3_generated_report.py",CAP)==raw,"WITNESS_DRIFT")
+        emit("BACKEND_TOTAL_PASSED",total)
+        emit("WSL_STATUS","PASS")
+if __name__=="__main__":
+    try:main()
+    except Exception as e:
+        label=str(e)
+        emit("WSL_STATUS","STOP")
+        emit("WSL_STOP",label if re.fullmatch("[A-Z0-9_]+",label) else type(e).__name__)
+        sys.exit(1)

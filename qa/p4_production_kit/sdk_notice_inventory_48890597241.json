@@ -1,0 +1,475 @@
+{
+ "schema": 1,
+ "operation": "P4-RAPID-RIGHTS-54",
+ "candidate": "e62c12aeb2f32607591e4d11155d84edab026a6f",
+ "activation": "a559238264d841dde330b6240e6077045f130241",
+ "run_id": 48890597241,
+ "job_id": 150355801294,
+ "provider": "success",
+ "prior_inventory_blob": "1217e6056c4d3efa1a7c457bc754792e3edbf905",
+ "package": {
+  "archive": {
+   "bytes": 8973762,
+   "path": "microsoft.web.webview2.1.0.3800.47.nupkg",
+   "sha256": "56c9f26bdd07916a2d1949fb58a5c7e434dfa1173577dca879206050c4e718db"
+  },
+  "comparisons": [
+   {
+    "crate": {
+     "bytes": 146536,
+     "path": "arm64/WebView2Loader.dll",
+     "sha256": "a0de1844933a10c898f833771a85f0ab9a0e3c745d4715f63d2d9730f9416025"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 146536,
+     "path": "build/native/arm64/WebView2Loader.dll",
+     "sha256": "a0de1844933a10c898f833771a85f0ab9a0e3c745d4715f63d2d9730f9416025"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 2916,
+     "path": "arm64/WebView2Loader.dll.lib",
+     "sha256": "d70271daa44507865ca0696cd1c1ede5e58e694eec74cb2d06e17dbbe205e9a2"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 2916,
+     "path": "build/native/arm64/WebView2Loader.dll.lib",
+     "sha256": "d70271daa44507865ca0696cd1c1ede5e58e694eec74cb2d06e17dbbe205e9a2"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 10505262,
+     "path": "arm64/WebView2LoaderStatic.lib",
+     "sha256": "4a1ca4b518337c508aa0d778b220c6e59558fce21f4fd0d79a6ea944dd9d5208"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 10505262,
+     "path": "build/native/arm64/WebView2LoaderStatic.lib",
+     "sha256": "4a1ca4b518337c508aa0d778b220c6e59558fce21f4fd0d79a6ea944dd9d5208"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 160880,
+     "path": "x64/WebView2Loader.dll",
+     "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 160880,
+     "path": "build/native/x64/WebView2Loader.dll",
+     "sha256": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 2916,
+     "path": "x64/WebView2Loader.dll.lib",
+     "sha256": "bfc8ccaaa056be95243a5b66a827e5849d2bb39676fca4dcc2053796d8e15c6d"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 2916,
+     "path": "build/native/x64/WebView2Loader.dll.lib",
+     "sha256": "bfc8ccaaa056be95243a5b66a827e5849d2bb39676fca4dcc2053796d8e15c6d"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 10500472,
+     "path": "x64/WebView2LoaderStatic.lib",
+     "sha256": "89c6b872783b8f6c3cedbff618adb42082d455c615453ae10cfc753f1e8f25d8"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 10500472,
+     "path": "build/native/x64/WebView2LoaderStatic.lib",
+     "sha256": "89c6b872783b8f6c3cedbff618adb42082d455c615453ae10cfc753f1e8f25d8"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 121448,
+     "path": "x86/WebView2Loader.dll",
+     "sha256": "161dc6673084a31f64670ace8e61cb0e1b55af815b6c7c8217a0cdd8503454e2"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 121448,
+     "path": "build/native/x86/WebView2Loader.dll",
+     "sha256": "161dc6673084a31f64670ace8e61cb0e1b55af815b6c7c8217a0cdd8503454e2"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 2998,
+     "path": "x86/WebView2Loader.dll.lib",
+     "sha256": "a3ec0ee539d58fe72391f2e89cb814f96fab721c6d8d30953d152ea95dffad49"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 2998,
+     "path": "build/native/x86/WebView2Loader.dll.lib",
+     "sha256": "a3ec0ee539d58fe72391f2e89cb814f96fab721c6d8d30953d152ea95dffad49"
+    }
+   },
+   {
+    "crate": {
+     "bytes": 10465074,
+     "path": "x86/WebView2LoaderStatic.lib",
+     "sha256": "0513f7e61304321f2d91e1851475be07e091042aa3640597e660608f72521e6c"
+    },
+    "match": true,
+    "sdk": {
+     "bytes": 10465074,
+     "path": "build/native/x86/WebView2LoaderStatic.lib",
+     "sha256": "0513f7e61304321f2d91e1851475be07e091042aa3640597e660608f72521e6c"
+    }
+   }
+  ],
+  "manifest": {
+   "fields": {
+    "authors": "Microsoft",
+    "id": "Microsoft.Web.WebView2",
+    "license": "LICENSE.txt",
+    "licenseUrl": "https://aka.ms/deprecateLicenseUrl",
+    "version": "1.0.3800.47"
+   },
+   "file": {
+    "bytes": 1367,
+    "path": "Microsoft.Web.WebView2.nuspec",
+    "sha256": "31e49576d10d4a5abf4318850e6d3fde457800e6228610a5854a4251af56b5ff"
+   }
+  },
+  "notices": [
+   {
+    "bytes": 1487,
+    "path": "LICENSE.txt",
+    "relevant_lines": [
+     "Redistribution and use in source and binary forms, with or without",
+     "* Redistributions of source code must retain the above copyright",
+     "* Redistributions in binary form must reproduce the above",
+     "distribution."
+    ],
+    "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+   },
+   {
+    "bytes": 3894,
+    "path": "NOTICE.txt",
+    "relevant_lines": [
+     "Redistribution and use in source and binary forms, with or without",
+     "1. Redistributions of source code must retain the above copyright",
+     "2. Redistributions in binary form must reproduce the above copyright",
+     "documentation and/or other materials provided with the distribution.",
+     "Redistribution and use in source and binary forms, with or without",
+     "1. Redistributions of source code must retain the above copyright",
+     "2. Redistributions in binary form must reproduce the above copyright",
+     "documentation and/or other materials provided with the distribution."
+    ],
+    "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+   }
+  ],
+  "signature": {
+   "bytes": 25730,
+   "path": ".signature.p7s",
+   "sha256": "dfb5a8a5aa3cc35c5726630d6031ae748a4667a7095dc52d7a9d5a6a55972418"
+  },
+  "signature_validated": false,
+  "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3800.47/microsoft.web.webview2.1.0.3800.47.nupkg"
+ },
+ "macro": {
+  "archive": {
+   "bytes": 8428,
+   "path": "src/lib.rs",
+   "sha256": "3e0fb6feaaea5811a304205b8eaba424a5763947143fc27357f0106db3681ed3"
+  },
+  "exact_match": false,
+  "newline_normalized_match": true,
+  "revision": "dffa41a8a46d3f5565eefbff2de57d38d399f158",
+  "trim_final_newline_match": true,
+  "upstream": {
+   "bytes": 8178,
+   "path": "crates/callback-macros/src/lib.rs",
+   "sha256": "0e04b45fa54d548e31b5dbfe295f2eac28ea308bf0339d2357f0c0be1b9daf36"
+  },
+  "upstream_missing": false
+ },
+ "mpl": {
+  "crate_source_url": "https://static.crates.io/crates/selectors/selectors-0.38.0.crate",
+  "exact_matches": 16,
+  "license": {
+   "bytes": 16726,
+   "path": "MPL-2.0.txt",
+   "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+  },
+  "redistribution_admitted": false,
+  "selector_revision": "572ecba2d1600e7c3d490586692a209faf703baa",
+  "source_file_count": 16,
+  "source_files": [
+   {
+    "archive": {
+     "bytes": 6686,
+     "path": "attr.rs",
+     "sha256": "cfb9ba3ae47538a05b218ed63cc1360ebcf7ba448cb910f2af638f66244c1ae6"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 6686,
+     "path": "selectors/attr.rs",
+     "sha256": "cfb9ba3ae47538a05b218ed63cc1360ebcf7ba448cb910f2af638f66244c1ae6"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 11810,
+     "path": "bloom.rs",
+     "sha256": "3ce89fe5366a0f3e493ad00cdca426be1d4cdd8fa9d3e995759cb794eb794f33"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 11810,
+     "path": "selectors/bloom.rs",
+     "sha256": "3ce89fe5366a0f3e493ad00cdca426be1d4cdd8fa9d3e995759cb794eb794f33"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 1446,
+     "path": "build.rs",
+     "sha256": "36ba09a8d2089d0cae8e310829ecf0e94bcbaa87e775a6578c7d2f0459a5b6ca"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 1446,
+     "path": "selectors/build.rs",
+     "sha256": "36ba09a8d2089d0cae8e310829ecf0e94bcbaa87e775a6578c7d2f0459a5b6ca"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 16711,
+     "path": "builder.rs",
+     "sha256": "be4ce2818710343d2f6841a78013a26c86ca72d8ca62e68f8b580435a92bfc19"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 16711,
+     "path": "selectors/builder.rs",
+     "sha256": "be4ce2818710343d2f6841a78013a26c86ca72d8ca62e68f8b580435a92bfc19"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 17280,
+     "path": "context.rs",
+     "sha256": "ae29c12c063fcfd4f1b121d84688a2c4d16291d6247a0e03f104e57a6361d575"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 17280,
+     "path": "selectors/context.rs",
+     "sha256": "ae29c12c063fcfd4f1b121d84688a2c4d16291d6247a0e03f104e57a6361d575"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 3577,
+     "path": "kleene_value.rs",
+     "sha256": "1932450194f7114d89151a09efa79130f34961e2556fb79b92d4c5e174adb823"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 3577,
+     "path": "selectors/kleene_value.rs",
+     "sha256": "1932450194f7114d89151a09efa79130f34961e2556fb79b92d4c5e174adb823"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 643,
+     "path": "lib.rs",
+     "sha256": "d54c6e13e9e952dac17d209171df8657e3cae93beaddace4906150cdec8d02e9"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 643,
+     "path": "selectors/lib.rs",
+     "sha256": "d54c6e13e9e952dac17d209171df8657e3cae93beaddace4906150cdec8d02e9"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 56962,
+     "path": "matching.rs",
+     "sha256": "90fb23dfb0dc9b9fa51e711ec4feb2b5a61d8f6bb8b284069d69f80ba82500fa"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 56962,
+     "path": "selectors/matching.rs",
+     "sha256": "90fb23dfb0dc9b9fa51e711ec4feb2b5a61d8f6bb8b284069d69f80ba82500fa"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 3176,
+     "path": "nth_index_cache.rs",
+     "sha256": "2f4e94a1010c867ce4b96619e90f1574449769fc5f3f419a2b84e4613d4ab39c"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 3176,
+     "path": "selectors/nth_index_cache.rs",
+     "sha256": "2f4e94a1010c867ce4b96619e90f1574449769fc5f3f419a2b84e4613d4ab39c"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 176505,
+     "path": "parser.rs",
+     "sha256": "9164d43a4411cf1690a2e04c728e11ae8eddff91e696abda1049ef78b746f919"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 176505,
+     "path": "selectors/parser.rs",
+     "sha256": "9164d43a4411cf1690a2e04c728e11ae8eddff91e696abda1049ef78b746f919"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 2743,
+     "path": "relative_selector/cache.rs",
+     "sha256": "c6460f5db8c74421af0890c4c69119450397258f64be169c91d0320e2d8626f4"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 2743,
+     "path": "selectors/relative_selector/cache.rs",
+     "sha256": "c6460f5db8c74421af0890c4c69119450397258f64be169c91d0320e2d8626f4"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 6078,
+     "path": "relative_selector/filter.rs",
+     "sha256": "7ea15f5d310fca2254ac36989bfeee06dd0e9897ccec0b886b75b550e0225177"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 6078,
+     "path": "selectors/relative_selector/filter.rs",
+     "sha256": "7ea15f5d310fca2254ac36989bfeee06dd0e9897ccec0b886b75b550e0225177"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 238,
+     "path": "relative_selector/mod.rs",
+     "sha256": "29e305635f471d8467a6eca83ef83dcbda769ecc62976a708c98afa418ab76a6"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 238,
+     "path": "selectors/relative_selector/mod.rs",
+     "sha256": "29e305635f471d8467a6eca83ef83dcbda769ecc62976a708c98afa418ab76a6"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 950,
+     "path": "sink.rs",
+     "sha256": "34d4cd4127a6e4979eba11f8e6c41dbc527c0a996be78bd2e3167916c025a04b"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 950,
+     "path": "selectors/sink.rs",
+     "sha256": "34d4cd4127a6e4979eba11f8e6c41dbc527c0a996be78bd2e3167916c025a04b"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 6347,
+     "path": "tree.rs",
+     "sha256": "257a2b30dcdd07bcf0d2519301c4e0678b8ae1a0ba22ad122a7a9132027b62ee"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 6347,
+     "path": "selectors/tree.rs",
+     "sha256": "257a2b30dcdd07bcf0d2519301c4e0678b8ae1a0ba22ad122a7a9132027b62ee"
+    }
+   },
+   {
+    "archive": {
+     "bytes": 4884,
+     "path": "visitor.rs",
+     "sha256": "3b39f678c2f89c720d2d4fe9bb9064e283609ed49c190cc5a657705522f91dfd"
+    },
+    "exact_match": true,
+    "newline_normalized_match": true,
+    "upstream": {
+     "bytes": 4884,
+     "path": "selectors/visitor.rs",
+     "sha256": "3b39f678c2f89c720d2d4fe9bb9064e283609ed49c190cc5a657705522f91dfd"
+    }
+   }
+  ],
+  "url": "https://www.mozilla.org/media/MPL/2.0/index.f75d2927d3c1.txt"
+ },
+ "summary": {
+  "compiled": false,
+  "macro_exact": false,
+  "macro_newline_match": true,
+  "mpl_text_observed": true,
+  "redistribution_admitted": false,
+  "sdk_matches": 9,
+  "sdk_members": 9,
+  "sdk_notices": 2,
+  "selectors_source_files": 16,
+  "selectors_source_matches": 16
+ },
+ "independent_reconciliation": {
+  "previous_native_members_matched": 9,
+  "selectors_source_hash_pairs_matched": 16,
+  "macro_newline_only": true,
+  "notice_files": 2
+ },
+ "external_review": [
+  {
+   "url": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47/License",
+   "finding": "Exact SDK package license permits source/binary redistribution subject to notice, disclaimer and non-endorsement conditions. Include applicable LICENSE.txt and NOTICE.txt in actual distribution; distinct WebView2 Runtime terms not covered."
+  },
+  {
+   "url": "https://www.mozilla.org/en-US/MPL/2.0/",
+   "finding": "Sections 3.1–3.4: preserve covered-source license notices; provide recipients timely access to corresponding covered source. Official text and exact selectors source identified, actual recipient notice delivery remains pending."
+  }
+ ],
+ "limitations": [
+  "NuGet signature present but not cryptographically validated; exact native identity verified against locked crate and official HTTPS package.",
+  "No actual linker closure or WebView2 Runtime redistribution admission.",
+  "No actual distributed notice bundle or formal kit clearance.",
+  "Python/freezer/native obligations remain."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203-ISSUE",
+  "observed_head": "25795037bc8da34292d3375af115ab70fb62a899",
+  "reservation": {
+    "path": "docs/WSL_V21_LINUX_ISSUE_RESERVATION_2026-12-03.json",
+    "blob_sha": "a0aea579916d1fb9244fb0cfeb61ba9cadc228ae"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "391d662c48824553877097dfded8b6a30841c1ed",
+    "anchor": "3-december-2026--owner-approves-final-wsl-validation-and-receipt-publication"
+  },
+  "status": "CREATED_AND_READ_BACK_ONE_DEDICATED_ISSUE",
+  "repository": "Sonkhe-Shongwe/PilotODIN",
+  "issue": {
+    "number": 17,
+    "id": 6764119549,
+    "url": "https://github.com/Sonkhe-Shongwe/PilotODIN/issues/17",
+    "title": "PilotODIN WSL Development Bridge | Synthetic validation receipt",
+    "body": "<!-- PILOTODIN-WSL-V21-LINUX-RECEIPTS -->\n\nDedicated evidence channel for one bounded owner-local WSL synthetic validation of the held PilotODIN candidate. Only the fixed-schema success summary is permitted. This is not hosted, release or official acceptance evidence. No credentials, private data, raw logs or dependency artifacts.",
+    "state": "open",
+    "comments": 0,
+    "owner_id": 141870024,
+    "created_at": "2026-12-03T08:25:59Z"
+  },
+  "credit": 0,
+  "recovery": "Creation consumed. Never recreate. Only exact bound Windows owner-authenticated PASS comment permitted."
+}

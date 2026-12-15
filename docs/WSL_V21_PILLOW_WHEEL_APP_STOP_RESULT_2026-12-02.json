@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "observed_prepared_head": "742b8c8981d7141688fd8f24d98897774f6d4b60",
+  "worker": {
+    "path": "tools/wsl_pillow_wheel_orchestration.py",
+    "blob_sha": "cbf783694ee337c39d115cb9222834714f687071"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json",
+    "blob_sha": "a230701afc6865c34a26e60140893f3d38b9b124"
+  },
+  "events": [
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "runtime_identity",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "runtime_identity",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_head",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_head",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_clean",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_clean",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "source_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_venv",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_venv",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_empty",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_empty",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_pip",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_pip",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_pip_inventory",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_pip_inventory",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_install",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_install",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "stage": "builder_full_inventory",
+      "status": "START"
+    },
+    {
+      "acceptance_credit": 0,
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-20261202",
+      "reason": "COMMAND_FAILED",
+      "recovery": "PRESERVE_PRIVATE_JOURNAL_NO_REPLAY",
+      "stage": "builder_full_inventory",
+      "status": "STOP"
+    }
+  ],
+  "outcome": "CONSUMED_STOP_BUILDER_FULL_INVENTORY_NO_WHEEL_BUILD_NO_REPLAY",
+  "review": {
+    "passed_commands": 10,
+    "attempted_commands": 11,
+    "confirmed": "runtime/source commands, fresh builder/pip bootstrap, offline builder installation and pip check passed; inventory subprocess failed before return. Source ordering establishes Pillow compilation, repair, application install and final native preservation checks not reached.",
+    "cause": "UNCONFIRMED; exact stderr remains in private logs/builder_full_inventory.err. Material source regression: broad d.files filter f.name == METADATA and parent.name.endswith(.dist-info) admits nested vendored metadata. Earlier successful pinned builder used anchored root-only regex [^/]+\\.dist-info/METADATA. Setuptools builder review expressly inventories nested vendored metadata. Hypothesis is metadata identity RuntimeError; do not claim actual exception without receipt.",
+    "next": "Read only exact existing failed-command stderr/exit, root builder metadata and RECORD candidate counts. No replay, import of installed builder payload, new acquisition, rebuild or repeat environment scan. Reconcile evidence and prepare separately bound continuation using existing successful artifacts where verified; failed one-use operation consumed, no new execution authority.",
+    "limitations": "No local filesystem access; raw stderr and actual builder metadata identity not yet supplied. Final native preservation predicate not reached; prior graph evidence unchanged, not a new post-build witness."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

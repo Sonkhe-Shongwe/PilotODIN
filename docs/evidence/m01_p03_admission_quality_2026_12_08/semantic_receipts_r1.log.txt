@@ -1,0 +1,23 @@
+2026-12-08T14:36:39.8843224Z M01_HOST {"localDaemon":true,"docker":"29.7.2","edition":"Microsoft Windows Server 2022 Datacenter","build":"20348","platform":"windows|x86_64","image":"20261129.381.1","activeWindowsLicenses":1}
+2026-12-08T14:36:39.9418252Z M01_CACHED_IMAGE {"imageId":"sha256:c098b835fc159430a8f2c0bd2d7d5fe832b009a8695cfd8b23c34a2886c87a00","repoDigestMatch":true,"os":"windows","arch":"amd64","osVersion":"10.0.20348.5873"}
+2026-12-08T14:36:48.2762423Z M01_P03_SOURCE_CHECK {"strict":9,"improved":9,"heldoutDeferred":4,"originalScorers":true}
+2026-12-08T14:36:48.2768386Z M01_P03_QUALITY_SOURCE {"candidate":"a4cebc3fafe278886c987ade52ae7dd518848240","hostPython":true,"pins":11,"bridgeParser":true,"originalScorers":true}
+2026-12-08T14:36:48.3228838Z M01_P03_CLIENT_SOURCE {"blob":"aac065043df1c59c31d854a34b1a8f12f7696253","hostParser":true,"reference":"a371ebe35689bb07eb618c6e754cd57add39d292"}
+2026-12-08T14:36:50.8910923Z M01_ASSET {"bytes":190692164,"sha256":"89853ceeae5863c9e69b13576d0da910b586aff5b250a3a4c2951cd71b497158","name":"llvm"}
+2026-12-08T14:36:55.5552961Z M01_ASSET {"bytes":50377806,"sha256":"cf35a516c4f5f4646b301e51c8e24b168cc012c3b1453b8f675303b54eb0ef45","name":"cmake"}
+2026-12-08T14:36:57.9093787Z M01_ASSET {"bytes":291570,"sha256":"07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65","name":"ninja"}
+2026-12-08T14:40:48.1873231Z M01_BUILD_ISOLATION {"defaultRouteCount":0,"nonLoopbackAddressCount":0,"when":"before"}
+2026-12-08T14:40:48.2912526Z M01_BUILD_ISOLATION {"defaultRouteCount":0,"nonLoopbackAddressCount":0,"when":"after"}
+2026-12-08T14:40:48.2916239Z M01_BUILD_SCOPED_PASS {"peInspected":true,"scope":"disposable isolated compile, corrected archive attribution and clean no-model version plus debug startup module witness","noModel":true,"serverBuilt":true}
+2026-12-08T14:40:48.3586966Z M01_RUNTIME_RIGHTS_CONTINUITY {"exactMemberLists":true,"archiveFamilies":18,"toolArchiveHashes":true}
+2026-12-08T14:40:48.8764917Z M01_RUNTIME_MODULE_PASS {"aliases":8,"mode":"control","settled":true,"wrongHashRefused":true,"dllEvents":9,"exit":0,"operationSha":"6f44eb1aa8b768e670834f2ed2f12bd88b747587c6c78d7f36d7aff230af1e68","wrongCandidateRefused":true,"knownUnload":true,"exe":true,"foreignLayerRefused":true}
+2026-12-08T14:40:49.1201828Z M01_RUNTIME_MODULE_PASS {"aliases":10,"mode":"version","settled":true,"wrongHashRefused":true,"dllEvents":11,"exit":0,"operationSha":"e6d722038d5350d513899ab0e05bd0c7e8119853ed6c1c59ebb3f368a083ef63","wrongCandidateRefused":true,"knownUnload":false,"exe":true,"foreignLayerRefused":true}
+2026-12-08T14:40:49.1941389Z M01_RUNTIME_MODULE_PASS {"aliases":11,"mode":"missing","settled":true,"wrongHashRefused":true,"dllEvents":12,"exit":1,"operationSha":"e6d722038d5350d513899ab0e05bd0c7e8119853ed6c1c59ebb3f368a083ef63","wrongCandidateRefused":true,"knownUnload":false,"exe":true,"foreignLayerRefused":true}
+2026-12-08T14:40:49.1945540Z M01_RUNTIME_QUALIFICATION {"noModel":true,"noRetainedBinary":true,"missingModelRefused":true,"sha256":"e6d722038d5350d513899ab0e05bd0c7e8119853ed6c1c59ebb3f368a083ef63","allModuleEventsReconciled":true,"normalTrustUnchanged":true,"inertControl":true,"version":true,"scope":"hosted disposable no-model lifecycle"}
+2026-12-08T14:40:49.3214695Z M01_P03_HOST_RESOURCE_SCREEN {"freePhysicalBytes":14319054848,"totalPhysicalBytes":17174360064,"physical8GB":false,"freeScratchBytes":234770628608}
+2026-12-08T14:40:49.7999521Z M01_P03_MODEL_RIGHTS {"revision":"daeb8e2d528a760970442092f6bf1e55c3b659eb","readmeSha":"88dcfc58886877ec8af9b8352fce0fd73991de7b8e01588ee0fafd389e53cfff","bytes":127,"requests":1,"license":"Apache-2.0","scope":"private disposable evaluation; no redistribution"}
+2026-12-08T14:44:51.3907737Z M01_SETTLEMENT {"noArtifactUpload":true,"noPull":true,"ownedScratchRemoved":true,"remaining":0}
+2026-12-08T14:44:51.5114501Z ParentContainsErrorRecordException: D:\a\_temp\b859efaf-74b4-4bbf-8975-3212177fb01f.ps1:1065
+2026-12-08T14:44:51.5129217Z 1065 |          $n=$srcStream.ReadAsync($buffer,0,[int][Math]::Min($buffer.Le …
+2026-12-08T14:44:51.5130982Z      | Exception calling "GetResult" with "0" argument(s): "The operation was canceled."
+2026-12-08T14:44:51.5143982Z ##[error]Process completed with exit code 1.

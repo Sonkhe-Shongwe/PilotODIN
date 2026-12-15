@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_WSL_VALIDATION",
+  "parent": "25795037bc8da34292d3375af115ab70fb62a899",
+  "owner_instruction": "I approve one owner-local WSL validation of the exact held candidate, covering 19 admission and 53 backend tests using existing verified dependencies and a fresh isolated smoke environment, with a 100-minute maximum batch limit. I also approve one dedicated public GitHub receipt issue and one sanitised success receipt through the authenticated Windows GitHub CLI. Preserve all licensing, security, acceptance and recovery requirements. No recompilation, new dependency acquisition, promotion or replay. Maintain R0.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "391d662c48824553877097dfded8b6a30841c1ed",
+    "anchor": "3-december-2026--owner-approves-final-wsl-validation-and-receipt-publication"
+  },
+  "review": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_REVIEW_2026-12-03.json",
+    "blob_sha": "24b6f1ca793f2c73bfdabf58a633a4437fe9f957"
+  },
+  "issue_receipt": {
+    "path": "docs/WSL_V21_LINUX_ISSUE_RESULT_2026-12-03.json",
+    "blob_sha": "23e44d07db08437c98855ecdb1d513957390a7b5"
+  },
+  "candidate": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "scope": "One owner-invoked nonroot Ubuntu-24.04 WSL2 validation using the retained app and fresh minimal smoke venv from seven already reviewed local wheel bodies plus pinned pip. Exact detached candidate c3878a1 and harness da35086a, their trees, original 19 admission and 53 backend selectors, fresh separate generated-fixture homes, original native loader, wheel/notice/lock/resolver/inventory/runtime, receipt and policy predicates. No source tree modification; source snapshot from exact local Git objects, refuse missing objects (optional exact Git object sync only if separately within owner grant). No rebuild, repair, new dependency acquisition, owner data, sudo, hosted/native product/model/installer or promotion. 6000s batch, 180s collection/300s execution per group, 64MiB command cap, 12/8GiB floor, one attempt, preserve all journals. One dedicated public receipt issue and single strict PASS summary comment via existing Windows gh identity; no raw output, private paths, archives, credentials or source disclosure; no credential transfer to WSL. Lookup-only on uncertain POST; no replay of validation. R0.",
+  "expected": [
+    19,
+    53
+  ],
+  "target": {
+    "number": 17,
+    "id": 6764119549
+  },
+  "limits": {
+    "attempts": 1,
+    "batch_seconds": 6000,
+    "collection_seconds": 180,
+    "execution_seconds": 300,
+    "log_bytes": 67108864,
+    "initial_disk_gib": 12,
+    "operating_disk_gib": 8,
+    "new_dependency_downloads": 0,
+    "hosted_jobs": 0
+  },
+  "recovery": "No replay. Preserve all prior and new journals. Stop on preflight mismatch; no local source-object acquisition or execution until exact objects exist. Publish only a verified PASS summary via separate exact binding."
+}

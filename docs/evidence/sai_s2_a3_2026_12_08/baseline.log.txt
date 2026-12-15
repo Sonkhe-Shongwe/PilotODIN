@@ -1,0 +1,38 @@
+test_05_interrupt_during_fork_return (__main__.Checks.test_05_interrupt_during_fork_return) ... FAIL
+test_06_interrupt_during_reap_return (__main__.Checks.test_06_interrupt_during_reap_return) ... FAIL
+
+======================================================================
+FAIL: test_05_interrupt_during_fork_return (__main__.Checks.test_05_interrupt_during_fork_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/sai-a3-20261208/test_admission.py", line 63, in test_05_interrupt_during_fork_return
+    def test_05_interrupt_during_fork_return(self): self.exercise('fork')
+                                                    ~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/sai-a3-20261208/test_admission.py", line 58, in exercise
+    self.assertNotIn('kill',calls);self.assertEqual(calls,['fork','wait'])
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['fork'] != ['fork', 'wait']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'wait'
+
+- ['fork']
++ ['fork', 'wait']
+
+======================================================================
+FAIL: test_06_interrupt_during_reap_return (__main__.Checks.test_06_interrupt_during_reap_return)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/sai-a3-20261208/test_admission.py", line 64, in test_06_interrupt_during_reap_return
+    def test_06_interrupt_during_reap_return(self): self.exercise('reap')
+                                                    ~~~~~~~~~~~~~^^^^^^^^
+  File "/tmp/sai-a3-20261208/test_admission.py", line 57, in exercise
+    self.assertTrue(result['child_settled']);self.assertTrue(result['scratch_removed'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)

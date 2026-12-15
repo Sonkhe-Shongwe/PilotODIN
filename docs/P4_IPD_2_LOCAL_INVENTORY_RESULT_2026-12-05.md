@@ -1,0 +1,20 @@
+# IPD-2 | Local prerequisite inventory terminal result
+
+5 December 2026. Owner-returned receipt for P4-IPD-2-LOCAL-INVENTORY-20261205, issued HEAD f51902dd42a2970d3905fa1a9a88b21167d0a3cd, state blob 68834e2255b074a4f59ca48e747c4f61e017c7d7. Integrated product 2ffb55d74973ba49357744a3fab4c84053622deb, tree f1c55d2b0213e0cf3811d3ff6a2f247748c112b1. [One-use binding](./P4_IPD_2_LOCAL_INVENTORY_BINDING_2026-12-05.md) and exact authority verified; all three active references matched.
+
+## Owner-reported receipt (verbatim)
+
+```text
+OPERATION=P4-IPD-2-LOCAL-INVENTORY-20261205
+HEAD=f51902dd42a2970d3905fa1a9a88b21167d0a3cd
+{"operation":"IPD2_LOCAL_READ_ONLY_INVENTORY","status":"PREREQUISITES_MISSING_OR_REFUSED","node":{"bytes":93882184,"sha256":"ba93f9a70bd86fce3ebbb39ec758501458453467aa92a34a0a3602d1e3fc2b9c"},"packages":{"matched":27,"missing":[],"mismatched":["node_modules/@playwright/test","node_modules/playwright","node_modules/playwright-core"],"refused":[]},"python":{"status":"PRESENT_NOT_ADMITTED","bytes":257024,"sha256":"e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff"},"browsers":{"PROGRAM_FILES_CHROME":{"status":"PRESENT_NOT_ADMITTED","bytes":4264600,"sha256":"b0e30c8a3b531dee8f5688da8dac56c8d3beef311d45ad4f304830f47dfc6ce7"},"PROGRAM_FILES_EDGE":{"status":"MISSING"},"PROGRAM_FILES_X86_CHROME":{"status":"MISSING"},"PROGRAM_FILES_X86_EDGE":{"status":"PRESENT_NOT_ADMITTED","bytes":5316976,"sha256":"7b8f341751a1b3ccf73858cf5a5813616976b849748ea3ac6fc796cd93516c0f"}},"network":false,"process_launch":false,"files_written":false,"acceptance_credit":0}
+EXIT_CODE=0
+```
+
+## Reconciliation and smallest next action
+
+Inventory completed with exit 0 and negative readiness status; no product execution. Exact Node pin matched. Of 30 applicable Windows package metadata entries, 27 matched, 3 mismatched, zero missing/refused. Retained Python and Chrome/Edge executable candidates observed with hashes, not admitted. No evidence of full installed bytes, browser runtime/rights/sandbox, Python package closure, or actual installed mismatched version numbers. Program Files x86 location does not prove browser architecture. No network, child launch or file writes by inventory reported; prior wrapper Git sync and temporary receipt bookkeeping are distinct. Owner-reported evidence, not independent local filesystem access. Consume/disarm one-use inventory; no replay.
+
+Exact pinned lock 5ee5736f9672e117c981b97446376cfb907d27c6: three related packages, all version 1.65.1, declared Apache-2.0, Node >=20. @playwright/test depends on exact playwright, playwright depends on exact playwright-core. The only observed version mismatches are this chain. Do not alter the repository lock, overwrite existing node_modules or install all dependencies. Recommended next: explicit owner authorisation for bounded consolidated local preparation of an isolated test-only copy using the retained 27 matching packages only after integrity admission, and exactly three lock-pinned Playwright archives (prefer already cached verified copies; no new acquisition unless distinctly approved). Review source, exact archive integrity/size/rights and safe extraction/copy, browser executable and dependency closure, Python environment, disarmed local fixture and typed graphical test before any actual run. If missing archive or required admission fails, stop and report; no broad npm install, lock relaxation, browser download, CI, owner data or automatic retry. Full browser execution requires separate binding and permission. No additional paid resources requested; no billing verification. No claim that all required inputs already exist or that fixing the three versions alone qualifies execution.
+
+IPD-2 0/3 complete; IPD-1 3/3; official P4 14/20; source 15/17; all six gates open; 87 detached refs and unknown owner-local work preserved. Installer frozen; P5 unauthorised. No production or test source modifications in reconciliation.

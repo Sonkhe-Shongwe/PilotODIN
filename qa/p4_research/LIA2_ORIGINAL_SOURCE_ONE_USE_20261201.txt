@@ -1,0 +1,5 @@
+P4-LIA2-ORIGINAL-SOURCE-SYNTHETIC-ONCE-20261201
+source=8c4f9b5ed8b62c6869db6f28cc3514c92b3fafef
+tree=ba40fbf1c7259090ca2867f42b5d46f23a26e5df
+attempt=1
+source-only; one job; ubuntu-24.04; five minutes; no retries; no acquisition/native execution

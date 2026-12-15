@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203",
+  "status": "RECONCILED_OWNER_REPORTED_ZERO_BENCHMARK_PREFLIGHT_STOP_DISARM",
+  "issued_head": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+  "stop": {
+    "path": "docs/P4_O1_PREFLIGHT_STOP_2026-12-03.json",
+    "blob_sha": "7cf85aff864cbe41ced81481c69b46ca91ea86c0"
+  },
+  "owner_diagnostic": {
+    "windows": {
+      "platform": "Windows",
+      "head": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+      "status_entries": 0,
+      "reservation_exists": false
+    },
+    "wsl": {
+      "autocrlf_true": {
+        "categories": {},
+        "count": 0
+      },
+      "benchmark_reservation_exists": false,
+      "combined": {
+        "categories": {},
+        "count": 0
+      },
+      "filemode_false": {
+        "categories": {
+          " M": 2001
+        },
+        "count": 2001
+      },
+      "head": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+      "launch_reservation_exists": false,
+      "normal_git": {
+        "categories": {
+          " M": 2001
+        },
+        "count": 2001
+      },
+      "platform": "WSL",
+      "restricted_git": {
+        "categories": {
+          " M": 2001
+        },
+        "count": 2001
+      }
+    },
+    "exit_code": 0
+  },
+  "evidence_scope": "Owner-provided bounded terminal output; no direct independent machine attestation.",
+  "cause": "WSL Git line-ending normalization mismatch for Windows checkout: core.autocrlf=true clears all 2001 unstaged worktree modifications, filemode=false clears none. No actual dirty status under demonstrated Windows/WSL normalization. Secondary PREFLIGHT_BINDING caused by STOP payload lacking candidate/head.",
+  "custody": "Both HEADs match issued head; all three reservation paths absent. In conjunction with original STOP and exact gate/launcher ordering, zero benchmark investigations or exact-source fetch reached; no local reservation cleanup or config change.",
+  "disposition": "Original one-use invocation retired and disarmed; not a live grant. No repeat/replacement authorized. Original executable blobs preserved at exact issued commit.",
+  "proposed_correction": "Subject to fresh explicit owner approval: apply command-scoped core.autocrlf=true only to checkout cleanliness status; no global config changes, retain filemode checks, raw canonical Git blob/tree checks and fail closed on genuine dirty entries. Handle STOP before success-field binding, preserve primary sanitized reason. Review full replacement gate and launcher, including source-view Git context and syntax before any fresh invocation.",
+  "historic_activation": {
+    "commit": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+    "activation": {
+      "path": "docs/P4_O1_EXECUTION_ACTIVATION_2026-12-03.json",
+      "blob_sha": "5bbba3ad7cef14e59a81a815a73a2f1e478d2437"
+    },
+    "controller": {
+      "path": "tools/o1_active_controller.py",
+      "blob_sha": "c533cfa5a3fce31b8f439cdb5763af378707ebeb"
+    },
+    "gate": {
+      "path": "tools/o1_local_gate.py",
+      "blob_sha": "8b77ecf19fa95ae79d131f309944c73a7001571d"
+    },
+    "launcher": {
+      "path": "tools/o1_run_once.ps1",
+      "blob_sha": "a23b3c02955ce56ef873cd49d9399a8aa2068b69"
+    }
+  },
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      0,
+      5
+    ]
+  },
+  "restrictions": "No dependency acquisition, reinstall, CI, replay, owner-data mutation, product promotion or phase advancement; preserve licensing and R0."
+}

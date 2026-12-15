@@ -1,0 +1,732 @@
+{
+  "schema": 1,
+  "status": "CUMULATIVE_PUBLISHER_INTEGRITY_AND_RETAINED_GRAPH_COMPATIBILITY_NOT_INSTALLABLE",
+  "product_sha": "88d5f01c278aac7267b8e5b4e8b918787c7c9cbe",
+  "manifest_blob": "bcc0053a7d443669c5e0a8acf40343255dcf78b9",
+  "graph_projection": {
+    "path": "docs/PILOTODIN_P4_RL513_PRODUCTION_GRAPH_PROPOSED_2026-12-09.json",
+    "blob_sha": "7beb2fbf382e0143bbf19f5d4fcff6f7bf840757"
+  },
+  "historical_graph": {
+    "path": "qa/c5_wheel_metadata/production_graph_receipt_45705552265.json",
+    "blob_sha": "70cdac979b732aadfad0c51d7e159a60840cc1ef"
+  },
+  "reportlab_metadata": {
+    "path": "docs/PILOTODIN_P4_RL513_METADATA_CORRECTION_RESULT_48399558995.md",
+    "blob_sha": "cb5fad35cc52cd800daf2f395298e6d0c6f630ec"
+  },
+  "checks": {
+    "publisher_receipts": 42,
+    "graph_identity_matches": 42,
+    "historical_metadata_matches": 41,
+    "reportlab_metadata_match": true,
+    "roots": 12,
+    "active_edges": 48,
+    "retained_unchanged_edges": 46,
+    "reportlab_active_edges": 2,
+    "reachable": 43,
+    "python_declared": 41,
+    "python_unknown": [
+      "altgraph",
+      "pytz"
+    ],
+    "version_constraints": 60,
+    "publisher_bytes": 80685861,
+    "members": 9622,
+    "directories": 411
+  },
+  "pillow": {
+    "version": "13.1.0.dev0",
+    "metadata_sha256": "39c1985646ac957d3f16f14c8c4e44244b7450378b3c51e5b43c935506bac174",
+    "status": "PROVISIONAL_PRIOR_INSPECTED_METADATA_CURRENT_BODY_REQUIRED"
+  },
+  "rows": [
+    {
+      "name": "altgraph",
+      "version": "0.17.5",
+      "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+      "bytes": 21228,
+      "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+      "metadata_sha256": "dc60641dba229a3aef09f764f562c38d908b930c92615af2e626af31d6ff19b5",
+      "inspector_schema": 2,
+      "members": 13,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "bytes": 5286,
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "metadata_sha256": "7b36072110a2525e9689d3acf2d2e88876cfe231a44512ceb584ca06267c0276",
+      "inspector_schema": 2,
+      "members": 8,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "metadata_sha256": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+      "inspector_schema": 2,
+      "members": 7,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "metadata_sha256": "b184ac9cd097e2bb7f90d42799346cc91c276095d000d95d7f7ddd407d0c887e",
+      "inspector_schema": 2,
+      "members": 53,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "filename": "charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl",
+      "bytes": 212879,
+      "sha256": "cd5422fd4f8a7859846c9289e310dd95c0d1890c31819667942753e510f88f69",
+      "metadata_sha256": "9e9b0a56383dbb8f94d19b096d1971b6c50b8019c12dcbcd89069f34bcc799d5",
+      "inspector_schema": 2,
+      "members": 21,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "metadata_sha256": "63d23e734a4c63191d956c85a399291729141377c9af847dcd2b4b450e0b81cc",
+      "inspector_schema": 2,
+      "members": 22,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+      "bytes": 22399,
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "metadata_sha256": "29419274b4938274ce7d4f3f8fc392aa7033a0be25bfbf185e846e797c5c8c9e",
+      "inspector_schema": 2,
+      "members": 7,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+      "bytes": 18059,
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "metadata_sha256": "0e97d7ea909ed0fbe03d88bc8b6f58677cee1b07bd3353ce361cd2405915204e",
+      "inspector_schema": 2,
+      "members": 10,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "filename": "fastapi-0.165.0-py3-none-any.whl",
+      "bytes": 159475,
+      "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+      "metadata_sha256": "db3959068d80abd178a31cc99ce9398d38abad7960d95458b7dde2c82b37cb9d",
+      "inspector_schema": 2,
+      "members": 69,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "metadata_sha256": "28f326098ac09fcba79b8f180f96087c841fe2456215cb7b872a9c7d5cd19d64",
+      "inspector_schema": 2,
+      "members": 17,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "httptools",
+      "version": "0.9.0",
+      "filename": "httptools-0.9.0-cp311-cp311-win_amd64.whl",
+      "bytes": 92421,
+      "sha256": "c4fa57d3c31889722f64bfa785545a5e603a893b6f29ac1a41bfa830abeaefd5",
+      "metadata_sha256": "623cd71bd31f5a87a9aa677a49ae85785c60ee456ee76d5493ac867ad1a3f97e",
+      "inspector_schema": 2,
+      "members": 22,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "bytes": 69583,
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "metadata_sha256": "dbd8c14c1e4ca1e0c9824a6dbc7cbbf78884f38eb52d91148cd3025f671e4b85",
+      "inspector_schema": 2,
+      "members": 16,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "filename": "joblib-1.6.0-py3-none-any.whl",
+      "bytes": 306115,
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+      "metadata_sha256": "c5fd6509906c5795fd6724d97bc1709d1f266b78aff92c0156d6cf5ad7c045e3",
+      "inspector_schema": 2,
+      "members": 141,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "narwhals",
+      "version": "2.29.0",
+      "filename": "narwhals-2.29.0-py3-none-any.whl",
+      "bytes": 501718,
+      "sha256": "1c69b3dc30240f6e848c5a673cafc86affa44184ecce721e25b7194663ad10dc",
+      "metadata_sha256": "10f6c4c5a017640f6c8406f5833adea64a4929f93fd737e877ca6c08f5f851c2",
+      "inspector_schema": 2,
+      "members": 175,
+      "directory_entries": 18,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "numpy",
+      "version": "2.4.6",
+      "filename": "numpy-2.4.6-cp311-cp311-win_amd64.whl",
+      "bytes": 12608406,
+      "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+      "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+      "inspector_schema": 2,
+      "members": 1061,
+      "directory_entries": 123,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+      "bytes": 250910,
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "metadata_sha256": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96",
+      "inspector_schema": 2,
+      "members": 195,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "filename": "opentelemetry_api-1.45.2-py3-none-any.whl",
+      "bytes": 60335,
+      "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+      "metadata_sha256": "aa93f63be0d6d1f662966e67b22a77c0d9966752e3a32ad87c1347f595cea7cb",
+      "inspector_schema": 2,
+      "members": 47,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+      "inspector_schema": 2,
+      "members": 29,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pandas",
+      "version": "2.3.3",
+      "filename": "pandas-2.3.3-cp311-cp311-win_amd64.whl",
+      "bytes": 11348702,
+      "sha256": "f086f6fe114e19d92014a1966f43a3e62285109afe874f067f5abbdcbb10e59c",
+      "metadata_sha256": "243674e606b51e70e5858596c7bfc9b58875d531d56577927c0a9944693f6c2f",
+      "inspector_schema": 2,
+      "members": 1559,
+      "directory_entries": 155,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pefile",
+      "version": "2024.8.26",
+      "filename": "pefile-2024.8.26-py3-none-any.whl",
+      "bytes": 74766,
+      "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+      "metadata_sha256": "8ad83a5f8659e8da6eeaabf2dafa0eebb8c05832a3def16a5db4dd0d52e72474",
+      "inspector_schema": 2,
+      "members": 11,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "bytes": 494865,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "metadata_sha256": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+      "inspector_schema": 2,
+      "members": 112,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp311-cp311-win_amd64.whl",
+      "bytes": 2271411,
+      "sha256": "d4ebf349b1b60049e80df5d9ea6725b1b7e434a7d006474b0f664fa72a6b3c75",
+      "metadata_sha256": "c8f389fc4f222a4eafa68f1c82b9c21cf522a80a26dc6bb4d49f05632a3f9abe",
+      "inspector_schema": 2,
+      "members": 11,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+      "bytes": 1454907,
+      "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+      "metadata_sha256": "2991d3dcd53fe9966b8c16586322a7f9bbc564dd4752c190bd4fe8d6747f7046",
+      "inspector_schema": 2,
+      "members": 571,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.9",
+      "filename": "pyinstaller_hooks_contrib-2026.9-py3-none-any.whl",
+      "bytes": 462931,
+      "sha256": "fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3",
+      "metadata_sha256": "1820f1a8a554ce1b6ae528c7fe502f4676c844eb1151f7f040adc8010052b0ba",
+      "inspector_schema": 2,
+      "members": 721,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+      "bytes": 92853,
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+      "metadata_sha256": "39adffb0c736bb6b6839f89fd158bb9b9ad54a3a795e0ea2ea53e79e1f821907",
+      "inspector_schema": 2,
+      "members": 26,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+      "bytes": 23266,
+      "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+      "metadata_sha256": "87cfee6042412d48df1100ea7822684988c3f2b79de7a250f4717f4df3026d6f",
+      "inspector_schema": 2,
+      "members": 15,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "filename": "python_multipart-0.0.34-py3-none-any.whl",
+      "bytes": 32585,
+      "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+      "metadata_sha256": "7ae5098b90f36f21872617324c84a25d7d8b44426810d0e3edcd16bea35bff31",
+      "inspector_schema": 2,
+      "members": 13,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "filename": "pytz-2026.6-py2.py3-none-any.whl",
+      "bytes": 506321,
+      "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+      "metadata_sha256": "25de974e5d389a44fdedb89074f9ce19de3c7ab685b682e9a945d1ab36fc60a5",
+      "inspector_schema": 2,
+      "members": 616,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pywin32-ctypes",
+      "version": "0.2.3",
+      "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+      "bytes": 30756,
+      "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+      "metadata_sha256": "1e3767d3faff4d5b9c347160883831098d1f25acf4306b02c9acdcc6bfb5883b",
+      "inspector_schema": 2,
+      "members": 39,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "filename": "pyyaml-6.0.4-cp311-cp311-win_amd64.whl",
+      "bytes": 161819,
+      "sha256": "0db75f402e99c25239003a499c214a61947b4ef5312af34711d4c63e5c179318",
+      "metadata_sha256": "585dbe99cc34d718ad3bf7ac539e8f5624b427d4f2e69a2a3943fdee53881aa5",
+      "inspector_schema": 2,
+      "members": 24,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "reportlab",
+      "version": "5.1.3",
+      "filename": "reportlab-5.1.3-py3-none-any.whl",
+      "bytes": 2017595,
+      "sha256": "1e2f6879aa1c62c329620f2658204a2bf48dd4203d03d2b221b43aa466deb372",
+      "metadata_sha256": "e26078475a19437ca0783bb3cefa8542b593a9c7b67d88a92e7d6acfebdaf5ff",
+      "inspector_schema": 2,
+      "members": 212,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "filename": "scikit_learn-1.9.1-cp311-cp311-win_amd64.whl",
+      "bytes": 8329877,
+      "sha256": "220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412",
+      "metadata_sha256": "32e503c710a61e4e04be4edb450f9f8141233ac6af3f3db59a877667538fa4ec",
+      "inspector_schema": 2,
+      "members": 1077,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "scipy",
+      "version": "1.17.1",
+      "filename": "scipy-1.17.1-cp311-cp311-win_amd64.whl",
+      "bytes": 36607512,
+      "sha256": "d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff",
+      "metadata_sha256": "3a61ac02d145c9ca53f53d3f6f58d09017727a317731d0af02909730d4403e32",
+      "inspector_schema": 3,
+      "members": 1532,
+      "directory_entries": 115,
+      "run_id": 48513532305,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_TWO_WHEEL_PATH_FIX_RESULT_48513532305.md",
+        "blob_sha": "36e7486ead3c5fb06e97039e70196366342c811b"
+      },
+      "exact_member_paths": [
+        "scipy/io/tests/data/Transparent Busy.ani"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+      "inspector_schema": 4,
+      "members": 348,
+      "directory_entries": 0,
+      "run_id": 48516038948,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_SETUPTOOLS_DISTINFO_RESULT_48516038948.md",
+        "blob_sha": "8005a8b5d1e3f84dfaeead7e7ac19529d70df689"
+      },
+      "exact_member_paths": [
+        "setuptools/_vendor/jaraco/text/Lorem ipsum.txt",
+        "setuptools/launcher manifest.xml",
+        "setuptools/script (dev).tmpl"
+      ],
+      "nested_count": 82,
+      "inventory_sha256": "b386fae0dea4771448ca380b7b7f6e05fc017aea8c0c44c722d0453bb56823f2"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "filename": "starlette-1.10.0-py3-none-any.whl",
+      "bytes": 80571,
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "metadata_sha256": "82f72dde2c5c3c55d45d9461adce5e30973481f7f3e10b59e497bbc5b8abf598",
+      "inspector_schema": 2,
+      "members": 41,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+      "bytes": 32091,
+      "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+      "metadata_sha256": "029ce653dcfe225efdebe95d40c6539948bb7048d15de74bb8d9899c88a3de4f",
+      "inspector_schema": 2,
+      "members": 5,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "metadata_sha256": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+      "inspector_schema": 2,
+      "members": 5,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "bytes": 14874,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "metadata_sha256": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec",
+      "inspector_schema": 2,
+      "members": 9,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+      "bytes": 348210,
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+      "metadata_sha256": "8173da8700dd125e60c9caf7663d02ee3318851ee60d387b2b080f23a74a86a8",
+      "inspector_schema": 2,
+      "members": 633,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "filename": "uvicorn-0.54.0-py3-none-any.whl",
+      "bytes": 87427,
+      "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+      "metadata_sha256": "9399e5ddda3d26e842d6fb5420c38b0857aac568d53badbdc224b3a21339efa8",
+      "inspector_schema": 2,
+      "members": 51,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "filename": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+      "bytes": 290643,
+      "sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+      "metadata_sha256": "3b30e7c9377f43cb59b408185ae7707ec55d5b746395bdaa32a45819ea49d78b",
+      "inspector_schema": 2,
+      "members": 16,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "filename": "websockets-17.4-cp311-cp311-win_amd64.whl",
+      "bytes": 219556,
+      "sha256": "e4beaef2f4796558e738e15ca0b8802e35f419a9fa374a978e41706f43c48b26",
+      "metadata_sha256": "0f4dbbb04b659eb336bddd7ca16901e19f9252011c1f9fe03d3002b39cf8d653",
+      "inspector_schema": 2,
+      "members": 62,
+      "directory_entries": 0,
+      "run_id": 48508116660,
+      "receipt": {
+        "path": "docs/PILOTODIN_P4_PUBLISHER_PREFLIGHT_V2_RESULT_48508116660.md",
+        "blob_sha": "37afa9cdeaf1b8493b80aa0a3b87310658f88b45"
+      }
+    }
+  ],
+  "limitations": [
+    "No fresh resolver evaluation of all inactive markers; 46 unchanged historical active edges retained and two ReportLab active declarations checked.",
+    "All 60 root/edge version constraints and 41 declared Python constraints checked using bounded numeric/dev comparator on exact retained strings.",
+    "No current wheel custody, Pillow output, installation, licensing or production admission."
+  ]
+}

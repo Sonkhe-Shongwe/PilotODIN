@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-QUALITY-20261130",
+  "state": "PREPARED",
+  "starting_head": "abe1e94b73586d408cf5808b6199fbbf3324c081",
+  "starting_tree": "777f8d273aba4f85e384c4397e99a25ef943a6a1",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+    "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
+  },
+  "prior_terminal_receipt": {
+    "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
+    "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+  },
+  "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+  "qa": {
+    "commit": "c7715858834d6aceb9f492660b6c868961f4759c",
+    "tree": "851435fcb47f68b749830023c6c998bee75a1bd0",
+    "parent": "70a95abc6978ee508a110c6b25b0c5f95ba79674",
+    "script_blob": "706c198171c0754e4e0f36eefc54bd0f5b851cee",
+    "diagnostics_blob": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+    "tests_blob": "db3c645f14f7131f1e5dfecf7e8c9841ad529034",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+    "scorer_blob": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+    "archive_blob": "59442eebd4721e00719d3eb392fc5420bccae873",
+    "fixture_blob": "ff99e74592bbfc24869928b558e7bf8a862d107c"
+  },
+  "scope": {
+    "runner": "windows-2025-vs2026",
+    "jobs": 1,
+    "timeout_minutes": 30,
+    "body_bytes": 248083830,
+    "metadata_bytes": 1048576,
+    "https_requests": 20,
+    "zip_expanded_bytes": 268435456,
+    "zip_members": 256,
+    "scratch_bytes": 1073741824,
+    "receipt_bytes": 65536,
+    "retries": 0,
+    "paid_resources": 0,
+    "production_acceptance": "NOT_EVALUATED"
+  },
+  "rights_review": {
+    "upstream_release_run": 46405673011,
+    "upstream_cpu_job": 141886853689,
+    "release_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "root_mit": "e7dca554bcb802f98408383a864404e3aa4eacca",
+    "openmp_license": "9907566382922012bef0c339f7b2b757c0f43e92",
+    "boringssl_build": "dfe94882d49b2d06d6cb53219963a8c0d7cbcf4c",
+    "boringssl_version": "0.20261105.0",
+    "boringssl_license": "37a5b7439bf6d245179326da069fa561e20067ef",
+    "disposition": "Source terms support private evaluation subject to actual pinned model declaration/notice and runtime OpenMP notice/import checks. Installed host CRT only, no redistribution; exact production rights not admitted. No actual binary or model bytes verified yet."
+  },
+  "activation": {
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "commit_message": "ci(p4): run quality-corrected DEV-AI-01 once [P4-DEV-AI-01-QUALITY-20261130]",
+    "guard": "Exact branch, repository public, before write-ahead commit, after/head commit message and attempt 1; no forced/created/deleted push; one exact path. Full YAML validation before publication.",
+    "checkout_action": "11bd71901bbe5b1630ceea73d27597364c9af683",
+    "qa_commit": "c7715858834d6aceb9f492660b6c868961f4759c"
+  },
+  "review": {
+    "previous_workflow_removed": true,
+    "prior_exact_path_trigger_review": true,
+    "other_workflows_unchanged_since_prior_activation": true,
+    "queued": 0,
+    "in_progress": 0,
+    "waiting": 0,
+    "requested": 0,
+    "repo_public": true,
+    "source_tests": "Original 18 plus five targeted tests and AST parse; before acquisition in same job",
+    "actual_native_quality": "NOT_EXECUTED"
+  },
+  "expected": "One fresh DEV-AI-01 exact Granite synthetic quality/cleanup correction evaluation; no scoring, model/runtime, network, cost or production acceptance change; reconcile/disarm; no retries.",
+  "recovery": "Inspect actual head, runs/jobs/log receipt and pending before any action; never replay, disarm exact activation with expected HEAD; preserve failed stages.",
+  "decisions": {
+    "response_contract": "No unverified prompt/template changes. Diagnose actual responses using unchanged evaluation, including structured mismatch and bounded safe preview.",
+    "finalisation": "No proven underlying Windows lock cause. Explicit disposal, positive absence and error classification; no suppressed errors.",
+    "completion": "Require both existing scoring gates and observed scratch removal plus worker shutdown."
+  },
+  "credit": 0
+}

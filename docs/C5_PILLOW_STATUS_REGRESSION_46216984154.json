@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "run_id": 46216984154,
+  "job_id": 141203204047,
+  "activation": "4146576d6d615717414f80c2100ff43b22754cd4",
+  "attempt": 1,
+  "source": "7cd0ed7a07dfb95a30db8e3b030f3cd4f51dc021",
+  "source_tree": "71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
+  "status": "PASS_GENERATED_RESPONSE_CONTRACT",
+  "methods_passed": 4,
+  "pillow_valid_fixtures": 5,
+  "pillow_malformed_fixtures": 13,
+  "prior_direct_valid_fixtures": 3,
+  "prior_direct_refusal_fixtures": 9,
+  "application_gets": 0,
+  "installations": 0,
+  "log_markers": [
+    "2026-11-29T02:41:50.0694648Z C5_CHECKOUT_TREE=71dbd6bffb0f27bb7cf3a25c028a2076773a6b64",
+    "2026-11-29T02:41:58.7588345Z test_exact_lf_and_crlf (qa.c5_managed_dev.test_functional_driver.PillowCurlResponseTest.test_exact_lf_and_crlf) ... ok",
+    "2026-11-29T02:41:58.7591739Z test_malformed_framing_refused (qa.c5_managed_dev.test_functional_driver.PillowCurlResponseTest.test_malformed_framing_refused) ... ok",
+    "2026-11-29T02:41:58.7593591Z test_multiline_publisher_headers (qa.c5_managed_dev.test_functional_driver.DirectCurlResponseTest.test_multiline_publisher_headers) ... ok",
+    "2026-11-29T02:41:58.7644307Z test_response_refusals (qa.c5_managed_dev.test_functional_driver.DirectCurlResponseTest.test_response_refusals) ... ok",
+    "2026-11-29T02:41:58.7646491Z Ran 4 tests in 0.006s",
+    "2026-11-29T02:41:58.7646859Z OK"
+  ],
+  "scope": "Generated response framing only; real Pillow publisher status remains unknown; no functional acceptance."
+}

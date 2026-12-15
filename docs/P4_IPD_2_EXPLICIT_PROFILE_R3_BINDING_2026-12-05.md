@@ -1,0 +1,16 @@
+# IPD-2 | Explicit synthetic profile R3 execution binding
+
+5 December 2026. Operation P4-IPD-2-LOCAL-GRAPHICAL-R3-20261205. Starting HEAD ce0feac48615e7b3ff1aac7f48f1a18df81ead3f, state 179025133c4e78a3af2ecf1156217e5f1a4bce58; exact product 2ffb55d74973ba49357744a3fab4c84053622deb, tree f1c55d2b0213e0cf3811d3ff6a2f247748c112b1. [Authority](./PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#5-december-2026--owner-authorises-consolidated-ipd-2-r3-explicit-profile) blob 8ba2546bd20c0c55657b040eb5eb3ce7bfd50a6d. Prior [R2 diagnostic](./P4_IPD_2_R2_CHROME_PROFILE_DIAGNOSTIC_2026-12-05.md) retained. One attempt; no retry.
+
+## Exact assets
+
+- `qa/ipd2/local_graphical_r3_execute.py` 420bc82b3812e2da243e73ad512492e9b8c93f51
+- `qa/ipd2/r3_local_owned_fixture.py` 4ec8732ab1adb1ad573c22ea028e2c3ab8f25657
+- `qa/ipd2/ipd2-r3-local.spec.mjs.txt` 90591c3e22cdf5818fe06f616c9977ebdd7a6433
+- `qa/ipd2/playwright.ipd2-r3-local.config.mjs.txt` 92149e1a979f19685d59446ac62c4ef1e16396ca
+
+R3 derives from pinned R2 supervisor/fixture/spec/config. Fresh private TEMP/PilotODIN-IPD-2-Graphical-R3-20261205 and explicitly created empty profile directory within it, validated regular directory and exact path. Use playwright.chromium.launchPersistentContext(profile, options), same admitted browser, sandbox=true, private environment, loopback proxy, one context, one page, no duplicated user-data-dir argument. Check chrome://version profile path parent and realpath against dedicated directory, then navigate blank before original same-origin route and application test. Close request and persistent context in finally. Original assertion body byte-identical after excluding added fixed stage markers. Same four writes, independent medians, missingness, saved report, download bytes, reopen and backend settlement. Fixed browser launch, connection, profile, step and context-close markers plus classified error identities from private log; no raw log copied. Static JS bodies syntax parsed with imports/exports removed; actual Node check, Python AST, dependency/runtime admission and browser compatibility remain owner-local. No claim persistent context will solve underlying Chrome refusal. No additional acquisition or fallback. If same refusal, stop. Original browser profile not intentionally accessed; Chrome internal OS behaviour not independently established. Explicit synthetic profile and sandbox do not prove adversarial containment or OS isolation.
+
+## Invocation
+
+Administrator PowerShell, exact repository/branch/clean worktree, reviewed fast-forward to exact issued HEAD, verify four Git and working asset blobs and pinned retained interpreter, parse both Python files, check prior restricted child and R2 process command lines (read-only, no termination), refuse fresh attempt already exists and original pre-R2 graphical attempt. Preserve all earlier directories. Invoke supervisor once using -I -B -S -u --one-local-journey <issued HEAD>. Bounded receipt includes stage/admission/browser/profile/step/context markers, terminal JSON and exit status. Existing service and process settlement criteria preserved; no official P4 credit on scoped success. IPD-2 1/3, IPD-1 3/3, P4 14/20, source 15/17, 87 detached refs, P5 held, installer frozen. R0 additional resources requested; billing not audited.

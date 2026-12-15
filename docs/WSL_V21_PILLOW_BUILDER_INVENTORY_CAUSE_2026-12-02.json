@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-BUILDER-INVENTORY-CAUSE-20261202",
+  "parent": "45c6d07a3e6938dfb5e580dfcf1c82203c17ea06",
+  "status": "CAUSE_CONFIRMED_CORRECTION_PREPARED_HELD",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_FAILURE_RECOVERY",
+  "result": {
+    "operation": "BUILDER_INVENTORY_FAILURE_RECOVERY",
+    "error": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\nRuntimeError: metadata identity\n",
+    "exit": {
+      "exit": null,
+      "failure": "COMMAND_FAILED"
+    },
+    "packages": [
+      {
+        "name": "auditwheel",
+        "version": "6.8.1",
+        "metadata_sha256": "0fffa14395f46174f89bb3be1d1823b6ff9f46d02f6181e920447d5eb9ad6ad5",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "packaging",
+        "version": "26.4",
+        "metadata_sha256": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "patchelf",
+        "version": "0.17.2.4",
+        "metadata_sha256": "aa3669331c8f0eb42dd0cee1f53fc5503bebbcc65f92e9d9ba930d7455c2472f",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "pip",
+        "version": "26.3",
+        "metadata_sha256": "ad63a8564cd158c8de9e6a912e92776b4abc56cfa2d8286ef4c35bfb9cb9e439",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "pybind11",
+        "version": "3.1.0",
+        "metadata_sha256": "b00ce3708f23fe41c44be8cd46545c9a16c91d9a3e1c51a4047ac683cebe060c",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "pyelftools",
+        "version": "0.33",
+        "metadata_sha256": "dbbb739509c795b8b7e700057880a88365218bb1c7216b198a22c97c8aedce62",
+        "broad_metadata_candidates": 1,
+        "root_metadata_candidates": 1
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+        "broad_metadata_candidates": 13,
+        "root_metadata_candidates": 1
+      }
+    ],
+    "pillow_build_started": false
+  },
+  "cause": "Confirmed broad RECORD metadata predicate counts setuptools primary plus 12 vendored metadata entries (13 versus one root). All seven reported primary hashes and versions match pinned builder constants. Original successful builder root-only anchored predicate restored for both retained builder and future app inventories. No Pillow compile started.",
+  "source": {
+    "path": "tools/wsl_pillow_wheel_continuation.py",
+    "blob_sha": "7ad9fb49b93b05a193d9c64c597641166748a40b"
+  },
+  "verification": {
+    "synthetic_path_checks": [
+      5,
+      5
+    ],
+    "cases": [
+      "13 broad matches reproduced",
+      "one anchored root accepted",
+      "nested-only rejected",
+      "duplicate roots detected",
+      "escaping/nested paths excluded"
+    ],
+    "limitation": "Executed standalone synthetic predicate checks in assistant container; exact full continuation source and retained-builder verification not executed or syntax-tested. Seven primary metadata identities owner reported, not full installed payload integrity. No claim of builder integrity until reuse gate passes."
+  },
+  "continuation": {
+    "scope": "One new nonroot private continuation using existing seven-package builder and verified archive bodies; preserve failed scratch/logs, create separate new journal and private source/projection copy, recheck retained builder root metadata, RECORD and publisher payload before use; no builder reinstall, no native rebuild, no acquisition. Original wheel/lock/admission/runtime checks unchanged. No macro execution/distribution, owner data, system changes or acceptance substitution. Requires separate explicit owner approval and exact activation receipt; source HELD=True and original activation binding deliberately mismatches continuation OP. No replay.",
+    "limits": "3240s batch, serial compilation, existing disk/log caps; no independent sandbox. Retained builder RECORD verification is not independent proof for generated launchers/bytecode, and strict publisher payload comparison may refuse legitimate installer transformations. No automatic fallback to reinstall."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

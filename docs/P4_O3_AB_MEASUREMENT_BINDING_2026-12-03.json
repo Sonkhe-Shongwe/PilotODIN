@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-AB-20261203",
+  "preparation_operation": "P4-O3-AB-PREPARATION-20261203",
+  "status": "HELD_O3_AB_PREPARED_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "cf2a91ca4d10b4522a25738b8918278120aa1ae5",
+    "anchor": "3-december-2026--owner-authorises-bounded-o3-matched-ab-preparation"
+  },
+  "preparation_head": "be0a7dd37262f31efc1a1995b03a59ed7bcdf025",
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "validation_receipt": {
+    "path": "docs/P4_O3_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "ebd7074f673cb3c0699461127e859556d0357e71"
+  },
+  "o2_prior_binding": {
+    "path": "docs/P4_O2_AB_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "cca8642ef98eb56358ed40ae39110f265b1c2ce0"
+  },
+  "o2_result": {
+    "path": "docs/P4_O2_AB_EXECUTION_RESULT_2026-12-03.json",
+    "blob_sha": "bf562b988cc0ed71671888c2386f58d457f2fbe1"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "candidate_tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "candidate_files": 2018,
+  "worker": {
+    "path": "tools/o3_ab_held_worker.py",
+    "blob_sha": "d56211ce5813ce34e5e6abfdc7dad87c22389c68"
+  },
+  "fallback_worker": {
+    "path": "tools/o3_ab_held_fallback.py",
+    "blob_sha": "0e728987dbe5ea1158252e7da216f19cfc7f95e0"
+  },
+  "controller": {
+    "path": "tools/o3_ab_held_controller.py",
+    "blob_sha": "00d785cf4bec74069fd5cd939587eb1be02a374d"
+  },
+  "original_worker": {
+    "commit": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+    "path": "qa/o1_measurement/held_o1_baseline.py",
+    "blob_sha": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad"
+  },
+  "original_custody": {
+    "commit": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+    "path": "qa/o1_measurement/held_o1_controller.py",
+    "blob_sha": "dda697938c506bedcba8781eb869110f6370837d"
+  },
+  "prior_harness": {
+    "worker": {
+      "path": "tools/o2_ab_held_worker.py",
+      "blob_sha": "fa476cb920ec1a61a431e458fc27b90c87a0c487"
+    },
+    "fallback_worker": {
+      "path": "tools/o2_ab_held_fallback.py",
+      "blob_sha": "43e5fdcea0d654e5a4f0bcf09bdee47ed23b1bde"
+    },
+    "controller": {
+      "path": "tools/o2_ab_held_controller.py",
+      "blob_sha": "da35e260e291d44ea3902d2e20e144ed9c27935b"
+    }
+  },
+  "attempt": 1,
+  "max_runs": 216,
+  "max_seconds": 2700,
+  "fallback_calls": 36,
+  "workload": {
+    "arms": {
+      "A": "Original exact integrated source cfdeb69, without O2",
+      "B": "Exact correctness-validated O3 detached source cc7cd54, without O2"
+    },
+    "rows": [
+      1000,
+      10000,
+      100000
+    ],
+    "profiles": [
+      {
+        "columns": 8,
+        "groups": 2
+      },
+      {
+        "columns": 50,
+        "groups": 24
+      }
+    ],
+    "objectives": [
+      "missingness_association",
+      "group_comparison",
+      "denominator_comparison"
+    ],
+    "seed": 20261203,
+    "seed_formula": "20261203 + rows*100 + width",
+    "warmups_per_cell": 1,
+    "measured_per_cell": 5,
+    "investigation_seconds": 60,
+    "join_seconds": 65,
+    "per_arm": {
+      "measured": 90,
+      "warmups": 18,
+      "total": 108
+    },
+    "total": {
+      "measured": 180,
+      "warmups": 36,
+      "investigations": 216
+    },
+    "profile_processes": 12,
+    "paired_cells": 18,
+    "pair_schedule": [
+      {
+        "rows": 1000,
+        "width": 8,
+        "order": "AB"
+      },
+      {
+        "rows": 1000,
+        "width": 50,
+        "order": "BA"
+      },
+      {
+        "rows": 10000,
+        "width": 50,
+        "order": "AB"
+      },
+      {
+        "rows": 10000,
+        "width": 8,
+        "order": "BA"
+      },
+      {
+        "rows": 100000,
+        "width": 8,
+        "order": "AB"
+      },
+      {
+        "rows": 100000,
+        "width": 50,
+        "order": "BA"
+      }
+    ],
+    "fairness": "Fresh sequential child processes, same worker, interpreter, single-thread env, fresh private HOME/PILOTODIN_HOME/tmp, same exact fixture bytes, independent original O1 oracle. Adjacent paired profiles; alternate first arm 3/3, reverse width traversal in middle size to avoid perfect width/order confounding. One order per profile, no OS cache flush or machine setting changes; residual order/thermal/background effects, five repeats per cell, no tail SLA. Close optional RAM-heavy apps consistently and leave machine conditions unchanged for batch. Historical O1 not the new comparison denominator. Actual guest memory observed; record per-arm available minima and review drift before disposition."
+  },
+  "fallback": {
+    "scope": "Unchanged preflight-only controls; quoted comma, CRLF, CP1252, same generated 10000x50 bytes per variant. Both arms retain original import preflight; 36 calls retained to check collateral regression and noise under same limits. No O2 import changes or new functionality; no broad parser qualification.",
+    "variants": [
+      "quoted",
+      "crlf",
+      "cp1252"
+    ],
+    "counts": {
+      "measured": 30,
+      "warmups": 6,
+      "calls": 36
+    }
+  },
+  "measurements": {
+    "investigations": "Unchanged O1 fixture/oracle, HTTP investigation from start to join/reap, all independent evidence and journal checks, version zero original file hash, idle DATA lease, no training/provider transport. Per-arm fact digest must match (scoped receipt IDs independently checked within arm, not expected identical across different project IDs), same call counts and zero replay-copy counts. Per-run monotonic ns, sampled RSS at 20ms, separate cumulative ru_maxrss, available headroom, inclusive timing/call counters, per-cell median/max and sample peaks; not additive phase timing. Private per-run and per-profile receipts retained.",
+    "fallback": "Median/max of five measured preflight durations, hashes and unchanged field-limit; separate comparison.",
+    "output": "Complete private digest-bound JSON, 18 paired aggregate rows plus three fallback rows and receipt digests, bounded sanitized projection to be reviewed before execution; no raw data/private logs/paths. Verify complete/group/profile hashes and metrics parity locally before reporting."
+  },
+  "proposed_decision_rules": {
+    "status": "PROPOSED_FOR_EXACT_EXECUTION_APPROVAL_NOT_EXISTING_OFFICIAL_ACCEPTANCE",
+    "mandatory": "All 216 investigations, 36 fallback controls, exact source/admission/preservation, independent scalar facts/evidence, matched fixtures, counters and all receipts; no refusal, missing stage, zero/invalid target timing or uncertain custody. No automatic qualification if incomplete or inconclusive.",
+    "primary": {
+      "metric": "registry_ns",
+      "aggregation": "geometric_mean_of_two_B_over_A_median_ratios",
+      "cells": [
+        {
+          "rows": 100000,
+          "width": 8,
+          "groups": 2,
+          "objective": "missingness_association"
+        },
+        {
+          "rows": 100000,
+          "width": 50,
+          "groups": 24,
+          "objective": "missingness_association"
+        }
+      ],
+      "max_geometric_mean_ratio": 0.85,
+      "each_target_registry_median_ratio_max": 1,
+      "each_target_end_to_end_median_ratio_max": 1,
+      "rationale": "O3 changes only grouped missingness; O1 registry share was 12.6% at 100k x 8 and 4.8% at 100k x 50 for missingness association. A 15% reduction in registry time is a meaningful prospective targeted screening target; demanding a 15% total speedup from this scope is not justified. Registry timing is inclusive of all investigation registry calls, not an isolated _group_stats microbenchmark. End-to-end median must not worsen on either target. Report all six missingness cells and measured maxima, no causal single-function attribution."
+    },
+    "latency": {
+      "all_18_median_ratio_max": 1.1,
+      "report_measured_maxima": true,
+      "tail_policy": "Material tail regression or load/order/headroom anomaly requires review, potentially inconclusive, not an SLA or silent pass."
+    },
+    "fallback": {
+      "relative_allowance": 0.1,
+      "absolute_allowance_ns": 2000000,
+      "rule": "Each B median <= A median + max(0.10*A median, 2ms). Same 3 unchanged preflight variants retained as negative controls, report maxima."
+    },
+    "memory": {
+      "relative_allowance": 0.1,
+      "absolute_allowance_bytes": 5242880,
+      "rule": "Each paired cell sampled peak RSS and cumulative profile RSS separately, B <= A + max(0.10*A, 5 MiB); shared cumulative profile value is not three independent samples. Preserve counter discrepancies and review actual available guest memory."
+    },
+    "resource_floors": "Unchanged 2 GiB guest headroom, original DATA gate per investigation/preflight, 12 GiB initial/8 GiB remaining disk, 2700s controller cap. No relaxed bound.",
+    "disposition": "Qualification scoped O3 only if all prospective gates pass with credible matched evidence. Otherwise hold/defer/reject or separately authorised targeted review. No automatic replay, threshold change, promotion, O2 reconsideration, O4/O5 closure or phase advance. Original 30% latency/20% RSS aspirations remain separate. Historical O2 screens and failure disposition unchanged."
+  },
+  "environment": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID1000",
+    "runtime": "CPython3.11.18 retained app venv, 49 locked packages plus pip",
+    "app_receipt": {
+      "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json",
+      "blob_sha": "762e3ab864c9631fef6899851dadcb8869c7c571"
+    },
+    "retained_wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+    "r1_helpers": {
+      "path": "tools/wsl_persistent_linux_validation_r1.py",
+      "blob_sha": "e17a3586c4dea609eaa04d3745035cd4de4f749a"
+    },
+    "custody": "Exact O1 custody function, pinned disarmed R1 helpers only. Exact Git tree/archive snapshots of both arms, only validated two-path source delta. Retained app, native graph/cache/projection, wheel/notice/lock/archive, resolver, inventory, pip check, native/Pillow before and after; stage.lock exclusive and original journals untouched.",
+    "bounds": "12 GiB initial and 8 GiB remaining disk; >=2 GiB actual guest headroom before child stages and original DATA floor per investigation/preflight; 64 MiB child logs, 2700s maximum controller batch incl custody, 60s investigation and join65; reviewed outer watchdog and exact gate required before execution. No automatic replay. May stop under deadline, no guarantee complete.",
+    "licensing": "Historical macro rights unresolved; private retained compiled use only, no redistribution.",
+    "dependencies": 0
+  },
+  "activation": {
+    "held": true,
+    "constants": {
+      "HELD": true,
+      "ACTIVATION": null
+    },
+    "command": "NOT_ISSUED",
+    "required": "Separate exact owner execution approval of held binding, 216 investigations, 36 fallback controls, proposed targeted rules, 2700-second cap. Fresh active-controller projection only, revised O3 gate and launcher (not old O2/O3 validation executables), independent group/receipt/metric checks and exact prospective screening arithmetic. Fresh syntax, canonical private source view, exact HEAD and blob pins, source trees and no source retrieval without separate authority; original resource and custody checks, write-once reservations, outer soft 2640s/hard 2700s with uncertain custody preserved on forced stop. No automatic execution, retrieval, CI or replay.",
+    "reserved_paths": {
+      "windows": "PilotODIN-DevBridge-v2/o3-ab-invocation-20261203",
+      "wsl_launch": "PilotODIN-DevBridge-v2/o3-ab-launch-20261203",
+      "wsl_batch": "PilotODIN-DevBridge-v2/o3-ab-20261203"
+    }
+  },
+  "static_review": {
+    "candidate_unchanged": true,
+    "exact_two_path_delta": true,
+    "baseline_files": 2017,
+    "candidate_files": 2018,
+    "workflows_unchanged": 146,
+    "recursive_trees_not_truncated": true,
+    "source_delta": {
+      "modified": {
+        "path": "backend/verified_answers.py",
+        "baseline_blob": "273bc8fbe6971c9fbb51389dfdc62c6543b2fa79",
+        "candidate_blob": "2370dc544354e55a2e1898d6665bdd86989a7bdd"
+      },
+      "added": {
+        "path": "tests/test_p4_o3_grouped_missingness_parity.py",
+        "candidate_blob": "84ec2a0875288238fbc126f2d113e2f83431b19a"
+      }
+    },
+    "original_fixture_oracle_and_timed_run_body_unchanged": true,
+    "worker_scope_projection_only": true,
+    "fallback_scope_projection_and_comment_only": true,
+    "custody_function_unchanged": true,
+    "controller_aggregation_unchanged": true,
+    "held_controller": true,
+    "limitations": "Static review only, no syntax compilation, test, benchmark, source retrieval, CI or owner-local admission. No direct grouped-kernel timing; registry inclusive aggregate is a proxy. Five measured repetitions per cell and one order per paired profile cannot eliminate noise/order/cache/thermal/allocator effects. Future gate must independently check exact receipts, projection and all O3 screening arithmetic, not reuse O2 wide-primary decision logic. Existing Python socket/DNS guard is not independent OS egress attestation. Raw private data stays local, historical macro rights unresolved. No physical 8 GB/release/native inference claim."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  },
+  "disposition": "Held preparation only. No benchmark execution, activation, promotion, replay or new credit; R0."
+}

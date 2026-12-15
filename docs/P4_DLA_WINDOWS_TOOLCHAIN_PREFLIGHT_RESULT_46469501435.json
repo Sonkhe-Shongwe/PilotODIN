@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-20261130",
+  "state": "RECONCILED",
+  "outcome": "FAILED_PARTIAL_OBSERVATION_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "e7a45faa03d3e6932559552386f3b09812b2b36d",
+    "anchor": "30-november-2026--owner-authorises-one-use-windows-toolchain-preflight"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "2d64315d1a20fa0ee0457ea9a2924d5a4376bbea"
+  },
+  "draft": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+    "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
+  },
+  "activation": {
+    "commit": "d43c9bc375fe43aaf84e355577fc551fcbce4cd5",
+    "tree": "145e023456d395594560a3cd5bd4d2ecf2d44759",
+    "workflow_path": ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml",
+    "workflow_blob": "e394f5ca48fbb6e59b9db02f6539eb8389a75a5e",
+    "attempt": 1
+  },
+  "provider": {
+    "run_id": 46469501435,
+    "job_id": 142027213653,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "job_status": "completed",
+    "job_conclusion": "failure",
+    "runner_label": "windows-2025-vs2026",
+    "started_at": "2026-11-30T17:06:23Z",
+    "completed_at": "2026-11-30T17:06:27Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "Fixed-path tool identity observations only",
+        "number": 2,
+        "conclusion": "failure"
+      },
+      {
+        "name": "Complete job",
+        "number": 3,
+        "conclusion": "success"
+      }
+    ],
+    "artifact_count": 0,
+    "head_associated_run_count": 1
+  },
+  "observed_receipt": {
+    "schema": 1,
+    "scope": "DLA_WINDOWS_TOOLCHAIN_OBSERVATION_ONLY",
+    "status": "BLOCKED",
+    "run_id": "46469501435",
+    "run_attempt": "1",
+    "head": "d43c9bc375fe43aaf84e355577fc551fcbce4cd5",
+    "image_os": "win25-vs2026",
+    "image_version": "20261123.321.1",
+    "sdk": "10.0.26100.0",
+    "msvc": "14.52.37025",
+    "rights": "NOT_ADMITTED",
+    "full_dependency_closure": "NOT_EVALUATED",
+    "offline_build_enforcement": "NOT_EVALUATED",
+    "runtime_acceptance": "NOT_EVALUATED",
+    "failure_stage": "clangxx",
+    "rows": [
+      {
+        "id": "msvc_version_marker",
+        "relative": "VC\\Auxiliary\\Build\\Microsoft.VCToolsVersion.default.txt",
+        "bytes": 11,
+        "sha256": "ffd7b8b8e9100069d8c64df4984d8c6fef2087958dd4b91b7cc71d8468e46e8f",
+        "pe_file_version": null
+      },
+      {
+        "id": "clang",
+        "relative": "bin\\clang.exe",
+        "bytes": 101879296,
+        "sha256": "57e32b1ea2456f12f97bf802453171bbff12d56b2c486b4eca0c75343c0cda2c",
+        "pe_file_version": "20.1.8.0"
+      }
+    ],
+    "total_bytes": 101879307
+  },
+  "qualification": {
+    "observations_completed": 2,
+    "observations_expected": 23,
+    "failure_stage": "clangxx",
+    "cause": "UNKNOWN: bounded script deliberately omits exception details; do not infer missing file or licensing issue from stage alone.",
+    "provider_exit": "Provider log reports exit code 1; draft failure branch specifies exit 2. Preserve discrepancy without inferring cause.",
+    "actual_toolchain_admitted": false,
+    "full_dependency_closure": "NOT_EVALUATED",
+    "offline_enforcement": "NOT_EVALUATED",
+    "runtime_acceptance": "NOT_EVALUATED",
+    "new_acceptance_credit": 0,
+    "new_source_credit": 0
+  },
+  "scope": {
+    "one_job_observed": true,
+    "retries": 0,
+    "artifact_uploads": 0,
+    "script_acquisition_install_compile_or_runtime_launch": "No such operation in unchanged reviewed observation step; no independent whole-host network or process audit",
+    "additional_expenditure": "R0 target: public standard hosted Windows runner, no paid storage/resources requested; no independent billing statement"
+  },
+  "disarm": {
+    "action": "Delete exact activation workflow in same non-force expected-HEAD terminal checkpoint.",
+    "prior_workflows_unchanged": 137,
+    "replay_authorised": false
+  },
+  "next": "Stop. No retry or build. Resolve the exact clangxx observation failure only through separately authorised, narrowly bounded work; tool rights, dependency closure and offline enforcement remain open. Package D and P4 acceptance unchanged."
+}

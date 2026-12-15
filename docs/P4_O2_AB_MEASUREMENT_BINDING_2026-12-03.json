@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-AB-20261203",
+  "preparation_operation": "P4-O2-AB-PREPARATION-20261203",
+  "status": "HELD_O2_AB_PREPARED_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "5d584288be0724bc7ea2ed28b808dd3c3ebbc361",
+    "anchor": "3-december-2026--owner-approves-bounded-matched-o2-ab-preparation"
+  },
+  "preparation_head": "52af4e1ae8523fb5168d9d8e3709c3c9c2e53522",
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "validation_receipt": {
+    "path": "docs/P4_O2_VALIDATION_RESULT_2026-12-03.json",
+    "blob_sha": "f4f795328816f4db216a581b33804d2b657d8002"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "candidate_tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "candidate_files": 2018,
+  "worker": {
+    "path": "tools/o2_ab_held_worker.py",
+    "blob_sha": "fa476cb920ec1a61a431e458fc27b90c87a0c487"
+  },
+  "fallback_worker": {
+    "path": "tools/o2_ab_held_fallback.py",
+    "blob_sha": "43e5fdcea0d654e5a4f0bcf09bdee47ed23b1bde"
+  },
+  "controller": {
+    "path": "tools/o2_ab_held_controller.py",
+    "blob_sha": "da35e260e291d44ea3902d2e20e144ed9c27935b"
+  },
+  "original_worker": {
+    "commit": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+    "path": "qa/o1_measurement/held_o1_baseline.py",
+    "blob_sha": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad"
+  },
+  "original_custody": {
+    "commit": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+    "path": "qa/o1_measurement/held_o1_controller.py",
+    "blob_sha": "dda697938c506bedcba8781eb869110f6370837d"
+  },
+  "attempt": 1,
+  "max_runs": 216,
+  "max_seconds": 2700,
+  "fallback_calls": 36,
+  "workload": {
+    "arms": {
+      "A": "original exact promoted source",
+      "B": "correctness-validated O2 exact detached source"
+    },
+    "rows": [
+      1000,
+      10000,
+      100000
+    ],
+    "profiles": [
+      {
+        "columns": 8,
+        "groups": 2
+      },
+      {
+        "columns": 50,
+        "groups": 24
+      }
+    ],
+    "objectives": [
+      "missingness_association",
+      "group_comparison",
+      "denominator_comparison"
+    ],
+    "seed": 20261203,
+    "seed_formula": "20261203 + rows*100 + width",
+    "warmups_per_cell": 1,
+    "measured_per_cell": 5,
+    "investigation_seconds": 60,
+    "join_seconds": 65,
+    "per_arm": {
+      "measured": 90,
+      "warmups": 18,
+      "total": 108
+    },
+    "total": {
+      "measured": 180,
+      "warmups": 36,
+      "investigations": 216
+    },
+    "profile_processes": 12,
+    "paired_cells": 18,
+    "pair_schedule": [
+      {
+        "rows": 1000,
+        "width": 8,
+        "order": "AB"
+      },
+      {
+        "rows": 1000,
+        "width": 50,
+        "order": "BA"
+      },
+      {
+        "rows": 10000,
+        "width": 50,
+        "order": "AB"
+      },
+      {
+        "rows": 10000,
+        "width": 8,
+        "order": "BA"
+      },
+      {
+        "rows": 100000,
+        "width": 8,
+        "order": "AB"
+      },
+      {
+        "rows": 100000,
+        "width": 50,
+        "order": "BA"
+      }
+    ],
+    "fairness": "Fresh sequential child processes, same worker, interpreter, single-thread env, fresh private HOME/PILOTODIN_HOME/tmp, same exact fixture bytes, independent original O1 oracle. Adjacent paired profiles; alternate first arm 3/3, reverse width traversal in middle size to avoid perfect width/order confounding. One order per profile, no OS cache flush or machine setting changes; residual order/thermal/background effects, five repeats per cell, no tail SLA. Close optional RAM-heavy apps consistently and leave machine conditions unchanged for batch. Historical O1 not the new comparison denominator. Actual guest memory observed; record per-arm available minima and review drift before disposition."
+  },
+  "fallback": {
+    "scope": "Preflight-only public preflight_dataset on same generated 10000x50 bytes per variant, not extra investigations. Quoted comma, CRLF, CP1252 (accented text), each necessarily ineligible for plain-byte fast path. Separate child for each arm, B then A, 1 warmup+5 measured per variant per arm, 36 calls, 30 measured and 6 warmups, 120s child cap. All calls accepted, source bytes unchanged and csv.field_size_limit unchanged, variant/hash/size parity. IP/DNS refused in child. No claim of full fallback end-to-end performance or exhaustive non-ASCII/quoted inputs.",
+    "variants": [
+      "quoted",
+      "crlf",
+      "cp1252"
+    ],
+    "counts": {
+      "measured": 30,
+      "warmups": 6,
+      "calls": 36
+    }
+  },
+  "measurements": {
+    "investigations": "Unchanged O1 fixture/oracle, HTTP investigation from start to join/reap, all independent evidence and journal checks, version zero original file hash, idle DATA lease, no training/provider transport. Per-arm fact digest must match (scoped receipt IDs independently checked within arm, not expected identical across different project IDs), same call counts and zero replay-copy counts. Per-run monotonic ns, sampled RSS at 20ms, separate cumulative ru_maxrss, available headroom, inclusive timing/call counters, per-cell median/max and sample peaks; not additive phase timing. Private per-run and per-profile receipts retained.",
+    "fallback": "Median/max of five measured preflight durations, hashes and unchanged field-limit; separate comparison.",
+    "output": "Complete private digest-bound JSON, 18 paired aggregate rows plus three fallback rows and receipt digests, bounded sanitized projection to be reviewed before execution; no raw data/private logs/paths. Verify complete/group/profile hashes and metrics parity locally before reporting."
+  },
+  "proposed_decision_rules": {
+    "status": "PROPOSED_FOR_EXACT_EXECUTION_APPROVAL_NOT_EXISTING_OFFICIAL_ACCEPTANCE",
+    "mandatory": "Full 216 investigations and 36 fallback calls, all source/admission/preservation/independent fact and evidence parity, no refusal or missing receipt. No automatic acceptance if incomplete or uncertain.",
+    "primary": "Three 100000x50 cells: geometric mean of B/A median latency ratios <=0.85 (at least 15% reduction) and each B median <= A median. All 18 B medians <=1.10*A median; report largest measured maxima separately and investigate material tail deterioration rather than claiming SLA.",
+    "fallback": "Each B median <= A median + max(0.10*A median, 2ms); report all maxima, no broad fallback claim.",
+    "memory": "For each paired cell sampled peak and cumulative profile RSS separately, B <= A + max(0.10*A, 5 MiB). Preserve counter discrepancies rather than reconcile artificially. Material headroom/thermal/load or timing anomalies render interpretation inconclusive. 30% latency/20% RSS aspirations remain separate, report actual achievement, not mandatory new official thresholds.",
+    "disposition": "Qualify scoped O2 performance only if evidence and proposed gates hold. Otherwise preserve outcome and recommend hold/defer/reject or separate targeted review; no automatic replay, threshold relaxation, promotion, O3/O4 or O5 closure. Further owner decision required. These thresholds are proposed engineering screening rules, not a statistical guarantee."
+  },
+  "environment": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID1000",
+    "runtime": "CPython3.11.18 retained app venv, 49 locked packages plus pip",
+    "app_receipt": {
+      "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json",
+      "blob_sha": "762e3ab864c9631fef6899851dadcb8869c7c571"
+    },
+    "retained_wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+    "r1_helpers": {
+      "path": "tools/wsl_persistent_linux_validation_r1.py",
+      "blob_sha": "e17a3586c4dea609eaa04d3745035cd4de4f749a"
+    },
+    "custody": "Exact O1 custody function, pinned disarmed R1 helpers only. Exact Git tree/archive snapshots of both arms, only validated two-path source delta. Retained app, native graph/cache/projection, wheel/notice/lock/archive, resolver, inventory, pip check, native/Pillow before and after; stage.lock exclusive and original journals untouched.",
+    "bounds": "12 GiB initial and 8 GiB remaining disk; >=2 GiB actual guest headroom before child stages and original DATA floor per investigation/preflight; 64 MiB child logs, 2700s maximum controller batch incl custody, 60s investigation and join65; reviewed outer watchdog and exact gate required before execution. No automatic replay. May stop under deadline, no guarantee complete.",
+    "licensing": "Historical macro rights unresolved; private retained compiled use only, no redistribution.",
+    "dependencies": 0
+  },
+  "activation": {
+    "held": true,
+    "constants": {
+      "HELD": true,
+      "ACTIVATION": null
+    },
+    "command": "NOT_ISSUED",
+    "required": "Separate exact execution approval for 216 investigations and 36 fallback preflights, proposed decision rules and 45-minute controller cap. Review exact activation-only projection, canonical source view (all pinned controller/worker/fallback/binding/policy/helpers), fresh syntax and WSL admission, clean branch/HEAD and temporary core.autocrlf=true status only, exact source-only missing commit retrieval if separately authorised, write-once new reservations, outer soft/hard timeout, bounded complete digest and projection. No old launcher replay or automatic CI.",
+    "reserved_paths": {
+      "windows": "PilotODIN-DevBridge-v2/o2-ab-invocation-20261203",
+      "wsl_launch": "PilotODIN-DevBridge-v2/o2-ab-launch-20261203",
+      "wsl_batch": "PilotODIN-DevBridge-v2/o2-ab-20261203"
+    }
+  },
+  "static_review": {
+    "candidate_unchanged": true,
+    "exact_two_path_delta": true,
+    "workflows_unchanged": 146,
+    "original_fixture_oracle_and_timed_run_body_unchanged": true,
+    "worker_scope_projection_only": true,
+    "held_controller": true,
+    "custody_function_unchanged": true,
+    "discarded_unpublished_drafts": [
+      "1189c404626407c399820e30d44c4506d116e6db",
+      "50446b5aec194f1e6a6eaaa4735ca86a8ff38b96"
+    ],
+    "draft_reason": "First ordering draft perfectly tied first arm to width; corrected middle-size width traversal. Added explicit fallback IP/DNS guard. These earlier blobs not eligible for execution.",
+    "limitations": "Static inspection only; no compiler, test, benchmark or owner-local admission. Exact final source pins, launcher and gate require final review; timing and fallback behavior unmeasured. No new acceptance, promotion, CI, dependencies, product edits, phase advancement."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  },
+  "disposition": "Prepared held A/B source only; R0 target; no execution authority."
+}

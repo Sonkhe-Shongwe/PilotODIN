@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "operation": "P4-O3-VALIDATION-20261203",
+  "status": "O3_SCOPED_CORRECTNESS_VALIDATION_ACCEPTED_OWNER_REPORTED",
+  "issued_head": "2d0930df70195cb952511f39f7e1766d2d8b9739",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "d2f949c727f5a00a9cdc8b10269dcd54beeb00be",
+    "anchor": "3-december-2026--owner-approves-one-exact-o3-correctness-validation"
+  },
+  "binding": {
+    "path": "docs/P4_O3_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "b8f08ebabfcb370dd5c53e28ba437ff85568cb11"
+  },
+  "activation": {
+    "path": "docs/P4_O3_VALIDATION_ACTIVATION_2026-12-03.json",
+    "blob_sha": "58e093f9c46b046f7307eaaa93c2ad9aab6f7d27"
+  },
+  "review": {
+    "path": "docs/P4_O3_VALIDATION_EXECUTION_REVIEW_2026-12-03.json",
+    "blob_sha": "2ffa3f85c982d2b76dbea62b19e39efa86dd4b47"
+  },
+  "selector": {
+    "path": "docs/P4_O3_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "886397d664b4f90a30e737d357d73ea5bb5386f1"
+  },
+  "worker": {
+    "path": "tools/o3_held_validation_worker.py",
+    "blob_sha": "aa9a8d6ff8bb7d33dd4995bbc542c2206ecc9184"
+  },
+  "held_controller": {
+    "path": "tools/o3_held_validation_controller.py",
+    "blob_sha": "14dd007809f44a73944d0da3098e5a8968a7f5c0"
+  },
+  "issued_sources": {
+    "active_controller": {
+      "path": "tools/o3_active_validation_controller.py",
+      "blob_sha": "193077c865f5c15bfcad602ffad86ad15cb7c7e4"
+    },
+    "gate": {
+      "path": "tools/o3_local_gate.py",
+      "blob_sha": "8b662778df22f3727f7c7888d042af961d0997bd"
+    },
+    "launcher": {
+      "path": "tools/o3_run_once.ps1",
+      "blob_sha": "bf66108b4d0205a464b7e5fa8383d518ce122e56"
+    }
+  },
+  "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+  "tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "evidence_origin": "Owner-pasted bounded terminal output in current conversation, parsed and reconstructed in exact sorted compact projection; private machine files not retrieved.",
+  "owner_terminal_events": [
+    {
+      "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+      "head": "2d0930df70195cb952511f39f7e1766d2d8b9739",
+      "operation": "P4-O3-VALIDATION-20261203",
+      "missing": [
+        "cc7cd542cfbcf78a0754349ed97047cd3b76f84d"
+      ],
+      "status": "MISSING_SOURCE",
+      "syntax": "ACTIVE_ONLY"
+    },
+    "PREFLIGHT_EXIT_CODE=2",
+    "O3_WINDOWS_INVOCATION_RESERVED",
+    "EXACT_SOURCE_FETCH_START",
+    "EXACT_SOURCE_FETCH_EXIT_CODE=0",
+    {
+      "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+      "head": "2d0930df70195cb952511f39f7e1766d2d8b9739",
+      "operation": "P4-O3-VALIDATION-20261203",
+      "missing": [],
+      "status": "PREFLIGHT_PASS",
+      "syntax": "PASS"
+    },
+    "PREFLIGHT_EXIT_CODE=0",
+    "O3_VALIDATION_START",
+    {
+      "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+      "head": "2d0930df70195cb952511f39f7e1766d2d8b9739",
+      "operation": "P4-O3-VALIDATION-20261203",
+      "status": "INVOCATION_RESERVED"
+    },
+    {
+      "exit_code": 0,
+      "operation": "P4-O3-VALIDATION-20261203",
+      "status": "CONTROLLER_EXIT"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_listing",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_listing",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_archive",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "candidate_archive",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_listing",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_listing",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_archive",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "baseline_archive",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_inventory_before",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_inventory_before",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_native_before",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_native_before",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "pillow_runtime",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "pillow_runtime",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "grouped_missingness_parity_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "grouped_missingness_parity_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "verified_analytics_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "verified_analytics_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "persistent_analytics_collection",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "persistent_analytics_collection",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "grouped_missingness_parity_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "grouped_missingness_parity_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "verified_analytics_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "verified_analytics_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "persistent_analytics_execution",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "persistent_analytics_execution",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_inventory_after",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_inventory_after",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_native_after",
+      "status": "START"
+    },
+    {
+      "operation": "P4-O3-VALIDATION-20261203",
+      "stage": "app_native_after",
+      "status": "PASS"
+    },
+    {
+      "benchmark_runs": 0,
+      "candidate": "cc7cd542cfbcf78a0754349ed97047cd3b76f84d",
+      "groups": {
+        "grouped_missingness_parity": {
+          "collection_sha256": "d4210daf8c91e329147239ba06381bae710f77cc99b05f314609b140b3407987",
+          "passed": 9,
+          "receipt_sha256": "57ecc8a964ef8377b0ca19b75b665575517c1b80bf4e702e87f0fe935ba91eed",
+          "subtests": 16
+        },
+        "persistent_analytics": {
+          "collection_sha256": "cdb1510787b912d2090db5415a39cacae2a1589fa655e6b116fd9909928eac7a",
+          "passed": 32,
+          "receipt_sha256": "a786bdad27f67b8b5d5814e8bb7d2a62044a1aac8afe840c1a055dc95324074b",
+          "subtests": 24
+        },
+        "verified_analytics": {
+          "collection_sha256": "8a5507e9e4ee1e212a8284e5dc65c372e886b380673b19741e7ca10e4e2a8ce2",
+          "passed": 6,
+          "receipt_sha256": "f6cbc9fb41ea76bce43abed998a921012237348fa22ec24cb877a20f5c2e671b",
+          "subtests": 9
+        }
+      },
+      "official_credit": 0,
+      "operation": "P4-O3-VALIDATION-20261203",
+      "optimisation_credit": 0,
+      "passed": 47,
+      "preservation": {
+        "application_inventory_sha256": "86335ac3fa746a42df43da46310b8989d7e29ed27c90906b8326b864879eeecd",
+        "lock_sha256": "ee9c947f3b65186aad95488c39ccbf82e5838b0044a333f6a31a86123dc8cdd8",
+        "native_projection_sha256": "2d46bd091436122b85ed1ea8c4d1b4e2b513eeda907a685058c16484c6709f94",
+        "native_sha256": "c76dc0f7839644bfa7c3e3107a6068df714e339c861bb7d4519907b821d427f9",
+        "wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567"
+      },
+      "preserved": true,
+      "receipt_sha256": "d4aa8a50c30cd8bcdff8dd046c8981e7019e65cc2ddee3210ea9b4afc6c92c02",
+      "source_credit": 0,
+      "status": "VALIDATION_PASS",
+      "subtests": 49,
+      "tree": "44118445b64508b34f96fba06ea65b7bc10f0bb7"
+    },
+    "O3_EXECUTION_EXIT_CODE=0",
+    "O3_VALIDATION_COMPLETE"
+  ],
+  "reviewed": {
+    "terminal_contract_matches": true,
+    "one_exact_candidate_fetch_consumed": true,
+    "fresh_retained_syntax_pass": true,
+    "controller_exit": 0,
+    "launcher_exit": 0,
+    "command_stages_passed": 18,
+    "top_level_tests": 47,
+    "subtests": 49,
+    "benchmark_runs": 0,
+    "collection_digests_recomputed": {
+      "grouped_missingness_parity": {
+        "nodes": 9,
+        "collection_sha256": "d4210daf8c91e329147239ba06381bae710f77cc99b05f314609b140b3407987",
+        "reported_match": true
+      },
+      "verified_analytics": {
+        "nodes": 6,
+        "collection_sha256": "8a5507e9e4ee1e212a8284e5dc65c372e886b380673b19741e7ca10e4e2a8ce2",
+        "reported_match": true
+      },
+      "persistent_analytics": {
+        "nodes": 32,
+        "collection_sha256": "cdb1510787b912d2090db5415a39cacae2a1589fa655e6b116fd9909928eac7a",
+        "reported_match": true
+      }
+    },
+    "complete_receipt_sha256_reconstructed": "d4aa8a50c30cd8bcdff8dd046c8981e7019e65cc2ddee3210ea9b4afc6c92c02",
+    "complete_receipt_digest_matches": true,
+    "reconstructed_projection_sha256": "78f1920b25b6ffe0a886b98b2cea897225369dcf16fa3436f36ba170514a93cd",
+    "preservation": "Owner-local gate reported exact preservation receipt and complete receipt parity; five SHA-256 witnesses present and retained wheel pin matches. Independent reconstruction verifies internal consistency only, not raw private file custody or independent machine attestation."
+  },
+  "disposition": "Consume and disarm exact invocation and optional candidate retrieval. O3 correctness qualified scoped only; performance pending. No promotion or benchmark.",
+  "next": "Request separate bounded O3 matched performance preparation decision; no execution or automatic promotion.",
+  "limitations": [
+    "Owner-reported synthetic WSL evidence; no independent remote raw-file or machine attestation. Recomputed digest from supplied projection does not independently prove private receipt bytes or per-group receipt bodies.",
+    "Controller cap and resource gates reported pass; actual elapsed time, latency and memory comparison not measured or reported. No physical 8 GB acceptance, native inference, hosted/release acceptance or O3 completion credit.",
+    "Historical macro rights unresolved; private retained compiled use only."
+  ],
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": 0
+  }
+}

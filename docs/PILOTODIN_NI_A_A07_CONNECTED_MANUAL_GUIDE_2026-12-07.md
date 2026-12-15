@@ -1,0 +1,19 @@
+# PilotODIN NI-A A07 | Connected local-only graphical witness
+
+Use only when the exact new A07 handoff admits the launch. This is not the retired M2 offline command. Keep internet and ChatGPT connected throughout. Do not alter firewall, network, browser settings, credentials, dependency inputs or other projects.
+
+## Before START
+
+Save your work; close only applications you choose and any prior PilotODIN dev consoles normally. Keep ChatGPT open. Aim for 1-1.5 GiB available memory (768 MiB minimum; no lowering). The terminal prints actual memory and margin, confirms exact source and retained dependencies, checks free ports and workspace ownership, takes a bounded read-only local preservation baseline and stages the exact CSV. Confirm only if the development workspace has no confidential data, credentials or valuable unfinished work. Do not run again after a marker/uncertain result. Open the printed local guide if useful. Type START only once after preflight; any other response stops.
+
+## One manual journey
+
+1. At http://127.0.0.1:5173 confirm ordinary Live Dev is READY and the application displays "Application local-only mode (OS isolation not verified)" in Settings/AI status. Do not run a provider test or model. Capture only synthetic policy evidence; keep internet enabled.
+2. Import the exact CSV path printed by the handoff into one new project. Do not import twice or alter any existing project. Verify 10 records, 4 fields, 2 missing DeliveryStatus cells, 0 duplicates, 95% completeness, dataset v0. Do not clean/impute.
+3. Investigate > New investigation > Guided local investigation (no language model) > Compare all-row and labelled-row rates. Label field DeliveryStatus; exact label Delivered. Objective: Deterministic: Investigate the percentage of "DeliveryStatus" = "Delivered" using both all and labelled rows. Start once, run the deterministic plan once. Expect Ready For Review, OBJECTIVE_COVERAGE_VERIFIED, four verified steps (overview; missingness 2, cause unknown; 5/10=50%; 5/8=62.5%). Capture the four evidence steps and status. No additional actions, model generation, training, or mutation.
+4. Deliver > New report, title exactly Verified NI-A A07 Local Only. Select the four verified evidence artifacts in step order. Narrative: Five of ten records are labelled Delivered (50%). Five of eight records with known delivery status are Delivered (62.5%). Two statuses are missing; their cause and actual delivery outcome cannot be determined from these records. These descriptive rates use different denominators. Save revision 1 once, preview saved HTML and export both HTML and PDF. Keep the actual files and capture the selected evidence/order and revision/preview.
+5. Close only the witness tab and the newly owned PilotODIN backend and frontend consoles normally (Ctrl+C, then close those consoles). Do not close unrelated browser tabs or kill any unknown process. Return to the same terminal. Type DONE only if all checks completed and you closed those services, otherwise STOP. The helper checks ports and writer lease, original fixture, all prior database records and workspace file digests, exact new project/run/evidence/revision identities and expected allowed record additions. No acceptance until actual evidence is reviewed.
+
+## Return only synthetic evidence
+
+Supply the final terminal JSON receipt (not launcher.log, database, other project details or raw hashes of existing projects), actual exported HTML and PDF, and screenshots of local-only status, four-step investigation and revision 1 preview. The terminal prints the receipt path. If STOP/UNKNOWN/no receipt, provide the safe reason and preserve all files; do not retry. Port/lease observations are not full descendant settlement. No physical offline, native Windows enforcement, E2 or P4 acceptance is claimed. R0, no additional dependencies, no installs. A08 failure and relaunch remain separately held.

@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "run_id": 46219917233,
+  "activation": "9bb863f701f2087cf35147cc2fd6d7a3d5eb3641",
+  "attempt": 1,
+  "source": "edcb52726464db8528eed22c87fb8832443775f1",
+  "source_tree": "cd62e54674c64d6221d99ed5860602abc46a10b8",
+  "windows_job": 141212085133,
+  "linux_job": 141212451895,
+  "windows_status": "FAILURE",
+  "linux_status": "SKIPPED",
+  "bootstrap": "PASS",
+  "pillow_http_statuses": [
+    302,
+    200
+  ],
+  "status": "STAGE_B_LEGACY_OBSERVATION_PAGE_ASSERTION_FAILURE",
+  "archive_transport_accepted": [
+    {
+      "ordinal": 1,
+      "bytes": 1950951,
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+    },
+    {
+      "ordinal": 2,
+      "bytes": 25335,
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "ordinal": 3,
+      "bytes": 7552,
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "ordinal": 4,
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "ordinal": 5,
+      "bytes": 7323162,
+      "sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96"
+    },
+    {
+      "ordinal": 6,
+      "bytes": 27082,
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "ordinal": 7,
+      "bytes": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "ordinal": 8,
+      "bytes": 4187589,
+      "sha256": "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd"
+    },
+    {
+      "ordinal": 9,
+      "bytes": 411776,
+      "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+    },
+    {
+      "ordinal": 10,
+      "bytes": 5286,
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+    },
+    {
+      "ordinal": 11,
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "ordinal": 12,
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "ordinal": 13,
+      "bytes": 127913,
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "ordinal": 14,
+      "bytes": 212879,
+      "sha256": "cd5422fd4f8a7859846c9289e310dd95c0d1890c31819667942753e510f88f69"
+    },
+    {
+      "ordinal": 15,
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "ordinal": 16,
+      "bytes": 22399,
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+    },
+    {
+      "ordinal": 17,
+      "bytes": 18059,
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+    },
+    {
+      "ordinal": 18,
+      "bytes": 159475,
+      "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b"
+    },
+    {
+      "ordinal": 19,
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "ordinal": 20,
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "ordinal": 21,
+      "bytes": 85551,
+      "sha256": "16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a"
+    },
+    {
+      "ordinal": 22,
+      "bytes": 92421,
+      "sha256": "c4fa57d3c31889722f64bfa785545a5e603a893b6f29ac1a41bfa830abeaefd5"
+    },
+    {
+      "ordinal": 23,
+      "bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "ordinal": 24,
+      "bytes": 97893,
+      "sha256": "f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5"
+    },
+    {
+      "ordinal": 25,
+      "bytes": 69583,
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+    },
+    {
+      "ordinal": 26,
+      "bytes": 306115,
+      "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+    },
+    {
+      "ordinal": 27,
+      "bytes": 501718,
+      "sha256": "1c69b3dc30240f6e848c5a673cafc86affa44184ecce721e25b7194663ad10dc"
+    },
+    {
+      "ordinal": 28,
+      "bytes": 12608406,
+      "sha256": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147"
+    },
+    {
+      "ordinal": 29,
+      "bytes": 250910,
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+    },
+    {
+      "ordinal": 30,
+      "bytes": 60335,
+      "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34"
+    },
+    {
+      "ordinal": 31,
+      "bytes": 11348702,
+      "sha256": "f086f6fe114e19d92014a1966f43a3e62285109afe874f067f5abbdcbb10e59c"
+    },
+    {
+      "ordinal": 32,
+      "bytes": 494865,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    {
+      "ordinal": 33,
+      "bytes": 2271411,
+      "sha256": "d4ebf349b1b60049e80df5d9ea6725b1b7e434a7d006474b0f664fa72a6b3c75"
+    },
+    {
+      "ordinal": 34,
+      "bytes": 92853,
+      "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
+    },
+    {
+      "ordinal": 35,
+      "bytes": 23266,
+      "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc"
+    },
+    {
+      "ordinal": 36,
+      "bytes": 32585,
+      "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+    },
+    {
+      "ordinal": 37,
+      "bytes": 506321,
+      "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+    },
+    {
+      "ordinal": 38,
+      "bytes": 161819,
+      "sha256": "0db75f402e99c25239003a499c214a61947b4ef5312af34711d4c63e5c179318"
+    },
+    {
+      "ordinal": 39,
+      "bytes": 2017267,
+      "sha256": "8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e"
+    },
+    {
+      "ordinal": 40,
+      "bytes": 8329877,
+      "sha256": "220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412"
+    },
+    {
+      "ordinal": 41,
+      "bytes": 36607512,
+      "sha256": "d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff"
+    },
+    {
+      "ordinal": 42,
+      "bytes": 80571,
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"
+    },
+    {
+      "ordinal": 43,
+      "bytes": 32091,
+      "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da"
+    },
+    {
+      "ordinal": 44,
+      "bytes": 19017,
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+    },
+    {
+      "ordinal": 45,
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "ordinal": 46,
+      "bytes": 14874,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    },
+    {
+      "ordinal": 47,
+      "bytes": 348210,
+      "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+    },
+    {
+      "ordinal": 48,
+      "bytes": 87427,
+      "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf"
+    },
+    {
+      "ordinal": 49,
+      "bytes": 290643,
+      "sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61"
+    },
+    {
+      "ordinal": 50,
+      "bytes": 219556,
+      "sha256": "e4beaef2f4796558e738e15ca0b8802e35f419a9fa374a978e41706f43c48b26"
+    }
+  ],
+  "application_gets_observed": 51,
+  "accepted_archive_bytes": 93430951,
+  "archive_reservation_conservative_bytes": 93430951,
+  "publisher_response_reserved_cap_bytes": 65536,
+  "publisher_response_actual_bytes": "UNKNOWN; cap passed",
+  "aggregate_gets": 118,
+  "aggregate_reserved_archive_bytes": 213583545,
+  "aggregate_publisher_reserved_bytes": 262144,
+  "approved_aggregate_gets": 245,
+  "approved_aggregate_body_bytes": 578130033,
+  "approved_publisher_cap_bytes": 327680,
+  "remaining_conservative_gets": 127,
+  "remaining_conservative_body_bytes": 364546488,
+  "remaining_conservative_publisher_cap_bytes": 65536,
+  "stage_a": {
+    "installation": "PASS",
+    "native": "PASS",
+    "tests": "PASS_19_OF_19",
+    "expected_nodes": [
+      "test_disarmed_gate_refuses_before_metadata_or_native_import",
+      "test_ordered_text_numbers_revision_and_raster",
+      "test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[-5-150]",
+      "test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[198-150]",
+      "test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20--5]",
+      "test_clipped_text_on_each_edge_is_not_hidden_by_bounded_extraction[20-198]",
+      "test_nonzero_page_origin_mapping_and_rotation_refusal",
+      "test_changed_omitted_forbidden_and_reordered_content_controls",
+      "test_blank_wrong_size_and_page_count_malformed_truncated_controls",
+      "test_supplementary_unicode_map_and_same_engine_pixel_identity",
+      "test_bmp_unicode_map",
+      "test_sparse_continuation_retains_nonfooter_extent_predicate",
+      "test_fully_off_page_canary_cannot_be_silently_lost",
+      "test_distinct_crop_and_user_unit_refused",
+      "test_malformed_with_eof_requires_reader_refusal",
+      "test_generated_footer_does_not_hide_sparse_or_footer_only_page[False]",
+      "test_generated_footer_does_not_hide_sparse_or_footer_only_page[True]",
+      "test_ambiguous_footer_refuses_and_unrelated_bottom_text_counts",
+      "test_missing_continuation_geometry_refuses"
+    ]
+  },
+  "stage_b": {
+    "installation": "PASS",
+    "reportlab_preuse": "PASS",
+    "native_recheck": "PASS",
+    "modules": [
+      {
+        "selector": "tests/test_a4_frozen_chart_visuals.py",
+        "execution_command": 84,
+        "passed": 9,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_a4_mixed_report_pagination.py",
+        "execution_command": 86,
+        "passed": 2,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_a4_model_evidence_reports.py",
+        "execution_command": 88,
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_a4_quality_audit_reporting.py",
+        "execution_command": 90,
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_build_e_persistent_reports.py",
+        "execution_command": 92,
+        "passed": 9,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_explore_to_report_evidence.py",
+        "execution_command": 94,
+        "passed": 6,
+        "failed": 0
+      },
+      {
+        "selector": "tests/test_p2_legacy_pdf_pagination.py",
+        "execution_command": 96,
+        "passed": 1,
+        "failed": 1
+      }
+    ],
+    "passed": 39,
+    "failed": 1,
+    "remaining": "NOT_REACHED"
+  },
+  "total_passed": 58,
+  "total_failed": 1,
+  "failed_node": "tests/test_p2_legacy_pdf_pagination.py::P2BE030LegacyPDFPagination::test_exact_synthetic_example_reduced_and_chart_values_kept_together",
+  "failed_assertion": {
+    "marker": "C5_LEGACY_FAILURE PAGINATION CALL OBSERVATION_PAGE",
+    "fixture_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
+    "line": 133,
+    "expected": "observation_pages == [2]",
+    "observed": "not [2]; exact list not logged",
+    "prior_assertions": "Three pages, nonblank, required text and chart page [2] passed before failure",
+    "cause": "UNKNOWN: exact text extraction versus actual table placement; do not infer either from marker"
+  },
+  "cleanup": "finally path present; no terminal owned-scratch receipt, not independently verified; GitHub post-job cleanup observed",
+  "log_markers": [
+    "2026-11-29T03:20:47.3580158Z C5_CHECKOUT_HEAD=edcb52726464db8528eed22c87fb8832443775f1",
+    "2026-11-29T03:20:47.3900876Z C5_CHECKOUT_TREE=cd62e54674c64d6221d99ed5860602abc46a10b8",
+    "2026-11-29T03:20:51.8304899Z C5_MANAGED_RUNNER_IMAGE 20261123.376.1",
+    "2026-11-29T03:20:57.0680052Z C5_ARCHIVE_ACCEPTED 1 1950951 sha256 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "2026-11-29T03:20:57.2228432Z C5_ARCHIVE_ACCEPTED 2 25335 sha256 4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "2026-11-29T03:20:57.2814455Z C5_ARCHIVE_ACCEPTED 3 7552 sha256 9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "2026-11-29T03:20:57.4907457Z C5_ARCHIVE_ACCEPTED 4 140049 sha256 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "2026-11-29T03:20:57.8004876Z C5_PILLOW_HTTP_STATUS 302",
+    "2026-11-29T03:20:58.0588154Z C5_PILLOW_HTTP_STATUS 200",
+    "2026-11-29T03:20:58.0648977Z C5_ARCHIVE_ACCEPTED 5 7323162 sha256 4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+    "2026-11-29T03:20:58.1309880Z C5_ARCHIVE_ACCEPTED 6 27082 sha256 7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "2026-11-29T03:20:58.1899943Z C5_ARCHIVE_ACCEPTED 7 1250147 sha256 2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "2026-11-29T03:20:58.3040565Z C5_ARCHIVE_ACCEPTED 8 4187589 sha256 74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd",
+    "2026-11-29T03:20:58.4771898Z C5_ARCHIVE_ACCEPTED 9 411776 sha256 07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "2026-11-29T03:21:05.7908498Z C5_NATIVE_STAGE PREIMPORT_PATH",
+    "2026-11-29T03:21:05.7909030Z C5_NATIVE_STAGE PREIMPORT_HASH",
+    "2026-11-29T03:21:05.7909347Z C5_NATIVE_STAGE TEST_GATE_IMPORT",
+    "2026-11-29T03:21:05.7909670Z C5_NATIVE_STAGE PACKAGE_IMPORT",
+    "2026-11-29T03:21:05.7909966Z C5_NATIVE_STAGE LOADER_MAPPING",
+    "2026-11-29T03:21:05.7910275Z C5_NATIVE_STAGE POSTIMPORT_HASH",
+    "2026-11-29T03:21:05.7913067Z C5_COMMAND 32 python.exe 0 41a32bd1a3a59fda458803533c7e0b1cf71bd7bd08105ac7ea6fbe1b89e78a1c 0fec80c290f2de35aac6f3ba66eb13345f41f8c81c434e7e635f56ebd790b2b9",
+    "2026-11-29T03:21:06.4521050Z C5_COMMAND 33 python.exe 0 88318e3b608e0ff55599719e446bcf0f5c650aa2ad800670c04c7ed5f3a4ba0d e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:07.2116564Z C5_TEST_COUNTS 34 19 passed",
+    "2026-11-29T03:21:07.2120400Z C5_COMMAND 34 python.exe 0 206be5a6ea8de02658fe3f81be7778c5310f9422d103d39b61f6b65b475132fe e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:07.4748127Z C5_ARCHIVE_ACCEPTED 10 5286 sha256 6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "2026-11-29T03:21:07.5832533Z C5_ARCHIVE_ACCEPTED 11 13427 sha256 f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "2026-11-29T03:21:07.6921300Z C5_ARCHIVE_ACCEPTED 12 134521 sha256 c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "2026-11-29T03:21:07.8513891Z C5_ARCHIVE_ACCEPTED 13 127913 sha256 7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+    "2026-11-29T03:21:08.0609089Z C5_ARCHIVE_ACCEPTED 14 212879 sha256 cd5422fd4f8a7859846c9289e310dd95c0d1890c31819667942753e510f88f69",
+    "2026-11-29T03:21:08.1201501Z C5_ARCHIVE_ACCEPTED 15 126163 sha256 8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "2026-11-29T03:21:08.1785307Z C5_ARCHIVE_ACCEPTED 16 22399 sha256 1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+    "2026-11-29T03:21:08.2868992Z C5_ARCHIVE_ACCEPTED 17 18059 sha256 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+    "2026-11-29T03:21:08.4464122Z C5_ARCHIVE_ACCEPTED 18 159475 sha256 896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+    "2026-11-29T03:21:08.5559753Z C5_ARCHIVE_ACCEPTED 19 37515 sha256 63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "2026-11-29T03:21:08.7151944Z C5_ARCHIVE_ACCEPTED 20 78784 sha256 2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+    "2026-11-29T03:21:08.8748462Z C5_ARCHIVE_ACCEPTED 21 85551 sha256 16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a",
+    "2026-11-29T03:21:09.0347178Z C5_ARCHIVE_ACCEPTED 22 92421 sha256 c4fa57d3c31889722f64bfa785545a5e603a893b6f29ac1a41bfa830abeaefd5",
+    "2026-11-29T03:21:09.1937756Z C5_ARCHIVE_ACCEPTED 23 73517 sha256 d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+    "2026-11-29T03:21:09.3527283Z C5_ARCHIVE_ACCEPTED 24 97893 sha256 f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5",
+    "2026-11-29T03:21:09.5119668Z C5_ARCHIVE_ACCEPTED 25 69583 sha256 ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+    "2026-11-29T03:21:09.6714881Z C5_ARCHIVE_ACCEPTED 26 306115 sha256 3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+    "2026-11-29T03:21:09.8823603Z C5_ARCHIVE_ACCEPTED 27 501718 sha256 1c69b3dc30240f6e848c5a673cafc86affa44184ecce721e25b7194663ad10dc",
+    "2026-11-29T03:21:10.2039497Z C5_ARCHIVE_ACCEPTED 28 12608406 sha256 1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+    "2026-11-29T03:21:10.4307686Z C5_ARCHIVE_ACCEPTED 29 250910 sha256 5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+    "2026-11-29T03:21:10.5400786Z C5_ARCHIVE_ACCEPTED 30 60335 sha256 2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+    "2026-11-29T03:21:10.7586691Z C5_ARCHIVE_ACCEPTED 31 11348702 sha256 f086f6fe114e19d92014a1966f43a3e62285109afe874f067f5abbdcbb10e59c",
+    "2026-11-29T03:21:10.8848975Z C5_ARCHIVE_ACCEPTED 32 494865 sha256 653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "2026-11-29T03:21:11.2012032Z C5_ARCHIVE_ACCEPTED 33 2271411 sha256 d4ebf349b1b60049e80df5d9ea6725b1b7e434a7d006474b0f664fa72a6b3c75",
+    "2026-11-29T03:21:11.3620692Z C5_ARCHIVE_ACCEPTED 34 92853 sha256 a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "2026-11-29T03:21:11.4202826Z C5_ARCHIVE_ACCEPTED 35 23266 sha256 42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+    "2026-11-29T03:21:11.5801933Z C5_ARCHIVE_ACCEPTED 36 32585 sha256 ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+    "2026-11-29T03:21:11.7398176Z C5_ARCHIVE_ACCEPTED 37 506321 sha256 7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+    "2026-11-29T03:21:11.9023556Z C5_ARCHIVE_ACCEPTED 38 161819 sha256 0db75f402e99c25239003a499c214a61947b4ef5312af34711d4c63e5c179318",
+    "2026-11-29T03:21:12.1132726Z C5_ARCHIVE_ACCEPTED 39 2017267 sha256 8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e",
+    "2026-11-29T03:21:12.3824208Z C5_ARCHIVE_ACCEPTED 40 8329877 sha256 220fa18152852a5ce29c49e1eaba9d44ec44631cd2e5cf65f5a40eafa5ab3412",
+    "2026-11-29T03:21:13.2880686Z C5_ARCHIVE_ACCEPTED 41 36607512 sha256 d30e57c72013c2a4fe441c2fcb8e77b14e152ad48b5464858e07e2ad9fbfceff",
+    "2026-11-29T03:21:13.4873563Z C5_ARCHIVE_ACCEPTED 42 80571 sha256 478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "2026-11-29T03:21:13.5961147Z C5_ARCHIVE_ACCEPTED 43 32091 sha256 f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+    "2026-11-29T03:21:13.7554587Z C5_ARCHIVE_ACCEPTED 44 19017 sha256 9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+    "2026-11-29T03:21:13.8133862Z C5_ARCHIVE_ACCEPTED 45 45571 sha256 481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "2026-11-29T03:21:13.8714059Z C5_ARCHIVE_ACCEPTED 46 14874 sha256 bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "2026-11-29T03:21:14.0805659Z C5_ARCHIVE_ACCEPTED 47 348210 sha256 0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "2026-11-29T03:21:14.2496600Z C5_ARCHIVE_ACCEPTED 48 87427 sha256 505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+    "2026-11-29T03:21:14.4022139Z C5_ARCHIVE_ACCEPTED 49 290643 sha256 1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+    "2026-11-29T03:21:14.6111543Z C5_ARCHIVE_ACCEPTED 50 219556 sha256 e4beaef2f4796558e738e15ca0b8802e35f419a9fa374a978e41706f43c48b26",
+    "2026-11-29T03:21:15.9061998Z C5_COMMAND 77 python.exe 0 7ee70bf69b8dfc770f293e2d9713bf57cdc2288e1d1548a3ba0255da24dea6ed e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:34.4793331Z C5_COMMAND 78 python.exe 0 0af8443ddb07f5d5035ee9e730f20bd3d2d8e7fc9864c2bfc939e1d5eb4711d7 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:34.8857459Z C5_COMMAND 79 python.exe 0 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:35.1403649Z C5_COMMAND 80 python.exe 0 e408e4912b069c322dc1e1d66a1e05fd0e987649c80c464dbe307b8c4bd25362 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:35.2455691Z C5_COMMAND 81 python.exe 0 9c6d850c0f9dd40e115f2d61637fbcd77654174fd5eff09c2046a99bac6abf24 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:35.4496622Z C5_NATIVE_STAGE PREIMPORT_PATH",
+    "2026-11-29T03:21:35.4497233Z C5_NATIVE_STAGE PREIMPORT_HASH",
+    "2026-11-29T03:21:35.4497751Z C5_NATIVE_STAGE TEST_GATE_IMPORT",
+    "2026-11-29T03:21:35.4498280Z C5_NATIVE_STAGE PACKAGE_IMPORT",
+    "2026-11-29T03:21:35.4498725Z C5_NATIVE_STAGE LOADER_MAPPING",
+    "2026-11-29T03:21:35.4499201Z C5_NATIVE_STAGE POSTIMPORT_HASH",
+    "2026-11-29T03:21:35.4502779Z C5_COMMAND 82 python.exe 0 41a32bd1a3a59fda458803533c7e0b1cf71bd7bd08105ac7ea6fbe1b89e78a1c 0fec80c290f2de35aac6f3ba66eb13345f41f8c81c434e7e635f56ebd790b2b9",
+    "2026-11-29T03:21:37.4729657Z C5_COMMAND 83 python.exe 0 91b330b437b0bc606b7ae8c01b7caaa8bfdc9a00f58de9ec756cbea33a1a074a e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:40.4017708Z C5_TEST_COUNTS 84 9 passed",
+    "2026-11-29T03:21:40.4021743Z C5_COMMAND 84 python.exe 0 cc906fd84080278ab6347323aab55abf74e8eefc8e1b0b5fdd17b80cfeb900c0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:41.4666963Z C5_COMMAND 85 python.exe 0 6eb71f0c0e7fb4058c2ec3f10a7c0f3eb9be0641145dc7a160c4406dbbf8c34f e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:42.7322426Z C5_TEST_COUNTS 86 2 passed",
+    "2026-11-29T03:21:42.7326928Z C5_COMMAND 86 python.exe 0 3ee6c95561a9dae1ff83db8e7e4257ba09555812febf629f8f706af72263b75a e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:44.5534284Z C5_COMMAND 87 python.exe 0 28a7fb0663ba31f534f2aaf5438a472164a392c9d5dc9d906f000de9c6dfd8c1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:47.4816578Z C5_TEST_COUNTS 88 5 passed",
+    "2026-11-29T03:21:47.4820113Z C5_COMMAND 88 python.exe 0 a69214bb732f60d094297d482bf1c24492544d803e610d27d75272d9a910ae96 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:49.3031367Z C5_COMMAND 89 python.exe 0 e0172353cf09f1699642d79111aa9af4479d972e42d8bfda5b23098370c7eb01 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:52.5342978Z C5_TEST_COUNTS 90 7 passed",
+    "2026-11-29T03:21:52.5346880Z C5_COMMAND 90 python.exe 0 c454f1e54ae5ae4a7a194949c9e8457b2456497210d488ebfa0a4bed55be9a6c e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:54.3095402Z C5_COMMAND 91 python.exe 0 6bfbe8ea50601001b6a9da22fefd415fb013dfcfcbeefe370c52c184cd195db7 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:21:59.0526316Z C5_TEST_COUNTS 92 9 passed",
+    "2026-11-29T03:21:59.0529916Z C5_COMMAND 92 python.exe 0 004f8dc9cbda5ecffd940a49ddf6e8cd56ea86b8ef4ba655dec071aaa4456ab1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:22:00.8736537Z C5_COMMAND 93 python.exe 0 51cef2f12b8fa1f6838958ba22c148c169e8200a39e958e1e3a32b1bd424bf21 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:22:04.0550146Z C5_TEST_COUNTS 94 6 passed",
+    "2026-11-29T03:22:04.0553835Z C5_COMMAND 94 python.exe 0 3690788fcbac8ef495340326a83d98003883068bf45bb4e88376e570980cb5f1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:22:05.1199534Z C5_COMMAND 95 python.exe 0 e4d77e99aa3ff72ba7afb08b3b77c4848911116de8fe22a701647158f82f94a8 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:22:06.3842420Z C5_LEGACY_FAILURE PAGINATION CALL OBSERVATION_PAGE",
+    "2026-11-29T03:22:06.3844712Z C5_TEST_COUNTS 96 1 failed; 1 passed",
+    "2026-11-29T03:22:06.3849177Z C5_COMMAND 96 python.exe 1 a8778b515ea232609c752f27c9d4c415c4443b0c493dffe4fa991d1a8bdc97e9 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T03:22:07.3533583Z ValueError: COMMAND_FAILED_96",
+    "2026-11-29T03:22:08.7573577Z Cleaning up orphan processes"
+  ],
+  "scope": "Repeated Windows Stage A and partial Stage B; precise legacy observation page assertion failure; no terminal profile or C5 checklist closure; no replay."
+}

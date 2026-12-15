@@ -1,0 +1,22 @@
+diff --git a/.github/workflows/standing-hosted-engineering.yml b/.github/workflows/standing-hosted-engineering.yml
+--- a/.github/workflows/standing-hosted-engineering.yml
++++ b/.github/workflows/standing-hosted-engineering.yml
+@@ -43,9 +43,15 @@ jobs:
+           if($usage.active_caches_size_in_bytes -ne $sum -or $sum -gt 8GB){throw 'CACHE_INTERNAL_BUDGET'}
+           foreach($status in @('in_progress','queued','waiting','pending','requested')){
+             $runs=Invoke-RestMethod "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+-            if($null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$' -or
+-               $runs.total_count -gt 100 -or @($runs.workflow_runs).Count -ne $runs.total_count -or
+-               @($runs.workflow_runs | Where-Object {[string]$_.id -cne $env:GITHUB_RUN_ID}).Count){throw 'SERIAL_INVENTORY_REFUSED'}
++            if($null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){
++              throw "SERIAL_INVENTORY_REFUSED status=$status reason=RESPONSE_SHAPE"
++            }
++            $listed=@($runs.workflow_runs).Count
++            if($runs.total_count -gt 100 -or $listed -ne $runs.total_count){
++              throw "SERIAL_INVENTORY_REFUSED status=$status reason=COUNT total=$($runs.total_count) listed=$listed"
++            }
++            $other=@($runs.workflow_runs | Where-Object {[string]$_.id -cne $env:GITHUB_RUN_ID}).Count
++            if($other){throw "SERIAL_INVENTORY_REFUSED status=$status reason=OTHER_RUNS count=$other"}
+           }
+           $env:GIT_CONFIG_NOSYSTEM='1'
+           $env:GIT_CONFIG_GLOBAL='NUL'

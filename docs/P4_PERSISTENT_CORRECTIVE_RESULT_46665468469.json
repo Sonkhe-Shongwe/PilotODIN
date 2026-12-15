@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "operation_id": "P4-PERSISTENT-AUTONOMOUS-FIXTURE-CORRECTION-20261201",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "b5b795a3ba8dfc64d610a8dbf9118d9207dff061",
+    "anchor": "1-december-2026--owner-authorises-targeted-persistent-fixture-correction"
+  },
+  "binding": {
+    "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+    "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+  },
+  "source": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "activation_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
+  "workflow": {
+    "path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "blob_sha": "bf8f0669a150e89da0f03615ce683f03fc613319"
+  },
+  "provider": {
+    "run_id": 46665468469,
+    "job_id": 142706083083,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "d228483337c29b89780086a0de9b8fa4d0426bcc",
+    "updated_at": "2026-12-01T14:19:57Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "observed_markers": [
+    "2026-12-01T14:16:41.2498166Z C5_MANAGED_RUNNER_IMAGE 20261122.23.1",
+    "2026-12-01T14:16:51.3780464Z C5_APT_KEYRING_PACKAGE_VERIFIED 80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "2026-12-01T14:19:45.2078415Z C5_COMMAND 20 apt-get 0 b30b6d09b64a015095072b7f529d49cc56468309b47a4650650b5ce004009a4e ab5bdaa424f02a2ba65316addc8eb79a27f1c4451b2c35fc538a087c3af70400",
+    "2026-12-01T14:19:45.2079063Z C5_APT_SIGNED_NOBLE_READY F6ECB3762474EDA9D21B7022871920D1991BC93C",
+    "2026-12-01T14:19:45.2976674Z C5_COMMAND 21 apt-cache 0 b70ece9cac9ea00e02f62882b713a5db4b0302672f40b05027753262943cec12 ab5bdaa424f02a2ba65316addc8eb79a27f1c4451b2c35fc538a087c3af70400",
+    "2026-12-01T14:19:55.3406292Z C5_COMMAND 22 curl 28 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 2d4a033283d9a669f5a9d073665c1a087a87bb61341e1811a0e068f1efa0425f",
+    "2026-12-01T14:19:55.3408109Z C5_APT_FAILED curl --disable",
+    "2026-12-01T14:19:55.3474783Z P4_CORRECTIVE_SETTLEMENT {\"archive_uses\":0,\"requests\":0,\"body_bytes\":0,\"publisher_response_bytes\":0,\"cleanup\":\"OWNED_SCRATCH_REMOVED\"}",
+    "2026-12-01T14:19:55.3489802Z ValueError: COMMAND_FAILED_22"
+  ],
+  "settlement": {
+    "archive_uses": 0,
+    "requests": 0,
+    "body_bytes": 0,
+    "publisher_response_bytes": 0,
+    "cleanup": "OWNED_SCRATCH_REMOVED"
+  },
+  "results": {
+    "stage_a": [
+      0,
+      19
+    ],
+    "backend": [
+      0,
+      53
+    ],
+    "not_reached": 72,
+    "terminal_pass_receipt": false,
+    "frontend_not_scheduled": true,
+    "promoted": false,
+    "acceptance_credit": 0
+  },
+  "diagnosis": {
+    "classification": "DEPENDENCY_PREFLIGHT_TIMEOUT_BEFORE_APPLICATION_TESTS",
+    "detail": "Signed APT Noble index admitted (command 20), exact package metadata query succeeded (21), first direct official NASM .deb archive transfer failed with curl exit 28 (22) inside linux_build_preflight.prepare line 157. The harness wraps as COMMAND_FAILED_22. No source Pillow build or application archive acquisition observed. Ten-second connect cap and 85-second total cap are configured; exact transport subphase and cause are not established. No conclusion about the corrected HTTP test.",
+    "source": {
+      "path": "qa/c5_managed_dev/linux_build_preflight.py",
+      "blob_sha": "f51d678c565730d54e0a165ae28d35855eafb73b",
+      "lines": [
+        129,
+        163
+      ]
+    },
+    "prior_fixture_result": {
+      "path": "docs/P4_PERSISTENT_AUTONOMOUS_RESULT_46661771261.json",
+      "blob_sha": "aca24ccbd5bc2fa3f67e86d7fb299f0bc085991b"
+    }
+  },
+  "limitations": [
+    "Zero counts refer to the application archive counters, not all APT or checkout traffic.",
+    "Owned scratch removal observed; independent full host settlement and egress not established.",
+    "No paid resources requested; billing not independently verified.",
+    "No replay, promotion, native/model/CPU, acceptance or phase change."
+  ],
+  "next": "Hold further execution. Retain exact corrected candidate; review a reliable admissible dependency-delivery or owner-local validation route only under fresh authority. Do not infer product failure or success from preflight timeout."
+}

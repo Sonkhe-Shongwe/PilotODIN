@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-APT-DIAGNOSTIC-20261201",
+  "source_commit": "871a5494576efaa11678ed4185e84424180b4a93",
+  "script_blob": "00c6ba8ff075ce904622f8d87146524d240d77e5",
+  "evidence_kind": "OWNER_TERMINAL_SCREENSHOT",
+  "status": "STOP",
+  "archive_count": 60,
+  "installed_inventory_unchanged": true,
+  "installation": "NOT_PERFORMED",
+  "simulations": [
+    {
+      "mode": "system",
+      "exit": 100,
+      "status": "STOP",
+      "stderr": "E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?",
+      "events": 0,
+      "truncated": false
+    },
+    {
+      "mode": "private_signed_plan",
+      "exit": 100,
+      "status": "STOP",
+      "stderr": "E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?",
+      "events": 0,
+      "truncated": false
+    }
+  ],
+  "limitations": "Exact missing archive selection not identified; both simulations fail before Inst/Conf. No independent host access. Do not update, redownload or use fix-missing.",
+  "official_credit": 0,
+  "source_credit": 0
+}

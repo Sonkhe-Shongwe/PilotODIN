@@ -1,0 +1,50 @@
+test_01_held (__main__.Checks.test_01_held) ... ok
+test_02_network_guard (__main__.Checks.test_02_network_guard) ... ok
+test_03_inspector_pin (__main__.Checks.test_03_inspector_pin) ... ok
+test_04_valid_transfer (__main__.Checks.test_04_valid_transfer) ... ok
+test_05_valid_redirect (__main__.Checks.test_05_valid_redirect) ... ok
+test_06_redirect_host (__main__.Checks.test_06_redirect_host) ... ok
+test_07_redirect_limit (__main__.Checks.test_07_redirect_limit) ... ok
+test_08_url_variants (__main__.Checks.test_08_url_variants) ... ok
+test_09_duplicate_redirect (__main__.Checks.test_09_duplicate_redirect) ... ok
+test_10_length_contract (__main__.Checks.test_10_length_contract) ... ok
+test_11_http_status (__main__.Checks.test_11_http_status) ... ok
+test_12_short_body (__main__.Checks.test_12_short_body) ... ok
+test_13_bad_digest (__main__.Checks.test_13_bad_digest) ... ok
+test_14_expired (__main__.Checks.test_14_expired) ... ok
+test_15_redaction (__main__.Checks.test_15_redaction) ... ok
+test_16_real_worker (__main__.Checks.test_16_real_worker) ... /tmp/sai-a2v-20261208/original.py:280: DeprecationWarning: This process (pid=681) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid=os.fork()
+ok
+test_17_early_exit (__main__.Checks.test_17_early_exit) ... ok
+test_18_deadline_real_child (__main__.Checks.test_18_deadline_real_child) ... ok
+test_19_interrupt_real_child (__main__.Checks.test_19_interrupt_real_child) ... ok
+test_20_unexpected_file (__main__.Checks.test_20_unexpected_file) ... ok
+test_21_symlink (__main__.Checks.test_21_symlink) ... ok
+test_22_bad_receipt (__main__.Checks.test_22_bad_receipt) ... ok
+test_23_incomplete_success_receipt (__main__.Checks.test_23_incomplete_success_receipt) ... FAIL
+test_24_signal_restored (__main__.Checks.test_24_signal_restored) ... FAIL
+test_25_hardlink_cleanup (__main__.Checks.test_25_hardlink_cleanup) ... ok
+
+======================================================================
+FAIL: test_23_incomplete_success_receipt (__main__.Checks.test_23_incomplete_success_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/sai-a2v-20261208/test_supervisor.py", line 138, in test_23_incomplete_success_receipt
+    code,r,entries,_=self.supervisor(child);self.assertEqual(code,2);self.assertEqual(entries,[])
+                                            ~~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_24_signal_restored (__main__.Checks.test_24_signal_restored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/sai-a2v-20261208/test_supervisor.py", line 140, in test_24_signal_restored
+    code,r,entries,restored=self.supervisor();self.assertEqual(code,0);self.assertTrue(restored)
+                                                                       ~~~~~~~~~~~~~~~^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.509s
+
+FAILED (failures=2)

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+  "preparation_commit": "55ff3e475533ceed41bc6dd770069319ff309140",
+  "script": {
+    "path": "tools/wsl_runtime_install.py",
+    "blob_sha": "de7d4b0791b92e55ebb2f09b25739faef372bc0e"
+  },
+  "tests": {
+    "path": "tools/test_wsl_runtime_install.py",
+    "blob_sha": "d6dded5325e5028930fa9daace20fc017371c6b5"
+  },
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "a8adadfcdc2db1ad6ce605c06c20a66bd07c7d13",
+    "anchor": "1-december-2026--owner-authorises-consolidated-wsl-development-bridge-v2-preparation"
+  },
+  "evidence_kind": "OWNER_REPORTED_FIXED_LOCAL_RECEIPT",
+  "result": {
+    "acceptance_credit": 0,
+    "application_packages": "NOT_INSTALLED",
+    "archive_sha256": "ef0764e884b5e123692281b91bf388f8ebfd0afb41d6a212bb4f2779e51abf0e",
+    "empty_venv": "PASS",
+    "expanded_bytes": 150101365,
+    "members": 4949,
+    "notice_paths": 59,
+    "operation": "P4-WSL-BRIDGE-V2-RUNTIME-INSTALL-20261201",
+    "pillow": "HELD",
+    "runtime": {
+      "machine": "x86_64",
+      "soabi": "cpython-311-x86_64-linux-gnu",
+      "version": [
+        3,
+        11,
+        18
+      ]
+    },
+    "status": "PASS",
+    "unique_notices": 29
+  },
+  "disposition": "PASS_RUNTIME_ONLY_NO_REPLAY",
+  "limitations": [
+    "Owner supplied fixed successful result; no independent access to host filesystem or local journal.",
+    "Only isolated interpreter and empty venv identity verified; no application package installation, Pillow, full native graph, Linux application tests or official acceptance.",
+    "Preserve runtime, original archive, notices and one-use journal; no repeat."
+  ]
+}

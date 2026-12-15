@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "run_id": 46214219746,
+  "attempt": 1,
+  "activation": "cde34add5bd07460b947f8e431ba6c988aae2b35",
+  "source": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+  "source_tree": "8e8406a654d55fc5d485f3b52983",
+  "windows_job": {
+    "id": 141194489344,
+    "conclusion": "failure",
+    "started_at": "2026-11-29T02:06:21Z",
+    "completed_at": "2026-11-29T02:06:32Z",
+    "functional_step_started_at": "2026-11-29T02:06:29Z",
+    "functional_step_completed_at": "2026-11-29T02:06:29Z"
+  },
+  "linux_job": {
+    "id": 141194542134,
+    "conclusion": "skipped"
+  },
+  "status": "UNEXPLAINED_EARLY_WORKFLOW_EXIT",
+  "exit_code": 1,
+  "observed_driver_markers": 0,
+  "observed_application_acquisitions": 0,
+  "independent_wire_accounting": null,
+  "terminal_receipts": 0,
+  "checkout_observed": "e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+  "tree_expected_verified_via_git_api": "8e8406a654d55fc5d485f3b52983",
+  "step_log": [
+    "2026-11-29T02:06:29.5464490Z ##[group]Run if ((git rev-parse HEAD) -ne 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d') { exit 1 }",
+    "2026-11-29T02:06:29.5465640Z if ((git rev-parse HEAD) -ne 'e22f11617275dbb76a2d51aca79ac2a6a05eef4d') { exit 1 }",
+    "2026-11-29T02:06:29.5466260Z if ((git rev-parse 'HEAD^{tree}') -ne '8e8406a654d55fc5d485f3b52983') { exit 1 }",
+    "2026-11-29T02:06:29.5467078Z & 'C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe' -B -m qa.c5_managed_dev.functional_driver windows-x64-cp311-source-test",
+    "2026-11-29T02:06:29.5467713Z exit $LASTEXITCODE",
+    "2026-11-29T02:06:29.5583267Z shell: C:\\Program Files\\PowerShell\\7\\pwsh.EXE -command \". '{0}'\"",
+    "2026-11-29T02:06:29.5583766Z env:",
+    "2026-11-29T02:06:29.5584076Z   CI: true",
+    "2026-11-29T02:06:29.5584383Z   PYTHONDONTWRITEBYTECODE: 1",
+    "2026-11-29T02:06:29.5584772Z   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1",
+    "2026-11-29T02:06:29.5585194Z   C5_BASE_SOURCE_SHA: d5222b150affecc5e3064905f7a3316ecb988e36",
+    "2026-11-29T02:06:29.5585817Z   C5_EXECUTION_SOURCE_SHA: e22f11617275dbb76a2d51aca79ac2a6a05eef4d",
+    "2026-11-29T02:06:29.5586369Z   C5_GENERATION: 79b49fc3e90dcf6c99754983986ae6a42eed056b000000000000000000000000",
+    "2026-11-29T02:06:29.5586865Z ##[endgroup]",
+    "2026-11-29T02:06:29.9625878Z ##[error]Process completed with exit code 1."
+  ],
+  "conclusion": "Exact checkout succeeded. Functional step failed without driver or traceback output; cannot isolate which shell guard or process failed. No verified functional or pre-use result. Do not infer successful probe or replay."
+}

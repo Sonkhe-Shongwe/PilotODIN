@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "operation": "C5-CORRECTED-ROUTE-INTEGRATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "81fc772c946e9347067f5efa23d7e5fe4bbebba9",
+    "anchor": "30-november-2026--owner-approves-narrow-c5-route-inventory-correction-preparation"
+  },
+  "prior_diagnostic": {
+    "path": "docs/C5_TARGETED_ROUTE_DIAGNOSTIC_2026-11-30.json",
+    "blob_sha": "4f877e529f35c80716e7637fd495af74b881dae7"
+  },
+  "prior_failure": {
+    "path": "docs/C5_TARGETED_FINAL_INTEGRATION_FAILURE_46408098609.json",
+    "blob_sha": "332bf089121480419c776a36ba4df761939951e6"
+  },
+  "prepared_checkpoint": "8a3e03dcc8e710a3e71dd046d8aeff03c28edf16",
+  "candidate": {
+    "commit": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "parent": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "parent_tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
+    "changed_paths": [
+      {
+        "path": "backend/resource_routes.py",
+        "old_blob": "8a4206b107992b963d05a32fee55454a71d5f2de",
+        "sha": "5eef1533e57d848ec22c3fd7fdca35f1c4973919",
+        "mode": "100644"
+      },
+      {
+        "path": "backend/resource_session.py",
+        "old_blob": "60a04399e6f68eb4699969e822a3c5ac4d7c55eb",
+        "sha": "a3379f85993a73f2960430396a67e0c053277721",
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_c1_product_integration.py",
+        "old_blob": "02ea7a042ac01720b8d0ea86c73ebd8ef9b7f32b",
+        "sha": "f17d4ee7de6976d559518a23ae93736f8f159e15",
+        "mode": "100644"
+      }
+    ],
+    "unchanged_blobs": 1726,
+    "files": 1729,
+    "bytes": 26236181,
+    "publication": "DETACHED_ONLY"
+  },
+  "design": {
+    "routes": "Both exact new endpoints have lifetime live_dev_only and no resource operation; explicit owned refusal wrapper returns 200 available:false / 409, no-store, before parsing body; unknown live_dev_only route or non-null operation fails closed.",
+    "tests": "Original route-wide negative/authentication assertions retained with count 79; two new parameterized actual composition cases for desktop and dev trust, active training, forced-positive legacy eligibility, mutation trap, generated source preservation and unauthenticated 401. New product tests prepared but not executed.",
+    "preservation": "Only three prepared blobs changed; backend/main.py, backend/project_deletion.py, existing request auth, locks, workflow, all machine profile guards unchanged from failed combined candidate. Original Live Dev behavior unchanged."
+  },
+  "diagnostic": {
+    "method": "Executed assistant-container extracted corrected bind_product_routes and _ProductBinding verbatim after matching source transcription FNV-1a; actual installed FastAPI and APIRoute objects from 79 exact extracted method/path/endpoint/lifetime rows; inert named synthetic endpoint handlers and stubbed unrelated resource wrappers/coordinator. Full binder executed, actual ASGI response for two live_dev_only routes with receive/endpoint tripwires. No full product imports, locked hosted dependencies, actual owner auth/data, provider, resource admission or deletion. No packages acquired. FNV checks transcription only; Git identities separately verified.",
+    "python": "3.13.5",
+    "fastapi": "0.128.2",
+    "starlette": "0.50.0",
+    "transcription_fnv1a": {
+      "rows": "e1b58021",
+      "binding": "a23c1ded",
+      "binder": "87efc3d2"
+    },
+    "passed": 20,
+    "total": 20,
+    "results": {
+      "missing GET": "Product resource route inventory changed",
+      "missing POST": "Product resource route inventory changed",
+      "historical 77 vs 79": "Product resource route inventory changed",
+      "79 exact route identities": true,
+      "legacy ASGI handlers unchanged": true,
+      "owned route objects distinct": true,
+      "deletion operations not admitted": true,
+      "capability reports false without body read": true,
+      "delete returns 409 without body or mutation": true,
+      "wrong endpoint": "Product resource route inventory changed",
+      "unexpected classification": "Incomplete product resource route inventory",
+      "wrong upload identity": "Upload publication endpoint identity changed",
+      "live-dev-only cannot acquire lane": "Live Dev-only refusal cannot acquire a resource lane",
+      "unknown live-dev-only route": "Unclassified Live Dev-only resource route",
+      "unknown lifetime": "Unclassified resource lifetime",
+      "duplicate route": "Product resource route inventory changed",
+      "unexpected API route": "Product resource route inventory changed",
+      "unexpected ASGI mount": "Unclassified product ASGI route",
+      "corrected C3 assertion 1": true,
+      "corrected C3 assertion 2": true
+    }
+  },
+  "remaining": "Actual C1/C3 auth and refusal cases, C4 cloud intent, Explore, P4 local verified answers, final guard module, Node and browser checks remain unqualified on corrected source. Prior dependency and qualifying exact unchanged evidence retained; assess minimal remaining test selection and fresh-env admission only within explicit further authority. No approval to execute CI or promote revised source; prior conditional authority named different candidate.",
+  "new_ci": 0,
+  "promotion": false,
+  "c5_credit": false,
+  "phase_advanced": false
+}

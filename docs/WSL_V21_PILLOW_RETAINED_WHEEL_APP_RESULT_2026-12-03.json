@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "observed_prepared_head": "7bf254855c9ce5e1623f47f521a8aea53d776fb1",
+  "worker": {
+    "path": "tools/wsl_pillow_retained_wheel_continuation.py",
+    "blob_sha": "eaf335f70a31a95b919ef1ed4a31b184801a5685",
+    "commit": "7bf254855c9ce5e1623f47f521a8aea53d776fb1"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_BINDING_2026-12-03.json",
+    "blob_sha": "60f0f6830e61f040ececdae79153da116f26bb67"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "b8b37717a22d9b3501eca56e23d211ee0e736d34",
+    "anchor": "3-december-2026--owner-approves-one-retained-wheel-continuation"
+  },
+  "events": [
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "native_and_archive_custody",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "native_and_archive_custody",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "prior_journal_custody",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "prior_journal_custody",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "retained_wheel_validation",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "retained_wheel_validation",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "runtime_identity",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "runtime_identity",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "wheel_admission_and_lock",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "wheel_admission_and_lock",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_venv",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_venv",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_empty",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_empty",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_pip",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_pip",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_pip_inventory",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_pip_inventory",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_resolve",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_resolve",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_install",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_install",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_full_inventory",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "app_full_inventory",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "pillow_runtime",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "pillow_runtime",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "final_native_and_wheel_preservation",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "stage": "final_native_and_wheel_preservation",
+      "status": "PASS"
+    },
+    {
+      "acceptance_credit": 0,
+      "application_packages": 49,
+      "build_repeated": false,
+      "historical_macro_rights": "UNRESOLVED",
+      "linux_validation": "NOT_EXECUTED",
+      "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+      "original_native_preserved": true,
+      "pillow_runtime": "PASS",
+      "retained_wheel_reused": true,
+      "scope": "PRIVATE_COMPILED_INPUTS_ONLY",
+      "status": "WHEEL_AND_LOCKED_PYTHON_GRAPH_PASS",
+      "wheel": {
+        "bundled_brotli": [
+          "pillow.libs/libbrotlicommon-4cd39de0.so.1.2.1",
+          "pillow.libs/libbrotlidec-3dfaab72.so.1.2.1"
+        ],
+        "bytes": 9938031,
+        "filename": "pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl",
+        "metadata_sha256": "9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b",
+        "notice_sha256": "d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+        "sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567"
+      }
+    }
+  ],
+  "exit_code": 0,
+  "outcome": "PASS_OWNER_REPORTED_RETAINED_WHEEL_LOCKED_APP_CONSUMED_NO_REPLAY",
+  "review": {
+    "confirmed": "All 15 reported stages and terminal predicates PASS, exact retained repaired wheel digest/size and metadata match; 49 locked application packages plus pip; original runtime feature checks include FreeType 2.15.0 and loaded Brotli 1.2.1. Original native dependencies/cache and wheel bodies preserved; no repeat compilation or repair.",
+    "private_app": "~/PilotODIN-DevBridge-v2/pillow-wheel-retained-app-20261203/app/venv",
+    "private_journal": "~/PilotODIN-DevBridge-v2/pillow-wheel-retained-app-20261203",
+    "limits": "Owner-reported bounded output, not independently inspected local files, installed environment or billing. Private conditional compiled-input scope only; historical macro rights unresolved, no redistribution. No Linux candidate validation, hosted substitution, product promotion or phase/official/source credit."
+  },
+  "bridge_credit": 1,
+  "bridge_before": [
+    4,
+    6
+  ],
+  "bridge_after": [
+    5,
+    6
+  ],
+  "official_credit": 0,
+  "source_credit": 0,
+  "intelligence_credit": 0
+}

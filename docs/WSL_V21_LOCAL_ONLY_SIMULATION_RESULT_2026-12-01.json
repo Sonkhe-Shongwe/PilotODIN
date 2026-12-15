@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LOCAL-ONLY-SIMULATION-20261201",
+  "source_commit": "7937037aa13719ea6c99a35dd868e0d5429e8646",
+  "script_blob": "bda2042ae7d69fd9214477c0652db4dd7c5ef26f",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "PASS",
+  "archive_count": 60,
+  "simulation": {
+    "mode": "local_archives_only",
+    "exit": 0,
+    "packages": 60,
+    "inst_events": 60,
+    "conf_events": 60,
+    "new_packages": 57,
+    "upgrades": 3,
+    "removals": 0,
+    "stderr": "",
+    "truncated": false
+  },
+  "installed_inventory_unchanged": true,
+  "installation": "NOT_PERFORMED",
+  "review": "Pasted full solver list matches the 60 approved package names, versions and architectures; three upgrades libc6, libc-bin and locales from 2.39-0ubuntu8.8 to 2.39-0ubuntu8.12. Original script reports exact guard PASS and unchanged inventory. Git fast-forward to 7937037 observed. No independent owner filesystem inspection.",
+  "official_credit": 0,
+  "source_credit": 0
+}

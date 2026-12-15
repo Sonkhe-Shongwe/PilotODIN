@@ -1,0 +1,26 @@
+# NI-B B1 | Actual hosted admission terminal block, no mutation
+
+7 December 2026. [Exact binding](./PILOTODIN_NI_B_B1_ADMISSION_BINDING_2026-12-07.md), c1ad08c205a30eba64ac28eb01bc49adb325d3ce. Prepared development 6ef71b04f33ecfbe4a87c74eee133d0847324cb6, state f048682f5f0ee45da17bbb0c12bc2a736b6d18f0. Control e877c2b026353ba02f55acca5097f4ebc96f2cc5, tree f9656345a59fb3c1c464016be187d9f2684b6940, workflow d03d8f8f7c23bf920380574abbe9778327aa3634, request 69c890f6ca112ec578d575791b4de279840214d4. [Run 47830367106](https://github.com/Sonkhe-Shongwe/PilotODIN/actions/runs/47830367106), job 146667336931, attempt 1, terminal provider SUCCESS, semantic BLOCKED_BEFORE_MUTATION. 148 log lines retrieved; actual records and terminal marker verified. The controller is an implemented pre-mutation admission stage only; no mutation branch or full B1 primitive implemented or executed. No additional paid resources requested; account billing uninspected.
+
+## Actual redacted records
+
+```text
+2026-12-07T13:25:27.6655927Z B1 IDENTITY {"attempt":"1","run":"47830367106","image":"20261129.381.1","scope":"NI-B-B1-20261207","sha":"e877c2b026353ba02f55acca5097f4ebc96f2cc5"}
+2026-12-07T13:25:27.6659150Z B1 AUDIT {"connection":{"setting":"No Auditing","recognized":true,"exit_code":0},"packet_drop":{"setting":"No Auditing","recognized":true,"exit_code":0},"process_creation":{"setting":"Success","recognized":true,"exit_code":0}}
+2026-12-07T13:25:27.6663518Z B1 PROFILES [{"local_merge":"True","name":"Domain","in_action":"Block","out_action":"Allow","enabled":"True"},{"local_merge":"True","name":"Private","in_action":"Block","out_action":"Allow","enabled":"True"},{"local_merge":"True","name":"Public","in_action":"Block","out_action":"Allow","enabled":"True"}]
+2026-12-07T13:25:27.8786252Z B1 PROVIDERS {"providers":[{"registered":true,"name":"Microsoft-Windows-Kernel-Process"},{"registered":true,"name":"Microsoft-Windows-TCPIP"},{"registered":true,"name":"Microsoft-Windows-DNS-Client"},{"registered":true,"name":"Microsoft-Windows-WFP"}],"pktmon_present":true,"no_capture_started":true}
+2026-12-07T13:25:30.1469806Z B1 LOCAL_POSITIVE {"owned_sockets_closed":true,"peer_nonce_received":true,"family":"IPv4","matched_wfp":0,"error_type":null,"protocol":"TCP"}
+2026-12-07T13:25:30.1471152Z B1 LOCAL_POSITIVE {"owned_sockets_closed":true,"peer_nonce_received":true,"family":"IPv4","matched_wfp":0,"error_type":null,"protocol":"UDP"}
+2026-12-07T13:25:30.1475097Z B1 LOCAL_POSITIVE {"owned_sockets_closed":true,"peer_nonce_received":true,"family":"IPv6","matched_wfp":0,"error_type":null,"protocol":"TCP"}
+2026-12-07T13:25:30.1478242Z B1 LOCAL_POSITIVE {"owned_sockets_closed":true,"peer_nonce_received":true,"family":"IPv6","matched_wfp":0,"error_type":null,"protocol":"UDP"}
+2026-12-07T13:25:30.1480583Z B1 WFP_QUERY {"raw_events_exported":false,"status":"UNAVAILABLE_OR_NO_MATCHING_EVENTS","loss_free_not_established":true,"max_events":512}
+2026-12-07T13:25:30.1898990Z B1 SETTLEMENT {"audit_policy_changed":false,"firewall_modified":false,"external_probe":false,"product_launched":false,"audit_observations_equal":true,"account_created":false,"sockets_closed":4,"profiles_equal":true,"dependency_acquired":false}
+2026-12-07T13:25:30.1900911Z B1 ADMISSION {"local_positive_scope_only":true,"status":"BLOCKED_BEFORE_MUTATION","acceptance_credit":0,"primitive_executed":false,"reasons":["NO_ADMITTED_CONTROLLED_NON_LOOPBACK_PEER","NO_ADMITTED_QUIC_PEER","NO_ADMITTED_DELEGATED_DNS_PEER_AND_ATTRIBUTION","NO_CALIBRATED_NEGATIVE_OR_LIFETIME_COVERAGE"]}
+NI_B_B1_ADMISSION_TERMINAL_BLOCKED_NO_MUTATION
+```
+
+## Outcome and stop rule
+
+Actual IPv4/IPv6 TCP/UDP local nonce receipts 4/4 and owned socket closure 4/4; same-process peer is not independent external peer or enforcement evidence. Connection and packet-drop audit subcategories No Auditing, process creation Success; four ETW providers registered, pktmon present, no capture initiated. WFP lookup zero exact matches, unavailable or no matching events; loss-free capture, negative and lifetime calibration not established. Both observed firewall profile fields and audit settings unchanged. No account, firewall, audit policy, dependency, external probe or product launch; no owner-device access. No admitted controlled non-loopback, QUIC, delegated DNS peer or negative/lifetime coverage. Existing security event route cannot presently deliver the required WFP evidence without a different admitted method; do not change audit settings, confuse provider success with primitive PASS, or lower the 17-case contract. ETW registration alone not a viable calibrated witness. One-use activation consumed; no replay. 
+
+NI-01 6/10, NI-04 0/25, NI-06 10/15, NI 66/100, NI-A 8/8, P4 official 14/20 and source 15/17 unchanged. No new acceptance. Preserve 117 detached references and unknown owner-local work. Stop B1 under owner stop condition. Next owner decision: park B1 and select another authorised product objective (recommended), or present a concrete R0 controlled peer and loss/attribution method for one materially different bounded witness; no more repetitive inventory/calibration, no speculative new infrastructure, no audit-policy changes. No B2, native/physical, installer, production or phase/release. 

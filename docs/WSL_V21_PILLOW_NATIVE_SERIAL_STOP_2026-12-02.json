@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+  "source_commit": "b54c8eebf6a9023e807b92c9f55bf5ce77d04fda",
+  "script_blob": "b6cb56a6321b5877aa2bfe647a2f1413fb6457ed",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "STOP_FILE_CUSTODY",
+  "reason": "FILE_CUSTODY",
+  "root_cause": "Unknown exact path and violated predicate; original strict raw() checks regular file, owner, single hardlink, no group/world write and byte bound. vcpkg installed helper or build logs may have legitimate hardlinks; no relaxation until actual evidence. No evidence-preserved/preflight/patch/build output reported; likely pre-execution but not established.",
+  "native_replay": "UNKNOWN_PENDING_READ_ONLY_MARKER_REVIEW",
+  "approval": "DO_NOT_REUSE_UNTIL_RECONCILED",
+  "official_credit": 0,
+  "source_credit": 0
+}

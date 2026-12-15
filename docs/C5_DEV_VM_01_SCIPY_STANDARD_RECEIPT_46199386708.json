@@ -1,0 +1,12 @@
+{
+  "operation": "C5-DEV-VM-01-SCIPY-STANDARD-PE-20261129",
+  "runner_image": "20261122.23.1",
+  "attempt": 1,
+  "reserved_gets": 1,
+  "reserved_bytes": 36607512,
+  "accepted_bytes": 0,
+  "records": [],
+  "use_authorised": false,
+  "status": "REFUSED",
+  "failure": "TOOL_PACKAGE"
+}

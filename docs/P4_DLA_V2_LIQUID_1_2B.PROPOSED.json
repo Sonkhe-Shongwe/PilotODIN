@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "state": "PROPOSED_NOT_EXECUTABLE",
+  "operation": "P4-DLA-V2-LIQUID-1-2B-PREPARATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "4574ff3d9d9bb2277d846b6b2168bbfcc922d129",
+    "anchor": "30-november-2026--owner-selects-liquid-12b-candidate-preparation"
+  },
+  "starting_head": "b5723e1b9ea9c7ce080c09268dbac890a61a6c06",
+  "model": {
+    "publisher": "LiquidAI",
+    "repository": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+    "file": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "revision": "4e7112f1437070cf9f49aeb93ad965b946029f75",
+    "bytes": 730895168,
+    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "quantisation": "Q4_K_M",
+    "architecture_expected": "lfm2",
+    "alias": "pilotodin-liquid-2.5-1.2b",
+    "identity_status": "PUBLISHER_POINTER_VERIFIED_BODY_NOT_ACQUIRED",
+    "pointer_evidence": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/commit/4e7112f1437070cf9f49aeb93ad965b946029f75",
+    "acquisition_url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/resolve/4e7112f1437070cf9f49aeb93ad965b946029f75/LFM2.5-1.2B-Instruct-Q4_K_M.gguf"
+  },
+  "runtime": {
+    "release": "b12864",
+    "asset": "llama-b12864-bin-win-cpu-x64.zip",
+    "bytes": 25421270,
+    "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
+    "source_arch_blob": "e2fb51cdde65783277078d1dd0e099f26b349968",
+    "source_api_doc_blob": "62cc57551d768e6978cdb46672290fb25c7a64ec",
+    "status": "HISTORICAL_DEV_RUNTIME_IDENTITY_REUSED_PROPOSED_ONLY",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12864/llama-b12864-bin-win-cpu-x64.zip"
+  },
+  "rights": {
+    "name": "LFM Open License v1.0",
+    "text": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/blob/main/LICENSE",
+    "license_add_commit": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF/commit/012803cf70d6cdcf698f0c65fa8f9b7175128770",
+    "status": "CONDITIONAL_TEXT_REVIEWED_EXACT_ARTIFACT_ASSOCIATION_AND_USER_ELIGIBILITY_HELD",
+    "commercial_threshold_usd": 10000000,
+    "required": "Confirm actual legal entity and affiliate eligibility or separately applicable rights, exact licence association and notice bytes; no acceptance on owner's behalf; retain notices and separate distribution review."
+  },
+  "source": {
+    "shared_contract": {
+      "path": "qa/p4_research/dla_v2_contract.py",
+      "blob": "696dc59e4a03b300edbbfbd9814dec4e12223409"
+    },
+    "tests": {
+      "path": "tests/test_dla_v2_contract.py",
+      "blob": "fcf77ba29a68a1fe21d9158ab991f7c8165b0086"
+    },
+    "previous_qa": "c7715858834d6aceb9f492660b6c868961f4759c",
+    "previous_driver_blob": "706c198171c0754e4e0f36eefc54bd0f5b851cee",
+    "strict_scorer_blob": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+    "strict_evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "strict_stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805"
+  },
+  "bounds_proposed": {
+    "jobs": 1,
+    "runner": "windows-2025-vs2026",
+    "job_minutes": 30,
+    "internal_minutes": 24,
+    "artifact_bodies": 2,
+    "artifact_bytes": 756316438,
+    "metadata_bytes": 1048576,
+    "https_requests_and_hops": 20,
+    "retries": 0,
+    "scratch_bytes": 1073741824,
+    "zip_expanded_bytes": 268435456,
+    "zip_members": 256,
+    "receipt_bytes": 65536,
+    "worker_count": 1,
+    "cpu_threads": 2,
+    "parallel": 1,
+    "gpu_layers": 0,
+    "context_tokens": 2048,
+    "analytics_response_tokens": 128,
+    "planner_response_tokens": 128,
+    "temperature": 0,
+    "strict_generation_calls": 9,
+    "improved_generation_calls": 9,
+    "held_out_generation_calls": 4,
+    "max_authorized_generation_calls_proposed": 22,
+    "paid_resources": 0
+  },
+  "evaluation": {
+    "strict": "Use original five analytics and four planner cases with original requests and scorers; substitute exact alias only; do not silently change Qwen template kwargs; if runtime rejects them report strict incompatibility, no substituted score.",
+    "improved": "Separately run same cases through shared contract with explicit operation vocabulary and no answer values in schema; apply original semantic scorers to actual model responses in separate results; hold out four additional fixed intent/refusal fixtures; actual exact fixture file and scorer mapping still required.",
+    "preflight": "Verify template render, token budget, model identity, auth refusal, exact artifact and notices; no model-driven execution.",
+    "cleanup": "Positive owned process-tree exit, listener gone, validated owned scratch file release/absence; classify failure with errno and bounded names; no ignored cleanup errors. Exact implementation and synthetic tests not yet prepared.",
+    "stop": "Fail closed on any identity/rights/limits/cleanup mismatch; record all observed stage results. No automatic retry, second model, changed policy or production credit."
+  },
+  "remaining": [
+    "Obtain exact revision-associated license and notice bytes plus applicable owner eligibility confirmation.",
+    "Implement and test dormant candidate-specific driver, original/structured scoring bridge, exact held-out fixtures and request budgets; no workflow activation.",
+    "Resolve observed ggml-base.dll disposal weakness through owned-process lifecycle implementation and synthetic verification, preserving native proof requirement.",
+    "Review final runtime/asset inventory and candidate source binding; obtain separate exact execution authority for enlarged acquisition cap and evaluation."
+  ],
+  "no_execution_authority": true,
+  "acceptance_credit": 0
+}

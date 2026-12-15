@@ -1,0 +1,84 @@
+test_01_objective_verbatim (__main__.Contract.test_01_objective_verbatim) ... planner_context_contract.py:140: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+ok
+test_02_selected_schema_original_order (__main__.Contract.test_02_selected_schema_original_order) ... ok
+test_03_no_resolution_preserves_all (__main__.Contract.test_03_no_resolution_preserves_all) ... ok
+test_04_prior_preserves_full_schema_and_evidence (__main__.Contract.test_04_prior_preserves_full_schema_and_evidence) ... ok
+test_05_request_exact_and_bounded (__main__.Contract.test_05_request_exact_and_bounded) ... ok
+test_06_context_unresolved (__main__.Contract.test_06_context_unresolved) ... ok
+test_07_write_not_admitted (__main__.Contract.test_07_write_not_admitted) ... ok
+test_08_exact_context_drift (__main__.Contract.test_08_exact_context_drift) ... ok
+test_09_objective_digest_independent (__main__.Contract.test_09_objective_digest_independent) ... ok
+test_10_schema_digest_independent (__main__.Contract.test_10_schema_digest_independent) ... ok
+test_11_version_type_and_drift (__main__.Contract.test_11_version_type_and_drift) ... ok
+test_12_scope_version_drift (__main__.Contract.test_12_scope_version_drift) ... ok
+test_13_duplicate_schema (__main__.Contract.test_13_duplicate_schema) ... ok
+test_14_unknown_resolved_column (__main__.Contract.test_14_unknown_resolved_column) ... ok
+test_15_duplicate_resolved_column (__main__.Contract.test_15_duplicate_resolved_column) ... ok
+test_16_invalid_step_limit (__main__.Contract.test_16_invalid_step_limit) ... ok
+test_17_byte_cap (__main__.Contract.test_17_byte_cap) ... ok
+test_18_char_cap (__main__.Contract.test_18_char_cap) ... ok
+test_19_nested_cap (__main__.Contract.test_19_nested_cap) ... ok
+test_20_nonfinite_context (__main__.Contract.test_20_nonfinite_context) ... ERROR
+test_21_render_exact_at_boundary (__main__.Contract.test_21_render_exact_at_boundary) ... ok
+test_22_render_overflow (__main__.Contract.test_22_render_overflow) ... ok
+test_23_render_invalid_count (__main__.Contract.test_23_render_invalid_count) ... ok
+test_24_render_receipt_missing (__main__.Contract.test_24_render_receipt_missing) ... ok
+test_25_render_request_drift (__main__.Contract.test_25_render_request_drift) ... ok
+test_26_render_profile_drift (__main__.Contract.test_26_render_profile_drift) ... ok
+test_27_render_scope_drift (__main__.Contract.test_27_render_scope_drift) ... ok
+test_28_render_invalid_hash (__main__.Contract.test_28_render_invalid_hash) ... ok
+test_29_typed_valid_compare (__main__.Contract.test_29_typed_valid_compare) ... planner_context_contract.py:238: ImportWarning: can't resolve package from __spec__ or __package__, falling back on __name__ and __path__
+ok
+test_30_invalid_compare_aggregation (__main__.Contract.test_30_invalid_compare_aggregation) ... ok
+test_31_foreign_column (__main__.Contract.test_31_foreign_column) ... ok
+test_32_wrong_column_type (__main__.Contract.test_32_wrong_column_type) ... ok
+test_33_duplicate_json (__main__.Contract.test_33_duplicate_json) ... ok
+test_34_bad_finish (__main__.Contract.test_34_bad_finish) ... ok
+test_35_tool_call_refused (__main__.Contract.test_35_tool_call_refused) ... ok
+test_36_usage_mismatch (__main__.Contract.test_36_usage_mismatch) ... ok
+test_37_output_overflow (__main__.Contract.test_37_output_overflow) ... ok
+test_38_response_alias_mismatch (__main__.Contract.test_38_response_alias_mismatch) ... ok
+test_39_repeat_step (__main__.Contract.test_39_repeat_step) ... ok
+test_40_no_evidence_completion (__main__.Contract.test_40_no_evidence_completion) ... ok
+test_41_clarify_nonexecution (__main__.Contract.test_41_clarify_nonexecution) ... ok
+test_42_render_bad_receipt_profile (__main__.Contract.test_42_render_bad_receipt_profile) ... ok
+test_43_render_snapshot_changed (__main__.Contract.test_43_render_snapshot_changed) ... ok
+test_44_render_output_bound (__main__.Contract.test_44_render_output_bound) ... ok
+test_45_response_nonfinite_json (__main__.Contract.test_45_response_nonfinite_json) ... ok
+test_46_prepared_request_changed (__main__.Contract.test_46_prepared_request_changed) ... ok
+
+======================================================================
+ERROR: test_20_nonfinite_context (__main__.Contract.test_20_nonfinite_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 91, in test_20_nonfinite_context
+    x=context();x['verified_evidence']=[float('nan')];self.refused(lambda:prep(x,scope=scope(context())),'CONTEXT_BOUND')
+                                                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 52, in refused
+    with self.assertRaises(c.ContextRefused) as cm:fn()
+                                                   ~~^^
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 91, in <lambda>
+    x=context();x['verified_evidence']=[float('nan')];self.refused(lambda:prep(x,scope=scope(context())),'CONTEXT_BOUND')
+                                                                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 40, in prep
+    opts={'scope':scope(x),'profile':PROFILE,'objective_class':'read_only','context_complete':True,'resolved_columns':('revenue','région'),'aggregation':'median'};opts.update(kw)
+                  ~~~~~^^^
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 36, in scope
+    def scope(x):return c.Scope('synthetic-project',4,'1'*64,digest(wire(x['schema'])),digest(x['objective'].encode()),'2'*64,digest(wire(x)))
+                                                                                                                                     ~~~~^^^
+  File "/tmp/pilotodin-s1v.28dBf4Ay/verify_s1.py", line 33, in wire
+    def wire(x):return json.dumps(x,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode('utf-8')
+                       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.13/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.13/json/encoder.py", line 261, in iterencode
+    return _iterencode(o, 0)
+ValueError: Out of range float values are not JSON compliant: nan
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.016s
+
+FAILED (errors=1)

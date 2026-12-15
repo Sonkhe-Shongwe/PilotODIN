@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "run_id": 46217337729,
+  "activation": "3086e8bb17fb81560f1443612266d2263e8edf11",
+  "attempt": 1,
+  "source": "aabad4fe00c46483d34004a7d3b7580dd80069e8",
+  "source_tree": "6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
+  "windows_job": 141204303776,
+  "linux_job": 141204402174,
+  "windows_status": "FAILURE",
+  "linux_status": "SKIPPED",
+  "bootstrap": "PASS",
+  "pillow_http_statuses": [
+    302,
+    200
+  ],
+  "status": "STAGE_A_NATIVE_VERIFICATION_COMMAND_32_FAILURE",
+  "archive_transport_accepted": [
+    {
+      "ordinal": 1,
+      "bytes": 1950951,
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
+    },
+    {
+      "ordinal": 2,
+      "bytes": 25335,
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "ordinal": 3,
+      "bytes": 7552,
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "ordinal": 4,
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "ordinal": 5,
+      "bytes": 7323162,
+      "sha256": "4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96"
+    },
+    {
+      "ordinal": 6,
+      "bytes": 27082,
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "ordinal": 7,
+      "bytes": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "ordinal": 8,
+      "bytes": 4187589,
+      "sha256": "74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd"
+    },
+    {
+      "ordinal": 9,
+      "bytes": 411776,
+      "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+    }
+  ],
+  "application_gets_observed": 10,
+  "accepted_archive_bytes": 15323643,
+  "archive_reservation_conservative_bytes": 15323643,
+  "publisher_response_reserved_cap_bytes": 65536,
+  "publisher_response_actual_bytes": "UNKNOWN; cap passed",
+  "aggregate_gets": 16,
+  "aggregate_reserved_archive_bytes": 26721643,
+  "aggregate_accepted_archive_bytes": 17447530,
+  "aggregate_publisher_reserved_bytes": 131072,
+  "approved_aggregate_gets": 184,
+  "approved_aggregate_body_bytes": 469375439,
+  "approved_publisher_cap_bytes": 196608,
+  "remaining_conservative_gets": 168,
+  "remaining_conservative_body_bytes": 442653796,
+  "remaining_conservative_publisher_cap_bytes": 65536,
+  "stage_a_installation": "PASS_OFFLINE_RESOLUTION_INSTALL_PIP_CHECK_INVENTORY",
+  "native_verification": "COMMAND_FAILED_32; exit 1; stderr digest only, original exception not retained",
+  "source_finding": {
+    "path": "tools/pdf_test_inspection.py",
+    "blob_sha": "dd0130a1e66f34f4a9d043486cbe323b4a4712c3",
+    "guard": "PDFIUM_TEST_EXECUTION_ENABLED = False",
+    "consequence": "require_pdfium() necessarily refuses if reached; cannot determine whether an earlier native path/hash predicate failed without stderr; retain all checks"
+  },
+  "stage_a_functional_tests": "NOT_RUN",
+  "stage_b": "NOT_STARTED",
+  "cleanup": "finally path present; no terminal owned-scratch receipt, not independently verified; GitHub post-job cleanup observed",
+  "log_markers": [
+    "2026-11-29T02:46:35.0271540Z C5_CHECKOUT_HEAD=aabad4fe00c46483d34004a7d3b7580dd80069e8",
+    "2026-11-29T02:46:35.0522552Z C5_CHECKOUT_TREE=6db9ac0026e3b1fa34477953745d6b4f2bd8aa34",
+    "2026-11-29T02:46:38.3141720Z C5_MANAGED_RUNNER_IMAGE 20261123.376.1",
+    "2026-11-29T02:46:42.2838211Z C5_ARCHIVE_ACCEPTED 1 1950951 sha256 f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "2026-11-29T02:46:42.4222056Z C5_ARCHIVE_ACCEPTED 2 25335 sha256 4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
+    "2026-11-29T02:46:42.5289602Z C5_ARCHIVE_ACCEPTED 3 7552 sha256 9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7",
+    "2026-11-29T02:46:42.6348722Z C5_ARCHIVE_ACCEPTED 4 140049 sha256 81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "2026-11-29T02:46:43.2451740Z C5_PILLOW_HTTP_STATUS 302",
+    "2026-11-29T02:46:44.2080274Z C5_PILLOW_HTTP_STATUS 200",
+    "2026-11-29T02:46:44.2126014Z C5_ARCHIVE_ACCEPTED 5 7323162 sha256 4e8c4a96f05f51db4db02b186ff2697d61ecd10913eaf8d55ba5032c955ffe96",
+    "2026-11-29T02:46:44.2741315Z C5_ARCHIVE_ACCEPTED 6 27082 sha256 7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec",
+    "2026-11-29T02:46:44.3814278Z C5_ARCHIVE_ACCEPTED 7 1250147 sha256 2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+    "2026-11-29T02:46:44.5428163Z C5_ARCHIVE_ACCEPTED 8 4187589 sha256 74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd",
+    "2026-11-29T02:46:44.6552412Z C5_ARCHIVE_ACCEPTED 9 411776 sha256 07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588",
+    "2026-11-29T02:46:44.7109178Z C5_COMMAND 24 python.exe 0 055e3acf8e17aeab08029434c8e495cb2d9fbcf78d1991f5c03d9a34ddb78718 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:44.8146463Z C5_COMMAND 25 python.exe 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:46.9943934Z C5_COMMAND 26 python.exe 0 cd700e0e9107c641f78f15a89538277ad7b5e08c2a4f03fb51b4098912985b40 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:47.0976271Z C5_COMMAND 27 python.exe 0 8054c0d5ed8201fe87402ac5733ad982605b28f162ecf9d5f846dad60369237a e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:47.5630127Z C5_COMMAND 28 python.exe 0 aafd22909447a534dec6a2f22d1d9e6a3d0d3354605bdd342c57aea07f2f84ea e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:49.3324769Z C5_COMMAND 29 python.exe 0 48b25c8eff0e6b8a3254ba011345d89bf9b067908c69a362660bb1f0cf221b11 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:49.5365418Z C5_COMMAND 30 python.exe 0 672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:49.6392962Z C5_COMMAND 31 python.exe 0 30e2dbb888ae33782a6f20c65c78c3e1befd0901e4564c0c9376c77bbae4d64d e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "2026-11-29T02:46:49.7436890Z C5_COMMAND 32 python.exe 1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 37a0af25f9b03d46edf67cdabd5b6ef9ba49a95bedfaafb9d345dbdb9f0551b4",
+    "2026-11-29T02:46:49.8356179Z ValueError: COMMAND_FAILED_32",
+    "2026-11-29T02:46:50.9168976Z Cleaning up orphan processes"
+  ],
+  "scope": "Real Pillow delivery and Stage A offline installation successful; native loader witness not established, no functional acceptance; no replay."
+}

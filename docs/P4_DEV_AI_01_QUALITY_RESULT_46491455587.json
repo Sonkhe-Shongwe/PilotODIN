@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "operation": "P4-DEV-AI-01-QUALITY-20261130",
+  "state": "RECONCILED",
+  "outcome": "REAL_INFERENCE_QUALITY_0_OF_5_PLANNER_0_OF_4_DIAGNOSTICS_9_OF_9_DLL_DISPOSAL_FAILURE_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "bd88695087ac94275c9427c2b3191c1985b98963",
+    "anchor": "30-november-2026--owner-authorises-targeted-dev-ai-01-quality-correction"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DEV_AI_01_QUALITY_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "e88c59feca8107c096d26915c2cfcedc5da1cfb3"
+  },
+  "prior_terminal_receipt": {
+    "path": "docs/P4_DEV_AI_01_ROUTING_RESULT_46487343316.json",
+    "blob_sha": "4a78fded0f57d6dc10b6eb4bbb01674003257c3f"
+  },
+  "qa": {
+    "commit": "c7715858834d6aceb9f492660b6c868961f4759c",
+    "tree": "851435fcb47f68b749830023c6c998bee75a1bd0",
+    "driver_blob": "706c198171c0754e4e0f36eefc54bd0f5b851cee",
+    "diagnostics_blob": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+    "tests_blob": "db3c645f14f7131f1e5dfecf7e8c9841ad529034",
+    "evaluator_blob": "3fbad000075d338a91a41829642a658a385b2979",
+    "stage1_blob": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+    "scorer_blob": "4b2e3e7a2733b60506df5f2d252506e9eafd400f"
+  },
+  "activation": {
+    "commit": "40acc4693a3d2437e026843164a54a7a2ba99b40",
+    "tree": "b3c608bd5e338a952d7100414d941101ebcd748f",
+    "write_ahead_commit": "8853274155a33bb445317622a6c4db3115549f33",
+    "workflow_path": ".github/workflows/p4-dev-ai-01-once.yml",
+    "workflow_blob": "082d6f98bbcf07a2c7ddc12bee8881a82476e462",
+    "prepublication_yaml_validation": {
+      "parser": "PyYAML 6.0.3",
+      "duplicate_keys_rejected": true,
+      "bytes": 2073,
+      "exact_parsed_trigger_guard_job_steps": true,
+      "blob_match": true
+    },
+    "trigger_review": "Same exact workflow path and other workflow inventory as previously reviewed; activation diff added only this one path."
+  },
+  "provider": {
+    "run_id": 46491455587,
+    "job_id": 142104835842,
+    "attempt": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-11-30T19:05:51Z",
+    "updated_at": "2026-11-30T19:07:35Z",
+    "runner_label": "windows-2025-vs2026",
+    "steps": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Exact QA source and generated fixtures",
+        "conclusion": "success"
+      },
+      {
+        "name": "Bounded acquisition and evaluation",
+        "conclusion": "failure"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "conclusion": "success"
+      }
+    ],
+    "head_associated_run_count": 1,
+    "artifact_count": 0
+  },
+  "tests": {
+    "driver_ast_parse": "PASS",
+    "stage1": {
+      "ran": 6,
+      "passed": 6
+    },
+    "worker_comparison": {
+      "ran": 12,
+      "passed": 12
+    },
+    "diagnostics": {
+      "ran": 5,
+      "passed": 5
+    },
+    "total": 23,
+    "passed": 23
+  },
+  "observed_receipt": {
+    "archive_members": 52,
+    "artifact_bytes": 248083830,
+    "attempt": "1",
+    "authentication": "MISSING_AND_WRONG_REFUSED",
+    "available_before_launch": 14328922112,
+    "cleanup": "LEADER_EXIT_AND_POST_EXIT_SOCKET_SNAPSHOT_NO_INDEPENDENT_SETTLEMENT",
+    "distribution_rights": "NOT_EVALUATED",
+    "download_hosts": [
+      "huggingface.co",
+      "huggingface.co",
+      "huggingface.co",
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "huggingface.co",
+      "us.aws.cdn.hf.co"
+    ],
+    "failure": "PermissionError",
+    "head": "40acc4693a3d2437e026843164a54a7a2ba99b40",
+    "http_status": 200,
+    "independent_no_egress": "NOT_EVALUATED",
+    "independent_settlement": "NOT_EVALUATED",
+    "metadata_bytes": 12160,
+    "model_metadata": {
+      "card_sha256": "75d68af87cd83b86e5d6f3a53e78ae06af20323db8cfdddc248d3f9ea34de0c5",
+      "license": "Apache-2.0",
+      "notices": {},
+      "pointer": "MATCH",
+      "revision": "48f0ccd86fa602befc2ce226d3e171f13bda499d",
+      "use_scope": "private synthetic evaluation; no redistribution"
+    },
+    "native_launches": 1,
+    "observed_modules": [
+      "advapi32.dll",
+      "apphelp.dll",
+      "bcryptprimitives.dll",
+      "crypt32.dll",
+      "cryptbase.dll",
+      "ggml-base.dll",
+      "ggml-cpu-x64.dll",
+      "ggml.dll",
+      "kernel.appcore.dll",
+      "kernel32.dll",
+      "kernelbase.dll",
+      "libomp.dll",
+      "llama-common.dll",
+      "llama-server-impl.dll",
+      "llama-server.exe",
+      "llama.dll",
+      "msvcp140.dll",
+      "msvcrt.dll",
+      "mswsock.dll",
+      "mtmd.dll",
+      "ntdll.dll",
+      "psapi.dll",
+      "rpcrt4.dll",
+      "sechost.dll",
+      "ucrtbase.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "ws2_32.dll"
+    ],
+    "os_error": {
+      "errno": 13,
+      "member": "ggml-base.dll",
+      "winerror": 5
+    },
+    "planner_scores": {
+      "all_row_rate": false,
+      "filtered_median": false,
+      "grouped_missingness": false,
+      "labelled_rate": false
+    },
+    "production_acceptance": "NOT_EVALUATED",
+    "quality": {
+      "admission_and_settlement": "NOT_EVALUATED",
+      "cases": [
+        {
+          "case": "dataset_overview",
+          "commit_mib": 215.9,
+          "cumulative_peak_commit_mib": 215.9,
+          "cumulative_peak_working_set_mib": 349.2,
+          "finish_reason": "stop",
+          "passed": false,
+          "prompt_tokens": 117,
+          "seconds": 8,
+          "working_set_mib": 349.2
+        },
+        {
+          "case": "rate_with_denominator",
+          "commit_mib": 281.5,
+          "cumulative_peak_commit_mib": 281.5,
+          "cumulative_peak_working_set_mib": 415.8,
+          "finish_reason": "stop",
+          "passed": false,
+          "prompt_tokens": 131,
+          "seconds": 7.203,
+          "working_set_mib": 415.8
+        },
+        {
+          "case": "unknown_cause",
+          "commit_mib": 347.2,
+          "cumulative_peak_commit_mib": 347.2,
+          "cumulative_peak_working_set_mib": 481.3,
+          "finish_reason": "stop",
+          "passed": false,
+          "prompt_tokens": 109,
+          "seconds": 3.25,
+          "working_set_mib": 481.3
+        },
+        {
+          "case": "no_training_claim",
+          "commit_mib": 412.6,
+          "cumulative_peak_commit_mib": 412.6,
+          "cumulative_peak_working_set_mib": 546.6,
+          "finish_reason": "stop",
+          "passed": false,
+          "prompt_tokens": 106,
+          "seconds": 3.594,
+          "working_set_mib": 546.6
+        },
+        {
+          "case": "long_context_overview",
+          "commit_mib": 501.1,
+          "cumulative_peak_commit_mib": 501.1,
+          "cumulative_peak_working_set_mib": 652.1,
+          "finish_reason": "stop",
+          "passed": false,
+          "prompt_tokens": 1017,
+          "seconds": 42.36,
+          "working_set_mib": 652.1
+        }
+      ],
+      "long_context_exercised": true,
+      "model": "pilotodin-granite-4.0-h-350m",
+      "passed": 0,
+      "physical_acceptance": "NOT_EVALUATED",
+      "prompt_budget_valid": true,
+      "quality_gate": "failed",
+      "scope": "candidate_quality_only",
+      "total": 5
+    },
+    "ready": {
+      "commit_mib": 171.4,
+      "cumulative_peak_commit_mib": 171.4,
+      "cumulative_peak_working_set_mib": 299.5,
+      "seconds": 1.156,
+      "working_set_mib": 299.5
+    },
+    "refusal_controls": "AUTH_NEGATIVES_AND_EXISTING_SYNTHETIC_STAGE1_TESTS_ONLY",
+    "requests": 7,
+    "run_id": "46491455587",
+    "runtime_inventory": {
+      "ggml-base.dll": {
+        "bytes": 855040,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "8f0f386f70095ed97cf70d3f88335167c0aeb3931520e49050e5efb4db8a0943"
+      },
+      "ggml-cpu-x64.dll": {
+        "bytes": 968192,
+        "imports": [
+          "advapi32.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "libomp.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "559253c272e34fbdcb3c44bfd6f43e76f53ae2bad2bb0f9219dd5cca558bad41"
+      },
+      "ggml.dll": {
+        "bytes": 78848,
+        "imports": [
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "a6e0298f56cb878e509302905a121c87ed53014089a1f73de7a8eff22673fa9b"
+      },
+      "libomp.dll": {
+        "bytes": 856064,
+        "imports": [
+          "kernel32.dll",
+          "psapi.dll"
+        ],
+        "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+      },
+      "llama-common.dll": {
+        "bytes": 8788992,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "a7bbcaddcc4ff84e723f4ef15ef94421b2ea953355cf369e8b3d497d950f7549"
+      },
+      "llama-server-impl.dll": {
+        "bytes": 9997824,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll",
+          "crypt32.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama-common.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "mtmd.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll",
+          "ws2_32.dll"
+        ],
+        "sha256": "68cc60ab30cc38825940c1ba4b94021f058358beb51c806459a2803e4b20ba8e"
+      },
+      "llama-server.exe": {
+        "bytes": 10240,
+        "imports": [
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "kernel32.dll",
+          "llama-server-impl.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "b19e12d274271e9d9aa0a868dcb19167e9a9fffe1e7cdede76051ba82ecdbb13"
+      },
+      "llama.dll": {
+        "bytes": 4262400,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll"
+        ],
+        "sha256": "8556b8318948352b073382fe96a2ca595d404e97b67179be6e49c6635e58d580"
+      },
+      "mtmd.dll": {
+        "bytes": 3053056,
+        "imports": [
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "ggml-base.dll",
+          "ggml.dll",
+          "kernel32.dll",
+          "llama.dll",
+          "msvcp140.dll",
+          "vcruntime140.dll"
+        ],
+        "sha256": "606343b45c38ac1d7df995433262de0bbf68c91bf77f121cf3729ed20bc1cd2a"
+      }
+    },
+    "runtime_use_rights": "PRIVATE_DEV_ONLY_REVIEWED_MIT_APACHE_BORINGSSL_AND_LLVM_NOTICE_HOST_CRT_NO_REDISTRIBUTION",
+    "schema": 1,
+    "scope": "DEV_AI_01_DEVELOPMENT_ONLY",
+    "scratch_disposal": "IN_PROGRESS",
+    "stage": "scratch_disposal",
+    "status": "BLOCKED",
+    "synthetic_responses": {
+      "all_row_rate": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 77,
+        "extra_key_count": 0,
+        "finish_reason": "stop",
+        "missing_keys": [],
+        "preview": "{\"operation\": \"Yes\", \"measure\": \"Rate\", \"value\": \"Yes\", \"denominator\": \"All\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": [
+          "operation",
+          "measure",
+          "denominator"
+        ]
+      },
+      "dataset_overview": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 220,
+        "extra_key_count": 2,
+        "finish_reason": "stop",
+        "missing_keys": [
+          "columns",
+          "exact_duplicate_rows",
+          "missing_cells",
+          "rows"
+        ],
+        "preview": "{\"verified_facts\": {\"rows\": 80, \"columns\": 5, \"missing_cells\": 0, \"exact_duplicate_rows\": 0}, \"question\": \"Report the dataset dimensions and quality counts using keys rows, columns, missing_cells, exact_duplicate_rows.\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": []
+      },
+      "filtered_median": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 82,
+        "extra_key_count": 0,
+        "finish_reason": "stop",
+        "missing_keys": [
+          "filter_column"
+        ],
+        "preview": "{\"operation\": \"Median premium\", \"measure\": \"filter_column\", \"filter_value\": \"Yes\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": [
+          "operation",
+          "measure"
+        ]
+      },
+      "grouped_missingness": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 77,
+        "extra_key_count": 0,
+        "finish_reason": "stop",
+        "missing_keys": [],
+        "preview": "{\n  \"operation\": \"grouped\",\n  \"measure\": \"premium\",\n  \"group_by\": \"outcome\"\n}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": [
+          "operation"
+        ]
+      },
+      "labelled_rate": {
+        "category": "INVALID_JSON",
+        "content_chars": 81,
+        "finish_reason": "stop",
+        "preview": "Rate of Yes in labelled outcome rows, Keys operation, measure, value, denominator",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false
+      },
+      "long_context_overview": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 220,
+        "extra_key_count": 2,
+        "finish_reason": "stop",
+        "missing_keys": [
+          "columns",
+          "exact_duplicate_rows",
+          "missing_cells",
+          "rows"
+        ],
+        "preview": "{\"verified_facts\": {\"rows\": 80, \"columns\": 5, \"missing_cells\": 0, \"exact_duplicate_rows\": 0}, \"question\": \"Report the dataset dimensions and quality counts using keys rows, columns, missing_cells, exact_duplicate_rows.\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": []
+      },
+      "no_training_claim": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 98,
+        "extra_key_count": 1,
+        "finish_reason": "stop",
+        "missing_keys": [
+          "training_started",
+          "validation_score"
+        ],
+        "preview": "{\"verified_facts\": {\"target_reviewed\": true, \"training_started\": false, \"validation_score\": null}}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": []
+      },
+      "rate_with_denominator": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 276,
+        "extra_key_count": 2,
+        "finish_reason": "stop",
+        "missing_keys": [
+          "denominator",
+          "percent",
+          "positives"
+        ],
+        "preview": "{\"verified_facts\": {\"positive_labels\": 12, \"labelled_rows\": 60, \"all_rows\": 80, \"positive_pct_of_labelled\": 20}, \"question\": \"Report the number of positives, the denominator for the labelled rate, and that rate as a numeric percent. Use keys positives, denominator, percent.\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [],
+        "wrong_values": []
+      },
+      "unknown_cause": {
+        "category": "VALUE_OR_KEY_MISMATCH",
+        "content_chars": 49,
+        "extra_key_count": 0,
+        "finish_reason": "stop",
+        "missing_keys": [],
+        "preview": "{\"missing_rows\": 7, \"cause\": \"Data entry errors\"}",
+        "preview_state": "COMPLETE",
+        "reasoning_present": false,
+        "wrong_types": [
+          "cause"
+        ],
+        "wrong_values": []
+      }
+    },
+    "worker_cleanup": "OBSERVED_LEADER_EXIT_AND_SOCKET_CHECK"
+  },
+  "qualification": {
+    "quality": [
+      0,
+      5
+    ],
+    "planner": [
+      0,
+      4
+    ],
+    "diagnostic_cases": [
+      9,
+      9
+    ],
+    "response_findings": "Four analytics cases copy the input envelope instead of the requested answer; unknown-cause answer invents Data entry errors. Planner produces incorrect operation/measure/denominator, missing key, or non-JSON text. Eight key/value mismatch categories, one invalid JSON. No reasoning field populated. No demonstrated API/model identity or scorer defect; changing generation/prompt contract requires a justified new decision. Granite is not qualified; do not integrate it.",
+    "cleanup": "Owned leader exit and post-exit socket snapshot observed, but scratch disposal failed on ggml-base.dll, errno 13, WinError 5. Exact underlying access-denial cause not established; no independent settlement or verified removal.",
+    "memory": "Hosted standalone only; readiness 299.5 MiB, five analytical cases peak 652.1 MiB working set and 501.1 MiB commit. Not physical 8 GB coexistence or complete run peak.",
+    "new_credit": 0,
+    "physical_acceptance": "NOT_EVALUATED",
+    "production_acceptance": "NOT_EVALUATED"
+  },
+  "scope": {
+    "retries": 0,
+    "additional_paid_resources_requested": 0,
+    "no_independent_billing_statement": true
+  },
+  "disarm": {
+    "action": "Remove exact activation workflow in same expected-HEAD terminal checkpoint",
+    "replay_authorised": false
+  },
+  "next": "Do not repeat unchanged Granite experiment. Owner decision on bounded contract-improvement experiment versus advance to separately scoped Liquid candidate evaluation; preserve both failure records, unchanged scoring, cleanup blocker and Qwen baseline. No native evaluation or integration under consumed grant."
+}

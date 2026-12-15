@@ -1,0 +1,2330 @@
+{
+  "schema": 1,
+  "operation": "C5-READINESS-MACRO-20261129",
+  "source": "8b3e721d96874f9e891ef68be84ccd4a076a5462",
+  "activation": "79b49fc3e90dcf6c99754983986ae6a42eed056b",
+  "run_id": 46212249429,
+  "attempt": 1,
+  "jobs": {
+    "windows": 141188333060,
+    "linux": 141188423309
+  },
+  "status": "SUCCESS_STATIC_FACTS_ONLY",
+  "tools": {
+    "windows": {
+      "cargo": {
+        "path": "C:\\Users\\runneradmin\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "sha256": "f381bae27c59588eacf69208e115b2c001a2998afed83a2e9084ea93620737b1",
+        "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+      },
+      "curl": {
+        "path": "C:\\Windows\\System32\\curl.exe",
+        "sha256": "73d24149ff289afc49ec41f08918ef9faa727d39ad993e929757dc2ddafab805",
+        "version": "curl 8.21.0 (Windows) libcurl/8.21.0 Schannel zlib/1.3.2 WinIDN WinLDAP\r\nRelease-Date: 2026-06-24\r\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ipfs ipns ldap ldaps mqtt mqtts pop3 pop3s smtp smtps telnet tftp ws wss\r\nFeatures: alt-svc AsynchDNS HSTS HTTPS-proxy IDN IPv6 Kerberos Largefile libz SPNEGO SSL SSPI threadsafe Unicode UnixSockets"
+      },
+      "git": {
+        "path": "C:\\Program Files\\Git\\bin\\git.exe",
+        "sha256": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+        "version": "git version 2.56.1.windows.1"
+      },
+      "image": "20261123.376.1",
+      "image_os": "win22",
+      "node": {
+        "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node.exe",
+        "sha256": "247e9693d316da9857e44990e5e11709f596f18112251b8026ec6eed80bdf38a",
+        "version": "v22.23.5"
+      },
+      "npm_cli": {
+        "path": "C:\\hostedtoolcache\\windows\\node\\22.23.5\\x64\\node_modules\\npm\\bin\\npm-cli.js",
+        "sha256": "3ce7cba6f5128dd5f54c98b6a5036b0f850496878cc2e21044b675fe3c594e3e",
+        "version": "10.9.9"
+      },
+      "platform": "Windows-10-10.0.20348-SP0",
+      "powershell": {
+        "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+        "sha256": "e94166ed9f376559c1359bafb08bc49e463a494c330f67644ec1d9f1ffeb5ee5",
+        "version": "7.6.10"
+      },
+      "python": {
+        "path": "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+        "sha256": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec",
+        "version": "Python 3.11.9"
+      },
+      "rustc": {
+        "path": "C:\\Users\\runneradmin\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+        "sha256": "d4f8a0283de2dba0dc458cd13c333337d2b76c3649eb39e91c4acce618e661a1",
+        "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-pc-windows-msvc\nrelease: 1.100.0\nLLVM version: 23.1.5"
+      }
+    },
+    "linux": {
+      "cargo": {
+        "path": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo",
+        "sha256": "84d55d77232a921da96bcf2e1f78532ef5c5221803aae4448d9e220d48ebd808",
+        "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)"
+      },
+      "curl": {
+        "path": "/usr/bin/curl",
+        "sha256": "1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60",
+        "version": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10\nRelease-Date: 2023-12-06, security patched: 8.5.0-2ubuntu10.16\nProtocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtmp rtsp scp sftp smb smbs smtp smtps telnet tftp\nFeatures: alt-svc AsynchDNS brotli GSS-API HSTS HTTP2 HTTPS-proxy IDN IPv6 Kerberos Largefile libz NTLM PSL SPNEGO SSL threadsafe TLS-SRP UnixSockets zstd"
+      },
+      "git": {
+        "path": "/usr/bin/git",
+        "sha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801",
+        "version": "git version 2.56.1"
+      },
+      "image": "20261122.23.1",
+      "image_os": "ubuntu24",
+      "node": {
+        "path": "/opt/hostedtoolcache/node/22.23.5/x64/bin/node",
+        "sha256": "2f822d544601dfff107f57d945b649d15c5bf6302595735a6bd9cdc7ee9669bd",
+        "version": "v22.23.5"
+      },
+      "npm_cli": {
+        "path": "/opt/hostedtoolcache/node/22.23.5/x64/lib/node_modules/npm/bin/npm-cli.js",
+        "sha256": "8e5f6f3429f8cdbe693cdc29904e9d5a7b127a494bd15c804bd54c7403bfcbe7",
+        "version": "10.9.9"
+      },
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": {
+        "path": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11",
+        "sha256": "f85c83d76e58e52cc231fe99afe152ff8030a0c92aa0899af995fce839e2e044",
+        "version": "Python 3.11.18"
+      },
+      "rustc": {
+        "path": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0",
+        "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5"
+      }
+    }
+  },
+  "pe_tool": {
+    "package": "llvm-18: /usr/lib/llvm-18/bin/llvm-readobj",
+    "path": "/usr/lib/llvm-18/bin/llvm-readobj",
+    "sha256": "8ed942a8c33f191480253ff7f236b7e49966c7441d12063d49dce9743aba9a6d",
+    "version": "Ubuntu LLVM version 18.1.3\n  Optimized build."
+  },
+  "totals": {
+    "accepted_bytes": 65629063,
+    "completed": 12,
+    "max_bytes": 65629063,
+    "max_gets": 12,
+    "reserved_bytes": 65629063
+  },
+  "records": [
+    {
+      "expanded_bytes": 571161,
+      "filename": "charset_normalizer-3.5.3-cp311-cp311-win_amd64.whl",
+      "members": 21,
+      "metadata": {
+        "declared_notice_count": 1,
+        "license_expression": null
+      },
+      "native": [
+        {
+          "bytes": 115712,
+          "format": "PE",
+          "path": "charset_normalizer/cd.cp311-win_amd64.pyd",
+          "sha256": "42058bfb6663cd4be1c2eebf82b135fade71cf5bb0e5e33dd57bbbd7b85ab6ca"
+        },
+        {
+          "bytes": 205824,
+          "format": "PE",
+          "path": "charset_normalizer/md.cp311-win_amd64.pyd",
+          "sha256": "401bc90a15999ad7c628b540d7f87a6066d7035e4d5b0f600f31eeb9e39fe6fd"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1092,
+          "path": "charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "sha256": "18577485d3704f1a479ded8e573c0976cfed315fd2fd17983fa988da4c2f70d1"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 222042,
+      "filename": "httptools-0.9.0-cp311-cp311-win_amd64.whl",
+      "members": 22,
+      "metadata": {
+        "declared_notice_count": 3,
+        "license_expression": "MIT"
+      },
+      "native": [
+        {
+          "bytes": 127488,
+          "format": "PE",
+          "path": "httptools/parser/parser.cp311-win_amd64.pyd",
+          "sha256": "9fa06230b95eeac76244154571a34796b665daf5c9a700c8a52d0431ab95ebe3"
+        },
+        {
+          "bytes": 53760,
+          "format": "PE",
+          "path": "httptools/parser/url_parser.cp311-win_amd64.pyd",
+          "sha256": "03128290d8773ec063800c2b95d1eb2b50624104392a05114834953abaca735f"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1114,
+          "path": "httptools-0.9.0.dist-info/licenses/LICENSE",
+          "sha256": "1c028b059d7a58e14ccda38cabced698c591fe614ffbe4f721430446e86c8d69"
+        },
+        {
+          "bytes": 1096,
+          "path": "httptools-0.9.0.dist-info/licenses/vendor/http-parser/LICENSE-MIT",
+          "sha256": "5cd1b682c0ccbac0cb31b86a9a1104c3e2e7b1377a282b8169d2694b400db7c2"
+        },
+        {
+          "bytes": 1091,
+          "path": "httptools-0.9.0.dist-info/licenses/vendor/llhttp/LICENSE",
+          "sha256": "279012e02a10acfd59a3f2d8f13a497332535d871c2b27c89988985b06a3a438"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 38891768,
+      "filename": "pandas-2.3.3-cp311-cp311-win_amd64.whl",
+      "members": 1714,
+      "metadata": {
+        "declared_notice_count": 0,
+        "license_expression": null
+      },
+      "native": [
+        {
+          "bytes": 1976,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/algos.cp311-win_amd64.lib",
+          "sha256": "0d66f85d2fab15044bc95c4e811da4f4cd887ef76f49de1203e0e498e2b0eddd"
+        },
+        {
+          "bytes": 1804800,
+          "format": "PE",
+          "path": "pandas/_libs/algos.cp311-win_amd64.pyd",
+          "sha256": "667091b22a7f8706287ffb093fe7ec5464ddb33de2b3499d406dcdd94a009ebd"
+        },
+        {
+          "bytes": 1996,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/arrays.cp311-win_amd64.lib",
+          "sha256": "363987ae2d1d0a4c29b5324c91c805f10c4d09f6e984acebc60ec32fb4969c8a"
+        },
+        {
+          "bytes": 94208,
+          "format": "PE",
+          "path": "pandas/_libs/arrays.cp311-win_amd64.pyd",
+          "sha256": "1d285d62b865754f2fb5a12e29ccbc61e9b5f2a66b9a753c03896a63aff182f8"
+        },
+        {
+          "bytes": 2032,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/byteswap.cp311-win_amd64.lib",
+          "sha256": "bdd1b8d52295b8b5ff3e5ce58f1412b5555ffb8eb20808c91c369cc34d8b7f8c"
+        },
+        {
+          "bytes": 44032,
+          "format": "PE",
+          "path": "pandas/_libs/byteswap.cp311-win_amd64.pyd",
+          "sha256": "de7dcd8c33dce8c38f80f07730fcd746615ee092b65f11e1c80bab82c8d6323c"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/groupby.cp311-win_amd64.lib",
+          "sha256": "338f1c439b2454e2801109aaf9e852f78474e22ed60b431292cdfa0d1845b89f"
+        },
+        {
+          "bytes": 2056192,
+          "format": "PE",
+          "path": "pandas/_libs/groupby.cp311-win_amd64.pyd",
+          "sha256": "2bd11cd31c86e26ce28f5b055efac9c0299f375689e4e1a3a307cec370aa0c9a"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/hashing.cp311-win_amd64.lib",
+          "sha256": "4a67981050693ede850c14368d9c83ba6871878ecbbb80d1ee99c279c1810f3a"
+        },
+        {
+          "bytes": 154624,
+          "format": "PE",
+          "path": "pandas/_libs/hashing.cp311-win_amd64.pyd",
+          "sha256": "c2ecb44afea47fdc8e26a34578c0bf12c889b009605dd8d9ca6787083017031a"
+        },
+        {
+          "bytes": 2048,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/hashtable.cp311-win_amd64.lib",
+          "sha256": "0fd06d89ed233ecfdd72dc0066c766a15469df5fbf7f613e51cfd94d7b454ba7"
+        },
+        {
+          "bytes": 1867776,
+          "format": "PE",
+          "path": "pandas/_libs/hashtable.cp311-win_amd64.pyd",
+          "sha256": "6961feb6fb5250971ad72e9f5406610ea82c549bbcc09f82e3bf930f9f5c7e8e"
+        },
+        {
+          "bytes": 1976,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/index.cp311-win_amd64.lib",
+          "sha256": "a02b89b139de8b0680c391df8fe28ac7980255ece31b469df299a47b8467ae7f"
+        },
+        {
+          "bytes": 700416,
+          "format": "PE",
+          "path": "pandas/_libs/index.cp311-win_amd64.pyd",
+          "sha256": "405a60c47c92fef580a8f79f7494483e83bf9cd27a8252f159004d9e364a23a5"
+        },
+        {
+          "bytes": 2032,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/indexing.cp311-win_amd64.lib",
+          "sha256": "ada7c286086e2f5393d7380c5e28fdf0ebc06b82b5684b2c1f697d37f5241708"
+        },
+        {
+          "bytes": 51200,
+          "format": "PE",
+          "path": "pandas/_libs/indexing.cp311-win_amd64.pyd",
+          "sha256": "c122005f185fdc65bce63a9653886b88714a7c83138fd773ffa6921489548665"
+        },
+        {
+          "bytes": 2048,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/internals.cp311-win_amd64.lib",
+          "sha256": "e5434b49821eabc58509dad902ee7337146a3cf04b0ead361775446830cdbd94"
+        },
+        {
+          "bytes": 303104,
+          "format": "PE",
+          "path": "pandas/_libs/internals.cp311-win_amd64.pyd",
+          "sha256": "8d0be6cd171ab6d1abbbcbf9dfb5e9a3056006440f7b678e90a75ef8912c462c"
+        },
+        {
+          "bytes": 2032,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/interval.cp311-win_amd64.lib",
+          "sha256": "4465f30ca54b6db35d5559a3075b5270ea0c206ff4ca376aabf745c6afd8cfe5"
+        },
+        {
+          "bytes": 1058816,
+          "format": "PE",
+          "path": "pandas/_libs/interval.cp311-win_amd64.pyd",
+          "sha256": "cdddef86faa48324c5025a5b02a56957eb27cf36b9e283d8dbeee8d3b5ec2767"
+        },
+        {
+          "bytes": 1960,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/join.cp311-win_amd64.lib",
+          "sha256": "2fb5c1f305720815af12762c1f52f52200f9973fd15b52c0d37231580f6917c0"
+        },
+        {
+          "bytes": 1080320,
+          "format": "PE",
+          "path": "pandas/_libs/join.cp311-win_amd64.pyd",
+          "sha256": "b60618dceec3fad85a82c21b2bb292a0a0b8126b8fabc45e94c82aec644f9c01"
+        },
+        {
+          "bytes": 2576,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/json.cp311-win_amd64.lib",
+          "sha256": "07923a62c449a8d07056068a4b840a3115d71514ff812747e34d89f14b6eeec0"
+        },
+        {
+          "bytes": 51200,
+          "format": "PE",
+          "path": "pandas/_libs/json.cp311-win_amd64.pyd",
+          "sha256": "601207ca111556f0cee3099104ad0a42f3417b8f687901dfe228ee69f8ef26fa"
+        },
+        {
+          "bytes": 1940,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/lib.cp311-win_amd64.lib",
+          "sha256": "4f3d6a71eb890f03bad11cec48fe9831212a6e41413af9731b1cae72e4354996"
+        },
+        {
+          "bytes": 652288,
+          "format": "PE",
+          "path": "pandas/_libs/lib.cp311-win_amd64.pyd",
+          "sha256": "78ee439291858bfbfb4007a628fa49c99664a92e8fcae0e93455cb53be26b124"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/missing.cp311-win_amd64.lib",
+          "sha256": "5ed5b811d0a2c81aea14a570943fc7f2738d39916f1d25fced9b2cb6effc8655"
+        },
+        {
+          "bytes": 172032,
+          "format": "PE",
+          "path": "pandas/_libs/missing.cp311-win_amd64.pyd",
+          "sha256": "45d98125328ef91f57f6a0fc4bdf947c3bde7784d8c81b761268a161907bc7cc"
+        },
+        {
+          "bytes": 1940,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/ops.cp311-win_amd64.lib",
+          "sha256": "0096d1a7456abbeb25f620c6abb133fdb88d77ce8087f902a5aa36ab68398ec3"
+        },
+        {
+          "bytes": 194048,
+          "format": "PE",
+          "path": "pandas/_libs/ops.cp311-win_amd64.pyd",
+          "sha256": "99372c399a8f3542b74d8b96ffb2df2032f85199dfc106648ced52a159dabc66"
+        },
+        {
+          "bytes": 2104,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/ops_dispatch.cp311-win_amd64.lib",
+          "sha256": "7f514d1a25c5240edf691341201499b670063f34bb97429edef1cc486eed3aa6"
+        },
+        {
+          "bytes": 46592,
+          "format": "PE",
+          "path": "pandas/_libs/ops_dispatch.cp311-win_amd64.pyd",
+          "sha256": "571cb53343c4d7fe5ec979933501a3fc3db1744987840e85f5c9e75656aa281b"
+        },
+        {
+          "bytes": 2156,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/pandas_datetime.cp311-win_amd64.lib",
+          "sha256": "63872877891707f5563b5adb466883d99b51ae2e8c70ae30a3374679ed014566"
+        },
+        {
+          "bytes": 32256,
+          "format": "PE",
+          "path": "pandas/_libs/pandas_datetime.cp311-win_amd64.pyd",
+          "sha256": "13004ab905ac146714d9ada186d39c60727b95e2a247c99ea47401f8adb3a9ab"
+        },
+        {
+          "bytes": 2120,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/pandas_parser.cp311-win_amd64.lib",
+          "sha256": "c9f735d32a0abdfabdf362d43b05e5dcb430e612fecddf112414e2336ea1da45"
+        },
+        {
+          "bytes": 29696,
+          "format": "PE",
+          "path": "pandas/_libs/pandas_parser.cp311-win_amd64.pyd",
+          "sha256": "7a10c1672cc84db1d7c56e588a29b1b46641e6c469d61fd7508931fde4517b8e"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/parsers.cp311-win_amd64.lib",
+          "sha256": "872227e83de6113a5e1fb817d09ce3ad9b721b67860d45a10032ed78b4243e9d"
+        },
+        {
+          "bytes": 364032,
+          "format": "PE",
+          "path": "pandas/_libs/parsers.cp311-win_amd64.pyd",
+          "sha256": "dda19daa97b0c198e370bd5ad465eb9cb338f2f9b7bdac87a79aacdd5d575531"
+        },
+        {
+          "bytes": 2068,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/properties.cp311-win_amd64.lib",
+          "sha256": "72b6a3ac40400e88a8e2c360079c17b966a6ce1eab6b781e5e514f52d414ea64"
+        },
+        {
+          "bytes": 65024,
+          "format": "PE",
+          "path": "pandas/_libs/properties.cp311-win_amd64.pyd",
+          "sha256": "e3cdeac47526dd6f767820819e538f799a756480f1ce6dd70e7d656f329af001"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/reshape.cp311-win_amd64.lib",
+          "sha256": "f9fedb3fdf953fb6094aeb6733e795fdda113431dfaaf160f6dc96f5c237afab"
+        },
+        {
+          "bytes": 228864,
+          "format": "PE",
+          "path": "pandas/_libs/reshape.cp311-win_amd64.pyd",
+          "sha256": "b4b419a8d9d53c94acfa75b0f727c0a194232380b025d970907bfe0ea4568d70"
+        },
+        {
+          "bytes": 1940,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/sas.cp311-win_amd64.lib",
+          "sha256": "e670fd5d9e1ce6bd35c758e1aa4a9c592c5bfe1bbd1df6b997627453e352cf51"
+        },
+        {
+          "bytes": 188928,
+          "format": "PE",
+          "path": "pandas/_libs/sas.cp311-win_amd64.pyd",
+          "sha256": "bd60dd747599451bb127ed15695957699c201fb171e440ac7f96b57e69353cff"
+        },
+        {
+          "bytes": 1996,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/sparse.cp311-win_amd64.lib",
+          "sha256": "b4202b73d80ab56ae606ab0c4ca6c4485002b8d80a7ecf8493ef268c9ef713ff"
+        },
+        {
+          "bytes": 777728,
+          "format": "PE",
+          "path": "pandas/_libs/sparse.cp311-win_amd64.pyd",
+          "sha256": "5659af9bfe8ef48b0a842fb46c56b25ea37e645dddcb513e721b8da6c9e615f3"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/testing.cp311-win_amd64.lib",
+          "sha256": "fb50b3c98457e8be06dbc007c0019d4b3ebbd5f6cebf6edfc07c311172d1f183"
+        },
+        {
+          "bytes": 80896,
+          "format": "PE",
+          "path": "pandas/_libs/testing.cp311-win_amd64.pyd",
+          "sha256": "ed3edf8322c8680ef62b8a32f6f42604922a43361790f854795dc0f6bbcbe650"
+        },
+        {
+          "bytes": 1976,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslib.cp311-win_amd64.lib",
+          "sha256": "a0c5c616ac502912c39f0d9645747746291cea087bb5ac7694f06b40e3a5f8bd"
+        },
+        {
+          "bytes": 238080,
+          "format": "PE",
+          "path": "pandas/_libs/tslib.cp311-win_amd64.pyd",
+          "sha256": "11a66ef8d129ef026e875c6ba84037b019b4896002c44b7f8b9318a328c33668"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/writers.cp311-win_amd64.lib",
+          "sha256": "f6d4189f826a5e22fc61f3a0379022d224c627900c97f62353a04bc744f1b99c"
+        },
+        {
+          "bytes": 183808,
+          "format": "PE",
+          "path": "pandas/_libs/writers.cp311-win_amd64.pyd",
+          "sha256": "b29225e8dbb990d5c293bec3118ae2c9c83c8235d2730306f6b1fd06dba7a45a"
+        },
+        {
+          "bytes": 1960,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/base.cp311-win_amd64.lib",
+          "sha256": "90aa37985258a27a789d97476ceec3841f84356d5fec9aad4d969751dced5a85"
+        },
+        {
+          "bytes": 47104,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/base.cp311-win_amd64.pyd",
+          "sha256": "01e608843280d214a36114cb5df32c7d6d6c89d6de882b9c3202625f100774f7"
+        },
+        {
+          "bytes": 2048,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/ccalendar.cp311-win_amd64.lib",
+          "sha256": "7009775dc4179a6ad7021a23693e57e0d2c2b7468af9799a6ea4331625d69543"
+        },
+        {
+          "bytes": 62464,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/ccalendar.cp311-win_amd64.pyd",
+          "sha256": "d0ba6fedee32f9d5e4937ca8f248aab98fc756003ea2fb54e42c4631a8ff96f6"
+        },
+        {
+          "bytes": 2068,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/conversion.cp311-win_amd64.lib",
+          "sha256": "30e084fd682a85ca913085e8f46b8176300062c8aa863a1c370f20523785a6fd"
+        },
+        {
+          "bytes": 211456,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/conversion.cp311-win_amd64.pyd",
+          "sha256": "bf5d1409948d25db737568fcc14eb00d3eb171255d0697840b0f82d51677ca83"
+        },
+        {
+          "bytes": 1996,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/dtypes.cp311-win_amd64.lib",
+          "sha256": "382701cb369a52e28745e58f4abaaa08cf66282010aaa34dcb1f943e8ed87fbf"
+        },
+        {
+          "bytes": 146944,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/dtypes.cp311-win_amd64.pyd",
+          "sha256": "3d363626b68bc2ec5339528cbc346614a763a176e78b6c73cce631aec335dbe8"
+        },
+        {
+          "bytes": 1996,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/fields.cp311-win_amd64.lib",
+          "sha256": "3eb8b82572796cded55a450a5313f3126f20b6f6520c231a30e0f905009df3d2"
+        },
+        {
+          "bytes": 261120,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/fields.cp311-win_amd64.pyd",
+          "sha256": "1c5c16322304f4fbef5d731bb33c7f1012b1481d55c461dae6b5ffd18431e74e"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/nattype.cp311-win_amd64.lib",
+          "sha256": "c6d9558bb64f5cd2526e12d2dd2137d618e7e758d0320a74cc841c6dfd0f2576"
+        },
+        {
+          "bytes": 208384,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/nattype.cp311-win_amd64.pyd",
+          "sha256": "2a76bd6e8d891fb2d33ad602daae86300ff02546b63aea70a5ac479092243f44"
+        },
+        {
+          "bytes": 2084,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/np_datetime.cp311-win_amd64.lib",
+          "sha256": "d650718d799806585323fea9883a0bcc9a070e13a730f9844f3db6bdd49adf4d"
+        },
+        {
+          "bytes": 107520,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/np_datetime.cp311-win_amd64.pyd",
+          "sha256": "d55dd27c0f9c7acc291f09bb55f1ad184d17742455788d77069c31a976bc6435"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/offsets.cp311-win_amd64.lib",
+          "sha256": "da481007d57f43575dcf2d6de95e4e621babf04f5beca621677b1b39a8953c37"
+        },
+        {
+          "bytes": 812544,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/offsets.cp311-win_amd64.pyd",
+          "sha256": "4df1c92645b52f5a124fbab31b0f3c69759befeabded6af8508722710a738aff"
+        },
+        {
+          "bytes": 2012,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/parsing.cp311-win_amd64.lib",
+          "sha256": "1bd6f5ec1b957071d685ef290b378a61b45387350f5e5ae725067c86654979fe"
+        },
+        {
+          "bytes": 296448,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/parsing.cp311-win_amd64.pyd",
+          "sha256": "cde7a4797c9bce6cfc747bc1efe334cece2dc7d96fbceda03112caac06beaf61"
+        },
+        {
+          "bytes": 1996,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/period.cp311-win_amd64.lib",
+          "sha256": "9017a2275e5ec2911d478253284ccbd642ba4e122ecc75703c0abc1884240286"
+        },
+        {
+          "bytes": 383488,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/period.cp311-win_amd64.pyd",
+          "sha256": "5efba83df358bd7bd3ccf94cc5db58e99be7dd6377bd991d4c6b9234e80d774d"
+        },
+        {
+          "bytes": 2032,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/strptime.cp311-win_amd64.lib",
+          "sha256": "51eb456d1b8b72a1125d3ceda0d048db3a248ffdc0c09e9a0f71832bc9c67044"
+        },
+        {
+          "bytes": 273408,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/strptime.cp311-win_amd64.pyd",
+          "sha256": "f2155ee9ec117318e31ec607b07663dae4df46c55f09bb50056fb5d8b95716ce"
+        },
+        {
+          "bytes": 2068,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/timedeltas.cp311-win_amd64.lib",
+          "sha256": "17aaf6f50dcbfad5621866f8962526df7bef81a854dadca14d8e97621b5936ee"
+        },
+        {
+          "bytes": 453120,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/timedeltas.cp311-win_amd64.pyd",
+          "sha256": "7afa48950e26c7a4eb50d2b282fff0fc97304a1edb9b61755919a26b7d981b10"
+        },
+        {
+          "bytes": 2068,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/timestamps.cp311-win_amd64.lib",
+          "sha256": "b64f9ab28d185f3c77faa6a0b6b3ba3f126baf06d50b271e1dc2ade7c4172db5"
+        },
+        {
+          "bytes": 489472,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/timestamps.cp311-win_amd64.pyd",
+          "sha256": "97c1391cd93ae9528bac0603692f728e80855b19e2be2effbe75b0fdc6117f49"
+        },
+        {
+          "bytes": 2048,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/timezones.cp311-win_amd64.lib",
+          "sha256": "57a0b080d19136db7977e08fdf1447fe6b017a57fee68002b268e87a2637ca25"
+        },
+        {
+          "bytes": 207872,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/timezones.cp311-win_amd64.pyd",
+          "sha256": "c7114999109c31476db352ce75f52e537357a184940abb4c5725eed27b528715"
+        },
+        {
+          "bytes": 2104,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/tzconversion.cp311-win_amd64.lib",
+          "sha256": "f4dcd98f64c6fd5990fe1f638d75b752ec19b54dd391b8626fec452ec2928528"
+        },
+        {
+          "bytes": 230400,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/tzconversion.cp311-win_amd64.pyd",
+          "sha256": "9df07bc0ab2d88183cfebd050bafff878fcc6d5afd47c5fff3fbef4604ad0855"
+        },
+        {
+          "bytes": 2068,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/tslibs/vectorized.cp311-win_amd64.lib",
+          "sha256": "b90f3edd25ab87f834d740478c52c1f7629441528942f9498d9729bccb3c4bc1"
+        },
+        {
+          "bytes": 180736,
+          "format": "PE",
+          "path": "pandas/_libs/tslibs/vectorized.cp311-win_amd64.pyd",
+          "sha256": "9d913f5823c2d97a301ee27887453221b3beac6dbfdad051dc69438518901719"
+        },
+        {
+          "bytes": 2104,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/window/aggregations.cp311-win_amd64.lib",
+          "sha256": "b37d62b0f1f4c163d7ede7fd47f4fff201da00b0eda3e7771a2178dcd13bc934"
+        },
+        {
+          "bytes": 330752,
+          "format": "PE",
+          "path": "pandas/_libs/window/aggregations.cp311-win_amd64.pyd",
+          "sha256": "c90ababadde61b15a1a5228d261f395ef6c4230a9cd84092e5e36238eef4ad82"
+        },
+        {
+          "bytes": 2032,
+          "format": "UNRESOLVED",
+          "path": "pandas/_libs/window/indexers.cp311-win_amd64.lib",
+          "sha256": "9849a6dc3cc0b63d08bfccfb3d272097800247ccf101bd3e82a2cae49ec3ff03"
+        },
+        {
+          "bytes": 154112,
+          "format": "PE",
+          "path": "pandas/_libs/window/indexers.cp311-win_amd64.pyd",
+          "sha256": "c4c9e91e1f1b6162bda6324ceb49a23d9661629f0ef7b44e287e1b2f7339ff64"
+        },
+        {
+          "bytes": 575056,
+          "format": "PE",
+          "path": "pandas.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+          "sha256": "a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1634,
+          "path": "pandas-2.3.3.dist-info/LICENSE",
+          "sha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 6140475,
+      "filename": "pydantic_core-2.50.5-cp311-cp311-win_amd64.whl",
+      "members": 11,
+      "metadata": {
+        "declared_notice_count": 1,
+        "license_expression": "MIT"
+      },
+      "native": [
+        {
+          "bytes": 5770752,
+          "format": "PE",
+          "path": "pydantic_core/_pydantic_core.cp311-win_amd64.pyd",
+          "sha256": "4bce201f96a104cd3793af7991443b45d0d7c38a0f544f21b68bccd40f4dce6d"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1101,
+          "path": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 488253,
+      "filename": "pyyaml-6.0.4-cp311-cp311-win_amd64.whl",
+      "members": 24,
+      "metadata": {
+        "declared_notice_count": 1,
+        "license_expression": null
+      },
+      "native": [
+        {
+          "bytes": 263680,
+          "format": "PE",
+          "path": "yaml/_yaml.cp311-win_amd64.pyd",
+          "sha256": "d01ff509b275a4ca7bae680b7e3688225ff11c2d0da1895d02c9c50da1848e62"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1101,
+          "path": "pyyaml-6.0.4.dist-info/licenses/LICENSE",
+          "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 110123098,
+      "filename": "scipy-1.17.1-cp311-cp311-win_amd64.whl",
+      "members": 1647,
+      "metadata": {
+        "declared_notice_count": 0,
+        "license_expression": null
+      },
+      "native": [
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/_cyutility.cp311-win_amd64.dll.a",
+          "sha256": "7056a55b56f824ce27c12ca17529046b8ecd38fec7bc6e9aee4236233e9b54bd"
+        },
+        {
+          "bytes": 187904,
+          "format": "PE",
+          "path": "scipy/_cyutility.cp311-win_amd64.pyd",
+          "sha256": "d28e346401838db59840065153cb101160a0bca9610e1edf789319ed02c62fc7"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/cluster/_hierarchy.cp311-win_amd64.dll.a",
+          "sha256": "a1b4467da917fb23565b84f03ac554c5443964ef1441f0adcf238244300b1a4c"
+        },
+        {
+          "bytes": 238592,
+          "format": "PE",
+          "path": "scipy/cluster/_hierarchy.cp311-win_amd64.pyd",
+          "sha256": "b1e87509b96ac5563b0eae8e66075f236bd51cbc9caaabe526a827d2b02308d1"
+        },
+        {
+          "bytes": 1724,
+          "format": "UNRESOLVED",
+          "path": "scipy/cluster/_optimal_leaf_ordering.cp311-win_amd64.dll.a",
+          "sha256": "784ccebbde1f444db5253d92f37876694851245b9fd8c421e011e3f0b02a45ee"
+        },
+        {
+          "bytes": 174592,
+          "format": "PE",
+          "path": "scipy/cluster/_optimal_leaf_ordering.cp311-win_amd64.pyd",
+          "sha256": "56320a72122634bfe46cdcf9a20bf010efbd6116b3eedfd1b79dc7375c0600a3"
+        },
+        {
+          "bytes": 1496,
+          "format": "UNRESOLVED",
+          "path": "scipy/cluster/_vq.cp311-win_amd64.dll.a",
+          "sha256": "e0eb17ec8b7c643df5d0e41974b2348911695032ad210dd790680df5206032cb"
+        },
+        {
+          "bytes": 98304,
+          "format": "PE",
+          "path": "scipy/cluster/_vq.cp311-win_amd64.pyd",
+          "sha256": "8664d142d65fc83f2119a63d1500b2479093e24768848d04829865320129fb38"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/fft/_pocketfft/pypocketfft.cp311-win_amd64.dll.a",
+          "sha256": "889ff06b6f5613e97af12c9b2c417bdb51768636fbc0bfe67c1041c8d4c16cd1"
+        },
+        {
+          "bytes": 1118208,
+          "format": "PE",
+          "path": "scipy/fft/_pocketfft/pypocketfft.cp311-win_amd64.pyd",
+          "sha256": "07dd2ea98e6a3b438379603715b87dd6d6f43bae8f36d87f8e94ade24c2a341b"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/fftpack/convolve.cp311-win_amd64.dll.a",
+          "sha256": "825c9161a9cbab4de1056f216b62454950e5eb13766f89d81a2a4ed89c05afd3"
+        },
+        {
+          "bytes": 114688,
+          "format": "PE",
+          "path": "scipy/fftpack/convolve.cp311-win_amd64.pyd",
+          "sha256": "c7a610fd97e546aad6ab57b02ebcdb31e359c9bb0c730a68f86b5a64d6ba66ec"
+        },
+        {
+          "bytes": 1512,
+          "format": "UNRESOLVED",
+          "path": "scipy/integrate/_dop.cp311-win_amd64.dll.a",
+          "sha256": "cac3b37dcd0cac35535f6e1f3211bfb721e9177100a00b20c0253aaa9401d93d"
+        },
+        {
+          "bytes": 94720,
+          "format": "PE",
+          "path": "scipy/integrate/_dop.cp311-win_amd64.pyd",
+          "sha256": "5abedc2ec1d5844a2f375d396e97f78c0afa17bc341b423112c046c596c0a80b"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/integrate/_odepack.cp311-win_amd64.dll.a",
+          "sha256": "0e84ee1ce93c3150fb2b793a62287c049a0e1e08070d5b5bb6962cbefa96c6b9"
+        },
+        {
+          "bytes": 227328,
+          "format": "PE",
+          "path": "scipy/integrate/_odepack.cp311-win_amd64.pyd",
+          "sha256": "1a7bdf7cfca4c9946b0b7326aa1f73de42ecae1be4d941bd66ee97b1b5cebb42"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/integrate/_quadpack.cp311-win_amd64.dll.a",
+          "sha256": "bfd56253a7f3ab3f8abede8a117c1853569819cbf27286fd1b87c6b22373d90c"
+        },
+        {
+          "bytes": 142848,
+          "format": "PE",
+          "path": "scipy/integrate/_quadpack.cp311-win_amd64.pyd",
+          "sha256": "29cd77b66e3e748daf0c3c41f95525a7562ee4d9c4770191ecd4cff99ada29bd"
+        },
+        {
+          "bytes": 1676,
+          "format": "UNRESOLVED",
+          "path": "scipy/integrate/_test_multivariate.cp311-win_amd64.dll.a",
+          "sha256": "75014362c8915e1d7cac913238265b6fa7577b2c5f1da404b063d83f5b0a0455"
+        },
+        {
+          "bytes": 17920,
+          "format": "PE",
+          "path": "scipy/integrate/_test_multivariate.cp311-win_amd64.pyd",
+          "sha256": "78a4d0987ec1f325a7bc275b6114761b5f174fe4219fb7e9fd5298554e60593a"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/integrate/_vode.cp311-win_amd64.dll.a",
+          "sha256": "a232088ecedfe89c4a980958ac77ebd0300902d80c55f94fcd23c2935b9fee52"
+        },
+        {
+          "bytes": 276992,
+          "format": "PE",
+          "path": "scipy/integrate/_vode.cp311-win_amd64.pyd",
+          "sha256": "14b620f74c0a47586367be403cab29f9c2d4b64ca35c97c4981259ffebf3f664"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_dfitpack.cp311-win_amd64.dll.a",
+          "sha256": "4f466b28849e6919134b4edd826e260621ce3dc5e5e9869ed61e8219e8b8f69a"
+        },
+        {
+          "bytes": 675840,
+          "format": "PE",
+          "path": "scipy/interpolate/_dfitpack.cp311-win_amd64.pyd",
+          "sha256": "e92eae39e3629e55f0206ccb1583af1710212fc598e5595a7ed0ed9dc123a563"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_dierckx.cp311-win_amd64.dll.a",
+          "sha256": "52dce5bfceaa808c9ecefd468331bb0473024dbeec78258ecf76316cb54c751c"
+        },
+        {
+          "bytes": 1016320,
+          "format": "PE",
+          "path": "scipy/interpolate/_dierckx.cp311-win_amd64.pyd",
+          "sha256": "1bfcacf041a4b1c48c4a5028c2f2fa30bfec1d987d63c9036f8b5e561d8c948f"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_fitpack.cp311-win_amd64.dll.a",
+          "sha256": "ce7ce68f818b06c3c33b3eff9c422788f73f231d64db7f0cc63931943b0c5aee"
+        },
+        {
+          "bytes": 420864,
+          "format": "PE",
+          "path": "scipy/interpolate/_fitpack.cp311-win_amd64.pyd",
+          "sha256": "54bc3a9df56e033883f12ae9bc8d14d3d898066ef2d47022c90b6f363635591e"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_interpnd.cp311-win_amd64.dll.a",
+          "sha256": "9a32660b871edd3ac06048d585f50a45cd6b0c0050febb071ec9eb82b940bbcc"
+        },
+        {
+          "bytes": 227840,
+          "format": "PE",
+          "path": "scipy/interpolate/_interpnd.cp311-win_amd64.pyd",
+          "sha256": "0f1751308ededddb905ed6fcc2da2f88d7f3f65eff6d88a1b64fa65aa950046c"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_ppoly.cp311-win_amd64.dll.a",
+          "sha256": "31d81a99c89ec6954ec210e5203903f10267937567ef3d5cd4c89af26b9b3377"
+        },
+        {
+          "bytes": 211456,
+          "format": "PE",
+          "path": "scipy/interpolate/_ppoly.cp311-win_amd64.pyd",
+          "sha256": "88f0955737fee2caa4b4df1b6a993aab2c95ff3e7bd7e486ff44a36a71a96c66"
+        },
+        {
+          "bytes": 1676,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_rbfinterp_pythran.cp311-win_amd64.dll.a",
+          "sha256": "f39ecc841c724e7d03ccf6b8f61454cdb31cf8cf6acbd048f95639955efdba5d"
+        },
+        {
+          "bytes": 1165312,
+          "format": "PE",
+          "path": "scipy/interpolate/_rbfinterp_pythran.cp311-win_amd64.pyd",
+          "sha256": "6685adac1865af78ceebfc6639888ed5759b993fa998ee3ddba8111243a65749"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/interpolate/_rgi_cython.cp311-win_amd64.dll.a",
+          "sha256": "b5e798f89b088d07f83cb32dcf872069265e740583912d082af7a2ee2b4aca7c"
+        },
+        {
+          "bytes": 117248,
+          "format": "PE",
+          "path": "scipy/interpolate/_rgi_cython.cp311-win_amd64.pyd",
+          "sha256": "c6a1828bbb82b306fe9fb96eef4f890fb62f697189d755773af2cc94aa881d6e"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/io/matlab/_mio5_utils.cp311-win_amd64.dll.a",
+          "sha256": "b44a8b33c0659c2a267593141033b739b902dd6419c05c9ad07ca7b8174b653f"
+        },
+        {
+          "bytes": 181248,
+          "format": "PE",
+          "path": "scipy/io/matlab/_mio5_utils.cp311-win_amd64.pyd",
+          "sha256": "2ab81fec06b872de2ef43d3dd65cf519f0be35938bbe460b5365f340f51bc048"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/io/matlab/_mio_utils.cp311-win_amd64.dll.a",
+          "sha256": "72a19aaef6f605c3d27b24dc713bb1e4f6aa17acafee3602537574f2b085a69d"
+        },
+        {
+          "bytes": 51200,
+          "format": "PE",
+          "path": "scipy/io/matlab/_mio_utils.cp311-win_amd64.pyd",
+          "sha256": "b2dfe2a6b48060663e29d16d1860e62bf05f737d6ccca75494fdb36aa4a31dd8"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/io/matlab/_streams.cp311-win_amd64.dll.a",
+          "sha256": "327cd0ffacae2d5b792c234029c6f847927d654419ca08048141a58b5147c0c0"
+        },
+        {
+          "bytes": 102912,
+          "format": "PE",
+          "path": "scipy/io/matlab/_streams.cp311-win_amd64.pyd",
+          "sha256": "d8182c2efcd64f26672f90f5ef504cea3564b738bba8ca1d44186878efb09379"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/io/_fast_matrix_market/_fmm_core.cp311-win_amd64.dll.a",
+          "sha256": "2711b2547146cdeb2c6b8ac155279db14c4fecc815d59e99b4a652832b3c949a"
+        },
+        {
+          "bytes": 2842624,
+          "format": "PE",
+          "path": "scipy/io/_fast_matrix_market/_fmm_core.cp311-win_amd64.pyd",
+          "sha256": "371e9de7e054e7b2f8c5a5aa9490db68b39b6505a606250f1c2610ce727e3d9b"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/cython_blas.cp311-win_amd64.dll.a",
+          "sha256": "def69b4ca6c20b2091ce408e7ef6aa389a8754de8dc78102005fecf575f5f074"
+        },
+        {
+          "bytes": 113152,
+          "format": "PE",
+          "path": "scipy/linalg/cython_blas.cp311-win_amd64.pyd",
+          "sha256": "8390cda18f1fef4f9bc050be08fe8646a7cc49579a331da112982d72abef31c5"
+        },
+        {
+          "bytes": 1616,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/cython_lapack.cp311-win_amd64.dll.a",
+          "sha256": "2870212c47da772aaf61b4faeda6470c167f08069621b84b7c767c7721306018"
+        },
+        {
+          "bytes": 197120,
+          "format": "PE",
+          "path": "scipy/linalg/cython_lapack.cp311-win_amd64.pyd",
+          "sha256": "e91013f5f8152effb2e3e82c68c95b48c37b092c282b0b2a557aed4192360b79"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_batched_linalg.cp311-win_amd64.dll.a",
+          "sha256": "34caeefbb0197f13baaa7d3e7edfc89a3a7f82386c048a34dcc330097f953e4b"
+        },
+        {
+          "bytes": 1057792,
+          "format": "PE",
+          "path": "scipy/linalg/_batched_linalg.cp311-win_amd64.pyd",
+          "sha256": "23112e6f3f783a33364f7ad8d8225d93da2e46607ed62e1463a071e12ac7ca48"
+        },
+        {
+          "bytes": 1736,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_cythonized_array_utils.cp311-win_amd64.dll.a",
+          "sha256": "9b7939fe77f53427eac7912c8fc0cb81ccbeeb7691e0783eaa21c8eedfd03fc2"
+        },
+        {
+          "bytes": 279040,
+          "format": "PE",
+          "path": "scipy/linalg/_cythonized_array_utils.cp311-win_amd64.pyd",
+          "sha256": "4bd9b58cd1f8f12aef0c2955332b1e701046293477f830a1238c3d87ee48138d"
+        },
+        {
+          "bytes": 1712,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_decomp_interpolative.cp311-win_amd64.dll.a",
+          "sha256": "13134c0cc871b076e8598c3cb1678cb66eb2d6d23395934ee4629baa8fe2222e"
+        },
+        {
+          "bytes": 764416,
+          "format": "PE",
+          "path": "scipy/linalg/_decomp_interpolative.cp311-win_amd64.pyd",
+          "sha256": "12730761849bfeccbf75d7c0ed9306a4e4aee86026050775f36de250d33742fe"
+        },
+        {
+          "bytes": 1664,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_decomp_lu_cython.cp311-win_amd64.dll.a",
+          "sha256": "39c07a0735fb1b92f14e9e6f7e4c72a5803fb0fd6b7df8d6e76dea6b9fa2cdcc"
+        },
+        {
+          "bytes": 117760,
+          "format": "PE",
+          "path": "scipy/linalg/_decomp_lu_cython.cp311-win_amd64.pyd",
+          "sha256": "830c66291b79e5d25cf6b16bca6cc9f44c834ed503e0e84461a9d0bb22e4cf4b"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_decomp_update.cp311-win_amd64.dll.a",
+          "sha256": "15f7b4f22c544398453a438f97929fe2ced9ee0f8760122116d97bdf25e04173"
+        },
+        {
+          "bytes": 275968,
+          "format": "PE",
+          "path": "scipy/linalg/_decomp_update.cp311-win_amd64.pyd",
+          "sha256": "0f4e9167e77e03a1b8d20b80e25d289cfde1247de9d8bc739bca4f5d6c1d6181"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_fblas.cp311-win_amd64.dll.a",
+          "sha256": "6d19e91635d20559dbfb5035acdf4d0e3f642dcb17f2288c3a619a4d41e002d7"
+        },
+        {
+          "bytes": 736768,
+          "format": "PE",
+          "path": "scipy/linalg/_fblas.cp311-win_amd64.pyd",
+          "sha256": "808fcbf71517b374e184977c04d48d518f2cbb70ebaa80a42d24ba28012929e5"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_flapack.cp311-win_amd64.dll.a",
+          "sha256": "9aa2ae5818e2f5aabe3cdb510fe71bc702aa1ec54ea9e82e5c974e3597a256ab"
+        },
+        {
+          "bytes": 2266624,
+          "format": "PE",
+          "path": "scipy/linalg/_flapack.cp311-win_amd64.pyd",
+          "sha256": "07f9f62fe6f1b62b2d83d81e60f00b1093578c275b8f10273efa7ca4a239cc71"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_linalg_pythran.cp311-win_amd64.dll.a",
+          "sha256": "0b0413ce5e90d52faea99adb706751ba1119bf5607e2ae319c39cffb87f634de"
+        },
+        {
+          "bytes": 1061376,
+          "format": "PE",
+          "path": "scipy/linalg/_linalg_pythran.cp311-win_amd64.pyd",
+          "sha256": "04a99582627060e204d2bb7c6c4368bc9b77b663bc1a729e9d3614c25d3f4a3b"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_matfuncs_expm.cp311-win_amd64.dll.a",
+          "sha256": "24e39512e2cd64162f5a06a4672cf1b50def541bbb9737ba327a5ea62eb42684"
+        },
+        {
+          "bytes": 229376,
+          "format": "PE",
+          "path": "scipy/linalg/_matfuncs_expm.cp311-win_amd64.pyd",
+          "sha256": "05a76daff8ee3548ab0b6680a5f86801b8c072af6129f825941b1ca78a3b1607"
+        },
+        {
+          "bytes": 1712,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_matfuncs_schur_sqrtm.cp311-win_amd64.dll.a",
+          "sha256": "f15217388cc057ee5f5fbd7e5c33462a64e10b06a70a61389f19bff6e8c9fce6"
+        },
+        {
+          "bytes": 211456,
+          "format": "PE",
+          "path": "scipy/linalg/_matfuncs_schur_sqrtm.cp311-win_amd64.pyd",
+          "sha256": "676ff69249a03d1185e1a2c237db1119bcfe658b8e9f663a0f801442ccbb0946"
+        },
+        {
+          "bytes": 1704,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_matfuncs_sqrtm_triu.cp311-win_amd64.dll.a",
+          "sha256": "6a52c4575d64a60324ed1b493c4f53140f51ac4dd6f434c003f8b9334adbf9fb"
+        },
+        {
+          "bytes": 100864,
+          "format": "PE",
+          "path": "scipy/linalg/_matfuncs_sqrtm_triu.cp311-win_amd64.pyd",
+          "sha256": "0407e9055607b05555020c64fc442966cb06e27a2b358a46631b15e362256d02"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/linalg/_solve_toeplitz.cp311-win_amd64.dll.a",
+          "sha256": "1249814f32cb99c9255091e33e413e55511ffa73a481e3469dcc110325c02758"
+        },
+        {
+          "bytes": 116224,
+          "format": "PE",
+          "path": "scipy/linalg/_solve_toeplitz.cp311-win_amd64.pyd",
+          "sha256": "dab07866eda3a79e665c5bae024cb560f64c5469ed5d50a849fa4ee82400b922"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/ndimage/_ctest.cp311-win_amd64.dll.a",
+          "sha256": "043ccf9b88619ac7ce722ef0920ef56ddd91d3376daaef6c6cd4cc6c32f8fccb"
+        },
+        {
+          "bytes": 16896,
+          "format": "PE",
+          "path": "scipy/ndimage/_ctest.cp311-win_amd64.pyd",
+          "sha256": "a65af27b542be14da4058fd37d9f583d96d9afc21fb5d1f4bceb7d578343e5cd"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/ndimage/_cytest.cp311-win_amd64.dll.a",
+          "sha256": "84096d23a157f3ad02c08942cb63b5d43253a0154a164419c6214acd4ebdbf6a"
+        },
+        {
+          "bytes": 68096,
+          "format": "PE",
+          "path": "scipy/ndimage/_cytest.cp311-win_amd64.pyd",
+          "sha256": "12820dbc5b7a2a170ffbcfa90cd3c3a3474661735ebfa147eaab0acbed55c8be"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/ndimage/_nd_image.cp311-win_amd64.dll.a",
+          "sha256": "d416f4cebe5e7ec8d3de643763de35335eb6ca5eea55b7c280f97c51821417be"
+        },
+        {
+          "bytes": 176128,
+          "format": "PE",
+          "path": "scipy/ndimage/_nd_image.cp311-win_amd64.pyd",
+          "sha256": "322543e723b43833a4ec9d8752b43a57bea2d8297ed656950333fa1a1a4ec2ca"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/ndimage/_ni_label.cp311-win_amd64.dll.a",
+          "sha256": "3b2fec480e0c0b5fb11b7b4237be19f728a59f74889601128f3a09c97c455930"
+        },
+        {
+          "bytes": 189440,
+          "format": "PE",
+          "path": "scipy/ndimage/_ni_label.cp311-win_amd64.pyd",
+          "sha256": "89b2cf793c464ecbd99c7f500ad4ef6e79ad30d0bb98d435e0be846e5eee8a6e"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/ndimage/_rank_filter_1d.cp311-win_amd64.dll.a",
+          "sha256": "0dce01d4a3fa4a25a6e02bb81c4d9ae61580dcf0bc760a0cba6c8d126813dd66"
+        },
+        {
+          "bytes": 124416,
+          "format": "PE",
+          "path": "scipy/ndimage/_rank_filter_1d.cp311-win_amd64.pyd",
+          "sha256": "7a8cd24acc30951274fa4afb8a73d7710f4b004ed9a26f0263ffa2cadfe19312"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/odr/__odrpack.cp311-win_amd64.dll.a",
+          "sha256": "0e32d9718118d0d65a687613ce6fbfa4e9ac8ee9d88ad8b9eeda1bb1af7850e1"
+        },
+        {
+          "bytes": 689664,
+          "format": "PE",
+          "path": "scipy/odr/__odrpack.cp311-win_amd64.pyd",
+          "sha256": "101f4486f937794c9b9025e0bc54e2c30f4678fcf5941f15ccf5b06ba585fff8"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_bglu_dense.cp311-win_amd64.dll.a",
+          "sha256": "ca8a8566030600d3c2c9c18d1a413baa830fa301fd8e2a7222080c6e6903e1a9"
+        },
+        {
+          "bytes": 172544,
+          "format": "PE",
+          "path": "scipy/optimize/_bglu_dense.cp311-win_amd64.pyd",
+          "sha256": "d7f7300b5d8fae6bcc00520bcef0b0e20a2a79b53a46d5589a26bc664c69e8c0"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_direct.cp311-win_amd64.dll.a",
+          "sha256": "e76cac53f92498e00fefea9c5968567b5081eec00714ed96c113d68ead9247be"
+        },
+        {
+          "bytes": 70144,
+          "format": "PE",
+          "path": "scipy/optimize/_direct.cp311-win_amd64.pyd",
+          "sha256": "1480db9dd3c2e8855167e25f04379bdbca5dd85603daacf9b48c1e997e19dd7e"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_group_columns.cp311-win_amd64.dll.a",
+          "sha256": "027ee89a35fdb87aa6718968ac25afdf782105b43afa2deb0fdb4da415aa22e9"
+        },
+        {
+          "bytes": 1032192,
+          "format": "PE",
+          "path": "scipy/optimize/_group_columns.cp311-win_amd64.pyd",
+          "sha256": "354700b09b8334388fd9c810976f2b6b34be7306d3fb5d448f1d36b8b97b9094"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_lbfgsb.cp311-win_amd64.dll.a",
+          "sha256": "c175f5e2d37530cbcf70b47d681deb8db3af39398bd0dd63a131a6a0c2853c43"
+        },
+        {
+          "bytes": 171520,
+          "format": "PE",
+          "path": "scipy/optimize/_lbfgsb.cp311-win_amd64.pyd",
+          "sha256": "02bc6dc4ba78fb6ccd8440bbea158c7b6fa97d87746821caa4f5a3bca50c1cdd"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_lsap.cp311-win_amd64.dll.a",
+          "sha256": "ba27e01fb9410943b6bf876b136390a395d918758cd0d4b58eed3dfc34eb019a"
+        },
+        {
+          "bytes": 177664,
+          "format": "PE",
+          "path": "scipy/optimize/_lsap.cp311-win_amd64.pyd",
+          "sha256": "2c009b0cb7e6234d16a36f9ae16cc5528f947da61421514a40470414a0205589"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_minpack.cp311-win_amd64.dll.a",
+          "sha256": "4ceac2208d056e434f951fdad536073e4fb9fe33b5740e1c7d903b6347d4cf54"
+        },
+        {
+          "bytes": 123904,
+          "format": "PE",
+          "path": "scipy/optimize/_minpack.cp311-win_amd64.pyd",
+          "sha256": "7b656a57bc72337375184ff2ab72d1a1d05995c9775f279d6d8fe5d155711259"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_moduleTNC.cp311-win_amd64.dll.a",
+          "sha256": "4a4c208678bb08324e1f55fd956e88678db3ac0a29685fedce228b87d764ed0e"
+        },
+        {
+          "bytes": 137728,
+          "format": "PE",
+          "path": "scipy/optimize/_moduleTNC.cp311-win_amd64.pyd",
+          "sha256": "c1ca59945521fbd1f16d962cc3d981c659428c655eb1f7f05815f63787ca9a24"
+        },
+        {
+          "bytes": 1608,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_pava_pybind.cp311-win_amd64.dll.a",
+          "sha256": "225421d024460dfe8e80ed46d036e8aaa3cff716f91da3da546de18c6e2a3608"
+        },
+        {
+          "bytes": 314880,
+          "format": "PE",
+          "path": "scipy/optimize/_pava_pybind.cp311-win_amd64.pyd",
+          "sha256": "767b6463ea0141766e80ebacccd17a5eda1ac7e43e376c65a568fe031870eb93"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_slsqplib.cp311-win_amd64.dll.a",
+          "sha256": "afce57cfdd9bef1872e7caa66030eadb67369aa49847f5d340697b847529ec33"
+        },
+        {
+          "bytes": 172544,
+          "format": "PE",
+          "path": "scipy/optimize/_slsqplib.cp311-win_amd64.pyd",
+          "sha256": "2f7db62b20c03e32bfe9a8d4abdbc3df0398f412f244a5cf14deec26e6135845"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_zeros.cp311-win_amd64.dll.a",
+          "sha256": "cdd10beb38f8c905d3e8cc9d3f956621bd6e42de54ab410e03ac2a15a5b2dc3e"
+        },
+        {
+          "bytes": 23040,
+          "format": "PE",
+          "path": "scipy/optimize/_zeros.cp311-win_amd64.pyd",
+          "sha256": "f7f572f3dba03c1a931938df5dac2e4e4d84db05b89fc6519459de50129cbdd1"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/cython_optimize/_zeros.cp311-win_amd64.dll.a",
+          "sha256": "ac1c31b77ba0fb65d2ddec4a5e9f5dc12db8418abadf5ec678cfadc334e4569a"
+        },
+        {
+          "bytes": 74752,
+          "format": "PE",
+          "path": "scipy/optimize/cython_optimize/_zeros.cp311-win_amd64.pyd",
+          "sha256": "f3355f550efbaa120e6be06c35cc759028842d071af068e2686f2cb22ab9cf40"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_highspy/_core.cp311-win_amd64.dll.a",
+          "sha256": "bf48f6d031a7f37a3c1160bd4bef0a55ca21a81cfa69b797d58a774de36e51b9"
+        },
+        {
+          "bytes": 6436864,
+          "format": "PE",
+          "path": "scipy/optimize/_highspy/_core.cp311-win_amd64.pyd",
+          "sha256": "e1fb41063fe775d78dc30e19e6ffe621a1a473f199910dab96a84444c2450dfb"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_highspy/_highs_options.cp311-win_amd64.dll.a",
+          "sha256": "fbf4ab8a6a9533a82ab6741219872dfc0786e0f65555cc2c8f9033ed67945f52"
+        },
+        {
+          "bytes": 1280512,
+          "format": "PE",
+          "path": "scipy/optimize/_highspy/_highs_options.cp311-win_amd64.pyd",
+          "sha256": "f55dc58a5b93431fc9b2aff909fdebf5b1b7e170c3bddf257cdd7e3efad740b3"
+        },
+        {
+          "bytes": 1676,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_lsq/givens_elimination.cp311-win_amd64.dll.a",
+          "sha256": "745e3c044fb07b66fcee3ea8ac01556e410f7b945d57e2cd59d80a7fc9961c45"
+        },
+        {
+          "bytes": 69120,
+          "format": "PE",
+          "path": "scipy/optimize/_lsq/givens_elimination.cp311-win_amd64.pyd",
+          "sha256": "390b93c6bcd5270099544bf935e1a3dfd5aa7dd3dabd9de1a5d34ff97ccc24d7"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/optimize/_trlib/_trlib.cp311-win_amd64.dll.a",
+          "sha256": "5ead765f687c90304b7c0b5871cc71a5cebab5da62c2db5e643a16d30b4c51ce"
+        },
+        {
+          "bytes": 193024,
+          "format": "PE",
+          "path": "scipy/optimize/_trlib/_trlib.cp311-win_amd64.pyd",
+          "sha256": "e02b0f87e55c78012c6ed9878ce92aef2e1ab52f79944ee8f842cb43b5f0c3d8"
+        },
+        {
+          "bytes": 1676,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_max_len_seq_inner.cp311-win_amd64.dll.a",
+          "sha256": "0135754d26451ad9f833cd97265eed674d8cac41e0ee9ed98dc018f310e918cf"
+        },
+        {
+          "bytes": 1006080,
+          "format": "PE",
+          "path": "scipy/signal/_max_len_seq_inner.cp311-win_amd64.pyd",
+          "sha256": "8df1e63c77eefac9ebef5c3356676e722ee43c8c95c3ced7462930da12bdd40e"
+        },
+        {
+          "bytes": 1688,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_peak_finding_utils.cp311-win_amd64.dll.a",
+          "sha256": "5693e9c2c64ffb88c6f4bb1e4c79d0c285a947c2bf6690f66148b8402b3e4358"
+        },
+        {
+          "bytes": 137216,
+          "format": "PE",
+          "path": "scipy/signal/_peak_finding_utils.cp311-win_amd64.pyd",
+          "sha256": "5c8172ca42054891c919ee1957e1a0bffef7778859374d59c3fb16d97ceac797"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_sigtools.cp311-win_amd64.dll.a",
+          "sha256": "d228fcb4e8800e22ab6ae3b2ea9abb5393c8dff7db55875b309cceb30d4b9cf5"
+        },
+        {
+          "bytes": 123904,
+          "format": "PE",
+          "path": "scipy/signal/_sigtools.cp311-win_amd64.pyd",
+          "sha256": "dcb5e3d5a0bff0614537fa3887e78885374ca448e9554d8debbbe2dc66aa4455"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_sosfilt.cp311-win_amd64.dll.a",
+          "sha256": "885912de247fb201861159638424d04e3346647d10a0243c5ad75aee9e4b1dd3"
+        },
+        {
+          "bytes": 103936,
+          "format": "PE",
+          "path": "scipy/signal/_sosfilt.cp311-win_amd64.pyd",
+          "sha256": "0799124ed8db562982650da37ea68924fa7f6e9ecacdd2a95bc76b78a9e9757b"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_spline.cp311-win_amd64.dll.a",
+          "sha256": "5d94462d2f333dee548f71503d310e78d99953682501284b4b87bef8a62bfdc2"
+        },
+        {
+          "bytes": 63488,
+          "format": "PE",
+          "path": "scipy/signal/_spline.cp311-win_amd64.pyd",
+          "sha256": "64e1b2f607428fdfc627ed76f904e0cbcfcadc42aebf7392612b3e4b784dce4b"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/signal/_upfirdn_apply.cp311-win_amd64.dll.a",
+          "sha256": "24268ab06e2b4beea2b5efd6d5101911d89e99f0d3a53968c85340a09b773042"
+        },
+        {
+          "bytes": 199168,
+          "format": "PE",
+          "path": "scipy/signal/_upfirdn_apply.cp311-win_amd64.pyd",
+          "sha256": "c9f47ec7ddc6b0c867fb0ba46f32041c24d34cb260fe96773cbe740b04460e94"
+        },
+        {
+          "bytes": 1616,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/_csparsetools.cp311-win_amd64.dll.a",
+          "sha256": "7f4ba2256fa79e7036131f2bce0227c89f8fa44ceb913876bea4d024109bc380"
+        },
+        {
+          "bytes": 486400,
+          "format": "PE",
+          "path": "scipy/sparse/_csparsetools.cp311-win_amd64.pyd",
+          "sha256": "4292db4176d5af4ae96fff2a2fdbc7b0a6e5c606d6ded6911c56968eb22f0a10"
+        },
+        {
+          "bytes": 1608,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/_sparsetools.cp311-win_amd64.dll.a",
+          "sha256": "b7412462a924d0952a6712859dcef7908008259d1f605691c8deafeea6d864c0"
+        },
+        {
+          "bytes": 4114944,
+          "format": "PE",
+          "path": "scipy/sparse/_sparsetools.cp311-win_amd64.pyd",
+          "sha256": "29cfc54b967462062dd2c067c43fe6f9ff22e21c38745f9cf34ff0ef4d1fa205"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_flow.cp311-win_amd64.dll.a",
+          "sha256": "ee26820bf6e0cbe77c34689415a9cfebe690d445d381e2c2185c923dc1bca3af"
+        },
+        {
+          "bytes": 175104,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_flow.cp311-win_amd64.pyd",
+          "sha256": "98f1f60c53c6145bb2fdba2f33d2239fd3ad64b268cf9ab317d262d07c4507e7"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_matching.cp311-win_amd64.dll.a",
+          "sha256": "2ab8cd7acd4ff6e5f1ded61ca55a9cef28bcb0a7bb1f0b7d4a6975027e657f58"
+        },
+        {
+          "bytes": 177664,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_matching.cp311-win_amd64.pyd",
+          "sha256": "eb0392ac4aad143c9b6881a5fc38f25171ee9d5a8cb44591f01be48a88cbd517"
+        },
+        {
+          "bytes": 1676,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_min_spanning_tree.cp311-win_amd64.dll.a",
+          "sha256": "1d89d9897edaa9d2a166c8922ba5654cb3ea6609e575281183b37b6ae531758e"
+        },
+        {
+          "bytes": 102400,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_min_spanning_tree.cp311-win_amd64.pyd",
+          "sha256": "79fec0f56ed16e729eea6147eb81b332f9e85a32cde986e0d0446c0f535cdfd5"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_reordering.cp311-win_amd64.dll.a",
+          "sha256": "20086714edbf6d5be83c05ee9b1b4b1a750e29dcda58ac310175ea4ca2c5f488"
+        },
+        {
+          "bytes": 148480,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_reordering.cp311-win_amd64.pyd",
+          "sha256": "1af32af8ecf582af117e087d431686036dd01fbe79624cef7cfcb7dc637396df"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_shortest_path.cp311-win_amd64.dll.a",
+          "sha256": "b04fa59b0ca4b9fd3be0b61f262c66a8f7a935b49cac6954d8eed79b6f7f81f3"
+        },
+        {
+          "bytes": 558080,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_shortest_path.cp311-win_amd64.pyd",
+          "sha256": "8961f22a6a545be4ecf16f5568a81706b04b595c56d61057df5d0ca847149340"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_tools.cp311-win_amd64.dll.a",
+          "sha256": "acc2ec4d95206f865bf166a8b628ef447f4209d2e634c13f68da27e4cb25c6d5"
+        },
+        {
+          "bytes": 153600,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_tools.cp311-win_amd64.pyd",
+          "sha256": "d8989930f571d446a7a72f39affe562bdbe4af76074cb5ddc6d8d3c3970f77b6"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/csgraph/_traversal.cp311-win_amd64.dll.a",
+          "sha256": "089df2adcb580633c6839e98a4ccc92c55f56a5ee284b6b7f2c792996ab0ddc0"
+        },
+        {
+          "bytes": 329216,
+          "format": "PE",
+          "path": "scipy/sparse/csgraph/_traversal.cp311-win_amd64.pyd",
+          "sha256": "7a0c83b8bd4dae65d9f0cd8e5b520a4d6c28e258564b09d9017483cd25342602"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/linalg/_propack.cp311-win_amd64.dll.a",
+          "sha256": "cc736bedf6b2515416d2878628086c7a9b4198c687eb26fd5f4d4fae15be0e5c"
+        },
+        {
+          "bytes": 288256,
+          "format": "PE",
+          "path": "scipy/sparse/linalg/_propack.cp311-win_amd64.pyd",
+          "sha256": "1887a7bba4890757c99d4f0c880000c0acfb71b85f08392fcd4381a3d1ed2bff"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/linalg/_dsolve/_superlu.cp311-win_amd64.dll.a",
+          "sha256": "d72151a0f40922c0f74735787a0a8dbd54ef0b71885071b9e2c989e053b5888e"
+        },
+        {
+          "bytes": 541696,
+          "format": "PE",
+          "path": "scipy/sparse/linalg/_dsolve/_superlu.cp311-win_amd64.pyd",
+          "sha256": "7abc98bdf3de87fadc938a3513bd6560017d7eddf4f4d8e4d052ee4577136e09"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/sparse/linalg/_eigen/arpack/_arpacklib.cp311-win_amd64.dll.a",
+          "sha256": "1b6382a5f2fe1e3aa4cffef404ff33b32760a182af7d24d9d48c6bdcbb9ceaf1"
+        },
+        {
+          "bytes": 338432,
+          "format": "PE",
+          "path": "scipy/sparse/linalg/_eigen/arpack/_arpacklib.cp311-win_amd64.pyd",
+          "sha256": "43ef63738e56d66b439984c2e06ce5d9b3eda777c5adbbc7ee9aea237a93c252"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_ckdtree.cp311-win_amd64.dll.a",
+          "sha256": "0c1b4c0d05bf29022515dc7163bc565e71b9126fdba789093e4327abe12a756e"
+        },
+        {
+          "bytes": 1529856,
+          "format": "PE",
+          "path": "scipy/spatial/_ckdtree.cp311-win_amd64.pyd",
+          "sha256": "2eb77e0c7e3bff66fb8eb6a7c5cad4675fbd179e4679efebfd03444c51538f52"
+        },
+        {
+          "bytes": 1656,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_distance_pybind.cp311-win_amd64.dll.a",
+          "sha256": "2da69312cdd94b8db7957dcc03765680a0e3bd6ccbeca832d6f94abdf783b4de"
+        },
+        {
+          "bytes": 1361408,
+          "format": "PE",
+          "path": "scipy/spatial/_distance_pybind.cp311-win_amd64.pyd",
+          "sha256": "e4b023cca93a046404462793d35a5fce0cf8e0d8e2d362a75b455305edf89a78"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_distance_wrap.cp311-win_amd64.dll.a",
+          "sha256": "ccb73e352349c74a924a2b4fb1823f25cfed7650569157a6b63eed929491ac50"
+        },
+        {
+          "bytes": 107008,
+          "format": "PE",
+          "path": "scipy/spatial/_distance_wrap.cp311-win_amd64.pyd",
+          "sha256": "62827da3dad4cbd1224950d763141efc7c37f559cc7a2fde3854e31414bb1adf"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_hausdorff.cp311-win_amd64.dll.a",
+          "sha256": "b68ea451c22c4cddc70dc96f650391a1e85aff887e14ed2a2c2cac9a0f4bc9c5"
+        },
+        {
+          "bytes": 94208,
+          "format": "PE",
+          "path": "scipy/spatial/_hausdorff.cp311-win_amd64.pyd",
+          "sha256": "8fd75c69dc6551d3e9e5f6941c6a75bf4693c42c85ebe0c47ec750de3e22be7e"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_qhull.cp311-win_amd64.dll.a",
+          "sha256": "d8af9078cc561978950f0f801c44e1168351c241eebf6525a695b039b98ad0dc"
+        },
+        {
+          "bytes": 853504,
+          "format": "PE",
+          "path": "scipy/spatial/_qhull.cp311-win_amd64.pyd",
+          "sha256": "fa4f046909d1d7366b0c2da8209a41f01981565407b762a4decc43f731691622"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/_voronoi.cp311-win_amd64.dll.a",
+          "sha256": "d0caf4bfdc25c0b201bb778897a9ea803bec92c453368e318c192b6502a4b79b"
+        },
+        {
+          "bytes": 83968,
+          "format": "PE",
+          "path": "scipy/spatial/_voronoi.cp311-win_amd64.pyd",
+          "sha256": "9b8457c105bf03fad12c302a1daa2a9fba6e946cd048116d79e57191d85fa906"
+        },
+        {
+          "bytes": 1688,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/transform/_rigid_transform_cy.cp311-win_amd64.dll.a",
+          "sha256": "8eda1b31269dfd321aa1f5a3fc98a74f34385e2ee2ea5a362fb2fc4560657a8d"
+        },
+        {
+          "bytes": 243712,
+          "format": "PE",
+          "path": "scipy/spatial/transform/_rigid_transform_cy.cp311-win_amd64.pyd",
+          "sha256": "e7d8e53e146bd573a10ef267d067268a74e82da93bff4998759008e12c40f2fb"
+        },
+        {
+          "bytes": 1608,
+          "format": "UNRESOLVED",
+          "path": "scipy/spatial/transform/_rotation_cy.cp311-win_amd64.dll.a",
+          "sha256": "599b88d83da27b2bb2b3d199c23bc0c320bb0661a220e9f4c3bae93e7f761a59"
+        },
+        {
+          "bytes": 573440,
+          "format": "PE",
+          "path": "scipy/spatial/transform/_rotation_cy.cp311-win_amd64.pyd",
+          "sha256": "c65283764887bfaae961bc6fdadb8e3c4629ed1a851c5eb358cfbb5b22f38d92"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/cython_special.cp311-win_amd64.dll.a",
+          "sha256": "76128c7f1e24b83e616da423bc7d98fc4187f3dafdc996bf4817180e76156d79"
+        },
+        {
+          "bytes": 2185216,
+          "format": "PE",
+          "path": "scipy/special/cython_special.cp311-win_amd64.pyd",
+          "sha256": "86845195daf79f2ed0eb8148c82eabc403927b46bafd36d0a1789d6ed7ab0255"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_comb.cp311-win_amd64.dll.a",
+          "sha256": "3cf8cf80ba3e8990bf048ec820ccdd85207358debefa26c3b405693d286a433f"
+        },
+        {
+          "bytes": 45056,
+          "format": "PE",
+          "path": "scipy/special/_comb.cp311-win_amd64.pyd",
+          "sha256": "053bfc3e65047826c3913224ae154919c397dfc124031a6fee7aa3ef944e6723"
+        },
+        {
+          "bytes": 1616,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_ellip_harm_2.cp311-win_amd64.dll.a",
+          "sha256": "60401b5be7535371e67b57fac5df69fe4daac07285e68f623bb435b8cbde1f77"
+        },
+        {
+          "bytes": 128512,
+          "format": "PE",
+          "path": "scipy/special/_ellip_harm_2.cp311-win_amd64.pyd",
+          "sha256": "3ab6805e37497312d9694a8e22280f595536a048e1666975d00d7475ed448a05"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_gufuncs.cp311-win_amd64.dll.a",
+          "sha256": "8a6db69cd56e51caddc0954b3d70818215a14e4bf6785cc6d31c3677afaa0adc"
+        },
+        {
+          "bytes": 1515008,
+          "format": "PE",
+          "path": "scipy/special/_gufuncs.cp311-win_amd64.pyd",
+          "sha256": "388de806d6e38fb9c74990ab71d012fe5b1f3c48429ade98e7e2fd42a2ce809c"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_specfun.cp311-win_amd64.dll.a",
+          "sha256": "2634e9741e05f21222f86a1226d6fe03016787e9eb929ffb1532b122e07500cf"
+        },
+        {
+          "bytes": 290816,
+          "format": "PE",
+          "path": "scipy/special/_specfun.cp311-win_amd64.pyd",
+          "sha256": "c458b062cfac3598015a05fd9288ca9676209629cb4b9621024b818dab9154c9"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_special_ufuncs.cp311-win_amd64.dll.a",
+          "sha256": "66e351e3cf4e6da3f84be2cfbabd9bbe4599803a2d0268099566f2f2a2d7349f"
+        },
+        {
+          "bytes": 2292224,
+          "format": "PE",
+          "path": "scipy/special/_special_ufuncs.cp311-win_amd64.pyd",
+          "sha256": "eadee098b23c4189352550d34e24ee43355987aa83cbc79c89f3c6f47a1b001f"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_test_internal.cp311-win_amd64.dll.a",
+          "sha256": "8a9d3c23c24ed7b1f317987d8feb082319ab38e3baebd18a174e07af2cfb3aa3"
+        },
+        {
+          "bytes": 90624,
+          "format": "PE",
+          "path": "scipy/special/_test_internal.cp311-win_amd64.pyd",
+          "sha256": "597eef9c35622a9b28937fc0557f2e94bb0cc2983121d253c7e88df3e323e804"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_ufuncs.cp311-win_amd64.dll.a",
+          "sha256": "2adf6b66f107cc27ab30897cd8c4488b79a2b5a70a9b6e1411aaad5b2204569f"
+        },
+        {
+          "bytes": 1391104,
+          "format": "PE",
+          "path": "scipy/special/_ufuncs.cp311-win_amd64.pyd",
+          "sha256": "269c18d76e65656c379fa1f12055c3bfe5f912ee054ca9c4d7c96d98da38e53b"
+        },
+        {
+          "bytes": 1592,
+          "format": "UNRESOLVED",
+          "path": "scipy/special/_ufuncs_cxx.cp311-win_amd64.dll.a",
+          "sha256": "738a135ae1bd777758eb21e993ac1d3a28380ec517d325b4869e2900eac839ad"
+        },
+        {
+          "bytes": 2404864,
+          "format": "PE",
+          "path": "scipy/special/_ufuncs_cxx.cp311-win_amd64.pyd",
+          "sha256": "7ab6a818917750009eee86032717b067f4f802f752863de82289fb58b8c75c34"
+        },
+        {
+          "bytes": 1752,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_ansari_swilk_statistics.cp311-win_amd64.dll.a",
+          "sha256": "9bd9cf785d61ca3e6ff5d6e4325d7ac3918ce0ac1f163fd310945dfd9df53a43"
+        },
+        {
+          "bytes": 103936,
+          "format": "PE",
+          "path": "scipy/stats/_ansari_swilk_statistics.cp311-win_amd64.pyd",
+          "sha256": "c20a8b20924a2a62d39a78aff1be1c058362552abaf957f24e9accd62df51802"
+        },
+        {
+          "bytes": 1580,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_biasedurn.cp311-win_amd64.dll.a",
+          "sha256": "e258b18eb7ab509c5adc0de7fa53b6938473336fa396b46ade67d39174fbde1b"
+        },
+        {
+          "bytes": 340480,
+          "format": "PE",
+          "path": "scipy/stats/_biasedurn.cp311-win_amd64.pyd",
+          "sha256": "1a39462874515cf2f71f540d446cfd5fe77d521f1274ba0eb15224632a869c56"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_qmc_cy.cp311-win_amd64.dll.a",
+          "sha256": "d6396031bf80124f4d457094a5cd5588dbdf481b41e101144145abbf49a7dba9"
+        },
+        {
+          "bytes": 276992,
+          "format": "PE",
+          "path": "scipy/stats/_qmc_cy.cp311-win_amd64.pyd",
+          "sha256": "fe73c228c1920b2a1dee62ac29e8cf7c904bb7617291eb1229d30485e6be88bc"
+        },
+        {
+          "bytes": 1568,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_qmvnt_cy.cp311-win_amd64.dll.a",
+          "sha256": "d704a2348d7cef2c311e8b1b68f51fc5e4d6007464105c2b22e6c8011e0843c0"
+        },
+        {
+          "bytes": 119808,
+          "format": "PE",
+          "path": "scipy/stats/_qmvnt_cy.cp311-win_amd64.pyd",
+          "sha256": "5724e824759ffeab707fa6cc76deb49d94bf790a238c9b35958fa69f31982380"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_sobol.cp311-win_amd64.dll.a",
+          "sha256": "2748bf86745b6f9d2f106fb43bfb7ec179afa518d22a9b0dd126111bdeeff5c5"
+        },
+        {
+          "bytes": 171008,
+          "format": "PE",
+          "path": "scipy/stats/_sobol.cp311-win_amd64.pyd",
+          "sha256": "4c379098dda09592882b75aa80824d759fc1e7d9bc544545dbe98dd5c2d9b89a"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_stats.cp311-win_amd64.dll.a",
+          "sha256": "9a6e2e8692e8bd8b0f449aa7f4e161f7d2f13483193e39ad10a8b9c33f68c877"
+        },
+        {
+          "bytes": 498176,
+          "format": "PE",
+          "path": "scipy/stats/_stats.cp311-win_amd64.pyd",
+          "sha256": "314386fa6519773a207aa622374e63db4a23e5a9f4d5cffaab29cc5743114114"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_stats_pythran.cp311-win_amd64.dll.a",
+          "sha256": "f5ed6e07ceb2857206f39e7bb712a0f3c0f14ec88acebe259611d35a4ded7373"
+        },
+        {
+          "bytes": 1106944,
+          "format": "PE",
+          "path": "scipy/stats/_stats_pythran.cp311-win_amd64.pyd",
+          "sha256": "e57dabeb0c43f704e38a515b2becde2696d9e2b13ebfa64228ac19b16818cd8d"
+        },
+        {
+          "bytes": 1532,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_levy_stable/levyst.cp311-win_amd64.dll.a",
+          "sha256": "eda28a03393940bcb988f2b419ebe15f45fb822ccb86be3c2f456c16d31e8ee5"
+        },
+        {
+          "bytes": 49664,
+          "format": "PE",
+          "path": "scipy/stats/_levy_stable/levyst.cp311-win_amd64.pyd",
+          "sha256": "430c39b3dc7f7bfc1ce58d2c19adb729600bdf204106dd2a27a063336c75315e"
+        },
+        {
+          "bytes": 1520,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_rcont/rcont.cp311-win_amd64.dll.a",
+          "sha256": "fa26024a81fac29abec5d07fbbe9d204d261800d3cf6626b8bfa02179792e806"
+        },
+        {
+          "bytes": 107008,
+          "format": "PE",
+          "path": "scipy/stats/_rcont/rcont.cp311-win_amd64.pyd",
+          "sha256": "eb35e3bcac6ac80a2cd890c4e1261e731bbd82236e204abafa50551812242eff"
+        },
+        {
+          "bytes": 1628,
+          "format": "UNRESOLVED",
+          "path": "scipy/stats/_unuran/unuran_wrapper.cp311-win_amd64.dll.a",
+          "sha256": "b216b5c087dadd6f04d640e5566366712e712eb3c6e429d5ce2c5e5ea1a54fbe"
+        },
+        {
+          "bytes": 1285120,
+          "format": "PE",
+          "path": "scipy/stats/_unuran/unuran_wrapper.cp311-win_amd64.pyd",
+          "sha256": "7194db3ebada1825c41dd36de62b7ba2ab27d5effc2fb768af2d8571381fb895"
+        },
+        {
+          "bytes": 1616,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/messagestream.cp311-win_amd64.dll.a",
+          "sha256": "fbe4d6f472da5c2746ffd5f2b0a2a009069f4007c3fc265801b56374fa201529"
+        },
+        {
+          "bytes": 57856,
+          "format": "PE",
+          "path": "scipy/_lib/messagestream.cp311-win_amd64.pyd",
+          "sha256": "497f6809f8a356c54c3bfa6a6a4dcc7e75c6b89f9a9fac93be1f606f21e7972d"
+        },
+        {
+          "bytes": 1608,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_ccallback_c.cp311-win_amd64.dll.a",
+          "sha256": "20d770f218a536e7c4389c1cc5032634f0eaeda2396e0179b8b2f89af5cc0ff8"
+        },
+        {
+          "bytes": 103936,
+          "format": "PE",
+          "path": "scipy/_lib/_ccallback_c.cp311-win_amd64.pyd",
+          "sha256": "5ba7d096c40e03428e073194f5f0d99514bef896e9089e4e623b16af50c8227c"
+        },
+        {
+          "bytes": 1560,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_fpumode.cp311-win_amd64.dll.a",
+          "sha256": "d34ca71685b1e094a47bf97c22d7f7ad89a4c548c90a82cee8f0d3b53b6cee5b"
+        },
+        {
+          "bytes": 15872,
+          "format": "PE",
+          "path": "scipy/_lib/_fpumode.cp311-win_amd64.pyd",
+          "sha256": "38d4adb6319b01c62454d8ca91cd030acd8145241facc328706511004a3104e5"
+        },
+        {
+          "bytes": 1640,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_test_ccallback.cp311-win_amd64.dll.a",
+          "sha256": "b3f1855fbeb6e3543c4a1462a02b6a6dc7187061a2f524a0622c04fba3a340d3"
+        },
+        {
+          "bytes": 52224,
+          "format": "PE",
+          "path": "scipy/_lib/_test_ccallback.cp311-win_amd64.pyd",
+          "sha256": "e8fc0a70371fe7cc0867badb569cccf0b9fca7065a1ed251b735c51ac3a6bcbf"
+        },
+        {
+          "bytes": 1724,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_test_deprecation_call.cp311-win_amd64.dll.a",
+          "sha256": "4ff4785e3928b8dcf804524c1d289c5046b28a3ae3a28cc9f9cacdb98af8924c"
+        },
+        {
+          "bytes": 32768,
+          "format": "PE",
+          "path": "scipy/_lib/_test_deprecation_call.cp311-win_amd64.pyd",
+          "sha256": "02434e7cec5223835d083de6b5973ae0fd6bdcd017cb32fa3990d9a2ea721806"
+        },
+        {
+          "bytes": 1712,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_test_deprecation_def.cp311-win_amd64.dll.a",
+          "sha256": "6437a63abec8df251155465fcf3069be29b123bed814f4f8cf9d007b9bfd3cb0"
+        },
+        {
+          "bytes": 24576,
+          "format": "PE",
+          "path": "scipy/_lib/_test_deprecation_def.cp311-win_amd64.pyd",
+          "sha256": "50453ba6dc91547cb0dd4027b4368cfee88a60f00ee025c796b0a9f94cf64c46"
+        },
+        {
+          "bytes": 1544,
+          "format": "UNRESOLVED",
+          "path": "scipy/_lib/_uarray/_uarray.cp311-win_amd64.dll.a",
+          "sha256": "99bd84bdcc858a0de59d90fcb25bc8fb9d7f8599c919012b629393bc3f8519f1"
+        },
+        {
+          "bytes": 233472,
+          "format": "PE",
+          "path": "scipy/_lib/_uarray/_uarray.cp311-win_amd64.pyd",
+          "sha256": "aa2420f8dc051793bd1a4a8d1903b459b34466e1b4da03f787715bee5577be4a"
+        },
+        {
+          "bytes": 20260864,
+          "format": "PE",
+          "path": "scipy.libs/libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+          "sha256": "64eda39e79589aedb16f58e5547eb599f0b5855505d56b9d40022e2eee354a0b"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1523,
+          "path": "scipy/fft/_pocketfft/LICENSE.md",
+          "sha256": "c04661685cff9d8035fe1c4c3ab357e7f7633cafc06a73e9d90c3c5fede8a86a"
+        },
+        {
+          "bytes": 3648,
+          "path": "scipy/integrate/LICENSE_DOP",
+          "sha256": "6cc2ed6e35b8f376ff3d8f86aeef4e0c34c2309bd6f4a0565936d577839ba023"
+        },
+        {
+          "bytes": 1759,
+          "path": "scipy/spatial/qhull_src/COPYING_QHULL.txt",
+          "sha256": "2a6ebb495e26dd5f88cbc40c593733da6edb27b64936f70409cd5a1acafb1c32"
+        },
+        {
+          "bytes": 1543,
+          "path": "scipy/_lib/_uarray/LICENSE",
+          "sha256": "e4c4acc31e8287066d7c995d26e3ef902ca1977ee187b260b11c278366503811"
+        },
+        {
+          "bytes": 46756,
+          "path": "scipy-1.17.1.dist-info/LICENSE.txt",
+          "sha256": "564d63dbef2ef3eb1dec94908966d3edf5f11c487ee2cf2baf8bf3faef01bdd9"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 724942,
+      "filename": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+      "members": 16,
+      "metadata": {
+        "declared_notice_count": 1,
+        "license_expression": null
+      },
+      "native": [
+        {
+          "bytes": 635904,
+          "format": "PE",
+          "path": "watchfiles/_rust_notify.pyd",
+          "sha256": "ab938b663eb2ee6274a9aba9d3916f264ef4c01d1bad9c8fc829b19c634d5962"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1112,
+          "path": "watchfiles-1.3.0.dist-info/licenses/LICENSE",
+          "sha256": "2d40a03346bded8daa4bd22d23825a6f2568a0820fbef76ac05bae534421e189"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 831323,
+      "filename": "websockets-17.4-cp311-cp311-win_amd64.whl",
+      "members": 62,
+      "metadata": {
+        "declared_notice_count": 1,
+        "license_expression": "BSD-3-Clause"
+      },
+      "native": [
+        {
+          "bytes": 11264,
+          "format": "PE",
+          "path": "websockets/speedups.cp311-win_amd64.pyd",
+          "sha256": "4c4eba068e1c6a0927fd002539391f613659ec6deb6cc2f2175e799f615aeac4"
+        }
+      ],
+      "notices": [
+        {
+          "bytes": 1538,
+          "path": "websockets-17.4.dist-info/licenses/LICENSE",
+          "sha256": "0f44514998aca209d3482d10204a8adf2aa4296ff157a36a5c0922f2280632d3"
+        }
+      ],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 10617862,
+      "filename": "@esbuild__win32-x64-0.25.12.tgz",
+      "members": 3,
+      "metadata": {
+        "license": "MIT",
+        "scripts_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "native": [
+        {
+          "bytes": 10617344,
+          "format": "PE",
+          "path": "package/esbuild.exe",
+          "sha256": "cae1bbc86f4df800b01d99e28aea0a154b02243de6797e98f48a9b88a64a7be0"
+        }
+      ],
+      "notices": [],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 2111519,
+      "filename": "@rollup__rollup-win32-x64-gnu-4.65.0.tgz",
+      "members": 3,
+      "metadata": {
+        "license": "MIT",
+        "scripts_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "native": [
+        {
+          "bytes": 2110976,
+          "format": "PE",
+          "path": "package/rollup.win32-x64-gnu.node",
+          "sha256": "5758eac8a9f70819a731b58e48b1cc86bf00eaf3b01f079ecc30488981dc65fe"
+        }
+      ],
+      "notices": [],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 2667044,
+      "filename": "@rollup__rollup-win32-x64-msvc-4.65.0.tgz",
+      "members": 3,
+      "metadata": {
+        "license": "MIT",
+        "scripts_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "native": [
+        {
+          "bytes": 2666496,
+          "format": "PE",
+          "path": "package/rollup.win32-x64-msvc.node",
+          "sha256": "01ced9baa1d4334d261170414a80ae80c8a2d16b63c80d8e3d6c00e8c4396804"
+        }
+      ],
+      "notices": [],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    },
+    {
+      "expanded_bytes": 16079659,
+      "filename": "@tauri-apps__cli-win32-x64-msvc-2.12.4.tgz",
+      "members": 3,
+      "metadata": {
+        "license": "Apache-2.0 OR MIT",
+        "scripts_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      "native": [
+        {
+          "bytes": 16078848,
+          "format": "PE",
+          "path": "package/cli.win32-x64-msvc.node",
+          "sha256": "1362ea4e49f3468e2991ecb08b3b2f27491cbeb6f3eec5fa83e5c1589d8c62d7"
+        }
+      ],
+      "notices": [],
+      "status": "UNRESOLVED_USE_RIGHTS"
+    }
+  ],
+  "scipy_linkage": [
+    {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+        "python311.dll"
+      ],
+      "path": "scipy/linalg/_fblas.cp311-win_amd64.pyd",
+      "sha256": "808fcbf71517b374e184977c04d48d518f2cbb70ebaa80a42d24ba28012929e5"
+    },
+    {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+        "python311.dll"
+      ],
+      "path": "scipy/linalg/_flapack.cp311-win_amd64.pyd",
+      "sha256": "07f9f62fe6f1b62b2d83d81e60f00b1093578c275b8f10273efa7ca4a239cc71"
+    },
+    {
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-conio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ],
+      "path": "scipy.libs/libscipy_openblas-64eda39e79589aedb16f58e5547eb599.dll",
+      "sha256": "64eda39e79589aedb16f58e5547eb599f0b5855505d56b9d40022e2eee354a0b"
+    }
+  ],
+  "scope": "Data-only inspection; no install, candidate import or native execution, no raw body publication; no use or functional pass inferred."
+}

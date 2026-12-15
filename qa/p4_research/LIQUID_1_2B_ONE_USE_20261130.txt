@@ -1,0 +1,4 @@
+P4-LIQUID-1-2B-NATIVE-ONCE-20261130
+Exact source: 8027c1df2d3e7bfa6a581a9e3ffa706f2b4a4a79
+Notice SHA-256: 5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b
+Attempt: 1; no retries; R0 additional expenditure target.

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-CORRECTED-20261130",
+  "state": "RECONCILED",
+  "outcome": "FAILED_ZERO_JOB_ACTIVATION_YAML_DEFECT_CONSUMED_DISARMED",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "eca4254ffc006e1d48a148ce8ffb65ba61bb64f0",
+    "anchor": "30-november-2026--owner-authorises-one-use-corrected-windows-toolchain-preflight"
+  },
+  "write_ahead": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "957477bfb0c3b702deecfcaeb7fcb95dc345ed94"
+  },
+  "draft": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_CORRECTED.DRAFT.yml",
+    "blob_sha": "148d7cf8b0fc3148388f13c8d56dd2e1c84ab4ee"
+  },
+  "prior_failure": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT_RESULT_46469501435.json",
+    "blob_sha": "6efbffd5067e19022aad32ca477c009d99d8e3dc"
+  },
+  "activation": {
+    "commit": "9172c64617bf3fd9a84ea31f33a3340e57321ac5",
+    "tree": "9d476961b05c1d422a6f18eb6f482445dcaff974",
+    "workflow_path": ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml",
+    "workflow_blob": "68ce50e9781c9deff6621f80060713b30d5e3ad1",
+    "attempt": 1
+  },
+  "provider": {
+    "run_id": 46471422383,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempt": 1,
+    "job_count": 0,
+    "artifact_count": 0,
+    "head_associated_run_count": 1,
+    "check_suite_id": 125695412771,
+    "created_at": "2026-11-30T17:16:17Z",
+    "updated_at": "2026-11-30T17:16:17Z"
+  },
+  "qualification": {
+    "observations_completed": 0,
+    "observations_expected": 23,
+    "runner_allocated": false,
+    "corrected_script_executed": false,
+    "source_defect": "Activation generator used an unquoted YAML plain scalar for jobs.observe.if, containing colon-space in commit message 'ci(p4): observe ...'. Unlike prior working folded block scalar, this is invalid YAML. Agent-generated wrapper defect, not inspection script failure.",
+    "local_review": "PyYAML 6.0.3 parsed a minimal excerpt reproducing exact colon-space failure: ScannerError mapping values are not allowed here. This is source-level reproduction, not GitHub provider's own diagnostic.",
+    "provider_diagnostic": "No check runs returned by commit check-runs query; check-suite check-runs endpoint not allowed by connector. Provider exact error annotation unavailable.",
+    "remedy": "For any separately approved fresh activation, use prior working if: >- folded scalar with exact guard; validate full candidate YAML and guard value before publishing. No execution or new preparation authorised now.",
+    "toolchain_admitted": false,
+    "new_acceptance_credit": 0,
+    "new_source_credit": 0
+  },
+  "scope": {
+    "retries": 0,
+    "artifact_uploads": 0,
+    "allocated_runner_jobs": 0,
+    "additional_paid_resources_requested": 0
+  },
+  "disarm": {
+    "action": "Delete exact activation workflow in same expected-HEAD non-force terminal checkpoint.",
+    "prior_workflows_unchanged": 137,
+    "replay_authorised": false
+  },
+  "next": "Stop; explicit no automatic retries controls even proven zero-job failure. Separate fresh activation authorisation required after exact wrapper repair review. No toolchain build or other restricted work."
+}

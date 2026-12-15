@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-NATIVE-INSTALL-FILE-ONLY-20261201",
+  "base_sha": "3aeaa2957b14797f9eb95ed6ef9ce134d5230f1f",
+  "script": {
+    "path": "tools/wsl_native_install_file_only.py",
+    "blob_sha": "f18076e9d48c9db45fa09cfce8abe499eee5e46b"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "baf02d712bd430e427ae34faa46ad8fcd5d4603f",
+    "anchor": "1-december-2026--owner-approves-one-corrected-file-only-native-installation"
+  },
+  "source_review": "Static narrow delta against previous worker; prior rows, exact hash, notice, solver and post-inventory logic retained. Previous full baseline compared against protected journal before fresh reservation. Root-owned file-only method directory, no remote sources, no retries. New failure witness emits only hook input counts and marker status.",
+  "independent_container_test": {
+    "environment": "APT 3.0.3 isolated temporary status/cache, generated two empty debs with Pre-Depends, fake dpkg exit 99",
+    "old": {
+      "apt_exit": 100,
+      "hook_count": 0,
+      "hook_bytes": 0,
+      "hook_exit": 71
+    },
+    "corrected": {
+      "apt_exit": 100,
+      "hook_count": 2,
+      "hook_bytes": 98,
+      "exact_paths": true,
+      "hook_exit": 73,
+      "intentional_refusal": true
+    },
+    "fake_dpkg_calls": "--print-foreign-architectures only; no unpack/configure",
+    "synthetic_status_bytes_after": 0
+  },
+  "limitations": "Exact full corrected wrapper not executed in agent container; GitHub network inaccessible there. Owner syntax preflight before execution. Actual Ubuntu 24.04 APT behavior and real transaction pending. File-only APT transport is not an independent network sandbox for package maintainer scripts.",
+  "official_credit": 0,
+  "source_credit": 0
+}
