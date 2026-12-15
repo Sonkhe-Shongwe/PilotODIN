@@ -189,7 +189,16 @@ def correlation(df: pd.DataFrame, version: int, method: str = 'pearson') -> dict
             if n<3 or clean[x].nunique()<2 or clean[y].nunique()<2:
                 score=None
             else:
-                v=clean[x].corr(clean[y],method=method)
+                if method == 'spearman':
+                    # Spearman is Pearson correlation of average-tie ranks.
+                    # Rank only the pairwise complete observations. Match the
+                    # float64 conversion used by pandas' original corr path,
+                    # without entering its separate scipy.stats import path.
+                    left = clean[x].astype('float64').rank(method='average')
+                    right = clean[y].astype('float64').rank(method='average')
+                    v = left.corr(right,method='pearson')
+                else:
+                    v=clean[x].corr(clean[y],method=method)
                 score=round(float(v),5) if pd.notna(v) and np.isfinite(v) else None
             cells.append({'x':x,'y':y,'r':score,'n':n})
     return {'version':version,'method':method,'columns':fields,'cells':cells,

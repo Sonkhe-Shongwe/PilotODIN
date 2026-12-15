@@ -14,11 +14,8 @@ import json
 import re
 import sqlite3
 
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib.enums import TA_LEFT
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable, KeepTogether, CondPageBreak
+# PDF rendering dependencies are loaded only at explicit PDF export.
+
 
 try:
     from . import quality, storage, report_charts, project_lifecycle, dai_report_evidence
@@ -878,6 +875,15 @@ def render_pdf(report: dict, *, unicode_context=None) -> bytes:
     No API route currently supplies a Unicode context. The dormant branch
     must not be enabled before independent six-file release font approval.
     """
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import A4
+        from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+        from reportlab.lib.enums import TA_LEFT
+        from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable, KeepTogether, CondPageBreak
+        from reportlab.platypus import Table, TableStyle
+    except ImportError as exc:
+        raise ReportError('PDF renderer unavailable', 503) from exc
     if unicode_context is not None:
         try:
             from .pdf_unicode_seam import UnicodePDFContext
@@ -886,7 +892,6 @@ def render_pdf(report: dict, *, unicode_context=None) -> bytes:
         if not isinstance(unicode_context, UnicodePDFContext):
             raise ValueError("Expected explicit verified Unicode PDF context")
         unicode_context.assert_ready()
-    from reportlab.platypus import Table, TableStyle
     output=BytesIO()
     doc=SimpleDocTemplate(output,pagesize=A4,rightMargin=43,leftMargin=43,topMargin=40,bottomMargin=46,
                           title=report['title'],author='pilotODIN')

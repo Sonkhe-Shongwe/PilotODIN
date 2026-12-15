@@ -4,10 +4,10 @@
 //! lists. Existing files are deliberately refused. No arbitrary IPC path,
 //! overwrite, directory creation, archive extraction or broad file capability.
 //! Requires separate approved host compile before integration is certified.
-use crate::storage_boundary::DirectoryPins;
+use crate::publication_boundary::{admit_destination, DestinationPins, target_absent, stamp, open_named, identity_at, verify_bytes, remove_owned};
 use sha2::{Digest, Sha256};
-use std::fs::{self, File, OpenOptions};
-use std::io::{Read, Seek, SeekFrom, Write};
+use std::fs::{self, OpenOptions};
+use std::io::Write;
 use std::path::{Path, PathBuf};
 
 pub(crate) const MAX_BYTES: usize = 75 * 1024 * 1024;
@@ -162,169 +162,15 @@ pub(crate) fn validate<'a>(format: Format, filename: &str, version: u64,
     Ok(Validated { format, bytes })
 }
 
-fn same_path(a: &Path, b: &Path) -> bool {
-    #[cfg(windows)]
-    { a.to_string_lossy().to_lowercase() == b.to_string_lossy().to_lowercase() }
-    #[cfg(not(windows))]
-    { a == b }
-}
-fn within(path: &Path, root: &Path) -> bool {
-    path.ancestors().any(|part| same_path(part,root))
-}
-fn redirected(info: &fs::Metadata) -> bool {
-    if info.file_type().is_symlink() { return true; }
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::MetadataExt;
-        if info.file_attributes() & 0x400 != 0 { return true; }
-    }
-    false
-}
-fn target_absent(path: &Path) -> Result<(), String> {
-    match fs::symlink_metadata(path) {
-        Err(error) if error.kind()==std::io::ErrorKind::NotFound => Ok(()),
-        Ok(_) => Err("Destination exists; choose a new filename. No overwrite is permitted.".into()),
-        Err(_) => Err(UNSAFE.into()),
-    }
-}
 fn target_name(path: &Path, format: Format) -> bool {
-    let Some(name) = path.file_name().and_then(|v| v.to_str()) else { return false; };
-    if name.is_empty() || name.len() > 240 || name.ends_with(' ') || name.ends_with('.')
-        || name.chars().any(|c| c.is_control() || matches!(c,'/'|'\\'|':'|'*'|'?'|'"'|'<'|'>'|'|')) {
-        return false;
-    }
-    let stem = name.split('.').next().unwrap_or("").trim_end_matches(' ').to_ascii_uppercase();
-    if stem.is_empty() || matches!(stem.as_str(),"CON"|"PRN"|"AUX"|"NUL"|"CONIN$"|"CONOUT$")
-        || ["COM","LPT"].iter().any(|prefix| stem.strip_prefix(*prefix)
-            .is_some_and(|suffix| matches!(suffix,"0"|"1"|"2"|"3"|"4"|"5"|"6"|"7"|"8"|"9"|"¹"|"²"|"³"))) {
-        return false;
-    }
-    path.extension().and_then(|v|v.to_str()).is_some_and(|v|v.eq_ignore_ascii_case(format.extension()))
+    crate::publication_boundary::target_name(path, format.extension())
 }
 
-/// Only admitted existing user export directories; reject app-owned roots and
-/// redirected paths. The caller supplies trusted OS directory roots, not IPC.
-struct DestinationPins(Vec<DirectoryPins>);
-impl DestinationPins {
-    fn verify(&self)->Result<(),String>{
-        for pin in &self.0 {pin.verify()?;}
-        Ok(())
-    }
-    fn admit(&mut self,path:&Path)->Result<(),String>{
-        let mut pin=DirectoryPins::default();
-        pin.admit_existing(path)?;
-        self.0.push(pin);
-        Ok(())
-    }
-}
 fn admit(path: &Path, format: Format, allowed: &[PathBuf], protected: &[PathBuf])
     -> Result<DestinationPins, String> {
-    if !path.is_absolute() || !target_name(path,format) || allowed.is_empty() || protected.is_empty() {
-        return Err(UNSAFE.into());
-    }
-    let parent = path.parent().ok_or(UNSAFE)?;
-    let mut pins = DestinationPins(Vec::new());
-    pins.admit(parent)?;
-    let resolved = parent.canonicalize().map_err(|_|UNSAFE)?;
-    let mut permitted = false;
-    for root in allowed {
-        // Refuse redirected/unavailable roots rather than resolving them into
-        // a new permission. Exact canonical components avoid granting a
-        // differently cased sibling on a case-sensitive Windows directory.
-        pins.admit(root)?;
-        let root = root.canonicalize().map_err(|_|UNSAFE)?;
-        permitted |= resolved.ancestors().any(|part| part == root.as_path());
-    }
-    if !permitted { return Err(UNSAFE.into()); }
-    for root in protected {
-        pins.admit(root)?;
-        let root = root.canonicalize().map_err(|_|UNSAFE)?;
-        if within(&resolved,&root) { return Err(UNSAFE.into()); }
-    }
-    pins.verify()?;
+    let pins=admit_destination(path,format.extension(),allowed,protected)?;
     target_absent(path)?;
     Ok(pins)
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-struct Stamp { volume: u64, id: u128, links: u64 }
-
-#[cfg(unix)]
-fn stamp(file: &File) -> Result<Stamp,String> {
-    use std::os::unix::fs::MetadataExt;
-    let m=file.metadata().map_err(|_|UNSAFE)?;
-    if !m.is_file() || m.ino()==0 { return Err(UNSAFE.into()); }
-    Ok(Stamp { volume:m.dev(),id:m.ino() as u128,links:m.nlink() })
-}
-
-#[cfg(windows)]
-fn stamp(file: &File) -> Result<Stamp,String> {
-    use std::ffi::c_void;
-    use std::os::windows::io::AsRawHandle;
-    #[repr(C)]
-    struct FileId { volume:u64, identifier:[u8;16] }
-    #[link(name="kernel32")]
-    extern "system" {
-        fn GetFileInformationByHandleEx(file:*mut c_void, class:i32,
-            buffer:*mut c_void, size:u32)->i32;
-    }
-    let (attributes,links)=crate::desktop_profile::file_attributes_and_links(file)
-        .map_err(|_|UNSAFE)?;
-    let mut full=FileId{volume:0,identifier:[0;16]};
-    if unsafe {GetFileInformationByHandleEx(file.as_raw_handle(),18,
-        (&mut full as *mut FileId).cast(),std::mem::size_of::<FileId>() as u32)}==0 {
-        return Err(UNSAFE.into());
-    }
-    let id=u128::from_le_bytes(full.identifier);
-    if id==0 || attributes & (0x10|0x400)!=0 { return Err(UNSAFE.into()); }
-    Ok(Stamp{volume:full.volume,id,links:links as u64})
-}
-
-fn open_named(path:&Path)->Result<File,String> {
-    let m=fs::symlink_metadata(path).map_err(|_|UNSAFE)?;
-    if redirected(&m)||!m.is_file(){return Err(UNSAFE.into());}
-    let mut options=OpenOptions::new();
-    options.read(true);
-    #[cfg(windows)]
-    {
-        use std::os::windows::fs::OpenOptionsExt;
-        options.share_mode(0x7).custom_flags(0x00200000);
-    }
-    let file=options.open(path).map_err(|_|UNSAFE)?;
-    let after=fs::symlink_metadata(path).map_err(|_|UNSAFE)?;
-    if redirected(&after)||!after.is_file(){return Err(UNSAFE.into());}
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::MetadataExt;
-        let actual=file.metadata().map_err(|_|UNSAFE)?;
-        if actual.dev()!=after.dev()||actual.ino()!=after.ino(){return Err(UNSAFE.into());}
-    }
-    Ok(file)
-}
-fn identity_at(path:&Path, expected:Stamp, links:u64)->Result<(),String>{
-    let actual=stamp(&open_named(path)?)?;
-    if actual.volume!=expected.volume||actual.id!=expected.id||actual.links!=links {
-        return Err(UNSAFE.into());
-    }
-    Ok(())
-}
-fn verify_bytes(file:&mut File, bytes:&[u8])->Result<(),String>{
-    if file.metadata().map_err(|_|UNSAFE)?.len()!=bytes.len() as u64 {
-        return Err("Dataset byte count differs after writing".into());
-    }
-    file.seek(SeekFrom::Start(0)).map_err(|_|UNSAFE)?;
-    let mut buffer=[0u8;64*1024];
-    for expected in bytes.chunks(buffer.len()){
-        let actual=&mut buffer[..expected.len()];
-        file.read_exact(actual).map_err(|_|UNSAFE)?;
-        if &*actual!=expected {return Err("Dataset bytes differ after writing".into());}
-    }
-    Ok(())
-}
-fn remove_owned(pins:&DestinationPins,path:&Path,expected:Stamp,links:u64)->Result<(),String>{
-    pins.verify()?;
-    identity_at(path,expected,links)?;
-    fs::remove_file(path).map_err(|_|"Dataset staging cleanup refused; review retained file".into())
 }
 
 /// Stage in the chosen directory, verify, publish without replacing any file.
@@ -407,6 +253,52 @@ fn publish_checked(path:&Path,payload:&Validated<'_>,id:u128,
 mod tests {
     use super::*;
     const CSV:&[u8]=b"\xef\xbb\xbfID,Amount\r\nA001,12\r\n";
+    fn endpoint(path: &Path) -> ((u64,u64),u64,std::time::SystemTime,Vec<u8>) {
+        let file=fs::File::open(path).unwrap();
+        let info=file.metadata().unwrap();
+        (crate::desktop_profile::endpoint_identity(&file),info.len(),info.modified().unwrap(),fs::read(path).unwrap())
+    }
+    #[test]
+    fn shared_boundary_refuses_aliases_and_preserves_original_endpoints() {
+        let root=std::env::temp_dir().join(format!("pilotodin-b5-endpoint-{}",uuid::Uuid::new_v4()));
+        fs::create_dir(&root).unwrap();
+        let allowed=root.join("exports");let protected=allowed.join("protected");
+        fs::create_dir_all(&protected).unwrap();
+        let a=[allowed.clone()];let p=[protected.clone()];
+        let original=protected.join("original.csv");
+        fs::write(&original,b"original protected bytes").unwrap();
+        let before=endpoint(&original);
+        assert_ne!((before.0).1,0);
+        let alias=allowed.join("alias.csv");
+        fs::hard_link(&original,&alias).unwrap();
+        let payload=checked();
+        assert!(publish_new(&original,&payload,1,&a,&p).is_err());
+        assert!(publish_new(&alias,&payload,2,&a,&p).is_err());
+        assert_eq!(endpoint(&original),before);assert_eq!(endpoint(&alias),before);
+        assert!(publish_new(&protected.join("new.csv"),&payload,3,&a,&p).is_err());
+        assert!(!protected.join("new.csv").exists());
+        let redirect=allowed.join("redirect");
+        #[cfg(windows)]
+        {
+            let cmd=std::env::var_os("COMSPEC").expect("Windows command interpreter");
+            assert!(std::process::Command::new(cmd).args(["/D","/C","mklink","/J"])
+                .arg(&redirect).arg(&protected).output().unwrap().status.success());
+        }
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(&protected,&redirect).unwrap();
+        assert!(publish_new(&redirect.join("new.csv"),&payload,4,&a,&p).is_err());
+        #[cfg(windows)]
+        fs::remove_dir(&redirect).unwrap();
+        #[cfg(unix)]
+        fs::remove_file(&redirect).unwrap();
+        assert_eq!(endpoint(&original),before);assert!(!protected.join("new.csv").exists());
+        let new=allowed.join("new.csv");
+        publish_new(&new,&payload,5,&a,&p).unwrap();
+        let new_before=endpoint(&new);
+        assert!(publish_new(&new,&payload,6,&a,&p).is_err());
+        assert_eq!(endpoint(&new),new_before);assert_eq!(endpoint(&original),before);
+        fs::remove_dir_all(root).unwrap();
+    }
     fn checked()->Validated<'static>{
         validate(Format::Csv,"Generated_cleaned_v0.csv",0,CSV.len(),
             &format!("{:x}",Sha256::digest(CSV)),CSV).unwrap()

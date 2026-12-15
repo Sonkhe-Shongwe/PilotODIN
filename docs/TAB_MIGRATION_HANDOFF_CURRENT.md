@@ -1,6 +1,6 @@
 # PilotODIN | Migration handoff compatibility route
 
-**Active route (15 December 2026):** [Codex Local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md) is the current entry point after completion of all four migration preparation macros. Begin with lightweight local qualification; actual checkout, dependency, capacity and execution admission remain unverified. Dedicated Resume Engine development and routine hosted activation are parked. Native-004 build/relaunch hold and all separate approval/acceptance requirements remain. Live state owns the next action; historical routes below are not current work orders.
+**Active route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
 
 **Historical Resume Engine focus (14 December; parked):** [Fixed closure roadmap](./PILOTODIN_RESUME_ENGINE_CLOSURE_CURRENT.md) defines remaining dependencies, existing exit criteria and NEXT reporting. Recover actual state and issued operation from verified HEAD; no copied live status or new approval.
 

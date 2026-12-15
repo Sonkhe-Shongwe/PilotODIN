@@ -1,6 +1,6 @@
 # PilotODIN 1.0
 
-**Active route (15 December 2026):** [Codex Local handoff](docs/PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md) is the current entry point after completion of all four migration preparation macros. Begin with lightweight local qualification; actual checkout, dependency, capacity and execution admission remain unverified. Dedicated Resume Engine development and routine hosted activation are parked. Native-004 build/relaunch hold and all separate approval/acceptance requirements remain. Live state owns the next action; historical routes below are not current work orders.
+**Active route (15 December 2026):** [Direct local handoff](docs/PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
 
 **Historical engineering focus (14 December; parked):** [Resume Engine fixed closure roadmap](docs/PILOTODIN_RESUME_ENGINE_CLOSURE_CURRENT.md). The four existing open milestones and five actual exit criteria are exposed together; live state owns earned progress and execution. No unrelated feature work or new gates during this focus.
 

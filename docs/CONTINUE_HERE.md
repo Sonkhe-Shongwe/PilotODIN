@@ -1,6 +1,6 @@
 # PilotODIN | Continue development
 
-**Active route (15 December 2026):** [Codex Local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md) is the current entry point after completion of all four migration preparation macros. Begin with lightweight local qualification; actual checkout, dependency, capacity and execution admission remain unverified. Dedicated Resume Engine development and routine hosted activation are parked. Native-004 build/relaunch hold and all separate approval/acceptance requirements remain. Live state owns the next action; historical routes below are not current work orders.
+**Active route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
 
 **Historical RAPID 2.0 route (prior scheduling):** [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), [canonical prompt](./continuation/PROTOCOL.md#master-continuation-prompt). Follow the [adopted directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#11-december-2026--rapid-20-hybrid-engineering) and exact live task. Prior text: [audit parent](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/5dc341506b13c7aaccdc65df96e6d62bc60ef6d1/docs/CONTINUE_HERE.md).
 
