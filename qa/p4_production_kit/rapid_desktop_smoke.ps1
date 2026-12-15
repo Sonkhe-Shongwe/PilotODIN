@@ -1,6 +1,65 @@
-param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney)
+param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney,[switch]$LocalWindows)
 $ErrorActionPreference='Stop'
 if($FullQualityJourney -and (!$UninstrumentedImport -or $InteropOnly)){throw 'PDP_FULL_JOURNEY_SCOPE'}
+if($LocalWindows){
+ if(!$FullQualityJourney -or !$IsWindows -or ![Environment]::UserInteractive -or $env:GITHUB_ACTIONS){throw 'PDP_LOCAL_HOST_SCOPE'}
+ $local=[Environment]::GetFolderPath('LocalApplicationData')
+ $roaming=[Environment]::GetFolderPath('ApplicationData')
+ if(!$local -or !$roaming -or $local -ine $env:LOCALAPPDATA -or $roaming -ine $env:APPDATA -or
+    $local -ine (Join-Path $env:USERPROFILE 'AppData\Local') -or
+    $roaming -ine (Join-Path $env:USERPROFILE 'AppData\Roaming')){throw 'PDP_LOCAL_KNOWN_FOLDER_SCOPE'}
+ foreach($base in @($local,$roaming)){
+   if(Test-Path -LiteralPath (Join-Path $base 'com.pilotodin.studio')){throw 'PDP_LOCAL_PROFILE_EXISTS'}
+ }
+ $repo=Split-Path (Split-Path $PSScriptRoot)
+ $head=(& git -C $repo rev-parse HEAD)
+ if($LASTEXITCODE -ne 0 -or $head -cnotmatch '^[a-f0-9]{40}$'){throw 'PDP_LOCAL_HEAD'}
+ $dirty=@(& git -C $repo status --porcelain=v1 --untracked-files=no)
+ if($LASTEXITCODE -ne 0 -or $dirty.Count){throw 'PDP_LOCAL_CHECKOUT_SCOPE'}
+ $stateText=& git -C $repo show "${head}:CONTINUATION_STATE.json"
+ if($LASTEXITCODE -ne 0){throw 'PDP_LOCAL_STATE'}
+ $op=($stateText | ConvertFrom-Json -AsHashtable).operation
+ if($op.state -cne 'ISSUED' -or $op.id -cnotmatch '^P4-06-4-LOCAL-NATIVE-([0-9a-f]{8})$' -or !$op.local_064){throw 'PDP_LOCAL_OPERATION_NOT_ISSUED'}
+ $localLeaf='p4-064-local-'+$Matches[1]
+ $expectedScratch=Join-Path $repo (Join-Path '.pilotodin-local' $localLeaf)
+ $launch=Join-Path $expectedScratch 'desktop-launch'
+ if($Scratch -cne $expectedScratch -or $Exe -cne (Join-Path $launch 'pilotodin-desktop.exe') -or
+    $AuditScript -cne (Join-Path $PSScriptRoot 'rapid_quality_audit.py')){throw 'PDP_LOCAL_PATH_SCOPE'}
+ & git -C $repo check-ignore -q -- $expectedScratch
+ if($LASTEXITCODE -ne 0){throw 'PDP_LOCAL_SCRATCH_NOT_IGNORED'}
+ $pins=[ordered]@{
+   desktop=$Exe
+   engine=(Join-Path $launch 'pilotodin-engine.exe')
+   inference=(Join-Path $launch 'pilotodin-inference.exe')
+   modelManifest=(Join-Path $launch 'models\model-manifest.json')
+   auditPython=$AuditPython
+   auditScript=$AuditScript
+ }
+ foreach($key in $pins.Keys){
+   $file=$pins[$key]
+   $pin=$op.local_064[$key+'Sha256']
+   if(!$file -or $pin -cnotmatch '^[0-9a-f]{64}$' -or
+      $pin -ceq '8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998' -or
+      $file -notmatch '^[A-Z]:\\' -or $file -cne [IO.Path]::GetFullPath($file)){throw 'PDP_LOCAL_INPUT_SCOPE'}
+   $item=Get-Item -LiteralPath $file -Force
+   if($item.PSIsContainer){throw 'PDP_LOCAL_INPUT_SCOPE'}
+   for($parent=$item;$parent;$parent=$(if($parent -is [IO.FileInfo]){$parent.Directory}else{$parent.Parent})){
+     if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'PDP_LOCAL_INPUT_REPARSE'}
+   }
+   if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant() -cne $pin){throw 'PDP_LOCAL_INPUT_DRIFT'}
+ }
+ $manifest=Get-Content -LiteralPath $pins.modelManifest -Raw | ConvertFrom-Json -AsHashtable
+ if($manifest.schema_version -ne 2 -or $manifest.runtime_profile -cne 'static-b12864' -or
+    $manifest.model_file -cne 'qwen3-1.7b-q4_k_m.gguf' -or $manifest.model_alias -cne 'pilotodin-qwen3-1.7b' -or
+    $manifest.model_bytes -ne 1282439264 -or $manifest.model_sha256 -cne 'd2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5' -or
+    $manifest.server_sha256 -cne $op.local_064.inferenceSha256 -or
+    $manifest.runtime_dll_sha256 -isnot [System.Collections.IDictionary] -or
+    $manifest.runtime_dll_sha256.Count -or (Test-Path -LiteralPath (Join-Path $launch 'llama-runtime'))){throw 'PDP_LOCAL_STATIC_PROFILE'}
+ $model=Get-Item -LiteralPath (Join-Path $launch ('models\'+$manifest.model_file)) -Force
+ if($model.PSIsContainer -or ($model.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $model.Length -ne $manifest.model_bytes -or
+    (Get-FileHash -LiteralPath $model.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.model_sha256){throw 'PDP_LOCAL_MODEL_DRIFT'}
+ if(Test-Path -LiteralPath (Join-Path $Scratch 'native-064-started')){throw 'PDP_LOCAL_ATTEMPT_EXISTS'}
+}
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 Add-Type -TypeDefinition @'
 using System;
@@ -410,25 +469,37 @@ function Engine-Settled {
 # Ordinary, uninstrumented release witness. The marker-dependent historical
 # route below is left intact and is never used by this switch.
 if($UninstrumentedImport){
- if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN' -or $env:GITHUB_REF -cne 'refs/heads/qa/standing-hosted-engineering' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'PDP_NATIVE_HOST_SCOPE'}
- $expectedScratch=Join-Path $env:RUNNER_TEMP 'P4-D1-STATIC-ASSEMBLY-01-binding'
+ if(!$LocalWindows){
+   if($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN' -or $env:GITHUB_REF -cne 'refs/heads/qa/standing-hosted-engineering' -or $env:GITHUB_RUN_ATTEMPT -cne '1'){throw 'PDP_NATIVE_HOST_SCOPE'}
+   $expectedScratch=Join-Path $env:RUNNER_TEMP 'P4-D1-STATIC-ASSEMBLY-01-binding'
+ }
  if($Scratch -cne $expectedScratch -or $Exe -cne (Join-Path $Scratch 'desktop-launch\pilotodin-desktop.exe') -or !(Test-Path -LiteralPath $Exe -PathType Leaf) -or !(Test-Path -LiteralPath $AuditPython -PathType Leaf) -or !(Test-Path -LiteralPath $AuditScript -PathType Leaf)){throw 'PDP_NATIVE_PATH_SCOPE'}
  if((Test-Path (Join-Path $env:LOCALAPPDATA 'com.pilotodin.studio')) -or (Test-Path (Join-Path $env:APPDATA 'com.pilotodin.studio'))){throw 'PROFILE_EXISTS'}
  if(@(Get-ChildItem Env: | Where-Object {$_.Name -like 'WEBVIEW2_*' -or $_.Name -like 'PILOTODIN_*DIAGNOSTIC*'}).Count){throw 'PDP_NATIVE_OVERRIDE_PRESENT'}
  $csv=Join-Path $Scratch 'rapid_synthetic_revenue.csv'
  if(Test-Path -LiteralPath $csv){throw 'SYNTHETIC_SOURCE_EXISTS'}
+ $auditScope=@()
+ if($LocalWindows){
+   $auditScope=@('--local')
+   $marker=Join-Path $Scratch 'native-064-started'
+   [IO.File]::Open($marker,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None).Dispose()
+ }
  $rows=@('OrderID,Segment,Amount,ReviewGroup')
  for($i=0;$i -lt 24;$i++){
    $seg=if($i -eq 2){' North '}elseif($i%2 -eq 0){'North'}else{'South'}
    $group=if($i -eq 4){''}elseif($i%2 -eq 0){'Green'}else{'Blue'}
    $rows+=('C{0:D4},{1},{2},{3}' -f ($i+1),$seg,(($i+1)*7),$group)
  }
- [IO.File]::WriteAllText($csv,($rows -join [char]10)+[char]10,[Text.UTF8Encoding]::new($false))
+ $sourceStream=[IO.File]::Open($csv,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+ try{
+   $sourceBytes=[Text.UTF8Encoding]::new($false).GetBytes(($rows -join [char]10)+[char]10)
+   $sourceStream.Write($sourceBytes,0,$sourceBytes.Length)
+ }finally{$sourceStream.Dispose()}
  $hash=(Get-FileHash -LiteralPath $csv -Algorithm SHA256).Hash
  $script:app=$null;$script:h=[IntPtr]::Zero;$script:window=$null;$script:handles=@{};$script:baseline=@{};$script:closeAttempted=$false
  $stage='source-before-launch';$passed=$false
  function Capture-Endpoint([string]$Mode){
-   $raw=@(& $AuditPython -I -B $AuditScript $Mode $Scratch)
+   $raw=@(& $AuditPython -I -B $AuditScript @auditScope $Mode $Scratch)
    if($LASTEXITCODE -ne 0 -or $raw.Count -ne 1){throw 'PDP_ENDPOINT_CAPTURE_FAILED'}
    $data=$raw[0]|ConvertFrom-Json -AsHashtable
    if($data.external.sha256 -ine $hash){throw 'PDP_ENDPOINT_SOURCE_DIGEST'}
@@ -630,7 +701,7 @@ if($UninstrumentedImport){
    }
  }
  function Capture-FullJourney {
-   $raw=@(& $AuditPython -I -B $AuditScript $Scratch $exportDir)
+   $raw=@(& $AuditPython -I -B $AuditScript @auditScope $Scratch $exportDir)
    if($LASTEXITCODE -ne 0 -or $raw.Count -ne 1){throw 'PDP_FULL_JOURNEY_AUDIT_FAILED'}
    $data=$raw[0]|ConvertFrom-Json -AsHashtable
    Same-Pair $data.endpoints
@@ -661,6 +732,12 @@ if($UninstrumentedImport){
    Write-Host 'RAPID_SMOKE_PDP_ACTIVE_PROJECT_FILENAME_OBSERVED'
  }
  function Ordinary-Start([string]$Session){
+   if($LocalWindows){
+     if($Session -eq 'admission' -and ((Test-Path -LiteralPath (Join-Path $local 'com.pilotodin.studio')) -or
+         (Test-Path -LiteralPath (Join-Path $roaming 'com.pilotodin.studio')))){throw 'PDP_LOCAL_PROFILE_EXISTS'}
+     $raw=@(& $AuditPython -I -B $AuditScript @auditScope '--local-baseline' $Scratch $Session)
+     if($LASTEXITCODE -ne 0 -or $raw.Count -ne 1 -or !($raw[0]|ConvertFrom-Json).baseline){throw 'PDP_LOCAL_BASELINE_REFUSED'}
+   }
    $script:baseline=@{};foreach($row in Get-CimInstance Win32_Process){$baseline[[int]$row.ProcessId]=$true}
    $script:handles=@{};$script:closeAttempted=$false
    $out=Join-Path $Scratch ($Session+'-stdout.log');$err=Join-Path $Scratch ($Session+'-stderr.log')
@@ -689,6 +766,12 @@ if($UninstrumentedImport){
    Wait-For {if(@($handles.Values|Where-Object {!$_.Settled()}).Count -eq 0){$true}} 20 'PDP_OBSERVED_HANDLES_NOT_SETTLED'|Out-Null
    $ownedPaths=@($Exe,(Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'),(Join-Path (Split-Path $Exe) 'pilotodin-inference.exe'))
    Wait-For {if(!@(Get-CimInstance Win32_Process|Where-Object {$_.ExecutablePath -in $ownedPaths}).Count){$true}} 20 'PDP_EXACT_PATH_NOT_SETTLED'|Out-Null
+   if($LocalWindows){
+     $raw=@(& $AuditPython -I -B $AuditScript @auditScope '--local-settlement' $Scratch $Session)
+     if($LASTEXITCODE -ne 0 -or $raw.Count -ne 1){throw 'PDP_LOCAL_SETTLEMENT_UNVERIFIED'}
+     $settlement=$raw[0]|ConvertFrom-Json
+     if($settlement.cleanSamples -ne 2 -or $settlement.survivors -ne 0){throw 'PDP_LOCAL_SETTLEMENT_UNVERIFIED'}
+   }
    Write-Output ('RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session='+$Session+' observed='+$handles.Count)
    foreach($handle in $handles.Values){$handle.Dispose()}
    $script:handles=@{}
@@ -698,17 +781,33 @@ if($UninstrumentedImport){
     if($FullQualityJourney){
       $docs=[Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
       if(!$docs -or $docs -cne (Join-Path $env:USERPROFILE 'Documents') -or
-         !(Test-Path -LiteralPath $docs -PathType Container) -or $env:GITHUB_RUN_ID -cnotmatch '^[0-9]+$'){throw 'EXPORT_DOCUMENTS_SCOPE'}
+         !(Test-Path -LiteralPath $docs -PathType Container) -or (!$LocalWindows -and $env:GITHUB_RUN_ID -cnotmatch '^[0-9]+$')){throw 'EXPORT_DOCUMENTS_SCOPE'}
       for($parent=Get-Item -LiteralPath $docs;$parent;$parent=$parent.Parent){
         if($parent.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'EXPORT_DOCUMENTS_REPARSE'}
       }
-      $exportDir=Join-Path $docs ('pilotodin-rapid-export-'+$env:GITHUB_RUN_ID)
+      $exportSuffix=if($LocalWindows){$localLeaf}else{$env:GITHUB_RUN_ID}
+      $exportDir=Join-Path $docs ('pilotodin-rapid-export-'+$exportSuffix)
       if(Test-Path -LiteralPath $exportDir){throw 'EXPORT_SCRATCH_EXISTS'}
       New-Item -ItemType Directory -Path $exportDir -ErrorAction Stop|Out-Null
     }
    $source=Capture-Endpoint '--endpoint-source'
    $sourceStamp=ConvertTo-Json -InputObject $source.external -Compress
    Write-Output 'RAPID_SMOKE_PDP_EXTERNAL_BASELINE_CAPTURED'
+   if($LocalWindows){
+     $stage='local-startup'
+     Ordinary-Start 'admission'
+     $stage='local-foreground'
+     $entry=Wait-For {if(Find-OrdinaryControl 'Choose dataset file' 'ControlType.Button'){'file'}elseif(Find-OrdinaryControl 'New project: import dataset' 'ControlType.Button'){'home'}} 30 'PDP_LOCAL_IMPORT_CONTROL'
+     if($entry -eq 'home'){Click-Ordinary 'New project: import dataset'}
+     Click-Ordinary 'Choose dataset file'
+     $probeDialog=Wait-For {Find-OwnedDialog $window $app} 25 'PDP_LOCAL_IMPORT_DIALOG'
+     $probeHandle=[IntPtr]$probeDialog.Current.NativeWindowHandle
+     Invoke-NativeButton $probeDialog $app 'Cancel'
+     Wait-For {Test-PdpDialogDismissed $probeHandle} 15 'PDP_LOCAL_IMPORT_CANCEL_NOT_SETTLED'|Out-Null
+     $stage='local-normal-close'
+     Ordinary-Close 'admission'
+     if((ConvertTo-Json -InputObject (Capture-Endpoint '--endpoint-source').external -Compress) -cne $sourceStamp){throw 'PDP_LOCAL_PREIMPORT_SOURCE_DRIFT'}
+   }
    $stage='first-start'
    Ordinary-Start 'first'
    $stage='import-navigation'
@@ -800,7 +899,7 @@ if($UninstrumentedImport){
  }catch{
    Write-Output ('RAPID_SMOKE_PDP_FAILURE stage='+$stage+' type='+$_.Exception.GetType().Name)
    try{
-     if($app -and !$app.HasExited -and $h -ne [IntPtr]::Zero){
+     if($app -and !$app.HasExited -and $h -ne [IntPtr]::Zero -and (!$LocalWindows -or [RapidNative]::Responsive($h))){
        Assert-Window $h $app
        $owned=Observe-Owned
        foreach($rootHandle in @($h)+@([RapidNative]::RenderChildren($h))){
@@ -812,7 +911,7 @@ if($UninstrumentedImport){
    }catch{Write-Host 'RAPID_SMOKE_PDP_DIAGNOSTIC_UNAVAILABLE'}
    throw
  }finally{
-   if(!$passed -and $app -and !$app.HasExited -and !$closeAttempted -and $h -ne [IntPtr]::Zero){
+   if(!$passed -and $app -and !$app.HasExited -and !$closeAttempted -and $h -ne [IntPtr]::Zero -and (!$LocalWindows -or [RapidNative]::Responsive($h))){
      try{
        if($stage -in @('import-dialog','import-dialog-dismissal')){
          $dialog=Find-OwnedDialog $window $app

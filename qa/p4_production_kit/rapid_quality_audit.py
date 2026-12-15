@@ -1,4 +1,4 @@
-"""Read-only original and Quality receipt witness for isolated hosted Windows."""
+"""Independent original, Quality and lifecycle evidence for isolated Windows QA."""
 import csv
 import hashlib
 import io
@@ -11,6 +11,7 @@ import re
 import sqlite3
 import stat
 import sys
+import time
 
 def need(ok, label):
     if not ok:
@@ -68,6 +69,86 @@ def endpoint_host_scope():
          "QUALITY_ENDPOINT_HOST_SCOPE")
 
 
+def witness_scope(scratch, local):
+    if local:
+        repo = Path(__file__).resolve(strict=True).parents[2]
+        root = repo / ".pilotodin-local"
+        need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS")
+             and scratch.parent == root and re.fullmatch(r"p4-064-local-[0-9a-f]{8}", scratch.name),
+             "QUALITY_LOCAL_SCRATCH_SCOPE")
+        owned(scratch, Path(repo.anchor))
+        marker = owned(scratch / "native-064-started", scratch)
+        marker_info = marker.lstat()
+        need(stat.S_ISREG(marker_info.st_mode) and marker_info.st_nlink == 1 and marker_info.st_size == 0,
+             "QUALITY_LOCAL_RUN_MARKER")
+        home = Path.home()
+        bases = [home / "AppData" / name for name in ("Local", "Roaming")]
+        need(bases == [Path(os.environ[key]) for key in ("LOCALAPPDATA", "APPDATA")],
+             "QUALITY_LOCAL_PROFILE_SCOPE")
+        for base in bases:
+            owned(base, Path(home.anchor))
+        profiles = [base / "com.pilotodin.studio" for base in bases]
+        marker_birth = getattr(marker_info, "st_birthtime_ns", marker_info.st_ctime_ns)
+        for profile in profiles:
+            if os.path.lexists(profile):
+                profile_info = owned(profile, profile.parent).lstat()
+                profile_birth = getattr(profile_info, "st_birthtime_ns", profile_info.st_ctime_ns)
+                need(stat.S_ISDIR(profile_info.st_mode) and profile_birth >= marker_birth,
+                     "QUALITY_LOCAL_PROFILE_PREEXISTING")
+        return profiles, "pilotodin-rapid-export-" + scratch.name
+    endpoint_host_scope()
+    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding",
+         "QUALITY_SCRATCH_SCOPE")
+    owned(scratch, runner)
+    local_data = Path(os.environ["LOCALAPPDATA"])
+    need(local_data.is_absolute() and local_data.resolve(strict=True) == local_data, "QUALITY_LOCAL_ROOT")
+    return [local_data / "com.pilotodin.studio"], "pilotodin-rapid-export-" + os.environ.get("GITHUB_RUN_ID", "")
+
+
+def local_lifecycle(mode, scratch, session):
+    profiles, _ = witness_scope(scratch, local=True)
+    need(session in ("admission", "first", "reopen"), "QUALITY_LOCAL_SESSION")
+    sys.path.insert(0, str(Path(__file__).resolve(strict=True).parents[2] / "tools"))
+    from rapid_native_process_probe import native_snapshot
+    from rapid_native_settlement import (
+        await_stage_settlement, checked_process_rows, exclusive_digest, inventory, reject_survivors,
+    )
+
+    def sample():
+        rows = native_snapshot()
+        del rows[os.getpid()]
+        return rows
+
+    baseline = scratch / (session + "-baseline.json")
+    if mode == "--local-baseline":
+        before = sample()
+        if session == "admission":
+            need(not any(os.path.lexists(profile) for profile in profiles),
+                 "QUALITY_LOCAL_PROFILE_PREEXISTING")
+        reject_survivors(before, before)
+        with baseline.open("x", encoding="utf-8") as output:
+            json.dump([{"pid": pid, "birth": birth, "name": name}
+                       for pid, (birth, name) in before.items()], output)
+        return {"baseline": True}
+
+    baseline = owned(baseline, scratch)
+    need(0 < baseline.stat().st_size <= 1024 * 1024, "QUALITY_LOCAL_BASELINE")
+    before = checked_process_rows(json.loads(baseline.read_text(encoding="utf-8")), exclude=None)
+    result = await_stage_settlement(before, sample)
+    protected_source = scratch / "rapid_synthetic_revenue.csv"
+    source = exclusive_digest(scratch, protected_source)
+    expected = synthetic_source_bytes()
+    need(source == (len(expected), hashlib.sha256(expected).hexdigest()), "QUALITY_SOURCE_BYTES")
+    first = [inventory(profile) for profile in profiles]
+    need(first[0] is not None and first[0]["entries"] > 0, "QUALITY_LOCAL_PROFILE_MISSING")
+    time.sleep(.25)
+    need(first == [inventory(profile) for profile in profiles]
+         and source == exclusive_digest(scratch, protected_source), "QUALITY_LOCAL_SCRATCH_DRIFT")
+    reject_survivors(before, sample())
+    return result
+
+
 def synthetic_source_bytes():
     rows = ["OrderID,Segment,Amount,ReviewGroup"]
     for i in range(24):
@@ -102,12 +183,8 @@ def checked_approval_receipts(rows):
     return evidence
 
 
-def endpoint_capture(mode, scratch):
-    endpoint_host_scope()
-    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding",
-         "QUALITY_SCRATCH_SCOPE")
-    owned(scratch, runner)
+def endpoint_capture(mode, scratch, local=False):
+    profiles, _ = witness_scope(scratch, local)
     source = owned(scratch / "rapid_synthetic_revenue.csv", scratch)
     expected = synthetic_source_bytes()
     external, _ = endpoint_record(source, scratch)
@@ -115,9 +192,7 @@ def endpoint_capture(mode, scratch):
          "QUALITY_SOURCE_BYTES")
     if mode == "--endpoint-source":
         return {"external": external}
-    local = Path(os.environ["LOCALAPPDATA"])
-    need(local.is_absolute() and local.resolve(strict=True) == local, "QUALITY_LOCAL_ROOT")
-    profile = owned(local / "com.pilotodin.studio", local)
+    profile = owned(profiles[0], profiles[0].parent)
     db = owned(profile / "data" / "pilotodin.sqlite3", profile)
     need(db.is_file() and db.stat().st_size <= 32 * 1024 * 1024, "QUALITY_DATABASE_BOUND")
     con = sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)
@@ -166,12 +241,17 @@ def endpoint_capture(mode, scratch):
         con.close()
 
 
-def endpoint_self_test():
+def endpoint_self_test(local=False):
     """Actual NTFS controls in a fresh disposable root, not product acceptance."""
     import tempfile
     import unittest
-    endpoint_host_scope()
-    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+    if local:
+        repo = Path(__file__).resolve(strict=True).parents[2]
+        need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS"), "QUALITY_LOCAL_HOST_SCOPE")
+        runner = owned(repo / ".pilotodin-local", Path(repo.anchor))
+    else:
+        endpoint_host_scope()
+        runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
     class Tests(unittest.TestCase):
         def setUp(self):
             self.tmp = tempfile.TemporaryDirectory(prefix="pilotodin-endpoint-", dir=runner)
@@ -264,9 +344,9 @@ def decoded_xlsx(raw):
             result.append(values)
         return result
 
-def verify_exports(con, pid, export_dir, expected_rows, db):
+def verify_exports(con, pid, export_dir, expected_rows, db, export_name):
     need(export_dir.parent == Path.home() / "Documents" and
-         export_dir.name == "pilotodin-rapid-export-" + os.environ["GITHUB_RUN_ID"], "QUALITY_EXPORT_SCOPE")
+         export_dir.name == export_name, "QUALITY_EXPORT_SCOPE")
     owned(export_dir, Path.home())
     need(sorted(p.name for p in export_dir.iterdir()) ==
          ["rapid_current_v3.csv", "rapid_historical_v0.xlsx"], "QUALITY_EXPORT_FILES")
@@ -300,19 +380,11 @@ def verify_exports(con, pid, export_dir, expected_rows, db):
              not os.path.lexists(db.parent / "export_tmp" / ("pilotodin-"+op+"."+fmt)), "QUALITY_EXPORT_SCRATCH")
     return {"outputs":outputs,"released":3,"cancel_destination_absent":True}
 
-def main():
-    endpoint_host_scope()
-    need(len(sys.argv) == 3, "QUALITY_ARGS")
-    need(re.fullmatch(r"[0-9]+",os.environ.get("GITHUB_RUN_ID","")) is not None, "QUALITY_RUN_SCOPE")
-    runner = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
-    scratch = Path(sys.argv[1])
-    need(scratch.parent == runner and scratch.name == "P4-D1-STATIC-ASSEMBLY-01-binding", "QUALITY_SCRATCH_SCOPE")
-    owned(scratch, runner)
-    # Exact production-profile app-local directory; the hosted fixture requires
-    # it to be absent before launch. No other profile is searched.
-    local = Path(os.environ["LOCALAPPDATA"])
-    need(local.is_absolute() and local.resolve(strict=True) == local, "QUALITY_LOCAL_ROOT")
-    profile = owned(local / "com.pilotodin.studio", local)
+def main(scratch, export_dir, local=False):
+    profiles, export_name = witness_scope(scratch, local)
+    if not local:
+        need(re.fullmatch(r"[0-9]+", os.environ.get("GITHUB_RUN_ID", "")) is not None, "QUALITY_RUN_SCOPE")
+    profile = owned(profiles[0], profiles[0].parent)
     source = owned(scratch / "rapid_synthetic_revenue.csv", scratch)
     need(source.is_file() and source.stat().st_size <= 65536, "QUALITY_SOURCE_SCOPE")
     raw = source.read_bytes()
@@ -347,7 +419,7 @@ def main():
         evidence = sorted((v,payload["operation"],bool(consumed)) for v,payload,consumed in checked)
         need(evidence == [(0,"autopilot",False),(0,"autopilot",True),(1,"undo",True),(2,"restore",True)], "QUALITY_RECEIPTS")
         endpoints=endpoint_pair(source,scratch,original,profile)
-        exports=verify_exports(con,pid,Path(sys.argv[2]),list(csv.reader(io.StringIO(raw.decode("utf-8"),newline=""))),db)
+        exports=verify_exports(con,pid,export_dir,list(csv.reader(io.StringIO(raw.decode("utf-8"),newline=""))),db,export_name)
         print(json.dumps({"version":3,"versions":4,"consumed":3,"cancelled":1,"sha256":digest,"exports":exports,"endpoints":endpoints,
                           "history_sha256":hashlib.sha256(json.dumps(actual,separators=(",",":")).encode()).hexdigest()},
                          sort_keys=True))
@@ -356,12 +428,19 @@ def main():
 
 if __name__ == "__main__":
     try:
-        if sys.argv[1:] == ["--endpoint-self-test"]:
-            endpoint_self_test()
-        elif len(sys.argv) == 3 and sys.argv[1] in ("--endpoint-source", "--endpoint-pair", "--endpoint-v0", "--endpoint-v0-cancel", "--endpoint-v0-review", "--endpoint-v1"):
-            print(json.dumps(endpoint_capture(sys.argv[1],Path(sys.argv[2])),sort_keys=True))
+        args = sys.argv[1:]
+        local = args[:1] == ["--local"]
+        if local:
+            args = args[1:]
+        if args == ["--endpoint-self-test"]:
+            endpoint_self_test(local)
+        elif len(args) == 2 and args[0] in ("--endpoint-source", "--endpoint-pair", "--endpoint-v0", "--endpoint-v0-cancel", "--endpoint-v0-review", "--endpoint-v1"):
+            print(json.dumps(endpoint_capture(args[0], Path(args[1]), local), sort_keys=True))
+        elif local and len(args) == 3 and args[0] in ("--local-baseline", "--local-settlement"):
+            print(json.dumps(local_lifecycle(args[0], Path(args[1]), args[2]), sort_keys=True))
         else:
-            main()
+            need(len(args) == 2, "QUALITY_ARGS")
+            main(Path(args[0]), Path(args[1]), local)
     except Exception as exc:
         print("RAPID_SMOKE_QUALITY_AUDIT_STOP " + (str(exc) if re.fullmatch(r"QUALITY_[A-Z_]+",str(exc)) else type(exc).__name__),file=sys.stderr)
         sys.exit(1)
