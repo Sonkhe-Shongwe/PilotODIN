@@ -76,9 +76,11 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 05.1 exact W07/E2 physical workload and admitted measurement route; 05.2 actual cold/warm inference and analytics/training-overlap request with adopted scheduling/queue and UI responsiveness; 05.3 actual RAM/commit/paging/resource limits, cancellation/continuation and settlement independently verified; 05.4 R03.4 formal accepted receipt. M0, official scorecard, SAI contract. No forced concurrency of heavy jobs against adopted one-heavy-lane policy; E2 all original conditions remain.
 
-### 06 | Filesystem method (4, current 0/4)
+### 06 | Filesystem method (4, current 3/4)
 
 06.1 actual application file-access/publication contract and focused independent tests of read-only import, managed immutable source, versioned working copy and allowed writes; 06.2 actual prohibited overwrite, path/redirect/alias, stale/consent and collision refusals with independent synthetic original identity/byte checks; 06.3 actual interrupted publication/recovery and owned process close/reopen/settlement controls, original preservation; 06.4 integrated reviewed practical method and complete affected tests on qualified Windows scope, with independent protection evidence, residuals and privacy. Application-level scope only, no OS-confinement claim; old G2/PFC failures preserved.
+
+06.4 remains open. The current local checkout retains the accepted source evidence. Integrated Windows evidence still needs an admitted compatible uninstrumented kit and an authorised execution scope. The native-004 build and relaunch hold remains active on the owner PC. [06.4-only local reconciliation](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md#064-only-local-reconciliation).
 
 ### 07 | Production journey / filesystem (5, current 0/5)
 
