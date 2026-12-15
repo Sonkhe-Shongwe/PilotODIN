@@ -70,6 +70,18 @@ export function assemblyRecovery(root,kit,config){
   if(config.frontendProvenance===true)plan.frontendProvenance=true;
   check(typeof (config.engineResourceProvenance??false)==='boolean'&&(!config.engineResourceProvenance||config.componentStageExecution===true),'ENGINE_RESOURCE_PROVENANCE_SCOPE');
   if(config.engineResourceProvenance===true)plan.engineResourceProvenance=true;
+  if(config.localProjection!==undefined){
+    const local=config.localProjection;
+    check(config.operation===localOperation&&['producer','consumer'].includes(local.role)&&
+      Number.isSafeInteger(local.processPid)&&local.processPid>0&&
+      Object.keys(local).sort().join('|')==='processPid|role'&&
+      /^\d+$/.test(config.run)&&config.attempt===1&&plan.componentStageExecution===true&&
+      plan.engineResourceProvenance===true&&plan.runtimeProvenance===true&&
+      basename(root)===localWork(local.role)&&!config.nativeHotPostClose,'LOCAL_PROJECTION_SCOPE');
+    plan.localProjection=local;
+    const order=local.role==='producer'?retainedStages:[...retainedStages,'frontend','kit','qa'];
+    plan.stages=order.map(name=>plan.stages.find(s=>s.id===name));
+  }
   const r=new Recovery(plan,journal(root,'assembly-recovery.json'),p=>p==='kit'?kitStamp(kit):fileStamp(root,p));
   return r;
 }
@@ -78,6 +90,11 @@ export function assemblyRecovery(root,kit,config){
 // The trusted Python capture independently hashes actual handoff files and
 // rechecks them before compilation. This receipt never authorises reuse.
 const componentStages=['frontend','engine','runtime','resources'];
+const retainedStages=['engine','runtime','resources'];
+const localOperation='P4-PDP-06-07-CONDITIONAL-INTEGRATED-01';
+const localWork=role=>'P4-D1-STATIC-ASSEMBLY-01-binding'+(role==='producer'?'-producer':'');
+const stageOrder=r=>r.plan.localProjection?.role==='producer'?retainedStages:
+  r.plan.localProjection?.role==='consumer'?[...retainedStages,'frontend']:componentStages;
 const componentKeys=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===keys;
 
 // The source/tool observation is evidence only. Compute the digest independently
@@ -102,7 +119,7 @@ export function recordComponentInputs(r,root,config){
   check(config.componentInputBinding===true&&r.plan.componentInputBinding===true&&!r.state.terminal&&(r.plan.componentStageExecution===true?Object.values(r.state.stages).every(s=>s.status==='pending'):r.current('kit').status==='running')&&!r.state.events.some(e=>e.kind==='component-inputs'||e.kind==='component-capture'),'COMPONENT_INPUT_ORDER');
   const {value,stamp}=observedReceipt(root);
   check(value.evidence.control===config.kitFingerprint,'COMPONENT_OBSERVATION_CONTROL');
-  r.change('component-inputs','kit',()=>{},{
+  r.change('component-inputs',r.plan.localProjection?.role==='producer'?'engine':'kit',()=>{},{
     receipt:stamp,componentFingerprints:value.componentFingerprints,reuseAdmitted:false
   });
 }
@@ -118,8 +135,8 @@ function componentBinding(r,root,config,stage){
 
 export function recordComponent(r,root,config,stage){
   check(config.componentCapture===true&&r.plan.componentCapture===true&&!r.state.terminal&&r.current(r.plan.componentStageExecution===true?stage:'kit').status==='running','COMPONENT_CAPTURE_NOT_ADMITTED');
-  const prior=r.state.events.filter(e=>e.kind==='component-capture');
-  check(prior.length<componentStages.length&&stage===componentStages[prior.length],'COMPONENT_ORDER');
+  const prior=r.state.events.filter(e=>['component-capture','component-restore'].includes(e.kind));
+  check(stage===stageOrder(r)[prior.length]&&(r.plan.localProjection?.role!=='consumer'||stage==='frontend'),'COMPONENT_ORDER');
   const name='component-'+stage+'.json',stamp=fileStamp(root,name);
   check(stamp.bytes>0&&stamp.bytes<=1024*1024,'COMPONENT_RECEIPT_BOUND');
   const value=JSON.parse(readFileSync(join(root,name),'utf8'));
@@ -187,8 +204,50 @@ export function recordComponent(r,root,config,stage){
 export function verifyComponentReceipts(r,root,config){
   check((config.componentCapture===true)===(r.plan.componentCapture===true),'COMPONENT_CAPTURE_PLAN_DRIFT');
   if(config.componentCapture!==true)return;
-  const rows=r.state.events.filter(e=>e.kind==='component-capture');
-  check(rows.length===componentStages.length&&rows.every((e,i)=>e.component===componentStages[i]&&e.inputBinding===componentBinding(r,root,config,e.component)&&e.reuseAdmitted===false&&JSON.stringify(e.receipt)===JSON.stringify(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
+  const rows=r.state.events.filter(e=>['component-capture','component-restore'].includes(e.kind));
+  const order=stageOrder(r),consumer=r.plan.localProjection?.role==='consumer';
+  check(rows.length===order.length&&rows.every((e,i)=>e.component===order[i]&&
+    e.kind===(consumer&&retainedStages.includes(e.component)?'component-restore':'component-capture')&&
+    e.inputBinding===componentBinding(r,root,config,e.component)&&e.reuseAdmitted===(e.kind==='component-restore')&&
+    canonical(e.receipt)===canonical(fileStamp(root,'component-'+e.component+'.json'))),'COMPONENT_RECEIPTS_UNVERIFIED');
+}
+
+function restoreLocalComponent(r,root,config,stage){
+  check(r.plan.localProjection?.role==='consumer'&&retainedStages.includes(stage),'LOCAL_RESTORE_SCOPE');
+  const index=retainedStages.indexOf(stage);
+  check(r.current('frontend').status==='pending'&&
+    retainedStages.slice(0,index).every(k=>r.current(k).status==='restored'),'LOCAL_RESTORE_ORDER');
+  const parent=dirname(root),from=join(parent,localWork('producer'));
+  const exitName='p4-local-producer-exit.json',exitStamp=fileStamp(parent,exitName);
+  check(exitStamp.bytes<=4096,'LOCAL_PRODUCER_EXIT_BOUND');
+  const exit=JSON.parse(readFileSync(join(parent,exitName),'utf8'));
+  check(componentKeys(exit,'attempt|candidate|config|exitCode|journal|operation|processPid|run|schema|tree')&&exit.schema===1&&exit.exitCode===0&&
+    exit.operation===r.plan.operation&&exit.run===r.plan.run&&exit.attempt===r.plan.attempt&&
+    exit.processPid!==r.plan.localProjection.processPid&&Number.isSafeInteger(exit.processPid)&&
+    exit.candidate!==r.plan.candidate&&exit.tree!==r.plan.tree,'LOCAL_PRODUCER_EXIT_IDENTITY');
+  check(canonical(exitStamp)===canonical(fileStamp(parent,exitName))&&
+    canonical(exit.journal)===canonical(fileStamp(from,'assembly-recovery.json'))&&
+    canonical(exit.config)===canonical(fileStamp(from,'assembly-recovery-config.json')),'LOCAL_PRODUCER_DRIFT');
+  const prior=journal(from,'assembly-recovery.json').load();
+  check(prior?.terminal===true&&prior.events.at(-1)?.kind==='finish'&&
+    prior.plan.localProjection?.role==='producer'&&prior.plan.localProjection.processPid===exit.processPid&&
+    ['operation','run','attempt','candidate','tree'].every(k=>prior.plan[k]===exit[k])&&
+    canonical(exit.journal)===canonical(fileStamp(from,'assembly-recovery.json')),'LOCAL_PRODUCER_UNVERIFIED');
+  const before=observedReceipt(from).value,after=observedReceipt(root).value;
+  check(canonical(before.evidence.tools)===canonical(after.evidence.tools)&&
+    canonical(before.evidence.host)===canonical(after.evidence.host)&&before.evidence.control===after.evidence.control&&
+    inputStages.every(k=>(before.componentFingerprints[k]===after.componentFingerprints[k])===retainedStages.includes(k)),
+    'LOCAL_SELECTIVITY_DRIFT');
+  const saved=prior.stages[stage],name='component-'+stage+'.json',receipt=fileStamp(root,name);
+  const events=prior.events.filter(e=>e.kind==='component-capture'&&e.component===stage);
+  const binding=componentBinding(r,root,config,stage);
+  check(saved?.status==='verified'&&events.length===1&&events[0].inputBinding===binding&&
+    canonical(saved.manifest)===canonical([receipt])&&canonical(events[0].receipt)===canonical(receipt)&&
+    canonical(fileStamp(from,name))===canonical(receipt),'LOCAL_RESTORE_RECEIPT_DRIFT');
+  r.restore(stage,{stage,key:saved.key,manifest:saved.manifest,producer:{...saved.producer,processPid:exit.processPid}},
+    item=>['operation','run','attempt','candidate','tree','processPid'].every(k=>item.producer[k]===exit[k]));
+  r.change('component-restore',stage,()=>{},{component:stage,inputBinding:binding,manifestSha256:events[0].manifestSha256,
+    files:events[0].files,bytes:events[0].bytes,receipt,reuseAdmitted:true});
 }
 
 // Record a scoped actual observer result, never a correction admission.
@@ -303,6 +362,7 @@ function main(){
   check(lstatSync(cfgPath).size<=8192,'ASSEMBLY_CONFIG_BOUND');const config=JSON.parse(readFileSync(cfgPath,'utf8'));
   check(config.syntheticCorrection===false,'NATIVE_CORRECTION_NOT_ADMITTED');
   check(typeof (config.componentCapture??false)==='boolean','COMPONENT_CAPTURE_SCOPE');
+  if(config.localProjection)check(config.localProjection.processPid===process.ppid,'LOCAL_PROJECTION_PROCESS');
   const r=assemblyRecovery(root,join(resolve(root),'desktop-launch'),config);
   if(verb==='begin-kit'){
     if(r.plan.componentStageExecution===true)verifyComponentReceipts(r,resolve(root),config);
@@ -312,9 +372,10 @@ function main(){
     check(r.plan.componentStageExecution===true,'COMPONENT_EXECUTION_NOT_ADMITTED');
     const stage=verb.slice('begin-component-'.length);
     componentBinding(r,resolve(root),config,stage);
-    const i=componentStages.indexOf(stage);
-    check(componentStages.slice(0,i).every(k=>r.current(k).status==='verified')&&
-      componentStages.slice(i+1).every(k=>r.current(k).status==='pending'),'COMPONENT_EXECUTION_ORDER');
+    const order=stageOrder(r),i=order.indexOf(stage),consumer=r.plan.localProjection?.role==='consumer';
+    check(i>=0&&(!consumer||stage==='frontend')&&
+      order.slice(0,i).every(k=>r.current(k).status===(consumer?'restored':'verified'))&&
+      order.slice(i+1).every(k=>r.current(k).status==='pending'),'COMPONENT_EXECUTION_ORDER');
     r.start(stage);
   }
   else if(verb==='assert-kit-running'){
@@ -330,6 +391,13 @@ function main(){
   }
   else if(verb==='complete-kit'){verifyComponentReceipts(r,resolve(root),config);r.complete('kit');}
   else if(verb==='record-component-inputs')recordComponentInputs(r,resolve(root),config);
+  else if(/^record-component-restore-(engine|runtime|resources)$/.test(verb))
+    restoreLocalComponent(r,resolve(root),config,verb.slice('record-component-restore-'.length));
+  else if(verb==='finish-local-producer'){
+    check(r.plan.localProjection?.role==='producer','LOCAL_PRODUCER_SCOPE');
+    verifyComponentReceipts(r,resolve(root),config);
+    r.finish();
+  }
   else if(/^record-component-(frontend|engine|runtime|resources)$/.test(verb))recordComponent(r,resolve(root),config,verb.slice('record-component-'.length));
   else if(verb==='fail-kit')r.fail('kit','UNCLASSIFIED_BUILD_FAILURE','UNKNOWN');
   else if(verb==='begin-qa'){verifyComponentReceipts(r,resolve(root),config);r.start('qa');}
@@ -342,6 +410,6 @@ function main(){
   else if(verb==='complete-qa'){verifyNativeJob(r,resolve(root));verifyNativeSettlement(r,resolve(root));verifyNativeHotComplete(r,resolve(root));r.complete('qa');r.finish();}
   else if(verb==='verify-kit')r.verified('kit');
   else throw Error('ASSEMBLY_VERB');
-  console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.current('kit').status,qa:r.current('qa').status}));
+  console.log(JSON.stringify({verb,sequence:r.state.sequence,terminal:r.state.terminal,kit:r.state.stages.kit?.status,qa:r.state.stages.qa?.status}));
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){try{main();}catch(e){console.error('ASSEMBLY_RECOVERY_STOP '+e.message);process.exitCode=1;}}

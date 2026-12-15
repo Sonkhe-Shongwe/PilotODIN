@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest import mock
 from pathlib import Path
-from rapid_component_capture import (ComponentCapture, STAGES, stamp,
+from rapid_component_capture import (ComponentCapture, STAGES, RETAINED_STAGES, stamp,
                                      _windows_identity, _windows_path_identity)
 
 
@@ -126,6 +126,33 @@ class ComponentTests(unittest.TestCase):
             self.capture.capture('frontend', {p: None})
         with self.assertRaises(FileExistsError):
             self.capture.capture('frontend', {p: None})
+
+    def test_selective_consumer_reobserves_producer_files_before_recording_restore(self):
+        work = self.root / 'consumer'
+        work.mkdir()
+        evidence = {'scope': 'OBSERVED_INPUT_EVIDENCE_ONLY', 'runtimeToolchainQualified': False,
+                    'componentReuseAdmitted': False, 'componentFingerprints':
+                    {k: 'a' * 64 for k in (*STAGES, 'kit', 'qa')}}
+        producer = ComponentCapture(self.root, self.work, 'a' * 64, self.events.append,
+                                    require_observed=True, local_projection='producer')
+        consumer = ComponentCapture(self.root, work, 'a' * 64, self.events.append,
+                                    require_observed=True, local_projection='consumer')
+        for capture in (producer, consumer):
+            capture.bind_observed(evidence)
+        for stage in RETAINED_STAGES:
+            producer.capture(stage, {self.file(stage): None})
+        self.assertTrue(producer.verify())
+        with self.assertRaisesRegex(RuntimeError, 'COMPONENT_FRESH_BUILD_REFUSED'):
+            consumer.capture('engine', {self.root / 'engine': None})
+        for stage in RETAINED_STAGES[:2]:
+            manifest = stamp(self.root, self.work / ('component-' + stage + '.json'))
+            consumer.restore(stage, self.work, manifest)
+        (self.root / 'resources').write_bytes(b'corrupt')
+        manifest = stamp(self.root, self.work / 'component-resources.json')
+        with self.assertRaisesRegex(RuntimeError, 'COMPONENT_OUTPUT_DRIFT'):
+            consumer.restore('resources', self.work, manifest)
+        self.assertFalse((work / 'component-resources.json').exists())
+        self.assertEqual(self.events[-2:], ['restore-engine', 'restore-runtime'])
 
 
 if __name__ == '__main__':

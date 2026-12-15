@@ -237,3 +237,13 @@ class RuntimeProvenance:
         stamp(self.runner,self.path)
         require(self.path.read_bytes()==self.initial==canonical(self.observe()), 'RUNTIME_PROVENANCE_DRIFT')
         return True
+
+    def verify_retained(self, capture):
+        """Observe runtime and linker inputs anew after the producer process has exited."""
+        from rapid_component_capture import read_receipt
+        require(capture.local_projection=='consumer' and capture.work!=self.work,
+                'RUNTIME_RESTORE_SCOPE')
+        expected, receipt=read_receipt(self.runner,self.path,65536)
+        require(capture.verify_output('runtime',self.path,{k:receipt[k] for k in ('bytes','sha256')}) and
+                canonical(expected)==canonical(self.observe()),'RUNTIME_RESTORED_PROVENANCE_DRIFT')
+        return True

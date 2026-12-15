@@ -19,6 +19,7 @@ class AssemblyCheckpoint:
         self.work = Path(binding.work)
         self.capture = None
         self.observe_inputs = observe_inputs
+        self.runtime_admission_log = None
         if (type(config.get('componentInputBinding', False)) is not bool or
                 config.get('componentInputBinding', False) != callable(observe_inputs) or
                 config.get('componentInputBinding') and not config.get('componentCapture')):
@@ -49,6 +50,12 @@ class AssemblyCheckpoint:
         self.stage_execution = config.get('componentStageExecution', False)
         if type(self.stage_execution) is not bool or (self.stage_execution and not config.get('componentInputBinding')):
             raise ValueError('COMPONENT_EXECUTION_SCOPE')
+        projection = config.get('localProjection')
+        self.local_projection = projection['role'] if projection else None
+        if projection is not None and (self.local_projection not in ('producer', 'consumer') or
+                projection['processPid'] != os.getpid() or not self.owned_cargo_build or
+                not self.engine_resource_provenance or not self.runtime_provenance):
+            raise ValueError('COMPONENT_LOCAL_PROJECTION_SCOPE')
         self.hot_post_close = config.get('nativeHotPostClose', False)
         if type(self.hot_post_close) is not bool or (self.hot_post_close and not (self.settlement_witness_required and self.stage_execution)):
             raise ValueError('NATIVE_HOT_SCOPE')
@@ -73,14 +80,24 @@ class AssemblyCheckpoint:
             from rapid_component_capture import ComponentCapture
             self.capture = ComponentCapture(self.work.parent, self.work, self.config['kitFingerprint'],
                                             lambda stage: self.command('record-component-' + stage),
-                                            require_observed=self.config.get('componentInputBinding', False))
+                                            require_observed=self.config.get('componentInputBinding', False),
+                                            local_projection=self.local_projection)
 
     def __getattr__(self, name):
         return getattr(self.binding, name)
 
 
     def admit_inputs(self):
-        result = self.binding.admit_inputs()
+        if self.local_projection == 'consumer':
+            self.binding.admit_local_consumer_toolchain()
+            before = self.binding.seq
+            self.binding.components.runtime_admission()
+            if self.binding.seq != before + 1:
+                raise RuntimeError('LOCAL_HOST_ADMISSION_SEQUENCE')
+            self.runtime_admission_log = self.work / ('command-%03d.log' % self.binding.seq)
+            result = None
+        else:
+            result = self.binding.admit_inputs()
         if self.observe_inputs is not None:
             if self.capture is None:
                 raise RuntimeError('COMPONENT_CAPTURE_REQUIRED')
@@ -188,7 +205,10 @@ class AssemblyCheckpoint:
         if self.runtime_provenance_required:
             if self.runtime_provenance is None:
                 raise RuntimeError('RUNTIME_PROVENANCE_MISSING')
-            self.runtime_provenance.verify()
+            if self.local_projection == 'consumer':
+                self.runtime_provenance.verify_retained(self.capture)
+            else:
+                self.runtime_provenance.verify()
         if self.owned_cargo_build:
             self.binding.verify_container_settlement()
 
@@ -221,11 +241,106 @@ class AssemblyCheckpoint:
                         raise RuntimeError('RESOURCE_PROVENANCE_CONFLICT')
                     entries[path] = observed
             self.capture.capture('resources', entries)
-        if self.stage_execution:
+        if self.stage_execution and self.local_projection is None:
             # The existing controller stages the product immediately after
             # this callback returns. Record kit start before those writes.
             self.capture.verify()
             self.command('begin-kit')
+        return result
+
+    def produce_local_components(self, runner, candidate):
+        from assembly_controller import BASELINE, OP, runtime_output
+        if self.local_projection != 'producer':
+            raise RuntimeError('LOCAL_PRODUCER_SCOPE')
+        roots = {name: runner / (OP + '-' + name) for name in ('frontend', 'engine', 'runtime')}
+        if any(os.path.lexists(path) for path in roots.values()):
+            raise RuntimeError('ASSEMBLY_SCRATCH_EXISTS')
+        self.preflight(candidate, roots)
+        self.admit_inputs()
+        self.engine()
+        runtime = runtime_output(roots['runtime'], self.runtime())
+        self.verify_source(roots['engine'] / 'product', BASELINE)
+        self.resources(runtime[1])
+        self.capture.verify()
+        self.verify_runtime_provenance()
+        self.check_observed_inputs()
+        self.command('finish-local-producer')
+
+    def assemble_local_consumer(self, runner, candidate, binding):
+        import importlib
+        import sys
+        from assembly_controller import (BASELINE, OP, read_receipt, runtime_output,
+                                         stage, verify_engine, verify_frontend)
+        from rapid_component_capture import RETAINED_STAGES, read_receipt as read_handoff
+        from rapid_frontend_provenance import bounded_read
+        from rapid_runtime_provenance import RuntimeProvenance
+        from rapid_windows_binding import MODEL, MODEL_FILE, MIT_BLOB, RUNTIME_REV, GIT, git_blob
+        if self.local_projection != 'consumer' or binding is not self:
+            raise RuntimeError('LOCAL_CONSUMER_SCOPE')
+        roots = {name: runner / (OP + '-' + name) for name in ('frontend', 'engine', 'runtime')}
+        if os.path.lexists(roots['frontend']):
+            raise RuntimeError('LOCAL_FRONTEND_EXISTS')
+        producer = runner / (OP + '-binding-producer')
+        exit_receipt, _ = read_handoff(runner, runner / 'p4-local-producer-exit.json', 4096)
+        if (exit_receipt.get('exitCode') != 0 or exit_receipt.get('processPid') == os.getpid() or
+                any(exit_receipt.get(k) != self.config[k] for k in ('operation', 'run', 'attempt'))):
+            raise RuntimeError('LOCAL_PRODUCER_EXIT_IDENTITY')
+        journal, saved = read_handoff(runner, producer / 'assembly-recovery.json')
+        if (not journal.get('terminal') or journal['events'][-1]['kind'] != 'finish' or
+                {**saved, 'path': 'assembly-recovery.json'} != exit_receipt['journal']):
+            raise RuntimeError('LOCAL_PRODUCER_UNVERIFIED')
+        self.preflight(candidate, roots)
+        self.admit_inputs()
+        for name in RETAINED_STAGES:
+            self.check_observed_inputs()
+            recorded = journal['stages'][name]['manifest']
+            if len(recorded) != 1 or recorded[0]['path'] != 'component-' + name + '.json':
+                raise RuntimeError('LOCAL_PRODUCER_RECEIPT_SCOPE')
+            stamp = {**recorded[0], 'path': producer.name + '/' + recorded[0]['path']}
+            self.capture.restore(name, producer, stamp)
+        engine = verify_engine(roots['engine'], read_receipt(roots['engine'], 'assembly-component-receipt.json'))
+        runtime = runtime_output(roots['runtime'], read_receipt(roots['runtime'], 'assembly-runtime-receipt.json'))
+        proof, _ = read_handoff(runner, producer / 'runtime-provenance.json', 65536)
+        _, body = bounded_read(runner, self.runtime_admission_log, 1024**2)
+        lines = body.decode('utf-8').splitlines()
+        for tag, key in (('M01_CACHED_IMAGE', 'image'), ('M01_HOST', 'host')):
+            rows = [json.loads(line.removeprefix(tag + ' ')) for line in lines if line.startswith(tag + ' ')]
+            if rows != [proof['evidence'][key]]:
+                raise RuntimeError('LOCAL_RUNTIME_HOST_IMAGE_DRIFT')
+        self.runtime_provenance = RuntimeProvenance(runner, producer, roots['runtime'],
+                                                   runner / proof['commandLog']['path'], runtime[1],
+                                                   runner / proof['evidence']['recipe']['path'])
+        self.binding.admit_retained_runtime(producer, runtime[1])
+        self.verify_runtime_provenance()
+        model = producer / MODEL_FILE
+        runtime_source = roots['runtime'] / 'src'
+        notices = {'llama.cpp-MIT-LICENSE.txt': runtime_source / 'LICENSE',
+                   'Qwen3-Apache-2.0-LICENSE.txt': producer / 'Qwen3-Apache-2.0-LICENSE.txt',
+                   'THIRD-PARTY-SOURCES.txt': producer / 'THIRD-PARTY-SOURCES.txt',
+                   'runtime-third-party-notices.txt': producer / 'runtime-third-party-notices.txt'}
+        rows = {row['path']: {k: row[k] for k in ('bytes', 'sha256')}
+                for row in self.capture.verify_stage('resources')['files']}
+        if (rows.get(model.relative_to(runner).as_posix()) != MODEL or
+                self.binding.run([GIT, '-C', runtime_source, 'rev-parse', 'HEAD']) != RUNTIME_REV or
+                git_blob(notices['llama.cpp-MIT-LICENSE.txt']) != MIT_BLOB):
+            raise RuntimeError('LOCAL_RESOURCE_RIGHTS_DRIFT')
+        expected = {'runtime_profile': 'static-b12864', 'model': MODEL, 'server': runtime[1],
+                    'dlls': {}, 'notices': {k: rows[p.relative_to(runner).as_posix()] for k, p in notices.items()}}
+        product = roots['engine'] / 'product'
+        self.verify_source(product, BASELINE)
+        front = verify_frontend(roots['frontend'], self.frontend())
+        self.capture.verify()
+        self.command('begin-kit')
+        sys.path.insert(0, str(candidate))
+        try:
+            assets = importlib.import_module('desktop.verify_inference_assets')
+            if Path(assets.__file__).resolve(strict=True) != candidate / 'desktop/verify_inference_assets.py':
+                raise RuntimeError('LOCAL_RESOURCE_VERIFIER_SCOPE')
+            manifest = stage(product, candidate, engine, front, runtime, model, notices, expected, assets)
+        finally:
+            sys.path.pop(0)
+        result = self.compile_and_verify(product, manifest)
+        self.binding.settle(roots, result)
         return result
 
     def compile_and_verify(self, product, manifest):

@@ -98,7 +98,12 @@ export class Recovery {
     const invalid=new Set([k]);for(const a of this.plan.stages)if(a.deps.some(d=>invalid.has(d)))invalid.add(a.id);
     return this.change('correction',k,n=>{n.corrections++;for(const a of invalid){const old=n.stages[a];n.stages[a]={status:'invalidated',fingerprint:a===k?c.nextFingerprint:old.fingerprint,manifest:null,producer:null};}},{correction:c});}
   // Caller must already have admitted storage/sharing, producer and exact restore.
-  restore(k,receipt,admit){const key=this.ready(k),p=this.spec(k);check(receipt.key===key&&receipt.stage===k&&receipt.producer&&receipt.producer.run!==this.plan.run&&typeof admit==='function'&&admit(clone(receipt))===true,'RESTORE_NOT_ADMITTED');
+  restore(k,receipt,admit){const key=this.ready(k),p=this.spec(k),producer=receipt.producer;
+    const freshInvocation=this.plan.localProjection?.role==='consumer'&&
+      this.plan.operation==='P4-PDP-06-07-CONDITIONAL-INTEGRATED-01'&&
+      producer?.operation===this.plan.operation&&producer.run===this.plan.run&&producer.attempt===this.plan.attempt&&
+      Number.isSafeInteger(producer.processPid)&&producer.processPid>0&&producer.processPid!==this.plan.localProjection.processPid;
+    check(receipt.key===key&&receipt.stage===k&&producer&&(producer.run!==this.plan.run||freshInvocation)&&typeof admit==='function'&&admit(clone(receipt))===true,'RESTORE_NOT_ADMITTED');
     const manifest=p.outputs.map(x=>this.stamp(x));check(same(manifest,receipt.manifest),'RESTORE_OUTPUT_DRIFT');
     return this.change('restore',k,n=>Object.assign(n.stages[k],{status:'restored',key,manifest,producer:clone(receipt.producer)}));}
   finish(){this.open();for(const s of this.plan.stages)this.verified(s.id);return this.change('finish',null,n=>{n.terminal=true;});}

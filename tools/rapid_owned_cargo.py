@@ -325,6 +325,17 @@ def recovery_build_binding():
             super().admit_toolchain()
             verify_managed_compiler(self)
 
+        def admit_local_consumer_toolchain(self):
+            from rapid_windows_binding import OP
+            require(self.work==self.runner/(OP+'-binding') and
+                    (self.runner/'p4-local-producer-exit.json').is_file() and
+                    not getattr(self,'_local_toolchain_admission',False),'LOCAL_TOOLCHAIN_SCOPE')
+            self._local_toolchain_admission=True
+            try:
+                self.admit_toolchain()
+            finally:
+                self._local_toolchain_admission=False
+
         def _sample_component(self, stage, action):
             from rapid_native_settlement import process_snapshot
             return sample_component_settlement(stage,action,
@@ -357,20 +368,44 @@ def recovery_build_binding():
                       'beforeCount':len(before),'afterCount':len(before),'ownedAbsent':True,
                       'inventorySha256':hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest(),
                       'output':{'bytes':size,'sha256':sha}}
-            self._container_baseline=(docker,before,name,evidence)
             path=self.work/'runtime-container-settlement.json'
             with path.open('x',encoding='utf-8') as f:
                 json.dump(evidence,f,sort_keys=True);f.flush();os.fsync(f.fileno())
+            self._container_baseline=(docker,before,name,evidence,path)
             print('RAPID_RUNTIME_CONTAINER_SETTLEMENT '+json.dumps(evidence,sort_keys=True),flush=True)
             return value
+
+        def admit_retained_runtime(self, producer, output):
+            import shutil
+            from rapid_component_capture import read_receipt
+            from rapid_native_settlement import container_inventory, container_settled
+            from rapid_windows_binding import OP
+            require(self.work==self.runner/(OP+'-binding') and
+                    producer==self.runner/(OP+'-binding-producer') and
+                    not hasattr(self,'_container_baseline'),'LOCAL_RUNTIME_SCOPE')
+            path=producer/'runtime-container-settlement.json'
+            evidence,_=read_receipt(self.runner,path,8192)
+            require(evidence.get('scope')=='INDEPENDENT_LOCAL_CONTAINER_SETTLEMENT' and
+                    evidence.get('samples')==2 and evidence.get('ownedAbsent') is True and
+                    evidence.get('output')==output,'LOCAL_RUNTIME_SETTLEMENT_RECEIPT')
+            docker=Path(shutil.which('docker.exe',path=self.env['PATH']) or '').resolve(strict=True)
+            name='pilotodin-m01-build-'+self.env['GITHUB_RUN_ID']
+            require(re.fullmatch(r'pilotodin-m01-build-[0-9]+',name),'RUNTIME_CONTAINER_NAME')
+            before=container_inventory(docker,self.env,self.work)
+            require(len(before)==evidence.get('beforeCount')==evidence.get('afterCount') and
+                    hashlib.sha256(json.dumps(before,sort_keys=True).encode()).hexdigest()==
+                    evidence.get('inventorySha256'),'LOCAL_RUNTIME_CONTAINER_DRIFT')
+            container_settled(before,before,name)
+            time.sleep(.25)
+            self._container_baseline=(docker,before,name,evidence,path)
+            self.verify_container_settlement()
 
         def verify_container_settlement(self):
             from rapid_native_settlement import container_inventory,container_settled,exclusive_digest
             from rapid_windows_binding import OP
             require(hasattr(self,'_container_baseline'),'RUNTIME_CONTAINER_SETTLEMENT_MISSING')
-            docker,before,name,evidence=self._container_baseline
+            docker,before,name,evidence,path=self._container_baseline
             container_settled(before,container_inventory(docker,self.env,self.work),name)
-            path=self.work/'runtime-container-settlement.json'
             require(json.loads(path.read_text(encoding='utf-8'))==evidence,'RUNTIME_CONTAINER_RECEIPT_DRIFT')
             root=self.runner/(OP+'-runtime')
             size,sha=exclusive_digest(root,root/'build/bin/llama-server.exe')
@@ -400,6 +435,17 @@ def recovery_build_binding():
 
         def run(self, argv, cwd=None, seconds=120, native=False, env=None):
             args=list(map(str,argv))
+            if getattr(self,'_local_toolchain_admission',False):
+                from rapid_windows_binding import BASELINE, GIT, OP
+                expected=[str(GIT),'-c','credential.helper=','-c','http.sslVerify=true','fetch',
+                          '--quiet','--depth=1','--no-tags','https://github.com/Sonkhe-Shongwe/PilotODIN.git',BASELINE]
+                if args==expected:
+                    baseline=self.runner/(OP+'-binding-producer')/'projection-baseline'
+                    require(cwd==self.work/'projection-baseline' and baseline.resolve(strict=True)==baseline and
+                            not native and env is None,'LOCAL_BASELINE_SCOPE')
+                    require(super().run([GIT,'-C',baseline,'rev-parse','HEAD'],cwd=self.work)==BASELINE and
+                            not super().run([GIT,'-C',baseline,'status','--porcelain'],cwd=self.work),'LOCAL_BASELINE_DRIFT')
+                    return super().run([*args[:-2],baseline,BASELINE],cwd=cwd,seconds=seconds)
             if hasattr(self,'cargo') and Path(args[0])==self.cargo and len(args)>1 and args[1] in ('build','test'):
                 require(native is True and env is self.cargo_env and self.uninstrumented_kit,'CARGO_BINDING_SCOPE')
                 command_kind(args[1:]); verify_managed_compiler(self)

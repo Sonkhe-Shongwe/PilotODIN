@@ -9,7 +9,9 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from rapid_assembly_checkpoint import AssemblyCheckpoint
+
+LOCAL_OPERATION = 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01'
+LOCAL_BINDING = 'P4-D1-STATIC-ASSEMBLY-01-binding'
 
 
 def require(ok, why):
@@ -33,8 +35,67 @@ def file_digest(path):
     return value
 
 
+def require_local_host(runner):
+    require(os.name == 'nt' and os.environ.get('GITHUB_ACTIONS') == 'true' and
+            os.environ.get('GITHUB_REPOSITORY') == 'Sonkhe-Shongwe/PilotODIN' and
+            os.environ.get('GITHUB_REF') == 'refs/heads/qa/standing-hosted-engineering' and
+            os.environ.get('GITHUB_RUN_ATTEMPT') == '1' and
+            os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
+            os.environ.get('RUNNER_ARCH') == 'X64' and
+            runner == Path(os.environ['RUNNER_TEMP']).resolve(strict=True), 'LOCAL_PRODUCER_HOST_SCOPE')
+
+
+def seal_local_producer_exit(runner, process):
+    """Called by the disposable supervisor after its exact producer child exits."""
+    from rapid_component_capture import canonical, read_receipt
+    require_local_host(runner)
+    require(isinstance(process, subprocess.Popen) and process.poll() == 0, 'LOCAL_PRODUCER_EXIT_UNADMITTED')
+    work = runner / (LOCAL_BINDING + '-producer')
+    require(work.resolve(strict=True) == work, 'LOCAL_PRODUCER_WORK_SCOPE')
+    config, config_stamp = read_receipt(work, work / 'assembly-recovery-config.json', 8192)
+    journal, journal_stamp = read_receipt(work, work / 'assembly-recovery.json')
+    projection = {'role': 'producer', 'processPid': process.pid}
+    identity = {k: config[k] for k in ('operation', 'run', 'attempt', 'candidate', 'tree')}
+    require(config.get('localProjection') == journal['plan'].get('localProjection') == projection and
+            identity['operation'] == LOCAL_OPERATION and identity['run'] == os.environ.get('GITHUB_RUN_ID') and
+            identity['attempt'] == 1 and all(journal['plan'][k] == v for k, v in identity.items()) and
+            journal['terminal'] is True and journal['events'][-1]['kind'] == 'finish' and
+            set(journal['stages']) == {'engine', 'runtime', 'resources'} and
+            all(stage['status'] == 'verified' for stage in journal['stages'].values()) and
+            not os.path.lexists(work / 'assembly-recovery.json.next'), 'LOCAL_PRODUCER_UNVERIFIED')
+    body = canonical({**identity, 'schema': 1, 'processPid': process.pid, 'exitCode': 0,
+                     'config': config_stamp, 'journal': journal_stamp})
+    with (runner / 'p4-local-producer-exit.json').open('xb') as stream:
+        stream.write(body)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def run_local_producer(runner, candidate, control, git, node):
+    """Run the one pinned producer child and seal its exit before consumer entry."""
+    from rapid_component_capture import read_receipt
+    candidate, control, git, node = map(Path, (candidate, control, git, node))
+    require_local_host(runner)
+    require(candidate.parent == runner and candidate.resolve(strict=True) == candidate and
+            control.resolve(strict=True) == control and
+            Path(__file__).resolve(strict=True) == control / 'tools/rapid_native_checkpoint.py' and
+            not any(os.path.lexists(runner / name) for name in
+                    ('p4-local-producer-exit.json', LOCAL_BINDING + '-producer', LOCAL_BINDING)),
+            'LOCAL_PRODUCER_HOST_SCOPE')
+    intent, _ = read_receipt(control, control / 'qa/hosted-engineering/producer-request.json', 65536)
+    require(intent.get('operation') == LOCAL_OPERATION and
+            intent.get('quality_export_projection') == 'producer', 'LOCAL_PRODUCER_REQUEST')
+    argv = [sys.executable, '-I', '-B', __file__, '--local-producer', runner, candidate, control, git, node]
+    child = subprocess.Popen(list(map(str, argv)), cwd=control, stdin=subprocess.DEVNULL,
+                             env={**os.environ, 'RAPID_CANDIDATE': intent['candidate']})
+    require(child.wait() == 0, 'LOCAL_PRODUCER_FAILED_STOP')
+    seal_local_producer_exit(runner, child)
+
+
 class NativeCheckpoint:
     def __init__(self, binding, candidate, control, git, node, request, *, run, activation):
+        from rapid_assembly_checkpoint import AssemblyCheckpoint
+
         self.binding = binding
         self.candidate, self.control, self.git, self.node = map(Path, (candidate, control, git, node))
         self.request = json.loads(json.dumps(request))
@@ -60,7 +121,7 @@ class NativeCheckpoint:
         require(type(self.full_quality_journey) is bool and (not self.full_quality_journey or
                 self.settlement_witness and self.frontend_provenance and self.runtime_provenance and
                 self.engine_resource_provenance and
-                request['operation'] == 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01'),
+                request['operation'] == LOCAL_OPERATION),
                 'PDP_FULL_JOURNEY_SCOPE')
         self.full_quality_receipt = None
         self.owned_cargo_build = request.get('owned_cargo_build', False)
@@ -118,6 +179,18 @@ class NativeCheckpoint:
             config['ownedCargoBuild'] = True
         if self.hot_post_close:
             config['nativeHotPostClose'] = True
+        role = self.request.get('quality_export_projection')
+        if role is not None:
+            from assembly_controller import OP
+            require(self.full_quality_journey and self.owned_cargo_build and not self.hot_post_close and
+                    request['operation'] == LOCAL_OPERATION and
+                    binding.env.get('GITHUB_RUN_ID') == run and
+                    Path(binding.env['RUNNER_TEMP']).resolve(strict=True) == binding.runner and
+                    binding.work == binding.runner / (OP + '-binding'),
+                    'LOCAL_NATIVE_HANDOFF_SCOPE')
+            config['localProjection'] = {'role': role, 'processPid': os.getpid()}
+            if role == 'producer':
+                binding.work = binding.runner / (OP + '-binding-producer')
         self.checkpoint = AssemblyCheckpoint(binding, self.node, self.bridge, config,
                                              observe_inputs=self.observe_component_inputs if self.bind_component_inputs else None)
 
@@ -159,6 +232,9 @@ class NativeCheckpoint:
         if self.owned_cargo_build:
             control_files.extend(['tools/rapid_owned_cargo.py','tools/rapid_owned_build_observer.py',
                                   'tools/rapid_owned_compiler_cleanup.py'])
+            if 'quality_export_projection' in req:
+                control_files.extend(['tools/rapid_owned_engine.py','tools/rapid_frontend_acquisition.py',
+                                      'qa/hosted-engineering/producer-request.json'])
         controls = {p: file_digest(self.control / p) for p in control_files}
         # Request tree binds all source; no claim that QA-only edits are reusable across a different candidate yet.
         return {'build': {'candidate': req['candidate'], 'tree': req['tree'], 'pins': pins,
@@ -197,9 +273,26 @@ class NativeCheckpoint:
     def assemble(self, assemble, runner):
         require(self.request.get('quality_export_projection') != 'producer', 'QUALITY_EXPORT_PRODUCER_ONLY')
         self.check_inputs()
+        if self.request.get('quality_export_projection') == 'consumer':
+            assemble = self.checkpoint.assemble_local_consumer
         result = self.checkpoint.assemble(assemble, runner, self.candidate)
         self.check_inputs()
         return result
+
+    def produce_local_components(self, runner):
+        require(self.request.get('quality_export_projection') == 'producer' and
+                runner == self.binding.runner, 'QUALITY_EXPORT_PRODUCER_ONLY')
+        self.check_inputs()
+        try:
+            self.checkpoint.produce_local_components(runner, self.candidate)
+            self.check_inputs()
+        except Exception:
+            if (self.binding.work / 'assembly-recovery.json').is_file():
+                try:
+                    self.checkpoint.command('fail-assembly')
+                except Exception:
+                    pass  # An incomplete or unknown producer never receives an exit seal.
+            raise
 
     def run_owned_qa(self, *, seconds=900):
         # Exact ordinary native smoke command only, no caller-provided argv.
@@ -267,3 +360,21 @@ class NativeCheckpoint:
 
         return self.checkpoint.verify(checked, audit_endpoints=audit_endpoints if self.hot_post_close else None,
                                       audit_journey=audit_journey if self.full_quality_journey else None)
+
+
+if __name__ == '__main__':
+    require(len(sys.argv) == 7 and sys.argv[1] == '--local-producer', 'LOCAL_PRODUCER_ARGUMENTS')
+    runner, candidate, control, git, node = map(Path, sys.argv[2:])
+    require_local_host(runner)
+    require(Path(__file__).resolve(strict=True) == control / 'tools/rapid_native_checkpoint.py' and
+            candidate.parent == runner, 'LOCAL_PRODUCER_HOST_SCOPE')
+    sys.path[:0] = [str(control / 'tools'), str(candidate / 'qa/p4_production_kit')]
+    from rapid_component_capture import read_receipt
+    from rapid_owned_cargo import recovery_build_binding
+    request, _ = read_receipt(control, control / 'qa/hosted-engineering/producer-request.json', 65536)
+    require(request.get('operation') == LOCAL_OPERATION and
+            request.get('quality_export_projection') == 'producer', 'LOCAL_PRODUCER_REQUEST')
+    binding = recovery_build_binding()(candidate, runner, uninstrumented_kit=True)
+    checkpoint = NativeCheckpoint(binding, candidate, control, git, node, request,
+                                  run=os.environ['GITHUB_RUN_ID'], activation=os.environ['GITHUB_SHA'])
+    checkpoint.produce_local_components(runner)
