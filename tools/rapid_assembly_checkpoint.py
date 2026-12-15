@@ -59,13 +59,18 @@ class AssemblyCheckpoint:
         self.hot_post_close = config.get('nativeHotPostClose', False)
         if type(self.hot_post_close) is not bool or (self.hot_post_close and not (self.settlement_witness_required and self.stage_execution)):
             raise ValueError('NATIVE_HOT_SCOPE')
+        self.hot_external = config.get('nativeHotExternal')
+        if self.hot_external is not None and (not self.hot_post_close or
+                not isinstance(self.hot_external, str) or len(self.hot_external) != 40 or
+                any(c not in '0123456789abcdef' for c in self.hot_external)):
+            raise ValueError('NATIVE_HOT_EXTERNAL_SCOPE')
         if not self.node.is_absolute() or not self.bridge.is_absolute():
             raise ValueError('EXACT_TOOL_PATHS')
 
     def command(self, verb):
         # Reuse existing bounded runner, exact pre-admitted Node and bridge.
         return self.binding.run([self.node, self.bridge, self.work, verb],
-                                cwd=self.work, seconds=120)
+                                cwd=self.work, seconds=260 if verb == 'wait-native-hot-review' else 120)
 
     def preflight(self, candidate, roots):
         self.binding.preflight(candidate, roots)
@@ -478,7 +483,21 @@ class AssemblyCheckpoint:
                 self.recheck_hot(audit_endpoints, observation)
                 self.command('fail-native-hot-assertion')
                 self.recheck_hot(audit_endpoints, observation)
-                self.command('apply-native-hot-correction')
+                if self.hot_external is None:
+                    self.command('apply-native-hot-correction')
+                else:
+                    state = json.loads((self.work / 'assembly-recovery.json').read_text(encoding='utf-8'))
+                    failed = state['stages']['qa']
+                    offer = {k: self.config[k] for k in ('operation', 'run', 'attempt', 'candidate', 'tree')}
+                    offer.update(schema=1, activation=self.hot_external, stage='qa',
+                                 sequence=state['sequence']+1, failureSequence=failed['failure']['sequence'],
+                                 previousFingerprint=failed['fingerprint'], deadline=failed['failure']['deadline'],
+                                 before=hashlib.sha256(b'23').hexdigest(), after=hashlib.sha256(b'24').hexdigest(),
+                                 expected='24', settlement='OBSERVED_SETTLED')
+                    print('RAPID_NATIVE_HOT_REVIEW_OFFER '+json.dumps(offer, sort_keys=True), flush=True)
+                    self.command('wait-native-hot-review')
+                    self.recheck_hot(audit_endpoints, observation)
+                    self.command('apply-native-hot-review')
                 self.recheck_hot(audit_endpoints, observation)
                 self.command('begin-native-hot-resume')
                 self.recheck_hot(audit_endpoints, observation)

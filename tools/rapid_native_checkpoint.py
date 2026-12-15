@@ -131,12 +131,18 @@ class NativeCheckpoint:
         if self.owned_cargo_build:
             from rapid_owned_cargo import recovery_build_binding
             require(type(binding) is recovery_build_binding(),'OWNED_CARGO_BUILD_BINDING')
+        role = self.request.get('quality_export_projection')
+        self.hot_external = request.get('native_hot_external', False)
+        require(type(self.hot_external) is bool, 'NATIVE_HOT_EXTERNAL_SCOPE')
         self.hot_post_close = request.get('native_hot_post_close', False)
+        require(not self.hot_external or self.hot_post_close is True, 'NATIVE_HOT_EXTERNAL_SCOPE')
         require(type(self.hot_post_close) is bool and (not self.hot_post_close or
                 self.settlement_witness and self.stage_execution and self.frontend_provenance and
                 self.runtime_provenance and self.engine_resource_provenance and
-                request['journey'] == 'RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY' and
-                request.get('hot_review') == {'scope': 'FIXED_SYNTHETIC_ASSERTION_ONLY',
+                (request['journey'] == 'RECOVERY_HOT_POST_CLOSE_ASSERTION_ONLY' or
+                 role in ('producer', 'consumer') and self.full_quality_journey and self.hot_external) and
+                request.get('hot_review') == {'scope': ('LIVE_EXTERNAL_SYNTHETIC_ASSERTION_ONLY'
+                                                       if self.hot_external else 'FIXED_SYNTHETIC_ASSERTION_ONLY'),
                                               'before': '23', 'after': '24',
                                               'nativeRelaunch': False}), 'NATIVE_HOT_SCOPE')
         self.bridge = self.control / 'tools/rapid_assembly_recovery.mjs'
@@ -177,12 +183,13 @@ class NativeCheckpoint:
             config['nativeSettlementWitness'] = True
         if self.owned_cargo_build:
             config['ownedCargoBuild'] = True
-        if self.hot_post_close:
+        if self.hot_post_close and role != 'producer':
             config['nativeHotPostClose'] = True
-        role = self.request.get('quality_export_projection')
+            if self.hot_external:
+                config['nativeHotExternal'] = activation
         if role is not None:
             from assembly_controller import OP
-            require(self.full_quality_journey and self.owned_cargo_build and not self.hot_post_close and
+            require(self.full_quality_journey and self.owned_cargo_build and self.hot_external and
                     request['operation'] == LOCAL_OPERATION and
                     binding.env.get('GITHUB_RUN_ID') == run and
                     Path(binding.env['RUNNER_TEMP']).resolve(strict=True) == binding.runner and
@@ -229,6 +236,8 @@ class NativeCheckpoint:
             control_files.extend(['tools/rapid_owned_job_observer.py', 'tools/rapid_native_job_session.py'])
         if self.settlement_witness:
             control_files.append('tools/rapid_native_settlement.py')
+        if self.hot_external:
+            control_files.append('tools/rapid_recovery_channel.mjs')
         if self.owned_cargo_build:
             control_files.extend(['tools/rapid_owned_cargo.py','tools/rapid_owned_build_observer.py',
                                   'tools/rapid_owned_compiler_cleanup.py'])
