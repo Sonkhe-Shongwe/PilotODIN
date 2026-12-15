@@ -54,7 +54,7 @@ class AssemblyCheckpoint:
         self.local_projection = projection['role'] if projection else None
         if projection is not None and (self.local_projection not in ('producer', 'consumer') or
                 projection['processPid'] != os.getpid() or not self.owned_cargo_build or
-                not self.engine_resource_provenance or not self.runtime_provenance):
+                not self.engine_resource_provenance or not self.runtime_provenance_required):
             raise ValueError('COMPONENT_LOCAL_PROJECTION_SCOPE')
         self.hot_post_close = config.get('nativeHotPostClose', False)
         if type(self.hot_post_close) is not bool or (self.hot_post_close and not (self.settlement_witness_required and self.stage_execution)):

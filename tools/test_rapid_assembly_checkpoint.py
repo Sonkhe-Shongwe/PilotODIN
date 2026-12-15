@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -39,6 +40,25 @@ class TestCheckpoint(unittest.TestCase):
         return b, AssemblyCheckpoint(b,NODE,BRIDGE,cfg)
     def state(self,b):
         return json.loads((b.work/'assembly-recovery.json').read_text())
+
+    def test_local_roles_require_runtime_provenance_before_capture(self):
+        binding = FixtureBinding(BRIDGE.parent)
+        config = dict(syntheticCorrection=False, componentCapture=True, componentInputBinding=True,
+                      componentStageExecution=True, engineResourceProvenance=True,
+                      runtimeProvenance=True, ownedCargoBuild=True)
+        for role in ('producer', 'consumer'):
+            with self.subTest(role=role):
+                projection = dict(role=role, processPid=os.getpid())
+                admitted = AssemblyCheckpoint(binding, NODE, BRIDGE,
+                                               dict(config, localProjection=projection),
+                                               observe_inputs=lambda: None)
+                self.assertTrue(admitted.runtime_provenance_required)
+                self.assertIsNone(admitted.runtime_provenance)
+                with self.assertRaisesRegex(ValueError, 'OWNED_CARGO_BUILD_SCOPE'):
+                    AssemblyCheckpoint(binding, NODE, BRIDGE,
+                                       dict(config, localProjection=projection, runtimeProvenance=False),
+                                       observe_inputs=lambda: None)
+
     def test_actual_assembly_and_qa(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);b,c=self.setup_fixture(root)
