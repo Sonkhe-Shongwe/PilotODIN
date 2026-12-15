@@ -5,6 +5,8 @@ import json
 
 _BUCKETS = {
     'vctip.exe': 'compiler_telemetry',
+    'node.exe': 'frontend_tool', 'esbuild.exe': 'frontend_tool', 'npm.exe': 'frontend_tool',
+    'curl.exe': 'acquisition_tool', 'git.exe': 'acquisition_tool',
     'cl.exe': 'compiler_tool', 'link.exe': 'compiler_tool',
     'msbuild.exe': 'compiler_tool', 'ninja.exe': 'compiler_tool',
     'cmake.exe': 'compiler_tool', 'rc.exe': 'compiler_tool',

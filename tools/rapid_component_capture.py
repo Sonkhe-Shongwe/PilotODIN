@@ -1,4 +1,4 @@
-"""Exact same-job component handoff evidence; no restore or execution authority."""
+"""Verify exact component files and their same-run handoff manifests."""
 import hashlib
 import json
 import os
@@ -7,6 +7,7 @@ import stat
 from pathlib import Path
 
 STAGES = ('frontend', 'engine', 'runtime', 'resources')
+RETAINED_STAGES = ('engine', 'runtime', 'resources')
 MAX_BYTES = 8 * 1024**3
 
 
@@ -120,14 +121,32 @@ def stamp(root, path):
     return {'path': rel.as_posix(), 'bytes': info.st_size, 'sha256': digest}
 
 
+def read_receipt(runner, path, maximum=1024**2):
+    """Reopen a bounded receipt and match the exact bytes independently hashed."""
+    require(0 < _path_info(runner, path).st_size <= maximum, 'COMPONENT_RECEIPT_BOUND')
+    observed = stamp(runner, path)
+    require(observed['bytes'] <= maximum, 'COMPONENT_RECEIPT_BOUND')
+    with path.open('rb') as stream:
+        body = stream.read(maximum + 1)
+    require(len(body) == observed['bytes'] and hashlib.sha256(body).hexdigest() == observed['sha256'],
+            'COMPONENT_RECEIPT_DRIFT')
+    return json.loads(body), observed
+
+
 class ComponentCapture:
-    def __init__(self, runner, work, input_binding, record, *, require_observed=False):
+    def __init__(self, runner, work, input_binding, record, *, require_observed=False,
+                 local_projection=None):
         self.runner, self.work = map(Path, (runner, work))
         require(self.runner.is_absolute() and self.runner.resolve(strict=True) == self.runner and self.work.parent == self.runner and self.work.resolve(strict=True) == self.work, 'COMPONENT_ROOT_SCOPE')
         require(isinstance(input_binding, str) and re.fullmatch(r'[a-f0-9]{64}', input_binding), 'COMPONENT_INPUT_BINDING')
         self.input_binding = input_binding
         self.record = record
         self.receipts = {}
+        require(local_projection in (None, 'producer', 'consumer') and
+                (local_projection is None or require_observed), 'COMPONENT_LOCAL_PROJECTION_SCOPE')
+        self.local_projection = local_projection
+        self.stages = {'producer': RETAINED_STAGES,
+                       'consumer': (*RETAINED_STAGES, 'frontend')}.get(local_projection, STAGES)
         require(type(require_observed) is bool, 'COMPONENT_INPUT_SCOPE')
         self.require_observed = require_observed
         self.observed = None
@@ -163,7 +182,8 @@ class ComponentCapture:
         return self.observed['componentFingerprints'][stage]
 
     def capture(self, stage, entries):
-        require(len(self.receipts) < len(STAGES) and stage == STAGES[len(self.receipts)], 'COMPONENT_ORDER')
+        self.check_order(stage)
+        require(self.local_projection != 'consumer' or stage == 'frontend', 'COMPONENT_FRESH_BUILD_REFUSED')
         input_binding = self.stage_binding(stage)
         require(isinstance(entries, dict) and 0 < len(entries) <= 8192, 'COMPONENT_ENTRY_BOUND')
         rows = []
@@ -181,6 +201,13 @@ class ComponentCapture:
         receipt = {'schema': 1, 'stage': stage, 'inputBinding': input_binding,
                    'files': rows, 'bytes': total, 'manifestSha256': hashlib.sha256(canonical(rows)).hexdigest(),
                    'reuseAdmitted': False}
+        self.save(stage, receipt, stage)
+        return receipt
+
+    def check_order(self, stage):
+        require(len(self.receipts) < len(self.stages) and stage == self.stages[len(self.receipts)], 'COMPONENT_ORDER')
+
+    def save(self, stage, receipt, event):
         path = self.work / ('component-' + stage + '.json')
         raw = canonical(receipt)
         require(len(raw) <= 1024**2, 'COMPONENT_RECEIPT_BOUND')
@@ -188,16 +215,43 @@ class ComponentCapture:
             stream.write(raw)
             stream.flush()
             os.fsync(stream.fileno())
-        self.record(stage)
+        self.record(event)
         self.receipts[stage] = receipt
+
+    def restore(self, stage, producer_work, producer_stamp):
+        """Reobserve producer files before the adapter records a journal restore."""
+        self.check_order(stage)
+        require(self.local_projection == 'consumer' and stage in RETAINED_STAGES and
+                producer_work.parent == self.runner and producer_work != self.work,
+                'COMPONENT_RESTORE_SCOPE')
+        path = producer_work / ('component-' + stage + '.json')
+        receipt, observed = read_receipt(self.runner, path)
+        require(observed == producer_stamp, 'COMPONENT_PRODUCER_RECEIPT_DRIFT')
+        require(set(receipt) == {'schema', 'stage', 'inputBinding', 'files', 'bytes',
+                                 'manifestSha256', 'reuseAdmitted'} and
+                receipt['schema'] == 1 and receipt['stage'] == stage and
+                receipt['inputBinding'] == self.stage_binding(stage) and
+                receipt['reuseAdmitted'] is False, 'COMPONENT_RESTORE_BINDING')
+        rows = receipt['files']
+        require(isinstance(rows, list) and 0 < len(rows) <= 8192 and
+                len({row['path'].casefold() for row in rows}) == len(rows) and
+                rows == sorted(rows, key=lambda row: row['path']) and
+                receipt['manifestSha256'] == hashlib.sha256(canonical(rows)).hexdigest() and
+                0 < sum(row['bytes'] for row in rows) == receipt['bytes'] <= MAX_BYTES,
+                'COMPONENT_RESTORE_MANIFEST')
+        for row in rows:
+            # Resolve each component below the same owned runner without following aliases.
+            require(stamp(self.runner, self.runner / row['path']) == row, 'COMPONENT_OUTPUT_DRIFT')
+        self.save(stage, receipt, 'restore-' + stage)
         return receipt
 
     def verify_stage(self, stage):
         require(stage in STAGES and stage in self.receipts, 'COMPONENT_STAGE_UNVERIFIED')
         receipt = self.receipts[stage]
         path = self.work / ('component-' + stage + '.json')
-        stamp(self.runner, path)
-        require(path.read_bytes() == canonical(receipt), 'COMPONENT_RECEIPT_DRIFT')
+        reopened, observed = read_receipt(self.runner, path)
+        require(reopened == receipt and observed['sha256'] == hashlib.sha256(canonical(receipt)).hexdigest(),
+                'COMPONENT_RECEIPT_DRIFT')
         for row in receipt['files']:
             require(stamp(self.runner, self.runner / row['path']) == row, 'COMPONENT_OUTPUT_DRIFT')
         return receipt
@@ -213,7 +267,12 @@ class ComponentCapture:
         return True
 
     def verify(self):
-        require(tuple(self.receipts) == STAGES, 'COMPONENTS_INCOMPLETE')
-        for stage in STAGES:
-            self.verify_stage(stage)
+        require(tuple(self.receipts) == self.stages, 'COMPONENTS_INCOMPLETE')
+        retained = {}
+        for stage in self.stages:
+            receipt = self.verify_stage(stage)
+            if self.local_projection is not None:
+                for row in receipt['files']:
+                    require(retained.setdefault(row['path'].casefold(), row) == row, 'LOCAL_RETAINED_OUTPUT_CONFLICT')
+        require(sum(row['bytes'] for row in retained.values()) <= MAX_BYTES, 'LOCAL_RETAINED_BYTES_BOUND')
         return True

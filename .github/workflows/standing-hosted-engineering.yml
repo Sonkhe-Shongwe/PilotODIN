@@ -1,10 +1,8 @@
-name: RAPID reviewed historical frontend restore
+name: RAPID integrated Windows protection and recovery
 on:
   push:
-    branches:
-      - qa/standing-hosted-engineering
-    paths:
-      - qa/hosted-engineering/request.json
+    branches: [qa/standing-hosted-engineering]
+    paths: [qa/hosted-engineering/request.json]
 permissions: {}
 concurrency:
   group: pilotodin-rapid-serial-development
@@ -14,345 +12,161 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'f18737b2917197abd5fc78ac07cd7281b4614923' && github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+          github.event.before == 'd3da5f3d07e5671dcbb09880f89ee1b0c4fd5bb9' &&
+          github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): restore exact reviewed historical frontend without rebuild' }}
+          github.event.head_commit.message == 'ci(rapid): qualify integrated Windows protection and recovery once' }}
     runs-on: windows-2022
-    timeout-minutes: 15
-    permissions:
-      actions: read
+    timeout-minutes: 90
     steps:
-      - name: Admit exact live cache and trusted producer before restore
+      - name: Admit the exact serial Windows route and source
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference='Stop'
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64'){throw 'PILOT_HOST'}
-          $headers=@{Authorization="Bearer $env:GH_TOKEN";Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
+          $PSNativeCommandUseErrorActionPreference=$true
+          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or
+             $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
+             $env:GITHUB_RUN_ID -cnotmatch '^[1-9][0-9]*$'){throw 'HOST_SCOPE'}
+          $headers=@{Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
-          $stage='usage'
-          $reason='NONE'
-          $selfRun=[string]$env:GITHUB_RUN_ID
-          if($selfRun -cnotmatch '^[1-9][0-9]*$'){throw 'RUN_SELF_IDENTITY'}
-          try {
-            # Owner-observed 10 GiB settings and USD0 blocked budget, recorded in live authority.
-            # Restricted settings API is not called; live complete inventory is mandatory.
-            $usage=Invoke-RestMethod -Uri "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            $stage='inventory'
-            $list=Invoke-RestMethod -Uri "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            foreach($status in @('in_progress','queued','waiting','pending','requested')){
-              $stage=$status
-              $reason='RUN_INVENTORY_HTTP_OR_TRANSPORT'
-              $runs=Invoke-RestMethod -Uri "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-              $reason='RUN_INVENTORY_RESPONSE'
-              if($null -eq $runs -or $null -eq $runs.PSObject.Properties['total_count'] -or $null -eq $runs.PSObject.Properties['workflow_runs'] -or $null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){throw 'RUN_INVENTORY_RESPONSE'}
-              $rows=@($runs.workflow_runs)
-              $total=[long]$runs.total_count
-              $reason='RUN_INVENTORY_INCOMPLETE'
-              if($total -gt 100 -or $rows.Count -ne $total){Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count)";throw 'RUN_INVENTORY_INCOMPLETE'}
-              $own=0; $other=0
-              $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-              foreach($row in $rows){
-                $reason='RUN_INVENTORY_IDENTITY'
-                if($null -eq $row -or [string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){throw 'RUN_INVENTORY_IDENTITY'}
-                if([string]::Equals([string]$row.id,$selfRun,[System.StringComparison]::Ordinal)){$own++}else{$other++}
-              }
-              Write-Output "RAPID_CACHE_RUN_COUNTS stage=$stage total=$total listed=$($rows.Count) own=$own other=$other"
-              $reason='OTHER_ACTIVE_RUN'
-              if($other -ne 0){throw 'OTHER_ACTIVE_RUN'}
-              $reason='NONE'
-            }
-            $stage='validate_inventory'
-            $reason='CACHE_INVENTORY_VALIDATION'
-            if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $usage.active_caches_count -or $null -eq $list.total_count -or $null -eq $list.actions_caches){throw 'CACHE_CONTROL_UNKNOWN'}
-            if($list.total_count -gt 100 -or @($list.actions_caches).Count -ne $list.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
-            [long]$sum=0
-            foreach($c in $list.actions_caches){
-              if($null -eq $c.size_in_bytes -or $c.size_in_bytes -lt 0){throw 'CACHE_SIZE_UNKNOWN'}
-              $sum += [long]$c.size_in_bytes
-            }
-            if($usage.active_caches_size_in_bytes -lt 0 -or $usage.active_caches_count -lt 0){throw 'CACHE_USAGE_UNKNOWN'}
-            $observed=[Math]::Max($sum,[long]$usage.active_caches_size_in_bytes)
-            if($observed -gt (8GB-32MB)){throw 'CACHE_INTERNAL_BUDGET'}
-            $exact=@($list.actions_caches|Where-Object {$_.key -ceq 'rapid-frontend-native-v1-23ed7daa95b08050a1eeae0c739e61981301ae8b9ebf0ab9f6b9b203ccebae15'})
-            if($exact.Count -ne 1 -or [string]$exact[0].id -cne '12123506840' -or $exact[0].ref -cne 'refs/heads/qa/standing-hosted-engineering' -or [long]$exact[0].size_in_bytes -ne 687220){throw 'CACHE_RECORD_MISMATCH'}
-            $producer=Invoke-RestMethod -Uri "$base/runs/49377726149" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
-            if([string]$producer.id -cne '49377726149' -or $producer.head_sha -cne 'a6d8d949a01b6908725d46a908fb20d39eb68337' -or $producer.status -cne 'completed' -or $producer.conclusion -cne 'success' -or $producer.run_attempt -ne 1 -or $producer.head_branch -cne 'qa/standing-hosted-engineering' -or $producer.event -cne 'push'){throw 'CACHE_PRODUCER_IDENTITY'}
-            Write-Output "RAPID_FRONTEND_RESTORE_RECORD_PASS id=12123506840 archive_bytes=687220 producer=49377726149"
-            Write-Output "RAPID_CACHE_PREBUILD_PASS owner_observed_eviction_limit_gb=10 internal_gib=8 observed_bytes=$observed inventory_count=$($list.total_count) reserved_bytes=33554432"
-          } catch {
-            $kind=$_.Exception.GetType().Name
-            $http=''
-            if($_.Exception.PSObject.Properties['Response'] -and $null -ne $_.Exception.Response){$http=[string]$_.Exception.Response.StatusCode}
-            Write-Output "RAPID_CACHE_ADMISSION_STOP stage=$stage reason=$reason type=$kind status=$http"
-            throw 'CACHE_PREFLIGHT_REFUSED'
+          $usage=Invoke-RestMethod "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+          $inventory=Invoke-RestMethod "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+          if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $inventory.actions_caches -or
+             [string]$inventory.total_count -cnotmatch '^[0-9]+$' -or $inventory.total_count -gt 100 -or
+             @($inventory.actions_caches).Count -ne $inventory.total_count -or
+             $usage.active_caches_count -ne $inventory.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
+          [long]$sum=0
+          foreach($item in $inventory.actions_caches){
+            if([string]$item.size_in_bytes -cnotmatch '^[0-9]+$'){throw 'CACHE_SIZE_UNKNOWN'}
+            $sum += [long]$item.size_in_bytes
           }
-      - name: Reobserve current compatible frontend inputs
-        id: prepare
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
-          if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or $env:GITHUB_REPOSITORY -cne 'Sonkhe-Shongwe/PilotODIN'){throw 'HOST_SCOPE'}
+          if($usage.active_caches_size_in_bytes -ne $sum -or $sum -gt 8GB){throw 'CACHE_INTERNAL_BUDGET'}
+          foreach($status in @('in_progress','queued','waiting','pending','requested')){
+            $runs=Invoke-RestMethod "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+            if($null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$' -or
+               $runs.total_count -gt 100 -or @($runs.workflow_runs).Count -ne $runs.total_count -or
+               @($runs.workflow_runs | Where-Object {[string]$_.id -cne $env:GITHUB_RUN_ID}).Count){throw 'SERIAL_INVENTORY_REFUSED'}
+          }
           $env:GIT_CONFIG_NOSYSTEM='1'
           $env:GIT_CONFIG_GLOBAL='NUL'
           $env:GIT_TERMINAL_PROMPT='0'
           $env:GIT_LFS_SKIP_SMUDGE='1'
-          $env:PYTHONDONTWRITEBYTECODE='1'
-          $git=Join-Path $env:ProgramFiles 'Git\cmd\git.exe'
-          $gitItem=Get-Item -LiteralPath $git
-          if($gitItem.PSIsContainer -or ($gitItem.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'MANAGED_GIT_SCOPE'}
-          & $git --version
+          $git='C:\Program Files\Git\bin\git.exe'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          & $python -I -B -c 'import sys,struct; assert sys.version_info >= (3,11) and struct.calcsize("P") == 8'
-          function Checkout-Exact([string]$Root,[string]$Sha,[string]$Tree,[string]$Ref) {
-            if(Test-Path -LiteralPath $Root){throw 'OWNED_SCRATCH'}
-            New-Item -ItemType Directory -Path $Root | Out-Null
-            & $git -C $Root init --quiet
-            & $git -C $Root config --local core.autocrlf false
-            & $git -C $Root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $Ref
-            & $git -C $Root checkout --quiet --detach FETCH_HEAD
-            if((& $git -C $Root rev-parse HEAD) -cne $Sha -or ($Tree -and (& $git -C $Root rev-parse 'HEAD^{tree}') -cne $Tree)){throw 'CHECKOUT_IDENTITY'}
-            if(& $git -C $Root status --porcelain --untracked-files=all){throw 'CHECKOUT_DIRTY'}
+          & $python -I -B -c 'import struct,sys; assert sys.version_info[:3] == (3,11,9) and struct.calcsize("P")==8'
+          function Checkout-Exact([string]$Name,[string]$Sha,[string]$Tree) {
+            $root=Join-Path $env:RUNNER_TEMP $Name
+            if(Test-Path -LiteralPath $root){throw 'OWNED_SCRATCH'}
+            New-Item -ItemType Directory -Path $root | Out-Null
+            & $git -C $root init --quiet
+            & $git -C $root config --local core.autocrlf false
+            & $git -C $root -c credential.helper= -c http.sslVerify=true fetch --quiet --depth=1 --no-tags https://github.com/Sonkhe-Shongwe/PilotODIN.git $Sha
+            & $git -C $root checkout --quiet --detach FETCH_HEAD
+            if((& $git -C $root rev-parse HEAD) -cne $Sha -or
+               ($Tree -and (& $git -C $root rev-parse 'HEAD^{tree}') -cne $Tree) -or
+               (& $git -C $root status --porcelain --untracked-files=all)){throw 'CHECKOUT_IDENTITY'}
           }
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-REVIEWED-REUSE-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-REVIEWED-REUSE-01-candidate'
-          Checkout-Exact $source $env:GITHUB_SHA '' 'refs/heads/qa/standing-hosted-engineering'
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_inputs.py) -cne '09f79f5125f7a08b71b5d581c3a165376034fa4e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_checkpoint.py) -cne '0b7ef4dc85cd7f7dcc9d6b330615c002f17e842d'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_checkpoint.py) -cne '68bc02fe1bd7d32c244d4e8f43dcbcd52de148bd'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_assembly_recovery.mjs) -cne '408f2356eee7c25f67be8b7b7d5c7f919f6332f2'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery.mjs) -cne '4ab0528ded37d8055729a48ff0db2ed932584375'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_component_capture.py) -cne 'a44e6a7414867268981a6aa5fb1d748d05cd6861'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_runtime_provenance.py) -cne 'a13478f629dde9baf7d50c4d1e4e00c8cbfebd80'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_engine_resource_provenance.py) -cne '9504fd8a7debec9062a1806832e6961f2a61e3a6'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_provenance.py) -cne '480d37bfab25b1e8fa9703c610ce0a0ebcb8688e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_job_observer.py) -cne '7bd1d033ce0cce6e46332a56e7ca834cfbb81edc'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_job_session.py) -cne '0acdbb470607470df88b4451141d2b2415ddbdac'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- qa/recovery-review/rapid_native_recovery_settlement_probe.review.ps1) -cne '950ec0049eed6fac305fea20e963b60aa7ee51e7'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_settlement.py) -cne '229d17a1df522c0f163bc70058d4e7508a47371e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_cargo.py) -cne 'c6daef48e046b916b54d02a5d5f9c4944306d17c'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_build_observer.py) -cne 'b094a9b6608844161c3aa5355142cd5db359f295'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_compiler_cleanup.py) -cne 'dc7d6814b98cf36aa1a8952fb53a7de6db077ff7'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_settlement.py) -cne '3eb30ce4135238c4dda4adedf6ced16441b423c7'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_owned_engine.py) -cne 'd89def78561d49e2ed2985d4b306a4a05d086012'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_owned_engine.py) -cne '9dca77019824fa284f27f7e52f90ad4b310fa48b'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_acquisition.py) -cne '0712e6ae49113e417f338d59826f4efa336429b5'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_settlement_diagnostics.py) -cne '4a6a07a7f7f7d6da302ce156f4cceeb01df667d0'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_settlement_diagnostics.py) -cne '3f025e4a089e156e4479dae403e7b2754a149b9b'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_native_process_probe.py) -cne 'b409bcfdc9fac2c235c6ae03cdd9f9e8a0b0d4cf'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_native_process_probe.py) -cne '7b913d468d8fdb84739d79619e868ebe9459f298'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_component_inputs.py) -cne '2d9b38255f84846e2a706e81ec09a00cc5de912e'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_warm_stage.py) -cne '235e463c26dd075440a2e5041e6c320c9f62a6ce'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_recovery_channel.mjs) -cne '31aa4902d5bbe9621e08588a10eeb3f15eca84a3'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_warm_native_bridge.mjs) -cne 'cc4c858667f732e04c7a1baeda6f1d00253202ab'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_warm_native_checkpoint.py) -cne '7ea8ea0d060c9fe848b68803fcec4bf50345c24d'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/test_rapid_warm_hot_composition.mjs) -cne '787bbd162923f19581d9903893de5fe7bc139c50'){throw 'CONTROL_PIN'}
-          if((& $git -C $source hash-object --no-filters -- tools/rapid_frontend_reviewed_reuse.py) -cne '1824aeee07d31c4fd8d78cbe376d3579d49168a7'){throw 'CONTROL_PIN'}
-          Write-Output 'RAPID_FRONTEND_CONTROL_PINS 31/31'
-          Checkout-Exact $candidate '28d3cc625dd66bef13c15a6b354d44206c48d40a' '0275f51f5fa5312f4abde288987b8dc58f808a29' 'refs/heads/archive/p4-native-source-recovery-20261214'
-          $request=Get-Content -LiteralPath (Join-Path $source 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
-          $event=Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw | ConvertFrom-Json
-          if($request.schema -ne 1 -or $request.mode -cne 'FRONTEND_WARM_CONSUMER' -or $request.operation -cne 'P4-RAPID-FRONTEND-REVIEWED-REUSE-01' -or $request.before -cne $event.before -or $request.source -cne '285d4201af538359ec9f63098785d3d981d3f6b7'){throw 'REQUEST_SCOPE'}
-          if($request.candidate -cne '28d3cc625dd66bef13c15a6b354d44206c48d40a' -or $request.tree -cne '0275f51f5fa5312f4abde288987b8dc58f808a29'){throw 'REQUEST_IDENTITY'}
-          $count=0
-          foreach($group in @($request.pins,$request.source_pins,$request.lock_pins)){
-            foreach($item in $group.PSObject.Properties){
-              if($item.Name -cnotmatch '^[A-Za-z0-9_./-]+$' -or $item.Name -match '\.\.' -or $item.Value -cnotmatch '^[a-f0-9]{40}$'){throw 'PIN_SCOPE'}
-              if((& $git -C $candidate hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CANDIDATE_PIN'}
-              $count++
+          Checkout-Exact 'p4-pdp-integrated-control' $env:GITHUB_SHA ''
+          Checkout-Exact 'p4-pdp-integrated-producer' '1b7fea1463c6f7577d0c9bb7b1ff1a2815c3d831' '24c038b3b1e2842aea8c86e32464109cc5e59f05'
+          Checkout-Exact 'p4-pdp-integrated-consumer' 'f0ccf2d6109c4385cf73ba47ebec66b3f342e76d' 'ca72ac0c483cbdee69edd779886a2dd2b25109a8'
+          $control=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-consumer'
+          $producer=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-producer'
+          $request=Get-Content -LiteralPath (Join-Path $control 'qa/hosted-engineering/request.json') -Raw | ConvertFrom-Json
+          foreach($item in $request.control_pins.PSObject.Properties){
+            if($item.Name -cnotmatch '^tools/rapid_[a-z0-9_]+\.(py|mjs)$' -or $item.Value -cnotmatch '^[a-f0-9]{40}$' -or
+               (& $git -C $control hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CONTROL_PIN'}
+          }
+          foreach($role in @('producer','consumer')){
+            $requestName=if($role -ceq 'producer'){'producer-request.json'}else{'request.json'}
+            $root=if($role -ceq 'producer'){$producer}else{$candidate}
+            $plan=Get-Content -LiteralPath (Join-Path $control "qa/hosted-engineering/$requestName") -Raw | ConvertFrom-Json
+            if($plan.operation -cne 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01' -or $plan.quality_export_projection -cne $role -or
+               $plan.candidate -cne (& $git -C $root rev-parse HEAD) -or $plan.tree -cne (& $git -C $root rev-parse 'HEAD^{tree}')){throw 'REQUEST_IDENTITY'}
+            $count=0
+            foreach($group in @($plan.pins,$plan.source_pins,$plan.lock_pins)){
+              foreach($item in $group.PSObject.Properties){
+                if($item.Name -cnotmatch '^[A-Za-z0-9_./-]+$' -or $item.Name -match '\.\.' -or
+                   $item.Value -cnotmatch '^[a-f0-9]{40}$' -or
+                   (& $git -C $root hash-object --no-filters -- $item.Name) -cne $item.Value){throw 'CANDIDATE_PIN'}
+                $count++
+              }
             }
+            if($count -ne 55){throw 'CANDIDATE_PIN_COUNT'}
           }
-          if($count -ne 54){throw 'PIN_COUNT'}
-          Write-Output 'RAPID_NATIVE_CANDIDATE_CHECKOUT_PASS pins=54 tree=0275f51f5fa5312f4abde288987b8dc58f808a29'
-          & $python -I -B -c 'import pathlib,sys; [compile(pathlib.Path(p).read_bytes(),p,"exec") for p in sys.argv[1:]]' (Join-Path $source 'tools/rapid_frontend_reviewed_reuse.py') (Join-Path $source 'tools/rapid_warm_native_checkpoint.py')
-          $env:RAPID_CANDIDATE=$request.candidate
-          $code=@'
-          import hashlib,json,os,platform,shutil,sys
-          from pathlib import Path
-          source,candidate,runner=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
-          sys.path.insert(0,str(source/'tools'))
-          from rapid_component_inputs import git_inventory,source_identities,bind_observed_inputs,CONTROLLER,FRONTEND_WARM_CONTROLS,FRONTEND_WARM_CONFIG,frontend_warm_identity
-          from rapid_native_checkpoint import file_digest
-          from rapid_frontend_reviewed_reuse import reviewed_frontend_warm_identity
-          req=json.loads((source/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
-          sys.path.insert(0,str(candidate/'qa/p4_production_kit'))
-          from rapid_windows_binding import Binding,GIT,BASELINE
-          assert BASELINE=='88d5f01c278aac7267b8e5b4e8b918787c7c9cbe' and sys.version_info[:3]==(3,11,9)
-          assert not any(k.startswith('WEBVIEW2_') or k in ('PILOTODIN_HOME','TAURI_CONFIG') for k in os.environ)
-          assert shutil.disk_usage(runner).free>=10*1024**3
-          assert all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA'))
-          # Match the historical admitted producer's effective tool environment.
-          removed=[k for k in os.environ if k.upper().startswith(('NPM_CONFIG_','NODE_OPTIONS','NODE_PATH'))]
-          for k in removed: os.environ.pop(k)
-          print('RAPID_FRONTEND_CACHE_ENV_NORMALISED count='+str(len(removed)),flush=True)
-          from rapid_owned_cargo import recovery_build_binding
-          b=recovery_build_binding()(candidate,runner,uninstrumented_kit=True)
-          assert not b.work.exists()
-          from assembly_controller import OP
-          from assembly_handoff import verify_engine,checked_output
-          from rapid_frontend_warm_stage import stage_verified_frontend, managed_tool_identity, LICENSES
-          from rapid_engine_resource_provenance import engine_provenance
-          from rapid_component_capture import stamp,canonical
-          roots={n:runner/(OP+'-'+n) for n in ('frontend','engine','runtime')}
-          assert not any(p.exists() for p in roots.values())
-          assert not any(k.upper().startswith(('VITE_','PILOTODIN_','NODE_OPTIONS','NODE_PATH','NPM_CONFIG_')) for k in os.environ), 'FRONTEND_ENV_OVERRIDE'
-          plan=candidate/'qa/p4_production_kit/desktop_inputs.RECONCILED.json'
-          plan_data=json.loads(plan.read_text(encoding='utf-8'))
-          assert len(plan_data['npm']['rows'])==30 and all(r['declared_license'] in LICENSES for r in plan_data['npm']['rows']), 'CACHE_LICENSE_SCOPE'
-          assert plan_data['npm']['npm_version']=='10.9.9'
-          from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
-          sample=lambda:process_snapshot(b.pwsh,b.env,b.work)
-          original=sample();reject_survivors(original,original)
-          print('RAPID_WARM_ORIGINAL_PRE_INPUT_BASELINE_CAPTURED',flush=True)
-          current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
-          assert {k:v for k,v in current['files'].items() if k.startswith('frontend/public/')}==req['public_pins'], 'CACHE_PUBLIC_SOURCE_SCOPE'
-          b.preflight(candidate,roots)
-          # Existing common tool admission only: no engine, runtime or model acquisition.
-          b.admit_toolchain()
-          baseline=git_inventory(b.work/'projection-baseline',GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
-          assert git_inventory(candidate,GIT,req['candidate'],req['tree'])==current
-          controller=(candidate/CONTROLLER).read_bytes().decode('utf-8')
-          result=source_identities(request=req,baseline=baseline,candidate=current,controller=controller)
-          assert result['sourcePins']==54 and len(current['files'])==2597
-          assert {k:v for k,v in current['files'].items() if k.startswith('frontend/public/')}==req['public_pins'], 'CACHE_PUBLIC_SOURCE_SCOPE'
-          print('RAPID_NATIVE_SOURCE_IDENTITIES_PASS '+json.dumps({'candidateFiles':len(current['files']),'baselineFiles':len(baseline['files']),'source':result},sort_keys=True),flush=True)
-          linker=Path(b.cargo_env['CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'])
-          search=b.cargo_env['PATH'].split(os.pathsep)
-          node=Path(shutil.which('node') or '').resolve(strict=True)
-          paths={'git':GIT,'node':node,'python':Path(sys.executable).resolve(strict=True),'pwsh':b.pwsh,'cargo':b.cargo,'rustc':b.rustc,'linker':linker,'cl':linker.parent/'cl.exe','rc':Path(search[1])/'rc.exe'}
-          tools={k:file_digest(v) for k,v in paths.items()}
-          assert all(b.rust_identity[str(paths[k])]['sha256']==tools[k] for k in ('cargo','rustc'))
-          host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-          control=hashlib.sha256(('f18737b2917197abd5fc78ac07cd7281b4614923:'+os.environ['GITHUB_SHA']).encode()).hexdigest()
-          observed=bind_observed_inputs(result,tools,host,control)
-          assert not observed['runtimeToolchainQualified'] and not observed['componentReuseAdmitted']
-          print('RAPID_COMMON_INPUT_OBSERVATION_PASS '+json.dumps(observed,sort_keys=True),flush=True)
-          recipe={p:file_digest(source/p) for p in sorted(FRONTEND_WARM_CONTROLS)}
-          curl=Path(r'C:\Windows\System32\curl.exe')
-          frontend={'curlSha256':managed_tool_identity(curl)['sha256'],'nodeArchiveSha256':plan_data['npm']['node']['sha256'],
-                    'npmVersion':plan_data['npm']['npm_version'],'buildConfig':FRONTEND_WARM_CONFIG,'environmentOverridesAbsent':True}
-          warm=reviewed_frontend_warm_identity(result,observed,recipe,frontend,req)
-          # Negative controls against the actual observed inputs, not a replayed fixture.
-          for kind in ('recipe','producer','source'):
-              rejected=dict(req); altered=dict(recipe)
-              if kind=='recipe': altered[next(iter(altered))]='0'*64
-              if kind=='producer': rejected['producer_run']=1
-              if kind=='source': rejected['candidate']='0'*40
-              try: reviewed_frontend_warm_identity(result,observed,altered,frontend,rejected)
-              except RuntimeError as exc:
-                  assert str(exc)=={'recipe':'WARM_REVIEW_CURRENT_RECIPE','producer':'WARM_REVIEW_PRODUCER','source':'WARM_REVIEW_SCOPE'}[kind],str(exc)
-              else: raise RuntimeError('WARM_REVIEW_NEGATIVE_CONTROL')
-          print('RAPID_FRONTEND_REVIEW_NEGATIVE_PASS 3/3',flush=True)
-          print('RAPID_FRONTEND_REVIEWED_COMPATIBILITY '+json.dumps({'historicalKey':warm['key'],'currentKey':warm['currentKey'],'review':warm['review'],'oldRecipeCount':len(warm['inputs']['recipe']),'currentRecipeCount':len(recipe)},sort_keys=True),flush=True)
-          stage_recipe=file_digest(source/'tools/rapid_frontend_warm_stage.py')
-          print('RAPID_FRONTEND_WARM_INPUTS_PASS '+json.dumps({'key':warm['key'],'recipeCount':len(recipe),'stagingRecipeSha256':stage_recipe},sort_keys=True),flush=True)
-          assert warm['key']==req['cache_key'] and stage_recipe==req['stage_recipe_sha256'], 'WARM_CURRENT_COMPATIBILITY'
-          assert not os.path.lexists(runner/'rapid-frontend-cache-v1')
-          clean=await_stage_settlement(original,sample,on_refusal=lambda details:print('RAPID_WARM_PRE_RESTORE_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
-          assert clean['cleanSamples']==2 and clean['survivors']==0
-          context={'warm':warm,'observed':observed,'paths':{k:str(v) for k,v in paths.items()},'source':str(source),'candidate':str(candidate),'baseline':str(b.work/'projection-baseline'),'stage_recipe':stage_recipe,'plan_sha256':file_digest(plan),'curl':str(curl)}
-          context_path=runner/'rapid-frontend-consumer-context.json'
-          raw=json.dumps(context,sort_keys=True,separators=(',',':')).encode()
-          assert len(raw)<=65536
-          with context_path.open('xb') as f: f.write(raw)
-          with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f: f.write('context_sha256='+hashlib.sha256(raw).hexdigest()+'\n')
-          print('RAPID_FRONTEND_RESTORE_COMPATIBILITY_PASS '+json.dumps({'key':warm['key'],'recipeCount':len(recipe),'settlement':clean},sort_keys=True),flush=True)
-          '@
-          & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
-          if($LASTEXITCODE -ne 0){throw 'WARM_INPUT_REFUSED'}
-      - name: Restore exact admitted cache only
-        id: restored
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: ${{ runner.temp }}/rapid-frontend-cache-v1
-          key: rapid-frontend-native-v1-23ed7daa95b08050a1eeae0c739e61981301ae8b9ebf0ab9f6b9b203ccebae15
-          fail-on-cache-miss: true
-      - name: Verify restored bytes and resume frontend handoff without rebuild
+          $env:PILLOW_OPERATION='P4-D1-STATIC-ASSEMBLY-01'
+          & (Join-Path $candidate 'qa/p4_production_kit/assembly_runtime.ps1') -AdmissionOnly
+          Remove-Item Env:PILLOW_OPERATION
+          $smoke=Join-Path $candidate 'qa/p4_production_kit/rapid_desktop_smoke.ps1'
+          & $smoke -InteropOnly -Exe $smoke -Scratch $env:RUNNER_TEMP
+          if(([IO.DriveInfo]::new([IO.Path]::GetPathRoot($env:RUNNER_TEMP))).AvailableFreeSpace -lt 10GB){throw 'DISK_SPACE'}
+          Write-Output 'RAPID_SERIAL_HOST_SOURCE_PREFLIGHT_PASS'
+      - name: Restore the retained components and verify one private Windows kit
         shell: pwsh
-        env:
-          EXACT_HIT: ${{ steps.restored.outputs.cache-hit }}
-          CONTEXT_SHA256: ${{ steps.prepare.outputs.context_sha256 }}
         run: |
           $ErrorActionPreference='Stop'
+          $PSNativeCommandUseErrorActionPreference=$true
+          $env:GIT_CONFIG_NOSYSTEM='1'
+          $env:GIT_CONFIG_GLOBAL='NUL'
+          $env:GIT_TERMINAL_PROMPT='0'
+          $env:GIT_LFS_SKIP_SMUDGE='1'
+          $control=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-control'
+          $candidate=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-consumer'
+          $producer=Join-Path $env:RUNNER_TEMP 'p4-pdp-integrated-producer'
           $python='C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe'
-          $source=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-REVIEWED-REUSE-01-control'
-          $candidate=Join-Path $env:RUNNER_TEMP 'P4-RAPID-FRONTEND-REVIEWED-REUSE-01-candidate'
+          $node=(Get-Command node.exe -CommandType Application).Source
+          if($node -notmatch '^C:\\(?:Program Files\\nodejs|hostedtoolcache\\windows\\node)\\'){throw 'NODE_SCOPE'}
           $code=@'
-          import hashlib,json,os,platform,shutil,sys,time
+          import json,os,shutil,sys,time
           from pathlib import Path
-          start=time.monotonic()
-          source,candidate,runner=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
-          sys.path[:0]=[str(source/'tools'),str(candidate/'qa/p4_production_kit')]
-          from rapid_component_inputs import git_inventory,source_identities,bind_observed_inputs,CONTROLLER,FRONTEND_WARM_CONTROLS,FRONTEND_WARM_CONFIG,frontend_warm_identity
-          from rapid_native_checkpoint import file_digest
-          from rapid_frontend_reviewed_reuse import reviewed_frontend_warm_identity
-          from rapid_frontend_warm_stage import verify_staged,managed_tool_identity,LICENSES
-          from rapid_windows_binding import GIT,BASELINE
-          from assembly_controller import OP,copy_exact
-          from assembly_handoff import verify_frontend,checked_output,identity
-          from rapid_native_settlement import process_snapshot,reject_survivors,await_stage_settlement
-          req=json.loads((source/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
-          assert os.environ['EXACT_HIT']=='true' and os.environ['GITHUB_RUN_ID']!=str(req['producer_run'])
-          assert os.environ['RUNNER_ENVIRONMENT']=='github-hosted' and os.environ['RUNNER_OS']=='Windows' and os.environ['RUNNER_ARCH']=='X64'
-          assert not any(k.startswith('WEBVIEW2_') or k.upper().startswith(('VITE_','PILOTODIN_')) or k=='TAURI_CONFIG' for k in os.environ)
-          assert shutil.disk_usage(runner).free>=10*1024**3
-          assert all(not os.path.lexists(Path(os.environ[k])/'com.pilotodin.studio') for k in ('APPDATA','LOCALAPPDATA'))
-          for k in list(os.environ):
-              if k.upper().startswith(('NPM_CONFIG_','NODE_OPTIONS','NODE_PATH')): os.environ.pop(k)
-          ctxp=checked_output(runner,'rapid-frontend-consumer-context.json')
-          assert identity(ctxp)['bytes']<=65536
-          raw=ctxp.read_bytes()
-          assert hashlib.sha256(raw).hexdigest()==os.environ['CONTEXT_SHA256']
-          ctx=json.loads(raw)
-          assert ctx['source']==str(source) and ctx['candidate']==str(candidate)
-          planpath=candidate/'qa/p4_production_kit/desktop_inputs.RECONCILED.json'
-          plan=json.loads(planpath.read_text(encoding='utf-8'))
-          assert file_digest(planpath)==ctx['plan_sha256']
-          assert len(plan['npm']['rows'])==30 and all(r['declared_license'] in LICENSES for r in plan['npm']['rows'])
-          def reobserve():
-              current=git_inventory(candidate,GIT,req['candidate'],req['tree'])
-              assert {k:v for k,v in current['files'].items() if k.startswith('frontend/public/')}==req['public_pins']
-              baseline=git_inventory(Path(ctx['baseline']),GIT,BASELINE,'9c03adee1c02622a8693f59f9742c22b8b9bacee')
-              result=source_identities(request=req,baseline=baseline,candidate=current,controller=(candidate/CONTROLLER).read_bytes().decode('utf-8'))
-              host={'os':os.environ['RUNNER_OS'],'arch':os.environ['RUNNER_ARCH'],'image':os.environ.get('IMAGEVERSION') or os.environ.get('ImageVersion'),'pythonVersion':platform.python_version()}
-              tools={k:file_digest(Path(v)) for k,v in ctx['paths'].items()}
-              obs=bind_observed_inputs(result,tools,host,ctx['observed']['evidence']['control'])
-              assert obs==ctx['observed']
-              recipe={p:file_digest(source/p) for p in sorted(FRONTEND_WARM_CONTROLS)}
-              frontend={'curlSha256':managed_tool_identity(Path(ctx['curl']))['sha256'],'nodeArchiveSha256':plan['npm']['node']['sha256'],'npmVersion':plan['npm']['npm_version'],'buildConfig':FRONTEND_WARM_CONFIG,'environmentOverridesAbsent':True}
-              warm=reviewed_frontend_warm_identity(result,obs,recipe,frontend,req)
-              assert warm==ctx['warm'] and warm['key']==req['cache_key']
-              assert file_digest(source/'tools/rapid_frontend_warm_stage.py')==ctx['stage_recipe']==req['stage_recipe_sha256']
-              return warm
-          sample=lambda:process_snapshot(None,None,None)
-          initial=sample();reject_survivors(initial,initial)
-          warm=reobserve()
-          root=runner/'rapid-frontend-cache-v1'
-          assert verify_staged(root,req['cache_key'],req['manifest_sha256'],req['payload_bytes'])
-          m=json.loads(checked_output(root,'manifest.json').read_bytes())
-          assert m['inputs']==warm['inputs'] and m['candidate']==req['candidate'] and m['producer_run']==req['producer_run'] and m['producer_attempt']==1 and m['activation']==req['producer_activation']
-          assert m['provenance_sha256']==req['provenance_sha256'] and m['handoff_sha256']==req['handoff_sha256'] and m['staging_recipe_sha256']==req['stage_recipe_sha256']
-          assert m['receipt']['count']==req['dist_files'] and m['receipt']['bytes']==req['dist_bytes']
-          for n,row in zip(m['notices'],plan['npm']['rows'],strict=True):
-              assert (n['package'],n['version'],n['license'])==(row['id'],row['version'],row['declared_license'])
-              seen={f['original']:f['sha256'] for f in n['files']}
-              assert len(seen)==len(n['files']) and (not row['prior_review'].get('require_primary_notice') or seen)
-              assert all(seen.get(k)==v for k,v in row['prior_review'].get('required_notice_sha256',{}).items())
-          handoff=runner/(OP+'-frontend')
-          assert not os.path.lexists(handoff) and not any(os.path.lexists(runner/(OP+'-'+n)) for n in ('engine','runtime'))
-          front=verify_frontend(root,m['receipt'])
-          for name,row in sorted(front['files'].items()):
-              dest=handoff/'product/frontend/dist'/name
-              dest.parent.mkdir(parents=True,exist_ok=True)
-              copy_exact(checked_output(front['path'],name),dest,row)
-          observed=verify_frontend(handoff,m['receipt'])
-          assert observed['files']==front['files'] and verify_staged(root,req['cache_key'],req['manifest_sha256'],req['payload_bytes'])
-          assert reobserve()==warm
-          final=await_stage_settlement(initial,sample,on_refusal=lambda details:print('RAPID_WARM_HANDOFF_SETTLEMENT_REFUSED '+json.dumps(details,sort_keys=True),flush=True))
-          assert final['cleanSamples']==2 and final['survivors']==0
-          print('RAPID_FRONTEND_WARM_RESTORE_PASS '+json.dumps({'producer':req['producer_run'],'consumer':int(os.environ['GITHUB_RUN_ID']),'cache_id':req['cache_id'],'key':req['cache_key'],'manifest_sha256':req['manifest_sha256'],'payload_bytes':req['payload_bytes'],'dist_files':len(observed['files']),'dist_bytes':m['receipt']['bytes'],'notice_packages':len(m['notices']),'frontendBuildStarts':0,'frontendHandoffVerified':True,'exactHit':True,'save':False,'settlement':final,'nativeVerificationResumed':False,'formalCredit':0,'verifySeconds':round(time.monotonic()-start,3)},sort_keys=True),flush=True)
+          control,candidate,producer,runner,node=map(lambda x:Path(x).resolve(strict=True),sys.argv[1:])
+          sys.path[:0]=[str(control/'tools'),str(candidate/'qa/p4_production_kit')]
+          from assembly_controller import assemble,identity,require,private_compile_environment
+          from engine_system_runtime import OS_RUNTIME,resolve_system_runtime
+          from rapid_windows_binding import GIT,handoff_probe
+          from rapid_owned_cargo import recovery_build_binding
+          from rapid_native_checkpoint import NativeCheckpoint,run_local_producer
+          from rapid_native_settlement import ROLE_NAMES,process_snapshot
+          req=json.loads((control/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
+          require(not any(k.upper().startswith(('VITE_','PILOTODIN_','NPM_CONFIG_','NODE_OPTIONS','NODE_PATH'))
+                          for k in os.environ),'NATIVE_ENV_OVERRIDE')
+          private_compile_environment(os.environ,True)
+          def admit_native_runtime():
+              good,refused=resolve_system_runtime()
+              require(good==OS_RUNTIME and not refused,'PRIVATE_RUNTIME_HOST_SCOPE')
+          admit_native_runtime()
+          handoff_probe(runner/'rapid-handoff-preflight')
+          os.environ['RAPID_CANDIDATE']=req['candidate']
+          binding=recovery_build_binding()(candidate,runner,uninstrumented_kit=True)
+          checkpoint=NativeCheckpoint(binding,candidate,control,GIT,node,req,
+                                      run=os.environ['GITHUB_RUN_ID'],activation=os.environ['GITHUB_SHA'])
+          run_local_producer(runner,producer,control,GIT,node)
+          result=checkpoint.assemble(assemble,runner)
+          until=time.monotonic()+45
+          while any(name in ROLE_NAMES for _,name in process_snapshot(binding.pwsh,binding.env,binding.work).values()):
+              require(time.monotonic()<until,'NATIVE_AT_USE_COMPILER_SURVIVOR')
+              time.sleep(1)
+          def verify_native():
+              exe=binding.work/'desktop-launch/pilotodin-desktop.exe'
+              require(identity(exe)==result['binary'],'NATIVE_USE_IDENTITY')
+              binding.components.runtime_admission()
+              admit_native_runtime()
+              require(binding.deadline-time.monotonic()>=1160 and shutil.disk_usage(runner).free>=128*1024**2,
+                      'NATIVE_AT_USE_SCOPE')
+              code,output=checkpoint.run_owned_qa()
+              for line in output.splitlines():
+                  if line.startswith('RAPID_SMOKE_PDP_'):
+                      print(line[:3000],flush=True)
+              require(code==0 and identity(exe)==result['binary'],'NATIVE_QA_OR_KIT_DRIFT')
+              return True
+          require(checkpoint.verify(verify_native) is True,'NATIVE_VERIFICATION_RESULT')
+          journal=json.loads((binding.work/'assembly-recovery.json').read_text(encoding='utf-8'))
+          events=journal['events']
+          require(journal['terminal'] is True and events[-1]['kind']=='finish' and
+                  [e['stage'] for e in events if e['kind']=='restore']==['engine','runtime','resources'] and
+                  [e['stage'] for e in events if e['kind']=='start']==['frontend','kit','qa','qa'] and
+                  sum(e['kind']=='native-hot-external-review' for e in events)==1,
+                  'INTEGRATED_TERMINAL_EVIDENCE')
+          print('RAPID_INTEGRATED_NATIVE_COMPLETE restores=3 builds=2 qaStarts=2 reviewedCorrections=1',flush=True)
           '@
-          & $python -I -B -c $code $source $candidate $env:RUNNER_TEMP
-          if($LASTEXITCODE -ne 0){throw 'WARM_RESTORE_VERIFICATION_REFUSED'}
+          & $python -I -B -c $code $control $candidate $producer $env:RUNNER_TEMP $node

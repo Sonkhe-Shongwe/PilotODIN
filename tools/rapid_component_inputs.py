@@ -13,6 +13,17 @@ QA_ONLY = frozenset({
 })
 CONTROLLER = 'qa/p4_production_kit/assembly_controller.py'
 STUDIO = 'frontend/src/StudioHome.tsx'
+QUALITY_EXPORT_SOURCE = 'frontend/src/QualityWorkspace.tsx'
+QUALITY_EXPORT_BEFORE = 'd471c83cd69a2106e5f7d22f05bd3ce828026fb1'
+QUALITY_EXPORT_AFTER = '2c0866a960ac848a4f540a530045085cb9f1c6e4'
+QUALITY_EXPORT_CONTROLLER = '9bcd295e46db151fac50209f7842962a049bbdbf'
+QUALITY_EXPORT_RECIPES = {
+    'qa/p4_production_kit/assembly_frontend.py': '02de2bf3241a7706355d3bba96153d2c72ba31b8',
+    'qa/p4_production_kit/assembly_runtime.ps1': '7de0751797782fa2932a12bdb4e4b74341ae40d8',
+    'qa/p4_production_kit/engine_handoff.py': '574ab23b5fd4f5e04dc8472e56536539728fe742',
+    'qa/p4_production_kit/rapid_windows_binding.py': '31b7da8515c55a2dae3a52d200fdc327d2db9f1e',
+    'qa/hosted-engineering/pillow-corrected/assembly_engine.py': '81433c1572f8982a7af49c1321137543e1451aee',
+}
 
 
 def require(ok, code):
@@ -50,10 +61,9 @@ def source_identities(*, request, baseline, candidate, controller, require_studi
     """Verified Git-tree inventories are caller inputs, not live admission facts.
 
     Each inventory binds full Git tree identity and all regular blob identities.
-    Shared recipe inputs deliberately invalidate every build component until a
-    narrower reviewed dependency contract exists. Excludes only the two known
-    post-build witness scripts. Actual toolchain, host, runtime and output
-    identity remain independently required; source fingerprints are not keys.
+    Shared recipe inputs invalidate every build component by default. The
+    opt-in Quality export transition isolates one reviewed renderer change.
+    Actual toolchain, host, runtime and output identity are separate checks.
     """
     for inv in (baseline, candidate):
         require(oid(inv.get('commit')) and oid(inv.get('tree')) and inv.get('complete') is True, 'TREE_IDENTITY')
@@ -86,9 +96,39 @@ def source_identities(*, request, baseline, candidate, controller, require_studi
     # every build source identity until a narrower recipe contract is qualified.
     candidate_scope = {k: [candidate.get('modes', {}).get(k, '100644'), v]
                        for k, v in candidate['files'].items() if k not in QA_ONLY}
-    # A changed frozen shared recipe conservatively invalidates all components.
-    # The baseline includes transitively loaded product files and locked inputs.
-    sources = {stage: sha({'stage': stage, 'baseline': base, 'shared': shared, 'maps': maps, 'candidateScope': candidate_scope}) for stage in STAGES[:-1]}
+    common = {'baseline': base, 'shared': shared, 'maps': maps, 'candidateScope': candidate_scope}
+    independent = common
+    if 'quality_export_projection' in request:
+        phase = request['quality_export_projection']
+        require(request.get('operation') == 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01' and
+                phase in ('producer', 'consumer'), 'QUALITY_EXPORT_PROJECTION_SCOPE')
+        require(all(pins.get(path) == expected for path, expected in QUALITY_EXPORT_RECIPES.items()),
+                'QUALITY_EXPORT_RECIPE_DRIFT')
+        expected = QUALITY_EXPORT_BEFORE if phase == 'producer' else QUALITY_EXPORT_AFTER
+        require(candidate_scope.get(QUALITY_EXPORT_SOURCE) == ['100644', expected] and
+                pins.get(QUALITY_EXPORT_SOURCE) == expected and
+                all(mapping.get(QUALITY_EXPORT_SOURCE) == [QUALITY_EXPORT_BEFORE, expected]
+                    for mapping in maps.values()), 'QUALITY_EXPORT_SOURCE_DRIFT')
+        # Normalize exactly the two pinned data entries. The controller body
+        # and every other recipe input must still match reviewed bytes.
+        line = (f'    "{QUALITY_EXPORT_SOURCE}": [\n'
+                f'        "{QUALITY_EXPORT_BEFORE}",\n'
+                f'        "{expected}"\n    ],')
+        require(controller.count(line) == 2, 'QUALITY_EXPORT_CONTROLLER_LAYOUT')
+        normalized = controller.replace(line, line.replace(
+            f'        "{expected}"\n', f'        "{QUALITY_EXPORT_AFTER}"\n'))
+        require(blob(normalized) == QUALITY_EXPORT_CONTROLLER, 'QUALITY_EXPORT_CONTROLLER_DRIFT')
+        independent = {
+            'baseline': base,
+            'shared': {**shared, CONTROLLER: QUALITY_EXPORT_CONTROLLER, QUALITY_EXPORT_SOURCE: QUALITY_EXPORT_AFTER},
+            'maps': {key: {**mapping, QUALITY_EXPORT_SOURCE: [QUALITY_EXPORT_BEFORE, QUALITY_EXPORT_AFTER]}
+                     for key, mapping in maps.items()},
+            'candidateScope': {**candidate_scope, CONTROLLER: ['100644', QUALITY_EXPORT_CONTROLLER],
+                               QUALITY_EXPORT_SOURCE: ['100644', QUALITY_EXPORT_AFTER]},
+            'contract': 'QUALITY_EXPORT_RENDERER_ONLY',
+        }
+    sources = {stage: sha({'stage': stage, **(independent if stage in ('engine', 'runtime', 'resources') else common)})
+               for stage in STAGES[:-1]}
     sources['qa'] = sha({'stage': 'qa', 'kitSource': sources['kit'], 'journey': request['journey'], 'qa': qa,
                          'qaModes': {k: candidate.get('modes', {}).get(k, '100644') for k in QA_ONLY}})
     return {'schema': 1, 'scope': 'SOURCE_IDENTITY_ONLY', 'sourceFingerprints': sources,
@@ -149,7 +189,7 @@ def bind_observed_inputs(source, tools, host, control):
 FRONTEND_WARM_CONTROLS = frozenset('tools/' + p for p in (
     'rapid_component_inputs.py', 'rapid_native_checkpoint.py',
     'rapid_assembly_checkpoint.py', 'rapid_assembly_recovery.mjs',
-    'rapid_recovery.mjs', 'rapid_recovery_channel.mjs', 'rapid_component_capture.py',
+    'rapid_recovery.mjs', 'rapid_component_capture.py',
     'rapid_runtime_provenance.py', 'rapid_engine_resource_provenance.py',
     'rapid_frontend_provenance.py', 'rapid_owned_job_observer.py',
     'rapid_native_job_session.py', 'rapid_native_settlement.py',
