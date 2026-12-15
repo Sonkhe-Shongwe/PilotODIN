@@ -106,5 +106,6 @@
   "lock_pins": {
     "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
     "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
-  }
+  },
+  "expected_control_parent": "7890190005d2ab9bce769b430518df33744edd21"
 }

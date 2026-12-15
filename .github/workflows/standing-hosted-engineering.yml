@@ -12,10 +12,10 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == 'd3da5f3d07e5671dcbb09880f89ee1b0c4fd5bb9' &&
+          github.event.before == '7890190005d2ab9bce769b430518df33744edd21' &&
           github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify integrated Windows protection and recovery once' }}
+          github.event.head_commit.message == 'ci(rapid): qualify corrected integrated Windows protection and recovery' }}
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
@@ -128,8 +128,13 @@ jobs:
           from rapid_native_checkpoint import NativeCheckpoint,run_local_producer
           from rapid_native_settlement import ROLE_NAMES,process_snapshot
           req=json.loads((control/'qa/hosted-engineering/request.json').read_text(encoding='utf-8'))
-          require(not any(k.upper().startswith(('VITE_','PILOTODIN_','NPM_CONFIG_','NODE_OPTIONS','NODE_PATH'))
-                          for k in os.environ),'NATIVE_ENV_OVERRIDE')
+          for k in list(os.environ):
+              if k.upper().startswith(('NPM_CONFIG_','NODE_OPTIONS','NODE_PATH')):
+                  os.environ.pop(k)
+          unexpected=sorted(k for k in os.environ if k.upper().startswith(
+              ('VITE_','PILOTODIN_','NPM_CONFIG_','NODE_OPTIONS','NODE_PATH')))
+          require(not unexpected,'NATIVE_ENV_OVERRIDE names='+json.dumps(unexpected,ensure_ascii=True))
+          print('RAPID_NATIVE_ENV_PREFLIGHT_PASS',flush=True)
           private_compile_environment(os.environ,True)
           def admit_native_runtime():
               good,refused=resolve_system_runtime()
