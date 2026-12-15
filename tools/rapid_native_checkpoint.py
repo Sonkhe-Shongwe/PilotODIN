@@ -56,6 +56,13 @@ class NativeCheckpoint:
         require(type(self.owned_job) is bool and (not self.owned_job or self.stage_execution), 'NATIVE_JOB_SCOPE')
         self.settlement_witness = request.get('native_settlement_witness', False)
         require(type(self.settlement_witness) is bool and (not self.settlement_witness or self.owned_job), 'NATIVE_SETTLEMENT_SCOPE')
+        self.full_quality_journey = request.get('full_quality_journey', False)
+        require(type(self.full_quality_journey) is bool and (not self.full_quality_journey or
+                self.settlement_witness and self.frontend_provenance and self.runtime_provenance and
+                self.engine_resource_provenance and
+                request['operation'] == 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01'),
+                'PDP_FULL_JOURNEY_SCOPE')
+        self.full_quality_receipt = None
         self.owned_cargo_build = request.get('owned_cargo_build', False)
         require(type(self.owned_cargo_build) is bool and (not self.owned_cargo_build or
                 self.settlement_witness and self.runtime_provenance and self.stage_execution),
@@ -75,9 +82,21 @@ class NativeCheckpoint:
         require(re.fullmatch(r'[0-9]+', run) and re.fullmatch(r'[a-f0-9]{40}', activation), 'RECOVERY_RUN_SCOPE')
         require(binding.uninstrumented_kit is True, 'RECOVERY_PRIVATE_SCOPE')
         self.initial = self.snapshot()
+        self.component_control = digest(self.initial['build'])
+        if 'quality_export_projection' in self.request:
+            require(self.bind_component_inputs and self.stage_execution and
+                    self.request['quality_export_projection'] in ('producer', 'consumer'),
+                    'QUALITY_EXPORT_COMPONENT_CONTROL_SCOPE')
+            # The immutable activation and all executable controls remain bound.
+            # The validated stage source fingerprints own the two source projections.
+            shared = {k: v for k, v in self.initial['build'].items()
+                      if k not in ('candidate', 'tree', 'pins')}
+            intent = {k: v for k, v in self.request.items()
+                      if k not in ('candidate', 'tree', 'pins', 'source_pins', 'lock_pins', 'quality_export_projection')}
+            self.component_control = digest({'control': shared, 'request': intent})
         config = dict(operation=request['operation'], run=run, attempt=1,
                       candidate=request['candidate'], tree=request['tree'],
-                      kitFingerprint=digest(self.initial['build']),
+                      kitFingerprint=self.component_control,
                       qaFingerprint=digest(self.initial['qa']), syntheticCorrection=False)
         if self.capture_components:
             config['componentCapture'] = True
@@ -170,12 +189,13 @@ class NativeCheckpoint:
         host = {'os': env['RUNNER_OS'], 'arch': env['RUNNER_ARCH'],
                 'image': env.get('IMAGEVERSION') or env.get('ImageVersion'),
                 'pythonVersion': platform.python_version()}
-        return bind_observed_inputs(source, tools, host, digest(self.initial['build']))
+        return bind_observed_inputs(source, tools, host, self.component_control)
 
     def check_inputs(self):
         require(self.snapshot() == self.initial, 'RECOVERY_AT_USE_DRIFT')
 
     def assemble(self, assemble, runner):
+        require(self.request.get('quality_export_projection') != 'producer', 'QUALITY_EXPORT_PRODUCER_ONLY')
         self.check_inputs()
         result = self.checkpoint.assemble(assemble, runner, self.candidate)
         self.check_inputs()
@@ -184,17 +204,42 @@ class NativeCheckpoint:
     def run_owned_qa(self, *, seconds=900):
         # Exact ordinary native smoke command only, no caller-provided argv.
         require(self.owned_job and type(seconds) is int and 1 <= seconds <= 900, 'NATIVE_JOB_SCOPE')
+        require(self.request.get('quality_export_projection') != 'producer', 'QUALITY_EXPORT_PRODUCER_ONLY')
         self.check_inputs()
         exe = Path(self.binding.work) / 'desktop-launch/pilotodin-desktop.exe'
         script = self.candidate / 'qa/p4_production_kit/rapid_desktop_smoke.ps1'
         audit = self.candidate / 'qa/p4_production_kit/rapid_quality_audit.py'
         for p in (script, audit):
             require(str(p.relative_to(self.candidate)).replace(os.sep, '/') in self.request['pins'], 'NATIVE_JOB_SCRIPT_PIN')
-        result = self.checkpoint.run_owned_qa([self.binding.pwsh, '-NoProfile', '-NonInteractive', '-File', script,
+        argv = [self.binding.pwsh, '-NoProfile', '-NonInteractive', '-File', script,
             '-Exe', exe, '-Scratch', self.binding.work, '-UninstrumentedImport',
-            '-AuditPython', Path(sys.executable).resolve(strict=True), '-AuditScript', audit], seconds=seconds)
+            '-AuditPython', Path(sys.executable).resolve(strict=True), '-AuditScript', audit]
+        if self.full_quality_journey:
+            argv.append('-FullQualityJourney')
+        result = self.checkpoint.run_owned_qa(argv, seconds=seconds)
         self.check_inputs()
+        if self.full_quality_journey and result[0] == 0:
+            require(result[1].splitlines().count('RAPID_SMOKE_PDP_FULL_JOURNEY_AUDIT_PASS version=3 exports=2') == 1,
+                    'PDP_FULL_JOURNEY_AUDIT_NOT_OBSERVED')
+            self.audit_full_quality(audit)
         return result
+
+    def audit_full_quality(self, audit):
+        match = re.fullmatch(r'[1-9][0-9]*', self.binding.env.get('GITHUB_RUN_ID', ''))
+        require(match is not None and match[0] == self.run, 'PDP_FULL_JOURNEY_RUN_ID')
+        exports = Path(self.binding.env['USERPROFILE']) / 'Documents' / ('pilotodin-rapid-export-' + self.run)
+        output = self.binding.run([Path(sys.executable).resolve(strict=True), '-I', '-B', audit,
+                                   self.binding.work, exports], seconds=60)
+        verification = json.loads(output)
+        require(verification.get('version') == 3 and verification.get('versions') == 4 and
+                verification.get('consumed') == 3 and verification.get('cancelled') == 1 and
+                len(verification.get('exports', {}).get('outputs', [])) == 2,
+                'PDP_FULL_JOURNEY_AUDIT_SCOPE')
+        if self.full_quality_receipt is None:
+            self.full_quality_receipt = verification
+        require(verification == self.full_quality_receipt, 'PDP_FULL_JOURNEY_AUDIT_DRIFT')
+        self.check_inputs()
+        return verification
 
     def verify(self, native_verification):
         self.check_inputs()
@@ -206,8 +251,19 @@ class NativeCheckpoint:
             audit = self.candidate / 'qa/p4_production_kit/rapid_quality_audit.py'
             self.check_inputs()
             require('qa/p4_production_kit/rapid_quality_audit.py' in self.request['pins'], 'NATIVE_HOT_AUDIT_PIN')
+            if self.full_quality_journey:
+                return audit_journey()['endpoints']
             output = self.binding.run([Path(sys.executable).resolve(strict=True), '-I', '-B', audit,
                                        '--endpoint-pair', self.binding.work], seconds=60)
             self.check_inputs()
             return json.loads(output)
-        return self.checkpoint.verify(checked, audit_endpoints=audit_endpoints if self.hot_post_close else None)
+
+        def audit_journey():
+            require(self.full_quality_receipt is not None, 'PDP_FULL_JOURNEY_AUDIT_MISSING')
+            audit = self.candidate / 'qa/p4_production_kit/rapid_quality_audit.py'
+            self.check_inputs()
+            require('qa/p4_production_kit/rapid_quality_audit.py' in self.request['pins'], 'PDP_FULL_JOURNEY_AUDIT_PIN')
+            return self.audit_full_quality(audit)
+
+        return self.checkpoint.verify(checked, audit_endpoints=audit_endpoints if self.hot_post_close else None,
+                                      audit_journey=audit_journey if self.full_quality_journey else None)

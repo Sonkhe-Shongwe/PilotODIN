@@ -330,7 +330,7 @@ class AssemblyCheckpoint:
             if json.load(f) != self.settlement_witness.result:
                 raise RuntimeError('NATIVE_HOT_SETTLEMENT_RECEIPT_DRIFT')
 
-    def verify(self, native_verification, *, audit_endpoints=None):
+    def verify(self, native_verification, *, audit_endpoints=None, audit_journey=None):
         # Callback must include all existing at-use host/rights/resource checks,
         # actual graphical journey, independent endpoints and lifecycle checks.
         self.check_observed_inputs()
@@ -369,9 +369,17 @@ class AssemblyCheckpoint:
                 self.recheck_hot(audit_endpoints, observation)
                 if (self.work / 'expected.txt').read_bytes() != b'24':
                     raise RuntimeError('NATIVE_HOT_CORRECTED_ASSERTION')
+            journey = None
+            if audit_journey is not None:
+                journey = audit_journey()
+                if self.settlement_witness.observe() != self.settlement_witness.result:
+                    raise RuntimeError('PDP_FULL_JOURNEY_SETTLEMENT_DRIFT')
+            receipt = {'scope': 'POST_CLOSE_READ_ONLY_HOT_QUALIFICATION' if self.hot_post_close
+                       else 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}
+            if journey is not None:
+                receipt['quality_journey'] = journey
             with (self.work / 'qa-receipt.json').open('x', encoding='utf-8') as f:
-                json.dump({'scope': 'POST_CLOSE_READ_ONLY_HOT_QUALIFICATION' if self.hot_post_close
-                           else 'CALLER_VERIFIED_NATIVE_QA', 'passed': True}, f)
+                json.dump(receipt, f)
             self.command('complete-qa')
             return result
         except Exception:
