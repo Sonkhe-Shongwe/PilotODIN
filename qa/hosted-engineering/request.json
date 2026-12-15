@@ -36,7 +36,7 @@
     "tools/rapid_settlement_diagnostics.py": "d606f870f7734af91705bd0b8a77204b46f49263",
     "tools/rapid_owned_job_observer.py": "7bd1d033ce0cce6e46332a56e7ca834cfbb81edc",
     "tools/rapid_native_job_session.py": "0acdbb470607470df88b4451141d2b2415ddbdac",
-    "tools/rapid_owned_cargo.py": "141b6558f54801b5c16bacc508e0eb53a7342d23",
+    "tools/rapid_owned_cargo.py": "32e9246d6393cce98a86f8416bf0e7f308914cd9",
     "tools/rapid_owned_build_observer.py": "b094a9b6608844161c3aa5355142cd5db359f295",
     "tools/rapid_owned_compiler_cleanup.py": "dc7d6814b98cf36aa1a8952fb53a7de6db077ff7",
     "tools/rapid_owned_engine.py": "d89def78561d49e2ed2985d4b306a4a05d086012",
@@ -107,5 +107,5 @@
     "frontend/package-lock.json": "5ee5736f9672e117c981b97446376cfb907d27c6",
     "frontend/src-tauri/Cargo.lock": "f635ba1f8257266c242429e2b44ae94b039329b9"
   },
-  "expected_control_parent": "7890190005d2ab9bce769b430518df33744edd21"
+  "expected_control_parent": "9cab0813f1caf4b7de2cf1e584d8f9851e712451"
 }

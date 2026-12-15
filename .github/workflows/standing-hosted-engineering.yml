@@ -12,10 +12,10 @@ jobs:
     if: >-
       ${{ github.repository == 'Sonkhe-Shongwe/PilotODIN' && github.event.repository.private == false &&
           github.event_name == 'push' && github.ref == 'refs/heads/qa/standing-hosted-engineering' &&
-          github.event.before == '7890190005d2ab9bce769b430518df33744edd21' &&
+          github.event.before == '9cab0813f1caf4b7de2cf1e584d8f9851e712451' &&
           github.event.after == github.sha && github.event.head_commit.id == github.sha &&
           github.event.forced == false && github.event.deleted == false && github.run_attempt == 1 &&
-          github.event.head_commit.message == 'ci(rapid): qualify corrected integrated Windows protection and recovery' }}
+          github.event.head_commit.message == 'ci(rapid): qualify Windows protection with corrected Cargo binding' }}
     runs-on: windows-2022
     timeout-minutes: 90
     steps:
