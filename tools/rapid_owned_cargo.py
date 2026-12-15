@@ -296,7 +296,6 @@ def verify_managed_compiler(binding):
     print('RAPID_PRODUCT_COMPILER_ADMISSION_PASS '+observed,flush=True)
 
 
-@lru_cache(maxsize=1)
 def sample_component_settlement(stage, action, sample):
     """Retain redacted first-refusal evidence without changing settlement."""
     from rapid_native_settlement import reject_survivors, await_stage_settlement
@@ -320,6 +319,11 @@ def recovery_build_binding():
     data=Path(spec.origin).read_bytes()
     require(hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()=='31b7da8515c55a2dae3a52d200fdc327d2db9f1e','CARGO_BINDING_SOURCE_PIN')
     from rapid_windows_binding import Binding
+    return _recovery_build_binding_class(Binding)
+
+
+@lru_cache(maxsize=1)
+def _recovery_build_binding_class(Binding):
     class CargoBinding(Binding):
         def admit_toolchain(self):
             super().admit_toolchain()
