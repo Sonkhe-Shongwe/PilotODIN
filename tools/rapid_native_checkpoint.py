@@ -8,6 +8,7 @@ import sys
 import json
 import re
 import subprocess
+import time
 from pathlib import Path
 
 LOCAL_OPERATION = 'P4-PDP-06-07-CONDITIONAL-INTEGRATED-01'
@@ -195,6 +196,11 @@ class NativeCheckpoint:
                     Path(binding.env['RUNNER_TEMP']).resolve(strict=True) == binding.runner and
                     binding.work == binding.runner / (OP + '-binding'),
                     'LOCAL_NATIVE_HANDOFF_SCOPE')
+            deadline = binding.env.get('RAPID_PDP_DEADLINE_UNIX', '')
+            require(re.fullmatch(r'[1-9][0-9]{9}', deadline), 'LOCAL_RUN_DEADLINE_SCOPE')
+            remaining = int(deadline) - time.time()
+            require(0 < remaining <= 90 * 60, 'LOCAL_RUN_DEADLINE_SCOPE')
+            binding.deadline = min(binding.deadline, time.monotonic() + remaining)
             config['localProjection'] = {'role': role, 'processPid': os.getpid()}
             if role == 'producer':
                 binding.work = binding.runner / (OP + '-binding-producer')

@@ -299,7 +299,7 @@ def verify_managed_compiler(binding):
 def sample_component_settlement(stage, action, sample):
     """Retain redacted first-refusal evidence without changing settlement."""
     from rapid_native_settlement import reject_survivors, await_stage_settlement
-    require(stage in ('frontend','engine','runtime'),'COMPONENT_STAGE_SCOPE')
+    require(stage in ('frontend','engine','runtime','native-test-manifest'),'COMPONENT_STAGE_SCOPE')
     before=sample();reject_survivors(before,before)
     value=action()
     def refusal(details):
