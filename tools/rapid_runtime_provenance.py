@@ -82,11 +82,124 @@ def parse_log(body, output, tools):
             'container':cfg,'output':output,'qualification':qa,'settlement':settled}
 
 
+
+def link_closure(body, recipe, root, runtime):
+    """Recheck the retained link inputs against the pinned recipe and actual log.
+
+    This is same-job evidence, not an independent licence or cache admission.
+    The recipe already verifies archive membership; here bind that exact list
+    and each retained archive's bytes to the at-use provenance witness.
+    """
+    require(isinstance(recipe, bytes) and 0 < len(recipe) <= 512*1024,
+            'RUNTIME_RECIPE_BOUND')
+    text=recipe.decode('utf-8-sig', errors='strict')
+    declarations=re.findall(r"(?m)^  \$expectedArchives=ConvertFrom-Json -InputObject '(\[[^\r\n]+\])'\r?$", text)
+    require(len(declarations)==1, 'RUNTIME_LINK_RECIPE')
+    expected=json.loads(declarations[0])
+    require(type(expected) is list and len(expected)==18, 'RUNTIME_LINK_RECIPE')
+    def hex64(x):
+        return isinstance(x,str) and re.fullmatch(r'[a-f0-9]{64}',x) is not None
+    def relpath(x):
+        return (isinstance(x,str) and len(x)<=256 and x.endswith('.a') and
+                all(p not in ('','.','..') and re.fullmatch(r'[A-Za-z0-9_.+-]+',p)
+                    for p in x.split('/')))
+    def members_ok(xs,n):
+        return (type(xs) is list and type(n) is int and 0<n<=1000 and
+                len(xs)==n and all(isinstance(x,str) and 0<len(x)<=256
+                and re.fullmatch(r'[A-Za-z0-9_.+-]+',x) for x in xs)
+                and len(set(xs))==n)
+    reviewed={}
+    for row in expected:
+        require(type(row) is dict and set(row)=={'relative','memberCount','members','sha256'}
+                and relpath(row['relative']) and members_ok(row['members'],row['memberCount'])
+                and (row['sha256'] is None or hex64(row['sha256']))
+                and row['relative'].casefold() not in reviewed,'RUNTIME_LINK_RECIPE')
+        reviewed[row['relative'].casefold()]=row
+    require(sum(x['sha256'] is not None for x in reviewed.values())==6,'RUNTIME_LINK_RECIPE')
+    labels={'M01_B4_LINK_ARCHIVE','M01_B4_LINK_EVIDENCE','M01_RUNTIME_RIGHTS_CONTINUITY',
+            'M01_BUILD_CONFIG','M01_COMPILE_DATABASE','M01_WINDOWS_API_CONFIG',
+            'M01_PE_IMPORT_DISPOSITION','M01_RUNTIME_PE'}
+    rows={k:[] for k in labels}
+    for line in body.decode('utf-8',errors='strict').splitlines():
+        label,sep,value=line.partition(' ')
+        if label not in rows:
+            continue
+        require(bool(sep) and len(value)<=65536,'RUNTIME_LINK_MARKER')
+        row=json.loads(value)
+        require(type(row) is dict,'RUNTIME_LINK_MARKER')
+        rows[label].append(row)
+        require(len(rows[label])<=(18 if label=='M01_B4_LINK_ARCHIVE' else 1),
+                'RUNTIME_LINK_CARDINALITY')
+    def one(label):
+        require(len(rows[label])==1,'RUNTIME_LINK_CARDINALITY_'+label)
+        return rows[label][0]
+    rights=one('M01_RUNTIME_RIGHTS_CONTINUITY')
+    require(rights=={'archiveFamilies':18,'exactMemberLists':True,'toolArchiveHashes':True},
+            'RUNTIME_LINK_RIGHTS_CONTINUITY')
+    cfg=one('M01_BUILD_CONFIG')
+    require(type(cfg.get('requiredFlags')) is int and cfg['requiredFlags']>0 and
+            cfg.get('patchedUnits')==2 and cfg.get('cpu')=='x86-64 generic' and
+            cfg.get('static') is True and cfg.get('staticExecutableLink') is True and
+            cfg.get('openmp') is False and cfg.get('dynamicBackend') is False,
+            'RUNTIME_LINK_BUILD_CONFIG')
+    db=one('M01_COMPILE_DATABASE')
+    require(type(db.get('rows')) is int and db['rows']>0 and db.get('reg')==1 and
+            db.get('dl')==1 and db.get('badDefinitions')==0 and db.get('invalidRows')==0,
+            'RUNTIME_LINK_COMPILE_DATABASE')
+    api=one('M01_WINDOWS_API_CONFIG')
+    require(api.get('badTarget')==0 and api.get('hits')=={
+            'ggml/src/ggml-backend-reg.cpp':1,'ggml/src/ggml-backend-dl.cpp':1,
+            'vendor/cpp-httplib/httplib.cpp':1},'RUNTIME_LINK_API_CONFIG')
+    imports=one('M01_PE_IMPORT_DISPOSITION')
+    pe=one('M01_RUNTIME_PE')
+    require(type(pe.get('imports')) is list and len(pe['imports'])>0 and
+            imports.get('importCount')==len(pe['imports']) and imports.get('unexpected')==[],
+            'RUNTIME_LINK_PE_IMPORTS')
+    summary=one('M01_B4_LINK_EVIDENCE')
+    require(summary.get('archives')==18 and summary.get('unresolved')==0 and
+            type(summary.get('memberRecords')) is int and
+            sum(x['memberCount'] for x in reviewed.values())<=summary['memberRecords']<=10000 and
+            type(summary.get('mapBytes')) is int and summary['mapBytes']>0 and
+            hex64(summary.get('mapSha256')) and summary.get('completeNoticeClosure') is False,
+            'RUNTIME_LINK_SUMMARY')
+    archives=rows['M01_B4_LINK_ARCHIVE']
+    require(len(archives)==18,'RUNTIME_LINK_ARCHIVE_COUNT')
+    seen=set()
+    files=[]
+    for row in archives:
+        rel=row.get('relative')
+        require(relpath(rel) and rel.casefold() not in seen and rel.casefold() in reviewed,
+                'RUNTIME_LINK_ARCHIVE_PATH')
+        old=reviewed[rel.casefold()]
+        seen.add(rel.casefold())
+        kind='toolchain' if old['sha256'] is not None else 'build'
+        require(rel==old['relative'] and row.get('kind')==kind and
+                row.get('reason')=='verified_members' and row.get('missing')==[] and
+                row.get('candidateCount')==1 and type(row.get('tableCount')) is int and
+                row['tableCount']>=old['memberCount'] and
+                row.get('memberCount')==old['memberCount'] and row.get('members')==old['members'] and
+                hex64(row.get('sha256')) and (kind=='build' or row['sha256']==old['sha256']),
+                'RUNTIME_LINK_ARCHIVE_IDENTITY')
+        parent=runtime/('llvm/llvm-mingw-20261202-ucrt-x86_64' if kind=='toolchain' else 'build')
+        observed=stamp(root,parent/rel)
+        require(observed['sha256']==row['sha256'],'RUNTIME_LINK_ARCHIVE_DRIFT')
+        files.append(observed)
+    map_file=stamp(root,runtime/'llama-server.map')
+    require(map_file['bytes']==summary['mapBytes'] and map_file['sha256']==summary['mapSha256'],
+            'RUNTIME_LINK_MAP_DRIFT')
+    return {'archiveFamilies':18,'toolArchives':6,'archiveFiles':sorted(files,key=lambda x:x['path']),
+            'linkMap':map_file,'config':cfg,'compileDatabase':db,'windowsApi':api,
+            'peImports':imports,'rightsContinuity':rights,'completeNoticeClosure':False}
+
+
 class RuntimeProvenance:
-    def __init__(self, runner, work, runtime, log, output):
+    def __init__(self, runner, work, runtime, log, output, recipe):
         self.runner,self.work,self.runtime,self.log=map(Path,(runner,work,runtime,log))
         require(self.work.parent==self.runner and self.runtime.parent==self.runner and
                 self.log.parent==self.work, 'RUNTIME_PROVENANCE_SCOPE')
+        self.recipe=Path(recipe)
+        require(self.recipe.parts[-3:]==('qa','p4_production_kit','assembly_runtime.ps1'),
+                'RUNTIME_RECIPE_SCOPE')
         self.output=dict(output)
         self.path=self.work/'runtime-provenance.json'
         self.initial=None
@@ -100,6 +213,12 @@ class RuntimeProvenance:
         output=stamp(self.runner,self.runtime/'build/bin/llama-server.exe')
         require({k:output[k] for k in ('bytes','sha256')}==self.output, 'RUNTIME_OUTPUT_DRIFT')
         evidence=parse_log(body,self.output,tools)
+        recipe_stamp=stamp(self.runner,self.recipe)
+        require(recipe_stamp['bytes']<=512*1024,'RUNTIME_RECIPE_BOUND')
+        recipe_body=self.recipe.read_bytes()
+        require(stamp(self.runner,self.recipe)==recipe_stamp,'RUNTIME_RECIPE_DRIFT')
+        evidence['linkClosure']=link_closure(body,recipe_body,self.runner,self.runtime)
+        evidence['recipe']=recipe_stamp
         return {'schema':1,'scope':'STATIC_RUNTIME_SAME_JOB_PROVENANCE_ONLY',
                 'commandLog':log_stamp,'evidence':evidence,
                 'runtimeToolchainQualified':False,'componentReuseAdmitted':False}
