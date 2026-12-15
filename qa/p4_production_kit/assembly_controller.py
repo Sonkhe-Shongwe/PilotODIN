@@ -53,7 +53,7 @@ PROJECTION = {
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
-        "2c0866a960ac848a4f540a530045085cb9f1c6e4"
+        "d471c83cd69a2106e5f7d22f05bd3ce828026fb1"
     ],
     "frontend/tests/p1-native-close-consent.test.cjs": [
         "546cdad68e6f0d17a9644f0cd407d4a580eb45b9",
@@ -84,7 +84,7 @@ ANALYTICS_FRONTEND_PROJECTION = {
     ],
     "frontend/src/QualityWorkspace.tsx": [
         "d471c83cd69a2106e5f7d22f05bd3ce828026fb1",
-        "2c0866a960ac848a4f540a530045085cb9f1c6e4"
+        "d471c83cd69a2106e5f7d22f05bd3ce828026fb1"
     ],
     "frontend/tests/p1-native-close-consent.test.cjs": [
         "546cdad68e6f0d17a9644f0cd407d4a580eb45b9",
