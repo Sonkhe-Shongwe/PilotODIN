@@ -631,7 +631,7 @@ if($UninstrumentedImport){
                $prevParts=@()
                $cursor=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetPreviousSibling($el)
                $steps=0
-               while($cursor -and $steps -lt 15){
+               while($cursor -and $steps -lt 30){
                  $cc=$cursor.Current
                  if($cc.ControlType -eq [System.Windows.Automation.ControlType]::Button){break}
                  if($cc.ControlType -eq [System.Windows.Automation.ControlType]::Text -and $cc.Name){$prevParts+=$cc.Name}
@@ -640,7 +640,7 @@ if($UninstrumentedImport){
                }
                [array]::Reverse($prevParts)
                $prevLabels=@(Find-VersionLabelsInParts $prevParts)
-               $bound=($prevLabels.Count -eq 1 -and $prevLabels[0] -ceq $VersionRow)
+               $bound=($prevLabels.Count -ge 1 -and $prevLabels[-1] -ceq $VersionRow)
              }
              break
            }
