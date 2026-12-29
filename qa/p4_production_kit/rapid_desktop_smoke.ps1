@@ -626,34 +626,28 @@ if($UninstrumentedImport){
            $row=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($row)
            if(!$row -or !$owned.ContainsKey([int]$row.Current.ProcessId)){break}
            $buttons=$row.FindAll($Scope,$buttonName)
-           if($buttons.Count -ne 1){break}
+           if($buttons.Count -ne 1){
+             if($LocalWindows -and $depth -eq 0 -and $buttons.Count -gt 1){
+               $prevParts=@()
+               $cursor=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetPreviousSibling($el)
+               $steps=0
+               while($cursor -and $steps -lt 15){
+                 $cc=$cursor.Current
+                 if($cc.ControlType -eq [System.Windows.Automation.ControlType]::Button){break}
+                 if($cc.ControlType -eq [System.Windows.Automation.ControlType]::Text -and $cc.Name){$prevParts+=$cc.Name}
+                 $steps++
+                 $cursor=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetPreviousSibling($cursor)
+               }
+               [array]::Reverse($prevParts)
+               $prevLabels=@(Find-VersionLabelsInParts $prevParts)
+               $bound=($prevLabels.Count -eq 1 -and $prevLabels[0] -ceq $VersionRow)
+             }
+             break
+           }
            $labels=@($row.FindAll($Scope,$textType) | ForEach-Object {$_.Current.Name} | Where-Object {$_ -cmatch '^Version [0-9]+ · '})
            if($labels.Count -eq 0 -and $LocalWindows){
-             $seenLabels=@{}
-             $joinedLabels=@()
-             foreach($ln in @(Get-OwnedTextPatternLines $row $owned)){
-               if($ln -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($ln)){
-                 $seenLabels[$ln]=$true; $joinedLabels+=$ln
-               }
-             }
-             if($joinedLabels.Count -eq 0){
-               $seenParents=@{}
-               foreach($t in $row.FindAll($Scope,$textType)){
-                 $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
-                 if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
-                 $prid=($p.GetRuntimeId() -join ':')
-                 if(!$prid -or $seenParents.ContainsKey($prid)){continue}
-                 $seenParents[$prid]=$true
-                 $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
-                 $joined=($parts -join '')
-                 if($joined -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($joined)){$seenLabels[$joined]=$true;$joinedLabels+=$joined}
-                 else{
-                   $norm=(($joined -replace '\s+',' ').Trim())
-                   if($norm -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($norm)){$seenLabels[$norm]=$true;$joinedLabels+=$norm}
-                 }
-               }
-             }
-             $labels=@($joinedLabels)
+             $rowParts=@($row.FindAll($Scope,$textType) | ForEach-Object {$_.Current.Name})
+             $labels=@(Find-VersionLabelsInParts $rowParts)
            }
            if($labels.Count -eq 0){continue}
            $bound=$labels.Count -eq 1 -and $labels[0] -ceq $VersionRow
@@ -671,33 +665,24 @@ if($UninstrumentedImport){
    if($found.Count -gt 1){throw 'PDP_UIA_TARGET_AMBIGUOUS'}
    if($found.Count -eq 1){return @($found.Values)[0]}
  }
- function Get-OwnedTextPatternLines($Element,$Owned){
-   $lines=@()
-   if(!$Element){return $lines}
-   $candidates=@()
-   $tp=$null
-   if($Element.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)){
-     $candidates+=,$tp
-   }else{
-     $docCond=[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Document)
-     foreach($doc in $Element.FindAll($Scope,$docCond)){
-       if(!$Owned.ContainsKey([int]$doc.Current.ProcessId)){continue}
-       $dtp=$null
-       if($doc.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$dtp)){
-         $candidates+=,$dtp
+ function Find-VersionLabelsInParts([string[]]$Parts){
+   $seen=@{}
+   $labels=@()
+   if(!$Parts -or !$Parts.Count){return $labels}
+   for($i=0;$i -lt $Parts.Count;$i++){
+     $acc=''
+     for($j=$i;$j -lt $Parts.Count;$j++){
+       $acc+=$Parts[$j]
+       if($acc.Length -gt 40){break}
+       $norm=(($acc -replace "\u00a0",' ') -replace '\s+',' ').Trim()
+       if($norm -cmatch '^Version [0-9]+ · (original|apply|undo|restore)$' -and !$seen.ContainsKey($norm)){
+         $seen[$norm]=$true
+         $labels+=$norm
+         break
        }
      }
    }
-   foreach($pat in $candidates){
-     $raw=$null
-     try{$raw=$pat.DocumentRange.GetText(-1)}catch{continue}
-     if(!$raw){continue}
-     foreach($seg in ($raw -split "`r`n|`n|`r")){
-       $norm=(($seg -replace "\u00a0",' ') -replace '\s+',' ').Trim()
-       if($norm){$lines+=$norm}
-     }
-   }
-   return $lines
+   return $labels
  }
  function Find-JoinedTextControl([string]$Name){
    Assert-Window $h $app
@@ -710,23 +695,36 @@ if($UninstrumentedImport){
      if(!$owned.ContainsKey([int][RapidNative]::Pid($rootHandle))){throw 'PDP_RENDER_PROCESS_NOT_OWNED'}
      $rootElement=$AE::FromHandle($rootHandle)
      if(!$rootElement){continue}
-     foreach($ln in @(Get-OwnedTextPatternLines $rootElement $owned)){
-       if($ln -ceq $Name){return $rootElement}
-     }
-     $seenParents=@{}
+     $groups=@{}
+     $order=@()
      foreach($t in $rootElement.FindAll($Scope,$textType)){
        $tc=$t.Current
        if(!$owned.ContainsKey([int]$tc.ProcessId)){throw 'PDP_UIA_PROCESS_NOT_OWNED'}
        $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
        if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
        $prid=($p.GetRuntimeId() -join ':')
-       if(!$prid -or $seenParents.ContainsKey($prid)){continue}
-       $seenParents[$prid]=$true
-       $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
-       $joined=($parts -join '')
-       $norm=(($joined -replace "\u00a0",' ') -replace '\s+',' ').Trim()
-       if($joined -ceq $Name -or $norm -ceq $Name){
-         $found[$prid]=$p
+       if(!$prid){continue}
+       if(!$groups.ContainsKey($prid)){
+         $groups[$prid]=@{Parent=$p;Parts=[System.Collections.Generic.List[string]]::new()}
+         $order+=$prid
+       }
+       $groups[$prid].Parts.Add([string]$tc.Name)
+     }
+     $maxLen=$Name.Length + 8
+     foreach($prid in $order){
+       $entry=$groups[$prid]
+       $parts=$entry.Parts
+       for($i=0;$i -lt $parts.Count;$i++){
+         $acc=''
+         for($j=$i;$j -lt $parts.Count;$j++){
+           $acc+=$parts[$j]
+           if($acc.Length -gt $maxLen){break}
+           $norm=(($acc -replace "\u00a0",' ') -replace '\s+',' ').Trim()
+           if($acc -ceq $Name -or $norm -ceq $Name){
+             $found["${prid}:${i}"]=$entry.Parent
+             break
+           }
+         }
        }
      }
    }
@@ -1071,35 +1069,15 @@ if($UninstrumentedImport){
            }
            return $sb.ToString()
          }
-         $tpDiag=@()
          $textDump=@()
-         $docCond=[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Document)
          foreach($rootHandle in @([RapidNative]::RenderChildren($h))){
            $element=$AE::FromHandle($rootHandle)
            if(!$element){continue}
-           $tp=$null
-           $hasTP=$element.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)
-           $docs=@($element.FindAll($Scope,$docCond))
-           $docHasTP=$false
-           $rawLen=-1
-           $err=''
-           if(!$hasTP -and $docs.Count -gt 0){
-             $dtp=$null
-             $docHasTP=$docs[0].TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$dtp)
-             if($docHasTP){$tp=$dtp}
-           }
-           if($tp){
-             try{
-               $raw=$tp.DocumentRange.GetText(-1)
-               $rawLen=if($null -eq $raw){-2}else{$raw.Length}
-             }catch{$err=$_.Exception.Message}
-           }
-           $tpDiag+=,@{hasTP=[bool]$hasTP;docCount=$docs.Count;docHasTP=[bool]$docHasTP;rawLen=$rawLen;err=$err}
            if($textDump.Count -eq 0){
              foreach($e in $element.FindAll($Scope,[System.Windows.Automation.Condition]::TrueCondition)){
                $c=$e.Current
                if(!$owned.ContainsKey([int]$c.ProcessId)){continue}
-               if($c.Name -and $c.Name -match '(?i)(24|records|fields|rapid|Ready to explore|ACTIVE PROJECT|completeness|Open project)'){
+               if($c.Name -and $c.Name -match '(?i)(24|records|fields|rapid|Ready to explore|ACTIVE PROJECT|completeness|Open project|WORKING VERSION|Version |Review |trim_whitespace|Save As|Export)'){
                  $p=$null
                  try{$p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($e)}catch{}
                  $pType=if($p){$p.Current.ControlType.ProgrammaticName}else{''}
@@ -1117,7 +1095,6 @@ if($UninstrumentedImport){
              }
            }
          }
-         Write-Host ('RAPID_SMOKE_TP_DIAG '+(ConvertTo-Json -InputObject @($tpDiag) -Compress))
          Write-Host ('RAPID_SMOKE_TEXT_DUMP '+(ConvertTo-Json -InputObject @($textDump) -Compress))
        }
      }
