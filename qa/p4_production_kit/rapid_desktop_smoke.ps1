@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney,[switch]$LocalWindows)
+﻿param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney,[switch]$LocalWindows)
 $ErrorActionPreference='Stop'
 if($FullQualityJourney -and (!$UninstrumentedImport -or $InteropOnly)){throw 'PDP_FULL_JOURNEY_SCOPE'}
 if($LocalWindows){
@@ -242,7 +242,7 @@ function Get-PdpDiagnosticRow($Current,$Owned){
  if(!$Owned.ContainsKey([int]$Current.ProcessId)){return}
  if($Current.Name -cnotmatch '^(New project: import dataset|Start with your dataset|Choose dataset file|Choose a file|Analyse dataset|Analysing dataset…|Open|Cancel|File name:|Dataset imported and profiled successfully|Checking available projects|Project catalogue unavailable|Restoring project workspace|No projects imported yet|Switch project|ACTIVE PROJECT|Ready to explore|Dismiss notification|rapid synthetic revenue|24 records · 4 fields · rapid_synthetic_revenue\.csv|rapid_synthetic_revenue\.csv|Quality|WORKING VERSION [01]|Review 1 safe fixes|Review exact dataset change|trim_whitespace|Cancel approval|Approve these changes)$'){return}
  $type=if($Current.ControlType.ProgrammaticName -cin @('ControlType.Button','ControlType.Text','ControlType.Pane','ControlType.Group','ControlType.Window','ControlType.Edit','ControlType.Custom')){$Current.ControlType.ProgrammaticName}else{'OTHER'}
- return @{name=$Current.Name;type=$type;enabled=[bool]$Current.IsEnabled;offscreen=[bool]$Current.IsOffscreen}
+ return @{name=$Current.Name;type=$type;class=$Current.ClassName;pidIsApp=([int]$Current.ProcessId -eq [int]$app.Id);enabled=[bool]$Current.IsEnabled;offscreen=[bool]$Current.IsOffscreen}
 }
 function Dump-Tree($Parent,[string]$Stage,$Owned=$null){
  $rows=@()
@@ -264,29 +264,47 @@ function Dump-Tree($Parent,[string]$Stage,$Owned=$null){
   Write-Output ("RAPID_SMOKE_TREE "+$Stage+" "+(ConvertTo-Json -InputObject $rows -Depth 3 -Compress))
  } catch {Write-Output ("RAPID_SMOKE_TREE_ERROR "+$Stage+" "+$_.Exception.GetType().Name)}
 }
-function Find-OwnedDialog($Window,$Process,[string]$Title='Open'){
+function Test-OwnedDialogPid([int]$DialogPid,$Process,$Owned){
+ if($null -ne $Owned){
+  if(!$Owned.ContainsKey($DialogPid)){return $false}
+  if($handles -and $handles.ContainsKey($DialogPid)){
+   $img=$handles[$DialogPid].Image
+   if(!$img -or ($img -inotmatch '\\(pilotodin-desktop|msedgewebview2)\.exe$')){return $false}
+  }
+  return $true
+ }
+ return $DialogPid -eq [int]$Process.Id
+}
+function Find-OwnedDialog($Window,$Process,[string]$Title='Open',$Owned=$null){
  if(!$Window -or !$Process -or $Process.HasExited){return}
  $main=[IntPtr]$Window.Current.NativeWindowHandle
  $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'#32770')
  $matches=@()
  foreach($d in $Window.FindAll($Scope,$condition)){
   $c=$d.Current
-  if($c.Name -ceq $Title -and $c.ProcessId -eq $Process.Id -and !$c.IsOffscreen -and $c.NativeWindowHandle -ne 0){$matches+=,$d}
+  if($c.Name -ceq $Title -and (Test-OwnedDialogPid ([int]$c.ProcessId) $Process $Owned) -and !$c.IsOffscreen -and $c.NativeWindowHandle -ne 0){$matches+=,$d}
  }
  if($matches.Count -gt 1){throw 'AMBIGUOUS_OWNED_DIALOG'}
  if($matches.Count -eq 1){return $matches[0]}
  foreach($d in $Root.FindAll([System.Windows.Automation.TreeScope]::Children,$condition)){
-  $c=$d.Current;$h=[IntPtr]$c.NativeWindowHandle
-  if($c.Name -ceq $Title -and !$c.IsOffscreen -and $h -ne [IntPtr]::Zero -and $c.ProcessId -eq $Process.Id -and [RapidNative]::GetAncestor($h,3) -eq $main){$matches+=,$d}
+  $c=$d.Current;$dh=[IntPtr]$c.NativeWindowHandle
+  if($c.Name -ceq $Title -and !$c.IsOffscreen -and $dh -ne [IntPtr]::Zero -and (Test-OwnedDialogPid ([int]$c.ProcessId) $Process $Owned) -and [RapidNative]::GetAncestor($dh,3) -eq $main){$matches+=,$d}
  }
  if($matches.Count -gt 1){throw 'AMBIGUOUS_TOPLEVEL_DIALOG'}
  if($matches.Count -eq 1){return $matches[0]}
 }
-function Get-OwnedNativeHandle($Control,$Dialog,$Process){
- $h=[IntPtr]$Control.Current.NativeWindowHandle
+function Get-OwnedNativeHandle($Control,$Dialog,$Process,$Owned=$null){
+ $ch=[IntPtr]$Control.Current.NativeWindowHandle
  $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
- if($h -eq [IntPtr]::Zero -or $dh -eq [IntPtr]::Zero -or [RapidNative]::Pid($h) -ne $Process.Id -or [RapidNative]::Pid($dh) -ne $Process.Id -or ![RapidNative]::IsChild($dh,$h)){throw 'NATIVE_CONTROL_OWNERSHIP'}
- return $h
+ if($ch -eq [IntPtr]::Zero -or $dh -eq [IntPtr]::Zero -or ![RapidNative]::IsChild($dh,$ch)){throw 'NATIVE_CONTROL_OWNERSHIP'}
+ $dpid=[int][RapidNative]::Pid($dh)
+ $hpid=[int][RapidNative]::Pid($ch)
+ if($null -ne $Owned){
+  if(!$Owned.ContainsKey($dpid) -or $hpid -ne $dpid){throw 'NATIVE_CONTROL_OWNERSHIP'}
+ }else{
+  if($dpid -ne [int]$Process.Id -or $hpid -ne [int]$Process.Id){throw 'NATIVE_CONTROL_OWNERSHIP'}
+ }
+ return $ch
 }
 function Find-NativeButton($Dialog,[string]$Name){
  $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Button')
@@ -294,18 +312,18 @@ function Find-NativeButton($Dialog,[string]$Name){
  if($matches.Count -ne 1){throw 'NATIVE_BUTTON_NOT_UNIQUE'}
  return $matches[0]
 }
-function Invoke-NativeButton($Dialog,$Process,[string]$Name){
+function Invoke-NativeButton($Dialog,$Process,[string]$Name,$Owned=$null){
  $button=Find-NativeButton $Dialog $Name
- $h=Get-OwnedNativeHandle $button $Dialog $Process
- if(![RapidNative]::PostMessage($h,245,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_BUTTON_POST'}
+ $bh=Get-OwnedNativeHandle $button $Dialog $Process $Owned
+ if(![RapidNative]::PostMessage($bh,245,[UIntPtr]::Zero,[IntPtr]::Zero)){throw 'NATIVE_BUTTON_POST'}
 }
-function Set-NativeFilename($Dialog,$Process,[string]$Path){
+function Set-NativeFilename($Dialog,$Process,[string]$Path,$Owned=$null){
  $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Edit')
  $matches=@(foreach($e in $Dialog.FindAll($Scope,$condition)){if($e.Current.IsEnabled -and !$e.Current.IsOffscreen -and $e.Current.NativeWindowHandle -ne 0){$e}})
  if($matches.Count -ne 1){throw 'NATIVE_FILENAME_NOT_UNIQUE'}
  $field=$matches[0]
- $h=Get-OwnedNativeHandle $field $Dialog $Process
- if(![RapidNative]::SetText($h,$Path) -or [RapidNative]::ReadText($h) -cne $Path){throw 'NATIVE_FILENAME_VALUE'}
+ $fh=Get-OwnedNativeHandle $field $Dialog $Process $Owned
+ if(![RapidNative]::SetText($fh,$Path) -or [RapidNative]::ReadText($fh) -cne $Path){throw 'NATIVE_FILENAME_VALUE'}
  Write-Output ("RAPID_SMOKE_FILENAME_SET class="+$field.Current.ClassName+" id="+$field.Current.AutomationId)
 }
 function Click-Owned($Control,[IntPtr]$Main){
@@ -673,10 +691,11 @@ if($UninstrumentedImport){
    if(Test-Path -LiteralPath $path){throw 'EXPORT_DESTINATION_EXISTS'}
    $title='Save PilotODIN cleaned dataset (new file only)'
    Click-JourneyControl 'Export dataset'
-   $dialog=Wait-For {Find-OwnedDialog $window $app $title} 30 'PDP_SAVE_DIALOG_NOT_OBSERVED'
+   $saveOwned=Observe-Owned
+   $dialog=Wait-For {Find-OwnedDialog $window $app $title $saveOwned} 30 'PDP_SAVE_DIALOG_NOT_OBSERVED'
    if($Cancel){
-     Set-NativeFilename $dialog $app $path
-     Invoke-NativeButton $dialog $app 'Cancel'
+     Set-NativeFilename $dialog $app $path $saveOwned
+     Invoke-NativeButton $dialog $app 'Cancel' $saveOwned
    }else{
      $condition=[System.Windows.Automation.PropertyCondition]::new($AE::ClassNameProperty,'Edit')
      $fields=@(foreach($el in $dialog.FindAll($Scope,$condition)){
@@ -684,13 +703,13 @@ if($UninstrumentedImport){
      })
      if($fields.Count -ne 1){throw 'SAVE_FILENAME_NOT_UNIQUE'}
      $field=$fields[0]
-     $native=Get-OwnedNativeHandle $field $dialog $app
+     $native=Get-OwnedNativeHandle $field $dialog $app $saveOwned
      Click-SaveControl $field $dialog
      if(![RapidNative]::TypeFilename([IntPtr]$dialog.Current.NativeWindowHandle,$native,[uint32]$app.Id,$path)){throw 'SAVE_KEYBOARD_FOCUS_OR_INPUT'}
      Wait-For {if([RapidNative]::ReadText($native) -ceq $path){$true}} 5 'SAVE_FILENAME_READBACK'|Out-Null
      Click-SaveControl (Find-NativeButton $dialog 'Save') $dialog
    }
-   Wait-For {if(!(Find-OwnedDialog $window $app $title)){$true}} 15 'PDP_SAVE_DIALOG_NOT_SETTLED'|Out-Null
+   Wait-For {if(!(Find-OwnedDialog $window $app $title $saveOwned)){$true}} 15 'PDP_SAVE_DIALOG_NOT_SETTLED'|Out-Null
    if($Cancel){
      $null=Await-Control 'Dataset Save As cancelled. No destination file was written.' '' 25 'PDP_SAVE_CANCEL_NOT_OBSERVED'
      if(@(Get-ChildItem -LiteralPath $exportDir -Force).Count){throw 'PDP_SAVE_CANCEL_WROTE'}
@@ -800,9 +819,10 @@ if($UninstrumentedImport){
      $entry=Wait-For {if(Find-OrdinaryControl 'Choose dataset file' 'ControlType.Button'){'file'}elseif(Find-OrdinaryControl 'New project: import dataset' 'ControlType.Button'){'home'}} 30 'PDP_LOCAL_IMPORT_CONTROL'
      if($entry -eq 'home'){Click-Ordinary 'New project: import dataset'}
      Click-Ordinary 'Choose dataset file'
-     $probeDialog=Wait-For {Find-OwnedDialog $window $app} 25 'PDP_LOCAL_IMPORT_DIALOG'
+     $probeOwned=Observe-Owned
+     $probeDialog=Wait-For {Find-OwnedDialog $window $app 'Open' $probeOwned} 25 'PDP_LOCAL_IMPORT_DIALOG'
      $probeHandle=[IntPtr]$probeDialog.Current.NativeWindowHandle
-     Invoke-NativeButton $probeDialog $app 'Cancel'
+     Invoke-NativeButton $probeDialog $app 'Cancel' $probeOwned
      Wait-For {Test-PdpDialogDismissed $probeHandle} 15 'PDP_LOCAL_IMPORT_CANCEL_NOT_SETTLED'|Out-Null
      $stage='local-normal-close'
      Ordinary-Close 'admission'
@@ -815,11 +835,12 @@ if($UninstrumentedImport){
    if($first -eq 'home'){Click-Ordinary 'New project: import dataset'}
    Click-Ordinary 'Choose dataset file'
    $stage='import-dialog'
-   $dialog=Wait-For {Find-OwnedDialog $window $app} 25 'PDP_IMPORT_DIALOG_NOT_OBSERVED'
-   Set-NativeFilename $dialog $app $csv
+   $dialogOwned=Observe-Owned
+   $dialog=Wait-For {Find-OwnedDialog $window $app 'Open' $dialogOwned} 25 'PDP_IMPORT_DIALOG_NOT_OBSERVED'
+   Set-NativeFilename $dialog $app $csv $dialogOwned
    $dialogHandle=[IntPtr]$dialog.Current.NativeWindowHandle
-   if($dialogHandle -eq [IntPtr]::Zero -or [RapidNative]::Pid($dialogHandle) -ne $app.Id){throw 'PDP_DIALOG_HANDLE_MISSING'}
-   Invoke-NativeButton $dialog $app 'Open'
+   if($dialogHandle -eq [IntPtr]::Zero -or !$dialogOwned.ContainsKey([int][RapidNative]::Pid($dialogHandle))){throw 'PDP_DIALOG_HANDLE_MISSING'}
+   Invoke-NativeButton $dialog $app 'Open' $dialogOwned
    Write-Output 'RAPID_SMOKE_PDP_DIALOG_OPEN_POST_RETURNED'
    Invoke-PdpImportStages $dialogHandle
    $stage='import-endpoints'
@@ -914,11 +935,13 @@ if($UninstrumentedImport){
    if(!$passed -and $app -and !$app.HasExited -and !$closeAttempted -and $h -ne [IntPtr]::Zero -and (!$LocalWindows -or [RapidNative]::Responsive($h))){
      try{
        if($stage -in @('import-dialog','import-dialog-dismissal')){
-         $dialog=Find-OwnedDialog $window $app
-         if($dialog){Invoke-NativeButton $dialog $app 'Cancel'}
+         $finOwned=Observe-Owned
+         $dialog=Find-OwnedDialog $window $app 'Open' $finOwned
+         if($dialog){Invoke-NativeButton $dialog $app 'Cancel' $finOwned}
         }elseif($FullQualityJourney -and $stage -in @('export-cancel','export-csv','export-xlsx')){
-          $dialog=Find-OwnedDialog $window $app 'Save PilotODIN cleaned dataset (new file only)'
-          if($dialog){Invoke-NativeButton $dialog $app 'Cancel'}
+          $finOwned=Observe-Owned
+          $dialog=Find-OwnedDialog $window $app 'Save PilotODIN cleaned dataset (new file only)' $finOwned
+          if($dialog){Invoke-NativeButton $dialog $app 'Cancel' $finOwned}
        }
        Send-OwnedClose $h $app
        [void]$app.WaitForExit(15000)
