@@ -257,3 +257,37 @@ def test_default_planner_uses_structured_bundled_bounds(monkeypatch):
         "chat_template_kwargs": {"enable_thinking": False},
         "refuse_truncation": True,
     }
+
+
+def test_rate_rejects_numeric_measure_regression():
+    kinds = {"channel": "categorical", "order_value": "numeric", "settled": "categorical"}
+    domains = {"channel": ("Direct", "Partner"), "settled": ("Settled", "Pending")}
+    with pytest.raises(apg.ProposalGuardError, match="NON_CATEGORICAL_RATE_MEASURE"):
+        apg.validate_plan_proposal(
+            {"operation": "rate", "measure": "order_value", "value": "all_rows", "denominator": "labelled"},
+            kinds,
+            category_domains=domains,
+        )
+
+
+def test_build_plan_response_format_multi_operation_runtime_derived():
+    fmt = apg.build_plan_response_format(SCHEMA_KINDS, DOMAINS, name="runtime_plan")
+    assert fmt["type"] == "json_schema"
+    spec = fmt["json_schema"]
+    assert spec["name"] == "runtime_plan"
+    assert spec["strict"] is True
+    variants = spec["schema"]["anyOf"]
+    ops = {v["properties"]["operation"]["enum"][0] for v in variants}
+    assert ops == {"median", "grouped_missingness", "rate"}
+    # Median binds only numeric measures; rate binds only categorical measures and both denominators.
+    for v in variants:
+        op = v["properties"]["operation"]["enum"][0]
+        if op == "median":
+            assert v["properties"]["measure"]["enum"] == ["premium"]
+            assert v["properties"]["filter_column"]["enum"][0] in ("outcome", "region")
+        elif op == "rate":
+            assert v["properties"]["measure"]["enum"][0] in ("outcome", "region")
+            assert v["properties"]["denominator"]["enum"] == ["labelled", "all_rows"]
+            col = v["properties"]["measure"]["enum"][0]
+            assert v["properties"]["value"]["enum"] == list(DOMAINS[col])
+    assert len(variants) == 5

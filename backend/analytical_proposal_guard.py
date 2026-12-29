@@ -302,10 +302,90 @@ def validate_plan_proposal(
     elif operation == "grouped_missingness":
         _need(proposal["measure"] != proposal["group_by"], "INVALID_COLUMN_PAIR")
     elif operation == "rate":
+        _need(schema_kinds[proposal["measure"]] == "categorical", "NON_CATEGORICAL_RATE_MEASURE")
         if category_domains is not None and proposal["measure"] in category_domains:
             _need(proposal["value"] in category_domains[proposal["measure"]], "CATEGORY_LITERAL_MISMATCH")
 
     return dict(proposal)
+
+
+def build_plan_response_format(
+    schema_kinds: dict[str, str],
+    category_domains: dict[str, tuple[str, ...] | list[str]] | None = None,
+    *,
+    name: str = "analytical_plan",
+) -> dict[str, Any]:
+    """Build a product-general JSON schema derived strictly from runtime schema and domains."""
+    _need(type(schema_kinds) is dict and len(schema_kinds) > 0, "SCHEMA_INVALID")
+    _need(type(name) is str and 0 < len(name) <= 64, "INVALID_SCHEMA_NAME")
+
+    all_cols = list(schema_kinds.keys())
+    num_cols = [col for col, kind in schema_kinds.items() if kind == "numeric"]
+    cat_cols = [col for col, kind in schema_kinds.items() if kind == "categorical"]
+    for col, kind in schema_kinds.items():
+        _need(type(col) is str and 0 < len(col) <= MAX_LABEL_CHARS and kind in ("numeric", "categorical"), "SCHEMA_INVALID")
+
+    def _literal_schema(col: str) -> dict[str, Any]:
+        if category_domains is not None and col in category_domains:
+            vals = list(category_domains[col])
+            if vals:
+                return {"type": "string", "enum": vals}
+        return {"type": "string", "minLength": 1, "maxLength": MAX_LABEL_CHARS}
+
+    variants: list[dict[str, Any]] = []
+
+    if num_cols and cat_cols:
+        for cat in cat_cols:
+            variants.append(
+                {
+                    "type": "object",
+                    "properties": {
+                        "operation": {"type": "string", "enum": ["median"]},
+                        "measure": {"type": "string", "enum": num_cols},
+                        "filter_column": {"type": "string", "enum": [cat]},
+                        "filter_value": _literal_schema(cat),
+                    },
+                    "required": ["operation", "measure", "filter_column", "filter_value"],
+                    "additionalProperties": False,
+                }
+            )
+
+    variants.append(
+        {
+            "type": "object",
+            "properties": {
+                "operation": {"type": "string", "enum": ["grouped_missingness"]},
+                "measure": {"type": "string", "enum": all_cols},
+                "group_by": {"type": "string", "enum": cat_cols if cat_cols else all_cols},
+            },
+            "required": ["operation", "measure", "group_by"],
+            "additionalProperties": False,
+        }
+    )
+
+    for cat in cat_cols:
+        variants.append(
+            {
+                "type": "object",
+                "properties": {
+                    "operation": {"type": "string", "enum": ["rate"]},
+                    "measure": {"type": "string", "enum": [cat]},
+                    "value": _literal_schema(cat),
+                    "denominator": {"type": "string", "enum": list(ALLOWED_DENOMINATORS)},
+                },
+                "required": ["operation", "measure", "value", "denominator"],
+                "additionalProperties": False,
+            }
+        )
+
+    return {
+        "type": "json_schema",
+        "json_schema": {
+            "name": name,
+            "strict": True,
+            "schema": {"anyOf": variants},
+        },
+    }
 
 
 def route_or_guard(objective: str, frame: Any) -> dict[str, Any]:
