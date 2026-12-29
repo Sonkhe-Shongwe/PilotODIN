@@ -104,6 +104,8 @@ public static class RapidNative {
  public static bool Responsive(IntPtr h){UIntPtr r;return SendMessageTimeout(h,0,UIntPtr.Zero,IntPtr.Zero,3,1500,out r)!=IntPtr.Zero;}
 
  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+ [DllImport("user32.dll")] public static extern bool AllowSetForegroundWindow(uint pid);
+ [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr hwnd);
  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
  [DllImport("user32.dll")] public static extern void mouse_event(uint f,uint x,uint y,uint data,UIntPtr extra);
@@ -635,10 +637,19 @@ if($UninstrumentedImport){
  function Await-Control([string]$Name,[string]$Type='',[int]$Seconds=35,[string]$Why='PDP_UIA_CONTROL_NOT_OBSERVED'){
    Wait-For {Find-OrdinaryControl $Name $Type} $Seconds $Why
  }
+ function Focus-OwnedWindow($Element,[IntPtr]$Handle,[uint32]$TargetPid,[int]$Seconds=12,[string]$Why='PDP_FOREGROUND_NOT_OWNED'){
+   Wait-For {
+     if([RapidNative]::GetForegroundWindow() -eq $Handle){return $true}
+     [void][RapidNative]::AllowSetForegroundWindow($TargetPid)
+     if($Element){try{$Element.SetFocus()}catch{}}
+     [void][RapidNative]::BringWindowToTop($Handle)
+     [void][RapidNative]::SetForegroundWindow($Handle)
+     return ([RapidNative]::GetForegroundWindow() -eq $Handle)
+   } $Seconds $Why|Out-Null
+ }
  function Click-Ordinary([string]$Name,[string]$Type='ControlType.Button'){
    $target=Await-Control $Name $Type
-   [void][RapidNative]::SetForegroundWindow($h)
-   Wait-For {if([RapidNative]::GetForegroundWindow() -eq $h){$true}} 5 'PDP_FOREGROUND_NOT_OWNED'|Out-Null
+   Focus-OwnedWindow $window $h ([uint32]$app.Id) 12 'PDP_FOREGROUND_NOT_OWNED'
    $fresh=Find-OrdinaryControl $Name $Type
    if(!$fresh -or (($fresh.GetRuntimeId() -join ':') -cne ($target.GetRuntimeId() -join ':'))){throw 'PDP_UIA_TARGET_DRIFT'}
    $rect=$fresh.Current.BoundingRectangle
@@ -657,8 +668,7 @@ if($UninstrumentedImport){
    return $fresh
  }
  function Click-JourneyControl([string]$Name,[string]$Type='ControlType.Button',[string]$VersionRow=''){
-   [void][RapidNative]::SetForegroundWindow($h)
-   Wait-For {if([RapidNative]::GetForegroundWindow() -eq $h){$true}} 5 'PDP_FOREGROUND_NOT_OWNED'|Out-Null
+   Focus-OwnedWindow $window $h ([uint32]$app.Id) 12 'PDP_FOREGROUND_NOT_OWNED'
    $fresh=Get-JourneyControl $Name $Type $VersionRow
    $rect=$fresh.Current.BoundingRectangle
    [RapidNative]::ClickScreenChecked($h,[uint32]$app.Id,[int]($rect.X+$rect.Width/2),[int]($rect.Y+$rect.Height/2))
@@ -688,9 +698,7 @@ if($UninstrumentedImport){
    if([RapidNative]::GetAncestor($dh,2) -ne $dh -or ![RapidNative]::IsWindowVisible($dh)){throw 'SAVE_DIALOG_SCOPE'}
    $r=$Control.Current.BoundingRectangle
    if($Control.Current.IsOffscreen -or !$Control.Current.IsEnabled -or $r.IsEmpty -or $r.Width -lt 1 -or $r.Height -lt 1){throw 'SAVE_CONTROL_INVISIBLE'}
-   [void][RapidNative]::SetForegroundWindow($dh)
-   Start-Sleep -Milliseconds 250
-   if([RapidNative]::GetForegroundWindow() -ne $dh){throw 'SAVE_DIALOG_FOREGROUND'}
+   Focus-OwnedWindow $Dialog $dh ([uint32][RapidNative]::Pid($dh)) 12 'SAVE_DIALOG_FOREGROUND'
    $pt=[RapidNative+POINT]::new()
    $pt.X=[int]($r.X+$r.Width/2);$pt.Y=[int]($r.Y+$r.Height/2)
    $hit=[RapidNative]::WindowFromPoint($pt)

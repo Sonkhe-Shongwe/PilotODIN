@@ -58,3 +58,7 @@ Built fresh current-HEAD uninstrumented kit (`pilotodin-desktop.exe` `67fa021aâ€
 ### P4-06-4-LOCAL-NATIVE-2026122a reconciled result
 
 With strict owned-process dialog lookup, `local-foreground` passed (clicked `Choose dataset file`, found owned `Open` dialog, clicked `Cancel`, verified dismissal) and advanced to `stage=local-normal-close`. Failed at `Observe-Owned` (`PDP_PROCESS_IDENTITY_REQUERY_ABSENT_OR_AMBIGUOUS`) on a short-lived exiting `msedgewebview2.exe` child (`pid=23224`, `imageMissing=True`, exited before 150ms requery). Failure close succeeded (`exit=True`), 11/11 handles settled (`unsettled=0`, `exactPathRemaining=0`), owner profile restored (`exists=True`), `formal_credit=0`. Reusing exact built kit under `P4-06-4-LOCAL-NATIVE-2026122b`.
+
+### P4-06-4-LOCAL-NATIVE-2026122b reconciled result
+
+Ran at 1.52 GiB available RAM. Startup responsiveness passed (`1380x860`, `iconic=False`, `process_handle_match=True`, `session=admission observed=9`). Failed at `stage=local-foreground` (`PDP_FOREGROUND_NOT_OWNED`) because Windows focus-stealing prevention blocked bare `SetForegroundWindow`. Failure close succeeded (`exit=True`), 10/10 handles settled (`unsettled=0`, `exactPathRemaining=0`), owner profile restored (`exists=True`), `formal_credit=0`. Reusing exact built kit with UIA/Win32 `Focus-OwnedWindow` helper under `P4-06-4-LOCAL-NATIVE-2026122c`.
