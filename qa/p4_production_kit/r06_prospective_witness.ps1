@@ -44,10 +44,11 @@ if ($running.Count) { throw 'R062_WITNESS_PILOTODIN_RUNNING' }
 $realProfile = Join-Path $env:LOCALAPPDATA 'com.pilotodin.studio'
 if (!(Test-Path -LiteralPath $realProfile -PathType Container)) { throw 'R062_REAL_PROFILE_MISSING' }
 
-# Isolated disposable QA profile MUST NOT pre-exist.
+# Isolated disposable QA profile path; if pre-existing, temporarily preserve & restore in finally.
 $isolatedAppId = 'com.pilotodin.p4isolatednativedev'
 $isolatedProfile = Join-Path $env:LOCALAPPDATA $isolatedAppId
-if (Test-Path -LiteralPath $isolatedProfile) { throw 'R062_ISOLATED_PROFILE_EXISTS' }
+$isolatedPrevBackup = Join-Path $repo ('.pilotodin-local\' + $localLeaf + '-isolated-prev-backup')
+if (Test-Path -LiteralPath $isolatedPrevBackup) { throw 'R062_ISOLATED_BACKUP_EXISTS' }
 
 $fpScript = Join-Path $repo 'qa\p4_native\r06_prospective_fingerprint.py'
 $witnessScript = Join-Path $PSScriptRoot 'r06_prospective_witness.py'
@@ -161,8 +162,13 @@ $desktopApp = $null
 $desktopOut = Join-Path $scratch 'isolated-desktop-stdout.log'
 $desktopErr = Join-Path $scratch 'isolated-desktop-stderr.log'
 $isolatedCreatedByUs = $false
+$isolatedBackedUp = $false
 
 try {
+  if (Test-Path -LiteralPath $isolatedProfile) {
+    Move-Item -LiteralPath $isolatedProfile -Destination $isolatedPrevBackup
+    $isolatedBackedUp = $true
+  }
   $desktopApp = Start-Process -FilePath $desktopExe -WorkingDirectory $launch -RedirectStandardOutput $desktopOut -RedirectStandardError $desktopErr -PassThru
   $deadline = [DateTime]::UtcNow.AddSeconds(90)
   $hwnd = [IntPtr]::Zero
@@ -237,6 +243,10 @@ finally {
     if ($isolatedProfile -like '*\com.pilotodin.p4isolatednativedev') {
       Remove-Item -LiteralPath $isolatedProfile -Recurse -Force -ErrorAction SilentlyContinue
     }
+  }
+  if ($isolatedBackedUp -and (Test-Path -LiteralPath $isolatedPrevBackup)) {
+    Move-Item -LiteralPath $isolatedPrevBackup -Destination $isolatedProfile
+    Write-Host 'R062_ISOLATED_PREV_RESTORED: True'
   }
 }
 
