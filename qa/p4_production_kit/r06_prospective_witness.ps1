@@ -203,7 +203,20 @@ try {
     Start-Sleep -Milliseconds 300
   } while ([DateTime]::UtcNow -lt $childDeadline)
   if (!$engineSeen) { throw 'R062_ISOLATED_ENGINE_NOT_OBSERVED' }
-  Write-Host ("R062_STAGE3_WINDOW_AND_ENGINE_OBSERVED handles={0}" -f $handles.Count)
+  # Wait for isolated React close listener to mount before sending WM_CLOSE
+  $readyDeadline = [DateTime]::UtcNow.AddSeconds(45)
+  $closeReady = $false
+  do {
+    if ($desktopApp.HasExited) { throw 'R062_ISOLATED_DESKTOP_EXITED_BEFORE_READY' }
+    if ((Test-Path -LiteralPath $desktopErr) -and ((Get-Content -LiteralPath $desktopErr -Raw -ErrorAction SilentlyContinue) -match 'RAPID_BOOT_STAGE workspace_close_ready')) {
+      $closeReady = $true
+      break
+    }
+    Start-Sleep -Milliseconds 300
+  } while ([DateTime]::UtcNow -lt $readyDeadline)
+  if (!$closeReady) { throw 'R062_ISOLATED_CLOSE_LISTENER_NOT_READY' }
+  if (Test-Path -LiteralPath $isolatedProfile) { $isolatedCreatedByUs = $true }
+  Write-Host ("R062_STAGE3_WINDOW_AND_ENGINE_OBSERVED handles={0} closeReady=True" -f $handles.Count)
 
   # Single clean WM_CLOSE
   if (![R06Native]::PostMessage($hwnd, 16, [UIntPtr]::Zero, [IntPtr]::Zero)) { throw 'R062_WM_CLOSE_FAILED' }
