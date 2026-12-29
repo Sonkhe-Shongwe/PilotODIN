@@ -629,18 +629,29 @@ if($UninstrumentedImport){
            if($buttons.Count -ne 1){break}
            $labels=@($row.FindAll($Scope,$textType) | ForEach-Object {$_.Current.Name} | Where-Object {$_ -cmatch '^Version [0-9]+ · '})
            if($labels.Count -eq 0 -and $LocalWindows){
-             $seenParents=@{}
+             $seenLabels=@{}
              $joinedLabels=@()
-             foreach($t in $row.FindAll($Scope,$textType)){
-               $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
-               if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
-               $prid=($p.GetRuntimeId() -join ':')
-               if(!$prid -or $seenParents.ContainsKey($prid)){continue}
-               $seenParents[$prid]=$true
-               $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
-               $joined=($parts -join '')
-               if($joined -cmatch '^Version [0-9]+ · '){$joinedLabels+=$joined}
-               elseif((($joined -replace '\s+',' ').Trim()) -cmatch '^Version [0-9]+ · '){$joinedLabels+=(($joined -replace '\s+',' ').Trim())}
+             foreach($ln in @(Get-OwnedTextPatternLines $row $owned)){
+               if($ln -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($ln)){
+                 $seenLabels[$ln]=$true; $joinedLabels+=$ln
+               }
+             }
+             if($joinedLabels.Count -eq 0){
+               $seenParents=@{}
+               foreach($t in $row.FindAll($Scope,$textType)){
+                 $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
+                 if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
+                 $prid=($p.GetRuntimeId() -join ':')
+                 if(!$prid -or $seenParents.ContainsKey($prid)){continue}
+                 $seenParents[$prid]=$true
+                 $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
+                 $joined=($parts -join '')
+                 if($joined -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($joined)){$seenLabels[$joined]=$true;$joinedLabels+=$joined}
+                 else{
+                   $norm=(($joined -replace '\s+',' ').Trim())
+                   if($norm -cmatch '^Version [0-9]+ · ' -and !$seenLabels.ContainsKey($norm)){$seenLabels[$norm]=$true;$joinedLabels+=$norm}
+                 }
+               }
              }
              $labels=@($joinedLabels)
            }
@@ -660,6 +671,34 @@ if($UninstrumentedImport){
    if($found.Count -gt 1){throw 'PDP_UIA_TARGET_AMBIGUOUS'}
    if($found.Count -eq 1){return @($found.Values)[0]}
  }
+ function Get-OwnedTextPatternLines($Element,$Owned){
+   $lines=@()
+   if(!$Element){return $lines}
+   $candidates=@()
+   $tp=$null
+   if($Element.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)){
+     $candidates+=,$tp
+   }else{
+     $docCond=[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Document)
+     foreach($doc in $Element.FindAll($Scope,$docCond)){
+       if(!$Owned.ContainsKey([int]$doc.Current.ProcessId)){continue}
+       $dtp=$null
+       if($doc.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$dtp)){
+         $candidates+=,$dtp
+       }
+     }
+   }
+   foreach($pat in $candidates){
+     $raw=$null
+     try{$raw=$pat.DocumentRange.GetText(-1)}catch{continue}
+     if(!$raw){continue}
+     foreach($seg in ($raw -split "`r`n|`n|`r")){
+       $norm=(($seg -replace "\u00a0",' ') -replace '\s+',' ').Trim()
+       if($norm){$lines+=$norm}
+     }
+   }
+   return $lines
+ }
  function Find-JoinedTextControl([string]$Name){
    Assert-Window $h $app
    $owned=Observe-Owned
@@ -671,6 +710,9 @@ if($UninstrumentedImport){
      if(!$owned.ContainsKey([int][RapidNative]::Pid($rootHandle))){throw 'PDP_RENDER_PROCESS_NOT_OWNED'}
      $rootElement=$AE::FromHandle($rootHandle)
      if(!$rootElement){continue}
+     foreach($ln in @(Get-OwnedTextPatternLines $rootElement $owned)){
+       if($ln -ceq $Name){return $rootElement}
+     }
      $seenParents=@{}
      foreach($t in $rootElement.FindAll($Scope,$textType)){
        $tc=$t.Current
@@ -682,7 +724,7 @@ if($UninstrumentedImport){
        $seenParents[$prid]=$true
        $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
        $joined=($parts -join '')
-       $norm=($joined -replace '\s+',' ').Trim()
+       $norm=(($joined -replace "\u00a0",' ') -replace '\s+',' ').Trim()
        if($joined -ceq $Name -or $norm -ceq $Name){
          $found[$prid]=$p
        }
@@ -1017,6 +1059,21 @@ if($UninstrumentedImport){
          if(!$owned.ContainsKey([int][RapidNative]::Pid($rootHandle))){throw 'PDP_DIAGNOSTIC_ROOT_NOT_OWNED'}
          $element=$AE::FromHandle($rootHandle)
          if($element){Dump-Tree $element $stage $owned | Write-Host}
+       }
+       if($LocalWindows){
+         $docLines=@()
+         foreach($rootHandle in @([RapidNative]::RenderChildren($h))){
+           $element=$AE::FromHandle($rootHandle)
+           if(!$element){continue}
+           foreach($ln in @(Get-OwnedTextPatternLines $element $owned)){
+             if($ln -match '(records|fields|rapid_synthetic|WORKING VERSION|Version [0-9]|Review |trim_whitespace|Save As)'){
+               $docLines+=$ln
+               if($docLines.Count -ge 15){break}
+             }
+           }
+           if($docLines.Count -ge 15){break}
+         }
+         Write-Host ('RAPID_SMOKE_DOC_LINES '+(ConvertTo-Json -InputObject @($docLines) -Compress))
        }
      }
    }catch{Write-Host 'RAPID_SMOKE_PDP_DIAGNOSTIC_UNAVAILABLE'}
