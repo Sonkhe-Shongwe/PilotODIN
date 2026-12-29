@@ -106,9 +106,11 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 10.1–10.4 **PASS** (29 December 2026): [local Windows prospective preservation witness `P4-10-R062-OWNER-20261248`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-101-104-r062-local-windows-prospective-preservation-pass) (`fa3b499d`, receipt `c24d42b2…`, `8/8` PDP `R06.2` gates, `endpoint_status=MATCH`, `data_subtree_match=true`, `readable_files=250`, `data_files=7`, `data_unreadable_files=0`, transparent `acl_restricted_webview_files=9` & `acl_restricted_webview_dirs=9`, `10/10` negative engine controls, isolated desktop clean single `WM_CLOSE`, `handles_observed=9`, `handles_unsettled=0`, `survivors=0`). Revised **`R06.2`** earned (5 points; Official P4 **`17/20 = 85.0%`**, Fixed Register **`7/12 = 58.3%`**, `0` excepted); historical `R06.1` (74 differences, unknown writer) unchanged.
 
-### 11 | Historical incident (3, current 0/3)
+### 11 | Historical incident (3, current 2/3 — BLOCKED on 11.3 owner decision)
 
 11.1 material new independent incident-time evidence evaluated OR PR1-D prerequisites (prospective R06.2 and applicable filesystem/network/production lifecycle actual passes) established; 11.2 evidence-supported disposition OR exact written residual-risk exception record with preserved historical uncertainty and follow-up; 11.3 R06.1 actual accepted result OR separate explicit owner exception decision. On exception, record checks evidenced at scope but package status EXCEPTION, not PASS; no official point. Historical documentary disposition complete, not renewed search or closure; 74 differences and unknown writer remain. PR1-D exact adopted clause controls, no new exception.
+
+11.1–11.2 **evidenced** (29 December 2026, status **`BLOCKED`** awaiting `11.3` owner decision): [PILOTODIN_R061_PR1D_RESIDUAL_RISK_ASSESSMENT_2026-12-29.md](./PILOTODIN_R061_PR1D_RESIDUAL_RISK_ASSESSMENT_2026-12-29.md) reconciles all verified PR1-D prerequisites (`R02.5`, `R02.6`, `D1–D2`, `R06.2`) and records the written residual-risk assessment and non-waiver clause. **`11.3` NOT GRANTED** (`R06.1` remains `0/5`, `OPEN`, `BLOCKING`; `0` excepted; Official P4 `17/20 = 85.0%`; Fixed Register `7/12 = 58.3%`).
 
 ### 12 | Consolidation and signoff (4, current 0/4)
 
