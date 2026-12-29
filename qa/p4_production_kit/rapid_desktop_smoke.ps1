@@ -917,7 +917,11 @@ if($UninstrumentedImport){
    Write-Output ('RAPID_OFFLINE_SOCKETS_LOOPBACK_ONLY stage='+$StageName+' pids='+$pidList.Count+' listeners='+@($sockData.loopback_listeners).Count+' nonLoopback=0')
    if($ProbeIpc){
      if($EnginePid -le 0){throw 'PDP_OFFLINE_ENGINE_PID_MISSING'}
-     $engineListeners=@($sockData.loopback_listeners | Where-Object { [int]$_.pid -eq $EnginePid -and $_.local_ip -ceq '127.0.0.1' })
+     $engineExe = Join-Path (Split-Path $Exe) 'pilotodin-engine.exe'
+     $engineListeners = @($sockData.loopback_listeners | Where-Object {
+       $p = [int]$_.pid
+       $_.local_ip -ceq '127.0.0.1' -and $handles.ContainsKey($p) -and $handles[$p].Image -ieq $engineExe
+     })
      if($engineListeners.Count -ne 1){throw 'PDP_OFFLINE_ENGINE_LISTENER_AMBIGUOUS'}
      $enginePort=[int]$engineListeners[0].local_port
      $ipcRaw=@(& $AuditPython -I -B $OfflineBoundaryScript --probe-live-ipc $enginePort)

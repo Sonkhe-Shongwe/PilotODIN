@@ -136,16 +136,25 @@ try {
   Write-Host ''
   Write-Host '=== ATTENDED OFFLINE STEP ==='
   Write-Host 'Turn Airplane Mode ON (or disconnect Wi-Fi) now.'
-  [void](Read-Host 'Press ENTER once the laptop is disconnected to start the offline witness')
-
-  $offBeforeRaw = @(& $AuditPython -I -B $boundaryScript --verify-offline --peer ("{0}:{1}" -f $PeerHost, $PeerPort))
-  if ($LASTEXITCODE -ne 0 -or $offBeforeRaw.Count -ne 1) { throw 'OFFLINE_WITNESS_HOST_NOT_DISCONNECTED_BEFORE' }
-  $offlineBefore = $offBeforeRaw[0] | ConvertFrom-Json -AsHashtable
-  if ($offlineBefore.ok -ne $true -or $offlineBefore.disconnected -ne $true) { throw 'OFFLINE_WITNESS_HOST_NOT_DISCONNECTED_BEFORE' }
+  for ($try = 1; $try -le 5; $try++) {
+    [void](Read-Host 'Press ENTER once the laptop is disconnected to start the offline witness')
+    $offBeforeRaw = @(& $AuditPython -I -B $boundaryScript --verify-offline --peer ("{0}:{1}" -f $PeerHost, $PeerPort))
+    $offBeforeExit = $LASTEXITCODE
+    if ($offBeforeExit -eq 0 -and $offBeforeRaw.Count -eq 1) {
+      $cand = $offBeforeRaw[0] | ConvertFrom-Json -AsHashtable
+      if ($cand.ok -eq $true -and $cand.disconnected -eq $true) {
+        $offlineBefore = $cand
+        break
+      }
+    }
+    if ($try -eq 5) { throw 'OFFLINE_WITNESS_HOST_NOT_DISCONNECTED_BEFORE' }
+    Write-Host ("Still seeing active connectivity ({0}). Wait a few seconds after turning Airplane Mode ON, then try again ({1}/5)." -f ($offBeforeRaw -join ''), $try)
+  }
   Write-Host ("OFFLINE_BEFORE_PASS error_code={0}" -f $offlineBefore.peer_probe.error_code)
 
   $exe = Join-Path $launch 'pilotodin-desktop.exe'
-  & $smokeScript -Exe $exe -Scratch $scratch -UninstrumentedImport -FullQualityJourney -LocalWindows -OfflineMode `
+  & "$PSHOME\pwsh.exe" -NoProfile -NonInteractive -File $smokeScript `
+    -Exe $exe -Scratch $scratch -UninstrumentedImport -FullQualityJourney -LocalWindows -OfflineMode `
     -AuditPython $AuditPython -AuditScript $auditScript -OfflineBoundaryScript $boundaryScript 2>&1 |
     Tee-Object -FilePath $smokeLog
   $smokeExit = $LASTEXITCODE
@@ -194,12 +203,20 @@ Write-Host ''
 Write-Host '=== RECONNECT STEP ==='
 Write-Host 'Offline journey complete and owner profile restored.'
 Write-Host 'Turn Airplane Mode OFF (reconnect Wi-Fi), wait a few seconds, then press ENTER.'
-[void](Read-Host 'Press ENTER once reconnected to verify connectivity restored')
-
-$postPosRaw = @(& $AuditPython -I -B $boundaryScript --probe-peer $PeerHost $PeerPort --expect reachable)
-if ($LASTEXITCODE -ne 0 -or $postPosRaw.Count -ne 1) { throw 'OFFLINE_WITNESS_POST_POSITIVE_FAILED' }
-$postPos = $postPosRaw[0] | ConvertFrom-Json -AsHashtable
-if ($postPos.ok -ne $true -or $postPos.reachable -ne $true) { throw 'OFFLINE_WITNESS_POST_POSITIVE_FAILED' }
+for ($try = 1; $try -le 5; $try++) {
+  [void](Read-Host 'Press ENTER once reconnected to verify connectivity restored')
+  $postPosRaw = @(& $AuditPython -I -B $boundaryScript --probe-peer $PeerHost $PeerPort --expect reachable)
+  $postPosExit = $LASTEXITCODE
+  if ($postPosExit -eq 0 -and $postPosRaw.Count -eq 1) {
+    $candPost = $postPosRaw[0] | ConvertFrom-Json -AsHashtable
+    if ($candPost.ok -eq $true -and $candPost.reachable -eq $true) {
+      $postPos = $candPost
+      break
+    }
+  }
+  if ($try -eq 5) { throw 'OFFLINE_WITNESS_POST_POSITIVE_FAILED' }
+  Write-Host ("Gateway not reachable yet ({0}). Wait a few seconds for Wi-Fi to reconnect, then try again ({1}/5)." -f ($postPosRaw -join ''), $try)
+}
 Write-Host ("POST_POSITIVE_PASS method={0} elapsed_ms={1}" -f $postPos.method, $postPos.elapsed_ms)
 
 $receipt = [ordered]@{
