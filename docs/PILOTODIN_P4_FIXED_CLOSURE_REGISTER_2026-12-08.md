@@ -88,9 +88,11 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 07.2–07.5 **PASS** (29 December 2026): [local Windows native witness `P4-06-4-LOCAL-NATIVE-20261239`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-064-and-072-075-r025-local-windows-native-pass) (`be6c4fc0`, `desktop=570a6598…`, `engine=8eaef5da…`, static-b12864 `inference=910fed37…`, `auditScript=bfa80f00…`, `FULL_JOURNEY_AUDIT_PASS version=3 exports=2`, `UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS`). Revised `R02.5` earned (5 points); historical original-scope FAIL retained.
 
-### 08 | Native network method (4, current 0/4)
+### 08 | Native network method (4, current 2/4)
 
 08.1 chosen offline-boundary feasibility established; 08.2 controlled peer and actual disconnected route admission; 08.3 application transport/IPC and independent negative/lifetime coverage; 08.4 complete safe method with applicable authority and settlement. PFC-B; historical NI-B 17-case connected-host OS enforcement and NI66/100 remain separate unearned scope.
+
+08.1 and 08.3 **PASS** (29 December 2026): [offline-boundary feasibility and IPC/transport receipt](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-081-and-083-offline-boundary-feasibility-and-ipc-transport-pass) (`279` backend pytest + `26` subtests, `52` Node tests, `32` new offline-boundary tests incl. live `desktop_runner` Win32 `iphlpapi` socket snapshot and `13` negative IPC checks, `tauri.conf.json` CSP verified, `7/7` audit self-test, PowerShell 7 parse `0` errors). `08.2` and `08.4` remain **OPEN** pending one owner-approved attended physical disconnected native witness (`P4-09-OFFLINE-LOCAL-<hex8>`).
 
 ### 09 | Network acceptance (4, current 0/4)
 

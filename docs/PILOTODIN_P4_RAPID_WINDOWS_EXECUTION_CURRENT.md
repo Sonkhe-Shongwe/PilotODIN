@@ -1011,3 +1011,33 @@ One owner-approved local Windows uninstrumented production-equivalent personal-u
 - Satisfies owner-adopted practical data-protection (**PDP**, 12 December 2026) application-level assurance predicates for **`06.4`** (Package `06`: `3/4 → 4/4 PASS`), **`07.2–07.5`** (Package `07`: `1/5 → 5/5 PASS`), **`D1–D2`** (Source `D`: `0/2 → 2/2`, total `15/17 → 17/17 = 100.0%`), and **`R02.5`** (Official P4: `14/20 = 70.0% → 15/20 = 75.0%, +5.0 pp`; Fixed Packages passed `2/12 = 16.7% → 4/12 = 33.3%, +16.7 pp`).
 - Prior failed attempts `20261229/a/b/c/d/e/f` and `20261230–20261238` remain reconciled with `formal_credit=0`.
 - Scoped application-level assurance only: NOT OS-enforced confinement, NOT proof of absence of every transient OS write, NOT historic G2/G3/G4/original-N12-44838416004 PASS. Historical G2/PFC failures, `native-004` hold, R02.6, R03.3, R03.4, R06.1 (74 differences, unknown writer), R06.2, installer freeze, and P5 hold remain unchanged.
+
+## 29 December 2026 | P4 08.1 and 08.3 offline-boundary feasibility and IPC-transport pass
+
+One local Windows source/method verification wave at starting HEAD `2dcc46cb1483e0bb05c93350443bbabad8f81387` (`feature/live-dev-workspace-20261023`), reusing the verified Wave 1 uninstrumented kit (`desktop=570a6598…`, `engine=8eaef5da…`, static-b12864 `inference=910fed37…`, zero rebuilds, zero AI inference, zero OS/firewall changes, `native-004` untouched, owner `%LOCALAPPDATA%\com.pilotodin.studio` untouched).
+
+**Read-only physical Windows network topology (`rapid_offline_boundary.py --check-host`):**
+- Physical adapters: `WiFi` (`Realtek 8822CE Wireless LAN 802.11ac PCI-E NIC`, `Up`, sole IPv4 default route `0.0.0.0/0 -> 10.189.80.119`, DNS `10.189.80.119`), `Ethernet` (`Disconnected`), `Bluetooth Network Connection` (`Disconnected`).
+- Disclosed host-only virtual switches (zero default routes): `vEthernet (Default Switch)` (`Hyper-V Virtual Ethernet Adapter`, `Up`), `vEthernet (WSL (Hyper-V firewall))` (`Hyper-V Virtual Ethernet Adapter #2`, `Up`).
+- Loopback self-check: `loopback_ok=true`.
+- Chosen PFC-B route (`08.1`): attended physical disconnected synthetic native witness on this same Windows 11 laptop (`WiFi` / Airplane Mode toggled manually by the owner for ~2 minutes, zero OS/firewall/security modifications, zero public IP probes, controlled private peer `10.189.80.119:53` pre/post positive + immediate OS unreachable negative during offline interval, refusing timeout-only proof).
+
+**New fail-closed offline-boundary verifier & prepared witness runners (NOT executed against desktop):**
+- `qa/p4_production_kit/rapid_offline_boundary.py`: `sha256=69d6f3f7120b27399670b6ec8eba21e357dd1e4fb966a9be83dc3412de5c4f95` (stdlib-only Python 3.11/3.12: `verify_desktop_csp`, private-only `probe_controlled_peer` refusing public IPs and timeout-only proof, `inspect_host_network`, Win32 `iphlpapi` `snapshot_owned_sockets`, 13-check `probe_live_desktop_ipc_negatives`, deterministic 10-gate `evaluate_offline_receipt`).
+- `qa/p4_production_kit/rapid_offline_witness.ps1`: `sha256=274854ccf40e2c22a1ee426b7cce674add6bfd5322476186a62296be5dc25a32` (PowerShell 7 parser: `0` errors; attended pre-online → owner disconnects → `--verify-offline` + `rapid_desktop_smoke.ps1 -LocalWindows -OfflineMode -UninstrumentedImport -FullQualityJourney` + post-journey `--verify-offline` + unconditional owner profile restore → owner reconnects → post-online + receipt evaluation).
+- `qa/p4_production_kit/rapid_desktop_smoke.ps1`: `sha256=606803ce88c9322ac01cc43d5c724bce40e4a6054bcae8cd5647c73eec79a08c` (PowerShell 7 parser: `0` errors; minimal `-OfflineMode` / `-OfflineBoundaryScript` hook preserving all existing hosted and `06.4` guards).
+- `qa/p4_production_kit/rapid_quality_audit.py`: `sha256=b4b87f7a00cd62877e35a8de67433d6256b2eca4f766414ea84fc33d30c0b2b0` (minimal 2-path extension allowing `p4-09-offline-[0-9a-f]{8}` with `native-09-offline-started` alongside `p4-064-local-[0-9a-f]{8}`; `--local --endpoint-self-test`: `7/7 passed`).
+
+**Actual verification executed:**
+- Existing backend transport/IPC/local-only/egress pytest suites (`C5 Python 3.11.9`, scrubbed `PILOTODIN_*` env): `test_ni_local_only.py`, `test_ni_network_mode.py`, `test_c4_cloud_intent.py`, `test_desktop_foundation.py`, `test_c3_local_verifier_trust.py`, `test_desktop_runner_process_smoke.py`, `test_p4_n12_egress.py` → **`279 passed, 26 subtests passed`** (`56.70s`, exit `0`).
+- Existing frontend Node suites (`node --test`, scrubbed `PILOTODIN_*` env): `ni-local-only-policy.test.mjs`, `p3-native-w5-ipc-guard.test.cjs`, `desktop-ai-boundaries.test.cjs` → **`52 passed, 0 failed`** (`1.21s`, exit `0`).
+- New `tests/test_p4_08_offline_boundary.py` (`C5 Python 3.11.9`): **`32 passed`** (`4.86s`, exit `0`), including live `backend.desktop_runner` Win32 `iphlpapi` owned-socket snapshot (`127.0.0.1:<port>`, zero non-loopback endpoints), **all 13 live unauthenticated IPC/origin/relay/cloud negative checks**, and clean `SHUTDOWN_REQUEST` exit `0`.
+- Sidecar `Python 3.12.3` (`build\p2-sidecar-env\venv`): `py_compile` PASS, `--self-test` PASS, `--verify-csp frontend/src-tauri/tauri.conf.json` PASS (`default-src ['self']`, `connect-src ['self', 'ipc:', 'http://ipc.localhost', 'http://127.0.0.1:*']`), and live Win32 `iphlpapi` `snapshot_owned_sockets` PASS.
+- `rapid_quality_audit.py --local --endpoint-self-test`: `7/7 passed` (`PDP_INDEPENDENT_ENDPOINT_METHOD_FIXTURES_PASS 7`).
+- PowerShell 7.6.10 parser check: `rapid_desktop_smoke.ps1` `errors=0`, `rapid_offline_witness.ps1` `errors=0`.
+
+**Accepted scope and preserved boundaries:**
+- Earns **`08.1`** (chosen PFC-B offline-boundary feasibility established) and **`08.3`** (application transport/IPC and independent negative/lifetime coverage verified at current HEAD): Package `08`: **`0/4 → 2/4 (50.0%, +50.0 pp)`**.
+- Official P4 remains **`15/20 (75.0%, +0.0 pp)`**; Source **`17/17 (100.0%)`**; Fixed 12-Package Register **`4/12 passed (33.3%)`**, `0` excepted.
+- **`08.2`**, **`08.4`**, **`09.1–09.4`**, and revised **`R02.6`** remain **OPEN** pending one owner-approved attended physical disconnected native witness (`P4-09-OFFLINE-LOCAL-<hex8>`).
+- Historical NI-B 17-case connected-host OS enforcement, NI `66/100`, original-scope `R02.6` FAIL (`run 44838416004`), `native-004` hold, `R03.3`/`R03.4`, `R06.1`/`R06.2`, installer freeze, and P5 hold remain unchanged.

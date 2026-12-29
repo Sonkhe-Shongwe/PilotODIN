@@ -73,11 +73,14 @@ def witness_scope(scratch, local):
     if local:
         repo = Path(__file__).resolve(strict=True).parents[2]
         root = repo / ".pilotodin-local"
+        is_064 = re.fullmatch(r"p4-064-local-[0-9a-f]{8}", scratch.name) is not None
+        is_09 = re.fullmatch(r"p4-09-offline-[0-9a-f]{8}", scratch.name) is not None
         need(os.name == "nt" and not os.environ.get("GITHUB_ACTIONS")
-             and scratch.parent == root and re.fullmatch(r"p4-064-local-[0-9a-f]{8}", scratch.name),
+             and scratch.parent == root and (is_064 or is_09),
              "QUALITY_LOCAL_SCRATCH_SCOPE")
         owned(scratch, Path(repo.anchor))
-        marker = owned(scratch / "native-064-started", scratch)
+        marker_name = "native-064-started" if is_064 else "native-09-offline-started"
+        marker = owned(scratch / marker_name, scratch)
         marker_info = marker.lstat()
         need(stat.S_ISREG(marker_info.st_mode) and marker_info.st_nlink == 1 and marker_info.st_size == 0,
              "QUALITY_LOCAL_RUN_MARKER")

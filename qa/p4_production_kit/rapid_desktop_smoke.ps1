@@ -1,6 +1,7 @@
-﻿param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney,[switch]$LocalWindows)
+﻿param([Parameter(Mandatory=$true)][string]$Exe,[Parameter(Mandatory=$true)][string]$Scratch,[switch]$UninstrumentedImport,[switch]$InteropOnly,[string]$AuditPython,[string]$AuditScript,[switch]$FullQualityJourney,[switch]$LocalWindows,[switch]$OfflineMode,[string]$OfflineBoundaryScript)
 $ErrorActionPreference='Stop'
 if($FullQualityJourney -and (!$UninstrumentedImport -or $InteropOnly)){throw 'PDP_FULL_JOURNEY_SCOPE'}
+if($OfflineMode -and (!$LocalWindows -or !$FullQualityJourney -or !$OfflineBoundaryScript)){throw 'PDP_OFFLINE_MODE_SCOPE'}
 if($LocalWindows){
  if(!$FullQualityJourney -or !$IsWindows -or ![Environment]::UserInteractive -or $env:GITHUB_ACTIONS){throw 'PDP_LOCAL_HOST_SCOPE'}
  $local=[Environment]::GetFolderPath('LocalApplicationData')
@@ -19,12 +20,22 @@ if($LocalWindows){
  $stateText=& git -C $repo show "${head}:CONTINUATION_STATE.json"
  if($LASTEXITCODE -ne 0){throw 'PDP_LOCAL_STATE'}
  $op=($stateText | ConvertFrom-Json -AsHashtable).operation
- if($op.state -cne 'ISSUED' -or $op.id -cnotmatch '^P4-06-4-LOCAL-NATIVE-([0-9a-f]{8})$' -or !$op.local_064){throw 'PDP_LOCAL_OPERATION_NOT_ISSUED'}
- $localLeaf='p4-064-local-'+$Matches[1]
+ if($OfflineMode){
+   if($op.state -cne 'ISSUED' -or $op.id -cnotmatch '^P4-09-OFFLINE-LOCAL-([0-9a-f]{8})$' -or !$op.local_09_offline){throw 'PDP_OFFLINE_OPERATION_NOT_ISSUED'}
+   $localLeaf='p4-09-offline-'+$Matches[1]
+   $pinMap=$op.local_09_offline
+   $startMarkerName='native-09-offline-started'
+ }else{
+   if($op.state -cne 'ISSUED' -or $op.id -cnotmatch '^P4-06-4-LOCAL-NATIVE-([0-9a-f]{8})$' -or !$op.local_064){throw 'PDP_LOCAL_OPERATION_NOT_ISSUED'}
+   $localLeaf='p4-064-local-'+$Matches[1]
+   $pinMap=$op.local_064
+   $startMarkerName='native-064-started'
+ }
  $expectedScratch=Join-Path $repo (Join-Path '.pilotodin-local' $localLeaf)
  $launch=Join-Path $expectedScratch 'desktop-launch'
  if($Scratch -cne $expectedScratch -or $Exe -cne (Join-Path $launch 'pilotodin-desktop.exe') -or
     $AuditScript -cne (Join-Path $PSScriptRoot 'rapid_quality_audit.py')){throw 'PDP_LOCAL_PATH_SCOPE'}
+ if($OfflineMode -and $OfflineBoundaryScript -cne (Join-Path $PSScriptRoot 'rapid_offline_boundary.py')){throw 'PDP_OFFLINE_SCRIPT_PATH_SCOPE'}
  & git -C $repo check-ignore -q -- $expectedScratch
  if($LASTEXITCODE -ne 0){throw 'PDP_LOCAL_SCRATCH_NOT_IGNORED'}
  $pins=[ordered]@{
@@ -35,9 +46,10 @@ if($LocalWindows){
    auditPython=$AuditPython
    auditScript=$AuditScript
  }
+ if($OfflineMode){$pins['offlineBoundaryScript']=$OfflineBoundaryScript}
  foreach($key in $pins.Keys){
    $file=$pins[$key]
-   $pin=$op.local_064[$key+'Sha256']
+   $pin=$pinMap[$key+'Sha256']
    if(!$file -or $pin -cnotmatch '^[0-9a-f]{64}$' -or
       $pin -ceq '8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998' -or
       $file -notmatch '^[A-Z]:\\' -or $file -cne [IO.Path]::GetFullPath($file)){throw 'PDP_LOCAL_INPUT_SCOPE'}
@@ -52,13 +64,13 @@ if($LocalWindows){
  if($manifest.schema_version -ne 2 -or $manifest.runtime_profile -cne 'static-b12864' -or
     $manifest.model_file -cne 'qwen3-1.7b-q4_k_m.gguf' -or $manifest.model_alias -cne 'pilotodin-qwen3-1.7b' -or
     $manifest.model_bytes -ne 1282439264 -or $manifest.model_sha256 -cne 'd2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5' -or
-    $manifest.server_sha256 -cne $op.local_064.inferenceSha256 -or
+    $manifest.server_sha256 -cne $pinMap.inferenceSha256 -or
     $manifest.runtime_dll_sha256 -isnot [System.Collections.IDictionary] -or
     $manifest.runtime_dll_sha256.Count -or (Test-Path -LiteralPath (Join-Path $launch 'llama-runtime'))){throw 'PDP_LOCAL_STATIC_PROFILE'}
  $model=Get-Item -LiteralPath (Join-Path $launch ('models\'+$manifest.model_file)) -Force
  if($model.PSIsContainer -or ($model.Attributes -band [IO.FileAttributes]::ReparsePoint) -or $model.Length -ne $manifest.model_bytes -or
     (Get-FileHash -LiteralPath $model.FullName -Algorithm SHA256).Hash.ToLowerInvariant() -cne $manifest.model_sha256){throw 'PDP_LOCAL_MODEL_DRIFT'}
- if(Test-Path -LiteralPath (Join-Path $Scratch 'native-064-started')){throw 'PDP_LOCAL_ATTEMPT_EXISTS'}
+ if(Test-Path -LiteralPath (Join-Path $Scratch $startMarkerName)){throw 'PDP_LOCAL_ATTEMPT_EXISTS'}
 }
 Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
 Add-Type -TypeDefinition @'
@@ -511,7 +523,7 @@ if($UninstrumentedImport){
  $auditScope=@()
  if($LocalWindows){
    $auditScope=@('--local')
-   $marker=Join-Path $Scratch 'native-064-started'
+   $marker=Join-Path $Scratch $startMarkerName
    [IO.File]::Open($marker,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None).Dispose()
  }
  $rows=@('OrderID,Segment,Amount,ReviewGroup')
@@ -893,6 +905,28 @@ if($UninstrumentedImport){
    $null=Await-Control 'rapid_synthetic_revenue.csv' '' 35 'PDP_IMPORT_FILENAME_NOT_OBSERVED'
    Write-Host 'RAPID_SMOKE_PDP_ACTIVE_PROJECT_FILENAME_OBSERVED'
  }
+ function Invoke-OfflineChecks([string]$StageName,[int]$EnginePid=0,[switch]$ProbeIpc){
+   if(!$OfflineMode){return}
+   $ownedNow=Observe-Owned
+   $pidList=@($ownedNow.Keys | Where-Object { [int]$_ -gt 0 } | Sort-Object)
+   if(!$pidList.Count){throw 'PDP_OFFLINE_NO_OWNED_PIDS'}
+   $sockRaw=@(& $AuditPython -I -B $OfflineBoundaryScript --snapshot-sockets ($pidList -join ','))
+   if($LASTEXITCODE -ne 0 -or $sockRaw.Count -ne 1){throw 'PDP_OFFLINE_SOCKET_SNAPSHOT_FAILED'}
+   $sockData=$sockRaw[0] | ConvertFrom-Json -AsHashtable
+   if($sockData.loopback_only -ne $true -or @($sockData.non_loopback_endpoints).Count -ne 0){throw 'PDP_OFFLINE_NON_LOOPBACK_SOCKET'}
+   Write-Output ('RAPID_OFFLINE_SOCKETS_LOOPBACK_ONLY stage='+$StageName+' pids='+$pidList.Count+' listeners='+@($sockData.loopback_listeners).Count+' nonLoopback=0')
+   if($ProbeIpc){
+     if($EnginePid -le 0){throw 'PDP_OFFLINE_ENGINE_PID_MISSING'}
+     $engineListeners=@($sockData.loopback_listeners | Where-Object { [int]$_.pid -eq $EnginePid -and $_.local_ip -ceq '127.0.0.1' })
+     if($engineListeners.Count -ne 1){throw 'PDP_OFFLINE_ENGINE_LISTENER_AMBIGUOUS'}
+     $enginePort=[int]$engineListeners[0].local_port
+     $ipcRaw=@(& $AuditPython -I -B $OfflineBoundaryScript --probe-live-ipc $enginePort)
+     if($LASTEXITCODE -ne 0 -or $ipcRaw.Count -ne 1){throw 'PDP_OFFLINE_IPC_NEGATIVES_FAILED'}
+     $ipcData=$ipcRaw[0] | ConvertFrom-Json -AsHashtable
+     if($ipcData.ok -ne $true -or [int]$ipcData.checks -lt 13){throw 'PDP_OFFLINE_IPC_NEGATIVES_INCOMPLETE'}
+     Write-Output ('RAPID_OFFLINE_IPC_NEGATIVES_PASS port='+$enginePort+' checks='+$ipcData.checks)
+   }
+ }
  function Ordinary-Start([string]$Session){
    if($LocalWindows){
      if($Session -eq 'admission' -and ((Test-Path -LiteralPath (Join-Path $local 'com.pilotodin.studio')) -or
@@ -916,6 +950,7 @@ if($UninstrumentedImport){
    Restore-Owned $h $app | Write-Host
    if(![RapidNative]::Responsive($h)){throw 'PDP_DESKTOP_UNRESPONSIVE'}
    $engineId=Check-Engine $app
+   $script:currentEngineId=[int]$engineId
    $owned=Observe-Owned
    if(!$owned.ContainsKey([int]$engineId) -or !$handles.ContainsKey([int]$engineId) -or $handles[[int]$engineId].Image -ine (Join-Path (Split-Path $Exe) 'pilotodin-engine.exe')){throw 'PDP_ENGINE_IDENTITY'}
    Write-Output ('RAPID_SMOKE_PDP_UNINSTRUMENTED_START_PASS session='+$Session+' observed='+$handles.Count)
@@ -958,6 +993,7 @@ if($UninstrumentedImport){
    if($LocalWindows){
      $stage='local-startup'
      Ordinary-Start 'admission'
+     if($OfflineMode){Invoke-OfflineChecks 'admission' $script:currentEngineId}
      $stage='local-foreground'
      $entry=Wait-For {if(Find-OrdinaryControl 'Choose dataset file' 'ControlType.Button'){'file'}elseif(Find-OrdinaryControl 'New project: import dataset' 'ControlType.Button'){'home'}} 30 'PDP_LOCAL_IMPORT_CONTROL'
      if($entry -eq 'home'){Click-Ordinary 'New project: import dataset'}
@@ -991,6 +1027,10 @@ if($UninstrumentedImport){
    if((ConvertTo-Json -InputObject $pair.external -Compress) -cne $sourceStamp){throw 'PDP_EXTERNAL_IMPORT_DRIFT'}
    $managedStamp=ConvertTo-Json -InputObject $pair.managed -Compress
    Write-Output 'RAPID_SMOKE_PDP_NATIVE_IMPORT_ENDPOINTS_PASS rows=24 columns=4'
+   if($OfflineMode){
+     $stage='offline-post-import'
+     Invoke-OfflineChecks 'first-post-import' $script:currentEngineId -ProbeIpc
+   }
    $stage='import-profile'
    $null=Await-Control '24 records · 4 fields · rapid_synthetic_revenue.csv' '' 90 'PDP_IMPORT_PROFILE_NOT_OBSERVED'
    Write-Host 'RAPID_SMOKE_PDP_IMPORT_PROFILE_OBSERVED'
@@ -1037,6 +1077,10 @@ if($UninstrumentedImport){
       Select-JourneyExport 'Version' 0x24 'v0 · original'
       Select-JourneyExport 'Format' 0x23 'Excel XLSX'
       Save-JourneyExport 'rapid_historical_v0.xlsx'
+      if($OfflineMode){
+        $stage='offline-post-export'
+        Invoke-OfflineChecks 'first-post-export' $script:currentEngineId
+      }
       $journeyEvidence=Capture-FullJourney
     }
    $stage='first-close'
@@ -1046,6 +1090,7 @@ if($UninstrumentedImport){
     }else{Same-Pair (Capture-Endpoint '--endpoint-v1')}
    $stage='reopen'
    Ordinary-Start 'reopen'
+   if($OfflineMode){Invoke-OfflineChecks 'reopen' $script:currentEngineId}
    if($LocalWindows){
      $reopenView=Wait-For {
        if((Find-OrdinaryControl '24 records · 4 fields · rapid_synthetic_revenue.csv' '' $true) -or (Find-JoinedTextControl '24 records · 4 fields · rapid_synthetic_revenue.csv')){'home'}
