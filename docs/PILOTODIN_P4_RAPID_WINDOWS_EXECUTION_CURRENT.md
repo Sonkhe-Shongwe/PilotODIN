@@ -1041,3 +1041,32 @@ One local Windows source/method verification wave at starting HEAD `2dcc46cb1483
 - Official P4 remains **`15/20 (75.0%, +0.0 pp)`**; Source **`17/17 (100.0%)`**; Fixed 12-Package Register **`4/12 passed (33.3%)`**, `0` excepted.
 - **`08.2`**, **`08.4`**, **`09.1–09.4`**, and revised **`R02.6`** remain **OPEN** pending one owner-approved attended physical disconnected native witness (`P4-09-OFFLINE-LOCAL-<hex8>`).
 - Historical NI-B 17-case connected-host OS enforcement, NI `66/100`, original-scope `R02.6` FAIL (`run 44838416004`), `native-004` hold, `R03.3`/`R03.4`, `R06.1`/`R06.2`, installer freeze, and P5 hold remain unchanged.
+
+## 29 December 2026 | P4 08.2, 08.4 and 09.1-09.4 (R02.6) local Windows offline witness pass
+
+One owner-approved attended physical disconnected local Windows witness (`P4-09-OFFLINE-LOCAL-20261242`, commit `6e8cee1bee5b2e69f6cc2a431039576edccb6bff`, `smoke_exit_code=0`, zero AI inference, zero OS/firewall changes) passed **10/10 PFC-B gates** on this Windows 11 Pro Build 26300 laptop (`1366×768` physical / `1366×720` work area, WebView2 `159.0.4402.78`).
+
+**Verified receipt and reused kit/audit pins:**
+- Receipt: `.pilotodin-local/p4-09-offline-20261242/offline-witness-receipt.json`, `sha256=f43ac4dd2aef6571b7b477f7d8a5f2801b12442d81c88cf00cc50c71be03382b` (`rapid_offline_boundary.py --evaluate-receipt`: `{"ok":true,"gates_passed":10,"receipt_scope":"PFC-B_LOCAL_OFFLINE"}`).
+- `pilotodin-desktop.exe`: `570a6598abc43b7e44d82a06ed4c75d79b2c73e1eebf8bba13fe411384434169` (Wave 1 uninstrumented kit, zero rebuilds)
+- `pilotodin-engine.exe`: `8eaef5da938055d7a3d9ac3eaaca6e5a5744814f847524bbe0d22e22d55c3867`
+- `pilotodin-inference.exe`: `910fed3771c1dd10dffe8a56a0c58c0e2ba7ef4145a267601015e6b5a8b38b5a` (`static-b12864`, packaging-only)
+- `models/model-manifest.json`: `b2b68861fc7bb96af2b282481e8b4c3f16cdd1217289de2763bfd36393edd89d`
+- `AuditPython` (`Python 3.12`): `15b41a488c356c0e331facdea6c836a6cec021f12d5fde9844e7ca4a1aa0361a`
+- `qa/p4_production_kit/rapid_quality_audit.py`: `ea477f8f59225670cb27c21123cc9664515ac3ab28f19f1f975261ae81f6bebf`
+- `qa/p4_production_kit/rapid_offline_boundary.py`: `57153346f0d34c07450abc7bf37fe4514435c259fd411c306b368ee5642fef6d`
+
+**Observed terminal PFC-B offline witness evidence (`offline-witness-smoke.log` & receipt, exit `0`):**
+- `pre_positive`: controlled private peer `10.189.80.119:53` TCP reachable (`47.0 ms`).
+- `offline_before`: `physical_up=[]` (`Ethernet`/`WiFi` `Disconnected`), `default_routes=[]` (cached `WiFi` `0.0.0.0/0` disclosed under `disconnected_adapter_routes`), `non_loopback_dns=[]`, `loopback_ok=true`, virtual switches (`Default Switch`, `WSL`) disclosed with zero default routes, immediate `WSAEHOSTUNREACH` (`error_code=10065`, `15.0 ms`, `timeout_only=false`).
+- Owned-socket snapshots (`4/4` stages, `nonLoopback=0`): `admission` (`pids=9 listeners=0`), `first-post-import` (`pids=10 listeners=1`), `first-post-export` (`pids=10 listeners=1`), `reopen` (`pids=9 listeners=0`).
+- Live IPC negative refusals: `RAPID_OFFLINE_IPC_NEGATIVES_PASS port=51940 checks=13` (missing/wrong session, dev-capability header, foreign/dev Origin, Host override, X-Forwarded-For, Forwarded, foreign CORS preflight, TRACE, unauthenticated cloud settings/test/insight).
+- Full uninstrumented offline journey: `EXTERNAL_BASELINE_CAPTURED`, `admission` (`observed=11`), real native import `24×4`, `IMPORT_PROFILE_OBSERVED`, `QUALITY_CANCEL_PASS version=0`, `QUALITY_APPROVAL_PASS version=1`, undo v2, restore v3, Save As cancel/CSV v3/XLSX v0, `first` (`observed=11`), `reopen` (`observed=10`), `FULL_JOURNEY_AUDIT_PASS version=3 exports=2`, `UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS`.
+- `offline_after_journey`: `physical_up=[]`, `default_routes=[]`, `non_loopback_dns=[]`, `loopback_ok=true`, immediate `WSAEHOSTUNREACH` (`error_code=10065`, `31.0 ms`, `timeout_only=false`).
+- Settlement & owner profile: `survivors=0`, `remaining_owned_count=0`, `lifecycle_sessions=3`; `OWNER_PROFILE_RESTORED: exists=True`, `BACKUP_STILL_EXISTS: False`, `OWNER_TOP_LEVEL_COUNT: 2`, `REMAINING_OWNED_COUNT: 0` (independently confirmed after exit).
+- `post_positive`: controlled private peer `10.189.80.119:53` TCP reachable (`109.0 ms`).
+
+**Accepted scope and preserved boundaries:**
+- Satisfies owner-adopted **PFC-B** (9 December 2026) prospective predicates for **`08.2`**, **`08.4`** (Package `08`: `2/4 → 4/4 PASS`), **`09.1–09.4`** (Package `09`: `0/4 → 4/4 PASS`), and revised **`R02.6`** (Official P4: **`15/20 = 75.0% → 16/20 = 80.0%, +5.0 pp`**; Fixed Packages passed **`4/12 = 33.3% → 6/12 = 50.0%, +16.7 pp`**, `0` excepted).
+- Prior pre-launch/admission stops `P4-09-OFFLINE-LOCAL-20261240` and `P4-09-OFFLINE-LOCAL-20261241` remain reconciled with `formal_credit=0`.
+- Historical original-scope `R02.6` **FAIL** (`run 44838416004`), historical NI-B 17-case connected-host OS enforcement, NI `66/100`, `native-004` hold, `R03.3`/`R03.4`, `R06.1` (74 differences, unknown writer), `R06.2`, installer freeze, and P5 hold remain unchanged.
