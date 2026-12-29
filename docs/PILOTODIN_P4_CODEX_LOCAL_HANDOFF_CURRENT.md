@@ -156,3 +156,7 @@ Owner explicitly approved (`"yes"`) incremental isolated release build (`com.pil
 ### P4-10-R062-OWNER-20261243 preflight stop; P4-10-R062-OWNER-20261244 issued
 
 `P4-10-R062-OWNER-20261243` (`FAILED_PREFLIGHT_ISOLATED_PROFILE_PREEXISTED`, `formal_credit=0`) stopped cleanly at line 50 before any capture or desktop launch because `%LOCALAPPDATA%\com.pilotodin.p4isolatednativedev` contained an empty `data\backend-temp` folder from `11/22/2026`. Real `%LOCALAPPDATA%\com.pilotodin.studio` was not read or touched. Updated `qa/p4_production_kit/r06_prospective_witness.ps1` to temporarily rename-aside and unconditionally restore any pre-existing isolated dev profile in `finally` (never deleting prior files, never touching real `com.pilotodin.studio`). Re-issued as **`P4-10-R062-OWNER-20261244`** reusing the exact same 7 verified pins (`isolatedDesktopSha256=459f5912a8244a7cea988a5c06a9c29222b161198a0e9b21d24d31981cdd26e6`, zero rebuilds).
+
+### P4-10-R062-OWNER-20261244 Stage 1 import stop; P4-10-R062-OWNER-20261245 issued
+
+`P4-10-R062-OWNER-20261244` (`FAILED_STAGE1_ISOLATED_PYTHONPATH`, `formal_credit=0`) stopped before capturing or launching anything because Python `-I` ignores `PYTHONPATH` for `-m qa.p4_native.r06_prospective_fingerprint`. Added `Invoke-R06Fp` wrapper in `qa/p4_production_kit/r06_prospective_witness.ps1` inserting `$repo` while keeping `-I -B` isolated mode intact. Re-issued as **`P4-10-R062-OWNER-20261245`** with the exact same 7 verified pins (zero rebuilds). `.pilotodin-local/p4-10-r062-20261244` preserved untouched.

@@ -130,9 +130,14 @@ foreach ($rel in @('pilotodin-engine.exe', 'pilotodin-inference.exe', 'models\mo
 
 $env:PYTHONPATH = $repo
 
+function Invoke-R06Fp([string[]]$FpArgs) {
+  $pyArgs = @('-I', '-B', '-c', "import sys,runpy; sys.path.insert(0,sys.argv[1]); sys.argv=['qa.p4_native.r06_prospective_fingerprint']+sys.argv[2:]; runpy.run_module('qa.p4_native.r06_prospective_fingerprint',run_name='__main__')", $repo) + $FpArgs
+  return @(& $AuditPython @pyArgs)
+}
+
 # Stage 1: Real original-tree read-only BEFORE capture (workspace-only custody)
 $beforePath = Join-Path $scratch 'before.json'
-$beforeRaw = @(& $AuditPython -I -B -m qa.p4_native.r06_prospective_fingerprint capture)
+$beforeRaw = Invoke-R06Fp @('capture')
 if ($LASTEXITCODE -ne 0 -or !$beforeRaw.Count) { throw 'R062_BEFORE_CAPTURE_FAILED' }
 [IO.File]::WriteAllText($beforePath, ($beforeRaw -join "`n"), [Text.UTF8Encoding]::new($false))
 Write-Host 'R062_STAGE1_BEFORE_CAPTURED'
@@ -256,11 +261,11 @@ if ($remainingOwned -ne 0) { throw 'R062_REMAINING_OWNED_PROCESS' }
 # Stage 4: Real original-tree read-only AFTER capture & independent compare
 Start-Sleep -Milliseconds 200
 $afterPath = Join-Path $scratch 'after.json'
-$afterRaw = @(& $AuditPython -I -B -m qa.p4_native.r06_prospective_fingerprint capture)
+$afterRaw = Invoke-R06Fp @('capture')
 if ($LASTEXITCODE -ne 0 -or !$afterRaw.Count) { throw 'R062_AFTER_CAPTURE_FAILED' }
 [IO.File]::WriteAllText($afterPath, ($afterRaw -join "`n"), [Text.UTF8Encoding]::new($false))
 
-$cmpRaw = @(& $AuditPython -I -B -m qa.p4_native.r06_prospective_fingerprint compare $beforePath $afterPath)
+$cmpRaw = Invoke-R06Fp @('compare', $beforePath, $afterPath)
 $cmpExit = $LASTEXITCODE
 if ($cmpExit -ne 0 -or $cmpRaw.Count -ne 1) { throw ("R062_ENDPOINT_COMPARE_FAILED:{0}" -f $cmpExit) }
 $cmpData = $cmpRaw[0] | ConvertFrom-Json -AsHashtable
