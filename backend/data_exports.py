@@ -281,8 +281,10 @@ def _scratch_directory():
 
 
 def _same_metadata(a, b):
-    return (os.path.samestat(a,b) and a.st_size == b.st_size
-            and a.st_mtime_ns == b.st_mtime_ns and a.st_ctime_ns == b.st_ctime_ns)
+    a_birth = getattr(a, 'st_birthtime_ns', a.st_ctime_ns)
+    b_birth = getattr(b, 'st_birthtime_ns', b.st_ctime_ns)
+    return (os.path.samestat(a, b) and a.st_size == b.st_size
+            and a.st_mtime_ns == b.st_mtime_ns and a_birth == b_birth)
 
 
 def _serialize(df, fmt, path, stream, identity):

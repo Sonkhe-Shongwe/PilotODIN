@@ -448,3 +448,22 @@ def test_actual_backend_workbook_native_zip_contract(project):
         with (fixture/"manifest.json").open("x",encoding="utf-8") as out:
             json.dump(manifest,out,indent=2)
         print("B5_NATIVE_FIXTURE",json.dumps(manifest,sort_keys=True))
+
+
+def test_same_metadata_matches_fstat_and_lstat_after_delayed_write(tmp_path):
+    """Python 3.12 Windows fstat/lstat differ on st_ctime_ns; st_birthtime_ns matches."""
+    import time
+    payload = b"OrderID,Segment,Amount,ReviewGroup\n" * 20
+    first = tmp_path / "first.csv"
+    other = tmp_path / "other.csv"
+    other.write_bytes(payload)
+    fd = os.open(first, os.O_RDWR | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    with os.fdopen(fd, "w+b") as stream:
+        time.sleep(0.05)
+        stream.write(payload)
+        stream.flush()
+        os.fsync(stream.fileno())
+        fstat_info = os.fstat(stream.fileno())
+        lstat_info = os.lstat(first)
+        assert data_exports._same_metadata(fstat_info, lstat_info) is True
+        assert data_exports._same_metadata(fstat_info, os.lstat(other)) is False
