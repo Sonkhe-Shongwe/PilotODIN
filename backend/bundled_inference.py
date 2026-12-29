@@ -96,9 +96,29 @@ def status() -> dict[str, Any]:
         return {"status": "idle", "model": MODEL_ALIAS, "runtime": "bundled"}
 
 
-def generate(system: str, user: str, timeout: int) -> tuple[str, bool, str]:
+def generate(
+    system: str,
+    user: str,
+    timeout: int,
+    *,
+    max_tokens: int = 850,
+    temperature: float = 0.2,
+    response_format: dict[str, Any] | None = None,
+    chat_template_kwargs: dict[str, Any] | None = None,
+    refuse_truncation: bool = False,
+) -> tuple[str, bool, str]:
     if not isinstance(system, str) or not isinstance(user, str):
         raise ValueError("Invalid local inference messages")
+    if type(max_tokens) is not int or not (1 <= max_tokens <= 850):
+        raise ValueError("Invalid local inference token limit")
+    if type(temperature) not in (int, float) or not (0.0 <= float(temperature) <= 1.0):
+        raise ValueError("Invalid local inference temperature")
+    if response_format is not None and not isinstance(response_format, dict):
+        raise ValueError("Invalid local inference response_format")
+    if chat_template_kwargs is not None and not isinstance(chat_template_kwargs, dict):
+        raise ValueError("Invalid local inference chat_template_kwargs")
+    if refuse_truncation and (len(system) > 5000 or len(user) > USER_PROMPT_LIMIT):
+        raise ValueError("Local inference prompt exceeds safety limit")
     # The worker loads on demand. Wait for the model, not indefinitely.
     deadline = time.monotonic() + min(max(timeout, 5), 180)
     while True:
@@ -111,12 +131,17 @@ def generate(system: str, user: str, timeout: int) -> tuple[str, bool, str]:
             raise TimeoutError("Timed out loading bundled offline model")
         time.sleep(min(0.25, max(0, deadline - time.monotonic())))
     remaining = max(1, deadline - time.monotonic())
-    response = _request("/v1/chat/completions", {
+    payload: dict[str, Any] = {
         "model": MODEL_ALIAS,
         "messages": [{"role": "system", "content": system[:5000]},
                      {"role": "user", "content": user[:USER_PROMPT_LIMIT]}],
-        "stream": False, "temperature": 0.2, "max_tokens": 850,
-    }, timeout=remaining)
+        "stream": False, "temperature": float(temperature), "max_tokens": max_tokens,
+    }
+    if response_format is not None:
+        payload["response_format"] = response_format
+    if chat_template_kwargs is not None:
+        payload["chat_template_kwargs"] = chat_template_kwargs
+    response = _request("/v1/chat/completions", payload, timeout=remaining)
     choices = response.get("choices")
     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
         raise RuntimeError("Bundled model returned no choices")

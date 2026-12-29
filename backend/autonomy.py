@@ -167,7 +167,16 @@ def default_planner(context: dict[str, Any]) -> dict[str, Any]:
     _require_planner_admission()
     payload=json.dumps(context,ensure_ascii=False,allow_nan=False)
     if os.environ.get('PILOTODIN_DESKTOP_SESSION'):
-        text, incomplete, _ = bundled_inference.generate(SYSTEM_PROMPT,payload,timeout=75)
+        text, incomplete, _ = bundled_inference.generate(
+            SYSTEM_PROMPT,
+            payload,
+            timeout=75,
+            max_tokens=190,
+            temperature=0.0,
+            response_format={"type": "json_schema", "schema": SCHEMA},
+            chat_template_kwargs={"enable_thinking": False},
+            refuse_truncation=True,
+        )
         if incomplete: raise RuntimeError('Local AI response was incomplete')
     else:
         req=urllib.request.Request('http://127.0.0.1:11434/api/generate',
