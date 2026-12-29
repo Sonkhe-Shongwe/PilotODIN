@@ -1061,19 +1061,64 @@ if($UninstrumentedImport){
          if($element){Dump-Tree $element $stage $owned | Write-Host}
        }
        if($LocalWindows){
-         $docLines=@()
+         function Esc-Ascii([string]$s){
+           if(!$s){return ''}
+           $sb=[System.Text.StringBuilder]::new()
+           foreach($ch in $s.ToCharArray()){
+             $code=[int]$ch
+             if($code -ge 32 -and $code -le 126){[void]$sb.Append($ch)}
+             else{[void]$sb.Append(('\u{0:x4}' -f $code))}
+           }
+           return $sb.ToString()
+         }
+         $tpDiag=@()
+         $textDump=@()
+         $docCond=[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Document)
          foreach($rootHandle in @([RapidNative]::RenderChildren($h))){
            $element=$AE::FromHandle($rootHandle)
            if(!$element){continue}
-           foreach($ln in @(Get-OwnedTextPatternLines $element $owned)){
-             if($ln -match '(records|fields|rapid_synthetic|WORKING VERSION|Version [0-9]|Review |trim_whitespace|Save As)'){
-               $docLines+=$ln
-               if($docLines.Count -ge 15){break}
+           $tp=$null
+           $hasTP=$element.TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$tp)
+           $docs=@($element.FindAll($Scope,$docCond))
+           $docHasTP=$false
+           $rawLen=-1
+           $err=''
+           if(!$hasTP -and $docs.Count -gt 0){
+             $dtp=$null
+             $docHasTP=$docs[0].TryGetCurrentPattern([System.Windows.Automation.TextPattern]::Pattern,[ref]$dtp)
+             if($docHasTP){$tp=$dtp}
+           }
+           if($tp){
+             try{
+               $raw=$tp.DocumentRange.GetText(-1)
+               $rawLen=if($null -eq $raw){-2}else{$raw.Length}
+             }catch{$err=$_.Exception.Message}
+           }
+           $tpDiag+=,@{hasTP=[bool]$hasTP;docCount=$docs.Count;docHasTP=[bool]$docHasTP;rawLen=$rawLen;err=$err}
+           if($textDump.Count -eq 0){
+             foreach($e in $element.FindAll($Scope,[System.Windows.Automation.Condition]::TrueCondition)){
+               $c=$e.Current
+               if(!$owned.ContainsKey([int]$c.ProcessId)){continue}
+               if($c.Name -and $c.Name -match '(?i)(24|records|fields|rapid|Ready to explore|ACTIVE PROJECT|completeness|Open project)'){
+                 $p=$null
+                 try{$p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($e)}catch{}
+                 $pType=if($p){$p.Current.ControlType.ProgrammaticName}else{''}
+                 $pName=if($p){Esc-Ascii $p.Current.Name}else{''}
+                 $sibs=0
+                 if($p){
+                   try{
+                     $ch=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetFirstChild($p)
+                     while($ch -and $sibs -lt 25){$sibs++;$ch=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetNextSibling($ch)}
+                   }catch{}
+                 }
+                 $textDump+=,@{type=$c.ControlType.ProgrammaticName;name=(Esc-Ascii $c.Name);offscreen=[bool]$c.IsOffscreen;parentType=$pType;parentName=$pName;siblingCount=$sibs}
+                 if($textDump.Count -ge 30){break}
+               }
              }
            }
-           if($docLines.Count -ge 15){break}
          }
-         Write-Host ('RAPID_SMOKE_DOC_LINES '+(ConvertTo-Json -InputObject @($docLines) -Compress))
+         Write-Host ('RAPID_SMOKE_TP_DIAG '+(ConvertTo-Json -InputObject @($tpDiag) -Compress))
+         Write-Host ('RAPID_SMOKE_TEXT_DUMP '+(ConvertTo-Json -InputObject @($textDump) -Compress))
        }
      }
    }catch{Write-Host 'RAPID_SMOKE_PDP_DIAGNOSTIC_UNAVAILABLE'}
