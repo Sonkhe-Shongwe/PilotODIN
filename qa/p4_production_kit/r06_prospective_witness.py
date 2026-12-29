@@ -191,9 +191,16 @@ def _scrubbed_engine_env(home: Path, port: int, token: str, extra_env: dict[str,
 
 
 def _confirm_win32_access_denied(entry: Path, exc: PermissionError) -> None:
-    """Confirm an unreadable EBWebView file is strictly ERROR_ACCESS_DENIED (5)."""
-    _need(getattr(exc, "winerror", None) == 5, "UNREADABLE_NON_ACCESS_DENIED")
+    """Confirm an unreadable EBWebView entry is strictly Win32 ERROR_ACCESS_DENIED (5).
+
+    Note: Python's open() CRT on Windows may set exc.winerror=None (errno=13 EACCES)
+    on ACL-denied files, so CreateFileW is authoritative on Windows. Non-5 winerror
+    values (e.g. sharing violation 32) are always refused immediately.
+    """
+    winerr = getattr(exc, "winerror", None)
+    _need(winerr in (None, 5), "UNREADABLE_NON_ACCESS_DENIED")
     if os.name != "nt":
+        _need(winerr == 5, "UNREADABLE_NON_ACCESS_DENIED")
         return
     kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
     create_file = kernel32.CreateFileW
@@ -221,6 +228,22 @@ def _confirm_win32_access_denied(entry: Path, exc: PermissionError) -> None:
     _need(err == 5, f"UNREADABLE_WINERROR:{err}")
 
 
+def _ntfs_acl_meta_record(kind: str, rel_posix: str, info: os.stat_result) -> list[Any]:
+    return [
+        kind,
+        rel_posix,
+        int(info.st_dev),
+        int(info.st_ino),
+        int(info.st_size),
+        int(info.st_mtime_ns),
+        int(info.st_ctime_ns),
+        int(getattr(info, "st_birthtime_ns", info.st_ctime_ns)),
+        int(info.st_nlink),
+        int(getattr(info, "st_file_attributes", 0)),
+        5,
+    ]
+
+
 def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
     """Read-only fingerprint of the real owner tree with strict EBWebView ACL handling."""
     root_id = hashlib.sha256(n12_trace.windows_path(str(root)).encode()).hexdigest()
@@ -229,6 +252,7 @@ def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
     readable_files = 0
     data_files = 0
     acl_restricted_webview_files = 0
+    acl_restricted_webview_dirs = 0
 
     try:
         root_info = root.lstat()
@@ -242,6 +266,7 @@ def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
             "data_files": 0,
             "data_unreadable_files": 0,
             "acl_restricted_webview_files": 0,
+            "acl_restricted_webview_dirs": 0,
         }
     _need(stat.S_ISDIR(root_info.st_mode), "REAL_TREE_NOT_DIRECTORY")
 
@@ -259,10 +284,20 @@ def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
         rel_posix = entry.relative_to(root).as_posix()
         top = "" if rel_posix == "." else rel_posix.split("/", 1)[0].lower()
         if stat.S_ISDIR(info.st_mode):
-            digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
-            if top == "data":
-                data_digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
-            entries.extend(sorted(entry.iterdir(), reverse=True))
+            try:
+                children = sorted(entry.iterdir(), reverse=True)
+            except PermissionError as exc:
+                if top != "ebwebview":
+                    raise R06WitnessError(f"UNREADABLE_NON_WEBVIEW_DIR:{top or 'root'}") from exc
+                _confirm_win32_access_denied(entry, exc)
+                meta = _ntfs_acl_meta_record("webview_dir_acl_restricted", rel_posix, info)
+                digest.update(json.dumps(meta).encode() + b"\n")
+                acl_restricted_webview_dirs += 1
+            else:
+                digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
+                if top == "data":
+                    data_digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
+                entries.extend(children)
         else:
             _need(stat.S_ISREG(info.st_mode), "REAL_TREE_UNSUPPORTED_FILE_TYPE")
             try:
@@ -272,19 +307,7 @@ def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
                 if top != "ebwebview":
                     raise R06WitnessError(f"UNREADABLE_NON_WEBVIEW_FILE:{top or 'root'}") from exc
                 _confirm_win32_access_denied(entry, exc)
-                meta = [
-                    "webview_acl_restricted",
-                    rel_posix,
-                    int(info.st_dev),
-                    int(info.st_ino),
-                    int(info.st_size),
-                    int(info.st_mtime_ns),
-                    int(info.st_ctime_ns),
-                    int(getattr(info, "st_birthtime_ns", info.st_ctime_ns)),
-                    int(info.st_nlink),
-                    int(getattr(info, "st_file_attributes", 0)),
-                    5,
-                ]
+                meta = _ntfs_acl_meta_record("webview_acl_restricted", rel_posix, info)
                 digest.update(json.dumps(meta).encode() + b"\n")
                 acl_restricted_webview_files += 1
             else:
@@ -303,6 +326,7 @@ def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
         "data_files": data_files,
         "data_unreadable_files": 0,
         "acl_restricted_webview_files": acl_restricted_webview_files,
+        "acl_restricted_webview_dirs": acl_restricted_webview_dirs,
     }
 
 
@@ -326,6 +350,7 @@ def capture_pdp_real_tree(root: Path) -> dict[str, Any]:
         "data_files": first["data_files"],
         "data_unreadable_files": 0,
         "acl_restricted_webview_files": first["acl_restricted_webview_files"],
+        "acl_restricted_webview_dirs": first["acl_restricted_webview_dirs"],
     }
 
 
@@ -345,6 +370,7 @@ def _load_pdp_real_capture(path: Path) -> dict[str, Any]:
         "data_files",
         "data_unreadable_files",
         "acl_restricted_webview_files",
+        "acl_restricted_webview_dirs",
     }
     _need(
         isinstance(record, dict) and record.keys() == expected_keys and record["schema"] == PDP_REAL_SCHEMA,
@@ -355,7 +381,7 @@ def _load_pdp_real_capture(path: Path) -> dict[str, Any]:
             isinstance(record[key], str) and bool(re.fullmatch(r"[0-9a-f]{64}", record[key])),
             "PDP_CAPTURE_DIGEST_INVALID",
         )
-    for key in ("readable_files", "data_files", "acl_restricted_webview_files"):
+    for key in ("readable_files", "data_files", "acl_restricted_webview_files", "acl_restricted_webview_dirs"):
         _need(_is_int(record[key]) and record[key] >= 0, "PDP_CAPTURE_COUNT_INVALID")
     _need(_is_int(record["data_unreadable_files"]) and record["data_unreadable_files"] == 0, "PDP_DATA_UNREADABLE")
     for key in ("started_utc", "ended_utc"):
@@ -373,7 +399,10 @@ def compare_pdp_real_tree(before_path: Path, after_path: Path) -> dict[str, Any]
     _need(before["ended_utc"] < after["started_utc"], "PDP_ENDPOINT_CLOCK_OVERLAP")
     full_match = before["digest"] == after["digest"]
     data_subtree_match = before["data_subtree_digest"] == after["data_subtree_digest"]
-    acl_count_match = before["acl_restricted_webview_files"] == after["acl_restricted_webview_files"]
+    acl_count_match = (
+        before["acl_restricted_webview_files"] == after["acl_restricted_webview_files"]
+        and before["acl_restricted_webview_dirs"] == after["acl_restricted_webview_dirs"]
+    )
     matched = full_match and data_subtree_match and acl_count_match
     return {
         "endpoint_status": "MATCH" if matched else "DIFFERENT",
@@ -384,6 +413,7 @@ def compare_pdp_real_tree(before_path: Path, after_path: Path) -> dict[str, Any]
         "data_files": after["data_files"],
         "readable_files": after["readable_files"],
         "acl_restricted_webview_files": after["acl_restricted_webview_files"],
+        "acl_restricted_webview_dirs": after["acl_restricted_webview_dirs"],
         "acl_count_match": acl_count_match,
         "continuous_trace": "NOT_EVALUATED",
     }
@@ -655,7 +685,9 @@ def evaluate_r062_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
         and _is_int(ep.get("data_unreadable_files"))
         and ep["data_unreadable_files"] == 0
         and _is_int(ep.get("acl_restricted_webview_files"))
-        and ep["acl_restricted_webview_files"] >= 0,
+        and ep["acl_restricted_webview_files"] >= 0
+        and _is_int(ep.get("acl_restricted_webview_dirs"))
+        and ep["acl_restricted_webview_dirs"] >= 0,
         "RECEIPT_ENDPOINTS_INVALID",
     )
 
@@ -719,6 +751,7 @@ def _self_test() -> dict[str, Any]:
             "data_subtree_match": True,
             "data_unreadable_files": 0,
             "acl_restricted_webview_files": 0,
+            "acl_restricted_webview_dirs": 0,
         },
         "canary_sensitivity": {
             "ok": True,
@@ -789,8 +822,12 @@ def main(argv: list[str] | None = None) -> int:
             out = evaluate_r062_receipt(data)
         else:
             raise R06WitnessError("UNKNOWN_ACTION")
-    except (R06WitnessError, n12_trace.EvidenceValidationError, OSError, ValueError, KeyError) as exc:
+    except R06WitnessError as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, separators=(",", ":")))
+        return 2
+    except (n12_trace.EvidenceValidationError, OSError, ValueError, KeyError) as exc:
+        # Never emit raw OS paths or filenames in error output.
+        print(json.dumps({"ok": False, "error": type(exc).__name__}, separators=(",", ":")))
         return 2
     print(json.dumps(out, separators=(",", ":")))
     return 0

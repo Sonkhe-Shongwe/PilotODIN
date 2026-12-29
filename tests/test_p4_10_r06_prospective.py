@@ -28,6 +28,7 @@ def _valid_receipt() -> dict:
             "data_subtree_match": True,
             "data_unreadable_files": 0,
             "acl_restricted_webview_files": 0,
+            "acl_restricted_webview_dirs": 0,
         },
         "canary_sensitivity": {
             "ok": True,
@@ -146,25 +147,35 @@ def test_pdp_real_tree_handles_ebwebview_access_denied_and_rejects_data_unreadab
     root = tmp_path / "com.pilotodin.studio"
     data_file = root / "data" / "project.csv"
     locked_file = root / "EBWebView" / "Default" / "locked.bin"
+    locked_dir = root / "EBWebView" / "LockedDir"
     data_file.parent.mkdir(parents=True)
     locked_file.parent.mkdir(parents=True)
+    locked_dir.mkdir(parents=True)
     data_file.write_bytes(b"a,b\n1,2\n")
     locked_file.write_bytes(b"secret-cache")
 
     orig_open = Path.open
-    blocked_targets: dict[Path, int] = {locked_file.resolve(): 5}
+    orig_iterdir = Path.iterdir
+    blocked_targets: dict[Path, int | None] = {locked_file.resolve(): None}  # simulate Python CRT winerror=None
+    blocked_dirs: dict[Path, int] = {locked_dir.resolve(): 5}
 
     def fake_open(self, mode="r", *args, **kwargs):
         if mode == "rb" and self.resolve() in blocked_targets:
             raise _win_perm_error(self, blocked_targets[self.resolve()])
         return orig_open(self, mode, *args, **kwargs)
 
+    def fake_iterdir(self):
+        if self.resolve() in blocked_dirs:
+            raise _win_perm_error(self, blocked_dirs[self.resolve()])
+        return orig_iterdir(self)
+
     monkeypatch.setattr(Path, "open", fake_open)
-    confirm_calls: list[int] = []
+    monkeypatch.setattr(Path, "iterdir", fake_iterdir)
+    confirm_calls: list[int | None] = []
 
     def fake_confirm(entry: Path, exc: PermissionError) -> None:
         winerr = getattr(exc, "winerror", None)
-        assert winerr == 5
+        assert winerr in (None, 5)
         confirm_calls.append(winerr)
 
     monkeypatch.setattr(rw, "_confirm_win32_access_denied", fake_confirm)
@@ -182,8 +193,9 @@ def test_pdp_real_tree_handles_ebwebview_access_denied_and_rejects_data_unreadab
     assert same["data_subtree_match"] is True
     assert same["data_unreadable_files"] == 0
     assert same["acl_restricted_webview_files"] == 1
+    assert same["acl_restricted_webview_dirs"] == 1
     assert same["data_files"] == 1
-    assert len(confirm_calls) == 4  # 2 double-scans
+    assert len(confirm_calls) == 8  # 2 double-scans * (1 dir + 1 file)
 
     # Mutate locked EBWebView file metadata/size -> DIFFERENT.
     blocked_targets.clear()
@@ -214,6 +226,7 @@ def test_pdp_real_tree_handles_ebwebview_access_denied_and_rejects_data_unreadab
 
     # Non-5 winerror (e.g. sharing violation 32) on EBWebView MUST fail closed with real checker.
     blocked_targets.clear()
+    blocked_dirs.clear()
     blocked_targets[locked_file.resolve()] = 32
     monkeypatch.undo()
     monkeypatch.setattr(Path, "open", fake_open)

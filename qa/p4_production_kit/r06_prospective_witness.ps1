@@ -136,7 +136,7 @@ $beforeRaw = @(& $AuditPython -I -B $witnessScript --capture-real)
 if ($LASTEXITCODE -ne 0 -or $beforeRaw.Count -ne 1) { throw ("R062_BEFORE_CAPTURE_FAILED:{0}" -f ($beforeRaw -join ' ')) }
 [IO.File]::WriteAllText($beforePath, $beforeRaw[0], [Text.UTF8Encoding]::new($false))
 $beforeObj = $beforeRaw[0] | ConvertFrom-Json -AsHashtable
-Write-Host ("R062_STAGE1_BEFORE_CAPTURED readable={0} dataFiles={1} dataUnreadable={2} webviewAcl={3}" -f $beforeObj.readable_files, $beforeObj.data_files, $beforeObj.data_unreadable_files, $beforeObj.acl_restricted_webview_files)
+Write-Host ("R062_STAGE1_BEFORE_CAPTURED readable={0} dataFiles={1} dataUnreadable={2} webviewAclFiles={3} webviewAclDirs={4}" -f $beforeObj.readable_files, $beforeObj.data_files, $beforeObj.data_unreadable_files, $beforeObj.acl_restricted_webview_files, $beforeObj.acl_restricted_webview_dirs)
 
 # Stage 2: Disposable canary sensitivity + packaged engine positive/negative/reopen controls
 $sensRaw = @(& $AuditPython -I -B $witnessScript --canary-sensitivity $scratch)
@@ -270,8 +270,9 @@ $clockOk = [bool]$cmpData.before_ended_lt_after_started
 $dataMatch = [bool]$cmpData.data_subtree_match
 $dataUnreadable = [int]$cmpData.data_unreadable_files
 $webviewAcl = [int]$cmpData.acl_restricted_webview_files
+$webviewAclDirs = [int]$cmpData.acl_restricted_webview_dirs
 $epMatch = ($cmpData.endpoint_status -ceq 'MATCH') -and $rootMatch -and $clockOk -and $dataMatch -and ($dataUnreadable -eq 0) -and [bool]$cmpData.acl_count_match
-Write-Host ("R062_STAGE4_REAL_ENDPOINTS status={0} dataMatch={1} dataFiles={2} dataUnreadable={3} webviewAcl={4}" -f $cmpData.endpoint_status, $dataMatch, $cmpData.data_files, $dataUnreadable, $webviewAcl)
+Write-Host ("R062_STAGE4_REAL_ENDPOINTS status={0} dataMatch={1} dataFiles={2} dataUnreadable={3} webviewAclFiles={4} webviewAclDirs={5}" -f $cmpData.endpoint_status, $dataMatch, $cmpData.data_files, $dataUnreadable, $webviewAcl, $webviewAclDirs)
 
 # Stage 5: Workspace-only receipt + privacy-redacted summary + deterministic gate
 $redacted = [ordered]@{
@@ -284,6 +285,7 @@ $redacted = [ordered]@{
   data_unreadable_files = $dataUnreadable
   readable_files = [int]$cmpData.readable_files
   acl_restricted_webview_files = $webviewAcl
+  acl_restricted_webview_dirs = $webviewAclDirs
   canary_sensitivity_pass = [bool]$sensData.ok
   positive_controls_count = @($appCanData.positive_controls).Count
   negative_checks_passed = [int]$appCanData.negative_checks_passed
@@ -317,6 +319,7 @@ $receipt = [ordered]@{
     data_unreadable_files = $dataUnreadable
     readable_files = [int]$cmpData.readable_files
     acl_restricted_webview_files = $webviewAcl
+    acl_restricted_webview_dirs = $webviewAclDirs
   }
   canary_sensitivity = $sensData
   application_canaries = $appCanData
