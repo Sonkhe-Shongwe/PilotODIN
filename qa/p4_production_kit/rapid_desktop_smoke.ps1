@@ -645,7 +645,7 @@ if($UninstrumentedImport){
    if($found.Count -eq 1){return @($found.Values)[0]}
  }
  function Await-Control([string]$Name,[string]$Type='',[int]$Seconds=35,[string]$Why='PDP_UIA_CONTROL_NOT_OBSERVED'){
-   Wait-For {Find-OrdinaryControl $Name $Type} $Seconds $Why
+   Wait-For {Find-OrdinaryControl $Name $Type ([bool]$LocalWindows)} $Seconds $Why
  }
  function Focus-OwnedWindow($Element,[IntPtr]$Handle,[uint32]$TargetPid,[int]$Seconds=12,[string]$Why='PDP_FOREGROUND_NOT_OWNED'){
    Wait-For {
@@ -708,8 +708,8 @@ if($UninstrumentedImport){
    [RapidNative]::KeyChecked($h,[uint32]$app.Id,0x0D)
    Assert-ExportSelection $Name $Expected
  }
- function Click-SaveControl($Control,$Dialog){
-   $native=Get-OwnedNativeHandle $Control $Dialog $app
+ function Click-SaveControl($Control,$Dialog,$Owned=$null){
+   $native=Get-OwnedNativeHandle $Control $Dialog $app $Owned
    $dh=[IntPtr]$Dialog.Current.NativeWindowHandle
    if([RapidNative]::GetAncestor($dh,2) -ne $dh -or ![RapidNative]::IsWindowVisible($dh)){throw 'SAVE_DIALOG_SCOPE'}
    $r=$Control.Current.BoundingRectangle
@@ -742,10 +742,11 @@ if($UninstrumentedImport){
      if($fields.Count -ne 1){throw 'SAVE_FILENAME_NOT_UNIQUE'}
      $field=$fields[0]
      $native=Get-OwnedNativeHandle $field $dialog $app $saveOwned
-     Click-SaveControl $field $dialog
-     if(![RapidNative]::TypeFilename([IntPtr]$dialog.Current.NativeWindowHandle,$native,[uint32]$app.Id,$path)){throw 'SAVE_KEYBOARD_FOCUS_OR_INPUT'}
+     Click-SaveControl $field $dialog $saveOwned
+     $dh=[IntPtr]$dialog.Current.NativeWindowHandle
+     if(![RapidNative]::TypeFilename($dh,$native,[uint32][RapidNative]::Pid($dh),$path)){throw 'SAVE_KEYBOARD_FOCUS_OR_INPUT'}
      Wait-For {if([RapidNative]::ReadText($native) -ceq $path){$true}} 5 'SAVE_FILENAME_READBACK'|Out-Null
-     Click-SaveControl (Find-NativeButton $dialog 'Save') $dialog
+     Click-SaveControl (Find-NativeButton $dialog 'Save') $dialog $saveOwned
    }
    Wait-For {if(!(Find-OwnedDialog $window $app $title $saveOwned)){$true}} 15 'PDP_SAVE_DIALOG_NOT_SETTLED'|Out-Null
    if($Cancel){
