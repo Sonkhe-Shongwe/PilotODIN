@@ -544,15 +544,28 @@ if($UninstrumentedImport){
      if(!$owned.ContainsKey($id)){continue}
      if($baseline.ContainsKey($id)){throw 'PDP_PROCESS_PREEXISTING'}
      if($row.Name -ieq 'pilotodin-inference.exe'){throw 'PDP_UNEXPECTED_INFERENCE'}
+     if($id -ne [int]$app.Id -and $handles.ContainsKey($id) -and $handles[$id].Image -imatch '\\msedgewebview2\.exe$' -and $handles[$id].Settled()){
+       if($row.CreationDate -and [Math]::Abs(([DateTime]::FromFileTimeUtc($handles[$id].Birth)-$row.CreationDate.ToUniversalTime()).TotalMilliseconds) -gt 2){throw 'PDP_PROCESS_IDENTITY_DRIFT'}
+       Write-Host ('RAPID_PDP_SETTLED_WEBVIEW_CHILD pid='+$id)
+       continue
+     }
      if(!$row.CreationDate -or !$row.ExecutablePath){
        # Never silently drop an incomplete or transient descendant.
        $role=if($row.Name -ieq 'pilotodin-desktop.exe'){'desktop'}elseif($row.Name -ieq 'pilotodin-engine.exe'){'engine'}elseif($row.Name -ieq 'msedgewebview2.exe'){'webview'}else{'other'}
        Write-Host ('RAPID_PDP_IDENTITY_GAP pid='+$id+' role='+$role+' creationMissing='+(!$row.CreationDate)+' imageMissing='+(!$row.ExecutablePath))
        $originalRow=$row
+       $transientExited=$false
        for($attempt=1;$attempt -le 3;$attempt++){
          Start-Sleep -Milliseconds 150
          $matches=@(Get-CimInstance Win32_Process -Filter ('ProcessId='+$id))
-         if($matches.Count -ne 1){throw 'PDP_PROCESS_IDENTITY_REQUERY_ABSENT_OR_AMBIGUOUS'}
+         if($matches.Count -ne 1){
+           if($matches.Count -eq 0 -and $role -ceq 'webview' -and $originalRow.CreationDate -and !$handles.ContainsKey($id)){
+             Write-Host ('RAPID_PDP_TRANSIENT_WEBVIEW_EXITED pid='+$id)
+             $transientExited=$true
+             break
+           }
+           throw 'PDP_PROCESS_IDENTITY_REQUERY_ABSENT_OR_AMBIGUOUS'
+         }
          $fresh=$matches[0]
          if([int]$fresh.ParentProcessId -ne [int]$originalRow.ParentProcessId -or $fresh.Name -ine $originalRow.Name -or ($originalRow.CreationDate -and $fresh.CreationDate -and $fresh.CreationDate -ne $originalRow.CreationDate) -or ($originalRow.ExecutablePath -and $fresh.ExecutablePath -and $fresh.ExecutablePath -ine $originalRow.ExecutablePath)){throw 'PDP_PROCESS_IDENTITY_REQUERY_DRIFT'}
          if($fresh.CreationDate -and $fresh.ExecutablePath){
@@ -563,6 +576,7 @@ if($UninstrumentedImport){
            break
          }
        }
+       if($transientExited){continue}
        if(!$row.CreationDate -or !$row.ExecutablePath){throw 'PDP_PROCESS_IDENTITY_UNAVAILABLE'}
      }
      if(!$handles.ContainsKey($id)){
