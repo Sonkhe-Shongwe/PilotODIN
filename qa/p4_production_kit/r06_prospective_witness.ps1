@@ -184,10 +184,11 @@ try {
   if (!$windowObserved) { throw 'R062_ISOLATED_WINDOW_UNRESPONSIVE' }
   if (Test-Path -LiteralPath $isolatedProfile) { $isolatedCreatedByUs = $true }
 
-  # Wait briefly for owned engine + WebView2 children and record Win32 handles
-  $childDeadline = [DateTime]::UtcNow.AddSeconds(25)
+  # Wait for owned engine + WebView2 children and record Win32 handles
+  $childDeadline = [DateTime]::UtcNow.AddSeconds(90)
   $engineSeen = $false
   do {
+    if ($desktopApp.HasExited) { throw 'R062_ISOLATED_DESKTOP_EXITED_WAITING_ENGINE' }
     $all = @(Get-CimInstance Win32_Process)
     $owned = @{ [int]$desktopApp.Id = $true }
     do {
@@ -238,14 +239,29 @@ try {
   Write-Host ("R062_STAGE3_ISOLATED_DESKTOP_PASS handles={0}" -f $handles.Count)
 }
 finally {
+  if ($desktopApp -ne $null -and !$desktopApp.HasExited) {
+    if ($hwnd -ne [IntPtr]::Zero) {
+      [R06Native]::PostMessage($hwnd, 16, [UIntPtr]::Zero, [IntPtr]::Zero) | Out-Null
+      $desktopApp.WaitForExit(20000) | Out-Null
+    }
+    if (!$desktopApp.HasExited) {
+      $desktopApp.Kill($true)
+      $desktopApp.WaitForExit(5000) | Out-Null
+    }
+  }
   foreach ($h in $handles.Values) { $h.Dispose() }
   if ($isolatedCreatedByUs -or (Test-Path -LiteralPath $isolatedProfile)) {
     # ONLY remove our disposable isolated QA profile; NEVER touch real com.pilotodin.studio!
     if ($isolatedProfile -like '*\com.pilotodin.p4isolatednativedev') {
-      Remove-Item -LiteralPath $isolatedProfile -Recurse -Force -ErrorAction SilentlyContinue
+      for ($try = 0; $try -lt 10; $try++) {
+        if (!(Test-Path -LiteralPath $isolatedProfile)) { break }
+        Remove-Item -LiteralPath $isolatedProfile -Recurse -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $isolatedProfile) { Start-Sleep -Milliseconds 500 }
+      }
     }
   }
   if ($isolatedBackedUp -and (Test-Path -LiteralPath $isolatedPrevBackup)) {
+    if (Test-Path -LiteralPath $isolatedProfile) { throw 'R062_ISOLATED_CLEANUP_INCOMPLETE' }
     Move-Item -LiteralPath $isolatedPrevBackup -Destination $isolatedProfile
     Write-Host 'R062_ISOLATED_PREV_RESTORED: True'
   }
