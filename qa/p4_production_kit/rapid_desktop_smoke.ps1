@@ -93,7 +93,13 @@ public static class RapidNative {
    int cw=r.Right-r.Left,ch=r.Bottom-r.Top;
    if(cw<=0||ch<=0||Math.Abs(cw-w)>2||Math.Abs(ch-height)>2||x<0||y<0||x>=cw||y>=ch)throw new InvalidOperationException("CLIENT_VIEWPORT_MISMATCH");
    POINT pt=new POINT{X=x,Y=y};
-   if(!ClientToScreen(h,ref pt)||GetAncestor(WindowFromPoint(pt),2)!=h)throw new InvalidOperationException("CLICK_OUTSIDE_PROBE");
+   if(!ClientToScreen(h,ref pt))throw new InvalidOperationException("CLICK_OUTSIDE_PROBE client_to_screen_failed");
+   IntPtr hit=WindowFromPoint(pt);
+   if(GetAncestor(hit,2)!=h){
+    var cls=new System.Text.StringBuilder(128);
+    GetClassName(hit,cls,cls.Capacity);
+    throw new InvalidOperationException("CLICK_OUTSIDE_PROBE pt="+pt.X+","+pt.Y+" hitPid="+Pid(hit)+" hitClass="+cls.ToString());
+   }
    if(!SetCursorPos(pt.X,pt.Y))throw new InvalidOperationException("CURSOR_SET");
    if(wheel==0){mouse_event(2,0,0,0,UIntPtr.Zero);mouse_event(4,0,0,0,UIntPtr.Zero);}
    else mouse_event(0x0800,0,0,unchecked((uint)wheel),UIntPtr.Zero);
@@ -369,6 +375,10 @@ function Restore-Owned([IntPtr]$Handle,$Process){
  if([RapidNative]::IsIconic($Handle)){
   [void][RapidNative]::ShowWindow($Handle,9)
   Wait-For {if(![RapidNative]::IsIconic($Handle)){$true}} 5 'RESTORE_NOT_OBSERVED'|Out-Null
+ }
+ if($LocalWindows){
+  [void][RapidNative]::ShowWindow($Handle,3)
+  Start-Sleep -Milliseconds 250
  }
  $after=Wait-For {$size=[RapidNative]::ClientSize($Handle);if($size[0] -gt 0 -and $size[1] -gt 0){[pscustomobject]@{W=$size[0];H=$size[1]}}} 5 'CLIENT_EMPTY_AFTER_RESTORE'
  Write-Output ("RAPID_SMOKE_WINDOW_READY client="+$after.W+"x"+$after.H)
@@ -648,10 +658,16 @@ if($UninstrumentedImport){
    } $Seconds $Why|Out-Null
  }
  function Click-Ordinary([string]$Name,[string]$Type='ControlType.Button'){
-   $target=Await-Control $Name $Type
+   $target=Wait-For {Find-OrdinaryControl $Name $Type $true} 35 'PDP_UIA_CONTROL_NOT_OBSERVED'
+   $rid=$target.GetRuntimeId() -join ':'
+   if($target.Current.IsOffscreen){
+     $pattern=$null
+     if(!$target.TryGetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern,[ref]$pattern)){throw 'PDP_UIA_SCROLL_UNAVAILABLE'}
+     $pattern.ScrollIntoView()
+   }
+   $fresh=Wait-For {Find-OrdinaryControl $Name $Type $false} 10 'PDP_UIA_CONTROL_NOT_VISIBLE'
+   if(($fresh.GetRuntimeId() -join ':') -cne $rid){throw 'PDP_UIA_TARGET_DRIFT'}
    Focus-OwnedWindow $window $h ([uint32]$app.Id) 12 'PDP_FOREGROUND_NOT_OWNED'
-   $fresh=Find-OrdinaryControl $Name $Type
-   if(!$fresh -or (($fresh.GetRuntimeId() -join ':') -cne ($target.GetRuntimeId() -join ':'))){throw 'PDP_UIA_TARGET_DRIFT'}
    $rect=$fresh.Current.BoundingRectangle
    [RapidNative]::ClickScreenChecked($h,[uint32]$app.Id,[int]($rect.X+$rect.Width/2),[int]($rect.Y+$rect.Height/2))
  }
