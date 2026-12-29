@@ -13,6 +13,8 @@ separately approved owner-device witness script only.
 from __future__ import annotations
 
 import argparse
+import ctypes
+from datetime import datetime
 import hashlib
 import http.client
 import json
@@ -22,6 +24,7 @@ import re
 import secrets
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 import time
@@ -36,6 +39,7 @@ from qa.p4_native import n12_trace, r06_prospective_fingerprint as r06_fp
 
 SHUTDOWN_REQUEST = b"PILOTODIN_STOP\n"
 ISOLATED_APP_ID = "com.pilotodin.p4isolatednativedev"
+PDP_REAL_SCHEMA = "pilotodin-r06-prospective-pdp-v1"
 MAX_RESPONSE_BYTES = 1024 * 1024
 
 REQUIRED_R062_GATES = (
@@ -186,35 +190,252 @@ def _scrubbed_engine_env(home: Path, port: int, token: str, extra_env: dict[str,
     return env
 
 
+def _confirm_win32_access_denied(entry: Path, exc: PermissionError) -> None:
+    """Confirm an unreadable EBWebView file is strictly ERROR_ACCESS_DENIED (5)."""
+    _need(getattr(exc, "winerror", None) == 5, "UNREADABLE_NON_ACCESS_DENIED")
+    if os.name != "nt":
+        return
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    create_file = kernel32.CreateFileW
+    create_file.argtypes = [
+        ctypes.c_wchar_p,
+        ctypes.c_uint32,
+        ctypes.c_uint32,
+        ctypes.c_void_p,
+        ctypes.c_uint32,
+        ctypes.c_uint32,
+        ctypes.c_void_p,
+    ]
+    create_file.restype = ctypes.c_void_p
+    close_handle = kernel32.CloseHandle
+    close_handle.argtypes = [ctypes.c_void_p]
+    close_handle.restype = ctypes.c_int
+
+    invalid = ctypes.c_void_p(-1).value
+    # GENERIC_READ=0x80000000, FILE_SHARE_READ|WRITE|DELETE=0x7, OPEN_EXISTING=3, BACKUP_SEMANTICS=0x02000000
+    handle = create_file(str(entry), 0x80000000, 0x00000007, None, 3, 0x02000000, None)
+    if handle not in (None, 0, invalid):
+        close_handle(handle)
+        raise R06WitnessError("UNEXPECTED_CREATEFILE_SUCCESS")
+    err = ctypes.get_last_error()
+    _need(err == 5, f"UNREADABLE_WINERROR:{err}")
+
+
+def _fingerprint_pdp_real_tree(root: Path) -> dict[str, Any]:
+    """Read-only fingerprint of the real owner tree with strict EBWebView ACL handling."""
+    root_id = hashlib.sha256(n12_trace.windows_path(str(root)).encode()).hexdigest()
+    digest = hashlib.sha256()
+    data_digest = hashlib.sha256()
+    readable_files = 0
+    data_files = 0
+    acl_restricted_webview_files = 0
+
+    try:
+        root_info = root.lstat()
+    except FileNotFoundError:
+        return {
+            "root_id": root_id,
+            "state": "absent",
+            "digest": digest.hexdigest(),
+            "data_subtree_digest": data_digest.hexdigest(),
+            "readable_files": 0,
+            "data_files": 0,
+            "data_unreadable_files": 0,
+            "acl_restricted_webview_files": 0,
+        }
+    _need(stat.S_ISDIR(root_info.st_mode), "REAL_TREE_NOT_DIRECTORY")
+
+    entries = [root]
+    while entries:
+        entry = entries.pop()
+        info = entry.lstat()
+        _need(
+            not (
+                stat.S_ISLNK(info.st_mode)
+                or (getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+            ),
+            "REAL_TREE_REPARSE_POINT",
+        )
+        rel_posix = entry.relative_to(root).as_posix()
+        top = "" if rel_posix == "." else rel_posix.split("/", 1)[0].lower()
+        if stat.S_ISDIR(info.st_mode):
+            digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
+            if top == "data":
+                data_digest.update(json.dumps(["directory", rel_posix]).encode() + b"\n")
+            entries.extend(sorted(entry.iterdir(), reverse=True))
+        else:
+            _need(stat.S_ISREG(info.st_mode), "REAL_TREE_UNSUPPORTED_FILE_TYPE")
+            try:
+                with entry.open("rb") as stream:
+                    file_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+            except PermissionError as exc:
+                if top != "ebwebview":
+                    raise R06WitnessError(f"UNREADABLE_NON_WEBVIEW_FILE:{top or 'root'}") from exc
+                _confirm_win32_access_denied(entry, exc)
+                meta = [
+                    "webview_acl_restricted",
+                    rel_posix,
+                    int(info.st_dev),
+                    int(info.st_ino),
+                    int(info.st_size),
+                    int(info.st_mtime_ns),
+                    int(info.st_ctime_ns),
+                    int(getattr(info, "st_birthtime_ns", info.st_ctime_ns)),
+                    int(info.st_nlink),
+                    int(getattr(info, "st_file_attributes", 0)),
+                    5,
+                ]
+                digest.update(json.dumps(meta).encode() + b"\n")
+                acl_restricted_webview_files += 1
+            else:
+                digest.update(json.dumps(["file", rel_posix, file_hash]).encode() + b"\n")
+                readable_files += 1
+                if top == "data":
+                    data_digest.update(json.dumps(["file", rel_posix, file_hash]).encode() + b"\n")
+                    data_files += 1
+
+    return {
+        "root_id": root_id,
+        "state": "directory",
+        "digest": digest.hexdigest(),
+        "data_subtree_digest": data_digest.hexdigest(),
+        "readable_files": readable_files,
+        "data_files": data_files,
+        "data_unreadable_files": 0,
+        "acl_restricted_webview_files": acl_restricted_webview_files,
+    }
+
+
+def capture_pdp_real_tree(root: Path) -> dict[str, Any]:
+    """Capture sequential double-scan PDP R06.2 endpoint fingerprint without modifying ACLs."""
+    started = datetime.now(n12_trace.UTC)
+    r06_fp.check_tree_root(root)
+    first = _fingerprint_pdp_real_tree(root)
+    r06_fp.check_tree_root(root)
+    second = _fingerprint_pdp_real_tree(root)
+    r06_fp.check_tree_root(root)
+    _need(first["state"] == "directory" and first == second, "REAL_TREE_CHANGED_DURING_SCAN")
+    return {
+        "schema": PDP_REAL_SCHEMA,
+        "started_utc": started.isoformat(),
+        "ended_utc": datetime.now(n12_trace.UTC).isoformat(),
+        "root_id": first["root_id"],
+        "digest": first["digest"],
+        "data_subtree_digest": first["data_subtree_digest"],
+        "readable_files": first["readable_files"],
+        "data_files": first["data_files"],
+        "data_unreadable_files": 0,
+        "acl_restricted_webview_files": first["acl_restricted_webview_files"],
+    }
+
+
+def _load_pdp_real_capture(path: Path) -> dict[str, Any]:
+    with path.open("rb") as stream:
+        data = stream.read(8193)
+    _need(len(data) <= 8192, "PDP_CAPTURE_TOO_LARGE")
+    record = json.loads(data.decode("utf-8-sig"))
+    expected_keys = {
+        "schema",
+        "started_utc",
+        "ended_utc",
+        "root_id",
+        "digest",
+        "data_subtree_digest",
+        "readable_files",
+        "data_files",
+        "data_unreadable_files",
+        "acl_restricted_webview_files",
+    }
+    _need(
+        isinstance(record, dict) and record.keys() == expected_keys and record["schema"] == PDP_REAL_SCHEMA,
+        "PDP_CAPTURE_SCHEMA_INVALID",
+    )
+    for key in ("root_id", "digest", "data_subtree_digest"):
+        _need(
+            isinstance(record[key], str) and bool(re.fullmatch(r"[0-9a-f]{64}", record[key])),
+            "PDP_CAPTURE_DIGEST_INVALID",
+        )
+    for key in ("readable_files", "data_files", "acl_restricted_webview_files"):
+        _need(_is_int(record[key]) and record[key] >= 0, "PDP_CAPTURE_COUNT_INVALID")
+    _need(_is_int(record["data_unreadable_files"]) and record["data_unreadable_files"] == 0, "PDP_DATA_UNREADABLE")
+    for key in ("started_utc", "ended_utc"):
+        _need(isinstance(record[key], str), "PDP_CAPTURE_TIME_INVALID")
+        record[key] = n12_trace.utc_time(record[key])
+    _need(record["started_utc"] <= record["ended_utc"], "PDP_CAPTURE_CLOCK_ORDER_INVALID")
+    return record
+
+
+def compare_pdp_real_tree(before_path: Path, after_path: Path) -> dict[str, Any]:
+    """Compare two sequential PDP R06.2 real-tree endpoint captures."""
+    before = _load_pdp_real_capture(before_path)
+    after = _load_pdp_real_capture(after_path)
+    _need(before["root_id"] == after["root_id"], "PDP_ENDPOINT_ROOTS_DIFFER")
+    _need(before["ended_utc"] < after["started_utc"], "PDP_ENDPOINT_CLOCK_OVERLAP")
+    full_match = before["digest"] == after["digest"]
+    data_subtree_match = before["data_subtree_digest"] == after["data_subtree_digest"]
+    acl_count_match = before["acl_restricted_webview_files"] == after["acl_restricted_webview_files"]
+    matched = full_match and data_subtree_match and acl_count_match
+    return {
+        "endpoint_status": "MATCH" if matched else "DIFFERENT",
+        "root_id_match": True,
+        "before_ended_lt_after_started": True,
+        "data_subtree_match": data_subtree_match,
+        "data_unreadable_files": 0,
+        "data_files": after["data_files"],
+        "readable_files": after["readable_files"],
+        "acl_restricted_webview_files": after["acl_restricted_webview_files"],
+        "acl_count_match": acl_count_match,
+        "continuous_trace": "NOT_EVALUATED",
+    }
+
+
 def run_canary_sensitivity_control(scratch: Path) -> dict[str, Any]:
-    """Prove r06_prospective_fingerprint matches unchanged trees and catches a 1-byte mutation."""
+    """Prove both r06_prospective_fingerprint and PDP real-tree capture match unchanged trees and catch a 1-byte mutation."""
     base = Path(scratch).resolve()
     canary_parent = base / "canary-sensitivity"
     canary_root = canary_parent / r06_fp.ORIGINAL_APP_ID
     if canary_parent.exists():
         shutil.rmtree(canary_parent)
-    canary_root.mkdir(parents=True)
+    data_dir = canary_root / "data"
+    data_dir.mkdir(parents=True)
     try:
-        canary_file = canary_root / "canary.csv"
+        canary_file = data_dir / "canary.csv"
         canary_file.write_bytes(b"id,val\n1,10\n")
 
         c1 = r06_fp.capture(canary_root)
+        r1 = capture_pdp_real_tree(canary_root)
         time.sleep(0.02)
         c2 = r06_fp.capture(canary_root)
+        r2 = capture_pdp_real_tree(canary_root)
 
         p1 = canary_parent / "c1.json"
         p2 = canary_parent / "c2.json"
+        rp1 = canary_parent / "r1.json"
+        rp2 = canary_parent / "r2.json"
         p1.write_text(json.dumps(c1), encoding="utf-8")
         p2.write_text(json.dumps(c2), encoding="utf-8")
-        unchanged_match = r06_fp.compare(p1, p2) is True
+        rp1.write_text(json.dumps(r1), encoding="utf-8")
+        rp2.write_text(json.dumps(r2), encoding="utf-8")
+        unchanged_match = (
+            r06_fp.compare(p1, p2) is True
+            and compare_pdp_real_tree(rp1, rp2)["endpoint_status"] == "MATCH"
+        )
 
         # Mutate exactly 1 byte ('0' -> '1') in disposable synthetic canary only.
         canary_file.write_bytes(b"id,val\n1,11\n")
         time.sleep(0.02)
         c3 = r06_fp.capture(canary_root)
+        r3 = capture_pdp_real_tree(canary_root)
         p3 = canary_parent / "c3.json"
+        rp3 = canary_parent / "r3.json"
         p3.write_text(json.dumps(c3), encoding="utf-8")
-        mutation_detected = r06_fp.compare(p2, p3) is False
+        rp3.write_text(json.dumps(r3), encoding="utf-8")
+        pdp_cmp = compare_pdp_real_tree(rp2, rp3)
+        mutation_detected = (
+            r06_fp.compare(p2, p3) is False
+            and pdp_cmp["endpoint_status"] == "DIFFERENT"
+            and pdp_cmp["data_subtree_match"] is False
+        )
 
         _need(unchanged_match, "CANARY_UNCHANGED_MISMATCH")
         _need(mutation_detected, "CANARY_ONE_BYTE_MUTATION_MISSED")
@@ -429,7 +650,12 @@ def evaluate_r062_receipt(receipt: dict[str, Any]) -> dict[str, Any]:
         isinstance(ep, dict)
         and ep.get("endpoint_status") == "MATCH"
         and ep.get("before_ended_lt_after_started") is True
-        and ep.get("root_id_match") is True,
+        and ep.get("root_id_match") is True
+        and ep.get("data_subtree_match") is True
+        and _is_int(ep.get("data_unreadable_files"))
+        and ep["data_unreadable_files"] == 0
+        and _is_int(ep.get("acl_restricted_webview_files"))
+        and ep["acl_restricted_webview_files"] >= 0,
         "RECEIPT_ENDPOINTS_INVALID",
     )
 
@@ -490,6 +716,9 @@ def _self_test() -> dict[str, Any]:
             "endpoint_status": "MATCH",
             "before_ended_lt_after_started": True,
             "root_id_match": True,
+            "data_subtree_match": True,
+            "data_unreadable_files": 0,
+            "acl_restricted_webview_files": 0,
         },
         "canary_sensitivity": {
             "ok": True,
@@ -527,6 +756,8 @@ def _self_test() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="PilotODIN PDP R06.2 prospective witness helper")
     group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--capture-real", action="store_true")
+    group.add_argument("--compare-real", nargs=2, metavar=("BEFORE", "AFTER"))
     group.add_argument("--canary-sensitivity", metavar="SCRATCH")
     group.add_argument("--run-canaries", action="store_true")
     group.add_argument("--evaluate-receipt", metavar="JSON_PATH")
@@ -538,6 +769,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.self_test:
             out = _self_test()
+        elif args.capture_real:
+            _need(os.name == "nt", "CAPTURE_REQUIRES_WINDOWS")
+            local = Path(os.environ["LOCALAPPDATA"])
+            n12_trace.windows_path(str(local))
+            out = capture_pdp_real_tree(local / r06_fp.ORIGINAL_APP_ID)
+        elif args.compare_real:
+            out = compare_pdp_real_tree(Path(args.compare_real[0]), Path(args.compare_real[1]))
+            print(json.dumps(out, separators=(",", ":")))
+            return 0 if out["endpoint_status"] == "MATCH" else 1
         elif args.canary_sensitivity:
             out = run_canary_sensitivity_control(Path(args.canary_sensitivity))
         elif args.run_canaries:

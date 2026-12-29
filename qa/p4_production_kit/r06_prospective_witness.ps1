@@ -130,17 +130,13 @@ foreach ($rel in @('pilotodin-engine.exe', 'pilotodin-inference.exe', 'models\mo
 
 $env:PYTHONPATH = $repo
 
-function Invoke-R06Fp([string[]]$FpArgs) {
-  $pyArgs = @('-I', '-B', '-c', "import sys,runpy; sys.path.insert(0,sys.argv[1]); sys.argv=['qa.p4_native.r06_prospective_fingerprint']+sys.argv[2:]; runpy.run_module('qa.p4_native.r06_prospective_fingerprint',run_name='__main__')", $repo) + $FpArgs
-  return @(& $AuditPython @pyArgs)
-}
-
 # Stage 1: Real original-tree read-only BEFORE capture (workspace-only custody)
 $beforePath = Join-Path $scratch 'before.json'
-$beforeRaw = Invoke-R06Fp @('capture')
-if ($LASTEXITCODE -ne 0 -or !$beforeRaw.Count) { throw 'R062_BEFORE_CAPTURE_FAILED' }
-[IO.File]::WriteAllText($beforePath, ($beforeRaw -join "`n"), [Text.UTF8Encoding]::new($false))
-Write-Host 'R062_STAGE1_BEFORE_CAPTURED'
+$beforeRaw = @(& $AuditPython -I -B $witnessScript --capture-real)
+if ($LASTEXITCODE -ne 0 -or $beforeRaw.Count -ne 1) { throw ("R062_BEFORE_CAPTURE_FAILED:{0}" -f ($beforeRaw -join ' ')) }
+[IO.File]::WriteAllText($beforePath, $beforeRaw[0], [Text.UTF8Encoding]::new($false))
+$beforeObj = $beforeRaw[0] | ConvertFrom-Json -AsHashtable
+Write-Host ("R062_STAGE1_BEFORE_CAPTURED readable={0} dataFiles={1} dataUnreadable={2} webviewAcl={3}" -f $beforeObj.readable_files, $beforeObj.data_files, $beforeObj.data_unreadable_files, $beforeObj.acl_restricted_webview_files)
 
 # Stage 2: Disposable canary sensitivity + packaged engine positive/negative/reopen controls
 $sensRaw = @(& $AuditPython -I -B $witnessScript --canary-sensitivity $scratch)
@@ -261,20 +257,21 @@ if ($remainingOwned -ne 0) { throw 'R062_REMAINING_OWNED_PROCESS' }
 # Stage 4: Real original-tree read-only AFTER capture & independent compare
 Start-Sleep -Milliseconds 200
 $afterPath = Join-Path $scratch 'after.json'
-$afterRaw = Invoke-R06Fp @('capture')
-if ($LASTEXITCODE -ne 0 -or !$afterRaw.Count) { throw 'R062_AFTER_CAPTURE_FAILED' }
-[IO.File]::WriteAllText($afterPath, ($afterRaw -join "`n"), [Text.UTF8Encoding]::new($false))
+$afterRaw = @(& $AuditPython -I -B $witnessScript --capture-real)
+if ($LASTEXITCODE -ne 0 -or $afterRaw.Count -ne 1) { throw ("R062_AFTER_CAPTURE_FAILED:{0}" -f ($afterRaw -join ' ')) }
+[IO.File]::WriteAllText($afterPath, $afterRaw[0], [Text.UTF8Encoding]::new($false))
 
-$cmpRaw = Invoke-R06Fp @('compare', $beforePath, $afterPath)
+$cmpRaw = @(& $AuditPython -I -B $witnessScript --compare-real $beforePath $afterPath)
 $cmpExit = $LASTEXITCODE
-if ($cmpExit -ne 0 -or $cmpRaw.Count -ne 1) { throw ("R062_ENDPOINT_COMPARE_FAILED:{0}" -f $cmpExit) }
+if ($cmpExit -ne 0 -or $cmpRaw.Count -ne 1) { throw ("R062_ENDPOINT_COMPARE_FAILED:{0}:{1}" -f $cmpExit, ($cmpRaw -join ' ')) }
 $cmpData = $cmpRaw[0] | ConvertFrom-Json -AsHashtable
-$beforeObj = Get-Content -LiteralPath $beforePath -Raw | ConvertFrom-Json -AsHashtable
-$afterObj = Get-Content -LiteralPath $afterPath -Raw | ConvertFrom-Json -AsHashtable
-$rootMatch = ($beforeObj.root_id -ceq $afterObj.root_id)
-$clockOk = ([DateTimeOffset]::Parse($beforeObj.ended_utc) -lt [DateTimeOffset]::Parse($afterObj.started_utc))
-$epMatch = ($cmpData.endpoint_status -ceq 'MATCH') -and $rootMatch -and $clockOk
-Write-Host ("R062_STAGE4_REAL_ENDPOINTS status={0}" -f $cmpData.endpoint_status)
+$rootMatch = [bool]$cmpData.root_id_match
+$clockOk = [bool]$cmpData.before_ended_lt_after_started
+$dataMatch = [bool]$cmpData.data_subtree_match
+$dataUnreadable = [int]$cmpData.data_unreadable_files
+$webviewAcl = [int]$cmpData.acl_restricted_webview_files
+$epMatch = ($cmpData.endpoint_status -ceq 'MATCH') -and $rootMatch -and $clockOk -and $dataMatch -and ($dataUnreadable -eq 0) -and [bool]$cmpData.acl_count_match
+Write-Host ("R062_STAGE4_REAL_ENDPOINTS status={0} dataMatch={1} dataFiles={2} dataUnreadable={3} webviewAcl={4}" -f $cmpData.endpoint_status, $dataMatch, $cmpData.data_files, $dataUnreadable, $webviewAcl)
 
 # Stage 5: Workspace-only receipt + privacy-redacted summary + deterministic gate
 $redacted = [ordered]@{
@@ -282,6 +279,11 @@ $redacted = [ordered]@{
   head = $head
   endpoint_status = $cmpData.endpoint_status
   root_id_match = $rootMatch
+  data_subtree_match = $dataMatch
+  data_files = [int]$cmpData.data_files
+  data_unreadable_files = $dataUnreadable
+  readable_files = [int]$cmpData.readable_files
+  acl_restricted_webview_files = $webviewAcl
   canary_sensitivity_pass = [bool]$sensData.ok
   positive_controls_count = @($appCanData.positive_controls).Count
   negative_checks_passed = [int]$appCanData.negative_checks_passed
@@ -310,6 +312,11 @@ $receipt = [ordered]@{
     endpoint_status = $cmpData.endpoint_status
     before_ended_lt_after_started = $clockOk
     root_id_match = $rootMatch
+    data_subtree_match = $dataMatch
+    data_files = [int]$cmpData.data_files
+    data_unreadable_files = $dataUnreadable
+    readable_files = [int]$cmpData.readable_files
+    acl_restricted_webview_files = $webviewAcl
   }
   canary_sensitivity = $sensData
   application_canaries = $appCanData
