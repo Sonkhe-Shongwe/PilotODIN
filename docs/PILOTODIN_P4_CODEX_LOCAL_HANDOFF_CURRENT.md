@@ -23,6 +23,9 @@ Use the existing `feature/live-dev-workspace-20261023` checkout. Verify remote H
 No mandatory engineering Resume Engine qualification before this work; all formal product criteria unchanged. No new recovery architecture, separate hosted campaign or discretionary infrastructure. A product requirement may be pursued independently if its own prerequisites are satisfied and scope is admitted. If no direct native route is safe, report the actual blocker and one specific next owner decision; do not pretend source tests close native criteria.
 
 ## 4. Current result and immediate action
+
+*(15 December 2026 adoption baseline below; see 29 December 2026 reconciled Waves 1–3 and Package 11 sections at bottom for live `17/20 = 85.0%`, `7/12 = 58.3%`, Package `11` `2/3` status.)*
+
 P4 14/20 (70%), source 15/17 (88.2%), 06 3/4, 07 1/5, packages 2/12 passed, zero exceptions. Historical engineering 6/10 and actual 2/5 remain unfinished, not waived into success; local recovery 0/5. All four integrated attempts failed before product build. Prior source-stage and POD1 passed; no new formal credit. No native owner execution authorised by this handoff.
 
 Next: preserve/reconcile checkout, then inspect the current product and existing direct test/build inputs. Execute only a dependency-feasible authorised product task, implement actual source defects rather than building a recovery framework, and obtain only the specific missing execution scope if needed. Target 06.4 and R02.5 once safe actual native method is admitted. Keep each continuation short, evidence-based and interruption-safe.
