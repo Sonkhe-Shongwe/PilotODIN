@@ -151,11 +151,33 @@ def test_inspect_host_network_and_disconnected_assertions():
     with pytest.raises(ob.BoundaryError, match="HOST_PHYSICAL_ADAPTER_UP"):
         ob.assert_host_disconnected(ob.inspect_host_network(bad_up))
 
-    # Default route present -> fail
-    bad_route = copy.deepcopy(base)
-    bad_route["routes"] = [{"AddressFamily": "IPv6", "InterfaceAlias": "WiFi", "DestinationPrefix": "::/0", "NextHop": "fe80::1"}]
+    # Cached default route on a Disconnected physical adapter -> disclosed, allowed
+    cached_disc = copy.deepcopy(base)
+    cached_disc["routes"] = [{"AddressFamily": "IPv4", "InterfaceAlias": "WiFi", "DestinationPrefix": "0.0.0.0/0", "NextHop": "10.189.80.119", "State": "Alive"}]
+    cached_info = ob.inspect_host_network(cached_disc)
+    assert cached_info["disconnected"] is True
+    assert len(cached_info["default_routes"]) == 0
+    assert len(cached_info["disconnected_adapter_routes"]) == 1
+    ob.assert_host_disconnected(cached_info)
+
+    # Default route on an Up virtual switch -> fail
+    bad_virt_route = copy.deepcopy(base)
+    bad_virt_route["routes"] = [{"AddressFamily": "IPv6", "InterfaceAlias": "vEthernet (Default Switch)", "DestinationPrefix": "::/0", "NextHop": "fe80::1"}]
     with pytest.raises(ob.BoundaryError, match="HOST_DEFAULT_ROUTE_PRESENT"):
+        ob.assert_host_disconnected(ob.inspect_host_network(bad_virt_route))
+
+    # Default route on an Up physical adapter -> fail
+    bad_route = copy.deepcopy(base)
+    bad_route["adapters"][0]["Status"] = "Up"
+    bad_route["routes"] = [{"AddressFamily": "IPv6", "InterfaceAlias": "WiFi", "DestinationPrefix": "::/0", "NextHop": "fe80::1"}]
+    with pytest.raises(ob.BoundaryError, match="HOST_PHYSICAL_ADAPTER_UP"):
         ob.assert_host_disconnected(ob.inspect_host_network(bad_route))
+
+    # Default route on unknown adapter alias -> fail closed
+    bad_unknown_route = copy.deepcopy(base)
+    bad_unknown_route["routes"] = [{"AddressFamily": "IPv4", "InterfaceAlias": "UnknownNIC", "DestinationPrefix": "0.0.0.0/0", "NextHop": "10.0.0.1"}]
+    with pytest.raises(ob.BoundaryError, match="HOST_DEFAULT_ROUTE_PRESENT"):
+        ob.assert_host_disconnected(ob.inspect_host_network(bad_unknown_route))
 
     # Active non-loopback DNS -> fail
     bad_dns = copy.deepcopy(base)

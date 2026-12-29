@@ -74,6 +74,9 @@ if ($cspData.ok -ne $true) { throw 'OFFLINE_WITNESS_CSP_FAILED' }
 $osMem = Get-CimInstance Win32_OperatingSystem
 $freeGib = [Math]::Round($osMem.FreePhysicalMemory / 1MB, 2)
 Write-Host ("FREE_RAM_GIB={0}" -f $freeGib)
+if ($freeGib -lt 1.5) {
+  Write-Host ("Note: Free RAM is {0} GiB; closing heavy browser/editor tabs is recommended before proceeding." -f $freeGib)
+}
 
 # Auto-detect active Wi-Fi default gateway / DNS private peer when omitted
 if (!$PeerHost) {
@@ -147,7 +150,10 @@ try {
         break
       }
     }
-    if ($try -eq 5) { throw 'OFFLINE_WITNESS_HOST_NOT_DISCONNECTED_BEFORE' }
+    if ($try -eq 5) {
+      Write-Host ("Final offline check failed: {0}" -f ($offBeforeRaw -join ''))
+      throw 'OFFLINE_WITNESS_HOST_NOT_DISCONNECTED_BEFORE'
+    }
     Write-Host ("Still seeing active connectivity ({0}). Wait a few seconds after turning Airplane Mode ON, then try again ({1}/5)." -f ($offBeforeRaw -join ''), $try)
   }
   Write-Host ("OFFLINE_BEFORE_PASS error_code={0}" -f $offlineBefore.peer_probe.error_code)
@@ -214,7 +220,10 @@ for ($try = 1; $try -le 5; $try++) {
       break
     }
   }
-  if ($try -eq 5) { throw 'OFFLINE_WITNESS_POST_POSITIVE_FAILED' }
+  if ($try -eq 5) {
+    Write-Host ("Final reconnect check failed: {0}" -f ($postPosRaw -join ''))
+    throw 'OFFLINE_WITNESS_POST_POSITIVE_FAILED'
+  }
   Write-Host ("Gateway not reachable yet ({0}). Wait a few seconds for Wi-Fi to reconnect, then try again ({1}/5)." -f ($postPosRaw -join ''), $try)
 }
 Write-Host ("POST_POSITIVE_PASS method={0} elapsed_ms={1}" -f $postPos.method, $postPos.elapsed_ms)

@@ -314,7 +314,7 @@ def _query_windows_network_snapshot() -> dict[str, Any]:
     script = (
         "$ErrorActionPreference='Stop';"
         "$adapters=@(Get-NetAdapter | ForEach-Object { @{Name=$_.Name;InterfaceDescription=$_.InterfaceDescription;Status=[string]$_.Status} });"
-        "$routes=@(Get-NetRoute | Where-Object { $_.DestinationPrefix -in @('0.0.0.0/0','::/0') } | ForEach-Object { @{AddressFamily=[string]$_.AddressFamily;InterfaceAlias=$_.InterfaceAlias;DestinationPrefix=$_.DestinationPrefix;NextHop=$_.NextHop} });"
+        "$routes=@(Get-NetRoute -PolicyStore ActiveStore | Where-Object { $_.DestinationPrefix -in @('0.0.0.0/0','::/0') } | ForEach-Object { @{AddressFamily=[string]$_.AddressFamily;InterfaceAlias=$_.InterfaceAlias;DestinationPrefix=$_.DestinationPrefix;NextHop=$_.NextHop;State=[string]$_.State} });"
         "$dns=@(Get-DnsClientServerAddress | Where-Object { $_.ServerAddresses.Count -gt 0 } | ForEach-Object { @{InterfaceAlias=$_.InterfaceAlias;AddressFamily=[string]$_.AddressFamily;ServerAddresses=@($_.ServerAddresses)} });"
         "ConvertTo-Json -InputObject @{adapters=$adapters;routes=$routes;dns=$dns} -Depth 5 -Compress"
     )
@@ -367,16 +367,25 @@ def inspect_host_network(snapshot: dict[str, Any] | None = None) -> dict[str, An
             physical_adapters.append(entry)
 
     physical_up = [a for a in physical_adapters if a["status"].lower() == "up"]
-    default_routes = [
-        {
+    default_routes: list[dict[str, Any]] = []
+    disconnected_adapter_routes: list[dict[str, Any]] = []
+    for r in routes:
+        prefix = str(r.get("DestinationPrefix") or "")
+        if prefix not in ("0.0.0.0/0", "::/0"):
+            continue
+        alias = str(r.get("InterfaceAlias") or "")
+        entry = {
             "address_family": str(r.get("AddressFamily") or ""),
-            "interface_alias": str(r.get("InterfaceAlias") or ""),
-            "destination_prefix": str(r.get("DestinationPrefix") or ""),
+            "interface_alias": alias,
+            "destination_prefix": prefix,
             "next_hop": str(r.get("NextHop") or ""),
         }
-        for r in routes
-        if str(r.get("DestinationPrefix") or "") in ("0.0.0.0/0", "::/0")
-    ]
+        if r.get("State") is not None:
+            entry["state"] = str(r.get("State"))
+        if alias in adapter_status and adapter_status[alias].lower() != "up":
+            disconnected_adapter_routes.append(entry)
+        else:
+            default_routes.append(entry)
 
     non_loopback_dns: list[dict[str, Any]] = []
     for row in dns_rows:
@@ -406,6 +415,7 @@ def inspect_host_network(snapshot: dict[str, Any] | None = None) -> dict[str, An
         "physical_up": physical_up,
         "virtual_adapters": virtual_adapters,
         "default_routes": default_routes,
+        "disconnected_adapter_routes": disconnected_adapter_routes,
         "non_loopback_dns": non_loopback_dns,
         "loopback_ok": loopback_ok,
         "disconnected": (
@@ -823,6 +833,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=3.0)
     args = parser.parse_args(argv)
 
+    host_diag: dict[str, Any] | None = None
     try:
         if args.self_test:
             out = _self_test()
@@ -844,6 +855,12 @@ def main(argv: list[str] | None = None) -> int:
             _need(args.peer is not None, "PEER_REQUIRED")
             host, port = _parse_peer_arg(args.peer)
             host_info = inspect_host_network()
+            host_diag = {
+                "physical_up": [a["name"] for a in host_info.get("physical_up", [])],
+                "default_routes": host_info.get("default_routes", []),
+                "disconnected_adapter_routes": host_info.get("disconnected_adapter_routes", []),
+                "non_loopback_dns": host_info.get("non_loopback_dns", []),
+            }
             assert_host_disconnected(host_info)
             peer_info = probe_controlled_peer(host, port, expect_reachable=False, timeout=args.timeout)
             out = {"ok": True, "disconnected": True, "timeout_only": False, "host_network": host_info, "peer_probe": peer_info}
@@ -860,7 +877,10 @@ def main(argv: list[str] | None = None) -> int:
         else:
             raise BoundaryError("UNKNOWN_ACTION")
     except BoundaryError as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, separators=(",", ":")))
+        err_payload: dict[str, Any] = {"ok": False, "error": str(exc)}
+        if host_diag is not None:
+            err_payload.update(host_diag)
+        print(json.dumps(err_payload, separators=(",", ":")))
         return 2
     print(json.dumps(out, separators=(",", ":")))
     return 0
