@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -107,7 +108,9 @@ class WorkerComparisonTests(unittest.TestCase):
               patch.object(probe, 'evaluate_analytics', return_value=profile()['cases']),
               patch.object(probe, 'verify_idle_release', return_value={'resident_mib_released': 1700}) as idle):
             root = Path(directory)
-            launch.return_value.poll.side_effect = [None, 0, None, 0]
+            launch.return_value.poll.side_effect = (
+                [None, 0, 0, None, 0, 0] if os.name == 'nt' else [None, 0, None, 0]
+            )
             baseline = probe.run_worker(root, options, physical_batch=512, check_idle=True)
             reduced = probe.run_worker(root, options, physical_batch=128)
             self.assertFalse((root / 'build' / 'offline-inference-startup.log').exists())

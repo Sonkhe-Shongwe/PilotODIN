@@ -220,9 +220,11 @@ def _same_stat(first, second):
 
 
 def _unchanged(first, second):
+    first_birth = getattr(first, "st_birthtime_ns", first.st_ctime_ns)
+    second_birth = getattr(second, "st_birthtime_ns", second.st_ctime_ns)
     return (_same_stat(first, second) and first.st_size == second.st_size
             and first.st_mtime_ns == second.st_mtime_ns
-            and first.st_ctime_ns == second.st_ctime_ns)
+            and first_birth == second_birth)
 
 
 @dataclass(frozen=True, repr=False)

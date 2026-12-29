@@ -47,9 +47,11 @@ def _file(path, expected=None):
     return info
 
 
-def _same(a,b):
-    return (os.path.samestat(a,b) and a.st_size==b.st_size
-            and a.st_mtime_ns==b.st_mtime_ns and a.st_ctime_ns==b.st_ctime_ns)
+def _same(a, b):
+    a_birth = getattr(a, "st_birthtime_ns", a.st_ctime_ns)
+    b_birth = getattr(b, "st_birthtime_ns", b.st_ctime_ns)
+    return (os.path.samestat(a, b) and a.st_size == b.st_size
+            and a.st_mtime_ns == b.st_mtime_ns and a_birth == b_birth)
 
 
 def _sync_directory(path, verify):
