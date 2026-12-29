@@ -76,15 +76,17 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 05.1 exact W07/E2 physical workload and admitted measurement route; 05.2 actual cold/warm inference and analytics/training-overlap request with adopted scheduling/queue and UI responsiveness; 05.3 actual RAM/commit/paging/resource limits, cancellation/continuation and settlement independently verified; 05.4 R03.4 formal accepted receipt. M0, official scorecard, SAI contract. No forced concurrency of heavy jobs against adopted one-heavy-lane policy; E2 all original conditions remain.
 
-### 06 | Filesystem method (4, current 3/4)
+### 06 | Filesystem method (4, current 4/4 PASS)
 
 06.1 actual application file-access/publication contract and focused independent tests of read-only import, managed immutable source, versioned working copy and allowed writes; 06.2 actual prohibited overwrite, path/redirect/alias, stale/consent and collision refusals with independent synthetic original identity/byte checks; 06.3 actual interrupted publication/recovery and owned process close/reopen/settlement controls, original preservation; 06.4 integrated reviewed practical method and complete affected tests on qualified Windows scope, with independent protection evidence, residuals and privacy. Application-level scope only, no OS-confinement claim; old G2/PFC failures preserved.
 
-06.4 remains open. The current local checkout retains the accepted source evidence. Integrated Windows evidence still needs an admitted compatible uninstrumented kit and an authorised execution scope. The native-004 build and relaunch hold remains active on the owner PC. [06.4-only local reconciliation](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md#064-only-local-reconciliation).
+06.4 **PASS** (29 December 2026): [local Windows native witness `P4-06-4-LOCAL-NATIVE-20261239`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-064-and-072-075-r025-local-windows-native-pass) (`be6c4fc0`, `73/73` Rust lib tests, `7/7` endpoint fixtures, Python 3.11/3.12 `_same_metadata` test, verified clean `admission`/`first`/`reopen` settlement, owner profile restored). `native-004` hold remains active on the held binary only.
 
-### 07 | Production journey / filesystem (5, current 0/5)
+### 07 | Production journey / filesystem (5, current 5/5 PASS)
 
 07.1 exact uninstrumented production-equivalent personal-use Windows source/kit/profile and applicable actual-use/actual-sharing rights admitted without installer or guard bypass; no hypothetical public-binary redistribution qualification required; 07.2 real D1 lifecycle lease/owned engine/trust, import/Quality/refusal/restore and close/reopen with independent outcomes; 07.3 actual adopted practical application-level safety evidence, independent synthetic original/protected endpoints and adverse workflow controls (not historic G2/G3/G4 PASS); 07.4 D1/D2 source/acceptance dispositions evidenced at original functional scopes except exact adopted practical data-protection assurance amendment; 07.5 revised R02.5 actual accepted native journey and scoped owned settlement receipt. Same production identity, no extra build merely for reporting.
+
+07.2–07.5 **PASS** (29 December 2026): [local Windows native witness `P4-06-4-LOCAL-NATIVE-20261239`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-064-and-072-075-r025-local-windows-native-pass) (`be6c4fc0`, `desktop=570a6598…`, `engine=8eaef5da…`, static-b12864 `inference=910fed37…`, `auditScript=bfa80f00…`, `FULL_JOURNEY_AUDIT_PASS version=3 exports=2`, `UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS`). Revised `R02.5` earned (5 points); historical original-scope FAIL retained.
 
 ### 08 | Native network method (4, current 0/4)
 

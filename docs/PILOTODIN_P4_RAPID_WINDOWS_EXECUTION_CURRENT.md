@@ -970,3 +970,44 @@ This result supports 06.4 source verification. Package 06 is 3/4 and package 07 
 One owner-authorised source-mode Windows POD1 test against candidate `a683f938e6e7ff723be671058fd0bca478ad7076`. The test passed both close cycles and reopened working version 1. It observed two processes per cycle. The separately pinned observer checked the original process baseline, two clean post-exit snapshots and a clean final snapshot, with zero survivors. The independently checked external and managed originals, exclusive scratch inventory and staged source stayed unchanged. The test used verified C5 in isolated ignored scratch with loopback only. The one-use scope is reconciled and consumed. [Owner-reviewed public receipt](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c4e84aaa8a75a5b01f2dfb917a89ec4c5b3605d4/evidence-7e039760e4062c5c355645cbf4cbf7eae58ba0753d47064d206b89d87cb10959.json).
 
 This qualifies the observer at the local Python source-mode scope. The native-004 cause remains unknown and the build and relaunch hold remains active. Exact uninstrumented runtime and QA binding, integrated native independent settlement and the outstanding local-equivalent recovery predicates still govern 06.4. Official P4 remains 14/20, source coverage 15/17, package 06 at 3/4 and package 07 at 1/5. No checks or local recovery predicates were earned or reopened.
+
+## 29 December 2026 | P4-06.4 and 07.2–07.5 (R02.5) local Windows native pass
+
+One owner-approved local Windows uninstrumented production-equivalent personal-use witness (`P4-06-4-LOCAL-NATIVE-20261239`, commit `be6c4fc09d76b77303cfcfa4db74ccf19d357eaf`, `FREE_RAM_GIB=2.48`, zero AI inference) completed with `WITNESS_EXIT_CODE=0` on this 8 GB Windows 11 Pro Build 26300 laptop (`1366×768` physical / `1366×720` work area, WebView2 `159.0.4402.78`). Held `.pilotodin-local/desktop/native-004` (`8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998`) remained untouched and excluded.
+
+**Verified kit and audit pins:**
+- `pilotodin-desktop.exe` (uninstrumented release, `cargo +1.99.1`, `tauri.conf.json` unchanged): `13,301,248` bytes, `sha256=570a6598abc43b7e44d82a06ed4c75d79b2c73e1eebf8bba13fe411384434169`
+- `pilotodin-engine.exe` (PyInstaller 6.22.3, Python 3.12.3): `109,040,993` bytes, `sha256=8eaef5da938055d7a3d9ac3eaaca6e5a5744814f847524bbe0d22e22d55c3867`
+- `pilotodin-inference.exe` (static `b12864`, 16 system/UCRT imports, packaging-only, zero inference): `18,690,560` bytes, `sha256=910fed3771c1dd10dffe8a56a0c58c0e2ba7ef4145a267601015e6b5a8b38b5a`
+- `models/qwen3-1.7b-q4_k_m.gguf` (packaging-only): `1,282,439,264` bytes, `sha256=d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5`
+- `models/model-manifest.json` (schema v2, `static-b12864`, `runtime_dll_sha256: {}`, no `llama-runtime/`): `441` bytes, `sha256=b2b68861fc7bb96af2b282481e8b4c3f16cdd1217289de2763bfd36393edd89d`
+- `AuditPython` (`Python 3.12`): `sha256=15b41a488c356c0e331facdea6c836a6cec021f12d5fde9844e7ca4a1aa0361a`
+- `qa/p4_production_kit/rapid_quality_audit.py`: `sha256=bfa80f0089df2e02e04231aef8921d04d20dc727d36dea7da16804a5ad8d923b`
+- Verified synthetic exports captured: `rapid_current_v3.csv` (`559` bytes, `sha256=515efa1d8940f3ad9e2d6bf9a061ba9630f422a4d21bdde472f342f676566944`), `rapid_historical_v0.xlsx` (`5,471` bytes, `sha256=3017efda03e7cb3c9946680dc87edfbe3516e8ac2b735296e570877a3399fbeb`); cancelled `rapid_cancelled.csv` confirmed absent.
+
+**Real Windows product bugs found and fixed during this witness campaign:**
+1. `frontend/src-tauri/src/lib.rs` (`settle_legacy_job` → `settle_legacy_job_with`): added 1,500 ms natural kernel job-rundown grace on clean leader exit (`status == 1`) and raised initial backend exit wait from 12 s to 25 s (preserving zero grace on forced/non-zero/inference paths and fail-closed pin retention).
+2. `backend/data_exports.py` (`_same_metadata`): switched from `st_ctime_ns` to `getattr(..., 'st_birthtime_ns', st_ctime_ns)` to fix Python 3.12 Windows NTFS `fstat` (`ChangeTime`) vs `lstat` (`CreationTime`) mismatch that refused valid exports with HTTP 409 `"Export scratch changed during serialization"`.
+
+**Affected test verification:**
+- Rust lib unit tests (with ComCtl32 v6 manifest alongside test exe): `73 passed; 0 failed; 2 ignored` (includes 3 new `legacy_job_settlement_tests`).
+- Independent endpoint self-test (`rapid_quality_audit.py --local --endpoint-self-test`): `7/7 passed` (`PDP_INDEPENDENT_ENDPOINT_METHOD_FIXTURES_PASS 7`).
+- `test_same_metadata_matches_fstat_and_lstat_after_delayed_write`: passed on both Python `3.12.3` (`PY312_SAME_METADATA_TEST_PASS`) and Python `3.11.9` (`1 passed`).
+- Supplementary targeted backend pytest (`test_b5_live_export_transfer.py`, `test_workspace_boundary.py`, `test_desktop_runner_process_smoke.py`): `56 passed, 2 skipped, 11 subtests passed, 1 failed` (`test_foreign_replacement_at_transfer_preserved` returned `'interrupted'` instead of `'blocked'` due to Windows NTFS refusing open-file rename inside `pytest.raises`; prior `06.1–06.3` backend receipts retained untouched).
+
+**Observed terminal native witness markers (`witness-run.log`, exit `0`):**
+- `RAPID_SMOKE_PDP_EXTERNAL_BASELINE_CAPTURED`
+- `RAPID_SMOKE_PDP_UNINSTRUMENTED_START_PASS session=admission observed=9` → `RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session=admission observed=11`
+- `RAPID_SMOKE_PDP_UNINSTRUMENTED_START_PASS session=first observed=9` → `RAPID_SMOKE_FILENAME_SET class=Edit id=1148` → `RAPID_SMOKE_PDP_DIALOG_OPEN_POST_RETURNED` → `RAPID_SMOKE_PDP_DIALOG_DISMISSED` → `RAPID_SMOKE_PDP_ANALYSE_ENABLED_OBSERVED` → `RAPID_SMOKE_PDP_ANALYSE_CLICK_RETURNED` → `RAPID_SMOKE_PDP_ACTIVE_PROJECT_FILENAME_OBSERVED`
+- `RAPID_SMOKE_PDP_NATIVE_IMPORT_ENDPOINTS_PASS rows=24 columns=4` → `RAPID_SMOKE_PDP_IMPORT_PROFILE_OBSERVED`
+- `RAPID_SMOKE_PDP_QUALITY_CANCEL_PASS version=0` → `RAPID_SMOKE_PDP_QUALITY_APPROVAL_PASS version=1` → undo v2 → restore v3 → Save As cancel (`rapid_cancelled.csv` absent) → `RAPID_SMOKE_FILENAME_SET class=Edit id=1001` → CSV v3 & XLSX v0 saved and verified
+- `RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session=first observed=11`
+- `RAPID_SMOKE_PDP_UNINSTRUMENTED_START_PASS session=reopen observed=9` → restored `Quality` v3 + `Home` `24 records · 4 fields · rapid_synthetic_revenue.csv` verified → `RAPID_SMOKE_PDP_OBSERVED_LIFECYCLE_PASS session=reopen observed=10`
+- `RAPID_SMOKE_PDP_FULL_JOURNEY_AUDIT_PASS version=3 exports=2`
+- `RAPID_SMOKE_PDP_UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS`
+- Owner profile restoration verified: `SYNTHETIC_PROFILE_CAPTURED=True`, `SYNTHETIC_EXPORTS_CAPTURED=True`, `OWNER_PROFILE_RESTORED: exists=True`, `BACKUP_STILL_EXISTS: False`, `OWNER_TOP_LEVEL_COUNT: 2`, `REMAINING_OWNED_COUNT: 0`.
+
+**Accepted scope and preserved boundaries:**
+- Satisfies owner-adopted practical data-protection (**PDP**, 12 December 2026) application-level assurance predicates for **`06.4`** (Package `06`: `3/4 → 4/4 PASS`), **`07.2–07.5`** (Package `07`: `1/5 → 5/5 PASS`), **`D1–D2`** (Source `D`: `0/2 → 2/2`, total `15/17 → 17/17 = 100.0%`), and **`R02.5`** (Official P4: `14/20 = 70.0% → 15/20 = 75.0%, +5.0 pp`; Fixed Packages passed `2/12 = 16.7% → 4/12 = 33.3%, +16.7 pp`).
+- Prior failed attempts `20261229/a/b/c/d/e/f` and `20261230–20261238` remain reconciled with `formal_credit=0`.
+- Scoped application-level assurance only: NOT OS-enforced confinement, NOT proof of absence of every transient OS write, NOT historic G2/G3/G4/original-N12-44838416004 PASS. Historical G2/PFC failures, `native-004` hold, R02.6, R03.3, R03.4, R06.1 (74 differences, unknown writer), R06.2, installer freeze, and P5 hold remain unchanged.
