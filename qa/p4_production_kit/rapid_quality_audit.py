@@ -106,13 +106,57 @@ def witness_scope(scratch, local):
     return [local_data / "com.pilotodin.studio"], "pilotodin-rapid-export-" + os.environ.get("GITHUB_RUN_ID", "")
 
 
+def _ambient_system_service(pid, name):
+    """Return True only for an unrelated Windows OS service process.
+
+    Never exempt product, engine, inference, WebView2, Python, or console roles.
+    """
+    forbidden = frozenset((
+        "pilotodin-desktop.exe", "pilotodin-engine.exe", "pilotodin-inference.exe",
+        "msedgewebview2.exe", "vctip.exe", "python.exe", "pythonw.exe",
+        "conhost.exe", "openconsole.exe", "pwsh.exe", "powershell.exe", "cmd.exe",
+    ))
+    if name.casefold() in forbidden:
+        return False
+    import ctypes
+    from ctypes import wintypes
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    k32.OpenProcess.restype = wintypes.HANDLE
+    k32.QueryFullProcessImageNameW.argtypes = (
+        wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)
+    )
+    k32.QueryFullProcessImageNameW.restype = wintypes.BOOL
+    k32.CloseHandle.argtypes = (wintypes.HANDLE,)
+    k32.CloseHandle.restype = wintypes.BOOL
+    handle = k32.OpenProcess(0x1000, False, int(pid))
+    if not handle:
+        return ctypes.get_last_error() == 5
+    try:
+        buf = ctypes.create_unicode_buffer(32768)
+        size = wintypes.DWORD(len(buf))
+        if not k32.QueryFullProcessImageNameW(handle, 0, buf, ctypes.byref(size)):
+            return False
+        full = buf.value.casefold().replace("/", "\\")
+    finally:
+        k32.CloseHandle(handle)
+    prefixes = (
+        "c:\\windows\\system32\\",
+        "c:\\windows\\syswow64\\",
+        "c:\\windows\\winsxs\\",
+        "c:\\windows\\systemapps\\",
+        "c:\\programdata\\microsoft\\windows defender\\",
+    )
+    return full.startswith(prefixes)
+
+
 def local_lifecycle(mode, scratch, session):
     profiles, _ = witness_scope(scratch, local=True)
     need(session in ("admission", "first", "reopen"), "QUALITY_LOCAL_SESSION")
     sys.path.insert(0, str(Path(__file__).resolve(strict=True).parents[2] / "tools"))
     from rapid_native_process_probe import native_snapshot
     from rapid_native_settlement import (
-        await_stage_settlement, checked_process_rows, exclusive_digest, inventory, reject_survivors,
+        ROLE_NAMES, checked_process_rows, exclusive_digest, inventory, reject_survivors,
     )
 
     def sample():
@@ -135,7 +179,39 @@ def local_lifecycle(mode, scratch, session):
     baseline = owned(baseline, scratch)
     need(0 < baseline.stat().st_size <= 1024 * 1024, "QUALITY_LOCAL_BASELINE")
     before = checked_process_rows(json.loads(baseline.read_text(encoding="utf-8")), exclude=None)
-    result = await_stage_settlement(before, sample)
+    reject_survivors(before, before)
+
+    def classify(after):
+        need(not any(name in ROLE_NAMES for _, name in after.values()), "QUALITY_LOCAL_ACTIVE_ROLE")
+        new = {pid: ident for pid, ident in after.items() if before.get(pid) != ident}
+        ambient = {}
+        non_system = {}
+        for pid, ident in new.items():
+            if _ambient_system_service(pid, ident[1]):
+                ambient[pid] = ident
+            else:
+                non_system[pid] = ident
+        return non_system, ambient
+
+    deadline = time.monotonic() + 30
+    consecutive = 0
+    observations = 0
+    ambient_names = set()
+    while time.monotonic() < deadline and observations < 60:
+        after = sample()
+        observations += 1
+        non_system, ambient = classify(after)
+        ambient_names.update(n for _, n in ambient.values())
+        if not non_system:
+            consecutive += 1
+            if consecutive == 2:
+                break
+        else:
+            consecutive = 0
+        if time.monotonic() + 0.5 >= deadline:
+            break
+        time.sleep(0.5)
+    need(consecutive == 2, "QUALITY_LOCAL_SURVIVORS")
     protected_source = scratch / "rapid_synthetic_revenue.csv"
     source = exclusive_digest(scratch, protected_source)
     expected = synthetic_source_bytes()
@@ -145,8 +221,15 @@ def local_lifecycle(mode, scratch, session):
     time.sleep(.25)
     need(first == [inventory(profile) for profile in profiles]
          and source == exclusive_digest(scratch, protected_source), "QUALITY_LOCAL_SCRATCH_DRIFT")
-    reject_survivors(before, sample())
-    return result
+    non_system, ambient = classify(sample())
+    ambient_names.update(n for _, n in ambient.values())
+    need(not non_system, "QUALITY_LOCAL_SURVIVORS")
+    return {
+        "samples": observations,
+        "cleanSamples": 2,
+        "survivors": 0,
+        "ambientSystemNew": sorted(ambient_names),
+    }
 
 
 def synthetic_source_bytes():

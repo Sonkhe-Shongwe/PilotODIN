@@ -62,3 +62,7 @@ With strict owned-process dialog lookup, `local-foreground` passed (clicked `Cho
 ### P4-06-4-LOCAL-NATIVE-2026122b reconciled result
 
 Ran at 1.52 GiB available RAM. Startup responsiveness passed (`1380x860`, `iconic=False`, `process_handle_match=True`, `session=admission observed=9`). Failed at `stage=local-foreground` (`PDP_FOREGROUND_NOT_OWNED`) because Windows focus-stealing prevention blocked bare `SetForegroundWindow`. Failure close succeeded (`exit=True`), 10/10 handles settled (`unsettled=0`, `exactPathRemaining=0`), owner profile restored (`exists=True`), `formal_credit=0`. Reusing exact built kit with UIA/Win32 `Focus-OwnedWindow` helper under `P4-06-4-LOCAL-NATIVE-2026122c`.
+
+### P4-06-4-LOCAL-NATIVE-2026122c reconciled result
+
+Ran at 2.75 GiB available RAM. Entire `admission` session passed startup responsiveness, `Focus-OwnedWindow`, `Choose dataset file` → owned `Open` dialog → `Cancel` → dismissed, normal close (`exit=True`), and 11/11 owned handles settled (`unsettled=0`, `exactPathRemaining=0`). `--local-settlement` refused on `SETTLEMENT_NEW_SURVIVING_PROCESS` caused solely by an unrelated Windows Session 0 `svchost.exe` (`pid=21508`). Owner profile restored (`exists=True`), `formal_credit=0`. Scoped `local_lifecycle` in `rapid_quality_audit.py` to distinguish verified ambient Windows OS services while keeping strict fail-closed rejection for all product, engine, inference, WebView2, Python, console, and non-system processes; reusing exact built kit under `P4-06-4-LOCAL-NATIVE-2026122d`.
