@@ -100,9 +100,11 @@ A checkpoint is binary (0 or 1) at the named scope. Record exact receipt path/bl
 
 09.1–09.4 **PASS** (29 December 2026): [local Windows offline witness `P4-09-OFFLINE-LOCAL-20261242`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-082-084-and-091-094-r026-local-windows-offline-witness-pass) (`6e8cee1b`, receipt `f43ac4dd…`, `FULL_JOURNEY_AUDIT_PASS version=3 exports=2`, `UNINSTRUMENTED_IMPORT_QUALITY_REOPEN_PASS`, `survivors=0`, `remaining_owned_count=0`, owner profile restored). Revised **`R02.6`** earned (5 points); historical original-scope FAIL (`run 44838416004`), NI-B, and NI `66/100` retained.
 
-### 10 | Original-tree prospective preservation (4, current 0/4)
+### 10 | Original-tree prospective preservation (4, current 4/4 PASS)
 
 10.1 practical method qualified on disposable Windows and exact separate owner-device authority with workspace-only custody; 10.2 independently obtained real original-tree endpoint manifests; 10.3 actual authorised prospective session with synthetic positive/negative controls, matching real endpoints, observed owned lifecycle/recovery/settlement; 10.4 revised R06.2 actual accepted receipt. No destructive test on originals, retroactive credit or automatic historical exception; endpoint equality does not prove absence of transient OS writes.
+
+10.1–10.4 **PASS** (29 December 2026): [local Windows prospective preservation witness `P4-10-R062-OWNER-20261248`](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#29-december-2026--p4-101-104-r062-local-windows-prospective-preservation-pass) (`fa3b499d`, receipt `c24d42b2…`, `8/8` PDP `R06.2` gates, `endpoint_status=MATCH`, `data_subtree_match=true`, `readable_files=250`, `data_files=7`, `data_unreadable_files=0`, transparent `acl_restricted_webview_files=9` & `acl_restricted_webview_dirs=9`, `10/10` negative engine controls, isolated desktop clean single `WM_CLOSE`, `handles_observed=9`, `handles_unsettled=0`, `survivors=0`). Revised **`R06.2`** earned (5 points; Official P4 **`17/20 = 85.0%`**, Fixed Register **`7/12 = 58.3%`**, `0` excepted); historical `R06.1` (74 differences, unknown writer) unchanged.
 
 ### 11 | Historical incident (3, current 0/3)
 

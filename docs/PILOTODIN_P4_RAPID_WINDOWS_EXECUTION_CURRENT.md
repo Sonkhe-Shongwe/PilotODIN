@@ -1070,3 +1070,29 @@ One owner-approved attended physical disconnected local Windows witness (`P4-09-
 - Satisfies owner-adopted **PFC-B** (9 December 2026) prospective predicates for **`08.2`**, **`08.4`** (Package `08`: `2/4 → 4/4 PASS`), **`09.1–09.4`** (Package `09`: `0/4 → 4/4 PASS`), and revised **`R02.6`** (Official P4: **`15/20 = 75.0% → 16/20 = 80.0%, +5.0 pp`**; Fixed Packages passed **`4/12 = 33.3% → 6/12 = 50.0%, +16.7 pp`**, `0` excepted).
 - Prior pre-launch/admission stops `P4-09-OFFLINE-LOCAL-20261240` and `P4-09-OFFLINE-LOCAL-20261241` remain reconciled with `formal_credit=0`.
 - Historical original-scope `R02.6` **FAIL** (`run 44838416004`), historical NI-B 17-case connected-host OS enforcement, NI `66/100`, `native-004` hold, `R03.3`/`R03.4`, `R06.1` (74 differences, unknown writer), `R06.2`, installer freeze, and P5 hold remain unchanged.
+
+## 29 December 2026 | P4 10.1-10.4 (R06.2) local Windows prospective preservation pass
+
+One owner-approved non-destructive prospective owner-device preservation witness (`P4-10-R062-OWNER-20261248`, commit `fa3b499df4645f6088683ffa81d4c416daa21529`, exit `0`, zero AI inference, zero OS/firewall/ACL changes, zero destructive probes on real owner data) passed **8/8 PDP `R06.2` gates** on this Windows 11 Pro Build 26300 laptop (`FREE_RAM_GIB=2.03`).
+
+**Verified receipt and pinned inputs (workspace-only custody for `before.json`, `after.json`, and raw receipt):**
+- Raw receipt (ignored workspace-only): `.pilotodin-local/p4-10-r062-20261248/r062-receipt.json`, `sha256=c24d42b29b4717135133777f8474efb138994457c2e9416322e212324adc9840` (`r06_prospective_witness.py --evaluate-receipt`: `{"ok":true,"gates_passed":8,"receipt_scope":"PDP_R06_2_PROSPECTIVE"}`).
+- `pilotodin-desktop-isolated.exe` (`com.pilotodin.p4isolatednativedev`, `--features tauri/custom-protocol`, `13,301,760` B): `718b559ab0bd26b4aa66ab2970f782481005954de3308df2ec4bf8e79f21e5cd` (distinct from held `native-004` `8301035d…` and Wave 1 `570a6598…`)
+- `pilotodin-engine.exe`: `8eaef5da938055d7a3d9ac3eaaca6e5a5744814f847524bbe0d22e22d55c3867`
+- `pilotodin-inference.exe`: `910fed3771c1dd10dffe8a56a0c58c0e2ba7ef4145a267601015e6b5a8b38b5a` (`static-b12864`, packaging-only)
+- `models/model-manifest.json`: `b2b68861fc7bb96af2b282481e8b4c3f16cdd1217289de2763bfd36393edd89d`
+- `AuditPython` (`Python 3.12`): `15b41a488c356c0e331facdea6c836a6cec021f12d5fde9844e7ca4a1aa0361a`
+- `qa/p4_native/r06_prospective_fingerprint.py`: `953b199b7eff63c3ac5fe9e6e7cbeaa27ee738bdefe169d9923c79e51531930b` (unchanged)
+- `qa/p4_production_kit/r06_prospective_witness.py`: `a66b2fdf24504050d8b14d65556a3fe252bbfc2f3dc439625a0845a1c0d473d7`
+
+**Redacted observed PDP `R06.2` evidence (zero raw filenames or private paths published):**
+- Real original-tree endpoints (`before.json` → `after.json`, double-scan sequential, zero reparse points, `root_id_match=true`, `before_ended_lt_after_started=true`): **`endpoint_status=MATCH`**, **`data_subtree_match=true`**, **`readable_files=250`**, **`data_files=7`**, **`data_unreadable_files=0`** (100% content SHA-256). Transparent disclosure: **`acl_restricted_webview_files=9`** and **`acl_restricted_webview_dirs=9`** (pre-existing Windows 11 WebView2 `ERROR_ACCESS_DENIED (5)` entries strictly under `EBWebView/`, verified via authoritative Win32 `CreateFileW` `GetLastError() == 5` and matched by exact NTFS identity/metadata digest without modifying ACLs).
+- Canary sensitivity control (`r06_prospective_fingerprint` + PDP real-tree capture): `unchanged_match=true`, `one_byte_mutation_detected=true`.
+- Application canary controls against real `pilotodin-engine.exe`: `positive_controls_count=3`, **`negative_checks_passed=10`**, `reopen_recovery_ok=true`, `sessions_settled=2`, `survivors=0`.
+- Isolated desktop session (`com.pilotodin.p4isolatednativedev`): window observed & responsive, engine observed, `workspace_close_ready=True`, clean single `WM_CLOSE` exit (`desktop_clean_exit=true`), **`handles_observed=9`**, **`handles_unsettled=0`**, **`remaining_owned_count=0`**, **`survivors=0`**.
+- Post-run host check: real `%LOCALAPPDATA%\com.pilotodin.studio` intact (`exists=True`, `2` top-level entries), disposable `%LOCALAPPDATA%\com.pilotodin.p4isolatednativedev` cleanly restored (`data\backend-temp`), `RUNNING_PILOTODIN=0`.
+
+**Accepted scope and preserved boundaries:**
+- Satisfies owner-adopted **PDP `R06.2`** prospective predicates for **`10.1–10.4`** (Package `10`: **`0/4 → 4/4 PASS`**) and revised **`R06.2`** (Official P4: **`16/20 = 80.0% → 17/20 = 85.0%, +5.0 pp`**; Fixed Packages passed **`6/12 = 50.0% → 7/12 = 58.3%, +8.3 pp`**, `0` excepted).
+- Prior stops `P4-10-R062-OWNER-20261243` through `20261247` remain reconciled with `formal_credit=0`.
+- Endpoint equality does not prove absence of every transient OS write or OS-enforced confinement. Historical original-scope `R06.1` **FAIL / UNKNOWN** (74 differences, writer unknown), `native-004` hold, `R03.3`/`R03.4` (2.00 GiB physical baseline paused), installer freeze, and P5 hold remain unchanged. All PR1-D prerequisites (`R02.5`, `R02.6`, `D1–D2`, `R06.2`) are now passed; any `R06.1` conditional exception still requires separate explicit owner decision and grants `0` formal score points.
