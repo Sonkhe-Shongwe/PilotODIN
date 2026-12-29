@@ -24,7 +24,7 @@ No mandatory engineering Resume Engine qualification before this work; all forma
 
 ## 4. Current result and immediate action
 
-*(15 December 2026 adoption baseline below; see 29 December 2026 reconciled Waves 1–3 and Package 11 sections at bottom for live `17/20 = 85.0%`, `7/12 = 58.3%`, Package `11` `2/3` status.)*
+*(15 December 2026 adoption baseline below; see 29 December 2026 reconciled Waves 1–3 and Package 11 sections at bottom for live `17/20 = 85.0%`, `7/12 passed (58.3%)`, `1/12 excepted`, active Package `03` `2/4` status.)*
 
 P4 14/20 (70%), source 15/17 (88.2%), 06 3/4, 07 1/5, packages 2/12 passed, zero exceptions. Historical engineering 6/10 and actual 2/5 remain unfinished, not waived into success; local recovery 0/5. All four integrated attempts failed before product build. Prior source-stage and POD1 passed; no new formal credit. No native owner execution authorised by this handoff.
 
@@ -185,3 +185,7 @@ Updated progress: Official P4 **`16/20 (80.0%) → 17/20 (85.0%, +5.0 pp)`** (`R
 ### Package 11 (11.1-11.2) PR1-D residual-risk assessment prepared (11.3 pending owner decision)
 
 Completed ordinary governance documentation for **`11.1`** (PR1-D prerequisite verification across `R02.5`/`D1–D2`, `R02.6`, `R06.2`) and **`11.2`** (written residual-risk assessment, retained uncertainty for the 74 historical differences and `native-004`, follow-up controls, and strict non-waiver clause) in [PILOTODIN_R061_PR1D_RESIDUAL_RISK_ASSESSMENT_2026-12-29.md](./PILOTODIN_R061_PR1D_RESIDUAL_RISK_ASSESSMENT_2026-12-29.md). No execution, no exception granted, zero private paths published. Package `11`: **`0/3 → 2/3 (66.7%, +66.7 pp)`**, status remains **`BLOCKED`** awaiting explicit owner decision on **`11.3`** (`0/5` official points on exception; Official P4 `17/20 = 85.0%`, Fixed Register `7/12 = 58.3%`, `0` excepted).
+
+### Package 11 (11.3) R06.1 PR1-D conditional exception adopted by owner (EXCEPTION)
+
+Owner explicitly approved **`"Approve R06.1 PR1-D conditional exception"`** (29 December 2026, starting HEAD `ebb0c20236b6c82fd238e09293e3b4c125967884`). `R06.1` phase-exit consequence is **`OWNER-ACCEPTED HISTORICAL RESIDUAL EXCEPTION, NOT PASSED`** (`0/5` official points, denominator `20`). Package `11`: **`2/3 BLOCKED → 3/3 EXCEPTION`** (counted separately, never `PASS`). Historical `74` differences, writer `UNKNOWN`, and `native-004` hold unchanged; strict non-waiver of `R03.3`, `R03.4`, Gate C, installer freeze, and P5/P8 signoff retained. Official P4 **`17/20 (85.0%, +0.0 pp)`**, Source **`17/17 (100.0%)`**, Fixed Register **`7/12 passed (58.3%)`, `1/12 separately excepted`**. Active package advances to **`03` (`2/4`, next `03.3`)** toward `04` (`R03.3`) and `05` (`R03.4`) (`+10.0 pp` combined to `19/20 = 95.0%`). [Decision record](./PILOTODIN_R061_PR1D_RESIDUAL_RISK_ASSESSMENT_2026-12-29.md#4-separate-explicit-owner-decision-record-113-adopted--exception).

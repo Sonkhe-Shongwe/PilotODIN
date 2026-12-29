@@ -8,8 +8,8 @@
 - **9 December 2026 PFC-B** ([PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md](./PILOTODIN_P4_PREVENTION_FIRST_ADOPTION_AND_PRIMITIVE_PREPARATION_2026-12-09.md))
 - Fixed 12-Package Register ([PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md](./PILOTODIN_P4_FIXED_CLOSURE_REGISTER_2026-12-08.md))
 
-> **PROPOSAL / WRITTEN ASSESSMENT ONLY — EXCEPTION NOT GRANTED (`11.3` PENDING EXPLICIT OWNER DECISION).**  
-> `R06.1` remains **`0/5`**, **`OPEN`**, and **`BLOCKING`** (denominator `20`). Official P4 remains **`17/20 (85.0%)`**, Fixed 12-Package Register remains **`7/12 passed (58.3%)`**, **`0` excepted**.
+> **ADOPTED BY EXPLICIT OWNER DECISION (29 December 2026): `OWNER-ACCEPTED HISTORICAL RESIDUAL EXCEPTION, NOT PASSED` (`11.3` EVIDENCED; `Package 11 = EXCEPTION`).**  
+> `R06.1` remains **`0/5`** official points (denominator `20`). Official P4 remains **`17/20 (85.0%)`**; Fixed 12-Package Register **`7/12 passed (58.3%)`**, **`1/12 separately excepted`** (`Package 11`). Historical `STRICT FAIL`, writer `UNKNOWN`, `74` differences, and `native-004` hold remain unchanged.
 
 ---
 
@@ -61,12 +61,9 @@ Adopting a PR1-D exception changes **only** the P4 phase-exit blocking consequen
 
 ---
 
-## 4. Separate explicit owner decision record (11.3 PENDING)
+## 4. Separate explicit owner decision record (11.3 ADOPTED — EXCEPTION)
 
-**Current status:** **`PENDING EXPLICIT OWNER DECISION` (`0` exception granted).**
-
-To adopt the conditional exception under PR1-D, the owner may explicitly state:
-
-> `Approve R06.1 PR1-D conditional exception (11.3): OWNER-ACCEPTED HISTORICAL RESIDUAL EXCEPTION, NOT PASSED, 0/5 points, Package 11 = EXCEPTION.`
-
-Alternatively, the owner may keep `11.3` open (`BLOCKED`) pending any future material incident-time evidence.
+- **Decision status:** **`ADOPTED` (`Package 11 = EXCEPTION`, `3/3` checks evidenced at exception scope).**
+- **Date / starting HEAD:** `29 December 2026` / `ebb0c20236b6c82fd238e09293e3b4c125967884` (`feature/live-dev-workspace-20261023`).
+- **Exact owner approval:** `"Approve R06.1 PR1-D conditional exception"`
+- **Resulting disposition:** `R06.1` phase-exit consequence is **`OWNER-ACCEPTED HISTORICAL RESIDUAL EXCEPTION, NOT PASSED`** (`0/5` official points, denominator `20`). Fixed 12-Package Register: **`7/12 passed (58.3%)`**, **`1/12 separately excepted`** (`Package 11`, never counted as `PASS`). All mandatory ongoing mitigations, preserved historical uncertainty (`74` differences, writer `UNKNOWN`, `native-004` hold `8301035d…`), and strict non-waiver clauses in Section 3 (`R03.3`, `R03.4`, Gate C, installer freeze, P5/P8 signoff) remain binding.
