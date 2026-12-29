@@ -148,6 +148,7 @@ def _ambient_system_service(pid, name):
         "c:\\windows\\syswow64\\",
         "c:\\windows\\winsxs\\",
         "c:\\windows\\systemapps\\",
+        "c:\\windows\\immersivecontrolpanel\\",
         "c:\\programdata\\microsoft\\windows defender\\",
     )
     return full.startswith(prefixes)
@@ -200,10 +201,12 @@ def local_lifecycle(mode, scratch, session):
     consecutive = 0
     observations = 0
     ambient_names = set()
+    last_non_system = {}
     while time.monotonic() < deadline and observations < 60:
         after = sample()
         observations += 1
         non_system, ambient = classify(after)
+        last_non_system = non_system
         ambient_names.update(n for _, n in ambient.values())
         if not non_system:
             consecutive += 1
@@ -214,6 +217,9 @@ def local_lifecycle(mode, scratch, session):
         if time.monotonic() + 0.5 >= deadline:
             break
         time.sleep(0.5)
+    if consecutive != 2 and last_non_system:
+        names = sorted({n for _, n in last_non_system.values()})
+        print("RAPID_SMOKE_QUALITY_SURVIVORS " + json.dumps(names), file=sys.stderr)
     need(consecutive == 2, "QUALITY_LOCAL_SURVIVORS")
     protected_source = scratch / "rapid_synthetic_revenue.csv"
     source = exclusive_digest(scratch, protected_source)
@@ -226,6 +232,9 @@ def local_lifecycle(mode, scratch, session):
          and source == exclusive_digest(scratch, protected_source), "QUALITY_LOCAL_SCRATCH_DRIFT")
     non_system, ambient = classify(sample())
     ambient_names.update(n for _, n in ambient.values())
+    if non_system:
+        names = sorted({n for _, n in non_system.values()})
+        print("RAPID_SMOKE_QUALITY_SURVIVORS " + json.dumps(names), file=sys.stderr)
     need(not non_system, "QUALITY_LOCAL_SURVIVORS")
     return {
         "samples": observations,
