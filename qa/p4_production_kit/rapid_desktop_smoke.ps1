@@ -698,17 +698,30 @@ if($UninstrumentedImport){
      $groups=@{}
      $order=@()
      foreach($t in $rootElement.FindAll($Scope,$textType)){
-       $tc=$t.Current
-       if(!$owned.ContainsKey([int]$tc.ProcessId)){throw 'PDP_UIA_PROCESS_NOT_OWNED'}
-       $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
-       if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
-       $prid=($p.GetRuntimeId() -join ':')
-       if(!$prid){continue}
-       if(!$groups.ContainsKey($prid)){
-         $groups[$prid]=@{Parent=$p;Parts=[System.Collections.Generic.List[string]]::new()}
-         $order+=$prid
-       }
-       $groups[$prid].Parts.Add([string]$tc.Name)
+       try{
+         $tc=$t.Current
+         $tpid=[int]$tc.ProcessId
+         if($tpid -eq 0){continue}
+         if(!$owned.ContainsKey($tpid)){
+           $owned=Observe-Owned
+           if(!$owned.ContainsKey($tpid)){throw 'PDP_UIA_PROCESS_NOT_OWNED'}
+         }
+         $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
+         if(!$p){continue}
+         $ppid=[int]$p.Current.ProcessId
+         if($ppid -eq 0){continue}
+         if(!$owned.ContainsKey($ppid)){
+           $owned=Observe-Owned
+           if(!$owned.ContainsKey($ppid)){continue}
+         }
+         $prid=($p.GetRuntimeId() -join ':')
+         if(!$prid){continue}
+         if(!$groups.ContainsKey($prid)){
+           $groups[$prid]=@{Parent=$p;Parts=[System.Collections.Generic.List[string]]::new()}
+           $order+=$prid
+         }
+         $groups[$prid].Parts.Add([string]$tc.Name)
+       }catch [System.Windows.Automation.ElementNotAvailableException]{continue}
      }
      $maxLen=$Name.Length + 8
      foreach($prid in $order){
