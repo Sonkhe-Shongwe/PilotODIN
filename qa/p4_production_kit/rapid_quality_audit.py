@@ -297,7 +297,16 @@ def endpoint_capture(mode, scratch, local=False):
             version = 1 if mode == "--endpoint-v1" else 0
             need(con.execute("SELECT original_sha256,current_version FROM quality_state WHERE project_id=?", (pid,)).fetchall()
                  == [(external["sha256"],version)], "QUALITY_CURRENT_VERSION")
-            receipts = con.execute("SELECT proposal_id,expected_version,proposal_hash,payload_json,consumed_at FROM quality_approval_receipts WHERE project_id=?", (pid,)).fetchall()
+            has_receipts = con.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='quality_approval_receipts'"
+            ).fetchone() is not None
+            if not has_receipts and mode == "--endpoint-v0":
+                receipts = []
+            else:
+                receipts = con.execute(
+                    "SELECT proposal_id,expected_version,proposal_hash,payload_json,consumed_at FROM quality_approval_receipts WHERE project_id=?",
+                    (pid,),
+                ).fetchall()
             checked = checked_approval_receipts(receipts)
             evidence = sorted((v,payload["operation"],bool(consumed)) for v,payload,consumed in checked)
             expected = {"--endpoint-v0":[], "--endpoint-v0-cancel":[(0,"autopilot",False)],
