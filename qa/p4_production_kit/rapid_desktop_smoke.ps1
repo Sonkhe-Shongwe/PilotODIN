@@ -1046,9 +1046,20 @@ if($UninstrumentedImport){
     }else{Same-Pair (Capture-Endpoint '--endpoint-v1')}
    $stage='reopen'
    Ordinary-Start 'reopen'
-   $null=Await-Control '24 records · 4 fields · rapid_synthetic_revenue.csv' '' 90
+   if($LocalWindows){
+     $reopenView=Wait-For {
+       if((Find-OrdinaryControl '24 records · 4 fields · rapid_synthetic_revenue.csv' '' $true) -or (Find-JoinedTextControl '24 records · 4 fields · rapid_synthetic_revenue.csv')){'home'}
+       elseif((Find-OrdinaryControl "WORKING VERSION $version" '' $true) -or (Find-JoinedTextControl "WORKING VERSION $version")){'quality'}
+     } 90 'PDP_REOPEN_VIEW_NOT_OBSERVED'
+     if($reopenView -eq 'quality'){
+       Click-Ordinary 'Home'
+       $null=Await-Control '24 records · 4 fields · rapid_synthetic_revenue.csv' '' 45
+     }
+   }else{
+     $null=Await-Control '24 records · 4 fields · rapid_synthetic_revenue.csv' '' 90
+   }
    Click-Ordinary 'Quality'
-    $null=Await-Control "WORKING VERSION $version" '' 45
+   $null=Await-Control "WORKING VERSION $version" '' 45
     if($FullQualityJourney){
       if((Capture-FullJourney) -cne $journeyEvidence){throw 'PDP_REOPEN_AUDIT_DRIFT'}
     }else{Same-Pair (Capture-Endpoint '--endpoint-v1')}
