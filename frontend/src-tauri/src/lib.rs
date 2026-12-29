@@ -594,32 +594,62 @@ fn wait_for_worker(exit: &AtomicU8, timeout: Duration) -> u8 {
 // The shell's Terminated event establishes leader exit and pipe drain,
 // not whole-job exit. Keep the exact job independently of CommandChild.
 // The caller has already closed launch admission and joined startup.
-#[cfg(windows)]
-fn settle_legacy_job(job: Option<&OwnedJob>, interrupted: &AtomicBool) -> Result<(), String> {
-    let job = job.ok_or("Owned worker job identity unavailable; retry close")?;
-    let deadline = Instant::now() + Duration::from_secs(4);
+fn settle_legacy_job_with<FActive, FTerm>(
+    mut active_processes: FActive,
+    mut terminate: FTerm,
+    interrupted: &AtomicBool,
+    natural_grace: Duration,
+    total_budget: Duration,
+    poll_interval: Duration,
+) -> Result<(), String>
+where
+    FActive: FnMut() -> Result<u32, String>,
+    FTerm: FnMut() -> Result<(), String>,
+{
+    let now = Instant::now();
+    let grace_deadline = now + natural_grace;
+    let deadline = now + total_budget;
     let mut termination_requested = false;
     loop {
         if Instant::now() >= deadline {
             return Err("Owned worker group exit is not confirmed; retry close".into());
         }
-        let count = job.active_processes()
-            .map_err(|_| "Owned worker group accounting unavailable; retry close")?;
+        let count = active_processes()?;
         if Instant::now() >= deadline {
             return Err("Owned worker group exit is not confirmed; retry close".into());
         }
         if count == 0 {
             return Ok(());
         }
-        if !termination_requested {
+        if !termination_requested && Instant::now() >= grace_deadline {
             // Even a successful termination request is not settlement.
             // Preserve this fact if a subsequent query fails.
             interrupted.store(true, Ordering::Release);
-            job.terminate().map_err(|_| "Owned worker group termination failed; retry close")?;
+            terminate()?;
             termination_requested = true;
         }
-        std::thread::sleep(Duration::from_millis(25));
+        std::thread::sleep(poll_interval);
     }
+}
+
+#[cfg(windows)]
+fn settle_legacy_job(
+    job: Option<&OwnedJob>,
+    interrupted: &AtomicBool,
+    natural_grace: Duration,
+) -> Result<(), String> {
+    let job = job.ok_or("Owned worker job identity unavailable; retry close")?;
+    let total_budget = Duration::from_secs(4).max(natural_grace + Duration::from_secs(2));
+    settle_legacy_job_with(
+        || job.active_processes()
+            .map_err(|_| "Owned worker group accounting unavailable; retry close".into()),
+        || job.terminate()
+            .map_err(|_| "Owned worker group termination failed; retry close".into()),
+        interrupted,
+        natural_grace,
+        total_budget,
+        Duration::from_millis(25),
+    )
 }
 
 fn stop_owned_workers(app: &AppHandle) -> Result<(), String> {
@@ -708,13 +738,13 @@ fn stop_owned_workers(app: &AppHandle) -> Result<(), String> {
                     }
                 }
             }
-            let mut status = wait_for_worker(&worker.exit, Duration::from_secs(12));
+            let mut status = wait_for_worker(&worker.exit, Duration::from_secs(25));
             if status == 0 {
                 state.shutdown_interrupted.store(true, Ordering::Release);
                 // Request termination of the exact retained job before
                 // releasing the child. A failed query retains ownership.
                 #[cfg(windows)]
-                settle_legacy_job(worker.legacy_job.as_ref(), &state.shutdown_interrupted)?;
+                settle_legacy_job(worker.legacy_job.as_ref(), &state.shutdown_interrupted, Duration::ZERO)?;
                 terminate_owned_child(worker.child.take());
                 status = wait_for_worker(&worker.exit, Duration::from_secs(4));
             }
@@ -723,9 +753,14 @@ fn stop_owned_workers(app: &AppHandle) -> Result<(), String> {
             }
             if status != 1 { state.shutdown_interrupted.store(true, Ordering::Release); }
             // A zero exit code cannot justify releasing storage pins while
-            // an owned descendant remains. Keep the entire worker on error.
+            // an owned descendant remains. Allow brief natural kernel job
+            // rundown on clean leader exit before forcing termination.
             #[cfg(windows)]
-            settle_legacy_job(worker.legacy_job.as_ref(), &state.shutdown_interrupted)?;
+            settle_legacy_job(
+                worker.legacy_job.as_ref(),
+                &state.shutdown_interrupted,
+                if status == 1 { Duration::from_millis(1500) } else { Duration::ZERO },
+            )?;
         }
         *active = None;
     }
@@ -737,7 +772,7 @@ fn stop_owned_workers(app: &AppHandle) -> Result<(), String> {
             #[cfg(windows)]
             {
                 let termination_requested = AtomicBool::new(false);
-                settle_legacy_job(worker.legacy_job.as_ref(), &termination_requested)?;
+                settle_legacy_job(worker.legacy_job.as_ref(), &termination_requested, Duration::ZERO)?;
             }
             terminate_owned_child(worker.child.take());
             if wait_for_worker(&worker.exit, Duration::from_secs(4)) == 0 {
@@ -748,7 +783,7 @@ fn stop_owned_workers(app: &AppHandle) -> Result<(), String> {
             #[cfg(windows)]
             {
                 let termination_requested = AtomicBool::new(false);
-                settle_legacy_job(worker.legacy_job.as_ref(), &termination_requested)?;
+                settle_legacy_job(worker.legacy_job.as_ref(), &termination_requested, Duration::ZERO)?;
             }
         }
         *active = None;
@@ -1732,6 +1767,79 @@ mod native_close_ticket_tests {
         assert!(pending.is_none());
         assert!(!consume_native_close_ticket(&mut pending, "current"));
         assert!(!consume_native_close_ticket(&mut pending, ""));
+    }
+}
+
+#[cfg(test)]
+mod legacy_job_settlement_tests {
+    use super::settle_legacy_job_with;
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::time::Duration;
+
+    #[test]
+    fn clean_exit_allows_brief_natural_rundown_without_marking_interrupted() {
+        let interrupted = AtomicBool::new(false);
+        let mut polls = 0usize;
+        let mut terminate_calls = 0usize;
+        let result = settle_legacy_job_with(
+            || {
+                polls += 1;
+                Ok(if polls <= 2 { 1 } else { 0 })
+            },
+            || {
+                terminate_calls += 1;
+                Ok(())
+            },
+            &interrupted,
+            Duration::from_millis(200),
+            Duration::from_millis(500),
+            Duration::from_millis(5),
+        );
+        assert_eq!(result, Ok(()));
+        assert_eq!(terminate_calls, 0);
+        assert!(!interrupted.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn lingering_descendant_past_grace_terminates_and_marks_interrupted() {
+        let interrupted = AtomicBool::new(false);
+        let terminated = AtomicBool::new(false);
+        let mut terminate_calls = 0usize;
+        let result = settle_legacy_job_with(
+            || Ok(if terminated.load(Ordering::Acquire) { 0 } else { 1 }),
+            || {
+                terminate_calls += 1;
+                terminated.store(true, Ordering::Release);
+                Ok(())
+            },
+            &interrupted,
+            Duration::from_millis(30),
+            Duration::from_millis(500),
+            Duration::from_millis(5),
+        );
+        assert_eq!(result, Ok(()));
+        assert_eq!(terminate_calls, 1);
+        assert!(interrupted.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn zero_grace_terminates_immediately_and_fails_closed_if_unsettled() {
+        let interrupted = AtomicBool::new(false);
+        let mut terminate_calls = 0usize;
+        let result = settle_legacy_job_with(
+            || Ok(1),
+            || {
+                terminate_calls += 1;
+                Ok(())
+            },
+            &interrupted,
+            Duration::ZERO,
+            Duration::from_millis(40),
+            Duration::from_millis(5),
+        );
+        assert_eq!(result, Err("Owned worker group exit is not confirmed; retry close".into()));
+        assert_eq!(terminate_calls, 1);
+        assert!(interrupted.load(Ordering::Acquire));
     }
 }
 
