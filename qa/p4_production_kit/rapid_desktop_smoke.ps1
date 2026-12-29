@@ -628,6 +628,22 @@ if($UninstrumentedImport){
            $buttons=$row.FindAll($Scope,$buttonName)
            if($buttons.Count -ne 1){break}
            $labels=@($row.FindAll($Scope,$textType) | ForEach-Object {$_.Current.Name} | Where-Object {$_ -cmatch '^Version [0-9]+ · '})
+           if($labels.Count -eq 0 -and $LocalWindows){
+             $seenParents=@{}
+             $joinedLabels=@()
+             foreach($t in $row.FindAll($Scope,$textType)){
+               $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
+               if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
+               $prid=($p.GetRuntimeId() -join ':')
+               if(!$prid -or $seenParents.ContainsKey($prid)){continue}
+               $seenParents[$prid]=$true
+               $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
+               $joined=($parts -join '')
+               if($joined -cmatch '^Version [0-9]+ · '){$joinedLabels+=$joined}
+               elseif((($joined -replace '\s+',' ').Trim()) -cmatch '^Version [0-9]+ · '){$joinedLabels+=(($joined -replace '\s+',' ').Trim())}
+             }
+             $labels=@($joinedLabels)
+           }
            if($labels.Count -eq 0){continue}
            $bound=$labels.Count -eq 1 -and $labels[0] -ceq $VersionRow
            break
@@ -644,8 +660,43 @@ if($UninstrumentedImport){
    if($found.Count -gt 1){throw 'PDP_UIA_TARGET_AMBIGUOUS'}
    if($found.Count -eq 1){return @($found.Values)[0]}
  }
+ function Find-JoinedTextControl([string]$Name){
+   Assert-Window $h $app
+   $owned=Observe-Owned
+   $roots=@([RapidNative]::RenderChildren($h))
+   if(!$roots.Count){return}
+   $textType=[System.Windows.Automation.PropertyCondition]::new($AE::ControlTypeProperty,[System.Windows.Automation.ControlType]::Text)
+   $found=@{}
+   foreach($rootHandle in $roots){
+     if(!$owned.ContainsKey([int][RapidNative]::Pid($rootHandle))){throw 'PDP_RENDER_PROCESS_NOT_OWNED'}
+     $rootElement=$AE::FromHandle($rootHandle)
+     if(!$rootElement){continue}
+     $seenParents=@{}
+     foreach($t in $rootElement.FindAll($Scope,$textType)){
+       $tc=$t.Current
+       if(!$owned.ContainsKey([int]$tc.ProcessId)){throw 'PDP_UIA_PROCESS_NOT_OWNED'}
+       $p=[System.Windows.Automation.TreeWalker]::ControlViewWalker.GetParent($t)
+       if(!$p -or !$owned.ContainsKey([int]$p.Current.ProcessId)){continue}
+       $prid=($p.GetRuntimeId() -join ':')
+       if(!$prid -or $seenParents.ContainsKey($prid)){continue}
+       $seenParents[$prid]=$true
+       $parts=@($p.FindAll([System.Windows.Automation.TreeScope]::Children,$textType) | ForEach-Object {$_.Current.Name})
+       $joined=($parts -join '')
+       $norm=($joined -replace '\s+',' ').Trim()
+       if($joined -ceq $Name -or $norm -ceq $Name){
+         $found[$prid]=$p
+       }
+     }
+   }
+   if($found.Count -gt 1){throw 'PDP_UIA_TARGET_AMBIGUOUS'}
+   if($found.Count -eq 1){return @($found.Values)[0]}
+ }
  function Await-Control([string]$Name,[string]$Type='',[int]$Seconds=35,[string]$Why='PDP_UIA_CONTROL_NOT_OBSERVED'){
-   Wait-For {Find-OrdinaryControl $Name $Type ([bool]$LocalWindows)} $Seconds $Why
+   Wait-For {
+     $el=Find-OrdinaryControl $Name $Type ([bool]$LocalWindows)
+     if($el){return $el}
+     if($LocalWindows -and !$Type){return Find-JoinedTextControl $Name}
+   } $Seconds $Why
  }
  function Focus-OwnedWindow($Element,[IntPtr]$Handle,[uint32]$TargetPid,[int]$Seconds=12,[string]$Why='PDP_FOREGROUND_NOT_OWNED'){
    Wait-For {
