@@ -4,6 +4,13 @@
 
 **13 December engineering design navigation:** Owner requests recovery/resume capability and a full documentation audit. [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) records the design priority within P4. No new phase/acceptance predicate, changed operational permission or release decision is adopted by this audit; exact 12 December personal-use and practical data-protection amendments below remain normative.
 
+## 30 December 2026 | Owner authorizes Phase P5; P5.1 PASS (2/10 = 20.0%)
+
+Owner explicitly authorized **Phase `P5` · Durable Execution and Resource Coordination** starting from `6eab6432801e1f51b34f2d75bd00dd502e1d838b`, preserving `P0–P4` closed, `Gate C`, `native-004` hold, and installer freeze (`P6` remains NOT AUTHORIZED).
+
+- **Fixed P5 Register ([PILOTODIN_P5_CLOSURE_REGISTER_2026-12-30.md](./PILOTODIN_P5_CLOSURE_REGISTER_2026-12-30.md)):** `0/10 (0.0%) → 2/10 (20.0%, +20.0 pp)` (`P5.1a` + `P5.1b` PASS).
+- **Verified implementation:** `backend/operations.py` (unified projection over `experiments` & `odin_runs`, zero new DB tables, zero fabricated %/ETA), 4 authenticated `/api/operations` routes in `backend/main.py` & `backend/resource_routes.py` (`83` classified routes), updated 2 stale static contract tests (`9/9` pass), and `tests/test_p5_1_operations_backbone.py` (**`311 passed in 33.54s`** across all P5/C1/adaptive suites). Next: **`P5.2a`**.
+
 ## 30 December 2026 | Owner adopts P4 scorecard denominator amendment (19/19 = 100.0%) and closes Phase P4 (12.4)
 
 By explicit owner direction (*"we eithrt eloiminate it or something but we should find our slevels with 100% in the ned now!"*), starting from `7e73fa7f297a5c8937d68afe14c7a48ae48413d7`:

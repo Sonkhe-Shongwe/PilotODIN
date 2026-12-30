@@ -43,8 +43,10 @@ test('P5 FastAPI cancel endpoint and worker do not claim forced interruption',()
  assert.match(worker,/stop_check=lambda: storage\.check_training_interruption\(eid\)/);
  assert.match(worker,/except storage\.TrainingInterrupted as e:/);
  assert.match(worker,/storage\.finish_interrupted_experiment\(eid,e\.status\)/);
- assert.match(worker,/shutil\.rmtree\(artifact_path,ignore_errors=True\)/);
- assert.match(worker,/if artifact_path is not None and not finished:/);
+ assert.match(worker,/model_artifacts\.publish\(eid,config,source_sha256,result,pipes,\(x_test,y_test\)\)/);
+ const artifacts=read('backend/model_artifacts.py');
+ assert.match(artifacts,/committed=_settle\(receipt,results,error\)/);
+ assert.match(artifacts,/if committed is not None:/);
  const route=main.split('def new_experiment(')[1]?.split('@app.get("/api/experiments/')[0];
  assert.ok(route);
  assert.match(route,/"max_duration_seconds":body\.max_duration_seconds/);

@@ -30,13 +30,13 @@ test('P5 queued, worker, terminal and interrupted transitions append honest stag
   '"training_models"',
   'engine.run_training(',
   '"saving_artifacts"',
-  'joblib.dump(pipe',
-  'finish_running_experiment(eid,"completed"',
+  'model_artifacts.publish(',
  ];
  const indices=order.map(x=>worker.indexOf(x));
  assert.ok(indices.every(i=>i>=0),'Every observed work milestone must exist');
  assert.ok(indices.every((i,k)=>k===0||i>indices[k-1]),
            'Stages must follow real work in the correct order');
+ assert.match(read('backend/storage.py'),/_append_progress\(con, receipt\.experiment_id, "completed"/);
  assert.match(storage,/_append_progress\(con,eid,"queued"/);
  assert.match(storage,/_append_progress\(con,eid,"loading_data"/);
  assert.match(storage,/if changed\.rowcount == 1:[\s\S]*?_append_progress\(/);

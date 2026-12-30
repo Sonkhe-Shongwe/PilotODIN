@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers
+    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -1535,6 +1535,89 @@ def resume_autonomous_run(investigation_id: str,request:Request=None):
 def cancel_autonomous_run(investigation_id: str):
     try:return autonomy.cancel(investigation_id)
     except KeyError as exc:raise HTTPException(status_code=404,detail=str(exc)) from exc
+
+
+@app.get('/api/operations')
+def list_operations(
+    project_id: str | None = None,
+    status: str | None = None,
+    kind: str | None = None,
+    limit: int = Query(default=50, ge=1, le=100),
+):
+    try:
+        return operations.list_operations(
+            project_id=project_id,
+            status=status,
+            kind=kind,
+            limit=limit,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get('/api/operations/{kind}/{operation_id}')
+def get_operation(kind: str, operation_id: str):
+    try:
+        item = operations.get_operation(kind, operation_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if item is None:
+        raise HTTPException(status_code=404, detail='Operation not found')
+    return item
+
+
+@app.post('/api/operations/{kind}/{operation_id}/cancel')
+def cancel_operation(kind: str, operation_id: str, request: Request):
+    _local_request(request)
+    if kind not in operations.OPERATION_KINDS:
+        raise HTTPException(status_code=422, detail=f'Unsupported operation kind: {kind!r}')
+    if kind == 'ml_training':
+        res = cancel_training(operation_id, request)
+        updated = operations.get_operation('ml_training', operation_id)
+        return {
+            'operation_id': f'ml_training:{operation_id}',
+            'kind': 'ml_training',
+            'id': operation_id,
+            'status': res['status'],
+            'message': res['message'],
+            'operation': updated,
+        }
+    inv_id = operations.resolve_autonomy_investigation_id(operation_id)
+    if inv_id is None:
+        raise HTTPException(status_code=404, detail='Operation not found')
+    res = cancel_autonomous_run(inv_id)
+    updated = operations.get_operation('autonomy_run', inv_id)
+    return {
+        'operation_id': f'autonomy_run:{inv_id}',
+        'kind': 'autonomy_run',
+        'id': inv_id,
+        'status': (res or {}).get('status'),
+        'message': 'Autonomous investigation cancellation processed.',
+        'operation': updated,
+    }
+
+
+@app.post('/api/operations/{kind}/{operation_id}/resume', status_code=202)
+def resume_operation(kind: str, operation_id: str, request: Request = None):
+    if kind not in operations.OPERATION_KINDS:
+        raise HTTPException(status_code=422, detail=f'Unsupported operation kind: {kind!r}')
+    if kind == 'ml_training':
+        raise HTTPException(
+            status_code=409,
+            detail='ML training runs cannot be resumed in-place; start a new experiment on the current dataset version.',
+        )
+    inv_id = operations.resolve_autonomy_investigation_id(operation_id)
+    if inv_id is None:
+        raise HTTPException(status_code=404, detail='Operation not found')
+    res = resume_autonomous_run(inv_id, request=request)
+    updated = operations.get_operation('autonomy_run', inv_id)
+    return {
+        'operation_id': f'autonomy_run:{inv_id}',
+        'kind': 'autonomy_run',
+        'id': inv_id,
+        'status': (res or {}).get('status'),
+        'operation': updated,
+    }
 
 class InvestigationRequest(BaseModel):
     operation: str
