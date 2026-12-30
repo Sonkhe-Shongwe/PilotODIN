@@ -4,6 +4,13 @@
 
 **13 December engineering design navigation:** Owner requests recovery/resume capability and a full documentation audit. [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) records the design priority within P4. No new phase/acceptance predicate, changed operational permission or release decision is adopted by this audit; exact 12 December personal-use and practical data-protection amendments below remain normative.
 
+## 30 December 2026 | P4 04.1-04.4 (R03.3) physical 8 GB bundled offline AI pass
+
+Owner explicitly approved the Package `04` scope (`"Authorize Package 04 (04.1-04.4 -> R03.3): fix ai_provider.py enable_thinking=False, incrementally build isolated pilotodin-engine.exe, and run fully automated bundled engine+AVX2 Qwen3-1.7B witness at >=2.00 GiB Low-memory floor"`).
+
+- **Disposition:** **`Package 04` (`04.1–04.4`) = `4/4 PASS`**, **`R03.3` = `PASS` (`5` pts)** via [p4-04-r033-20261253](./PILOTODIN_P4_RAPID_WINDOWS_EXECUTION_CURRENT.md#30-december-2026--p4-041-044-r033-physical-8-gb-bundled-offline-ai-pass) (`12/12` gates PASS on both Python 3.12.3 and 3.11.9, receipt `3d69dd64…`). Real product bugs fixed during qualification: Qwen `enable_thinking: false` + `max_tokens=320` defaults in `backend/bundled_inference.py`, and already-resident bundled-worker double-counting in `low_memory` mode (`admit_loaded_inference()` `0.50 GiB` post-load safety margin while keeping the **`2.00 GiB` cold-start floor 100% unchanged**).
+- **Scores:** Official P4 **`17/20 (85.0%) → 18/20 (90.0%, +5.0 pp)`**; Fixed 12-Package Register **`8/12 → 9/12 passed (75.0%, +8.3 pp)`**, **`1/12 separately excepted`** (`Package 11` / `R06.1`, `0/5`). Remaining open official check: **`R03.4`** only (`Package 05`, `0/4`, next `05.1` → max `19/20 = 95.0%`). Historical failures, `native-004` hold, Gate C, installer freeze, and P5 hold unchanged.
+
 ## 29 December 2026 | Owner adopts guarded structured profile for 03.3 and local AVX2 Package 03 qualification
 
 Owner explicitly approved **`"Adopt guarded structured profile for 03.3 (9/9 + 4/4 fresh held-out, preserving historical strict 3/9 failure) AND authorize automated local AVX2 Package 03 (03.3+03.4) qualification run on this laptop"`** (29 December 2026, starting HEAD `c2b909620cf7d83309856f2d4734eb36a30f4479`).

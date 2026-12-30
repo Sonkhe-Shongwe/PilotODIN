@@ -155,7 +155,12 @@ def _model_context(inv: dict, prior: list[dict]) -> dict[str, Any]:
 def _require_planner_admission() -> None:
     if not ai_provider.offline_inference_enabled():
         raise RuntimeError('Automatic investigation requires offline AI. Enable it in AI Settings or run an analysis manually.')
-    admission = resource_policy.admit_new_work('local_inference')
+    loaded_bundled = (
+        bool(os.environ.get('PILOTODIN_DESKTOP_SESSION'))
+        and bundled_inference.status().get('status') == 'ready'
+    )
+    admission = (resource_policy.admit_loaded_inference()
+                 if loaded_bundled else resource_policy.admit_new_work('local_inference'))
     if admission['decision'] == 'defer':
         if admission['code'] == 'memory_unavailable':
             raise RuntimeError('Low-memory mode could not measure available RAM. Try again or run an analysis manually.')

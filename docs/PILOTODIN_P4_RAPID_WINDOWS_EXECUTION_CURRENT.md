@@ -1121,3 +1121,34 @@ Owner explicitly adopted the guarded structured profile for `03.3` (`9/9` origin
 **Accepted scope and preserved boundaries:**
 - Closes **`03.3`** and **`03.4`** (`Package 03`: **`2/4 → 4/4 PASS`**; Fixed Register **`7/12 → 8/12 passed (66.7%)`**, **`1/12` separately excepted**).
 - **`0` official P4 points awarded by Package `03` alone** — Official P4 stays **`17/20 (85.0%, +0.0 pp)`**. Active package advances to **`04`** (next **`04.1` → `R03.3`** physical bundled offline desktop acceptance, then **`05` → `R03.4`** coexistence). Historical `strict 3/9` / `improved 7/9` (`48106278245`), `8/8` diagnostic (`48112336652`), `native-004` hold, `R06.1` exception (`0/5`), installer freeze, and P5 hold remain unchanged.
+
+## 30 December 2026 | P4 04.1-04.4 (R03.3) physical 8 GB bundled offline AI pass
+
+One owner-approved physical 8 GB bundled offline AI qualification exercised the real built `pilotodin-engine.exe` + pinned static AVX2 `pilotodin-inference-avx2.exe` + `qwen3-1.7b-q4_k_m.gguf` (Apache-2.0) on this Windows 11 Pro Build 26300 laptop (`i5-1135G7`, `7.804 GiB` RAM) under the unchanged **`2.00 GiB` Low-memory cold-start screening floor**.
+
+**Prior stops preserved untouched (`formal_credit=0`):**
+- `p4-04-r033-20261251` (receipt `a99b31164df8c78355f770523422c09fbfa5cb97da3f7f3e488e4ef956a251d1`): harness env-var typo (`PILOTODIN_PORT` instead of `PILOTODIN_DESKTOP_PORT`) — engine exited cleanly (`rc=2`), `0` survivors.
+- `p4-04-r033-20261252` (receipt `b184495c56cd4d50da0cd32c1a2d32e22848b1e92a9adcf443ee0d63ed3f999c`): **`9/12` gates PASS** — admitted `2.076 GiB >= 2.00 GiB`, loaded worker (`2.938s`), then uncovered a **real product double-counting bug**: `ai_provider.py` and `autonomy.py` re-ran the `2.00 GiB` cold-start floor *after* the bundled worker had already loaded the `1.28 GiB` model into RAM, causing the already-loaded worker to self-defer (`local_status=resource_limited`, `autonomy/start=409`).
+- **Real product fixes verified (`123 passed, 34 subtests passed in 16.48s`):**
+  - `backend/bundled_inference.py`: default `max_tokens=320` and `chat_template_kwargs={"enable_thinking": False}` for `pilotodin-qwen3-1.7b`.
+  - `backend/resource_policy.py`: kept `LOW_MEMORY_MIN_FREE_GIB["local_inference"] = 2.0` **100% unchanged** for cold starts/preflight; added `LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB = 0.50` and `admit_loaded_inference()`.
+  - `backend/ai_provider.py` and `backend/autonomy.py`: call `admit_loaded_inference()` strictly when `PILOTODIN_DESKTOP_SESSION` is set and `bundled_inference.status()["status"] == "ready"`.
+
+**Passing physical qualification (`p4-04-r033-20261253`, `12/12` gates PASS on both Python 3.12.3 and 3.11.9):**
+- Receipt (workspace-only): `.pilotodin-local/p4-04-r033-20261253/r033-physical-receipt.json`, `sha256=3d69dd6418a49dc6698acc37bee3c774a12633d2b234d6fc339a830b94f87e87` (`{"ok":true,"gates_passed":12,"receipt_scope":"P4_04_R033_PHYSICAL_8GB_BUNDLED_OFFLINE"}`).
+- Witness script: `qa/p4_production_kit/r03_physical_witness.py` (`sha256=0af05259f39a61e358e68e35164cb4a7f155c676aa4a9633163b2f4814272e68`; evaluator accepts canonical `backend/autonomy.py:409` step-budget terminal status `needs_review` with `last_error=null` and `artifact_count>=1`).
+- Rebuilt isolated engine: `.pilotodin-local/p4-04-r033-20261253/engine-dist/pilotodin-engine.exe` (`109,044,782` B, `sha256=e883dfdfe42bb5cae2160f7093d8ab32059f44779324381518bf53295aa0206a`).
+- Pinned AVX2 worker: `pilotodin-inference-avx2.exe` (`22,301,184` B, `sha256=c46c30064f5139616a03409ff1a39a84b3b8c472b3db230af2544a364ce39d5d`).
+- Model: `qwen3-1.7b-q4_k_m.gguf` (`1,282,439,264` B, `sha256=d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5`, Apache-2.0); manifest `b2b68861fc7bb96af2b282481e8b4c3f16cdd1217289de2763bfd36393edd89d`.
+- CPU vector gate: exit `0` (`avx`, `avx2`, `fma`, `f16c`, `osxsave`, `xsave`, `xmmYmm` all `true`, `xcr0Low=231`).
+- Memory (`7.804 GiB` physical, `low_memory` mode): `before=2.419 GiB` (`68%`), `after_engine=2.195 GiB` (`71%`; `preflight`: **`allow`**, `2.21 >= 2.00 GiB`), `after_cold_load=0.602 GiB` (`92%`), `after_cold_insight=1.322 GiB` (`83%`), `after_warm_insight=1.215 GiB` (`84%`), `after_autonomy=1.112 GiB` (`85%`), **`settled=3.103 GiB` (`60%`)**. Engine peak WS **`0.115 GiB`** (`0.305 GiB` commit, PIDs `9580`/`20704`); worker peak WS **`1.951 GiB`** (`1.150 GiB` commit, PID `10912`).
+- Cold/warm/autonomy outcomes (`cold_load_seconds=2.922`, `props`: `200`, `n_ctx=2048`, `total_slots=1`, `/api/ai/local/status`: `ready`/`bundled`):
+  - **Cold `Ask ODIN`:** HTTP `200`, **`21.469s`**, `source=local_llm`, `provider=bundled`, `fallback=false`, `incomplete=false`, `finish_reason=stop`, zero `<think>`, factually exact (`24` rows, `3` cols, `2` missing in `premium` / `8.33%`, `1` exact duplicate row matching rows 6 & 18).
+  - **Warm `Ask ODIN`:** HTTP `200`, **`14.500s`**, `source=local_llm`, `provider=bundled`, `fallback=false`, `incomplete=false`, `finish_reason=stop`, zero `<think>`, factually exact (`region`/`premium`/`outcome`, `2` missing in `premium`, `1` duplicate row).
+  - **Autonomous plan (`max_steps=1`):** `create=201`, `start=202`, **`8.516s`**, `final_status=needs_review` (`Step budget reached; investigation may be incomplete`), `last_error=null`, **`artifact_count=1`**.
+  - **Cold-start deferral negative control:** `admit_new_work("local_inference")` at `1.50 GiB` returns `defer` / `low_memory_headroom` (`required_free_gib=2.0`).
+- Security & settlement: engine refusals `401`/`401`/`403`/`403`, worker unauthenticated chat **`401`**, owned sockets `loopback_only=true` (`pids=[9580, 10912, 20704]`, `non_loopback_count=0` in both snapshots), `external_csv_unchanged=true`, clean shutdown (`stdin_stop:0`, `terminated:1`, `remaining_workers_after_shutdown=[]`), Wave 1 engine (`8eaef5da…`), portable `910fed37…`, and `%LOCALAPPDATA%\com.pilotodin.studio` (`2` entries) untouched.
+
+**Accepted scope and preserved boundaries:**
+- Closes **`04.1–04.4`** (`Package 04`: **`0/4 → 4/4 PASS`**) and earns **`R03.3`** (**`5` pts**). Official P4: **`17/20 (85.0%) → 18/20 (90.0%, +5.0 pp)`**; Fixed Register: **`8/12 → 9/12 passed (75.0%, +8.3 pp)`**, **`1/12 separately excepted`**.
+- Remaining open official check: **`R03.4`** only (`Package 05`, `0/4`, next `05.1` — AI + analytics coexistence/paging/responsiveness → `19/20 = 95.0%`). `R06.1` PR1-D exception (`0/5`), `native-004` hold, Gate C, installer freeze, and P5 hold unchanged.

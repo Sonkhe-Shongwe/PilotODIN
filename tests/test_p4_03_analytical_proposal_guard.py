@@ -291,3 +291,68 @@ def test_build_plan_response_format_multi_operation_runtime_derived():
             col = v["properties"]["measure"]["enum"][0]
             assert v["properties"]["value"]["enum"] == list(DOMAINS[col])
     assert len(variants) == 5
+
+
+def test_bundled_inference_defaults_disable_qwen_thinking(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(bundled_inference, "status", lambda: {"status": "ready"})
+
+    def fake_request(path, payload=None, timeout=3):
+        captured["path"] = path
+        captured["payload"] = payload
+        return {
+            "choices": [{"message": {"content": "Verified summary."}, "finish_reason": "stop"}]
+        }
+
+    monkeypatch.setattr(bundled_inference, "_request", fake_request)
+    text, incomplete, reason = bundled_inference.generate("sys", "user", 15)
+    assert (text, incomplete, reason) == ("Verified summary.", False, "stop")
+    assert captured["path"] == "/v1/chat/completions"
+    assert captured["payload"]["max_tokens"] == 320
+    assert captured["payload"]["chat_template_kwargs"] == {"enable_thinking": False}
+
+
+def test_low_memory_loaded_worker_avoids_double_counting_and_keeps_cold_floor(monkeypatch):
+    monkeypatch.setattr(resource_policy, "read_policy", lambda: {"mode": "low_memory", "source": "test", "warning": None})
+
+    def set_free_gib(gib: float):
+        monkeypatch.setattr(
+            resource_policy,
+            "memory_status",
+            lambda: {
+                "status": "observed",
+                "total_gib": 7.804,
+                "available_gib": gib,
+                "available_bytes": int(gib * (1024 ** 3)),
+                "source": "test",
+                "measured_at_utc": "2026-12-30T00:00:00+00:00",
+            },
+        )
+
+    # Cold-start 2.00 GiB floor remains strictly enforced at 1.20 GiB free.
+    set_free_gib(1.20)
+    cold = resource_policy.admit_new_work("local_inference")
+    assert cold["decision"] == "defer"
+    assert cold["code"] == "low_memory_headroom"
+    assert cold["required_free_gib"] == 2.0
+
+    # Already-loaded bundled worker uses 0.50 GiB post-load safety margin.
+    loaded_ok = resource_policy.admit_loaded_inference()
+    assert loaded_ok["decision"] == "allow"
+    assert loaded_ok["code"] == "loaded_worker_headroom_met"
+    assert loaded_ok["required_free_gib"] == 0.50
+
+    set_free_gib(0.40)
+    loaded_low = resource_policy.admit_loaded_inference()
+    assert loaded_low["decision"] == "defer"
+    assert loaded_low["code"] == "low_memory_headroom"
+
+    # autonomy._require_planner_admission admits ready bundled worker at 1.20 GiB, defers unloaded.
+    monkeypatch.setenv("PILOTODIN_DESKTOP_SESSION", "a" * 64)
+    monkeypatch.setattr(ai_provider, "offline_inference_enabled", lambda: True)
+    set_free_gib(1.20)
+    monkeypatch.setattr(bundled_inference, "status", lambda: {"status": "ready"})
+    autonomy._require_planner_admission()
+    monkeypatch.setattr(bundled_inference, "status", lambda: {"status": "idle"})
+    with pytest.raises(RuntimeError, match="2.0 GiB"):
+        autonomy._require_planner_admission()

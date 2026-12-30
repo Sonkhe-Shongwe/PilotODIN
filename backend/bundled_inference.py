@@ -101,7 +101,7 @@ def generate(
     user: str,
     timeout: int,
     *,
-    max_tokens: int = 850,
+    max_tokens: int = 320,
     temperature: float = 0.2,
     response_format: dict[str, Any] | None = None,
     chat_template_kwargs: dict[str, Any] | None = None,
@@ -141,6 +141,8 @@ def generate(
         payload["response_format"] = response_format
     if chat_template_kwargs is not None:
         payload["chat_template_kwargs"] = chat_template_kwargs
+    elif MODEL_ALIAS == "pilotodin-qwen3-1.7b":
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
     response = _request("/v1/chat/completions", payload, timeout=remaining)
     choices = response.get("choices")
     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):

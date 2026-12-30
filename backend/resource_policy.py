@@ -118,6 +118,51 @@ LOW_MEMORY_MIN_FREE_GIB = {
     "local_inference": 2.0,
 }
 
+# Post-load safety margin when the bundled inference worker is already resident
+# in RAM, preventing Low-memory mode from double-counting the loaded model's
+# own memory against the 2.00 GiB cold-start screening floor.
+LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB = 0.50
+
+
+def admit_loaded_inference() -> dict:
+    """Post-load headroom check for an already-ready bundled inference worker."""
+    policy = read_policy()["mode"]
+    minimum = LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB
+    if policy != "low_memory":
+        return {
+            "decision": "allow", "code": "not_enforced_for_selected_mode",
+            "mode": policy, "operation": "local_inference", "available_gib": None,
+            "available_bytes": None,
+            "required_free_gib": minimum,
+            "note": "Existing operation-specific hard resource and integrity limits still apply.",
+        }
+    observed = memory_status()
+    available_bytes = observed["available_bytes"]
+    if observed["status"] != "observed" or available_bytes is None:
+        return {
+            "decision": "defer", "code": "memory_unavailable",
+            "mode": policy, "operation": "local_inference", "available_gib": None,
+            "available_bytes": None,
+            "required_free_gib": minimum,
+            "note": "Cannot measure available RAM in Low-memory mode. Close unnecessary apps or retry later.",
+        }
+    if available_bytes < minimum * _GIB_BYTES:
+        return {
+            "decision": "defer", "code": "low_memory_headroom",
+            "mode": policy, "operation": "local_inference", "available_gib": observed["available_gib"],
+            "available_bytes": available_bytes,
+            "required_free_gib": minimum,
+            "note": ("Low-memory mode deferred inference on the loaded worker because "
+                     "available RAM dropped below the post-load safety margin."),
+        }
+    return {
+        "decision": "allow", "code": "loaded_worker_headroom_met",
+        "mode": policy, "operation": "local_inference", "available_gib": observed["available_gib"],
+        "available_bytes": available_bytes,
+        "required_free_gib": minimum,
+        "note": "Already-loaded bundled worker post-load safety margin met.",
+    }
+
 
 def _r03_profile() -> str | None:
     profile = os.environ.get("PILOTODIN_R03_BENCHMARK")
