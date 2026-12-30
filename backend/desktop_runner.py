@@ -50,7 +50,26 @@ def _run_owned(bootstrap, trust):
     return 0 if session.run() is True else 3
 
 
-def _watch_desktop_pipe(server: Server, descriptor: int) -> None:
+def _isolate_owner_stdin(raw_fd: int) -> int:
+    """Duplicate the owner pipe off CRT fd 0 so blocking reads never lock stdin."""
+    owner_fd = os.dup(raw_fd)
+    try:
+        os.set_inheritable(owner_fd, False)
+        devnull = os.open(os.devnull, os.O_RDONLY)
+        try:
+            os.dup2(devnull, raw_fd, inheritable=False)
+        finally:
+            os.close(devnull)
+    except BaseException:
+        try:
+            os.close(owner_fd)
+        except OSError:
+            pass
+        raise
+    return owner_fd
+
+
+def _watch_desktop_pipe(server: Server, descriptor: int, *, close_on_exit: bool = False) -> None:
     # A bounded fixed stop message over the already-owned stdin pipe.
     # EOF, malformed data or an unreadable pipe also stop the server.
     pending = b""
@@ -64,7 +83,13 @@ def _watch_desktop_pipe(server: Server, descriptor: int) -> None:
                 break
     except OSError:
         pass
-    server.should_exit = True
+    finally:
+        server.should_exit = True
+        if close_on_exit:
+            try:
+                os.close(descriptor)
+            except OSError:
+                pass
 
 
 def main() -> int:
@@ -83,46 +108,56 @@ def main() -> int:
         print("Invalid private desktop control configuration; refusing to start.", file=sys.stderr)
         return 2
     owner_stdin = None
+    watcher_started = False
     if mode == "legacy" and os.environ.get("PILOTODIN_DESKTOP_WATCH_STDIN") == "1":
         try:
-            owner_stdin = sys.stdin.fileno()
+            owner_stdin = _isolate_owner_stdin(sys.stdin.fileno())
         except (AttributeError, ValueError, OSError):
             print("Desktop ownership pipe is missing; refusing to start.", file=sys.stderr)
             return 2
-    # The writer lease must precede backend.main/storage import, schema
-    # initialization and interrupted-experiment recovery, and outlive server.run.
-    from backend.workspace_boundary import (
-        WorkspaceBoundaryError, hold_process_workspace, configure_process_scratch,
-    )
     try:
-        owned_home = hold_process_workspace(home)
-        configure_process_scratch(owned_home)
-    except WorkspaceBoundaryError as exc:
-        print(str(exc), file=sys.stderr)
-        return 2
-    os.environ["PILOTODIN_HOME"] = str(owned_home)
-    if mode == "pod1":
+        # The writer lease must precede backend.main/storage import, schema
+        # initialization and interrupted-experiment recovery, and outlive server.run.
+        from backend.workspace_boundary import (
+            WorkspaceBoundaryError, hold_process_workspace, configure_process_scratch,
+        )
         try:
-            from backend.resource_host import prepare_owned_control
-            bootstrap = prepare_owned_control(os.environ, sys.stdin, sys.stdout, sys.stderr)
-            os.environ.pop("PILOTODIN_CONTROL_MODE", None)
-            return _run_owned(bootstrap, trust)
-        except Exception:
-            # No raw exception text, no second app/server, no legacy watcher.
-            # This single-use process exits on failed composition; bootstrap
-            # owns its private descriptor until the process or pump closes it.
-            print("Owned desktop control startup or session failed.", file=sys.stderr)
+            owned_home = hold_process_workspace(home)
+            configure_process_scratch(owned_home)
+        except WorkspaceBoundaryError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+        os.environ["PILOTODIN_HOME"] = str(owned_home)
+        if mode == "pod1":
+            try:
+                from backend.resource_host import prepare_owned_control
+                bootstrap = prepare_owned_control(os.environ, sys.stdin, sys.stdout, sys.stderr)
+                os.environ.pop("PILOTODIN_CONTROL_MODE", None)
+                return _run_owned(bootstrap, trust)
+            except Exception:
+                # No raw exception text, no second app/server, no legacy watcher.
+                # This single-use process exits on failed composition; bootstrap
+                # owns its private descriptor until the process or pump closes it.
+                print("Owned desktop control startup or session failed.", file=sys.stderr)
+                return 3
+        os.environ.pop("PILOTODIN_CONTROL_MODE", None)
+        from backend.main import app
+        server = _desktop_server(app, trust)
+        if owner_stdin is not None:
+            Thread(target=_watch_desktop_pipe, args=(server, owner_stdin),
+                   kwargs={"close_on_exit": True},
+                   name="pilotodin-desktop-owner", daemon=True).start()
+            watcher_started = True
+        server.run()
+        if not server.started:
             return 3
-    os.environ.pop("PILOTODIN_CONTROL_MODE", None)
-    from backend.main import app
-    server = _desktop_server(app, trust)
-    if owner_stdin is not None:
-        Thread(target=_watch_desktop_pipe, args=(server, owner_stdin),
-               name="pilotodin-desktop-owner", daemon=True).start()
-    server.run()
-    if not server.started:
-        return 3
-    return 0
+        return 0
+    finally:
+        if owner_stdin is not None and not watcher_started:
+            try:
+                os.close(owner_stdin)
+            except OSError:
+                pass
 
 
 if __name__ == "__main__":

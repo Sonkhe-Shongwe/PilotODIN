@@ -993,12 +993,14 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
                 return 'timeout'
         return 'generation_failed'
 
+    deferred_mode: str | None = None
+
     def local_try()->dict|None:
-        nonlocal local_failed
+        nonlocal local_failed, deferred_mode
         if not cfg.get('local_model_enabled',True):
             local_failed='disabled';return None
-        # No local Ollama/bundled request or model load occurs when the user
-        # explicitly chose Low-memory and current free RAM is insufficient.
+        # No local Ollama/bundled request or model load occurs when Low-memory
+        # or active Adaptive admission defers due to insufficient free RAM.
         # Other routing, consent and deterministic-calculation rules remain.
         loaded_bundled = (
             bool(os.environ.get('PILOTODIN_DESKTOP_SESSION'))
@@ -1010,6 +1012,7 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
             resource_policy.record_r03_event('before_generation', **admission)
         if admission['decision']=='defer':
             local_failed='resource_limited'
+            deferred_mode=admission.get('mode')
             return None
         model=cfg['local_model']
         try:
@@ -1041,7 +1044,12 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
     if local_result:
         return local_result
     fallback['local_status']=local_failed
-    fallback['reason']=('Low-memory mode deferred local AI; verified deterministic analysis used'
+    defer_reason = (
+        'Adaptive resource admission deferred local AI; verified deterministic analysis used'
+        if deferred_mode == 'adaptive' else
+        'Low-memory mode deferred local AI; verified deterministic analysis used'
+    )
+    fallback['reason']=(defer_reason
                         if local_failed=='resource_limited' else
                         f'Local model did not generate an answer ({local_failed}); verified deterministic analysis used')
     return fallback

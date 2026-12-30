@@ -162,9 +162,12 @@ def _require_planner_admission() -> None:
     admission = (resource_policy.admit_loaded_inference()
                  if loaded_bundled else resource_policy.admit_new_work('local_inference'))
     if admission['decision'] == 'defer':
+        mode_label = 'Low-memory mode' if admission.get('mode') == 'low_memory' else 'Adaptive mode'
         if admission['code'] == 'memory_unavailable':
-            raise RuntimeError('Low-memory mode could not measure available RAM. Try again or run an analysis manually.')
-        raise RuntimeError(f"Low-memory mode requires {admission['required_free_gib']:.1f} GiB free for offline AI. "
+            raise RuntimeError(f'{mode_label} could not measure available RAM. Try again or run an analysis manually.')
+        req = admission['required_free_gib']
+        req_str = f"{req:.1f}" if round(req, 1) == req else f"{req:.2f}"
+        raise RuntimeError(f"{mode_label} requires {req_str} GiB free for offline AI. "
                            'Free some RAM and try again, or run an analysis manually.')
 
 

@@ -148,6 +148,112 @@ def test_desktop_explicit_stop_drains_while_parent_pipe_stays_open(tmp_path):
             child.kill()
         child.communicate(timeout=7)
 
+
+def test_desktop_watch_stdin_does_not_block_fd0_or_deadlock_training(tmp_path):
+    """WATCH_STDIN=1 must duplicate owner stdin off CRT fd 0 so sklearn finishes."""
+    import json
+    from backend.desktop_runner import SHUTDOWN_REQUEST, _isolate_owner_stdin
+
+    rd, wr = os.pipe()
+    saved_fd = os.dup(rd)
+    try:
+        owner_fd = _isolate_owner_stdin(rd)
+        try:
+            assert owner_fd != rd
+            assert not os.get_inheritable(owner_fd)
+            assert not os.get_inheritable(rd)
+            os.write(wr, SHUTDOWN_REQUEST)
+            os.close(wr)
+            wr = -1
+            assert os.read(rd, 16) == b""
+            assert os.read(owner_fd, 32) == SHUTDOWN_REQUEST
+        finally:
+            os.close(owner_fd)
+    finally:
+        if wr >= 0:
+            os.close(wr)
+        os.close(rd)
+        os.close(saved_fd)
+
+    root = Path(__file__).resolve().parents[1]
+    home = tmp_path.resolve() / "stdin-deadlock-workspace"
+    home.mkdir()
+    port = _port()
+    token = secrets.token_hex(32)
+    python_path = str(root) + (os.pathsep + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else "")
+    env = {**_child_environment(), "PYTHONPATH": python_path,
+           "PILOTODIN_DESKTOP_SESSION": token, "PILOTODIN_HOME": str(home),
+           "PILOTODIN_DESKTOP_PORT": str(port), "PILOTODIN_DESKTOP_ALLOW_DEV": "0",
+           "PILOTODIN_DESKTOP_WATCH_STDIN": "1",
+           "PILOTODIN_ADAPTIVE_ADMISSION": "1"}
+    child = subprocess.Popen([sys.executable, "-B", "-m", "backend.desktop_runner"],
+        cwd=home, env=env, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+        stderr=subprocess.PIPE)
+    def req(method, path, body=None, ctype=None):
+        headers = {"X-PilotODIN-Session": token, "Origin": "http://tauri.localhost"}
+        if ctype:
+            headers["Content-Type"] = ctype
+        con = http.client.HTTPConnection("127.0.0.1", port, timeout=15)
+        try:
+            con.request(method, path, body, headers)
+            resp = con.getresponse()
+            return resp.status, json.loads(resp.read())
+        finally:
+            con.close()
+    try:
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline:
+            if child.poll() is not None:
+                raise AssertionError("Engine exited before readiness")
+            try:
+                if _status(port, headers={"X-PilotODIN-Session": token})[0] == 200:
+                    break
+            except (OSError, TimeoutError):
+                pass
+            time.sleep(.12)
+        else:
+            raise AssertionError("Engine readiness failed")
+        csv_lines = ["x1,x2,outcome"]
+        for i in range(120):
+            x1 = i % 10
+            x2 = (i * 3) % 7
+            y = "yes" if (x1 + x2) % 2 == 0 else "no"
+            csv_lines.append(f"{x1},{x2},{y}")
+        csv_bytes = ("\n".join(csv_lines) + "\n").encode("utf-8")
+        boundary = "pilotodin-" + secrets.token_hex(8)
+        body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"t.csv\"\r\n"
+                f"Content-Type: text/csv\r\n\r\n").encode() + csv_bytes + f"\r\n--{boundary}--\r\n".encode()
+        st, proj = req("POST", "/api/projects", body, f"multipart/form-data; boundary={boundary}")
+        assert st == 201
+        pid = proj["id"]
+        st, exp = req("POST", f"/api/projects/{pid}/experiments", json.dumps({
+            "target": "outcome",
+            "task": "classification",
+            "models": ["decision_tree"],
+            "split_strategy": "random",
+            "acknowledge_random_split": True,
+            "expected_quality_version": 0,
+        }).encode("utf-8"), "application/json")
+        assert st == 202, f"Unexpected experiment submit status={st} body={exp}"
+        exp_id = exp["id"]
+        deadline = time.monotonic() + 45
+        final = None
+        while time.monotonic() < deadline:
+            st, cur = req("GET", f"/api/experiments/{exp_id}")
+            assert st == 200
+            final = cur.get("status")
+            if final in ("completed", "failed", "cancelled", "interrupted"):
+                break
+            time.sleep(0.25)
+        assert final == "completed", f"Experiment stalled or failed with status={final} while WATCH_STDIN=1"
+        child.stdin.write(SHUTDOWN_REQUEST)
+        child.stdin.flush()
+        assert child.wait(timeout=10) == 0
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.communicate(timeout=7)
+
 def test_owned_pod1_close_reopen_original_preservation(tmp_path):
     """Actual source-mode owned backend, independent endpoint/observed process bookends."""
     import ctypes

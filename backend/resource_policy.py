@@ -118,17 +118,37 @@ LOW_MEMORY_MIN_FREE_GIB = {
     "local_inference": 2.0,
 }
 
+# Owner-authorized adaptive everyday 8 GB resource admission floors (active in
+# real desktop sessions or when PILOTODIN_ADAPTIVE_ADMISSION=1 is set).
+ADAPTIVE_MIN_FREE_GIB = {
+    "training": 0.65,
+    "model_load": 0.65,
+    "local_inference": 1.25,
+}
+
 # Post-load safety margin when the bundled inference worker is already resident
-# in RAM, preventing Low-memory mode from double-counting the loaded model's
-# own memory against the 2.00 GiB cold-start screening floor.
+# in RAM, preventing double-counting the loaded model's own memory against the
+# cold-start screening floor.
 LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB = 0.50
+
+
+def _adaptive_admission_enabled() -> bool:
+    return bool(os.environ.get("PILOTODIN_DESKTOP_SESSION")) or os.environ.get("PILOTODIN_ADAPTIVE_ADMISSION") == "1"
+
+
+def _policy_enforced(policy: str) -> bool:
+    return policy == "low_memory" or (policy == "adaptive" and _adaptive_admission_enabled())
+
+
+def _mode_label(policy: str) -> str:
+    return "Low-memory mode" if policy == "low_memory" else "Adaptive mode"
 
 
 def admit_loaded_inference() -> dict:
     """Post-load headroom check for an already-ready bundled inference worker."""
     policy = read_policy()["mode"]
     minimum = LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB
-    if policy != "low_memory":
+    if not _policy_enforced(policy):
         return {
             "decision": "allow", "code": "not_enforced_for_selected_mode",
             "mode": policy, "operation": "local_inference", "available_gib": None,
@@ -136,6 +156,7 @@ def admit_loaded_inference() -> dict:
             "required_free_gib": minimum,
             "note": "Existing operation-specific hard resource and integrity limits still apply.",
         }
+    label = _mode_label(policy)
     observed = memory_status()
     available_bytes = observed["available_bytes"]
     if observed["status"] != "observed" or available_bytes is None:
@@ -144,15 +165,15 @@ def admit_loaded_inference() -> dict:
             "mode": policy, "operation": "local_inference", "available_gib": None,
             "available_bytes": None,
             "required_free_gib": minimum,
-            "note": "Cannot measure available RAM in Low-memory mode. Close unnecessary apps or retry later.",
+            "note": f"Cannot measure available RAM in {label}. Close unnecessary apps or retry later.",
         }
-    if available_bytes < minimum * _GIB_BYTES:
+    if available_bytes < int(minimum * _GIB_BYTES):
         return {
             "decision": "defer", "code": "low_memory_headroom",
             "mode": policy, "operation": "local_inference", "available_gib": observed["available_gib"],
             "available_bytes": available_bytes,
             "required_free_gib": minimum,
-            "note": ("Low-memory mode deferred inference on the loaded worker because "
+            "note": (f"{label} deferred inference on the loaded worker because "
                      "available RAM dropped below the post-load safety margin."),
         }
     return {
@@ -175,7 +196,9 @@ def _r03_profile() -> str | None:
     return None
 
 
-def _minimum_free_gib(operation: str) -> float:
+def _minimum_free_gib(operation: str, *, mode: str = "low_memory") -> float:
+    if mode == "adaptive":
+        return ADAPTIVE_MIN_FREE_GIB[operation]
     if operation == "local_inference" and _r03_profile() == "candidate":
         return 1.50
     return LOW_MEMORY_MIN_FREE_GIB[operation]
@@ -204,13 +227,13 @@ def admit_new_work(operation: str) -> dict:
 
     Other policy modes retain the pre-existing behavior until task scheduling
     and measured model budgets are implemented. Missing RAM readings are
-    treated conservatively only when the user selected Low-memory.
+    treated conservatively when Low-memory or active Adaptive admission applies.
     """
     if operation not in LOW_MEMORY_MIN_FREE_GIB:
         raise ValueError("Unknown resource admission operation")
     policy = read_policy()["mode"]
-    minimum = _minimum_free_gib(operation)
-    if policy != "low_memory":
+    minimum = _minimum_free_gib(operation, mode=policy)
+    if not _policy_enforced(policy):
         return {
             "decision": "allow", "code": "not_enforced_for_selected_mode",
             "mode": policy, "operation": operation, "available_gib": None,
@@ -218,6 +241,7 @@ def admit_new_work(operation: str) -> dict:
             "required_free_gib": minimum,
             "note": "Existing operation-specific hard resource and integrity limits still apply.",
         }
+    label = _mode_label(policy)
     observed = memory_status()
     available_bytes = observed["available_bytes"]
     if observed["status"] != "observed" or available_bytes is None:
@@ -226,15 +250,15 @@ def admit_new_work(operation: str) -> dict:
             "mode": policy, "operation": operation, "available_gib": None,
             "available_bytes": None,
             "required_free_gib": minimum,
-            "note": "Cannot measure available RAM in Low-memory mode. Close unnecessary apps or retry later.",
+            "note": f"Cannot measure available RAM in {label}. Close unnecessary apps or retry later.",
         }
-    if available_bytes < minimum * _GIB_BYTES:
+    if available_bytes < int(minimum * _GIB_BYTES):
         return {
             "decision": "defer", "code": "low_memory_headroom",
             "mode": policy, "operation": operation, "available_gib": observed["available_gib"],
             "available_bytes": available_bytes,
             "required_free_gib": minimum,
-            "note": ("Low-memory mode deferred new " + operation.replace("_", " ")
+            "note": (f"{label} deferred new " + operation.replace("_", " ")
                      + " because available RAM is below a conservative screening floor. "
                      "This is not a measured peak task requirement; retry when more RAM is available."),
         }
@@ -256,4 +280,9 @@ def status() -> dict:
         "low_memory_training_min_free_gib": LOW_MEMORY_MIN_FREE_GIB["training"],
         "low_memory_model_load_min_free_gib": LOW_MEMORY_MIN_FREE_GIB["model_load"],
         "low_memory_local_inference_min_free_gib": _minimum_free_gib("local_inference"),
+        "adaptive_training_min_free_gib": ADAPTIVE_MIN_FREE_GIB["training"],
+        "adaptive_model_load_min_free_gib": ADAPTIVE_MIN_FREE_GIB["model_load"],
+        "adaptive_local_inference_min_free_gib": ADAPTIVE_MIN_FREE_GIB["local_inference"],
+        "loaded_inference_min_free_gib": LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB,
+        "adaptive_admission_active": _adaptive_admission_enabled(),
     }

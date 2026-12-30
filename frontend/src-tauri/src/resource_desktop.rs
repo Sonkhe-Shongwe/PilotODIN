@@ -203,6 +203,9 @@ fn prepare_inference(app: &AppHandle, attempt: &InferenceStartup,
                "--alias", "pilotodin-qwen3-1.7b", "--host", "127.0.0.1",
                "--port", &port.to_string(), "--ctx-size", "2048",
                "--threads", "2", "--parallel", "1", "--gpu-layers", "0",
+               "--batch-size", "512", "--ubatch-size", "128",
+               "--cache-ram", "0", "--no-cache-idle-slots",
+               "--cache-type-k", "q8_0", "--cache-type-v", "q8_0",
                "--sleep-idle-seconds", INFERENCE_IDLE_SLEEP_SECONDS,
                "--no-webui", "--no-agent"])
         .env("LLAMA_API_KEY", token)
