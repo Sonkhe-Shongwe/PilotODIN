@@ -312,9 +312,81 @@ def _active_heavy_summary(items: list[dict[str, Any]]) -> dict[str, Any] | None:
     return None
 
 
+def active_ml_experiment() -> dict[str, Any] | None:
+    """Return the oldest queued or running ML training experiment, if any."""
+    with storage.connect() as con:
+        if not _table_exists(con, "experiments"):
+            return None
+        row = con.execute(
+            "SELECT id, project_id, status FROM experiments "
+            "WHERE status IN ('queued','running') "
+            "ORDER BY created_at ASC, rowid ASC LIMIT 1"
+        ).fetchone()
+    if row is None:
+        return None
+    eid = str(row["id"])
+    return {
+        "operation_id": f"ml_training:{eid}",
+        "kind": "ml_training",
+        "id": eid,
+        "project_id": str(row["project_id"]),
+        "status": str(row["status"]),
+    }
+
+
+def active_autonomy_run() -> dict[str, Any] | None:
+    """Return the live running autonomous investigation, reconciling dead rows."""
+    with storage.connect() as con:
+        if not _table_exists(con, "odin_runs"):
+            return None
+        rows = con.execute(
+            "SELECT id FROM odin_runs WHERE status='running' "
+            "ORDER BY updated_at DESC, created_at DESC"
+        ).fetchall()
+    for row in rows:
+        run_row = autonomy._row(str(row["id"]))
+        if run_row is not None and run_row.get("status") == "running":
+            inv_id = str(run_row["investigation_id"])
+            return {
+                "operation_id": f"autonomy_run:{inv_id}",
+                "kind": "autonomy_run",
+                "id": inv_id,
+                "run_id": str(run_row["id"]),
+                "project_id": str(run_row["project_id"]),
+                "status": "running",
+            }
+    return None
+
+
+def heavy_lane_status() -> dict[str, Any]:
+    """Unified read-only snapshot of the workstation one-heavy-lane state."""
+    ml_op = active_ml_experiment()
+    auto_op = active_autonomy_run()
+    waiting_count = 0
+    with storage.connect() as con:
+        if _table_exists(con, "odin_runs"):
+            waiting_rows = con.execute(
+                "SELECT id FROM odin_runs WHERE status IN ('queued','waiting_for_resources')"
+            ).fetchall()
+        else:
+            waiting_rows = []
+    for row in waiting_rows:
+        run_row = autonomy._row(str(row["id"]))
+        if run_row is not None and run_row.get("status") in ("queued", "waiting_for_resources"):
+            waiting_count += 1
+    return {
+        "busy": bool(ml_op or auto_op),
+        "active_operation": ml_op or auto_op,
+        "ml_training_active": ml_op is not None,
+        "autonomy_active": auto_op is not None,
+        "waiting_count": waiting_count,
+    }
+
+
 def _resource_snapshot(all_items: list[dict[str, Any]]) -> dict[str, Any]:
     snap = dict(resource_policy.status())
     snap["active_heavy_operation"] = _active_heavy_summary(all_items)
+    snap["heavy_lane"] = heavy_lane_status()
     return snap
 
 

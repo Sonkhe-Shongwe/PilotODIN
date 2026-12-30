@@ -949,6 +949,18 @@ def _encode_insight_prompt(context: dict, task: str, question: str, continuation
     return fitted if size(fitted) <= limit else None
 
 
+def _ml_training_active() -> bool:
+    """True when an ML training job holds the workstation heavy lane."""
+    try:
+        with storage.connect() as con:
+            row = con.execute(
+                "SELECT 1 FROM experiments WHERE status IN ('queued','running') LIMIT 1"
+            ).fetchone()
+            return row is not None
+    except Exception:
+        return False
+
+
 def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,selected_provider:str|None=None,
             continuation_text:str|None=None, *, cloud_intent:bool=False,
             still_current=lambda:True, expected_revision=None)->dict:
@@ -999,6 +1011,8 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
         nonlocal local_failed, deferred_mode
         if not cfg.get('local_model_enabled',True):
             local_failed='disabled';return None
+        if _ml_training_active():
+            local_failed='heavy_lane_busy';return None
         # No local Ollama/bundled request or model load occurs when Low-memory
         # or active Adaptive admission defers due to insufficient free RAM.
         # Other routing, consent and deterministic-calculation rules remain.
@@ -1049,9 +1063,13 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
         if deferred_mode == 'adaptive' else
         'Low-memory mode deferred local AI; verified deterministic analysis used'
     )
-    fallback['reason']=(defer_reason
-                        if local_failed=='resource_limited' else
-                        f'Local model did not generate an answer ({local_failed}); verified deterministic analysis used')
+    fallback['reason']=(
+        'ML training is currently using the workstation heavy lane; verified deterministic analysis used'
+        if local_failed=='heavy_lane_busy' else
+        defer_reason
+        if local_failed=='resource_limited' else
+        f'Local model did not generate an answer ({local_failed}); verified deterministic analysis used'
+    )
     return fallback
 
 

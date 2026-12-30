@@ -333,22 +333,58 @@ def _owned_finish_step(run_id, sid, state, outcome, reason):
         return True
 
 
+def _ml_training_active() -> bool:
+    """True when any ML training job is queued or running on this workspace."""
+    try:
+        with storage.connect() as con:
+            row = con.execute(
+                "SELECT 1 FROM experiments WHERE status IN ('queued','running') LIMIT 1"
+            ).fetchone()
+            return row is not None
+    except Exception:
+        return False
+
+
 def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None, *, retain_thread=False, deterministic_only=False):
     acquired=False
     deterministic_deadline=time.monotonic()+persistent_analysis.MAX_SECONDS
 
     def terminal(status, *, reason=None, error=None):
         _set(run_id,status,reason=reason,error=error,
-             only=('running','waiting_for_resources') if stages is not None else None)
+             only=('running','waiting_for_resources'))
 
     try:
         _set(run_id,'waiting_for_resources',only=('queued','interrupted','waiting_for_resources'))
+        waiting_for_ml=False
         while stages is None and not acquired:
             with storage.connect() as con:
-                status=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()['status']
-            if status=='cancelled':return
-            acquired=_HEAVY_SLOT.acquire(timeout=.2)
-        _set(run_id,'running',only=('waiting_for_resources',))
+                row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
+            if not row or row['status']=='cancelled':
+                return
+            if _ml_training_active():
+                if not waiting_for_ml:
+                    _set(run_id,'waiting_for_resources',
+                         reason='Waiting for active ML training to finish',
+                         only=('waiting_for_resources',))
+                    waiting_for_ml=True
+                time.sleep(0.15)
+                continue
+            acquired=_HEAVY_SLOT.acquire(timeout=0.15)
+            if acquired:
+                with storage.connect() as con:
+                    row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
+                if not row or row['status']=='cancelled':
+                    return
+                if _ml_training_active():
+                    _HEAVY_SLOT.release()
+                    acquired=False
+                    if not waiting_for_ml:
+                        _set(run_id,'waiting_for_resources',
+                             reason='Waiting for active ML training to finish',
+                             only=('waiting_for_resources',))
+                        waiting_for_ml=True
+                    time.sleep(0.15)
+        _set(run_id,'running',reason=None,error=None,only=('waiting_for_resources',))
         while True:
             state=_row(run_id)
             if not state or state['status'] in ('cancelled','stale','failed','ready_for_review'):return
@@ -415,6 +451,10 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
             if stages is None:
                 context=_model_context(inv,prior)
                 plan=planner(context)
+                with storage.connect() as con:
+                    cur_row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
+                if not cur_row or cur_row['status']!='running':
+                    return
             else:
                 payload=stages.context(_owned_context,state,prior)
                 if payload is None:
@@ -497,7 +537,11 @@ def start(investigation_id: str, *, max_steps: int=5, planner: Planner|None=None
     old=for_investigation(investigation_id)
     if old:raise RuntimeError('This investigation already has an autonomous run; resume it instead')
     if planner is None:
-        _require_planner_admission()
+        if _ml_training_active():
+            if not ai_provider.offline_inference_enabled():
+                raise RuntimeError('Automatic investigation requires offline AI. Enable it in AI Settings or run an analysis manually.')
+        else:
+            _require_planner_admission()
     ident=storage.uid();now=storage.now()
     with storage.connect() as con:
         con.execute('INSERT INTO odin_runs VALUES (?,?,?,?,?,?,?,?,?,?)',
@@ -531,7 +575,11 @@ def resume(investigation_id: str, *, planner: Planner|None=None)->dict:
     if planner is None and len(run['steps']) < run['max_steps'] and not any(
         step['status'] == 'proposed' for step in run['steps']
     ):
-        _require_planner_admission()
+        if _ml_training_active():
+            if not ai_provider.offline_inference_enabled():
+                raise RuntimeError('Automatic investigation requires offline AI. Enable it in AI Settings or run an analysis manually.')
+        else:
+            _require_planner_admission()
     _set(run['id'],'queued',only=(run['status'],))
     _launch(run['id'],planner or default_planner)
     return _row(run['id'])

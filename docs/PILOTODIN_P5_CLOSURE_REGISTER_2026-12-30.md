@@ -1,7 +1,7 @@
 # PilotODIN 1.0 | Phase P5 Fixed Closure Register (Durable Execution and Resource Coordination)
 
 **Date:** 30 December 2026  
-**Status:** **`ACTIVE` (`2/10 = 20.0%`, `P5.1` PASS)**  
+**Status:** **`ACTIVE` (`4/10 = 40.0%`, `P5.1`–`P5.2` PASS)**  
 **Repository / Branch:** `Sonkhe-Shongwe/PilotODIN` / `feature/live-dev-workspace-20261023`  
 **Owner authorization:** Explicit owner directive *"Authorize P5 | Durable Execution and Resource Coordination"* (30 December 2026, starting HEAD `6eab6432801e1f51b34f2d75bd00dd502e1d838b`).  
 **Preserved closures & holds:** `P0–P4` closed for bounded development (`P4` amended official scorecard `19/19 = 100.0%`; `19/20 = 95.0%` pre-amendment at `7e73fa7f`; `R06.1` archived historical exception, NOT `PASS`). `P6–P8` held (`P6` NOT AUTHORIZED), installer frozen, `Gate C` unverified, `native-004` (`8301035d…`) permanently held.
@@ -23,8 +23,8 @@ Denominator is frozen at **`10` binary checks** (`1` check = `10.0%`; zero parti
 | --- | --- | --- | --- | --- |
 | `P5.1a` | P5.1 | Unified durable operation projection & status normalization over existing SQLite tables (`experiments`, `odin_runs`), zero fabricated %/ETA, honest `cancel_requested` / `waiting_for_approval` / `is_stale`, observed `elapsed_seconds` and ordered events | **PASS** | `backend/operations.py`; verified in `tests/test_p5_1_operations_backbone.py` (30 Dec 2026) |
 | `P5.1b` | P5.1 | Authenticated `/api/operations` read/cancel/resume routes wired in `backend/main.py` & `backend/resource_routes.py` (`83` classified routes), non-blocking reads during active `TRAINING` lease, unauth `401` refusal | **PASS** | `backend/main.py`, `backend/resource_routes.py`; **`311 passed in 33.54s`** (incl. `test_c1_product_integration.py` + `test_p4_05_adaptive_admission.py`) + `9/9` P5 frontend contract tests (30 Dec 2026) |
-| `P5.2a` | P5.2 | Live one-heavy-lane scheduler & automatic resource arbitration / worker unload-reload coordination (`E-02`, `W07`) wired into active backend/desktop flow without manual retries | OPEN | Next active slice |
-| `P5.2b` | P5.2 | Fast cancel acknowledgement (`≤ 1s`) + cooperative stop + verified cleanup/slot release for queued and running ML & autonomy jobs | OPEN | Pending P5.2 |
+| `P5.2a` | P5.2 | Live one-heavy-lane scheduler & automatic resource arbitration / worker unload-reload coordination (`E-02`, `W07`) wired into active backend/desktop flow without manual retries | **PASS** | `backend/operations.py`, `backend/main.py`, `backend/autonomy.py`, `backend/ai_provider.py`; ML ↔ autonomy mutual exclusion, automatic autonomy wait-then-run on ML finish, instant AI fallback (`heavy_lane_busy`), `GET /api/resource/status` & `/preflight` heavy-lane visibility; `tests/test_p5_2_heavy_lane_and_cancel.py` (`6 passed in 10.55s`) + `389` regression tests (`395` total passed, 30 Dec 2026) |
+| `P5.2b` | P5.2 | Fast cancel acknowledgement (`≤ 1s`) + cooperative stop + verified cleanup/slot release for queued and running ML & autonomy jobs | **PASS** | `backend/autonomy.py`, `backend/storage.py` (commit-time `TrainingInterrupted` check in `commit_model_publication`); fast `<= 1.0s` cancel acks, slow-planner return cannot overwrite `cancelled`, commit-time ML cancel leaves `interrupted` receipt and zero final model files; `tests/test_p5_2_heavy_lane_and_cancel.py` (30 Dec 2026) |
 | `P5.3a` | P5.3 | Forced kill / crash during active ML training cleanly reconciles on restart (`failed`/`interrupted`, never `completed`), orphans cleaned, zero corruption (`E-12`, `W04`, `W08`) | OPEN | Pending P5.3 |
 | `P5.3b` | P5.3 | Multi-step autonomy interruption & restart checkpoint recovery preserves verified artifacts and resumes cleanly without duplicate steps or stale-version mixing | OPEN | Pending P5.3 |
 | `P5.4a` | P5.4 | Global frontend **Task Centre** panel/tray consuming `/api/operations`: live status, elapsed time, observed stage/step history, waiting/queue reasons, cancel/resume actions (`BE-022`) | OPEN | Pending P5.4 |
@@ -32,5 +32,5 @@ Denominator is frozen at **`10` binary checks** (`1` check = `10.0%`; zero parti
 | `P5.5a` | P5.5 | Automated full P5 verification across backend, frontend TypeScript/build, real-HTTP browser, and physical 8 GB Windows coexistence/recovery witness (`E-02`/`E-12`/`E-13`/`E-17`/`W04`/`W07`) | OPEN | Pending P5.5 |
 | `P5.5b` | P5.5 | P5 closure consolidation, QA Issue #2 (`BE-022`) sync, and explicit owner P5 closure signoff (before any P6 authorization) | OPEN | Pending P5.5 |
 
-**Progress summary:** `0/10 (0.0%)` → **`2/10 (20.0%, +20.0 pp)`** (`P5.1a`, `P5.1b` earned).  
-**Next active checkpoint:** **`P5.2a`** — live one-heavy-lane scheduler & resource coordination.
+**Progress summary:** `2/10 (20.0%)` → **`4/10 (40.0%, +20.0 pp)`** (`P5.2a`, `P5.2b` earned; cumulative `P5.1a`, `P5.1b`, `P5.2a`, `P5.2b`).  
+**Next active checkpoint:** **`P5.3a`** — crash, force-close & restart reconciliation during active ML training (`E-12`, `W04`, `W08`).

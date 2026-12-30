@@ -379,6 +379,15 @@ def new_experiment(project_id:str,body:ExperimentRequest,background_tasks:Backgr
                 "required_free_gib": admission["required_free_gib"],
                 "retryable": True,
             })
+        active_auto = operations.active_autonomy_run()
+        if active_auto is not None:
+            raise HTTPException(status_code=503, detail={
+                "code": "heavy_lane_busy",
+                "operation": "training",
+                "active_operation": active_auto,
+                "message": "An autonomous investigation is currently using the workstation heavy lane. Retry once it pauses or finishes.",
+                "retryable": True,
+            })
     config={"target":body.target,"task":body.task,"excluded":body.excluded_features,"models":body.models,
             "quality_version":version,"split_strategy":body.split_strategy,"split_column":body.split_column,
             "acknowledge_feature_risks":bool(body.acknowledge_feature_risks),
@@ -1183,10 +1192,10 @@ def resource_status(request: Request):
     # as the existing settings controls, including session-auth desktop.
     _local_request(request)
     owned = request.scope.get('pilotodin.owned_session')
-    if owned is None:
-        return resource_policy.status()
     status = resource_policy.status()
-    status["workload"] = owned.coordinator.status()
+    status["heavy_lane"] = operations.heavy_lane_status()
+    if owned is not None:
+        status["workload"] = owned.coordinator.status()
     return status
 
 
@@ -1206,6 +1215,24 @@ def resource_preflight(request: Request,
     # Read-only status. The decision is re-checked server-side before new
     # training/model generation; a client report is never authorization.
     admission = resource_policy.admit_new_work(operation)
+    if admission["decision"] == "allow":
+        lane = operations.heavy_lane_status()
+        if operation == "training" and lane["busy"]:
+            admission = {
+                **admission,
+                "decision": "defer",
+                "code": "heavy_lane_busy",
+                "active_operation": lane["active_operation"],
+                "note": "Another heavy workload is currently active on the workstation heavy lane; retry once it finishes.",
+            }
+        elif operation == "local_inference" and lane["ml_training_active"]:
+            admission = {
+                **admission,
+                "decision": "defer",
+                "code": "heavy_lane_busy",
+                "active_operation": lane["active_operation"],
+                "note": "ML training is currently active on the workstation heavy lane; verified deterministic analysis remains available.",
+            }
     if operation == 'local_inference' and insight_context == 'assistant' and selected_provider == 'ollama':
         resource_policy.record_r03_event('desktop_preflight', **admission)
     return admission

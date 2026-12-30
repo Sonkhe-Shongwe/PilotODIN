@@ -814,6 +814,9 @@ def commit_model_publication(receipt, results, *, verify_final):
         if receipt.state != "publishing" or model_publication.read(con, receipt.experiment_id) != receipt:
             raise artifact_publication.PublicationError("Model publication receipt changed")
         verify_final()
+        reason = _requested_interruption(con, receipt.experiment_id)
+        if reason:
+            raise TrainingInterrupted(reason)
         changed = con.execute(
             "UPDATE experiments SET status='completed',results=?,error=NULL WHERE id=? AND status='running'",
             (json.dumps(results), receipt.experiment_id))
