@@ -395,3 +395,9 @@
  pointer-events:none;z-index:20;border:2px dashed #6a50d6;border-radius:13px;
  background:rgba(238,234,255,.88);color:#382790;font-size:15px;font-weight:800
 }
+
+.po-tasks-action{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5daf0;border-radius:9px;background:#fff;color:#384664;padding:8px 11px;font-size:12px;font-weight:750;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.po-tasks-action:hover{background:#f2f0ff;border-color:#c6bdf5;color:var(--po-brand)}
+.po-tasks-action-active{border-color:#b8aaee;background:#f4f1ff;color:var(--po-brand)}
+.po-tasks-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--po-primary);color:#fff;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.po-tasks-action:focus-visible{outline:2px solid var(--po-primary);outline-offset:2px}

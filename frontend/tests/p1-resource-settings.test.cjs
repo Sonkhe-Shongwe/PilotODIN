@@ -35,7 +35,8 @@ test('resource mode API reuses local-only controls and saves only validated valu
  assert.ok(readRoute,'Resource status handler must exist');
  assert.ok(writeRoute,'Resource policy handler must exist');
  assert.match(readRoute,/_local_request\(request\)/);
- assert.match(readRoute,/if owned is None:\s*return resource_policy\.status\(\)/);
+ assert.match(readRoute,/status = resource_policy\.status\(\)/);
+ assert.match(readRoute,/status\["heavy_lane"\] = operations\.heavy_lane_status\(\)/);
  assert.match(readRoute,/owned = request\.scope\.get\('pilotodin\.owned_session'\)/);
  assert.match(readRoute,/status\["workload"\] = owned\.coordinator\.status\(\)/);
  assert.match(readRoute,/return status\b/);

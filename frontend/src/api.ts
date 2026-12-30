@@ -110,6 +110,7 @@ export function shouldLaunchBundledAI(path:string, method:'GET'|'POST', body?:un
   // Never start inference for passive probes or explicitly cloud-routed requests.
   if(method!=='POST')return false;
   if(/^\/investigations\/[^/]+\/autonomy\/(start|resume)$/.test(path))return true;
+  if(/^\/operations\/autonomy_run\/[^/]+\/resume$/.test(path))return true;
   if(!(/^\/projects\/[^/]+\/ai\/insight$/.test(path)))return false;
   if(body&&typeof body==='object'&&!Array.isArray(body)){
     const provider=(body as {selected_provider?:unknown}).selected_provider;
@@ -275,4 +276,142 @@ export async function saveDatasetNative(download:VerifiedDatasetDownload,isCurre
  if(result.status==='saved'&&typeof result.filename==='string'&&result.filename.length>0)return result;
  throw new Error('Unexpected native dataset Save As result.');
  } finally {nativeSaveActive=false;}
+}
+
+export type OperationKind = 'ml_training' | 'autonomy_run';
+export type OperationStatus =
+  | 'queued'
+  | 'running'
+  | 'waiting_for_resources'
+  | 'waiting_for_approval'
+  | 'cancel_requested'
+  | 'completed'
+  | 'failed'
+  | 'cancelled'
+  | 'interrupted'
+  | 'timed_out';
+
+export type OperationEvent = {
+  stage: string | null;
+  label: string | null;
+  detail: string | null;
+  at: string | null;
+};
+
+export type HeavyLaneSnapshot = {
+  busy: boolean;
+  active_operation: {
+    operation_id: string;
+    kind: OperationKind;
+    id: string;
+    run_id?: string;
+    project_id: string;
+    status: string;
+  } | null;
+  ml_training_active: boolean;
+  autonomy_active: boolean;
+  waiting_count: number;
+};
+
+export type OperationRecord = {
+  operation_id: string;
+  id: string;
+  run_id: string;
+  kind: OperationKind;
+  title: string;
+  project_id: string;
+  project_name: string;
+  dataset_version: number;
+  current_version: number | null;
+  is_stale: boolean;
+  status: OperationStatus;
+  raw_status: string;
+  stage: string;
+  stage_label: string;
+  detail: string;
+  created_at: string | null;
+  updated_at: string | null;
+  elapsed_seconds: number | null;
+  step_count: number;
+  max_steps: number | null;
+  events: OperationEvent[];
+  can_cancel: boolean;
+  can_resume: boolean;
+  is_terminal: boolean;
+  error: string | null;
+  control: {
+    cancel_requested: boolean;
+    deadline_at: string | null;
+    interruption_is_cooperative: boolean;
+  } | null;
+};
+
+export type OperationsListResponse = {
+  operations: OperationRecord[];
+  total: number;
+  active_count: number;
+  counts_by_status: Record<string, number>;
+  resource: {
+    policy: { mode: 'adaptive' | 'low_memory' | 'performance'; source: string; warning: string | null };
+    memory: {
+      status: 'observed' | 'unavailable';
+      total_gib: number | null;
+      available_gib: number | null;
+      available_bytes: number | null;
+      source: string;
+      measured_at_utc: string;
+      note: string;
+    };
+    active_heavy_operation: {
+      operation_id: string;
+      kind: OperationKind;
+      id: string;
+      project_id: string;
+      status: string;
+      title: string;
+    } | null;
+    heavy_lane?: HeavyLaneSnapshot;
+  };
+};
+
+export type OperationActionResponse = {
+  operation_id: string;
+  kind: OperationKind;
+  id: string;
+  status: string | null;
+  message?: string;
+  operation: OperationRecord | null;
+};
+
+export const OPERATIONS_CHANGED_EVENT = 'pilotodin:operations-changed';
+
+export function notifyOperationsChanged(): void {
+  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+    window.dispatchEvent(new CustomEvent(OPERATIONS_CHANGED_EVENT));
+  }
+}
+
+export function listOperations(
+  params?: { project_id?: string; status?: OperationStatus; kind?: OperationKind; limit?: number },
+  options?: { signal?: AbortSignal },
+): Promise<OperationsListResponse> {
+  const qs = new URLSearchParams();
+  if (params?.project_id) qs.set('project_id', params.project_id);
+  if (params?.status) qs.set('status', params.status);
+  if (params?.kind) qs.set('kind', params.kind);
+  if (typeof params?.limit === 'number') qs.set('limit', String(params.limit));
+  const suffix = qs.toString() ? `?${qs.toString()}` : '';
+  return get<OperationsListResponse>(`/operations${suffix}`, options);
+}
+
+export function getOperation(kind: OperationKind, id: string): Promise<OperationRecord> {
+  return get<OperationRecord>(`/operations/${kind}/${encodeURIComponent(id)}`);
+}
+
+export function cancelOperation(kind: OperationKind, id: string): Promise<OperationActionResponse> {
+  return post<OperationActionResponse>(`/operations/${kind}/${encodeURIComponent(id)}/cancel`, {});
+}
+
+export function resumeOperation(kind: OperationKind, id: string): Promise<OperationActionResponse> {
+  return post<OperationActionResponse>(`/operations/${kind}/${encodeURIComponent(id)}/resume`, {});
 }

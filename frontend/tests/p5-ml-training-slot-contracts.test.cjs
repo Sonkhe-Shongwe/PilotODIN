@@ -31,7 +31,8 @@ test('P5 worker terminal and startup recovery transitions are guarded',()=>{
  const worker=main.split('def train_background(')[1]?.split('@app.post("/api/projects/{project_id}/experiments"')[0];
  assert.ok(worker);
  assert.match(worker,/if not storage\.claim_queued_experiment\(eid\):\s*return/);
- assert.match(worker,/storage\.finish_running_experiment\(eid,"completed"/);
+ assert.match(worker,/model_artifacts\.publish\(/);
+ assert.match(storage,/_append_progress\(con, receipt\.experiment_id, "completed"/);
  assert.match(worker,/storage\.finish_running_experiment\(eid,"failed"/);
 });
 
@@ -39,7 +40,7 @@ test('P5 refusals cannot create a ghost ML experiment or background task',()=>{
  const main=read('backend/main.py');
  const route=main.split('def new_experiment(')[1]?.split('@app.get("/api/experiments/')[0];
  assert.ok(route);
- const low=route.search(/storage\.new_experiment_with_capacity\(project_id,\s*config,\s*expected_quality_version=version\)/);
+ const low=route.search(/storage\.new_experiment_with_capacity\(\s*project_id,\s*config,\s*expected_quality_version=version\s*\)/);
  const task=route.indexOf('background_tasks.add_task(train_background,eid,project_id,config)');
  assert.ok(low>0&&task>low);
  assert.match(route,/except storage\.TrainingSlotBusy as exc:/);
@@ -50,6 +51,6 @@ test('P5 refusals cannot create a ghost ML experiment or background task',()=>{
   'test_atomic_concurrent_reservations_have_exactly_one_winner',
   'test_process_restart_marks_only_nonterminal_work_failed',
   'test_low_memory_api_busy_refuses_before_background_enqueue',
-  'test_adaptive_keeps_existing_multistart_semantics',
+  'test_all_policy_modes_share_one_atomic_training_slot',
  ])assert.ok(regressions.includes(name),'Missing regression: '+name);
 });

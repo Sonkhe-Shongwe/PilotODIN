@@ -3,7 +3,7 @@ import {cloudConsentSnapshot,subscribeCloudConsent,cloudConsentIsCurrent,savedCl
 import type {SavedCloudPermission} from './cloudConsentSession';
 import type {ReactNode} from 'react';
 import {Activity, AlertCircle, ArrowDownRight, ArrowRight, BarChart3, BrainCircuit, Check, CheckCircle2, ChevronRight, CircleHelp, ClipboardCheck, Database, FileSpreadsheet, FlaskConical, FolderOpen, Layers, LoaderCircle, LockKeyhole, Play, Plus, RefreshCw, ShieldCheck, Sparkles, PanelLeftClose, PanelLeftOpen, Target, UploadCloud, WandSparkles, Search, Menu, X, Keyboard, Wifi, WifiOff, ChevronDown, Settings2, House, MessageSquareText} from 'lucide-react';
-import {Experiment, Prep, Profile, Project, Field, get, post, upload} from './api';
+import {Experiment, Prep, Profile, Project, Field, get, post, upload, notifyOperationsChanged} from './api';
 import {QualityWorkspace} from './QualityWorkspace';
 import {CategoryQualityAdvice} from './CategoryQualityReviewPrompt';
 import {hasWhitespaceCategoryCollision} from './categoryQualityAdvice';
@@ -331,7 +331,16 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
       onPrimaryProjectLoaded?.(pid,{id:pid,project:verifiedProject,version:q.version});
     if(approvedBeforeUpload)onPrimaryUploadedProjectCommitted?.();
     setProject(null);setPrep(null);setExperiment(null);setPrediction(null);setTarget('');setQualityFocus(null);setDeliverEvidenceId(null);
-    setQualityVersion(q.version);setFeatureHintSnapshot(null);setProject(verifiedProject);if(!embedded)localStorage.setItem('pilotodin-current',pid);setTarget('');setPrep(null);setExcluded([]);setExperiment(null);setPrediction(null);setPredictVals({});setConfirmSplit(false);setPage(embeddedStage??requestedStudioStage());setVisitedStages([embeddedStage??requestedStudioStage()]);scrollRef.current={};setUploadOpen(false);setError('');return true;}catch(e){
+    setQualityVersion(q.version);setFeatureHintSnapshot(null);setProject(verifiedProject);if(!embedded)localStorage.setItem('pilotodin-current',pid);setTarget('');setPrep(null);setExcluded([]);setExperiment(null);setPrediction(null);setPredictVals({});setConfirmSplit(false);setPage(embeddedStage??requestedStudioStage());setVisitedStages([embeddedStage??requestedStudioStage()]);scrollRef.current={};setUploadOpen(false);setError('');
+    const activeExp=verifiedProject.experiments.find(e=>e.status==='queued'||e.status==='running');
+    if(activeExp){
+      void get<Experiment>(`/experiments/${activeExp.id}`).then(liveExp=>{
+        if(request===latestProjectRequest.current&&liveExp.project_id===pid){
+          setExperiment(current=>(current&&current.id!==liveExp.id?current:liveExp));
+        }
+      }).catch(()=>{/* isolated: keep project workspace operational */});
+    }
+    return true;}catch(e){
       if(request!==latestProjectRequest.current)return false;
       setError(`Could not open project: ${(e as Error).message}`);
       if(!embedded)onPrimaryProjectLoadFailed?.(pid);
@@ -438,6 +447,7 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
       if(!projectOperations.current.accepts(projectId,generation))return;
       setExperiment({id:d.id,project_id:projectId,status:d.status,config:{target,task:prep.task,excluded,models,quality_version:qualityVersion,split_strategy:splitStrategy,split_column:splitColumn,numeric_imputation:numericImputation,categorical_imputation:categoricalImputation,max_duration_seconds:trainingLimitMinutes?trainingLimitMinutes*60:null},results:null,error:null,selected_model:null,final_results:null});
       setProject(p=>p?.id===projectId?{...p,experiments:[{id:d.id,status:d.status,selected_model:null,created_at:new Date().toISOString()},...p.experiments]}:p);
+      notifyOperationsChanged();
       go('evaluate');setNotice('Experiment created. Training status will update automatically.');
     }catch(e){if(projectOperations.current.accepts(projectId,generation))setError((e as Error).message)}
     finally{if(projectOperations.current.accepts(projectId,generation))setBusy('')}
@@ -452,6 +462,7 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
       if(!projectOperations.current.accepts(projectId,generation)||latest.project_id!==projectId)return;
       setExperiment(current=>current?.id===eid?latest:current);
       setProject(p=>p?.id===projectId?{...p,experiments:p.experiments.map(x=>x.id===eid?{...x,status:latest.status}:x)}:p);
+      notifyOperationsChanged();
       setNotice(response.message);
     }catch(e){if(projectOperations.current.accepts(projectId,generation))setError((e as Error).message)}
     finally{if(projectOperations.current.accepts(projectId,generation))setBusy('')}

@@ -3,14 +3,16 @@ import type {CSSProperties,DragEvent as ReactDragEvent,PointerEvent as ReactPoin
 import {Activity,BarChart3,BrainCircuit,Database,FileText,FlaskConical,Home,Settings2,ShieldCheck,Target,X,ChevronDown,Columns2,PanelRightClose,ArrowLeftRight,GripVertical,RotateCcw,PanelLeftClose,Plus} from 'lucide-react';
 import {App} from './App';
 import {ProjectManager} from './ProjectManager';
+import {TaskCentre} from './TaskCentre';
 import {ShellClock} from './ShellClock';
+import {shouldPollOperationsBackground} from './taskCentreState';
 import {projectOptionLabels} from './projectOptionLabels';
 import {isCurrentProjectHeldArchived,parseProjectLifecycleSignal,preserveMountedUnavailableProject,publishProjectLifecycleSignal,PROJECT_LIFECYCLE_SIGNAL_KEY} from './projectLifecycleSignal';
 import type {ManagedProject} from './ProjectManager';
 import type {PrimaryProjectLoadSnapshot} from './App';
 import {navigateHashSmoothly} from './navigationMotion';
 import {InvestigationCanvas} from './InvestigationCanvas';
-import {get} from './api';
+import {get,listOperations,OPERATIONS_CHANGED_EVENT,usesInterceptedFixtureAPI} from './api';
 import {clampFraction,dockStorageKey,hasRoomForDock,isProjectWorkspaceRestored,isSecondaryView,isWorkspaceView,makeDockResize,nextDockLayout,parseDockLayout,shouldClearUnavailableProject,WORKSPACE_VIEWS} from './workspaceLayout';
 import type {DockLayout,SecondaryView,WorkspaceView} from './workspaceLayout';
 import {SIDEBAR_KEY,resolveSidebarMode} from './sidebarPreferences';
@@ -200,6 +202,30 @@ export function UnifiedShell(){
  // Creation uses the existing Studio import form rather than a second uploader.
  const [newProjectOpen,setNewProjectOpen]=useState(false);
  const [projectManagerOpen,setProjectManagerOpen]=useState(false);
+ const [taskCentreOpen,setTaskCentreOpen]=useState(false);
+ const [activeTaskCount,setActiveTaskCount]=useState(0);
+ const pollOperations=shouldPollOperationsBackground(usesInterceptedFixtureAPI(),isNativeA4SmokeMode());
+ useEffect(()=>{
+  if(!pollOperations)return;
+  let live=true;
+  const controller=new AbortController();
+  const poll=async()=>{
+   try{
+    const data=await listOperations({limit:25},{signal:controller.signal});
+    if(live&&!controller.signal.aborted)setActiveTaskCount(data.active_count);
+   }catch{/* isolated: transient task poll error must not disturb the shell */}
+  };
+  void poll();
+  const timer=window.setInterval(()=>void poll(),activeTaskCount>0?1500:3500);
+  const onChanged=()=>void poll();
+  window.addEventListener(OPERATIONS_CHANGED_EVENT,onChanged);
+  return()=>{
+   live=false;
+   controller.abort();
+   window.clearInterval(timer);
+   window.removeEventListener(OPERATIONS_CHANGED_EVENT,onChanged);
+  };
+ },[pollOperations,activeTaskCount>0]);
  const splitRef=useRef<HTMLDivElement|null>(null);
  const tablistRef=useRef<HTMLDivElement|null>(null);
  const pendingCloseFocus=useRef<{projectId:string;view:View}|null>(null);
@@ -1076,8 +1102,10 @@ export function UnifiedShell(){
    </div>
    <button type="button" className="po-new-project-action" title="Import a CSV or Excel file as a separate project" aria-label="New project: import dataset" onClick={event=>{if(event.nativeEvent.isTrusted&&isDesktop())void invoke<void>('record_native_boot_stage',{stage:'home_trusted_click'}).catch(()=>{});navigateWithDockGuard('overview',()=>setNewProjectOpen(true))}}><Plus size={16} aria-hidden="true"/><span>New project</span></button>
    <button type="button" className="po-manage-project-action" title="Rename, archive or restore projects" aria-label="Manage projects" onClick={()=>setProjectManagerOpen(true)}><Settings2 size={16} aria-hidden="true"/><span>Manage</span></button>
+   <button type="button" className={`po-tasks-action ${activeTaskCount>0?'po-tasks-action-active':''}`} title="View active and recent ML training and autonomous investigation tasks" aria-label={activeTaskCount>0?`Task Centre (${activeTaskCount} active)`:'Task Centre'} aria-expanded={taskCentreOpen} onClick={()=>setTaskCentreOpen(v=>!v)}><Activity size={16} aria-hidden="true"/><span>Tasks</span>{activeTaskCount>0&&<span className="po-tasks-badge">{activeTaskCount}</span>}</button>
   </header>
   {projectManagerOpen&&<ProjectManager currentProjectId={projectId} onClose={()=>setProjectManagerOpen(false)} onChanged={metadataChanged} onDeleted={projectsDeleted}/>}
+  {taskCentreOpen&&<TaskCentre currentProjectId={projectId} onClose={()=>setTaskCentreOpen(false)} onSnapshot={snap=>setActiveTaskCount(snap.active_count)} onOpenTarget={(targetProjectId,view)=>{setTaskCentreOpen(false);if(targetProjectId&&targetProjectId!==projectId)chooseProject(targetProjectId);navigateWithDockGuard(view)}}/>}
   <div className="po-shell-row">
    <button type="button" className={`po-nav-backdrop ${sidebarMode==='expanded'?'po-nav-backdrop-open':''}`} aria-label="Close sidebar" aria-hidden={sidebarMode!=='expanded'} tabIndex={sidebarMode==='expanded'?0:-1} disabled={sidebarMode!=='expanded'} onClick={toggleSidebar}/>
    <nav className={`po-global-rail po-rail-${sidebarMode}`} aria-label="Workspace navigation">
