@@ -50,6 +50,9 @@ async def _lifespan(_app:FastAPI):
     recovered=storage.recover_interrupted_experiments()
     if recovered:
         logging.warning("Marked %s unfinished ML experiment(s) failed after backend restart",recovered)
+    recovered_runs=autonomy.recover_interrupted_runs()
+    if recovered_runs:
+        logging.warning("Marked %s unfinished autonomous investigation(s) interrupted after backend restart",recovered_runs)
     yield
 
 app = FastAPI(title="PilotODIN", version="0.8.0",description="Local-first intelligent analytics workspace",lifespan=_lifespan)

@@ -79,6 +79,26 @@ def init() -> None:
         ''')
 
 
+def recover_interrupted_runs() -> int:
+    """At a fresh backend startup, mark abandoned in-flight autonomy runs interrupted."""
+    with storage.connect() as con:
+        con.execute("BEGIN IMMEDIATE")
+        exists = con.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='odin_runs'"
+        ).fetchone()
+        if exists is None:
+            return 0
+        changed = con.execute(
+            "UPDATE odin_runs SET status='interrupted', "
+            "stop_reason=COALESCE(NULLIF(stop_reason, ''), "
+            "'Investigation interrupted by application restart. Resume to continue from the last verified step.'), "
+            "updated_at=? "
+            "WHERE status IN ('queued','running','waiting_for_resources')",
+            (storage.now(),),
+        )
+        return int(changed.rowcount or 0)
+
+
 def _row(run_id: str) -> dict | None:
     with storage.connect() as con:
         r=con.execute('SELECT * FROM odin_runs WHERE id=?',(run_id,)).fetchone()
