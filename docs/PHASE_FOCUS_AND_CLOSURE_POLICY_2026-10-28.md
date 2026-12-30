@@ -4,6 +4,14 @@
 
 **13 December engineering design navigation:** Owner requests recovery/resume capability and a full documentation audit. [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) records the design priority within P4. No new phase/acceptance predicate, changed operational permission or release decision is adopted by this audit; exact 12 December personal-use and practical data-protection amendments below remain normative.
 
+## 30 December 2026 | Owner adopts P4 scorecard denominator amendment (19/19 = 100.0%) and closes Phase P4 (12.4)
+
+By explicit owner direction (*"we eithrt eloiminate it or something but we should find our slevels with 100% in the ned now!"*), starting from `7e73fa7f297a5c8937d68afe14c7a48ae48413d7`:
+
+- **Scorecard denominator amendment (`PDP_2026_12_30_AMENDED_19`, `20 → 19`):** Archives the owner-accepted historical exception **`R06.1`** out of the active P4 engineering scorecard denominator into an explicit archived historical exception section ([PROJECT_STATUS_CURRENT.md](./PROJECT_STATUS_CURRENT.md#archived-historical-exception-excluded-from-active-19-check-denominator-30-december-2026)), establishing **`19/19 (100.0%)`** across all active engineering checks. Pre-amendment **`19/20 (95.0%)`** snapshot remains preserved verbatim at `7e73fa7f`. **`R06.1` is NOT relabelled `PASS`** — `STRICT FAIL`, writer `UNKNOWN`, `74` differences, `native-004` hold (`8301035d…`), `Package 11 = EXCEPTION`, and PR1-D ongoing mitigations remain unchanged.
+- **P4 closure (`12.4` adopted):** Closes **`Package 12` (`4/4 PASS`)** and closes **Phase `P4` for bounded development** at **`19/19 (100.0%)` amended**, **`17/17 (100.0%)` source**, **`11/12` packages passed (`91.7%`)**, **`1/12` separately excepted** (`Package 11` / `R06.1`). See [P4_DEVELOPMENT_CLOSURE_2026-12-30.md](./P4_DEVELOPMENT_CLOSURE_2026-12-30.md).
+- **Strict non-waiver:** **`P5` is NOT AUTHORIZED** (separate explicit owner authorization required). Installer freeze, `Gate C` (required before real-world prediction use), and `native-004` hold remain binding.
+
 ## 30 December 2026 | P4 05.1-05.4 (R03.4) physical 8 GB adaptive coexistence pass & Package 12 readiness
 
 Owner authorized live Package `05` coexistence execution, adaptive everyday resource admission evaluation (`1.25 GiB` cold inference, `0.65 GiB` training, retaining `0.50 GiB` loaded-inference margin and unchanged conservative `2.00 / 0.75 / 0.50 GiB` baseline), and W07 sequential one-heavy-lane unloading.

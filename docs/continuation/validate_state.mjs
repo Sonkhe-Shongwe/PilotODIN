@@ -427,7 +427,7 @@ function selfTests(s,scoreText,hasPath,blobForPath){
     ["duplicate CI run",x=>x.product.verification.push(x.product.verification.at(-1)),true],
     ["inflated source total",x=>x.phase.source_progress.total[0]++],
     ["inflated official projection",x=>x.phase.official_score_projection.earned++],
-    ["omitted open check",x=>x.phase.official_score_projection.open.pop()],
+    ["omitted open check",x=>x.phase.official_score_projection.open.length?x.phase.official_score_projection.open.pop():x.phase.official_score_projection.open.push("R06.1")],
     ["blocked task without blocker",x=>{x.task.status="BLOCKED";x.task.blocker=""}],
     ["blocked task invalid next-action kind",x=>{x.task.status="BLOCKED";x.task.blocker="fixture";x.task.next_action_kind="HOLD"}],
     ["unknown operation without reconciliation",x=>{x.operation.state="UNKNOWN";x.operation.reconcile_before_retry=false}],
