@@ -60,7 +60,7 @@ class VerificationResult:
     reason: str | None
 
 
-def _add_number_variants(target: set[float], value: float) -> None:
+def _add_number_variants(target: set[float], value: float, *, allow_ratio_pct: bool = False) -> None:
     if not math.isfinite(value):
         return
     target.add(value)
@@ -68,14 +68,14 @@ def _add_number_variants(target: set[float], value: float) -> None:
     for digits in (0, 1, 2, 3, 4):
         target.add(round(value, digits))
         target.add(round(abs(value), digits))
-    if 0.0 <= abs(value) <= 1.0:
+    if allow_ratio_pct and 0.0 < abs(value) < 1.0:
         pct = value * 100.0
         target.add(pct)
         target.add(abs(pct))
         for digits in (0, 1, 2):
             target.add(round(pct, digits))
             target.add(round(abs(pct), digits))
-    elif 1.0 < abs(value) <= 100.0:
+    elif allow_ratio_pct and 1.0 < abs(value) <= 100.0:
         frac = value / 100.0
         target.add(frac)
         target.add(abs(frac))
@@ -84,8 +84,10 @@ def _add_number_variants(target: set[float], value: float) -> None:
 def _collect_evidence_numbers(obj: Any, out: set[float]) -> None:
     if isinstance(obj, bool):
         return
-    if isinstance(obj, (int, float)):
-        _add_number_variants(out, float(obj))
+    if isinstance(obj, int):
+        _add_number_variants(out, float(obj), allow_ratio_pct=False)
+    elif isinstance(obj, float):
+        _add_number_variants(out, obj, allow_ratio_pct=(0.0 < abs(obj) < 1.0 or 1.0 < abs(obj) <= 100.0))
     elif isinstance(obj, dict):
         for v in obj.values():
             _collect_evidence_numbers(v, out)
