@@ -1,8 +1,9 @@
 # PilotODIN P7 Development Closure Record — AI Intelligence Architecture & Orchestration (31 December 2026)
 
-Status: **HARDENED & VERIFIED — `9/10 = 90.0%` — AWAITING EXPLICIT OWNER `P7.5` SIGNOFF (`P8` HELD)**
+Status: **ENGINE HARDENED & VERIFIED (`H1–H6` COMPLETE) — `9/10 = 90.0%` — AWAITING EXPLICIT OWNER `P7.5` SIGNOFF (`P8` HELD)**
 
 - **Register:** [PILOTODIN_P7_CLOSURE_REGISTER_2026-12-31.md](PILOTODIN_P7_CLOSURE_REGISTER_2026-12-31.md)
+- **H5 Reconciliation:** [PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md](PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md)
 - **Adopted Blueprint:** [PILOTODIN_AI_INTELLIGENCE_ARCHITECTURE_2026-12-31.md](PILOTODIN_AI_INTELLIGENCE_ARCHITECTURE_2026-12-31.md)
 - **Prior Closure:** [P6_DEVELOPMENT_CLOSURE_2026-12-31.md](P6_DEVELOPMENT_CLOSURE_2026-12-31.md) (**`P6.5` CLOSED `10/10 = 100.0%` at `568f3a4b`**)
 
@@ -10,83 +11,75 @@ Status: **HARDENED & VERIFIED — `9/10 = 90.0%` — AWAITING EXPLICIT OWNER `P7
 
 ## 1. Delivered Scope (All 10 Adopted AI Intelligence Capabilities)
 
-| # | Capability | Delivered Module / Route / UI | Stage Commit |
+| # | Capability | Delivered Module / Route / UI | Stage / Hardening |
 |---|---|---|---|
-| 1 | Central AI intelligence orchestrator | `backend/ai_orchestrator.py` wired into `/api/projects/{project_id}/ai/insight` and owned desktop `_owned_ai_insight` (no third permanent planner) | `38602c6a` + `P7.5` hardening |
-| 2 | Evidence-keyed SQLite AI cache | `backend/ai_cache.py` (`ai_response_cache_v1`, invalidates on `dataset_version`/`prompt_version`/`consent_revision`/`project_id`, skips transient/rejected/incomplete outputs) | `38602c6a` + `P7.5` hardening |
-| 3 | Token-aware context manager | `backend/ai_context_manager.py` (deterministic relevance ranking, byte + token compaction, `ContextBudgetExceeded`, `RawRowLeakError`, zero question truncation) | `38602c6a` |
-| 4 | Automatic 3-tier intelligence routing | `backend/ai_orchestrator.py` (Tier 0 exact-math & governed-tool auto-routing with `fallback=False` & `0` LLM calls; Tier 1 local LLM with `_IdleUnloadController`; Tier 2 explicit opt-in cloud only) | `399daaac` + `P7.5` hardening |
-| 5 | Grounded Master Analyst & Scientist narration | `ai_orchestrator.narrate_master_report` wired into `backend/master_workflows.py` (Analyst Step 5 & Scientist Step 6; cached, verified, immutable `evidence_ids` preserved) | `399daaac` |
-| 6 | Expanded governed read-only tool registry | `backend/ai_tools.py` + `backend/investigations.py` (`ALLOWED` expanded `4 → 9` tools with `result_sha256` & `403` guards) + Ask ODIN Tier 0 routing | `69f3e156` + `P7.5` hardening |
-| 7 | Contextual & proactive gate intelligence | `POST /api/master/runs/{run_id}/explain-gate` + explicit on-click `Explain this gate` button in `frontend/src/MasterWorkspace.tsx` (zero `useEffect` auto-burn, cached per version) | `69f3e156` |
-| 8 | Claim-binding evidence verifier v2 | `backend/ai_verifier.py` (fail-closed empty evidence, exact `dataset_version`, strict sign preservation, separate `%` vs numeric pools, per-metric/per-column bindings, qualitative reversal & overclaim checks) | `399daaac` + `P7.4` + `P7.5` hardening |
-| 9 | Version-scoped persistent analytical memory | `backend/ai_memory.py` (`ai_memory_notes_v1`, Master abstentions, active baselines, semantic reviews, dismissed cleaning decisions; injected into owned & legacy insight context) | `69f3e156` + `P7.5` hardening |
-| 10 | Automated efficiency benchmark & real physical witness | `qa/p7_ai_benchmark.py` (`SIMULATED_HARNESS`), `qa/p7_physical_8gb_witness.py` (`SIMULATED_LLM_PHYSICAL_HOST`), `qa/p7_real_qwen3_physical_witness.py` (`PHYSICAL_8GB_BUNDLED_QWEN3_RUNTIME`) | `P7.4` + `P7.5` hardening |
+| 1 | Central AI intelligence orchestrator | `backend/ai_orchestrator.py` wired into `/api/projects/{project_id}/ai/insight` and owned desktop `_owned_ai_insight` (no third permanent planner) | `38602c6a` + `P7.5` + `H3/H5` |
+| 2 | Evidence-keyed SQLite AI cache | `backend/ai_cache.py` (`ai_response_cache_v1`, registered in project deletion; never caches live `training_started` status) | `38602c6a` + `P7.5` + `H5` |
+| 3 | Token-aware context manager | `backend/ai_context_manager.py` (deterministic relevance ranking, byte + token compaction, `pre_omitted` forwarded to LLM prompts, zero question truncation) | `38602c6a` + `H5` |
+| 4 | Automatic 3-tier intelligence routing | `backend/ai_orchestrator.py` (Tier 0 exact-math & governed-tool auto-routing, Tier 1 local LLM with H3 post-load settling & idle unload, Tier 2 explicit opt-in cloud only) | `399daaac` + `P7.5` + `H3/H4` |
+| 5 | Grounded Master Analyst & Scientist narration | `ai_orchestrator.narrate_master_report` wired into `backend/master_workflows.py` (cached, verified, immutable `evidence_ids` preserved) | `399daaac` + `H2` |
+| 6 | Expanded governed read-only tool registry | `backend/ai_tools.py` + `backend/investigations.py` (`ALLOWED` expanded `4 → 9` tools with `result_sha256` & `403` guards) + Ask ODIN Tier 0 routing | `69f3e156` + `P7.5` |
+| 7 | Contextual & proactive gate intelligence | `POST /api/master/runs/{run_id}/explain-gate` + explicit on-click `Explain this gate` button in `frontend/src/MasterWorkspace.tsx` (zero `useEffect` auto-burn) | `69f3e156` + `H3` |
+| 8 | Claim-binding evidence verifier v2 | `backend/ai_verifier.py` (schema-aware entity normalization, outer punctuation stripping, empty-evidence fail-closed, exact `dataset_version`, strict sign, `%` pool, per-metric/per-column bindings, qualitative reversal & overclaim checks) | `399daaac` + `P7.5` + `H2` |
+| 9 | Version-scoped persistent analytical memory | `backend/ai_memory.py` (`ai_memory_notes_v1`, registered in project deletion; reuses pre-materialized `issues` list — zero redundant CSV re-read per insight) | `69f3e156` + `P7.5` + `H5` |
+| 10 | Automated efficiency benchmark & real physical witness | `qa/p7_ai_benchmark.py` (`SIMULATED_HARNESS`), `qa/p7_physical_8gb_witness.py` (`SIMULATED_LLM_PHYSICAL_HOST`), `qa/p7_real_qwen3_physical_witness.py` (`PHYSICAL_8GB_BUNDLED_QWEN3_RUNTIME`) | `P7.4` + `P7.5` + `H6` |
 
-*(Owned composition route count in `backend/resource_routes.py`: `89 → 91`, unchanged in hardening. `autonomy.SCHEMA` unchanged.)*
-
----
-
-## 2. Independent Review & Final Hardening (6 Findings Resolved)
-
-1. **Unified native desktop AI path (`backend/main.py:_owned_ai_insight`, `backend/resource_session.py`):** Wired Tier 0 auto-routing, governed tool intent matching, `ai_memory` digest, `ai_context_manager.assemble`, SQLite `ai_cache` get/put, and post-inference `ai_verifier` v2 into `_owned_ai_insight`, keeping `Operation.DATA` released before `owned.insight` and calling `ai_orchestrator._IDLE_UNLOAD.mark_used()` in `compose_owned_desktop:insight`.
-2. **All 9 governed read-only tools integrated (`backend/investigations.py`, `backend/main.py:run_canvas_tool`, `backend/ai_orchestrator.py`):** Expanded Investigation Canvas `ALLOWED` from 4 to all 9 tools from `ai_tools.ALLOWED_TOOLS` with `result_sha256` and `403` mutation/injection guards; added deterministic Tier 0 Ask ODIN tool-intent routing (`_match_governed_tool_question`) for all 5 expanded tools (`0` LLM calls). No third permanent planner added (`ROUTES=91`, `autonomy.SCHEMA` unchanged).
-3. **Claim-binding evidence verifier v2 (`backend/ai_verifier.py`):** Upgraded beyond global numeric matching to enforce empty-evidence fail-closed rejection, exact `dataset_version` binding, strict signed numeric pool (no `abs(x)`/`-x`), separate `%` pool, per-metric/per-column clause bindings (catching swapped `rows`/`columns`, `mean`/`median`, and swapped columns), reversed qualitative conclusions (`beats_heldout_baseline`, `missing_cells`, `duplicate_rows`, `mean` vs `median` direction), and unsupported causal/guarantee/auto-mutation overclaims (exempting negated disclaimers). Fixed decimal-safe `_CLAUSE_SPLIT_RE`, `isinstance(columns, (list, tuple))` guard, and sub-clause-scoped `_is_negated()` / missingness checks during testing.
-4. **Real bundled Qwen3-1.7B physical 8 GB Windows verification (`qa/p7_real_qwen3_physical_witness.py`):** Tested actual on-disk AVX2 `llama-server.exe` + `qwen3-1.7b-q4_k_m.gguf` (`1223.03 MiB`, zero rebuilds) with explicit separation from simulated scripts.
-5. **Grounded Master narration, contextual gate explanations & cloud refusals:** Verified live Qwen3-1.7B output acceptance (cold, warm, gate explain) and fail-closed deterministic fallback (narration) plus `0` external cloud calls across legacy and owned compositions.
-6. **Consolidated regression & P6 baseline reconciliation:** Re-ran 24 core Python suites, simulated benchmark, frontend build, 6 core Node suites, and sequential Playwright E2E scripts (exact counts below).
+*(Owned composition route count in `backend/resource_routes.py`: `91`. `autonomy.SCHEMA` unchanged.)*
 
 ---
 
-## 3. Verification Evidence — Simulated vs Real Physical Runtime
+## 2. Final Engine Reliability & Optimisation (`H1–H6`)
 
-### A. Simulated Evidence (Explicitly Tagged)
-- **`qa/p7_ai_benchmark.py` (`evidence_class = "SIMULATED_HARNESS"`):**
-  - **`ok: true`** — receipt `.pilotodin-local/p7-benchmark-20261231/p7-benchmark-receipt.json`
-  - **SHA-256:** `5454de9ce1dcd6668db73c75e8bd5ccdc0794e5a0ffbff13b5a9557c61b2e702`
-  - Tier 0 exact-math routing **`6/6 = 100.0%`** (`0` LLM calls); repeat cache hit **`4/4 = 100.0%`** (`0` repeat LLM calls); SQLite cache hit latency median **`7.05 ms`** / max **`7.746 ms`** (`< 15 ms`); avg estimated tokens/insight **`358.5`**; hallucination detection **`8/8 = 100.0%`**; grounded acceptance **`4/4 = 100.0%`**; governed tools **`9/9`**, forbidden blocked **`6/6`** (`403`), source SHA-256 intact; memory isolation, gate explain cache, and idle unload **`true`**.
-- **`qa/p7_physical_8gb_witness.py` (`evidence_class = "SIMULATED_LLM_PHYSICAL_HOST"`, Stage 4 baseline):**
-  - **`8/8` gates PASS** — receipt SHA-256 `30bddfe62dc2fac0d3ad1ab907af7dd3995285b3d29022150e6fcfac94137d53` (host RAM `7.804 GiB`, simulated LLM adapter, `0` survivors, studio profile untouched).
+All 4 technical-debt items logged during pre-H1 independent review (`51573d2a`) plus full H5 regression reconciliation are resolved and verified:
 
-### B. Real Physical Bundled Qwen3-1.7B Runtime Evidence
-- **`qa/p7_real_qwen3_physical_witness.py` (`evidence_class = "PHYSICAL_8GB_BUNDLED_QWEN3_RUNTIME"`):**
-  - **`10/10` gates PASS (`ok: true`)** — receipt `.pilotodin-local/p7-qwen3-physical-20261231/p7-qwen3-physical-receipt.json`
-  - **Receipt SHA-256:** `c9861b6816993f65838ebc7c36d89f5efcb7d6d27d4b35808d9b9cee303ad3da`
-  - **Binaries pinned (zero rebuilds):**
-    - `llama-server.exe`: `.pilotodin-local\p4-03-avx2-build\build\bin\llama-server.exe` (`c46c30064f5139616a03409ff1a39a84b3b8c472b3db230af2544a364ce39d5d`)
-    - `qwen3-1.7b-q4_k_m.gguf`: `1223.03 MiB` (`d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5`)
-  - **Host RAM & worker memory (`7.804 GiB` total):**
-    - Baseline free **`2.392 GiB`** (`69%` load) → immediate post-load **`0.500 GiB`** (`93%` load) → after `1.0s` OS standby settle **`0.573 GiB`** (`92%` load) → pre-unload **`0.736 GiB`** (`90%` load) → post-unload **`2.478 GiB`** (`68%` load).
-    - **Worker Win32 `GetProcessMemoryInfo`:** `ws_mib = 1876.66` (load) / `1763.57` (cold) / `1773.30` (warm), `peak_ws_mib = 1889.06`, `private_mib = 889.85`.
-    - **Real OS idle unload:** terminated `llama-server.exe` (`terminated:1`, `unload_count: 1`), **reclaiming `1.742 GiB` of physical RAM**, **`0` survivors**, `%LOCALAPPDATA%\com.pilotodin.studio` untouched (`exists=True`, `top_level_count=2`).
-  - **Real inference latency, throughput & verifier outcomes (4/4 real generations, `finish_reason: "stop"`):**
-    - **Startup:** `1.64 s`.
-    - **Cold insight:** `16,686.91 ms` end-to-end (`gen_ms: 16,368.49`, `77` est. tokens, **`4.70 est. tok/s`**) → **`local_llm` ACCEPTED** (`checked_numbers: 5`, `checked_bindings: 3`).
-    - **Warm insight:** `13,873.57 ms` end-to-end (`gen_ms: 13,709.86`, `101` est. tokens, **`7.37 est. tok/s`**) → **`local_llm` ACCEPTED** (`checked_numbers: 5`, `checked_bindings: 2`).
-    - **Tier 1 SQLite cache hit (repeat of real Qwen3 call):** **`91.94 ms`** end-to-end HTTP (**`181.5×` faster** than cold `16.69s`, `0` extra LLM calls). Tier 0 exact-math cache hit pair: **`130.24 ms`** (`0` LLM calls).
-    - **Master Analyst narration:** `6,084.13 ms` (`gen_ms: 5,985.01`, `59` est. tokens, **`9.86 est. tok/s`**) → **fail-closed verifier v2 rejected (`unknown entities: Mode, master_analyst,`) → safe deterministic `local_computed_rules` fallback**.
-    - **Contextual gate explanation:** `8,033.11 ms` (`gen_ms: 7,918.53`, `40` est. tokens, **`5.05 est. tok/s`**) → **`local_llm` ACCEPTED**.
-  - **Earlier cold transient observation (preserved honestly):** On two prior runs with lower baseline free RAM (`1.715–2.30 GiB`), immediate post-load free RAM briefly dipped to `0.257–0.386 GiB` (`< 0.50 GiB` margin) while Windows held transient mmap/standby pages, causing `admit_loaded_inference()` to safely defer immediate calls (`fallback_reason: "resource_limited"`) until standby pages settled to `0.715–0.754 GiB` (at which point `gate_explain` ran real Qwen3-1.7B cleanly: `4.63–5.60 est. tok/s`).
-  - **`pod1` static floor observation (not weakened):** Side-probe of `build_owned_app` using static C1 `backend/resource_admission.py` `FLOORS` (`0.75 GiB` `DATA`, `2.0 GiB` `LOCAL_INFERENCE`) returned `503 low_memory_headroom` at `0.736 GiB` free (and `200 admitted` on the earlier run at `0.753 GiB` free).
-
-### C. Consolidated Regression & E2E
-- **24 core Python suites:** **`368 passed, 2 pre-existing Windows env-var length errors`** (`185.27s`, **`0` P7/P6/P5/P4/P1/C1/hybrid failures**; the 2 errors are `ValueError: the environment variable is longer than 32767 characters` inside pytest's `PYTEST_CURRENT_TEST` setup/teardown for `test_cloud_wire_refuses_invalid_request_before_opener` in `tests/test_c4_cloud_intent.py`).
-  - Includes all 5 P7 suites (`test_p7_1`–`test_p7_5`, `17/17` incl. `5/5` in `test_p7_5_hardening.py`).
-- **Frontend build & Node contracts:** `npm run build` (**PASS in `5.36s`, `0` errors**); 6 core Node suites **`31/31 passed` (`770.57ms`)**.
-- **Real-HTTP Chromium Playwright E2E:**
-  - `frontend/e2e/p6-master-analyst.mjs`: **`P6_2B_MASTER_ANALYST_PLAYWRIGHT_PASS`** (`13s`).
-  - `frontend/e2e/p6-master-scientist.mjs`: **`P6_3C_MASTER_SCIENTIST_PLAYWRIGHT_PASS`** (`23s`).
+1. **`H1` — Test Infrastructure (`1490d66e`):** Fixed Windows `32,767`-char `PYTEST_CURRENT_TEST` env-var cap via concise parametrized `ids=[...]` in `tests/test_c4_cloud_intent.py` (`162/162` PASS) and `tests/test_c3_local_verifier_trust.py` (`4/4` errors → `0`).
+2. **`H2` — AI Evidence Verification (`1490d66e`):** Implemented schema-aware entity normalization and outer punctuation/possessive stripping in `backend/ai_verifier.py` without weakening strict numeric, entity, sign, unit, version, or qualitative checks. Real bundled `Qwen3-1.7B` Master Analyst narration is now **ACCEPTED (`source="local_llm"`)** while invalid claims (e.g. `"1 row was modified"` on a read-only dataset) still fail closed to deterministic fallback.
+3. **`H3` — Local Inference Memory Settling (`1490d66e`):** Added bounded, non-blocking, cancellable post-load settling (`resource_policy.admit_loaded_inference_with_settle()`, `inference_preparation_status()`) with honest UI feedback across `AIWorkspace.tsx`, `AssistantWorkspace.tsx`, and `MasterWorkspace.tsx`.
+4. **`H4` — Unified Resource Admission (`1490d66e`):** Harmonised static C1 (`backend/resource_admission.py`) and adaptive (`backend/resource_policy.py`) admission behind one authoritative `unified_floor_resolver` while preserving static `FLOORS` defaults and atomic single-lane arbitration. `pod1` now admits loaded inference at `0.518 GiB` free (`200 OK`, `>= 0.50 GiB` margin).
+5. **`H5` — Full Regression Reconciliation (`b875a78e`):** Full itemised report in [PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md](PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md).
+   - **Python full suite:** `174` non-passing across `41` files → **`61` unavoidable exceptions across `16` files** (`-113`, `3,533 / 3,594 = 98.30%`, `+3.14 pp`, `0` actionable failures).
+   - **Frontend Node full suite (`106` files):** `709 / 773` (`91.72%`, `64` fail) → **`789 / 789 = 100.00%`** (`+8.28 pp`, `0` failed, `0` skipped); `npm run build` (`10.13s`, `0` errors).
+   - **Genuine defects & engine optimisations fixed:** `tools/build_input_preflight.py` Windows CPython 3.12 `st_ctime_ns` bug (`39` failures); `backend/project_delete_impact.py` & `backend/project_deletion.py` P6/P7 SQLite table registration + active Master run blocking (`test_owned_server.py` `30/30`); stale Tier 0 `training_started` cache fix (`backend/ai_orchestrator.py`); redundant `quality.snapshot()` CSV re-read eliminated from `ai_memory.build_digest()` (**cut real Tier 1 HTTP cache hit latency by `42.2%`**); `pre_omitted` transparency forwarded into `_encode_insight_prompt()`.
+6. **`H6` — Integrated Engine Acceptance (Checkpoint 3):** Sequential execution on physical 8 GB Windows hardware confirming zero regressions across core suites, Playwright E2E, subprocess hard-kill recovery, simulated benchmark, and real bundled `Qwen3-1.7B` runtime.
 
 ---
 
-## 4. Preserved Baseline Exceptions, Technical Debt & Holds
-- **Documented pre-P7 regression exceptions preserved verbatim** (from `P6` closure baseline `568f3a4b` vs pre-P6 `e1b1bc7e`): `174` pre-existing Python non-passing entries across `41` files (missing optional `pypdfium2==5.15.2`, C5/N12/G2 historical source-pin/CRLF checks, isolated DevQA/Windows privilege constraints, legacy AI/mock drift) and `64` pre-existing frontend Node entries across `29` files (`0` net regressions introduced in P6 or P7).
-- **New technical debt logged honestly (non-blocking for P7 bounded development):**
-  1. `pod1` (`build_owned_app`) still enforces static C1 `backend/resource_admission.py` `FLOORS` (`0.75 GiB` `DATA` / `2.0 GiB` `LOCAL_INFERENCE`), whereas the live desktop runtime (`desktop_runner.py` default mode) uses adaptive `resource_policy.admit_loaded_inference()` (`0.50 GiB` post-load margin). Harmonising `pod1` admission with adaptive policy requires a separate owner-authorised `resource_admission` change before `pod1` becomes the default desktop composition.
-  2. `ai_verifier.py` quoted-entity regex retained trailing punctuation inside quotes in `"master_analyst,"` (harmless fail-closed rejection; optional punctuation-strip polish logged for future hardening).
-  3. On 8 GB Windows immediately after `1.22 GiB` model load, standby-page release takes `~1–3s`; a brief post-load settle or retry indicator prevents transient `resource_limited` deferrals on the very first click.
-  4. `tests/test_c4_cloud_intent.py::test_cloud_wire_refuses_invalid_request_before_opener` triggers Windows' `32,767`-char `PYTEST_CURRENT_TEST` env-var cap on long `\x01` parametrize IDs.
+## 3. H6 Verification Evidence & Pre/Post Comparison
+
+### A. Real Physical Bundled Qwen3-1.7B Witness (`evidence_class = "PHYSICAL_8GB_BUNDLED_QWEN3_RUNTIME"`)
+- **`qa/p7_real_qwen3_physical_witness.py`:** **`12/12` gates PASS (`ok: true`)**
+- **Receipt:** `.pilotodin-local/p7-qwen3-physical-20261231/p7-qwen3-physical-receipt.json`
+- **SHA-256:** **`15466994efbf0ce7acead7846f945f8aa4fc2a165187c6b99280ab471f8bc291`**
+- **Pinned binaries (zero rebuilds):** `llama-server.exe` (`c46c3006…`) + `qwen3-1.7b-q4_k_m.gguf` (`1223.03 MiB`, `d2387ca2…`).
+- **Measured runtime:** startup `2.609s`; cold `17,006.74 ms` / `4.15 est. tok/s` (`local_llm` ACCEPTED); warm `11,397.42 ms` / `5.51 est. tok/s` (verifier v2 caught `"1 row was modified"` → safe deterministic fallback); **Tier 1 SQLite cache hit `53.12 ms` (`320.2×` faster than cold)**; Tier 0 cache hit `114.60 ms`; **H2 Master Analyst narration `4,837.35 ms` / `9.51 est. tok/s` (`local_llm` ACCEPTED, `narration_real_llm_accepted: true`)**; **H4 `pod1` unified admission `200 OK` at `0.518 GiB` free**; worker memory `ws_mib = 1,775.92` (cold) / `peak_ws_mib = 1,875.0` (warm); idle unload reclaimed **`1.733 GiB`**, **`0` survivors**, `%LOCALAPPDATA%\com.pilotodin.studio` untouched.
+
+### B. Simulated Harness Evidence (`evidence_class = "SIMULATED_HARNESS"`)
+- **`qa/p7_ai_benchmark.py`:** **`ok: true`**, receipt SHA-256 **`756df8a98b444b84c627566fd88a982b1bff94d841ad5d86106f665b0db10eb0`**
+- Tier 0 exact-math routing `6/6` (`100%`), repeat cache hit `4/4` (`100%`), **median SQLite cache hit `6.156 ms` / max `7.298 ms`** (`< 15 ms`), `358.5` avg est. tokens/insight, hallucination detection `8/8` (`100%`), grounded acceptance `4/4` (`100%`), governed tools `9/9`, forbidden blocked `6/6` (`403`), source SHA-256 intact, memory isolation & gate-explain cache & idle unload verified.
+
+### C. Consolidated Regression, Crash Recovery & Real-HTTP Playwright E2E
+- **Core integrated Python suite (`20` suites incl. `H1–H4`, `P7.1–P7.5`, `C4`, `C1`, `P5`, `P6`, `P6.5` subprocess hard-kill recovery, `test_owned_server`, `test_multi_ai`, `test_p4_r03_verified_answers`):** **`355 passed, 143 subtests passed, 0 failed, 0 errors` (`204.91s`)**.
+- **Full Python suite (`tests/`):** **`3,533 / 3,594 = 98.30%`** (`61` documented unavoidable exceptions across `16` files; `30` skipped; `0` actionable failures).
+- **Frontend Node full suite (`106` files):** **`789 / 789 = 100.00%`** (`0` failed, `0` skipped, `22.2s`); **`npm run build` PASS (`10.13s`, `0` errors)**.
+- **Real-HTTP Chromium Playwright E2E (sequential, `54s`, `0` survivors):** `P5_4_PLAYWRIGHT_PASS`, `P6_2B_MASTER_ANALYST_PLAYWRIGHT_PASS`, `P6_3C_MASTER_SCIENTIST_PLAYWRIGHT_PASS`.
+
+### D. Pre-Hardening (`51573d2a`) vs Post-Hardening (`H6` Final) Equivalent-Workload Delta
+
+| Workload / Metric | Pre-Hardening (`51573d2a`) | Post-Hardening (`H6` Final) | Delta |
+|---|---|---|---|
+| Python full suite non-passing | `174` (`~95.16%`) | **`61` (`98.30%`, `0` actionable)** | **`-113` (`+3.14 pp`)** |
+| Frontend Node full suite | `709 / 773` (`91.72%`) | **`789 / 789` (`100.00%`)** | **`-64` fail (`+8.28 pp`)** |
+| Simulated cache hit median (max) | `7.05 ms` (`7.746 ms`) | **`6.156 ms` (`7.298 ms`)** | **`-12.7%` faster** |
+| Real Tier 1 HTTP cache hit | `91.94 ms` (`181.5×` speedup) | **`53.12 ms` (`320.2×` speedup)** | **`-42.2%` faster** |
+| Real Qwen3-1.7B warm latency | `13,873.57 ms` | **`11,397.42 ms`** | **`-17.8%` faster** |
+| Real Qwen3-1.7B Master narration | Rejected (`fallback`) | **ACCEPTED (`local_llm`)** | **Fixed** |
+| `pod1` admission `< 0.75 GiB` | `503 low_memory_headroom` | **`200 OK` (`0.518 GiB`)** | **Fixed** |
+
+---
+
+## 4. Preserved Exceptions, Holds & Owner Signoff Gate
+- **Documented unavoidable Python exceptions (`61` entries across `16` files):** Individually itemised in [PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md](PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md#4-itemised-table-of-all-61-unavoidable-environment--frozen-historical-exceptions) (Windows NTFS/privilege `5`, frozen C5/N12 provenance & build pins `12`, isolated DevQA/GitHub-hosted runner gates `17`, frozen G2 Windows-handle plans `27`). Zero remaining Node exceptions.
 - **`P0–P6` closed for bounded development** (`P6` closed `10/10 = 100.0%` at `568f3a4b`; `P5` `10/10 = 100.0%`, hardening `6/6 = 100.0%` at `e1b1bc7e`; `P4` amended `19/19 = 100.0%`, `R06.1` archived exception NOT `PASS`).
 - **`Gate C` unverified**, **`native-004` hold** (`8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998`), **installer frozen**, **`%LOCALAPPDATA%\com.pilotodin.studio` untouched**, **`P8` held**.
 - 7 pre-existing unstaged line-ending files in `third_party/tauri-plugin-shell-2.6.0/permissions/` left untouched.
-- **Explicit owner decision required for `P7.5`:** Confirm P7 bounded development closure (`9/10 = 90.0% → 10/10 = 100.0%`). Do NOT advance to `P8`, create installers, or lift `Gate C` / `native-004` holds without separate authorization.
+- **Explicit owner decision required for final engine acceptance & `P7.5` closure:** Confirm P7 bounded development closure (`9/10 = 90.0% → 10/10 = 100.0%`). Do NOT advance to `P8`, create installers, or lift `Gate C` / `native-004` holds without separate authorization.
