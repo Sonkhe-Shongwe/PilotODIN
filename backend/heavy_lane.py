@@ -18,12 +18,14 @@ except ImportError:
     import storage
     from resource_admission import Operation, Phase
 
-WorkloadKind = Literal["ml_training", "autonomy_run", "local_inference"]
+WorkloadKind = Literal["ml_training", "autonomy_run", "local_inference", "master_analyst", "master_scientist"]
 
 _KIND_TO_OPERATION: dict[str, Operation] = {
     "ml_training": Operation.TRAINING,
     "autonomy_run": Operation.LOCAL_INFERENCE,
     "local_inference": Operation.LOCAL_INFERENCE,
+    "master_analyst": Operation.DATA,
+    "master_scientist": Operation.TRAINING,
 }
 
 
@@ -252,6 +254,7 @@ def status() -> dict[str, Any]:
         "ml_training_active": kind == "ml_training",
         "autonomy_active": kind == "autonomy_run",
         "local_inference_active": kind == "local_inference",
+        "master_active": kind in ("master_analyst", "master_scientist"),
     }
 
 

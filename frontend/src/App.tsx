@@ -22,16 +22,18 @@ import {predictionCategoryChoices} from './predictionCategoryChoices';
 import {StudioHome} from './StudioHome';
 import {StudioAssistant} from './StudioAssistant';
 import {ReportWorkspace} from './ReportWorkspace';
+import {MasterWorkspace} from './MasterWorkspace';
 import {isSecondaryView} from './workspaceLayout';
 import {createProjectOperationGuard} from './projectOperationGuard';
 import {createLiveProfileVersionGuard} from './liveProfileVersionGuard';
 import {mayCommitProjectSelection} from './projectSelectionCommitGuard';
 import {navigateHashSmoothly} from './navigationMotion';
 
-type Stage = 'overview'|'understand'|'quality'|'explore'|'prepare'|'model'|'evaluate'|'predict'|'deliver'|'assistant'|'ai_settings';
-function requestedStudioStage(): Stage {const match=location.hash.match(/^#\/studio\/(overview|understand|quality|explore|prepare|model|evaluate|predict|deliver|assistant|ai_settings)$/);return (match?.[1] as Stage)||'overview';}
+type Stage = 'overview'|'master'|'understand'|'quality'|'explore'|'prepare'|'model'|'evaluate'|'predict'|'deliver'|'assistant'|'ai_settings';
+function requestedStudioStage(): Stage {const match=location.hash.match(/^#\/studio\/(overview|master|understand|quality|explore|prepare|model|evaluate|predict|deliver|assistant|ai_settings)$/);return (match?.[1] as Stage)||'overview';}
 const NAV: {id:Stage;name:string;sub:string;icon:typeof Database}[] = [
   {id:'overview',name:'Overview',sub:'Project workspace',icon:Layers},
+  {id:'master',name:'Master Modes',sub:'Master Analyst & Scientist',icon:Sparkles},
   {id:'understand',name:'Understand',sub:'Dataset profiling',icon:Database},
   {id:'quality',name:'Data Quality',sub:'Clean · Review · Undo',icon:ShieldCheck},
   {id:'explore',name:'Explore',sub:'Charts and insights',icon:BarChart3},
@@ -623,7 +625,8 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
         </section>}
         {page==='ai_settings'&&!showUpload&&<AISettings/>}
         {project&&!showUpload&&page!=='ai_settings'&&<>
-          {page!=='overview'&&<div className="heading"><div><div className="eyebrow">PROJECT / {project.name.toUpperCase()}</div><h1>{NAV.find(x=>x.id===page)?.name}</h1><p>{page==='understand'?'Explore the shape, quality and meaning of your uploaded data.':page==='quality'?'Review issues, make safe corrections and restore versions.':page==='explore'?'Investigate distributions, variables and relationships.':page==='assistant'?'Ask questions about verified facts in your dataset.':page==='prepare'?'Review what the model should learn and which features it may use.':page==='model'?'Choose algorithms and run an evidence-based comparison.':page==='evaluate'?'Understand model performance before selecting a prediction pipeline.':page==='deliver'?'Create evidence-backed reports, review saved revisions and export professional PDF or HTML documents.':'Apply your selected model to new observations.'}</p></div><div className="head-label"><FileSpreadsheet size={16}/>{project.filename}</div></div>}
+          {page!=='overview'&&<div className="heading"><div><div className="eyebrow">PROJECT / {project.name.toUpperCase()}</div><h1>{NAV.find(x=>x.id===page)?.name}</h1><p>{page==='master'?'Run checkpointed Master Analyst and Master Scientist workflows with explicit approvals and checksummed reports.':page==='understand'?'Explore the shape, quality and meaning of your uploaded data.':page==='quality'?'Review issues, make safe corrections and restore versions.':page==='explore'?'Investigate distributions, variables and relationships.':page==='assistant'?'Ask questions about verified facts in your dataset.':page==='prepare'?'Review what the model should learn and which features it may use.':page==='model'?'Choose algorithms and run an evidence-based comparison.':page==='evaluate'?'Understand model performance before selecting a prediction pipeline.':page==='deliver'?'Create evidence-backed reports, review saved revisions and export professional PDF or HTML documents.':'Apply your selected model to new observations.'}</p></div><div className="head-label"><FileSpreadsheet size={16}/>{project.filename}</div></div>}
+          {page==='master'&&<MasterWorkspace key={project.id} projectId={project.id} projectName={project.name} datasetVersion={qualityVersion} onChanged={()=>{void qualityChanged();void loadProject(project.id)}} onOpenView={view=>go(view)}/>}
           
           {page==='deliver'&&<ReportWorkspace key={project.id} projectId={project.id} preselectEvidenceId={deliverEvidenceId} onUnsavedChange={dirty=>{if(embedded)return;if(dirty)onPrimaryDraftEdited?.('deliver');else onPrimaryDraftCleared?.('deliver')}}/>}
           {page==='overview'&&<StudioHome project={project} projects={projects} onGo={go} onNew={()=>setUploadOpen(true)} onOpenProject={id=>void loadProject(id)} onResume={reopenExperiment} onAI={()=>setOdinOpen(true)}/>}

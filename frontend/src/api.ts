@@ -278,7 +278,7 @@ export async function saveDatasetNative(download:VerifiedDatasetDownload,isCurre
  } finally {nativeSaveActive=false;}
 }
 
-export type OperationKind = 'ml_training' | 'autonomy_run';
+export type OperationKind = 'ml_training' | 'autonomy_run' | 'master_analyst' | 'master_scientist';
 export type OperationStatus =
   | 'queued'
   | 'running'
@@ -315,6 +315,7 @@ export type HeavyLaneSnapshot = {
   ml_training_active: boolean;
   autonomy_active: boolean;
   local_inference_active?: boolean;
+  master_active?: boolean;
   waiting_count: number;
 };
 
@@ -422,4 +423,165 @@ export function cancelOperation(kind: OperationKind, id: string): Promise<Operat
 
 export function resumeOperation(kind: OperationKind, id: string): Promise<OperationActionResponse> {
   return post<OperationActionResponse>(`/operations/${kind}/${encodeURIComponent(id)}/resume`, {});
+}
+
+export type MasterMode = 'master_analyst' | 'master_scientist';
+
+export type MasterStep = {
+  id: string;
+  ordinal: number;
+  step_key: string;
+  title: string;
+  status: string;
+  summary: Record<string, unknown>;
+  artifact_id: string | null;
+  dataset_version: number;
+  created_at: string;
+};
+
+export type MasterGateCleaning = {
+  gate_type: 'cleaning_approval';
+  dataset_version: number;
+  policy: string;
+  safe_fixes: {
+    count: number;
+    changed_cells: number;
+    examples: { row_number: number; column: string; before: unknown; after: unknown }[];
+    columns: string[];
+  } | null;
+  safe_issues: { id: string; kind: string; column: string | null; title: string; affected_rows: number; explanation: string }[];
+  material_issues: {
+    id: string;
+    kind: string;
+    column: string | null;
+    title: string;
+    affected_rows: number;
+    explanation: string;
+    can_approve_proposal: boolean;
+    can_impute_median: boolean;
+    proposal: Record<string, unknown> | null;
+  }[];
+  already_applied: Record<string, unknown>[];
+  options: string[];
+};
+
+export type MasterTargetCandidate = {
+  column: string;
+  task_hypothesis: string | null;
+  question?: string;
+  business_relevance?: string;
+  evidence?: string[];
+  review_warnings?: string[];
+  blockers?: string[];
+};
+
+export type MasterGateTargetSelection = {
+  gate_type: 'target_selection';
+  dataset_version: number;
+  automatic_target_selection: false;
+  abstained: boolean;
+  abstention_reason: string | null;
+  suggestions: MasterTargetCandidate[];
+  other_reviewable: MasterTargetCandidate[];
+  blocked_examples: MasterTargetCandidate[];
+  all_columns: string[];
+  options: string[];
+};
+
+export type MasterGatePreflight = {
+  gate_type: 'preflight_plan';
+  dataset_version: number;
+  policy: string;
+  target: string;
+  task: 'classification' | 'regression';
+  split_ambiguity: {
+    ambiguous: boolean;
+    temporal_columns: string[];
+    group_columns: string[];
+  };
+  suggested_split_strategy: string;
+  suggested_split_column: string | null;
+  auto_excluded: { column: string; reason: string }[];
+  active_features: string[];
+  requested_high_risk: string[];
+  candidate_models: string[];
+  options: string[];
+};
+
+export type MasterGateModelSelection = {
+  gate_type: 'model_selection';
+  dataset_version: number;
+  policy: string;
+  experiment_id: string;
+  task: 'classification' | 'regression';
+  metric_label: string;
+  baseline_cv: number | null;
+  recommended_model: string | null;
+  beats_dev_baseline: boolean;
+  models: { key: string; label: string; status: string; cv_metric: number | null; error?: string | null }[];
+  holdout_evaluated: boolean;
+  warning: string | null;
+  options: string[];
+};
+
+export type MasterGate =
+  | MasterGateCleaning
+  | MasterGateTargetSelection
+  | MasterGatePreflight
+  | MasterGateModelSelection;
+
+export type MasterRun = {
+  id: string;
+  project_id: string;
+  mode: MasterMode;
+  dataset_version: number;
+  current_version: number | null;
+  is_stale: boolean;
+  worker_alive: boolean;
+  draining: boolean;
+  status: OperationStatus;
+  stage_label: string;
+  objective: string | null;
+  policy: Record<string, unknown>;
+  pending_gate: MasterGate | null;
+  result: Record<string, unknown> | null;
+  report_id: string | null;
+  experiment_id: string | null;
+  last_error: string | null;
+  stop_reason: string | null;
+  cancel_requested: boolean;
+  created_at: string;
+  updated_at: string;
+  completed_at: string | null;
+  steps: MasterStep[];
+};
+
+export function listMasterRuns(projectId: string, limit = 25): Promise<{ runs: MasterRun[] }> {
+  return get<{ runs: MasterRun[] }>(`/projects/${encodeURIComponent(projectId)}/master/runs?limit=${limit}`);
+}
+
+export function startMasterRun(
+  projectId: string,
+  body: { mode: MasterMode; objective?: string; auto_apply_safe_whitespace?: boolean },
+): Promise<MasterRun> {
+  return post<MasterRun>(`/projects/${encodeURIComponent(projectId)}/master/start`, body);
+}
+
+export function getMasterRun(runId: string): Promise<MasterRun> {
+  return get<MasterRun>(`/master/runs/${encodeURIComponent(runId)}`);
+}
+
+export function respondMasterGate(runId: string, body: Record<string, unknown>): Promise<MasterRun> {
+  return post<MasterRun>(`/master/runs/${encodeURIComponent(runId)}/respond`, body);
+}
+
+export function resumeMasterRun(runId: string): Promise<MasterRun> {
+  return post<MasterRun>(`/master/runs/${encodeURIComponent(runId)}/resume`, {});
+}
+
+export function cancelMasterRun(runId: string): Promise<{ status: string; settled: boolean; message: string; run: MasterRun }> {
+  return post<{ status: string; settled: boolean; message: string; run: MasterRun }>(
+    `/master/runs/${encodeURIComponent(runId)}/cancel`,
+    {},
+  );
 }

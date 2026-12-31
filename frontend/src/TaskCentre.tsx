@@ -39,7 +39,7 @@ import './task-centre.css';
 type Props = {
   currentProjectId: string;
   onClose: () => void;
-  onOpenTarget: (projectId: string, view: 'evaluate' | 'investigate') => void;
+  onOpenTarget: (projectId: string, view: 'evaluate' | 'investigate' | 'master') => void;
   onSnapshot?: (snapshot: OperationsListResponse) => void;
 };
 
@@ -203,12 +203,18 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
       <article className="po-tc-card" key={op.operation_id} data-operation-id={op.operation_id}>
         <div className="po-tc-card-top">
           <span className={`po-tc-kind po-tc-kind-${op.kind}`}>
-            {op.kind === 'ml_training' ? (
+            {op.kind === 'ml_training' || op.kind === 'master_scientist' ? (
               <FlaskConical size={12} aria-hidden="true" />
             ) : (
               <BrainCircuit size={12} aria-hidden="true" />
             )}
-            {op.kind === 'ml_training' ? 'ML Training' : 'Autonomous ODIN'}
+            {op.kind === 'ml_training'
+              ? 'ML Training'
+              : op.kind === 'master_analyst'
+                ? 'Master Analyst'
+                : op.kind === 'master_scientist'
+                  ? 'Master Scientist'
+                  : 'Autonomous ODIN'}
           </span>
           <span className={`po-tc-status po-tc-tone-${pres.tone}`}>
             {isRunning && <LoaderCircle size={11} className="spin" aria-hidden="true" />}
@@ -289,7 +295,14 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
               type="button"
               className="po-tc-btn"
               onClick={() => {
-                onOpenTarget(op.project_id, op.kind === 'ml_training' ? 'evaluate' : 'investigate');
+                onOpenTarget(
+                  op.project_id,
+                  op.kind === 'ml_training'
+                    ? 'evaluate'
+                    : op.kind === 'master_analyst' || op.kind === 'master_scientist'
+                      ? 'master'
+                      : 'investigate',
+                );
                 onClose();
               }}
             >

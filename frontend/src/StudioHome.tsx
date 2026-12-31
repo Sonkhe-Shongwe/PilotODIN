@@ -2,9 +2,10 @@ import {useMemo} from 'react';
 import {ArrowRight, BarChart3, BrainCircuit, CheckCircle2, CircleAlert, Database, FileSpreadsheet, FlaskConical, FolderOpen, Lightbulb, Plus, ShieldCheck, Sparkles, WandSparkles, Target, Activity, Clock3} from 'lucide-react';
 import type {Project} from './api';
 
-type Destination='overview'|'understand'|'quality'|'explore'|'prepare'|'model'|'evaluate'|'predict'|'assistant'|'ai_settings';
+type Destination='overview'|'master'|'understand'|'quality'|'explore'|'prepare'|'model'|'evaluate'|'predict'|'assistant'|'ai_settings';
 type Props={project:Project;projects:{id:string;name:string;filename:string}[];onGo:(dest:Destination)=>void;onNew:()=>void;onOpenProject:(id:string)=>void;onResume:(id:string)=>Promise<void>;onAI:()=>void};
 const shortcuts=[
+  {id:'master' as Destination,label:'Master Modes',detail:'Run guided Master Analyst or Scientist workflows',icon:WandSparkles,tone:'purple'},
   {id:'explore' as Destination,label:'Explore your data',detail:'Find patterns and shape compelling charts',icon:BarChart3,tone:'purple'},
   {id:'quality' as Destination,label:'Clean and improve',detail:'Review issues and approve smart corrections',icon:ShieldCheck,tone:'mint'},
   {id:'prepare' as Destination,label:'Build a prediction',detail:'Prepare, train and compare reliable models',icon:FlaskConical,tone:'blue'},

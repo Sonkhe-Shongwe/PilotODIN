@@ -11,11 +11,11 @@ from datetime import datetime, timezone
 from typing import Any
 
 try:
-    from . import autonomy, heavy_lane, quality, resource_policy, storage
+    from . import autonomy, heavy_lane, master_workflows, quality, resource_policy, storage
 except ImportError:
-    import autonomy, heavy_lane, quality, resource_policy, storage
+    import autonomy, heavy_lane, master_workflows, quality, resource_policy, storage
 
-OPERATION_KINDS = frozenset(("ml_training", "autonomy_run"))
+OPERATION_KINDS = frozenset(("ml_training", "autonomy_run", "master_analyst", "master_scientist"))
 CANONICAL_STATUSES = frozenset((
     "queued",
     "running",
@@ -340,6 +340,80 @@ def _build_autonomy_operation(
     }
 
 
+def _build_master_operation(
+    run_row: dict[str, Any],
+    *,
+    project_name: str,
+    current_version: int | None,
+) -> dict[str, Any]:
+    rid = str(run_row["id"])
+    pid = str(run_row["project_id"])
+    mode = str(run_row["mode"])
+    raw_status = str(run_row["status"])
+    dataset_version = int(run_row.get("dataset_version", 0) or 0)
+    is_stale = bool(run_row.get("is_stale")) or (current_version is not None and dataset_version != current_version)
+    status = raw_status if raw_status in CANONICAL_STATUSES else "failed"
+    is_terminal = status in TERMINAL_STATUSES
+    created_at = run_row.get("created_at")
+    updated_at = run_row.get("updated_at") or created_at
+    completed_at = run_row.get("completed_at")
+    draining = bool(run_row.get("draining"))
+    cancel_requested = bool(run_row.get("cancel_requested"))
+    worker_alive = bool(run_row.get("worker_alive"))
+    steps = run_row.get("steps") or []
+    events = [
+        {
+            "ordinal": int(s["ordinal"]),
+            "label": str(s["title"]),
+            "status": str(s["status"]),
+            "created_at": s["created_at"],
+        }
+        for s in steps[-8:]
+    ]
+    can_cancel = (not is_terminal) and (status in IN_FLIGHT_STATUSES or status == "waiting_for_approval")
+    can_resume = (not is_stale) and status in ("interrupted", "failed", "waiting_for_resources")
+    mode_label = "Master Analyst" if mode == "master_analyst" else "Master Scientist"
+    clean_proj = project_name.replace("_", " ")
+    return {
+        "operation_id": f"{mode}:{rid}",
+        "id": rid,
+        "run_id": rid,
+        "kind": mode,
+        "title": f"{mode_label} — {clean_proj}",
+        "project_id": pid,
+        "project_name": project_name,
+        "dataset_version": dataset_version,
+        "current_version": current_version,
+        "is_stale": is_stale,
+        "status": status,
+        "raw_status": raw_status,
+        "stage": raw_status,
+        "stage_label": str(run_row.get("stage_label") or status),
+        "detail": run_row.get("stop_reason") or run_row.get("last_error"),
+        "created_at": created_at,
+        "updated_at": completed_at if is_terminal and completed_at else updated_at,
+        "elapsed_seconds": _elapsed_seconds(
+            created_at,
+            completed_at if is_terminal and completed_at else updated_at,
+            is_terminal=is_terminal,
+        ),
+        "step_count": len(steps),
+        "max_steps": 5 if mode == "master_analyst" else 6,
+        "events": events,
+        "can_cancel": can_cancel,
+        "can_resume": can_resume,
+        "is_terminal": is_terminal,
+        "error": run_row.get("last_error"),
+        "control": {
+            "cancel_requested": cancel_requested,
+            "settled": not (worker_alive or draining),
+            "draining": draining,
+        },
+        "report_id": run_row.get("report_id"),
+        "experiment_id": run_row.get("experiment_id"),
+    }
+
+
 def _active_heavy_summary(items: list[dict[str, Any]]) -> dict[str, Any] | None:
     priority = ("running", "cancel_requested", "queued", "waiting_for_resources")
     for wanted in priority:
@@ -469,6 +543,30 @@ def get_operation(kind: str, operation_id: str, *, include_archived: bool = Fals
                 current_version=versions.get(str(row["project_id"])),
             )
 
+    if kind in ("master_analyst", "master_scientist"):
+        with storage.connect() as con:
+            if not _table_exists(con, "master_runs_v1"):
+                return None
+            meta = con.execute(
+                f"SELECT r.id, r.project_id, r.mode, p.name AS project_name "
+                f"FROM master_runs_v1 r "
+                f"JOIN projects p ON p.id=r.project_id "
+                f"LEFT JOIN project_lifecycle l ON l.project_id=r.project_id "
+                f"WHERE r.id=? AND r.mode=? {archive_clause}",
+                (operation_id, kind),
+            ).fetchone()
+            if meta is None:
+                return None
+            versions = _current_quality_versions(con, {str(meta["project_id"])})
+        run_row = master_workflows.get_run(str(meta["id"]))
+        if run_row is None:
+            return None
+        return _build_master_operation(
+            run_row,
+            project_name=str(meta["project_name"]),
+            current_version=versions.get(str(meta["project_id"])),
+        )
+
     # autonomy_run: read metadata in one query, then call autonomy._row for authoritative liveness.
     with storage.connect() as con:
         if not _table_exists(con, "odin_runs"):
@@ -566,7 +664,38 @@ def list_operations(
             ).fetchall()
             project_ids.update(str(r["project_id"]) for r in auto_rows)
 
+        master_meta: list[tuple[str, str, int | None]] = []
+        if kind in (None, "master_analyst", "master_scientist") and _table_exists(con, "master_runs_v1"):
+            clauses = []
+            params = []
+            if archive_clause:
+                clauses.append(archive_clause)
+            if project_id is not None:
+                clauses.append("r.project_id=?")
+                params.append(project_id)
+            if kind in ("master_analyst", "master_scientist"):
+                clauses.append("r.mode=?")
+                params.append(kind)
+            where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+            m_rows = con.execute(
+                f"SELECT r.id, r.project_id, p.name AS project_name "
+                f"FROM master_runs_v1 r "
+                f"JOIN projects p ON p.id=r.project_id "
+                f"LEFT JOIN project_lifecycle l ON l.project_id=r.project_id "
+                f"{where} "
+                f"ORDER BY r.updated_at DESC, r.created_at DESC LIMIT 200",
+                tuple(params),
+            ).fetchall()
+            project_ids.update(str(r["project_id"]) for r in m_rows)
+            for r in m_rows:
+                master_meta.append((str(r["id"]), str(r["project_name"]), None))
+
         versions = _current_quality_versions(con, project_ids)
+        master_meta_with_ver = []
+        for rid, proj_name, _ in master_meta:
+            m_row = con.execute("SELECT project_id FROM master_runs_v1 WHERE id=?", (rid,)).fetchone()
+            pid_val = str(m_row["project_id"]) if m_row else ""
+            master_meta_with_ver.append((rid, proj_name, versions.get(pid_val)))
         for row in ml_rows:
             items.append(
                 _build_ml_operation(
@@ -591,6 +720,17 @@ def list_operations(
                 _build_autonomy_operation(
                     run_row,
                     objective=objective,
+                    project_name=proj_name,
+                    current_version=cur_ver,
+                )
+            )
+
+    for run_id, proj_name, cur_ver in master_meta_with_ver:
+        run_row = master_workflows.get_run(run_id)
+        if run_row is not None:
+            items.append(
+                _build_master_operation(
+                    run_row,
                     project_name=proj_name,
                     current_version=cur_ver,
                 )

@@ -342,6 +342,9 @@ class _LiveDevBinding:
         ("GET", "/api/resource/status"),
         ("GET", "/api/ai/settings"),
         ("GET", "/api/projects/deletion-capability"),
+        ("GET", "/api/projects/{project_id}/master/runs"),
+        ("GET", "/api/master/runs/{run_id}"),
+        ("POST", "/api/master/runs/{run_id}/cancel"),
     })
     _HANDOFF = frozenset({
         ("POST", "/api/investigations/{investigation_id}/autonomy/start"),

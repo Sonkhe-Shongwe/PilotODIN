@@ -14,14 +14,14 @@ assert.deepEqual((compiled.diagnostics||[]).filter(x=>x.category===ts.Diagnostic
 const loader=new Module(file,module);loader.filename=file;loader.paths=module.paths;
 loader._compile(compiled.outputText,file);
 const {nextSidebarViewByKey}=loader.exports;
-const views=Object.freeze(['overview','understand','investigate','quality','explore','prepare','model','evaluate','predict','deliver','assistant','ai_settings']);
+const views=Object.freeze(['overview','master','understand','investigate','quality','explore','prepare','model','evaluate','predict','deliver','assistant','ai_settings']);
 
 test('Down Arrow on Home navigates to Your data rather than scrolling',()=>{
-  assert.equal(nextSidebarViewByKey(views,'overview','ArrowDown'),'understand');
+  assert.equal(nextSidebarViewByKey(views,'overview','ArrowDown'),'master');
 });
 
 test('Up Arrow on Your data navigates back to Home',()=>{
-  assert.equal(nextSidebarViewByKey(views,'understand','ArrowUp'),'overview');
+  assert.equal(nextSidebarViewByKey(views,'understand','ArrowUp'),'master');
 });
 
 test('Down crosses from WORKSPACE to ANALYSIS in rendered order',()=>{
@@ -62,7 +62,7 @@ test('selection logic does not alter rendered order or project data',()=>{
 test('rendered sidebar order aligns with helper from Home through Settings',()=>{
   const shell=fs.readFileSync(path.resolve(__dirname,'../src/UnifiedShell.tsx'),'utf8');
   assert.match(shell,/const sidebarViews=useMemo\(\(\)=>NAV_SECTIONS\.flatMap\(section=>section\.ids\),\[\]\)/);
-  assert.match(shell,/title:'WORKSPACE',ids:\['overview','understand'\]/);
+  assert.match(shell,/title:'WORKSPACE',ids:\['overview','master','understand'\]/);
   assert.match(shell,/title:'ANALYSIS',ids:\['investigate','quality','explore'\]/);
   assert.match(shell,/title:'MODELLING & DELIVERY',ids:\['prepare','model','evaluate','predict','deliver'\]/);
   assert.match(shell,/title:'ASSISTANCE',ids:\['assistant','ai_settings'\]/);

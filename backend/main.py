@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane
+    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -53,6 +53,9 @@ async def _lifespan(_app:FastAPI):
     recovered_runs=autonomy.recover_interrupted_runs()
     if recovered_runs:
         logging.warning("Marked %s unfinished autonomous investigation(s) interrupted after backend restart",recovered_runs)
+    recovered_master=master_workflows.recover_interrupted_runs()
+    if recovered_master:
+        logging.warning("Marked %s unfinished Master workflow run(s) interrupted after backend restart",recovered_master)
     yield
 
 app = FastAPI(title="PilotODIN", version="0.8.0",description="Local-first intelligent analytics workspace",lifespan=_lifespan)
@@ -1651,6 +1654,21 @@ def cancel_operation(kind: str, operation_id: str, request: Request):
             'message': res['message'],
             'operation': updated,
         }
+    if kind in ('master_analyst', 'master_scientist'):
+        try:
+            res = master_workflows.cancel_run(operation_id)
+        except master_workflows.MasterWorkflowError as exc:
+            raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+        updated = operations.get_operation(kind, operation_id)
+        return {
+            'operation_id': f'{kind}:{operation_id}',
+            'kind': kind,
+            'id': operation_id,
+            'status': res['status'],
+            'settled': bool(res.get('settled')),
+            'message': res['message'],
+            'operation': updated,
+        }
     inv_id = operations.resolve_autonomy_investigation_id(operation_id)
     if inv_id is None:
         raise HTTPException(status_code=404, detail='Operation not found')
@@ -1686,6 +1704,19 @@ def resume_operation(kind: str, operation_id: str, request: Request = None):
             status_code=409,
             detail='ML training runs cannot be resumed in-place; start a new experiment on the current dataset version.',
         )
+    if kind in ('master_analyst', 'master_scientist'):
+        try:
+            res = master_workflows.resume_run(operation_id)
+        except master_workflows.MasterWorkflowError as exc:
+            raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+        updated = operations.get_operation(kind, operation_id)
+        return {
+            'operation_id': f'{kind}:{operation_id}',
+            'kind': kind,
+            'id': operation_id,
+            'status': res.get('status'),
+            'operation': updated,
+        }
     inv_id = operations.resolve_autonomy_investigation_id(operation_id)
     if inv_id is None:
         raise HTTPException(status_code=404, detail='Operation not found')
@@ -1698,6 +1729,59 @@ def resume_operation(kind: str, operation_id: str, request: Request = None):
         'status': (res or {}).get('status'),
         'operation': updated,
     }
+
+class MasterStartRequest(BaseModel):
+    mode: Literal['master_analyst', 'master_scientist']
+    objective: str | None = Field(default=None, max_length=350)
+    auto_apply_safe_whitespace: bool = False
+
+
+def _master_call(operation):
+    try:
+        return operation()
+    except master_workflows.MasterWorkflowError as exc:
+        raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+
+
+@app.get('/api/projects/{project_id}/master/runs')
+def list_master_runs(project_id: str, limit: int = Query(default=25, ge=1, le=100)):
+    project_or_404(project_id)
+    return {'runs': master_workflows.list_runs(project_id, limit=limit)}
+
+
+@app.post('/api/projects/{project_id}/master/start', status_code=202)
+def start_master_run(project_id: str, body: MasterStartRequest):
+    project_or_404(project_id)
+    return _master_call(lambda: master_workflows.start_run(
+        project_id,
+        body.mode,
+        objective=body.objective,
+        auto_apply_safe_whitespace=body.auto_apply_safe_whitespace,
+    ))
+
+
+@app.get('/api/master/runs/{run_id}')
+def get_master_run(run_id: str):
+    run = master_workflows.get_run(run_id)
+    if run is None:
+        raise HTTPException(status_code=404, detail='Master workflow run not found')
+    return run
+
+
+@app.post('/api/master/runs/{run_id}/respond', status_code=202)
+def respond_master_gate(run_id: str, body: dict):
+    return _master_call(lambda: master_workflows.respond_gate(run_id, body))
+
+
+@app.post('/api/master/runs/{run_id}/resume', status_code=202)
+def resume_master_run(run_id: str):
+    return _master_call(lambda: master_workflows.resume_run(run_id))
+
+
+@app.post('/api/master/runs/{run_id}/cancel')
+def cancel_master_run(run_id: str):
+    return _master_call(lambda: master_workflows.cancel_run(run_id))
+
 
 class InvestigationRequest(BaseModel):
     operation: str

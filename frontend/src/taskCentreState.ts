@@ -93,18 +93,24 @@ export function adaptivePollIntervalMs(
 export function heavyLaneSummary(resource?: OperationsListResponse['resource']): string {
   if (!resource) return 'Checking workstation heavy lane…';
   const lane = resource.heavy_lane;
+  const activeKindLabel = (kind?: string | null) =>
+    kind === 'ml_training'
+      ? 'ML training'
+      : kind === 'local_inference'
+        ? 'Local AI'
+        : kind === 'master_analyst'
+          ? 'Master Analyst'
+          : kind === 'master_scientist'
+            ? 'Master Scientist'
+            : 'Autonomous ODIN';
   const laneText = lane
     ? lane.draining
       ? 'Heavy lane settling…'
       : lane.busy
-        ? lane.ml_training_active
-          ? 'Heavy lane busy · ML training'
-          : lane.local_inference_active
-            ? 'Heavy lane busy · Local AI'
-            : 'Heavy lane busy · Autonomous ODIN'
+        ? `Heavy lane busy · ${activeKindLabel(lane.active_operation?.kind ?? (lane.ml_training_active ? 'ml_training' : lane.local_inference_active ? 'local_inference' : 'autonomy_run'))}`
         : 'Heavy lane idle'
     : resource.active_heavy_operation
-      ? `Heavy lane busy · ${resource.active_heavy_operation.kind === 'ml_training' ? 'ML training' : 'Autonomous ODIN'}`
+      ? `Heavy lane busy · ${activeKindLabel(resource.active_heavy_operation.kind)}`
       : 'Heavy lane idle';
   const waitingText = lane && lane.waiting_count > 0 ? ` · ${lane.waiting_count} waiting` : '';
   const mem = resource.memory;

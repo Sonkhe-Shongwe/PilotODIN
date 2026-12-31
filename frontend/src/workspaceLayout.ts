@@ -1,6 +1,6 @@
 /** Pure, validated, project-scoped desktop layout contract. No analytical data lives here. */
 export const WORKSPACE_VIEWS = [
-  'overview','understand','investigate','quality','explore','prepare',
+  'overview','master','understand','investigate','quality','explore','prepare',
   'model','evaluate','predict','deliver','assistant','ai_settings'
 ] as const;
 export type WorkspaceView = typeof WORKSPACE_VIEWS[number];

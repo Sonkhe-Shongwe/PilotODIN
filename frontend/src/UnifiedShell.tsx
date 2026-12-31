@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import type {CSSProperties,DragEvent as ReactDragEvent,PointerEvent as ReactPointerEvent,KeyboardEvent as ReactKeyboardEvent} from 'react';
-import {Activity,BarChart3,BrainCircuit,Database,FileText,FlaskConical,Home,Settings2,ShieldCheck,Target,X,ChevronDown,Columns2,PanelRightClose,ArrowLeftRight,GripVertical,RotateCcw,PanelLeftClose,Plus} from 'lucide-react';
+import {Activity,BarChart3,BrainCircuit,Database,FileText,FlaskConical,Home,Settings2,ShieldCheck,Sparkles,Target,X,ChevronDown,Columns2,PanelRightClose,ArrowLeftRight,GripVertical,RotateCcw,PanelLeftClose,Plus} from 'lucide-react';
 import {App} from './App';
 import {ProjectManager} from './ProjectManager';
 import {TaskCentre} from './TaskCentre';
@@ -39,7 +39,7 @@ import './unified-shell.css';
 type ProjectListItem={id:string;name:string;filename:string};
 type View=WorkspaceView;
 const ALL:{id:View;label:string;icon:typeof Home}[]=[
- {id:'overview',label:'Home',icon:Home}, {id:'understand',label:'Your data',icon:Database},
+ {id:'overview',label:'Home',icon:Home}, {id:'master',label:'Master',icon:Sparkles}, {id:'understand',label:'Your data',icon:Database},
  {id:'investigate',label:'Investigate',icon:BrainCircuit}, {id:'quality',label:'Quality',icon:ShieldCheck},
  {id:'explore',label:'Explore',icon:BarChart3}, {id:'prepare',label:'Prepare',icon:Database},
  {id:'model',label:'Model',icon:FlaskConical}, {id:'evaluate',label:'Evaluate',icon:Activity},
@@ -47,7 +47,7 @@ const ALL:{id:View;label:string;icon:typeof Home}[]=[
  {id:'assistant',label:'Ask ODIN',icon:BrainCircuit}, {id:'ai_settings',label:'Settings',icon:Settings2}
 ];
 const NAV_SECTIONS:{title:string;ids:View[]}[]=[
- {title:'WORKSPACE',ids:['overview','understand']},
+ {title:'WORKSPACE',ids:['overview','master','understand']},
  {title:'ANALYSIS',ids:['investigate','quality','explore']},
  {title:'MODELLING & DELIVERY',ids:['prepare','model','evaluate','predict','deliver']},
  {title:'ASSISTANCE',ids:['assistant','ai_settings']}
