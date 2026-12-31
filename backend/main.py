@@ -522,6 +522,9 @@ def choose_model(experiment_id:str,body:SelectionRequest):
         if e["selected_model"]==body.model_key:
             return {"selected_model":e["selected_model"],"final_results":e["final_results"]}
         raise HTTPException(status_code=409,detail="This experiment already has a final selected model. Create a new experiment to compare final outcomes.")
+    block_reason=master_workflows.external_selection_blocked_reason(experiment_id)
+    if block_reason:
+        raise HTTPException(status_code=409,detail=block_reason)
     ready={m["key"] for m in e["results"]["models"] if m["status"]=="ready"}
     if body.model_key not in ready: raise HTTPException(status_code=422,detail="Select a successfully trained model")
     model,(x_test,y_test)=verified_model_load(e,body.model_key,holdout=True)

@@ -244,7 +244,7 @@ def test_master_scientist_resume_reuses_completed_cv_and_locked_holdout(env_setu
 
 def test_master_scientist_holdout_and_model_selection_safeguards(env_setup):
     with fixture_client(main.app) as client:
-        # 1. Unready model key refused (422) & external lock blocks confirm_holdout (409).
+        # 1. Unready model key refused (422) & external /select MUST be rejected (409) while paused at model_selection.
         pid = _upload(client, "guards.csv", _cls_csv(80))
         rid = client.post(f"/api/projects/{pid}/master/start", json={"mode": "master_scientist"}).json()["id"]
         _wait_settled(rid)
@@ -255,17 +255,89 @@ def test_master_scientist_holdout_and_model_selection_safeguards(env_setup):
         mg = _wait_settled(rid)
         eid = mg["experiment_id"]
         winner = mg["pending_gate"]["recommended_model"]
+        ready_keys = [m["key"] for m in mg["pending_gate"]["models"] if m["status"] == "ready"]
+        other_key = next((k for k in ready_keys if k != winner), None)
 
         bad_key = client.post(f"/api/master/runs/{rid}/respond", json={"action": "confirm_holdout", "model_key": "nonexistent_model"})
         assert bad_key.status_code == 422
 
-        # External lock via /api/experiments/{eid}/select blocks Master Scientist holdout lock.
+        # External bypass via /api/experiments/{eid}/select MUST be refused with 409, leaving holdout untouched.
         ext = client.post(f"/api/experiments/{eid}/select", json={"model_key": winner})
-        assert ext.status_code == 200
-        blocked = client.post(f"/api/master/runs/{rid}/respond", json={"action": "confirm_holdout", "model_key": winner})
-        assert blocked.status_code == 409
+        assert ext.status_code == 409, ext.text
+        exp_untouched = storage.get_experiment(eid)
+        assert exp_untouched["selected_model"] is None
+        assert exp_untouched["final_results"] is None
 
-        # 2. Stale dataset version while paused at model_selection blocks confirm_holdout (409).
+        # Master Scientist's own explicit confirm_holdout succeeds ONCE.
+        lock = client.post(f"/api/master/runs/{rid}/respond", json={"action": "confirm_holdout", "model_key": winner})
+        assert lock.status_code == 202, lock.text
+        done = _wait_settled(rid)
+        assert done["status"] == "completed", done
+        assert done["result"]["holdout_evaluated"] is True
+        exp_locked = storage.get_experiment(eid)
+        assert exp_locked["selected_model"] == winner
+        assert exp_locked["final_results"] is not None
+
+        # After lock: duplicate Master Scientist confirm_holdout and different external /select both return 409.
+        dup = client.post(f"/api/master/runs/{rid}/respond", json={"action": "confirm_holdout", "model_key": winner})
+        assert dup.status_code == 409
+        if other_key:
+            ext_diff = client.post(f"/api/experiments/{eid}/select", json={"model_key": other_key})
+            assert ext_diff.status_code == 409
+
+        # Same locked model_key via external /select returns read-only locked results (200).
+        ext_same = client.post(f"/api/experiments/{eid}/select", json={"model_key": winner})
+        assert ext_same.status_code == 200
+        assert ext_same.json()["selected_model"] == winner
+
+        # 2. stop_without_holdout MUST keep external /select blocked (409) and holdout untouched.
+        pid_stop = _upload(client, "stop_guard.csv", _cls_csv(80))
+        rid_stop = client.post(f"/api/projects/{pid_stop}/master/start", json={"mode": "master_scientist"}).json()["id"]
+        _wait_settled(rid_stop)
+        client.post(
+            f"/api/master/runs/{rid_stop}/respond",
+            json={"action": "select_target", "target": "Outcome", "split_strategy": "random", "acknowledge_random_split": True},
+        )
+        mg_stop = _wait_settled(rid_stop)
+        stopped_eid = mg_stop["experiment_id"]
+        stopped_winner = mg_stop["pending_gate"]["recommended_model"]
+        stop_resp = client.post(f"/api/master/runs/{rid_stop}/respond", json={"action": "stop_without_holdout"})
+        assert stop_resp.status_code == 202
+        assert stop_resp.json()["status"] == "completed"
+        ext_after_stop = client.post(f"/api/experiments/{stopped_eid}/select", json={"model_key": stopped_winner})
+        assert ext_after_stop.status_code == 409, ext_after_stop.text
+        assert storage.get_experiment(stopped_eid)["selected_model"] is None
+        assert storage.get_experiment(stopped_eid)["final_results"] is None
+
+        # 3. Standalone (non-Master) Model Lab experiment still allows external /select (200).
+        pid_ml = _upload(client, "standalone_ml.csv", _cls_csv(80))
+        ml_resp = client.post(
+            f"/api/projects/{pid_ml}/experiments",
+            json={
+                "target": "Outcome",
+                "task": "classification",
+                "excluded": [],
+                "models": ["logistic_regression", "decision_tree"],
+                "split_strategy": "random",
+                "acknowledge_random_split": True,
+            },
+        )
+        assert ml_resp.status_code == 202, ml_resp.text
+        standalone_eid = ml_resp.json()["id"]
+        deadline = time.monotonic() + 20.0
+        standalone_exp = None
+        while time.monotonic() < deadline:
+            standalone_exp = storage.get_experiment(standalone_eid)
+            if standalone_exp and standalone_exp["status"] == "completed":
+                break
+            time.sleep(0.05)
+        assert standalone_exp and standalone_exp["status"] == "completed", standalone_exp
+        standalone_key = next(m["key"] for m in standalone_exp["results"]["models"] if m["status"] == "ready")
+        ext_standalone = client.post(f"/api/experiments/{standalone_eid}/select", json={"model_key": standalone_key})
+        assert ext_standalone.status_code == 200, ext_standalone.text
+        assert ext_standalone.json()["selected_model"] == standalone_key
+
+        # 4. Stale dataset version while paused at model_selection blocks confirm_holdout (409).
         pid2 = _upload(client, "stale_guard.csv", _cls_csv(80))
         rid2 = client.post(f"/api/projects/{pid2}/master/start", json={"mode": "master_scientist"}).json()["id"]
         _wait_settled(rid2)
@@ -284,7 +356,7 @@ def test_master_scientist_holdout_and_model_selection_safeguards(env_setup):
         assert master_workflows.get_run(rid2)["status"] == "stale"
         assert storage.get_experiment(eid2)["final_results"] is None
 
-        # 3. Noise target triggers explicit baseline warning at model_selection gate.
+        # 5. Noise target triggers explicit baseline warning at model_selection gate.
         pid3 = _upload(client, "noise.csv", _noise_csv(60))
         rid3 = client.post(f"/api/projects/{pid3}/master/start", json={"mode": "master_scientist"}).json()["id"]
         _wait_settled(rid3)

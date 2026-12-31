@@ -209,6 +209,34 @@ def recover_interrupted_runs() -> int:
         return int(changed.rowcount or 0)
 
 
+def external_selection_blocked_reason(experiment_id: str) -> str | None:
+    """Return a 409 reason when an experiment is governed by Master Scientist holdout protection."""
+    if not experiment_id or not isinstance(experiment_id, str):
+        return None
+    with storage.connect() as con:
+        if not _table_exists(con, "master_runs_v1"):
+            return None
+        row = con.execute(
+            "SELECT id, status, pending_gate_json FROM master_runs_v1 "
+            "WHERE mode='master_scientist' AND experiment_id=? "
+            "ORDER BY updated_at DESC LIMIT 1",
+            (experiment_id,),
+        ).fetchone()
+    if row is None:
+        return None
+    status = str(row["status"])
+    pending_gate = _json_loads(row["pending_gate_json"], None)
+    if status == "waiting_for_approval" and isinstance(pending_gate, dict) and pending_gate.get("gate_type") == "model_selection":
+        return (
+            "This experiment is governed by a Master Scientist run waiting for explicit holdout approval. "
+            "Confirm or stop holdout evaluation inside Master Scientist instead of using the external Model Lab selection endpoint."
+        )
+    return (
+        f"This experiment is governed by Master Scientist holdout protection (status: {status}). "
+        "Holdout evaluation cannot be unlocked via the external Model Lab selection endpoint."
+    )
+
+
 def _hydrate_run(con, row) -> dict[str, Any]:
     rid = str(row["id"])
     steps_rows = con.execute(
@@ -875,8 +903,12 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         if audit_id and _quality_audit_exists(pid, str(audit_id), version):
             audit_id = str(audit_id)
         else:
-            audit = reports.capture_quality(pid, version)
-            audit_id = str(audit["id"])
+            existing_audit = _find_existing_quality_audit(pid, version, str(run["created_at"]))
+            if existing_audit:
+                audit_id = existing_audit
+            else:
+                audit = reports.capture_quality(pid, version)
+                audit_id = str(audit["id"])
             state["quality_audit_id"] = audit_id
             _update_run(run_id, state=state, dataset_version=version)
         state["next_step"] = "deterministic_eda"
@@ -912,21 +944,37 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
             if len(title) < 4:
                 title = f"EDA exhibit {idx}"
             try:
-                saved = saved_analyses.save(
+                existing_snap_id = _find_existing_explore_snapshot(
                     pid,
-                    title=title,
-                    expected_version=version,
+                    version,
+                    title,
                     x=rec["x"],
                     y=rec.get("y"),
                     kind=rec.get("kind", "auto"),
                     aggregation=rec.get("aggregation", "mean"),
                     bins=16,
                     correlation_method="pearson",
-                    filters=[],
+                    created_since=str(run["created_at"]),
                 )
-                snapshot_ids.append(saved["id"])
+                if existing_snap_id:
+                    snap_id = existing_snap_id
+                else:
+                    saved = saved_analyses.save(
+                        pid,
+                        title=title,
+                        expected_version=version,
+                        x=rec["x"],
+                        y=rec.get("y"),
+                        kind=rec.get("kind", "auto"),
+                        aggregation=rec.get("aggregation", "mean"),
+                        bins=16,
+                        correlation_method="pearson",
+                        filters=[],
+                    )
+                    snap_id = saved["id"]
+                snapshot_ids.append(snap_id)
                 saved_charts.append({
-                    "id": saved["id"],
+                    "id": snap_id,
                     "title": title,
                     "x": rec["x"],
                     "y": rec.get("y"),
@@ -1003,17 +1051,22 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         narrative_lines.append(
             "All findings are computed deterministically from the local approved snapshot and are descriptive, not causal."
         )
+        rep_title = f"Master Analyst Report — {proj_name} (v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")
         if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
             report = reports.load(str(existing_rep_id))
         else:
-            report = reports.save(
-                pid,
-                title=f"Master Analyst Report — {proj_name} (v{version})"[:180],
-                narrative="\n\n".join(narrative_lines)[:6000],
-                evidence_ids=evidence_ids,
-                report_id=str(existing_rep_id) if existing_rep_id else None,
-            )
+            found_rep_id = _find_existing_report(pid, rep_title, str(run["created_at"]), run_id)
+            if found_rep_id:
+                report = reports.load(found_rep_id)
+            else:
+                report = reports.save(
+                    pid,
+                    title=rep_title,
+                    narrative="\n\n".join(narrative_lines)[:6000],
+                    evidence_ids=evidence_ids,
+                    report_id=str(existing_rep_id) if existing_rep_id else None,
+                )
         rep_id = str(report["id"])
         state["report_id"] = rep_id
         summary = {
@@ -1077,6 +1130,75 @@ def _report_exists(project_id: str, report_id: str) -> bool:
             return row is not None
     except Exception:
         return False
+
+
+def _find_existing_quality_audit(project_id: str, version: int, created_since: str) -> str | None:
+    """Recover an already-committed quality audit written just before a hard kill."""
+    try:
+        with storage.connect() as con:
+            if not _table_exists(con, "report_quality_audits_v1"):
+                return None
+            row = con.execute(
+                "SELECT id FROM report_quality_audits_v1 "
+                "WHERE project_id=? AND dataset_version=? AND captured_at >= ? "
+                "ORDER BY captured_at DESC LIMIT 1",
+                (project_id, int(version), created_since),
+            ).fetchone()
+            return str(row["id"]) if row is not None else None
+    except Exception:
+        return None
+
+
+def _find_existing_explore_snapshot(
+    project_id: str,
+    version: int,
+    title: str,
+    *,
+    x: str,
+    y: str | None,
+    kind: str,
+    aggregation: str,
+    bins: int,
+    correlation_method: str,
+    created_since: str,
+) -> str | None:
+    """Recover an already-committed Explore snapshot written just before a hard kill."""
+    try:
+        cfg = saved_analyses._config(x, y, kind, aggregation, bins, correlation_method, [], None)
+        config_json = json.dumps(cfg, sort_keys=True, allow_nan=False, separators=(",", ":"))
+        with storage.connect() as con:
+            if not _table_exists(con, "explore_snapshots_v1"):
+                return None
+            row = con.execute(
+                "SELECT id FROM explore_snapshots_v1 "
+                "WHERE project_id=? AND dataset_version=? AND title=? AND configuration_json=? "
+                "AND created_at >= ? ORDER BY created_at DESC LIMIT 1",
+                (project_id, int(version), title, config_json, created_since),
+            ).fetchone()
+            return str(row["id"]) if row is not None else None
+    except Exception:
+        return None
+
+
+def _find_existing_report(project_id: str, title: str, created_since: str, run_id: str) -> str | None:
+    """Recover an already-committed report written just before a hard kill."""
+    try:
+        with storage.connect() as con:
+            if not (_table_exists(con, "reports_v1") and _table_exists(con, "report_revisions_v1")):
+                return None
+            row = con.execute(
+                "SELECT r.id FROM reports_v1 r "
+                "JOIN report_revisions_v1 rev ON rev.report_id = r.id "
+                "WHERE r.project_id=? AND rev.title=? AND r.created_at >= ? "
+                "AND NOT EXISTS ("
+                "  SELECT 1 FROM master_runs_v1 mr WHERE mr.report_id = r.id AND mr.id != ?"
+                ") "
+                "ORDER BY r.created_at DESC LIMIT 1",
+                (project_id, title, created_since, run_id),
+            ).fetchone()
+            return str(row["id"]) if row is not None else None
+    except Exception:
+        return None
 
 
 def _is_numeric_column(project_id: str, column: str) -> bool:
@@ -1534,8 +1656,12 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
         if audit_id and _quality_audit_exists(pid, str(audit_id), version):
             audit_id = str(audit_id)
         else:
-            audit = reports.capture_quality(pid, version)
-            audit_id = str(audit["id"])
+            existing_audit = _find_existing_quality_audit(pid, version, str(run["created_at"]))
+            if existing_audit:
+                audit_id = existing_audit
+            else:
+                audit = reports.capture_quality(pid, version)
+                audit_id = str(audit["id"])
             state["quality_audit_id"] = audit_id
             _update_run(run_id, state=state, dataset_version=version)
         project = storage.get_project(pid)
@@ -1560,17 +1686,22 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
                 f"Reliability: {metrics.get('reliability', {}).get('message', 'Review before use.')}"
             ),
         ])[:6000]
+        rep_title = f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")
         if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
             report = reports.load(str(existing_rep_id))
         else:
-            report = reports.save(
-                pid,
-                title=f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180],
-                narrative=narrative,
-                evidence_ids=[audit_id, eid],
-                report_id=str(existing_rep_id) if existing_rep_id else None,
-            )
+            found_rep_id = _find_existing_report(pid, rep_title, str(run["created_at"]), run_id)
+            if found_rep_id:
+                report = reports.load(found_rep_id)
+            else:
+                report = reports.save(
+                    pid,
+                    title=rep_title,
+                    narrative=narrative,
+                    evidence_ids=[audit_id, eid],
+                    report_id=str(existing_rep_id) if existing_rep_id else None,
+                )
         rep_id = str(report["id"])
         state["report_id"] = rep_id
         ledger = {
