@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import {
   cancelMasterRun,
+  explainMasterGate,
   getMasterRun,
   listMasterRuns,
   notifyOperationsChanged,
@@ -29,6 +30,7 @@ import {
 import type {
   MasterGate,
   MasterGateCleaning,
+  MasterGateExplanation,
   MasterGateModelSelection,
   MasterGatePreflight,
   MasterGateTargetSelection,
@@ -72,6 +74,8 @@ export function MasterWorkspace({
   const [splitColumn, setSplitColumn] = useState('');
   const [ackRandomSplit, setAckRandomSplit] = useState(false);
   const [selectedModelKey, setSelectedModelKey] = useState('');
+  const [gateExplanation, setGateExplanation] = useState<MasterGateExplanation | null>(null);
+  const [explainBusy, setExplainBusy] = useState(false);
   const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeRun = runs.find(r => r.id === activeId) ?? runs[0] ?? null;
 
@@ -97,6 +101,11 @@ export function MasterWorkspace({
     setNotice('');
     void loadRuns();
   }, [projectId]);
+
+  // Clear stale explanation whenever run, gate, or dataset version changes (zero auto-fetch).
+  useEffect(() => {
+    setGateExplanation(null);
+  }, [activeRun?.id, activeRun?.pending_gate?.gate_type, activeRun?.dataset_version]);
 
   // Keep gate controls synchronized when a new pause gate appears.
   useEffect(() => {
@@ -230,6 +239,20 @@ export function MasterWorkspace({
       setError(err instanceof Error ? err.message : 'Could not resume run.');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleExplainGate = async () => {
+    if (!activeRun || !activeRun.pending_gate) return;
+    setExplainBusy(true);
+    setError('');
+    try {
+      const res = await explainMasterGate(activeRun.id);
+      setGateExplanation(res);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not explain this gate.');
+    } finally {
+      setExplainBusy(false);
     }
   };
 
@@ -715,7 +738,32 @@ export function MasterWorkspace({
                 </div>
               </div>
 
-              {activeRun.pending_gate && renderGate(activeRun.pending_gate)}
+              {activeRun.pending_gate && (
+                <>
+                  <div className="mw-explain-row">
+                    <button
+                      type="button"
+                      className="btn ghost mw-explain-btn"
+                      disabled={explainBusy || busy}
+                      onClick={() => void handleExplainGate()}
+                    >
+                      <Sparkles size={14} aria-hidden="true" />
+                      {explainBusy ? 'Explaining gate…' : 'Explain this gate'}
+                    </button>
+                    {gateExplanation && (
+                      <div className="mw-gate-explain" role="status">
+                        <p>{gateExplanation.explanation}</p>
+                        <div className="mw-explain-badges">
+                          <span className="mw-tag">Tier {gateExplanation.tier}</span>
+                          {gateExplanation.verified && <span className="mw-tag">Verified</span>}
+                          {gateExplanation.cache_hit && <span className="mw-tag">Cached</span>}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  {renderGate(activeRun.pending_gate)}
+                </>
+              )}
 
               {activeRun.status === 'completed' && activeRun.result && (
                 <section className="mw-result" aria-label="Workflow result">

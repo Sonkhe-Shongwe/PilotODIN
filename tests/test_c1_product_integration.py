@@ -394,7 +394,7 @@ def test_c3_bare_app_refuses_every_route_even_with_legacy_credentials(
     app = main.app if composition == "legacy" else product_composition[0]
     observed = {(method, route.path) for route in app.routes if isinstance(route, APIRoute)
                 for method in route.methods}
-    assert observed == set(ROUTES) and len(observed) == 89
+    assert observed == set(ROUTES) and len(observed) == 91
     _c3_refusal_witnesses(monkeypatch)
     secret = "b"*64
     monkeypatch.setenv("PILOTODIN_DESKTOP_SESSION", secret)
@@ -435,7 +435,7 @@ def test_c3_outer_guard_routewide_negative_and_bounded_preflight_matrix(
     origin_header = (b"origin", origin.encode("ascii"))
 
     async def exercise():
-        assert len(ROUTES) == 89
+        assert len(ROUTES) == 91
         for method, template in sorted(ROUTES):
             path = _c3_path(template)
             cases = (

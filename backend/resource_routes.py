@@ -97,6 +97,8 @@ ROUTES = MappingProxyType({
     ("POST", "/api/master/runs/{run_id}/respond"): RoutePlan("respond_master_gate", "autonomy_handoff", "data"),
     ("POST", "/api/master/runs/{run_id}/resume"): RoutePlan("resume_master_run", "autonomy_handoff", "data"),
     ("POST", "/api/master/runs/{run_id}/cancel"): RoutePlan("cancel_master_run", "control", None),
+    ("POST", "/api/master/runs/{run_id}/explain-gate"): RoutePlan("explain_master_gate", "request", "data"),
+    ("GET", "/api/projects/{project_id}/ai/memory"): RoutePlan("get_ai_memory", "request", "data"),
     ("POST", "/api/projects/{project_id}/investigate"): RoutePlan("investigate_project", "request", "data"),
     ("GET", "/api/projects/{project_id}/quality/missingness"): RoutePlan("quality_missingness", "request", "data"),
     ("POST", "/api/projects/{project_id}/quality/impute"): RoutePlan("quality_impute", "request", "data"),

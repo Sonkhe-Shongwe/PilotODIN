@@ -20,6 +20,7 @@ try:
         ai_cache,
         ai_context,
         ai_context_manager,
+        ai_memory,
         ai_provider,
         ai_verifier,
         analytics,
@@ -31,6 +32,7 @@ except ImportError:
     import ai_cache
     import ai_context
     import ai_context_manager
+    import ai_memory
     import ai_provider
     import ai_verifier
     import analytics
@@ -158,8 +160,9 @@ def reset_for_tests() -> None:
 
 
 def init() -> None:
-    """Initialize additive P7 orchestrator persistence (evidence-keyed AI cache)."""
+    """Initialize additive P7 orchestrator persistence (cache & analytical memory)."""
     ai_cache.init()
+    ai_memory.init()
 
 
 def _effective_route(
@@ -439,6 +442,10 @@ def run_insight(
         deep=bool(deep),
         cloud_intent=bool(cloud_intent),
     )
+    try:
+        mem_digest = ai_memory.compact_for_context(ai_memory.build_digest(project_id, version))
+    except Exception:
+        mem_digest = None
     managed = ai_context_manager.assemble(
         base_context,
         task=task,
@@ -446,6 +453,7 @@ def run_insight(
         target_profile=profile,
         cloud=is_cloud,
         continuation_text=continuation_text,
+        memory_digest=mem_digest,
     )
     cache_context_sha = ai_cache.canonical_sha256({
         "context_sha256": managed.context_sha256,
@@ -727,4 +735,208 @@ def narrate_master_report(
         prompt_version=prompt_version,
         consent_revision=0,
     )
+    return result
+
+
+def _deterministic_gate_explanation(gate: dict[str, Any], mem_digest: dict[str, Any] | None) -> str:
+    gate_type = str(gate.get("gate_type") or "")
+    version = int(gate.get("dataset_version") or 0)
+    parts: list[str] = []
+    if gate_type == "cleaning_approval":
+        safe_count = int((gate.get("safe_fixes") or {}).get("count") or len(gate.get("safe_issues") or []))
+        mat_count = len(gate.get("material_issues") or [])
+        parts.append(
+            f"Policy A1 paused at dataset v{version}: {safe_count} safe fix proposal(s) and "
+            f"{mat_count} material finding(s) await review. No rows change until you approve."
+        )
+    elif gate_type == "target_selection":
+        sug_count = len(gate.get("suggestions") or [])
+        if gate.get("abstained"):
+            parts.append(
+                f"Master Scientist abstained from recommending a target at v{version} "
+                f"({gate.get('abstention_reason') or 'no supported target'}). You may abstain cleanly."
+            )
+        else:
+            parts.append(
+                f"Master Scientist ranked {sug_count} candidate target(s) at v{version}. "
+                "Explicit user selection is required before any model training begins."
+            )
+    elif gate_type == "preflight_plan":
+        target = str(gate.get("target") or "selected target")
+        excl = len(gate.get("auto_excluded") or [])
+        amb = gate.get("split_ambiguity") or {}
+        t_cols = len(amb.get("temporal_columns") or [])
+        g_cols = len(amb.get("group_columns") or [])
+        parts.append(
+            f"Policy A3 paused before CV for target '{target}' at v{version}: {excl} predictor(s) "
+            f"auto-excluded; detected {t_cols} temporal and {g_cols} group split column(s). "
+            "Confirm your split strategy to prevent leakage."
+        )
+    elif gate_type == "model_selection":
+        rec = str(gate.get("recommended_model") or "none")
+        ready = sum(1 for m in (gate.get("models") or []) if m.get("status") == "ready")
+        beats = bool(gate.get("beats_dev_baseline"))
+        parts.append(
+            f"Policy A2 paused after CV at v{version} with {ready} ready model(s). "
+            f"Top CV candidate: '{rec}'. Beats development baseline: {beats}. "
+            "Untouched holdout remains locked until you confirm."
+        )
+    else:
+        parts.append(f"Workflow paused for explicit human approval at v{version} ({gate_type}).")
+
+    if mem_digest:
+        if mem_digest.get("prior_abstentions"):
+            parts.append(
+                f"Memory note: {len(mem_digest['prior_abstentions'])} prior abstention(s) recorded at v{version}."
+            )
+        if mem_digest.get("rejected_cleaning"):
+            parts.append(
+                f"Memory note: {len(mem_digest['rejected_cleaning'])} cleaning proposal(s) already dismissed at v{version}."
+            )
+    return " ".join(parts)
+
+
+def explain_master_gate(
+    run_id: str,
+    *,
+    allow_llm: bool = True,
+    prompt_version: str = PROMPT_VERSION,
+) -> dict[str, Any]:
+    """On-demand, cached, evidence-verified micro-explanation for a paused Master gate."""
+    try:
+        from . import master_workflows
+    except ImportError:
+        import master_workflows
+
+    run = master_workflows.get_run(run_id)
+    if run is None:
+        raise master_workflows.MasterWorkflowError("Master workflow run not found", 404)
+    if run["status"] != "waiting_for_approval" or not run.get("pending_gate"):
+        raise master_workflows.MasterWorkflowError(
+            "Workflow is not paused at an approval gate.", 409
+        )
+    if run.get("is_stale"):
+        raise master_workflows.MasterWorkflowError(
+            "Dataset changed since this workflow started. Start a new run.", 409
+        )
+
+    pid = str(run["project_id"])
+    version = int(run["dataset_version"])
+    gate = dict(run["pending_gate"])
+    gate_type = str(gate.get("gate_type") or "unknown")
+    try:
+        mem_digest = ai_memory.compact_for_context(ai_memory.build_digest(pid, version))
+    except Exception:
+        mem_digest = None
+
+    gate_evidence = {
+        "dataset_version": version,
+        "gate_type": gate_type,
+        "gate": gate,
+        "memory_digest": mem_digest,
+    }
+    ai_context_manager.assert_no_raw_rows(gate_evidence, "gate_explain")
+    gate_sha = ai_cache.canonical_sha256(gate_evidence)
+    cfg = ai_provider._read_config()
+    task_key = f"gate_explain:{gate_type}"
+    model_id = (
+        f"local:bundled:{bundled_inference.MODEL_ALIAS}"
+        if os.environ.get("PILOTODIN_DESKTOP_SESSION")
+        else f"local:ollama:{cfg.get('local_model') or 'qwen3:1.7b'}"
+    )
+    det_text = _deterministic_gate_explanation(gate, mem_digest)
+
+    cached = ai_cache.get(
+        project_id=pid,
+        dataset_version=version,
+        context_sha256=gate_sha,
+        task=task_key,
+        model_id=model_id,
+        prompt_version=prompt_version,
+        consent_revision=0,
+    )
+    if cached is not None and isinstance(cached.get("explanation"), str):
+        return {
+            **cached,
+            "run_id": run_id,
+            "gate_type": gate_type,
+            "dataset_version": version,
+            "cache_hit": True,
+            "evidence_sha256": gate_sha,
+        }
+
+    has_hook = (
+        _LOCAL_NARRATOR is not None
+        or _generate_local_narration is not _default_generate_local_narration
+    )
+    bundled_ready = (
+        bool(os.environ.get("PILOTODIN_DESKTOP_SESSION"))
+        and bundled_inference.status().get("status") == "ready"
+    )
+    ollama_connected = ai_provider._local_health.get("status") == "connected"
+
+    use_llm = False
+    if allow_llm and ai_provider.offline_inference_enabled() and (has_hook or bundled_ready or ollama_connected):
+        admission = (
+            resource_policy.admit_loaded_inference()
+            if bundled_ready
+            else resource_policy.admit_new_work("local_inference")
+        )
+        use_llm = admission.get("decision") == "allow"
+
+    explanation = det_text
+    source = "local_computed_rules"
+    tier = 0
+    rejected = False
+
+    if use_llm:
+        user_json = json.dumps(gate_evidence, ensure_ascii=False, separators=(",", ":"), default=str)[:5000]
+        try:
+            candidate = _generate_local_narration(
+                "Explain this paused PilotODIN approval gate in 2 short plain-English sentences. "
+                "Use ONLY numbers and names from the JSON evidence.",
+                user_json,
+                cfg,
+            )
+            if isinstance(candidate, str) and 15 <= len(candidate.strip()) <= 1200:
+                vr = ai_verifier.verify_response(
+                    candidate.strip(),
+                    gate_evidence,
+                    allowed_numbers={float(version)},
+                )
+                if vr.verified:
+                    _IDLE_UNLOAD.mark_used()
+                    explanation = candidate.strip()
+                    source = "local_llm"
+                    tier = 1
+                else:
+                    rejected = True
+        except Exception:
+            pass
+
+    result = {
+        "run_id": run_id,
+        "gate_type": gate_type,
+        "dataset_version": version,
+        "explanation": explanation,
+        "source": source,
+        "tier": tier,
+        "verified": True,
+        "cache_hit": False,
+        "verification_rejected_llm": rejected,
+        "evidence_sha256": gate_sha,
+    }
+    if not rejected:
+        ai_cache.put(
+            project_id=pid,
+            dataset_version=version,
+            context_sha256=gate_sha,
+            task=task_key,
+            model_id=model_id,
+            payload=result,
+            source=source,
+            verified=True,
+            prompt_version=prompt_version,
+            consent_revision=0,
+        )
     return result

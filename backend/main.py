@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -1777,6 +1777,17 @@ def resume_master_run(run_id: str):
 @app.post('/api/master/runs/{run_id}/cancel')
 def cancel_master_run(run_id: str):
     return _master_call(lambda: master_workflows.cancel_run(run_id))
+
+
+@app.post('/api/master/runs/{run_id}/explain-gate')
+def explain_master_gate(run_id: str):
+    return _master_call(lambda: ai_orchestrator.explain_master_gate(run_id))
+
+
+@app.get('/api/projects/{project_id}/ai/memory')
+def get_ai_memory(project_id: str):
+    project_or_404(project_id)
+    return ai_memory.build_digest(project_id)
 
 
 class InvestigationRequest(BaseModel):

@@ -585,3 +585,23 @@ export function cancelMasterRun(runId: string): Promise<{ status: string; settle
     {},
   );
 }
+
+export type MasterGateExplanation = {
+  run_id: string;
+  gate_type: string;
+  dataset_version: number;
+  explanation: string;
+  source: string;
+  tier: number;
+  verified: boolean;
+  cache_hit: boolean;
+  verification_rejected_llm: boolean;
+  evidence_sha256: string;
+};
+
+export function explainMasterGate(runId: string): Promise<MasterGateExplanation> {
+  return post<MasterGateExplanation>(
+    `/master/runs/${encodeURIComponent(runId)}/explain-gate`,
+    {},
+  );
+}
