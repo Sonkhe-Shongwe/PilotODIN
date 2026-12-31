@@ -1,6 +1,6 @@
 # PilotODIN P6 Closure Register — Master Analyst & Master Scientist (31 December 2026)
 
-Status: **VERIFIED — PENDING OWNER SIGNOFF (`9/10 = 90.0%`)** — Owner-authorized `# Authorize P6 | Master Analyst & Master Scientist` (31 December 2026).
+Status: **CLOSED FOR BOUNDED DEVELOPMENT (`10/10 = 100.0%`)** — Explicit owner **`P6.5` closure signoff** received 31 December 2026 (at verified commit `568f3a4b970f931cbdd0e2ed45ba0ef1cc2ede04`, QA Issue #2 `#issuecomment-8254102507`). All documented regression exceptions and technical debt preserved verbatim.
 
 Prior closed phases preserved: **`P0–P5` closed for bounded development** (`P5` closed 30 December 2026 at `10/10 = 100.0%`, targeted reliability hardening `6/6 = 100.0%` at `e1b1bc7e484034616c70b349f44e0e46b0c1ac62`; `P4` amended official scorecard `19/19 = 100.0%`, pre-amendment `19/20 = 95.0%` at `7e73fa7f`, `R06.1` archived historical exception NOT `PASS`).
 
@@ -8,7 +8,7 @@ Preserved boundaries:
 - Explicit user target selection (`automatic_target_selection: false`) — Target Intelligence ranks/recommends only.
 - Original-data immutability (source file SHA-256 unchanged; all approved cleaning creates versioned working snapshots via `quality_approvals`).
 - Physical 8 GB resource envelope (`Adaptive: 1.25 / 0.65 / 0.50 GiB`, `Low-memory: 2.00 / 0.75 / 0.50 GiB`), one heavy lane (`backend/heavy_lane.py`).
-- `Gate C` unverified, `native-004` held (`8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998`), installer frozen, `%LOCALAPPDATA%\com.pilotodin.studio` untouched, **`P7–P8` held**.
+- `Gate C` unverified, `native-004` held (`8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998`), installer frozen, `%LOCALAPPDATA%\com.pilotodin.studio` untouched, **`P8` held** (`P7` separately authorized sequentially on 31 December 2026).
 
 ---
 
@@ -52,6 +52,6 @@ Preserved boundaries:
 | `P6.3b` | **Master Scientist** backend feature/split governance, bounded CV, holdout & report | `tests/test_p6_3_master_scientist.py`: A3 preflight gate, baseline comparison, A2 model-selection pause, one-time holdout lock (`409` duplicate), reproducible ledger + report | **PASS** | `tests/test_p6_3_master_scientist.py` (3/3 passed in `32.70s`) |
 | `P6.3c` | **Master Scientist** UI + Task Centre + real-HTTP Playwright E2E | `npm run build` + `frontend/tests/p6-master-modes.test.cjs` + `frontend/e2e/p6-master-scientist.mjs` (valid + abstention) | **PASS** | `P6_3C_MASTER_SCIENTIST_PLAYWRIGHT_PASS` (valid supervised + abstention journeys) |
 | `P6.4` | Consolidated regression, final hardening (incl. external `/select` block, genuine `proc.kill()` recovery, exact `e1b1bc7e` baseline reconciliation) + physical 8 GB Windows witness | 17 core P1/P4/P5/P6 pytest suites, full-suite reconciliation vs `e1b1bc7e`, `npm run build`, Node contracts, Playwright E2E, `qa/p6_physical_8gb_witness.py` (`0` survivors, studio profile intact) | **PASS** | `300/300` core Python (`24` subtests; `5/5` in `test_p6_4_hardening_and_safeguards.py` + `4/4` genuine `proc.kill()` in `test_p6_5_subprocess_hard_kill_recovery.py` = `9/9` in `47.55s`); full suite `3,403 passed, 154 failed (142 FAILED + 12 SUBFAILED), 20 errors, 29 skipped, 1,217 subtests passed` (`0` net P6 regressions vs pre-P6 `e1b1bc7e`); `npm run build` `7.01s` (`0` errors); `29/29` core Node (`106` files full Node `709/773`, `0` new P6 regressions); `P5_4`, `P6_2B` (`14s`), `P6_3C` (`22s`) Playwright PASS; physical `7/7` receipt SHA-256 `79feff32732347eaa86294cc6782afbfcbd0ecbb7ad5586e58220079f444a179` |
-| `P6.5` | P6 closure record, approved-in-principle P7 AI blueprint, QA Issue #2 sync & explicit owner signoff | `docs/P6_DEVELOPMENT_CLOSURE_2026-12-31.md` + `docs/PILOTODIN_AI_INTELLIGENCE_ARCHITECTURE_2026-12-31.md` + QA Issue #2 comment + explicit owner signoff | **PENDING_OWNER_SIGNOFF** | All 3 pre-P6.5 review findings resolved & reconciled; P7 AI blueprint approved in principle (`P7` held); awaiting explicit owner P6.5 signoff |
+| `P6.5` | P6 closure record, approved-in-principle P7 AI blueprint, QA Issue #2 sync & explicit owner signoff | `docs/P6_DEVELOPMENT_CLOSURE_2026-12-31.md` + `docs/PILOTODIN_AI_INTELLIGENCE_ARCHITECTURE_2026-12-31.md` + QA Issue #2 comment + explicit owner signoff | **PASS** | Explicit owner `P6.5` closure signoff (31 Dec 2026) at `568f3a4b` (`QA Issue #2 #issuecomment-8254102507`); all documented exceptions & technical debt preserved |
 
-**Progress:** `9/10 = 90.0%` (`P6.0–P6.4` PASS, `+80.0 pp` from `P6.0` / `+90.0 pp` from `0/10` baseline). Next achievable: `10/10 = 100.0%` (`P6.5` upon explicit owner signoff).
+**Progress:** `10/10 = 100.0%` (`P6.0–P6.5` PASS, `+10.0 pp` from `9/10`, `+100.0 pp` from `0/10` baseline). **P6 CLOSED for bounded development.** Next phase: `P7` (separately authorized sequentially, `P7.1–P7.4`).

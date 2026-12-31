@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -56,6 +56,7 @@ async def _lifespan(_app:FastAPI):
     recovered_master=master_workflows.recover_interrupted_runs()
     if recovered_master:
         logging.warning("Marked %s unfinished Master workflow run(s) interrupted after backend restart",recovered_master)
+    ai_orchestrator.init()
     yield
 
 app = FastAPI(title="PilotODIN", version="0.8.0",description="Local-first intelligent analytics workspace",lifespan=_lifespan)
@@ -1419,53 +1420,45 @@ def ai_insight(project_id:str,body:AIInsightRequest,request:Request):
         if body.context == 'assistant' and body.selected_provider == 'local':
             df,version=quality.current_data(project_id)
             _require_local_insight_version(project_id, body, version)
-            previous = (verified_answers.FollowUp(**body.local_follow_up.model_dump())
-                        if body.local_follow_up and not body.continuation_text else None)
-            verified = verified_answers.answer(df, version, project_id, question, previous)
+            result = ai_orchestrator.run_insight(
+                project_id=project_id,
+                task=body.context,
+                question=question,
+                working_data=(df, version, []),
+                selected_provider='local',
+                continuation_text=body.continuation_text,
+                local_follow_up=body.local_follow_up.model_dump() if body.local_follow_up else None,
+                still_current=lambda:_insight_context_current(project_id,version),
+            )
             _require_local_insight_version(project_id, body, version)
-            return {**ai_provider.local_rules_result(verified['answer'], reason='Verified local analytics selected'),
-                    **verified, 'dataset_version':version, 'privacy':'summary_only_no_rows',
-                    'scope':body.context, 'investigation':None, 'investigation_steps':[],
-                    'limitations':'Facts describe the current working dataset or saved experiment evidence.'}
+            return result
         _require_reviewed_cloud_version(project_id, body)
         working_data = quality.current_data_with_findings(project_id)
         df, version, _ = working_data
         _require_reviewed_cloud_version(project_id, body, version)
         _require_local_insight_version(project_id, body, version)
-        context=ai_context.build(project_id,body.context,question,body.target,body.experiment_id,body.prediction,
-                                 working_data=working_data)
-        local=analytics.answer(df,version,question[:350])['answer'] if body.context=='assistant' else ai_context.local_advice(context,body.context)
-        plan=None if body.continuation_text else analytics.plan_investigation(df,version,question,body.context)
-        if plan:
-            context['verified_investigation']=plan['safe_context']
-            # This report is computed locally. Do not claim that a pattern proves MNAR.
-            local=(f"Inspected {plan['local_report']['missing_rows']} missing values in {plan['column']}. "
-                   f"Compared the available numeric and categorical groups; see the verified investigation below. "
-                   "No treatment has been applied. Observed associations do not prove the missingness mechanism.")
-        result=ai_provider.respond(context,body.context,question,local,body.deep,body.selected_provider,body.continuation_text,
-                                   cloud_intent=body.cloud_intent,
-                                   still_current=lambda:_insight_context_current(project_id,version),
-                                   expected_revision=consent_revision)
-        if body.context == 'assistant' and result.get('fallback') and plan is None and not body.continuation_text:
-            verified = verified_answers.answer(df, version, project_id, question)
-            if verified['analysis'] is not None:
-                result = {**result, 'answer': verified['answer'], 'facts': verified['facts'],
-                          'analysis': verified['analysis']}
-        if body.context == 'assistant' and body.selected_provider == 'ollama':
-            resource_policy.record_r03_event(
-                'insight_result', source=result.get('source'), provider=result.get('provider'),
-                fallback=result.get('fallback'), local_status=result.get('local_status'),
-            )
+        result = ai_orchestrator.run_insight(
+            project_id=project_id,
+            task=body.context,
+            question=question,
+            working_data=working_data,
+            target=body.target,
+            experiment_id=body.experiment_id,
+            prediction=body.prediction,
+            deep=body.deep,
+            selected_provider=body.selected_provider,
+            continuation_text=body.continuation_text,
+            cloud_intent=body.cloud_intent,
+            consent_revision=consent_revision,
+            still_current=lambda:_insight_context_current(project_id,version),
+        )
         if result.get('source')=='cloud_llm' and (
                 not _insight_context_current(project_id,version)
                 or not ai_provider.cloud_consent_current(consent_revision)):
             raise HTTPException(status_code=409,detail='Insight became stale; request a new result')
         _require_local_insight_version(project_id, body, version)
-        return {**result,'dataset_version':version,'privacy':'summary_only_no_rows',
-                'scope':body.context,'investigation':plan['local_report'] if plan else None,
-                'investigation_steps':plan['steps'] if plan else [],
-                'limitations':'AI suggestions are advisory; verified local engines perform calculations and modifications.'}
-    except (ValueError,quality.QualityError) as e:
+        return result
+    except (ValueError,quality.QualityError,ai_context_manager.ContextBudgetExceeded,ai_context_manager.RawRowLeakError) as e:
         raise HTTPException(status_code=422,detail=str(e)) from e
 
 
