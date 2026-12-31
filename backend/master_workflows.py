@@ -29,6 +29,7 @@ import pandas as pd
 
 try:
     from . import (
+        ai_orchestrator,
         analytics,
         engine,
         heavy_lane,
@@ -45,6 +46,7 @@ try:
         target_timing_review,
     )
 except ImportError:
+    import ai_orchestrator
     import analytics
     import engine
     import heavy_lane
@@ -1051,6 +1053,24 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         narrative_lines.append(
             "All findings are computed deterministically from the local approved snapshot and are descriptive, not causal."
         )
+        deterministic_narrative = "\n\n".join(narrative_lines)[:6000]
+        narration_evidence = {
+            "dataset_version": version,
+            "profile_summary": prof,
+            "cleaning_applied_count": len(applied),
+            "saved_charts": [
+                {"title": c["title"], "x": c["x"], "y": c.get("y"), "kind": c.get("kind")}
+                for c in state.get("saved_charts", [])
+            ],
+            "missingness_summary": state.get("missingness_summary"),
+        }
+        narr = ai_orchestrator.narrate_master_report(
+            project_id=pid,
+            mode="master_analyst",
+            dataset_version=version,
+            evidence_bundle=narration_evidence,
+            deterministic_narrative=deterministic_narrative,
+        )
         rep_title = f"Master Analyst Report — {proj_name} (v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")
         if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
@@ -1063,7 +1083,7 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
                 report = reports.save(
                     pid,
                     title=rep_title,
-                    narrative="\n\n".join(narrative_lines)[:6000],
+                    narrative=str(narr["narrative"])[:6000],
                     evidence_ids=evidence_ids,
                     report_id=str(existing_rep_id) if existing_rep_id else None,
                 )
@@ -1080,6 +1100,18 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
             "saved_charts": state.get("saved_charts", []),
             "missingness_summary": state.get("missingness_summary"),
             "profile_summary": prof,
+            "narration": {
+                k: narr[k]
+                for k in (
+                    "source",
+                    "tier",
+                    "verified",
+                    "cache_hit",
+                    "verification_rejected_llm",
+                    "fallback_reason",
+                    "evidence_sha256",
+                )
+            },
         }
         _record_step_once(
             run_id,
@@ -1686,6 +1718,29 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
                 f"Reliability: {metrics.get('reliability', {}).get('message', 'Review before use.')}"
             ),
         ])[:6000]
+        narration_evidence = {
+            "dataset_version": version,
+            "seed": engine.SEED,
+            "target": plan["target"],
+            "task": plan["task"],
+            "split_strategy": plan["split_strategy"],
+            "split_column": plan.get("split_column"),
+            "selected_model": model_key,
+            "primary_metric_key": primary_key,
+            "primary_metric_value": metrics.get(primary_key),
+            "baseline_cv": metrics.get("baseline_cv"),
+            "baseline_test_metric": metrics.get("baseline_test_metric"),
+            "beats_heldout_baseline": metrics.get("beats_heldout_baseline"),
+            "auto_excluded_count": len(plan.get("auto_excluded", [])),
+            "reliability_level": (metrics.get("reliability") or {}).get("level"),
+        }
+        narr = ai_orchestrator.narrate_master_report(
+            project_id=pid,
+            mode="master_scientist",
+            dataset_version=version,
+            evidence_bundle=narration_evidence,
+            deterministic_narrative=narrative,
+        )
         rep_title = f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")
         if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
@@ -1698,7 +1753,7 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
                 report = reports.save(
                     pid,
                     title=rep_title,
-                    narrative=narrative,
+                    narrative=str(narr["narrative"])[:6000],
                     evidence_ids=[audit_id, eid],
                     report_id=str(existing_rep_id) if existing_rep_id else None,
                 )
@@ -1735,6 +1790,18 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
             "report_sha256": report["content_sha256"],
             "selected_model": model_key,
             "ledger": ledger,
+            "narration": {
+                k: narr[k]
+                for k in (
+                    "source",
+                    "tier",
+                    "verified",
+                    "cache_hit",
+                    "verification_rejected_llm",
+                    "fallback_reason",
+                    "evidence_sha256",
+                )
+            },
         }
         _record_step_once(
             run_id,
