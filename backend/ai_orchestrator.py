@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import urllib.request
@@ -22,6 +23,7 @@ try:
         ai_context_manager,
         ai_memory,
         ai_provider,
+        ai_tools,
         ai_verifier,
         analytics,
         bundled_inference,
@@ -34,6 +36,7 @@ except ImportError:
     import ai_context_manager
     import ai_memory
     import ai_provider
+    import ai_tools
     import ai_verifier
     import analytics
     import bundled_inference
@@ -233,6 +236,221 @@ def _default_generate_local_narration(
 _generate_local_narration = _default_generate_local_narration
 
 
+_CORRELATION_RE = re.compile(r"\bcorrelat(?:e|ion|ions)\b", re.I)
+_RECOMMENDED_CHARTS_RE = re.compile(r"\b(?:recommend(?:ed)?|suggest(?:ed)?)\s+charts?\b", re.I)
+_TIMING_REVIEW_RE = re.compile(
+    r"\b(?:prediction\s+timing|timing\s+review|leakage\s+review)\s+(?:for|of|on)\s+([`\"']?)([A-Za-z0-9_.-]+)\1\b",
+    re.I,
+)
+_GROUPED_RATE_RE = re.compile(
+    r"\bgrouped\s+rate\s+(?:of|for)\s+([`\"']?)([A-Za-z0-9_.-]+)\1\s*=\s*([`\"']?)([^\s,;`\"']+)\3\s+by\s+([`\"']?)([A-Za-z0-9_.-]+)\5\b",
+    re.I,
+)
+_SENTINEL_REVIEW_RE = re.compile(
+    r"\bsentinel\s+review\s+(?:for|of)\s+([`\"']?)([^\s,;`\"']+)\1\s+in\s+([`\"']?)([A-Za-z0-9_.-]+)\3\s+with\s+([`\"']?)([A-Za-z0-9_.-]+)\5\s*=\s*([`\"']?)([^\s,;`\"']+)\7\b",
+    re.I,
+)
+
+
+def _resolve_col_ci(df: Any, raw_name: str) -> str | None:
+    if raw_name in df.columns:
+        return str(raw_name)
+    low = raw_name.strip().lower()
+    for col in df.columns:
+        if str(col).lower() == low:
+            return str(col)
+    return None
+
+
+def _coerce_token(raw_tok: str) -> str | int | float:
+    t = raw_tok.strip()
+    if re.fullmatch(r"[-+]?\d+", t):
+        return int(t)
+    if re.fullmatch(r"[-+]?\d+\.\d+", t):
+        return float(t)
+    return t
+
+
+def _match_governed_tool_question(
+    project_id: str,
+    df: Any,
+    version: int,
+    question: str,
+) -> tuple[dict[str, Any], str] | None:
+    """Deterministically route natural Ask ODIN questions to the 5 expanded read-only tools."""
+    q = (question or "").strip()
+    if not q:
+        return None
+    ql = q.lower()
+
+    tool_name: str | None = None
+    params: dict[str, Any] = {}
+
+    m_sent = _SENTINEL_REVIEW_RE.search(q)
+    if m_sent:
+        tok_raw, measure_raw, group_raw, label_raw = m_sent.group(2), m_sent.group(4), m_sent.group(6), m_sent.group(8)
+        m_col = _resolve_col_ci(df, measure_raw)
+        g_col = _resolve_col_ci(df, group_raw)
+        if m_col and g_col and m_col != g_col:
+            tool_name = "sentinel_review"
+            params = {
+                "measure": m_col,
+                "group_by": g_col,
+                "token": _coerce_token(tok_raw),
+                "label": label_raw,
+            }
+
+    if tool_name is None:
+        m_grp = _GROUPED_RATE_RE.search(q)
+        if m_grp:
+            measure_raw, label_raw, group_raw = m_grp.group(2), m_grp.group(4), m_grp.group(6)
+            m_col = _resolve_col_ci(df, measure_raw)
+            g_col = _resolve_col_ci(df, group_raw)
+            if m_col and g_col and m_col != g_col:
+                denom = "labelled" if "labelled" in ql or "labeled" in ql else "all_rows"
+                tool_name = "grouped_rate"
+                params = {
+                    "measure": m_col,
+                    "group_by": g_col,
+                    "label": label_raw,
+                    "denominator": denom,
+                }
+
+    if tool_name is None:
+        m_time = _TIMING_REVIEW_RE.search(q)
+        if m_time:
+            t_col = _resolve_col_ci(df, m_time.group(2))
+            if t_col:
+                tool_name = "prediction_timing_review"
+                params = {"target": t_col}
+
+    if tool_name is None and _RECOMMENDED_CHARTS_RE.search(q):
+        tool_name = "recommended_charts"
+        params = {"limit": 4}
+
+    if tool_name is None and _CORRELATION_RE.search(q):
+        method = "spearman" if "spearman" in ql else "pearson"
+        tool_name = "correlation"
+        params = {"method": method}
+
+    if tool_name is None:
+        return None
+
+    try:
+        out = ai_tools.execute_tool(
+            project_id, tool_name, params, expected_version=version
+        )
+    except Exception:
+        return None
+
+    res = out.get("result") or {}
+    if tool_name == "correlation":
+        pairs = res.get("pairs") or []
+        method = str(out["params"].get("method") or "pearson")
+        top_desc = "; ".join(
+            f"{p.get('x')} vs {p.get('y')}: {p.get('r')}"
+            for p in pairs[:3]
+            if isinstance(p, dict)
+        )
+        answer = (
+            f"Computed {method} correlation matrix on dataset v{version} "
+            f"({len(res.get('columns') or [])} numeric column(s))"
+            + (f". Strongest pairs: {top_desc}." if top_desc else ".")
+        )
+    elif tool_name == "recommended_charts":
+        recs = res.get("recommendations") or []
+        titles = "; ".join(
+            str(r.get("title") or f"{r.get('x')} vs {r.get('y')}")
+            for r in recs[:4]
+            if isinstance(r, dict)
+        )
+        answer = (
+            f"Found {len(recs)} recommended exploratory chart(s) on dataset v{version}"
+            + (f": {titles}." if titles else ".")
+        )
+    elif tool_name == "prediction_timing_review":
+        target = out["params"]["target"]
+        risk = res.get("overall_risk") or res.get("status") or "reviewed"
+        suspects = len(res.get("flagged_columns") or res.get("potential_leakage") or [])
+        answer = (
+            f"Advisory prediction-timing review for '{target}' on dataset v{version}: "
+            f"status {risk}, {suspects} column(s) flagged for review. No columns were modified."
+        )
+    elif tool_name == "grouped_rate":
+        groups = res.get("groups") or []
+        answer = (
+            f"Computed grouped rate of {out['params']['measure']} = {out['params']['label']} "
+            f"by {out['params']['group_by']} ({out['params']['denominator']}) on dataset v{version} "
+            f"across {len(groups)} group(s). No data was modified."
+        )
+    else:  # sentinel_review
+        answer = (
+            f"Completed hypothesis-only sentinel review for token '{out['params']['token']}' "
+            f"in {out['params']['measure']} against {out['params']['group_by']} = {out['params']['label']} "
+            f"on dataset v{version}. No values were recoded or removed."
+        )
+
+    return out, answer
+
+
+def _tier0_tool_response(
+    *,
+    project_id: str,
+    task: str,
+    question: str,
+    version: int,
+    tool_out: dict[str, Any],
+    answer_text: str,
+    can_cache: bool,
+    ctx_sha: str,
+    prompt_version: str,
+    still_current: Callable[[], bool],
+    reason: str,
+    fallback: bool = False,
+) -> dict[str, Any]:
+    tool_receipt = {
+        "tool": tool_out["tool"],
+        "params": tool_out["params"],
+        "dataset_version": int(tool_out["dataset_version"]),
+        "result_sha256": tool_out["result_sha256"],
+        "read_only": True,
+    }
+    response_obj = {
+        **ai_provider.local_rules_result(answer_text, reason=reason),
+        "fallback": fallback,
+        "dataset_version": version,
+        "privacy": "summary_only_no_rows",
+        "scope": task,
+        "investigation": None,
+        "investigation_steps": [],
+        "tool_execution": tool_receipt,
+        "limitations": "Read-only governed tool output describes the current working dataset; no data was modified.",
+        "tier": 0,
+        "verified": True,
+        "verification_rejected_llm": False,
+        "cache_hit": False,
+        "context_sha256": ctx_sha,
+        "prompt_version": prompt_version,
+        "estimated_tokens": ai_context_manager.estimate_tokens(question),
+        "context_compacted": False,
+        "omitted_context_items": {},
+    }
+    if can_cache and still_current():
+        ai_cache.put(
+            project_id=project_id,
+            dataset_version=version,
+            context_sha256=ctx_sha,
+            task=task,
+            model_id=f"tier0:tool:{tool_out['tool']}",
+            payload=response_obj,
+            source=str(response_obj.get("source") or "local_computed_rules"),
+            verified=True,
+            prompt_version=prompt_version,
+            consent_revision=0,
+        )
+    return response_obj
+
+
 def _tier0_verified_response(
     *,
     project_id: str,
@@ -344,6 +562,53 @@ def run_insight(
                     "omitted_context_items": {},
                 }
         verified = verified_answers.answer(df, version, project_id, question, previous)
+        if verified.get("analysis") is None and previous is None and not continuation_text:
+            tool_match = _match_governed_tool_question(project_id, df, version, question)
+            if tool_match is not None:
+                tool_out, tool_answer = tool_match
+                tool_ctx_sha = ai_cache.canonical_sha256({
+                    "task": task,
+                    "question": question,
+                    "dataset_version": int(version),
+                    "mode": f"governed_tool:{tool_out['tool']}",
+                    "params": tool_out["params"],
+                })
+                if use_cache:
+                    cached = ai_cache.get(
+                        project_id=project_id,
+                        dataset_version=version,
+                        context_sha256=tool_ctx_sha,
+                        task=task,
+                        model_id=f"tier0:tool:{tool_out['tool']}",
+                        prompt_version=prompt_version,
+                        consent_revision=0,
+                    )
+                    if cached is not None:
+                        return {
+                            **cached,
+                            "tier": 0,
+                            "verified": True,
+                            "verification_rejected_llm": False,
+                            "context_sha256": tool_ctx_sha,
+                            "prompt_version": prompt_version,
+                            "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                            "context_compacted": False,
+                            "omitted_context_items": {},
+                        }
+                return _tier0_tool_response(
+                    project_id=project_id,
+                    task=task,
+                    question=question,
+                    version=version,
+                    tool_out=tool_out,
+                    answer_text=tool_answer,
+                    can_cache=bool(use_cache),
+                    ctx_sha=tool_ctx_sha,
+                    prompt_version=prompt_version,
+                    still_current=still_current,
+                    reason=f"Governed read-only tool '{tool_out['tool']}' executed at Tier 0 (0 LLM calls)",
+                    fallback=False,
+                )
         return _tier0_verified_response(
             project_id=project_id,
             task=task,
@@ -406,6 +671,53 @@ def run_insight(
                 reason="Exact calculation routed to Tier 0 deterministic engine (0 LLM calls)",
                 fallback=False,
             )
+        if previous is None:
+            tool_match = _match_governed_tool_question(project_id, df, version, question)
+            if tool_match is not None:
+                tool_out, tool_answer = tool_match
+                tool_ctx_sha = ai_cache.canonical_sha256({
+                    "task": task,
+                    "question": question,
+                    "dataset_version": int(version),
+                    "mode": f"governed_tool:{tool_out['tool']}",
+                    "params": tool_out["params"],
+                })
+                if use_cache:
+                    cached = ai_cache.get(
+                        project_id=project_id,
+                        dataset_version=version,
+                        context_sha256=tool_ctx_sha,
+                        task=task,
+                        model_id=f"tier0:tool:{tool_out['tool']}",
+                        prompt_version=prompt_version,
+                        consent_revision=0,
+                    )
+                    if cached is not None:
+                        return {
+                            **cached,
+                            "tier": 0,
+                            "verified": True,
+                            "verification_rejected_llm": False,
+                            "context_sha256": tool_ctx_sha,
+                            "prompt_version": prompt_version,
+                            "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                            "context_compacted": False,
+                            "omitted_context_items": {},
+                        }
+                return _tier0_tool_response(
+                    project_id=project_id,
+                    task=task,
+                    question=question,
+                    version=version,
+                    tool_out=tool_out,
+                    answer_text=tool_answer,
+                    can_cache=bool(use_cache),
+                    ctx_sha=tool_ctx_sha,
+                    prompt_version=prompt_version,
+                    still_current=still_current,
+                    reason=f"Governed read-only tool '{tool_out['tool']}' executed at Tier 0 (0 LLM calls)",
+                    fallback=False,
+                )
 
     base_context = ai_context.build(
         project_id,
@@ -521,8 +833,11 @@ def run_insight(
             verification_info = {
                 "verified": True,
                 "checked_numbers": vr.checked_numbers,
+                "checked_bindings": vr.checked_bindings,
                 "unsupported_numbers": [],
                 "unsupported_entities": [],
+                "mismatched_bindings": [],
+                "contradictions": [],
             }
         else:
             verification_rejected = True
@@ -530,8 +845,11 @@ def run_insight(
             verification_info = {
                 "verified": False,
                 "checked_numbers": vr.checked_numbers,
+                "checked_bindings": vr.checked_bindings,
                 "unsupported_numbers": vr.unsupported_numbers,
                 "unsupported_entities": vr.unsupported_entities,
+                "mismatched_bindings": vr.mismatched_bindings,
+                "contradictions": vr.contradictions,
                 "reason": vr.reason,
             }
             result = {

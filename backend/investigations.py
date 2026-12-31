@@ -9,11 +9,11 @@ import json
 import re
 import pandas as pd
 try:
-    from . import analytics, quality, storage, project_lifecycle
+    from . import ai_tools, analytics, quality, storage, project_lifecycle
 except ImportError:
-    import analytics, quality, storage, project_lifecycle
+    import ai_tools, analytics, quality, storage, project_lifecycle
 
-ALLOWED = frozenset({'overview', 'compare', 'missingness', 'distribution'})
+ALLOWED = frozenset(ai_tools.ALLOWED_TOOLS.keys())
 
 
 def init():
@@ -55,6 +55,34 @@ def _receipt_params(operation: str, params: dict) -> dict:
         return {'x':params.get('x'),'y':params.get('y'),'aggregation':'median'}
     if operation in ('missingness','distribution'):
         return {'column':params.get('column')}
+    if operation == 'correlation':
+        return {'method': str(params.get('method') or 'pearson').lower()}
+    if operation == 'grouped_rate':
+        return {
+            'measure': params.get('measure'),
+            'group_by': params.get('group_by'),
+            'label': params.get('label'),
+            'denominator': str(params.get('denominator') or 'all_rows'),
+        }
+    if operation == 'sentinel_review':
+        return {
+            'measure': params.get('measure'),
+            'group_by': params.get('group_by'),
+            'token': params.get('token'),
+            'label': params.get('label'),
+        }
+    if operation == 'prediction_timing_review':
+        moment = params.get('prediction_moment')
+        source = params.get('label_source')
+        ctx = None
+        if moment is not None or source is not None:
+            ctx = {
+                'prediction_moment': str(moment or '')[:200],
+                'label_source': str(source or '')[:200],
+            }
+        return {'target': params.get('target'), 'context': ctx}
+    if operation == 'recommended_charts':
+        return {'limit': params.get('limit', 4)}
     return {}
 
 
@@ -110,8 +138,11 @@ def load(ident: str):
 
 def run(ident: str, operation: str, params: dict, expected_version: int, *, execution_key: str | None = None):
     """One synchronous, bounded, verified tool execution per user gesture."""
-    if operation not in ALLOWED:
-        raise ValueError('Unsupported read-only investigation tool')
+    name = ai_tools._check_tool_name(operation)
+    if not isinstance(params, dict):
+        raise ai_tools.GovernedToolError('Tool parameters must be an object', status=422)
+    ai_tools._scan_strings_for_injection(params)
+    operation = name
     if execution_key is not None:
         if not isinstance(execution_key,str) or not re.fullmatch(r'[a-f0-9]{32}:[0-7]',execution_key):
             raise ValueError('Invalid execution receipt')
@@ -156,12 +187,20 @@ def run(ident: str, operation: str, params: dict, expected_version: int, *, exec
             raise ValueError('Select an existing column')
         result = analytics.missingness_diagnostics(df, current, column)
         args = {'column': column}
-    else:
+    elif operation == 'distribution':
         column = params.get('column')
         if not isinstance(column, str) or column not in df:
             raise ValueError('Select an existing column')
         result = analytics.investigate(df, current, 'numeric_distribution', column)
         args = {'column': column}
+    else:
+        tool_out = ai_tools.execute_tool(project_id, operation, params, expected_version=expected_version)
+        raw_result = tool_out['result']
+        if isinstance(raw_result, dict):
+            result = {**raw_result, 'result_sha256': tool_out['result_sha256']}
+        else:
+            result = {'value': raw_result, 'result_sha256': tool_out['result_sha256']}
+        args = tool_out['params']
     eid, now = storage.uid(), storage.now()
     payload = json.dumps(result, allow_nan=False)
     with storage.connect() as con:

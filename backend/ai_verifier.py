@@ -1,25 +1,154 @@
-"""P7.2 deterministic post-generation numeric and entity evidence verifier.
+"""P7.2/P7.5 deterministic post-generation claim-binding evidence verifier.
 
-Extracts numeric claims and quoted/backticked entity references from LLM-generated
-text and checks every claim against the supplied aggregate evidence bundle. Any
-unsupported number or unknown entity causes fail-closed rejection so the caller
-falls back to verified deterministic output.
+Validates LLM-generated text against the supplied aggregate evidence bundle:
+- Fail-closed when evidence is empty or insufficient for numeric claims.
+- Exact dataset version binding (v<N> / version <N>).
+- Strict sign preservation (never accepts abs(x) or -x).
+- Separate percentage pool vs non-percentage numeric pool.
+- Per-metric and per-column/entity clause bindings (catches swapped metrics,
+  swapped columns, wrong mean/median/rows/columns/missingness/model metrics).
+- Reversed qualitative conclusion detection (baseline beats/misses, missingness
+  present/absent, duplicates present/absent, mean vs median direction).
+- Unsupported qualitative overclaim detection (causal, error-free/guarantee,
+  auto-mutation claims), exempting proper negated disclaimers.
 """
 from __future__ import annotations
 
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9_])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
 )
 _LIST_PREFIX_RE = re.compile(r"^\s*\d{1,2}[.)]\s+", re.M)
+_VERSION_EXTRACT_RE = re.compile(
+    r"\b(?:working\s+)?(?:version\s+|v)(\d+)\b", re.I
+)
 _VERSION_TAG_RE = re.compile(r"\b(?:working\s+)?(?:version\s+\d+|v\d+)\b", re.I)
 _MODEL_TAG_RE = re.compile(r"\bqwen3(?::\d+(?:\.\d+)?b)?\b|\bpilotodin-qwen3-1\.7b\b", re.I)
 _QUOTED_ENTITY_RE = re.compile(r'"([^"\r\n]{2,80})"')
 _BACKTICK_ENTITY_RE = re.compile(r"`([^`\r\n]{2,80})`")
+_CLAUSE_SPLIT_RE = re.compile(r"(?:\.(?!\d)|[;!?\n])+")
+
+_NEGATION_RE = re.compile(
+    r"\b(?:not|no|never|neither|nor|none|nothing|without|cannot|can't|couldn't|"
+    r"doesn't|don't|didn't|won't|wouldn't|shouldn't|isn't|aren't|wasn't|weren't|"
+    r"failed\s+to|fails\s+to|unable\s+to|lack(?:s|ed)?|absence\s+of|hard\s+to\s+prove)\b",
+    re.I,
+)
+
+# Metric binding patterns (before and after number)
+_METRIC_ALIASES: dict[str, tuple[str, ...]] = {
+    "row_count": ("row_count", "rows", "row", "n_rows", "total_rows", "records", "record"),
+    "column_count": ("column_count", "columns", "column", "cols", "col", "n_columns", "total_columns"),
+    "missing_cells": ("missing_cells", "missing_count", "missing_total", "total_missing", "missing_values", "missing_value", "missing_rows", "missing"),
+    "duplicate_rows": ("duplicate_rows", "exact_duplicates", "duplicates", "duplicate", "dups"),
+    "unique_count": ("unique_count", "unique_values", "unique", "distinct_values", "distinct"),
+    "mean": ("mean", "average", "avg"),
+    "median": ("median",),
+    "min": ("min", "minimum"),
+    "max": ("max", "maximum"),
+    "std": ("std", "stddev", "std_dev", "standard_deviation"),
+    "f1_macro": ("f1_macro", "macro_f1", "macro f1", "f1"),
+    "accuracy": ("accuracy", "acc"),
+    "roc_auc": ("roc_auc", "auc"),
+    "mae": ("mae",),
+    "rmse": ("rmse",),
+    "r2": ("r2", "r_squared"),
+    "baseline": ("baseline_score", "dev_baseline", "heldout_baseline", "baseline"),
+    "cv": ("cv_score", "cv_mean", "cv"),
+}
+
+_LABEL_TO_CANONICAL: dict[str, str] = {}
+for _canon, _names in _METRIC_ALIASES.items():
+    for _n in _names:
+        _LABEL_TO_CANONICAL[_n] = _canon
+        _LABEL_TO_CANONICAL[_n.replace("_", " ")] = _canon
+
+_PCT_KEY_TOKENS = ("pct", "percent", "percentage")
+
+# Ordered longest-first so "missing cells" matches before "missing", etc.
+_ALT_METRICS = "|".join(
+    re.escape(k) for k in sorted(_LABEL_TO_CANONICAL.keys(), key=len, reverse=True)
+)
+_NUM_GROUP = r"([-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?)"
+
+_LABEL_THEN_NUM_RE = re.compile(
+    rf"(?<![A-Za-z0-9_])({_ALT_METRICS})(?![A-Za-z0-9_])"
+    r"(?:\s+(?:for|of|in|on)\s+[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?"
+    r"|\s+(?!is\b|was\b|are\b|were\b|of\b|at\b|equals?\b|reached\b|scored\b|hit\b|stands\b)[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?)?"
+    r"\s*(?:is|was|are|were|of|=|:|at|equals?|reached|scored|hit|stands\s+at)\s*"
+    rf"{_NUM_GROUP}",
+    re.I,
+)
+_NUM_THEN_LABEL_RE = re.compile(
+    rf"(?<![A-Za-z0-9_]){_NUM_GROUP}\s+"
+    r"(?:exact\s+|total\s+|missing\s+)?("
+    r"rows?|records?|columns?|cols?|missing\s+cells?|missing\s+values?|"
+    r"missing\s+rows?|exact\s+duplicates?|duplicate\s+rows?|duplicates?|"
+    r"unique\s+values?|distinct\s+values?|macro\s+f1|f1_macro|roc_auc|"
+    r"accuracy|mae|rmse|r2"
+    r")(?![A-Za-z0-9_])",
+    re.I,
+)
+_NUM_PCT_METRIC_RE = re.compile(
+    rf"(?<![A-Za-z0-9_])([-+]?(?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?%)\s+"
+    r"(macro\s+f1|f1_macro|f1|accuracy|roc_auc|auc|missing(?:\s+cells|\s+values)?)\b",
+    re.I,
+)
+
+# Qualitative contradiction & overclaim patterns
+_BASELINE_BEAT_RE = re.compile(
+    r"\b(?:beats?|outperforms?|exceeds?|better\s+than|surpasses?)\s+"
+    r"(?:the\s+)?(?:held[\s-]?out\s+|dev(?:elopment)?\s+|dummy\s+|trivial\s+)?baseline\b",
+    re.I,
+)
+_BASELINE_NOT_BEAT_RE = re.compile(
+    r"\b(?:does\s+not|doesn't|did\s+not|didn't|failed\s+to|fails\s+to|cannot|can't|never)\s+"
+    r"(?:beat|outperform|exceed|surpass)\s+"
+    r"(?:the\s+)?(?:held[\s-]?out\s+|dev(?:elopment)?\s+|dummy\s+|trivial\s+)?baseline\b",
+    re.I,
+)
+_NO_MISSING_RE = re.compile(
+    r"\b(?:no|zero|without|0)\s+missing\s+(?:values?|cells?|data|entries|rows?)\b|"
+    r"\bmissing[\s-]free\b|"
+    r"\bcomplete\s+with\s+no\s+missing\b",
+    re.I,
+)
+_NO_DUPLICATES_RE = re.compile(
+    r"\b(?:no|zero|without|0)\s+(?:exact\s+)?duplicates?(?:\s+rows?)?\b|"
+    r"\bduplicate[\s-]free\b",
+    re.I,
+)
+_MEAN_LT_MEDIAN_RE = re.compile(
+    r"\bmean\s+(?:is\s+|was\s+)?(?:below|lower\s+than|less\s+than|smaller\s+than)\s+(?:the\s+)?median\b|"
+    r"\bmedian\s+(?:is\s+|was\s+)?(?:above|higher\s+than|greater\s+than|larger\s+than)\s+(?:the\s+)?mean\b",
+    re.I,
+)
+_MEAN_GT_MEDIAN_RE = re.compile(
+    r"\bmean\s+(?:is\s+|was\s+)?(?:above|higher\s+than|greater\s+than|larger\s+than)\s+(?:the\s+)?median\b|"
+    r"\bmedian\s+(?:is\s+|was\s+)?(?:below|lower\s+than|less\s+than|smaller\s+than)\s+(?:the\s+)?mean\b",
+    re.I,
+)
+
+_CAUSAL_OVERCLAIM_RE = re.compile(
+    r"\b(?:causes?|caused\s+by|directly\s+drives?|proves?\s+that|proved\s+that|"
+    r"determines?\s+causally|is\s+the\s+cause\s+of|definitively\s+proves?)\b",
+    re.I,
+)
+_GUARANTEE_OVERCLAIM_RE = re.compile(
+    r"\b(?:100%\s+accurate|error[\s-]free|zero\s+errors?|guaranteed\s+(?:accuracy|results?|performance|to\s+)|"
+    r"perfect(?:ly)?\s+(?:accurate|predicts?|model|fit|results?)|infallible|always\s+correct)\b",
+    re.I,
+)
+_AUTO_MUTATION_OVERCLAIM_RE = re.compile(
+    r"\b(?:automatically\s+(?:cleaned|deleted|dropped|removed|imputed|modified|changed|applied\s+fixes?)|"
+    r"already\s+(?:cleaned|dropped|deleted|imputed|modified)\s+(?:the\s+)?(?:data|dataset|rows?|columns?)|"
+    r"rows?\s+(?:were|have\s+been)\s+(?:automatically\s+)?(?:deleted|dropped|removed|modified|imputed))\b",
+    re.I,
+)
 
 _SAFE_TERMS = frozenset((
     "classification",
@@ -58,87 +187,159 @@ class VerificationResult:
     unsupported_numbers: list[str]
     unsupported_entities: list[str]
     reason: str | None
+    checked_bindings: int = 0
+    mismatched_bindings: list[str] = field(default_factory=list)
+    contradictions: list[str] = field(default_factory=list)
 
 
-def _add_number_variants(target: set[float], value: float, *, allow_ratio_pct: bool = False) -> None:
+def _normalize_text(text: str) -> str:
+    return text.replace("\u2212", "-").replace("\u2013", "-")
+
+
+def _is_pct_key(key: str | None) -> bool:
+    if not key:
+        return False
+    low = key.lower()
+    return any(tok in low for tok in _PCT_KEY_TOKENS)
+
+
+def _add_signed_variants(target: set[float], value: float) -> None:
+    """Record ONLY signed value and rounded variants — never abs(value) or -value."""
     if not math.isfinite(value):
         return
     target.add(value)
-    target.add(abs(value))
     for digits in (0, 1, 2, 3, 4):
-        target.add(round(value, digits))
-        target.add(round(abs(value), digits))
-    if allow_ratio_pct and 0.0 < abs(value) < 1.0:
-        pct = value * 100.0
-        target.add(pct)
-        target.add(abs(pct))
-        for digits in (0, 1, 2):
-            target.add(round(pct, digits))
-            target.add(round(abs(pct), digits))
-    elif allow_ratio_pct and 1.0 < abs(value) <= 100.0:
-        frac = value / 100.0
-        target.add(frac)
-        target.add(abs(frac))
+        rounded = round(value, digits)
+        # Avoid negative zero ambiguity
+        target.add(0.0 if rounded == 0.0 else rounded)
 
 
-def _collect_evidence_numbers(obj: Any, out: set[float]) -> None:
+def _collect_evidence_numbers(
+    obj: Any,
+    num_out: set[float],
+    pct_out: set[float],
+    *,
+    key_name: str | None = None,
+) -> None:
     if isinstance(obj, bool):
         return
     if isinstance(obj, int):
-        _add_number_variants(out, float(obj), allow_ratio_pct=False)
+        fv = float(obj)
+        if _is_pct_key(key_name):
+            _add_signed_variants(pct_out, fv)
+            _add_signed_variants(num_out, fv)
+        else:
+            _add_signed_variants(num_out, fv)
+            # Only exact 0 missing cells implies 0.0% missingness.
+            if key_name and key_name.lower() in ("missing_cells", "missing_count", "duplicate_rows") and obj == 0:
+                _add_signed_variants(pct_out, 0.0)
     elif isinstance(obj, float):
-        _add_number_variants(out, obj, allow_ratio_pct=(0.0 < abs(obj) < 1.0 or 1.0 < abs(obj) <= 100.0))
+        if not math.isfinite(obj):
+            return
+        if _is_pct_key(key_name):
+            _add_signed_variants(pct_out, obj)
+            _add_signed_variants(num_out, obj)
+        else:
+            _add_signed_variants(num_out, obj)
+            # Non-integer ratios in (-1, 1) (excluding 0) map to signed percentages.
+            if 0.0 < abs(obj) < 1.0:
+                _add_signed_variants(pct_out, obj * 100.0)
     elif isinstance(obj, dict):
-        for v in obj.values():
-            _collect_evidence_numbers(v, out)
+        # Compute derived exact percentages when row/column/missing counts coexist.
+        rows = obj.get("row_count", obj.get("rows"))
+        cols = obj.get("column_count", obj.get("columns_count"))
+        miss = obj.get("missing_cells", obj.get("missing_total"))
+        if (
+            isinstance(rows, int) and not isinstance(rows, bool) and rows > 0
+            and isinstance(cols, int) and not isinstance(cols, bool) and cols > 0
+            and isinstance(miss, int) and not isinstance(miss, bool) and miss >= 0
+        ):
+            _add_signed_variants(pct_out, (miss / float(rows * cols)) * 100.0)
+        raw_cols = obj.get("columns")
+        if isinstance(raw_cols, (list, tuple)):
+            for col_item in raw_cols:
+                if (
+                    isinstance(col_item, dict)
+                    and isinstance(rows, int) and not isinstance(rows, bool) and rows > 0
+                ):
+                    cm = col_item.get("missing_count", col_item.get("missing"))
+                    if isinstance(cm, int) and not isinstance(cm, bool) and cm >= 0:
+                        _add_signed_variants(pct_out, (cm / float(rows)) * 100.0)
+        for k, v in obj.items():
+            _collect_evidence_numbers(v, num_out, pct_out, key_name=str(k))
     elif isinstance(obj, (list, tuple, set)):
         for item in obj:
-            _collect_evidence_numbers(item, out)
+            _collect_evidence_numbers(item, num_out, pct_out, key_name=key_name)
+
+
+def _extract_dataset_version(evidence: Any) -> int | None:
+    if not isinstance(evidence, dict):
+        return None
+    for k in ("dataset_version", "version"):
+        v = evidence.get(k)
+        if isinstance(v, int) and not isinstance(v, bool) and v >= 0:
+            return v
+    for nested_key in ("overview", "summary", "profile"):
+        nested = evidence.get(nested_key)
+        if isinstance(nested, dict):
+            v = nested.get("dataset_version", nested.get("version"))
+            if isinstance(v, int) and not isinstance(v, bool) and v >= 0:
+                return v
+    return None
 
 
 def _collect_known_entities(
     evidence: Any,
     extra_columns: set[str] | None = None,
-) -> set[str]:
+) -> tuple[set[str], set[str]]:
+    """Return (all_known_entities_lower, column_names_lower)."""
     known: set[str] = set()
+    col_names: set[str] = set()
     if extra_columns:
         for c in extra_columns:
             if isinstance(c, str) and c.strip():
-                known.add(c.strip().lower())
+                low = c.strip().lower()
+                known.add(low)
+                col_names.add(low)
     if not isinstance(evidence, dict):
-        return known
+        return known, col_names
 
-    def _add(val: Any) -> None:
+    def _add(val: Any, *, is_col: bool = False) -> None:
         if isinstance(val, str) and val.strip():
-            known.add(val.strip().lower())
+            low = val.strip().lower()
+            known.add(low)
+            if is_col:
+                col_names.add(low)
 
-    for col in evidence.get("columns") or []:
-        if isinstance(col, dict):
-            _add(col.get("name"))
+    raw_ev_cols = evidence.get("columns")
+    if isinstance(raw_ev_cols, (list, tuple)):
+        for col in raw_ev_cols:
+            if isinstance(col, dict):
+                _add(col.get("name"), is_col=True)
     for item in evidence.get("quality_findings") or []:
         if isinstance(item, dict):
-            _add(item.get("column"))
+            _add(item.get("column"), is_col=True)
     for item in evidence.get("computed_patterns") or []:
         if isinstance(item, dict):
-            _add(item.get("column"))
+            _add(item.get("column"), is_col=True)
     for item in evidence.get("feature_screening") or []:
         if isinstance(item, dict):
-            _add(item.get("column"))
+            _add(item.get("column"), is_col=True)
     for item in evidence.get("saved_charts") or []:
         if isinstance(item, dict):
-            _add(item.get("x"))
-            _add(item.get("y"))
+            _add(item.get("x"), is_col=True)
+            _add(item.get("y"), is_col=True)
             _add(item.get("title"))
     for key in ("target", "split_column", "selected_model", "primary_metric_key", "task", "split_strategy"):
-        _add(evidence.get(key))
+        _add(evidence.get(key), is_col=(key in ("target", "split_column")))
 
     ms = evidence.get("missingness_summary")
     if isinstance(ms, dict):
-        _add(ms.get("column"))
+        _add(ms.get("column"), is_col=True)
 
     exp = evidence.get("experiment")
     if isinstance(exp, dict):
-        _add(exp.get("target"))
+        _add(exp.get("target"), is_col=True)
         _add(exp.get("selected_model"))
         _add(exp.get("task"))
         for comp in exp.get("comparison") or []:
@@ -147,14 +348,119 @@ def _collect_known_entities(
 
     tp = evidence.get("training_plan")
     if isinstance(tp, dict):
-        _add(tp.get("target"))
-        _add(tp.get("split_column"))
+        _add(tp.get("target"), is_col=True)
+        _add(tp.get("split_column"), is_col=True)
         for feat in tp.get("excluded_features") or []:
-            _add(feat)
+            _add(feat, is_col=True)
         for model in tp.get("models") or []:
             _add(model)
 
-    return known
+    return known, col_names
+
+
+def _extract_bindings(
+    evidence: Any,
+) -> tuple[dict[str, set[float]], dict[str, set[float]], dict[str, dict[str, set[float]]], dict[str, dict[str, set[float]]]]:
+    """Return (metric_nums, metric_pcts, col_metric_nums, col_metric_pcts)."""
+    m_nums: dict[str, set[float]] = {}
+    m_pcts: dict[str, set[float]] = {}
+    c_nums: dict[str, dict[str, set[float]]] = {}
+    c_pcts: dict[str, dict[str, set[float]]] = {}
+
+    def _rec(canon: str, val: Any, col: str | None = None, *, is_pct: bool = False) -> None:
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            return
+        fv = float(val)
+        if not math.isfinite(fv):
+            return
+        if is_pct:
+            _add_signed_variants(m_pcts.setdefault(canon, set()), fv)
+            if col:
+                _add_signed_variants(c_pcts.setdefault(col, {}).setdefault(canon, set()), fv)
+        else:
+            _add_signed_variants(m_nums.setdefault(canon, set()), fv)
+            if col:
+                _add_signed_variants(c_nums.setdefault(col, {}).setdefault(canon, set()), fv)
+            if isinstance(val, float) and 0.0 < abs(fv) < 1.0:
+                _add_signed_variants(m_pcts.setdefault(canon, set()), fv * 100.0)
+                if col:
+                    _add_signed_variants(c_pcts.setdefault(col, {}).setdefault(canon, set()), fv * 100.0)
+            if isinstance(val, int) and val == 0 and canon in ("missing_cells", "duplicate_rows"):
+                _add_signed_variants(m_pcts.setdefault(canon, set()), 0.0)
+                if col:
+                    _add_signed_variants(c_pcts.setdefault(col, {}).setdefault(canon, set()), 0.0)
+
+    def _walk(obj: Any, col: str | None = None) -> None:
+        if not isinstance(obj, dict):
+            return
+        local_col = col
+        if isinstance(obj.get("name"), str) and obj.get("name").strip():
+            # Only treat as column dict when it carries column-like stats
+            if any(k in obj for k in ("missing", "missing_count", "missing_pct", "unique_count", "mean", "median", "kind", "dtype")):
+                local_col = obj["name"].strip().lower()
+        elif isinstance(obj.get("column"), str) and obj.get("column").strip():
+            local_col = obj["column"].strip().lower()
+
+        rows = obj.get("row_count", obj.get("rows"))
+        cols = obj.get("column_count", obj.get("columns_count"))
+        miss = obj.get("missing_cells", obj.get("missing_total"))
+        if (
+            isinstance(rows, int) and not isinstance(rows, bool) and rows > 0
+            and isinstance(cols, int) and not isinstance(cols, bool) and cols > 0
+            and isinstance(miss, int) and not isinstance(miss, bool) and miss >= 0
+        ):
+            _rec("missing_cells", (miss / float(rows * cols)) * 100.0, None, is_pct=True)
+
+        for k, v in obj.items():
+            kl = str(k).lower()
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                if kl in _LABEL_TO_CANONICAL:
+                    _rec(_LABEL_TO_CANONICAL[kl], v, local_col, is_pct=_is_pct_key(kl))
+                elif kl in ("missing_pct", "missing_percent"):
+                    _rec("missing_cells", v, local_col, is_pct=True)
+            elif isinstance(v, dict):
+                _walk(v, local_col)
+            elif isinstance(v, list):
+                for item in v:
+                    if isinstance(item, dict):
+                        _walk(item, local_col if kl not in ("columns", "feature_screening", "quality_findings") else None)
+
+    _walk(evidence)
+    return m_nums, m_pcts, c_nums, c_pcts
+
+
+def _same_sign(a: float, b: float) -> bool:
+    if a == 0.0 or b == 0.0:
+        return True
+    return (a > 0.0) == (b > 0.0)
+
+
+def _value_matches(value: float, is_percent: bool, pool: set[float]) -> bool:
+    if not pool:
+        return False
+    for ref in pool:
+        if not _same_sign(value, ref):
+            continue
+        if is_percent:
+            tol = max(0.05, 0.005 * abs(ref)) if abs(ref) >= 1.0 else 0.05
+        elif 0.0 < abs(ref) <= 1.0 and 0.0 < abs(value) <= 1.0:
+            tol = 0.015
+        elif abs(ref) < 10.0:
+            tol = 0.05
+        else:
+            tol = max(0.05, 0.005 * abs(ref))
+        if abs(value - ref) <= tol:
+            return True
+    return False
+
+
+def _is_negated(clause: str, match_start: int) -> bool:
+    sub = re.split(
+        r"(?:\b(?:and|but|yet|however|while|whereas)\b|,)",
+        clause[:match_start],
+        flags=re.I,
+    )[-1]
+    return bool(_NEGATION_RE.search(sub[-45:]))
 
 
 def _strip_benign_markers(text: str) -> str:
@@ -164,31 +470,223 @@ def _strip_benign_markers(text: str) -> str:
     return cleaned
 
 
-def _number_supported(value: float, is_percent: bool, allowed: set[float]) -> bool:
-    if not allowed:
-        return False
-    for ref in allowed:
-        if 0.0 < abs(ref) <= 1.0 and not is_percent and 0.0 < abs(value) <= 1.0:
-            tol = 0.015
-        elif abs(ref) < 10.0:
-            tol = 0.05
-        else:
-            tol = max(0.05, 0.015 * abs(ref))
-        if abs(value - ref) <= tol:
-            return True
-    return False
-
-
 def _looks_like_entity(token: str) -> bool:
     t = token.strip()
     if not t or len(t) > 80:
         return False
     if any(ch in t for ch in ".!?"):
         return False
-    # Ignore multi-word prose quotes (5+ words) that are clearly not field names.
     if len(t.split()) >= 5:
         return False
     return True
+
+
+def _extract_flag(evidence: Any, keys: tuple[str, ...]) -> bool | None:
+    if not isinstance(evidence, dict):
+        return None
+    for k in keys:
+        if isinstance(evidence.get(k), bool):
+            return evidence[k]
+    for sub_k in ("experiment", "gate", "evaluation", "holdout", "summary"):
+        sub = evidence.get(sub_k)
+        if isinstance(sub, dict):
+            res = _extract_flag(sub, keys)
+            if res is not None:
+                return res
+    return None
+
+
+def _check_qualitative(
+    text: str,
+    evidence: dict[str, Any],
+    m_nums: dict[str, set[float]],
+    c_nums: dict[str, dict[str, set[float]]],
+) -> list[str]:
+    contradictions: list[str] = []
+    clauses = [c.strip() for c in _CLAUSE_SPLIT_RE.split(text) if c.strip()]
+
+    beats_flag = _extract_flag(evidence, ("beats_heldout_baseline", "beats_dev_baseline", "beats_baseline"))
+    missing_vals = m_nums.get("missing_cells") or set()
+    dup_vals = m_nums.get("duplicate_rows") or set()
+    top_has_missing = any(v > 0 for v in (
+        evidence.get("missing_cells", evidence.get("missing_total"))
+        if isinstance(evidence, dict) else None,
+    ) if isinstance(v, (int, float)) and not isinstance(v, bool))
+    top_has_dups = any(v > 0 for v in (
+        evidence.get("duplicate_rows", evidence.get("exact_duplicates"))
+        if isinstance(evidence, dict) else None,
+    ) if isinstance(v, (int, float)) and not isinstance(v, bool))
+    if not top_has_missing and isinstance(evidence, dict):
+        ov = evidence.get("overview")
+        if isinstance(ov, dict) and isinstance(ov.get("missing_cells"), (int, float)) and ov["missing_cells"] > 0:
+            top_has_missing = True
+    if not top_has_dups and isinstance(evidence, dict):
+        ov = evidence.get("overview")
+        if isinstance(ov, dict) and isinstance(ov.get("duplicate_rows"), (int, float)) and ov["duplicate_rows"] > 0:
+            top_has_dups = True
+
+    def _mean_median_direction(d: dict[str, set[float]]) -> str | None:
+        means = d.get("mean")
+        meds = d.get("median")
+        if means and meds and len(means) >= 1 and len(meds) >= 1:
+            # Take representative unrounded values (highest precision)
+            mv = max(means, key=lambda x: len(str(x)))
+            mdv = max(meds, key=lambda x: len(str(x)))
+            if mv > mdv:
+                return "gt"
+            if mv < mdv:
+                return "lt"
+        return None
+
+    for clause in clauses:
+        # 1. Baseline comparison direction
+        if beats_flag is False:
+            m = _BASELINE_BEAT_RE.search(clause)
+            if m and not _is_negated(clause, m.start()):
+                contradictions.append("reversed_baseline_conclusion:claimed_beats_when_false")
+        elif beats_flag is True:
+            if _BASELINE_NOT_BEAT_RE.search(clause):
+                contradictions.append("reversed_baseline_conclusion:claimed_fails_when_true")
+
+        # 2. Missingness presence/absence contradiction (sub-clause scoped so mentioning a
+        # zero-missing column after "and" cannot mask a dataset-wide contradiction).
+        if top_has_missing:
+            sub_clauses = re.split(
+                r"(?:\b(?:and|but|yet|however|while|whereas)\b|,)",
+                clause,
+                flags=re.I,
+            )
+            for sc in sub_clauses:
+                m = _NO_MISSING_RE.search(sc)
+                if m:
+                    scl = sc.lower()
+                    zero_col_mentioned = any(
+                        col in scl and 0.0 in (stats.get("missing_cells") or set())
+                        for col, stats in c_nums.items()
+                    )
+                    if not zero_col_mentioned and ("dataset" in scl or "data" in scl or "table" in scl or "overall" in scl or not c_nums):
+                        contradictions.append("missingness_contradiction:claimed_no_missing_when_present")
+                        break
+        elif missing_vals and all(v == 0.0 for v in missing_vals):
+            # Consistent; nothing to contradict
+            pass
+
+        # 3. Duplicate rows presence/absence contradiction
+        if top_has_dups and _NO_DUPLICATES_RE.search(clause):
+            contradictions.append("duplicate_contradiction:claimed_no_duplicates_when_present")
+
+        # 4. Mean vs median direction reversal
+        cl = clause.lower()
+        target_stats = None
+        mentioned_cols = [col for col in c_nums if re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", cl)]
+        if len(mentioned_cols) == 1:
+            target_stats = c_nums[mentioned_cols[0]]
+        elif not mentioned_cols:
+            target_stats = m_nums
+        if target_stats:
+            direction = _mean_median_direction(target_stats)
+            if direction == "gt" and _MEAN_LT_MEDIAN_RE.search(clause):
+                contradictions.append("direction_reversal:claimed_mean_below_median")
+            elif direction == "lt" and _MEAN_GT_MEDIAN_RE.search(clause):
+                contradictions.append("direction_reversal:claimed_mean_above_median")
+
+        # 5. Unsupported causal overclaims
+        m_c = _CAUSAL_OVERCLAIM_RE.search(clause)
+        if m_c and not _is_negated(clause, m_c.start()):
+            contradictions.append("unsupported_causal_claim")
+
+        # 6. Error-free / guarantee overclaims
+        m_g = _GUARANTEE_OVERCLAIM_RE.search(clause)
+        if m_g and not _is_negated(clause, m_g.start()):
+            contradictions.append("unsupported_guarantee_claim")
+
+        # 7. Auto-mutation overclaims
+        m_a = _AUTO_MUTATION_OVERCLAIM_RE.search(clause)
+        if m_a and not _is_negated(clause, m_a.start()):
+            contradictions.append("unsupported_auto_mutation_claim")
+
+    # Preserve order, deduplicate
+    return list(dict.fromkeys(contradictions))
+
+
+def _parse_num_token(raw_tok: str) -> tuple[float, bool] | None:
+    is_pct = raw_tok.endswith("%")
+    numeric_str = raw_tok.rstrip("%").replace(",", "")
+    try:
+        val = float(numeric_str)
+    except ValueError:
+        return None
+    if not math.isfinite(val):
+        return None
+    return val, is_pct
+
+
+def _check_bindings(
+    cleaned_text: str,
+    col_names: set[str],
+    m_nums: dict[str, set[float]],
+    m_pcts: dict[str, set[float]],
+    c_nums: dict[str, dict[str, set[float]]],
+    c_pcts: dict[str, dict[str, set[float]]],
+) -> tuple[int, list[str]]:
+    checked = 0
+    mismatched: list[str] = []
+
+    def _canonicalize_label(raw_label: str) -> str | None:
+        key = re.sub(r"\s+", " ", raw_label.strip().lower())
+        if key in _LABEL_TO_CANONICAL:
+            return _LABEL_TO_CANONICAL[key]
+        stripped = re.sub(r"^(?:exact|total)\s+", "", key)
+        return _LABEL_TO_CANONICAL.get(stripped)
+
+    def _verify_pair(clause: str, canon: str, raw_tok: str) -> None:
+        nonlocal checked
+        parsed = _parse_num_token(raw_tok)
+        if parsed is None:
+            return
+        val, is_pct = parsed
+        cl = clause.lower()
+        mentioned_cols = [
+            col for col in col_names
+            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", cl)
+        ]
+        # Prefer column-scoped binding when a single column with that metric is named in the clause.
+        pool: set[float] | None = None
+        scope = canon
+        if len(mentioned_cols) == 1:
+            cname = mentioned_cols[0]
+            col_pool = (c_pcts if is_pct else c_nums).get(cname, {}).get(canon)
+            if col_pool:
+                pool = col_pool
+                scope = f"{cname}.{canon}"
+        if pool is None:
+            pool = (m_pcts if is_pct else m_nums).get(canon)
+        if not pool:
+            return
+        checked += 1
+        if not _value_matches(val, is_pct, pool):
+            tag = f"{scope}!={raw_tok}"
+            if tag not in mismatched:
+                mismatched.append(tag)
+
+    for clause in _CLAUSE_SPLIT_RE.split(cleaned_text):
+        clause = clause.strip()
+        if not clause:
+            continue
+        for m in _LABEL_THEN_NUM_RE.finditer(clause):
+            canon = _canonicalize_label(m.group(1))
+            if canon:
+                _verify_pair(clause, canon, m.group(2))
+        for m in _NUM_THEN_LABEL_RE.finditer(clause):
+            canon = _canonicalize_label(m.group(2))
+            if canon:
+                _verify_pair(clause, canon, m.group(1))
+        for m in _NUM_PCT_METRIC_RE.finditer(clause):
+            canon = _canonicalize_label(m.group(2))
+            if canon:
+                _verify_pair(clause, canon, m.group(1))
+
+    return checked, mismatched
 
 
 def verify_response(
@@ -198,7 +696,7 @@ def verify_response(
     known_columns: set[str] | None = None,
     allowed_numbers: set[float] | None = None,
 ) -> VerificationResult:
-    """Verify every numeric claim and quoted/backticked entity against evidence."""
+    """Verify claims, signs, versions, bindings, entities and conclusions against evidence."""
     if not isinstance(text, str) or not text.strip():
         return VerificationResult(
             verified=False,
@@ -208,40 +706,81 @@ def verify_response(
             reason="Empty response cannot be verified",
         )
 
-    allowed: set[float] = set()
-    _collect_evidence_numbers(evidence, allowed)
+    normalized = _normalize_text(text)
+    mismatched_bindings: list[str] = []
+    checked_bindings = 0
+
+    # 1. Exact dataset version check before stripping version tags.
+    expected_version = _extract_dataset_version(evidence)
+    if expected_version is not None:
+        for vm in _VERSION_EXTRACT_RE.finditer(normalized):
+            checked_bindings += 1
+            claimed_ver = int(vm.group(1))
+            if claimed_ver != expected_version:
+                tag = f"dataset_version!=v{claimed_ver}"
+                if tag not in mismatched_bindings:
+                    mismatched_bindings.append(tag)
+
+    # 2. Separate signed numeric pool vs percentage pool.
+    num_allowed: set[float] = set()
+    pct_allowed: set[float] = set()
+    _collect_evidence_numbers(evidence, num_allowed, pct_allowed)
     if allowed_numbers:
         for num in allowed_numbers:
             if isinstance(num, (int, float)) and not isinstance(num, bool):
-                _add_number_variants(allowed, float(num))
+                _add_signed_variants(num_allowed, float(num))
+                if isinstance(num, float) and 0.0 < abs(num) < 1.0:
+                    _add_signed_variants(pct_allowed, num * 100.0)
 
-    known_entities = _collect_known_entities(evidence, known_columns)
-    cleaned = _strip_benign_markers(text)
+    known_entities, col_names = _collect_known_entities(evidence, known_columns)
+    m_nums, m_pcts, c_nums, c_pcts = _extract_bindings(evidence)
+    cleaned = _strip_benign_markers(normalized)
 
+    # 3. Extract & verify every numeric claim against the matching signed pool.
     checked = 0
     unsupported_nums: list[str] = []
     seen_nums: set[str] = set()
     for match in _NUMBER_RE.finditer(cleaned):
         raw_tok = match.group(0)
-        is_pct = raw_tok.endswith("%")
-        numeric_str = raw_tok.rstrip("%").replace(",", "")
-        try:
-            val = float(numeric_str)
-        except ValueError:
+        parsed = _parse_num_token(raw_tok)
+        if parsed is None:
             continue
-        if not math.isfinite(val):
-            continue
+        val, is_pct = parsed
         checked += 1
-        if not _number_supported(val, is_pct, allowed):
+        pool = pct_allowed if is_pct else num_allowed
+        if not _value_matches(val, is_pct, pool):
             if raw_tok not in seen_nums:
                 seen_nums.add(raw_tok)
                 unsupported_nums.append(raw_tok)
 
+    # Fail closed if numeric claims exist with no evidence numbers at all.
+    if checked > 0 and not num_allowed and not pct_allowed:
+        return VerificationResult(
+            verified=False,
+            checked_numbers=checked,
+            unsupported_numbers=unsupported_nums,
+            unsupported_entities=[],
+            reason="Insufficient evidence to verify numeric claims",
+            checked_bindings=checked_bindings,
+            mismatched_bindings=mismatched_bindings,
+            contradictions=[],
+        )
+
+    # 4. Per-metric and per-column clause bindings.
+    bind_checked, bind_bad = _check_bindings(
+        cleaned, col_names, m_nums, m_pcts, c_nums, c_pcts
+    )
+    checked_bindings += bind_checked
+    for item in bind_bad:
+        if item not in mismatched_bindings:
+            mismatched_bindings.append(item)
+
+    # 5. Quoted/backticked entity verification.
     unsupported_ents: list[str] = []
     seen_ents: set[str] = set()
     if known_entities:
         for pat in (_QUOTED_ENTITY_RE, _BACKTICK_ENTITY_RE):
-            for match in pat.finditer(text):
+            for match in pat.finditer(normalized):
                 ent = match.group(1).strip()
                 if not _looks_like_entity(ent):
                     continue
@@ -252,18 +791,28 @@ def verify_response(
                     seen_ents.add(ent)
                     unsupported_ents.append(ent)
 
-    if unsupported_nums or unsupported_ents:
+    # 6. Qualitative conclusion reversals & unsupported overclaims.
+    contradictions = _check_qualitative(normalized, evidence, m_nums, c_nums)
+
+    if unsupported_nums or unsupported_ents or mismatched_bindings or contradictions:
         parts = []
         if unsupported_nums:
             parts.append(f"unsupported numbers: {', '.join(unsupported_nums[:6])}")
         if unsupported_ents:
             parts.append(f"unknown entities: {', '.join(unsupported_ents[:6])}")
+        if mismatched_bindings:
+            parts.append(f"mismatched bindings: {', '.join(mismatched_bindings[:6])}")
+        if contradictions:
+            parts.append(f"contradictions/overclaims: {', '.join(contradictions[:6])}")
         return VerificationResult(
             verified=False,
             checked_numbers=checked,
             unsupported_numbers=unsupported_nums,
             unsupported_entities=unsupported_ents,
             reason="; ".join(parts),
+            checked_bindings=checked_bindings,
+            mismatched_bindings=mismatched_bindings,
+            contradictions=contradictions,
         )
 
     return VerificationResult(
@@ -272,4 +821,7 @@ def verify_response(
         unsupported_numbers=[],
         unsupported_entities=[],
         reason=None,
+        checked_bindings=checked_bindings,
+        mismatched_bindings=[],
+        contradictions=[],
     )

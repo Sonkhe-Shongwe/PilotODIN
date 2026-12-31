@@ -314,6 +314,14 @@ def compose_owned_desktop(bootstrap, build_server):
             fallback["local_status"] = "generation_failed"
             fallback["reason"] = "Local generation failed; verified deterministic analysis used"
             return fallback
+        try:
+            try:
+                from . import ai_orchestrator
+            except ImportError:
+                import ai_orchestrator
+            ai_orchestrator._IDLE_UNLOAD.mark_used()
+        except Exception:
+            pass
         return {"answer":text,"source":"local_llm","provider":"bundled",
                 "model":bundled_inference.MODEL_ALIAS,"fallback":False,"reason":None,
                 "attempts":[],"intelligence_mode":cfg["intelligence_mode"],

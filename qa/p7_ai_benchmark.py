@@ -352,6 +352,7 @@ def run_benchmark(work_dir: Path | None = None) -> dict[str, Any]:
         return {
             "scope": "P7_4A_AI_EFFICIENCY_AND_ACCURACY_BENCHMARK",
             "ok": ok,
+            "evidence_class": "SIMULATED_HARNESS",
             "tier0_exact_math_rate": tier0_rate,
             "tier0_hits": tier0_hits,
             "tier0_total": len(exact_qs),

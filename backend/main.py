@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    from . import dataset_publication, model_artifacts, ai_cache, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, ai_tools, ai_verifier, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
+    import dataset_publication, model_artifacts, ai_cache, ai_provider, ai_context, ai_context_manager, ai_memory, ai_orchestrator, ai_tools, ai_verifier, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane, master_workflows
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -1542,6 +1542,8 @@ def get_canvas_investigation(investigation_id: str):
 def run_canvas_tool(investigation_id: str,body:CanvasToolRunRequest):
     try:
         return investigations.run(investigation_id,body.operation,body.params,body.expected_version)
+    except ai_tools.GovernedToolError as e:
+        raise HTTPException(status_code=e.status,detail=str(e)) from e
     except KeyError as e:
         raise HTTPException(status_code=404,detail=str(e)) from e
     except RuntimeError as e:
@@ -1893,13 +1895,16 @@ def export_saved_report(report_id: str,format: str,revision: int | None = Query(
 
 
 def _owned_ai_insight(project_id, body, owned, consent_revision):
-    """Actual direct insight path: DATA preparation, bounded host stage,
-    then version validation. No dataframe retained across inference."""
+    """Actual direct insight path: DATA preparation (Tier 0 routing, memory digest,
+    context assembly, cache lookup), bounded host stage (Operation.DATA released
+    before owned.insight), post-inference verification, cache write and version
+    validation. No dataframe retained across inference."""
     try:
         from .resource_autonomy import ResourceDeferred, ContextLimit, bounded_context_bytes
     except ImportError:
         from resource_autonomy import ResourceDeferred, ContextLimit, bounded_context_bytes
     stages = owned.autonomy.stages
+    prompt_version = ai_orchestrator.PROMPT_VERSION
 
     def prepare():
         try:
@@ -1913,25 +1918,211 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
                 _require_local_insight_version(project_id, body, version)
                 previous = (verified_answers.FollowUp(**body.local_follow_up.model_dump())
                             if body.local_follow_up and not body.continuation_text else None)
+                ctx_sha = ai_cache.canonical_sha256({
+                    "task": body.context,
+                    "question": question,
+                    "dataset_version": int(version),
+                    "mode": "verified_answers",
+                })
+                can_cache = bool(previous is None and not body.continuation_text)
+                if can_cache:
+                    cached = ai_cache.get(
+                        project_id=project_id,
+                        dataset_version=version,
+                        context_sha256=ctx_sha,
+                        task=body.context,
+                        model_id="tier0:verified_answers",
+                        prompt_version=prompt_version,
+                        consent_revision=0,
+                    )
+                    if cached is not None:
+                        return {"direct": {
+                            **cached,
+                            "tier": 0,
+                            "verified": True,
+                            "verification_rejected_llm": False,
+                            "context_sha256": ctx_sha,
+                            "prompt_version": prompt_version,
+                            "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                            "context_compacted": False,
+                            "omitted_context_items": {},
+                        }}, None
                 verified = verified_answers.answer(df,version,project_id,question,previous)
                 _require_local_insight_version(project_id, body, version)
-                return {"direct": {**ai_provider.local_rules_result(verified['answer'],
-                        reason='Verified local analytics selected'), **verified,
-                        'dataset_version':version, 'privacy':'summary_only_no_rows',
-                        'scope':body.context,'investigation':None,'investigation_steps':[],
-                        'limitations':'Facts describe the current working dataset or saved experiment evidence.'}}, None
+                if verified.get("analysis") is None and previous is None and not body.continuation_text:
+                    tool_match = ai_orchestrator._match_governed_tool_question(project_id, df, version, question)
+                    if tool_match is not None:
+                        tool_out, tool_answer = tool_match
+                        tool_ctx_sha = ai_cache.canonical_sha256({
+                            "task": body.context,
+                            "question": question,
+                            "dataset_version": int(version),
+                            "mode": f"governed_tool:{tool_out['tool']}",
+                            "params": tool_out["params"],
+                        })
+                        cached_t = ai_cache.get(
+                            project_id=project_id,
+                            dataset_version=version,
+                            context_sha256=tool_ctx_sha,
+                            task=body.context,
+                            model_id=f"tier0:tool:{tool_out['tool']}",
+                            prompt_version=prompt_version,
+                            consent_revision=0,
+                        )
+                        if cached_t is not None:
+                            return {"direct": {
+                                **cached_t,
+                                "tier": 0,
+                                "verified": True,
+                                "verification_rejected_llm": False,
+                                "context_sha256": tool_ctx_sha,
+                                "prompt_version": prompt_version,
+                                "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                                "context_compacted": False,
+                                "omitted_context_items": {},
+                            }}, None
+                        direct_t = ai_orchestrator._tier0_tool_response(
+                            project_id=project_id,
+                            task=body.context,
+                            question=question,
+                            version=version,
+                            tool_out=tool_out,
+                            answer_text=tool_answer,
+                            can_cache=True,
+                            ctx_sha=tool_ctx_sha,
+                            prompt_version=prompt_version,
+                            still_current=lambda: _insight_context_current(project_id, version),
+                            reason=f"Governed read-only tool '{tool_out['tool']}' executed at Tier 0 (0 LLM calls)",
+                            fallback=False,
+                        )
+                        return {"direct": direct_t}, None
+                direct = ai_orchestrator._tier0_verified_response(
+                    project_id=project_id,
+                    task=body.context,
+                    question=question,
+                    df=df,
+                    version=version,
+                    verified=verified,
+                    can_cache=can_cache,
+                    ctx_sha=ctx_sha,
+                    prompt_version=prompt_version,
+                    still_current=lambda: _insight_context_current(project_id, version),
+                    reason='Verified local analytics selected',
+                    fallback=True,
+                )
+                return {"direct": direct}, None
+
             _require_reviewed_cloud_version(project_id, body)
             working = quality.current_data_with_findings(project_id)
             df,version,_ = working
             _require_reviewed_cloud_version(project_id, body, version)
             _require_local_insight_version(project_id, body, version)
-            context = ai_context.build(project_id,body.context,question,body.target,
+
+            # Automatic Tier 0 routing for supported exact math & governed read-only tools under auto/default.
+            if body.context == 'assistant' and body.selected_provider in (None, 'auto') and not body.continuation_text:
+                previous = (verified_answers.FollowUp(**body.local_follow_up.model_dump())
+                            if body.local_follow_up else None)
+                verified = verified_answers.answer(df, version, project_id, question, previous)
+                if verified.get("analysis") is not None:
+                    ctx_sha = ai_cache.canonical_sha256({
+                        "task": body.context,
+                        "question": question,
+                        "dataset_version": int(version),
+                        "mode": "verified_answers",
+                    })
+                    can_cache = bool(previous is None)
+                    if can_cache:
+                        cached = ai_cache.get(
+                            project_id=project_id,
+                            dataset_version=version,
+                            context_sha256=ctx_sha,
+                            task=body.context,
+                            model_id="tier0:verified_answers",
+                            prompt_version=prompt_version,
+                            consent_revision=0,
+                        )
+                        if cached is not None:
+                            return {"direct": {
+                                **cached,
+                                "tier": 0,
+                                "verified": True,
+                                "verification_rejected_llm": False,
+                                "context_sha256": ctx_sha,
+                                "prompt_version": prompt_version,
+                                "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                                "context_compacted": False,
+                                "omitted_context_items": {},
+                            }}, None
+                    direct = ai_orchestrator._tier0_verified_response(
+                        project_id=project_id,
+                        task=body.context,
+                        question=question,
+                        df=df,
+                        version=version,
+                        verified=verified,
+                        can_cache=can_cache,
+                        ctx_sha=ctx_sha,
+                        prompt_version=prompt_version,
+                        still_current=lambda: _insight_context_current(project_id, version),
+                        reason='Exact calculation routed to Tier 0 deterministic engine (0 LLM calls)',
+                        fallback=False,
+                    )
+                    return {"direct": direct}, None
+                if previous is None:
+                    tool_match = ai_orchestrator._match_governed_tool_question(project_id, df, version, question)
+                    if tool_match is not None:
+                        tool_out, tool_answer = tool_match
+                        tool_ctx_sha = ai_cache.canonical_sha256({
+                            "task": body.context,
+                            "question": question,
+                            "dataset_version": int(version),
+                            "mode": f"governed_tool:{tool_out['tool']}",
+                            "params": tool_out["params"],
+                        })
+                        cached_t = ai_cache.get(
+                            project_id=project_id,
+                            dataset_version=version,
+                            context_sha256=tool_ctx_sha,
+                            task=body.context,
+                            model_id=f"tier0:tool:{tool_out['tool']}",
+                            prompt_version=prompt_version,
+                            consent_revision=0,
+                        )
+                        if cached_t is not None:
+                            return {"direct": {
+                                **cached_t,
+                                "tier": 0,
+                                "verified": True,
+                                "verification_rejected_llm": False,
+                                "context_sha256": tool_ctx_sha,
+                                "prompt_version": prompt_version,
+                                "estimated_tokens": ai_context_manager.estimate_tokens(question),
+                                "context_compacted": False,
+                                "omitted_context_items": {},
+                            }}, None
+                        direct_t = ai_orchestrator._tier0_tool_response(
+                            project_id=project_id,
+                            task=body.context,
+                            question=question,
+                            version=version,
+                            tool_out=tool_out,
+                            answer_text=tool_answer,
+                            can_cache=True,
+                            ctx_sha=tool_ctx_sha,
+                            prompt_version=prompt_version,
+                            still_current=lambda: _insight_context_current(project_id, version),
+                            reason=f"Governed read-only tool '{tool_out['tool']}' executed at Tier 0 (0 LLM calls)",
+                            fallback=False,
+                        )
+                        return {"direct": direct_t}, None
+
+            base_context = ai_context.build(project_id,body.context,question,body.target,
                         body.experiment_id,body.prediction,working_data=working)
             local = (analytics.answer(df,version,question[:350])['answer']
-                     if body.context == 'assistant' else ai_context.local_advice(context,body.context))
+                     if body.context == 'assistant' else ai_context.local_advice(base_context,body.context))
             plan = None if body.continuation_text else analytics.plan_investigation(df,version,question,body.context)
             if plan:
-                context['verified_investigation'] = plan['safe_context']
+                base_context['verified_investigation'] = plan['safe_context']
                 local = (f"Inspected {plan['local_report']['missing_rows']} missing values in {plan['column']}. "
                          "Compared available groups; no treatment applied. Associations do not prove mechanism.")
             fallback = None
@@ -1939,9 +2130,66 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
                 verified = verified_answers.answer(df,version,project_id,question)
                 if verified['analysis'] is not None:
                     fallback = {k:verified[k] for k in ('answer','facts','analysis')}
+
+            cfg = ai_provider._read_config()
+            model_id, profile, is_cloud, route_tier = ai_orchestrator._effective_route(
+                cfg,
+                task=body.context,
+                selected_provider=body.selected_provider,
+                deep=bool(body.deep),
+                cloud_intent=bool(body.cloud_intent),
+            )
+            try:
+                mem_digest = ai_memory.compact_for_context(ai_memory.build_digest(project_id, version))
+            except Exception:
+                mem_digest = None
+            managed = ai_context_manager.assemble(
+                base_context,
+                task=body.context,
+                question=question,
+                target_profile=profile,
+                cloud=is_cloud,
+                continuation_text=body.continuation_text,
+                memory_digest=mem_digest,
+            )
+            cache_context_sha = ai_cache.canonical_sha256({
+                "context_sha256": managed.context_sha256,
+                "task": body.context,
+                "question": question,
+                "deep": bool(body.deep),
+                "selected_provider": body.selected_provider,
+                "cloud_intent": bool(body.cloud_intent),
+                "plan_present": bool(plan),
+            })
+            effective_consent_rev = int(consent_revision or 0)
+            cache_consent_rev = effective_consent_rev if is_cloud else 0
+            can_cache = bool(
+                not body.continuation_text
+                and (not is_cloud or ai_provider.cloud_consent_current(consent_revision))
+            )
+            if can_cache:
+                cached = ai_cache.get(
+                    project_id=project_id,
+                    dataset_version=version,
+                    context_sha256=cache_context_sha,
+                    task=body.context,
+                    model_id=model_id,
+                    prompt_version=prompt_version,
+                    consent_revision=cache_consent_rev,
+                )
+                if cached is not None:
+                    return {"direct": {
+                        **cached,
+                        "context_sha256": managed.context_sha256,
+                        "prompt_version": prompt_version,
+                        "estimated_tokens": managed.estimated_tokens,
+                        "context_compacted": managed.compacted,
+                        "omitted_context_items": managed.omitted_items,
+                    }}, None
+
             # Encode only verified structural context, not dataframe/rows.
             payload = bounded_context_bytes({
-                "project_id":project_id,"dataset_version":version,"context":context,
+                "project_id":project_id,"dataset_version":version,"context":managed.context,
                 "task":body.context,"question":question,"local":local,"deep":body.deep,
                 "selected_provider":body.selected_provider,"cloud_intent":body.cloud_intent,
                 "consent_revision":consent_revision,
@@ -1950,7 +2198,20 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
             tail = json.loads(bounded_context_bytes({
                 "fallback":fallback,"investigation":plan['local_report'] if plan else None,
                 "investigation_steps":plan['steps'] if plan else []}))
-            return {"payload":payload,"version":version,"tail":tail},None
+            cache_meta = {
+                "cache_context_sha": cache_context_sha,
+                "context_sha256": managed.context_sha256,
+                "model_id": model_id,
+                "is_cloud": is_cloud,
+                "route_tier": route_tier,
+                "cache_consent_rev": cache_consent_rev,
+                "can_cache": can_cache,
+                "estimated_tokens": managed.estimated_tokens,
+                "context_compacted": managed.compacted,
+                "omitted_context_items": managed.omitted_items,
+                "local": local,
+            }
+            return {"payload":payload,"version":version,"tail":tail,"cache_meta":cache_meta},None
         except HTTPException as exc:
             return None,(exc.status_code,exc.detail)
         except (ValueError,quality.QualityError,ContextLimit) as exc:
@@ -1963,13 +2224,15 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
         if "direct" in prepared:
             return prepared["direct"]
         version = prepared["version"]
+        cache_meta = prepared["cache_meta"]
+        payload_ctx = json.loads(prepared["payload"])["context"]
         if not _insight_context_current(project_id,version):
             raise HTTPException(status_code=409,detail='Dataset version changed before inference')
         if owned.coordinator.status()["stopping"]:
             raise ResourceDeferred("shutting_down")
         # Trusted, required adapter; never invoke legacy respond as fallback.
         if consent_revision is not None and not ai_provider.cloud_consent_current(consent_revision):
-            result = ai_provider.local_rules_result(json.loads(prepared["payload"])["local"],
+            result = ai_provider.local_rules_result(cache_meta["local"],
                 reason="Cloud consent changed; verified deterministic analysis used")
         else:
             result = owned.insight(prepared["payload"])
@@ -1978,15 +2241,99 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
         result = json.loads(bounded_context_bytes(result))
         if owned.coordinator.status()["stopping"] or not _insight_context_current(project_id,version):
             raise HTTPException(status_code=409,detail='Insight became stale; request a new result')
+        if result.get("source")=="cloud_llm" and not ai_provider.cloud_consent_current(consent_revision):
+            raise HTTPException(status_code=409,detail='Insight became stale; request a new result')
+
+        verification_rejected = False
+        verification_info = {
+            "verified": True,
+            "checked_numbers": 0,
+            "checked_bindings": 0,
+            "unsupported_numbers": [],
+            "unsupported_entities": [],
+            "mismatched_bindings": [],
+            "contradictions": [],
+        }
+        response_tier = cache_meta["route_tier"] if not result.get("fallback") else 0
+
+        if result.get("source") in ("local_llm", "cloud_llm") and not result.get("fallback"):
+            vr = ai_verifier.verify_response(str(result.get("answer") or ""), payload_ctx)
+            if vr.verified:
+                verification_info = {
+                    "verified": True,
+                    "checked_numbers": vr.checked_numbers,
+                    "checked_bindings": vr.checked_bindings,
+                    "unsupported_numbers": [],
+                    "unsupported_entities": [],
+                    "mismatched_bindings": [],
+                    "contradictions": [],
+                }
+            else:
+                verification_rejected = True
+                response_tier = 0
+                verification_info = {
+                    "verified": False,
+                    "checked_numbers": vr.checked_numbers,
+                    "checked_bindings": vr.checked_bindings,
+                    "unsupported_numbers": vr.unsupported_numbers,
+                    "unsupported_entities": vr.unsupported_entities,
+                    "mismatched_bindings": vr.mismatched_bindings,
+                    "contradictions": vr.contradictions,
+                    "reason": vr.reason,
+                }
+                result = {
+                    **ai_provider.local_rules_result(
+                        cache_meta["local"],
+                        mode=str(result.get("intelligence_mode") or "hybrid"),
+                        reason=(
+                            f"Generated answer failed evidence verification ({vr.reason}); "
+                            "verified deterministic summary used"
+                        ),
+                    ),
+                    "local_status": result.get("local_status", "ready"),
+                }
+
         tail=prepared["tail"]
         if result.get("fallback") and tail["fallback"] is not None:
             result={**result,**tail["fallback"]}
-        if result.get("source")=="cloud_llm" and not ai_provider.cloud_consent_current(consent_revision):
-            raise HTTPException(status_code=409,detail='Insight became stale; request a new result')
-        return {**result,'dataset_version':version,'privacy':'summary_only_no_rows',
-                'scope':body.context,'investigation':tail["investigation"],
-                'investigation_steps':tail["investigation_steps"],
-                'limitations':'AI suggestions are advisory; verified local engines perform calculations and modifications.'}
+        response_obj = {
+            **result,
+            'dataset_version':version,
+            'privacy':'summary_only_no_rows',
+            'scope':body.context,
+            'investigation':tail["investigation"],
+            'investigation_steps':tail["investigation_steps"],
+            'limitations':'AI suggestions are advisory; verified local engines perform calculations and modifications.',
+            'tier': response_tier,
+            'verified': True,
+            'verification_rejected_llm': verification_rejected,
+            'verification': verification_info,
+            'cache_hit': False,
+            'context_sha256': cache_meta["context_sha256"],
+            'prompt_version': prompt_version,
+            'estimated_tokens': cache_meta["estimated_tokens"],
+            'context_compacted': cache_meta["context_compacted"],
+            'omitted_context_items': cache_meta["omitted_context_items"],
+        }
+        if (
+            cache_meta["can_cache"]
+            and not verification_rejected
+            and _insight_context_current(project_id, version)
+            and (not cache_meta["is_cloud"] or ai_provider.cloud_consent_current(consent_revision))
+        ):
+            ai_cache.put(
+                project_id=project_id,
+                dataset_version=version,
+                context_sha256=cache_meta["cache_context_sha"],
+                task=body.context,
+                model_id=cache_meta["model_id"],
+                payload=response_obj,
+                source=str(response_obj.get("source") or ""),
+                verified=True,
+                prompt_version=prompt_version,
+                consent_revision=cache_meta["cache_consent_rev"],
+            )
+        return response_obj
     except ResourceDeferred as exc:
         raise HTTPException(status_code=503,detail={"code":str(exc),"operation":"local_inference",
                              "retryable":True}) from exc

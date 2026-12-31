@@ -396,6 +396,7 @@ def main() -> int:
     receipt = {
         "scope": "P7_4B_PHYSICAL_8GB_WINDOWS_WITNESS",
         "ok": all(gates.values()),
+        "evidence_class": "SIMULATED_LLM_PHYSICAL_HOST",
         "gates_passed": sum(1 for v in gates.values() if v),
         "gates_total": len(gates),
         "gates": gates,
