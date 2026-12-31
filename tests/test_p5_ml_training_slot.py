@@ -195,7 +195,11 @@ def test_all_policy_modes_share_one_atomic_training_slot(
 
     assert storage.finish_running_experiment(first["id"], "completed",
                                              results={"models": []})
+    # This direct storage test never executes first_tasks (train_background), so
+    # explicitly simulate worker settlement releasing the process heavy-lane lease.
+    main.heavy_lane.reset_for_tests()
     after = main.new_experiment(store, body, BackgroundTasks())
+    main.heavy_lane.reset_for_tests()
     assert after["id"] != first["id"]
     assert storage.get_experiment(after["id"])["status"] == "queued"
 

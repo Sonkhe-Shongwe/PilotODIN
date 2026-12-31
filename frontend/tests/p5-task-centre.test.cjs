@@ -51,6 +51,8 @@ test('taskCentreState maps every canonical status to clear label and tone', () =
     'cancelled',
     'interrupted',
     'timed_out',
+    'unsupported',
+    'stale',
   ];
   for (const status of statuses) {
     const info = statusPresentation(status);
@@ -59,6 +61,13 @@ test('taskCentreState maps every canonical status to clear label and tone', () =
   }
   assert.equal(statusPresentation('cancel_requested').label, 'Cancelling…');
   assert.equal(statusPresentation('waiting_for_approval').label, 'Ready for review');
+  assert.equal(statusPresentation('unsupported').label, 'Unsupported');
+  assert.equal(statusPresentation('stale').label, 'Stale');
+  // Parity check against backend CANONICAL_STATUSES
+  const opsPy = read('backend/operations.py');
+  for (const status of statuses) {
+    assert.ok(opsPy.includes(`"${status}"`), `Missing backend canonical status: ${status}`);
+  }
 });
 
 test('taskCentreState partitions, filters, summarizes heavy lane, and guards fixture polling', () => {
@@ -174,4 +183,88 @@ test('P5.4 Task Centre avoids fabricated progress, isolates errors, and preserve
   // App restores queued/running experiment on remount (E-13) and notifies shell
   assert.match(app, /verifiedProject\.experiments\.find\(e=>e\.status==='queued'\|\|e\.status==='running'\)/);
   assert.match(app, /notifyOperationsChanged\(\)/);
+  // Shell pauses background polling while drawer is open (no duplicate requests)
+  assert.match(shell, /&&!taskCentreOpen/);
+  assert.match(shell, /createOperationsPoller\(/);
+  assert.match(tc, /createOperationsPoller\(/);
+});
+
+test('P5H.4 createOperationsPoller prevents overlap, drops stale responses, pauses when hidden, and adapts interval', async () => {
+  const { createOperationsPoller, adaptivePollIntervalMs } = loadTaskCentreState();
+
+  assert.equal(adaptivePollIntervalMs({ active_count: 3, running_count: 0 }, false), 6000);
+  assert.equal(adaptivePollIntervalMs({ active_count: 3, running_count: 0 }, true), 5000);
+  assert.equal(adaptivePollIntervalMs({ active_count: 1, running_count: 1 }, true), 1500);
+
+  let hidden = false;
+  let calls = 0;
+  const resolvers = [];
+  const timers = [];
+  const received = [];
+  const errors = [];
+
+  const poller = createOperationsPoller({
+    fetchSnapshot: signal => {
+      calls += 1;
+      const idx = calls;
+      return new Promise((resolve, reject) => {
+        resolvers.push({ idx, resolve, reject, signal });
+      });
+    },
+    onData: snap => received.push(snap.total),
+    onError: err => errors.push(err),
+    isHidden: () => hidden,
+    getIntervalMs: () => 1000,
+    setTimeoutFn: cb => {
+      const id = timers.length + 1;
+      timers.push({ id, cb, cleared: false });
+      return id;
+    },
+    clearTimeoutFn: id => {
+      const t = timers.find(x => x.id === id);
+      if (t) t.cleared = true;
+    },
+  });
+
+  // 1. Start issues 1 request; non-preempting trigger skips while in-flight (no overlap).
+  poller.start();
+  assert.equal(calls, 1);
+  assert.equal(poller.isInFlight(), true);
+  poller.triggerNow(false);
+  assert.equal(calls, 1);
+
+  // 2. Preempting trigger aborts request #1 and starts #2; late resolution of #1 is dropped!
+  poller.triggerNow(true);
+  assert.equal(calls, 2);
+  assert.equal(resolvers[0].signal.aborted, true);
+  resolvers[1].resolve({ total: 22, active_count: 0, running_count: 0, operations: [], counts_by_status: {}, resource: {} });
+  await Promise.resolve();
+  resolvers[0].resolve({ total: 11, active_count: 9, running_count: 9, operations: [], counts_by_status: {}, resource: {} });
+  await Promise.resolve();
+  assert.deepEqual(received, [22]);
+
+  // 3. Hidden tab pauses polling; visibility restore catches up.
+  hidden = true;
+  poller.onVisibilityChange();
+  poller.triggerNow(true);
+  assert.equal(calls, 2);
+  hidden = false;
+  poller.onVisibilityChange();
+  assert.equal(calls, 3);
+
+  // 4. Error is isolated and next scheduled poll recovers cleanly.
+  resolvers[2].reject(new Error('transient 500'));
+  await Promise.resolve();
+  await Promise.resolve();
+  assert.equal(errors.length, 1);
+  const nextTimer = timers.filter(t => !t.cleared).at(-1);
+  assert.ok(nextTimer, 'Poller should schedule recovery poll after error');
+  nextTimer.cb();
+  assert.equal(calls, 4);
+  resolvers[3].resolve({ total: 44, active_count: 0, running_count: 0, operations: [], counts_by_status: {}, resource: {} });
+  await Promise.resolve();
+  assert.deepEqual(received, [22, 44]);
+
+  poller.stop();
+  assert.equal(poller.isInFlight(), false);
 });

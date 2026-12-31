@@ -40,6 +40,10 @@ export function statusPresentation(status: OperationStatus): { label: string; to
       return { label: 'Interrupted', tone: 'danger' };
     case 'timed_out':
       return { label: 'Timed out', tone: 'danger' };
+    case 'unsupported':
+      return { label: 'Unsupported', tone: 'neutral' };
+    case 'stale':
+      return { label: 'Stale', tone: 'neutral' };
   }
 }
 
@@ -75,15 +79,30 @@ export function shouldPollOperationsBackground(
   return !interceptedFixture && !nativeSmoke;
 }
 
+export function adaptivePollIntervalMs(
+  snapshot: OperationsListResponse | null,
+  drawerOpen: boolean,
+): number {
+  const inFlight = snapshot
+    ? (typeof snapshot.running_count === 'number' ? snapshot.running_count : snapshot.active_count)
+    : 0;
+  if (inFlight > 0) return 1500;
+  return drawerOpen ? 5000 : 6000;
+}
+
 export function heavyLaneSummary(resource?: OperationsListResponse['resource']): string {
   if (!resource) return 'Checking workstation heavy lane…';
   const lane = resource.heavy_lane;
   const laneText = lane
-    ? lane.busy
-      ? lane.ml_training_active
-        ? 'Heavy lane busy · ML training'
-        : 'Heavy lane busy · Autonomous ODIN'
-      : 'Heavy lane idle'
+    ? lane.draining
+      ? 'Heavy lane settling…'
+      : lane.busy
+        ? lane.ml_training_active
+          ? 'Heavy lane busy · ML training'
+          : lane.local_inference_active
+            ? 'Heavy lane busy · Local AI'
+            : 'Heavy lane busy · Autonomous ODIN'
+        : 'Heavy lane idle'
     : resource.active_heavy_operation
       ? `Heavy lane busy · ${resource.active_heavy_operation.kind === 'ml_training' ? 'ML training' : 'Autonomous ODIN'}`
       : 'Heavy lane idle';
@@ -94,4 +113,124 @@ export function heavyLaneSummary(resource?: OperationsListResponse['resource']):
       ? ` · ${mem.available_gib.toFixed(2)} GiB free`
       : ' · RAM unavailable';
   return `${laneText}${waitingText}${ramText}`;
+}
+
+export type OperationsPollerOptions = {
+  fetchSnapshot: (signal: AbortSignal) => Promise<OperationsListResponse>;
+  onData: (snapshot: OperationsListResponse) => void;
+  onError?: (error: unknown) => void;
+  isHidden?: () => boolean;
+  getIntervalMs?: (snapshot: OperationsListResponse | null) => number;
+  setTimeoutFn?: (cb: () => void, ms: number) => ReturnType<typeof setTimeout>;
+  clearTimeoutFn?: (id: ReturnType<typeof setTimeout>) => void;
+};
+
+export type OperationsPoller = {
+  start: () => void;
+  triggerNow: (preempt?: boolean) => void;
+  onVisibilityChange: () => void;
+  stop: () => void;
+  isInFlight: () => boolean;
+};
+
+/** Single-flight, sequence-guarded, visibility-aware chained-timeout poller. */
+export function createOperationsPoller(options: OperationsPollerOptions): OperationsPoller {
+  const isHidden = options.isHidden ?? (() => false);
+  const getIntervalMs = options.getIntervalMs ?? (snap => adaptivePollIntervalMs(snap, false));
+  const setTimer = options.setTimeoutFn ?? ((cb, ms) => setTimeout(cb, ms));
+  const clearTimer = options.clearTimeoutFn ?? (id => clearTimeout(id));
+
+  let stopped = false;
+  let inFlight = false;
+  let seq = 0;
+  let latestSnapshot: OperationsListResponse | null = null;
+  let activeController: AbortController | null = null;
+  let timerId: ReturnType<typeof setTimeout> | null = null;
+
+  const cancelTimer = () => {
+    if (timerId !== null) {
+      clearTimer(timerId);
+      timerId = null;
+    }
+  };
+
+  const scheduleNext = () => {
+    if (stopped || isHidden()) return;
+    cancelTimer();
+    timerId = setTimer(() => {
+      timerId = null;
+      if (stopped || isHidden() || inFlight) return;
+      void runPoll(false);
+    }, getIntervalMs(latestSnapshot));
+  };
+
+  const runPoll = async (preempt: boolean) => {
+    if (stopped) return;
+    if (inFlight) {
+      if (!preempt) return;
+      activeController?.abort();
+      activeController = null;
+      inFlight = false;
+    }
+    cancelTimer();
+    const mySeq = ++seq;
+    const controller = new AbortController();
+    activeController = controller;
+    inFlight = true;
+    try {
+      const data = await options.fetchSnapshot(controller.signal);
+      if (stopped || controller.signal.aborted || mySeq !== seq) return;
+      latestSnapshot = data;
+      options.onData(data);
+    } catch (error) {
+      if (stopped || controller.signal.aborted || mySeq !== seq) return;
+      if (error instanceof Error && error.name === 'AbortError') return;
+      options.onError?.(error);
+    } finally {
+      if (mySeq === seq) {
+        inFlight = false;
+        activeController = null;
+        if (!stopped && !isHidden()) scheduleNext();
+      }
+    }
+  };
+
+  return {
+    start() {
+      stopped = false;
+      if (!isHidden()) void runPoll(true);
+    },
+    triggerNow(preempt = true) {
+      if (stopped) return;
+      if (isHidden()) return;
+      void runPoll(preempt);
+    },
+    onVisibilityChange() {
+      if (stopped) return;
+      if (isHidden()) {
+        cancelTimer();
+        if (activeController) {
+          seq += 1;
+          activeController.abort();
+          activeController = null;
+          inFlight = false;
+        }
+      } else {
+        void runPoll(true);
+      }
+    },
+    stop() {
+      stopped = true;
+      seq += 1;
+      cancelTimer();
+      if (activeController) {
+        activeController.abort();
+        activeController = null;
+      }
+      inFlight = false;
+    },
+    isInFlight() {
+      return inFlight;
+    },
+  };
 }

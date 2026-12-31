@@ -41,3 +41,12 @@
 - **Owner signoff recorded:** Explicit owner directive (*"okay next our aim if to reach P5100 %"*, 30 December 2026, starting HEAD `60ee32cb48d3b7782a5cf3f32ebdb4c38075f96d`).
 - **Closure disposition:** **Phase P5 (`Durable Execution and Resource Coordination`) is `CLOSED FOR BOUNDED DEVELOPMENT` at `10/10 (100.0%)`** (`P5.1a`–`P5.5b` PASS).
 - **Preserved boundaries:** Closing P5 does **NOT** authorize **P6**, release installers, modify `Gate C`, or lift the `native-004` hold. Any P6 work requires separate explicit owner authorization.
+
+## 4. Targeted Reliability Hardening Pass (`31 December 2026` — `6/6 = 100.0%`)
+
+Following independent review before P6, all 6 targeted hardening items (`P5H.1`–`P5H.6`) were verified and closed in [PILOTODIN_P5_HARDENING_REGISTER_2026-12-31.md](./PILOTODIN_P5_HARDENING_REGISTER_2026-12-31.md):
+- Atomic process-wide `backend/heavy_lane.py` coordinator (reusing `resource_admission.Operation`/`Phase`) across ML training, autonomous ODIN, and local AI.
+- Draining lease retention until worker exit; honest `cancellation_requested` / `settled: false` API and UI reporting.
+- Exhaustive backend ↔ Task Centre status & action reconciliation (`unsupported`, `stale`, `running_count`, exact `can_resume` parity).
+- Single-flight, sequence-guarded, visibility-aware, non-duplicate `createOperationsPoller` in `TaskCentre.tsx` and `UnifiedShell.tsx`.
+- Deterministic `Barrier(3)` admission, `Event` delayed-worker settlement, strict Playwright cancel (`P5_4_PLAYWRIGHT_PASS`), **`407/407`** Python backend, **`24/24`** Node tests, `npm run build` (`4.48s`), and physical 8 GB Windows witness **`9/9` gates** (`d4c0f07ba5cc946b09fa6a6d5116d2c2db7da952ee7d0458ab235a5bd9c7f929`, `172.0 ms` cancel ack, `0` survivors).

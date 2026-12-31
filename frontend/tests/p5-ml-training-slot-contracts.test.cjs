@@ -41,7 +41,7 @@ test('P5 refusals cannot create a ghost ML experiment or background task',()=>{
  const route=main.split('def new_experiment(')[1]?.split('@app.get("/api/experiments/')[0];
  assert.ok(route);
  const low=route.search(/storage\.new_experiment_with_capacity\(\s*project_id,\s*config,\s*expected_quality_version=version\s*\)/);
- const task=route.indexOf('background_tasks.add_task(train_background,eid,project_id,config)');
+ const task=route.indexOf('background_tasks.add_task(train_background,eid,project_id,config');
  assert.ok(low>0&&task>low);
  assert.match(route,/except storage\.TrainingSlotBusy as exc:/);
  assert.match(route,/"code": "ml_training_slot_busy"/);

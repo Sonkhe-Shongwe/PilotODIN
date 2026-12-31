@@ -25,13 +25,15 @@ import {
 } from './api';
 import type { OperationRecord, OperationsListResponse } from './api';
 import {
+  adaptivePollIntervalMs,
+  createOperationsPoller,
   filterOperations,
   formatElapsed,
   heavyLaneSummary,
   partitionOperations,
   statusPresentation,
 } from './taskCentreState';
-import type { TaskScopeFilter } from './taskCentreState';
+import type { OperationsPoller, TaskScopeFilter } from './taskCentreState';
 import './task-centre.css';
 
 type Props = {
@@ -52,37 +54,41 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLElement | null>(null);
+  const pollerRef = useRef<OperationsPoller | null>(null);
   const onSnapshotRef = useRef(onSnapshot);
   onSnapshotRef.current = onSnapshot;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  const refresh = useCallback(async (signal?: AbortSignal) => {
-    try {
-      const data = await listOperations({ limit: 50 }, signal ? { signal } : undefined);
-      if (signal?.aborted) return;
-      setSnapshot(data);
-      setError('');
-      onSnapshotRef.current?.(data);
-    } catch (err) {
-      if (signal?.aborted) return;
-      if (err instanceof Error && err.name === 'AbortError') return;
-      setError(err instanceof Error ? err.message : 'Could not load task status.');
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
+  const refresh = useCallback(() => {
+    pollerRef.current?.triggerNow(true);
   }, []);
 
   useEffect(() => {
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeButtonRef.current?.focus();
-    const controller = new AbortController();
-    void refresh(controller.signal);
-    const timer = window.setInterval(() => {
-      void refresh();
-    }, 1500);
+    const poller = createOperationsPoller({
+      fetchSnapshot: signal => listOperations({ limit: 50 }, { signal }),
+      onData: data => {
+        setSnapshot(data);
+        setError('');
+        setLoading(false);
+        onSnapshotRef.current?.(data);
+      },
+      onError: err => {
+        setError(err instanceof Error ? err.message : 'Could not load task status.');
+        setLoading(false);
+      },
+      isHidden: () => typeof document !== 'undefined' && document.hidden,
+      getIntervalMs: snap => adaptivePollIntervalMs(snap, true),
+    });
+    pollerRef.current = poller;
+    poller.start();
     const onChanged = () => {
-      void refresh();
+      poller.triggerNow(true);
+    };
+    const onVisibility = () => {
+      poller.onVisibilityChange();
     };
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -91,15 +97,17 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
       }
     };
     window.addEventListener(OPERATIONS_CHANGED_EVENT, onChanged);
+    document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('keydown', onEscape);
     return () => {
-      controller.abort();
-      window.clearInterval(timer);
+      poller.stop();
+      pollerRef.current = null;
       window.removeEventListener(OPERATIONS_CHANGED_EVENT, onChanged);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('keydown', onEscape);
       if (opener?.isConnected) opener.focus();
     };
-  }, [refresh]);
+  }, []);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') {
@@ -131,12 +139,21 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
       const res = await cancelOperation(op.kind, op.id);
       setActionMessage(
         res.message ||
-          (res.status === 'cancelled'
-            ? 'Operation cancelled.'
-            : 'Cancellation requested; waiting for a safe checkpoint.'),
+          (res.settled === true && res.status === 'cancelled'
+            ? 'Operation cancelled and resources released.'
+            : 'Cancellation requested; waiting for the worker to stop and release resources.'),
       );
+      if (res.operation) {
+        setSnapshot(prev => {
+          if (!prev) return prev;
+          const nextOps = prev.operations.map(item =>
+            item.operation_id === res.operation!.operation_id ? res.operation! : item,
+          );
+          return { ...prev, operations: nextOps };
+        });
+      }
       notifyOperationsChanged();
-      await refresh();
+      refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not cancel operation.');
     } finally {
@@ -152,7 +169,7 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
       await resumeOperation(op.kind, op.id);
       setActionMessage('Resume requested from the last verified step.');
       notifyOperationsChanged();
-      await refresh();
+      refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not resume operation.');
     } finally {

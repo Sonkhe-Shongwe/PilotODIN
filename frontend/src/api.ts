@@ -289,7 +289,9 @@ export type OperationStatus =
   | 'failed'
   | 'cancelled'
   | 'interrupted'
-  | 'timed_out';
+  | 'timed_out'
+  | 'unsupported'
+  | 'stale';
 
 export type OperationEvent = {
   stage: string | null;
@@ -300,16 +302,19 @@ export type OperationEvent = {
 
 export type HeavyLaneSnapshot = {
   busy: boolean;
+  draining?: boolean;
+  phase?: 'reserved' | 'running' | 'draining' | null;
   active_operation: {
     operation_id: string;
-    kind: OperationKind;
+    kind: OperationKind | 'local_inference';
     id: string;
     run_id?: string;
-    project_id: string;
+    project_id: string | null;
     status: string;
   } | null;
   ml_training_active: boolean;
   autonomy_active: boolean;
+  local_inference_active?: boolean;
   waiting_count: number;
 };
 
@@ -343,6 +348,7 @@ export type OperationRecord = {
     cancel_requested: boolean;
     deadline_at: string | null;
     interruption_is_cooperative: boolean;
+    settled?: boolean;
   } | null;
 };
 
@@ -350,6 +356,7 @@ export type OperationsListResponse = {
   operations: OperationRecord[];
   total: number;
   active_count: number;
+  running_count?: number;
   counts_by_status: Record<string, number>;
   resource: {
     policy: { mode: 'adaptive' | 'low_memory' | 'performance'; source: string; warning: string | null };
@@ -379,6 +386,7 @@ export type OperationActionResponse = {
   kind: OperationKind;
   id: string;
   status: string | null;
+  settled?: boolean;
   message?: string;
   operation: OperationRecord | null;
 };

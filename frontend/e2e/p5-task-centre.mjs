@@ -385,10 +385,16 @@ async function run() {
     await dialog.locator('.po-tc-card').first().waitFor({ state: 'visible' });
     console.log('PASS E-17 isolated error alert and Retry recovery');
 
-    // 6. Cancel from Task Centre (BE-022): start a second heavier job and cancel from drawer
+    // 6. Cancel from Task Centre (BE-022): start a second heavier job and strictly assert real cancel
     await page.keyboard.press('Escape');
     await dialog.waitFor({ state: 'hidden' });
     await page.locator('nav[aria-label="Workspace navigation"] button[aria-label="Model"]').click();
+    // Add extra tree model so the job runs long enough for live in-flight cancellation.
+    const gradBoost = page.locator('button.model-choice', { hasText: /gradient boosting/i }).first();
+    if (await gradBoost.isVisible().catch(() => false)) {
+      const pressed = await gradBoost.getAttribute('aria-pressed');
+      if (pressed !== 'true') await gradBoost.click();
+    }
     const ackBox = page.locator('input[type="checkbox"]').first();
     if (!(await ackBox.isChecked())) await ackBox.check();
     await page.getByRole('button', { name: /train models/i }).click();
@@ -396,14 +402,47 @@ async function run() {
     await dialog.waitFor({ state: 'visible' });
     const cancelBtn = dialog.locator('.po-tc-card button', { hasText: /^Cancel$/ }).first();
     await cancelBtn.waitFor({ state: 'visible', timeout: 5000 });
+    const targetCard = dialog.locator('.po-tc-card').first();
+    const targetOpId = await targetCard.getAttribute('data-operation-id');
+    assert.ok(targetOpId && targetOpId.startsWith('ml_training:'), `Expected ml_training card, got ${targetOpId}`);
+    const cancelEid = targetOpId.slice('ml_training:'.length);
     await cancelBtn.click();
-    await dialog.locator('.po-tc-notice, .po-tc-status').first().waitFor({ state: 'visible' });
-    // Wait for status to reflect cancellation requested or cancelled
     await page.waitForFunction(() => {
-      const text = document.querySelector('.po-tc-drawer')?.textContent || '';
-      return /Cancelling…|Cancelled|Completed/.test(text);
+      const text = document.querySelector('.po-tc-card .po-tc-status')?.textContent || '';
+      return /Cancelling…|Cancelled/.test(text);
     }, { timeout: 10000 });
-    console.log('PASS BE-022 Task Centre live cancel action');
+    // Confirm on the real backend that the job actually settles to 'cancelled' (never 'completed').
+    const finalStatus = await new Promise((resolve, reject) => {
+      const deadline = Date.now() + 25000;
+      const poll = () => {
+        const req = http.request(
+          {
+            host: '127.0.0.1',
+            port: backendPort,
+            path: `/api/operations/ml_training/${cancelEid}`,
+            method: 'GET',
+            headers: { 'X-PilotODIN-Session': token, Origin: 'http://tauri.localhost' },
+          },
+          res => {
+            let raw = '';
+            res.on('data', d => { raw += d.toString('utf8'); });
+            res.on('end', () => {
+              try {
+                const body = JSON.parse(raw);
+                if (body.is_terminal) resolve(body.status);
+                else if (Date.now() > deadline) reject(new Error(`Cancel did not settle: ${body.status}`));
+                else setTimeout(poll, 150);
+              } catch (err) { reject(err); }
+            });
+          },
+        );
+        req.on('error', reject);
+        req.end();
+      };
+      poll();
+    });
+    assert.equal(finalStatus, 'cancelled', `Expected backend final status 'cancelled', got '${finalStatus}'`);
+    console.log('PASS BE-022 Task Centre strict live cancel & backend settlement');
 
     assert.deepEqual(blockedExternal, [], `Unexpected external requests: ${blockedExternal.join(', ')}`);
     console.log('P5_4_PLAYWRIGHT_PASS');

@@ -24,9 +24,9 @@ from ctypes import wintypes
 from typing import Protocol
 
 try:
-    from . import storage, bundled_inference, resource_policy, settings_storage, network_policy
+    from . import storage, bundled_inference, resource_policy, settings_storage, network_policy, heavy_lane
 except ImportError:
-    import storage, bundled_inference, resource_policy, settings_storage, network_policy
+    import storage, bundled_inference, resource_policy, settings_storage, network_policy, heavy_lane
 
 PROVIDERS = ('gemini', 'groq', 'openrouter')
 MODELS = {
@@ -1011,48 +1011,55 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
         nonlocal local_failed, deferred_mode
         if not cfg.get('local_model_enabled',True):
             local_failed='disabled';return None
-        if _ml_training_active():
-            local_failed='heavy_lane_busy';return None
-        # No local Ollama/bundled request or model load occurs when Low-memory
-        # or active Adaptive admission defers due to insufficient free RAM.
-        # Other routing, consent and deterministic-calculation rules remain.
-        loaded_bundled = (
-            bool(os.environ.get('PILOTODIN_DESKTOP_SESSION'))
-            and bundled_inference.status().get('status') == 'ready'
+        lane_lease, _holder = heavy_lane.try_acquire(
+            'local_inference', resource_id=f'insight:{task}'
         )
-        admission=(resource_policy.admit_loaded_inference()
-                   if loaded_bundled else resource_policy.admit_new_work('local_inference'))
-        if task == 'assistant' and selected_provider == 'ollama':
-            resource_policy.record_r03_event('before_generation', **admission)
-        if admission['decision']=='defer':
-            local_failed='resource_limited'
-            deferred_mode=admission.get('mode')
-            return None
-        model=cfg['local_model']
+        if lane_lease is None:
+            local_failed='heavy_lane_busy';return None
         try:
-            user = _encode_insight_prompt(context, task, question, continuation_text,
-                                          limit=bundled_inference.USER_PROMPT_LIMIT)
-            if user is None:
-                local_failed = 'prompt_budget_exceeded'
+            heavy_lane.mark_running(lane_lease)
+            # No local Ollama/bundled request or model load occurs when Low-memory
+            # or active Adaptive admission defers due to insufficient free RAM.
+            # Other routing, consent and deterministic-calculation rules remain.
+            loaded_bundled = (
+                bool(os.environ.get('PILOTODIN_DESKTOP_SESSION'))
+                and bundled_inference.status().get('status') == 'ready'
+            )
+            admission=(resource_policy.admit_loaded_inference()
+                       if loaded_bundled else resource_policy.admit_new_work('local_inference'))
+            if task == 'assistant' and selected_provider == 'ollama':
+                resource_policy.record_r03_event('before_generation', **admission)
+            if admission['decision']=='defer':
+                local_failed='resource_limited'
+                deferred_mode=admission.get('mode')
                 return None
-            if os.environ.get('PILOTODIN_DESKTOP_SESSION'):
-                body, incomplete, finish_reason = bundled_inference.generate(SYSTEM,user,cfg['local_timeout_seconds'])
-                answer=ProviderText(body,finish_reason,incomplete)
-                provider_name='bundled'
-                model=bundled_inference.MODEL_ALIAS
-            else:
-                answer=_call_ollama(model,SYSTEM,user,cfg['local_timeout_seconds'])
-                provider_name='ollama'
-            local_failed='ready'
-            return {'answer':str(answer),'source':'local_llm','provider':provider_name,'model':model,
-                    'fallback':False,'reason':None,'attempts':[],'intelligence_mode':mode,
-                    'local_status':'ready','incomplete':bool(answer.incomplete),
-                    'finish_reason':answer.finish_reason}
-        except Exception as exc:
-            # Expose only allowlisted categories. Never return raw model errors,
-            # local paths, prompts, credentials or exception messages.
-            local_failed=local_failure_code(exc)
-            return None
+            model=cfg['local_model']
+            try:
+                user = _encode_insight_prompt(context, task, question, continuation_text,
+                                              limit=bundled_inference.USER_PROMPT_LIMIT)
+                if user is None:
+                    local_failed = 'prompt_budget_exceeded'
+                    return None
+                if os.environ.get('PILOTODIN_DESKTOP_SESSION'):
+                    body, incomplete, finish_reason = bundled_inference.generate(SYSTEM,user,cfg['local_timeout_seconds'])
+                    answer=ProviderText(body,finish_reason,incomplete)
+                    provider_name='bundled'
+                    model=bundled_inference.MODEL_ALIAS
+                else:
+                    answer=_call_ollama(model,SYSTEM,user,cfg['local_timeout_seconds'])
+                    provider_name='ollama'
+                local_failed='ready'
+                return {'answer':str(answer),'source':'local_llm','provider':provider_name,'model':model,
+                        'fallback':False,'reason':None,'attempts':[],'intelligence_mode':mode,
+                        'local_status':'ready','incomplete':bool(answer.incomplete),
+                        'finish_reason':answer.finish_reason}
+            except Exception as exc:
+                # Expose only allowlisted categories. Never return raw model errors,
+                # local paths, prompts, credentials or exception messages.
+                local_failed=local_failure_code(exc)
+                return None
+        finally:
+            heavy_lane.release(lane_lease)
 
     local_result=local_try()
     if local_result:
@@ -1064,7 +1071,7 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
         'Low-memory mode deferred local AI; verified deterministic analysis used'
     )
     fallback['reason']=(
-        'ML training is currently using the workstation heavy lane; verified deterministic analysis used'
+        'Another heavy workload is currently using the workstation heavy lane; verified deterministic analysis used'
         if local_failed=='heavy_lane_busy' else
         defer_reason
         if local_failed=='resource_limited' else

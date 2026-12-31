@@ -18,9 +18,9 @@ from typing import Any, Callable
 import pandas as pd
 
 try:
-    from . import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
+    from . import ai_provider, bundled_inference, heavy_lane, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
 except ImportError:
-    import ai_provider, bundled_inference, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
+    import ai_provider, bundled_inference, heavy_lane, investigations, quality, resource_policy, storage, project_lifecycle, persistent_analysis
 
 MAX_STEPS = 8
 MAX_REASON = 240
@@ -365,8 +365,15 @@ def _ml_training_active() -> bool:
         return False
 
 
+def is_worker_alive(run_id: str) -> bool:
+    """True while the in-process worker thread for run_id is still executing."""
+    with _LOCK:
+        t = _ACTIVE.get(run_id)
+        return bool(t and t.is_alive())
+
+
 def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None, *, retain_thread=False, deterministic_only=False):
-    acquired=False
+    lane_lease=None
     deterministic_deadline=time.monotonic()+persistent_analysis.MAX_SECONDS
 
     def terminal(status, *, reason=None, error=None):
@@ -375,35 +382,44 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
 
     try:
         _set(run_id,'waiting_for_resources',only=('queued','interrupted','waiting_for_resources'))
-        waiting_for_ml=False
-        while stages is None and not acquired:
+        last_wait_reason=None
+        meta_inv_id=None
+        meta_proj_id=None
+        with storage.connect() as con:
+            meta=con.execute('SELECT investigation_id,project_id FROM odin_runs WHERE id=?',(run_id,)).fetchone()
+            if meta is not None:
+                meta_inv_id=str(meta['investigation_id'])
+                meta_proj_id=str(meta['project_id'])
+        while stages is None and lane_lease is None:
             with storage.connect() as con:
                 row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
             if not row or row['status']=='cancelled':
                 return
-            if _ml_training_active():
-                if not waiting_for_ml:
-                    _set(run_id,'waiting_for_resources',
-                         reason='Waiting for active ML training to finish',
-                         only=('waiting_for_resources',))
-                    waiting_for_ml=True
-                time.sleep(0.15)
+            lane_lease, holder = heavy_lane.try_acquire(
+                'autonomy_run',
+                resource_id=meta_inv_id or run_id,
+                project_id=meta_proj_id,
+                run_id=run_id,
+            )
+            if lane_lease is None:
+                if holder and holder.get('draining'):
+                    wait_reason='Waiting for cancelling workload to finish and release resources'
+                elif holder and holder.get('kind')=='ml_training':
+                    wait_reason='Waiting for active ML training to finish'
+                elif holder and holder.get('kind')=='local_inference':
+                    wait_reason='Waiting for active local AI request to finish'
+                else:
+                    wait_reason='Waiting for another autonomous investigation to finish'
+                if wait_reason!=last_wait_reason:
+                    _set(run_id,'waiting_for_resources',reason=wait_reason,only=('waiting_for_resources',))
+                    last_wait_reason=wait_reason
+                time.sleep(0.1)
                 continue
-            acquired=_HEAVY_SLOT.acquire(timeout=0.15)
-            if acquired:
-                with storage.connect() as con:
-                    row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
-                if not row or row['status']=='cancelled':
-                    return
-                if _ml_training_active():
-                    _HEAVY_SLOT.release()
-                    acquired=False
-                    if not waiting_for_ml:
-                        _set(run_id,'waiting_for_resources',
-                             reason='Waiting for active ML training to finish',
-                             only=('waiting_for_resources',))
-                        waiting_for_ml=True
-                    time.sleep(0.15)
+            with storage.connect() as con:
+                row=con.execute('SELECT status FROM odin_runs WHERE id=?',(run_id,)).fetchone()
+            if not row or row['status']=='cancelled':
+                return
+            heavy_lane.mark_running(lane_lease)
         _set(run_id,'running',reason=None,error=None,only=('waiting_for_resources',))
         while True:
             state=_row(run_id)
@@ -539,9 +555,10 @@ def _worker(run_id: str, planner: Planner, stages: AutonomyStages | None = None,
         if current and current['status']!='cancelled':
             terminal('failed',error=('Unexpected investigation failure: '+type(exc).__name__)[:350])
     finally:
-        if acquired:_HEAVY_SLOT.release()
         if not retain_thread:
             with _LOCK:_ACTIVE.pop(run_id,None)
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
 
 
 def start(investigation_id: str, *, max_steps: int=5, planner: Planner|None=None) -> dict:
@@ -557,7 +574,7 @@ def start(investigation_id: str, *, max_steps: int=5, planner: Planner|None=None
     old=for_investigation(investigation_id)
     if old:raise RuntimeError('This investigation already has an autonomous run; resume it instead')
     if planner is None:
-        if _ml_training_active():
+        if heavy_lane.status()['busy']:
             if not ai_provider.offline_inference_enabled():
                 raise RuntimeError('Automatic investigation requires offline AI. Enable it in AI Settings or run an analysis manually.')
         else:
@@ -595,7 +612,7 @@ def resume(investigation_id: str, *, planner: Planner|None=None)->dict:
     if planner is None and len(run['steps']) < run['max_steps'] and not any(
         step['status'] == 'proposed' for step in run['steps']
     ):
-        if _ml_training_active():
+        if heavy_lane.status()['busy']:
             if not ai_provider.offline_inference_enabled():
                 raise RuntimeError('Automatic investigation requires offline AI. Enable it in AI Settings or run an analysis manually.')
         else:
@@ -611,6 +628,7 @@ def cancel(investigation_id: str)->dict:
     if run['status'] in ('queued','waiting_for_resources','running','interrupted'):
         _set(run['id'],'cancelled',reason='Cancelled by user',
              only=('queued','waiting_for_resources','running','interrupted'))
+        heavy_lane.mark_draining('autonomy_run', investigation_id)
     return _row(run['id'])
 
 

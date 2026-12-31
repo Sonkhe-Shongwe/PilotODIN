@@ -5,7 +5,7 @@ import {App} from './App';
 import {ProjectManager} from './ProjectManager';
 import {TaskCentre} from './TaskCentre';
 import {ShellClock} from './ShellClock';
-import {shouldPollOperationsBackground} from './taskCentreState';
+import {adaptivePollIntervalMs,createOperationsPoller,shouldPollOperationsBackground} from './taskCentreState';
 import {projectOptionLabels} from './projectOptionLabels';
 import {isCurrentProjectHeldArchived,parseProjectLifecycleSignal,preserveMountedUnavailableProject,publishProjectLifecycleSignal,PROJECT_LIFECYCLE_SIGNAL_KEY} from './projectLifecycleSignal';
 import type {ManagedProject} from './ProjectManager';
@@ -204,28 +204,26 @@ export function UnifiedShell(){
  const [projectManagerOpen,setProjectManagerOpen]=useState(false);
  const [taskCentreOpen,setTaskCentreOpen]=useState(false);
  const [activeTaskCount,setActiveTaskCount]=useState(0);
- const pollOperations=shouldPollOperationsBackground(usesInterceptedFixtureAPI(),isNativeA4SmokeMode());
+ const pollOperations=shouldPollOperationsBackground(usesInterceptedFixtureAPI(),isNativeA4SmokeMode())&&!taskCentreOpen;
  useEffect(()=>{
   if(!pollOperations)return;
-  let live=true;
-  const controller=new AbortController();
-  const poll=async()=>{
-   try{
-    const data=await listOperations({limit:25},{signal:controller.signal});
-    if(live&&!controller.signal.aborted)setActiveTaskCount(data.active_count);
-   }catch{/* isolated: transient task poll error must not disturb the shell */}
-  };
-  void poll();
-  const timer=window.setInterval(()=>void poll(),activeTaskCount>0?1500:3500);
-  const onChanged=()=>void poll();
+  const poller=createOperationsPoller({
+   fetchSnapshot:signal=>listOperations({limit:25},{signal}),
+   onData:data=>setActiveTaskCount(data.active_count),
+   isHidden:()=>typeof document!=='undefined'&&document.hidden,
+   getIntervalMs:snap=>adaptivePollIntervalMs(snap,false),
+  });
+  poller.start();
+  const onChanged=()=>poller.triggerNow(true);
+  const onVisibility=()=>poller.onVisibilityChange();
   window.addEventListener(OPERATIONS_CHANGED_EVENT,onChanged);
+  document.addEventListener('visibilitychange',onVisibility);
   return()=>{
-   live=false;
-   controller.abort();
-   window.clearInterval(timer);
+   poller.stop();
    window.removeEventListener(OPERATIONS_CHANGED_EVENT,onChanged);
+   document.removeEventListener('visibilitychange',onVisibility);
   };
- },[pollOperations,activeTaskCount>0]);
+ },[pollOperations]);
  const splitRef=useRef<HTMLDivElement|null>(null);
  const tablistRef=useRef<HTMLDivElement|null>(null);
  const pendingCloseFocus=useRef<{projectId:string;view:View}|null>(null);

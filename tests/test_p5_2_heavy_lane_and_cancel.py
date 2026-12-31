@@ -221,11 +221,12 @@ def test_ml_training_refused_while_autonomy_holds_heavy_lane(env_store):
         ok = client.post(f"/api/projects/{pid}/experiments", json=_exp_body())
         assert ok.status_code == 202, ok.text
         new_eid = ok.json()["id"]
-        cancel = client.post(f"/api/experiments/{new_eid}/cancel")
-        assert cancel.status_code == 200
-        # TestClient executes FastAPI BackgroundTasks before returning, so the tiny
-        # 40-row fit may already have finished cleanly once the lane became free.
-        assert cancel.json()["status"] in ("cancelled", "cancellation_requested", "already_finished")
+        done = _wait_until(
+            lambda: (storage.get_experiment(new_eid) or {}).get("status") in ("completed", "failed", "cancelled"),
+            timeout=5.0,
+        )
+        assert done
+        assert storage.get_experiment(new_eid)["status"] == "completed"
         assert not operations.heavy_lane_status()["busy"]
 
 
@@ -311,7 +312,9 @@ def test_fast_cancel_ack_and_slow_planner_cannot_overwrite_cancelled(env_store):
             ack_s = time.monotonic() - t0
             assert ack_s <= 1.0
             assert resp.status_code == 200, resp.text
-            assert resp.json()["status"] == "cancelled"
+            assert resp.json()["status"] == "cancellation_requested"
+            assert resp.json()["settled"] is False
+            assert operations.heavy_lane_status()["draining"] is True
     finally:
         release_planner.set()
 

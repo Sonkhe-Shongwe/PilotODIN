@@ -11,9 +11,9 @@ from datetime import datetime, timezone
 from typing import Any
 
 try:
-    from . import autonomy, quality, resource_policy, storage
+    from . import autonomy, heavy_lane, quality, resource_policy, storage
 except ImportError:
-    import autonomy, quality, resource_policy, storage
+    import autonomy, heavy_lane, quality, resource_policy, storage
 
 OPERATION_KINDS = frozenset(("ml_training", "autonomy_run"))
 CANONICAL_STATUSES = frozenset((
@@ -27,6 +27,14 @@ CANONICAL_STATUSES = frozenset((
     "cancelled",
     "interrupted",
     "timed_out",
+    "unsupported",
+    "stale",
+))
+IN_FLIGHT_STATUSES = frozenset((
+    "queued",
+    "running",
+    "waiting_for_resources",
+    "cancel_requested",
 ))
 TERMINAL_STATUSES = frozenset((
     "completed",
@@ -34,6 +42,8 @@ TERMINAL_STATUSES = frozenset((
     "cancelled",
     "interrupted",
     "timed_out",
+    "unsupported",
+    "stale",
 ))
 
 _AUTONOMY_STAGE_LABELS = {
@@ -41,12 +51,16 @@ _AUTONOMY_STAGE_LABELS = {
     "running": "Running autonomous investigation",
     "waiting_for_resources": "Waiting for local resources",
     "waiting_for_approval": "Waiting for your review",
+    "cancel_requested": "Cancellation requested",
     "completed": "Completed",
     "failed": "Failed",
     "cancelled": "Cancelled",
     "interrupted": "Interrupted",
     "needs_review": "Needs your review",
     "ready_for_review": "Ready for your review",
+    "needs_approval": "Approval required in Quality",
+    "needs_clarification": "Clarification needed",
+    "unsupported": "Unsupported request",
     "stale": "Dataset version changed (stale)",
 }
 
@@ -158,6 +172,7 @@ def _build_ml_operation(
         detail = str(progress.get("detail") or "")
 
     is_terminal = status in TERMINAL_STATUSES
+    control["settled"] = is_terminal
     created_at = row["created_at"]
     updated_at = progress.get("updated_at") or created_at
     events = [
@@ -227,10 +242,32 @@ def _build_autonomy_operation(
         current_version is not None and dataset_version != current_version
     )
 
-    if raw_status in ("needs_review", "ready_for_review"):
+    worker_alive = autonomy.is_worker_alive(run_id) or heavy_lane.is_holding("autonomy_run", inv_id)
+    control: dict[str, Any] | None = None
+
+    if raw_status == "cancelled" and worker_alive:
+        status = "cancel_requested"
+        control = {
+            "cancel_requested": True,
+            "deadline_at": None,
+            "interruption_is_cooperative": True,
+            "settled": False,
+        }
+    elif raw_status == "cancelled":
+        status = "cancelled"
+        control = {
+            "cancel_requested": True,
+            "deadline_at": None,
+            "interruption_is_cooperative": True,
+            "settled": True,
+        }
+    elif raw_status in ("needs_review", "ready_for_review", "needs_approval", "needs_clarification"):
         status = "waiting_for_approval"
+    elif raw_status == "unsupported":
+        status = "unsupported"
     elif raw_status == "stale":
-        status = "interrupted"
+        status = "stale"
+        is_stale = True
     elif raw_status in CANONICAL_STATUSES:
         status = raw_status
     else:
@@ -256,15 +293,22 @@ def _build_autonomy_operation(
             "at": step.get("created_at"),
         })
 
-    stage_label = _AUTONOMY_STAGE_LABELS.get(raw_status) or _AUTONOMY_STAGE_LABELS.get(status) or raw_status
-    stop_reason = run_row.get("stop_reason")
+    if status == "cancel_requested":
+        stage_label = "Cancellation requested"
+        detail = "Waiting for the active investigation step to finish and release resources."
+    else:
+        stage_label = _AUTONOMY_STAGE_LABELS.get(raw_status) or _AUTONOMY_STAGE_LABELS.get(status) or raw_status
+        stop_reason = run_row.get("stop_reason")
+        last_error = run_row.get("last_error")
+        detail = str(stop_reason or last_error or (events[-1]["detail"] if events else stage_label))
     last_error = run_row.get("last_error")
-    detail = str(stop_reason or last_error or (events[-1]["detail"] if events else stage_label))
     created_at = run_row.get("created_at")
     updated_at = run_row.get("updated_at") or created_at
 
     can_cancel = raw_status in ("queued", "running", "waiting_for_resources")
-    can_resume = (not is_stale) and raw_status in ("interrupted", "needs_review", "waiting_for_resources")
+    # Match autonomy.resume() exactly: waiting_for_resources cannot be resumed,
+    # while non-stale failed/interrupted/needs_review runs can.
+    can_resume = (not is_stale) and raw_status in ("interrupted", "failed", "needs_review")
 
     return {
         "operation_id": f"autonomy_run:{inv_id}",
@@ -292,7 +336,7 @@ def _build_autonomy_operation(
         "can_resume": can_resume,
         "is_terminal": is_terminal,
         "error": last_error,
-        "control": None,
+        "control": control,
     }
 
 
@@ -359,9 +403,8 @@ def active_autonomy_run() -> dict[str, Any] | None:
 
 
 def heavy_lane_status() -> dict[str, Any]:
-    """Unified read-only snapshot of the workstation one-heavy-lane state."""
-    ml_op = active_ml_experiment()
-    auto_op = active_autonomy_run()
+    """Unified read-only snapshot of the atomic workstation one-heavy-lane state."""
+    snap = heavy_lane.status()
     waiting_count = 0
     with storage.connect() as con:
         if _table_exists(con, "odin_runs"):
@@ -374,13 +417,8 @@ def heavy_lane_status() -> dict[str, Any]:
         run_row = autonomy._row(str(row["id"]))
         if run_row is not None and run_row.get("status") in ("queued", "waiting_for_resources"):
             waiting_count += 1
-    return {
-        "busy": bool(ml_op or auto_op),
-        "active_operation": ml_op or auto_op,
-        "ml_training_active": ml_op is not None,
-        "autonomy_active": auto_op is not None,
-        "waiting_count": waiting_count,
-    }
+    snap["waiting_count"] = waiting_count
+    return snap
 
 
 def _resource_snapshot(all_items: list[dict[str, Any]]) -> dict[str, Any]:
@@ -570,6 +608,7 @@ def list_operations(
     for op in items:
         counts_by_status[op["status"]] = counts_by_status.get(op["status"], 0) + 1
     active_count = sum(1 for op in items if not op["is_terminal"])
+    running_count = sum(1 for op in items if op["status"] in IN_FLIGHT_STATUSES)
     resource_snap = _resource_snapshot(items)
 
     filtered = [op for op in items if status is None or op["status"] == status]
@@ -577,6 +616,7 @@ def list_operations(
         "operations": filtered[:limit],
         "total": len(filtered),
         "active_count": active_count,
+        "running_count": running_count,
         "counts_by_status": counts_by_status,
         "resource": resource_snap,
     }

@@ -28,9 +28,9 @@ except ImportError:
     from settings_http import SettingsRequestGuard
 
 try:
-    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations
+    from . import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane
 except ImportError:
-    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations
+    import dataset_publication, model_artifacts, ai_provider, ai_context, engine, storage, project_lifecycle, quality, quality_investigations, analytics, explore_filters, explore_inspector, column_intelligence, saved_analyses, data_exports, export_transfer, quality_approvals, reports, project_delete_impact, project_deletion, resource_policy, semantic_profile, semantic_review, target_opportunities, verified_answers, operations, heavy_lane
 
 @asynccontextmanager
 async def _lifespan(_app:FastAPI):
@@ -295,35 +295,41 @@ def prepare(project_id: str, target: str,
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-def train_background(eid:str,pid:str,config:dict):
+def train_background(eid:str,pid:str,config:dict,*,lane_lease=None):
     # Compare-and-set: never resurrect a job marked terminal or interrupted.
-    if not storage.claim_queued_experiment(eid):
-        return
     try:
-        storage.check_training_interruption(eid)
-        source_sha256=storage.model_training_source(eid,pid,config)
-        p=storage.get_project(pid)
-        df=df_for(p,config["quality_version"])
-        if not storage.advance_running_experiment(
-            eid,"training_models","Data loaded; cross-validating and fitting the selected model candidates."
-        ):
-            return  # A recovery/terminal transition superseded this worker.
-        result, pipes, x_test, y_test = engine.run_training(
-            df,**{k:config[k] for k in ("target","excluded","models","task","split_strategy","split_column")},
-            stop_check=lambda: storage.check_training_interruption(eid),
-            numeric_imputation=config.get("numeric_imputation", "median"),
-            categorical_imputation=config.get("categorical_imputation", "most_frequent"),
-        )
-        if not storage.advance_running_experiment(
-            eid,"saving_artifacts","Model comparisons finished; saving fitted pipelines and held-out evaluation data."
-        ):
+        if not storage.claim_queued_experiment(eid):
             return
-        model_artifacts.publish(eid,config,source_sha256,result,pipes,(x_test,y_test))
-    except storage.TrainingInterrupted as e:
-        storage.finish_interrupted_experiment(eid,e.status)
-    except Exception as e:
-        # A committed experiment cannot be downgraded by a lost acknowledgement.
-        storage.finish_running_experiment(eid,"failed",error=f"{type(e).__name__}: {str(e)[:600]}")
+        if lane_lease is not None:
+            heavy_lane.mark_running(lane_lease)
+        try:
+            storage.check_training_interruption(eid)
+            source_sha256=storage.model_training_source(eid,pid,config)
+            p=storage.get_project(pid)
+            df=df_for(p,config["quality_version"])
+            if not storage.advance_running_experiment(
+                eid,"training_models","Data loaded; cross-validating and fitting the selected model candidates."
+            ):
+                return  # A recovery/terminal transition superseded this worker.
+            result, pipes, x_test, y_test = engine.run_training(
+                df,**{k:config[k] for k in ("target","excluded","models","task","split_strategy","split_column")},
+                stop_check=lambda: storage.check_training_interruption(eid),
+                numeric_imputation=config.get("numeric_imputation", "median"),
+                categorical_imputation=config.get("categorical_imputation", "most_frequent"),
+            )
+            if not storage.advance_running_experiment(
+                eid,"saving_artifacts","Model comparisons finished; saving fitted pipelines and held-out evaluation data."
+            ):
+                return
+            model_artifacts.publish(eid,config,source_sha256,result,pipes,(x_test,y_test))
+        except storage.TrainingInterrupted as e:
+            storage.finish_interrupted_experiment(eid,e.status)
+        except Exception as e:
+            # A committed experiment cannot be downgraded by a lost acknowledgement.
+            storage.finish_running_experiment(eid,"failed",error=f"{type(e).__name__}: {str(e)[:600]}")
+    finally:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
 
 
 @app.post("/api/projects/{project_id}/experiments",status_code=202)
@@ -372,6 +378,7 @@ def new_experiment(project_id:str,body:ExperimentRequest,background_tasks:Backgr
     # reserve the same atomic workstation-wide ML fitting slot, so switching
     # to Adaptive or Performance cannot queue concurrent expensive training.
     # Existing engine model/row/matrix and leakage caps remain independent.
+    lane_lease = None
     if owner is None:
         admission = resource_policy.admit_new_work("training")
         if admission["decision"] == "defer":
@@ -382,13 +389,25 @@ def new_experiment(project_id:str,body:ExperimentRequest,background_tasks:Backgr
                 "required_free_gib": admission["required_free_gib"],
                 "retryable": True,
             })
-        active_auto = operations.active_autonomy_run()
-        if active_auto is not None:
+        lane_lease, active_holder = heavy_lane.try_acquire(
+            "ml_training", resource_id="pending", project_id=project_id
+        )
+        if lane_lease is None:
+            if active_holder and active_holder.get("kind") == "ml_training":
+                raise HTTPException(status_code=503, detail={
+                    "code": "ml_training_slot_busy",
+                    "operation": "training",
+                    "draining": bool(active_holder.get("draining")),
+                    "active_operation": active_holder,
+                    "message": "Another ML training operation is queued or running. Retry when that training finishes.",
+                    "retryable": True,
+                })
             raise HTTPException(status_code=503, detail={
                 "code": "heavy_lane_busy",
                 "operation": "training",
-                "active_operation": active_auto,
-                "message": "An autonomous investigation is currently using the workstation heavy lane. Retry once it pauses or finishes.",
+                "draining": bool(active_holder and active_holder.get("draining")),
+                "active_operation": active_holder,
+                "message": "Another heavy workload is currently using the workstation heavy lane. Retry once it finishes and releases resources.",
                 "retryable": True,
             })
     config={"target":body.target,"task":body.task,"excluded":body.excluded_features,"models":body.models,
@@ -409,14 +428,20 @@ def new_experiment(project_id:str,body:ExperimentRequest,background_tasks:Backgr
         eid=storage.new_experiment_with_capacity(
             project_id,config,expected_quality_version=version)
     except project_lifecycle.ProjectLifecycleError as exc:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
         if owner is not None:
             owner.publication_refused()  # Known pre-insert transaction refusal.
         raise HTTPException(status_code=exc.status,detail=str(exc)) from exc
     except storage.TrainingVersionConflict as exc:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
         if owner is not None:
             owner.publication_refused()  # Known pre-insert transaction refusal.
         raise HTTPException(status_code=409,detail=str(exc)) from exc
     except storage.TrainingSlotBusy as exc:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
         if owner is not None:
             owner.publication_refused()  # Known pre-insert transaction refusal.
         raise HTTPException(status_code=503,detail={
@@ -424,8 +449,14 @@ def new_experiment(project_id:str,body:ExperimentRequest,background_tasks:Backgr
             "message": str(exc)+" Retry when that training finishes.",
             "retryable": True,
         }) from exc
+    except Exception:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
+        raise
     if owner is None:
-        background_tasks.add_task(train_background,eid,project_id,config)
+        if lane_lease is not None:
+            heavy_lane.bind_resource_id(lane_lease, eid)
+        background_tasks.add_task(train_background,eid,project_id,config,lane_lease=lane_lease)
     else:
         callback = owner.bind(eid, lambda exact_id: train_background(exact_id,project_id,config),
                               durable_training.settle_unstarted,durable_training.terminal)
@@ -449,9 +480,14 @@ def cancel_training(experiment_id:str, request:Request):
     state=storage.request_training_cancel(experiment_id)
     if state is None:
         raise HTTPException(status_code=404,detail="Experiment not found")
+    if state=="cancelled":
+        heavy_lane.release_if_reserved("ml_training", experiment_id)
+    elif state=="cancellation_requested":
+        heavy_lane.mark_draining("ml_training", experiment_id)
     # A running request is NOT yet cancelled; it must reach a worker checkpoint.
     return {
         "status":state,
+        "settled":state in ("cancelled","already_finished"),
         "message":(
             "Queued experiment cancelled before execution." if state=="cancelled"
             else "Cancellation requested. A running sklearn CV/fit cannot be forcibly stopped; "
@@ -1225,16 +1261,18 @@ def resource_preflight(request: Request,
                 **admission,
                 "decision": "defer",
                 "code": "heavy_lane_busy",
+                "draining": lane["draining"],
                 "active_operation": lane["active_operation"],
                 "note": "Another heavy workload is currently active on the workstation heavy lane; retry once it finishes.",
             }
-        elif operation == "local_inference" and lane["ml_training_active"]:
+        elif operation == "local_inference" and lane["busy"]:
             admission = {
                 **admission,
                 "decision": "defer",
                 "code": "heavy_lane_busy",
+                "draining": lane["draining"],
                 "active_operation": lane["active_operation"],
-                "note": "ML training is currently active on the workstation heavy lane; verified deterministic analysis remains available.",
+                "note": "Another heavy workload is currently active on the workstation heavy lane; verified deterministic analysis remains available.",
             }
     if operation == 'local_inference' and insight_context == 'assistant' and selected_provider == 'ollama':
         resource_policy.record_r03_event('desktop_preflight', **admission)
@@ -1609,6 +1647,7 @@ def cancel_operation(kind: str, operation_id: str, request: Request):
             'kind': 'ml_training',
             'id': operation_id,
             'status': res['status'],
+            'settled': bool(res.get('settled')),
             'message': res['message'],
             'operation': updated,
         }
@@ -1617,12 +1656,23 @@ def cancel_operation(kind: str, operation_id: str, request: Request):
         raise HTTPException(status_code=404, detail='Operation not found')
     res = cancel_autonomous_run(inv_id)
     updated = operations.get_operation('autonomy_run', inv_id)
+    if updated and updated.get('status') == 'cancel_requested':
+        return {
+            'operation_id': f'autonomy_run:{inv_id}',
+            'kind': 'autonomy_run',
+            'id': inv_id,
+            'status': 'cancellation_requested',
+            'settled': False,
+            'message': 'Cancellation requested. The active investigation step will stop at its next safe checkpoint and release resources.',
+            'operation': updated,
+        }
     return {
         'operation_id': f'autonomy_run:{inv_id}',
         'kind': 'autonomy_run',
         'id': inv_id,
-        'status': (res or {}).get('status'),
-        'message': 'Autonomous investigation cancellation processed.',
+        'status': (updated or {}).get('status') or (res or {}).get('status'),
+        'settled': True,
+        'message': 'Autonomous investigation cancelled.',
         'operation': updated,
     }
 
