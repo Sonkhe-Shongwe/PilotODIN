@@ -76,8 +76,8 @@ test('sidebar handles only unmodified navigation keys and focuses the destinatio
   assert.match(shell,/const next=nextSidebarViewByKey\(sidebarViews,view,event\.key\)/);
   assert.match(shell,/if\(!next\)return;\s*event\.preventDefault\(\)/);
   assert.match(shell,/closest\('#po-nav-items'\)\?\.querySelectorAll<HTMLButtonElement>\('\.po-nav-item'\)/);
-  assert.match(shell,/buttons\?\.item\(sidebarViews\.indexOf\(next\)\)\?\.focus\(\)/);
-  assert.match(shell,/if\(next!==active&&!navigateWithDockGuard\(next\)\)return/);
+  assert.match(shell,/const target=buttons\?\.item\(sidebarViews\.indexOf\(next\)\)/);
+  assert.match(shell,/if\(next!==active\)\{navigateWithDockGuard\(next,\(\)=>target\?\.focus\(\)\);return;\}\s*target\?\.focus\(\)/);
 });
 
 test('sidebar label buttons get key handlers without changing existing click or tab controls',()=>{

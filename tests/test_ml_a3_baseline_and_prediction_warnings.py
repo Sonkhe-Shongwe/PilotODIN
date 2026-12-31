@@ -24,7 +24,8 @@ def test_classifier_baseline_uses_development_training_targets_only():
     result,pipes,xt,yt=engine.run_training(df,"Outcome",[],["logistic_regression"],"classification")
     assert result["baseline_reference"] in {"Yes","No"}
     assert result["test_rows"]==len(yt)
-    expected=float(engine.f1_score(yt,np.repeat(result["baseline_reference"],len(yt)),
+    from sklearn.metrics import f1_score
+    expected=float(f1_score(yt,np.repeat(result["baseline_reference"],len(yt)),
                                    average="macro",zero_division=0))
     calculated=engine.heldout_baseline_metric("classification",yt,result["baseline_reference"])
     assert calculated==round(expected,5)

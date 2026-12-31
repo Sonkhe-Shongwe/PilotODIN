@@ -34,10 +34,10 @@ test('Prepare exposes a backend-sourced 8 GB resource limit without hardcoded fr
  assert.match(api,/resource_plan\?:\{labelled_rows:number/);
  assert.match(api,/estimated_dense_training_mb:number/);
  assert.match(app,/Local training resource preflight/);
- assert.match(app,/prep\.resource_plan\.within_local_budget/);
+ assert.match(app,/selectedBudget\.denseLimitExceeded/);
  assert.match(app,/prep\.resource_plan\.row_limit/);
  assert.match(app,/prep\.resource_plan\.estimated_dense_mb_limit/);
- assert.match(app,/before manual exclusions|prep\.resource_plan_scope/);
- assert.match(app,/the source project remains unchanged|separately reviewed smaller dataset/i);
+ assert.match(app,/Estimates reflect exclusions, the split key and the missing-value strategy|prep\.resource_plan\.note/);
+ assert.match(app,/Review exclusions before training|the source project remains unchanged|separately reviewed smaller dataset/i);
  assert.match(css,/\.po-ml-resource-plan/);
 });

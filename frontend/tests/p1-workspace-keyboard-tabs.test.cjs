@@ -58,8 +58,8 @@ test('shell keyboard event handles only unmodified keys, prevents only handled d
   assert.match(source,/if\(event\.altKey\|\|event\.ctrlKey\|\|event\.metaKey\|\|event\.shiftKey\)return/);
   assert.match(source,/const next=nextWorkspaceTabByKey\(shownTabs,view,event\.key\)/);
   assert.match(source,/if\(!next\)return;\s*event\.preventDefault\(\)/);
-  assert.match(source,/tabButtons\?\.item\(shownTabs\.indexOf\(next\)\)\?\.focus\(\)/);
-  assert.match(source,/if\(next!==active&&!navigateWithDockGuard\(next\)\)return/);
+  assert.match(source,/const target=tabButtons\?\.item\(shownTabs\.indexOf\(next\)\)/);
+  assert.match(source,/if\(next!==active\)\{navigateWithDockGuard\(next,\(\)=>target\?\.focus\(\)\);return;\}\s*target\?\.focus\(\)/);
 });
 
 test('tablist uses one roving tab stop with explicit selected state and labelled panel',()=>{

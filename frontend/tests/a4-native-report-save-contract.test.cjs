@@ -29,8 +29,8 @@ test('Native save is type-restricted and returns cancel without a write',()=>{
  const writer=rust.split('fn write_verified_report(')[1]?.split('#[cfg(test)]')[0];
  assert.ok(command&&writer);
  const cancel=command.indexOf('status: "cancelled"');
- assert.ok(cancel>=0&&cancel<command.indexOf('write_verified_report(&path, &format, &bytes)'));
- const publish=writer.indexOf('report_file::publish_report(path, bytes,');
+ assert.ok(cancel>=0&&cancel<command.indexOf('write_verified_report(&destination, &bytes, replace_confirmed)'));
+ const publish=writer.indexOf('report_file::publish_report(destination, bytes,');
  assert.ok(publish>=0&&publish<writer.indexOf('status: "saved"'));
  assert.doesNotMatch(writer,/std::fs::write\(/);
  const file=native('src/report_file.rs');
@@ -39,7 +39,7 @@ test('Native save is type-restricted and returns cancel without a write',()=>{
  assert.match(file,/file\.sync_all\(\)/);
  assert.match(file,/file\.read_exact\(actual_chunk\)/);
  assert.match(file,/if &\*actual_chunk != expected_chunk/);
- assert.match(file,/verified\.and_then\(\|\(\)\| fs::rename\(&staging, path\)\)/);
+ assert.match(file,/let publication = if replaced \{ fs::rename\(&staging, path\) \}\s*else \{ fs::hard_link\(&staging, path\) \};/);
  assert.doesNotMatch(file.split('#[cfg(test)]')[0],/fs::remove_file\(path\)|fs::copy\(/);
 });
 

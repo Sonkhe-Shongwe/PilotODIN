@@ -55,7 +55,7 @@ test('shell routes only explicit dock close through project-scoped focus and lay
  assert.match(s,/import \{canRestoreDockDismissFocus,planDockDismissFocus\} from '\.\/dockDismissFocus'/);
  assert.match(s,/const pendingDockDismissFocus=useRef<\{projectId:string;view:View\}\|null>\(null\)/);
  assert.match(s,/const closeDock=\(\)=>\{\s*const focus=planDockDismissFocus\(projectId,active,shownTabs,dock,workspaceReady\)/);
- assert.match(s,/if\(!focus\)return;\s*pendingDockDismissFocus\.current=focus;\s*setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\)/);
+ assert.match(s,/if\(!focus\|\|!confirmEditedDockDiscard\('close'\)\)return;\s*editedDock\.current=null;\s*pendingDockDismissFocus\.current=focus;\s*setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\)/);
  assert.match(s,/<button type="button" onClick=\{closeDock\} aria-label="Close docked pane"/);
 });
 test('focus effect waits for finished dock close and safely clears an obsolete project',()=>{
@@ -72,6 +72,6 @@ test('existing accepted tab-close, sidebar and project gating remain wired',()=>
  assert.match(s,/onKeyDown=\{event=>onSidebarKeyDown\(event,id\)\}/);
  assert.match(s,/onKeyDown=\{event=>onWorkspaceTabKeyDown\(event,view\)\}/);
  assert.match(s,/const workspaceReady=isProjectWorkspaceRestored\(projectId,restoredFor,catalogState\)/);
- assert.match(s,/setDock\(readDock\(projectId\)\)/);
+ assert.match(s,/const savedDock=readDock\(projectId\);\s*setDock\(savedDock\.secondary===preferred\?nextDockLayout\(savedDock,\{kind:'close'\}\):savedDock\)/);
  assert.match(s,/aria-label="Move docked pane to opposite side"/);
 });

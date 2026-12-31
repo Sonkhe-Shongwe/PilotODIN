@@ -147,7 +147,7 @@ test("hosted P4 prestarted plan retains the isolated identity and excludes priva
 });
 
 test("hosted runner clears private serving inputs before native, probe, relaunch and cleanup",()=>{
-  const src=fs.readFileSync(path.join(root,"..","qa","p4_native","Run_P4_71_Disposable_Windows.ps1"),"utf8");
+  const src=fs.readFileSync(path.join(root,"..","qa","p4_native","Run_P4_71_Disposable_Windows.ps1"),"utf8").replace(/\r\n/g,"\n");
   const backend=src.indexOf("$backend = Start-Process -FilePath 'python.exe'");
   const vite=src.indexOf("$devServer = Start-Process -FilePath 'node.exe'");
   const clear=src.indexOf("\n Clear-PrivateServingInputs\n Assert-PublicNativeEnvironment",vite);

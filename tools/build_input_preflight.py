@@ -98,6 +98,14 @@ def checked_directory(path):
 
 
 def identity(info):
+    # On Windows CPython 3.12, lstat().st_ctime_ns reports creation time while
+    # fstat(fd).st_ctime_ns reports modification time, causing false FILE_CHANGED
+    # rejections whenever creation and modification timestamps differ. Always bind
+    # volume/inode/size/mtime/link-count; include st_ctime_ns on POSIX where both
+    # syscalls share identical inode-change semantics.
+    if os.name == "nt":
+        return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+                info.st_nlink)
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
             info.st_ctime_ns, info.st_nlink)
 

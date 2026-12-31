@@ -18,8 +18,9 @@ test('Navigation uses an actual outgoing phase and synchronous route commit',()=
  assert.match(css,/view-transition-name:none!important/);
 });
 test('Simple page navigation does not refresh projects via HTTP',()=>{
- assert.match(shell,/const onRoute=\(\)=>setActive\(routeView\(\)\)/);
+ assert.match(shell,/if\(requested!==active\)setActive\(requested\)/);
  assert.doesNotMatch(shell,/const onRoute=\(\)=>\{setActive\(routeView\(\)\);update\(\)\}/);
+ assert.doesNotMatch(shell,/window\.addEventListener\('hashchange',[^)]*refreshProjects/);
 });
 test('Sidebar icon remains mounted and rotates, and active highlight fades',()=>{
  assert.match(shell,/<PanelLeftClose className="po-toggle-glyph"/);

@@ -2140,7 +2140,9 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
                 cloud_intent=bool(body.cloud_intent),
             )
             try:
-                mem_digest = ai_memory.compact_for_context(ai_memory.build_digest(project_id, version))
+                mem_digest = ai_memory.compact_for_context(
+                    ai_memory.build_digest(project_id, version, issues=working[2] if len(working) > 2 else None)
+                )
             except Exception:
                 mem_digest = None
             managed = ai_context_manager.assemble(

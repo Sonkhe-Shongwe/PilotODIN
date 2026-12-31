@@ -186,7 +186,7 @@ class GeneratedBookendSourceTests(TestCase):
             self.assertEqual(json.loads(out.getvalue())["stage"], "final")
 
     def test_non_windows_host_rejects_before_git_or_fixture(self):
-        with patch.object(bookends.subprocess, "run") as process:
+        with patch.object(bookends.os, "name", "posix"), patch.object(bookends.subprocess, "run") as process:
             with self.assertRaises(bookends.BookendBlocked):
                 bookends.capture_approved(SOURCE, GOOD_ENV)
             process.assert_not_called()

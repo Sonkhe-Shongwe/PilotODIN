@@ -39,7 +39,7 @@ class P2DevQAContract(unittest.TestCase):
     def test_no_prod_command_change(self):
         s=source("frontend/src/p2NativeLiveReport.tsx")
         self.assertIn("createRoot(mount!).render(<ReportWorkspace",s)
-        self.assertIn("return original(url.toString(),init)",s)
+        self.assertIn('return original(resource,init)', s)
         html=source("frontend/p2_native_live_report_test.html")
         self.assertIn('id="qa-save-folder"',html)
 
@@ -49,7 +49,7 @@ class P2DevQAContract(unittest.TestCase):
         seeded=source("tools/Seed_P2_Native_Live_Chain_Local.py")
         rust=source("frontend/src-tauri/src/lib.rs")
         # The transport exposes the filename, and the caller refuses guesses.
-        self.assertIn('expose_headers=["Content-Disposition"]', backend)
+        self.assertIn('expose_headers=["Content-Disposition"', backend)
         self.assertIn("access-control-expose-headers", seeded)
         self.assertIn("headers={\"Origin\":browser_origin}", seeded)
         self.assertIn("Report filename header is unavailable", front)

@@ -40,7 +40,7 @@ function harness(){
     liveProfileVersionGuard:{current:createLiveProfileVersionGuard('A',0)},
     get:url=>{reads.push(url);return gate.then(()=>{
       if(url.endsWith('/live-profile'))return {version:0};
-      return {id:'B',name:'disposable',filename:'synthetic.csv'};
+      return {id:'B',name:'disposable',filename:'synthetic.csv',experiments:[]};
     })},
     localStorage:{getItem:()=>shared,setItem:(key,value)=>{shared=value;events.push('selected:'+value)}},
     mayCommitProjectSelection:(start,now,pid)=>start===now&&pid==='B',

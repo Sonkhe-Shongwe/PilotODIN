@@ -7,17 +7,17 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 
 test('P1 failed project imports never mask the error with missing Quality tables',()=>{
  const main=read('backend/main.py');
+ const pub=read('backend/dataset_publication.py');
  const testSource=read('tests/test_p1_import_recovery.py');
- assert.match(main,/def _rollback_failed_project_import\(pid: str \| None, path: Path\)/);
- assert.match(main,/SELECT name FROM sqlite_master WHERE type='table'/);
- assert.match(main,/if table in tables/);
- assert.match(main,/con\.execute\("DELETE FROM projects WHERE id=\?"/);
- assert.match(main,/path\.unlink\(missing_ok=True\)/);
- assert.match(main,/Import failed and could not be rolled back safely/);
+ assert.match(main,/dataset_publication\.recover_pending\(\)/);
+ assert.match(main,/dataset_publication\.publish\(filename,ext,b\)/);
+ assert.match(main,/UnconfirmedPublication/);
+ assert.match(pub,/def recover_pending\(/);
+ assert.match(pub,/def publish\(/);
  assert.match(testSource,/test_import_rollback_works_when_quality_schema_is_missing/);
  assert.match(testSource,/test_partial_quality_registration_is_rolled_back_atomically/);
  assert.match(testSource,/test_rejected_invalid_dataset_removes_staged_bytes/);
- assert.match(testSource,/test_import_rollback_failure_keeps_source_for_recovery/);
+ assert.match(testSource,/test_unknown_commit_state_keeps_source_for_recovery|test_import_rollback_failure_keeps_source_for_recovery/);
 });
 
 test('Early E2 hardware inventory cannot make unsupported offline AI claims',()=>{

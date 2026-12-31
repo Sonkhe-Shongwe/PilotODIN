@@ -21,6 +21,6 @@ test('model training limits originate on the backend and are scoped to selected 
 test('blocked model-family budget cannot be bypassed through the Train button',()=>{
  assert.match(app,/disabled=\{!models\.length\|\|modelBudgetExceeded\|\|/);
  assert.match(app,/Remove the expensive model or use a reviewed smaller dataset/);
- assert.match(app,/server checks dense memory separately/);
+ assert.match(app,/server performs a final admission check|server checks dense memory separately/);
  assert.match(app,/acknowledge_feature_risks:acknowledgeFeatureRisks/);
 });

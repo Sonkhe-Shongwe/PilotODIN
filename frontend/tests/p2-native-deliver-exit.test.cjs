@@ -135,7 +135,7 @@ test('non-native browser fallback remains synchronous and requires explicit cons
 });
 
 test('source connects shell header and keyboard focus to deferred action on actual route approval',()=>{
- assert.match(shell,/onClick=\{\(\)=>navigateWithDockGuard\('overview',\(\)=>setNewProjectOpen\(true\)\)\}/);
+ assert.match(shell,/navigateWithDockGuard\('overview',\(\)=>setNewProjectOpen\(true\)\)/);
  assert.match(shell,/navigateWithDockGuard\(next,\(\)=>target\?\.focus\(\)\)/);
  assert.match(shell,/if\(primaryExit\)preapprovedRoutePush\.current=/);
  assert.match(shell,/if\(ticket!==nativeDeliverExitTicket\.current\)return/);

@@ -646,7 +646,7 @@ test('C3 all hosted browser launch sites and auxiliary Python children select co
   assert.match(config,/prepareHostedHttp\(\)/,phase);
  }
  const persistent=fs.readFileSync(path.resolve(__dirname,'../e2e/p4-real-http-review-queue.spec.ts'),'utf8');
- assert.match(persistent,/launchPersistentContext\(profile,\{\s*env:hostedBrowserEnvironment\(\)/);
+ assert.match(persistent,/launchPersistentContext\(profile,\{[\s\S]*?env:hostedBrowserEnvironment\(\)/);
  for(const name of ['p1-real-http.spec.ts','p1-real-http-export.spec.ts','p2-real-http-guided-report-persistence.spec.ts']){
   const source=fs.readFileSync(path.resolve(__dirname,'../e2e',name),'utf8');
   assert.match(source,/env:hostedAuditEnvironment\(\)/,name);

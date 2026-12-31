@@ -151,7 +151,7 @@ class P2UnicodeRendererSeamContracts(unittest.TestCase):
         text = [v.text for v in old.contents if isinstance(v, String)]
         self.assertIn("A", text)
         self.assertIn("B", text)
-        self.assertEqual(report_charts.measure_caption(spec), "Count of records by Category")
+        self.assertEqual(report_charts.measure_caption(spec), "Record count by Category")
 
 
 if __name__ == "__main__":

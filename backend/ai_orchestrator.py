@@ -487,7 +487,8 @@ def _tier0_verified_response(
         "context_compacted": False,
         "omitted_context_items": {},
     }
-    if can_cache and verified.get("analysis") is not None and still_current():
+    is_live_status = "training_started" in (verified.get("facts") or {})
+    if can_cache and verified.get("analysis") is not None and not is_live_status and still_current():
         ai_cache.put(
             project_id=project_id,
             dataset_version=version,
@@ -756,7 +757,9 @@ def run_insight(
         cloud_intent=bool(cloud_intent),
     )
     try:
-        mem_digest = ai_memory.compact_for_context(ai_memory.build_digest(project_id, version))
+        mem_digest = ai_memory.compact_for_context(
+            ai_memory.build_digest(project_id, version, issues=working_data[2] if len(working_data) > 2 else None)
+        )
     except Exception:
         mem_digest = None
     managed = ai_context_manager.assemble(
@@ -815,6 +818,7 @@ def run_insight(
         cloud_intent=cloud_intent,
         still_current=still_current,
         expected_revision=consent_revision,
+        pre_omitted=managed.omitted_items or None,
     )
 
     verification_rejected = False

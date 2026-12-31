@@ -133,10 +133,10 @@ test('the shell does not clear the edit marker on mere upload consent',()=>{
  const end=shell.indexOf('const approvePrimaryProjectLoad=',start);
  assert.ok(start>0&&end>start);
  const section=shell.slice(start,end);
- assert.match(section,/return confirmEditedDockDiscard\('switch-project'\)/);
+ assert.match(section,/return confirmProjectDraftDiscard\(\)/);
  const authorisation=section.slice(0,section.indexOf('const commitPrimaryUploadedProject='));
  assert.doesNotMatch(authorisation,/editedDock\.current=null/);
- assert.match(section,/const commitPrimaryUploadedProject=\(\)=>\{editedDock\.current=null;\}/);
+ assert.match(section,/const commitPrimaryUploadedProject=\(\)=>\{editedDock\.current=null;editedPrimary\.current=null;\}/);
 });
 test('the primary Studio alone receives upload preflight and commit callbacks',()=>{
  assert.match(app,/onBeforePrimaryProjectUpload\?:\(\)=>boolean/);
@@ -151,7 +151,7 @@ test('post-upload opening cannot consume old approval after a different project 
 });
 test('upload consent does not save arbitrary field contents or run ML or Quality actions',()=>{
  const start=shell.indexOf('const approvePrimaryProjectUpload=');
- const end=shell.indexOf('const approvePrimaryProjectLoad=',start);
+ const end=shell.indexOf('const commitPrimaryLoadedProject=',start);
  const section=shell.slice(start,end);
  assert.doesNotMatch(section,/localStorage|sessionStorage|predictVals|train\(|upload\(|post\(|setQualityVersion|setProjectId/);
 });

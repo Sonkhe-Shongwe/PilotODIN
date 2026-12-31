@@ -118,7 +118,12 @@ def record_note(
     }
 
 
-def build_digest(project_id: str, dataset_version: int | None = None) -> dict[str, Any]:
+def build_digest(
+    project_id: str,
+    dataset_version: int | None = None,
+    *,
+    issues: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     """Build a strictly project- and version-isolated analytical memory digest."""
     init()
     version = int(quality.current_version(project_id)) if dataset_version is None else int(dataset_version)
@@ -211,18 +216,27 @@ def build_digest(project_id: str, dataset_version: int | None = None) -> dict[st
                 })
 
     # 5. Dismissed / rejected quality cleaning proposals at current version
-    try:
-        snap = quality.snapshot(project_id)
-        if int(snap.get("version", -1)) == version:
-            for item in snap.get("issues") or []:
-                if item.get("decision") in ("ignored", "dismissed", "rejected"):
-                    rejected_cleaning.append({
-                        "kind": str(item.get("kind") or ""),
-                        "column": str(item.get("column") or "")[:100],
-                        "decision": str(item.get("decision")),
-                    })
-    except Exception:
-        pass
+    if issues is not None:
+        for item in issues:
+            if isinstance(item, dict) and item.get("decision") in ("ignored", "dismissed", "rejected"):
+                rejected_cleaning.append({
+                    "kind": str(item.get("kind") or ""),
+                    "column": str(item.get("column") or "")[:100],
+                    "decision": str(item.get("decision")),
+                })
+    else:
+        try:
+            snap = quality.snapshot(project_id)
+            if int(snap.get("version", -1)) == version:
+                for item in snap.get("issues") or []:
+                    if item.get("decision") in ("ignored", "dismissed", "rejected"):
+                        rejected_cleaning.append({
+                            "kind": str(item.get("kind") or ""),
+                            "column": str(item.get("column") or "")[:100],
+                            "decision": str(item.get("decision")),
+                        })
+        except Exception:
+            pass
 
     digest: dict[str, Any] = {
         "project_id": project_id,

@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
-const quality=fs.readFileSync(path.resolve(__dirname,'../src/QualityWorkspace.tsx'),'utf8');
+const quality=fs.readFileSync(path.resolve(__dirname,'../src/QualityWorkspace.tsx'),'utf8').replace(/\r\n/g,'\n');
 function extract(startText,endText,exported){
   const start=quality.indexOf(startText),end=quality.indexOf(endText,start);
   assert.ok(start>=0&&end>start,'Production Quality handler must be extractable: '+startText);

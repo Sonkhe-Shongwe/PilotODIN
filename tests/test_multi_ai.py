@@ -27,6 +27,9 @@ def clean_ai_config(tmp_path,monkeypatch):
     isolate_ai_store(monkeypatch, ai_provider, tmp_path)
     ai_provider._memory_keys.clear();ai_provider._cooldowns.clear()
     for env in ai_provider.ENV_KEYS.values():monkeypatch.delenv(env,raising=False)
+    def _no_host_ollama(*_args, **_kwargs):
+        raise urllib.error.URLError("test_isolated_no_ollama")
+    monkeypatch.setattr(ai_provider, "_local_inference_response", _no_host_ollama)
     yield
     ai_provider._memory_keys.clear();ai_provider._cooldowns.clear()
 
@@ -235,9 +238,10 @@ def test_ai_requests_cannot_change_dataset_or_approve_actions(pid):
 
 
 def test_env_var_key_detected_without_writing_to_disk(monkeypatch):
+    # Security policy forbids ambient environment-variable API key fallback.
     monkeypatch.setenv('GEMINI_API_KEY','environment_secret_for_test')
     status=client.get('/api/ai/settings').json()
-    assert status['providers'][0]['connected']
+    assert status['providers'][0]['connected'] is False
     assert 'environment_secret_for_test' not in json.dumps(status)
 
 

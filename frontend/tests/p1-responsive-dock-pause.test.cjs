@@ -63,13 +63,15 @@ test('responsive shell measures actual content width and preserves configured do
   assert.match(src,/observer\.disconnect\(\)/);
   assert.match(src,/const canSplit=dockConfigured&&hasRoomForDock\(dock,paneWidth\)/);
   assert.match(src,/const dockPaused=dockConfigured&&!canSplit/);
-  assert.match(src,/setDock\(readDock\(projectId\)\)/);
+  assert.match(src,/const savedDock=readDock\(projectId\);\s*setDock\(savedDock\.secondary===preferred\?nextDockLayout\(savedDock,\{kind:'close'\}\):savedDock\)/);
 });
 
 test('temporary collapse hides the resizer and secondary App, not the main workspace',()=>{
   const src=fs.readFileSync(path.resolve(__dirname,'../src/UnifiedShell.tsx'),'utf8');
-  assert.match(src,/\{canSplit&&<>/);
-  assert.match(src,/className="po-primary-pane"/);
+  assert.match(src,/\{mountDock&&<>/);
+  assert.match(src,/className="po-pane-resizer" hidden=\{!canSplit\}/);
+  assert.match(src,/className="po-secondary-pane" hidden=\{!canSplit\}/);
+  assert.match(src,/className=\{`po-primary-pane/);
   assert.match(src,/dockPaused&&<div className="po-dock-narrow-notice" role="status"/);
   assert.match(src,/!dockConfigured&&projectId&&<div className="po-dock-drop-target"/);
   assert.match(src,/embeddedProjectId=\{projectId\}/);

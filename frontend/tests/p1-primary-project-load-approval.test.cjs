@@ -62,7 +62,7 @@ function harness({approved=false,embedded=false,pid='B',current='A',shellCallbac
     if(selectedAfterFetch!==null)sharedSelection=selectedAfterFetch;
     return {version:0};
    }
-   return {id:pid,filename:'existing.csv'};
+   return {id:pid,filename:'existing.csv',experiments:[]};
   },
   localStorage:{
    getItem:name=>{assert.equal(name,'pilotodin-current');return sharedSelection},
@@ -178,7 +178,7 @@ test('import never reports project opened when the subsequent guarded load is ca
 });
 test('project preflight introduces no form-value persistence or ML actions',()=>{
  const start=shell.indexOf('const approvePrimaryProjectLoad=');
- const end=shell.indexOf('const chooseProject=',start);
+ const end=shell.indexOf('const metadataChanged=',start);
  const section=shell.slice(start,end);
  assert.doesNotMatch(section,/localStorage|sessionStorage|fetch\(|post\(|upload\(|predictVals|train\(|setProjectId/);
 });

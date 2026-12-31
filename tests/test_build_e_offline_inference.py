@@ -107,6 +107,8 @@ def test_production_ai_uses_bundle_not_installed_ollama(monkeypatch):
         monkeypatch.setenv('PILOTODIN_BUNDLED_LLM_PORT', str(port))
         monkeypatch.setenv('PILOTODIN_BUNDLED_LLM_TOKEN', 'test-' + 't' * 60)
         monkeypatch.setattr(ai_provider, '_read_config', lambda: {**ai_provider.DEFAULTS, 'intelligence_mode':'local'})
+        monkeypatch.setattr(ai_provider.resource_policy, 'admit_new_work', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
+        monkeypatch.setattr(ai_provider.resource_policy, 'admit_loaded_inference_with_settle', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
         def forbidden(*args,**kwargs):
             raise AssertionError('Desktop must never silently use an existing Ollama process')
         monkeypatch.setattr(ai_provider, '_call_ollama', forbidden)
@@ -197,6 +199,8 @@ def test_desktop_status_is_idle_without_loading_model(monkeypatch):
 def test_offline_generation_timeout_is_classified_without_leaking_details(monkeypatch):
     monkeypatch.setenv('PILOTODIN_DESKTOP_SESSION', 'a'*64)
     monkeypatch.setattr(ai_provider, '_read_config', lambda: {**ai_provider.DEFAULTS, 'intelligence_mode': 'local'})
+    monkeypatch.setattr(ai_provider.resource_policy, 'admit_new_work', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
+    monkeypatch.setattr(ai_provider.resource_policy, 'admit_loaded_inference_with_settle', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
 
     def timed_out(*_args, **_kwargs):
         raise TimeoutError('private local filesystem path and raw prompt must not leak')
@@ -214,6 +218,8 @@ def test_offline_generation_timeout_is_classified_without_leaking_details(monkey
 def test_offline_generation_invalid_response_is_reported_safely(monkeypatch):
     monkeypatch.setenv('PILOTODIN_DESKTOP_SESSION', 'a'*64)
     monkeypatch.setattr(ai_provider, '_read_config', lambda: {**ai_provider.DEFAULTS, 'intelligence_mode': 'local'})
+    monkeypatch.setattr(ai_provider.resource_policy, 'admit_new_work', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
+    monkeypatch.setattr(ai_provider.resource_policy, 'admit_loaded_inference_with_settle', lambda *a, **k: {'decision':'allow','mode':'adaptive'})
 
     def bad_answer(*_args, **_kwargs):
         raise RuntimeError('Bundled model returned no usable text')

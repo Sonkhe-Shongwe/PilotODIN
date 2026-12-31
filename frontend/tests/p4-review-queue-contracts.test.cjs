@@ -267,7 +267,7 @@ test('P4-05 tests cover disclosed ordering, overflow, no target, missing labels'
 
 
 test('P4 workflow path filter covers every focused Python and Node test it invokes',()=>{
- const workflow=read('.github/workflows/p4-target-ranking.yml');
+ const workflow=read('.github/workflows/p4-target-ranking.yml').replace(/\r\n/g,'\n');
  const pathsSection=workflow.split('    paths:\n')[1]?.split('  workflow_dispatch:')[0];
  assert.ok(pathsSection,'Expected GitHub push path filter in P4 workflow');
  const triggers=new Set(
@@ -291,7 +291,7 @@ test('owner installer freeze disables every known installer and installer-verifi
   ['.github/workflows/verify-existing-installer.yml','clean-install'],
  ];
  for(const [path,job] of guarded){
-  const content=read(path);
+  const content=read(path).replace(/\r\n/g,'\n');
   const section=content.split('  '+job+':\n')[1];
   assert.ok(section,'Expected installer-related workflow job '+job);
   const header=section.split(/^\s{4}steps:/m)[0];

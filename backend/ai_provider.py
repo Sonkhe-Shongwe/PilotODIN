@@ -866,7 +866,8 @@ def _prompt_value(value):
 
 
 def _encode_insight_prompt(context: dict, task: str, question: str, continuation_text: str | None,
-                           *, limit: int, cloud: bool = False) -> str | None:
+                           *, limit: int, cloud: bool = False,
+                           pre_omitted: dict[str, int] | None = None) -> str | None:
     # Local adapters keep their existing character budget. Cloud counts the
     # actual serialized UTF-8 bytes, including JSON escaping and field names.
     if cloud and continuation_text:
@@ -895,6 +896,10 @@ def _encode_insight_prompt(context: dict, task: str, question: str, continuation
         continuation = {'previous_answer_tail': continuation_text[-5500:],
                         'instruction': 'Continue without repeating earlier text.'}
     prompt = {'task': task, 'question': question[:900], 'verified_context': evidence}
+    if pre_omitted:
+        merged_pre = {str(k): int(v) for k, v in pre_omitted.items() if isinstance(v, int) and v > 0}
+        if merged_pre:
+            prompt['omitted_context_items'] = merged_pre
     if not cloud:
         prompt['continuation'] = continuation
     full = encode(prompt)
@@ -941,10 +946,15 @@ def _encode_insight_prompt(context: dict, task: str, question: str, continuation
                 kept.append(item)
                 omitted[label] -= 1
                 remaining -= cost
-    if omitted:
-        prompt['omitted_context_items'] = {label: count for label, count in omitted.items() if count}
-        if not prompt['omitted_context_items']:
-            del prompt['omitted_context_items']
+    if omitted or pre_omitted:
+        combined = {str(k): int(v) for k, v in (pre_omitted or {}).items() if isinstance(v, int) and v > 0}
+        for label, count in omitted.items():
+            if count:
+                combined[label] = combined.get(label, 0) + count
+        if combined:
+            prompt['omitted_context_items'] = combined
+        else:
+            prompt.pop('omitted_context_items', None)
     fitted = encode(prompt)
     return fitted if size(fitted) <= limit else None
 
@@ -963,7 +973,8 @@ def _ml_training_active() -> bool:
 
 def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,selected_provider:str|None=None,
             continuation_text:str|None=None, *, cloud_intent:bool=False,
-            still_current=lambda:True, expected_revision=None)->dict:
+            still_current=lambda:True, expected_revision=None,
+            pre_omitted:dict[str,int]|None=None)->dict:
     """One common cloud boundary; Auto is local and saved preferences cannot dispatch."""
     if cloud_intent is True and selected_provider in PROVIDERS and expected_revision is None:
         expected_revision=cloud_consent_revision()
@@ -980,7 +991,8 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
             return fallback
         return owned_cloud_insight(context,task,question,local_answer,deep,selected,
                                    continuation_text,still_current=still_current,
-                                   expected_revision=expected_revision)
+                                   expected_revision=expected_revision,
+                                   pre_omitted=pre_omitted)
     if selected != 'ollama' and mode == 'cloud':
         fallback['reason']='Select a cloud provider explicitly or choose local intelligence'
         return fallback
@@ -1312,7 +1324,8 @@ def _run_cloud_transport(ticket,provider,consent,current,model,system,user):
 
 
 def owned_cloud_insight(context,task,question,local_answer,deep,selected_provider,
-                        continuation_text=None,*,still_current=lambda:True,expected_revision=None):
+                        continuation_text=None,*,still_current=lambda:True,expected_revision=None,
+                        pre_omitted:dict[str,int]|None=None):
     """One explicit destination and one bounded shared cloud operation."""
     fallback=local_rules_result(local_answer,reason="Explicit cloud consent or provider unavailable")
     if network_policy.local_only():
@@ -1347,7 +1360,8 @@ def owned_cloud_insight(context,task,question,local_answer,deep,selected_provide
                 raise ValueError("Invalid cloud request")
             cloud_context=_cloud_project(context)
             user=_encode_insight_prompt(cloud_context,task,question,None,
-                                       limit=CLOUD_PROMPT_LIMIT,cloud=True)
+                                       limit=CLOUD_PROMPT_LIMIT,cloud=True,
+                                       pre_omitted=pre_omitted)
             fits=user is not None and len(user.encode("utf-8"))<=CLOUD_PROMPT_LIMIT
         except (ValueError, TypeError, OverflowError):
             # Invalid Unicode/serialization cannot reach credentials or transport.

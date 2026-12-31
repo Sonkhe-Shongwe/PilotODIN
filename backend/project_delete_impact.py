@@ -68,6 +68,14 @@ COUNTS: tuple[tuple[str, str, str, str], ...] = (
      "SELECT COUNT(*) FROM report_revisions_v1 r JOIN reports_v1 p ON p.id=r.report_id WHERE p.project_id=?"),
     ("report_quality_audits_v1", "Report quality evidence", "report_quality_audits_v1",
      "SELECT COUNT(*) FROM report_quality_audits_v1 WHERE project_id=?"),
+    ("master_runs_v1", "Master workflow runs", "master_runs_v1",
+     "SELECT COUNT(*) FROM master_runs_v1 WHERE project_id=?"),
+    ("master_run_steps_v1", "Master workflow steps", "master_run_steps_v1",
+     "SELECT COUNT(*) FROM master_run_steps_v1 s JOIN master_runs_v1 r ON r.id=s.run_id WHERE r.project_id=?"),
+    ("ai_response_cache_v1", "Cached AI responses", "ai_response_cache_v1",
+     "SELECT COUNT(*) FROM ai_response_cache_v1 WHERE project_id=?"),
+    ("ai_memory_notes_v1", "Analytical memory notes", "ai_memory_notes_v1",
+     "SELECT COUNT(*) FROM ai_memory_notes_v1 WHERE project_id=?"),
 )
 # The one-row FK certificate is internal database metadata, not project data.
 # Unknown user/plugin tables remain unclassified retention blockers.
@@ -113,6 +121,10 @@ def impact(project_id: str, expected_revision: int) -> dict:
             "SELECT COUNT(*) FROM odin_runs WHERE project_id=? "
             "AND status IN ('queued','running','waiting_for_resources')",(project_id,)
         ).fetchone()[0]) if "odin_runs" in existing_tables else 0
+        running_master = int(con.execute(
+            "SELECT COUNT(*) FROM master_runs_v1 WHERE project_id=? "
+            "AND status IN ('queued','running','waiting_for_resources')",(project_id,)
+        ).fetchone()[0]) if "master_runs_v1" in existing_tables else 0
         experiment_ids = [
             record["id"] for record in con.execute(
                 "SELECT id FROM experiments WHERE project_id=?",(project_id,)
@@ -149,6 +161,8 @@ def impact(project_id: str, expected_revision: int) -> dict:
         blockers.append("Model training is queued or running.")
     if running_odin:
         blockers.append("An ODIN investigation is still active.")
+    if running_master:
+        blockers.append("A Master workflow is still active.")
     if not managed_source:
         blockers.append("Original source is not a verified directly managed dataset file.")
     if suspicious_artifacts:

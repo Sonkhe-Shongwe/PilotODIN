@@ -143,7 +143,7 @@ test('B5 export selection stays fixed during transfer and normal close waits for
   assert.ok(stop.indexOf('state.dataset_save_busy.load')<stop.indexOf('state.launch_gate.try_lock'));
   const roots=host.slice(host.indexOf('fn dataset_destination_roots('),host.indexOf('async fn save_dataset_as('));
   assert.ok(roots.includes('std::env::current_exe()'));
-  assert.ok(roots.includes('protected.push(executable_parent)'));
+  assert.ok(roots.includes('protected.push(executable_parent.clone())')||roots.includes('protected.push(executable_parent)'));
   const save=host.slice(host.indexOf('async fn save_dataset_as('),host.indexOf('async fn save_report_as('));
   assert.ok(save.indexOf('blocking_save_file')<save.indexOf('state.launch_gate.lock()'));
   assert.ok(save.indexOf('state.launch_gate.lock()')<save.lastIndexOf('current_dataset_export_key(&app)?'));

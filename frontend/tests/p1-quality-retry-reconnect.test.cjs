@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
-const src=fs.readFileSync(path.resolve(__dirname,'../src/QualityWorkspace.tsx'),'utf8');
+const src=fs.readFileSync(path.resolve(__dirname,'../src/QualityWorkspace.tsx'),'utf8').replace(/\r\n/g,'\n');
 const guardPath=path.resolve(__dirname,'../src/qualityReadGuard.ts');
 const guardSource=fs.readFileSync(guardPath,'utf8');
 const guardJs=ts.transpileModule(guardSource,{compilerOptions:{target:ts.ScriptTarget.ES2021,module:ts.ModuleKind.CommonJS}}).outputText;

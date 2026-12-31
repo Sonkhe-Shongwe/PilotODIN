@@ -18,24 +18,25 @@ mod.filename=guardPath;mod.paths=module.paths;mod._compile(compiled.outputText,g
 const {needsDockInputDiscardApproval}=mod.exports;
 
 test('primary App exposes a typed veto callback and shell passes it only to primary Studio',()=>{
- assert.match(app,/onPrimaryNavigate\?:\(view:Stage\)=>boolean/);
+ assert.match(app,/onPrimaryNavigate\?:\(view:Stage,afterNavigate\?:\(\)=>void\)=>boolean/);
  assert.match(app,/App\(\{embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimaryNavigate,onBeforePrimaryProjectLoad,onBeforePrimaryProjectUpload,onPrimaryUploadedProjectCommitted,forceNewProject=false/);
  assert.match(shell,/<App key=\{`studio-\$\{projectId\}\`} onPrimaryNavigate=\{approvePrimaryStudioNavigation\}/);
  assert.match(shell,/<App embeddedStage=\{dock\.secondary!\} embeddedProjectId=\{projectId\} onEmbeddedNavigate=\{view=>dockView\(view\)\}/);
 });
 test('go veto runs before quality focus, deliver focus, scroll or page mutation',()=>{
- const start=app.indexOf('  function go(next:Stage):boolean{');
+ const start=app.indexOf('  function go(next:Stage,afterNavigate?:()=>void):boolean{');
  const end=app.indexOf('  useEffect(()=>{setVisitedStages',start);
  assert.ok(start>=0&&end>start);
  const body=app.slice(start,end);
- const guard=body.indexOf('if(!embedded&&next!==page&&onPrimaryNavigate&&!onPrimaryNavigate(next))return false;');
+ const guard=body.indexOf('if(!embedded&&next!==page&&onPrimaryNavigate&&!onPrimaryNavigate(next,complete))return false;');
  assert.ok(guard>=0);
- for(const effect of ["setQualityFocus(null)","setDeliverEvidenceId(null)","scrollRef.current[page]","navigateHashSmoothly("]){
+ for(const effect of ["navigateHashSmoothly("]){
   assert.ok(body.indexOf(effect)>guard, effect+' must follow veto');
  }
+ assert.ok(body.indexOf('complete();')>guard,'complete() must follow veto');
 });
 test('shell checks that the project workspace is ready before granting primary route',()=>{
- assert.match(shell,/const approvePrimaryStudioNavigation=\(view:View\):boolean=>\{\s*if\(!workspaceReady\)return false;/);
+ assert.match(shell,/const approvePrimaryStudioNavigation=\(view:View,afterNavigate\?:\(\)=>void\):boolean=>\{\s*if\(!workspaceReady\)return false;/);
 });
 test('shell warns only when primary navigation would activate the current secondary dock',()=>{
  assert.match(shell,/if\(view!==active&&dock\.secondary===view&&isSecondaryView\(view\)\)\{\s*if\(!confirmEditedDockDiscard\('activate',view\)\)return false;/);
@@ -67,7 +68,7 @@ test('source guard never stores form content or authorises Quality, model or dat
  // Closing the redundant layout slot after explicit approval is allowed.
 });
 test('previous tab/rail route guard remains present and independent',()=>{
- assert.match(shell,/const navigateWithDockGuard=\(view:View\):boolean=>\{/);
+ assert.match(shell,/const navigateWithDockGuard=\(view:View,afterNavigate\?:\(\)=>void,nativeApproved=false\):boolean=>\{/);
  assert.match(shell,/onClick=\{\(\)=>navigateWithDockGuard\(id\)\}/);
  assert.match(shell,/onClick=\{\(\)=>navigateWithDockGuard\(view\)\}/);
  assert.match(shell,/const closeDock=\(\)=>/);

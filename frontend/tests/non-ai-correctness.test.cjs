@@ -4,7 +4,8 @@ test('Manually excluded fields remain excluded when high-risk suggestions are ap
  const app=read('App.tsx');
  // Preserve existing user exclusions, merge backend flags, then append only
  // frontend high-risk hints that are actual features. Never replace the list.
- assert.match(app,/setExcluded\(current=>\[\.\.\.new Set\(\[\.\.\.current,\.\.\.prep\.high_risk_features,/);
- assert.match(app,/\.\.\.featureHints\.filter\(f=>f\.risk==='high'\)\.map\(f=>f\.column\)\.filter\(column=>prep\.available_features\.includes\(column\)\)/);
+ assert.match(app,/const proposed=\[\s*\.\.\.prep\.high_risk_features,\s*\.\.\.featureHints\.filter\(f=>f\.risk==='high'\)\.map\(f=>f\.column\)\s*\.filter\(column=>prep\.available_features\.includes\(column\)\),?\s*\]/);
+ assert.match(app,/const additions=proposed\.filter\(column=>!excluded\.includes\(column\)\)/);
+ assert.match(app,/setExcluded\(current=>\[\.\.\.new Set\(\[\.\.\.current,\.\.\.additions\]\)\]\)/);
 });
 test('Verified ties and numeric chart axis',()=>{const s=read('InvestigationCanvas.tsx');assert.match(s,/tiedLeaders\.length>1/);assert.match(s,/Equal medians do not establish equal distributions/);assert.match(s,/on a numeric axis/);assert.doesNotMatch(s,/<span>100%<\/span><span>75%<\/span>/)});

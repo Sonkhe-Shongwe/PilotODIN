@@ -7,15 +7,15 @@ const Module=require('node:module');
 const root=path.resolve(__dirname,'../src');
 const helperPath=path.join(root,'externalProjectTransitionGuard.ts');
 const helperSource=fs.readFileSync(helperPath,'utf8');
-const shell=fs.readFileSync(path.join(root,'UnifiedShell.tsx'),'utf8');
-const app=fs.readFileSync(path.join(root,'App.tsx'),'utf8');
+const shell=fs.readFileSync(path.join(root,'UnifiedShell.tsx'),'utf8').replace(/\r\n/g,'\n');
+const app=fs.readFileSync(path.join(root,'App.tsx'),'utf8').replace(/\r\n/g,'\n');
 const compile=(source)=>ts.transpileModule(source,{compilerOptions:{
  target:ts.ScriptTarget.ES2021,module:ts.ModuleKind.CommonJS},reportDiagnostics:true});
 const helperJs=compile(helperSource);
 assert.equal((helperJs.diagnostics||[]).filter(d=>d.category===ts.DiagnosticCategory.Error).length,0);
 const mod=new Module(helperPath,module);
 mod.filename=helperPath;mod.paths=module.paths;mod._compile(helperJs.outputText,helperPath);
-const {planExternalProjectTransition}=mod.exports;
+const {planExternalProjectTransition,shouldHoldNativeDeliverExternalProjectChange}=mod.exports;
 const edited={projectId:'A',view:'prepare'};
 
 test('external switch from A to B requires approval while Prepare is edited',()=>{
@@ -40,7 +40,8 @@ test('backend confirmed deletion remains non-cancellable',()=>{
  assert.equal(planExternalProjectTransition('A','','prepare',edited,true,true),'accept');
 });
 test('project decision helper stores no project data or form values',()=>{
- assert.doesNotMatch(helperSource,/localStorage|sessionStorage|fetch\(|post\(|window\.|predictVals|train\(/);
+ const codeOnly=helperSource.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'');
+ assert.doesNotMatch(codeOnly,/localStorage|sessionStorage|fetch\(|post\(|window\.|predictVals|train\(/);
 });
 
 const begin=shell.indexOf('  const reviewProject=(event:Event)=>{');
@@ -87,10 +88,10 @@ function harness({requested='B',from='A',edit=edited,approval=false,
  const setNewProjectOpen=open=>log.newProjectOpen.push(open);
  const exports={};
  const reviewProject=new Function('window','localStorage','projectId','dock','editedDock','editedPrimary','pendingExternalSwitch','needsDockInputDiscardApproval','workspaceReady',
- 'planExternalProjectTransition','refreshProjects','setProjectId','setWarning','Event','exports',
+ 'planExternalProjectTransition','shouldHoldNativeDeliverExternalProjectChange','isDesktop','refreshProjects','setProjectId','setWarning','Event','exports',
  handlerJs.outputText+'\nreturn exports.reviewProject;')(
  window,localStorage,from,dock,editedDock,editedPrimary,pendingExternalSwitch,needsDockInputDiscardApproval,true,planExternalProjectTransition,
- refreshProjects,setProjectId,setWarning,TestEvent,exports);
+ shouldHoldNativeDeliverExternalProjectChange,()=>false,refreshProjects,setProjectId,setWarning,TestEvent,exports);
  window.addEventListener('pilotodin:project-changed',reviewProject,true);
  window.addEventListener('storage',reviewProject,true);
  window.addEventListener('pilotodin:project-changed',()=>{appLoads++},false);
@@ -188,7 +189,7 @@ test('source registers capture project handlers before ordinary App project list
  assert.doesNotMatch(shell,/const update=\(\)=>\{const next=localStorage\.getItem\('pilotodin-current'\)/);
 });
 test('ordinary user selector remains guarded and backend deletion is tagged separately',()=>{
- assert.match(shell,/const chooseProject=\(id:string\)=>/);
+ assert.match(shell,/const chooseProject=\(id:string,approvedNative=false\)=>/);
  assert.match(shell,/if\(!confirmProjectDraftDiscard\(\)\)return/);
  assert.match(shell,/new CustomEvent\('pilotodin:project-changed',\{detail:\{reason:'unavailable'\}\}\)/);
 });
@@ -343,7 +344,7 @@ test('verified B handoff is one-use and never staged on Cancel or failed GET',()
 });
 
 test('global same-tab chooser stages approved B without changing shared project or unmounting A',()=>{
- const start=shell.indexOf(' const chooseProject=(id:string)=>{');
+ const start=shell.indexOf(' const chooseProject=(id:string,approvedNative=false)=>{');
  const end=shell.indexOf(' const sidebarViews=',start);
  assert.ok(start>=0&&end>start,'must capture the actual global chooser');
  const source=shell.slice(start,end);
@@ -359,6 +360,7 @@ test('global same-tab chooser stages approved B without changing shared project 
    const events=[];
    const ctx={
     projectId:'A',workspaceReady:true,pendingExternalSwitch,editedPrimary,editedDock,
+    nativeProjectSwitchPromptPending:{current:false},isDesktop:()=>false,
     confirmProjectDraftDiscard:()=>{prompts++;return approval},
     localStorage:{getItem:()=>shared,setItem:()=>{commits++},removeItem:()=>{commits++}},
     setProjectId:()=>{commits++},

@@ -32,6 +32,22 @@ def saved_store(tmp_path,monkeypatch):
     with connect() as con:
         con.execute("CREATE TABLE projects (id TEXT PRIMARY KEY)")
         con.executemany("INSERT INTO projects VALUES(?)",[("a",),("b",)])
+        con.execute(
+            "CREATE TABLE IF NOT EXISTS project_lifecycle ("
+            "project_id TEXT PRIMARY KEY, archived_at TEXT, updated_at TEXT NOT NULL)"
+        )
+        con.executemany(
+            "INSERT INTO project_lifecycle VALUES(?, NULL, '2026-12-31T00:00:00Z')",
+            [("a",), ("b",)],
+        )
+        con.execute(
+            "CREATE TABLE IF NOT EXISTS quality_state ("
+            "project_id TEXT PRIMARY KEY, current_version INTEGER NOT NULL)"
+        )
+        con.executemany(
+            "INSERT INTO quality_state VALUES(?, ?)",
+            [("a", 2), ("b", 2)],
+        )
     return frame,current,connect
 
 

@@ -72,7 +72,7 @@ test('INTEGRATION: both New project entry points stage import only after navigat
  assert.match(handler,/go\('overview',\(\)=>\{setFile\(null\);setUploadOpen\(true\)\}\)/,
   'Studio must stage the importer only via a post-navigation callback');
  assert.match(app,/className="new-project" disabled=\{embedded\} onClick=\{requestNewDataset\}/);
- assert.match(shell,/onClick=\{\(\)=>navigateWithDockGuard\('overview',\(\)=>setNewProjectOpen\(true\)\)\}/);
+ assert.match(shell,/navigateWithDockGuard\('overview',\(\)=>setNewProjectOpen\(true\)\)/);
  assert.doesNotMatch(shell,/setNewProjectOpen\(true\);navigate\('overview'\)/);
 });
 

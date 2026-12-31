@@ -58,7 +58,7 @@ test('cancelled dock dismissal exits before layout focus or edit flag updates',(
   assert.match(shell,/if\(!focus\|\|!confirmEditedDockDiscard\('close'\)\)return;\s*editedDock\.current=null;\s*pendingDockDismissFocus\.current=focus;/);
   assert.match(shell,/if\(dock\.secondary!==view&&!confirmEditedDockDiscard\('replace',view\)\)return;/);
   assert.match(shell,/if\(dock\.secondary===view&&!confirmEditedDockDiscard\('close-tab'\)\)return;/);
-  assert.match(shell,/if\(!confirmEditedDockDiscard\('switch-project'\)\)return;/);
+  assert.match(shell,/if\(!confirmProjectDraftDiscard\(\)\)return false/);
   assert.match(shell,/if\(!confirmEditedDockDiscard\('reset'\)\)return;/);
 });
 test('confirmation is explicit and does not persist any field values',()=>{
@@ -91,10 +91,10 @@ test('activating the currently edited dock as a primary workspace needs approval
 
 test('guarded activation refuses cancellation before route or edit-marker change',()=>{
   const shell=fs.readFileSync(path.resolve(__dirname,'../src/UnifiedShell.tsx'),'utf8');
-  assert.match(shell,/const navigateWithDockGuard=\(view:View\):boolean=>\{/);
+  assert.match(shell,/const navigateWithDockGuard=\(view:View,afterNavigate\?:\(\)=>void,nativeApproved=false\):boolean=>\{/);
   assert.match(shell,/if\(view!==active&&dock\.secondary===view&&isSecondaryView\(view\)\)/);
   assert.match(shell,/if\(!confirmEditedDockDiscard\('activate',view\)\)return false;\s*editedDock\.current=null;/);
-  assert.match(shell,/editedDock\.current=null;\s*\}\s*navigate\(view\);\s*return true;/);
+  assert.match(shell,/editedDock\.current=null;\s*setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\);\s*\}\s*(?:\/\/[^\n]*\r?\n\s*)?if\(primaryExit\)preapprovedRoutePush\.current=[^;]+;\s*navigate\(view\);\s*afterNavigate\?\.\(\);\s*return true;/);
 });
 
 test('mouse sidebar and top workspace tabs use the same guarded activation',()=>{
@@ -105,8 +105,7 @@ test('mouse sidebar and top workspace tabs use the same guarded activation',()=>
 
 test('keyboard navigation does not move focus after cancelling destructive activation',()=>{
   const shell=fs.readFileSync(path.resolve(__dirname,'../src/UnifiedShell.tsx'),'utf8');
-  assert.match(shell,/if\(next!==active&&!navigateWithDockGuard\(next\)\)return;\s*const buttons=/);
-  assert.match(shell,/if\(next!==active&&!navigateWithDockGuard\(next\)\)return;\s*const tabButtons=/);
+  assert.match(shell,/if\(next!==active\)\{navigateWithDockGuard\(next,\(\)=>target\?\.focus\(\)\);return;\}\s*target\?\.focus\(\)/);
   assert.match(shell,/navigateWithDockGuard\(shownTabs\[\(ix\+\(e\.shiftKey\?-1:1\)\+shownTabs\.length\)%shownTabs\.length\]\)/);
 });
 

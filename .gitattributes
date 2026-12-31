@@ -2,3 +2,4 @@
 # Only these test/config inputs are affected; no dependency or product assets.
 qa/c5_managed_dev/*.json text eol=lf
 tools/p2_pdf_font_candidates.json text eol=lf
+tests/fixtures/*.csv text eol=lf

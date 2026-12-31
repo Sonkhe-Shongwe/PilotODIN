@@ -155,29 +155,34 @@ def test_train_api_refuses_unreviewed_included_risks_and_records_acknowledgement
     monkeypatch.setattr(main,"project_or_404",lambda _:{"id":"safe-demo"})
     monkeypatch.setattr(main.quality,"current_data",lambda _: (frame,3))
     captured=[]
-    monkeypatch.setattr(main.storage,"new_experiment",lambda pid,cfg,**_: (captured.append((pid,cfg)) or "experiment-example"))
-    body=dict(
-        target="Flagged",task="classification",excluded_features=["Constant","AllMissing"],
-        models=["logistic_regression"],split_strategy="random",
-        acknowledge_random_split=True,expected_quality_version=3,
-    )
-    with pytest.raises(HTTPException) as denied:
-        main.new_experiment("safe-demo",main.ExperimentRequest(**body),BackgroundTasks())
-    assert denied.value.status_code==422
-    assert "CustomerID" in denied.value.detail
-    assert not captured
+    monkeypatch.setattr(main.storage,"new_experiment_with_capacity",lambda pid,cfg,**_: (captured.append((pid,cfg)) or "experiment-example"))
+    main.heavy_lane.reset_for_tests()
+    try:
+        body=dict(
+            target="Flagged",task="classification",excluded_features=["Constant","AllMissing"],
+            models=["logistic_regression"],split_strategy="random",
+            acknowledge_random_split=True,expected_quality_version=3,
+        )
+        with pytest.raises(HTTPException) as denied:
+            main.new_experiment("safe-demo",main.ExperimentRequest(**body),BackgroundTasks())
+        assert denied.value.status_code==422
+        assert "CustomerID" in denied.value.detail
+        assert not captured
 
-    approved=main.ExperimentRequest(**body,acknowledge_feature_risks=True)
-    created=main.new_experiment("safe-demo",approved,BackgroundTasks())
-    assert created["status"]=="queued"
-    assert captured[0][1]["acknowledge_feature_risks"] is True
-    assert captured[0][1]["reviewed_high_risk_features"]==["CustomerID","Final_Result_After"]
+        approved=main.ExperimentRequest(**body,acknowledge_feature_risks=True)
+        created=main.new_experiment("safe-demo",approved,BackgroundTasks())
+        assert created["status"]=="queued"
+        assert captured[0][1]["acknowledge_feature_risks"] is True
+        assert captured[0][1]["reviewed_high_risk_features"]==["CustomerID","Final_Result_After"]
+        main.heavy_lane.reset_for_tests()
 
-    without_risk=main.ExperimentRequest(**{**body,
-        "excluded_features":["CustomerID","Final_Result_After","Constant","AllMissing"]})
-    main.new_experiment("safe-demo",without_risk,BackgroundTasks())
-    assert captured[1][1]["acknowledge_feature_risks"] is False
-    assert captured[1][1]["reviewed_high_risk_features"]==[]
+        without_risk=main.ExperimentRequest(**{**body,
+            "excluded_features":["CustomerID","Final_Result_After","Constant","AllMissing"]})
+        main.new_experiment("safe-demo",without_risk,BackgroundTasks())
+        assert captured[1][1]["acknowledge_feature_risks"] is False
+        assert captured[1][1]["reviewed_high_risk_features"]==[]
+    finally:
+        main.heavy_lane.reset_for_tests()
 
 
 @pytest.mark.parametrize("strategy,split_column", [
@@ -210,33 +215,37 @@ def test_group_and_time_keys_are_excluded_before_api_and_worker_resource_checks(
     monkeypatch.setattr(main, "project_or_404", lambda _: {"id": "demo"})
     monkeypatch.setattr(main.quality, "current_data", lambda _: (frame, 3))
     captured = []
-    monkeypatch.setattr(main.storage, "new_experiment",
+    monkeypatch.setattr(main.storage, "new_experiment_with_capacity",
                         lambda pid, cfg, **_: (captured.append(cfg) or "example"))
+    main.heavy_lane.reset_for_tests()
+    try:
+        body = main.ExperimentRequest(
+            target="Outcome", task="classification", excluded_features=[],
+            models=["logistic_regression"], split_strategy=strategy,
+            split_column=split_column, expected_quality_version=3,
+        )
+        accepted = main.new_experiment("demo", body, BackgroundTasks())
+        assert accepted["status"] == "queued"
+        assert captured[0]["split_column"] == split_column
+        assert captured[0]["excluded"] == []  # no silent rewriting of user choices
 
-    body = main.ExperimentRequest(
-        target="Outcome", task="classification", excluded_features=[],
-        models=["logistic_regression"], split_strategy=strategy,
-        split_column=split_column, expected_quality_version=3,
-    )
-    accepted = main.new_experiment("demo", body, BackgroundTasks())
-    assert accepted["status"] == "queued"
-    assert captured[0]["split_column"] == split_column
-    assert captured[0]["excluded"] == []  # no silent rewriting of user choices
+        report, _, _, _ = engine.run_training(
+            frame, "Outcome", [], ["logistic_regression"], "classification",
+            split_strategy=strategy, split_column=split_column)
+        assert split_column not in report["features"]
+        assert split_column not in {field["name"] for field in report["input_schema"]}
+        assert len(planned_predictors) == 2  # one API check and one worker check
+        assert all(split_column not in columns for columns in planned_predictors)
+        assert frame.equals(original)
 
-    report, _, _, _ = engine.run_training(
-        frame, "Outcome", [], ["logistic_regression"], "classification",
-        split_strategy=strategy, split_column=split_column)
-    assert split_column not in report["features"]
-    assert split_column not in {field["name"] for field in report["input_schema"]}
-    assert len(planned_predictors) == 2  # one API check and one worker check
-    assert all(split_column not in columns for columns in planned_predictors)
-    assert frame.equals(original)
-
-    invalid = body.model_copy(update={"split_column": "Outcome"})
-    with pytest.raises(HTTPException, match="Target cannot also be a split column") as error:
-        main.new_experiment("demo", invalid, BackgroundTasks())
-    assert error.value.status_code == 422
-    assert len(captured) == 1
+        main.heavy_lane.reset_for_tests()
+        invalid = body.model_copy(update={"split_column": "Outcome"})
+        with pytest.raises(HTTPException, match="Target cannot also be a split column") as error:
+            main.new_experiment("demo", invalid, BackgroundTasks())
+        assert error.value.status_code == 422
+        assert len(captured) == 1
+    finally:
+        main.heavy_lane.reset_for_tests()
 
 
 def test_chronological_holdout_rejects_identical_boundary_timestamps():

@@ -66,8 +66,11 @@ def test_smoke_refuses_destination_and_header_overrides_before_connection(port, 
     connect.assert_not_called()
 
 
-@pytest.mark.parametrize("body,error", ((b"x" * (1024 * 1024 + 1), "limit"),
-                                        (b"not JSON", "invalid smoke JSON")))
+@pytest.mark.parametrize(
+    "body,error",
+    ((b"x" * (1024 * 1024 + 1), "limit"), (b"not JSON", "invalid smoke JSON")),
+    ids=["oversize_1mib_plus_1", "invalid_json"],
+)
 def test_smoke_refuses_unbounded_or_invalid_response(body, error):
     response = Mock(status=200)
     response.read.return_value = body
@@ -324,7 +327,11 @@ def test_historical_diagnostic_never_follows_redirect_or_reads_error(status):
     conn.close.assert_called_once()
 
 
-@pytest.mark.parametrize("body,match", ((b"invalid", "JSON"), (b"x"*(4*1024*1024+1), "limit")))
+@pytest.mark.parametrize(
+    "body,match",
+    ((b"invalid", "JSON"), (b"x"*(4*1024*1024+1), "limit")),
+    ids=["invalid_json", "oversize_4mib_plus_1"],
+)
 def test_historical_diagnostic_bounded_response(body, match):
     from diagnostics import check_local_api as diagnostic
     conn = Mock()

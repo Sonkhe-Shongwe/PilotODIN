@@ -31,7 +31,7 @@ test('top tab, sidebar and keyboard promotion clear the old dock after approval'
 test('when primary and dock differ, unrelated routes do not automatically close dock',()=>{
  const s=section('const navigateWithDockGuard=','const chooseProject=');
  // Guard the structure, not a platform-specific LF/CRLF line ending.
- const closeInsidePromotion=/setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\);\s*\}\s*navigate\(view\);/;
+ const closeInsidePromotion=/setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\);\s*\}\s*(?:\/\/[^\n]*\r?\n\s*)?(?:if\(primaryExit\)preapprovedRoutePush\.current=[^;]+;\s*)?navigate\(view\);/;
  assert.match(s,closeInsidePromotion);
  assert.match(s.replace(/\r?\n/g,'\r\n'),closeInsidePromotion);
 });
@@ -56,16 +56,16 @@ test('cancellation cannot clear edit marker or dock before warning decision',()=
  }
 });
 test('closing another tab into a docked view no longer leaves duplicate placeholder',()=>{
- const s=section('const close=(view:View)=>','const closeDock=');
+ const s=section('const close=(view:View,nativeApproved=false)=>','const closeDock=');
  assert.match(s,/plan\.nextActive!==active&&dock\.secondary===plan\.nextActive/);
  assert.match(s,/if\(dock\.secondary===view\|\|\(plan\.nextActive!==active&&dock\.secondary===plan\.nextActive\)\)setDock\(current=>nextDockLayout\(current,\{kind:'close'\}\)\)/);
  assert.ok(s.indexOf("!confirmEditedDockDiscard('activate',plan.nextActive)")<s.indexOf('setOpenTabs(plan.remaining)'));
 });
 test('primary command palette retains the optional before-route shell veto',()=>{
- assert.match(app,/if\(!embedded&&next!==page&&onPrimaryNavigate&&!onPrimaryNavigate\(next\)\)return/);
+ assert.match(app,/if\(!embedded&&next!==page&&onPrimaryNavigate&&!onPrimaryNavigate\(next,complete\)\)return false/);
  assert.match(shell,/onPrimaryNavigate=\{approvePrimaryStudioNavigation\}/);
 });
 test('promotion changes only layout and existing route without touching data or training',()=>{
- const s=section('const approvePrimaryStudioNavigation=','const chooseProject=');
+ const s=section('const approvePrimaryStudioNavigation=','const commitPrimaryLoadedProject=');
  assert.doesNotMatch(s,/localStorage|sessionStorage|\bpost\(|\bfetch\(|train\(|setPredictVals|upload\(|QualityCorrection/);
 });

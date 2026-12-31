@@ -63,15 +63,15 @@ def test_invalid_tools_and_columns_never_create_artifacts():
     pid, _ = new_project()
     inv = new_investigation(pid)
     url = f"/api/investigations/{inv['id']}/runs"
-    for payload in [
-        {'operation':'execute_python','params':{'code':'print(1)'},'expected_version':0},
-        {'operation':'compare','params':{'x':'bad','y':'PropertyPrice'},'expected_version':0},
-        {'operation':'compare','params':{'x':'Province','y':'Province'},'expected_version':0},
-        {'operation':'distribution','params':{'column':'none'},'expected_version':0},
-        {'operation':'missingness','params':{'column':'Province'},'expected_version':0},
+    for payload, expected_status in [
+        ({'operation':'execute_python','params':{'code':'print(1)'},'expected_version':0}, 403),
+        ({'operation':'compare','params':{'x':'bad','y':'PropertyPrice'},'expected_version':0}, 422),
+        ({'operation':'compare','params':{'x':'Province','y':'Province'},'expected_version':0}, 422),
+        ({'operation':'distribution','params':{'column':'none'},'expected_version':0}, 422),
+        ({'operation':'missingness','params':{'column':'Province'},'expected_version':0}, 422),
     ]:
         r = client.post(url,json=payload)
-        assert r.status_code == 422, r.text
+        assert r.status_code == expected_status, r.text
     assert client.get(f"/api/investigations/{inv['id']}").json()['artifacts'] == []
 
 

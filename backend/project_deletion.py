@@ -118,6 +118,7 @@ def _idle(con, tables):
     for table, col, states in (
         ("experiments", "status", "('queued','running')"),
         ("odin_runs", "status", "('queued','running','waiting_for_resources')"),
+        ("master_runs_v1", "status", "('queued','running','waiting_for_resources')"),
         ("artifact_publications_v1", "state", "('intent','staged','publishing')"),
         ("model_publications_v1", "state", "('intent','staged','publishing')"),
         ("export_publications_v1", "state", "('intent','staged','ready','transferring')"),
@@ -131,13 +132,15 @@ INDIRECT = (
     ("experiment_run_controls", "experiment_id IN (SELECT id FROM experiments WHERE project_id=?)"),
     ("evidence_v1", "investigation_id IN (SELECT id FROM investigations_v1 WHERE project_id=?)"),
     ("odin_run_steps", "run_id IN (SELECT id FROM odin_runs WHERE project_id=?)"),
+    ("master_run_steps_v1", "run_id IN (SELECT id FROM master_runs_v1 WHERE project_id=?)"),
     ("report_revisions_v1", "report_id IN (SELECT id FROM reports_v1 WHERE project_id=?)"),
 )
 DIRECT = (
     "quality_approval_receipts", "quality_decisions", "quality_actions", "quality_versions", "quality_state",
     "semantic_human_review_events", "semantic_human_reviews", "semantic_business_context", "target_business_context",
-    "model_publications_v1", "experiments", "odin_runs", "investigations_v1",
-    "report_quality_audits_v1", "reports_v1", "explore_snapshots_v1", "project_lifecycle",
+    "model_publications_v1", "experiments", "odin_runs", "master_runs_v1", "investigations_v1",
+    "report_quality_audits_v1", "reports_v1", "explore_snapshots_v1",
+    "ai_response_cache_v1", "ai_memory_notes_v1", "project_lifecycle",
 )
 RECEIPTS = (("artifact_publications_v1", "kind='dataset' AND subject_id=?"), ("export_publications_v1", "subject_id=?"))
 DELETE_ROWS = INDIRECT + tuple((name, "project_id=?") for name in DIRECT) + RECEIPTS + (("projects", "id=?"),)

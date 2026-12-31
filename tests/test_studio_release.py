@@ -16,6 +16,7 @@ def test_studio_app_sources():
         assert token in text
 
 def test_migrate_preserves_source_and_rewrites_dataset_path(tmp_path):
+    import pytest
     old=tmp_path/'previous'; dest=tmp_path/'new'
     (old/'data'/'datasets').mkdir(parents=True)
     (dest/'backend').mkdir(parents=True)
@@ -28,12 +29,11 @@ def test_migrate_preserves_source_and_rewrites_dataset_path(tmp_path):
         con.execute('CREATE TABLE experiments (id TEXT)')
         con.execute('INSERT INTO projects VALUES (?,?)',('test_id',old_path))
         con.execute('INSERT INTO experiments VALUES (?)',('test_exp',))
-    assert migrate(old,dest)==(1,1)
-    with sqlite3.connect(dest/'data'/'pilotodin.sqlite3') as con:
-        imported=con.execute('SELECT dataset_path FROM projects').fetchone()[0]
-    assert imported==str((dest/'data'/'datasets'/'data.csv').resolve())
-    assert Path(imported).is_file()
-    assert (dest/'data'/'ai_secrets.dpapi').read_bytes()==b'encrypted-placeholder'
+    # Legacy checkout migration was intentionally retired; verify fail-closed refusal & source intact.
+    with pytest.raises(ValueError, match='Legacy checkout migration retired'):
+        migrate(old,dest)
+    assert not (dest/'data'/'pilotodin.sqlite3').exists()
+    assert (old/'data'/'ai_secrets.dpapi').read_bytes()==b'encrypted-placeholder'
     with sqlite3.connect(old/'data'/'pilotodin.sqlite3') as con:
         assert con.execute('SELECT dataset_path FROM projects').fetchone()[0]==old_path
 
@@ -46,6 +46,6 @@ def test_migrate_refuses_overwrite(tmp_path):
     (dest/'backend'/'main.py').write_text('')
     (dest/'data').mkdir(parents=True)
     (dest/'data'/'keep.txt').write_text('do not touch')
-    with pytest.raises(ValueError, match='not empty'):
+    with pytest.raises(ValueError, match='Legacy checkout migration retired'):
         migrate(old,dest)
     assert (dest/'data'/'keep.txt').read_text()=='do not touch'

@@ -13,8 +13,7 @@ test('Explore sends only a real saved snapshot ID to Deliver',()=>{
  assert.match(saved,/Use verified evidence in Deliver/);
  assert.match(saved,/onSendToDeliver\(selected\.id\)/);
  assert.match(explore,/onSendToDeliver=\{onSendToDeliver\}/);
- assert.match(app,/onSendToDeliver=\{snapshotId=>\{if\(\/\^\[a-f0-9\]\{32\}\$\/\.test\(snapshotId\)\)/);
- assert.match(app,/setDeliverEvidenceId\(snapshotId\);go\('deliver'\)/);
+ assert.match(app,/onSendToDeliver=\{snapshotId=>\{if\(\/\^\[a-f0-9\]\{32\}\$\/\.test\(snapshotId\)&&go\('deliver'\)\)setDeliverEvidenceId\(snapshotId\)\}\}/);
  assert.match(app,/setDeliverEvidenceId\(null\)/);
 });
 
@@ -25,7 +24,8 @@ test('Deliver scopes the selected saved snapshot to server-listed verified proje
  assert.match(deliver,/This saved analysis is not available as verified evidence in the active project/);
  assert.match(deliver,/userStartedDraft\.current=true/);
  assert.match(deliver,/setActiveId\(null\);setOpened\(null\);setRevision\(null\)/);
- assert.match(deliver,/setSelected\(\[preselectEvidenceId\]\)/);
+ assert.match(deliver,/function applyEvidenceHandoff\(id:string\)\{[\s\S]*?setSelected\(\[id\]\)/);
+ assert.match(deliver,/applyEvidenceHandoff\(preselectEvidenceId\)/);
 });
 
 test('old versions remain visibly labelled and selected report revisions never change silently',()=>{

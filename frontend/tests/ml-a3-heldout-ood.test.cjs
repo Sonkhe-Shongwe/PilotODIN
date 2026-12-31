@@ -19,7 +19,7 @@ test('held-out comparison has separate frozen simple-baseline and model results'
 
 test('reopened model requires inspection of evaluation before Predict',()=>{
   const from=app.indexOf('async function reopenExperiment(');
-  const to=app.indexOf('useEffect(()=>{setPredictVals(',from);
+  const to=app.indexOf('useEffect(()=>{',from);
   assert.ok(from>=0&&to>from);
   const block=app.slice(from,to);
   assert.match(block,/go\('evaluate'\)/);
