@@ -1025,8 +1025,13 @@ def respond(context:dict,task:str,question:str,local_answer:str,deep:bool=False,
                 bool(os.environ.get('PILOTODIN_DESKTOP_SESSION'))
                 and bundled_inference.status().get('status') == 'ready'
             )
-            admission=(resource_policy.admit_loaded_inference()
-                       if loaded_bundled else resource_policy.admit_new_work('local_inference'))
+            admission=(
+                resource_policy.admit_loaded_inference_with_settle(
+                    cancel_check=(lambda: not still_current()) if still_current is not None else None
+                )
+                if loaded_bundled
+                else resource_policy.admit_new_work('local_inference')
+            )
             if task == 'assistant' and selected_provider == 'ollama':
                 resource_policy.record_r03_event('before_generation', **admission)
             if admission['decision']=='defer':

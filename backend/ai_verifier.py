@@ -177,6 +177,18 @@ _SAFE_TERMS = frozenset((
     "local_computed_rules",
     "warning",
     "review",
+    "mode",
+    "dataset_version",
+    "row_count",
+    "column_count",
+    "missing_cells",
+    "duplicate_rows",
+    "evidence",
+    "summary",
+    "overview",
+    "rows",
+    "columns",
+    "missing",
 ))
 
 
@@ -306,10 +318,35 @@ def _collect_known_entities(
 
     def _add(val: Any, *, is_col: bool = False) -> None:
         if isinstance(val, str) and val.strip():
-            low = val.strip().lower()
+            low = _normalize_entity_token(val).lower()
+            if not low:
+                return
             known.add(low)
+            if "_" in low:
+                known.add(low.replace("_", " "))
             if is_col:
                 col_names.add(low)
+
+    def _collect_schema_keys(obj: Any, depth: int = 0) -> None:
+        if depth > 3:
+            return
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if isinstance(k, str) and k.strip():
+                    kl = k.strip().lower()
+                    known.add(kl)
+                    if "_" in kl:
+                        known.add(kl.replace("_", " "))
+                if kl in ("mode", "gate_type", "status", "task", "split_strategy", "primary_metric_key", "overall_risk") and isinstance(v, str):
+                    _add(v)
+                elif isinstance(v, dict):
+                    _collect_schema_keys(v, depth + 1)
+                elif isinstance(v, list):
+                    for item in v[:40]:
+                        if isinstance(item, dict):
+                            _collect_schema_keys(item, depth + 1)
+
+    _collect_schema_keys(evidence)
 
     raw_ev_cols = evidence.get("columns")
     if isinstance(raw_ev_cols, (list, tuple)):
@@ -470,8 +507,15 @@ def _strip_benign_markers(text: str) -> str:
     return cleaned
 
 
+def _normalize_entity_token(token: str) -> str:
+    t = token.strip().strip(".,;:!?()[]")
+    if t.endswith(("'s", "\u2019s")) and len(t) > 2:
+        t = t[:-2]
+    return t.strip().strip(".,;:!?()[]")
+
+
 def _looks_like_entity(token: str) -> bool:
-    t = token.strip()
+    t = _normalize_entity_token(token)
     if not t or len(t) > 80:
         return False
     if any(ch in t for ch in ".!?"):
@@ -775,13 +819,13 @@ def verify_response(
         if item not in mismatched_bindings:
             mismatched_bindings.append(item)
 
-    # 5. Quoted/backticked entity verification.
+    # 5. Quoted/backticked entity verification (schema-aware + normalized outer punctuation).
     unsupported_ents: list[str] = []
     seen_ents: set[str] = set()
     if known_entities:
         for pat in (_QUOTED_ENTITY_RE, _BACKTICK_ENTITY_RE):
             for match in pat.finditer(normalized):
-                ent = match.group(1).strip()
+                ent = _normalize_entity_token(match.group(1))
                 if not _looks_like_entity(ent):
                     continue
                 low = ent.lower()

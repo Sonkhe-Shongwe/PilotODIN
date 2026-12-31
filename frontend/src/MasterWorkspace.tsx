@@ -748,7 +748,7 @@ export function MasterWorkspace({
                       onClick={() => void handleExplainGate()}
                     >
                       <Sparkles size={14} aria-hidden="true" />
-                      {explainBusy ? 'Explaining gate…' : 'Explain this gate'}
+                      {explainBusy ? 'Preparing grounded gate explanation (checking local model & 8 GB headroom)…' : 'Explain this gate'}
                     </button>
                     {gateExplanation && (
                       <div className="mw-gate-explain" role="status">

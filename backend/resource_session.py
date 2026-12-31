@@ -19,10 +19,12 @@ except ImportError:
 class DesktopResourceSession:
     """Own one control thread and coordinator for the entire server lifetime."""
     def __init__(self, bootstrap, read_mode, read_available_bytes, *,
-                 build_autonomy, build_app, build_server, demand=None):
+                 build_autonomy, build_app, build_server, demand=None,
+                 floor_resolver=None):
         if not isinstance(bootstrap, ControlBootstrap):
             raise TypeError("Trusted control bootstrap required")
-        self.coordinator = Coordinator(read_mode, read_available_bytes)
+        self.coordinator = Coordinator(read_mode, read_available_bytes,
+                                       floor_resolver=floor_resolver)
         self._bootstrap = bootstrap
         self._demand = demand
         self._guard = Lock()
@@ -304,6 +306,15 @@ def compose_owned_desktop(bootstrap, build_server):
         if not cfg.get("local_model_enabled", True):
             fallback["local_status"]="disabled"
             return fallback
+        if bundled_inference.status().get("status") == "ready":
+            admission = resource_policy.admit_loaded_inference_with_settle()
+            if admission.get("decision") == "defer":
+                fallback["local_status"] = "resource_limited"
+                fallback["reason"] = (
+                    "Available RAM remained below the 8 GB safety floor after bounded settling; "
+                    "verified deterministic analysis used"
+                )
+                return fallback
         try:
             text,incomplete,reason = generate(ai_provider.SYSTEM,prompt,cfg["local_timeout_seconds"])
         except ResourceDeferred as exc:
@@ -332,7 +343,8 @@ def compose_owned_desktop(bootstrap, build_server):
         lambda:resource_policy.memory_status()["available_bytes"],
         build_autonomy=lambda c:autonomy.OwnedAutonomy(AutonomyStages(c,planner)),
         build_app=lambda c,a:main.build_owned_app(c,a,insight),
-        build_server=build_server,demand=demand)
+        build_server=build_server,demand=demand,
+        floor_resolver=resource_policy.unified_floor_resolver())
     return session
 
 

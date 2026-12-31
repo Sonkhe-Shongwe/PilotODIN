@@ -12,8 +12,10 @@ import json
 import os
 import sys
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, Callable
 
 try:
     from . import storage, settings_storage
@@ -195,6 +197,169 @@ def admit_loaded_inference() -> dict:
     }
 
 
+_PREP_LOCK = threading.Lock()
+_PREP_STATE: dict[str, Any] = {
+    "state": "idle",
+    "attempts": 0,
+    "available_gib": None,
+    "required_free_gib": LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB,
+    "elapsed_seconds": 0.0,
+}
+
+
+def inference_preparation_status() -> dict[str, Any]:
+    """Return bounded, non-blocking post-load memory settling state."""
+    with _PREP_LOCK:
+        return dict(_PREP_STATE)
+
+
+def admit_loaded_inference_with_settle(
+    *,
+    max_wait_seconds: float = 3.0,
+    poll_interval_seconds: float = 0.25,
+    cancel_check: Callable[[], bool] | None = None,
+) -> dict:
+    """Bounded retry around admit_loaded_inference() for transient OS standby settling."""
+    first = admit_loaded_inference()
+    if first["decision"] == "allow" or first["code"] != "low_memory_headroom":
+        return {**first, "settled": False, "settle_wait_seconds": 0.0, "settle_attempts": 1}
+
+    cap = min(max(0.0, float(max_wait_seconds)), 5.0)
+    interval = min(max(0.01, float(poll_interval_seconds)), 0.5)
+    t0 = time.monotonic()
+    deadline = t0 + cap
+    attempts = 1
+    last = first
+
+    if cap <= 0.0:
+        return {**last, "settled": False, "settle_wait_seconds": 0.0, "settle_attempts": attempts}
+
+    try:
+        while True:
+            if cancel_check is not None and cancel_check():
+                elapsed = round(time.monotonic() - t0, 3)
+                return {
+                    **last,
+                    "code": "cancelled_during_settle",
+                    "settled": False,
+                    "settle_wait_seconds": elapsed,
+                    "settle_attempts": attempts,
+                }
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.0:
+                break
+            with _PREP_LOCK:
+                _PREP_STATE.update({
+                    "state": "settling",
+                    "attempts": attempts,
+                    "available_gib": last.get("available_gib"),
+                    "required_free_gib": last.get("required_free_gib", LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB),
+                    "elapsed_seconds": round(time.monotonic() - t0, 3),
+                })
+            time.sleep(min(interval, remaining))
+            attempts += 1
+            last = admit_loaded_inference()
+            if last["decision"] == "allow":
+                elapsed = round(time.monotonic() - t0, 3)
+                return {
+                    **last,
+                    "code": "loaded_worker_headroom_met_after_settle",
+                    "settled": True,
+                    "settle_wait_seconds": elapsed,
+                    "settle_attempts": attempts,
+                }
+            if last["code"] != "low_memory_headroom":
+                break
+        elapsed = round(time.monotonic() - t0, 3)
+        return {
+            **last,
+            "settled": False,
+            "settle_wait_seconds": elapsed,
+            "settle_attempts": attempts,
+        }
+    finally:
+        with _PREP_LOCK:
+            _PREP_STATE.update({
+                "state": "idle",
+                "attempts": 0,
+                "available_gib": None,
+                "required_free_gib": LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB,
+                "elapsed_seconds": 0.0,
+            })
+
+
+def required_free_bytes(
+    operation: str,
+    *,
+    mode: str,
+    loaded_inference: bool = False,
+    enforce_in_performance: bool = False,
+) -> int:
+    """Authoritative single-source screening floor in bytes across both compositions."""
+    if operation not in ("data", "training", "model_load", "export", "report", "local_inference"):
+        raise ValueError(f"Unknown resource operation: {operation!r}")
+    if mode not in MODES:
+        raise ValueError(f"Unknown resource mode: {mode!r}")
+
+    if mode == "performance":
+        if not enforce_in_performance:
+            return 0
+        eff_mode = "adaptive"
+    else:
+        eff_mode = mode
+
+    if operation == "local_inference":
+        gib = (
+            LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB
+            if loaded_inference
+            else _minimum_free_gib("local_inference", mode=eff_mode)
+        )
+    elif operation == "data":
+        if loaded_inference:
+            gib = LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB
+        else:
+            gib = ADAPTIVE_MIN_FREE_GIB["training"] if eff_mode == "adaptive" else LOW_MEMORY_MIN_FREE_GIB["training"]
+    else:
+        gib = ADAPTIVE_MIN_FREE_GIB["training"] if eff_mode == "adaptive" else LOW_MEMORY_MIN_FREE_GIB["training"]
+    return int(gib * _GIB_BYTES)
+
+
+def unified_floor_resolver(
+    loaded_check: Callable[[], bool] | None = None,
+) -> Callable[[Any, str], int]:
+    """Return a Coordinator floor_resolver backed by the authoritative resource_policy."""
+    def _default_loaded() -> bool:
+        if not os.environ.get("PILOTODIN_DESKTOP_SESSION"):
+            return False
+        try:
+            try:
+                from . import bundled_inference
+            except ImportError:
+                import bundled_inference
+            return bundled_inference.status().get("status") == "ready"
+        except Exception:
+            return False
+
+    checker = loaded_check or _default_loaded
+
+    def _resolve(operation: Any, mode: str) -> int:
+        op_name = operation.value if hasattr(operation, "value") else str(operation)
+        is_loaded = False
+        if op_name in ("data", "local_inference"):
+            try:
+                is_loaded = bool(checker())
+            except Exception:
+                is_loaded = False
+        return required_free_bytes(
+            op_name,
+            mode=mode,
+            loaded_inference=is_loaded,
+            enforce_in_performance=True,
+        )
+
+    return _resolve
+
+
 def _r03_profile() -> str | None:
     profile = os.environ.get("PILOTODIN_R03_BENCHMARK")
     home = storage.HOME
@@ -295,4 +460,5 @@ def status() -> dict:
         "adaptive_local_inference_min_free_gib": ADAPTIVE_MIN_FREE_GIB["local_inference"],
         "loaded_inference_min_free_gib": LOW_MEMORY_LOADED_INFERENCE_MIN_FREE_GIB,
         "adaptive_admission_active": _adaptive_admission_enabled(),
+        "inference_preparation": inference_preparation_status(),
     }

@@ -65,9 +65,12 @@ class Coordinator:
     Even Performance cannot bypass the lane or the screening floor.
     """
     def __init__(self, read_mode: Callable[[], str],
-                 read_available_bytes: Callable[[], int | None]):
+                 read_available_bytes: Callable[[], int | None],
+                 *,
+                 floor_resolver: Callable[[Operation, str], int] | None = None):
         self._mode = read_mode
         self._available = read_available_bytes
+        self._floor_resolver = floor_resolver
         self._lock = Lock()
         self._generation = uuid4().hex
         self._revision = 0
@@ -102,6 +105,14 @@ class Coordinator:
             return Admission(None, "policy_unavailable", floor)
         if type(available) is not int or available < 0:
             return Admission(None, "memory_unavailable", floor)
+        if self._floor_resolver is not None:
+            try:
+                resolved = self._floor_resolver(operation, mode)
+            except Exception:
+                return Admission(None, "policy_unavailable", floor)
+            if type(resolved) is not int or resolved < 0:
+                return Admission(None, "policy_unavailable", floor)
+            floor = resolved
         with self._lock:
             reason = self._refusal()
             if reason:

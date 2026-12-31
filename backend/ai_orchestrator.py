@@ -47,9 +47,10 @@ PROMPT_VERSION = ai_cache.PROMPT_VERSION
 
 _NARRATION_SYSTEM_PROMPT = (
     "You are PilotODIN's grounded report narrator. Rewrite the verified aggregate "
-    "evidence into concise, factual plain-English paragraphs. Use ONLY numbers, "
+    "evidence into 2 to 3 short, factual plain-English sentences. Use ONLY numbers, "
     "percentages, column names, and model names present in the JSON evidence. "
-    "Never invent values, causal claims, or raw rows. Keep under 3 short paragraphs."
+    "Do not quote JSON wrapper keys such as \"mode\" or invent values, causal claims, "
+    "or raw rows."
 )
 
 
@@ -997,7 +998,7 @@ def narrate_master_report(
     ollama_connected = ai_provider._local_health.get("status") == "connected"
 
     admission = (
-        resource_policy.admit_loaded_inference()
+        resource_policy.admit_loaded_inference_with_settle()
         if bundled_ready
         else resource_policy.admit_new_work("local_inference")
     )
@@ -1007,8 +1008,13 @@ def narrate_master_report(
     if not (has_hook or bundled_ready or ollama_connected):
         return _det_result("local_llm_not_loaded")
 
+    verify_evidence = {
+        **evidence_bundle,
+        "mode": mode,
+        "dataset_version": int(dataset_version),
+    }
     user_json = json.dumps(
-        {"mode": mode, "dataset_version": int(dataset_version), "evidence": evidence_bundle},
+        verify_evidence,
         ensure_ascii=False,
         separators=(",", ":"),
         default=str,
@@ -1024,7 +1030,7 @@ def narrate_master_report(
     text = candidate.strip()
     vr = ai_verifier.verify_response(
         text,
-        evidence_bundle,
+        verify_evidence,
         allowed_numbers={float(dataset_version)},
     )
     if not vr.verified:
@@ -1196,7 +1202,7 @@ def explain_master_gate(
     use_llm = False
     if allow_llm and ai_provider.offline_inference_enabled() and (has_hook or bundled_ready or ollama_connected):
         admission = (
-            resource_policy.admit_loaded_inference()
+            resource_policy.admit_loaded_inference_with_settle()
             if bundled_ready
             else resource_policy.admit_new_work("local_inference")
         )

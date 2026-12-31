@@ -2218,7 +2218,24 @@ def _owned_ai_insight(project_id, body, owned, consent_revision):
             return None,(422,str(exc))
 
     try:
-        prepared, refusal = stages.data(prepare)
+        try:
+            prepared, refusal = stages.data(prepare)
+        except ResourceDeferred as first_defer:
+            if str(first_defer) != "low_memory_headroom":
+                raise
+            import os as _os
+            try:
+                from . import bundled_inference as _bi
+            except ImportError:
+                import bundled_inference as _bi
+            if not (_os.environ.get("PILOTODIN_DESKTOP_SESSION") and _bi.status().get("status") == "ready"):
+                raise
+            settle = resource_policy.admit_loaded_inference_with_settle(
+                cancel_check=lambda: bool(owned.coordinator.status()["stopping"])
+            )
+            if settle.get("decision") != "allow":
+                raise
+            prepared, refusal = stages.data(prepare)
         if refusal is not None:
             raise HTTPException(status_code=refusal[0],detail=refusal[1])
         if "direct" in prepared:

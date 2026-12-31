@@ -472,7 +472,7 @@ def test_cloud_http_route_generation_fence(product_composition,dispatch,monkeypa
 
     if composition=="owned":
         from backend import resource_session
-        def inert_session(bootstrap,read_mode,read_available_bytes,*,build_autonomy,build_app,build_server,demand):
+        def inert_session(bootstrap,read_mode,read_available_bytes,*,build_autonomy,build_app,build_server,demand,floor_resolver=None):
             return SimpleNamespace(coordinator=coordinator,app=build_app(coordinator,autonomy))
         monkeypatch.setattr(resource_session,"DesktopResourceSession",inert_session)
         app=resource_session.compose_owned_desktop(None,lambda *_:pytest.fail("Native server construction")).app
@@ -605,7 +605,18 @@ def test_cloud_wire_fixed_registry_and_headers(monkeypatch,provider,model):
     ("gemini","gemini-3-flash-preview",True,"fixture-secret-key",True,"Question"),
     ("gemini","gemini-3-flash-preview",True,"fixture-secret-key",10,"é"*5501),
     ("gemini","gemini-3-flash-preview",True,"fixture-secret-key",10,"\ud800"),
-    ("gemini","gemini-3-flash-preview",True,"fixture-secret-key",10,"\u0001"*10000)])
+    ("gemini","gemini-3-flash-preview",True,"fixture-secret-key",10,"\u0001"*10000)],
+    ids=[
+        "unknown_provider",
+        "bad_model_path",
+        "mismatched_provider_model",
+        "non_strict",
+        "header_cr_in_key",
+        "bool_timeout",
+        "oversize_multibyte_5501",
+        "lone_surrogate",
+        "control_chars_10000",
+    ])
 def test_cloud_wire_refuses_invalid_request_before_opener(monkeypatch,provider,model,strict,key,timeout,user):
     monkeypatch.setattr(ai.urllib.request,"build_opener",lambda *_:pytest.fail("Invalid request reached opener"))
     with pytest.raises((ValueError,RuntimeError)):

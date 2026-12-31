@@ -382,15 +382,10 @@ def run_witness(
             startup_s = _wait_worker_ready(proc, llm_port, llm_token, timeout_s=90.0)
             mem_after_load = _sample_proc_mem(proc.pid)
             ram_after_load = _sample_ram()
-
-            # Allow Windows to finish reclaiming transient mmap/standby pages after model load
-            # (up to 10s), while preserving the immediate ram_after_load reading in the receipt.
-            settle_start = time.monotonic()
+            # H3: rely on the engine's own bounded admit_loaded_inference_with_settle()
+            # instead of any manual pre-call settle loop in the witness script.
             ram_after_settle = ram_after_load
-            while ram_after_settle["available_gib"] < 0.55 and (time.monotonic() - settle_start) < 10.0:
-                time.sleep(0.5)
-                ram_after_settle = _sample_ram()
-            settle_wait_s = round(time.monotonic() - settle_start, 2)
+            settle_wait_s = 0.0
 
             # Activate real bundled desktop inference wiring.
             os.environ["PILOTODIN_DESKTOP_SESSION"] = desktop_session
@@ -530,9 +525,13 @@ def run_witness(
                 and r_cloud.json().get("tier") == 0
             )
 
-            # 6b. Honest side-probe of pod1 (build_owned_app with static C1 FLOORS: 0.75 GiB DATA / 2.0 GiB LOCAL_INFERENCE)
-            # while real llama-server.exe is resident. Does NOT weaken floors.
-            p_coord = Coordinator(lambda: "adaptive", lambda: resource_policy.memory_status()["available_bytes"])
+            # 6b. H4: probe pod1 (build_owned_app) wired with the unified resource_policy
+            # floor_resolver while real llama-server.exe is resident.
+            p_coord = Coordinator(
+                lambda: resource_policy.read_policy()["mode"],
+                lambda: resource_policy.memory_status()["available_bytes"],
+                floor_resolver=resource_policy.unified_floor_resolver(),
+            )
             p_stages = AutonomyStages(p_coord, lambda b: b"{}")
             p_owner = autonomy.OwnedAutonomy(p_stages)
             p_app = main.build_owned_app(p_coord, p_owner, lambda p: {"answer": "probe", "fallback": True})
@@ -546,8 +545,7 @@ def run_witness(
                     pod1_observation = {
                         "http_status": p_resp.status_code,
                         "available_gib_at_probe": ram_at_pod1_probe["available_gib"],
-                        "static_data_floor_gib": 0.75,
-                        "static_local_inference_floor_gib": 2.0,
+                        "unified_loaded_floor_gib": 0.50,
                         "detail": p_resp.json().get("detail") if p_resp.status_code != 200 else "admitted",
                     }
             finally:
@@ -582,6 +580,8 @@ def run_witness(
             "warm_inference_completed": bool(r_warm.status_code == 200 and llm_invocations["n"] >= 2),
             "cache_hit_after_real_inference": cache_hit_ok,
             "narration_safe_grounded_or_fallback": bool(narr_out.get("verified") is True),
+            "narration_real_llm_accepted": bool(narr_out.get("source") == "local_llm" and narr_out.get("verified") is True),
+            "pod1_unified_admission_200": bool(pod1_observation.get("http_status") == 200),
             "gate_explain_safe_grounded_or_fallback": bool(gate_explain_out.get("verified") is True),
             "cloud_refusal_offline_safe": cloud_refused_ok,
             "idle_unload_terminated_worker": bool(worker_terminated and ai_orchestrator.idle_unload_status()["unload_count"] >= 1),

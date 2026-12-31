@@ -116,7 +116,7 @@ export function AssistantWorkspace({projectId,version,onSettings}:{projectId:str
       }
       localFollowUp.current=route?.selected_provider==='local'?r.follow_up??null:null;
       const diagnostic=r.fallback&&provider!=='local'
-        ? 'No language-model answer was generated. PilotODIN used verified local rules instead. '+(r.local_startup_issue?'Desktop startup: '+r.local_startup_issue+'. ':r.local_status&&r.local_status!=='not_requested'?'Local inference: '+r.local_status+'. ':'')+(r.reason??'')
+        ? 'No language-model answer was generated. PilotODIN used verified local rules instead. '+(r.local_startup_issue?'Desktop startup: '+r.local_startup_issue+'. ':r.local_status==='resource_limited'?'Free RAM remained below the 8 GB safety floor after bounded settling. ':r.local_status&&r.local_status!=='not_requested'?'Local inference: '+r.local_status+'. ':'')+(r.reason??'')
         : undefined;
       setMessages(a=>{
         if(continuation&&a.length&&a[a.length-1].role==='assistant'){
@@ -139,7 +139,7 @@ export function AssistantWorkspace({projectId,version,onSettings}:{projectId:str
         {m.diagnostic&&<div className="ai-incomplete" role="status"><span>{m.diagnostic}</span> <button className="btn small" onClick={onSettings}>AI Settings</button></div>}
         {m.incomplete&&<div className="ai-incomplete"><span>ODIN reached the provider response limit. The explanation may be unfinished.</span>{i===messages.length-1&&localPanelMayContinue(m.answerSource)&&<button className="btn small" disabled={busy||!routeAvailable||session.pending} onClick={()=>void ask('Continue the previous explanation.',m.content)}>Continue answer →</button>}</div>}
         </div></div>)}</div>
-      {busy&&<div role="status" className="ai-working"><LoaderCircle size={17} className="spin"/><span><strong>{provider==='local'?'Calculating on your working dataset…':cloudName?'Waiting for the selected cloud request…':usesOwnedInference()?'Preparing context and requesting offline resource admission…':'Preparing local reasoning…'}</strong><small>{elapsed}s elapsed{provider!=='local'&&' · model loading can be slow · fallback will be labelled if used'}</small></span></div>}
+      {busy&&<div role="status" className="ai-working"><LoaderCircle size={17} className="spin"/><span><strong>{provider==='local'?'Calculating on your working dataset…':cloudName?'Waiting for the selected cloud request…':elapsed>=2?'Preparing local model & checking 8 GB memory headroom…':usesOwnedInference()?'Preparing context and requesting offline resource admission…':'Preparing local reasoning…'}</strong><small>{elapsed}s elapsed{provider!=='local'&&(elapsed>=2&&!cloudName?' · settling post-load RAM; verified deterministic fallback will be used if headroom stays below safety floor':' · model loading can be slow · fallback will be labelled if used')}</small></span></div>}
       <div className="chat-starters">{(provider==='local'?localQuestions:starters).map(s=><button key={s} onClick={()=>void ask(s)} disabled={busy||!routeAvailable||session.pending}>{s}</button>)}
         {provider==='local'&&localTemplates.map(next=><button key={next.label} onClick={()=>fillTemplate(next)} disabled={busy}>{next.label}</button>)}</div>
       {templateIncomplete&&template&&<p id="assistant-template-hint" className="muted-caption" role="status">{template.hint}</p>}
