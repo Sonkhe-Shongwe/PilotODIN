@@ -5,7 +5,7 @@ import pytest
 import pandas as pd
 from fastapi import BackgroundTasks, HTTPException
 
-from backend import ai_provider, main, resource_policy, storage
+from backend import ai_provider, heavy_lane, main, resource_policy, storage
 from tests.settings_fixture import fixture_store
 
 
@@ -13,7 +13,9 @@ from tests.settings_fixture import fixture_store
 def isolated_policy(monkeypatch, tmp_path):
     monkeypatch.setattr(storage, "HOME", tmp_path)
     monkeypatch.setattr(resource_policy, "_settings_store", lambda: fixture_store(tmp_path))
-    return tmp_path
+    heavy_lane.reset_for_tests()
+    yield tmp_path
+    heavy_lane.reset_for_tests()
 
 
 def memory(monkeypatch, free_gib):

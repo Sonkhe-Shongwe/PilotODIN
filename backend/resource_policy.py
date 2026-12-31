@@ -58,23 +58,33 @@ def save_policy(mode: str) -> dict:
         return {"mode": saved["mode"], "source": "saved", "warning": None}
 
 
+if sys.platform == "win32":
+    class _MEMORYSTATUSEX(ctypes.Structure):
+        _fields_ = [
+            ("dwLength", ctypes.c_ulong),
+            ("dwMemoryLoad", ctypes.c_ulong),
+            ("ullTotalPhys", ctypes.c_ulonglong),
+            ("ullAvailPhys", ctypes.c_ulonglong),
+            ("ullTotalPageFile", ctypes.c_ulonglong),
+            ("ullAvailPageFile", ctypes.c_ulonglong),
+            ("ullTotalVirtual", ctypes.c_ulonglong),
+            ("ullAvailVirtual", ctypes.c_ulonglong),
+            ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+        ]
+
+    # Private WinDLL handle so foreign code/tests mutating ctypes.windll.kernel32
+    # argtypes in the same process cannot break memory observation.
+    _KERNEL32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _GLOBAL_MEMORY_STATUS_EX = _KERNEL32.GlobalMemoryStatusEx
+    _GLOBAL_MEMORY_STATUS_EX.argtypes = [ctypes.POINTER(_MEMORYSTATUSEX)]
+    _GLOBAL_MEMORY_STATUS_EX.restype = ctypes.c_int
+
+
 def _physical_memory_bytes() -> tuple[int, int, str]:
     if sys.platform == "win32":
-        class MEMORYSTATUSEX(ctypes.Structure):
-            _fields_ = [
-                ("dwLength", ctypes.c_ulong),
-                ("dwMemoryLoad", ctypes.c_ulong),
-                ("ullTotalPhys", ctypes.c_ulonglong),
-                ("ullAvailPhys", ctypes.c_ulonglong),
-                ("ullTotalPageFile", ctypes.c_ulonglong),
-                ("ullAvailPageFile", ctypes.c_ulonglong),
-                ("ullTotalVirtual", ctypes.c_ulonglong),
-                ("ullAvailVirtual", ctypes.c_ulonglong),
-                ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
-            ]
-        state = MEMORYSTATUSEX()
+        state = _MEMORYSTATUSEX()
         state.dwLength = ctypes.sizeof(state)
-        if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(state)):
+        if not _GLOBAL_MEMORY_STATUS_EX(ctypes.byref(state)):
             raise OSError("Windows physical memory observation unavailable")
         return int(state.ullTotalPhys), int(state.ullAvailPhys), "windows_global_memory_status"
     if sys.platform.startswith("linux"):

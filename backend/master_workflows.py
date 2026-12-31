@@ -173,12 +173,19 @@ def _table_exists(con, name: str) -> bool:
 
 
 def recover_interrupted_runs() -> int:
-    """At fresh backend startup, mark abandoned in-flight Master runs interrupted."""
+    """At fresh backend startup, mark abandoned in-flight Master runs interrupted
+    and reconcile any orphaned linked ML experiments still marked queued/running.
+    """
     init()
+    now = storage.now()
     with storage.connect() as con:
         con.execute("BEGIN IMMEDIATE")
         if not _table_exists(con, "master_runs_v1"):
             return 0
+        orphan_rows = con.execute(
+            "SELECT id, experiment_id FROM master_runs_v1 "
+            "WHERE status IN ('queued','running','waiting_for_resources','cancel_requested')"
+        ).fetchall()
         changed = con.execute(
             "UPDATE master_runs_v1 SET status='interrupted', "
             "stage_label='Interrupted by restart', "
@@ -186,8 +193,19 @@ def recover_interrupted_runs() -> int:
             "'Workflow interrupted by application restart. Resume to continue from the last verified step.'), "
             "updated_at=? "
             "WHERE status IN ('queued','running','waiting_for_resources','cancel_requested')",
-            (storage.now(),),
+            (now,),
         )
+        if _table_exists(con, "experiments"):
+            for r in orphan_rows:
+                eid = r["experiment_id"]
+                if not eid:
+                    continue
+                con.execute(
+                    "UPDATE experiments SET status='failed', "
+                    "error=COALESCE(NULLIF(error, ''), 'Interrupted by backend restart during Master Scientist run.') "
+                    "WHERE id=? AND status IN ('queued','running')",
+                    (eid,),
+                )
         return int(changed.rowcount or 0)
 
 
@@ -307,7 +325,7 @@ def list_runs(project_id: str | None = None, *, limit: int = 50) -> list[dict[st
     return out
 
 
-def _record_step(
+def _record_step_once(
     run_id: str,
     step_key: str,
     title: str,
@@ -317,8 +335,27 @@ def _record_step(
     *,
     artifact_id: str | None = None,
 ) -> dict[str, Any]:
+    """Idempotent step append so resuming after a crash never duplicates step rows."""
     with storage.connect() as con:
         con.execute("BEGIN IMMEDIATE")
+        existing = con.execute(
+            "SELECT * FROM master_run_steps_v1 "
+            "WHERE run_id=? AND step_key=? AND dataset_version=? AND status=? "
+            "ORDER BY ordinal DESC LIMIT 1",
+            (run_id, step_key, int(dataset_version), status),
+        ).fetchone()
+        if existing is not None:
+            return {
+                "id": str(existing["id"]),
+                "ordinal": int(existing["ordinal"]),
+                "step_key": str(existing["step_key"]),
+                "title": str(existing["title"]),
+                "status": str(existing["status"]),
+                "summary": _json_loads(existing["summary_json"], {}),
+                "artifact_id": existing["artifact_id"],
+                "dataset_version": int(existing["dataset_version"]),
+                "created_at": str(existing["created_at"]),
+            }
         row = con.execute(
             "SELECT COALESCE(MAX(ordinal), 0) AS max_ord FROM master_run_steps_v1 WHERE run_id=?",
             (run_id,),
@@ -343,6 +380,27 @@ def _record_step(
             "dataset_version": int(dataset_version),
             "created_at": now,
         }
+
+
+def _record_step(
+    run_id: str,
+    step_key: str,
+    title: str,
+    status: str,
+    summary: dict[str, Any],
+    dataset_version: int,
+    *,
+    artifact_id: str | None = None,
+) -> dict[str, Any]:
+    return _record_step_once(
+        run_id,
+        step_key,
+        title,
+        status,
+        summary,
+        dataset_version,
+        artifact_id=artifact_id,
+    )
 
 
 def _update_run(
@@ -534,6 +592,10 @@ def start_run(
 def _spawn_worker(run_id: str, lease: heavy_lane.HeavyLease) -> None:
     cancel_event = threading.Event()
     with _LOCK:
+        existing = _ACTIVE.get(run_id)
+        if existing is not None and existing.is_alive():
+            heavy_lane.release(lease)
+            raise MasterWorkflowError("Workflow worker is already active.", 409)
         _CANCEL_EVENTS[run_id] = cancel_event
 
         def _runner() -> None:
@@ -805,25 +867,31 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         state["next_step"] = "capture_quality_audit"
         _update_run(run_id, state=state, dataset_version=version)
 
-    # Step 3: Capture immutable quality audit evidence
+    # Step 3: Capture immutable quality audit evidence (idempotent across crash/resume)
     if state.get("next_step") == "capture_quality_audit":
         _check_cancel(run_id, cancel_event)
         _update_run(run_id, stage_label="Capturing verified quality audit")
-        audit = reports.capture_quality(pid, version)
-        state["quality_audit_id"] = audit["id"]
+        audit_id = state.get("quality_audit_id")
+        if audit_id and _quality_audit_exists(pid, str(audit_id), version):
+            audit_id = str(audit_id)
+        else:
+            audit = reports.capture_quality(pid, version)
+            audit_id = str(audit["id"])
+            state["quality_audit_id"] = audit_id
+            _update_run(run_id, state=state, dataset_version=version)
         state["next_step"] = "deterministic_eda"
-        _record_step(
+        _record_step_once(
             run_id,
             "capture_quality_audit",
             "Captured checksummed Quality audit",
             "completed",
-            {"audit_id": audit["id"], "dataset_version": version},
+            {"audit_id": audit_id, "dataset_version": version},
             version,
-            artifact_id=audit["id"],
+            artifact_id=audit_id,
         )
         _update_run(run_id, state=state, dataset_version=version)
 
-    # Step 4: Deterministic EDA & saved checksummed exhibits
+    # Step 4: Deterministic EDA & saved checksummed exhibits (incremental checkpoint per chart)
     if state.get("next_step") == "deterministic_eda":
         _check_cancel(run_id, cancel_event)
         if not _preflight_or_defer(run_id, "master_analyst"):
@@ -832,10 +900,14 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         df, version = quality.current_data(pid)
         recs = analytics.recommended_charts(df, version).get("recommendations", [])
         selected = _pick_diverse_charts(recs, limit=4)
-        snapshot_ids: list[str] = []
-        saved_charts: list[dict[str, Any]] = []
+        snapshot_ids: list[str] = list(state.get("explore_snapshot_ids") or [])
+        saved_charts: list[dict[str, Any]] = list(state.get("saved_charts") or [])
+        already_keys = {(c.get("x"), c.get("y"), c.get("kind")) for c in saved_charts}
         for idx, rec in enumerate(selected, start=1):
             _check_cancel(run_id, cancel_event)
+            chart_key = (rec.get("x"), rec.get("y"), rec.get("kind", "auto"))
+            if chart_key in already_keys:
+                continue
             title = str(rec.get("title") or f"Exploration chart {idx}")[:115]
             if len(title) < 4:
                 title = f"EDA exhibit {idx}"
@@ -860,28 +932,33 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
                     "y": rec.get("y"),
                     "kind": rec.get("kind", "auto"),
                 })
+                already_keys.add(chart_key)
+                state["explore_snapshot_ids"] = snapshot_ids
+                state["saved_charts"] = saved_charts
+                _update_run(run_id, state=state, dataset_version=version)
             except (saved_analyses.SavedAnalysisError, ValueError) as exc:
                 logger.info("Skipped unsaveable EDA chart %s: %s", title, exc)
 
-        missing_diag = None
-        missing_cols = [c for c in df.columns if df[c].isna().any()]
-        if missing_cols:
-            top_col = max(missing_cols, key=lambda c: int(df[c].isna().sum()))
-            try:
-                missing_diag = analytics.missingness_diagnostics(df, version, top_col)
-                missing_diag = {
-                    "column": top_col,
-                    "missing_rows": missing_diag["missing_rows"],
-                    "missing_pct": missing_diag["missing_pct"],
-                }
-            except ValueError:
-                missing_diag = None
+        missing_diag = state.get("missingness_summary")
+        if missing_diag is None:
+            missing_cols = [c for c in df.columns if df[c].isna().any()]
+            if missing_cols:
+                top_col = max(missing_cols, key=lambda c: int(df[c].isna().sum()))
+                try:
+                    raw_diag = analytics.missingness_diagnostics(df, version, top_col)
+                    missing_diag = {
+                        "column": top_col,
+                        "missing_rows": raw_diag["missing_rows"],
+                        "missing_pct": raw_diag["missing_pct"],
+                    }
+                except ValueError:
+                    missing_diag = None
 
         state["explore_snapshot_ids"] = snapshot_ids
         state["saved_charts"] = saved_charts
         state["missingness_summary"] = missing_diag
         state["next_step"] = "assemble_report"
-        _record_step(
+        _record_step_once(
             run_id,
             "deterministic_eda",
             "Saved verified exploratory exhibits",
@@ -896,7 +973,7 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         )
         _update_run(run_id, state=state, dataset_version=version)
 
-    # Step 5: Assemble immutable checksummed report
+    # Step 5: Assemble immutable checksummed report (idempotent via existing report_id)
     if state.get("next_step") == "assemble_report":
         _check_cancel(run_id, cancel_event)
         _update_run(run_id, stage_label="Assembling checksummed analyst report")
@@ -926,13 +1003,19 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
         narrative_lines.append(
             "All findings are computed deterministically from the local approved snapshot and are descriptive, not causal."
         )
-        report = reports.save(
-            pid,
-            title=f"Master Analyst Report — {proj_name} (v{version})"[:180],
-            narrative="\n\n".join(narrative_lines)[:6000],
-            evidence_ids=evidence_ids,
-        )
+        existing_rep_id = state.get("report_id") or run.get("report_id")
+        if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
+            report = reports.load(str(existing_rep_id))
+        else:
+            report = reports.save(
+                pid,
+                title=f"Master Analyst Report — {proj_name} (v{version})"[:180],
+                narrative="\n\n".join(narrative_lines)[:6000],
+                evidence_ids=evidence_ids,
+                report_id=str(existing_rep_id) if existing_rep_id else None,
+            )
         rep_id = str(report["id"])
+        state["report_id"] = rep_id
         summary = {
             "mode": "master_analyst",
             "dataset_version": version,
@@ -945,7 +1028,7 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
             "missingness_summary": state.get("missingness_summary"),
             "profile_summary": prof,
         }
-        _record_step(
+        _record_step_once(
             run_id,
             "assemble_report",
             "Created immutable evidence-backed report",
@@ -965,6 +1048,35 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
             dataset_version=version,
             completed=True,
         )
+
+
+def _quality_audit_exists(project_id: str, audit_id: str, version: int) -> bool:
+    try:
+        with storage.connect() as con:
+            if not _table_exists(con, "report_quality_audits_v1"):
+                return False
+            row = con.execute(
+                "SELECT 1 FROM report_quality_audits_v1 "
+                "WHERE id=? AND project_id=? AND dataset_version=?",
+                (audit_id, project_id, int(version)),
+            ).fetchone()
+            return row is not None
+    except Exception:
+        return False
+
+
+def _report_exists(project_id: str, report_id: str) -> bool:
+    try:
+        with storage.connect() as con:
+            if not _table_exists(con, "reports_v1"):
+                return False
+            row = con.execute(
+                "SELECT 1 FROM reports_v1 WHERE id=? AND project_id=?",
+                (report_id, project_id),
+            ).fetchone()
+            return row is not None
+    except Exception:
+        return False
 
 
 def _is_numeric_column(project_id: str, column: str) -> bool:
@@ -1223,54 +1335,76 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
             "reviewed_high_risk_features": [],
             "max_duration_seconds": None,
         }
-        # Reserve/create experiment row directly; worker already holds heavy_lane lease.
-        eid = storage.new_experiment_with_capacity(
-            pid, config, expected_quality_version=version
-        )
-        _update_run(run_id, experiment_id=eid)
-        state["experiment_id"] = eid
-        try:
-            if not storage.claim_queued_experiment(eid):
-                raise RuntimeError("Experiment could not be claimed for Master Scientist run.")
-            source_sha256 = storage.model_training_source(eid, pid, config)
-            storage.advance_running_experiment(
-                eid, "training_models", "Master Scientist bounded cross-validation in progress."
-            )
+        # Reuse a completed CV experiment on resume instead of creating a duplicate.
+        existing_eid = state.get("experiment_id") or run.get("experiment_id")
+        reused_exp = None
+        if existing_eid:
+            cand = storage.get_experiment(str(existing_eid))
+            if cand is not None:
+                if (
+                    cand.get("status") == "completed"
+                    and int(cand.get("config", {}).get("quality_version", -1)) == version
+                    and isinstance(cand.get("results"), dict)
+                ):
+                    reused_exp = cand
+                elif cand.get("status") in ("queued", "running"):
+                    try:
+                        storage.finish_interrupted_experiment(str(existing_eid), "failed")
+                    except Exception:
+                        pass
 
-            def _stop_check() -> None:
-                if cancel_event.is_set():
-                    storage.request_training_cancel(eid)
-                    raise storage.TrainingInterrupted("cancelled")
-                storage.check_training_interruption(eid)
-
-            result, pipes, x_test, y_test = engine.run_training(
-                df,
-                target=config["target"],
-                excluded=config["excluded"],
-                models=config["models"],
-                task=config["task"],
-                split_strategy=config["split_strategy"],
-                split_column=config["split_column"],
-                stop_check=_stop_check,
-                numeric_imputation=config["numeric_imputation"],
-                categorical_imputation=config["categorical_imputation"],
+        if reused_exp is not None:
+            eid = str(reused_exp["id"])
+            exp = reused_exp
+        else:
+            # Reserve/create experiment row directly; worker already holds heavy_lane lease.
+            eid = storage.new_experiment_with_capacity(
+                pid, config, expected_quality_version=version
             )
-            storage.advance_running_experiment(
-                eid, "saving_artifacts", "Saving fitted pipelines and untouched holdout split."
-            )
-            model_artifacts.publish(eid, config, source_sha256, result, pipes, (x_test, y_test))
-        except storage.TrainingInterrupted as exc:
-            storage.finish_interrupted_experiment(eid, exc.status)
-            raise
-        except Exception as exc:
-            storage.finish_running_experiment(eid, "failed", error=f"{type(exc).__name__}: {str(exc)[:600]}")
-            raise
+            state["experiment_id"] = eid
+            _update_run(run_id, state=state, experiment_id=eid, dataset_version=version)
+            try:
+                if not storage.claim_queued_experiment(eid):
+                    raise RuntimeError("Experiment could not be claimed for Master Scientist run.")
+                source_sha256 = storage.model_training_source(eid, pid, config)
+                storage.advance_running_experiment(
+                    eid, "training_models", "Master Scientist bounded cross-validation in progress."
+                )
 
-        exp = storage.get_experiment(eid)
+                def _stop_check() -> None:
+                    if cancel_event.is_set():
+                        storage.request_training_cancel(eid)
+                        raise storage.TrainingInterrupted("cancelled")
+                    storage.check_training_interruption(eid)
+
+                result, pipes, x_test, y_test = engine.run_training(
+                    df,
+                    target=config["target"],
+                    excluded=config["excluded"],
+                    models=config["models"],
+                    task=config["task"],
+                    split_strategy=config["split_strategy"],
+                    split_column=config["split_column"],
+                    stop_check=_stop_check,
+                    numeric_imputation=config["numeric_imputation"],
+                    categorical_imputation=config["categorical_imputation"],
+                )
+                storage.advance_running_experiment(
+                    eid, "saving_artifacts", "Saving fitted pipelines and untouched holdout split."
+                )
+                model_artifacts.publish(eid, config, source_sha256, result, pipes, (x_test, y_test))
+            except storage.TrainingInterrupted as exc:
+                storage.finish_interrupted_experiment(eid, exc.status)
+                raise
+            except Exception as exc:
+                storage.finish_running_experiment(eid, "failed", error=f"{type(exc).__name__}: {str(exc)[:600]}")
+                raise
+
+            exp = storage.get_experiment(eid)
         leaderboard = _build_leaderboard(exp["results"])
         state["leaderboard"] = leaderboard
         state["next_step"] = "model_selection_gate"
-        _record_step(
+        _record_step_once(
             run_id,
             "bounded_cv_training",
             "Completed development cross-validation",
@@ -1319,55 +1453,91 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
         )
         return
 
-    # Step 6: One-time untouched holdout evaluation & immutable report
+    # Step 6: One-time untouched holdout evaluation & immutable report (crash-safe / idempotent)
     if state.get("next_step") == "holdout_evaluation_and_report":
         _check_cancel(run_id, cancel_event)
         _update_run(run_id, stage_label="Evaluating untouched holdout and assembling report")
         eid = state["experiment_id"]
         model_key = state["confirmed_model_key"]
+        stale_now, _ = _is_stale(pid, version)
+        if stale_now:
+            _update_run(
+                run_id,
+                status="stale",
+                stage_label="Dataset version changed (stale)",
+                pending_gate=None,
+                stop_reason="Working dataset changed before holdout evaluation. Start a new run.",
+                completed=True,
+            )
+            return
         exp = storage.get_experiment(eid)
         if exp is None:
             raise MasterWorkflowError("Linked experiment not found", 404)
-        if exp["selected_model"] or exp["final_results"]:
-            raise MasterWorkflowError(
-                "Holdout evaluation was already executed for this experiment.", 409
+        if int(exp.get("config", {}).get("quality_version", -1)) != version:
+            _update_run(
+                run_id,
+                status="stale",
+                stage_label="Dataset version changed (stale)",
+                pending_gate=None,
+                stop_reason="Experiment dataset version no longer matches workflow version.",
+                completed=True,
             )
-        model, (x_test, y_test) = model_artifacts.load_verified(exp, model_key, holdout=True)
-        predictions = model.predict(x_test)
-        prob = None
-        if exp["results"]["task"] == "classification" and hasattr(model, "predict_proba"):
-            if len(model.named_steps["model"].classes_) == 2:
-                prob = model.predict_proba(x_test)[:, 1]
-        metrics = engine.model_report(exp["results"]["task"], y_test, predictions, prob)
-        metrics["sample_count"] = len(y_test)
-        metrics["target"] = exp["config"]["target"]
-        metrics["evaluation_rows"] = [
-            {"actual": engine.native(a), "predicted": engine.native(b)}
-            for a, b in list(zip(y_test, predictions))[:120]
-        ]
-        metrics["baseline_cv"] = exp["results"]["baseline_cv"]
-        metrics["cv_score"] = next(
-            (m.get("cv_metric") for m in exp["results"]["models"] if m["key"] == model_key),
-            None,
-        )
-        if "baseline_reference" in exp["results"]:
-            baseline_test = engine.heldout_baseline_metric(
-                exp["results"]["task"], y_test, exp["results"]["baseline_reference"]
+            return
+        if exp["selected_model"]:
+            if exp["selected_model"] != model_key:
+                raise MasterWorkflowError(
+                    "Holdout evaluation was already executed for a different model.", 409
+                )
+            if not exp["final_results"]:
+                raise MasterWorkflowError(
+                    "Holdout evaluation record is incomplete for the locked model.", 409
+                )
+            # Crash happened after holdout lock and before report persistence; reuse locked metrics.
+            metrics = exp["final_results"]
+        else:
+            model, (x_test, y_test) = model_artifacts.load_verified(exp, model_key, holdout=True)
+            predictions = model.predict(x_test)
+            prob = None
+            if exp["results"]["task"] == "classification" and hasattr(model, "predict_proba"):
+                if len(model.named_steps["model"].classes_) == 2:
+                    prob = model.predict_proba(x_test)[:, 1]
+            metrics = engine.model_report(exp["results"]["task"], y_test, predictions, prob)
+            metrics["sample_count"] = len(y_test)
+            metrics["target"] = exp["config"]["target"]
+            metrics["evaluation_rows"] = [
+                {"actual": engine.native(a), "predicted": engine.native(b)}
+                for a, b in list(zip(y_test, predictions))[:120]
+            ]
+            metrics["baseline_cv"] = exp["results"]["baseline_cv"]
+            metrics["cv_score"] = next(
+                (m.get("cv_metric") for m in exp["results"]["models"] if m["key"] == model_key),
+                None,
             )
-            metric_key = "f1_macro" if exp["results"]["task"] == "classification" else "mae"
-            metrics["baseline_test_metric"] = baseline_test
-            metrics["baseline_test_label"] = "Macro F1" if exp["results"]["task"] == "classification" else "MAE"
-            metrics["beats_heldout_baseline"] = bool(
-                metrics[metric_key] > baseline_test
-                if exp["results"]["task"] == "classification"
-                else metrics[metric_key] < baseline_test
-            )
-        metrics["reliability"] = engine.reliability_report(exp["results"], metrics, model_key)
-        saved_sel = storage.select_model(eid, model_key, metrics)
-        if not saved_sel:
-            raise MasterWorkflowError("Model was already selected for this experiment.", 409)
+            if "baseline_reference" in exp["results"]:
+                baseline_test = engine.heldout_baseline_metric(
+                    exp["results"]["task"], y_test, exp["results"]["baseline_reference"]
+                )
+                metric_key = "f1_macro" if exp["results"]["task"] == "classification" else "mae"
+                metrics["baseline_test_metric"] = baseline_test
+                metrics["baseline_test_label"] = "Macro F1" if exp["results"]["task"] == "classification" else "MAE"
+                metrics["beats_heldout_baseline"] = bool(
+                    metrics[metric_key] > baseline_test
+                    if exp["results"]["task"] == "classification"
+                    else metrics[metric_key] < baseline_test
+                )
+            metrics["reliability"] = engine.reliability_report(exp["results"], metrics, model_key)
+            saved_sel = storage.select_model(eid, model_key, metrics)
+            if not saved_sel:
+                raise MasterWorkflowError("Model was already selected for this experiment.", 409)
 
-        audit = reports.capture_quality(pid, version)
+        audit_id = state.get("quality_audit_id")
+        if audit_id and _quality_audit_exists(pid, str(audit_id), version):
+            audit_id = str(audit_id)
+        else:
+            audit = reports.capture_quality(pid, version)
+            audit_id = str(audit["id"])
+            state["quality_audit_id"] = audit_id
+            _update_run(run_id, state=state, dataset_version=version)
         project = storage.get_project(pid)
         proj_name = (project["name"] if project else "Dataset").replace("_", " ")
         plan = state["training_plan"]
@@ -1390,13 +1560,19 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
                 f"Reliability: {metrics.get('reliability', {}).get('message', 'Review before use.')}"
             ),
         ])[:6000]
-        report = reports.save(
-            pid,
-            title=f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180],
-            narrative=narrative,
-            evidence_ids=[audit["id"], eid],
-        )
+        existing_rep_id = state.get("report_id") or run.get("report_id")
+        if existing_rep_id and _report_exists(pid, str(existing_rep_id)):
+            report = reports.load(str(existing_rep_id))
+        else:
+            report = reports.save(
+                pid,
+                title=f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180],
+                narrative=narrative,
+                evidence_ids=[audit_id, eid],
+                report_id=str(existing_rep_id) if existing_rep_id else None,
+            )
         rep_id = str(report["id"])
+        state["report_id"] = rep_id
         ledger = {
             "experiment_id": eid,
             "dataset_version": version,
@@ -1412,7 +1588,7 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
             "beats_heldout_baseline": metrics.get("beats_heldout_baseline"),
             "primary_metric": {primary_key: metrics.get(primary_key)},
             "reliability": metrics.get("reliability"),
-            "quality_audit_id": audit["id"],
+            "quality_audit_id": audit_id,
             "report_id": rep_id,
             "report_revision": report["revision"],
             "report_sha256": report["content_sha256"],
@@ -1429,7 +1605,7 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
             "selected_model": model_key,
             "ledger": ledger,
         }
-        _record_step(
+        _record_step_once(
             run_id,
             "holdout_evaluation_and_report",
             "Locked holdout evaluation & assembled report",
@@ -1735,8 +1911,20 @@ def respond_gate(run_id: str, payload: dict[str, Any], *, spawn_worker: bool = T
         ready_keys = {m["key"] for m in gate.get("models", []) if m.get("status") == "ready"}
         if model_key not in ready_keys:
             raise MasterWorkflowError("Select a successfully cross-validated candidate model.", 422)
+        eid = state.get("experiment_id") or gate.get("experiment_id")
+        exp = storage.get_experiment(str(eid)) if eid else None
+        if exp is None:
+            raise MasterWorkflowError("Linked experiment not found.", 404)
+        if exp.get("status") != "completed":
+            raise MasterWorkflowError("Linked experiment is not completed.", 409)
+        if int(exp.get("config", {}).get("quality_version", -1)) != version:
+            raise MasterWorkflowError("Experiment dataset version no longer matches workflow version.", 409)
+        if exp.get("selected_model") or exp.get("final_results"):
+            raise MasterWorkflowError(
+                "Holdout evaluation was already locked for this experiment.", 409
+            )
         state["confirmed_model_key"] = model_key
-        _record_step(
+        _record_step_once(
             run_id,
             "model_selection_confirmed",
             f"User locked '{model_key}' for holdout evaluation",

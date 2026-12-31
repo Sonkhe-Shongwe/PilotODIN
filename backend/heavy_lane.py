@@ -46,6 +46,7 @@ class _HolderState:
     run_id: str | None
     phase: Phase
     db_path: str
+    home_path: str
     cancel_requested: bool = False
 
     def summary(self) -> dict[str, Any]:
@@ -113,14 +114,20 @@ def _current_db_path() -> str:
     return str(storage.DB_PATH)
 
 
-def _prune_stale_workspace_holder_locked() -> None:
-    """In-process test isolation: never let a lease from another DB_PATH leak.
+def _current_home_path() -> str:
+    return str(storage.HOME)
 
-    In real server processes ``storage.DB_PATH`` is immutable for the entire
-    lifetime of the process, so active/draining leases are always retained.
+
+def _prune_stale_workspace_holder_locked() -> None:
+    """In-process test isolation: never let a lease from another DB_PATH or HOME leak.
+
+    In real server processes ``storage.DB_PATH`` and ``storage.HOME`` are immutable
+    for the entire lifetime of the process, so active/draining leases are retained.
     """
     global _HOLDER
-    if _HOLDER is not None and _HOLDER.db_path != _current_db_path():
+    if _HOLDER is not None and (
+        _HOLDER.db_path != _current_db_path() or _HOLDER.home_path != _current_home_path()
+    ):
         _HOLDER = None
 
 
@@ -151,6 +158,7 @@ def try_acquire(
             run_id=str(run_id) if run_id is not None else None,
             phase=Phase.RESERVED,
             db_path=_current_db_path(),
+            home_path=_current_home_path(),
         )
         return lease, None
 
