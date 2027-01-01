@@ -85,3 +85,19 @@ All 4 technical-debt items logged during pre-H1 independent review (`51573d2a`) 
 - **`Gate C` unverified**, **`native-004` hold** (`8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998`), **installer frozen**, **`%LOCALAPPDATA%\com.pilotodin.studio` untouched**, **`P8` held (NOT AUTHORIZED)**.
 - 7 pre-existing unstaged line-ending files in `third_party/tauri-plugin-shell-2.6.0/permissions/` left untouched.
 - **Next phase (separate authorization required):** [PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md](PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md) (`0/10 = 0.0%`). Do NOT create installers, lift `Gate C` / `native-004` holds, or commence `P8` implementation until separately authorized.
+
+---
+
+## 5. Final Independent P7 Audit Corrections (1 January 2027)
+
+Both independent post-closure audit findings were fixed without redesigning the engine or weakening any safeguard, preserving all prior `P7` acceptance evidence (`a4840f7d` / `6936e2d1`) and all `61` documented Python exceptions:
+
+1. **Strict Evidence-Bound Verification & Cache Invalidation (`backend/ai_verifier.py`, `backend/ai_cache.py`):**
+   - Upgraded to `VERIFIER_VERSION = "v3-strict-bindings"` and `PROMPT_VERSION = "p7.5-v3"` (included in composite SQLite cache key so every cached row from prior verifier versions immediately misses).
+   - Rejects fail-closed: unsupported metrics (e.g. `accuracy` absent from evidence), swapped column means within the same sentence (sub-clause nearest-column binding + pure topic-intro carry-forward), fabricated currency units (`$`, `R`, `€`, `£`, `USD`, `ZAR`, `dollars`, etc., while preserving evidenced `R2`), unknown unquoted columns (`Profit`, `Discount`, `Margin`, etc.), and unsupported `total`/`sum` claims without explicit `sum` evidence.
+2. **Shared `heavy_lane` Arbitration for Gate Explanations & Narration (`backend/ai_orchestrator.py`, `backend/master_workflows.py`):**
+   - `explain_master_gate()` and direct `narrate_master_report(owns_heavy_lane=False)` now atomically acquire `heavy_lane.try_acquire("local_inference", ...)`, enforce draining/run-state cancellation checks, return deterministic fallback without caching transient `heavy_lane_busy`/`resource_limited`/`cancelled`/`generation_failed`/`rejected` outcomes, and guarantee lease release in `finally`. Both Master workflow call sites pass `owns_heavy_lane=True` to prevent deadlocks.
+- **Verification:**
+  - `15`-suite integrated Python regression (incl. new `tests/test_p7_audit_corrections.py` `9/9`): **`157 passed, 21 subtests passed, 0 failed, 0 errors`**.
+  - Simulated AI benchmark (`SIMULATED_HARNESS`): `ok: true`, SHA-256 **`934901c1fa95ca167e5187fe3459bcf31c66fc7e86a6d1b6be2dadf387c9544a`** (median cache hit `6.651 ms`, max `11.94 ms`, `8/8` hallucinations caught, `4/4` grounded accepted, `9/9` tools, `6/6` blocked).
+  - Real bundled `Qwen3-1.7B` physical 8 GB Windows witness (`PHYSICAL_8GB_BUNDLED_QWEN3_RUNTIME`): **`12/12` gates PASS (`ok: true`)**, SHA-256 **`453cbf664b78de6dda96fcd51dca9aa2af85d63c6ae2b0660cd09f6a2a1dbcf7`** (cold `local_llm` ACCEPTED `20,508.65 ms`, warm hallucination `"1 row was modified"` caught → safe fallback, Tier 1 HTTP cache hit **`53.98 ms`**, H2 Master narration **`local_llm` ACCEPTED** `6,650.17 ms` / `6.92 est. tok/s`, `pod1` `200 OK` at `0.752 GiB`, `1.725 GiB` reclaimed, **`0` survivors**, `%LOCALAPPDATA%\com.pilotodin.studio` untouched).

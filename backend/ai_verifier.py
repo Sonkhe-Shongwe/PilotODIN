@@ -19,6 +19,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+VERIFIER_VERSION = "v3-strict-bindings"
+
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9_])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
 )
@@ -31,6 +33,89 @@ _MODEL_TAG_RE = re.compile(r"\bqwen3(?::\d+(?:\.\d+)?b)?\b|\bpilotodin-qwen3-1\.
 _QUOTED_ENTITY_RE = re.compile(r'"([^"\r\n]{2,80})"')
 _BACKTICK_ENTITY_RE = re.compile(r"`([^`\r\n]{2,80})`")
 _CLAUSE_SPLIT_RE = re.compile(r"(?:\.(?!\d)|[;!?\n])+")
+_SUBCLAUSE_SPLIT_RE = re.compile(r"(?:\b(?:and|while|whereas|but|versus|vs\.?)\b|,)", re.I)
+
+_CURRENCY_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|[$€£¥₹])\s*[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?",
+    re.I,
+)
+_RAND_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9_])R(?:\s+[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?![A-Za-z0-9_])"
+)
+_CURRENCY_CODE_BEFORE_RE = re.compile(
+    r"\b(USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY|NZD|SGD|HKD)\s+[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?",
+    re.I,
+)
+_CURRENCY_UNIT_AFTER_RE = re.compile(
+    r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s*(USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY|NZD|SGD|HKD|dollars?|cents?|rands?|euros?|pounds?|sterling|yen|rupees?|yuan)\b",
+    re.I,
+)
+_CURRENCY_KEYWORDS = (
+    "$", "€", "£", "¥", "₹",
+    "usd", "zar", "eur", "gbp", "jpy", "inr", "cad", "aud", "chf", "cny", "nzd", "sgd", "hkd",
+    "dollar", "dollars", "rand", "rands", "euro", "euros", "pound", "pounds", "sterling", "yen", "rupee", "yuan", "currency",
+)
+_CURRENCY_ALIAS_MAP = {
+    "$": "usd_or_dollar", "us$": "usd", "ca$": "cad", "au$": "aud", "nz$": "nzd", "hk$": "hkd", "sg$": "sgd",
+    "€": "eur", "£": "gbp", "¥": "jpy_or_cny", "₹": "inr",
+    "dollar": "usd_or_dollar", "dollars": "usd_or_dollar", "cent": "usd_or_dollar", "cents": "usd_or_dollar",
+    "rand": "zar", "rands": "zar", "r": "zar",
+    "euro": "eur", "euros": "eur",
+    "pound": "gbp", "pounds": "gbp", "sterling": "gbp",
+    "yen": "jpy", "rupee": "inr", "rupees": "inr", "yuan": "cny",
+}
+
+_COLUMN_SCOPED_METRICS = frozenset((
+    "mean", "median", "min", "max", "std", "sum", "unique_count",
+))
+_COUNT_NOUN_TARGETS = frozenset((
+    "row", "rows", "record", "records", "column", "columns", "col", "cols",
+    "field", "fields", "feature", "features", "predictor", "predictors",
+    "missing", "missing_cells", "missing_count", "missing_values", "missing_rows",
+    "duplicate", "duplicates", "duplicate_rows", "exact_duplicates",
+    "issue", "issues", "finding", "findings", "step", "steps",
+    "model", "models", "experiment", "experiments", "fold", "folds",
+    "sample", "samples", "observation", "observations", "entry", "entries",
+    "item", "items", "category", "categories", "class", "classes",
+    "group", "groups", "cell", "cells", "value", "values", "error", "errors",
+    "dataset", "data", "table", "count", "counts",
+))
+_UNQUOTED_COL_STOPWORDS = frozenset((
+    "the", "a", "an", "this", "that", "these", "those", "each", "every", "one", "single",
+    "numeric", "numerical", "categorical", "boolean", "datetime", "string", "text",
+    "target", "split", "date", "time", "group", "id", "identifier", "index",
+    "first", "second", "third", "last", "only", "other", "another", "same", "different",
+    "given", "selected", "missing", "excluded", "included", "key", "new", "current",
+    "source", "original", "entire", "whole", "available", "affected", "flagged",
+    "all", "no", "any", "some", "its", "their", "your", "our", "which", "whose",
+    "dataset", "data", "table", "rows", "row", "records", "record", "columns", "column",
+    "cols", "col", "fields", "field", "features", "feature", "predictors", "predictor",
+    "values", "value", "cells", "cell", "entries", "entry", "observations", "observation",
+    "samples", "sample", "items", "item", "counts", "count", "numbers", "number",
+    "percentages", "percentage", "groups", "categories", "category", "classes", "class",
+    "models", "model", "experiments", "experiment", "folds", "fold", "metrics", "metric",
+    "results", "result", "errors", "error", "issues", "issue", "findings", "finding",
+    "duplicates", "duplicate", "outliers", "outlier", "steps", "step", "overview",
+    "summary", "evidence", "holdout", "baseline", "validation", "training", "development",
+    "working", "high", "low", "non", "zero", "exact", "total", "most", "more", "less",
+    "many", "few", "two", "three", "four", "five", "next", "prior", "previous", "extra",
+    "remaining", "specific", "individual", "relevant", "certain", "several", "both",
+    "neither", "either", "candidate", "usable", "unusable", "empty", "constant",
+    "unique", "distinct", "skewed", "skew", "has", "have", "had", "is", "are", "was",
+    "were", "be", "been", "with", "without", "from", "into", "onto", "about", "above",
+    "below", "under", "over", "between", "among", "across", "per", "by", "for", "of",
+    "in", "on", "at", "to", "and", "or", "but", "not", "if", "as", "than", "then", "so",
+    "such", "like", "very", "much", "also", "just", "even", "still", "already", "yet",
+    "now", "here", "there", "where", "when", "how", "what", "why", "who", "name", "names",
+    "rate", "ratio", "level", "type", "kind", "format", "status", "version", "mode",
+    "gate", "run", "check", "report", "chart", "plot", "file", "project", "workspace",
+    "mean", "average", "avg", "median", "min", "minimum", "max", "maximum", "std",
+    "stddev", "variance", "spread", "sum", "grand", "cumulative", "accuracy", "f1",
+    "macro", "mae", "rmse", "r2", "auc", "whitespace", "case", "spelling", "formatting",
+    "cleaning", "imputation", "leakage", "bias", "drift", "distribution", "null", "nulls",
+    "nan", "nans", "blanks", "blank", "duplicate_rows", "missing_cells", "missing_values",
+    "missing_rows", "row_count", "column_count", "dataset_version", "unique_count",
+))
 
 _NEGATION_RE = re.compile(
     r"\b(?:not|no|never|neither|nor|none|nothing|without|cannot|can't|couldn't|"
@@ -51,6 +136,7 @@ _METRIC_ALIASES: dict[str, tuple[str, ...]] = {
     "min": ("min", "minimum"),
     "max": ("max", "maximum"),
     "std": ("std", "stddev", "std_dev", "standard_deviation"),
+    "sum": ("sum", "total_sum", "grand_total"),
     "f1_macro": ("f1_macro", "macro_f1", "macro f1", "f1"),
     "accuracy": ("accuracy", "acc"),
     "roc_auc": ("roc_auc", "auc"),
@@ -77,10 +163,23 @@ _NUM_GROUP = r"([-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?)"
 
 _LABEL_THEN_NUM_RE = re.compile(
     rf"(?<![A-Za-z0-9_])({_ALT_METRICS})(?![A-Za-z0-9_])"
-    r"(?:\s+(?:for|of|in|on)\s+[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?"
-    r"|\s+(?!is\b|was\b|are\b|were\b|of\b|at\b|equals?\b|reached\b|scored\b|hit\b|stands\b)[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?)?"
+    r"(?:\s+(?:for|of|in|on)\s+(?:the\s+)?[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?"
+    r"|\s+(?!is\b|was\b|are\b|were\b|of\b|at\b|equals?\b|reached\b|scored\b|hit\b|stands\b|and\b|with\b|has\b|have\b|that\b|which\b|or\b|but\b)[\"`']?[A-Za-z0-9_.-]{1,64}[\"`']?)?"
     r"\s*(?:is|was|are|were|of|=|:|at|equals?|reached|scored|hit|stands\s+at)\s*"
-    rf"{_NUM_GROUP}",
+    rf"(?:US\$|CA\$|AU\$|NZ\$|[$€£¥₹]|R(?=\s*\d)|(?:USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY)\s*)?{_NUM_GROUP}",
+    re.I,
+)
+# Concise parenthetical / copula-free statistical claims (never matches "rows and 4" / "column has 0").
+_CONCISE_STAT_RE = re.compile(
+    r"(?<![A-Za-z0-9_])("
+    r"mean|average|avg|median|min|minimum|max|maximum|std|stddev|std_dev|standard\s+deviation|"
+    r"f1_macro|macro_f1|macro\s+f1|f1|accuracy|roc_auc|auc|mae|rmse|r2|r_squared|cv_score|cv"
+    r")(?![A-Za-z0-9_])\s+"
+    rf"(?:US\$|CA\$|AU\$|NZ\$|[$€£¥₹]|R(?=\s*\d)|(?:USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY)\s*)?{_NUM_GROUP}",
+    re.I,
+)
+_TOPIC_INTRO_RE = re.compile(
+    r"^\s*(?:for|in|on|of|regarding|about)\s+(?:the\s+)?[\"`']?([A-Za-z0-9_.-]{1,64})[\"`']?\s*$",
     re.I,
 )
 _NUM_THEN_LABEL_RE = re.compile(
@@ -97,6 +196,38 @@ _NUM_PCT_METRIC_RE = re.compile(
     rf"(?<![A-Za-z0-9_])([-+]?(?:\d{{1,3}}(?:,\d{{3}})+|\d+)(?:\.\d+)?%)\s+"
     r"(macro\s+f1|f1_macro|f1|accuracy|roc_auc|auc|missing(?:\s+cells|\s+values)?)\b",
     re.I,
+)
+_TOTAL_OR_SUM_BEFORE_RE = re.compile(
+    r"\b(?:grand\s+|cumulative\s+)?(?:total|sum)\s+(?:of\s+)?(?:the\s+)?[\"`']?([A-Za-z][A-Za-z0-9_]{1,63})[\"`']?"
+    r"(?:\s+(?:column|field|feature))?"
+    r"\s*(?:is|was|are|were|of|=|:|at|equals?|reaches?|reached|amounts?\s+to)\s*"
+    rf"(?:US\$|CA\$|AU\$|NZ\$|[$€£¥₹]|R(?=\s*\d)|(?:USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY)\s*)?{_NUM_GROUP}",
+    re.I,
+)
+_TOTAL_OR_SUM_AFTER_RE = re.compile(
+    r"\b[\"`']?([A-Za-z][A-Za-z0-9_]{1,63})[\"`']?\s+(?:grand\s+|cumulative\s+)?(?:total|sum)"
+    r"\s*(?:is|was|are|were|of|=|:|at|equals?|reaches?|reached|amounts?\s+to)\s*"
+    rf"(?:US\$|CA\$|AU\$|NZ\$|[$€£¥₹]|R(?=\s*\d)|(?:USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY)\s*)?{_NUM_GROUP}",
+    re.I,
+)
+_UNQUOTED_COL_PATTERNS = (
+    re.compile(r"\b(?:column|field|feature|variable|predictor)\s+([A-Za-z][A-Za-z0-9_]{1,63})\b", re.I),
+    re.compile(r"\b([A-Za-z][A-Za-z0-9_]{1,63})\s+(?:column|field|feature|variable|predictor)\b", re.I),
+    re.compile(
+        r"\b(?:mean|average|avg|median|min|minimum|max|maximum|std|stddev|standard\s+deviation|sum|total)\s+"
+        r"(?:of|for)\s+(?:the\s+)?([A-Za-z][A-Za-z0-9_]{1,63})\b",
+        re.I,
+    ),
+    re.compile(
+        r"\b([A-Za-z][A-Za-z0-9_]{1,63})\s+(?:mean|average|avg|median|min|minimum|max|maximum|std|stddev|standard\s+deviation)\s*"
+        r"(?:is|was|=|:|of|at|equals?|[-+]?\d)",
+        re.I,
+    ),
+    re.compile(
+        r"\b(?:missing\s+(?:values?|cells?|rows?)|outliers?|distribution|variance|spread)\s+"
+        r"(?:in|of|for)\s+(?:the\s+)?([A-Za-z][A-Za-z0-9_]{1,63})\b",
+        re.I,
+    ),
 )
 
 # Qualitative contradiction & overclaim patterns
@@ -448,6 +579,18 @@ def _extract_bindings(
         ):
             _rec("missing_cells", (miss / float(rows * cols)) * 100.0, None, is_pct=True)
 
+        # Compute per-column missingness percentages matching _collect_evidence_numbers().
+        raw_cols = obj.get("columns")
+        if (
+            isinstance(raw_cols, (list, tuple))
+            and isinstance(rows, int) and not isinstance(rows, bool) and rows > 0
+        ):
+            for col_item in raw_cols:
+                if isinstance(col_item, dict) and isinstance(col_item.get("name"), str) and col_item["name"].strip():
+                    cm = col_item.get("missing_count", col_item.get("missing"))
+                    if isinstance(cm, int) and not isinstance(cm, bool) and cm >= 0:
+                        _rec("missing_cells", (cm / float(rows)) * 100.0, col_item["name"].strip().lower(), is_pct=True)
+
         for k, v in obj.items():
             kl = str(k).lower()
             if isinstance(v, (int, float)) and not isinstance(v, bool):
@@ -455,6 +598,11 @@ def _extract_bindings(
                     _rec(_LABEL_TO_CANONICAL[kl], v, local_col, is_pct=_is_pct_key(kl))
                 elif kl in ("missing_pct", "missing_percent"):
                     _rec("missing_cells", v, local_col, is_pct=True)
+                elif kl.startswith("total_") and kl[6:] and kl[6:] not in _COUNT_NOUN_TARGETS:
+                    # Explicit pre-computed total_<column> aggregate
+                    _rec("sum", v, kl[6:], is_pct=False)
+                elif kl == "total" and local_col and local_col not in _COUNT_NOUN_TARGETS:
+                    _rec("sum", v, local_col, is_pct=False)
             elif isinstance(v, dict):
                 _walk(v, local_col)
             elif isinstance(v, list):
@@ -665,6 +813,200 @@ def _parse_num_token(raw_tok: str) -> tuple[float, bool] | None:
     return val, is_pct
 
 
+def _collect_evidence_currencies(evidence: Any) -> set[str]:
+    """Return normalized currency markers explicitly evidenced in keys/units/values."""
+    found: set[str] = set()
+
+    def _scan_str(s: str) -> None:
+        low = s.lower()
+        for kw in _CURRENCY_KEYWORDS:
+            if len(kw) == 1:
+                if kw in low:
+                    mapped = _CURRENCY_ALIAS_MAP.get(kw, kw)
+                    found.add(mapped)
+            elif re.search(rf"(?<![A-Za-z0-9_]){re.escape(kw)}(?![A-Za-z0-9_])", low):
+                mapped = _CURRENCY_ALIAS_MAP.get(kw, kw)
+                found.add(mapped)
+
+    def _walk(obj: Any, depth: int = 0) -> None:
+        if depth > 4:
+            return
+        if isinstance(obj, str):
+            _scan_str(obj)
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if isinstance(k, str):
+                    _scan_str(k)
+                _walk(v, depth + 1)
+        elif isinstance(obj, (list, tuple)):
+            for item in obj[:60]:
+                _walk(item, depth + 1)
+
+    _walk(evidence)
+    return found
+
+
+def _check_currency_units(
+    text: str,
+    evidence: dict[str, Any],
+    m_nums: dict[str, set[float]],
+) -> list[str]:
+    """Reject currency symbols/codes/words attached to numbers without evidence provenance."""
+    ev_curr = _collect_evidence_currencies(evidence)
+    has_generic_currency = "currency" in ev_curr
+    issues: list[str] = []
+
+    def _flag(raw_unit: str) -> None:
+        key = raw_unit.strip().lower()
+        canonical = _CURRENCY_ALIAS_MAP.get(key, key)
+        if canonical in ev_curr or (has_generic_currency and canonical):
+            return
+        # Allow us$/ca$/au$/nz$ if exact matching dollar marker present.
+        if canonical == "usd_or_dollar" and ("usd" in ev_curr or "usd_or_dollar" in ev_curr):
+            return
+        tag = f"fabricated_currency_unit:{raw_unit.strip()}"
+        if tag not in issues:
+            issues.append(tag)
+
+    for m in _CURRENCY_PREFIX_RE.finditer(text):
+        sym = re.match(r"(?:US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|[$€£¥₹])", m.group(0), re.I)
+        if sym:
+            _flag(sym.group(0))
+    for m in _RAND_PREFIX_RE.finditer(text):
+        tok = m.group(0)
+        # Preserve R2 metric notation when R-squared is part of the evidence.
+        if tok.lower() == "r2" and ("r2" in m_nums or re.search(r"\br2\b", json_keys := str(evidence.keys()).lower())):
+            continue
+        _flag("R")
+    for m in _CURRENCY_CODE_BEFORE_RE.finditer(text):
+        _flag(m.group(1))
+    for m in _CURRENCY_UNIT_AFTER_RE.finditer(text):
+        _flag(m.group(1))
+    return issues
+
+
+def _find_local_column(
+    subclause: str,
+    match_start: int,
+    match_end: int,
+    col_names: set[str],
+) -> tuple[str | None, bool]:
+    """Return (column_name, is_ambiguous) bound to a metric-number match in a sub-clause."""
+    if not col_names:
+        return None, False
+    hits: list[tuple[int, int, str]] = []
+    low = subclause.lower()
+    for col in sorted(col_names, key=len, reverse=True):
+        for cm in re.finditer(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", low):
+            hits.append((cm.start(), cm.end(), col))
+    if not hits:
+        return None, False
+    # Remove overlapping shorter matches (keep longest match at a span)
+    hits.sort(key=lambda h: (h[0], -(h[1] - h[0])))
+    deduped: list[tuple[int, int, str]] = []
+    for h in hits:
+        if deduped and h[0] < deduped[-1][1]:
+            continue
+        deduped.append(h)
+
+    # 1. Column embedded directly inside the metric-number span (e.g. "mean of Revenue is 10")
+    inside = [col for s, e, col in deduped if s >= match_start and e <= match_end]
+    if len(inside) == 1:
+        return inside[0], False
+    if len(inside) > 1:
+        return None, True
+
+    # 2. Nearest column immediately preceding match_start in this sub-clause
+    before = [(s, e, col) for s, e, col in deduped if e <= match_start]
+    if before:
+        # Choose rightmost column before the metric match
+        return max(before, key=lambda h: h[1])[2], False
+
+    # 3. Nearest column immediately following match_end in this sub-clause
+    after = [(s, e, col) for s, e, col in deduped if s >= match_end]
+    if after:
+        return min(after, key=lambda h: h[0])[2], False
+
+    return None, False
+
+
+def _check_unquoted_columns(
+    cleaned_text: str,
+    col_names: set[str],
+    known_entities: set[str],
+) -> list[str]:
+    """Detect unknown unquoted column names referenced in structural column phrasings."""
+    if not col_names:
+        return []
+    unknown: list[str] = []
+    for pat in _UNQUOTED_COL_PATTERNS:
+        for m in pat.finditer(cleaned_text):
+            raw = _normalize_entity_token(m.group(1))
+            if not raw:
+                continue
+            low = raw.lower()
+            if (
+                low in _UNQUOTED_COL_STOPWORDS
+                or low in _SAFE_TERMS
+                or low in col_names
+                or low in known_entities
+                or low.replace("_", " ") in known_entities
+            ):
+                continue
+            if raw not in unknown:
+                unknown.append(raw)
+    return unknown
+
+
+def _check_total_or_sum_claims(
+    cleaned_text: str,
+    col_names: set[str],
+    m_nums: dict[str, set[float]],
+    c_nums: dict[str, dict[str, set[float]]],
+) -> tuple[int, list[str], list[str]]:
+    """Reject 'total <col> = N' / 'sum of <col> = N' unless explicitly computed in evidence."""
+    checked = 0
+    mismatched: list[str] = []
+    unknown_cols: list[str] = []
+    seen_spans: set[tuple[int, int]] = set()
+    for pat in (_TOTAL_OR_SUM_BEFORE_RE, _TOTAL_OR_SUM_AFTER_RE):
+        for m in pat.finditer(cleaned_text):
+            span = m.span()
+            if span in seen_spans:
+                continue
+            seen_spans.add(span)
+            raw_target = _normalize_entity_token(m.group(1))
+            raw_num = m.group(2)
+            target_low = raw_target.lower()
+            if not raw_target or target_low in _COUNT_NOUN_TARGETS:
+                continue
+            parsed = _parse_num_token(raw_num)
+            if parsed is None:
+                continue
+            val, is_pct = parsed
+            if is_pct:
+                continue
+            if col_names and target_low not in col_names:
+                if raw_target not in unknown_cols:
+                    unknown_cols.append(raw_target)
+            checked += 1
+            col_sum_pool = c_nums.get(target_low, {}).get("sum")
+            if col_sum_pool is None:
+                # Only allow global sum if exactly one column carries a sum metric.
+                cols_with_sum = [c for c, d in c_nums.items() if d.get("sum")]
+                if len(cols_with_sum) == 1 and cols_with_sum[0] == target_low:
+                    col_sum_pool = c_nums[cols_with_sum[0]]["sum"]
+            if not col_sum_pool:
+                tag = f"unsupported_metric:{target_low}.sum={raw_num}"
+                if tag not in mismatched:
+                    mismatched.append(tag)
+            elif not _value_matches(val, False, col_sum_pool):
+                tag = f"{target_low}.sum!={raw_num}"
+                if tag not in mismatched:
+                    mismatched.append(tag)
+    return checked, mismatched, unknown_cols
+
+
 def _check_bindings(
     cleaned_text: str,
     col_names: set[str],
@@ -683,29 +1025,51 @@ def _check_bindings(
         stripped = re.sub(r"^(?:exact|total)\s+", "", key)
         return _LABEL_TO_CANONICAL.get(stripped)
 
-    def _verify_pair(clause: str, canon: str, raw_tok: str) -> None:
+    def _verify_pair(
+        subclause: str,
+        match_start: int,
+        match_end: int,
+        canon: str,
+        raw_tok: str,
+        carried_col: str | None = None,
+    ) -> None:
         nonlocal checked
         parsed = _parse_num_token(raw_tok)
         if parsed is None:
             return
         val, is_pct = parsed
-        cl = clause.lower()
-        mentioned_cols = [
-            col for col in col_names
-            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", cl)
-        ]
-        # Prefer column-scoped binding when a single column with that metric is named in the clause.
+        bound_col, ambiguous = _find_local_column(subclause, match_start, match_end, col_names)
+        if bound_col is None and not ambiguous and carried_col is not None:
+            bound_col = carried_col
+        if ambiguous and canon in _COLUMN_SCOPED_METRICS:
+            checked += 1
+            tag = f"ambiguous_column_binding:{canon}={raw_tok}"
+            if tag not in mismatched:
+                mismatched.append(tag)
+            return
+
         pool: set[float] | None = None
         scope = canon
-        if len(mentioned_cols) == 1:
-            cname = mentioned_cols[0]
-            col_pool = (c_pcts if is_pct else c_nums).get(cname, {}).get(canon)
+        if bound_col is not None:
+            col_pool = (c_pcts if is_pct else c_nums).get(bound_col, {}).get(canon)
             if col_pool:
                 pool = col_pool
-                scope = f"{cname}.{canon}"
+                scope = f"{bound_col}.{canon}"
+            elif canon in _COLUMN_SCOPED_METRICS:
+                # Column was explicitly named for a column-scoped metric missing on that column.
+                checked += 1
+                tag = f"unsupported_metric:{bound_col}.{canon}={raw_tok}"
+                if tag not in mismatched:
+                    mismatched.append(tag)
+                return
         if pool is None:
             pool = (m_pcts if is_pct else m_nums).get(canon)
+        # Fail closed when a recognized metric is asserted numerically with NO evidence backing.
         if not pool:
+            checked += 1
+            tag = f"unsupported_metric:{scope}={raw_tok}"
+            if tag not in mismatched:
+                mismatched.append(tag)
             return
         checked += 1
         if not _value_matches(val, is_pct, pool):
@@ -717,18 +1081,38 @@ def _check_bindings(
         clause = clause.strip()
         if not clause:
             continue
-        for m in _LABEL_THEN_NUM_RE.finditer(clause):
-            canon = _canonicalize_label(m.group(1))
-            if canon:
-                _verify_pair(clause, canon, m.group(2))
-        for m in _NUM_THEN_LABEL_RE.finditer(clause):
-            canon = _canonicalize_label(m.group(2))
-            if canon:
-                _verify_pair(clause, canon, m.group(1))
-        for m in _NUM_PCT_METRIC_RE.finditer(clause):
-            canon = _canonicalize_label(m.group(2))
-            if canon:
-                _verify_pair(clause, canon, m.group(1))
+        # Split into sub-clauses so two column metrics in the SAME sentence never cross-bind.
+        # Carry forward only a pure topic intro like "For Revenue, mean is 180.0".
+        carried_col: str | None = None
+        for subclause in _SUBCLAUSE_SPLIT_RE.split(clause):
+            subclause = subclause.strip()
+            if not subclause:
+                continue
+            tm = _TOPIC_INTRO_RE.match(subclause)
+            if tm:
+                cand = _normalize_entity_token(tm.group(1)).lower()
+                carried_col = cand if cand in col_names else None
+                continue
+            local_any, _ = _find_local_column(subclause, 0, 0, col_names)
+            active_carried = None if local_any is not None else carried_col
+            for m in _LABEL_THEN_NUM_RE.finditer(subclause):
+                canon = _canonicalize_label(m.group(1))
+                if canon:
+                    _verify_pair(subclause, m.start(), m.end(), canon, m.group(2), active_carried)
+            for m in _CONCISE_STAT_RE.finditer(subclause):
+                canon = _canonicalize_label(m.group(1))
+                if canon:
+                    _verify_pair(subclause, m.start(), m.end(), canon, m.group(2), active_carried)
+            for m in _NUM_THEN_LABEL_RE.finditer(subclause):
+                canon = _canonicalize_label(m.group(2))
+                if canon:
+                    _verify_pair(subclause, m.start(), m.end(), canon, m.group(1), active_carried)
+            for m in _NUM_PCT_METRIC_RE.finditer(subclause):
+                canon = _canonicalize_label(m.group(2))
+                if canon:
+                    _verify_pair(subclause, m.start(), m.end(), canon, m.group(1), active_carried)
+            if local_any is not None:
+                carried_col = None
 
     return checked, mismatched
 
@@ -810,7 +1194,7 @@ def verify_response(
             contradictions=[],
         )
 
-    # 4. Per-metric and per-column clause bindings.
+    # 4. Per-metric and per-column sub-clause bindings + unsupported total/sum claims.
     bind_checked, bind_bad = _check_bindings(
         cleaned, col_names, m_nums, m_pcts, c_nums, c_pcts
     )
@@ -819,7 +1203,15 @@ def verify_response(
         if item not in mismatched_bindings:
             mismatched_bindings.append(item)
 
-    # 5. Quoted/backticked entity verification (schema-aware + normalized outer punctuation).
+    sum_checked, sum_bad, sum_unknown_cols = _check_total_or_sum_claims(
+        cleaned, col_names, m_nums, c_nums
+    )
+    checked_bindings += sum_checked
+    for item in sum_bad:
+        if item not in mismatched_bindings:
+            mismatched_bindings.append(item)
+
+    # 5. Quoted/backticked entity verification + unknown unquoted column verification.
     unsupported_ents: list[str] = []
     seen_ents: set[str] = set()
     if known_entities:
@@ -835,8 +1227,16 @@ def verify_response(
                     seen_ents.add(ent)
                     unsupported_ents.append(ent)
 
-    # 6. Qualitative conclusion reversals & unsupported overclaims.
+    for raw_col in _check_unquoted_columns(cleaned, col_names, known_entities) + sum_unknown_cols:
+        if raw_col not in seen_ents:
+            seen_ents.add(raw_col)
+            unsupported_ents.append(raw_col)
+
+    # 6. Qualitative conclusion reversals, fabricated currency units & unsupported overclaims.
     contradictions = _check_qualitative(normalized, evidence, m_nums, c_nums)
+    for curr_issue in _check_currency_units(normalized, evidence, m_nums):
+        if curr_issue not in contradictions:
+            contradictions.append(curr_issue)
 
     if unsupported_nums or unsupported_ents or mismatched_bindings or contradictions:
         parts = []

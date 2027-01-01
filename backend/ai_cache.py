@@ -11,11 +11,13 @@ import sqlite3
 from typing import Any
 
 try:
-    from . import storage
+    from . import ai_verifier, storage
 except ImportError:
+    import ai_verifier
     import storage
 
-PROMPT_VERSION = "p7.1-v1"
+VERIFIER_VERSION = ai_verifier.VERIFIER_VERSION
+PROMPT_VERSION = "p7.5-v3"
 MAX_ENTRIES_PER_PROJECT = 128
 MAX_PAYLOAD_BYTES = 65_536
 
@@ -81,6 +83,7 @@ def build_key(
     model_id: str,
     prompt_version: str = PROMPT_VERSION,
     consent_revision: int = 0,
+    verifier_version: str = VERIFIER_VERSION,
 ) -> str:
     """Build the authoritative composite cache key SHA-256."""
     parts = {
@@ -91,6 +94,7 @@ def build_key(
         "model_id": str(model_id),
         "prompt_version": str(prompt_version),
         "consent_revision": int(consent_revision),
+        "verifier_version": str(verifier_version),
     }
     return canonical_sha256(parts)
 
@@ -134,6 +138,7 @@ def get(
     model_id: str,
     prompt_version: str = PROMPT_VERSION,
     consent_revision: int = 0,
+    verifier_version: str = VERIFIER_VERSION,
 ) -> dict[str, Any] | None:
     """Look up a cached response matching every isolation and freshness key field."""
     init()
@@ -145,6 +150,7 @@ def get(
         model_id=model_id,
         prompt_version=prompt_version,
         consent_revision=consent_revision,
+        verifier_version=verifier_version,
     )
     now = storage.now()
     with storage.connect() as con:
@@ -198,6 +204,7 @@ def put(
     verified: bool = True,
     prompt_version: str = PROMPT_VERSION,
     consent_revision: int = 0,
+    verifier_version: str = VERIFIER_VERSION,
 ) -> str | None:
     """Persist a verified, cacheable response and enforce bounded per-project retention."""
     init()
@@ -220,6 +227,7 @@ def put(
         model_id=model_id,
         prompt_version=prompt_version,
         consent_revision=consent_revision,
+        verifier_version=verifier_version,
     )
     now = storage.now()
     try:

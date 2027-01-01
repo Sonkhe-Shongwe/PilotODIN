@@ -1070,6 +1070,7 @@ def _run_master_analyst(run_id: str, cancel_event: threading.Event) -> None:
             dataset_version=version,
             evidence_bundle=narration_evidence,
             deterministic_narrative=deterministic_narrative,
+            owns_heavy_lane=True,
         )
         rep_title = f"Master Analyst Report — {proj_name} (v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")
@@ -1740,6 +1741,7 @@ def _run_master_scientist(run_id: str, cancel_event: threading.Event) -> None:
             dataset_version=version,
             evidence_bundle=narration_evidence,
             deterministic_narrative=narrative,
+            owns_heavy_lane=True,
         )
         rep_title = f"Master Scientist Report — {plan['target']} ({proj_name}, v{version})"[:180]
         existing_rep_id = state.get("report_id") or run.get("report_id")

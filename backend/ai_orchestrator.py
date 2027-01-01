@@ -27,6 +27,7 @@ try:
         ai_verifier,
         analytics,
         bundled_inference,
+        heavy_lane,
         resource_policy,
         verified_answers,
     )
@@ -40,6 +41,7 @@ except ImportError:
     import ai_verifier
     import analytics
     import bundled_inference
+    import heavy_lane
     import resource_policy
     import verified_answers
 
@@ -936,12 +938,15 @@ def narrate_master_report(
     deterministic_narrative: str,
     allow_llm: bool = True,
     prompt_version: str = PROMPT_VERSION,
+    owns_heavy_lane: bool = False,
 ) -> dict[str, Any]:
     """Optionally generate a cached, evidence-verified narrative for a Master report.
 
-    Never deadlocks on heavy_lane (called by the owning Master worker). Falls back
-    silently to deterministic_narrative whenever offline, disabled, under RAM pressure,
-    unloaded, or if numeric/entity verification rejects any claim.
+    When called by an owning Master worker, pass ``owns_heavy_lane=True`` to avoid
+    re-acquiring the lane it already holds. Direct callers automatically acquire
+    and release the shared ``heavy_lane`` lease. Falls back safely to
+    ``deterministic_narrative`` on contention, resource pressure, cancellation,
+    generation failure, or verification rejection without caching transient errors.
     """
     ai_context_manager.assert_no_raw_rows(evidence_bundle, "narration_evidence")
     cfg = ai_provider._read_config()
@@ -1001,69 +1006,99 @@ def narrate_master_report(
     )
     ollama_connected = ai_provider._local_health.get("status") == "connected"
 
-    admission = (
-        resource_policy.admit_loaded_inference_with_settle()
-        if bundled_ready
-        else resource_policy.admit_new_work("local_inference")
-    )
-    if admission.get("decision") == "defer":
-        return _det_result("resource_limited")
-
     if not (has_hook or bundled_ready or ollama_connected):
         return _det_result("local_llm_not_loaded")
 
-    verify_evidence = {
-        **evidence_bundle,
-        "mode": mode,
-        "dataset_version": int(dataset_version),
-    }
-    user_json = json.dumps(
-        verify_evidence,
-        ensure_ascii=False,
-        separators=(",", ":"),
-        default=str,
-    )[:6000]
+    lane_lease: heavy_lane.HeavyLease | None = None
+    narration_resource_id = f"master_narration:{mode}:{bundle_sha[:12]}"
+    if not owns_heavy_lane:
+        lane_lease, _holder = heavy_lane.try_acquire(
+            "local_inference",
+            resource_id=narration_resource_id,
+            project_id=project_id,
+        )
+        if lane_lease is None:
+            return _det_result("heavy_lane_busy")
+
     try:
-        candidate = _generate_local_narration(_NARRATION_SYSTEM_PROMPT, user_json, cfg)
-    except Exception:
-        return _det_result("generation_failed")
+        if lane_lease is not None:
+            heavy_lane.mark_running(lane_lease)
+        cancel_fn = (
+            (lambda: heavy_lane.is_draining("local_inference", narration_resource_id))
+            if lane_lease is not None
+            else None
+        )
+        admission = (
+            resource_policy.admit_loaded_inference_with_settle(cancel_check=cancel_fn)
+            if bundled_ready
+            else resource_policy.admit_new_work("local_inference")
+        )
+        if admission.get("decision") == "defer":
+            if cancel_fn is not None and cancel_fn():
+                return _det_result("cancelled")
+            return _det_result("resource_limited")
 
-    if not isinstance(candidate, str) or not (20 <= len(candidate.strip()) <= 5800):
-        return _det_result("invalid_narration_length")
+        if cancel_fn is not None and cancel_fn():
+            return _det_result("cancelled")
 
-    text = candidate.strip()
-    vr = ai_verifier.verify_response(
-        text,
-        verify_evidence,
-        allowed_numbers={float(dataset_version)},
-    )
-    if not vr.verified:
-        return _det_result(f"verification_failed:{vr.reason}", rejected=True)
+        verify_evidence = {
+            **evidence_bundle,
+            "mode": mode,
+            "dataset_version": int(dataset_version),
+        }
+        user_json = json.dumps(
+            verify_evidence,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            default=str,
+        )[:6000]
+        try:
+            candidate = _generate_local_narration(_NARRATION_SYSTEM_PROMPT, user_json, cfg)
+        except Exception:
+            return _det_result("generation_failed")
 
-    _IDLE_UNLOAD.mark_used()
-    result = {
-        "narrative": text,
-        "source": "local_llm",
-        "tier": 1,
-        "verified": True,
-        "cache_hit": False,
-        "verification_rejected_llm": False,
-        "fallback_reason": None,
-        "evidence_sha256": bundle_sha,
-    }
-    ai_cache.put(
-        project_id=project_id,
-        dataset_version=dataset_version,
-        context_sha256=bundle_sha,
-        task=task_key,
-        model_id=model_id,
-        payload=result,
-        source="local_llm",
-        verified=True,
-        prompt_version=prompt_version,
-        consent_revision=0,
-    )
-    return result
+        if cancel_fn is not None and cancel_fn():
+            return _det_result("cancelled")
+
+        if not isinstance(candidate, str) or not (20 <= len(candidate.strip()) <= 5800):
+            return _det_result("invalid_narration_length")
+
+        text = candidate.strip()
+        vr = ai_verifier.verify_response(
+            text,
+            verify_evidence,
+            allowed_numbers={float(dataset_version)},
+        )
+        if not vr.verified:
+            return _det_result(f"verification_failed:{vr.reason}", rejected=True)
+
+        _IDLE_UNLOAD.mark_used()
+        result = {
+            "narrative": text,
+            "source": "local_llm",
+            "tier": 1,
+            "verified": True,
+            "cache_hit": False,
+            "verification_rejected_llm": False,
+            "fallback_reason": None,
+            "evidence_sha256": bundle_sha,
+        }
+        ai_cache.put(
+            project_id=project_id,
+            dataset_version=dataset_version,
+            context_sha256=bundle_sha,
+            task=task_key,
+            model_id=model_id,
+            payload=result,
+            source="local_llm",
+            verified=True,
+            prompt_version=prompt_version,
+            consent_revision=0,
+        )
+        return result
+    finally:
+        if lane_lease is not None:
+            heavy_lane.release(lane_lease)
 
 
 def _deterministic_gate_explanation(gate: dict[str, Any], mem_digest: dict[str, Any] | None) -> str:
@@ -1203,44 +1238,95 @@ def explain_master_gate(
     )
     ollama_connected = ai_provider._local_health.get("status") == "connected"
 
-    use_llm = False
-    if allow_llm and ai_provider.offline_inference_enabled() and (has_hook or bundled_ready or ollama_connected):
-        admission = (
-            resource_policy.admit_loaded_inference_with_settle()
-            if bundled_ready
-            else resource_policy.admit_new_work("local_inference")
-        )
-        use_llm = admission.get("decision") == "allow"
-
     explanation = det_text
     source = "local_computed_rules"
     tier = 0
     rejected = False
+    fallback_reason: str | None = None
+    transient_fallback = False
 
-    if use_llm:
-        user_json = json.dumps(gate_evidence, ensure_ascii=False, separators=(",", ":"), default=str)[:5000]
-        try:
-            candidate = _generate_local_narration(
-                "Explain this paused PilotODIN approval gate in 2 short plain-English sentences. "
-                "Use ONLY numbers and names from the JSON evidence.",
-                user_json,
-                cfg,
-            )
-            if isinstance(candidate, str) and 15 <= len(candidate.strip()) <= 1200:
-                vr = ai_verifier.verify_response(
-                    candidate.strip(),
-                    gate_evidence,
-                    allowed_numbers={float(version)},
+    if not allow_llm:
+        fallback_reason = "llm_disabled_by_caller"
+    elif not ai_provider.offline_inference_enabled():
+        fallback_reason = "offline_ai_disabled"
+    elif not (has_hook or bundled_ready or ollama_connected):
+        fallback_reason = "local_llm_not_loaded"
+    else:
+        resource_id = f"gate_explain:{run_id}"
+        lane_lease, _holder = heavy_lane.try_acquire(
+            "local_inference",
+            resource_id=resource_id,
+            project_id=pid,
+            run_id=run_id,
+        )
+        if lane_lease is None:
+            fallback_reason = "heavy_lane_busy"
+            transient_fallback = True
+        else:
+            try:
+                heavy_lane.mark_running(lane_lease)
+
+                def _cancelled() -> bool:
+                    if heavy_lane.is_draining("local_inference", resource_id):
+                        return True
+                    live = master_workflows.get_run(run_id)
+                    return (
+                        live is None
+                        or live.get("status") != "waiting_for_approval"
+                        or bool(live.get("is_stale"))
+                    )
+
+                admission = (
+                    resource_policy.admit_loaded_inference_with_settle(cancel_check=_cancelled)
+                    if bundled_ready
+                    else resource_policy.admit_new_work("local_inference")
                 )
-                if vr.verified:
-                    _IDLE_UNLOAD.mark_used()
-                    explanation = candidate.strip()
-                    source = "local_llm"
-                    tier = 1
+                if _cancelled():
+                    fallback_reason = "cancelled"
+                    transient_fallback = True
+                elif admission.get("decision") != "allow":
+                    fallback_reason = "resource_limited"
+                    transient_fallback = True
                 else:
-                    rejected = True
-        except Exception:
-            pass
+                    user_json = json.dumps(
+                        gate_evidence, ensure_ascii=False, separators=(",", ":"), default=str
+                    )[:5000]
+                    try:
+                        candidate = _generate_local_narration(
+                            "Explain this paused PilotODIN approval gate in 2 short plain-English sentences. "
+                            "Use ONLY numbers and names from the JSON evidence.",
+                            user_json,
+                            cfg,
+                        )
+                    except Exception:
+                        candidate = None
+                        fallback_reason = "generation_failed"
+                        transient_fallback = True
+                    if _cancelled():
+                        fallback_reason = "cancelled"
+                        transient_fallback = True
+                    elif candidate is not None:
+                        if isinstance(candidate, str) and 15 <= len(candidate.strip()) <= 1200:
+                            vr = ai_verifier.verify_response(
+                                candidate.strip(),
+                                gate_evidence,
+                                allowed_numbers={float(version)},
+                            )
+                            if vr.verified:
+                                _IDLE_UNLOAD.mark_used()
+                                explanation = candidate.strip()
+                                source = "local_llm"
+                                tier = 1
+                                fallback_reason = None
+                            else:
+                                rejected = True
+                                fallback_reason = f"verification_failed:{vr.reason}"
+                                transient_fallback = True
+                        else:
+                            fallback_reason = "invalid_explanation_length"
+                            transient_fallback = True
+            finally:
+                heavy_lane.release(lane_lease)
 
     result = {
         "run_id": run_id,
@@ -1252,9 +1338,10 @@ def explain_master_gate(
         "verified": True,
         "cache_hit": False,
         "verification_rejected_llm": rejected,
+        "fallback_reason": fallback_reason,
         "evidence_sha256": gate_sha,
     }
-    if not rejected:
+    if not rejected and not transient_fallback:
         ai_cache.put(
             project_id=pid,
             dataset_version=version,
