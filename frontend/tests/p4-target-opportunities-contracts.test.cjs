@@ -70,7 +70,7 @@ test('P4 decision-evidence layout is readable vertically instead of inherited se
  assert.match(src,/className="mini-info po-p4-decision-evidence" aria-label="Decision usefulness evidence"/);
  assert.match(css,/\.studio-app \.mini-info\.po-p4-decision-evidence\{display:block;min-width:0;max-width:100%;overflow-wrap:anywhere\}/);
  assert.match(css,/\.po-p4-decision-evidence>ul\{margin:10px 0;padding-left:20px\}/);
- assert.match(css,/\.po-p4-decision-evidence \.muted-caption\{color:#41536a!important;font-size:12px;line-height:1\.65!important;margin:8px 0!important\}/);
+ assert.match(css,/\.po-p4-decision-evidence \.muted-caption\{color:var\(--po-muted\)!important;font-size:12px;line-height:1\.65!important;margin:8px 0!important\}/);
  for(const phrase of ['Record-dependence check:','additional occurrences beyond the first','No business value, lawful use'])
   assert.ok(src.includes(phrase),'Evidence text was removed: '+phrase);
 });

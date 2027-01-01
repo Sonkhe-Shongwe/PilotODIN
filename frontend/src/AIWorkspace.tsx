@@ -1,3 +1,5 @@
+import {AppearanceSettings} from './AppearanceSettings';
+import {WorkspaceHeader} from './WorkspaceHeader';
 import {useEffect,useLayoutEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {beginCloudSettingsOperation,finishCloudSettingsOperation,cloudConsentSnapshot,subscribeCloudConsent,cloudConsentIsCurrent,canTestCloud,cloudConsentCrossWindowAvailable,cloudSettingsOperationIsCurrent,savedCloudWitness,explicitHandshakeRequest,isLocalPanelProvider,localPanelProvider,projectCloudProviderName,projectCloudHold,projectCloudDisclosure,localPanelRequest,localPanelMayContinue,projectCloudRoute,projectCloudConfirmationText,confirmedProjectCloud,cloudResponseMatches} from './cloudConsentSession';
 import {createInsightRequestFence} from './insightRequestFence';
@@ -88,7 +90,8 @@ export function AISettings(){
   }
   function move(p:ProviderId,direction:number){if(!settings)return;const list=[...settings.provider_order];const i=list.indexOf(p),j=i+direction;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]];setSettings({...settings,provider_order:list})}
   return <section className="ai-settings-page">
-    <section className="quality-banner"><div><div className="eyebrow">ODIN INTELLIGENCE · SETTINGS</div><h2>Local-first ODIN intelligence</h2><p>Use bundled local intelligence on Windows desktop, or Ollama during development. Cloud AI is optional and requires a separate explicit request. Calculations stay in the verified local engine.</p></div><BrainCircuit size={42}/></section>
+    <WorkspaceHeader title="Settings" summary="Manage appearance, workstation resources and ODIN connections."/>
+    <AppearanceSettings/>
     {error&&<div className="alert-error">{error}</div>}{busy&&<div role="status" className="ai-working"><LoaderCircle size={18} className="spin"/><span><strong>{busy==='test:ollama'?'Checking local model server status (no generation)…':busy.startsWith('test:')?'Contacting provider and verifying connection…':busy==='settings'?'Saving preferences securely…':busy==='refresh'?'Reading saved preferences…':'Saving or removing credential…'}</strong><small>{elapsed}s elapsed · waiting for the local service</small></span></div>}{notice&&fresh&&<div className="ai-notice"><CheckCircle2 size={16}/>{notice}</div>}
     <ResourceSettings/>
     <div className="ai-settings-actions"><button className="btn small" disabled={Boolean(busy)||session.pending} onClick={()=>void reloadSettings()}><RefreshCw size={14}/> Reload saved settings</button>{session.pending&&!busy&&<span className="muted-caption">Another view is changing saved settings. If that view closed unexpectedly, reload this window before continuing.</span>}{!fresh&&!session.pending&&<span className="muted-caption">Saved settings are not confirmed for this view. Reload before saving or testing.</span>}{fresh&&dirty&&<span className="muted-caption">Unsaved edits. Save preferences before changing credentials or testing.</span>}{!cloudConsentCrossWindowAvailable()&&<span className="muted-caption">Cloud tests are unavailable without cross-window invalidation. Local settings remain available.</span>}</div>

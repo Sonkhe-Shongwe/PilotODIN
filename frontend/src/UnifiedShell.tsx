@@ -1087,7 +1087,7 @@ export function UnifiedShell(){
  return <div className="po-unified-shell" data-native-close-ready={isNativeA4SmokeMode()&&nativeCloseRegistered?'true':undefined}>
   <header className="po-shell-title">
    <div className="po-shell-brand"><img className="po-brand-symbol" src="/pilotodin-symbol.svg" alt="" aria-hidden="true"/><span className="po-brand-wordmark"><span className="po-pilot">pilot</span><b>ODIN</b></span></div>
-   <span className="po-shell-mode">LOCAL INTELLIGENCE WORKSPACE</span>
+   <span className="po-shell-spacer"/>
    {motionReduced&&<span className="po-motion-reduced" role="status" title="Windows or your browser requests reduced motion. PilotODIN honours this accessibility setting.">Animations reduced by system</span>}
    <ShellClock/>
    <div className="po-project-switcher">
@@ -1100,7 +1100,7 @@ export function UnifiedShell(){
    </div>
    <button type="button" className="po-new-project-action" title="Import a CSV or Excel file as a separate project" aria-label="New project: import dataset" onClick={event=>{if(event.nativeEvent.isTrusted&&isDesktop())void invoke<void>('record_native_boot_stage',{stage:'home_trusted_click'}).catch(()=>{});navigateWithDockGuard('overview',()=>setNewProjectOpen(true))}}><Plus size={16} aria-hidden="true"/><span>New project</span></button>
    <button type="button" className="po-manage-project-action" title="Rename, archive or restore projects" aria-label="Manage projects" onClick={()=>setProjectManagerOpen(true)}><Settings2 size={16} aria-hidden="true"/><span>Manage</span></button>
-   <button type="button" className={`po-tasks-action ${activeTaskCount>0?'po-tasks-action-active':''}`} title="View active and recent ML training and autonomous investigation tasks" aria-label={activeTaskCount>0?`Task Centre (${activeTaskCount} active)`:'Task Centre'} aria-expanded={taskCentreOpen} onClick={()=>setTaskCentreOpen(v=>!v)}><Activity size={16} aria-hidden="true"/><span>Tasks</span>{activeTaskCount>0&&<span className="po-tasks-badge">{activeTaskCount}</span>}</button>
+   <button type="button" className={`po-tasks-action ${activeTaskCount>0?'po-tasks-action-active':''}`} title="View active and recent tasks across all projects" aria-label={activeTaskCount>0?`Task Centre (${activeTaskCount} active)`:'Task Centre'} aria-expanded={taskCentreOpen} onClick={()=>setTaskCentreOpen(v=>!v)}><Activity size={16} aria-hidden="true"/><span>Tasks</span>{activeTaskCount>0&&<span className="po-tasks-badge">{activeTaskCount}</span>}</button>
   </header>
   {projectManagerOpen&&<ProjectManager currentProjectId={projectId} onClose={()=>setProjectManagerOpen(false)} onChanged={metadataChanged} onDeleted={projectsDeleted}/>}
   {taskCentreOpen&&<TaskCentre currentProjectId={projectId} onClose={()=>setTaskCentreOpen(false)} onSnapshot={snap=>setActiveTaskCount(snap.active_count)} onOpenTarget={(targetProjectId,view)=>{setTaskCentreOpen(false);if(targetProjectId&&targetProjectId!==projectId)chooseProject(targetProjectId);navigateWithDockGuard(view)}}/>}

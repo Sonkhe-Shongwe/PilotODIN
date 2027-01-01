@@ -1,25 +1,72 @@
-/* Live editable PilotODIN palette; the final Neural Horizon logo remains pending approval. */
+/* Workspace colours are paired by role across both appearance modes. */
 :root {
+  color-scheme: light;
   --po-font-family: Inter, 'Segoe UI', system-ui, sans-serif;
-  --po-primary: #5538c6;
-  --po-brand: #31218d;
-  --po-pilot: #0878b8;
-  --po-pilot-bright: #08a3e5;
-  --po-teal: #087b87;
-  --po-navy: #111b37;
-  --po-ink: #202b49;
-  --po-muted: #6b7894;
-  --po-bg: #f5f7fd;
-  --po-violet-tint: #eeeaff;
-  --po-border: #dfe4f1;
-  --po-sidebar-compact: 64px;
-  --po-sidebar-expanded: 236px;
-  /* Motion v2: composed transitions instead of fast, abrupt page swaps. */
-  --po-motion-fast: 210ms;
-  --po-motion-stage: 500ms;
-  --po-motion-sidebar: 520ms;
-  --po-motion-exit: 220ms;
+  --po-display-font: Manrope, var(--po-font-family);
+  --po-space-1: 4px;
+  --po-space-2: 8px;
+  --po-space-3: 12px;
+  --po-space-4: 16px;
+  --po-space-6: 24px;
+  --po-radius-control: 6px;
+  --po-radius-panel: 10px;
+  --po-control-height: 32px;
+  --po-sidebar-compact: 56px;
+  --po-sidebar-expanded: 184px;
+  --po-motion-fast: 120ms;
+  --po-motion-stage: 160ms;
+  --po-motion-sidebar: 160ms;
   --po-motion-ease: cubic-bezier(.16,1,.3,1);
   --po-motion-ease-out: cubic-bezier(.4,0,.7,1);
+  --po-bg: #f3f5fa;
+  --po-surface: #fff;
+  --po-inset: #edf0f7;
+  --po-ink: #202b42;
+  --po-muted: #526078;
+  --po-border: #d5dbe8;
+  --po-border-strong: #79869d;
+  --po-accent: #5538c6;
+  --po-accent-surface: #efebfb;
+  --po-positive: #006d74;
+  --po-positive-surface: #e4f3f0;
+  --po-warning: #835100;
+  --po-warning-surface: #fff1d8;
+  --po-danger: #a52131;
+  --po-danger-surface: #fce9ed;
+  --po-action: #5538c6;
+  --po-on-action: #fff;
+  --po-chart-series: #765cda;
+  --po-chart-secondary: #087f78;
+  --po-overlay: #070b18a0;
+  --po-shadow: 0 8px 26px #202b421c;
+  --po-primary: var(--po-accent);
+  --po-brand: var(--po-accent);
+  --po-pilot: var(--po-positive);
+  --po-pilot-bright: var(--po-positive);
+  --po-teal: var(--po-positive);
+  --po-navy: var(--po-ink);
+  --po-violet-tint: var(--po-accent-surface);
 }
-.po-unified-shell { font-family: var(--po-font-family); }
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --po-bg: #101421;
+  --po-surface: #181e2d;
+  --po-inset: #20283a;
+  --po-ink: #edf1f9;
+  --po-muted: #abb7d0;
+  --po-border: #34405a;
+  --po-border-strong: #7889aa;
+  --po-accent: #b5a5ff;
+  --po-accent-surface: #2b254b;
+  --po-positive: #63d5ce;
+  --po-positive-surface: #183538;
+  --po-warning: #ffc56d;
+  --po-warning-surface: #352a1a;
+  --po-danger: #ffacb5;
+  --po-danger-surface: #3d2430;
+  --po-action: #6246c9;
+  --po-chart-series: #a591ff;
+  --po-chart-secondary: #4ac1b7;
+  --po-shadow: 0 8px 26px #05071180;
+}

@@ -7,12 +7,14 @@ import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
 import {NATIVE_CLOSE_EVENT,resolveNativeCloseRequest,createNativeCloseDelivery,startNativeClosePolling} from './nativeCloseConsent';
 import type {NativeCloseRequest} from './nativeCloseConsent';
+import {initializeAppearance} from './appearance';
 import './studio-fonts.css';
 import './styles.css';
 import './studio.css';
 import './design-tokens.css';
 import './finish-polish.css';
 
+initializeAppearance();
 const root = createRoot(document.getElementById('root')!);
 
 // Only the pre-workspace screen can approve a clean startup close. Once
@@ -47,12 +49,12 @@ async function registerStartupClose(){
 
 function showStarting(message: string, failed = false) {
   root.render(
-    <div style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:24,background:'#f7f9fd',color:'#202b40',fontFamily:'Inter,system-ui,sans-serif'}}>
-      <section role="status" style={{maxWidth:540,width:'100%',padding:36,background:'white',border:'1px solid #e6e8f4',borderRadius:20,boxShadow:'0 12px 40px #1e28500c'}}>
-        <div style={{fontSize:13,fontWeight:700,letterSpacing:2,color:'#7466ef',marginBottom:14}}>PILOTODIN STUDIO</div>
+    <div className="po-startup">
+      <section role="status" className="po-startup-panel">
+        <div className="po-startup-brand">PilotODIN</div>
         <h1 style={{fontSize:26,margin:'0 0 10px'}}>{failed?'We could not start the engine':'Preparing your workspace'}</h1>
-        <p style={{lineHeight:1.6,color:'#637089'}}>{message}</p>
-        {failed && <button type="button" onClick={()=>void initialise()} style={{background:'#7466ef',color:'white',border:0,borderRadius:10,padding:'11px 20px',cursor:'pointer'}}>Try again</button>}
+        <p>{message}</p>
+        {failed && <button type="button" className="btn primary" onClick={()=>void initialise()}>Try again</button>}
       </section>
     </div>);
 }
