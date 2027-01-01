@@ -13,6 +13,7 @@ import './styles.css';
 import './studio.css';
 import './design-tokens.css';
 import './finish-polish.css';
+import './identity.css';
 
 initializeAppearance();
 const root = createRoot(document.getElementById('root')!);

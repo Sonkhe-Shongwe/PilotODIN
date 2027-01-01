@@ -2,8 +2,7 @@ import {useEffect,useState} from 'react';
 import {formatShellClock,msUntilNextClockMinute} from './shellClockFormat';
 
 /**
- * Satin Chronograph: one decorative, accessible local clock for the global
- * shell only. It never reads project data or calls backend / network APIs.
+ * A single accessible South African clock for the global shell.
  */
 export function ShellClock(){
  const [now,setNow]=useState(()=>new Date());
@@ -29,7 +28,7 @@ export function ShellClock(){
   title={display.fullDescription} aria-label={display.fullDescription}>
   <span className="po-shell-clock-accent" aria-hidden="true"/>
   <span className="po-shell-clock-face" aria-hidden="true">
-   <span className="po-shell-clock-time">{display.time}</span>
+   <span className="po-shell-clock-time">{display.time}<small>SAST</small></span>
    <span className="po-shell-clock-date">{display.date}</span>
   </span>
  </time>;

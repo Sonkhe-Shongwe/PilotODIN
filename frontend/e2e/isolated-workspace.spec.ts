@@ -1157,10 +1157,13 @@ test('keyboard Tab Shift-Tab sidebar toggle and arrow navigation retain syntheti
   const manage=page.getByRole('button',{name:'Manage projects'});
   await expect(manage).toBeFocused();
   await page.keyboard.press('Tab');
+  const tasks=page.getByRole('button',{name:'Task Centre',exact:true});
+  await expect(tasks).toBeFocused();
+  await page.keyboard.press('Tab');
   const collapse=nav.getByRole('button',{name:'Collapse navigation sidebar'});
   await expect(collapse).toBeFocused();
   await page.keyboard.press('Shift+Tab');
-  await expect(manage).toBeFocused();
+  await expect(tasks).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(collapse).toBeFocused();
   await page.keyboard.press('Enter');
@@ -1383,7 +1386,28 @@ test('isolated import Quality and failed project switch preserve the synthetic u
 });
 
 
-test('satin chronograph clock stays elegant without crowding the project selector',async({page,context})=>{
+test('Home shows working data completeness and opens Explore without backend writes',async({page,context})=>{
+  const audit=await installIsolatedAPI(context,true);
+  await page.addInitScript(id=>localStorage.setItem('pilotodin-current',id),TEST_PROJECT);
+  await page.emulateMedia({colorScheme:'dark',reducedMotion:'reduce'});
+  await page.setViewportSize({width:1093,height:614});
+  await page.goto('/#/studio/overview');
+  await expect(page.getByRole('heading',{name:'Analysis command centre'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'synthetic browser fixture'})).toBeVisible();
+  await expect(page.getByRole('meter',{name:'Filled cells'})).toHaveAttribute('aria-valuetext','4 of 4 cells filled');
+  await expect(page.getByText('Working v0',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^Open ODIN Use this project's dataset context$/})).toBeInViewport();
+  await expect(page.getByRole('status').filter({hasText:'Animations reduced by system'})).toBeVisible();
+  const explore=page.getByRole('button',{name:'Explore current data'});
+  await explore.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading',{name:'Explore',exact:true})).toBeVisible();
+  expect(audit.writes).toEqual([]);
+  expect(audit.unexpectedReads).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
+test('South African shell clock and date remain visible beside global controls',async({page,context})=>{
   const audit=await installIsolatedAPI(context,false);
   // The fixed, entirely synthetic timestamp makes visual review reproducible;
   // no production/system clock is modified by this isolated Chromium context.
@@ -1395,33 +1419,34 @@ test('satin chronograph clock stays elegant without crowding the project selecto
   const date=clock.locator('.po-shell-clock-date');
   const selector=page.getByRole('combobox',{name:'Switch project'});
   await expect(clock).toBeVisible();
-  await expect(time).toHaveText(/^\d{2}:\d{2}$/);
-  await expect(date).toBeVisible();
-  await expect(clock).toHaveAttribute('aria-label',/.{10,}/);
-  await expect(clock).toHaveCSS('height','40px');
+  await expect(time).toHaveText('10:41SAST');
+  await expect(date).toHaveText('TUE · 10 NOV 2026');
+  await expect(clock).toHaveAttribute('aria-label',/South Africa Standard Time/);
+  await expect(selector).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
   const largeClock=await clock.boundingBox();
   const largeProject=await selector.boundingBox();
   expect(largeClock&&largeProject&&largeClock.x+largeClock.width<=largeProject.x).toBeTruthy();
   // Export ONLY the synthetic global header, never projects or page content.
   await page.locator('.po-shell-title').screenshot({
-    path:'test-results/p4-satin-clock-wide-1440.png',animations:'disabled'
+    path:'test-results/gate-b-sast-clock-wide-1440.png',animations:'disabled'
   });
 
-  await page.setViewportSize({width:1100,height:800});
+  await page.setViewportSize({width:1093,height:614});
   await expect(clock).toBeVisible();
-  await expect(date).toBeHidden();
+  await expect(date).toBeVisible();
   await expect(selector).toBeInViewport();
   await expect(page.getByRole('button',{name:'Manage projects'})).toBeInViewport();
   await page.locator('.po-shell-title').screenshot({
-    path:'test-results/p4-satin-clock-compact-1100.png',animations:'disabled'
+    path:'test-results/gate-b-sast-clock-compact-1093.png',animations:'disabled'
   });
 
-  await page.setViewportSize({width:900,height:800});
-  await expect(clock).toBeHidden();
+  await page.setViewportSize({width:550,height:650});
+  await expect(clock).toBeVisible();
+  await expect(date).toBeVisible();
   await expect(selector).toBeInViewport();
   await expect(page.getByRole('button',{name:'Manage projects'})).toBeInViewport();
   await page.locator('.po-shell-title').screenshot({
-    path:'test-results/p4-satin-clock-hidden-900.png',animations:'disabled'
+    path:'test-results/gate-b-sast-clock-narrow-550.png',animations:'disabled'
   });
 
   expect(audit.writes).toEqual([]);
