@@ -2,7 +2,15 @@
 
 Status: **PLAN PREPARED — NOT AUTHORIZED (`0/10 = 0.0%`; `P8` HELD, INSTALLER FROZEN, `Gate C` UNVERIFIED, `native-004` HELD)**
 
-- **Authoritative prerequisite closed:** `P0–P7` closed for bounded development (`P7` & `H1–H6` closed 1 January 2027 at **`10/10 = 100.0%`**; verified engine baseline commit `6936e2d1bf1d73e3d2120110c405e4c17a59f335`; QA Issue #2 `#issuecomment-8263078744`).
+## Staged Pre-P8 Acceptance Gates (Reconciled 1 January 2027)
+
+| Pre-P8 Gate | Scope | Status | Evidence / Reference |
+| --- | --- | --- | --- |
+| **Pre-P8 Gate A** | Final Functional Acceptance (`ai_verifier v4-strict-qualitative`, `p7.5-v4` cache invalidation, `4/4` real-HTTP workflows w/ subprocess hard-kill recovery, `12/12` real bundled `Qwen3-1.7B`, `798/798` frontend tests, `3/3` Playwright E2E) & Functional Scope Freeze | **COMPLETE (1 January 2027)** | [PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md) · Receipts `d03600e3…`, `d95daeb0…`, `f92f2f47…` |
+| **Pre-P8 Gate B** | Owner-Led Frontend Critique & Usability Refinement (interactive Live Dev walkthrough using `.pilotodin-local\owner-critique-datasets\`; no automatic redesign; production installer remains frozen) | **ACTIVE — AWAITING OWNER FEEDBACK** | Live Dev `http://127.0.0.1:5173/` (isolated `.pilotodin-dev-data/`); owner screenshots & feedback |
+| **`P8.0–P8.5`** | Personal-use offline Windows 1.0 packaging, clean-machine install, installed-binary physical 8 GB & upgrade/rollback acceptance | **NOT AUTHORIZED (`0/10 = 0.0%`)** | Requires completion of Gate B + separate explicit owner decisions in Section 5 |
+
+- **Authoritative prerequisite closed:** `P0–P7` closed for bounded development (`P7` & `H1–H6` closed 1 January 2027 at **`10/10 = 100.0%`**; verified engine baseline commit `6936e2d1bf1d73e3d2120110c405e4c17a59f335`; QA Issue #2 `#issuecomment-8263078744`; final independent audit corrections `5668ee00c791fece8d2b321f67fbfceebfa2d13c`, `#issuecomment-8274821353`; Pre-P8 Gate A reconciled 1 January 2027).
 - **Governing scope:** [12 December 2026 personal-use & portfolio directive](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--personal-use-and-portfolio-development-directive), [12 December 2026 practical data-protection amendment](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--practical-data-protection-amendment), and [reconstructed Master Specification](PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md) (`E01–E24`, `W01–W10`, Build F).
 - **Preserved H5 baseline:** [PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md](PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md) (`3,533 / 3,594 = 98.30%`, `61` unavoidable Python exceptions across `16` files; `789 / 789 = 100.00%` frontend Node).
 

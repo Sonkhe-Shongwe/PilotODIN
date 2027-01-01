@@ -296,7 +296,7 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         assert r.status_code == 201
         pid = r.json()["id"]
 
-    # Seed cache under legacy prompt_version="p7.1-v1" and under prior verifier_version="v2".
+    # Seed cache under legacy prompt_version="p7.1-v1", prior v2, and prior v3.
     ai_cache.put(
         project_id=pid,
         dataset_version=0,
@@ -318,13 +318,25 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         payload={"answer": "Prior v2 cached text", "source": "local_llm"},
         source="local_llm",
         verified=True,
-        prompt_version=ai_cache.PROMPT_VERSION,
+        prompt_version="p7.5-v3",
         verifier_version="v2-claim-bindings",
     )
+    ai_cache.put(
+        project_id=pid,
+        dataset_version=0,
+        context_sha256="abc123",
+        task="overview",
+        model_id="local:ollama:qwen3:1.7b",
+        payload={"answer": "Prior v3 cached text", "source": "local_llm"},
+        source="local_llm",
+        verified=True,
+        prompt_version="p7.5-v3",
+        verifier_version="v3-strict-bindings",
+    )
 
-    assert ai_cache.VERIFIER_VERSION == "v3-strict-bindings"
-    assert ai_cache.PROMPT_VERSION == "p7.5-v3"
-    # Current verifier version MUST miss both stale entries.
+    assert ai_cache.VERIFIER_VERSION == "v4-strict-qualitative"
+    assert ai_cache.PROMPT_VERSION == "p7.5-v4"
+    # Current verifier version MUST miss all stale entries.
     assert (
         ai_cache.get(
             project_id=pid,
@@ -342,7 +354,7 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         context_sha256="abc123",
         task="overview",
         model_id="local:ollama:qwen3:1.7b",
-        payload={"answer": "Fresh v3 verified text", "source": "local_llm"},
+        payload={"answer": "Fresh v4 verified text", "source": "local_llm"},
         source="local_llm",
         verified=True,
     )
@@ -353,7 +365,7 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         task="overview",
         model_id="local:ollama:qwen3:1.7b",
     )
-    assert hit is not None and hit["answer"] == "Fresh v3 verified text"
+    assert hit is not None and hit["answer"] == "Fresh v4 verified text"
 
 
 # ---------------------------------------------------------------------------

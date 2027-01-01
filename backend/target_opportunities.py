@@ -41,7 +41,7 @@ _NAME_NORMALIZE = re.compile(r"[^a-z0-9]+")
 # Explanation phrases are questions, not proven domain facts or scores.
 OUTCOME_HINTS = (
     (("fraud", "fraud_reported"), "Could a verified case outcome support an earlier review decision?"),
-    (("churn", "attrition"), "Could this label support a retention decision before the event?"),
+    (("churn", "churned", "attrition"), "Could this label support a retention decision before the event?"),
     (("default", "delinquent"), "Could an appropriately governed decision use a documented future default outcome?"),
     (("returned", "return_flag", "refund"), "Could this label support an operational returns decision?"),
     (("resolved", "resolution", "closed"), "Could this outcome help prioritise timely case resolution?"),

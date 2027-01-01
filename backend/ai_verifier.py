@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-VERIFIER_VERSION = "v3-strict-bindings"
+VERIFIER_VERSION = "v4-strict-qualitative"
 
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9_])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
@@ -115,6 +115,10 @@ _UNQUOTED_COL_STOPWORDS = frozenset((
     "cleaning", "imputation", "leakage", "bias", "drift", "distribution", "null", "nulls",
     "nan", "nans", "blanks", "blank", "duplicate_rows", "missing_cells", "missing_values",
     "missing_rows", "row_count", "column_count", "dataset_version", "unique_count",
+    "strongest", "weakest", "top", "primary", "leading", "best", "worst",
+    "highest", "lowest", "largest", "smallest", "important", "significant",
+    "major", "minor", "main", "dominant", "predictive", "informative",
+    "useful", "correlated", "dependent", "independent",
 ))
 
 _NEGATION_RE = re.compile(
@@ -278,6 +282,102 @@ _AUTO_MUTATION_OVERCLAIM_RE = re.compile(
     r"\b(?:automatically\s+(?:cleaned|deleted|dropped|removed|imputed|modified|changed|applied\s+fixes?)|"
     r"already\s+(?:cleaned|dropped|deleted|imputed|modified)\s+(?:the\s+)?(?:data|dataset|rows?|columns?)|"
     r"rows?\s+(?:were|have\s+been)\s+(?:automatically\s+)?(?:deleted|dropped|removed|modified|imputed))\b",
+    re.I,
+)
+
+# Extended qualitative factual claim & contradiction patterns (v4-strict-qualitative)
+_HAS_MISSING_RE = re.compile(
+    r"\b(?:has|have|contains?|shows?|exhibits?)\s+(?:some\s+|many\s+|several\s+|multiple\s+|significant\s+)?missing\s+(?:values?|cells?|data|entries|rows?)\b|"
+    r"\bmissing\s+(?:values?|cells?|data|entries|rows?)\s+(?:are|were|is|was)\s+(?:present|found|detected|observed)\b",
+    re.I,
+)
+_HAS_DUPLICATES_RE = re.compile(
+    r"\b(?:has|have|contains?|shows?|exhibits?)\s+(?:some\s+|many\s+|several\s+|multiple\s+)?(?:exact\s+)?duplicate(?:s|\s+rows?|\s+records?|\s+entries)\b|"
+    r"\b(?:exact\s+)?duplicate(?:s|\s+rows?|\s+records?)\s+(?:are|were|is|was)\s+(?:present|found|detected|observed)\b",
+    re.I,
+)
+_NO_QUALITY_ISSUES_RE = re.compile(
+    r"\bcompletely\s+clean\b|"
+    r"\b(?:no|zero|without)\s+(?:data\s+)?quality\s+issues?\b|"
+    r"\bfree\s+of\s+(?:any\s+)?(?:data\s+)?quality\s+issues?\b|"
+    r"\bno\s+anomalies\s+or\s+issues?\b",
+    re.I,
+)
+_CORRELATION_CLAIM_RE = re.compile(
+    r"\b(?:strongly|moderately|weakly|positively|negatively|highly)?\s*correlated\s+with\b|"
+    r"\b(?:strong|moderate|weak|positive|negative|significant|high)\s+correlation\b|"
+    r"\bstrong\s+linear\s+relationship\b",
+    re.I,
+)
+_TREND_CLAIM_RE = re.compile(
+    r"\b(?:upward|downward|rising|falling|increasing|decreasing|growing|declining)\s+trend\b|"
+    r"\b(?:increases?|decreases?|grows?|growing|declines?|declining|rises?|rising|falls?|falling|spikes?|spiked|surges?|surged|drops?|dropped)\s+"
+    r"(?:over\s+time|seasonally|month[\s-]over[\s-]month|year[\s-]over[\s-]year|quarter[\s-]over[\s-]quarter|in\s+q[1-4])\b|"
+    r"\b(?:seasonal|seasonality|cyclical)\s+(?:pattern|trend|spike|effect|variation)\b",
+    re.I,
+)
+_NORMAL_DIST_RE = re.compile(
+    r"\b(?:normally\s+distributed|follows?\s+a\s+normal\s+distribution|bell[\s-]shaped\s+distribution)\b",
+    re.I,
+)
+_SKEW_POS_RE = re.compile(r"\b(?:right[\s-]skewed|positively\s+skewed)\b", re.I)
+_SKEW_NEG_RE = re.compile(r"\b(?:left[\s-]skewed|negatively\s+skewed)\b", re.I)
+_OUTLIER_CLAIM_RE = re.compile(
+    r"\b(?:contains?|has|have|shows?|exhibits?)\s+(?:severe|extreme|significant|major|many|multiple|notable|clear)?\s*(?:outliers?|anomalies)\b|"
+    r"\b(?:severe|extreme|significant|major)\s+(?:outliers?|anomalies)\b",
+    re.I,
+)
+_SUPERLATIVE_RANK_RE = re.compile(
+    r"\b(?:has|have|generated|recorded|achieved|shows?)\s+the\s+"
+    r"(?:highest|lowest|largest|smallest|most|least|best|worst)\s+"
+    r"(?:average\s+|mean\s+|median\s+|total\s+)?[A-Za-z_]+\b|"
+    r"\b(?:dominates?|leads?|outperforms?)\s+(?:all\s+other\s+)?"
+    r"(?:regions?|categories?|segments?|groups?|markets?|channels?|sales|revenue)\b|"
+    r"\bis\s+the\s+(?:strongest|top|most\s+important|primary|leading|best|weakest|least\s+important)\s+"
+    r"(?:predictor|feature|driver|factor|variable|contributor|performer|region|segment|category)\b",
+    re.I,
+)
+_DEPLOYMENT_OVERCLAIM_RE = re.compile(
+    r"\bready\s+for\s+(?:production|deployment|live\s+use|real[\s-]world\s+decisions?)\b|"
+    r"\bproduction[\s-]ready\b|"
+    r"\bsafe\s+to\s+deploy\b|"
+    r"\bvalidated\s+for\s+(?:production|real[\s-]world\s+decisions?)\b|"
+    r"\bapproved\s+for\s+(?:production|deployment)\b",
+    re.I,
+)
+_SIGNIFICANCE_OVERCLAIM_RE = re.compile(
+    r"\bstatistically\s+significant\b|"
+    r"\bhighly\s+significant\s+(?:result|effect|difference|relationship)\b|"
+    r"\bgeneralizes?\s+well\s+to\s+(?:unseen|future|new|production)\s+data\b",
+    re.I,
+)
+_QUALITATIVE_ACCURACY_PRAISE_RE = re.compile(
+    r"\b(?:strong|high|excellent|impressive|superior|good)\s+accuracy\b",
+    re.I,
+)
+_QUALITATIVE_PERFORMANCE_PRAISE_RE = re.compile(
+    r"\b(?:strong|excellent|high|impressive|good)\s+(?:model\s+)?performance\b|"
+    r"\bperforms?\s+(?:very\s+)?well\b",
+    re.I,
+)
+_EXTERNAL_ATTRIBUTION_RE = re.compile(
+    r"\b(?:due\s+to|driven\s+by|explained\s+by|attributed\s+to|stems?\s+from|results?\s+from)\s+"
+    r"(?:macroeconomic|market\s+conditions|inflation|customer\s+churn|customer\s+dissatisfaction|"
+    r"poor\s+support|pricing\s+changes?|competitor\w*|supply\s+chain|marketing\s+campaigns?|"
+    r"economic\s+downturn|holiday\s+demand|weather|external\s+factors)\b",
+    re.I,
+)
+_HOLDOUT_DONE_RE = re.compile(
+    r"\bholdout\s+(?:evaluation|testing)\s+(?:passed|succeeded|completed|confirmed)\b|"
+    r"\bmodel\s+(?:was|has\s+been)\s+(?:finalized|selected\s+and\s+approved|locked\s+for\s+deployment)\b",
+    re.I,
+)
+_COL_COMPARE_GT_RE = re.compile(
+    r"\b([A-Za-z][A-Za-z0-9_]{0,63})\s+(?:is|was)\s+(?:higher|greater|larger|above)\s+than\s+(?:the\s+)?([A-Za-z][A-Za-z0-9_]{0,63})\b",
+    re.I,
+)
+_COL_COMPARE_LT_RE = re.compile(
+    r"\b([A-Za-z][A-Za-z0-9_]{0,63})\s+(?:is|was)\s+(?:lower|smaller|less|below)\s+than\s+(?:the\s+)?([A-Za-z][A-Za-z0-9_]{0,63})\b",
     re.I,
 )
 
@@ -645,7 +745,63 @@ def _is_negated(clause: str, match_start: int) -> bool:
         clause[:match_start],
         flags=re.I,
     )[-1]
-    return bool(_NEGATION_RE.search(sub[-45:]))
+    return bool(_NEGATION_RE.search(sub[-65:]))
+
+
+def _evidence_has_signal(evidence: Any, tokens: tuple[str, ...]) -> bool:
+    """Return True if any non-empty key or string value in evidence matches a signal token."""
+    token_set = tuple(t.lower() for t in tokens)
+
+    def _matches_token(text: str) -> bool:
+        low = text.lower()
+        return any(tok in low for tok in token_set)
+
+    def _walk(obj: Any, depth: int = 0) -> bool:
+        if depth > 4:
+            return False
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                ks = str(k)
+                if _matches_token(ks):
+                    if v not in (None, False, "", [], {}):
+                        return True
+                if isinstance(v, (dict, list, tuple)):
+                    if _walk(v, depth + 1):
+                        return True
+                elif isinstance(v, str) and v.strip() and _matches_token(v):
+                    return True
+        elif isinstance(obj, (list, tuple)):
+            for item in obj[:60]:
+                if isinstance(item, dict):
+                    if _walk(item, depth + 1):
+                        return True
+                elif isinstance(item, str) and item.strip() and _matches_token(item):
+                    return True
+        return False
+
+    return _walk(evidence)
+
+
+def _evidence_text_lower(evidence: Any) -> str:
+    """Bounded lowercase text snapshot of evidence values for attribution checks."""
+    parts: list[str] = []
+
+    def _walk(obj: Any, depth: int = 0) -> None:
+        if depth > 4 or len(parts) > 200:
+            return
+        if isinstance(obj, str):
+            if obj.strip():
+                parts.append(obj.lower())
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                parts.append(str(k).lower())
+                _walk(v, depth + 1)
+        elif isinstance(obj, (list, tuple)):
+            for item in obj[:60]:
+                _walk(item, depth + 1)
+
+    _walk(evidence)
+    return " ".join(parts)
 
 
 def _strip_benign_markers(text: str) -> str:
@@ -740,32 +896,57 @@ def _check_qualitative(
             if _BASELINE_NOT_BEAT_RE.search(clause):
                 contradictions.append("reversed_baseline_conclusion:claimed_fails_when_true")
 
-        # 2. Missingness presence/absence contradiction (sub-clause scoped so mentioning a
-        # zero-missing column after "and" cannot mask a dataset-wide contradiction).
-        if top_has_missing:
-            sub_clauses = re.split(
-                r"(?:\b(?:and|but|yet|however|while|whereas)\b|,)",
-                clause,
-                flags=re.I,
-            )
-            for sc in sub_clauses:
-                m = _NO_MISSING_RE.search(sc)
-                if m:
-                    scl = sc.lower()
+        # 2. Missingness presence/absence contradiction (bidirectional, sub-clause scoped).
+        sub_clauses = re.split(
+            r"(?:\b(?:and|but|yet|however|while|whereas)\b|,)",
+            clause,
+            flags=re.I,
+        )
+        for sc in sub_clauses:
+            scl = sc.lower()
+            m_no = _NO_MISSING_RE.search(sc)
+            if m_no:
+                sc_cols = [
+                    col for col in c_nums
+                    if re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", scl)
+                ]
+                for col in sc_cols:
+                    col_miss = c_nums[col].get("missing_cells") or set()
+                    if col_miss and any(v > 0 for v in col_miss) and 0.0 not in col_miss:
+                        contradictions.append(f"missingness_contradiction:claimed_no_missing_for_{col}")
+                if top_has_missing:
                     zero_col_mentioned = any(
-                        col in scl and 0.0 in (stats.get("missing_cells") or set())
-                        for col, stats in c_nums.items()
+                        0.0 in (c_nums[col].get("missing_cells") or set())
+                        for col in sc_cols
                     )
                     if not zero_col_mentioned and ("dataset" in scl or "data" in scl or "table" in scl or "overall" in scl or not c_nums):
                         contradictions.append("missingness_contradiction:claimed_no_missing_when_present")
-                        break
-        elif missing_vals and all(v == 0.0 for v in missing_vals):
-            # Consistent; nothing to contradict
-            pass
+            m_has = _HAS_MISSING_RE.search(sc)
+            if m_has and not _is_negated(sc, m_has.start()):
+                sc_cols = [
+                    col for col in c_nums
+                    if re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", scl)
+                ]
+                if len(sc_cols) == 1:
+                    col_miss = c_nums[sc_cols[0]].get("missing_cells") or set()
+                    if col_miss == {0.0}:
+                        contradictions.append(f"missingness_contradiction:claimed_missing_when_zero:{sc_cols[0]}")
+                elif not sc_cols and not top_has_missing and missing_vals == {0.0}:
+                    contradictions.append("missingness_contradiction:claimed_missing_when_zero")
 
-        # 3. Duplicate rows presence/absence contradiction
+        # 3. Duplicate rows presence/absence contradiction (bidirectional).
         if top_has_dups and _NO_DUPLICATES_RE.search(clause):
             contradictions.append("duplicate_contradiction:claimed_no_duplicates_when_present")
+        m_hd = _HAS_DUPLICATES_RE.search(clause)
+        if m_hd and not _is_negated(clause, m_hd.start()) and not top_has_dups and dup_vals == {0.0}:
+            contradictions.append("duplicate_contradiction:claimed_duplicates_when_zero")
+
+        # 3b. Claiming dataset is completely clean / no quality issues when issues exist.
+        has_quality_findings = bool(evidence.get("quality_findings")) if isinstance(evidence, dict) else False
+        if (top_has_missing or top_has_dups or has_quality_findings):
+            m_clean = _NO_QUALITY_ISSUES_RE.search(clause)
+            if m_clean:
+                contradictions.append("quality_contradiction:claimed_clean_when_issues_present")
 
         # 4. Mean vs median direction reversal
         cl = clause.lower()
@@ -782,6 +963,24 @@ def _check_qualitative(
             elif direction == "lt" and _MEAN_GT_MEDIAN_RE.search(clause):
                 contradictions.append("direction_reversal:claimed_mean_above_median")
 
+        # 4b. Reversed numeric column comparison (<colA> higher/lower than <colB>).
+        for comp_re, expect_gt in ((_COL_COMPARE_GT_RE, True), (_COL_COMPARE_LT_RE, False)):
+            for m_cmp in comp_re.finditer(clause):
+                if _is_negated(clause, m_cmp.start()):
+                    continue
+                ca = m_cmp.group(1).lower()
+                cb = m_cmp.group(2).lower()
+                if ca == cb or ca not in c_nums or cb not in c_nums:
+                    continue
+                ma_set = c_nums[ca].get("mean")
+                mb_set = c_nums[cb].get("mean")
+                if not ma_set or not mb_set:
+                    continue
+                ma = max(ma_set, key=lambda x: len(str(x)))
+                mb = max(mb_set, key=lambda x: len(str(x)))
+                if (expect_gt and ma < mb) or ((not expect_gt) and ma > mb):
+                    contradictions.append(f"reversed_column_comparison:{ca}_vs_{cb}")
+
         # 5. Unsupported causal overclaims
         m_c = _CAUSAL_OVERCLAIM_RE.search(clause)
         if m_c and not _is_negated(clause, m_c.start()):
@@ -796,6 +995,83 @@ def _check_qualitative(
         m_a = _AUTO_MUTATION_OVERCLAIM_RE.search(clause)
         if m_a and not _is_negated(clause, m_a.start()):
             contradictions.append("unsupported_auto_mutation_claim")
+
+        # 8. Unsupported correlation claims
+        m_corr = _CORRELATION_CLAIM_RE.search(clause)
+        if m_corr and not _is_negated(clause, m_corr.start()):
+            if not _evidence_has_signal(evidence, ("correlation", "correlations", "pearson", "spearman")):
+                contradictions.append("unsupported_correlation_claim")
+
+        # 9. Unsupported temporal trend / seasonality claims
+        m_tr = _TREND_CLAIM_RE.search(clause)
+        if m_tr and not _is_negated(clause, m_tr.start()):
+            if not _evidence_has_signal(evidence, ("trend", "time_series", "slope", "seasonal", "seasonality")):
+                contradictions.append("unsupported_trend_claim")
+
+        # 10. Unsupported normality & skew claims (or reversed skew vs mean/median)
+        m_norm = _NORMAL_DIST_RE.search(clause)
+        if m_norm and not _is_negated(clause, m_norm.start()):
+            if not _evidence_has_signal(evidence, ("normality", "shapiro", "normal_test", "kurtosis")):
+                contradictions.append("unsupported_distribution_claim:normality")
+        for skew_re, claimed_pos in ((_SKEW_POS_RE, True), (_SKEW_NEG_RE, False)):
+            m_sk = skew_re.search(clause)
+            if not m_sk or _is_negated(clause, m_sk.start()):
+                continue
+            direction = _mean_median_direction(target_stats) if target_stats else None
+            has_skew_ev = _evidence_has_signal(evidence, ("skew", "skewness"))
+            if direction is not None:
+                if (claimed_pos and direction != "gt") or ((not claimed_pos) and direction != "lt"):
+                    contradictions.append("reversed_skew_claim")
+            elif not has_skew_ev:
+                contradictions.append("unsupported_distribution_claim:skew")
+
+        # 11. Unsupported outlier / anomaly claims
+        m_out = _OUTLIER_CLAIM_RE.search(clause)
+        if m_out and not _is_negated(clause, m_out.start()):
+            if not _evidence_has_signal(evidence, ("outlier", "outliers", "outliers_total", "anomaly", "anomalies", "iqr")):
+                contradictions.append("unsupported_outlier_claim")
+
+        # 12. Unsupported superlative / ranking / feature-importance claims
+        m_sup = _SUPERLATIVE_RANK_RE.search(clause)
+        if m_sup and not _is_negated(clause, m_sup.start()):
+            if not _evidence_has_signal(evidence, ("feature_importances", "feature_screening", "grouped", "group_summary", "top_groups", "comparison", "ranking")):
+                contradictions.append("unsupported_ranking_claim")
+
+        # 13. Unsupported production / deployment readiness claims (protects Gate C)
+        m_dep = _DEPLOYMENT_OVERCLAIM_RE.search(clause)
+        if m_dep and not _is_negated(clause, m_dep.start()):
+            contradictions.append("unsupported_deployment_claim")
+
+        # 14. Unsupported statistical significance / generalization claims
+        m_sig = _SIGNIFICANCE_OVERCLAIM_RE.search(clause)
+        if m_sig and not _is_negated(clause, m_sig.start()):
+            if not _evidence_has_signal(evidence, ("p_value", "pvalue", "significance", "confidence_interval")):
+                contradictions.append("unsupported_statistical_claim")
+
+        # 15. Unsupported qualitative model-quality praise
+        m_acc = _QUALITATIVE_ACCURACY_PRAISE_RE.search(clause)
+        if m_acc and not _is_negated(clause, m_acc.start()) and "accuracy" not in m_nums:
+            contradictions.append("unsupported_model_quality_claim:accuracy")
+        m_perf = _QUALITATIVE_PERFORMANCE_PRAISE_RE.search(clause)
+        if m_perf and not _is_negated(clause, m_perf.start()) and beats_flag is False:
+            contradictions.append("unsupported_model_quality_claim:contradicts_baseline")
+
+        # 16. Unsupported external business attribution
+        m_ext = _EXTERNAL_ATTRIBUTION_RE.search(clause)
+        if m_ext and not _is_negated(clause, m_ext.start()):
+            ev_text = _evidence_text_lower(evidence)
+            if m_ext.group(0).lower() not in ev_text:
+                # Also check the attributed noun phrase alone
+                noun_part = re.sub(r"^(?:due\s+to|driven\s+by|explained\s+by|attributed\s+to|stems?\s+from|results?\s+from)\s+", "", m_ext.group(0), flags=re.I).lower()
+                if noun_part not in ev_text:
+                    contradictions.append("unsupported_external_attribution")
+
+        # 17. Fabricated holdout completion / finalized model claim
+        m_ho = _HOLDOUT_DONE_RE.search(clause)
+        if m_ho and not _is_negated(clause, m_ho.start()):
+            has_holdout = _evidence_has_signal(evidence, ("holdout", "final_results", "selected_model"))
+            if not has_holdout:
+                contradictions.append("unsupported_holdout_claim")
 
     # Preserve order, deduplicate
     return list(dict.fromkeys(contradictions))
