@@ -1,6 +1,20 @@
 # PilotODIN | Documentation index
 
-**Active route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
+## Current documents
+
+| Need | Authoritative entry |
+| --- | --- |
+| Active development | [Backend refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) |
+| Startup and state | [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json) |
+| Actual baseline | [Gate A acceptance](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md), [current status](PROJECT_STATUS_CURRENT.md) |
+| Release boundary | [P8 plan](PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md) |
+| Requirements | [Master specification](PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md), [phase policy](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) |
+
+The remainder is evidence navigation, not an active work queue.
+
+**Historical local-development route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
 
 **Historical navigation (14 December; parked):** [Resume Engine fixed closure roadmap](./PILOTODIN_RESUME_ENGINE_CLOSURE_CURRENT.md) is the single dependency/exit/forecast definition for the four remaining engineering milestones; the [focused-first route](./PILOTODIN_RESUME_ENGINE_CLOSURE_CURRENT.md#7-focused-first-recovery-qualification) directs 1–5 minute mechanism qualification, and live state owns actual status. [Documentation health review](./PILOTODIN_RAPID_DOCUMENTATION_REFORM_2026-12-10.md#14-december-2026--full-document-inventory-and-focused-first-recovery-audit) records this update.
 

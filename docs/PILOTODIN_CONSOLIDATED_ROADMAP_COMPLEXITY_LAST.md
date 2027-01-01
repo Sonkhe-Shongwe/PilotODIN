@@ -1,5 +1,7 @@
 # PilotODIN | Functional delivery roadmap and original complexity-last inventory
 
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
 **15 December 2026 product-first simplification:** [Owner-adopted directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#15-december-2026--simplified-product-first-local-development). Standalone engineering recovery qualification retired as a dependency; P0–P8 and all product criteria retained. Use ordinary local source development and direct product testing, not hosted orchestration. Historical routes below are superseded where inconsistent.
 
 **15 December local-first phase rationalisation:** [exact decision and conditional equivalence proposal](./PILOTODIN_LOCAL_FIRST_RATIONALISATION_2026-12-15.md). Preserve P0–P8 and all official/source/fixed package gates. P4 remains the six open acceptance checks; P5 is product durable execution, not hosted build orchestration. Hosted-only engineering mechanisms parked; [local-equivalent verification adopted](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#15-december-2026--owner-adopts-local-equivalent-recovery-verification) without gate waiver or new execution authority. P8 personal-use installation only under existing decision. Live state owns actual routing.

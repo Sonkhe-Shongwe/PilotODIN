@@ -4,10 +4,13 @@ Status: **PLAN PREPARED — NOT AUTHORIZED (`0/10 = 0.0%`; `P8` HELD, INSTALLER 
 
 ## Staged Pre-P8 Acceptance Gates (Reconciled 1 January 2027)
 
+Backend reliability refinement is required before Gate B. See the [active plan](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md); this changes scheduling only, not the P8 denominator or execution authority.
+
 | Pre-P8 Gate | Scope | Status | Evidence / Reference |
 | --- | --- | --- | --- |
 | **Pre-P8 Gate A** | Final Functional Acceptance (`ai_verifier v4-strict-qualitative`, `p7.5-v4` cache invalidation, `4/4` real-HTTP workflows w/ subprocess hard-kill recovery, `12/12` real bundled `Qwen3-1.7B`, `798/798` frontend tests, `3/3` Playwright E2E) & Functional Scope Freeze | **COMPLETE (1 January 2027)** | [PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md) · Receipts `d03600e3…`, `d95daeb0…`, `f92f2f47…` |
-| **Pre-P8 Gate B** | Owner-Led Frontend Critique & Usability Refinement (interactive Live Dev walkthrough using `.pilotodin-local\owner-critique-datasets\`; no automatic redesign; production installer remains frozen) | **ACTIVE — AWAITING OWNER FEEDBACK** | Live Dev `http://127.0.0.1:5173/` (isolated `.pilotodin-dev-data/`); owner screenshots & feedback |
+| **Backend reliability refinement** | Targeted evidence-led backend audit and corrections (BR1–BR5) | **ACTIVE** | [Active plan](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) |
+| **Pre-P8 Gate B** | Owner-Led Frontend Critique & Usability Refinement (interactive Live Dev walkthrough using `.pilotodin-local\owner-critique-datasets\`; no automatic redesign; production installer remains frozen) | **DEFERRED — AFTER BACKEND ACCEPTANCE** | Live Dev `http://127.0.0.1:5173/` (isolated `.pilotodin-dev-data/`); owner screenshots & feedback |
 | **`P8.0–P8.5`** | Personal-use offline Windows 1.0 packaging, clean-machine install, installed-binary physical 8 GB & upgrade/rollback acceptance | **NOT AUTHORIZED (`0/10 = 0.0%`)** | Requires completion of Gate B + separate explicit owner decisions in Section 5 |
 
 - **Authoritative prerequisite closed:** `P0–P7` closed for bounded development (`P7` & `H1–H6` closed 1 January 2027 at **`10/10 = 100.0%`**; verified engine baseline commit `6936e2d1bf1d73e3d2120110c405e4c17a59f335`; QA Issue #2 `#issuecomment-8263078744`; final independent audit corrections `5668ee00c791fece8d2b321f67fbfceebfa2d13c`, `#issuecomment-8274821353`; Pre-P8 Gate A reconciled 1 January 2027).
@@ -56,7 +59,7 @@ Status: **PLAN PREPARED — NOT AUTHORIZED (`0/10 = 0.0%`; `P8` HELD, INSTALLER 
 - Obtain explicit owner authorization for `P8` implementation and narrow lifting of the 6 frozen installer/staging guards above.
 - Lock reproducible build inputs with exact SHA-256 manifests (`tools/build_input_preflight.py`, `desktop/verify_inference_assets.py`):
   - Frontend production bundle (`tsc --noEmit && vite build` from verified `HEAD`).
-  - Python 3.12 pinned runtime wheels & PyInstaller inputs for `pilotodin-engine.exe` (including all `H1–H6` engine fixes: `ai_orchestrator`, `ai_verifier` v2, `ai_memory` single-materialization fix, `ai_cache`, `pre_omitted` transparency, `resource_policy.unified_floor_resolver`, `project_delete_impact`/`project_deletion` P6/P7 tables).
+  - Python 3.12 pinned runtime wheels & PyInstaller inputs for `pilotodin-engine.exe` (including all `H1–H6` engine fixes: `ai_orchestrator`, `ai_verifier` (latest independently verified version), `ai_memory` single-materialization fix, `ai_cache`, `pre_omitted` transparency, `resource_policy.unified_floor_resolver`, `project_delete_impact`/`project_deletion` P6/P7 tables).
   - Pinned AVX2 `llama-server.exe` (`c46c30064f5139616a03409ff1a39a84b3b8c472b3db230af2544a364ce39d5d`) + exact `llama-runtime/*.dll` list.
   - Pinned `qwen3-1.7b-q4_k_m.gguf` (`1,223.03 MiB`, `d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5`, Apache-2.0).
   - Required license notices (`Qwen3-Apache-2.0-LICENSE.txt`, `llama.cpp-MIT-LICENSE.txt`, applicable Python/Node dependency notices).
@@ -81,7 +84,7 @@ Status: **PLAN PREPARED — NOT AUTHORIZED (`0/10 = 0.0%`; `P8` HELD, INSTALLER 
 Execute against the **installed** `pilotODIN.exe` binary (not unpackaged dev):
 - **Lifecycle & crash recovery (`W04`, `W08`, `E12`, `E13`):** normal close, relaunch, hard-kill of `pilotodin-inference` and `pilotodin-engine` mid-run, checkpoint resumption without duplicate artifacts or false completion, `0` surviving processes.
 - **Security & approvals (`W05`, `E10`, `E22`):** authenticated localhost IPC, foreign-origin/Host/CORS/unauthenticated `401`/`403` refusals, single-use version-bound quality/training/model-selection approvals, typed no-arbitrary-execution (`execute_python` `403`).
-- **Offline AI & honest failure (`W06`, `W10`, `E06–E08`):** bounded multi-step local investigation with verified numeric claims, prompt-injection resistance, verifier v2 rejection → deterministic fallback, disabled Ollama / blocked network / missing binary / damaged checkpoint honest errors.
+- **Offline AI & honest failure (`W06`, `W10`, `E06–E08`):** bounded multi-step local investigation with verified numeric claims, prompt-injection resistance, current verifier rejection → deterministic fallback, disabled Ollama / blocked network / missing binary / damaged checkpoint honest errors.
 - **Physical 8 GB coexistence (`W07`, `E02`):** on the physical 8 GB Windows machine, measure idle, cold load, warm inference, Tier 1 cache hit, heavy ML training + ODIN coexistence, responsive HWND/UI, cancellation, and real idle RAM unload reclaim (recording WS, PeakWS, Private bytes, PageFaultCount without double-counting shared pages).
 - **Data integrity & exports (`W08`, `E03–E05`, `E09`, `E11`, `E14–E19`):** CSV leading zeros/mixed dates/NA, multi-sheet XLSX & excessive-compression refusal, interrupted import rollback, rejection audit, stale evidence labelling, time/group split leakage protection, HTML/PDF revision parity, CSV/XLSX export formula escaping, independent endpoint identity/byte check (`R02.5`/`R06.2` parity).
 - **Accessibility & viewport (`W09`, `E21`):** `1366×768` at `100%` and `125%` DPI scaling, keyboard-only navigation, focus restoration, live task status while queued.

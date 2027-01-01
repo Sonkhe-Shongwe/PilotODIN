@@ -1,6 +1,8 @@
 # PilotODIN | Migration handoff compatibility route
 
-**Active route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
+**Historical local-development route (15 December 2026):** [Direct local handoff](./PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md). Use the normal live development source and existing local tools. Standalone engineering recovery gate retired; actual product safety, acceptance and native-004 hold unchanged. Earlier routes below are historical where inconsistent.
 
 **Historical Resume Engine focus (14 December; parked):** [Fixed closure roadmap](./PILOTODIN_RESUME_ENGINE_CLOSURE_CURRENT.md) defines remaining dependencies, existing exit criteria and NEXT reporting. Recover actual state and issued operation from verified HEAD; no copied live status or new approval.
 

@@ -1,5 +1,7 @@
 # PilotODIN 1.0 | Current product-first implementation directive
 
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
 ## 15 December 2026 | Simplified product-first local development
 
 Owner direction: "yes lets simplify everything as much a possible to allwo code to do its intende job remove or revise things to really support the local structure". This adopts the immediately preceding recommendation to remove the standalone engineering Resume Engine as a prerequisite to ordinary product development. Four separately authorised integrated hosted attempts (49596248458, 49598248042, 49600163523, 49615845750) stopped before product compilation. Preserve all exact failures, consumed grants and unresolved historical settlement. Prior governing text and decisions remain retrievable at [the pre-reform checkpoint](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b852c49dda93e924efd1ccd1e38b44d28ef93ed8/docs/PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md).

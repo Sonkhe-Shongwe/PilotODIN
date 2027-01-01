@@ -1,5 +1,7 @@
 # PilotODIN 1.0 | Current continuation checkpoint
 
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
 **Historical navigation only.** *(30 December 2026 live status: **`P4 CLOSED FOR BOUNDED DEVELOPMENT`** — Amended Official P4 `19/19 = 100.0%` [`19/20 = 95.0%` pre-amendment at `7e73fa7f`; `R06.1` archived historical exception, NOT `PASS`], Source `17/17 = 100.0%`, Fixed Register `11/12 passed (91.7%)`, `1/12 excepted`, `Package 12` `4/4 PASS` in [P4_DEVELOPMENT_CLOSURE_2026-12-30.md](./P4_DEVELOPMENT_CLOSURE_2026-12-30.md); **`P5` NOT AUTHORIZED; installer frozen; Gate C unverified**.)* The complete original body, every historical decision, receipt, link and command is retained byte-for-byte at [immutable pre-consolidation snapshot](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/c3323cd69661aebebd6cceb8f6f3377b1b849548/docs/SESSION_HANDOFF_CURRENT.md) (blob 119259981bdb715a80c7d978a6e6a7a4bb6ee58f). This file preserves the original heading sequence for existing inbound links; retrieve the corresponding original section at that exact commit. Current task and authority: [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json), [v2 protocol](./continuation/PROTOCOL.md). No historical command is authority.
 
 ## Engineering progress and next checkpoints

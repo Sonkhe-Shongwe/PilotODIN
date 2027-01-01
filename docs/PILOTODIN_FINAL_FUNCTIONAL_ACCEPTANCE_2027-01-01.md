@@ -1,5 +1,7 @@
 # PilotODIN Final Functional Acceptance & Scope Freeze Record (1 January 2027)
 
+**Subsequent owner priority correction (1 January 2027):** This document records the Gate A baseline as originally executed. [Backend refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) is active before Gate B; two independently reproduced qualitative false accepts remain open. Earlier “ACTIVE”/“awaiting owner” wording refers to the earlier handoff, not current routing.
+
 Status: **PRE-P8 GATE A COMPLETE (`4/4` Practical Workflows PASS, `ai_verifier v4-strict-qualitative`, `12/12` Real Bundled `Qwen3-1.7B` Physical 8 GB Witness) — STOPPED AT OWNER-LED FRONTEND CRITIQUE BOUNDARY (PRE-P8 GATE B)**
 
 - **Baseline HEAD reconciled:** `5668ee00c791fece8d2b321f67fbfceebfa2d13c` (`feature/live-dev-workspace-20261023`, `0 0` with `origin`).

@@ -1,5 +1,7 @@
 # PilotODIN | Direct local development handoff
 
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
 15 December 2026. Follow the [owner-adopted simplified directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#15-december-2026--simplified-product-first-local-development). This replaces the migration/recovery campaign as the active route. [Full previous handoff, all four attempts, bindings and receipts](https://github.com/Sonkhe-Shongwe/PilotODIN/blob/b852c49dda93e924efd1ccd1e38b44d28ef93ed8/docs/PILOTODIN_P4_CODEX_LOCAL_HANDOFF_CURRENT.md) is immutable historical evidence. No automatic retry or fresh execution grant.
 
 ## 1. Start from the actual development source

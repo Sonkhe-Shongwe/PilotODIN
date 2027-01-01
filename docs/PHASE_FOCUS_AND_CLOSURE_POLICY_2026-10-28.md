@@ -1,5 +1,7 @@
 # PilotODIN 1.0 — one-primary-phase development and closure policy
 
+**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+
 **15 December 2026 product-first local scheduling amendment:** [Owner-adopted simplified directive](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#15-december-2026--simplified-product-first-local-development) retires the standalone engineering recovery prerequisite only. All formal product acceptance, phase order, physical 8 GB, practical protection, PFC-B/D, historical incident and existing execution boundaries remain unchanged. No pass, exception or new execution authority.
 
 **13 December engineering design navigation:** Owner requests recovery/resume capability and a full documentation audit. [Recovery-first design](./PILOTODIN_PRODUCT_FIRST_IMPLEMENTATION_DIRECTIVE_CURRENT.md#13-december-2026--recovery-first-execution-design-and-admission) records the design priority within P4. No new phase/acceptance predicate, changed operational permission or release decision is adopted by this audit; exact 12 December personal-use and practical data-protection amendments below remain normative.
