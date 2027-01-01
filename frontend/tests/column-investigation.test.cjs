@@ -47,8 +47,8 @@ test('Your data includes the dedicated full column investigator in place of shal
 });
 
 test('dictionary exposes physical dtype and explicitly provisional analytical role',()=>{
- assert.match(src,/STORED DTYPE/);
- assert.match(src,/ANALYTICAL ROLE/);
+ assert.match(src,/<th scope="col">Stored dtype<\/th>/);
+ assert.match(src,/<th scope="col">Analytical role<\/th>/);
  assert.match(src,/Stored dtype/);
  assert.match(src,/role_explanation/);
  assert.match(src,/Date-like and numeric-like strings remain text/);

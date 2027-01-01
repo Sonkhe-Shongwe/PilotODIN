@@ -31,6 +31,7 @@ const badge=(s:string)=>s==='automatic'?'Safe correction':s==='information'?'Inf
 export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:string;onChanged:()=>void;initialFocus?:QualityFocus|null}){
   const [quality,setQuality]=useState<Quality|null>(null);
   const findingsRef=useRef<HTMLDivElement|null>(null);
+  const exportRef=useRef<HTMLElement|null>(null);
   const selectedFindingRef=useRef<HTMLDivElement|null>(null);
   const consumedFocus=useRef<QualityFocus|null>(null);
   const [handoffNote,setHandoffNote]=useState('');
@@ -283,8 +284,20 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
   }
   // Preview columns and rows must never be rendered for another Quality version.
   const verifiedPreview=quality&&preview?.version===quality.version?preview:null;
+  if(!quality)return <section className="panel" aria-label="Quality snapshot">
+    {error
+      ? <div className="alert-error" role="alert"><AlertCircle size={16}/><span>{error}</span><button type="button" className="btn small" onClick={()=>{setError('');setRetryReads(count=>count+1)}}>Retry loading Quality</button></div>
+      : <p role="status">Loading findings for the current working version…</p>}
+  </section>;
   return <div className="quality-page">
-    <section className="quality-banner"><div><div className="eyebrow">EVIDENCE-BASED SMART AUTOPILOT</div><h2>Make your dataset trustworthy</h2><p>Inspect findings, preview proposed changes and approve only what makes sense. Your original upload stays untouched.</p></div><div className="quality-banner-cta"><span className="pill">WORKING VERSION {quality?.version??'—'}</span><button className="btn primary" disabled={busy||!quality||quality.summary.automatic_available===0} onClick={()=>quality&&void mutate('autopilot',{expected_version:quality.version},'Safe corrections completed')}><Sparkles size={16}/> Review {quality?.summary.automatic_available??0} safe fixes</button></div></section>
+    <section className="quality-banner">
+      <div><h2>Review the working dataset</h2><p>Inspect findings and preview exact changes before approval.</p></div>
+      <div className="quality-banner-cta">
+        <span className="pill">WORKING VERSION {quality?.version??'—'}</span>
+        <button type="button" className="btn" onClick={()=>{exportRef.current?.focus({preventScroll:true});exportRef.current?.scrollIntoView({block:'start'});}}><Download size={16}/> Export options</button>
+        <button className="btn primary" disabled={busy||!quality||quality.summary.automatic_available===0} onClick={()=>quality&&void mutate('autopilot',{expected_version:quality.version},'Safe corrections completed')}><Sparkles size={16}/> Review {quality?.summary.automatic_available??0} safe fixes</button>
+      </div>
+    </section>
     {error&&<div className="alert-error" role="alert"><AlertCircle size={16}/><span>{error}</span><button type="button" className="btn small" onClick={()=>{setError('');setRetryReads(count=>count+1)}}>Retry loading Quality</button></div>}
     {notice&&<div className="quality-notice"><CheckCircle2 size={16}/>{notice}</div>}
     {handoffNote&&<div className="quality-notice" role="status"><ClipboardCheck size={16}/>{handoffNote}</div>}
@@ -304,31 +317,6 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
       <div><small>SAFE FIXES AVAILABLE</small><strong>{quality?.summary.automatic_available??'—'}</strong></div>
       <div><small>ACTIVE CORRECTIONS</small><strong>{quality?.summary.applied_actions??'—'}</strong></div>
     </div>
-    <section className="panel" style={{padding:16,marginBottom:14}} aria-label="Export cleaned data">
-      <div className="panel-title"><Download size={18}/><h2>Export cleaned dataset</h2><span className="pill muted">Original preserved</span></div>
-      <p className="muted-caption">Download an approved current or historical version. Optional text filtering affects the export only; it never changes your project.</p>
-      <div className="quality-toolbar" style={{display:'flex',flexWrap:'wrap',gap:10,alignItems:'center'}}>
-        <label>Version <select disabled={exporting} value={exportVersion} onChange={e=>setExportVersion(Number(e.target.value))}>
-          {history?.versions.map(v=><option key={v.version} value={v.version}>v{v.version} · {v.event}</option>)}
-        </select></label>
-        <label>Format <select disabled={exporting} value={exportFormat} onChange={e=>setExportFormat(e.target.value as 'csv'|'xlsx')}>
-          <option value="csv">CSV</option><option value="xlsx">Excel XLSX</option>
-        </select></label>
-        <label>Optional text filter <select disabled={exporting} value={exportFilterColumn} onChange={e=>setExportFilterColumn(e.target.value)}>
-          <option value="">All rows</option>{Object.keys(verifiedPreview?.rows[0]?.working??{}).map(c=><option key={c} value={c}>{c}</option>)}
-        </select></label>
-        {exportFilterColumn&&<input disabled={exporting} aria-label="Filter contains" placeholder="Contains…" value={exportFilterValue} onChange={e=>setExportFilterValue(e.target.value)} />}
-        <button className="btn primary" disabled={!quality||exporting||busy} onClick={()=>void exportCleanedData()}><FileSpreadsheet size={15}/>{exporting?'Exporting…':'Export dataset'}</button>
-      </div>
-      <details style={{marginTop:8}}><summary>Choose specific columns (optional)</summary>
-        <p className="muted-caption">If none are selected, every column will be exported.</p>
-        <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:8}}>
-          {Object.keys(verifiedPreview?.rows[0]?.working??{}).map(column=><label key={column} style={{display:'flex',gap:5,alignItems:'center'}}>
-            <input type="checkbox" disabled={exporting} checked={exportColumns.includes(column)} onChange={e=>setExportColumns(cols=>e.target.checked?[...cols,column]:cols.filter(c=>c!==column))}/>{column}
-          </label>)}
-        </div>
-      </details>
-    </section>
     {pendingApproval&&createPortal(<div className="quality-approval-backdrop" role="presentation">
       <section className="panel quality-approval-dialog" ref={approvalDialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Review exact dataset change">
         <div className="panel-title"><ShieldCheck size={18}/><h2>Review before applying</h2>
@@ -353,12 +341,13 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
     </div>,document.body)}
     <div className="quality-split">
       <div className="panel quality-table-panel" ref={inspectorRef}>
-        <div className="panel-title"><ClipboardCheck size={18}/><h2>Dataset inspector</h2><span className="pill muted">{verifiedPreview?.total_matching_rows??0} rows</span></div>
+        <div className="panel-title"><ClipboardCheck size={18}/><h2>Dataset inspector</h2>{verifiedPreview&&<span className="pill muted">{verifiedPreview.total_matching_rows} rows</span>}</div>
         <div className="quality-toolbar"><div className="workspace-tabs" style={{margin:0}}>{(['original','working','proposed'] as const).map(t=><button className={'workspace-tab '+(view===t?'selected':'')} onClick={()=>setView(t)} key={t}>{t==='original'?'Original':t==='working'?'Current':'Proposed'}</button>)}</div><button className="btn small" onClick={()=>{setError('');setOffset(0);setRetryReads(count=>count+1)}}><RefreshCw size={14}/> Refresh</button></div>
         <p className="muted-caption">{issue?`Showing records related to: ${issue.title}`:'Showing a paginated sample of the working dataset.'} Changed cells are highlighted.</p>
         <div className="table-scroll quality-table"><table><thead><tr><th>ROW</th>{Object.keys(verifiedPreview?.rows[0]?.working??{}).map(c=><th key={c}>{c}</th>)}</tr></thead><tbody>{verifiedPreview?.rows.map(r=>{const data=view==='original'?r.original:view==='proposed'?(r.proposed??r.working):r.working;return <tr key={r.row_number}><td className="cell-strong">{r.row_number}</td>{Object.keys(r.working).map(c=><td key={c} className={val(data[c])!==val(r.original[c])?'changed-cell':''} title={val(data[c])}>{val(data[c]).slice(0,45)}</td>)}</tr>})}</tbody></table></div>
-        {!verifiedPreview?.rows.length&&<p className="body-muted">No matching records on this page.</p>}
-        <div className="quality-pagination"><button className="btn small" disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-12))}><ArrowLeft size={14}/> Previous</button><span>{verifiedPreview?.total_matching_rows?`${offset+1}–${Math.min(offset+12,verifiedPreview.total_matching_rows)} of ${verifiedPreview.total_matching_rows}`:'No rows'}</span><button className="btn small" disabled={!verifiedPreview||offset+12>=verifiedPreview.total_matching_rows} onClick={()=>setOffset(offset+12)}>Next <ArrowRight size={14}/></button></div>
+        {!verifiedPreview&&!error&&<p className="body-muted" role="status">Loading matching records…</p>}
+        {verifiedPreview?.rows.length===0&&<p className="body-muted">No matching records on this page.</p>}
+        <div className="quality-pagination"><button className="btn small" disabled={offset===0} onClick={()=>setOffset(Math.max(0,offset-12))}><ArrowLeft size={14}/> Previous</button><span>{verifiedPreview&&(verifiedPreview.total_matching_rows?`${offset+1}–${Math.min(offset+12,verifiedPreview.total_matching_rows)} of ${verifiedPreview.total_matching_rows}`:'No rows')}</span><button className="btn small" disabled={!verifiedPreview||offset+12>=verifiedPreview.total_matching_rows} onClick={()=>setOffset(offset+12)}>Next <ArrowRight size={14}/></button></div>
       </div>
       <div ref={findingsRef} tabIndex={-1} className="panel quality-findings-panel">
         <div className="panel-title"><Sparkles size={18}/><h2>Intelligent findings</h2><span className="pill muted">LOCAL RULES</span></div>
@@ -403,6 +392,31 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
         {busy&&<div className="quality-loading"><LoaderCircle size={15} className="spin"/> Processing validated change…</div>}
       </div>
     </div>
+    <section className="panel" ref={exportRef} tabIndex={-1} aria-label="Export cleaned data">
+      <div className="panel-title"><Download size={18}/><h2>Export cleaned dataset</h2><span className="pill muted">Original preserved</span></div>
+      <p className="muted-caption">Download an approved current or historical version. Optional text filtering affects the export only; it never changes your project.</p>
+      <div className="quality-toolbar" style={{display:'flex',flexWrap:'wrap',gap:10,alignItems:'center'}}>
+        <label>Version <select disabled={exporting} value={exportVersion} onChange={e=>setExportVersion(Number(e.target.value))}>
+          {history?.versions.map(v=><option key={v.version} value={v.version}>v{v.version} · {v.event}</option>)}
+        </select></label>
+        <label>Format <select disabled={exporting} value={exportFormat} onChange={e=>setExportFormat(e.target.value as 'csv'|'xlsx')}>
+          <option value="csv">CSV</option><option value="xlsx">Excel XLSX</option>
+        </select></label>
+        <label>Optional text filter <select disabled={exporting} value={exportFilterColumn} onChange={e=>setExportFilterColumn(e.target.value)}>
+          <option value="">All rows</option>{Object.keys(verifiedPreview?.rows[0]?.working??{}).map(c=><option key={c} value={c}>{c}</option>)}
+        </select></label>
+        {exportFilterColumn&&<input disabled={exporting} aria-label="Filter contains" placeholder="Contains…" value={exportFilterValue} onChange={e=>setExportFilterValue(e.target.value)} />}
+        <button className="btn primary" disabled={!quality||exporting||busy} onClick={()=>void exportCleanedData()}><FileSpreadsheet size={15}/>{exporting?'Exporting…':'Export dataset'}</button>
+      </div>
+      <details style={{marginTop:8}}><summary>Choose specific columns (optional)</summary>
+        <p className="muted-caption">If none are selected, every column will be exported.</p>
+        <div style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:8}}>
+          {Object.keys(verifiedPreview?.rows[0]?.working??{}).map(column=><label key={column} style={{display:'flex',gap:5,alignItems:'center'}}>
+            <input type="checkbox" disabled={exporting} checked={exportColumns.includes(column)} onChange={e=>setExportColumns(cols=>e.target.checked?[...cols,column]:cols.filter(c=>c!==column))}/>{column}
+          </label>)}
+        </div>
+      </details>
+    </section>
     <p className="muted-caption"><ShieldCheck size={13} style={{verticalAlign:'middle'}}/> Cleaning only changes a versioned working copy. Training on a new version requires a new experiment.</p>
   </div>;
 }

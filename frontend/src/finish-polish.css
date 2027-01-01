@@ -129,6 +129,24 @@ html, body { background: var(--po-bg); color: var(--po-ink); font-family: var(--
 .po-workspace-heading .head-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .po-workspace-heading .head-label svg { flex: none; }
 
+.po-unified-shell .po-col-toolbar { gap: 8px; margin-block: 8px 12px; }
+.po-unified-shell .po-col-toolbar :is(input,select) { height: 32px; padding-block: 4px; }
+.po-col-table-scroll :is(th,td):nth-child(n+4) { text-align: end; }
+.po-col-table-scroll .po-col-field, .po-chart-field { min-height: 26px; }
+.po-chart-field { color: var(--po-accent); background: transparent; border: 0; padding-inline: 4px; font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.po-chart-field:hover { text-decoration: underline; }
+.po-unified-shell .quality-page .quality-banner-cta { flex-flow: row wrap; align-items: center; }
+.po-unified-shell .quality-page .quality-banner { align-items: center; flex-wrap: wrap; }
+.po-unified-shell :is(.quality-page,.explore-page) .quality-stats { gap: 8px; }
+.po-unified-shell :is(.quality-page,.explore-page) .quality-stats > div { padding: 8px 11px; background: var(--po-surface); box-shadow: none; }
+.po-unified-shell :is(.quality-page,.explore-page) .quality-stats strong { font-size: 20px; margin-top: 2px; }
+.po-unified-shell .ud-heading { align-items: center; flex-wrap: wrap; padding-block: 0; margin-bottom: 14px; }
+.po-unified-shell .ud-heading-actions { flex-wrap: wrap; }
+.po-unified-shell .ud-question-card { padding: 16px; }
+.po-unified-shell .ud-question-card h2 { margin-top: 0; }
+.po-unified-shell .po-correlation-cell { border-color: var(--po-border); }
+.po-unified-shell .po-correlation-cell:disabled { opacity: 1; }
+
 @media (max-width: 700px) {
   .po-unified-shell .po-shell-title { padding-inline: 8px; gap: 5px; }
   .po-unified-shell .po-shell-title :is(.po-new-project-action,.po-manage-project-action,.po-tasks-action) { padding-inline: 6px; }

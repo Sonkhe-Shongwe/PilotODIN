@@ -81,8 +81,6 @@ export function ColumnInvestigation({projectId,versionToken,onUnsavedChange}:{
     <span><strong>{pretty(dictionary.rows)}</strong> records</span>
     {Object.entries(dictionary.role_counts).map(([role,count])=><span key={role}><strong>{count}</strong> {role}</span>)}
    </div>
-   <SemanticOverview key={projectId+'-'+dictionary.version} projectId={projectId} version={dictionary.version}
-    columns={dictionary.columns.map(item=>item.name)} onUnsavedChange={onUnsavedChange}/>
    <div className="po-col-toolbar">
     <label className="po-col-search"><Search size={15}/><input aria-label="Search columns by name or type" placeholder="Find a field or dtype…" value={search} onChange={e=>setSearch(e.target.value)}/></label>
     <label>Analytical role<select aria-label="Filter columns by analytical role" value={roleFilter} onChange={e=>setRoleFilter(e.target.value)}><option value="all">All roles</option>{Object.keys(dictionary.role_counts).map(role=><option key={role} value={role}>{role}</option>)}</select></label>
@@ -90,8 +88,8 @@ export function ColumnInvestigation({projectId,versionToken,onUnsavedChange}:{
    </div>
    <div className="po-col-layout">
     <div className="po-col-list">
-     <div className="po-col-table-scroll">
-      <table><thead><tr><th>FIELD</th><th>STORED DTYPE</th><th>ANALYTICAL ROLE</th><th>MISSING</th><th>DISTINCT</th></tr></thead>
+     <div className="po-col-table-scroll" role="region" aria-label="Field list" tabIndex={0}>
+      <table><thead><tr><th scope="col">Field</th><th scope="col">Stored dtype</th><th scope="col">Analytical role</th><th scope="col">Missing</th><th scope="col">Distinct</th></tr></thead>
        <tbody>{columns.map(col=><tr key={col.name} className={selected===col.name?'po-col-selected':''}>
         <td><button type="button" className="po-col-field" aria-pressed={selected===col.name} onClick={()=>setSelected(col.name)}>{col.name}{col.warnings.length>0&&<AlertTriangle size={13} aria-label="Review field warnings"/>}</button></td>
         <td><code>{col.dtype}</code></td><td><span className="po-col-role">{col.role}</span></td>
@@ -125,6 +123,8 @@ export function ColumnInvestigation({projectId,versionToken,onUnsavedChange}:{
      {!selected&&!detailLoading&&<p className="body-muted">Select a field from the dictionary to inspect its values.</p>}
     </div>
    </div>
+   <SemanticOverview key={projectId+'-'+dictionary.version} projectId={projectId} version={dictionary.version}
+    columns={dictionary.columns.map(item=>item.name)} onUnsavedChange={onUnsavedChange}/>
    <p className="muted-caption">{dictionary.note} Date-like and numeric-like strings remain text until explicitly corrected or converted in a reviewed workflow.</p>
   </>}
  </section>;

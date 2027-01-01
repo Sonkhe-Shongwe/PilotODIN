@@ -9,3 +9,10 @@ test('Manually excluded fields remain excluded when high-risk suggestions are ap
  assert.match(app,/setExcluded\(current=>\[\.\.\.new Set\(\[\.\.\.current,\.\.\.additions\]\)\]\)/);
 });
 test('Verified ties and numeric chart axis',()=>{const s=read('InvestigationCanvas.tsx');assert.match(s,/tiedLeaders\.length>1/);assert.match(s,/Equal medians do not establish equal distributions/);assert.match(s,/on a numeric axis/);assert.doesNotMatch(s,/<span>100%<\/span><span>75%<\/span>/)});
+test('automatic Investigation restore preserves an explicitly opened draft',()=>{
+ const source=read('InvestigationCanvas.tsx');
+ assert.match(source,/const restoreRevision=selectionRevision\.current/);
+ assert.match(source,/if\(current&&selectionRevision\.current===restoreRevision\)setInvestigation\(loaded\)/);
+ assert.match(source,/function startNewInvestigation\(\)\{\s*selectionRevision\.current\+=1;\s*setInvestigation\(null\)/);
+ assert.match(source,/onClick=\{startNewInvestigation\}/);
+});

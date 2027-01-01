@@ -27,7 +27,7 @@ test('Filters are bounded, reset on dataset changes, and do not alter project da
 test('UI distinguishes filtered metrics from full-data suggestions and empty charts',()=>{
  assert.match(explore,/FILTERED RECORDS/);
  assert.match(explore,/No rows match these filters|chartMessage/);
- assert.match(explore,/Recommendations and proactive insights below describe the full working dataset/);
+ assert.match(explore,/Recommendations and proactive insights describe the full working dataset/);
  assert.match(explore,/setPlot\(null\);setCorrelation\(null\);setFilteredOverview\(null\)/);
 });
 

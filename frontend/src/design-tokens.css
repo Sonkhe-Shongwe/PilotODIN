@@ -36,6 +36,7 @@
   --po-on-action: #fff;
   --po-chart-series: #765cda;
   --po-chart-secondary: #087f78;
+  --po-chart-negative: #a54259;
   --po-overlay: #070b18a0;
   --po-shadow: 0 8px 26px #202b421c;
   --po-primary: var(--po-accent);
@@ -67,5 +68,6 @@
   --po-action: #6246c9;
   --po-chart-series: #a591ff;
   --po-chart-secondary: #4ac1b7;
+  --po-chart-negative: #dc7b99;
   --po-shadow: 0 8px 26px #05071180;
 }
