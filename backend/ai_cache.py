@@ -17,7 +17,7 @@ except ImportError:
     import storage
 
 VERIFIER_VERSION = ai_verifier.VERIFIER_VERSION
-PROMPT_VERSION = "p7.5-v5"
+PROMPT_VERSION = "p7.5-v5.1"
 MAX_ENTRIES_PER_PROJECT = 128
 MAX_PAYLOAD_BYTES = 65_536
 

@@ -120,9 +120,9 @@ def _model_evidence_f1_only(*, beats: bool = False) -> dict[str, Any]:
 
 
 def test_verifier_version_is_v5_typed_facts_fail_closed():
-    assert ai_verifier.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
-    assert ai_cache.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
-    assert ai_cache.PROMPT_VERSION == "p7.5-v5"
+    assert ai_verifier.VERIFIER_VERSION == "v5.1-typed-facts-fail-closed"
+    assert ai_cache.VERIFIER_VERSION == "v5.1-typed-facts-fail-closed"
+    assert ai_cache.PROMPT_VERSION == "p7.5-v5.1"
 
 
 def test_bidirectional_missingness_duplicate_and_clean_contradictions():

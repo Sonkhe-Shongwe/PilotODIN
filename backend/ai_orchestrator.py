@@ -909,7 +909,11 @@ def run_insight(
             if verification_info.get("grounding_status") == "verified_facts"
             else "advisory_interpretation"
         )
-        resp_fact_basis = "llm_evidence_checked"
+        resp_fact_basis = (
+            "llm_evidence_checked"
+            if resp_grounding_status == "evidence_checked_llm"
+            else "llm_advisory"
+        )
     else:
         resp_grounding_status = "deterministic_verified"
         resp_fact_basis = "deterministic_engine"
@@ -1111,7 +1115,7 @@ def narrate_master_report(
             "tier": 1,
             "verified": True,
             "grounding_status": "evidence_checked_llm" if vr.grounding_status == "verified_facts" else "advisory_interpretation",
-            "fact_basis": "llm_evidence_checked",
+            "fact_basis": "llm_evidence_checked" if vr.grounding_status == "verified_facts" else "llm_advisory",
             "typed_facts": [f.as_dict() for f in ai_verifier.extract_typed_facts(verify_evidence)[:24]],
             "cache_hit": False,
             "verification_rejected_llm": False,
@@ -1359,7 +1363,11 @@ def explain_master_gate(
                                     if vr.grounding_status == "verified_facts"
                                     else "advisory_interpretation"
                                 )
-                                gate_fact_basis = "llm_evidence_checked"
+                                gate_fact_basis = (
+                                    "llm_evidence_checked"
+                                    if vr.grounding_status == "verified_facts"
+                                    else "llm_advisory"
+                                )
                                 fallback_reason = None
                             else:
                                 rejected = True

@@ -1,12 +1,13 @@
 # PilotODIN | Documentation index
 
-**Current navigation (1 January 2027):** [Backend reliability refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) takes priority; Gate B frontend follows backend acceptance. P0–P7 bounded closure and all P8/release holds remain unchanged. Older routes and counts below are historical where inconsistent.
+**Current navigation (1 January 2027):** **[BR1–BR5 backend reliability refinement APPROVED & CLOSED (`v5.1-typed-facts-fail-closed` / `p7.5-v5.1`, backend functional scope FROZEN)](PILOTODIN_PRE_P8_BACKEND_ACCEPTANCE_2027-01-01.md)** ([closed refinement record](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md)). **Pre-P8 Gate B (owner-led frontend & usability refinement) is ACTIVE for continuation in Codex.** P0–P7 bounded closure, preserved exceptions (`61` Python, `3` historical `e2e/*.test.mjs`, `R06.1` `EXCEPTION`), and all P8 (`0/10` NOT AUTHORIZED) / installer / `Gate C` / `native-004` holds remain unchanged. Older routes and counts below are historical where inconsistent.
 
 ## Current documents
 
 | Need | Authoritative entry |
 | --- | --- |
-| Active development | [Backend refinement](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) |
+| Active stage (Gate B & Codex handoff) | [BR1–BR5 acceptance, scope freeze & Gate B handoff](PILOTODIN_PRE_P8_BACKEND_ACCEPTANCE_2027-01-01.md) |
+| Closed backend refinement record | [Backend refinement (BR1–BR5 closed)](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) |
 | Startup and state | [AGENTS](../AGENTS.md), [live state](../CONTINUATION_STATE.json) |
 | Actual baseline | [Gate A acceptance](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md), [current status](PROJECT_STATUS_CURRENT.md) |
 | Release boundary | [P8 plan](PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md) |

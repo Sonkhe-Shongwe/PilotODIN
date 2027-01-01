@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-VERIFIER_VERSION = "v5-typed-facts-fail-closed"
+VERIFIER_VERSION = "v5.1-typed-facts-fail-closed"
 
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9_])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
@@ -1914,12 +1914,7 @@ def verify_response(
             unsupported_assertions=unsupported_assertions,
         )
 
-    lower_norm = normalized.lower()
-    mentions_col = any(
-        re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", lower_norm)
-        for col in col_names
-    )
-    has_fact_match = (checked > 0) or (checked_bindings > 0) or mentions_col
+    has_fact_match = (checked > 0) or (checked_bindings > 0)
     return VerificationResult(
         verified=True,
         checked_numbers=checked,
@@ -1930,7 +1925,7 @@ def verify_response(
         mismatched_bindings=[],
         contradictions=[],
         grounding_status="verified_facts" if has_fact_match else "advisory_only",
-        grounding_scope="bounded_evidence_fact_check",
-        typed_facts_matched=max(checked, checked_bindings, 1 if mentions_col else 0),
+        grounding_scope="typed_facts" if has_fact_match else "advisory",
+        typed_facts_matched=max(checked, checked_bindings) if has_fact_match else 0,
         unsupported_assertions=[],
     )

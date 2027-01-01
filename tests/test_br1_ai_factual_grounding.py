@@ -14,6 +14,7 @@ typed-fact extraction/rendering, cache invalidation, and live orchestrator paths
 from __future__ import annotations
 
 from pathlib import Path
+import time
 from typing import Any
 
 import pytest
@@ -58,7 +59,7 @@ SAMPLE_CSV = (
 
 def test_br1_exact_reproduced_probes_and_positive_controls():
     ev = _br1_evidence()
-    assert ai_verifier.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
+    assert ai_verifier.VERIFIER_VERSION == "v5.1-typed-facts-fail-closed"
 
     r_usd = ai_verifier.verify_response("Revenue is measured in USD.", ev)
     assert not r_usd.verified and r_usd.grounding_status == "rejected", r_usd
@@ -212,7 +213,7 @@ def test_br1_live_orchestrator_grounding_labels_and_fail_closed(tmp_path: Path, 
         )
         assert adv["source"] == "local_llm"
         assert adv["grounding_status"] == "advisory_interpretation"
-        assert adv["fact_basis"] == "llm_evidence_checked"
+        assert adv["fact_basis"] == "llm_advisory"
         assert adv["typed_facts"]
 
         # 4. Grounded LLM factual response -> evidence_checked_llm
@@ -249,4 +250,142 @@ def test_br1_live_orchestrator_grounding_labels_and_fail_closed(tmp_path: Path, 
         assert nr_bad["source"] == "local_computed_rules"
         assert nr_bad["verification_rejected_llm"] is True
         assert nr_bad["grounding_status"] == "deterministic_verified"
+        assert heavy_lane.status()["busy"] is False
+
+
+def test_br1_column_mention_advisory_not_classified_as_verified_facts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Merely mentioning an existing column name must NOT classify advisory text as verified_facts."""
+    ev = _br1_evidence()
+
+    advisory_with_cols = (
+        "Consider reviewing Revenue with stakeholders before making decisions.",
+        "Review Score and Revenue carefully before acting.",
+        'Check "Score" with a domain expert before deciding.',
+    )
+    for text in advisory_with_cols:
+        vr = ai_verifier.verify_response(text, ev)
+        assert vr.verified is True, (text, vr)
+        assert vr.grounding_status == "advisory_only", (text, vr)
+        assert vr.grounding_scope == "advisory", (text, vr)
+        assert vr.typed_facts_matched == 0, (text, vr)
+
+    # Positive factual controls mentioning columns WITH verified numbers/bindings stay verified_facts.
+    factual_pos_1 = ai_verifier.verify_response("Mean Revenue is 190.", ev)
+    assert factual_pos_1.verified and factual_pos_1.grounding_status == "verified_facts"
+    assert factual_pos_1.grounding_scope == "typed_facts" and factual_pos_1.typed_facts_matched >= 1
+
+    factual_pos_2 = ai_verifier.verify_response("The dataset has 16 rows and 4 columns.", ev)
+    assert factual_pos_2.verified and factual_pos_2.grounding_status == "verified_facts"
+    assert factual_pos_2.typed_facts_matched >= 1
+
+    factual_pos_3 = ai_verifier.verify_response(
+        "Policy A1 paused at dataset v0 awaiting review before changing any rows.",
+        ev,
+        allowed_numbers={0.0},
+    )
+    assert factual_pos_3.verified and factual_pos_3.grounding_status == "verified_facts"
+    assert factual_pos_3.typed_facts_matched >= 1
+
+    # End-to-end through run_insight, narrate_master_report, explain_master_gate & cache invalidation.
+    home = tmp_path / "br1-v51"
+    (home / "datasets").mkdir(parents=True)
+    (home / "models").mkdir()
+    monkeypatch.setattr(storage, "HOME", home)
+    monkeypatch.setattr(storage, "DB_PATH", home / "pilotodin.sqlite3")
+    isolate_ai_store(monkeypatch, ai_provider, tmp_path)
+    storage.init()
+    quality._init_tables()
+    master_workflows.init()
+    ai_orchestrator.init()
+    heavy_lane.reset_for_tests()
+    ai_orchestrator.reset_for_tests()
+    monkeypatch.setattr(resource_policy, "admit_new_work", lambda *_a, **_k: {"decision": "allow", "mode": "adaptive"})
+    monkeypatch.setattr(resource_policy, "admit_loaded_inference_with_settle", lambda *_a, **_k: {"decision": "allow", "mode": "adaptive"})
+    monkeypatch.setattr(ai_provider, "offline_inference_enabled", lambda: True)
+
+    advisory_line = "Consider reviewing Revenue with stakeholders before taking action."
+
+    with fixture_client(main.app) as client:
+        r = client.post("/api/projects", files={"file": ("br1_v51.csv", SAMPLE_CSV.encode("utf-8"), "text/csv")})
+        assert r.status_code == 201, r.text
+        pid = r.json()["id"]
+        working = quality.current_data_with_findings(pid)
+
+        # Stale v5 / p7.5-v5 cache entry must miss cleanly under v5.1 / p7.5-v5.1.
+        ai_cache.put(
+            project_id=pid,
+            dataset_version=0,
+            context_sha256="stale-v5-ctx",
+            task="overview",
+            model_id="local:ollama:qwen3:1.7b",
+            payload={"answer": advisory_line, "source": "local_llm", "grounding_status": "evidence_checked_llm"},
+            source="local_llm",
+            verified=True,
+            prompt_version="p7.5-v5",
+            verifier_version="v5-typed-facts-fail-closed",
+        )
+        assert (
+            ai_cache.get(
+                project_id=pid,
+                dataset_version=0,
+                context_sha256="stale-v5-ctx",
+                task="overview",
+                model_id="local:ollama:qwen3:1.7b",
+            )
+            is None
+        )
+
+        # run_insight()
+        monkeypatch.setattr(ai_provider, "respond", lambda *_a, **_k: {
+            "answer": advisory_line,
+            "source": "local_llm", "provider": "ollama", "model": "qwen3:1.7b",
+            "fallback": False, "reason": None, "attempts": [],
+            "intelligence_mode": "hybrid", "local_status": "ready",
+        })
+        ri = ai_orchestrator.run_insight(
+            project_id=pid,
+            task="overview",
+            question="What should I review?",
+            working_data=working,
+            selected_provider="ollama",
+        )
+        assert ri["source"] == "local_llm"
+        assert ri["grounding_status"] == "advisory_interpretation"
+        assert ri["fact_basis"] == "llm_advisory"
+        assert ri["verification"]["grounding_status"] == "advisory_only"
+        assert ri["verification"]["typed_facts_matched"] == 0
+
+        # narrate_master_report()
+        monkeypatch.setattr(ai_orchestrator, "_generate_local_narration", lambda *_a: advisory_line)
+        nr = ai_orchestrator.narrate_master_report(
+            project_id=pid,
+            mode="master_analyst",
+            dataset_version=0,
+            evidence_bundle={"columns": [{"name": "Revenue", "kind": "numeric", "mean": 190.0}]},
+            deterministic_narrative="Working dataset v0 summary.",
+        )
+        assert nr["source"] == "local_llm"
+        assert nr["grounding_status"] == "advisory_interpretation"
+        assert nr["fact_basis"] == "llm_advisory"
+
+        # explain_master_gate()
+        start = client.post(
+            f"/api/projects/{pid}/master/start",
+            json={"mode": "master_analyst", "objective": "BR1 v5.1 advisory check", "policy": {"cleaning": "ask"}},
+        )
+        assert start.status_code == 202, start.text
+        run_id = start.json()["id"]
+        deadline = time.monotonic() + 10.0
+        while time.monotonic() < deadline:
+            cur = master_workflows.get_run(run_id)
+            if cur and cur["status"] in ("waiting_for_approval", "completed", "failed"):
+                break
+            time.sleep(0.05)
+        cur = master_workflows.get_run(run_id)
+        assert cur is not None and cur["status"] == "waiting_for_approval", cur
+
+        ge = ai_orchestrator.explain_master_gate(run_id)
+        assert ge["source"] == "local_llm"
+        assert ge["grounding_status"] == "advisory_interpretation"
+        assert ge["fact_basis"] == "llm_advisory"
         assert heavy_lane.status()["busy"] is False

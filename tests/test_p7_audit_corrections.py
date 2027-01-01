@@ -345,9 +345,21 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         prompt_version="p7.5-v4",
         verifier_version="v4-strict-qualitative",
     )
+    ai_cache.put(
+        project_id=pid,
+        dataset_version=0,
+        context_sha256="abc123",
+        task="overview",
+        model_id="local:ollama:qwen3:1.7b",
+        payload={"answer": "Prior v5 cached text", "source": "local_llm"},
+        source="local_llm",
+        verified=True,
+        prompt_version="p7.5-v5",
+        verifier_version="v5-typed-facts-fail-closed",
+    )
 
-    assert ai_cache.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
-    assert ai_cache.PROMPT_VERSION == "p7.5-v5"
+    assert ai_cache.VERIFIER_VERSION == "v5.1-typed-facts-fail-closed"
+    assert ai_cache.PROMPT_VERSION == "p7.5-v5.1"
     # Current verifier version MUST miss all stale entries.
     assert (
         ai_cache.get(
