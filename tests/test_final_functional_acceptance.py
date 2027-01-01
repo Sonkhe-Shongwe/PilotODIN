@@ -119,10 +119,10 @@ def _model_evidence_f1_only(*, beats: bool = False) -> dict[str, Any]:
     }
 
 
-def test_verifier_version_is_v4_strict_qualitative():
-    assert ai_verifier.VERIFIER_VERSION == "v4-strict-qualitative"
-    assert ai_cache.VERIFIER_VERSION == "v4-strict-qualitative"
-    assert ai_cache.PROMPT_VERSION == "p7.5-v4"
+def test_verifier_version_is_v5_typed_facts_fail_closed():
+    assert ai_verifier.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
+    assert ai_cache.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
+    assert ai_cache.PROMPT_VERSION == "p7.5-v5"
 
 
 def test_bidirectional_missingness_duplicate_and_clean_contradictions():
@@ -335,8 +335,8 @@ def test_deployment_significance_model_quality_attribution_and_holdout_overclaim
     assert ai_verifier.verify_response(qwen_narration, ev_no_model).verified
 
 
-def test_v4_cache_invalidates_v3_entry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    home = tmp_path / "v4-cache"
+def test_v5_cache_invalidates_v3_and_v4_entries(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    home = tmp_path / "v5-cache"
     (home / "datasets").mkdir(parents=True)
     (home / "models").mkdir()
     monkeypatch.setattr(storage, "HOME", home)
@@ -351,7 +351,7 @@ def test_v4_cache_invalidates_v3_entry(tmp_path: Path, monkeypatch: pytest.Monke
     with fixture_client(main.app) as client:
         r = client.post(
             "/api/projects",
-            files={"file": ("cache_v4.csv", SAMPLE_CSV.encode("utf-8"), "text/csv")},
+            files={"file": ("cache_v5.csv", SAMPLE_CSV.encode("utf-8"), "text/csv")},
         )
         assert r.status_code == 201
         pid = r.json()["id"]
@@ -367,6 +367,18 @@ def test_v4_cache_invalidates_v3_entry(tmp_path: Path, monkeypatch: pytest.Monke
         verified=True,
         prompt_version="p7.5-v3",
         verifier_version="v3-strict-bindings",
+    )
+    ai_cache.put(
+        project_id=pid,
+        dataset_version=0,
+        context_sha256="deadbeef",
+        task="overview",
+        model_id="local:ollama:qwen3:1.7b",
+        payload={"answer": "Stale v4 cached claim", "source": "local_llm"},
+        source="local_llm",
+        verified=True,
+        prompt_version="p7.5-v4",
+        verifier_version="v4-strict-qualitative",
     )
     assert (
         ai_cache.get(

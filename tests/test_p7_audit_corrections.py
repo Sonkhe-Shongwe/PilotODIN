@@ -333,9 +333,21 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         prompt_version="p7.5-v3",
         verifier_version="v3-strict-bindings",
     )
+    ai_cache.put(
+        project_id=pid,
+        dataset_version=0,
+        context_sha256="abc123",
+        task="overview",
+        model_id="local:ollama:qwen3:1.7b",
+        payload={"answer": "Prior v4 cached text", "source": "local_llm"},
+        source="local_llm",
+        verified=True,
+        prompt_version="p7.5-v4",
+        verifier_version="v4-strict-qualitative",
+    )
 
-    assert ai_cache.VERIFIER_VERSION == "v4-strict-qualitative"
-    assert ai_cache.PROMPT_VERSION == "p7.5-v4"
+    assert ai_cache.VERIFIER_VERSION == "v5-typed-facts-fail-closed"
+    assert ai_cache.PROMPT_VERSION == "p7.5-v5"
     # Current verifier version MUST miss all stale entries.
     assert (
         ai_cache.get(
@@ -354,7 +366,7 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         context_sha256="abc123",
         task="overview",
         model_id="local:ollama:qwen3:1.7b",
-        payload={"answer": "Fresh v4 verified text", "source": "local_llm"},
+        payload={"answer": "Fresh v5 verified text", "source": "local_llm"},
         source="local_llm",
         verified=True,
     )
@@ -365,7 +377,7 @@ def test_cache_invalidates_previous_verifier_versions(isolated_env):
         task="overview",
         model_id="local:ollama:qwen3:1.7b",
     )
-    assert hit is not None and hit["answer"] == "Fresh v4 verified text"
+    assert hit is not None and hit["answer"] == "Fresh v5 verified text"
 
 
 # ---------------------------------------------------------------------------

@@ -58,16 +58,18 @@ def category_labels(series:pd.Series)->pd.Series:
     observations a distinct display label in that situation. All chart and
     chart-to-record group operations must call this same helper.
     """
-    observed=series.dropna().astype(str)
-    missing='(Missing)'
-    if (observed=='(Missing)').any():
-        missing='(Missing values)'
-        while (observed==missing).any():
-            missing+=' [null]'
-    return pd.Series(
-        [missing if pd.isna(value) else str(value) for value in series],
-        index=series.index,dtype='object'
-    )
+    isna = series.isna()
+    non_null = series.loc[~isna]
+    observed = non_null.astype(str)
+    missing = '(Missing)'
+    if (observed == '(Missing)').any():
+        missing = '(Missing values)'
+        while (observed == missing).any():
+            missing += ' [null]'
+    out = pd.Series(missing, index=series.index, dtype='object')
+    if len(observed):
+        out.loc[~isna] = observed
+    return out
 
 def chart(df:pd.DataFrame,version:int, x:str, y:str|None=None, kind:str='auto', aggregation:str='mean', bins:int=16, color_by:str|None=None)->dict:
     xs=_column(df,x)
@@ -81,7 +83,9 @@ def chart(df:pd.DataFrame,version:int, x:str, y:str|None=None, kind:str='auto', 
         if df[color_by].dropna().nunique() > 8:
             raise ValueError('Scatter colouring supports at most eight observed categories')
     if kind=='auto':
-        kind='scatter' if y and pd.api.types.is_numeric_dtype(xs) and pd.api.types.is_numeric_dtype(df[y]) else ('bar' if y or not pd.api.types.is_numeric_dtype(xs) else 'histogram')
+        x_num = pd.api.types.is_numeric_dtype(xs) and not pd.api.types.is_bool_dtype(xs)
+        y_num = bool(y and pd.api.types.is_numeric_dtype(df[y]) and not pd.api.types.is_bool_dtype(df[y]))
+        kind = 'scatter' if y and x_num and y_num else ('bar' if y or not x_num else 'histogram')
     if kind not in ('bar','histogram','scatter','line','box'):
         raise ValueError('Supported charts: bar, histogram, scatter, line, box')
     if aggregation not in ('mean','sum','count','median'):
@@ -151,7 +155,7 @@ def chart(df:pd.DataFrame,version:int, x:str, y:str|None=None, kind:str='auto', 
         out['note']='Whiskers end at observed inliers within 1.5×IQR fences; marked outliers may still be valid.'
     else:
         if y:
-            v=pd.to_numeric(df[y],errors='coerce')
+            v=pd.to_numeric(df[y],errors='coerce').replace([np.inf,-np.inf],np.nan)
             if aggregation!='count' and v.notna().sum()==0:raise ValueError('Y must be numeric for the chosen aggregation')
             grouped=pd.DataFrame({'category':category_labels(xs),'value':v}).groupby('category',dropna=False)['value'].agg(aggregation).sort_values(ascending=False)
             if aggregation=='count':
@@ -175,32 +179,52 @@ def correlation(df: pd.DataFrame, version: int, method: str = 'pearson') -> dict
         return {'version':version,'method':method,'columns':fields,'cells':[],
                 'note':'At least two non-identifier numeric fields are needed.'}
     view=df[fields].apply(pd.to_numeric,errors='coerce').replace([np.inf,-np.inf],np.nan)
-    cells=[]
-    for y in fields:
-        for x in fields:
-            if x==y:
-                clean=view[x].dropna()
-                n=int(len(clean))
-                score=1.0 if n>=3 and clean.nunique()>=2 else None
-                cells.append({'x':x,'y':y,'r':score,'n':n})
+    k = len(fields)
+    valid_masks = [view[col].notna().to_numpy() for col in fields]
+    raw_arrays = [view[col].to_numpy(dtype='float64', na_value=np.nan) for col in fields]
+    n_matrix = [[0] * k for _ in range(k)]
+    r_matrix: list[list[float | None]] = [[None] * k for _ in range(k)]
+
+    for i in range(k):
+        mask_i = valid_masks[i]
+        arr_i = raw_arrays[i][mask_i]
+        ni = int(arr_i.size)
+        n_matrix[i][i] = ni
+        r_matrix[i][i] = 1.0 if ni >= 3 and np.unique(arr_i).size >= 2 else None
+        for j in range(i + 1, k):
+            both = mask_i & valid_masks[j]
+            n = int(both.sum())
+            n_matrix[i][j] = n
+            n_matrix[j][i] = n
+            if n < 3:
                 continue
-            clean=view[[x,y]].dropna()
-            n=int(len(clean))
-            if n<3 or clean[x].nunique()<2 or clean[y].nunique()<2:
-                score=None
+            xi = raw_arrays[i][both]
+            xj = raw_arrays[j][both]
+            if np.unique(xi).size < 2 or np.unique(xj).size < 2:
+                continue
+            if method == 'spearman':
+                # Spearman is Pearson correlation of average-tie ranks on pairwise complete cases.
+                left = pd.Series(xi).rank(method='average').to_numpy(dtype='float64')
+                right = pd.Series(xj).rank(method='average').to_numpy(dtype='float64')
             else:
-                if method == 'spearman':
-                    # Spearman is Pearson correlation of average-tie ranks.
-                    # Rank only the pairwise complete observations. Match the
-                    # float64 conversion used by pandas' original corr path,
-                    # without entering its separate scipy.stats import path.
-                    left = clean[x].astype('float64').rank(method='average')
-                    right = clean[y].astype('float64').rank(method='average')
-                    v = left.corr(right,method='pearson')
-                else:
-                    v=clean[x].corr(clean[y],method=method)
-                score=round(float(v),5) if pd.notna(v) and np.isfinite(v) else None
-            cells.append({'x':x,'y':y,'r':score,'n':n})
+                left = xi
+                right = xj
+            lc = left - left.mean()
+            rc = right - right.mean()
+            denom = math.sqrt(float(np.dot(lc, lc)) * float(np.dot(rc, rc)))
+            if denom > 0.0 and math.isfinite(denom):
+                v = float(np.dot(lc, rc)) / denom
+                if math.isfinite(v):
+                    v = max(-1.0, min(1.0, v))
+                    score = round(v, 5)
+                    r_matrix[i][j] = score
+                    r_matrix[j][i] = score
+
+    cells = [
+        {'x': fields[j], 'y': fields[i], 'r': r_matrix[i][j], 'n': n_matrix[i][j]}
+        for i in range(k)
+        for j in range(k)
+    ]
     return {'version':version,'method':method,'columns':fields,'cells':cells,
             'note':'Pairwise complete cases only. Blank cells have fewer than 3 pairs or no variation. Correlation does not establish causation.'}
 

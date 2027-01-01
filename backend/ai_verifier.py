@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-VERIFIER_VERSION = "v4-strict-qualitative"
+VERIFIER_VERSION = "v5-typed-facts-fail-closed"
 
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9_])[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
@@ -119,6 +119,10 @@ _UNQUOTED_COL_STOPWORDS = frozenset((
     "highest", "lowest", "largest", "smallest", "important", "significant",
     "major", "minor", "main", "dominant", "predictive", "informative",
     "useful", "correlated", "dependent", "independent",
+    "having", "containing", "showing", "holding", "including", "exhibiting",
+    "being", "used", "found", "marked", "flagged", "listed", "named", "called",
+    "lacks", "lacking", "present", "absent", "complete", "incomplete",
+    "valid", "invalid", "clean", "dirty", "binary", "continuous", "discrete",
 ))
 
 _NEGATION_RE = re.compile(
@@ -423,6 +427,113 @@ _SAFE_TERMS = frozenset((
 ))
 
 
+_UNIT_MEASURED_IN_RE = re.compile(
+    r"\b(?:measured|denominated|expressed|recorded|reported|priced|stored|valued|billed|quoted)\s+in\s+(?:US\s+)?([$€£¥₹]|[A-Za-z]{2,20})\b",
+    re.I,
+)
+_STANDALONE_UNIT_RE = re.compile(
+    r"\b(USD|ZAR|EUR|GBP|JPY|INR|CAD|AUD|CHF|CNY|NZD|SGD|HKD|"
+    r"dollars?|cents?|rands?|euros?|pounds?|sterling|yen|rupees?|yuan|"
+    r"kilograms?|grams?|meters?|metres?|kilometers?|kilometres?|miles?|"
+    r"hours?|minutes?|seconds?|thousands?|millions?|billions?)\b",
+    re.I,
+)
+_UNIT_SKIP_WORDS = frozenset((
+    "percent", "percentage", "pct", "rows", "row", "columns", "column", "cells",
+    "cell", "values", "value", "records", "record", "counts", "count", "units",
+    "unit", "points", "point", "decimal", "integer", "float", "string", "text",
+    "detail", "full", "total", "general", "place", "order", "advance", "mind",
+    "fact", "part", "turn", "line", "case", "time", "format", "memory", "this",
+    "that", "the", "a", "an", "each", "both", "all", "table", "dataset", "data",
+    "file", "summary", "report", "evidence", "section", "mode", "version",
+))
+_PII_SENSITIVE_RE = re.compile(
+    r"\b(?:confidential|personally\s+identifiable|pii|customer\s+addresses?|"
+    r"home\s+addresses?|mailing\s+addresses?|street\s+addresses?|email\s+addresses?|"
+    r"phone\s+numbers?|telephone\s+numbers?|social\s+security|ssn|credit\s+cards?|"
+    r"bank\s+accounts?|iban|passwords?|credentials?|secret\s+keys?|api\s+keys?|"
+    r"medical\s+records?|patient\s+records?|health\s+records?|demographic\s+data)\b",
+    re.I,
+)
+_DATASET_CONTENT_RE = re.compile(
+    r"\b(?:the\s+|this\s+|working\s+)?(?:dataset|table|data|file|records?|rows?)\s+"
+    r"(?:contains?|includes?|holds?|stores?|tracks?|covers?|consists?\s+of|is\s+composed\s+of|represents?)\s+"
+    r"([^.;!?\n]{2,140})",
+    re.I,
+)
+_PROVENANCE_ASSERT_RE = re.compile(
+    r"\b(?:collected|sourced|exported|gathered|sampled|obtained|pulled|derived|scraped|downloaded|extracted)\s+"
+    r"from\s+([^.;!?\n]{2,100})",
+    re.I,
+)
+_TIMEFRAME_SCOPE_RE = re.compile(
+    r"\b(?:covers?|spans?)\s+(?:the\s+)?(?:period|year|years|months?|quarter|quarters|q[1-4]|(?:19|20)\d{2})\b",
+    re.I,
+)
+_GEO_SCOPE_RE = re.compile(
+    r"\bfrom\s+(?:North\s+America|South\s+America|Europe|Asia|Africa|Oceania|"
+    r"South\s+Africa|the\s+United\s+States|the\s+US|USA|the\s+UK|United\s+Kingdom|"
+    r"Canada|Australia|Germany|France|China|India|Japan|Brazil)\b",
+    re.I,
+)
+_COL_SEMANTIC_ASSERT_RE = re.compile(
+    r"\b[\"`']?([A-Za-z][A-Za-z0-9_]{1,63})[\"`']?\s+"
+    r"(?:represents?|indicates?|reflects?|measures?|tracks?|denotes?|stores?|captures?|means?)\s+"
+    r"([^.;!?\n]{2,120})",
+    re.I,
+)
+_CONTENT_SAFE_TOKENS = frozenset((
+    "a", "an", "the", "and", "or", "with", "without", "of", "in", "on", "at", "for",
+    "to", "by", "from", "as", "is", "are", "was", "were", "be", "been", "that", "which",
+    "this", "these", "those", "it", "its", "their", "total", "overall", "working",
+    "current", "dataset", "data", "table", "file", "version", "row", "rows", "record",
+    "records", "entry", "entries", "observation", "observations", "sample", "samples",
+    "column", "columns", "col", "cols", "field", "fields", "feature", "features",
+    "predictor", "predictors", "variable", "variables", "target", "targets",
+    "cell", "cells", "value", "values", "missing", "missingness", "blank", "blanks",
+    "null", "nulls", "duplicate", "duplicates", "exact", "unique", "distinct",
+    "numeric", "numerical", "categorical", "boolean", "datetime", "string", "text",
+    "metric", "metrics", "model", "models", "result", "results", "finding", "findings",
+    "issue", "issues", "proposal", "proposals", "step", "steps", "group", "groups",
+    "class", "classes", "category", "categories", "split", "fold", "folds", "holdout",
+    "baseline", "mean", "median", "min", "max", "std", "sum", "count", "counts",
+    "percent", "percentage", "rate", "ratio", "score", "scores", "zero", "no", "none",
+    "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+    "all", "both", "only", "some", "each", "every", "single", "multiple", "several",
+    "many", "few", "more", "less", "most", "least", "consisting", "including",
+    "containing", "mostly", "primarily", "mainly", "about", "approximately", "around",
+    "up", "over", "under", "between", "across", "per", "also", "still", "yet", "not",
+    "information", "details", "attributes", "properties", "entries", "data",
+    "whitespace", "formatting", "case", "outlier", "outliers", "summary", "overview",
+))
+_STRUCTURAL_PROVENANCE_WORDS = frozenset((
+    "working dataset", "dataset", "evidence", "aggregate", "aggregates", "summary",
+    "profile", "provided evidence", "current version", "training fold", "training folds",
+    "training data", "development split", "holdout", "held-out", "csv", "xlsx",
+    "saved report", "quality audit",
+))
+
+
+@dataclass(frozen=True)
+class TypedFact:
+    kind: str
+    subject: str
+    predicate: str
+    value: Any
+    unit: str | None = None
+    dataset_version: int | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "kind": self.kind,
+            "subject": self.subject,
+            "predicate": self.predicate,
+            "value": self.value,
+            "unit": self.unit,
+            "dataset_version": self.dataset_version,
+        }
+
+
 @dataclass(frozen=True)
 class VerificationResult:
     verified: bool
@@ -433,6 +544,10 @@ class VerificationResult:
     checked_bindings: int = 0
     mismatched_bindings: list[str] = field(default_factory=list)
     contradictions: list[str] = field(default_factory=list)
+    grounding_status: str = "verified_facts"
+    grounding_scope: str = "bounded_evidence_fact_check"
+    typed_facts_matched: int = 0
+    unsupported_assertions: list[str] = field(default_factory=list)
 
 
 def _normalize_text(text: str) -> str:
@@ -842,6 +957,258 @@ def _extract_flag(evidence: Any, keys: tuple[str, ...]) -> bool | None:
             if res is not None:
                 return res
     return None
+
+
+def extract_typed_facts(evidence: Any) -> list[TypedFact]:
+    """Extract deterministic, typed evidence-backed facts without inferring unstated claims."""
+    if not isinstance(evidence, dict):
+        return []
+    ver = _extract_dataset_version(evidence)
+    facts: list[TypedFact] = []
+    seen: set[tuple[str, str, str, Any]] = set()
+
+    def _add(kind: str, subject: str, predicate: str, value: Any, unit: str | None = None) -> None:
+        if value is None or isinstance(value, bool):
+            return
+        if isinstance(value, float) and not math.isfinite(value):
+            return
+        key = (kind, subject, predicate, value)
+        if key in seen or len(facts) >= 64:
+            return
+        seen.add(key)
+        facts.append(TypedFact(kind=kind, subject=subject, predicate=predicate, value=value, unit=unit, dataset_version=ver))
+
+    for key, pred in (
+        ("row_count", "row_count"),
+        ("rows", "row_count"),
+        ("column_count", "column_count"),
+        ("missing_cells", "missing_cells"),
+        ("duplicate_rows", "duplicate_rows"),
+        ("exact_duplicates", "duplicate_rows"),
+    ):
+        v = evidence.get(key)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            _add("dataset_count", "dataset", pred, v)
+
+    ov = evidence.get("overview")
+    if isinstance(ov, dict):
+        for key, pred in (
+            ("row_count", "row_count"),
+            ("rows", "row_count"),
+            ("column_count", "column_count"),
+            ("missing_cells", "missing_cells"),
+            ("duplicate_rows", "duplicate_rows"),
+        ):
+            v = ov.get(key)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                _add("dataset_count", "dataset", pred, v)
+
+    raw_cols = evidence.get("columns")
+    if isinstance(raw_cols, (list, tuple)):
+        for col in raw_cols[:24]:
+            if not isinstance(col, dict) or not isinstance(col.get("name"), str):
+                continue
+            cname = col["name"].strip()
+            for stat_k in ("mean", "median", "min", "max", "std", "sum", "unique_count", "missing_count", "missing"):
+                v = col.get(stat_k)
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    _add("column_stat", cname, "missing_count" if stat_k == "missing" else stat_k, v)
+            mp = col.get("missing_pct")
+            if isinstance(mp, (int, float)) and not isinstance(mp, bool):
+                _add("column_stat", cname, "missing_pct", mp, unit="%")
+
+    exp = evidence.get("experiment")
+    if isinstance(exp, dict):
+        model_subj = str(exp.get("selected_model") or "model")
+        metrics = exp.get("metrics")
+        if isinstance(metrics, dict):
+            for mk, mv in metrics.items():
+                if isinstance(mv, (int, float)) and not isinstance(mv, bool):
+                    _add("model_metric", model_subj, str(mk), mv)
+
+    return facts
+
+
+def render_typed_facts(evidence: Any) -> str:
+    """Deterministically render grounded plain-English sentences strictly from typed facts."""
+    facts = extract_typed_facts(evidence)
+    if not facts:
+        return "No typed quantitative facts are available in the provided evidence."
+    ds_map = {f.predicate: f.value for f in facts if f.kind == "dataset_count"}
+    ver = _extract_dataset_version(evidence)
+    parts: list[str] = []
+    if ds_map:
+        ver_label = f"v{ver}" if ver is not None else "current"
+        clauses = []
+        if "row_count" in ds_map:
+            clauses.append(f"{ds_map['row_count']} rows")
+        if "column_count" in ds_map:
+            clauses.append(f"{ds_map['column_count']} columns")
+        if "missing_cells" in ds_map:
+            clauses.append(f"{ds_map['missing_cells']} missing cells")
+        if "duplicate_rows" in ds_map:
+            clauses.append(f"{ds_map['duplicate_rows']} exact duplicate rows")
+        if clauses:
+            parts.append(f"Working dataset {ver_label} has " + ", ".join(clauses) + ".")
+    by_col: dict[str, list[TypedFact]] = {}
+    for f in facts:
+        if f.kind == "column_stat":
+            by_col.setdefault(f.subject, []).append(f)
+    for cname, cfacts in list(by_col.items())[:8]:
+        stat_strs = [f"{cf.predicate}={cf.value}{cf.unit or ''}" for cf in cfacts[:4]]
+        parts.append(f'Column "{cname}": ' + ", ".join(stat_strs) + ".")
+    for f in facts:
+        if f.kind == "model_metric":
+            parts.append(f"Model {f.subject} {f.predicate} is {f.value}.")
+    return " ".join(parts)
+
+
+def _collect_evidence_units(evidence: Any) -> set[str]:
+    """Collect explicit currency and unit markers present in evidence keys/values/metadata."""
+    found = _collect_evidence_currencies(evidence)
+    text = _evidence_text_lower(evidence)
+    for unit_tok in (
+        "kilogram", "kilograms", "kg", "gram", "grams", "meter", "meters", "metre", "metres",
+        "kilometer", "kilometers", "kilometre", "kilometres", "km", "mile", "miles",
+        "hour", "hours", "minute", "minutes", "second", "seconds",
+        "thousand", "thousands", "million", "millions", "billion", "billions",
+        "usd", "zar", "eur", "gbp", "jpy", "inr", "cad", "aud", "chf", "cny", "nzd", "sgd", "hkd",
+        "dollar", "dollars", "cent", "cents", "rand", "rands", "euro", "euros", "pound", "pounds",
+        "sterling", "yen", "rupee", "rupees", "yuan", "currency",
+    ):
+        if re.search(rf"(?<![A-Za-z0-9_]){re.escape(unit_tok)}(?![A-Za-z0-9_])", text):
+            found.add(unit_tok)
+            mapped = _CURRENCY_ALIAS_MAP.get(unit_tok)
+            if mapped:
+                found.add(mapped)
+    return found
+
+
+def _check_unsupported_factual_assertions(
+    text: str,
+    evidence: dict[str, Any],
+    col_names: set[str],
+    known_entities: set[str],
+) -> list[str]:
+    """Fail closed on number-free unit, content/PII, provenance, scope & column-semantic claims."""
+    issues: list[str] = []
+    ev_text = _evidence_text_lower(evidence)
+    ev_units = _collect_evidence_units(evidence)
+    ev_has_currency = "currency" in ev_units
+
+    def _add(tag: str) -> None:
+        if tag not in issues:
+            issues.append(tag)
+
+    def _unit_evidenced(raw_unit: str) -> bool:
+        low = raw_unit.strip().lower()
+        if not low or low in _UNIT_SKIP_WORDS:
+            return True
+        if low in ev_units:
+            return True
+        mapped = _CURRENCY_ALIAS_MAP.get(low)
+        if mapped and (mapped in ev_units or ev_has_currency):
+            return True
+        if mapped == "usd_or_dollar" and ("usd" in ev_units or "usd_or_dollar" in ev_units):
+            return True
+        return False
+
+    def _strip_evidenced_tokens(phrase: str) -> list[str]:
+        low = phrase.lower()
+        low = _VERSION_TAG_RE.sub(" ", low)
+        low = _NUMBER_RE.sub(" ", low)
+        low = re.sub(r"[\"`'(),:;]+", " ", low)
+        # Remove known column names and multi-word entities verbatim.
+        for col in sorted(col_names, key=len, reverse=True):
+            low = re.sub(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", " ", low)
+        leftover: list[str] = []
+        for tok in low.split():
+            t = tok.strip(".-_/\\")
+            if not t or len(t) <= 1:
+                continue
+            if t in _CONTENT_SAFE_TOKENS or t in _SAFE_TERMS or t in col_names or t in known_entities:
+                continue
+            if re.search(rf"(?<![A-Za-z0-9_]){re.escape(t)}(?![A-Za-z0-9_])", ev_text):
+                continue
+            leftover.append(t)
+        return leftover
+
+    for clause in _CLAUSE_SPLIT_RE.split(text):
+        clause = clause.strip()
+        if not clause:
+            continue
+
+        # 1. Number-free unit / currency / scale assertions ("Revenue is measured in USD.")
+        for m in _UNIT_MEASURED_IN_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            raw_u = m.group(1)
+            if not _unit_evidenced(raw_u):
+                _add(f"unsupported_unit_assertion:{raw_u}")
+
+        for m in _STANDALONE_UNIT_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            raw_u = m.group(1)
+            if not _unit_evidenced(raw_u):
+                _add(f"unsupported_unit_assertion:{raw_u}")
+
+        # 2. Standalone PII / confidentiality claims ("confidential customer addresses")
+        for m in _PII_SENSITIVE_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            phrase = m.group(0).lower()
+            if phrase not in ev_text:
+                _add("unsupported_content_assertion:sensitive_or_pii")
+
+        # 3. Declarative dataset content assertions ("The dataset contains confidential customer addresses.")
+        for m in _DATASET_CONTENT_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            leftover = _strip_evidenced_tokens(m.group(1))
+            if _evidence_has_signal(evidence, ("date", "timestamp", "period", "year", "month", "quarter", "time_range", "start_date", "end_date")):
+                leftover = [t for t in leftover if t not in ("year", "years", "month", "months", "quarter", "quarters", "period", "periods", "time")]
+            if leftover:
+                _add(f"unsupported_content_assertion:{'_'.join(leftover[:3])}")
+
+        # 4. Provenance / collection-method assertions ("Collected from Salesforce")
+        for m in _PROVENANCE_ASSERT_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            target = m.group(1).strip().lower()
+            if any(p in target for p in _STRUCTURAL_PROVENANCE_WORDS):
+                continue
+            leftover = _strip_evidenced_tokens(target)
+            if leftover:
+                _add(f"unsupported_provenance_assertion:{'_'.join(leftover[:3])}")
+
+        # 5. Timeframe & geographic scope assertions
+        for m in _TIMEFRAME_SCOPE_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            if not _evidence_has_signal(evidence, ("date", "timestamp", "period", "year", "month", "quarter", "time_range", "start_date", "end_date")):
+                _add("unsupported_scope_assertion:timeframe")
+        for m in _GEO_SCOPE_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            geo = re.sub(r"^from\s+", "", m.group(0), flags=re.I).lower()
+            if geo not in ev_text:
+                _add(f"unsupported_scope_assertion:{geo.replace(' ', '_')}")
+
+        # 6. Ungrounded column semantic definitions ("Score represents customer satisfaction.")
+        for m in _COL_SEMANTIC_ASSERT_RE.finditer(clause):
+            if _is_negated(clause, m.start()):
+                continue
+            col_tok = m.group(1).lower()
+            if col_tok not in col_names:
+                continue
+            rest = m.group(2).strip()
+            # Exempt bare numeric measurements like "Score measures 20.0" or "Score represents 6.25% of rows".
+            leftover = _strip_evidenced_tokens(rest)
+            if leftover:
+                _add(f"unsupported_semantic_assertion:{col_tok}")
+
+    return issues
 
 
 def _check_qualitative(
@@ -1514,7 +1881,13 @@ def verify_response(
         if curr_issue not in contradictions:
             contradictions.append(curr_issue)
 
-    if unsupported_nums or unsupported_ents or mismatched_bindings or contradictions:
+    # 7. BR1 fail-closed typed factual assertions (number-free units, content/PII,
+    # provenance, scope, and ungrounded column semantics).
+    unsupported_assertions = _check_unsupported_factual_assertions(
+        normalized, evidence, col_names, known_entities
+    )
+
+    if unsupported_nums or unsupported_ents or mismatched_bindings or contradictions or unsupported_assertions:
         parts = []
         if unsupported_nums:
             parts.append(f"unsupported numbers: {', '.join(unsupported_nums[:6])}")
@@ -1524,6 +1897,8 @@ def verify_response(
             parts.append(f"mismatched bindings: {', '.join(mismatched_bindings[:6])}")
         if contradictions:
             parts.append(f"contradictions/overclaims: {', '.join(contradictions[:6])}")
+        if unsupported_assertions:
+            parts.append(f"unsupported assertions: {', '.join(unsupported_assertions[:6])}")
         return VerificationResult(
             verified=False,
             checked_numbers=checked,
@@ -1533,8 +1908,18 @@ def verify_response(
             checked_bindings=checked_bindings,
             mismatched_bindings=mismatched_bindings,
             contradictions=contradictions,
+            grounding_status="rejected",
+            grounding_scope="bounded_evidence_fact_check",
+            typed_facts_matched=0,
+            unsupported_assertions=unsupported_assertions,
         )
 
+    lower_norm = normalized.lower()
+    mentions_col = any(
+        re.search(rf"(?<![A-Za-z0-9_]){re.escape(col)}(?![A-Za-z0-9_])", lower_norm)
+        for col in col_names
+    )
+    has_fact_match = (checked > 0) or (checked_bindings > 0) or mentions_col
     return VerificationResult(
         verified=True,
         checked_numbers=checked,
@@ -1544,4 +1929,8 @@ def verify_response(
         checked_bindings=checked_bindings,
         mismatched_bindings=[],
         contradictions=[],
+        grounding_status="verified_facts" if has_fact_match else "advisory_only",
+        grounding_scope="bounded_evidence_fact_check",
+        typed_facts_matched=max(checked, checked_bindings, 1 if mentions_col else 0),
+        unsupported_assertions=[],
     )

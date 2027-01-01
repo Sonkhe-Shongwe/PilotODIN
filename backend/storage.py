@@ -102,6 +102,8 @@ def init():
             final_results TEXT, created_at TEXT NOT NULL,
             FOREIGN KEY(project_id) REFERENCES projects(id)
         );
+        CREATE INDEX IF NOT EXISTS ix_experiments_project_created
+            ON experiments(project_id, created_at DESC);
         CREATE TABLE IF NOT EXISTS experiment_progress_events (
             event_id INTEGER PRIMARY KEY AUTOINCREMENT,
             experiment_id TEXT NOT NULL,

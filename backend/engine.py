@@ -1,6 +1,7 @@
 """Deterministic, auditable ML engine. No language model is used for statistics."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import io
 import math
@@ -56,6 +57,17 @@ def native(value: Any) -> Any:
 def read_csv_with_identifiers(path: str | bytes, is_identifier: Callable[[str], bool]) -> pd.DataFrame:
     """Retry the full CSV on a decoding error, keeping caller-specific text columns."""
     def parse(encoding: str) -> pd.DataFrame:
+        # Check raw header names BEFORE pandas silently mangles duplicates (e.g. A,A -> A,A.1).
+        with import_preflight.binary_input(path) as raw_stream:
+            text_stream = io.TextIOWrapper(raw_stream, encoding=encoding, newline="")
+            try:
+                raw_header = next(csv.reader(text_stream), None)
+            finally:
+                text_stream.detach()
+        if raw_header:
+            stripped = [str(c).strip() for c in raw_header]
+            if len(set(stripped)) != len(stripped):
+                raise ValueError("Column names must be unique")
         header = pd.read_csv(io.BytesIO(path) if isinstance(path, bytes) else path, encoding=encoding, nrows=0)
         protected = {name: str for name in header.columns if is_identifier(str(name))}
         return pd.read_csv(io.BytesIO(path) if isinstance(path, bytes) else path, encoding=encoding, dtype=protected, low_memory=False)

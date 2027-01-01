@@ -49,10 +49,11 @@ PROMPT_VERSION = ai_cache.PROMPT_VERSION
 
 _NARRATION_SYSTEM_PROMPT = (
     "You are PilotODIN's grounded report narrator. Rewrite the verified aggregate "
-    "evidence into 2 to 3 short, factual plain-English sentences. Use ONLY numbers, "
-    "percentages, column names, and model names present in the JSON evidence. "
-    "Do not quote JSON wrapper keys such as \"mode\" or invent values, causal claims, "
-    "or raw rows."
+    "evidence into 2 to 3 short, factual plain-English sentences. Use ONLY observable "
+    "numbers, percentages, counts, column names, and model names present in the JSON "
+    "evidence. Never infer units, currency, data origin, confidentiality, PII, or "
+    "unstated column meanings. Do not quote JSON wrapper keys such as \"mode\" or "
+    "invent causal claims or raw rows."
 )
 
 
@@ -430,6 +431,8 @@ def _tier0_tool_response(
         "limitations": "Read-only governed tool output describes the current working dataset; no data was modified.",
         "tier": 0,
         "verified": True,
+        "grounding_status": "deterministic_verified",
+        "fact_basis": "deterministic_engine",
         "verification_rejected_llm": False,
         "cache_hit": False,
         "context_sha256": ctx_sha,
@@ -481,6 +484,8 @@ def _tier0_verified_response(
         "limitations": "Facts describe the current working dataset or saved experiment evidence.",
         "tier": 0,
         "verified": True,
+        "grounding_status": "deterministic_verified",
+        "fact_basis": "deterministic_engine",
         "verification_rejected_llm": False,
         "cache_hit": False,
         "context_sha256": ctx_sha,
@@ -839,24 +844,32 @@ def run_insight(
         if vr.verified:
             verification_info = {
                 "verified": True,
+                "grounding_status": vr.grounding_status,
+                "grounding_scope": vr.grounding_scope,
                 "checked_numbers": vr.checked_numbers,
                 "checked_bindings": vr.checked_bindings,
+                "typed_facts_matched": vr.typed_facts_matched,
                 "unsupported_numbers": [],
                 "unsupported_entities": [],
                 "mismatched_bindings": [],
                 "contradictions": [],
+                "unsupported_assertions": [],
             }
         else:
             verification_rejected = True
             response_tier = 0
             verification_info = {
                 "verified": False,
+                "grounding_status": "rejected",
+                "grounding_scope": vr.grounding_scope,
                 "checked_numbers": vr.checked_numbers,
                 "checked_bindings": vr.checked_bindings,
+                "typed_facts_matched": 0,
                 "unsupported_numbers": vr.unsupported_numbers,
                 "unsupported_entities": vr.unsupported_entities,
                 "mismatched_bindings": vr.mismatched_bindings,
                 "contradictions": vr.contradictions,
+                "unsupported_assertions": vr.unsupported_assertions,
                 "reason": vr.reason,
             }
             result = {
@@ -889,6 +902,19 @@ def run_insight(
             local_status=result.get("local_status"),
         )
 
+    is_llm_out = result.get("source") in ("local_llm", "cloud_llm") and not result.get("fallback")
+    if is_llm_out:
+        resp_grounding_status = (
+            "evidence_checked_llm"
+            if verification_info.get("grounding_status") == "verified_facts"
+            else "advisory_interpretation"
+        )
+        resp_fact_basis = "llm_evidence_checked"
+    else:
+        resp_grounding_status = "deterministic_verified"
+        resp_fact_basis = "deterministic_engine"
+    typed_facts = [f.as_dict() for f in ai_verifier.extract_typed_facts(managed.context)[:24]]
+
     response_obj = {
         **result,
         "dataset_version": version,
@@ -899,6 +925,9 @@ def run_insight(
         "limitations": "AI suggestions are advisory; verified local engines perform calculations and modifications.",
         "tier": response_tier,
         "verified": True,
+        "grounding_status": resp_grounding_status,
+        "fact_basis": resp_fact_basis,
+        "typed_facts": typed_facts,
         "verification_rejected_llm": verification_rejected,
         "verification": verification_info,
         "cache_hit": False,
@@ -968,6 +997,9 @@ def narrate_master_report(
             "source": "local_computed_rules",
             "tier": 0,
             "verified": True,
+            "grounding_status": "deterministic_verified",
+            "fact_basis": "deterministic_engine",
+            "typed_facts": [f.as_dict() for f in ai_verifier.extract_typed_facts(evidence_bundle)[:24]],
             "cache_hit": False,
             "verification_rejected_llm": rejected,
             "fallback_reason": reason,
@@ -1078,6 +1110,9 @@ def narrate_master_report(
             "source": "local_llm",
             "tier": 1,
             "verified": True,
+            "grounding_status": "evidence_checked_llm" if vr.grounding_status == "verified_facts" else "advisory_interpretation",
+            "fact_basis": "llm_evidence_checked",
+            "typed_facts": [f.as_dict() for f in ai_verifier.extract_typed_facts(verify_evidence)[:24]],
             "cache_hit": False,
             "verification_rejected_llm": False,
             "fallback_reason": None,
@@ -1244,6 +1279,8 @@ def explain_master_gate(
     rejected = False
     fallback_reason: str | None = None
     transient_fallback = False
+    gate_grounding_status = "deterministic_verified"
+    gate_fact_basis = "deterministic_engine"
 
     if not allow_llm:
         fallback_reason = "llm_disabled_by_caller"
@@ -1317,6 +1354,12 @@ def explain_master_gate(
                                 explanation = candidate.strip()
                                 source = "local_llm"
                                 tier = 1
+                                gate_grounding_status = (
+                                    "evidence_checked_llm"
+                                    if vr.grounding_status == "verified_facts"
+                                    else "advisory_interpretation"
+                                )
+                                gate_fact_basis = "llm_evidence_checked"
                                 fallback_reason = None
                             else:
                                 rejected = True
@@ -1336,6 +1379,9 @@ def explain_master_gate(
         "source": source,
         "tier": tier,
         "verified": True,
+        "grounding_status": gate_grounding_status,
+        "fact_basis": gate_fact_basis,
+        "typed_facts": [f.as_dict() for f in ai_verifier.extract_typed_facts(gate_evidence)[:24]],
         "cache_hit": False,
         "verification_rejected_llm": rejected,
         "fallback_reason": fallback_reason,
