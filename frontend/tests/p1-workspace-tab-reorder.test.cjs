@@ -110,7 +110,7 @@ test('drag-to-dock accepts only matching project tabs in workspace content',()=>
  const css=fs.readFileSync(path.resolve(__dirname,'../src/unified-shell.css'),'utf8');
  assert.match(shell,/const canDockOverPrimary=/);
  assert.match(shell,/dragged\.projectId===projectId/);
- assert.match(shell,/dragged\.view!==active/);
+ assert.match(shell,/canDockWorkspace\(dragged\.view,active\)/);
  assert.match(shell,/Array\.from\(event\.dataTransfer\.types\)\.includes\('text\/x-pilotodin-workspace'\)/);
  assert.match(shell,/onDragOver=\{onPrimaryDragOver\} onDragLeave=\{onPrimaryDragLeave\} onDrop=\{onPrimaryDrop\}/);
  assert.match(css,/\.po-primary-pane\.po-primary-dock-hover::after/);

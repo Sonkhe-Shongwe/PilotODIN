@@ -11,12 +11,12 @@ test('Controls have press response and the entrance stays within the motion budg
  assert.ok(duration>0&&duration<=200);
 });
 
-test('Navigation uses an actual outgoing phase and synchronous route commit',()=>{
+test('Navigation commits synchronously and the newly mounted stage enters via CSS',()=>{
  const motion=read('navigationMotion.ts');
- assert.match(motion,/out.finished.then/);
  assert.match(motion,/flushSync\(/);
  assert.match(motion,/pilotodin:route-commit/);
- assert.match(motion,/prefers-reduced-motion: reduce/);
+ assert.doesNotMatch(motion,/\.animate\(|setTimeout|animation\.finished/);
+ assert.match(css,/@media\(prefers-reduced-motion:no-preference\)\{\s*\.po-primary-pane[^}]+animation:po-workspace-enter/);
  assert.match(shell,/navigateHashSmoothly\(v==='investigate'/);
  assert.match(shell,/addEventListener\('pilotodin:route-commit'/);
  assert.match(app,/navigateHashSmoothly\(`#\/studio\/\$\{next\}`/);

@@ -17,7 +17,6 @@
   --po-motion-stage: 160ms;
   --po-motion-sidebar: 160ms;
   --po-motion-ease: cubic-bezier(.16,1,.3,1);
-  --po-motion-ease-out: cubic-bezier(.4,0,.7,1);
   --po-bg: #f3f5fa;
   --po-surface: #fff;
   --po-inset: #edf0f7;

@@ -347,7 +347,7 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
               <Activity size={18} aria-hidden="true" />
               <span>Task Centre</span>
             </h2>
-            <p>Observed checkpoints and elapsed duration — no estimated percentages or ETAs.</p>
+            <p>Task checkpoints and elapsed time. The shell badge counts active tasks across projects.</p>
           </div>
           <div className="po-tc-header-controls">
             <button
@@ -380,20 +380,23 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
           <button
             type="button"
             className={scope === 'all' ? 'po-tc-filter-active' : ''}
+            aria-pressed={scope === 'all'}
             onClick={() => setScope('all')}
           >
-            All ({snapshot?.total ?? 0})
+            All projects ({snapshot?.total ?? 0})
           </button>
           <button
             type="button"
             className={scope === 'active' ? 'po-tc-filter-active' : ''}
+            aria-pressed={scope === 'active'}
             onClick={() => setScope('active')}
           >
-            Active ({snapshot?.active_count ?? 0})
+            Active across projects ({snapshot?.active_count ?? 0})
           </button>
           <button
             type="button"
             className={scope === 'project' ? 'po-tc-filter-active' : ''}
+            aria-pressed={scope === 'project'}
             disabled={!currentProjectId}
             onClick={() => setScope('project')}
           >

@@ -14,6 +14,9 @@ const secondarySet:ReadonlySet<string> = new Set(WORKSPACE_VIEWS.filter(v=>v!=='
 const viewSet:ReadonlySet<string> = new Set(WORKSPACE_VIEWS);
 export function isWorkspaceView(v:unknown):v is WorkspaceView {return typeof v==='string'&&viewSet.has(v)}
 export function isSecondaryView(v:unknown):v is SecondaryView {return typeof v==='string'&&secondarySet.has(v)}
+export function canDockWorkspace(view: unknown, primary: WorkspaceView): view is SecondaryView {
+  return view !== primary && isSecondaryView(view);
+}
 export function clampFraction(value:number):number {
   return Number.isFinite(value)?Math.max(DOCK_MIN_FRACTION,Math.min(DOCK_MAX_FRACTION,value)):DEFAULT_DOCK_LAYOUT.fraction;
 }

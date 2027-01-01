@@ -13,7 +13,7 @@ import type {PrimaryProjectLoadSnapshot} from './App';
 import {navigateHashSmoothly} from './navigationMotion';
 import {InvestigationCanvas} from './InvestigationCanvas';
 import {get,listOperations,OPERATIONS_CHANGED_EVENT,usesInterceptedFixtureAPI} from './api';
-import {clampFraction,dockStorageKey,hasRoomForDock,isProjectWorkspaceRestored,isSecondaryView,isWorkspaceView,makeDockResize,nextDockLayout,parseDockLayout,shouldClearUnavailableProject,WORKSPACE_VIEWS} from './workspaceLayout';
+import {canDockWorkspace,clampFraction,dockStorageKey,hasRoomForDock,isProjectWorkspaceRestored,isSecondaryView,isWorkspaceView,makeDockResize,nextDockLayout,parseDockLayout,shouldClearUnavailableProject,WORKSPACE_VIEWS} from './workspaceLayout';
 import type {DockLayout,SecondaryView,WorkspaceView} from './workspaceLayout';
 import {SIDEBAR_KEY,resolveSidebarMode} from './sidebarPreferences';
 import {createProjectCatalogRequestGuard} from './projectCatalogRequestGuard';
@@ -968,7 +968,7 @@ export function UnifiedShell(){
   setDock(current=>nextDockLayout(current,{kind:'close'}));
  };
  const dockView=(view:View)=>{
-  if(!projectId||!isSecondaryView(view))return;
+  if(!projectId||!canDockWorkspace(view,active))return;
   if(dock.secondary!==view&&!confirmEditedDockDiscard('replace',view))return;
   if(dock.secondary!==view)editedDock.current=null;
   setDock(current=>nextDockLayout(current,{kind:'open',view}));
@@ -1000,7 +1000,7 @@ export function UnifiedShell(){
  const canDockOverPrimary=(event:ReactDragEvent)=>{
   const dragged=draggedTab.current;
   return !!projectId&&workspaceReady&&!!dragged&&dragged.projectId===projectId&&
-   isSecondaryView(dragged.view)&&dragged.view!==active&&
+   canDockWorkspace(dragged.view,active)&&
    Array.from(event.dataTransfer.types).includes('text/x-pilotodin-workspace');
  };
  const onPrimaryDragOver=(event:ReactDragEvent<HTMLElement>)=>{
@@ -1122,7 +1122,7 @@ export function UnifiedShell(){
     <div className="po-global-tabs" role="tablist" aria-label="Open analytical workspaces" ref={tablistRef}>
      {shownTabs.map(view=><div className={`po-tab ${active===view?'po-tab-selected':''} ${tabDropTarget?.view===view?`po-tab-drop-${tabDropTarget.side}`:''}`} key={view} draggable={!!projectId&&workspaceReady} onDragStart={event=>{draggedTab.current={projectId,view};event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/x-pilotodin-tab',view);if(isSecondaryView(view))event.dataTransfer.setData('text/x-pilotodin-workspace',view)}} onDragOver={event=>onTabDragOver(event,view)} onDrop={event=>onTabDrop(event,view)} onDragEnd={()=>{draggedTab.current=null;setTabDropTarget(null);setPrimaryDockHover(false)}}>
       <button type="button" role="tab" id={`po-workspace-tab-${view}`} aria-controls="po-current-workspace" aria-selected={active===view} tabIndex={active===view?0:-1} onKeyDown={event=>onWorkspaceTabKeyDown(event,view)} onClick={()=>navigateWithDockGuard(view)} title="Drag to reorder; Alt+Shift+Left/Right moves this tab">{labelFor(view)}</button>
-      {projectId&&isSecondaryView(view)&&<button type="button" title={`Dock ${labelFor(view)} beside current view`} aria-label={`Dock ${labelFor(view)} beside current view`} onClick={()=>dockView(view)}><Columns2 size={13}/></button>}
+      {projectId&&canDockWorkspace(view,active)&&<button type="button" title={`Dock ${labelFor(view)} beside current view`} aria-label={`Dock ${labelFor(view)} beside current view`} onClick={()=>dockView(view)}><Columns2 size={13}/></button>}
       {shownTabs.length>1&&<button type="button" aria-label={`Close ${labelFor(view)} tab`} onClick={()=>close(view)}><X size={12}/></button>}
      </div>)}
      <div className="po-tab-spacer"/>
@@ -1140,7 +1140,7 @@ export function UnifiedShell(){
       <section className="po-secondary-pane" hidden={!canSplit} aria-label={`Docked ${labelFor(dock.secondary!)} workspace`} onDragOver={e=>e.preventDefault()} onDrop={onDrop}>
        <div className="po-pane-toolbar"><Columns2 size={14}/><strong>Docked workspace</strong>
         <select aria-label="Docked analytical component" value={dock.secondary??''} onChange={e=>{if(isSecondaryView(e.target.value))dockView(e.target.value)}}>
-         {WORKSPACE_VIEWS.filter(isSecondaryView).map(view=><option key={view} value={view}>{labelFor(view)}</option>)}
+         {WORKSPACE_VIEWS.filter(isSecondaryView).map(view=><option key={view} value={view} disabled={!canDockWorkspace(view,active)}>{labelFor(view)}</option>)}
         </select>
         <button type="button" onClick={()=>setDock(current=>nextDockLayout(current,{kind:'flip'}))} aria-label="Move docked pane to opposite side" title="Move pane left or right"><ArrowLeftRight size={15}/></button>
         <button type="button" onClick={closeDock} aria-label="Close docked pane" title="Close docked pane"><PanelRightClose size={16}/></button>

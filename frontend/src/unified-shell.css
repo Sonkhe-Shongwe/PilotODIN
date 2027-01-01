@@ -120,39 +120,6 @@
  .po-unified-shell .studio-app .btn:hover,.po-unified-shell .studio-app .model-choice:hover,.po-global-rail button.po-nav-item:hover{transform:none!important}
 }
 
-/* Motion v2: fluid screen handoff, stable sidebar geometry and responsive touch. */
-@keyframes po-stage-arrive-soft{
- from{opacity:.14;transform:translate3d(0,17px,0) scale(.992);filter:blur(1.5px)}
- to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-}
-@keyframes po-stage-exit-soft{
- from{opacity:1;transform:translate3d(0,0,0) scale(1)}
- to{opacity:0;transform:translate3d(0,-5px,0) scale(.994)}
-}
-@media(prefers-reduced-motion:no-preference){
- /* Native same-document view transitions give outgoing AND incoming frames.
-    Only the primary pane moves: persistent header, navigation and dock stay put. */
- .po-primary-pane{view-transition-name:po-active-workspace}
- html.po-navigation-in-flight::view-transition-old(root),
- html.po-navigation-in-flight::view-transition-new(root){animation-duration:0s}
- html.po-navigation-in-flight::view-transition-old(po-active-workspace){
-  animation:po-stage-exit-soft var(--po-motion-exit) var(--po-motion-ease-out) both;
- }
- html.po-navigation-in-flight::view-transition-new(po-active-workspace){
-  animation:po-stage-arrive-soft var(--po-motion-stage) var(--po-motion-ease) both;
- }
- /* Avoid two independent enter animations fighting the native crossfade. */
- html.po-navigation-in-flight .po-pane-content .studio-app .content.po-motion-stage,
- html.po-navigation-in-flight .po-pane-content .studio-app .overview-layout,
- html.po-navigation-in-flight .po-pane-content .studio-app .ai-settings-page,
- html.po-navigation-in-flight .po-pane-content .studio-app .quality-page,
- html.po-navigation-in-flight .po-pane-content .studio-app .explore-page{
-  animation:none!important;
- }
-}
-.po-pane-content .studio-app .content.po-motion-stage{
- animation:po-stage-arrive-soft var(--po-motion-stage) var(--po-motion-ease) both;
-}
 /* Don't double-animate nested children independently of the route stage. */
 .po-pane-content .studio-app .overview-layout,
 .po-pane-content .studio-app .ai-settings-page,
@@ -244,21 +211,22 @@
  .po-global-rail button.po-nav-item{transform:none!important}
 }
 
-/* Motion v3: one stable primary-pane exit -> synchronous React route -> entrance.
-   Disable conflicting nested entry animations; the animation engine owns the pane. */
+/* Enter only the newly mounted primary workspace. */
 .po-pane-content,
-.po-pane-content .studio-app .content.po-motion-stage,
 .po-pane-content .studio-app .overview-layout,
 .po-pane-content .studio-app .ai-settings-page,
 .po-pane-content .studio-app .quality-page,
 .po-pane-content .studio-app .explore-page,
 .po-pane-content .studio-app .studio-home {animation:none!important}
 .po-primary-pane{view-transition-name:none!important}
-.po-global-rail{transition:width var(--po-motion-sidebar) var(--po-motion-ease),flex-basis var(--po-motion-sidebar) var(--po-motion-ease),box-shadow 250ms ease}
-.po-global-rail .po-nav-label{transition:opacity 280ms ease 115ms,max-width var(--po-motion-sidebar) var(--po-motion-ease)}
-.po-global-rail.po-rail-compact .po-nav-label{transition:opacity 200ms ease,max-width var(--po-motion-sidebar) var(--po-motion-ease)}
-.po-global-rail .po-nav-group-caption{transition:max-height var(--po-motion-sidebar) var(--po-motion-ease),opacity 280ms ease}
-.po-global-rail.po-rail-compact .po-nav-group-caption{transition:max-height var(--po-motion-sidebar) var(--po-motion-ease),opacity 180ms ease}
+@keyframes po-workspace-enter{from{opacity:.86;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+ .po-primary-pane .po-pane-content .studio-app .content.po-motion-stage,
+ .po-primary-pane .po-pane-content > .ud-app{animation:po-workspace-enter var(--po-motion-stage) var(--po-motion-ease) both}
+}
+.po-global-rail{transition:width var(--po-motion-sidebar) var(--po-motion-ease),flex-basis var(--po-motion-sidebar) var(--po-motion-ease)}
+.po-global-rail .po-nav-label,.po-global-rail.po-rail-compact .po-nav-label{transition:opacity var(--po-motion-fast) ease,max-width var(--po-motion-sidebar) var(--po-motion-ease)}
+.po-global-rail .po-nav-group-caption,.po-global-rail.po-rail-compact .po-nav-group-caption{transition:max-height var(--po-motion-sidebar) var(--po-motion-ease),opacity var(--po-motion-fast) ease}
 @media(prefers-reduced-motion:reduce){.po-unified-shell .po-global-rail{transition:none!important}}
 
 /* Show a real reduced-motion diagnosis instead of silently appearing broken. */

@@ -27,6 +27,11 @@ test('cannot dock the primary investigation or home screen in the secondary pane
  assert.deepEqual(L.nextDockLayout(original,{kind:'open',view:'investigate'}),original);
  assert.deepEqual(L.nextDockLayout(original,{kind:'open',view:'overview'}),original);
 });
+test('the current primary workspace cannot create a duplicate dock',()=>{
+ assert.equal(L.canDockWorkspace('understand','understand'),false);
+ assert.equal(L.canDockWorkspace('understand','explore'),true);
+ assert.equal(L.canDockWorkspace('overview','explore'),false);
+});
 test('secondary component, side and width are retained after serialization',()=>{
  let layout=L.nextDockLayout(L.DEFAULT_DOCK_LAYOUT,{kind:'open',view:'explore'});
  layout=L.nextDockLayout(layout,{kind:'resize',fraction:.42});

@@ -27,7 +27,14 @@ html, body { background: var(--po-bg); color: var(--po-ink); font-family: var(--
 
 .po-unified-shell .po-global-rail { background: var(--po-surface); border-color: var(--po-border); }
 .po-unified-shell .po-global-rail button.po-rail-toggle { color: var(--po-muted); background: var(--po-inset); border-color: var(--po-border); box-shadow: none; }
-.po-unified-shell .po-global-rail button.po-nav-item { min-height: 34px; border-radius: var(--po-radius-control); color: var(--po-muted); }
+.po-unified-shell .po-global-rail { gap: 4px; padding-block: 6px; }
+.po-unified-shell .po-rail-heading { height: 34px; flex-basis: 34px; }
+.po-unified-shell .po-global-rail button.po-rail-toggle { width: 32px; height: 32px; flex-basis: 32px; border-radius: var(--po-radius-control); }
+.po-unified-shell .po-nav-scroller { gap: 6px; padding-block: 2px 6px; }
+.po-unified-shell .po-nav-section { gap: 2px; }
+.po-unified-shell .po-nav-group-caption { padding-block: 5px 3px; }
+.po-unified-shell .po-global-rail button.po-nav-item { height: 34px; min-height: 34px; flex-basis: 34px; padding-block: 5px; border-radius: var(--po-radius-control); color: var(--po-muted); }
+.po-unified-shell .po-global-rail.po-rail-compact button.po-nav-item { width: 36px; padding-inline: 6px; }
 .po-unified-shell .po-global-rail button.po-nav-item:hover { background: var(--po-inset); color: var(--po-ink); }
 .po-unified-shell .po-global-rail button.po-rail-active { color: var(--po-accent); }
 .po-unified-shell .po-global-rail button.po-rail-active::after { background: var(--po-accent-surface); }
