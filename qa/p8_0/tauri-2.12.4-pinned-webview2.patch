@@ -1,0 +1,51 @@
+--- a/crates/tauri-bundler/src/bundle/windows/util.rs
++++ b/crates/tauri-bundler/src/bundle/windows/util.rs
+@@ -62,13 +62,35 @@
+-  let url = if arch == "x64" {
+-    WEBVIEW2_OFFLINE_INSTALLER_X64_URL
+-  } else {
+-    WEBVIEW2_OFFLINE_INSTALLER_X86_URL
+-  };
+-  let (guid, filename) = webview2_guid_path(url)?;
+-  let dir_path = base_path.join(guid);
+-  let file_path = dir_path.join(filename);
+-  if !file_path.exists() {
+-    fs::create_dir_all(dir_path)?;
+-    std::fs::write(&file_path, download(url)?)?;
+-  }
+-  Ok(file_path)
++  use sha2::{Digest, Sha256};
++  use std::io::Read;
++
++  if arch != "x64" {
++    return Err(Error::GenericError("Pinned WebView2 payload requires x64".into()));
++  }
++
++  // Use the admitted, signed standalone payload under the existing cache root.
++  // A missing or mismatched payload is a build error. Do not resolve an Evergreen URL.
++  let path = base_path
++    .join("dce095bb-66f3-4fd6-b0f0-fe4592ee7bc4")
++    .join("MicrosoftEdgeWebView2RuntimeInstallerX64.exe");
++  let metadata = fs::symlink_metadata(&path)?;
++  if !metadata.is_file() || metadata.len() != 295200992 {
++    return Err(Error::GenericError("Pinned WebView2 payload type or size mismatch".into()));
++  }
++
++  let mut file = fs::File::open(&path)?.take(295200993);
++  let mut hasher = Sha256::new();
++  let mut buffer = [0; 64 * 1024];
++  loop {
++    let count = file.read(&mut buffer)?;
++    if count == 0 {
++      break;
++    }
++    hasher.update(&buffer[..count]);
++  }
++  let expected = [
++    0x36, 0x76, 0x00, 0x0d, 0x66, 0x1e, 0xf2, 0x53, 0x2b, 0x38, 0x4d, 0x98, 0x5c, 0x4e, 0x50, 0x88,
++    0x62, 0xf3, 0xf7, 0xc0, 0x42, 0x6a, 0x9e, 0x7c, 0x66, 0x89, 0x5c, 0x28, 0xd9, 0xf0, 0xc8, 0xac,
++  ];
++  if hasher.finalize()[..] != expected {
++    return Err(Error::GenericError("Pinned WebView2 payload SHA-256 mismatch".into()));
++  }
++  Ok(path)
