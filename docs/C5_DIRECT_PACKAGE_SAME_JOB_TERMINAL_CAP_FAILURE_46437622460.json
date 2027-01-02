@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "operation": "C5-DIRECT-PACKAGE-SAME-JOB-20261130",
+  "run_id": 46437622460,
+  "job_id": 141913749795,
+  "attempt": 1,
+  "activation": "faab7c3b2299e6c703292d4be5544b6bcc7a8bcc",
+  "activation_parent": "28bea206b94d21883efc19cea94cff7790bce7a1",
+  "workflow_blob": "7e27c5c9568bac63d9a03d189f7b369039ff01a8",
+  "write_ahead": {
+    "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_WRITE_AHEAD_2026-11-30.json",
+    "blob_sha": "7cfc256c0aa847cabeb9c93a8850c348e7ac75c8"
+  },
+  "issued": {
+    "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ISSUED_2026-11-30.json",
+    "blob_sha": "2baed9f5543a0971d671d7616dee00544ef7deff"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "aac6e35e353d92caa60021ab8149e6169a37c663",
+    "anchor": "30-november-2026--owner-approves-one-direct-package-same-job-targeted-attempt"
+  },
+  "source": {
+    "commit": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69"
+  },
+  "harness": {
+    "commit": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "tree": "82a3c4ab332c9c20bec31faefdb5326af0582933"
+  },
+  "status": "TERMINAL_FAILURE_REPORT_SIZE_ONLY",
+  "provider": {
+    "conclusion": "failure",
+    "started": "2026-11-30T14:19:11Z",
+    "completed": "2026-11-30T14:35:19Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-11-30T14:19:14Z",
+        "completed_at": "2026-11-30T14:19:14Z"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-11-30T14:19:14Z",
+        "completed_at": "2026-11-30T14:19:16Z"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-11-30T14:19:16Z",
+        "completed_at": "2026-11-30T14:19:17Z"
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4,
+        "started_at": "2026-11-30T14:19:17Z",
+        "completed_at": "2026-11-30T14:35:16Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-11-30T14:35:16Z",
+        "completed_at": "2026-11-30T14:35:17Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-11-30T14:35:17Z",
+        "completed_at": "2026-11-30T14:35:17Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-11-30T14:35:17Z",
+        "completed_at": "2026-11-30T14:35:17Z"
+      }
+    ],
+    "artifact_count": 0,
+    "activation_run_count": 1
+  },
+  "observed": {
+    "markers": [
+      "2026-11-30T14:19:20.0187144Z C5_MANAGED_RUNNER_IMAGE 20261122.23.1",
+      "2026-11-30T14:19:33.3393322Z C5_CHROME_BOUND 4 155231488 152764713 4d7a44aee38b1a1aa1f8d52b13b76208c6230098dc9a29b47a65d3f3a9c42998",
+      "2026-11-30T14:19:34.0952339Z C5_APT_KEYRING /usr/share/keyrings/ubuntu-archive-keyring.gpg 0 0 0o777",
+      "2026-11-30T14:19:34.2480269Z C5_APT_KEYRING_PACKAGE_VERIFIED 80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+      "2026-11-30T14:19:36.3561534Z C5_APT_SIGNED_NOBLE_READY F6ECB3762474EDA9D21B7022871920D1991BC93C",
+      "2026-11-30T14:19:36.6702218Z C5_APT_PACKAGE_BOUND nasm 2.16.01-1build1 458884 22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3 cc42d1d93aedec675ce979cd2a7ae6ad280219be43f63683dfc96388b8c5cc81",
+      "2026-11-30T14:19:37.0885581Z C5_APT_PACKAGE_BOUND autoconf-archive 20220903-3 681370 36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7 62e0689d16125a72ab2adaf6161f0b4ccb22ef5159e11cedc15adaf495f24659",
+      "2026-11-30T14:19:37.0887905Z C5_APT_PREREQUISITES_READY",
+      "2026-11-30T14:30:21.7293680Z C5_SOURCE_WHEEL_BOUND pillow-13.1.0.dev0-cp311-cp311-manylinux_2_38_x86_64.manylinux_2_39_x86_64.whl 9939856 350d5e832767d9007423bf35d13e2026de10ae09d1a36468b4f0f005ed56c35d 9e7bde5a1d3ec5057fe54bda5d0526e9e138c9c3278c85505ce1bf4c1b43067b d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+      "2026-11-30T14:30:27.2077264Z C5_SOURCE_DISPOSITION 1558e99e1b70786dc460b890eec548b7ee772d4ac34e3ae91c7f94d0517c1a23",
+      "2026-11-30T14:30:32.5846995Z C5_SOURCE_PILLOW_FEATURES_AND_BROTLI_OK",
+      "2026-11-30T14:30:33.8931840Z C5_TEST_COUNTS 83 19 passed",
+      "2026-11-30T14:30:54.8425672Z C5_TARGET_COPY be39fee1726bea24a15eb94cbbae275434373c2b 60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69 1729 26236181",
+      "2026-11-30T14:31:34.6140378Z C5_TEST_COUNTS 130 15 passed",
+      "2026-11-30T14:31:34.6145870Z C5_TARGET_PYTEST tests/test_c1_product_integration.py 15",
+      "2026-11-30T14:31:47.4017263Z C5_TEST_COUNTS 132 58 passed",
+      "2026-11-30T14:31:47.4021574Z C5_TARGET_PYTEST tests/test_c4_cloud_intent.py 58",
+      "2026-11-30T14:31:54.9283473Z C5_TEST_COUNTS 134 18 passed",
+      "2026-11-30T14:31:54.9288067Z C5_TARGET_PYTEST tests/test_explore_linked_filters.py 18",
+      "2026-11-30T14:32:04.5096352Z C5_TEST_COUNTS 136 21 passed",
+      "2026-11-30T14:32:04.5100303Z C5_TARGET_PYTEST tests/test_p4_r03_verified_answers.py 21",
+      "2026-11-30T14:32:08.4750905Z C5_TEST_COUNTS 138 164 passed",
+      "2026-11-30T14:32:08.4755604Z C5_TARGET_PYTEST tests/test_c5_build_input_preflight.py 164",
+      "2026-11-30T14:32:09.3710044Z C5_NODE_COUNTS 139 # tests 54",
+      "2026-11-30T14:32:09.3711722Z C5_NODE_COUNTS 139 # pass 54",
+      "2026-11-30T14:32:09.3712507Z C5_NODE_COUNTS 139 # fail 0",
+      "2026-11-30T14:32:09.3713173Z C5_NODE_COUNTS 139 # cancelled 0",
+      "2026-11-30T14:32:09.3714387Z C5_NODE_COUNTS 139 # skipped 0",
+      "2026-11-30T14:32:09.3714830Z C5_NODE_COUNTS 139 # todo 0",
+      "2026-11-30T14:32:11.5585768Z C5_CHROME_EMBEDDED_CREDITS_PASS 5559007 859e6c3a537a2139c2df44245e5ce0c71258aca6003cba357dd61b778a2fe72f",
+      "2026-11-30T14:33:42.1184694Z C5_TARGET_FIXTURE_ISOLATION_PASS"
+    ],
+    "commands": [
+      "2026-11-30T14:30:33.8933803Z C5_COMMAND 83 python 0 0b49b0a9ea5d59d580a098ef32ec69781d1e5a98e3eea5457540f02aa5c80fe3 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:13.5053738Z C5_COMMAND 124 node 0 4281d61df2ed6c04a03dca0894204324ca27c72af51fe99267a268916f448e1f e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:13.7478055Z C5_COMMAND 125 node 0 597dc386a00a8ea61384e9ba13d9e55594b85e746217cdf5d118e19d301ef8f5 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:21.1153269Z C5_COMMAND 126 node 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:24.6761823Z C5_COMMAND 127 node 0 489e1613e298ec510e152bce43fd66911d778d1afc2f7f7bc33123233d794993 aa9b7207d2d2d42fbf4e013331ee76fc39b9b042505b38551893c1f60f35b63a",
+      "2026-11-30T14:31:25.0329651Z C5_COMMAND 128 python 0 6a1f32f7670e59d97eb4c9c7857513d96ae7b480aa406a6375b99a69558256a2 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:29.7471767Z C5_COMMAND 129 python 0 ec8080cd670a810ab41a2ca6c5084920bb4e82702252700e41ca0b3a025b22dc e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:34.6142873Z C5_COMMAND 130 python 0 69041d64df4e7c29e3921ec200083f1982f71d4014320f9ec25dc8836fa14ddc e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:38.8282122Z C5_COMMAND 131 python 0 5b65b8506a720a1bbde07ef4a03b3bdce24b7fa9b1d67cebc0a5511818e696b2 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:47.4018931Z C5_COMMAND 132 python 0 1e3863152373592ba08790e99c561509b978787835fc81d2eff49a174861cf45 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:51.1657380Z C5_COMMAND 133 python 0 de29aaa436ab3bd4ae583e330d8eff95ebd8af3e318ae7859d418eb34c0021b0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:54.9285307Z C5_COMMAND 134 python 0 5afd693e4d41d4282aceaf667479f5a1c2fe7644ffb57729bd12f9a0df27a262 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:31:58.9422218Z C5_COMMAND 135 python 0 9435f05396e02b5582aed16cff2a7c2b19b529f4e110c76ec94443b58ede9d07 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:04.5098417Z C5_COMMAND 136 python 0 ef147e8a8a6c8fa4414d54a261c18ed01f6654c0120eba22d50cf17cd88c49f3 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:05.6665898Z C5_COMMAND 137 python 0 1bba664e5cbb618a47ea48d797ad269686fe7569a35abd79ac7f3ad8bad2ae5e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:08.4752659Z C5_COMMAND 138 python 0 d6a639510727d79f4eb3829be161aa2ef8419b550f0b3fd47400c7ad62247626 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:09.3716123Z C5_COMMAND 139 node 0 9cb8cfc5ef473797c53de871d00989cf37bf9ef346d59a76a673daf79c3a8dbc e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:11.5587372Z C5_COMMAND 140 node 0 f18437e2cd574c7a0af52857f0703e3e87f88c0e6d53aa4b45648478e9b7fb17 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:32:13.2959958Z C5_COMMAND 141 node 0 37ebac31447ea2a8050bf76cec54e4412c9643a0d0b42fe90a43df322421c676 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:33:21.7282092Z C5_COMMAND 142 node 0 426d6449c0861be546204de49387d04beac0c7c50bb84b358bad0308b1d615b6 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:33:23.3654316Z C5_COMMAND 143 node 0 0f70a157f6699b9ae077f52ecd36844355be80696f2eb6821d95c90702071423 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:33:42.0306513Z C5_COMMAND 144 node 0 95b047f2f0a5c87330ac4954d64fc8ce553cf3530af725272f83ddf6e1a14f33 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:33:43.7164423Z C5_COMMAND 145 node 0 2c3f1a454d90935c10114e13da22e682a6aa8df02c860e77d989c3b7886eb30e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "2026-11-30T14:35:14.6040946Z C5_COMMAND 146 node 0 4e57e46458baeea1249109e407a615c4588ba9cb1969885f36fe6020fc7b67ba e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "terminal": [
+      "2026-11-30T14:35:16.8454421Z Traceback (most recent call last):",
+      "2026-11-30T14:35:16.8454958Z   File \"<stdin>\", line 298, in <module>",
+      "2026-11-30T14:35:16.8468938Z ValueError: TERMINAL_CAP",
+      "2026-11-30T14:35:16.8618730Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  "tests": {
+    "stage_a": 19,
+    "c1_c3": 15,
+    "c4": 58,
+    "explore": 18,
+    "p4_verified_answers": 21,
+    "build_input_guards": 164,
+    "node": 54,
+    "browser": {
+      "browser:intercepted": 32,
+      "browser:p1-projects": 2,
+      "browser:p4": 13
+    },
+    "total": 396,
+    "scope": "All listed pass; Python and Node explicit count markers; browser groups inferred from successful collection/execution commands and subsequent line 298 terminal cap exception after all exact browser identity and pass assertions. Browser identities from pinned prior receipt, not a recovered current raw report. Frontend pass inferred from control flow, not included in total."
+  },
+  "failure": {
+    "exception": "ValueError: TERMINAL_CAP",
+    "stdin_line": 298,
+    "cap_bytes": 65536,
+    "explanation": "Final compact JSON serialized then cap assertion failed. No complete terminal JSON emitted; actual byte count not logged. All earlier test, native, exact target copy, acquisition budget, scratch settlement and final budget assertions had passed by control flow. No observed product defect. Do not fabricate missing terminal receipt or treat provider failure as PASS."
+  },
+  "settlement": {
+    "current": "OBSERVED_OWNED_SCRATCH_REMOVED_BY_CONTROL_FLOW",
+    "evidence": "Exact workflow lines 285-298: ops.finish_owned_scratch() and cleanup guard at 292, final budget guard at 294-295, then terminal serialization and cap. Exact adapter checks uncertain flag, local ports, owned browser home, scratch removal; finish asserts scratch absent. Not independent host-wide attestation. Prior run 46427483652 remains historically unverified."
+  },
+  "disarm": {
+    "restore_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+    "scope": "Restore exact original disarmed workflow in same reconciliation commit; no retry, additional diagnostics, promotion or phase."
+  },
+  "recommendation": "Owner decision only: consider accepting the exact control-flow evidence as a narrow evidence-method reconciliation rather than rerun all tests; formal complete terminal receipt absent, C5 remains 7/8 unless owner approves valid reconciliation/promotion. No new workstream.",
+  "c5_credit": false
+}

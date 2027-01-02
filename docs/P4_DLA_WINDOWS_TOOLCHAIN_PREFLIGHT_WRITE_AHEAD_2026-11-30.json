@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "operation": "P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-20261130",
+  "state": "PREPARED",
+  "starting_head": "03110d6a1624674c8eebcee158fec3dc44646f6f",
+  "starting_tree": "536f2fc4ae916ef64bb505a2a5019431b533a574",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "e7a45faa03d3e6932559552386f3b09812b2b36d",
+    "anchor": "30-november-2026--owner-authorises-one-use-windows-toolchain-preflight"
+  },
+  "draft": {
+    "path": "docs/P4_DLA_WINDOWS_TOOLCHAIN_PREFLIGHT.DRAFT.yml",
+    "blob_sha": "fafd9ea5e67dceedbe2c66fb995dd68564af1775"
+  },
+  "source_sha": "ccf1cb777d990fc11af763a0e7732531852ed757",
+  "scope": {
+    "repository_public": true,
+    "runner": "windows-2025-vs2026",
+    "jobs": 1,
+    "timeout_minutes": 5,
+    "script_seconds": 180,
+    "observations": 23,
+    "max_rows": 24,
+    "max_file_bytes": 268435456,
+    "max_total_bytes": 1073741824,
+    "max_receipt_bytes": 24576,
+    "checkout": 0,
+    "acquisitions": 0,
+    "installs": 0,
+    "compiles": 0,
+    "runtime_launches": 0,
+    "script_network": 0,
+    "uploads": 0,
+    "retries": 0,
+    "paid_resources": 0
+  },
+  "activation": {
+    "workflow_path": ".github/workflows/p4-dla-windows-toolchain-preflight-once.yml",
+    "commit_message": "ci(p4): observe Windows toolchain once [P4-DLA-WIN-TOOLCHAIN-PREFLIGHT-20261130]",
+    "write_ahead_parent": "RESULTING_WRITE_AHEAD_COMMIT",
+    "attempt": 1,
+    "transformation": "Only replace inert header/dispatch trigger, job false guard and unconditional refusal step; preserve observation step byte-identically. Exact push branch/path and event parent/head/message/attempt/nonforce/nondelete/public guards. Single-file commit."
+  },
+  "review": {
+    "existing_workflows": 137,
+    "all_pinned_triggers_reviewed": true,
+    "other_matching_triggers": 0,
+    "head_runs": 0,
+    "queued_branch_runs": 0,
+    "in_progress_branch_runs": 0
+  },
+  "expected": "one provider run/job attempt 1; terminal bounded receipt, disarm by deletion of exact new workflow; no admission or credit",
+  "recovery": "Check live head, exact activation commit, provider runs and job identity before any action. No replay. If pending or uncertain record and disarm with expected HEAD once safe."
+}

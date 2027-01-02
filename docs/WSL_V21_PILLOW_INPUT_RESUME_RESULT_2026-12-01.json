@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-INPUT-RESUME-20261201",
+  "source_commit": "3ec5d12b3ad069f81f256202371287dfaa274822",
+  "script_blob": "f8f36475aef4c51f5b348e1268ee529098fd0e66",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "status": "PASS_STAGED_NOT_ADMITTED",
+  "archives": [
+    {
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "bytes": 876263,
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "metadata_sha256": "24939b84ead30ff4581918c8d5a95aafd377f6a8afc61f30ea18358a8786bfa4",
+      "notice_candidates": 19,
+      "nested_metadata_count": 12
+    },
+    {
+      "filename": "pybind11-3.1.0-py3-none-any.whl",
+      "bytes": 319402,
+      "sha256": "b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0",
+      "metadata_sha256": "b00ce3708f23fe41c44be8cd46545c9a16c91d9a3e1c51a4047ac683cebe060c",
+      "notice_candidates": 1,
+      "nested_metadata_count": 0
+    },
+    {
+      "filename": "auditwheel-6.8.1-py3-none-any.whl",
+      "bytes": 65293,
+      "sha256": "9cc3a9038d970c843ede84c6ebd3d837350162f6bb1843c11bda8a5d6b5fe39a",
+      "metadata_sha256": "0fffa14395f46174f89bb3be1d1823b6ff9f46d02f6181e920447d5eb9ad6ad5",
+      "notice_candidates": 3,
+      "nested_metadata_count": 0
+    },
+    {
+      "filename": "pyelftools-0.33-py3-none-any.whl",
+      "bytes": 201178,
+      "sha256": "f215ad5f47d3f1373a21496a6c9e0707c622840d0622f23ff7ce08678b020036",
+      "metadata_sha256": "dbbb739509c795b8b7e700057880a88365218bb1c7216b198a22c97c8aedce62",
+      "notice_candidates": 1,
+      "nested_metadata_count": 0
+    },
+    {
+      "filename": "patchelf-0.17.2.4-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.musllinux_1_1_x86_64.whl",
+      "bytes": 482846,
+      "sha256": "d9b35ebfada70c02679ad036407d9724ffe1255122ba4ac5e4be5868618a5689",
+      "metadata_sha256": "aa3669331c8f0eb42dd0cee1f53fc5503bebbcc65f92e9d9ba930d7455c2472f",
+      "notice_candidates": 2,
+      "nested_metadata_count": 0
+    },
+    {
+      "filename": "vcpkg",
+      "bytes": 8639624,
+      "sha256": "8b10d43c1392a2d51622b1e439cb952289dcf56cbb595eb935847e79fe00d303",
+      "metadata_sha256": null,
+      "notice_candidates": 0,
+      "nested_metadata_count": 0
+    }
+  ],
+  "body_bytes": 10584606,
+  "new_body_bytes": 9708343,
+  "new_archives": 5,
+  "reused_archives": 3,
+  "redirects": 1,
+  "git_fetches": 2,
+  "sources": [
+    {
+      "repository": "python-pillow/Pillow",
+      "commit": "35a4496add72b26df649238d84a5be55a0b264ef"
+    },
+    {
+      "repository": "microsoft/vcpkg",
+      "commit": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323"
+    }
+  ],
+  "notice_candidates": 26,
+  "python_source_false_positive_candidates": 2,
+  "installation": "NOT_PERFORMED",
+  "native_build": "NOT_PERFORMED",
+  "limitations": "Receipt checked against exact original wheel pins and byte totals, no independent owner filesystem inspection. Full notice inventory is retained in private complete.json and original wheel bodies; only counts/metadata digests here. Not builder admission or native dependency graph verification.",
+  "official_credit": 0,
+  "source_credit": 0
+}

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "status": "HELD_SOURCE_PREPARATION_AWAIT_REVIEW_AND_AUTHORITY",
+  "base_sha": "a965ff22f1997cf2df2104b244117393a8b357cb",
+  "source": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+  "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+  "sources": {
+    "adapter": {
+      "path": "tools/wsl_persistent_linux_validation.py",
+      "blob_sha": "dc29434a9f98d2d68473d287aa637032c3add0e2"
+    },
+    "publication": {
+      "path": "tools/wsl_persistent_linux_receipt.py",
+      "blob_sha": "912fb26dc6945c38b8850dbf9619a577b65f2af1"
+    },
+    "original_admission": {
+      "path": "qa/c5_managed_dev/python_stage.py",
+      "blob_sha": "98449dd6526613e0470be8f6651f106f0e958381",
+      "commit": "da35086aedade7c6d8be7c1872ebe9c84613c773"
+    },
+    "binding": {
+      "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+      "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+    }
+  },
+  "scope": "Fresh isolated 7-package smoke venv from existing admitted local archives; exact 19 harness admission cases before 53 candidate tests using retained full app, original loader, receipt and policy predicates. Local Git object archive materialization verified against exact blob tree; no acquisition, build, repair, hosted spoof, owner data, native product, model, installer or promotion.",
+  "verification": {
+    "method": "Connector static source inspection and exact Git tree metadata; no Python interpreter execution of new source or fixtures",
+    "tree_counts": {
+      "candidate": 1872,
+      "harness": 1669
+    },
+    "selector_counts": [
+      6,
+      9,
+      21,
+      5,
+      8,
+      4
+    ],
+    "admission_count": 19,
+    "limitations": [
+      "Source-only draft; full syntax, synthetic fixture and integration tests outstanding; no real WSL execution.",
+      "Local availability of both exact Git object trees and git archive parity unverified; stop without fetch on missing or drift.",
+      "Separate minimal smoke venv install from retained local wheels requires exact new scope; existing full application is not reinstalled.",
+      "Publication helper strict PASS schema and Windows callback target hold only; no live target, CLI binding or authenticated round trip. Original state machine must be bound and tested before use.",
+      "No independent OS/network sandbox; explicit clean environment and local-only commands are not isolation attestation."
+    ]
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-LINUX-VALIDATION-20261203",
+  "status": "APPROVED_ONE_WSL_PASS_RECEIPT_PUBLICATION",
+  "parent": "25795037bc8da34292d3375af115ab70fb62a899",
+  "owner_instruction": "I approve one owner-local WSL validation of the exact held candidate, covering 19 admission and 53 backend tests using existing verified dependencies and a fresh isolated smoke environment, with a 100-minute maximum batch limit. I also approve one dedicated public GitHub receipt issue and one sanitised success receipt through the authenticated Windows GitHub CLI. Preserve all licensing, security, acceptance and recovery requirements. No recompilation, new dependency acquisition, promotion or replay. Maintain R0.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "391d662c48824553877097dfded8b6a30841c1ed",
+    "anchor": "3-december-2026--owner-approves-final-wsl-validation-and-receipt-publication"
+  },
+  "issue_receipt": {
+    "path": "docs/WSL_V21_LINUX_ISSUE_RESULT_2026-12-03.json",
+    "blob_sha": "23e44d07db08437c98855ecdb1d513957390a7b5"
+  },
+  "target": {
+    "number": 17,
+    "id": 6764119549
+  },
+  "issued_worker": {
+    "path": "tools/wsl_persistent_linux_validation.py",
+    "blob_sha": "b616d1595c8dfd7a52a6293b9c225d3ef07ea998"
+  },
+  "validation_binding": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_BINDING_2026-12-03.json",
+    "blob_sha": "6c34cd68e56463c651a9c981e66335f68298a52e"
+  },
+  "review": {
+    "path": "docs/WSL_V21_LINUX_VALIDATION_REVIEW_2026-12-03.json",
+    "blob_sha": "24b6f1ca793f2c73bfdabf58a633a4437fe9f957"
+  },
+  "scope": "Single public fixed-schema PASS comment through existing owner-authenticated Windows gh. No credential transfer to WSL, no raw logs, private paths or dependency bodies. Lookup only if POST outcome uncertain; no second POST. No validation replay.",
+  "acceptance_credit": 0
+}

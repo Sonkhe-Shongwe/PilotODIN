@@ -1,0 +1,11 @@
+name: C5 SciPy standard PE facts (consumed)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disarmed:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: exit 1

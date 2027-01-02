@@ -9,11 +9,11 @@ import json
 import re
 import pandas as pd
 try:
-    from . import analytics, quality, storage
+    from . import ai_tools, analytics, quality, storage, project_lifecycle
 except ImportError:
-    import analytics, quality, storage
+    import ai_tools, analytics, quality, storage, project_lifecycle
 
-ALLOWED = frozenset({'overview', 'compare', 'missingness', 'distribution'})
+ALLOWED = frozenset(ai_tools.ALLOWED_TOOLS.keys())
 
 
 def init():
@@ -22,7 +22,8 @@ def init():
         CREATE TABLE IF NOT EXISTS investigations_v1 (
           id TEXT PRIMARY KEY, project_id TEXT NOT NULL, objective TEXT NOT NULL,
           dataset_version INTEGER NOT NULL, status TEXT NOT NULL,
-          created_at TEXT NOT NULL, updated_at TEXT NOT NULL
+          created_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+          FOREIGN KEY(project_id) REFERENCES projects(id)
         );
         CREATE INDEX IF NOT EXISTS ix_investigations_v1_project
           ON investigations_v1(project_id, updated_at DESC);
@@ -54,6 +55,34 @@ def _receipt_params(operation: str, params: dict) -> dict:
         return {'x':params.get('x'),'y':params.get('y'),'aggregation':'median'}
     if operation in ('missingness','distribution'):
         return {'column':params.get('column')}
+    if operation == 'correlation':
+        return {'method': str(params.get('method') or 'pearson').lower()}
+    if operation == 'grouped_rate':
+        return {
+            'measure': params.get('measure'),
+            'group_by': params.get('group_by'),
+            'label': params.get('label'),
+            'denominator': str(params.get('denominator') or 'all_rows'),
+        }
+    if operation == 'sentinel_review':
+        return {
+            'measure': params.get('measure'),
+            'group_by': params.get('group_by'),
+            'token': params.get('token'),
+            'label': params.get('label'),
+        }
+    if operation == 'prediction_timing_review':
+        moment = params.get('prediction_moment')
+        source = params.get('label_source')
+        ctx = None
+        if moment is not None or source is not None:
+            ctx = {
+                'prediction_moment': str(moment or '')[:200],
+                'label_source': str(source or '')[:200],
+            }
+        return {'target': params.get('target'), 'context': ctx}
+    if operation == 'recommended_charts':
+        return {'limit': params.get('limit', 4)}
     return {}
 
 
@@ -61,6 +90,13 @@ def create(project_id: str, objective: str):
     version = quality.current_version(project_id)
     uid, now = storage.uid(), storage.now()
     with storage.connect() as con:
+        con.execute('BEGIN IMMEDIATE')
+        project_lifecycle.require_active_for_write(con,project_id)
+        latest=con.execute(
+            "SELECT current_version FROM quality_state WHERE project_id=?",(project_id,)
+        ).fetchone()
+        if latest is None or latest["current_version"]!=version:
+            raise RuntimeError("Dataset changed before investigation creation. Refresh and try again.")
         con.execute('INSERT INTO investigations_v1 VALUES (?,?,?,?,?,?,?)',
                     (uid, project_id, objective, version, 'draft', now, now))
     return load(uid)
@@ -102,8 +138,11 @@ def load(ident: str):
 
 def run(ident: str, operation: str, params: dict, expected_version: int, *, execution_key: str | None = None):
     """One synchronous, bounded, verified tool execution per user gesture."""
-    if operation not in ALLOWED:
-        raise ValueError('Unsupported read-only investigation tool')
+    name = ai_tools._check_tool_name(operation)
+    if not isinstance(params, dict):
+        raise ai_tools.GovernedToolError('Tool parameters must be an object', status=422)
+    ai_tools._scan_strings_for_injection(params)
+    operation = name
     if execution_key is not None:
         if not isinstance(execution_key,str) or not re.fullmatch(r'[a-f0-9]{32}:[0-7]',execution_key):
             raise ValueError('Invalid execution receipt')
@@ -120,7 +159,12 @@ def run(ident: str, operation: str, params: dict, expected_version: int, *, exec
     if expected_version != investigation['version'] or investigation['stale']:
         raise RuntimeError('Dataset version changed. Start a new investigation to preserve prior evidence.')
     project_id = investigation['project_id']
-    df, current = quality.current_data(project_id)
+    try:
+        df, current = quality.current_data(project_id)
+    except quality.QualityArchivedError as exc:
+        # Early read-side archive admission must not escape the existing
+        # lifecycle conflict contract for investigation mutations.
+        raise project_lifecycle.ProjectLifecycleError(str(exc), exc.status) from exc
     if current != expected_version:
         raise RuntimeError('Dataset changed during the investigation. Refresh before running a tool.')
     args = {}
@@ -143,18 +187,27 @@ def run(ident: str, operation: str, params: dict, expected_version: int, *, exec
             raise ValueError('Select an existing column')
         result = analytics.missingness_diagnostics(df, current, column)
         args = {'column': column}
-    else:
+    elif operation == 'distribution':
         column = params.get('column')
         if not isinstance(column, str) or column not in df:
             raise ValueError('Select an existing column')
         result = analytics.investigate(df, current, 'numeric_distribution', column)
         args = {'column': column}
+    else:
+        tool_out = ai_tools.execute_tool(project_id, operation, params, expected_version=expected_version)
+        raw_result = tool_out['result']
+        if isinstance(raw_result, dict):
+            result = {**raw_result, 'result_sha256': tool_out['result_sha256']}
+        else:
+            result = {'value': raw_result, 'result_sha256': tool_out['result_sha256']}
+        args = tool_out['params']
     eid, now = storage.uid(), storage.now()
     payload = json.dumps(result, allow_nan=False)
     with storage.connect() as con:
         # Reserve the write lock BEFORE validating version; quality commits
         # cannot slip in between the final check and the evidence insert.
         con.execute('BEGIN IMMEDIATE')
+        project_lifecycle.require_active_for_write(con,project_id)
         if quality.current_version(project_id) != current:
             raise RuntimeError('Dataset changed while processing. Result was not saved.')
         if execution_key is not None:

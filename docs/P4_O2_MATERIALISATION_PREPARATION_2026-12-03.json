@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-MATERIALISATION-PREPARATION-20261203",
+  "status": "HELD_DETACHED_O2_PREPARATION_COMPLETE_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "87a7d6ed7013c670760aabd28eeeb1eb18c369ab",
+    "anchor": "3-december-2026--owner-approves-bounded-detached-o2-materialisation-preparation"
+  },
+  "preparation_head": "e843842e24065ba186bff384b5b87b54b14adac2",
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "o1_candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "source_delta": [
+    {
+      "path": "backend/import_preflight.py",
+      "before": "58b89d6ee59319a5b4127e667f78f43c1ca6c893",
+      "after": "a24a738913b7208c07346f75c55ae1cbab633ce1",
+      "additions": 48,
+      "deletions": 0
+    },
+    {
+      "path": "tests/test_p4_o2_csv_preflight_parity.py",
+      "after": "c930a493d0f300d0820767233ee73720085ed980",
+      "additions": 165,
+      "deletions": 0
+    }
+  ],
+  "reason": "O1 inclusive source preflight+parse 85.5–87.4% of large wide-case median elapsed, replay-copy-site zero. Existing _csv_dimensions decodes all bytes and allocates all fields before actual pandas parsing; eliminate those allocations only for provably simple immutable inputs, not the shape check or verified source read.",
+  "design": {
+    "eligible": "Exact bytes, <= existing 40 MiB CSV field bound, ASCII, no quote/CR/NUL, standard Excel CSV dialect parameters. LF record separator, blank lines skipped, width comma count plus one. Check header and each nonempty data row using same _check_shape and max(header_width,row_width), preserve ragged semantics. Headerless/empty input uses original shape check; actual parser still rejects invalid imports as before.",
+    "algorithm": "bytes.find LF and bytes.count comma within offsets; no decoded buffer, per-field allocations, input slicing or global field-limit change. Existing byte bound implies each field <= original temporary field limit. No cross-call or cross-lease retained data. Every other input falls back to original guarded csv.reader with its original encoding, field-limit restoration and error behavior.",
+    "scope": "Shared preflight applies to eligible immutable bytes in both initial import and Quality materialisation; paths, BOM, non-ASCII, quotes, CRLF, NUL, nonstandard dialect, oversized bytes and XLSX use unchanged original paths. Actual pandas header/decoder/identifier typing and final shape guards remain unchanged. No source read, integrity, admission, journal, version, lifecycle or publication changes."
+  },
+  "review": {
+    "exact_parent": true,
+    "exact_two_path_delta": true,
+    "original_files": 2017,
+    "candidate_files": 2018,
+    "unchanged_original_files": 2016,
+    "workflow_files_unchanged": 146,
+    "recursive_trees_not_truncated": true,
+    "inverse_diff": "Removing added helper and two dispatch lines yields exact original source; original _csv_dimensions and remainder unchanged.",
+    "tests_prepared": "44 parametrized/individual generated-only cases by static count, including legacy-vs-fast shape/encoding/error outcomes, actual row/column/cell limits, ragged/blank rows, long fields, fallback cases, frame/identifier parity, pre-pandas rejection and unchanged source bytes. Count is source-derived, not collection evidence.",
+    "qualification": "Static source review only. No compiler, test collection, test execution, benchmark, CI, dependencies, promotion or owner-local invocation. No latency or RAM gain established. Possible narrower eligibility on real CSVs and extra scan overhead on fallback; worst-case blank lines/complex CSV performance not measured. Preserve source and reject unsafe candidate if parity or benefit fails.",
+    "observed_ci_runs": 0
+  },
+  "next": {
+    "stage": "Separate explicit bounded validation approval required",
+    "proposal": "Review exact candidate and existing focused CF-01/CF-02 and persistent analytical/owned HTTP regressions, prepare exact one-use validation-only binding under admitted retained WSL environment. Include candidate's new parity tests, compare existing original fixtures and unchanged guardrails, no benchmark until distinct reviewed measurement authority. Subsequent same-case O5 requires separate baseline-comparison plan and promotion decision. No automatic retry.",
+    "constraints": "No cross-lease raw caching, new dependencies, CI, execution under preparation grant, product promotion, phase advance or licence redistribution. Retain original private environment and exact O1 evidence. R0."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  }
+}

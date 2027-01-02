@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-COMPILED-XCB-SCOPE-REVIEW-20261202",
+  "parent": "d98131cdd759d7f320bbbde7c1a92a9685b1c804",
+  "status": "PROPOSED_PRIVATE_COMPILED_INPUT_SCOPE_OWNER_DECISION_REQUIRED",
+  "evidence": {
+    "native_notice_receipt": {
+      "path": "docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json",
+      "blob_sha": "9a85cca099f41b07d869879d22f2f47f12126397"
+    },
+    "readiness_receipt": {
+      "path": "docs/WSL_V21_PILLOW_WHEEL_READINESS_RESULT_2026-12-02.json",
+      "blob_sha": "1314b93229dd73ddae8cbcefd1b598986554ff14"
+    },
+    "libxcb": {
+      "version": "1.17.0",
+      "upstream_mirror": "gitlab-freedesktop-mirrors/libxcb",
+      "ref": "libxcb-1.17.0",
+      "path": "COPYING",
+      "git_blob": "54bfbe5b02074d0c276959c9140072ccba0dc670",
+      "bytes": 1337,
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "verification": "Reconstructed retrieved UTF-8 COPYING in isolated Python, recomputed exact Git blob identity and SHA-256; both match upstream Git blob and retained owner-reported 1337-byte notice. Licence explicitly permits use/copy/modification subject to retaining copyright and permission notices; advertising-name condition also applies. Match concerns COPYING, not historical build or complete binary provenance.",
+      "recipe_blob": "81956238a1b620565e47e74991bedd6995776277"
+    },
+    "related": [
+      {
+        "port": "libxau",
+        "version": "1.0.12#2",
+        "retained_notice_sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+        "declared": "MIT-open-group",
+        "recipe_blob": "18a0fe48275d8aefbc7e9a5fc1fd280be3921861",
+        "corroboration": "https://packages.fedoraproject.org/pkgs/libXau/libXau-devel/"
+      },
+      {
+        "port": "libxdmcp",
+        "version": "1.1.5#1",
+        "retained_notice_sha256": "8a3c3f35b0dbcb60a4e242b9e4394a352a65bb27deb2938ea1e2e62a626e16e9",
+        "declared": "MIT-open-group",
+        "recipe_blob": "ecb82b821a91ab72216b8d82a3fd780e8bca8687",
+        "corroboration": "https://archlinux.org/packages/extra/x86_64/libxdmcp/"
+      },
+      {
+        "port": "xcb-proto",
+        "version": "1.17.0",
+        "retained_notice_sha256": "5b21b108f68852708f8fa417b5b73042e7353055ad293ca1c24b0dbbdd763a95",
+        "declared": "MIT AND MIT-open-group AND X11-distribute-modifications-variant",
+        "recipe_blob": "6300ec87d6e0bf78c399a40bb4a4617a6ab42ec6",
+        "corroboration": "https://formulae.brew.sh/formula/xcb-proto"
+      }
+    ],
+    "related_limitation": "Exact upstream COPYING mirror lookups for libxau/libxdmcp/xcb-proto/xorg-macros returned 404; retained hashed notices and recipe declarations remain evidence, distribution metadata corroborates but is not byte-identity verification or substitute for notices.",
+    "macro": {
+      "status": "HISTORICAL_SCOPE_UNRESOLVED",
+      "source_commit": "c617eee22ae5c285e79e81ec39ce96862fd3262f",
+      "manifest": "https://vcpkg.io/en/package/xcb-util-m4.html",
+      "findings": "Two exact source macro licence grants not established. Three aclocal marker occurrences, zero selected markers in four configure scripts, not proof of historical non-use or absence of derivative material. No direct permission inferred from a null licence or downstream package labels. Direct upstream tree and Debian copyright access unsuccessful."
+    }
+  },
+  "proposal": {
+    "recommended": "Preserve all existing native evidence; distinguish already compiled permissively licensed library inputs from unresolved historical Autoconf macro source. Seek owner decision on narrowly scoped prospective private compiled-input use, conditional on applicable rights being established and actual input/output boundary verified. Do not execute, copy into new workspace, modify or distribute disputed macro source; no public wheel, binary, installer or redistribution. No retrospective clearance. Owner approval cannot supply third-party rights. If the remaining historical uncertainty prevents applicable-use review, retain hold and pursue qualified licence confirmation or a separately approved compliant replacement.",
+    "technical_boundary": "Reuse existing 40-entry native graph and exact 740-entry include/lib projection, zero selected macro files, preserve original source/notice/journal data. Retain applicable full notices; do not represent empty macro notice as permission. No native regeneration, acquisition, sudo, product/model/owner data or acceptance substitution. Final exact execution binding and material integration checks remain required; proposal does not activate held source.",
+    "alternative": {
+      "route": "Signed Ubuntu Noble prebuilt XCB-family packages extracted into separate private prefix, not installed system-wide, only if exact signed identities, full applicable notices, security review and transitive closure can be established.",
+      "known_difference": "Ubuntu Noble libxcb1/libxcb1-dev 1.15-1ubuntu2 versus current pinned 1.17.0; do not silently substitute, require separate reviewed version/feature disposition and owner approval.",
+      "references": [
+        "https://packages.ubuntu.com/noble/libxcb1",
+        "https://packages.ubuntu.com/noble/amd64/libdevel/libxcb1-dev"
+      ],
+      "status": "UNAPPROVED_PLANNING_ONLY_NOT_PROVEN_COMPLIANT"
+    }
+  },
+  "next": "Owner selects proposed private compiled-input scope or separately reviewed compliant alternative; no permission waiver. On scoped decision, finish exact execution binding and remaining applicable-use review against existing evidence. If rights cannot be established, stop rather than cycle further generic scans.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

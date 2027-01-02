@@ -1,0 +1,38 @@
+# HELD DRAFT ONLY; replace the write-ahead placeholder only after exact owner execution approval. Diagnostic only; no original acceptance substitution.
+# One-use Linux P1 Export to P4 transition diagnosis; retain prior Windows PASS and all original acceptance requirements.
+name: C5 P1 Export to P4 targeted real-HTTP transition diagnostic
+on:
+  push:
+    branches: [feature/live-dev-workspace-20261023]
+    paths: ['.github/workflows/c5-staged-pipeline-regression-once.yml']
+permissions:
+  contents: read
+env:
+  CI: "true"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+  C5_BASE_SOURCE_SHA: "81eba471a933135037a4a90d0ee81a0e12f96926"
+  C5_EXECUTION_SOURCE_SHA: "7469c80362a736fe19ef667a0d57c0ad40435835"
+  C5_GENERATION: "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
+jobs:
+  linux:
+    if: >-
+      ${{ github.event_name == 'push' && github.ref == 'refs/heads/feature/live-dev-workspace-20261023' && github.event.before == 'WRITE_AHEAD_COMMIT_REQUIRED_AFTER_APPROVAL' && github.event.after == github.sha && github.event.head_commit.id == github.sha && github.event.head_commit.message == 'ci(c5): execute original P1 export to P4 transition diagnostic [C5-P1-P4-TRANSITION-20261130]' && github.run_attempt == 1 && github.event.forced == false && github.event.deleted == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: "7469c80362a736fe19ef667a0d57c0ad40435835"
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Prepare reviewed environment and execute 2 original P1 Export and 13 original P4 browser cases
+        id: functional
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(id -u)" != 0
+          test "$(git rev-parse HEAD)" = '7469c80362a736fe19ef667a0d57c0ad40435835'
+          test "$(git rev-parse 'HEAD^{tree}')" = '56aaa41f38791c1fbaab9a1ad353a2810992d6f2'
+          printf 'C5_CHECKOUT_HEAD=%s\nC5_CHECKOUT_TREE=%s\n' "$(git rev-parse HEAD)" "$(git rev-parse 'HEAD^{tree}')"
+          /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3.11 -B -m qa.c5_managed_dev.functional_driver linux-x64-cp311-source-test --p1-p4-transition

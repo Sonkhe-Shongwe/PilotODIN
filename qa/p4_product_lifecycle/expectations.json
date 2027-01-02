@@ -1,0 +1,38 @@
+{
+  "scope": "P4 detached product lifecycle, freeze before edits",
+  "base": "ad4f69d7db085c7d73e0369afe2645395d56fd43",
+  "allowed": [
+    "backend/adaptive_policy.py",
+    "backend/adaptive_reasoning.py",
+    "backend/adaptive_journal.py",
+    "backend/persistent_analysis.py",
+    "backend/autonomy.py",
+    "backend/dai_report_evidence.py",
+    "frontend/src/InvestigationCanvas.tsx",
+    "tests/test_p4_adaptive_owned_http.py",
+    "frontend/tests/p4-adaptive-receipt-contract.test.cjs",
+    "qa/p4_product_lifecycle/expectations.json"
+  ],
+  "backend": [
+    "tests/test_p4_persistent_analysis.py",
+    "tests/test_p4_persistent_owned_http.py",
+    "tests/test_p4_adaptive_owned_http.py"
+  ],
+  "adaptive_cases": 11,
+  "legacy": "Retained original tests unchanged",
+  "expected": [
+    "3 grouped-rate receipts; East 1/2, West 1/1, blank 1/1",
+    "report save and prior corruption refusal; immutable saved revision",
+    "proposal/version/foreign receipt refusals",
+    "advisory context_missing, no training clearance and report refusal",
+    "actual DATA deferral/resume, no duplicate",
+    "cancel/stale publication refusal",
+    "DB failure rollback and blocked lane",
+    "budget and mode drift",
+    "empty guard"
+  ],
+  "frontend": "Explicit adaptive prefix, v4 structured numerical facts, grouped denominators, advisory warning, unknown fallback, legacy unchanged; typecheck plus targeted node source contract",
+  "max_steps": 8,
+  "max_bytes": 65536,
+  "timeout": 300
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "operation": "C5-TARGETED-FINAL-INTEGRATION-20261130",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "5b6c28b962e78399644941d142cdeb2f2778402a",
+    "anchor": "30-november-2026--owner-approves-one-targeted-final-c5-integration-attempt"
+  },
+  "preparation": {
+    "path": "docs/C5_TARGETED_FINAL_INTEGRATION_PREPARATION_2026-11-30.json",
+    "blob_sha": "a4a15ca578edde0663ddaf833734d1b34f9836a5"
+  },
+  "activation": {
+    "commit": "5bfbcc9984b33a4823c5fc56b381f1fbaffc1e04",
+    "parent": "895f5f3edbe28178670cb4ceefd62d52529122c4",
+    "workflow_blob": "93ace565529c588c49976bd65d0b4bc54d292b14",
+    "draft_blob": "dd185d574955083a10874ad2d881fcde35b8e06c",
+    "only_changed_path": ".github/workflows/c5-staged-pipeline-regression-once.yml"
+  },
+  "source": {
+    "commit": "37bb934ae3d4c4fc330903c042cb0dca10a7886e",
+    "tree": "3f56a7d4ab046cfa11d172881f4f87e9506e3ed6",
+    "harness": "d8d1439a085145cf80f05abe84a1a8f25330b974",
+    "harness_tree": "4068e61428b43a7f767f76a00507529fa5e10b3f",
+    "generation": "81eba471a933135037a4a90d0ee81a0e12f96926000000000000000000000000"
+  },
+  "run": {
+    "id": 46408098609,
+    "attempt": 1,
+    "job_id": 141811577106,
+    "platform": "ubuntu-24.04",
+    "event": "push",
+    "created_at": "2026-11-30T11:18:30Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "job_status": "in_progress",
+    "job_conclusion": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "number": 1,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 2,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 3,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Verify locked inputs and run targeted combined-source checks",
+        "number": 4,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 7,
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+        "number": 8,
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  },
+  "bounds": {
+    "jobs": 1,
+    "profiles": [
+      "ubuntu-24.04"
+    ],
+    "job_minutes": 100,
+    "driver_seconds": 5580,
+    "source_build_seconds": 3240,
+    "build_process_seconds": 3300,
+    "postbuild_seconds": 2340,
+    "replacements": 0,
+    "transfer_retries_direct": 0,
+    "application_direct_gets": 77,
+    "application_direct_bytes": 126400985,
+    "application_archive_uses": 80,
+    "application_accepted_max_bytes": 165099497,
+    "builder_direct_gets_including_redirects": 10,
+    "builder_direct_archive_max_bytes": 38532016,
+    "conditional_chrome_gets": 4,
+    "conditional_chrome_max_bytes": 155231488,
+    "source_git_fetches": 2,
+    "checkout_actions": 2,
+    "apt_scope": "Same prior exact Noble universe amd64 official archive, pinned 2018 signing fingerprint F6ECB3762474EDA9D21B7022871920D1991BC93C, standard APT update then exact NASM 2.16.01-1build1 and conditional autoconf-archive 20220903-3 download; no retries, redirects, system install, privilege escalation or scripts. APT signature/hash verification; dpkg owner/package verification plus exact previously observed SHA256 and private mode-0600 keyring copy verified before/after each APT operation. Fail closed on changed hash or identity. No independent host attestation or independent APT metadata GET/byte cap claimed.",
+    "apt_total_seconds": 240,
+    "apt_update_seconds_max": 180,
+    "apt_download_seconds_each_max": 60,
+    "apt_https_timeout_seconds": 15,
+    "apt_download_packages_max": 2,
+    "apt_archive_bytes_each_max_after_download": 1048576,
+    "native_network_scope": "Same prior pinned official Pillow/vcpkg commits and named baseline-resolved source/tool ports, authenticated package manager and pinned port hashes; bounded by source-build time and scratch, no independent native transport GET/byte cap asserted. No external cache or upload."
+  },
+  "disposition": "ISSUED_ONE_ATTEMPT_NO_RETRY; terminal acceptance not adjudicated; approval unavailable for reuse. Do not re-dispatch. Read exact terminal job and logs, reconcile and disarm. Promotion conditional."
+}

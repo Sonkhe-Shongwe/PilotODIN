@@ -1,0 +1,24 @@
+2026-12-08T18:39:29.0665224Z SAI_LINUX_STAGED {"pins":17,"controllerUnchanged":true}
+2026-12-08T18:39:29.1879572Z M01_P03_SOURCE_CHECK {"controllerSynthetic":true,"bridgeFileRoundtrip":true,"pairs":6,"arms":12,"checks":24,"originalBenchmarkModified":false,"actualTokenizer":false,"manifest":[{"case":"C01-A","arm":"baseline","requestSha":"df71f23941487304bfcf003d08783236310842fc61c892efaeb901c6cab66878","requestBytes":1908},{"case":"C01-A","arm":"variant","requestSha":"ec62d00a1fc73dfe3ab93e2b3e2d4d96b29138dcff7997172b39d04996111784","requestBytes":1632},{"case":"C02-B","arm":"variant","requestSha":"1b4ccfd296274c2162af978095ba040fe5b9349b93f4263d7e80b2da3d0a4690","requestBytes":1652},{"case":"C02-B","arm":"baseline","requestSha":"3cfba19b7431961c210715b2828d4b7d751a27a67aefa00cba50046d550f6b07","requestBytes":1898},{"case":"C03-A","arm":"baseline","requestSha":"b46170a31f9c6ba5bd6fbe6137e084181414c41cd91d03e14b1f3f67f4dd51b4","requestBytes":1903},{"case":"C03-A","arm":"variant","requestSha":"c0815d1e9615df54dc66999511b6666df12ee25534c98bda408ff44d542ad751","requestBytes":1571},{"case":"C05-A","arm":"variant","requestSha":"0978793745d2af5259ac141c5ab78b3e587ff7f89a11ed57f4863a6f1c4875d4","requestBytes":1521},{"case":"C05-A","arm":"baseline","requestSha":"596fcfce4a9c7630ea686f43e9018e231ac9beaf71f5380363a77796f0c020f3","requestBytes":1909},{"case":"C06-A","arm":"baseline","requestSha":"cb056e21ba05e13f043f3b2fd81c3a8ecf2df886069986348e6f6fc8aa71d617","requestBytes":2117},{"case":"C06-A","arm":"variant","requestSha":"55a561aeeb1d0534b8081fc2ecd8e628bf4e67b4c86b7207aad2549918f93832","requestBytes":1917},{"case":"C12-B","arm":"variant","requestSha":"242337d8a448804e3d730dad0ba65b88a67240a0c649f784494b856d7fb69056","requestBytes":1795},{"case":"C12-B","arm":"baseline","requestSha":"3e9b0ed44020eef54adb70abbcf9ef3b88f91c8a07fa049e32530e70246d63d6","requestBytes":1987}]}
+2026-12-08T18:39:29.2202657Z SAI_LINUX_REQUEST_IDENTITY {"matched":12,"priorRun":48126503306}
+2026-12-08T18:39:29.2589872Z SAI_LINUX_NAMESPACE_ADMISSION {"admitted":true,"scope":"temporary Linux namespace only"}
+2026-12-08T18:39:29.2843121Z SAI_LINUX_HOST_SCREEN {"avx2":true,"memoryFloor":true,"diskFloor":true}
+2026-12-08T18:39:35.8181602Z No broken requirements found.
+2026-12-08T18:39:36.5352694Z SAI_LINUX_ACQUIRED {"kind": "rights", "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb", "bytes": 127, "sha256": "88dcfc58886877ec8af9b8352fce0fd73991de7b8e01588ee0fafd389e53cfff", "seconds": 0.1201970689999996, "hub": "2.6.0", "xet": "1.8.0", "xetMetadata": false}
+2026-12-08T18:39:42.3829652Z SAI_LINUX_ACQUIRED {"kind": "model", "revision": "daeb8e2d528a760970442092f6bf1e55c3b659eb", "bytes": 1282439264, "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5", "seconds": 5.658487300999994, "hub": "2.6.0", "xet": "1.8.0", "xetMetadata": true}
+2026-12-08T18:39:45.7943776Z SAI_LINUX_SOURCE {"revision":"2924a0e26b10f75e3f970443d5fca204cea4cae1","overlayVerified":true}
+2026-12-08T18:39:45.8378696Z SAI_LINUX_BUILD_ISOLATION {"loopbackOnly":true,"defaultRoutes":0}
+2026-12-08T18:39:48.2685935Z SAI_LINUX_BUILD_CONFIG {"options": 39, "cpuRows": 16, "vectorRows": 2, "windowsAcceptance": false}
+2026-12-08T18:45:33.3969871Z 9672966dd1700c898509e72eb2ec7f8f0a6fac001d6ccbba6c0496c3cf171a66  /home/runner/work/_temp/pilotodin-sai-linux.dLx2poVB/build/bin/llama-server
+2026-12-08T18:45:33.4490511Z SAI_LINUX_ISOLATION {"loopbackOnly":true,"defaultRoutes":0,"unprivileged":true,"scope":"Linux exploratory only"}
+2026-12-08T18:45:33.6726158Z SAI_LINUX_FAILURE {"stage":"server_start","errorType":"AttributeError","code":"REDACTED","calls":0,"generations":0}
+2026-12-08T18:45:33.6798012Z SAI_LINUX_PROCESS_SETTLEMENT {"controllerStopped":true,"serverStopped":true,"calls":0,"generations":0}
+2026-12-08T18:45:33.7356056Z   File "/home/runner/work/_temp/pilotodin-sai-linux.dLx2poVB/linux_bridge.py", line 152, in <module>
+2026-12-08T18:45:33.7358799Z   File "/home/runner/work/_temp/pilotodin-sai-linux.dLx2poVB/linux_bridge.py", line 114, in main
+2026-12-08T18:45:33.7359665Z     st,_,_=http(p,'/health',seconds=2)
+2026-12-08T18:45:33.7360884Z   File "/home/runner/work/_temp/pilotodin-sai-linux.dLx2poVB/linux_bridge.py", line 42, in http
+2026-12-08T18:45:33.7362257Z     con=http.client.HTTPConnection('127.0.0.1',17831,timeout=seconds)
+2026-12-08T18:45:33.7363299Z AttributeError: 'function' object has no attribute 'client'
+2026-12-08T18:45:34.4132988Z SAI_LINUX_SCRATCH_SETTLEMENT {"removed":true,"exit":1,"noArtifact":true,"persistentCache":false}
+2026-12-08T18:45:34.4167097Z ##[error]Process completed with exit code 1.
+2026-12-08T18:45:34.4342199Z Cleaning up orphan processes

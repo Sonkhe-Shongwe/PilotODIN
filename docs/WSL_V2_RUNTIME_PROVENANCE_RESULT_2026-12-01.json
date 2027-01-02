@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-BRIDGE-V2-PROVENANCE-20261201",
+  "base_sha": "1d6713093ce7d53150797d8269a2c4b5e8e5f275",
+  "evidence_kind": "OWNER_LOCAL_GH_VERIFICATION_JSON_AND_INDEPENDENT_PUBLIC_METADATA_AND_SIGNATURE_REVIEW",
+  "input": {
+    "bytes": 424488,
+    "sha256": "3671cd6115fdda5339d24b9012b418c26d96271a3c040cb49ad334d7093399cb"
+  },
+  "release": {
+    "publisher": "astral-sh/python-build-standalone",
+    "tag": "20261124",
+    "immutable": true,
+    "asset_id": 788324768,
+    "name": "cpython-3.11.18+20261124-x86_64-unknown-linux-gnu-install_only.tar.gz",
+    "bytes": 49288374,
+    "sha256": "ef0764e884b5e123692281b91bf388f8ebfd0afb41d6a212bb4f2779e51abf0e"
+  },
+  "attestation": {
+    "subject_name": "cpython-3.11.18-x86_64-unknown-linux-gnu-install_only-20261124T1043.tar.gz",
+    "subject_digest": "ef0764e884b5e123692281b91bf388f8ebfd0afb41d6a212bb4f2779e51abf0e",
+    "predicate": "https://slsa.dev/provenance/v1",
+    "certificate_sha256": "d13d656efcb6b39a4bac3b32ed340546f3d74335cd111bcc76da5fa86b008cf1",
+    "payload_sha256": "1c032ca284a51170789fe6648b137e091dc322a528919c2258569b24d0319b71",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "signer": "https://github.com/astral-sh/python-build-standalone/.github/workflows/release.yml@refs/heads/main",
+    "source_signer_config_digest": "48d61fcd7d85d7013b95576f62f779008c316a63",
+    "builder": "https://github.com/astral-sh/python-build-standalone/.github/workflows/release.yml@refs/heads/main",
+    "invocation": "https://github.com/astral-sh/python-build-standalone/actions/runs/45456514488/attempts/1",
+    "runner_environment": "self-hosted",
+    "verified_timestamp_utc": "2026-11-24T18:26:02Z",
+    "signed_payload_equals_reported_statement": true,
+    "ecdsa_signature_against_supplied_certificate": "PASS"
+  },
+  "licensing": {
+    "upstream_root_license": "MPL-2.0",
+    "upstream_root_blob": "a612ad9813b006ce81d1ee438dd784da99a54007",
+    "distribution_document_blob": "e5e67c83072179f7c8a60f265408a61756cfc5db",
+    "archive_notice_review": "PENDING"
+  },
+  "limitations": [
+    "Full owner-local CLI attestation verification result supplied; independent signature check against supplied certificate is not independent certificate-chain or transparency-log verification.",
+    "Original guarded command sequence reached attestation per screenshot, but separate release and verify-asset success lines not supplied. Independent immutable publisher release asset ID/name/size/digest cross-match; no independent access to local archive.",
+    "Attestation subject filename differs in release naming convention; identical exact SHA256, version, architecture and install-only flavor.",
+    "Self-hosted publisher runner; no assertion of hermetic build or hosted runner equivalence.",
+    "No runtime extraction, execution, installation, download, redistribution, hosted run, promotion or acceptance changes."
+  ],
+  "disposition": "BUILD_ATTESTATION_MATCHED_NOTICE_GATE_HELD",
+  "official_credit": 0,
+  "source_credit": 0
+}

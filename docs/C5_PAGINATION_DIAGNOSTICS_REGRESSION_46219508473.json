@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "run_id": 46219508473,
+  "job_id": 141210881077,
+  "activation": "27d44e6d21b03889deec562d5fb2689dad236901",
+  "attempt": 1,
+  "source": "cbdd1dfdcb28a53395fd6323e3c91909fc9a49d8",
+  "source_tree": "77a67e3f9f94dafba02f149fb31a4a5554b6542c",
+  "status": "PASS_GENERATED_PAGINATION_DIAGNOSTICS",
+  "methods_passed": 2,
+  "application_gets": 0,
+  "installations": 0,
+  "native_imports": 0,
+  "fixture_blob": "4802a4412993ec47e7f789f325a0c614c8e62765",
+  "log_markers": [
+    "2026-11-29T03:15:25.4781211Z C5_CHECKOUT_TREE=77a67e3f9f94dafba02f149fb31a4a5554b6542c",
+    "2026-11-29T03:15:26.9691906Z test_only_exact_nodes_and_assertion_locations (qa.c5_managed_dev.test_functional_driver.LegacyPaginationDiagnosticTest.test_only_exact_nodes_and_assertion_locations) ... ok",
+    "2026-11-29T03:15:27.1324181Z test_receipt_schema_and_bounded_marker (qa.c5_managed_dev.test_functional_driver.LegacyPaginationDiagnosticTest.test_receipt_schema_and_bounded_marker) ... ok",
+    "2026-11-29T03:15:27.1325162Z Ran 2 tests in 0.164s",
+    "2026-11-29T03:15:27.1325331Z OK"
+  ],
+  "scope": "Mocked exact failure-node and traceback location mapping, bounded marker filter, unchanged receipt schema and fail-closed refusal. No actual pytest subprocess/native execution, no pagination defect fix or functional acceptance."
+}

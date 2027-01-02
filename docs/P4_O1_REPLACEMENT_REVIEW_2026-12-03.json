@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203-R1",
+  "legacy_candidate_operation": "P4-O1-BASELINE-20261203",
+  "status": "STATIC_AND_DISPOSABLE_GIT_MECHANISM_REVIEW_COMPLETE_OWNER_LOCAL_ADMISSION_PENDING",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "1bbceb07e9b7cabe79eb01c690ff9c5e2751c4af",
+    "anchor": "3-december-2026--owner-approves-one-corrected-o1-replacement"
+  },
+  "predecessor_receipt": {
+    "path": "docs/P4_O1_PREFLIGHT_RECONCILIATION_2026-12-03.json",
+    "blob_sha": "170ae4514d239c39bc08ccacdf20fa9dcda27705"
+  },
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "tree": "766e26e308c4fa0d8968e33a75b263bdebea0f72",
+  "worker_blob": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad",
+  "held_controller_blob": "dda697938c506bedcba8781eb869110f6370837d",
+  "activation": {
+    "path": "docs/P4_O1_EXECUTION_ACTIVATION_2026-12-03.json",
+    "blob_sha": "e6ca5c8257a44654f1689a66fe589ac9263ad43d"
+  },
+  "controller": {
+    "path": "tools/o1_active_controller.py",
+    "blob_sha": "95798ec2b32a3de9f875a018c869b49b0a4a788d"
+  },
+  "gate": {
+    "path": "tools/o1_local_gate.py",
+    "blob_sha": "fb116325d2b20fe28b75b98042f7593848e5e328"
+  },
+  "launcher": {
+    "path": "tools/o1_run_once.ps1",
+    "blob_sha": "693e81c21e047acfca28eb98761d928a47465146"
+  },
+  "review": {
+    "source": "Exact candidate held worker and controller, original launcher/gate and candidate backend interface/receipt schema read; no material mismatch identified in inspected calls and three objective grammars, fact schemas, resource and route contracts. No execution or runtime parity attestation.",
+    "controller": "Exact two constants projection against held source; all other content unchanged.",
+    "gate": "Command-scoped core.autocrlf=true for status only; no filemode override, all raw hash/tree/compile/retention restrictions retained; source view additionally verifies actual Git directory, candidate/product tree pins and each materialized blob. Replacement binding/previous receipt identity checked.",
+    "launcher": "Exact original launcher plus four pin replacements and five STOP-handling lines. STOP handled before successful candidate/head validation, no weakening of success conditions, missing-source scope, write-once reservation or clipboard receipt guards.",
+    "disposable_mechanism": "Agent-local temporary synthetic Git repository only, no product, network, CI or dependencies. Initial Linux LF-index fixture did not reproduce normalization (status remained M), source-view root/gitdir/HEAD/tree/raw bytes matched. Refined fixture committed CRLF checkout with autocrlf=true then disabled config: restricted status 1, command-scoped autocrlf=true status 0, real edit remained M; same source-view root/gitdir/HEAD/tree/raw bytes verified, original config false unchanged. This is not actual WSL or candidate admission.",
+    "discarded_draft": "Unpublished malformed intermediate launcher blob df3e4a32e0a595d10b4c6e49a2ff1900b8446b10 caught in static readback; not eligible for use. Corrected exact inverse-diff comparison passed; final launcher pin recorded above.",
+    "static_checks": [
+      "candidate/product/worker/controller/trees/counts match held binding",
+      "replacement authority and predecessor exact",
+      "108/2700/attempt 1",
+      "activation-only diff",
+      "command-scoped status only",
+      "source-view Git directory/tree/file pins",
+      "STOP precedence",
+      "reservation/retrieval/syntax/receipt guards retained",
+      "single launcher and exact inverse diff"
+    ],
+    "limitations": "Actual PowerShell syntax parse and exact retained CPython compile, live WSL source-view/custody/environment admission and runtime performance/receipt parity remain mandatory owner-local checks; no successful benchmark claimed. First synthetic fixture mismatch documented, actual owner diagnostic governs compatibility."
+  },
+  "bounds": {
+    "seconds": 2700,
+    "investigations": 108,
+    "measured": 90,
+    "warmups": 18,
+    "attempt": 1
+  },
+  "recovery": "One corrected invocation, no repeat or automatic second replacement; same reservation paths proved absent by previous owner report, checked fresh; no dependency acquisition, CI or source promotion. Preserve private logs and all existing authority/licensing conditions; R0.",
+  "credit": {
+    "official": 0,
+    "source": 0,
+    "optimisation": [
+      0,
+      5
+    ]
+  }
+}

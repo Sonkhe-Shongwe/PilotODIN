@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "operation": "C5-PUBLIC-RIGHTS-REVIEW-20261130",
+  "scope": "Narrow public redistribution review under existing preparation authority; documentation-only held alternative, not adopted or authorised for execution.",
+  "prior_preparation": {
+    "path": "docs/C5_PUBLIC_DEPENDENCY_IMPLEMENTATION_2026-11-30.json",
+    "blob_sha": "225932a712c621060298d867faa7493d50025157"
+  },
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "c056ea050149917194b8f6d3a73688c06bce2819",
+    "anchor": "30-november-2026--owner-resumes-single-public-repository-dependency-reuse-preparation"
+  },
+  "findings": {
+    "public_redistribution": "NOT_ESTABLISHED",
+    "reason": "Original reviewed disposition prohibits redistribution; FriBidi 1.0.18 LGPL-2.1-or-later AND Unicode-3.0, pinned vcpkg port applies meson-crosscompile.patch and modifies header in package output; public binary redistribution requires applicable corresponding-source and other conditions. Prior receipts contain aggregate notice digest, not actual emitted native inventory/notice map or corresponding source; original wheels not retained. No affirmative public rights binding can be derived from these facts.",
+    "exact_port": {
+      "repo": "microsoft/vcpkg",
+      "source": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+      "path": "ports/fribidi/portfile.cmake",
+      "source_ref": "v1.0.18",
+      "source_sha512": "639b806d28416b9c6fd053ebe112cfc0bbcd6e19bb947a7ec2746ff7006e8f5f3815f04a231621c170a7316a88eb10b3a65e1e221a1ce1adf9ce71fda216645f"
+    },
+    "previous_linux_run": 46391137913,
+    "previous_linux_wheel": "69ff01c4f743ca2e273ff00c6855d476881e522573ce7bbec731b106d4df850d",
+    "previous_notice": "d78d36db2ed6962dc1960c227d49dd114bd3de4b00c06c95e114c6d269dea8b7",
+    "public_producer_and_consumer": "Remain held; no fabricated rights record."
+  },
+  "alternative": {
+    "status": "HELD_PROPOSAL_OWNER_DECISION_REQUIRED",
+    "purpose": "Finish current C5 without public redistribution by retaining dependencies only within the same fresh hosted job; no cross-job artifact retention. This is not a persistent reusable bundle and does not fulfil cross-run reuse objective. Defer that optimisation rather than add assurance workstream.",
+    "draft": {
+      "path": "docs/C5_DIRECT_PACKAGE_SAME_JOB_ALTERNATIVE_HELD_2026-11-30.yml",
+      "blob_sha": "51b9352747ea624e9dfdf1315169ed85f710eb1c"
+    },
+    "base_draft": "2d294550f295890674463af265ca483ba7ec7b09",
+    "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+    "candidate_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+    "harness": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+    "harness_tree": "82a3c4ab332c9c20bec31faefdb5326af0582933",
+    "activation_message": "ci(c5): direct-package same-job targeted integration [C5-DIRECT-PACKAGE-SAME-JOB-20261130]",
+    "activation_path": ".github/workflows/c5-staged-pipeline-regression-once.yml",
+    "disarmed_blob": "694ff03a9d3b1d8d4acc182cb540abdd42cbef30",
+    "bounds": {
+      "job_minutes": 100,
+      "driver_seconds": 5580,
+      "source_build_seconds": 3240,
+      "source_build_process_seconds": 3300,
+      "postbuild_seconds": 2340,
+      "application_direct_gets": 77,
+      "application_direct_bytes": 126400985,
+      "archive_uses": 80,
+      "accepted_max_bytes": 165099497,
+      "builder_gets": 10,
+      "builder_max_bytes": 38532016,
+      "conditional_chrome_gets": 4,
+      "conditional_chrome_max_bytes": 155231488,
+      "builder_git_fetches": 2,
+      "checkouts": 2,
+      "apt": {
+        "fresh_signed_update": true,
+        "signer": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+        "private_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+        "update_seconds": 180,
+        "https_timeout_seconds": 60,
+        "aggregate_seconds": 360,
+        "local_cache_query_seconds_each": 15,
+        "curl_body_seconds_each": 85,
+        "outer_command_seconds_each": 90,
+        "max_packages": 2,
+        "direct_retries": 0,
+        "redirects": 0,
+        "package_pins": [
+          {
+            "name": "nasm",
+            "version": "2.16.01-1build1",
+            "arch": "amd64",
+            "bytes": 458884,
+            "sha256": "22eede0f2dd62343b0298182f62f7485704fe02f166395b02c92a8883377e0b3",
+            "url": "https://archive.ubuntu.com/ubuntu/pool/universe/n/nasm/nasm_2.16.01-1build1_amd64.deb"
+          },
+          {
+            "name": "autoconf-archive",
+            "version": "20220903-3",
+            "arch": "all",
+            "bytes": 681370,
+            "sha256": "36b178ef82b4a7fe8c4b7c4992b569b6f61454f2d1ec7b17f28d2570174a95b7",
+            "url": "https://archive.ubuntu.com/ubuntu/pool/universe/a/autoconf-archive/autoconf-archive_20220903-3_all.deb",
+            "conditional": true
+          }
+        ],
+        "scope": "Fresh APT signed index remains required. Resolve exact local apt-cache package records after successful update; compare exact filename, version, architecture, SHA256 and size against historical signed pins, then direct HTTPS curl and reverify. No fresh metadata or package bodies fetched; exact record availability runtime unverified. 360s aggregate and 90s per direct command are proposed revised producer-only limits, not live authority; cap remains enforced by outer driver/job."
+      },
+      "retries": 0,
+      "uploads": 0,
+      "artifact_downloads": 0
+    },
+    "method": "Same existing exact targeted regression and fresh Stage A; revised already-prepared direct signed package route (APT fresh update, apt-cache exact signed record, pinned bytes and HTTPS curl) instead of failed apt-get download. This is a distinct proposed operation not a retry. Exact original test selectors, candidate and historical browser binding unchanged. No authority to execute; fresh owner approval required for this alternative and revised APT bounds.",
+    "static_verification": "Reverse substitution restores original draft byte-for-byte. Exact harness tree and apt/binding blobs verified. No Python/YAML parser, runtime, acquisition, or CI validation. Acquisition remains dependent on official Ubuntu availability."
+  },
+  "settlement": {
+    "prior_run": 46427483652,
+    "prior_state": "UNVERIFIED_OWNED_PROCESS_AND_SCRATCH_NO_RETRY",
+    "rule": "Historical uncertainty remains; no failed scratch reuse, no retry. New job would retain original settlement guard and require fresh authority."
+  },
+  "new_ci_runs": 0,
+  "product_changes": 0,
+  "c5_credit": false
+}

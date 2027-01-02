@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "operation": "C5-CORRECTED-PROMOTION-AND-CLOSURE-20261130",
+  "state": "PREPARED",
+  "starting_head": "cd9b32479aa2b17f73c920aed9d372cb81f6d36b",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "372bc33c50740ed95ab59e8c3ee97ab6e2ea31ca",
+    "anchor": "30-november-2026--owner-approves-corrected-c5-promotion-and-formal-closure"
+  },
+  "candidate": "be39fee1726bea24a15eb94cbbae275434373c2b",
+  "candidate_tree": "60de77f3cc9dd06a2cdd0b40aff55f6e7b3f0b69",
+  "base": "d9beedb6b9db78d135307bc5a4dd413abf6b33b9",
+  "evidence": {
+    "path": "docs/C5_TERMINAL_CAP_EVIDENCE_RECONCILIATION_2026-11-30.json",
+    "blob_sha": "9db79ecd411fd9cd6f6b6f6b2ee25faf5fdd80cb"
+  },
+  "planned": {
+    "paths": 90,
+    "modified": 56,
+    "added": 34,
+    "deleted": 0,
+    "conflicts": 0,
+    "workflow_paths_preserved": 137,
+    "live_changes_since_base_documentation_only": true
+  },
+  "scope": "Exact source projection, no new CI; then verify and formally close C5.",
+  "recovery": "If interrupted, verify exact expected parent, source tree projection, changed paths, no run and disarmed workflow; never replay or infer closure."
+}

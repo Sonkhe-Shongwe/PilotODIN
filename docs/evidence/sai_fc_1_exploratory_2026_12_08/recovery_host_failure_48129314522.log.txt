@@ -1,0 +1,4 @@
+2026-12-08T18:22:17.5435701Z M01_DOCKER_FAILURE {"exit":1,"stage":"host"}
+2026-12-08T18:22:17.7027229Z      | DOCKER_host
+2026-12-08T18:22:17.7039562Z ##[error]Process completed with exit code 1.
+2026-12-08T18:22:17.7170351Z Cleaning up orphan processes

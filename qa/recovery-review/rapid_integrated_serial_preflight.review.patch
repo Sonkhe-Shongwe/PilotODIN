@@ -1,0 +1,78 @@
+diff --git a/.github/workflows/standing-hosted-engineering.yml b/.github/workflows/standing-hosted-engineering.yml
+--- a/.github/workflows/standing-hosted-engineering.yml
++++ b/.github/workflows/standing-hosted-engineering.yml
+@@ -27,26 +27,56 @@ jobs:
+           if($env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or $env:RUNNER_OS -cne 'Windows' -or
+              $env:RUNNER_ARCH -cne 'X64' -or $env:GITHUB_RUN_ATTEMPT -cne '1' -or
+              $env:GITHUB_RUN_ID -cnotmatch '^[1-9][0-9]*$'){throw 'HOST_SCOPE'}
+-          $headers=@{Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28'}
++          $headers=@{Accept='application/vnd.github+json';'X-GitHub-Api-Version'='2022-11-28';'Cache-Control'='no-cache'}
+           $base='https://api.github.com/repos/Sonkhe-Shongwe/PilotODIN/actions'
+-          $usage=Invoke-RestMethod "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+-          $inventory=Invoke-RestMethod "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+-          if($null -eq $usage.active_caches_size_in_bytes -or $null -eq $inventory.actions_caches -or
+-             [string]$inventory.total_count -cnotmatch '^[0-9]+$' -or $inventory.total_count -gt 100 -or
+-             @($inventory.actions_caches).Count -ne $inventory.total_count -or
+-             $usage.active_caches_count -ne $inventory.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
+-          [long]$sum=0
+-          foreach($item in $inventory.actions_caches){
+-            if([string]$item.size_in_bytes -cnotmatch '^[0-9]+$'){throw 'CACHE_SIZE_UNKNOWN'}
+-            $sum += [long]$item.size_in_bytes
+-          }
+-          if($usage.active_caches_size_in_bytes -ne $sum -or $sum -gt 8GB){throw 'CACHE_INTERNAL_BUDGET'}
+-          foreach($status in @('in_progress','queued','waiting','pending','requested')){
+-            $runs=Invoke-RestMethod "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
+-            if($null -eq $runs.workflow_runs -or [string]$runs.total_count -cnotmatch '^[0-9]+$' -or
+-               $runs.total_count -gt 100 -or @($runs.workflow_runs).Count -ne $runs.total_count -or
+-               @($runs.workflow_runs | Where-Object {[string]$_.id -cne $env:GITHUB_RUN_ID}).Count){throw 'SERIAL_INVENTORY_REFUSED'}
++          $selfRun=[string]$env:GITHUB_RUN_ID
++          :inventoryObservation for($observation=1;$observation -le 2;$observation++){
++            $usage=Invoke-RestMethod "$base/cache/usage" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
++            $inventory=Invoke-RestMethod "$base/caches?per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
++            if($null -eq $usage.active_caches_size_in_bytes -or $inventory.actions_caches -isnot [Array] -or
++               [string]$inventory.total_count -cnotmatch '^[0-9]+$' -or $inventory.total_count -gt 100 -or
++               @($inventory.actions_caches).Count -ne $inventory.total_count -or
++               $usage.active_caches_count -ne $inventory.total_count){throw 'CACHE_INVENTORY_INCOMPLETE'}
++            [long]$sum=0
++            foreach($item in $inventory.actions_caches){
++              if([string]$item.size_in_bytes -cnotmatch '^[0-9]+$'){throw 'CACHE_SIZE_UNKNOWN'}
++              $sum += [long]$item.size_in_bytes
++            }
++            if($usage.active_caches_size_in_bytes -ne $sum -or $sum -gt 8GB){throw 'CACHE_INTERNAL_BUDGET'}
++            $incomplete=$false
++            foreach($status in @('in_progress','queued','waiting','pending','requested')){
++              $runs=Invoke-RestMethod "$base/runs?status=$status&per_page=100" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
++              if($runs.workflow_runs -isnot [Array] -or [string]$runs.total_count -cnotmatch '^[0-9]+$'){
++                throw "SERIAL_INVENTORY_REFUSED status=$status reason=RESPONSE_SHAPE"
++              }
++              $total=[long]$runs.total_count
++              $rows=@($runs.workflow_runs)
++              $seen=[System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
++              $other=0
++              foreach($row in $rows){
++                if([string]$row.id -cnotmatch '^[1-9][0-9]*$' -or !$seen.Add([string]$row.id)){
++                  throw "SERIAL_INVENTORY_REFUSED status=$status reason=IDENTITY"
++                }
++                if([string]$row.id -cne $selfRun){$other++}
++              }
++              Write-Output "RAPID_SERIAL_INVENTORY status=$status observation=$observation total=$total listed=$($rows.Count) other=$other"
++              if($other){throw "SERIAL_INVENTORY_REFUSED status=$status reason=OTHER_RUNS count=$other"}
++              if($total -gt 100){throw "SERIAL_INVENTORY_REFUSED status=$status reason=COUNT_BOUND"}
++              if($rows.Count -ne $total){$incomplete=$true}
++            }
++            if(!$incomplete){break inventoryObservation}
++            if($observation -eq 2){throw 'SERIAL_INVENTORY_REFUSED reason=INCOMPLETE_AFTER_FRESH_READ'}
++            Write-Output 'RAPID_SERIAL_INVENTORY_REOBSERVE reason=COUNT_MISMATCH'
++            Start-Sleep -Seconds 2
+           }
++          $run=Invoke-RestMethod "$base/runs/$selfRun" -Headers $headers -MaximumRedirection 0 -TimeoutSec 20
++          if([string]$run.id -cne $selfRun -or $run.head_sha -cne $env:GITHUB_SHA -or
++             $run.head_branch -cne 'qa/standing-hosted-engineering' -or $run.event -cne 'push' -or
++             $run.run_attempt -ne 1 -or $run.status -cne 'in_progress' -or !$run.run_started_at){throw 'SERIAL_SELF_RUN_IDENTITY'}
++          $started=([DateTimeOffset]$run.run_started_at).ToUnixTimeSeconds()
++          $now=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
++          if($started -le 0 -or $started -gt $now -or ($started + 5400) -le $now){throw 'SERIAL_SELF_RUN_DEADLINE'}
++          Add-Content -LiteralPath $env:GITHUB_ENV -Encoding utf8 -Value "RAPID_PDP_DEADLINE_UNIX=$($started + 5400)"
+           $env:GIT_CONFIG_NOSYSTEM='1'
+           $env:GIT_CONFIG_GLOBAL='NUL'
+           $env:GIT_TERMINAL_PROMPT='0'

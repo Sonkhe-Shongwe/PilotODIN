@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-INPUT-STAGING-20261201",
+  "source_commit": "8d0964cb1077a64381ae67cf22838808767b82d3",
+  "script_blob": "8235eaf13c9242749594d2796913b34b4835f019",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_STOP",
+  "status": "STOP_WHEEL_METADATA",
+  "reason": "WHEEL_METADATA",
+  "recovery": "PRESERVE_PRIVATE_INPUTS_NO_REPLAY",
+  "finding": "Original parser selects all entries ending .dist-info/METADATA, including possible nested vendored distributions. It runs only after archive hash check and durable verified marker. Exact owner wheel and entry count not yet observed; likely first wheel, setuptools. Do not infer missing markers or unspent requests until read-only recovery.",
+  "corrected_parser_generated_tests": {
+    "passed": 7,
+    "total": 7,
+    "scope": "Container Python generated ZIPs: single correct root, correct root plus vendored metadata, absent root, extra top-level metadata, incorrect name, incorrect version and duplicate name header. Exact inspect_wheel function exercised, not the complete owner recovery worker."
+  },
+  "native_toolchain": "PASS_PREVIOUS_RECEIPT_RETAINED",
+  "official_credit": 0,
+  "source_credit": 0
+}

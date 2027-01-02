@@ -15,6 +15,7 @@ from typing import Any
 
 
 MODEL_ALIAS = "pilotodin-qwen3-1.7b"
+USER_PROMPT_LIMIT = 9000
 
 
 def is_configured() -> bool:
@@ -37,6 +38,11 @@ def _configuration() -> tuple[str, str]:
     return f"http://127.0.0.1:{port}", secret
 
 
+class _NoRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
 def _request(path: str, payload: dict[str, Any] | None = None, timeout: float = 3) -> dict[str, Any]:
     if path not in ("/health", "/v1/models", "/v1/chat/completions"):
         raise ValueError("Unsupported bundled inference API path")
@@ -48,10 +54,19 @@ def _request(path: str, payload: dict[str, Any] | None = None, timeout: float = 
                  "User-Agent": "PilotODIN/bundled-inference"},
         method="POST" if payload is not None else "GET",
     )
-    # Never obey HTTP(S)_PROXY for local AI requests.
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-    with opener.open(request, timeout=timeout) as response:
-        raw = response.read(256_001)
+    # Neither proxy settings nor a worker redirect may change the destination.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirects())
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            if 300 <= response.status < 400:
+                raise urllib.error.HTTPError(base + path, response.status, "Local inference request refused", None, None)
+            raw = response.read(256_001)
+    except urllib.error.HTTPError as exc:
+        code = exc.code
+        exc.close()
+        # Existing callers classify by HTTP status only; never expose Location,
+        # response content or an untrusted server reason.
+        raise urllib.error.HTTPError(base + path, code, "Local inference request refused", None, None) from None
     if len(raw) > 256_000:
         raise ValueError("Bundled inference response exceeds safety limit")
     result = json.loads(raw)
@@ -81,9 +96,29 @@ def status() -> dict[str, Any]:
         return {"status": "idle", "model": MODEL_ALIAS, "runtime": "bundled"}
 
 
-def generate(system: str, user: str, timeout: int) -> tuple[str, bool, str]:
+def generate(
+    system: str,
+    user: str,
+    timeout: int,
+    *,
+    max_tokens: int = 320,
+    temperature: float = 0.2,
+    response_format: dict[str, Any] | None = None,
+    chat_template_kwargs: dict[str, Any] | None = None,
+    refuse_truncation: bool = False,
+) -> tuple[str, bool, str]:
     if not isinstance(system, str) or not isinstance(user, str):
         raise ValueError("Invalid local inference messages")
+    if type(max_tokens) is not int or not (1 <= max_tokens <= 850):
+        raise ValueError("Invalid local inference token limit")
+    if type(temperature) not in (int, float) or not (0.0 <= float(temperature) <= 1.0):
+        raise ValueError("Invalid local inference temperature")
+    if response_format is not None and not isinstance(response_format, dict):
+        raise ValueError("Invalid local inference response_format")
+    if chat_template_kwargs is not None and not isinstance(chat_template_kwargs, dict):
+        raise ValueError("Invalid local inference chat_template_kwargs")
+    if refuse_truncation and (len(system) > 5000 or len(user) > USER_PROMPT_LIMIT):
+        raise ValueError("Local inference prompt exceeds safety limit")
     # The worker loads on demand. Wait for the model, not indefinitely.
     deadline = time.monotonic() + min(max(timeout, 5), 180)
     while True:
@@ -96,12 +131,19 @@ def generate(system: str, user: str, timeout: int) -> tuple[str, bool, str]:
             raise TimeoutError("Timed out loading bundled offline model")
         time.sleep(min(0.25, max(0, deadline - time.monotonic())))
     remaining = max(1, deadline - time.monotonic())
-    response = _request("/v1/chat/completions", {
+    payload: dict[str, Any] = {
         "model": MODEL_ALIAS,
         "messages": [{"role": "system", "content": system[:5000]},
-                     {"role": "user", "content": user[:9000]}],
-        "stream": False, "temperature": 0.2, "max_tokens": 850,
-    }, timeout=remaining)
+                     {"role": "user", "content": user[:USER_PROMPT_LIMIT]}],
+        "stream": False, "temperature": float(temperature), "max_tokens": max_tokens,
+    }
+    if response_format is not None:
+        payload["response_format"] = response_format
+    if chat_template_kwargs is not None:
+        payload["chat_template_kwargs"] = chat_template_kwargs
+    elif MODEL_ALIAS == "pilotodin-qwen3-1.7b":
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
+    response = _request("/v1/chat/completions", payload, timeout=remaining)
     choices = response.get("choices")
     if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
         raise RuntimeError("Bundled model returned no choices")

@@ -1,8 +1,10 @@
 # PilotODIN Build C: Hybrid ODIN Intelligence
 
+> **Historical Build C guide.** Use the [AGENTS](AGENTS.md), [live state](CONTINUATION_STATE.json) and [phase policy](docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md) for current runtime, model and approval requirements.
+
 This ZIP is **the complete Build B source with an additive local-first AI integration**. It keeps the new Investigation Canvas, the old Studio, dataset versioning, experiments, existing cloud connectors, Tauri foundation and tests. It is not a standalone HTML demo.
 
-## First steps on Windows
+## Historical first steps on Windows (do not execute by default)
 
 1. **Back up your existing PilotODIN folder and data.** Extract this archive into a new folder. Do not overwrite your active installation while testing.
 2. Continue installing the Python and frontend dependencies using the existing project instructions in `BUILD_B_START_HERE.md` and `desktop/README.md`.

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+  "evidence_kind": "OWNER_REPORTED_TERMINAL_OUTPUT",
+  "observed_prepared_head": "d2b63f4d2ca1ce293ecd33bb31adc3baed3f4a43",
+  "worker": {
+    "path": "tools/wsl_pillow_wheel_continuation.py",
+    "blob_sha": "d7d714730ad5fe76862ad471eb696af76b9c29e7"
+  },
+  "binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_BINDING_2026-12-02.json",
+    "blob_sha": "873b03185470a2ed8f669a62adc7de4b56c41c60"
+  },
+  "events": [
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "runtime_identity",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "runtime_identity",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_head",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_head",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_clean",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_clean",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_tree",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "source_tree",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_payload",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_payload",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_inventory",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_inventory",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_check",
+      "status": "START"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "retained_builder_check",
+      "status": "PASS"
+    },
+    {
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "pillow_build",
+      "status": "START"
+    },
+    {
+      "known_indicators": [
+        "No such file or directory"
+      ],
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "stage": "pillow_build",
+      "status": "COMMAND_DIAGNOSTIC",
+      "stderr_bytes": 11964
+    },
+    {
+      "acceptance_credit": 0,
+      "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+      "reason": "COMMAND_FAILED",
+      "recovery": "PRESERVE_PRIVATE_JOURNAL_NO_REPLAY",
+      "stage": "pillow_build",
+      "status": "STOP"
+    }
+  ],
+  "outcome": "CONSUMED_STOP_PILLOW_BUILD_RETAINED_BUILDER_PASS_NO_REPLAY",
+  "review": {
+    "confirmed": "Seven stage passes including retained builder payload, corrected root inventory and pip check. Original metadata failure resolved in actual owner-reported continuation. Pillow build command started and failed; repair, app installation, final runtime/native preservation checks not reached. No builder reinstall reported or present in executed route.",
+    "cause": "UNCONFIRMED. Known indicator is generic; exact missing object and originating command not established. Inspect existing private pillow_build.err (reported 11964 bytes), pillow_build.out and exit receipt; no new compiler invocation, package install, download, or repeat diagnostics.",
+    "limits": "No direct owner filesystem access. Stage PASS is owner-reported worker result, not independent installed-state observation. Prior integrity check scope applies. Partial compilation artifacts remain unverified; do not delete or replay. No new milestone credit."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

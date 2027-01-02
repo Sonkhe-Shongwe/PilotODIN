@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-RETAINED-WHEEL-APP-20261203",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_RETAINED_WHEEL_CONTINUATION",
+  "parent": "85e1d6ff04610e6aca20fbcb39e20ace15ed33a3",
+  "owner_instruction": "I approve one retained-wheel continuation using the existing repaired Pillow wheel, preserving all original dependency, licensing, security and acceptance requirements. No recompilation, repair, additional acquisition or builder reinstallation. Maintain R0.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "b8b37717a22d9b3501eca56e23d211ee0e736d34",
+    "anchor": "3-december-2026--owner-approves-one-retained-wheel-continuation"
+  },
+  "cause": {
+    "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_CAUSE_2026-12-03.json",
+    "blob_sha": "d9ec5073583a467e45f0b4cd117c9236285e7e7c"
+  },
+  "conditional_owner_decision": {
+    "path": "docs/WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json",
+    "blob_sha": "863b4386691363bc9de3ba2eef46df74f7edc27c"
+  },
+  "previous_gcc_binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_GCC_BINDING_2026-12-03.json",
+    "blob_sha": "fb63ce6976b148ea29c9fa2db93924785e12a13b"
+  },
+  "prior_stop": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_GCC_STOP_RESULT_2026-12-03.json",
+    "blob_sha": "478cd719f04621dc3996a871a3986af18cf99808"
+  },
+  "scope": "One new owner-invoked nonroot Ubuntu-24.04 private retained-wheel continuation using the exact observed raw and repaired Pillow bodies and existing compiled-native graph. Verify all three prior operation journals, original native graph/witness/cache and projection, original archive/lock and verifier pins, source and retained notice identity, existing private compiled-library licensing disposition, exact repaired wheel hash/size/filename and both internal platform tags irrespective of order. Preserve original wheel/notice/ZIP/Brotli, archive admission, single-hash lock substitution, root-only inventory, offline isolated fresh app venv, resolver, install, pip check, required Pillow/Brotli/FreeType runtime and original native preservation checks. No recompilation, repair, rename, acquisition, builder reinstallation or execution, native rebuild, sudo, system changes, redistribution, owner data, product/model/installer execution, hosted substitution, phase advancement or acceptance substitution. New private journal, one invocation, stop and preserve on any failure, no replay. Retain 3240-second command budget, 12/8 GiB guest disk floors and 64 MiB combined per-command log cap. R0.",
+  "expected_evidence": "Exact retained raw/repaired hash and private journals, original compiled-library notice and wheel admission, original lock with single Pillow hash substitution, fresh isolated offline app resolution/install/check/inventory (49 application packages plus pip), original Pillow/Brotli/FreeType runtime and native preservation; bounded stage/STOP output.",
+  "recovery": "One invocation only. Preserve all prior journals and both wheel bodies. Stop on any predicate failure, preserve new journal, no replay or fallback.",
+  "verification": {
+    "method": "Static review of held worker and pinned downstream admission/lock predicates; assistant-local Python synthetic ZIP fixtures using copied unchanged validation helper bodies.",
+    "synthetic_checks": [
+      13,
+      13
+    ],
+    "cases": [
+      "observed order",
+      "reverse order",
+      "missing required tag",
+      "duplicate platform",
+      "wrong ABI",
+      "unknown platform",
+      "internal missing",
+      "internal duplicate",
+      "notice drift",
+      "wrong version",
+      "missing Brotli",
+      "held macro",
+      "traversal"
+    ],
+    "limitations": "Fixtures exercise copied validation helpers, not the entire published worker, actual wheel, local WSL, archive admission, install or native features. Owner syntax preflight required. No independent local filesystem access or network sandbox."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

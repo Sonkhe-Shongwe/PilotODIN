@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-VALIDATION-20261203",
+  "preparation_operation": "P4-O2-VALIDATION-PREPARATION-20261203",
+  "status": "HELD_O2_VALIDATION_PREPARED_NOT_EXECUTION_AUTHORITY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "64d534875a710118b5620a31a3d8290b88693aa6",
+    "anchor": "3-december-2026--owner-approves-bounded-o2-validation-only-preparation"
+  },
+  "preparation_head": "2b7c9ccc29bafd72cde1f2c0c622a7c97ae033c6",
+  "preparation_receipt": {
+    "path": "docs/P4_O2_MATERIALISATION_PREPARATION_2026-12-03.json",
+    "blob_sha": "e17039e6dd48a08012bf5ab65da6a5ef7c205ce2"
+  },
+  "baseline_receipt": {
+    "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+    "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "candidate_tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "candidate_files": 2018,
+  "selector": {
+    "path": "docs/P4_O2_VALIDATION_SELECTORS_2026-12-03.json",
+    "blob_sha": "a51213e98498e4913a33920133bba63360974455"
+  },
+  "worker": {
+    "path": "tools/o2_held_validation_worker.py",
+    "blob_sha": "5ec81c52eff77ed8c6e87e747bc0505d90f2ccaf"
+  },
+  "controller": {
+    "path": "tools/o2_held_validation_controller.py",
+    "blob_sha": "11535c6b2f73ba09d626949fcf87f1d900244865"
+  },
+  "counts": {
+    "import_parity": 75,
+    "quality_transactions": 29,
+    "persistent_analytics": 32
+  },
+  "expected_subtests": {
+    "import_parity": 0,
+    "quality_transactions": 0,
+    "persistent_analytics": 24
+  },
+  "expected_total": 136,
+  "attempt": 1,
+  "max_seconds": 2700,
+  "phase_caps_seconds": {
+    "collection_per_group": 180,
+    "import_parity_execution": 600,
+    "quality_transactions_execution": 300,
+    "persistent_analytics_execution": 300
+  },
+  "scope": {
+    "import_parity": "44 new CSV preflight parity cases, 29 existing CF-01 guardrails, 2 existing CF-02 XLSX/identifier tests.",
+    "quality_transactions": "22 CF-04 commit and 7 preview cases: immutable original, version/decision/archive/source drift, rollback, replay and lock behavior.",
+    "persistent_analytics": "14 autonomous, 12 persistent journal and 6 owned HTTP tests; 24 unittest subtest reports expected by static source review, separate from 136 top-level items. Exact source-derived counts; no runtime collection yet.",
+    "collection": "Three isolated collection-only groups precede any tests. Compare every collected function/class ID and parameter multiplicity with pinned selector; unique node IDs and source path match, no errors/deselection. In three separate execution processes repeat collection gate, require exact sorted node-ID digest equality, successful setup/call/teardown, no skips/xfail/errors, zero pytest exit, exact subtests count, fail fast. No broad discovery or additional tests. Retain existing assertions and test files.",
+    "privacy": "Generated synthetic data only, six fresh private homes and temp directories, pytest cache/autoload disabled, isolated Python and explicit source root. Python IPv4/IPv6 socket and DNS guards; in-process ASGI only. Existing synthetic consent/inference refusals preserved. Socket guards are not independent OS-level isolation evidence. No benchmark, performance measurement, model inference, native product run, CI, owner data or publish of private logs."
+  },
+  "environment": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID 1000",
+    "runtime": "CPython 3.11.18",
+    "app": "pillow-wheel-retained-app-20261203/app/venv",
+    "pytest": "9.2.0 from retained exact lock",
+    "prior_app": {
+      "path": "docs/WSL_V21_PILLOW_RETAINED_WHEEL_APP_RESULT_2026-12-03.json",
+      "blob_sha": "762e3ab864c9631fef6899851dadcb8869c7c571"
+    },
+    "prior_o1_custody": {
+      "path": "docs/P4_O1_BASELINE_MEASUREMENTS_2026-12-03.json",
+      "blob_sha": "57d3694785372fd083204320dfac05d952c9457f"
+    },
+    "retained_wheel_sha256": "5f0484984582b1f52388b4fde2326aa7c9a79a129b0da7ef260a68471c471567",
+    "packages": 49,
+    "extra_pip": true,
+    "stage_lock": "Existing private stage.lock exact 1 newline, exclusive nonblocking custody; new scratch only, preserve old O1 and prior journals.",
+    "resource_bounds": "12 GiB initial and 8 GiB remaining disk floor, 2 GiB actual guest MemAvailable before admission and each collection/execution stage, bounded subprocess groups and 64 MiB per-command logs, 2700-second controller batch budget; subprocess deadlines capped by remaining batch. Future launcher review must enforce outer timeout for non-subprocess custody and report preservation on timeout. Synthetic resource fixture assumptions unchanged; not physical memory validation.",
+    "custody": "Exact O1 custody function copied unchanged from held controller blob dda697938c506bedcba8781eb869110f6370837d; pinned R1 helper definitions and Run/snapshot/native checks only, no former execute/main/make_venv/verify_pair/publisher. Fresh retained terminal, original native graph/cache/projection, reviewed verifier pins, repaired wheel/notice/lock/archive/resolver identities, inventory, pip check, loaded native/Pillow feature check before, original preservation after. No new package acquisition, installation, dependency replacement or redistribution.",
+    "licensing": "Historical macro rights unresolved, private retained compiled use only; notices and original inputs preserved.",
+    "helpers": {
+      "tools/wsl_persistent_linux_validation_r1.py": "e17a3586c4dea609eaa04d3745035cd4de4f749a",
+      "tools/wsl_pillow_wheel_readiness.py": "4cc32bf577bf2eae668b73a5b4713c2c6b78d095",
+      "tools/wsl_pillow_wheel_controller.py": "98f9ef0b6a2b0bf86380fabe72d85454ead242d1",
+      "tools/wsl_pillow_wheel_review.py": "c8c03112c44b3565c048e55ab58dbb8e72cf705b",
+      "tools/wsl_pillow_native_serial_v2.py": "ca6a576e137d046087079bf58ca374e91dc6e2cc",
+      "tools/wsl_pillow_wheel_preparation.py": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0",
+      "tools/wsl_bootstrap.py": "c7a2ff11e22b02742df42d279c178f6d2bef2178",
+      "tools/wsl_pillow_builder_plan.py": "84561f145d1f361aa4df28fa82d0bf5002cea270"
+    }
+  },
+  "activation": {
+    "held": true,
+    "constants": {
+      "HELD": true,
+      "ACTIVATION": null
+    },
+    "required": "Separate explicit owner authority for one exact invocation; review activation-only projection and new guarded launcher/gate, exact HEAD and blob pins, Windows clean and WSL command-scoped core.autocrlf=true status, original filemode and canonical source verification, fresh syntax compilation (no import or bytecode), private canonical view Git dir/root/HEAD/tree and all file pins, source objects already present or separately approved exact source-only retrieval. No automatic fetch, old launcher/entrypoint reuse, replay or replacement. Preserve primary STOP and private recovery evidence. Before issuing verify worker path, exact pytest config and collection receipt schema; no execution if material defect found.",
+    "permitted_command": "NOT_ISSUED",
+    "reserved_paths": {
+      "windows": "PilotODIN-DevBridge-v2/o2-validation-invocation-20261203",
+      "wsl_launch": "PilotODIN-DevBridge-v2/o2-validation-launch-20261203",
+      "wsl_batch": "PilotODIN-DevBridge-v2/o2-validation-20261203"
+    },
+    "receipt": "Private write-once issued/exit records, per-group collection and execution receipts, preservation, complete receipt; bounded sanitized counts, collection and receipt digests only, failure stage and safe relative test identity if available. Return complete terminal evidence through owner-local clipboard; no private logs or automatic posting."
+  },
+  "static_review": {
+    "candidate_unchanged": true,
+    "exact_two_path_delta": true,
+    "unchanged_original_files": 2016,
+    "workflow_files": 146,
+    "recursive_trees_not_truncated": true,
+    "candidate_bytes": 29191830,
+    "largest_blob": 1618343,
+    "source_archive_bounds_compatible": true,
+    "selectors_match_candidate_blobs": true,
+    "source_counts_derived": true,
+    "helpers_match_candidate_and_live": true,
+    "held_controller_no_activation": true,
+    "original_o1_fixture_eligible": "Exact make_fixture uses encoding ASCII and csv.writer lineterminator LF; generated values/header unquoted, within 40 MiB. Eligibility source inspection only.",
+    "limitations": "No syntax compiler, pytest collection, execution, benchmark, owner-local inspection, dependency acquisition or CI performed. New controller/worker are held source, not runtime-validated; exact launcher/gate and outer timeout remain to be reviewed under distinct execution authority. Static parametrization/subtest counts must be confirmed by actual collection/execution; nonstandard pytest report behavior or environment may refuse. No speed improvement or O2 completion claimed."
+  },
+  "credit": {
+    "optimisation": [
+      1,
+      5
+    ],
+    "official": 0,
+    "source": 0
+  },
+  "disposition": "Prepared held validation only; no execution, no promotion, no new acceptance. R0."
+}

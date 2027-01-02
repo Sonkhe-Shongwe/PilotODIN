@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-DIAGNOSTIC-V2-20261202",
+  "source_commit": "21cadc1c43f5c66a40282f4ca79fd13794871b85",
+  "script_blob": "c7046a93300b6c3154cca62480a6e4996ff07cd7",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_DIAGNOSTIC_OUTPUT",
+  "status": "RECONCILED_PARTIAL_BUILD",
+  "native_exit": 1,
+  "native_elapsed_seconds": 550,
+  "preflight_exit": 0,
+  "harfbuzz": {
+    "version": "15.1.0#1",
+    "triplet": "pilotodin-x64-linux",
+    "log_sha256": "ce4ccafb4250dcdb35da98919a500a887350aaa982bf2975b854434f103e02dc",
+    "failure_line": 78,
+    "failure": "c++: fatal error: Killed signal terminated program cc1plus",
+    "object": "hb-ot-layout.cc.o",
+    "optimization": "-O3",
+    "cause": "PROCESS_KILLED; MEMORY_PRESSURE_LIKELY_NOT_CONCLUSIVELY_PROVEN"
+  },
+  "resources": {
+    "mem_total_kib": 3907232,
+    "mem_available_kib": 3361288,
+    "swap_total_kib": 1048576,
+    "swap_free_kib": 1048576,
+    "cgroup_oom_kill_current": 0,
+    "free_disk_bytes": 1021920342016,
+    "limitation": "Current counters only; no historical baseline."
+  },
+  "database": {
+    "base_status_present": false,
+    "numbered_update_records": 32,
+    "journal_manifest_sha256": "6e642ac9acb48ee6e9756057fd9efcf4c158c582ce2256c8c72d2edd6fa318e0",
+    "completed": [
+      "brotli:pilotodin-x64-linux@1.2.1",
+      "bzip2[core,tool]:pilotodin-x64-linux@1.0.8#6",
+      "freetype[brotli,bzip2,core,png,zlib]:pilotodin-x64-linux@2.15.0",
+      "fribidi:x64-linux@1.0.18",
+      "fribidi:pilotodin-x64-linux@1.0.18",
+      "libpng:pilotodin-x64-linux@1.6.59#1",
+      "vcpkg-cmake:x64-linux@2026-11-09",
+      "vcpkg-cmake-config:x64-linux@2026-07-21",
+      "vcpkg-cmake-get-vars:x64-linux@2025-05-29",
+      "vcpkg-tool-meson:x64-linux@1.12.1#2",
+      "zlib:pilotodin-x64-linux@1.4"
+    ],
+    "remaining": [
+      "aom:pilotodin-x64-linux@3.15.3",
+      "dav1d:pilotodin-x64-linux@1.5.5",
+      "harfbuzz[core,freetype]:pilotodin-x64-linux@15.1.0#1",
+      "lcms:pilotodin-x64-linux@2.19.1#1",
+      "libavif[aom,core,dav1d]:pilotodin-x64-linux@1.4.2#1",
+      "libiconv:x64-linux@1.19#1",
+      "libiconv:pilotodin-x64-linux@1.19#1",
+      "libjpeg-turbo:pilotodin-x64-linux@3.2.1#1",
+      "liblzma:pilotodin-x64-linux@5.8.4",
+      "libwebp[core,libwebpmux,nearlossless,simd]:pilotodin-x64-linux@1.6.0#3",
+      "libxau:pilotodin-x64-linux@1.0.12#2",
+      "libxcb:pilotodin-x64-linux@1.17.0",
+      "libxdmcp:pilotodin-x64-linux@1.1.5#1",
+      "libxml2[core,iconv,tools,zlib]:x64-linux@2.15.4",
+      "libxml2[core,iconv,zlib]:pilotodin-x64-linux@2.15.4",
+      "libxslt[core,profiler,thread,tools]:x64-linux@1.1.45",
+      "libxslt[core,profiler,thread]:pilotodin-x64-linux@1.1.45",
+      "libyuv:pilotodin-x64-linux@1916",
+      "openjpeg:pilotodin-x64-linux@2.5.4",
+      "pthread:pilotodin-x64-linux@3.0.0#2",
+      "pthread-stubs:pilotodin-x64-linux@0.5#1",
+      "pthreads:pilotodin-x64-linux@3.0.0#14",
+      "tiff[core,jpeg,lzma,zip]:pilotodin-x64-linux@4.7.2",
+      "vcpkg-make:x64-linux@2026-07-09#2",
+      "xcb-proto:pilotodin-x64-linux@1.17.0",
+      "xcb-util-m4:pilotodin-x64-linux@2022-07-01",
+      "xorg-macros:pilotodin-x64-linux@1.20.2#1",
+      "xproto:pilotodin-x64-linux@2021.5",
+      "zlib:x64-linux@1.4"
+    ],
+    "incomplete": [],
+    "anomalies": [],
+    "interpretation": "Read-only reconstruction agrees with eleven installed listfiles; prior failure due to assumed compacted status is strongly supported."
+  },
+  "cache_files": [
+    {
+      "filename": "bzip2-1.0.8.tar.gz",
+      "bytes": 810029
+    },
+    {
+      "filename": "cmake-4.4.5-linux-x86_64.tar.gz",
+      "bytes": 64865573
+    },
+    {
+      "filename": "freetype-freetype-VER-2-15-0.tar.gz",
+      "bytes": 2591768
+    },
+    {
+      "filename": "fribidi-fribidi-v1.0.18.tar.gz",
+      "bytes": 2168230
+    },
+    {
+      "filename": "google-brotli-v1.2.1.tar.gz",
+      "bytes": 646598
+    },
+    {
+      "filename": "harfbuzz-harfbuzz-15.1.0.tar.gz",
+      "bytes": 39184393
+    },
+    {
+      "filename": "madler-zlib-v1.4.tar.gz",
+      "bytes": 1569065
+    },
+    {
+      "filename": "meson-1.12.1-COPYING",
+      "bytes": 11358
+    },
+    {
+      "filename": "meson-1.12.1.tar.gz",
+      "bytes": 5091918
+    },
+    {
+      "filename": "ninja-linux-1.13.2.zip",
+      "bytes": 134040
+    },
+    {
+      "filename": "pnggroup-libpng-v1.6.59.tar.gz",
+      "bytes": 1600400
+    }
+  ],
+  "cache_limitation": "Size inventory only; original bodies must be rehashed before resumption; no replay of uncertain transfers.",
+  "helper_review": {
+    "registry": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+    "path": "ports/vcpkg-tool-meson/vcpkg_install_meson.cmake",
+    "original_blob": "0351f271a4d5f78c6f21aeea3eed72785ecbaaed",
+    "original_invocation": "COMMAND \"${NINJA}\" install -v",
+    "proposed_invocation": "COMMAND \"${NINJA}\" -j1 install -v",
+    "proposed_blob": "3789069b71dd7a95990befe89bbe98bc3cbaba96",
+    "finding": "No explicit Ninja job limit in Meson helper; general vcpkg concurrency setting does not supply one here. Actual concurrent compiler count unknown. Proposed private installed helper change only; no registry/feature/version change. Preserve original helper, logs and hash evidence; document local adaptation, not hosted equivalence."
+  },
+  "network_requests": 0,
+  "build_replayed": false,
+  "official_credit": 0,
+  "source_credit": 0
+}

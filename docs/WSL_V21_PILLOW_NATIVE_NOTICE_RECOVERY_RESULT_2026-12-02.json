@@ -1,0 +1,341 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-NATIVE-SERIAL-CONTINUATION-20261202",
+  "evidence_kind": "OWNER_REPORTED_READ_ONLY_NOTICE_RECOVERY",
+  "observed_head": "e61029468a89614c4d530fb2f96bee136f5569a3",
+  "summary": {
+    "nonempty_notices": 35,
+    "empty_notices": 1,
+    "compatibility_entries": 4,
+    "unresolved_inventory": 0
+  },
+  "notices": [
+    {
+      "package": "aom:pilotodin-x64-linux",
+      "bytes": 10601,
+      "sha256": "60ae83934d59b87b15e792ffbe2dd55382f47e25fb1b25ee1cc2b9a255833a4b",
+      "same_inode": true,
+      "declared_license": "BSD-2-Clause AND BSD-3-Clause AND MIT AND ISC"
+    },
+    {
+      "package": "brotli:pilotodin-x64-linux",
+      "bytes": 1084,
+      "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "bzip2:pilotodin-x64-linux",
+      "bytes": 1896,
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "same_inode": true,
+      "declared_license": "bzip2-1.0.6"
+    },
+    {
+      "package": "dav1d:pilotodin-x64-linux",
+      "bytes": 61830,
+      "sha256": "745cb608b17aad62d71dcc954cf4fa54fe7737dd832920d804fabadecc440a7e",
+      "same_inode": true,
+      "declared_license": "BSD-2-Clause AND ISC"
+    },
+    {
+      "package": "freetype:pilotodin-x64-linux",
+      "bytes": 26928,
+      "sha256": "4a306736bcff9a5a3972e906df70cfe931f8ee36ec408a33507bc5becf891009",
+      "same_inode": true,
+      "declared_license": "FTL OR GPL-2.0-or-later"
+    },
+    {
+      "package": "fribidi:x64-linux",
+      "bytes": 27175,
+      "sha256": "2300bbc4fe8a3d855068a303a6899c7fa2f099032fc5d042d02a9347f0619ba0",
+      "same_inode": true,
+      "declared_license": "LGPL-2.1-or-later AND Unicode-3.0"
+    },
+    {
+      "package": "fribidi:pilotodin-x64-linux",
+      "bytes": 27175,
+      "sha256": "2300bbc4fe8a3d855068a303a6899c7fa2f099032fc5d042d02a9347f0619ba0",
+      "same_inode": true,
+      "declared_license": "LGPL-2.1-or-later AND Unicode-3.0"
+    },
+    {
+      "package": "harfbuzz:pilotodin-x64-linux",
+      "bytes": 3136,
+      "sha256": "84186cf54864f5a43326d5ac93f8a3d56ace7e833c652d6c1fe89c235e636c28",
+      "same_inode": true,
+      "declared_license": "MIT-Modern-Variant AND MIT"
+    },
+    {
+      "package": "lcms:pilotodin-x64-linux",
+      "bytes": 1080,
+      "sha256": "6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "libavif:pilotodin-x64-linux",
+      "bytes": 20415,
+      "sha256": "165abf92cc04b39e80d29cadea7a6a7e8fddf59407d4ad2616507a7ebe8216f9",
+      "same_inode": true,
+      "declared_license": "BSD-2-Clause AND Apache-2.0"
+    },
+    {
+      "package": "libjpeg-turbo:pilotodin-x64-linux",
+      "bytes": 6077,
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+      "same_inode": true,
+      "declared_license": "BSD-3-Clause AND IJG"
+    },
+    {
+      "package": "liblzma:pilotodin-x64-linux",
+      "bytes": 3119,
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+      "same_inode": true,
+      "declared_license": "0BSD"
+    },
+    {
+      "package": "libpng:pilotodin-x64-linux",
+      "bytes": 5345,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "same_inode": true,
+      "declared_license": "libpng-2.0"
+    },
+    {
+      "package": "libwebp:pilotodin-x64-linux",
+      "bytes": 2956,
+      "sha256": "7806e0de568ec6ca764d6e52a3765fb81ee838ca190ad7c5263ac45be782f6eb",
+      "same_inode": true,
+      "declared_license": "BSD-3-Clause"
+    },
+    {
+      "package": "libxau:pilotodin-x64-linux",
+      "bytes": 1148,
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+      "same_inode": true,
+      "declared_license": "MIT-open-group"
+    },
+    {
+      "package": "libxcb:pilotodin-x64-linux",
+      "bytes": 1337,
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "same_inode": true,
+      "declared_license": "X11-distribute-modifications-variant"
+    },
+    {
+      "package": "libxdmcp:pilotodin-x64-linux",
+      "bytes": 1178,
+      "sha256": "8a3c3f35b0dbcb60a4e242b9e4394a352a65bb27deb2938ea1e2e62a626e16e9",
+      "same_inode": true,
+      "declared_license": "MIT-open-group"
+    },
+    {
+      "package": "libxml2:x64-linux",
+      "bytes": 1314,
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "libxml2:pilotodin-x64-linux",
+      "bytes": 1314,
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "libxslt:x64-linux",
+      "bytes": 2968,
+      "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "libxslt:pilotodin-x64-linux",
+      "bytes": 2968,
+      "sha256": "7e48e290b6bfccc2ec1b297023a1d77f2fd87417f71fbb9f50aabef40a851819",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "libyuv:pilotodin-x64-linux",
+      "bytes": 1506,
+      "sha256": "2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "openjpeg:pilotodin-x64-linux",
+      "bytes": 2112,
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+      "same_inode": true,
+      "declared_license": "BSD-2-Clause"
+    },
+    {
+      "package": "pthread-stubs:pilotodin-x64-linux",
+      "bytes": 1246,
+      "sha256": "78c20706e799f2b8f445e71d3d2ade6ba23b3388fd6cbeed7d71796623febde8",
+      "same_inode": true,
+      "declared_license": "X11-distribute-modifications-variant"
+    },
+    {
+      "package": "tiff:pilotodin-x64-linux",
+      "bytes": 2416,
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "same_inode": true,
+      "declared_license": "libtiff"
+    },
+    {
+      "package": "vcpkg-cmake:x64-linux",
+      "bytes": 1073,
+      "sha256": "1ee376fc340e0aa6ad6a3581c94126e741468705096ac92263048a21daa86460",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "vcpkg-cmake-config:x64-linux",
+      "bytes": 1096,
+      "sha256": "04b60f99a43bfd7fefdc8364b24aac704a2160cef969b75ba6a38b62dc4c4b70",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "vcpkg-cmake-get-vars:x64-linux",
+      "bytes": 1073,
+      "sha256": "1ee376fc340e0aa6ad6a3581c94126e741468705096ac92263048a21daa86460",
+      "same_inode": true,
+      "declared_license": "MIT"
+    },
+    {
+      "package": "vcpkg-make:x64-linux",
+      "bytes": 19285,
+      "sha256": "be3035bc85008f76b42ccb76677269fb1a6916d669abf2c79b63c604a4ef2365",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "vcpkg-tool-meson:x64-linux",
+      "bytes": 12575,
+      "sha256": "2585f82fed6423a20a192bf6f1a9a27524b859a063f89add7952348dd33196e8",
+      "same_inode": true,
+      "declared_license": "Apache-2.0 AND MIT"
+    },
+    {
+      "package": "xcb-proto:pilotodin-x64-linux",
+      "bytes": 1424,
+      "sha256": "5b21b108f68852708f8fa417b5b73042e7353055ad293ca1c24b0dbbdd763a95",
+      "same_inode": true,
+      "declared_license": "MIT AND MIT-open-group AND X11-distribute-modifications-variant"
+    },
+    {
+      "package": "xcb-util-m4:pilotodin-x64-linux",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "xorg-macros:pilotodin-x64-linux",
+      "bytes": 2262,
+      "sha256": "7db0516389152a90c20ea910e8839d10204ebc25ccbc71fc7f5809dfb98e80ac",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "xproto:pilotodin-x64-linux",
+      "bytes": 68375,
+      "sha256": "506718df22e086c43c55bd01f0e39fc416578d3cc7bcfd8793b4de51265322d0",
+      "same_inode": true,
+      "declared_license": null
+    },
+    {
+      "package": "zlib:x64-linux",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "same_inode": true,
+      "declared_license": "Zlib"
+    },
+    {
+      "package": "zlib:pilotodin-x64-linux",
+      "bytes": 1002,
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "same_inode": true,
+      "declared_license": "Zlib"
+    }
+  ],
+  "compatibility": [
+    {
+      "package": "libiconv:x64-linux",
+      "files": [
+        "x64-linux/share/iconv/vcpkg-cmake-wrapper.cmake",
+        "x64-linux/share/libiconv/vcpkg.spdx.json",
+        "x64-linux/share/libiconv/vcpkg_abi_info.txt"
+      ],
+      "wrapper_blob": "af29f126420c9e232ae6985745f8faf335ef9370",
+      "wrapper_pin_match": true
+    },
+    {
+      "package": "libiconv:pilotodin-x64-linux",
+      "files": [
+        "pilotodin-x64-linux/share/iconv/vcpkg-cmake-wrapper.cmake",
+        "pilotodin-x64-linux/share/libiconv/vcpkg.spdx.json",
+        "pilotodin-x64-linux/share/libiconv/vcpkg_abi_info.txt"
+      ],
+      "wrapper_blob": "af29f126420c9e232ae6985745f8faf335ef9370",
+      "wrapper_pin_match": true
+    },
+    {
+      "package": "pthread:pilotodin-x64-linux",
+      "files": [
+        "pilotodin-x64-linux/share/pthread/vcpkg.spdx.json",
+        "pilotodin-x64-linux/share/pthread/vcpkg_abi_info.txt"
+      ]
+    },
+    {
+      "package": "pthreads:pilotodin-x64-linux",
+      "files": [
+        "pilotodin-x64-linux/share/pthreads/vcpkg.spdx.json",
+        "pilotodin-x64-linux/share/pthreads/vcpkg_abi_info.txt"
+      ]
+    }
+  ],
+  "xcb_source": {
+    "commit": "c617eee22ae5c285e79e81ec39ce96862fd3262f",
+    "archive_sha512": "d2d977574a106ca59207988e3e4ec12ecbcf30852df46456f7ec5284983e49f31ee85025f404d863f8e3d766f193e6a79508f26a3dcd33173d7bbefccdb279fa",
+    "archive_pin": "PASS",
+    "files": [
+      {
+        "name": "ax_compare_version.m4",
+        "sha256": "c89c2513b7da661c79f94008bd13c59890dfdd4d16b5a140f29976c76b8d9c15",
+        "licence": "Explicit royalty-free copying/distribution with notices preserved; opening only."
+      },
+      {
+        "name": "xcb_util_common.m4",
+        "sha256": "be7df9ee767d78ee929575d67d82e219aef98a119d359e5e140081af81fd2e52",
+        "licence": "No explicit licence in complete reported text."
+      },
+      {
+        "name": "xcb_util_m4_with_include_path.m4",
+        "sha256": "96ecb35fc6f240e8578dd2bea3b467a888f2ba89dd2059c777d4fae876345e41",
+        "licence": "No explicit licence in complete reported text."
+      }
+    ]
+  },
+  "review": {
+    "scope": "Inventory custody, not legal or redistribution clearance. 35 nonempty notice bodies retained in existing private installation; reported declarations and openings reviewed, not full texts. libiconv wrappers match vcpkg MIT source; pthread entries metadata only. xcb-util-m4 build-time macro package, no explicit licence in two reported macro texts; publisher vcpkg lists null; no inferred blanket MIT. Parent project/submodule references corroborate source provenance but not licensing scope. Hold execution pending applicable scoped licence disposition; investigate exclusion of macro files from subsequent wheel build and output without modifying native graph, no reuse of consumed authority.",
+    "references": [
+      "https://vcpkg.io/en/package/xcb-util-m4.html",
+      "https://freedesktop-sdk.gitlab.io/documentation/reference/api-reference/fdsdk/elements/components/xcb-util.html",
+      "https://miroslav.suchy.cz/fedora/spdx-reports/xcb-util-xrm.html"
+    ],
+    "original_harness": {
+      "commit": "da35086aedade7c6d8be7c1872ebe9c84613c773",
+      "build_blob": "98d729380921cc7381ff290c5859bd11bc1c0d1d",
+      "binding_blob": "2a2c8627fe06bca8d7990bfb8095b37af0699dc8",
+      "review": "Retrieved exact build and binding source from held commit; preserve 9 required build features, vendored raqm, xcb enabled, imagequant/platform guessing disabled, manylinux_2_39 repair, Brotli/FreeType binding, original metadata/notice and loader predicates; one-hash lock substitution. Do not run hosted-only build function under false hosted environment. Local adaptation not yet implemented or executed."
+    }
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

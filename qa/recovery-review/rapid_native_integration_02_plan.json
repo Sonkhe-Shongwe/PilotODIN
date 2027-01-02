@@ -1,0 +1,95 @@
+{
+  "head": "bc27f0f8c22058b923e283b50d18ade0654e25e9",
+  "candidate": "38fbbf51bda90dbe63ddb1171c6535a1c89d67fa",
+  "recipe": "ee916ec609573ec09f665fad19cb3c585cf75f10",
+  "operation_id": "P4-RAPID-NATIVE-INTEGRATION-02",
+  "r0": true,
+  "authority_reviewed": true,
+  "no_replay": true,
+  "steps": [
+    {
+      "id": "head",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "authority",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "source",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "lock",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "host",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "licence",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "image",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "rights",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "resource",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "affected",
+      "kind": "focused_test"
+    },
+    {
+      "id": "private_admitted_inputs",
+      "kind": "acquire"
+    },
+    {
+      "id": "one_private_kit",
+      "kind": "build"
+    },
+    {
+      "id": "host_at_use",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "rights_at_use",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "resource_at_use",
+      "kind": "guard",
+      "policy": "RECHECK_AT_USE"
+    },
+    {
+      "id": "native_checkpoint_import_quality_reopen",
+      "kind": "integrate"
+    },
+    {
+      "id": "actual_manifest_native_witness",
+      "kind": "verify"
+    },
+    {
+      "id": "terminal",
+      "kind": "reconcile"
+    }
+  ]
+}

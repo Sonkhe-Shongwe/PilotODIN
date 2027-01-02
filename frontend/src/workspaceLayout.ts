@@ -1,6 +1,6 @@
 /** Pure, validated, project-scoped desktop layout contract. No analytical data lives here. */
 export const WORKSPACE_VIEWS = [
-  'overview','understand','investigate','quality','explore','prepare',
+  'overview','master','understand','investigate','quality','explore','prepare',
   'model','evaluate','predict','deliver','assistant','ai_settings'
 ] as const;
 export type WorkspaceView = typeof WORKSPACE_VIEWS[number];
@@ -14,6 +14,9 @@ const secondarySet:ReadonlySet<string> = new Set(WORKSPACE_VIEWS.filter(v=>v!=='
 const viewSet:ReadonlySet<string> = new Set(WORKSPACE_VIEWS);
 export function isWorkspaceView(v:unknown):v is WorkspaceView {return typeof v==='string'&&viewSet.has(v)}
 export function isSecondaryView(v:unknown):v is SecondaryView {return typeof v==='string'&&secondarySet.has(v)}
+export function canDockWorkspace(view: unknown, primary: WorkspaceView): view is SecondaryView {
+  return view !== primary && isSecondaryView(view);
+}
 export function clampFraction(value:number):number {
   return Number.isFinite(value)?Math.max(DOCK_MIN_FRACTION,Math.min(DOCK_MAX_FRACTION,value)):DEFAULT_DOCK_LAYOUT.fraction;
 }
@@ -52,6 +55,28 @@ export function nextDockLayout(layout:DockLayout, action:
   if(action.kind==='resize')return {...layout,fraction:clampFraction(action.fraction)};
   if(action.kind==='open')return isSecondaryView(action.view)?{...layout,secondary:action.view}:layout;
   return layout;
+}
+
+/** Suppress cross-project workspace mounting until this project's persisted shell state is restored. */
+export function isProjectWorkspaceRestored(
+  selectedProjectId:string,
+  restoredProjectId:string|null,
+  catalogueState:'loading'|'ready'|'failed'
+):boolean {
+  return catalogueState==='ready'&&restoredProjectId===selectedProjectId;
+}
+
+/** Measured content width decides when a dock can be shown without crushing either pane.
+ * The saved DockLayout is never mutated by a temporary responsive collapse.
+ */
+export const DOCK_MIN_PANE_PX=300;
+export const DOCK_DIVIDER_PX=9;
+export function hasRoomForDock(layout:DockLayout,workspaceWidth:number):boolean {
+  if(!layout.secondary||!Number.isFinite(workspaceWidth)||workspaceWidth<=0)return false;
+  const contentWidth=workspaceWidth-DOCK_DIVIDER_PX;
+  if(contentWidth<2*DOCK_MIN_PANE_PX)return false;
+  const secondary=workspaceWidth*clampFraction(layout.fraction);
+  return secondary>=DOCK_MIN_PANE_PX&&contentWidth-secondary>=DOCK_MIN_PANE_PX;
 }
 
 /**

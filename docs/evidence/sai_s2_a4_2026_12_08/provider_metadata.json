@@ -1,0 +1,43 @@
+{
+  "run_id": 48021222120,
+  "job_id": 147322512257,
+  "head_sha": "5454802571b214eed39c35755fce15eb792cae96",
+  "attempt": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "created_at": "2026-12-08T08:36:40Z",
+  "updated_at": "2026-12-08T08:36:54Z",
+  "job": {
+    "name": "sai_a4_no_model",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-08T08:36:44Z",
+        "completed_at": "2026-12-08T08:36:44Z"
+      },
+      {
+        "name": "SAI-S2-A4 exact generated-only lifecycle witness",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-08T08:36:44Z",
+        "completed_at": "2026-12-08T08:36:51Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-08T08:36:51Z",
+        "completed_at": "2026-12-08T08:36:51Z"
+      }
+    ]
+  },
+  "associated_runs": 1
+}

@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "scope": "CSI4_COMPACT_PLAN_ONLY",
+  "disposition": "DISARMED_SOURCE_CANDIDATE_QUALITY_FIXTURES_VERIFIED_ACTIVATION_HELD",
+  "activate": false,
+  "approval_id": null,
+  "workflow_path": null,
+  "activation_marker": null,
+  "bound_driver_blob": null,
+  "run_id": null,
+  "repository": "Sonkhe-Shongwe/PilotODIN",
+  "branch": "feature/live-dev-workspace-20261023",
+  "source_candidate": "b03fa2dc5f4b7df98c6dc755ca97db9abe300f28",
+  "source_tree": "7840b8681a4d8a1f2d06b81cbc92dbfecfb98d80",
+  "historical_generic_base": "8a2e0d2c5247f28d64256fd80983371d0f5b53d1",
+  "source_blobs": {
+    "qa/p4_research/liquid_harness.py": "821cd3e0ca5655ea90e423a2b4681420b72871b4",
+    "qa/p4_research/liquid_cleanup.py": "348ab73b54901ac05d4569ce84779050765c8e4a",
+    "tests/test_liquid_harness.py": "d9749dd8a282bf255cc727ff4d028a400d3b45b1",
+    "qa/p4_research/liquid_host.py": "ba3cb7219744c30ecbadeed934b90a8136407137",
+    "qa/p4_research/liquid_driver.py": "4cc72f160866a36f015d54cffbb4d06282bd42ee",
+    "qa/p4_research/liquid_stage.py": "ac78e75a50b265726f30f8a3d56f5b3c9cca5c70",
+    "qa/p4_research/dla_stage1_contract.py": "3ddd48e82355975c7344119c4cd3e0692e1b2805",
+    "qa/p4_research/dev_ai_01_diagnostics.py": "9d664f29f3e9fb0158c63db42e41cf43a0a64ba0",
+    "desktop/verify_live_bundled_inference.py": "3fbad000075d338a91a41829642a658a385b2979",
+    "desktop/offline_analytics_cases.py": "4b2e3e7a2733b60506df5f2d252506e9eafd400f",
+    "qa/p4_research/dla_v2_contract.py": "696dc59e4a03b300edbbfbd9814dec4e12223409",
+    "desktop/verify_inference_assets.py": "ca74928616b07bd3e603713983b8f6a666536333",
+    "tools/c5_archive_preflight.py": "0f5b2d16b2b406f30dc87100594e1b400714e974",
+    "tools/build_input_preflight.py": "7d210fdbafe8a5ccbd5c5c643e3d74489b87e88b",
+    "qa/p4_research/liquid_profile.py": "4216722199c5424fceee28f0b93f25f783f4f718",
+    "tests/test_liquid_profile.py": "3a88aeb9c2a08e2199ef4e2730c855ab2dfc15c4",
+    "qa/p4_research/liquid_profile_driver.py": "2729fd9fa29f530445ad9265ced8c2904832b40b",
+    "qa/p4_research/liquid_profile_stage.py": "7667f4abf7e6c0fea7de5f3f6e98f56f3a8b0220",
+    "tests/test_liquid_profile_driver.py": "347805ab14ddf3771f1b847155b3a5bb7f73e034",
+    "qa/p4_research/compact_planner.py": "7387714af64d9b37f16430eaf878b2bfe3bc08ee",
+    "qa/p4_research/compact_quality.py": "901af1f909961bda4d007fb09fdae19bbb6f6412",
+    "tests/test_compact_quality.py": "90c7785e20debd9a358bf908caf161f2ad7eb08b"
+  },
+  "disarm": {
+    "EXECUTION_BOUND": false,
+    "APPROVED_NOTICES": {},
+    "ALLOW_B_AFTER_INACTIVITY": false
+  },
+  "corpus_sha256": "9c1d2abdc0d5092f863b139534b28284213ddadc3ac77b44dd757f7b42e83096",
+  "cases": [
+    {
+      "id": "median_yes",
+      "canonical_request_bytes": 1836,
+      "full_request_bytes": 7688,
+      "canonical_request_sha256": "50566be8e15256ce2bea4ef0083611fb4a4f8a3d4246be8177f9be3102b86b11"
+    },
+    {
+      "id": "missing_by_outcome",
+      "canonical_request_bytes": 1840,
+      "full_request_bytes": 7692,
+      "canonical_request_sha256": "c9b3fd9e21653e37104c17ad893c380629369379ddc4cf76680f6e2d9848f4a9"
+    },
+    {
+      "id": "labelled_yes",
+      "canonical_request_bytes": 1412,
+      "full_request_bytes": 7687,
+      "canonical_request_sha256": "a562481bcbc9e8c6744a0377a669699a2cad04b8c997738e38c3e0dbbcf981b8"
+    },
+    {
+      "id": "all_yes",
+      "canonical_request_bytes": 1413,
+      "full_request_bytes": 7688,
+      "canonical_request_sha256": "a61ff082b3c87401a516bf414c954fe682ae4dfc9a293d79780f916cb42abc9f"
+    },
+    {
+      "id": "median_no",
+      "canonical_request_bytes": 1835,
+      "full_request_bytes": 7687,
+      "canonical_request_sha256": "16051ce84a2479db0c07f823dd930f53206412c02c41151b118b2e51eb19e929"
+    },
+    {
+      "id": "labelled_no",
+      "canonical_request_bytes": 1411,
+      "full_request_bytes": 7686,
+      "canonical_request_sha256": "fc14ec7641da713f6b1ee387efbc353958ef646b6039368ed9b45114fd599129"
+    },
+    {
+      "id": "all_no",
+      "canonical_request_bytes": 1412,
+      "full_request_bytes": 7687,
+      "canonical_request_sha256": "b7e95a131585221180ddd7ae2127578d50f301f958e1eecfbac049bf047920d4"
+    },
+    {
+      "id": "missing_variant",
+      "canonical_request_bytes": 1838,
+      "full_request_bytes": 7690,
+      "canonical_request_sha256": "11c231c3b8cd5b4d2d28c7419a8fbec28d240f4879059cbadd2150c21c61941a"
+    }
+  ],
+  "model": {
+    "name": "LFM2.5-1.2B-Instruct-Q4_K_M.gguf",
+    "alias": "pilotodin-liquid-2.5-1.2b",
+    "revision": "012803cf70d6cdcf698f0c65fa8f9b7175128770",
+    "bytes": 730895168,
+    "sha256": "b1b3de114215d9507409a662a501a631095a479a419584e8a2ded6304b19b4f5",
+    "notice_sha256": "5188f2b355da20647257a3156db5834c794e5fb5e6d8dc4d4cdbb3180e75b85b"
+  },
+  "runtime": {
+    "asset": 812923316,
+    "bytes": 25421270,
+    "sha256": "758fc7c4e1d1e80e5657367c4327673045972b1d92687c6293889577c01261f0",
+    "cpu_backend": "ggml-cpu-x64.dll",
+    "cpu_backend_sha256": "559253c272e34fbdcb3c44bfd6f43e76f53ae2bad2bb0f9219dd5cca558bad41",
+    "notice_sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+  },
+  "limits": {
+    "runner": "standard Windows 2025 hosted if separately authorised",
+    "attempt": 1,
+    "jobs": 1,
+    "job_minutes": 30,
+    "driver_minutes": 24,
+    "settlement_reserve_seconds": 30,
+    "worker_launches": 1,
+    "admission_bytes": 2147483648,
+    "scratch_bytes": 1073741824,
+    "artifact_bytes": 756316438,
+    "metadata_bytes": 1048576,
+    "external_requests": 20,
+    "local_requests": 86,
+    "health": 60,
+    "auth": 2,
+    "template": 8,
+    "tokenize": 8,
+    "generation": 8,
+    "startup_seconds": 150,
+    "inactivity_seconds": 60,
+    "request_absolute_seconds": 90,
+    "threads": 2,
+    "prompt_threads": 2,
+    "context": 2048,
+    "batch": 2048,
+    "physical_batch": 512,
+    "max_prompt": 1920,
+    "max_output": 128,
+    "max_canonical_request_bytes": 4096,
+    "gpu_layers": 0,
+    "parallel": 1,
+    "cache": "DISABLED",
+    "retry": false,
+    "additional_cost_zar": 0
+  },
+  "target": {
+    "exact_plans": 8,
+    "total": 8,
+    "invalid_plans_accepted": 0,
+    "tool_executions": 0,
+    "owned_settlement_required": true,
+    "scratch_disposal_required": true,
+    "latency_and_memory": "MEASURE_NOT_CLAIMED"
+  },
+  "verification": {
+    "synthetic_methods": [
+      8,
+      8
+    ],
+    "frozen_positive_fixture_plans": [
+      8,
+      8
+    ],
+    "exact_local_python_files_compiled": 5,
+    "driver_runtime_integration": "NOT_RUN",
+    "old_lia2_driver_fixture": "NOT_RUN_SCOPE_DIFFERS",
+    "native": "NOT_RUN",
+    "ci": "NOT_RUN",
+    "model_quality": "NOT_EVALUATED",
+    "actual_rendered_tokens": "NOT_MEASURED",
+    "independent_egress": "NOT_EVALUATED",
+    "acceptance_credit": 0
+  },
+  "remaining": [
+    "Full generic host binding regression for CSI-4, not just previous LIA-2 fixtures; actual Windows, template/schema support and model accuracy unknown",
+    "Separate exact one-use activation/workflow/source/rights binding and explicit execution authority; no model acquisition or CI yet",
+    "Original strict 9/improved 9/held-out 4 remain independent, no replacement credit; no reopening CPU route"
+  ],
+  "not_a_work_order": true
+}

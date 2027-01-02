@@ -1,0 +1,68 @@
+/* The shell stays indigo in both themes. Startup and standalone panels follow the workspace theme. */
+:root[data-theme="dark"],
+.po-shell-brand {
+  --po-identity-lockup: url("/brand/pilotodin-lockup-dark.svg");
+  --po-identity-eye: url("/brand/odin-eye-dark.svg");
+}
+
+.po-identity {
+  display: block;
+  flex: none;
+  block-size: 32px;
+  aspect-ratio: 359 / 104;
+  background: var(--po-identity-lockup, url("/brand/pilotodin-lockup-light.svg")) center / contain no-repeat;
+}
+
+@media (max-width: 760px) {
+  .po-shell-brand .po-identity {
+    block-size: 28px;
+    aspect-ratio: 1;
+    background-image: var(--po-identity-eye);
+  }
+}
+
+/* Match the compact modes of the standalone Studio and Investigation navigation. */
+@media (min-width: 901px) {
+  .studio-app.sidebar-collapsed .studio-brand .po-identity {
+    block-size: 28px;
+    aspect-ratio: 1;
+    background-image: var(--po-identity-eye, url("/brand/odin-eye-light.svg"));
+  }
+}
+
+@media (min-width: 631px) and (max-width: 1130px) {
+  .ud-sidebar:not(.ud-sidebar-open) .ud-brand .po-identity {
+    block-size: 28px;
+    aspect-ratio: 1;
+    background-image: var(--po-identity-eye, url("/brand/odin-eye-light.svg"));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .po-shell-brand .po-identity {
+    animation: pilotodin-brand-reveal 220ms cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+
+@keyframes pilotodin-brand-reveal {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (forced-colors: active) {
+  .po-identity {
+    --po-identity-lockup: url("/brand/pilotodin-lockup-black.svg");
+    --po-identity-eye: url("/brand/odin-eye-black.svg");
+    forced-color-adjust: none;
+    background-color: Canvas;
+    outline: 1px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .po-identity {
+    --po-identity-lockup: url("/brand/pilotodin-lockup-white.svg");
+    --po-identity-eye: url("/brand/odin-eye-white.svg");
+  }
+}

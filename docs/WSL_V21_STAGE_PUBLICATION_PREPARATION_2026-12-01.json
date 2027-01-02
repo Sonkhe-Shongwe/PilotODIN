@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-STAGE-PUBLICATION-PREPARATION-20261201",
+  "base_sha": "5986b87a082b223e4bfec60654271d554bdc5f53",
+  "evidence_kind": "AGENT_ISOLATED_OFFLINE_SYNTHETIC_SOURCE_TESTS",
+  "environment": "Linux container CPython 3.13.5, not owner WSL",
+  "sources": {
+    "stage": {
+      "path": "tools/wsl_transaction_stage.py",
+      "blob_sha": "354410ca21ad2798c39c4e85ce782352d6f80af3"
+    },
+    "pub": {
+      "path": "tools/wsl_receipt_publication.py",
+      "blob_sha": "dfdd4fc286c9197f5e44e46630e7faca9ca0181b"
+    },
+    "tests": {
+      "path": "tools/test_wsl_v21_stage_publication.py",
+      "blob_sha": "8856aba41696e877463c772cea8da98955d0914e"
+    }
+  },
+  "checks": {
+    "passed": 11,
+    "total": 11,
+    "cases": [
+      "protected copy",
+      "corrupt source",
+      "symbolic link refusal",
+      "no overwrite",
+      "unexpected staged file",
+      "exact preinstall input",
+      "notice binding",
+      "fixed receipt schema",
+      "duplicate-safe publication",
+      "lost response recovery",
+      "unknown response no replay"
+    ],
+    "command": "python -B -m unittest -v test_wsl_v21_stage_publication",
+    "source_blob_match": true,
+    "prior_checks": [
+      31,
+      31
+    ],
+    "combined": [
+      42,
+      42
+    ]
+  },
+  "limitations": [
+    "No privileged launcher or actual APT hook integration; tested preinstall parser only, not its invocation under APT locking.",
+    "Protected stage helper requires verified protected ancestor directories and exact immutable notice decision binding from later launcher; no real notice review yet.",
+    "Publication state machine uses injected synthetic callbacks; no live target/credential binding or publication. Compact digest summary is not full notice evidence and cannot substitute for applicable notice review.",
+    "Recovery activation still requires explicit bounded authority. No real download, installation, WSL execution, Pillow or acceptance."
+  ],
+  "official_credit": 0,
+  "source_credit": 0
+}

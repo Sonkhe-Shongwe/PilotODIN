@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "operation": "P4-O1-BASELINE-20261203",
+  "status": "DISARMED_COMPLETED_REPLACEMENT_NO_REPLAY",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "1bbceb07e9b7cabe79eb01c690ff9c5e2751c4af",
+    "anchor": "3-december-2026--owner-approves-one-corrected-o1-replacement"
+  },
+  "owner_instruction": "I approve one corrected replacement O1 invocation against unchanged candidate d2b788ff. Correct the command-scoped WSL Git line-ending handling and primary STOP reporting. Review the complete launcher and source-view admission before issuing. Preserve all original limits, security, licensing, syntax checks and acceptance requirements. No dependency acquisition, reinstallation, CI, replay or product promotion. Maintain R0.",
+  "held_binding": {
+    "path": "docs/P4_O1_MEASUREMENT_BINDING_2026-12-03.json",
+    "blob_sha": "391d77b43c4e83e103160fc09287bc83adfb321b"
+  },
+  "product": "cfdeb69fb1b29cad2e543deb03a7e4a086b808ad",
+  "product_tree": "5576a022f69ba3ffe3993a80fcc197401270587d",
+  "product_files": 2017,
+  "candidate": "d2b788ff07ae8c5e13c5abba5e734aebb00cf6fb",
+  "candidate_tree": "766e26e308c4fa0d8968e33a75b263bdebea0f72",
+  "candidate_files": 2019,
+  "worker_file": "qa/o1_measurement/held_o1_baseline.py",
+  "worker_blob": "d7977976f1fa31b49afcd8ab0c6b32fc8d6bf8ad",
+  "controller_file": "qa/o1_measurement/held_o1_controller.py",
+  "controller_blob": "dda697938c506bedcba8781eb869110f6370837d",
+  "attempt": 1,
+  "max_runs": 108,
+  "max_seconds": 2700,
+  "activation_projection": {
+    "path": "tools/o1_active_controller.py",
+    "changes": [
+      "HELD = True -> HELD = False",
+      "ACTIVATION = None -> exact activation path and blob SHA"
+    ],
+    "other_changes": 0
+  },
+  "source_retrieval": {
+    "allowed": "Only exact missing candidate and/or product commit in one Windows Git fetch after confirmed missing object witness and write-once reservation; no tracking-ref update, tags, submodules, lazy fetch, maintenance or FETCH_HEAD write. No fetch on corrupt/incomplete present tree."
+  },
+  "local_scope": {
+    "distribution": "Ubuntu-24.04 WSL2 x86_64 UID 1000",
+    "stage": "o1-baseline-20261203",
+    "launcher_stage": "o1-launch-20261203",
+    "windows_reservation": "PilotODIN-DevBridge-v2/o1-baseline-invocation-20261203",
+    "fresh_syntax": "Compile exact held worker and activated controller under retained CPython 3.11.18 without importing product or writing bytecode; repeat source preflight after optional fetch.",
+    "canonical_source_view": "Private view of exact activation and 8 pinned helper blobs read from Git objects, .git read-only pointer to verified ordinary checkout; no owner checkout alteration or credentials transfer. Existing controller verifies both complete source trees and retained WSL environment before workload.",
+    "checkout_status": "Command-scoped core.autocrlf=true for WSL status only; no filemode override or permanent Git configuration mutation. Other Git commands retain original restrictive environment and canonical pins.",
+    "source_view_admission": "Canonical Git blob view; verify worktree root, absolute Git directory matches admitted owner checkout, exact HEAD, candidate/product tree IDs and helper/activation pins before starting controller. Read-only Git commands only; no owner checkout mutation."
+  },
+  "output": "Sanitised bounded local terminal summary and aggregate metrics derived from digest-bound private complete/profile receipts; no GitHub publication, raw rows, private paths or logs. Preserve primary preflight STOP reason, not secondary missing success-field error.",
+  "recovery": "One corrected replacement invocation; original remains retired, exact candidate unchanged. Stop on any failed gate, uncertain fetch or execution; preserve reservations and journals. No replay or automatic further replacement.",
+  "acceptance_credit": 0,
+  "source_credit": 0,
+  "R0": true,
+  "replacement_operation": "P4-O1-BASELINE-20261203-R1",
+  "replaces": {
+    "operation": "P4-O1-BASELINE-20261203",
+    "issued_commit": "6fc3fe4f84c532bf040ad44b64a4f23baffc7be0",
+    "activation_blob": "5bbba3ad7cef14e59a81a815a73a2f1e478d2437",
+    "reconciliation": {
+      "path": "docs/P4_O1_PREFLIGHT_RECONCILIATION_2026-12-03.json",
+      "blob_sha": "170ae4514d239c39bc08ccacdf20fa9dcda27705"
+    },
+    "zero_benchmark_owner_evidence": true
+  },
+  "historical_issued_commit": "ef49933eda040b6834f96836938736b82a630b3c",
+  "receipt": {
+    "path": "docs/P4_O1_REPLACEMENT_COMPLETION_RECOVERY_2026-12-03.json",
+    "blob_sha": "b63339603f550b72be69ba28d80bdaec31c5183b"
+  },
+  "execution_authority": "CONSUMED_NO_REPLAY_METRICS_RECOVERY_ONLY"
+}

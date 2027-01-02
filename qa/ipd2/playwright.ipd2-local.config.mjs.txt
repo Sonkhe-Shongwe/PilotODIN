@@ -1,0 +1,19 @@
+import {defineConfig} from '@playwright/test';
+// Disarmed source candidate. The actual owner-approved execution binding must
+// enable only this exact overlay in a fresh private synthetic source copy.
+const EXECUTION_GRANTED=false;
+if(!EXECUTION_GRANTED||process.platform!=='win32'||process.arch!=='x64'||
+   process.env.IPD2_GRAPHICAL!=='LOCAL_WINDOWS'||process.env.CI||process.env.GITHUB_ACTIONS||
+   !process.env.IPD2_CHROME||!process.env.IPD2_STAGE) throw Error('IPD2_LOCAL_EXECUTION_NOT_AUTHORISED');
+export default defineConfig({
+ testDir:'./e2e',testMatch:['ipd2-local.spec.mjs'],timeout:120000,
+ expect:{timeout:10000},fullyParallel:false,workers:1,retries:0,forbidOnly:true,
+ reporter:[['list'],['json',{outputFile:process.env.IPD2_STAGE+'/journey-result.json'}]],
+ outputDir:process.env.IPD2_STAGE+'/test-results',
+ use:{baseURL:'http://127.0.0.1:5173',browserName:'chromium',headless:true,
+  viewport:{width:1440,height:900},serviceWorkers:'block',trace:'off',
+  screenshot:'off',video:'off',acceptDownloads:true,
+  launchOptions:{executablePath:process.env.IPD2_CHROME,chromiumSandbox:true,
+    proxy:{server:'http://127.0.0.1:9',bypass:'127.0.0.1'},
+    args:['--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run']}},
+});

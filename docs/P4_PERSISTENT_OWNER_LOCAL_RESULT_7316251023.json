@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "operation_id": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+  "classification": "OWNER_LOCAL_WINDOWS_SYNTHETIC_PASS_NOT_HOSTED_ACCEPTANCE",
+  "observed_at_source_head": "de2fd150d3021bdf017b84c849cce0dadba8f0d8",
+  "authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "ef5e620dafbd88865ddfae9a21d1a4345afafd9d",
+    "anchor": "1-december-2026--owner-local-persistent-candidate-validation-route"
+  },
+  "privilege_amendment": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "f010d1ef051a8ace518caf431ed28f06579ae615",
+    "anchor": "1-december-2026--owner-allows-existing-administrator-token-for-development-bridge"
+  },
+  "transport_authority": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "4c7277d378c41738c9986e5cb2b682baf5d8ff5f",
+    "anchor": "1-december-2026--owner-approves-local-github-development-bridge-v1"
+  },
+  "github": {
+    "repository": "Sonkhe-Shongwe/PilotODIN",
+    "issue": 16,
+    "issue_id": 6723531784,
+    "comment_id": 7316251023,
+    "author_login": "Sonkhe-Shongwe",
+    "author_id": 141870024,
+    "author_association": "OWNER",
+    "created_at": "2026-12-01T15:38:12Z",
+    "updated_at": "2026-12-01T15:38:12Z",
+    "url": "https://github.com/Sonkhe-Shongwe/PilotODIN/issues/16#issuecomment-7316251023",
+    "body": "<!-- pilotodin-dev-bridge:v1:P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201:1 -->\nSynthetic owner-local development receipt (not official acceptance).\n```json\n{\"acceptance_credit\":0,\"admission\":true,\"attempt\":1,\"binding\":\"59cca2148167d6a9b5f2cb1e20a574252d2ef8c5\",\"failure_code\":\"NONE\",\"failures\":[],\"group_counts\":[6,9,21,5,8,4],\"historical_stage_a\":[19,19],\"linux\":\"NOT_TESTED\",\"operation\":\"P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201\",\"planned_backend\":53,\"promotion\":\"HELD\",\"runner\":\"84fa229374fbc7cfd5953d673b30d87fc0c54408\",\"schema\":1,\"scope\":\"OWNER_LOCAL_WINDOWS_SYNTHETIC\",\"source\":\"c3878a1de50d985345991e05ff0c4bd289506de1\",\"status\":\"PASS\",\"tree\":\"65e529e6cb63b18afd31593574a170c7c9ce339c\",\"verified_backend\":53}\n```"
+  },
+  "binding": {
+    "path": "docs/P4_PERSISTENT_CORRECTIVE_BINDING_2026-12-01.json",
+    "blob_sha": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5"
+  },
+  "runner": {
+    "path": "tools/p4_persistent_local.py",
+    "blob_sha": "84fa229374fbc7cfd5953d673b30d87fc0c54408"
+  },
+  "bridge_source_at_observed_head": {
+    "path": "tools/dev_bridge.py",
+    "blob_sha": "2aa70436e1c3a9c5115ebae7868484921a17a931"
+  },
+  "source": "c3878a1de50d985345991e05ff0c4bd289506de1",
+  "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+  "source_pins_verified": 16,
+  "results": {
+    "acceptance_credit": 0,
+    "admission": true,
+    "attempt": 1,
+    "binding": "59cca2148167d6a9b5f2cb1e20a574252d2ef8c5",
+    "failure_code": "NONE",
+    "failures": [],
+    "group_counts": [
+      6,
+      9,
+      21,
+      5,
+      8,
+      4
+    ],
+    "historical_stage_a": [
+      19,
+      19
+    ],
+    "linux": "NOT_TESTED",
+    "operation": "P4-PERSISTENT-OWNER-LOCAL-VALIDATION-20261201",
+    "planned_backend": 53,
+    "promotion": "HELD",
+    "runner": "84fa229374fbc7cfd5953d673b30d87fc0c54408",
+    "schema": 1,
+    "scope": "OWNER_LOCAL_WINDOWS_SYNTHETIC",
+    "source": "c3878a1de50d985345991e05ff0c4bd289506de1",
+    "status": "PASS",
+    "tree": "65e529e6cb63b18afd31593574a170c7c9ce339c",
+    "verified_backend": 53,
+    "groups": [
+      {
+        "selector": "tests/test_p4_persistent_owned_http.py",
+        "verified": 6,
+        "planned": 6
+      },
+      {
+        "selector": "tests/test_p4_hybrid_integration.py",
+        "verified": 9,
+        "planned": 9
+      },
+      {
+        "selector": "tests/test_p4_r03_verified_answers.py",
+        "verified": 21,
+        "planned": 21
+      },
+      {
+        "selector": "tests/test_canvas_investigations.py",
+        "verified": 5,
+        "planned": 5
+      },
+      {
+        "selector": "tests/test_build_e_autonomous_investigations.py",
+        "verified": 8,
+        "planned": 8
+      },
+      {
+        "selector": "tests/test_c1_resource_autonomy.py",
+        "verified": 4,
+        "planned": 4
+      }
+    ],
+    "round_trip": "PASS_OWNER_AUTHENTICATED_RECEIPT_RETRIEVED",
+    "retained_prior": {
+      "planner": 14,
+      "sqlite": 12,
+      "frontend": 4,
+      "scope": "Prior run 46661771261 observed exact unchanged pins; no terminal overall pass, no claim of current execution. Candidate delta test fixture and QA witness only."
+    }
+  },
+  "disposition": {
+    "owner_local_grant": "CONSUMED_NO_REPLAY",
+    "linux": "NOT_TESTED_THIS_ATTEMPT",
+    "hosted_previous_failure": "docs/P4_PERSISTENT_CORRECTIVE_RESULT_46665468469.json",
+    "product": "HELD",
+    "official_credit": 0,
+    "source_credit": 0,
+    "workstream_milestone_credit": 0
+  },
+  "limitations": [
+    "Owner-authenticated public receipt is aggregated owner-local development evidence, not independent host attestation or raw per-node receipt inspection. Bridge source at observed HEAD verified; receipt binds candidate, runner and binding, not the executing bridge blob.",
+    "Fresh dependency admission passed on Windows; prior 19 Stage A tests remain historical, not fresh.",
+    "Prior hosted failures and separate Linux/native/physical/release gates remain. No inference of promotion, independent isolation, absence of transient writes or new official acceptance.",
+    "No new hosted run or paid resources requested. Billing not independently verified."
+  ]
+}

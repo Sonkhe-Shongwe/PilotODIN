@@ -1,0 +1,11 @@
+Depot,Minutes,DistanceKm,DeliveryStatus
+North,22,8,Delivered
+North,31,12,Pending
+North,19,6,Delivered
+East,45,21,
+East,28,10,Delivered
+East,37,15,Pending
+South,52,25,
+South,24,9,Delivered
+South,33,13,Pending
+West,17,5,Delivered

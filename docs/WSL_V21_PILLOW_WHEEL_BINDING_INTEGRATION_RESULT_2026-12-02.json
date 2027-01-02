@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-BINDING-INTEGRATION-20261202",
+  "parent": "14c5ea18e173699b855e93666ae86271b4bdad1c",
+  "status": "SYNTHETIC_BINDING_INTEGRATION_13_OF_13_PASS_EXECUTION_HELD",
+  "test": {
+    "path": "tools/test_wsl_pillow_wheel_binding_integration.py",
+    "blob_sha": "54bb4508ebd07a27628bf460bf4b7144368615e0"
+  },
+  "verification": {
+    "environment": "Assistant isolated Linux container Python 3.13.5; generated ZIP members, synthetic two-row lock, no dependency payload executed or installed, no WSL/product/model/hosted run.",
+    "passed": 13,
+    "total": 13,
+    "elapsed_seconds": 0.023,
+    "exact_controller_blob": "98f9ef0b6a2b0bf86380fabe72d85454ead242d1",
+    "exact_notice_policy_blob": "ad012e1b2fe5c1e10ede0385d9b1cf0e56bf01be",
+    "fetched_pure_fragments": {
+      "stage": {
+        "source_blob": "98449dd6526613e0470be8f6651f106f0e958381",
+        "bytes": 4017,
+        "fnv1a32": "3f3d50bc",
+        "local_sha256": "6d8070f18a10ac0373087508f168b547972c04b5bac97abd00c6b0c8e6123f69"
+      },
+      "preparation": {
+        "source_blob": "eeedbadd5cc8dc8189d1da33d0dd849485421fb0",
+        "bytes": 2945,
+        "fnv1a32": "8155c8d1",
+        "local_sha256": "cb4de3c11fd2d672ad223098050d8b4f50012bd4d0646a3c379c7f1e44affe8a"
+      },
+      "archive_wheel_branch": {
+        "source_blob": "2b5fcf1684527f40af2efeee686276e9063b0b2e",
+        "bytes": 3761,
+        "fnv1a32": "bcc35dcd"
+      }
+    },
+    "test_body": {
+      "bytes": 5806,
+      "fnv1a32": "b421a620",
+      "local_sha256": "548461fc868de166bf6dd5b84d43ba6528b4c64584ac4667c582eb68a91f2556"
+    },
+    "cases": [
+      "archive hash rejection",
+      "archive metadata rejection",
+      "archive notice rejection",
+      "positive binding preserving original profile and unchanged non-Pillow row",
+      "held licence decision rejection",
+      "lock drift refusal",
+      "macro member refusal",
+      "missing Brotli refusal",
+      "escaping member refusal",
+      "offline pip command flags",
+      "wrong wheel metadata refusal",
+      "wrong primary notice refusal",
+      "positive and negative original resolution/inventory"
+    ],
+    "limitations": "Actual executed harness loaded locally transcribed pure fragments with matching lengths/FNV checks (not cryptographic equality for those fragments), original full controller and notice policy exact Git hashes, equivalent small witness helpers. The unused npm branch was not identity-matched or exercised. Synthetic two-row lock uses a fixture-only replacement of LOCK_BLOB. Published test uses identical fixture test body verified by length/FNV, but its offline Git blob loader wrapper was not executed in the assistant container; requires locally available exact Git objects. No full orchestrator invocation, actual 49-row installation, actual compiler/linker/auditwheel, loader functionality, or licensing admission demonstrated."
+  },
+  "licence": {
+    "status": "HELD_UNRESOLVED",
+    "new_evidence": "Xorg's XORG_WITH_M4 macro in util-macros 1.19.0 includes the same functional body as XCB_UTIL_M4_WITH_INCLUDE_PATH, with different macro name and surrounding comments. The accessible mirror corroborates code relationship, not an explicit grant for the exact XCB file or XCB_UTIL_COMMON. Upstream xcb-util log confirms exact c617eee submodule binding. Direct upstream macro log and Debian copyright pages could not be opened in this research session. No inference of blanket rights.",
+    "references": [
+      "https://git.ti.com/cgit/graphics/ti-img-rogue-umlibs/diff/targetfs/j721e_linux/wayland/release/usr/local/share/aclocal/xorg-macros.m4?h=linuxws%2Fzeus%2Fk5.4%2F1.10.5371573&id=8d3d1891186ed3f397bb90f4f8c518c6c9970479",
+      "https://cgit.freedesktop.org/xcb/util/log/"
+    ],
+    "disposition": "Stop repeated broad scans and assurance workstream expansion. The technical candidate is prepared for private scope review; document explicit applicable rights or an owner-approved compliant alternative. Owner approval alone cannot create third-party permission. No build until exact reviewed execution binding and applicable disposition."
+  },
+  "next": "Resolve the specific applicable-rights decision for use of already compiled XCB libraries, or bind an approved compliant replacement. Finish only material integration/activation checks tied to the fixed execution, not more generic readiness or repeated fixture counts. No native rebuild or execution while held.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

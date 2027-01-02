@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-WHEEL-APP-CONTINUATION-20261202",
+  "status": "PREPARED_SINGLE_OWNER_LOCAL_RETAINED_BUILDER_CONTINUATION",
+  "parent": "201788dc26292e1b086196f396bf7e606c601743",
+  "owner_instruction": "I approve one corrected continuation using the existing builder environment, subject to its integrity verification. Preserve the original failed operation and all previous licensing, security, acceptance and R0 requirements. No builder reinstallation, native dependency rebuild or additional acquisition.",
+  "authority_ref": {
+    "path": "docs/PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md",
+    "blob_sha": "2ced8b01c383e1afcd2c570bf2c265d2435ddb0c",
+    "anchor": "2-december-2026--owner-approves-one-corrected-retained-builder-continuation"
+  },
+  "conditional_owner_decision": {
+    "path": "docs/WSL_V21_PILLOW_COMPILED_XCB_SCOPE_DECISION_2026-12-02.json",
+    "blob_sha": "863b4386691363bc9de3ba2eef46df74f7edc27c"
+  },
+  "prospective_disposition": {
+    "status": "REVIEWED_PRIVATE_COMPILED_INPUT_SCOPE_ONLY",
+    "basis": "Existing exact libxcb 1.17.0 COPYING byte identity, retained applicable XCB-family and other native notices and exact pinned native graph; XCB macro package is build tooling, not a compiled runtime dependency. Reviewed pinned Pillow backend/setup uses setuptools, compiler and pkg-config; exact source tree has 1818 regular blobs, one excluded known gitlink and no .m4 files. Existing 740-entry projection is restricted to include/lib and rejects held macro names and .m4 files. The approved prospective scope is separately supported by compiled-library permissions and actual exclusion of unresolved sources, not an assertion of permission for historical macro material. No redistribution; preserve and verify exact full retained notices before build. Historical aclocal marker uncertainty remains open and is not retrospectively resolved. This is a bounded engineering applicable-use disposition, not independent legal certification or proof that no historical generated derivative exists. Stop if any excluded file or unexpected input appears.",
+    "notices": {
+      "path": "docs/WSL_V21_PILLOW_NATIVE_NOTICE_RECOVERY_RESULT_2026-12-02.json",
+      "blob_sha": "9a85cca099f41b07d869879d22f2f47f12126397"
+    },
+    "readiness": {
+      "path": "docs/WSL_V21_PILLOW_WHEEL_READINESS_RESULT_2026-12-02.json",
+      "blob_sha": "1314b93229dd73ddae8cbcefd1b598986554ff14"
+    },
+    "references": [
+      "https://www.gnu.org/licenses/autoconf-exception-3.0.html",
+      "https://github.com/gitlab-freedesktop-mirrors/libxcb/blob/libxcb-1.17.0/COPYING"
+    ],
+    "historical_macro_status": "UNRESOLVED_NO_NEW_MACRO_USE_OR_DISTRIBUTION"
+  },
+  "previous_binding": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_ACTIVATION_BINDING_2026-12-02.json",
+    "blob_sha": "a230701afc6865c34a26e60140893f3d38b9b124"
+  },
+  "previous_stop": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_APP_STOP_RESULT_2026-12-02.json",
+    "blob_sha": "37c0a92b3ccc7e8d39ada82c10ca0c540d242571"
+  },
+  "cause": {
+    "path": "docs/WSL_V21_PILLOW_BUILDER_INVENTORY_CAUSE_2026-12-02.json",
+    "blob_sha": "5d6e988c620d51b25a4df2911bd69b186732d86a"
+  },
+  "scope": "One new owner-invoked nonroot Ubuntu-24.04 private continuation from the consumed pre-build inventory STOP. Reuse existing seven-package builder only after exact archive, interpreter, installed root metadata, RECORD and publisher payload verification; no builder reinstallation, native rebuild, additional dependency acquisition, sudo or system changes. Preserve failed scratch and journals; fresh separate continuation journal and verified source/projection copy, exact root-only metadata predicate for builder and app, original pinned Pillow build/repair, one-hash lock substitution, offline fresh application venv, original admission and runtime predicates. Preserve all native dependencies, historical macro exclusion, licences/notices, private synthetic use, no redistribution, owner data, product/model/installer execution, hosted substitution, phase or acceptance advancement. Serial compilation, 3240-second command budget, 12/8 GiB guest disk floors and 64 MiB combined per-command log cap; stop on any failure, no fallback reinstall or replay.",
+  "expected_evidence": "Retained builder publisher payload/RECORD/metadata and corrected inventory PASS, original source/projection/notices and original lock admission retained; one Pillow build/repair, offline fresh application graph and actual Pillow FreeType/Brotli/feature witness; original native preservation checks. Bounded stage/STOP receipt; no credit until reconciled.",
+  "recovery": "Never replay consumed original or this continuation. Preserve both private journals and all source/output artifacts. Stop on integrity failure; no fallback reinstall. Reconcile exact stage/receipt before further work.",
+  "verification": {
+    "retained_builder_fixture_tests": [
+      6,
+      6
+    ],
+    "helper_fragment_git_blob": "085a42d7c85b66f3e00cdabec8ea8c2a6e2e1661",
+    "environment": "Assistant isolated Python 3.13.5; synthetic seven-package wheel/installed tree, no real package installs or WSL payload execution. Exact helper fragment Git identity matched. Test fixture read helper checks path, regular file and size, not full WSL custody.",
+    "cases": [
+      "valid seven-package fixture with nested metadata/RECORD and rewritten script",
+      "metadata drift",
+      "RECORD payload drift",
+      "publisher payload drift despite rehashed RECORD",
+      "unlisted site file",
+      "interpreter drift"
+    ],
+    "limitations": "Generated launchers verified via installed RECORD, not independently publisher-signed; generated bytecode is not publisher byte evidence. Actual seven wheel payloads and installed files still require local verification; strict comparisons may reject legitimate transformations. No full continuation or build executed; syntax preflight owner-local. No separate OS/network sandbox. Guest disk floor not Windows physical disk guarantee."
+  },
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}

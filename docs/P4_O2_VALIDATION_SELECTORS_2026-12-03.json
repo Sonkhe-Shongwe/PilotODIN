@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "operation": "P4-O2-VALIDATION-20261203",
+  "candidate": "2d97de5a09d8926f18d6df090403a219e39d679c",
+  "tree": "e806a8d39d23df8506db4fcf2724e2e0f70b7ee1",
+  "groups": {
+    "import_parity": [
+      "tests/test_p4_o2_csv_preflight_parity.py",
+      "tests/test_cf01_import_preflight.py",
+      "tests/test_cf02_xlsx_identifier_parity.py"
+    ],
+    "quality_transactions": [
+      "tests/test_cf04_quality_commit_transaction.py",
+      "tests/test_cf04_quality_preview_transaction.py"
+    ],
+    "persistent_analytics": [
+      "tests/test_p4_autonomous_analysis.py",
+      "tests/test_p4_persistent_analysis.py",
+      "tests/test_p4_persistent_owned_http.py"
+    ]
+  },
+  "modules": {
+    "tests/test_p4_o2_csv_preflight_parity.py": {
+      "blob": "c930a493d0f300d0820767233ee73720085ed980",
+      "nodes": {
+        "tests/test_p4_o2_csv_preflight_parity.py::test_plain_byte_dimensions_match_legacy": 14,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_complex_inputs_use_exact_legacy_path": 12,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_real_shape_boundaries": 6,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_ragged_rows_preserve_per_record_rule": 4,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_fast_path_does_not_enter_reader_or_change_field_limit": 1,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_fallback_for_path_subclass_and_over_byte_cap": 1,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_changed_dialect_disables_fast_path": 1,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_pandas_and_quality_frames_unchanged": 4,
+        "tests/test_p4_o2_csv_preflight_parity.py::test_oversized_bytes_refused_before_pandas_and_quality_reader": 1
+      }
+    },
+    "tests/test_cf01_import_preflight.py": {
+      "blob": "b4561d8a8550de30584d8548ced5387636f4f0b8",
+      "nodes": {
+        "tests/test_cf01_import_preflight.py::test_csv_too_many_rows_rejected_before_pandas": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_too_many_columns_rejected": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_six_million_cell_limit": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_utf8_bom_and_cp1252_fallback": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_normal_and_multiple_sheets": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_more_than_row_limit": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_wide_row": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_rejects_deceptive_dimensions": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_rejects_expansion_before_parsing": 1,
+        "tests/test_cf01_import_preflight.py::test_read_only_original_bytes": 1,
+        "tests/test_cf01_import_preflight.py::test_oversize_csv_read_data_rejected_before_pandas": 1,
+        "tests/test_cf01_import_preflight.py::test_oversize_xlsx_read_data_rejected_before_pandas": 1,
+        "tests/test_cf01_import_preflight.py::test_shared_strings_count_bound_before_reader": 1,
+        "tests/test_cf01_import_preflight.py::test_duplicate_archive_members_rejected": 1,
+        "tests/test_cf01_import_preflight.py::test_valid_csv_leading_zero_identifier_through_reader": 1,
+        "tests/test_cf01_import_preflight.py::test_valid_xlsx_multi_sheet_through_reader": 1,
+        "tests/test_cf01_import_preflight.py::test_rejected_csv_preserves_original_bytes": 1,
+        "tests/test_cf01_import_preflight.py::test_rejected_xlsx_preserves_original_bytes": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_repeated_row_coordinates_cannot_bypass_physical_limit": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_exact_row_limit_accepted": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_exact_row_limit_accepted": 1,
+        "tests/test_cf01_import_preflight.py::test_xlsx_moved_shared_strings_cannot_bypass_budget": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_large_valid_text_field_survives_preflight_and_reader": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_field_size_global_is_restored_after_row_guard_failure": 1,
+        "tests/test_cf01_import_preflight.py::test_csv_field_size_global_is_restored_after_bom_decode_error": 1,
+        "tests/test_cf01_import_preflight.py::test_sparse_xlsx_cross_row_cell_budget_rejected_before_pandas": 1,
+        "tests/test_cf01_import_preflight.py::test_sparse_xlsx_exact_cell_budget_accepted_at_preflight": 1,
+        "tests/test_cf01_import_preflight.py::test_quality_blocks_oversized_legacy_xlsx_before_pandas": 1,
+        "tests/test_cf01_import_preflight.py::test_quality_blocks_oversized_legacy_csv_before_pandas": 1
+      }
+    },
+    "tests/test_cf02_xlsx_identifier_parity.py": {
+      "blob": "4f6df5af7eb41876ee186567d542f038198c5733",
+      "nodes": {
+        "tests/test_cf02_xlsx_identifier_parity.py::test_reader_and_quality_preserve_xlsx_text_ids": 1,
+        "tests/test_cf02_xlsx_identifier_parity.py::test_xlsx_http_import_quality_and_original_sha": 1
+      }
+    },
+    "tests/test_cf04_quality_commit_transaction.py": {
+      "blob": "138a7d09e8a91707c97c8d686f88edabd604d30e",
+      "nodes": {
+        "tests/test_cf04_quality_commit_transaction.py::test_approved_change_preserves_source_and_receipt_is_once": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_preflight_allows_parallel_writer_without_long_read_transaction": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_version_changed_during_preflight_fails_without_consuming_receipt": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_decision_change_during_preflight_fails_closed": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_archive_during_preflight_fails_closed": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_source_mutation_during_preflight_cannot_commit": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_commit_never_calls_slow_record_action_or_replays_under_writer_lock": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_median_imputation_matches_reviewed_count": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_autopilot_retains_reviewed_scope_and_history": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_undo_and_restore_do_not_replay_during_write_lock": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_restore_target_modified_during_preflight_is_refused": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_wrong_hash_does_not_modify_project": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_expired_receipt_is_rejected": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_missing_original_checksum_still_requires_recovery": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_injected_write_failure_rolls_back_actions_versions_and_receipt": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_same_receipt_cannot_be_committed_twice": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_existing_transformation_changed_without_version_is_refused": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_expiry_during_preflight_rejects_before_write": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_real_dataset_replay_does_not_hold_writer_lock": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_concurrent_replay_cannot_consume_same_receipt_twice": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_validated_action_helper_rejects_missing_write_transaction": 1,
+        "tests/test_cf04_quality_commit_transaction.py::test_archived_stale_project_denies_forged_receipt_before_lookup": 1
+      }
+    },
+    "tests/test_cf04_quality_preview_transaction.py": {
+      "blob": "516e94007c7288f40787892233e6fa4eadfb2d2c",
+      "nodes": {
+        "tests/test_cf04_quality_preview_transaction.py::test_real_preview_releases_writer_lock_during_replay": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_version_change_during_preview_fails_without_receipt": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_decision_change_without_version_change_fails": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_archive_during_preview_rejects_receipt": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_second_check_rejects_change_immediately_before_write_lock": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_unverified_legacy_original_preserves_quality_recovery_error": 1,
+        "tests/test_cf04_quality_preview_transaction.py::test_archived_stale_project_returns_archive_error_even_for_noop_preview": 1
+      }
+    },
+    "tests/test_p4_autonomous_analysis.py": {
+      "blob": "c53af457f403b93388b1d4c5035e26422d07ba8e",
+      "nodes": {
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_missingness_association": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_group_comparison_and_aggregation": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_denominator_comparison": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_unrecognised_or_unsafe_objectives_do_not_execute": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_step_budget_preserves_partial_receipts": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_resource_cancellation_deadline_refusals_before_calls": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_stale_after_call_is_not_published": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_cancel_after_call_does_not_publish_new_receipt": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_registry_refusal_unknown_label": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_drift_and_bad_arithmetic_refused": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_cross_step_coverage_not_just_shape": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_evidence_digest_scope_and_no_raw_rows": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_no_missing_is_valid_and_no_cause_is_claimed": 1,
+        "tests/test_p4_autonomous_analysis.py::AutonomousAnalysisTests::test_group_cardinality_refusal": 1
+      }
+    },
+    "tests/test_p4_persistent_analysis.py": {
+      "blob": "9097d8212b24e9b6a4357c838f2de6879ed653a4",
+      "nodes": {
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_persistent_completion_and_reopen": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_interruption_resumes_next_pending_step": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_cancel_during_calculation_does_not_publish": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_stale_during_calculation_does_not_publish": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_archive_refusal_rolls_back": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_budget_preserves_partial": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_deadline_before_computation": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_corrupt_prior_receipt_refuses": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_foreign_receipt_refuses": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_plan_drift_refuses": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_failed_insert_rolls_back_both_evidence_and_step": 1,
+        "tests/test_p4_persistent_analysis.py::PersistentTests::test_explicit_mode_and_unsupported_objective": 1
+      }
+    },
+    "tests/test_p4_persistent_owned_http.py": {
+      "blob": "f6a9bc271abd015ded2266a68fe5d15eed6d04ac",
+      "nodes": {
+        "tests/test_p4_persistent_owned_http.py::test_owned_http_completion_and_report_exclusion": 1,
+        "tests/test_p4_persistent_owned_http.py::test_owned_resource_deferral_and_resume_no_duplicate": 1,
+        "tests/test_p4_persistent_owned_http.py::test_owned_http_cancel_discards_uncommitted_evidence": 1,
+        "tests/test_p4_persistent_owned_http.py::test_owned_stale_after_calculation_discards_evidence": 1,
+        "tests/test_p4_persistent_owned_http.py::test_explicit_mode_refusal_and_existing_consent_gate": 1,
+        "tests/test_p4_persistent_owned_http.py::test_owned_budget_preserves_partial_and_no_silent_replay": 1
+      }
+    }
+  },
+  "counts": {
+    "import_parity": 75,
+    "quality_transactions": 29,
+    "persistent_analytics": 32
+  }
+}

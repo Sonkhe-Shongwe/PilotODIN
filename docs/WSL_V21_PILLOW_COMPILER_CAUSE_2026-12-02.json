@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "operation": "P4-WSL-V21-PILLOW-COMPILER-CAUSE-20261202",
+  "parent": "76ef9f62d5aeb7436571a6a463ada45801548d4c",
+  "status": "CAUSE_CONFIRMED_GCC_CORRECTION_PREPARED_HELD",
+  "evidence_kind": "OWNER_REPORTED_EXISTING_BUILD_LOG",
+  "prior_stop": {
+    "path": "docs/WSL_V21_PILLOW_WHEEL_CONTINUATION_STOP_RESULT_2026-12-02.json",
+    "blob_sha": "260b7c56308416e21b1d67fc4f71f674fd79e915"
+  },
+  "result": {
+    "operation": "PILLOW_BUILD_FAILURE_RECOVERY",
+    "exit": {
+      "exit": null,
+      "failure": "COMMAND_FAILED"
+    },
+    "stderr_terminal_excerpt": "running build_clib\nbuilding 'pil_imaging_mode' library\nclang -pthread -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -O3 -fstack-protector -fstack-clash-protection -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -fPIC -fPIC -c src/libImaging/Mode.c -o build/temp.linux-x86_64-cpython-311/src/libImaging/Mode.o\nerror: [Errno 2] No such file or directory: 'clang'",
+    "raw_wheels": [],
+    "repair_started": false
+  },
+  "cause": "Exact compiler executable missing at first C compilation. Pinned environment did not override interpreter compiler configuration. No wheel or repair. Python source/metadata preparation and retained builder passed. GCC route uses existing toolchain, not installing Clang or modifying CPython.",
+  "evidence": {
+    "native_install": {
+      "path": "docs/WSL_V21_NATIVE_INSTALL_FILE_ONLY_RESULT_2026-12-01.json",
+      "blob_sha": "48517783cd65618595431ba17448da9c46366ca3"
+    },
+    "native_install_worker": {
+      "path": "tools/wsl_native_install_file_only.py",
+      "blob_sha": "f18076e9d48c9db45fa09cfce8abe499eee5e46b"
+    },
+    "builder_plan": {
+      "path": "docs/WSL_V21_PILLOW_BUILDER_PLAN_RESULT_2026-12-02.json",
+      "blob_sha": "6dcfa1665be620c5b1c475e2d169a57b12f604da"
+    },
+    "setuptools_upstream": {
+      "repository": "pypa/setuptools",
+      "revision": "v84.2.1",
+      "upstream_path": "setuptools/_distutils/compilers/C/unix.py",
+      "blob_sha": "b4cd583203311ad1b3743d072d3a87f509807233",
+      "finding": "configure_system honors CC/CXX/LDSHARED/LDCXXSHARED/AR/RANLIB; preserve other interpreter flags, use actual installed backend smoke before full build."
+    }
+  },
+  "verification": {
+    "environment": "Assistant Linux container GCC 14.2.0, not owner GCC 13",
+    "observed_compiler_flags_smoke": "PASS: synthetic C compilation using exact flags in failed log, ar archive, shared link. No Pillow build or exact retained-builder backend execution.",
+    "limitations": "Full new worker statically prepared only, not syntax-tested as a whole. Actual GCC 13 current availability, configured C/C++ link flags and Python headers require bounded owner-local check. Prior successful native install and C/C++ smoke are historical evidence. No guarantee of complete Pillow compile or auditwheel success. No extra downloads or reinstall; no fallback."
+  },
+  "source": {
+    "path": "tools/wsl_pillow_wheel_gcc_continuation.py",
+    "blob_sha": "afa9674868f91b9d1a6c157f9b1ffd4e79a2c43e"
+  },
+  "next": "Fresh scoped owner approval for one compiler-binding correction; then bind exact new activation, preserve both consumed journals, reverify retained builder and existing toolchain. No native graph rebuild or new acquisition; no blind replay. No macro rights change.",
+  "official_credit": 0,
+  "source_credit": 0,
+  "bridge_credit": 0
+}
