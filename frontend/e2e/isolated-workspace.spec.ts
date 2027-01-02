@@ -1454,6 +1454,52 @@ test('South African shell clock and date remain visible beside global controls',
   expect(audit.blockedOrigins).toEqual([]);
 });
 
+test('configured Model Lab explains the next prerequisite and focuses validation by keyboard',async({page,context})=>{
+  const audit=await installIsolatedAPI(context,true);
+  await page.addInitScript(id=>localStorage.setItem('pilotodin-current',id),TEST_PROJECT);
+  await page.goto('/#/studio/prepare');
+  await page.getByRole('combobox',{name:'Target variable',exact:true}).selectOption('fraud_reported');
+  await page.getByRole('button',{name:'Open Model Lab'}).click();
+  await expect(page.getByRole('status').filter({hasText:'Confirm a validation split.'})).toBeVisible();
+  const jump=page.getByRole('button',{name:'Review validation'});
+  await jump.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading',{name:'Validation safeguards'})).toBeFocused();
+  await expect(page.getByRole('button',{name:'Train models'})).toBeDisabled();
+  expect(audit.writes).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
+test('signed Explore aggregates use a common zero and preserve signed values',async({page,context})=>{
+  const audit=await installIsolatedAPI(context,true);
+  await page.addInitScript(id=>localStorage.setItem('pilotodin-current',id),TEST_PROJECT);
+  await page.route(UI_ORIGIN+'/api/projects/'+TEST_PROJECT+'/explore/workbench',async route=>{
+    const request=route.request();
+    if(request.method()!=='POST'||request.headers()['x-pilotodin-dev-request']!=='1'||new URL(request.url()).search){
+      await route.fallback();return;
+    }
+    const input=request.postDataJSON();
+    if(input?.expected_version!==0||input.kind!=='auto'||input.filters?.length!==0){
+      await route.fallback();return;
+    }
+    const overview={version:0,rows:2,missing_cells:0,exact_duplicates:0,columns:profile.columns};
+    await route.fulfill({json:{version:0,total_rows:2,filtered_rows:2,overview,
+      chart:{type:'bar',version:0,x:'fraud_reported',y:'amount',aggregation:'mean',sampled:false,
+        data:[{label:' N',value:-20},{label:'Y',value:20}],note:'Synthetic signed groups.'},
+      chart_message:'',correlation:{version:0,method:'pearson',columns:[],cells:[],note:''}}});
+  });
+  await page.goto('/#/studio/explore');
+  await expect(page.getByText('Negative values extend left of zero.')).toBeVisible();
+  const rows=page.locator('.po-inspect-bar');
+  await expect(rows.first()).toHaveText('"[SPACE]N"-20');
+  await expect(rows.last()).toHaveText('Y20');
+  await expect(rows.first().locator('.po-chart-zero')).toHaveAttribute('style',/50%/);
+  await expect(rows.first().locator('.chart-fill')).toHaveAttribute('style',/inset-inline-start: 0%/);
+  await expect(rows.last().locator('.chart-fill')).toHaveAttribute('style',/inset-inline-start: 50%/);
+  expect(audit.writes).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
 test('drag Your data onto Prepare page docks side by side without backend writes',async({page,context})=>{
  const audit=await installIsolatedAPI(context,true,false,false,true);
  await page.setViewportSize({width:1440,height:900});

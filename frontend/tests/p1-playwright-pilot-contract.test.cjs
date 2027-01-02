@@ -29,7 +29,7 @@ async function setup(withSecondProject=false){
 }
 test('target label associated and pilot uses accessible combobox',()=>{
   assert.match(app,/const targetFieldId=useId\(\)/);
-  assert.match(app,/<label className="field-label" htmlFor=\{targetFieldId\}>TARGET VARIABLE<\/label><select id=\{targetFieldId\}/);
+  assert.match(app,/<label className="field-label" htmlFor=\{targetFieldId\}>Target variable<\/label><select id=\{targetFieldId\}/);
   assert.match(spec,/getByRole\('combobox',\{name:\/target variable\/i\}\)/);
 });
 test('synthetic GET and test Vite assets do not reach backend',async()=>{

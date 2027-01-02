@@ -7,6 +7,7 @@ import {insightQualityKind} from './qualityHandoff';
 import type {QualityFocus} from './qualityHandoff';
 import {ScatterExplorer} from './ScatterExplorer';
 import {revealRecordInspector} from './revealRecordInspector';
+import {qualityPreviewLabel} from './qualityPreviewLabel';
 import './explore-enhancements.css';
 type Column={name:string;kind:'numeric'|'categorical';unique:number;missing:number;missing_pct:number;min?:number;max?:number;mean?:number;median?:number};
 type Overview={version:number;rows:number;missing_cells:number;exact_duplicates:number;columns:Column[]};
@@ -61,7 +62,7 @@ function Viz({plot,onSelect}:{plot:Plot;onSelect:(choice:ChartSelection)=>void})
     const top=Math.max(1,...data.map(d=>d.value??0));
     return <div className="po-histogram" role="group" aria-label={`Histogram of ${plot.x} with ${data.length} equal-width numeric intervals`}><div className="po-hist-meta"><span>Frequency ↑</span><span>{plot.valid_observations??data.reduce((n,d)=>n+(d.value??0),0)} valid · {plot.excluded_observations??0} excluded</span></div><div className="po-hist-bars" style={{gridTemplateColumns:`repeat(${data.length},minmax(0,1fr))`}}>{data.map((d,i)=><button type="button" className="po-hist-bin" key={i} title={`${d.label}: ${d.value} observations. Inspect records.`} aria-label={`${d.label}: ${d.value} observations. Inspect records.`} onClick={()=>onSelect({kind:'bin',bin_index:i})}><div className="po-hist-rectangle" style={{height:`${Math.max(1,((d.value??0)/top)*100)}%`}}/><span className="po-hist-tick">{i%Math.max(1,Math.ceil(data.length/6))===0?format(d.start??0):''}</span></button>)}</div><div className="po-hist-foot">{plot.x} → · Hover or focus a bin for its interval and count.</div></div>;
   }
-  const numeric=data.map(d=>d.value??0);const max=Math.max(1,...numeric.map(Math.abs));
+  const numeric=data.map(d=>d.value??0);
   if(plot.type==='line'){
     const w=740,h=300,pad=40;
     const min=Math.min(0,...numeric),maxLine=Math.max(0,...numeric);
@@ -71,7 +72,26 @@ function Viz({plot,onSelect}:{plot:Plot;onSelect:(choice:ChartSelection)=>void})
     const pts=data.map((d,i)=>`${posX(i)},${scaleY(d.value??0)}`).join(' ');
     return <div className="chart-scroll po-interactive-line"><svg viewBox={`0 0 ${w} ${h}`} className="pilot-chart" role="group" aria-label={`Interactive line chart of ${plot.y} grouped by ${plot.x}`}><line x1={pad} y1={h-pad} x2={w-pad} y2={h-pad} stroke="var(--po-border-strong)"/><line x1={pad} y1={pad} x2={pad} y2={h-pad} stroke="var(--po-border-strong)"/><polyline points={pts} stroke="var(--po-chart-secondary)" strokeWidth="3" fill="none" strokeLinejoin="round"/>{data.map((d,i)=><circle key={i} role="button" tabIndex={0} aria-label={`Inspect line group ${d.label}, ${plot.aggregation} ${plot.y}: ${format(d.value??0)}`} className="po-inspect-line-point" r="6" fill="var(--po-chart-secondary)" cx={posX(i)} cy={scaleY(d.value??0)} onClick={()=>onSelect({kind:'line_category',label:d.label??''})} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect({kind:'line_category',label:d.label??''})}}}><title>{`${d.label}: ${format(d.value??0)} — inspect records`}</title></circle>)}<text x={pad-7} y={pad} textAnchor="end" fontSize="11" fill="var(--po-muted)">{format(maxLine)}</text><text x={pad-7} y={h-pad} textAnchor="end" fontSize="11" fill="var(--po-muted)">{format(min)}</text></svg><div className="axis-hint">{data[0].label} → {data[data.length-1].label} · Select a point to inspect its finite-measure records.</div></div>;
   }
-  return <div className="chart-bars">{data.map((d,i)=><button type="button" className="chart-bar-item po-inspect-bar" key={`${d.label}-${i}`} onClick={()=>onSelect({kind:'category',label:d.label??''})} title={`Inspect records in ${d.label}`}><span title={d.label} className="bar-label">{d.label}</span><div className="chart-track"><div style={{width:`${Math.max(0,Math.abs(d.value??0)/max*100)}%`}} className="chart-fill"/></div><strong>{format(d.value??0)}</strong></button>)}</div>;
+  const lower=Math.min(0,...numeric);
+  const upper=Math.max(0,...numeric);
+  const width=upper-lower||1;
+  const zero=(-lower/width)*100;
+  return <>
+    {lower<0&&<p className="po-chart-zero-note">Negative values extend left of zero.</p>}
+    <div className="chart-bars">{data.map((d,i)=>{
+      const value=numeric[i];
+      const label=d.label??'';
+      const visibleLabel=label===label.trim()&&label!==''?label:qualityPreviewLabel(label);
+      return <button type="button" className="chart-bar-item po-inspect-bar" key={`${d.label}-${i}`} onClick={()=>onSelect({kind:'category',label:d.label??''})} title={`Inspect records in ${d.label}`}>
+        <span title={visibleLabel} className="bar-label">{visibleLabel}</span>
+        <span className="chart-track" aria-hidden="true">
+          <span className="po-chart-zero" style={{insetInlineStart:`${zero}%`}}/>
+          <span className="chart-fill" data-negative={value<0||undefined} style={{width:`${(Math.abs(value)/width)*100}%`,insetInlineStart:`${((Math.min(value,0)-lower)/width)*100}%`}}/>
+        </span>
+        <strong>{format(value)}</strong>
+      </button>;
+    })}</div>
+  </>;
 }
 
 export function ExploreWorkspace({projectId,versionToken,onReviewQuality,onSendToDeliver}:{projectId:string;versionToken:number;onReviewQuality?:(focus:QualityFocus)=>void;onSendToDeliver?:(id:string)=>void}){
@@ -260,7 +280,7 @@ export function ExploreWorkspace({projectId,versionToken,onReviewQuality,onSendT
       <div className="chart-controls"><label>Chart type<select className="input" value={kind} onChange={(e:any)=>changeKind(e.target.value)}><option value="auto">Automatic</option><option value="bar">Bar / categories</option><option value="histogram">Histogram</option><option value="scatter" disabled={!scatterReady}>Scatter · two numeric columns</option><option value="line">Line / trend</option><option value="box">Box summary</option></select></label><label>X variable<select className="input" value={x} onChange={(e:any)=>changeX(e.target.value)}>{cols.map(c=><option key={c.name}>{c.name}</option>)}</select></label>{kind!=='histogram'&&kind!=='box'&&<label>Y variable<select className="input" value={y} onChange={(e:any)=>setY(e.target.value)}><option value="">None · record frequency</option>{numerical.filter(c=>c.name!==x).map(c=><option key={c.name}>{c.name}</option>)}</select></label>}{!['histogram','box','scatter'].includes(kind)&&<label>Aggregation<select className="input" value={aggregation} onChange={(e:any)=>setAggregation(e.target.value)}>{['mean','sum','median','count'].map(a=><option key={a} value={a}>{a}</option>)}</select></label>}{kind==='histogram'&&<label>Histogram bins<select className="input" value={bins} onChange={e=>setBins(Number(e.target.value))}>{[8,12,16,24,32].map(n=><option key={n} value={n}>{n} bins</option>)}</select></label>}{kind==='scatter'&&<label>Colour by category<select className="input" value={colourCandidates.some(c=>c.name===colorBy)?colorBy:''} onChange={e=>setColorBy(e.target.value)}><option value="">One colour</option>{colourCandidates.map(c=><option key={c.name} value={c.name}>{c.name} ({c.unique} groups)</option>)}</select></label>}</div>
       {chartWarning&&<div className="mini-info warn-icon" role="status">{chartWarning}</div>}
       {error&&<div className="alert-error"><Activity size={16}/>{error}</div>}
-      {loading?<div className="chart-loading" role="status"><LoaderCircle size={20} className="spin"/> Calculating linked results…</div>:chartMessage?<p className="body-muted" role="status">{chartMessage}</p>:plot&&<><h3 className="chart-title">{plot.type==='bar'&&plot.aggregation==='count'?(plot.y?`Count of non-missing ${plot.y} by ${plot.x}`:`Record count by ${plot.x}`):`${plot.x}${plot.y?` vs ${plot.y}`:''} · ${plot.type}`}</h3><Viz plot={plot} onSelect={choice=>{setSelection(choice);setInspectOffset(0)}}/><p className="muted-caption">{plot.note}{plot.type==='line'?` ${format(plot.valid_observations??0)} valid Y observations; ${format(plot.excluded_observations??0)} excluded.`:''}{plot.sampled?' Plotted points or groups have been sampled for responsiveness.':''}{plot.truncated?' Showing the 30 most frequent groups.':''}</p></>}
+      {loading?<div className="chart-loading" role="status"><LoaderCircle size={20} className="spin"/> Calculating linked results…</div>:chartMessage?<p className="body-muted" role="status">{chartMessage}</p>:plot&&<><h3 className="chart-title">{plot.type==='bar'?(plot.y?(plot.aggregation==='count'?`Count of non-missing ${plot.y} by ${plot.x}`:`${plot.aggregation??'Aggregate'} ${plot.y} by ${plot.x}`):`Record count by ${plot.x}`):`${plot.x}${plot.y?` vs ${plot.y}`:''} · ${plot.type}`}</h3><Viz plot={plot} onSelect={choice=>{setSelection(choice);setInspectOffset(0)}}/><p className="muted-caption">{plot.note}{plot.type==='line'?` ${format(plot.valid_observations??0)} valid Y observations; ${format(plot.excluded_observations??0)} excluded.`:''}{plot.sampled?' Plotted points or groups have been sampled for responsiveness.':''}{plot.truncated?' Showing the 30 most frequent groups.':''}</p></>}
     </section>
     {selection&&<section key={JSON.stringify(selection)} ref={inspectorRef} tabIndex={-1} className="panel po-record-inspector" aria-label="Selected chart records">
       <div className="panel-title"><BarChart3 size={18}/><h2>Underlying records</h2><span className="pill muted">READ-ONLY LOCAL PREVIEW</span><button type="button" className="po-inspect-dismiss" onClick={()=>{setSelection(null);setInspection(null)}} aria-label="Close chart record inspector"><X size={17}/></button></div>
@@ -269,7 +289,7 @@ export function ExploreWorkspace({projectId,versionToken,onReviewQuality,onSendT
       {inspectError&&<p className="alert-error" role="alert">{inspectError}</p>}
       {inspection&&<><div className="po-inspect-summary"><strong>{inspection.description}</strong><span>{format(inspection.matched_rows)} matching records · Version {inspection.version}</span></div>
         {inspection.measure_rows!==inspection.matched_rows&&<p className="muted-caption">{format(inspection.measure_rows)} of the matching rows have a numeric value for the selected Y measure. This may differ from record frequency.</p>}
-        {inspection.rows.length?<div className="table-scroll po-inspect-scroll"><table><thead><tr><th>FILTERED ROW</th>{inspection.columns.map((column,i)=><th key={i}>{column}</th>)}</tr></thead><tbody>{inspection.rows.map(row=><tr key={row.filtered_row_number}><td>{row.filtered_row_number}</td>{row.cells.map((cell,i)=><td key={i} title={cell===null?'Missing':String(cell)}>{cell===null?'—':String(cell)}</td>)}</tr>)}</tbody></table></div>:<p>No records on this page.</p>}
+        {inspection.rows.length?<div className="table-scroll po-inspect-scroll po-workspace-register" role="region" aria-label="Filtered records" tabIndex={0}><table><thead><tr><th scope="col">Filtered row</th>{inspection.columns.map((column,i)=><th scope="col" key={i}>{column}</th>)}</tr></thead><tbody>{inspection.rows.map(row=><tr key={row.filtered_row_number}><td>{row.filtered_row_number}</td>{row.cells.map((cell,i)=><td key={i} title={cell===null?'Missing':String(cell)}>{cell===null?'—':String(cell)}</td>)}</tr>)}</tbody></table></div>:<p>No records on this page.</p>}
         <div className="po-inspect-pagination"><span>{inspection.matched_rows?inspectOffset+1:0}–{Math.min(inspectOffset+inspection.limit,inspection.matched_rows)} of {format(inspection.matched_rows)}</span><button type="button" className="btn" disabled={inspectLoading||inspectOffset===0} onClick={()=>setInspectOffset(v=>Math.max(0,v-12))}>Previous</button><button type="button" className="btn" disabled={inspectLoading||inspectOffset+12>=inspection.matched_rows} onClick={()=>setInspectOffset(v=>v+12)}>Next</button></div>
         <p className="muted-caption">{inspection.note}{inspection.truncated_columns?' Only the first 16 fields, prioritising chart variables, are shown.':''}</p>
         {onReviewQuality&&<button type="button" className="btn po-quality-link" onClick={()=>reviewQuality('any',plot?.x??x)}>Review this field in Data Quality →</button>}

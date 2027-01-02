@@ -98,7 +98,7 @@ export function ColumnInvestigation({projectId,versionToken,onUnsavedChange}:{
       </table>
      </div>
      {columns.length===0&&<p className="body-muted">No columns match this search or role. Clear the filters to see all fields.</p>}
-     <p className="muted-caption">{columns.length} of {dictionary.column_count} fields shown. Select a field to investigate its actual values.</p>
+     <p className="muted-caption" role="status">{columns.length} of {dictionary.column_count} fields shown.</p>
     </div>
     <div className="po-col-detail" aria-label="Selected field investigation" aria-live="polite">
      {detailLoading&&<p className="po-col-status" role="status"><LoaderCircle size={16} className="spin"/> Inspecting {selected}…</p>}

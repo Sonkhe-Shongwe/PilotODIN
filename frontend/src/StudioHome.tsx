@@ -11,7 +11,7 @@ type Props={project:Project;version:number;projects:{id:string;name:string;filen
 const shortcuts = [
   {id:'quality', label:'Review quality', detail:'Find issues and review corrections', icon:ShieldCheck},
   {id:'prepare', label:'Prepare a model', detail:'Choose a target and review predictors', icon:FlaskConical},
-  {id:'master', label:'Open Master Modes', detail:'Resume a guided analytical workflow', icon:WandSparkles},
+  {id:'master', label:'Open Master Modes', detail:'Guided analyst and scientist workflows', icon:WandSparkles},
 ] as const;
 
 const percent = new Intl.NumberFormat('en-ZA', {style:'percent', maximumFractionDigits:1});
@@ -50,7 +50,7 @@ export function StudioHome({project,version,projects,onGo,onNew,onOpenProject,on
       <dl className="po-home-stats">
         <div><dt>Records</dt><dd>{profile.rows.toLocaleString()}</dd></div>
         <div><dt>Fields</dt><dd>{profile.columns_count.toLocaleString()}</dd></div>
-        <div><dt>Missing cells</dt><dd>{profile.missing_cells.toLocaleString()}</dd></div>
+        <div><dt>Missing cells</dt><dd className={profile.missing_cells>0?'po-home-missing':undefined}>{profile.missing_cells.toLocaleString()}</dd></div>
         <div><dt>Duplicate records</dt><dd>{profile.duplicate_rows.toLocaleString()}</dd></div>
       </dl>
     </section>

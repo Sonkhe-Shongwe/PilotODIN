@@ -617,13 +617,28 @@ export function MasterWorkspace({
 
   return (
     <div className="mw-root">
+      <div className="mw-objective-bar">
+        <label htmlFor="mw-objective">Optional run note for {projectName.replaceAll('_', ' ')} (v{datasetVersion})</label>
+        <input
+          id="mw-objective"
+          type="text"
+          maxLength={350}
+          placeholder="e.g. Q4 revenue quality audit and baseline exploration"
+          value={objective}
+          onChange={e => setObjective(e.target.value)}
+        />
+        <button type="button" className="btn ghost" onClick={() => void loadRuns()} disabled={loading}>
+          <RefreshCw size={14} aria-hidden="true" /> Refresh runs
+        </button>
+      </div>
+
       <div className="mw-launch-grid">
         <article className={`mw-card ${initialMode === 'master_analyst' ? 'accent' : ''}`}>
           <div className="mw-card-head">
             <span className="mw-icon mw-icon-analyst"><BarChart3 size={20} aria-hidden="true" /></span>
             <div>
               <h2>Master Analyst</h2>
-              <small>Profile → Quality Gate (A1) → Verified EDA → Report</small>
+              <small>Profile → Quality approval → Verified analysis → Report</small>
             </div>
           </div>
           <p>Runs deterministic profiling, stages cleaning proposals for approval, saves verified charts, and produces a checksummed report.</p>
@@ -650,7 +665,7 @@ export function MasterWorkspace({
             <span className="mw-icon mw-icon-scientist"><FlaskConical size={20} aria-hidden="true" /></span>
             <div>
               <h2>Master Scientist</h2>
-              <small>Target Gate → Split Check (A3) → CV → Holdout Lock (A2) → Report</small>
+              <small>Target approval → Split review → Cross-validation → Locked holdout</small>
             </div>
           </div>
           <p>Ranks target hypotheses without auto-selecting, enforces leakage & split checks, compares compact 8 GB-safe models, and locks holdout once.</p>
@@ -663,21 +678,6 @@ export function MasterWorkspace({
             <FlaskConical size={15} aria-hidden="true" /> Run Master Scientist
           </button>
         </article>
-      </div>
-
-      <div className="mw-objective-bar">
-        <label htmlFor="mw-objective">Optional run note for {projectName.replaceAll('_', ' ')} (v{datasetVersion})</label>
-        <input
-          id="mw-objective"
-          type="text"
-          maxLength={350}
-          placeholder="e.g. Q4 revenue quality audit and baseline exploration"
-          value={objective}
-          onChange={e => setObjective(e.target.value)}
-        />
-        <button type="button" className="btn ghost" onClick={() => void loadRuns()} disabled={loading}>
-          <RefreshCw size={14} aria-hidden="true" /> Refresh
-        </button>
       </div>
 
       {error && <div className="mw-alert mw-alert-error" role="alert">{error}</div>}
@@ -693,6 +693,7 @@ export function MasterWorkspace({
               type="button"
               key={run.id}
               className={`mw-run-item ${activeRun?.id === run.id ? 'active' : ''}`}
+              aria-pressed={activeRun?.id === run.id}
               onClick={() => setActiveId(run.id)}
             >
               <span className="mw-run-title">
