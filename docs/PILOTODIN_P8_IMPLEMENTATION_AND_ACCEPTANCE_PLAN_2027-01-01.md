@@ -1,23 +1,24 @@
 # PilotODIN P8 Implementation & Acceptance Plan — Personal-Use Offline Windows 1.0 (1 January 2027)
 
-Status: **PLAN PREPARED — NOT AUTHORIZED (`0/10 = 0.0%`; `P8` HELD, INSTALLER FROZEN, `Gate C` UNVERIFIED, `native-004` HELD)**
+Status: **P8.0 READINESS ASSESSMENT AUTHORIZED AND COMPLETE · P8.0 ACCEPTANCE BLOCKED (`0/10 = 0.0%`) · P8.1–P8.5 HELD · INSTALLER FROZEN · `Gate C` UNVERIFIED · `native-004` HELD**
 
 ## Staged Pre-P8 Acceptance Gates
 
-Backend reliability refinement (BR1–BR5) is **APPROVED & CLOSED (`v5.1-typed-facts-fail-closed` / `p7.5-v5.1`)** and the **backend functional scope is FROZEN** as of 1 January 2027. **Pre-P8 Gate B is closed for bounded browser frontend acceptance.** P8 remains held at `0/10` pending separate owner authorization.
+Backend reliability refinement (BR1–BR5) is **APPROVED & CLOSED (`v5.1-typed-facts-fail-closed` / `p7.5-v5.1`)** and the **backend functional scope is FROZEN** as of 1 January 2027. **Pre-P8 Gate B is closed for bounded browser frontend acceptance** at `7241314a5ca63f253cbfcc2f774c28a7ba376ed4`. The owner authorized P8.0 assessment from that exact checkpoint. [Readiness assessment and blockers](PILOTODIN_P8_0_RELEASE_READINESS_2027-01-02.md)
 
 | Pre-P8 Gate | Scope | Status | Evidence / Reference |
 | --- | --- | --- | --- |
 | **Pre-P8 Gate A** | Final Functional Acceptance (`ai_verifier v4-strict-qualitative`, `p7.5-v4` cache invalidation, `4/4` real-HTTP workflows w/ subprocess hard-kill recovery, `12/12` real bundled `Qwen3-1.7B`, `798/798` frontend tests, `3/3` Playwright E2E) & Functional Scope Freeze | **COMPLETE (1 January 2027)** | [PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md) · Receipts `d03600e3…`, `d95daeb0…`, `f92f2f47…` |
 | **Backend reliability refinement (BR1–BR5)** | Targeted evidence-led backend audit, `v5.1-typed-facts-fail-closed` / `p7.5-v5.1` grounding fix, analytical/resilience fixes, BR4 efficiency parity & backend functional scope freeze | **CLOSED — OWNER-APPROVED (1 January 2027; BACKEND SCOPE FROZEN)** | [Acceptance & Gate B Handoff](PILOTODIN_PRE_P8_BACKEND_ACCEPTANCE_2027-01-01.md) · [Refinement Record](PILOTODIN_PRE_P8_BACKEND_REFINEMENT_CURRENT.md) · Receipts `4a4feab8…`, `432db5ea…`, `9affd8b8…`, `8ddd0477…` |
 | **Pre-P8 Gate B** | Owner-led visual refinement, bounded browser frontend acceptance and physical Windows Narrator walkthrough with synthetic data | **CLOSED (BOUNDED FRONTEND)** | [Gate B closure](PILOTODIN_GATE_B_FRONTEND_REFINEMENT_CURRENT.md#gate-b-closure) · [Odin Eye brand specification](branding/PILOTODIN_ODIN_EYE_BRAND_SPECIFICATION.md) |
-| **`P8.0–P8.5`** | Personal-use offline Windows 1.0 packaging, clean-machine install, installed-binary physical 8 GB & upgrade/rollback acceptance | **NOT AUTHORIZED (`0/10 = 0.0%`)** | Requires completion of Gate B + separate explicit owner decisions in Section 5 |
+| **`P8.0`** | Release inputs, provenance, rights and clean-machine readiness | **ASSESSMENT COMPLETE · ACCEPTANCE BLOCKED** | [P8.0 result](PILOTODIN_P8_0_RELEASE_READINESS_2027-01-02.md) |
+| **`P8.1–P8.5`** | Personal-use offline Windows 1.0 packaging, clean-machine install, installed-binary physical 8 GB & upgrade/rollback acceptance | **NOT AUTHORIZED (`0/10 = 0.0%` total earned)** | Production-input acceptance and separate explicit owner decisions in Section 5 |
 
 - **Authoritative prerequisite closed:** `P0–P7` closed for bounded development (`P7` & `H1–H6` closed 1 January 2027 at **`10/10 = 100.0%`**; verified engine baseline commit `6936e2d1bf1d73e3d2120110c405e4c17a59f335`; QA Issue #2 `#issuecomment-8263078744`; final independent audit corrections `5668ee00c791fece8d2b321f67fbfceebfa2d13c`, `#issuecomment-8274821353`; Pre-P8 Gate A reconciled 1 January 2027).
 - **Governing scope:** [12 December 2026 personal-use & portfolio directive](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--personal-use-and-portfolio-development-directive), [12 December 2026 practical data-protection amendment](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#12-december-2026--practical-data-protection-amendment), and [reconstructed Master Specification](PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md) (`E01–E24`, `W01–W10`, Build F).
 - **Preserved H5 baseline:** [PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md](PILOTODIN_H5_REGRESSION_RECONCILIATION_2026-12-31.md) (`3,533 / 3,594 = 98.30%`, `61` unavoidable Python exceptions across `16` files; `789 / 789 = 100.00%` frontend Node).
 
-> **No execution authorized by this plan.** This document does **not** unfreeze any installer script, lift `Gate C` or `native-004` holds, create installers, or commence `P8` implementation. Every step below requires separate explicit owner authorization as enumerated in Section 5.
+> **Authority is bounded to the owner-approved P8.0 assessment.** Production packaging, installer work, native-004 use and real-world prediction authority remain held.
 
 ---
 
@@ -45,7 +46,7 @@ Backend reliability refinement (BR1–BR5) is **APPROVED & CLOSED (`v5.1-typed-f
 | Installed verifier script | `desktop/Verify_Installed_PilotODIN.ps1` | `C5_INSTALLER_VERIFICATION_BLOCKED`, `exit 2` | Separate owner `P8` authorization for clean-machine verification |
 | Inference staging script | `desktop/Stage_Bundled_Inference.ps1` | `C5_AI_STAGING_BLOCKED`, `exit 2` | Reviewed exact-input manifest + separate owner `P8` authorization |
 | Inference provenance verifier | `desktop/verify_inference_assets.py` | `C5_INFERENCE_PROVENANCE_BLOCKED` | Reviewed manifest with pinned SHA-256s + owner `P8.0` approval |
-| CI installer-freeze contract | `frontend/tests/p4-review-queue-contracts.test.cjs` | Asserts installer freeze stays active | Updated only inside authorized `P8.0` freeze-lift commit |
+| CI installer-freeze contract | `frontend/tests/p4-review-queue-contracts.test.cjs` | Asserts installer freeze stays active | Separate owner authorization for the exact packaging guard lift |
 | `native-004` owner-PC hold | `8301035de6e8a89ae383f401fdd5de3fa2bb1fc61e601cd4b1440d05b935f998` | Blocks owner-PC install/relaunch | Separate disposition **after** clean-machine `P8.2–P8.4` pass |
 | `Gate C` real-world decision gate | [13 Nov 2026 decision](PHASE_FOCUS_AND_CLOSURE_POLICY_2026-10-28.md#13-november-2026--owner-decision-on-gate-c) | **UNVERIFIED** | Required per real-world prediction workflow even after `P8` closes |
 | Owner runtime profile | `%LOCALAPPDATA%\com.pilotodin.studio` | Strictly isolated / untouched | Never modified by tests or clean-machine QA |
@@ -56,6 +57,7 @@ Backend reliability refinement (BR1–BR5) is **APPROVED & CLOSED (`v5.1-typed-f
 ## 3. Sequenced `P8` Implementation & Verification Stages (`P8.0–P8.5`)
 
 ### `P8.0` — Scope Authorization, Input Provenance & Freeze-Lift Contract (`W01`)
+- The completed read-only assessment records the owner grant at `7241314a`. The remaining acceptance predicates include a positive production-input admission and separate approval for any guard lift. [P8.0 result](PILOTODIN_P8_0_RELEASE_READINESS_2027-01-02.md)
 - Obtain explicit owner authorization for `P8` implementation and narrow lifting of the 6 frozen installer/staging guards above.
 - Lock reproducible build inputs with exact SHA-256 manifests (`tools/build_input_preflight.py`, `desktop/verify_inference_assets.py`):
   - Frontend production bundle (`tsc --noEmit && vite build` from verified `HEAD`).
@@ -65,7 +67,7 @@ Backend reliability refinement (BR1–BR5) is **APPROVED & CLOSED (`v5.1-typed-f
   - Pinned `qwen3-1.7b-q4_k_m.gguf` (`1,223.03 MiB`, `d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5`, Apache-2.0).
   - Required license notices (`Qwen3-Apache-2.0-LICENSE.txt`, `llama.cpp-MIT-LICENSE.txt`, applicable Python/Node dependency notices).
   - Offline WebView2 installer payload matching `frontend/src-tauri/tauri.conf.json` (`bundle.windows.webviewInstallMode.type = "offlineInstaller"`).
-- Record explicit owner decision on **P2 Unicode PDF font** (retain adopted deferral for personal-use 1.0 vs bundle a reviewed OFL/Apache font).
+- Retain the adopted initial-1.0 Unicode PDF font deferral, `P2-UNICODE-1.0-DEFER-2026-11-06`. Any scope change requires a separate owner decision. [Font disposition](P2_PDF_FONT_RELEASE_OWNER_DECISION.md)
 - Confirm clean Windows 11 offline test host (Windows Sandbox / Hyper-V VM / disposable hosted Windows runner) plus physical 8 GB Windows laptop for `W07`.
 
 ### `P8.1` — Reproducible Offline Windows Component & NSIS Packaging (`W01`, `E23`)
@@ -109,11 +111,11 @@ Execute against the **installed** `pilotODIN.exe` binary (not unpackaged dev):
 
 ---
 
-## 4. Fixed `P8` Acceptance Register (`0/10 = 0.0%` — NOT AUTHORIZED)
+## 4. Fixed `P8` Acceptance Register (`0/10 = 0.0%` — P8.0 ASSESSMENT ONLY)
 
 | ID | Stage | Requirement & Predicates | Objective Verification Gate | Status |
 |---|---|---|---|---|
-| `P8.0` | Auth & Inputs | Explicit `P8` owner auth, narrow freeze lift, pinned build inputs, notices & WebView2 offline payload (`W01`) | Owner approval + SHA-256 input manifest + `build_input_preflight.py` PASS + font decision recorded | **NOT_AUTHORIZED** |
+| `P8.0` | Auth & Inputs | Explicit `P8` owner auth, narrow freeze lift, pinned build inputs, notices & WebView2 offline payload (`W01`) | Owner approval + SHA-256 input manifest + positive production `build_input_preflight.py` check + font decision recorded | **ASSESSMENT_COMPLETE_ACCEPTANCE_BLOCKED** |
 | `P8.1a` | Packaging | Reproducible `pilotodin-engine.exe`, `pilotodin-inference.exe`, `pilotodin-desktop.exe` & offline NSIS installer with canonical Odin Eye assets (`W01`) | Clean build exit `0` + `verify_packaged_engine.py` + `verify_inference_assets.py` + release SHA-256 inventory and packaged icon identity | **NOT_AUTHORIZED** |
 | `P8.1b` | Cleanliness | Artifact free of private data, DBs, rows, models/results, secrets, debug logs (`E23`) | Automated archive/payload scan PASS (`0` prohibited hits) | **NOT_AUTHORIZED** |
 | `P8.2a` | Clean Install | Silent + interactive offline NSIS install on clean Win11 w/o Python/Node/Ollama/WebView2 (`W02`, `W03`) | `Verify_Installed_PilotODIN.ps1` PASS + offline WebView2 install receipt + `0` network traffic | **NOT_AUTHORIZED** |
@@ -126,10 +128,10 @@ Execute against the **installed** `pilotODIN.exe` binary (not unpackaged dev):
 
 ---
 
-## 5. Exact Owner Decisions Required Before Starting `P8` Implementation
+## 5. Owner Decisions Before Packaging and Installed Acceptance
 
 1. **Authorize `P8` implementation & narrow installer-freeze lift** (permitting edits to the 6 frozen guard/builder entrypoints in Section 2 strictly for personal-use Windows 1.0 packaging).
 2. **Confirm clean Windows 11 offline verification environment** (e.g., Windows Sandbox / local Hyper-V VM / disposable hosted Windows runner for `P8.2`, plus the physical 8 GB Windows laptop for `P8.3c` `W07`).
-3. **Confirm P2 Unicode PDF font disposition** (keep adopted personal-use deferral vs bundle a reviewed OFL/Apache font in `P8.0`).
+3. **P2 Unicode PDF font disposition recorded.** The previously adopted personal-use deferral applies. Separate authority is required to change it.
 4. **Confirm `native-004` hold timing** (recommend keeping `native-004` active until clean-machine `P8.2–P8.4` pass, then separately approving personal-PC installation).
 5. **Confirm `Gate C` separation** (remains `UNVERIFIED` and required per specific real-world prediction workflow even after `P8` closes).
