@@ -104,7 +104,7 @@ test('Ask ODIN labels deterministic fallback and exposes the explicit offline mo
  assert.match(assistant,/value="ollama"/);
  assert.match(assistant,/VERIFIED RULES · NO LLM/);
  assert.match(assistant,/local_startup_issue/);
- assert.match(assistant,/No language-model answer was generated/);
+ assert.match(assistant,/PilotODIN returned verified local rules/);
 });
 
 test('continuing an offline workspace explanation pins the request to the local model',()=>{

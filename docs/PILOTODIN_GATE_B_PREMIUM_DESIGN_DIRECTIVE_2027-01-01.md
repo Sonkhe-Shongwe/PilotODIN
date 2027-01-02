@@ -77,6 +77,8 @@ The owner approved the revised visual identity and authorized its use across Gat
 
 Keep full-resolution PNGs, short interaction recordings and one consolidated PDF under owner-local custody. The PDF covers workspace-by-workspace comparisons, measured verification, remaining shortcomings, library decisions, the published revision and the outstanding roadmap. Automated capture uses the installed browser tooling and the supported local-only browser route. Evidence labels distinguish renderer automation timing, protected native acceptance and formal performance evidence. The published source and documentation checkpoint records the evidence manifest. Screenshots, recordings, original data and credentials stay local.
 
+The final premium pass records each populated state as Live Dev evidence, a mounted browser replay, or a prior acceptance result. Mounting a replay proves current rendering and interaction against its supplied payload. The replay carries no fresh training, holdout, prediction, or scheduling credit. Distinguish browser Event Timing and matched renderer memory samples from native or model-resource qualification. The owner approved the identity in principle and reserved the final Gate B disposition.
+
 ## Proposed measurable acceptance criteria
 
 These are Gate B development checks for owner adoption. They trace to existing E02, E10–E19 and E21 as applicable and add no formal acceptance denominator. Reuse the repository’s affected Node and real-HTTP Playwright tests where available. Run separate native or backend-heavy verification only within applicable authority. [Master specification](PILOTODIN_MASTER_SPECIFICATION_RECONSTRUCTED_2026-12-09.md) · [Functional acceptance](PILOTODIN_FINAL_FUNCTIONAL_ACCEPTANCE_2027-01-01.md)

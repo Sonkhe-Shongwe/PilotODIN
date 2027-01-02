@@ -59,7 +59,10 @@ test('Resource-Aware Settings UI shows active low-memory screening with explicit
  assert.match(ui,/status\.policy\.mode===draft/);
  assert.match(ui,/\/resource\/status/);
  assert.match(ui,/\/resource\/policy/);
- assert.match(ui,/Low-memory mode screens new ML\/local-AI starts/);
+ assert.match(ui,/Low-memory screens new training, model loads, and local AI starts/);
+ assert.match(ui,/adaptive_admission_active/);
+ assert.match(ui,/adaptive_local_inference_min_free_gib/);
+ assert.doesNotMatch(ui,/scheduling is planned/);
  assert.match(ui,/low_memory_training_min_free_gib/);
  assert.match(ui,/low_memory_local_inference_min_free_gib/);
  assert.match(ui,/No processes are inspected or stopped/);

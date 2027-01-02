@@ -531,7 +531,7 @@ export function MasterWorkspace({
           <h3>Confirm model before one-time holdout test</h3>
           <p>
             Policy A2: Development CV finished ({gate.metric_label}; baseline{' '}
-            {typeof gate.baseline_cv === 'number' ? gate.baseline_cv.toFixed(4) : 'n/a'}). The 20% holdout set is still untouched.
+            {typeof gate.baseline_cv === 'number' ? gate.baseline_cv.toFixed(4) : 'n/a'}). The holdout set is still untouched.
           </p>
         </div>
       </div>
@@ -617,68 +617,71 @@ export function MasterWorkspace({
 
   return (
     <div className="mw-root">
-      <div className="mw-objective-bar">
-        <label htmlFor="mw-objective">Optional run note for {projectName.replaceAll('_', ' ')} (v{datasetVersion})</label>
-        <input
-          id="mw-objective"
-          type="text"
-          maxLength={350}
-          placeholder="e.g. Q4 revenue quality audit and baseline exploration"
-          value={objective}
-          onChange={e => setObjective(e.target.value)}
-        />
-        <button type="button" className="btn ghost" onClick={() => void loadRuns()} disabled={loading}>
-          <RefreshCw size={14} aria-hidden="true" /> Refresh runs
-        </button>
-      </div>
-
-      <div className="mw-launch-grid">
-        <article className={`mw-card ${initialMode === 'master_analyst' ? 'accent' : ''}`}>
-          <div className="mw-card-head">
-            <span className="mw-icon mw-icon-analyst"><BarChart3 size={20} aria-hidden="true" /></span>
-            <div>
-              <h2>Master Analyst</h2>
-              <small>Profile → Quality approval → Verified analysis → Report</small>
-            </div>
-          </div>
-          <p>Runs deterministic profiling, stages cleaning proposals for approval, saves verified charts, and produces a checksummed report.</p>
-          <label className="mw-optin">
-            <input
-              type="checkbox"
-              checked={autoSafeWhitespace}
-              onChange={e => setAutoSafeWhitespace(e.target.checked)}
-            />
-            <span>Opt in: auto-apply safe reversible whitespace trimming on a new working version</span>
-          </label>
-          <button
-            type="button"
-            className="btn primary"
-            disabled={busy}
-            onClick={() => void handleStart('master_analyst')}
-          >
-            <Play size={15} aria-hidden="true" /> Run Master Analyst
+      <details className="mw-launch" open={activeRun?.status!=='completed'}>
+        <summary>Start a Master workflow</summary>
+        <div className="mw-objective-bar">
+          <label htmlFor="mw-objective">Optional run note for {projectName.replaceAll('_', ' ')} (v{datasetVersion})</label>
+          <input
+            id="mw-objective"
+            type="text"
+            maxLength={350}
+            placeholder="e.g. Q4 revenue quality audit and baseline exploration"
+            value={objective}
+            onChange={e => setObjective(e.target.value)}
+          />
+          <button type="button" className="btn ghost" onClick={() => void loadRuns()} disabled={loading}>
+            <RefreshCw size={14} aria-hidden="true" /> Refresh runs
           </button>
-        </article>
+        </div>
 
-        <article className={`mw-card ${initialMode === 'master_scientist' ? 'accent' : ''}`}>
-          <div className="mw-card-head">
-            <span className="mw-icon mw-icon-scientist"><FlaskConical size={20} aria-hidden="true" /></span>
-            <div>
-              <h2>Master Scientist</h2>
-              <small>Target approval → Split review → Cross-validation → Locked holdout</small>
+        <div className="mw-launch-grid">
+          <article className={`mw-card ${initialMode === 'master_analyst' ? 'accent' : ''}`}>
+            <div className="mw-card-head">
+              <span className="mw-icon mw-icon-analyst"><BarChart3 size={20} aria-hidden="true" /></span>
+              <div>
+                <h2>Master Analyst</h2>
+                <small>Profile → Quality approval → Verified analysis → Report</small>
+              </div>
             </div>
-          </div>
-          <p>Ranks target hypotheses without auto-selecting, enforces leakage & split checks, compares compact 8 GB-safe models, and locks holdout once.</p>
-          <button
-            type="button"
-            className="btn primary"
-            disabled={busy}
-            onClick={() => void handleStart('master_scientist')}
-          >
-            <FlaskConical size={15} aria-hidden="true" /> Run Master Scientist
-          </button>
-        </article>
-      </div>
+            <p>Runs deterministic profiling, stages cleaning proposals for approval, saves verified charts, and produces a checksummed report.</p>
+            <label className="mw-optin">
+              <input
+                type="checkbox"
+                checked={autoSafeWhitespace}
+                onChange={e => setAutoSafeWhitespace(e.target.checked)}
+              />
+              <span>Opt in: auto-apply safe reversible whitespace trimming on a new working version</span>
+            </label>
+            <button
+              type="button"
+              className="btn primary"
+              disabled={busy}
+              onClick={() => void handleStart('master_analyst')}
+            >
+              <Play size={15} aria-hidden="true" /> Run Master Analyst
+            </button>
+          </article>
+
+          <article className={`mw-card ${initialMode === 'master_scientist' ? 'accent' : ''}`}>
+            <div className="mw-card-head">
+              <span className="mw-icon mw-icon-scientist"><FlaskConical size={20} aria-hidden="true" /></span>
+              <div>
+                <h2>Master Scientist</h2>
+                <small>Target approval → Split review → Cross-validation → Locked holdout</small>
+              </div>
+            </div>
+            <p>Reviews target hypotheses, checks leakage and split choices, compares admitted models, and locks the holdout after explicit selection.</p>
+            <button
+              type="button"
+              className="btn primary"
+              disabled={busy}
+              onClick={() => void handleStart('master_scientist')}
+            >
+              <FlaskConical size={15} aria-hidden="true" /> Run Master Scientist
+            </button>
+          </article>
+        </div>
+      </details>
 
       {error && <div className="mw-alert mw-alert-error" role="alert">{error}</div>}
       {notice && <div className="mw-alert mw-alert-ok" role="status">{notice}</div>}
@@ -749,7 +752,7 @@ export function MasterWorkspace({
                       onClick={() => void handleExplainGate()}
                     >
                       <Sparkles size={14} aria-hidden="true" />
-                      {explainBusy ? 'Preparing grounded gate explanation (checking local model & 8 GB headroom)…' : 'Explain this gate'}
+                      {explainBusy ? 'Preparing the gate explanation and checking local model admission…' : 'Explain this gate'}
                     </button>
                     {gateExplanation && (
                       <div className="mw-gate-explain" role="status">
@@ -772,12 +775,13 @@ export function MasterWorkspace({
                     <CheckCircle2 size={19} aria-hidden="true" />
                     <h3>
                       {Boolean(activeRun.result.abstained)
-                        ? 'Completed — abstained cleanly (0 models trained)'
+                        ? 'Completed with no model trained'
                         : activeRun.report_id
                           ? 'Completed — checksummed report ready'
                           : 'Completed'}
                     </h3>
                   </div>
+                  <p className="mw-result-context">Working v{activeRun.dataset_version} · {activeRun.steps.length} recorded checkpoints</p>
                   {Boolean(activeRun.result.report_sha256) && (
                     <p className="mw-muted">
                       Report revision {String(activeRun.result.report_revision ?? 1)} · SHA-256{' '}
@@ -806,7 +810,7 @@ export function MasterWorkspace({
               )}
 
               <section className="mw-steps" aria-label="Verified workflow checkpoints">
-                <h3>Checkpoints ({activeRun.steps.length})</h3>
+                  <h3>Recorded checkpoints</h3>
                 {activeRun.steps.length === 0 ? (
                   <p className="mw-muted">Waiting for first checkpoint…</p>
                 ) : (
@@ -817,7 +821,7 @@ export function MasterWorkspace({
                         <div>
                           <strong>{step.title}</strong>
                           <small>
-                            <Clock size={11} aria-hidden="true" /> v{step.dataset_version} · {step.step_key}
+                            <Clock size={11} aria-hidden="true" /> Working v{step.dataset_version}
                           </small>
                         </div>
                       </li>

@@ -7,7 +7,8 @@ const styles=fs.readFileSync(path.join(__dirname,'../src/explore-enhancements.cs
 const scatter=fs.readFileSync(path.join(__dirname,'../src/ScatterExplorer.tsx'),'utf8');
 
 test('bar, histogram, scatter, line, and box marks open source-matched local inspection',()=>{
- assert.match(source,/onSelect\(\{kind:'category',label:d\.label/);
+ assert.match(source,/const label=d\.label\?\?''/);
+ assert.match(source,/onSelect\(\{kind:'category',label\}\)/);
  assert.match(source,/onSelect\(\{kind:'bin',bin_index:i\}\)/);
  assert.match(source,/onSelect=\{row_ref=>onSelect\(\{kind:'point',row_ref\}\)\}/);
  assert.match(scatter,/onSelect\(point\.row_ref\)/);

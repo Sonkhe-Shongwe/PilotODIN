@@ -1,13 +1,43 @@
 import type {Results} from './api';
-export function ModelComparison({results}:{results:Results}){
-  const scores=results.models.filter(m=>m.status==='ready'&&typeof m.cv_metric==='number');
+
+const errorNumber = new Intl.NumberFormat(undefined,{maximumFractionDigits:3});
+const signedNumber = new Intl.NumberFormat(undefined,{maximumFractionDigits:1,signDisplay:'exceptZero'});
+
+export function ModelComparison({results,selectedModel}:{results:Results;selectedModel:string|null}){
   const classification=results.task==='classification';
-  const largest=Math.max(1,...scores.map(m=>Math.abs(m.cv_metric??0)),Math.abs(results.baseline_cv));
-  const entries=[{key:'baseline',name:'Simple baseline',cv_metric:results.baseline_cv},...scores];
-  const regressionBaseline=Math.abs(results.baseline_cv)||1;
-  const bar=(score:number)=>classification?Math.min(100,Math.max(0,score/largest*100)):
-    Math.min(100,Math.max(0,(results.baseline_cv-score)/regressionBaseline*100));
-  return <div className="model-compare"><h3>How the models compare</h3><p className="body-muted">{classification?'Macro F1: higher is better. Percentage is not overall accuracy.':'Mean Absolute Error: lower is better. Bars show percentage reduction in error relative to the simple baseline; labels show actual MAE.'} Selection uses development folds, not the final test set.</p>
-    {entries.map(m=><div key={m.key} className={'model-comparison-row '+(m.key==='baseline'?'baseline':'')}><div className="comparison-label" title={m.name}>{m.name}</div><div className="comparison-track"><span style={{width:`${bar(m.cv_metric??0)}%`}}/></div><strong>{classification?`${((m.cv_metric??0)*100).toFixed(1)}%`:(m.cv_metric??0).toLocaleString(undefined,{maximumFractionDigits:2})}</strong></div>)}
-  </div>;
+  const scores=results.models.flatMap(model=>model.status==='ready'&&typeof model.cv_metric==='number'&&Number.isFinite(model.cv_metric)
+    ? [{key:model.key,name:model.name,score:model.cv_metric}]:[]);
+  const baseline=results.baseline_cv;
+  if(!scores.length||!Number.isFinite(baseline))return null;
+
+  const scale=classification?1:Math.max(baseline,...scores.map(entry=>entry.score),0)||1;
+  const width=(score:number)=>Math.min(100,Math.max(0,score/scale*100));
+  const scoreLabel=(score:number)=>classification?`${(score*100).toFixed(1)}%`:errorNumber.format(score);
+  const difference=(score:number)=>{
+    if(classification)return `${signedNumber.format((score-baseline)*100)} pp`;
+    if(baseline>0)return `${signedNumber.format((score-baseline)/baseline*100)}% error`;
+    return `${signedNumber.format(score-baseline)} MAE`;
+  };
+  const rows=[{key:'baseline',name:'Simple baseline',score:baseline},...scores];
+
+  return <section className="model-compare" aria-label="Development cross-validation comparison">
+    <div className="po-model-chart-heading">
+      <div><h3>Cross-validation comparison</h3><p className="body-muted">{classification
+        ? 'Macro F1 on development folds. Higher is better.'
+        : 'Mean absolute error on development folds. Lower is better.'}</p></div>
+      <p className="po-model-chart-key"><span aria-hidden="true"/> Simple baseline {scoreLabel(baseline)}</p>
+    </div>
+    <ul className="po-model-chart-rows">
+      {rows.map(row=><li key={row.key} className={'model-comparison-row '+(row.key==='baseline'?'baseline':'')}>
+        <span className="comparison-label">{row.name}{row.key===selectedModel&&<small>Selected</small>}</span>
+        <div className="comparison-track" aria-hidden="true">
+          <span style={{width:`${width(row.score)}%`}}/>
+          <i style={{insetInlineStart:`${width(baseline)}%`}}/>
+        </div>
+        <strong>{scoreLabel(row.score)}</strong>
+        <span className="po-model-chart-delta">{row.key==='baseline'?'Reference':difference(row.score)}</span>
+      </li>)}
+    </ul>
+    <p className="muted-caption">{classification?'Differences from the baseline are in percentage points.':'Differences compare error against the baseline.'} Model selection uses development folds. The held-out report appears separately.</p>
+  </section>;
 }

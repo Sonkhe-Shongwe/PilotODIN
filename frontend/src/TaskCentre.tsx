@@ -200,7 +200,7 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
     const isBusy = busyId === op.operation_id;
     const isRunning = op.status === 'running' || op.status === 'cancel_requested';
     return (
-      <article className="po-tc-card" key={op.operation_id} data-operation-id={op.operation_id}>
+      <article className="po-tc-card" key={op.operation_id} data-operation-id={op.operation_id} data-status={op.status}>
         <div className="po-tc-card-top">
           <span className={`po-tc-kind po-tc-kind-${op.kind}`}>
             {op.kind === 'ml_training' || op.kind === 'master_scientist' ? (

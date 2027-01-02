@@ -322,7 +322,7 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
         <div className="panel-title"><ShieldCheck size={18}/><h2>Review before applying</h2>
           <button className="btn small" disabled={busy} onClick={()=>setPendingApproval(null)} aria-label="Cancel approval"><X size={16}/></button></div>
         <p>{pendingApproval.proposal.warning}</p>
-        <p><b>Working version:</b> v{pendingApproval.proposal.expected_version} · <b>Changed cells:</b> {pendingApproval.proposal.changed_cells}</p>
+        <dl className="po-quality-review-summary"><div><dt>Working version</dt><dd>v{pendingApproval.proposal.expected_version}</dd></div><div><dt>Changed cells</dt><dd>{pendingApproval.proposal.changed_cells}</dd></div></dl>
         <div className="quality-approval-steps">{pendingApproval.proposal.steps.map((step,i)=><p key={i}>
           <strong>{step.proposal?.kind??pendingApproval.proposal.operation}</strong> · {step.proposal?.column??'Dataset'}
           {step.affected_rows!==undefined?` · ${step.affected_rows} rows`:''}
@@ -330,7 +330,7 @@ export function QualityWorkspace({projectId,onChanged,initialFocus}:{projectId:s
           {step.proposal?.value!==undefined?` · value ${step.proposal.value}`:''}
         </p>)}</div>
         <p className="muted-caption">Example changes (up to 12). Values are shown exactly for review: [SPACE], [TAB] and other markers reveal otherwise invisible whitespace. You can inspect the full affected data in the dataset inspector.</p>
-        <div className="table-scroll" style={{maxHeight:230,overflowY:'auto'}}><table><thead><tr><th>Row</th><th>Column</th><th>Before</th><th>After</th></tr></thead><tbody>
+        <div className="table-scroll po-quality-preview-register" role="region" aria-label="Proposed before and after values" tabIndex={0}><table><thead><tr><th scope="col">Row</th><th scope="col">Column</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
           {pendingApproval.proposal.preview.map((r,i)=><tr key={i}><td>{r.row_number}</td><td>{r.column}</td><td>{qualityPreviewLabel(r.before)}</td><td>{qualityPreviewLabel(r.after)}</td></tr>)}
         </tbody></table></div>
         <div className="quality-action-row" style={{justifyContent:'flex-end',marginTop:16}}>

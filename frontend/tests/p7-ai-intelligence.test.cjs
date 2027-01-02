@@ -29,9 +29,9 @@ test('P7.3 MasterWorkspace renders explicit on-click Explain this gate button wi
 test('H3 UI components display honest model-preparation and settling feedback', () => {
   const aiSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'AIWorkspace.tsx'), 'utf8');
   const asstSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'AssistantWorkspace.tsx'), 'utf8');
-  assert.match(aiSrc, /Preparing local model & checking 8 GB memory headroom/);
+  assert.match(aiSrc, /Checking the local model and available memory/);
   assert.match(aiSrc, /local_status==='resource_limited'/);
-  assert.match(asstSrc, /Preparing local model & checking 8 GB memory headroom/);
+  assert.match(asstSrc, /Checking the local model and available memory/);
   assert.match(asstSrc, /r\.local_status==='resource_limited'/);
-  assert.match(mwSrc, /Preparing grounded gate explanation \(checking local model & 8 GB headroom\)/);
+  assert.match(mwSrc, /Preparing the gate explanation and checking local model admission/);
 });

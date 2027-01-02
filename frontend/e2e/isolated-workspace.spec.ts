@@ -1491,7 +1491,8 @@ test('signed Explore aggregates use a common zero and preserve signed values',as
   await page.goto('/#/studio/explore');
   await expect(page.getByText('Negative values extend left of zero.')).toBeVisible();
   const rows=page.locator('.po-inspect-bar');
-  await expect(rows.first()).toHaveText('"[SPACE]N"-20');
+  await expect(rows.first()).toHaveText('␠N-20');
+  await expect(rows.first()).toHaveAccessibleName('Inspect "[SPACE]N", value -20');
   await expect(rows.last()).toHaveText('Y20');
   await expect(rows.first().locator('.po-chart-zero')).toHaveAttribute('style',/50%/);
   await expect(rows.first().locator('.chart-fill')).toHaveAttribute('style',/inset-inline-start: 0%/);

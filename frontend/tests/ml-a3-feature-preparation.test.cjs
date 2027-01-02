@@ -114,7 +114,7 @@ test('Evaluate and Predict display saved preprocessing provenance rather than cu
   assert.match(section,/numeric===undefined\?'Median \(legacy default; not recorded\)'/);
   assert.match(section,/categorical===undefined\?'Mode \(legacy default; not recorded\)'/);
   assert.match(section,/not the current Prepare draft or independent proof of a fitted model/);
-  assert.match(section,/aria-label="Recorded experiment preprocessing"/);
+  assert.match(section,/<summary>Recorded experiment preprocessing<\/summary>/);
   const matches=app.match(/<RecordedExperimentPreprocessing experiment=\{experiment\}\/>/g)||[];
   assert.equal(matches.length,2);
   assert.match(app,/page==='evaluate'[\s\S]*?<RecordedExperimentPreprocessing experiment=\{experiment\}\/>/);

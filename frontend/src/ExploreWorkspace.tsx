@@ -81,9 +81,11 @@ function Viz({plot,onSelect}:{plot:Plot;onSelect:(choice:ChartSelection)=>void})
     <div className="chart-bars">{data.map((d,i)=>{
       const value=numeric[i];
       const label=d.label??'';
-      const visibleLabel=label===label.trim()&&label!==''?label:qualityPreviewLabel(label);
-      return <button type="button" className="chart-bar-item po-inspect-bar" key={`${d.label}-${i}`} onClick={()=>onSelect({kind:'category',label:d.label??''})} title={`Inspect records in ${d.label}`}>
-        <span title={visibleLabel} className="bar-label">{visibleLabel}</span>
+      const exactLabel=label===label.trim()&&label!==''?label:qualityPreviewLabel(label);
+      const visibleLabel=label?label.replace(/^\s+|\s+$/gu,edge=>edge.replace(/ /g,'␠').replace(/\t/g,'⇥').replace(/[^␠⇥]/gu,'␣')):'(empty string)';
+      return <button type="button" className="chart-bar-item po-inspect-bar" key={`${d.label}-${i}`} onClick={()=>onSelect({kind:'category',label})}
+        aria-label={visibleLabel!==label?`Inspect ${exactLabel}, value ${format(value)}`:undefined} title={`Inspect records in ${exactLabel}`}>
+        <span className="bar-label">{visibleLabel}</span>
         <span className="chart-track" aria-hidden="true">
           <span className="po-chart-zero" style={{insetInlineStart:`${zero}%`}}/>
           <span className="chart-fill" data-negative={value<0||undefined} style={{width:`${(Math.abs(value)/width)*100}%`,insetInlineStart:`${((Math.min(value,0)-lower)/width)*100}%`}}/>
