@@ -90,8 +90,8 @@ export function adaptivePollIntervalMs(
   return drawerOpen ? 5000 : 6000;
 }
 
-export function heavyLaneSummary(resource?: OperationsListResponse['resource']): string {
-  if (!resource) return 'Checking workstation heavy lane…';
+export function heavyLaneSummary(resource?: OperationsListResponse['resource']): { status: string; memory: string | null } {
+  if (!resource) return { status: 'Checking workstation heavy lane…', memory: null };
   const lane = resource.heavy_lane;
   const activeKindLabel = (kind?: string | null) =>
     kind === 'ml_training'
@@ -116,9 +116,9 @@ export function heavyLaneSummary(resource?: OperationsListResponse['resource']):
   const mem = resource.memory;
   const ramText =
     mem.status === 'observed' && typeof mem.available_gib === 'number'
-      ? ` · ${mem.available_gib.toFixed(2)} GiB free`
-      : ' · RAM unavailable';
-  return `${laneText}${waitingText}${ramText}`;
+      ? `${mem.available_gib.toFixed(2)} GiB free`
+      : 'RAM unavailable';
+  return { status: `${laneText}${waitingText}`, memory: ramText };
 }
 
 export type OperationsPollerOptions = {

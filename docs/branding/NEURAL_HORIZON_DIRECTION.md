@@ -1,7 +1,8 @@
 # PilotODIN — Neural Horizon brand direction
 
 **Decision date:** 24 October 2026  
-**Status:** Preferred concept, **not approved final artwork**  
+**Status:** Historical concept. [Odin Eye is the owner-approved canonical identity](PILOTODIN_ODIN_EYE_BRAND_SPECIFICATION.md).
+
 **Tracking:** [Branding issue #6](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/6)  
 **Implementation branch:** `feature/live-dev-workspace-20261023` (Draft PR #5, stacked on Build E)
 
@@ -52,6 +53,6 @@ A generated visual identity board from the October 24, 2026 design conversation 
 
 Brand exploration temporarily interrupted the **frontend foundation redesign**: a dynamic manually expanded/compact left navigation, persistent selection and a much more cohesive, less white light-first colour system. Track this separately in [UX issue #7](https://github.com/Sonkhe-Shongwe/PilotODIN/issues/7). Work iteratively in the already-running [Live Development workflow](../LIVE_DEVELOPMENT.md) without generating NSIS installers for each visual change.
 
-## Current source reality
+## Source at the October 2026 decision
 
 The code still contains a compass-like placeholder in `frontend/public/pilotodin-symbol.svg` and a text-based header wordmark. **No production logo has been replaced as part of this decision.**

@@ -193,6 +193,7 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
   const policyLabel = snapshot?.resource.policy.mode
     ? snapshot.resource.policy.mode.replace('_', ' ')
     : null;
+  const lane = heavyLaneSummary(snapshot?.resource);
 
   const renderCard = (op: OperationRecord) => {
     const pres = statusPresentation(op.status);
@@ -371,9 +372,15 @@ export function TaskCentre({ currentProjectId, onClose, onOpenTarget, onSnapshot
           </div>
         </header>
 
-        <div className="po-tc-resource-bar" role="status" aria-live="polite">
-          <span>{heavyLaneSummary(snapshot?.resource)}</span>
-          {policyLabel && <span className="po-tc-policy-pill">{policyLabel}</span>}
+        <div className="po-tc-resource-bar">
+          <span>
+            <span role="status">
+              {lane.status}
+              {policyLabel && <span className="po-visually-hidden">{` · Resource policy ${policyLabel}`}</span>}
+            </span>
+            {lane.memory && ` · ${lane.memory}`}
+          </span>
+          {policyLabel && <span className="po-tc-policy-pill" aria-hidden="true">{policyLabel}</span>}
         </div>
 
         <div className="po-tc-filters" role="group" aria-label="Filter tasks">

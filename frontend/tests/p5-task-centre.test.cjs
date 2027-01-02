@@ -96,7 +96,7 @@ test('taskCentreState partitions, filters, summarizes heavy lane, and guards fix
   assert.equal(shouldPollOperationsBackground(false, true), false);
   assert.equal(shouldPollOperationsBackground(false, false), true);
 
-  assert.equal(
+  assert.deepEqual(
     heavyLaneSummary({
       policy: { mode: 'adaptive', source: 'default', warning: null },
       memory: {
@@ -117,9 +117,9 @@ test('taskCentreState partitions, filters, summarizes heavy lane, and guards fix
         waiting_count: 2,
       },
     }),
-    'Heavy lane busy · ML training · 2 waiting · 1.50 GiB free',
+    { status: 'Heavy lane busy · ML training · 2 waiting', memory: '1.50 GiB free' },
   );
-  assert.equal(
+  assert.deepEqual(
     heavyLaneSummary({
       policy: { mode: 'adaptive', source: 'default', warning: null },
       memory: {
@@ -140,7 +140,7 @@ test('taskCentreState partitions, filters, summarizes heavy lane, and guards fix
         waiting_count: 0,
       },
     }),
-    'Heavy lane idle · RAM unavailable',
+    { status: 'Heavy lane idle', memory: 'RAM unavailable' },
   );
 });
 

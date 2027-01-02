@@ -47,7 +47,7 @@ test('P6 heavyLaneSummary formats master_analyst and master_scientist', () => {
       waiting_count: 0,
     },
   });
-  assert.match(analystMsg, /Master Analyst/);
+  assert.match(analystMsg.status, /Master Analyst/);
   const scientistMsg = tc.heavyLaneSummary({
     policy: { mode: 'adaptive', source: 'default', warning: null },
     memory: baseMem,
@@ -64,7 +64,7 @@ test('P6 heavyLaneSummary formats master_analyst and master_scientist', () => {
       waiting_count: 0,
     },
   });
-  assert.match(scientistMsg, /Master Scientist/);
+  assert.match(scientistMsg.status, /Master Scientist/);
 });
 
 test('P6 TaskCentre labels and opens master_analyst and master_scientist in master view', () => {

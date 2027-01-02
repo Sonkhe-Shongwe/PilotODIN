@@ -1407,6 +1407,42 @@ test('Home shows working data completeness and opens Explore without backend wri
   expect(audit.blockedOrigins).toEqual([]);
 });
 
+test('Task Centre announces lane changes while showing polling memory values quietly',async({page,context})=>{
+  const audit=await installIsolatedAPI(context,false);
+  let availableGiB=1.25;
+  let busy=false;
+  await page.route(UI_ORIGIN+'/api/operations?limit=50',async route=>{
+    expect(route.request().method()).toBe('GET');
+    expect(route.request().headers()['x-pilotodin-dev-request']).toBe('1');
+    await route.fulfill({json:{
+      operations:[],total:0,active_count:0,running_count:0,counts_by_status:{},
+      resource:{
+        policy:{mode:'adaptive',source:'default',warning:null},
+        memory:{status:'observed',total_gib:7.8,available_gib:availableGiB},
+        active_heavy_operation:null,
+        heavy_lane:{busy,local_inference_active:busy,waiting_count:0},
+      },
+    }});
+  });
+  await page.goto('/#/studio/overview');
+  await page.getByRole('button',{name:'Task Centre',exact:true}).click();
+  const drawer=page.getByRole('dialog',{name:'Task Centre',exact:true});
+  const announcement=drawer.getByRole('status').filter({hasText:'Heavy lane'});
+  await expect(announcement).toHaveText('Heavy lane idle · Resource policy adaptive');
+  await expect(drawer.getByText(/1\.25 GiB free/)).toBeVisible();
+  availableGiB=1.50;
+  const refresh=drawer.getByRole('button',{name:'Refresh tasks'});
+  await refresh.click();
+  await expect(drawer.getByText(/1\.50 GiB free/)).toBeVisible();
+  await expect(announcement).toHaveText('Heavy lane idle · Resource policy adaptive');
+  busy=true;
+  await refresh.click();
+  await expect(announcement).toHaveText('Heavy lane busy · Local AI · Resource policy adaptive');
+  expect(audit.writes).toEqual([]);
+  expect(audit.unexpectedReads).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
 test('Odin Eye adapts to compact and high-contrast chrome and reveals once',async({page,context})=>{
   const audit=await installIsolatedAPI(context,true);
   await page.addInitScript(id=>localStorage.setItem('pilotodin-current',id),TEST_PROJECT);

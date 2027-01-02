@@ -1,6 +1,6 @@
 # PilotODIN | Pre-P8 Backend Refinement Acceptance Record (BR1–BR5, 1 January 2027)
 
-Status: **CLOSED — OWNER-APPROVED BOUNDED BACKEND ACCEPTANCE & BACKEND FUNCTIONAL SCOPE FROZEN | PRE-P8 GATE B (OWNER-LED FRONTEND & USABILITY REFINEMENT) ACTIVE FOR CONTINUATION IN CODEX**
+Status: **CLOSED — OWNER-APPROVED BOUNDED BACKEND ACCEPTANCE & BACKEND FUNCTIONAL SCOPE FROZEN**. [Current Gate B disposition](PILOTODIN_GATE_B_FRONTEND_REFINEMENT_CURRENT.md#gate-b-closure).
 
 - **Owner approval (1 January 2027):** Bounded backend acceptance of BR1–BR5 explicitly approved after resolving the final column-mention grounding classification issue (`v5.1-typed-facts-fail-closed` / `p7.5-v5.1`). **Backend functional scope is now FROZEN.**
 - **Baseline HEAD reconciled:** `a57851c1a2aaa005b36faf913131cb5a48deb427` (prior BR1–BR5 verified checkpoint, built from `7eaebb8741671de8c06711e7c8cb23600e02b7a4` on `feature/live-dev-workspace-20261023`).
@@ -107,7 +107,7 @@ With owner approval of bounded BR1–BR5 acceptance (`v5.1-typed-facts-fail-clos
 
 ## 6. Codex Continuation Handoff — Pre-P8 Gate B (Owner-Led Frontend & Usability Refinement)
 
-- **Active stage:** **Pre-P8 Gate B — Owner-Led Frontend & Usability Refinement** (ready for continuation in Codex).
+- **Stage at handoff:** **Pre-P8 Gate B — Owner-Led Frontend & Usability Refinement**. [Final Gate B disposition](PILOTODIN_GATE_B_FRONTEND_REFINEMENT_CURRENT.md#gate-b-closure).
 - **Entry reads for Codex:** `AGENTS.md` → `CONTINUATION_STATE.json` → `node docs/continuation/validate_state.mjs --startup` → this acceptance record → [`PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md`](PILOTODIN_P8_IMPLEMENTATION_AND_ACCEPTANCE_PLAN_2027-01-01.md).
 - **Live Dev launch:** Run `Start_PilotODIN_Live_Dev.bat` (or `.\.venv-live\Scripts\python.exe tools\live_dev.py`). Opens UI on `http://127.0.0.1:5173/` proxying isolated backend `127.0.0.1:8000` with data stored strictly in `.pilotodin-dev-data/` (`%LOCALAPPDATA%\com.pilotodin.studio` is never read or modified).
 - **Live Dev shutdown:** Close the two launcher PowerShell consoles (`Backend` and `Frontend`) or terminate their owned Vite/uvicorn process trees only.
