@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "status": "QUALIFIED_CANDIDATE_INPUTS_RELEASE_HELD",
+  "assessment_parent": "756b2a0e6fb29c07e7cd3e4faf4dc1265cb0d0d5",
+  "gate_b_closure": "7241314a5ca63f253cbfcc2f774c28a7ba376ed4",
+  "python": {
+    "interpreter": "CPython 3.12.16 (Astral 20261215 x86_64 Windows MSVC)",
+    "interpreter_archive": {
+      "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz",
+      "resolved": "https://release-assets.githubusercontent.com/github-production-release-asset/162334160/1467d1a7-7e68-445f-b24e-a80bd63b64db",
+      "bytes": 47572318,
+      "sha256": "b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81",
+      "sha1": "a9867581f29aa5cba2cbe66e9acb765d0fe872ae"
+    },
+    "portable_runtime_files": {
+      "LICENSE.txt": {
+        "sha256": "886a0ead2d89030ee62dbff52b04e47ab91998341295bb9c56fb952b4e081c7a",
+        "bytes": 25066
+      },
+      "python.exe": {
+        "sha256": "5bff730b858d8d56d764e77b289ce85531fb9a009e2aff22565a45db347a0c70",
+        "bytes": 91648
+      },
+      "python312.dll": {
+        "sha256": "16f6f436c9a38e14bbaa6f7689718e65b88080879808aa5edf29246593c1cd82",
+        "bytes": 6970880
+      },
+      "vcruntime140.dll": {
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066",
+        "bytes": 124544
+      },
+      "vcruntime140_1.dll": {
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
+        "bytes": 49792
+      }
+    },
+    "pip_version": "26.3.1",
+    "frozen_backend_requirements_sha256": "a2c0134e95703daa9314d3e5258a190dc26cf0d84c3d7721320d1cb97bc2412c",
+    "candidate_lock": {
+      "path": "backend/locks/windows-x64-cp312-p8-candidate.txt",
+      "canonical_lf_sha256": "d0316a3a882517cc054bb2ed22809cf4480aede1afa16aba0e1eb918d3602d76"
+    },
+    "wheels": [
+      {
+        "name": "altgraph",
+        "version": "0.17.5",
+        "filename": "altgraph-0.17.5-py2.py3-none-any.whl",
+        "bytes": 21228,
+        "sha256": "f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597",
+        "source": "https://files.pythonhosted.org/packages/a9/ba/000a1996d4308bc65120167c21241a3b205464a2e0b58deda26ae8ac21d1/altgraph-0.17.5-py2.py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5",
+        "filename": "annotated_doc-0.0.5-py3-none-any.whl",
+        "bytes": 5302,
+        "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+        "source": "https://files.pythonhosted.org/packages/3e/30/e900b21425a860e195f32e37657aa1f7c7f2b1bfb26f03ca209b90933c06/annotated_doc-0.0.5-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0",
+        "filename": "annotated_types-0.8.0-py3-none-any.whl",
+        "bytes": 13427,
+        "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+        "source": "https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "anyio",
+        "version": "4.15.1",
+        "filename": "anyio-4.15.1-py3-none-any.whl",
+        "bytes": 132079,
+        "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101",
+        "source": "https://files.pythonhosted.org/packages/12/b8/4bd346e22b28902df4d651910f5242c28d84e4a5c2435ca5c3f797ed7e2e/anyio-4.15.1-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.2",
+        "filename": "charset_normalizer-3.5.2-cp312-cp312-win_amd64.whl",
+        "bytes": 207486,
+        "sha256": "780fbe7cab297b81dad9fb8dc5eb003c0468ffb0d9e5f65068c53a34661a96bc",
+        "source": "https://files.pythonhosted.org/packages/eb/e6/e6e083884cbcfd49c64865af05027fe7011be7b2d9179524f099a1b611f3/charset_normalizer-3.5.2-cp312-cp312-win_amd64.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "click",
+        "version": "8.5.0",
+        "filename": "click-8.5.0-py3-none-any.whl",
+        "bytes": 125251,
+        "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+        "source": "https://files.pythonhosted.org/packages/58/50/6c0d534c5f134586a8e1ba4e330569e32f057e33372ae556463212fb4cd3/click-8.5.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "cloudpickle",
+        "version": "3.1.2",
+        "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+        "bytes": 22228,
+        "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+        "source": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl",
+        "license_expression": "BSD License"
+      },
+      {
+        "name": "et-xmlfile",
+        "version": "2.0.0",
+        "filename": "et_xmlfile-2.0.0-py3-none-any.whl",
+        "bytes": 18059,
+        "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+        "source": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.162.0",
+        "filename": "fastapi-0.162.0-py3-none-any.whl",
+        "bytes": 148912,
+        "sha256": "3785963de305dd09912426cb81f2d230fce98ab3521cdfe97265c8d14983128c",
+        "source": "https://files.pythonhosted.org/packages/b4/4f/3f2c25c9b43970b5e9a08beb5e04776247edea684ddc0930f4f02f0bb6cb/fastapi-0.162.0-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0",
+        "filename": "h11-0.16.0-py3-none-any.whl",
+        "bytes": 37515,
+        "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+        "source": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "httptools",
+        "version": "0.9.0",
+        "filename": "httptools-0.9.0-cp312-cp312-win_amd64.whl",
+        "bytes": 92446,
+        "sha256": "7e32b83bd8c2f8b6fa726ef34e63e21c4d7eddc277d40d4ef7245ea3ed28e5b6",
+        "source": "https://files.pythonhosted.org/packages/8b/69/813f1bf90be507d4166c437be1a413574d0e0abf36e2fec10c266661b0ee/httptools-0.9.0-cp312-cp312-win_amd64.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "idna",
+        "version": "3.20",
+        "filename": "idna-3.20-py3-none-any.whl",
+        "bytes": 69583,
+        "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+        "source": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "joblib",
+        "version": "1.6.0",
+        "filename": "joblib-1.6.0-py3-none-any.whl",
+        "bytes": 306115,
+        "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+        "source": "https://files.pythonhosted.org/packages/18/53/84099323c2ec4be98d935f63c033ac4151ee83836ca1050ede3b3aadf155/joblib-1.6.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "narwhals",
+        "version": "2.27.1",
+        "filename": "narwhals-2.27.1-py3-none-any.whl",
+        "bytes": 483211,
+        "sha256": "d057df13f5852b8e157596e82eb5e955fad267425df5e420e0ee9863da483b31",
+        "source": "https://files.pythonhosted.org/packages/d1/89/5d4c86da1130d9059681e5b6cd7645df5c10279a6a079c5c37dcb2cc6f3f/narwhals-2.27.1-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.4",
+        "filename": "numpy-2.5.4-cp312-cp312-win_amd64.whl",
+        "bytes": 12573091,
+        "sha256": "a7b1b6353e36a7e50de2973a38d705c88ee93adcf120673cee7f45a4a3fa223a",
+        "source": "https://files.pythonhosted.org/packages/12/33/fefe62073dc8acfd0f2b9ed7c003af2f50aa61555e113e6db02b8f79f145/numpy-2.5.4-cp312-cp312-win_amd64.whl",
+        "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+      },
+      {
+        "name": "openpyxl",
+        "version": "3.1.5",
+        "filename": "openpyxl-3.1.5-py2.py3-none-any.whl",
+        "bytes": 250910,
+        "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+        "source": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.1",
+        "filename": "opentelemetry_api-1.45.1-py3-none-any.whl",
+        "bytes": 60256,
+        "sha256": "b31553efa588ae44bc306f863c785c5333a9ecc091248c6ee68b4b6c87fdedfb",
+        "source": "https://files.pythonhosted.org/packages/1e/41/f7dcf80b81ee8e71c1a2b59f14208bc723edbd89ed027a73b175abf6348e/opentelemetry_api-1.45.1-py3-none-any.whl",
+        "license_expression": "Apache-2.0"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3",
+        "filename": "packaging-26.3-py3-none-any.whl",
+        "bytes": 129956,
+        "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+        "source": "https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl",
+        "license_expression": "Apache-2.0 OR BSD-2-Clause"
+      },
+      {
+        "name": "pandas",
+        "version": "2.3.3",
+        "filename": "pandas-2.3.3-cp312-cp312-win_amd64.whl",
+        "bytes": 10992722,
+        "sha256": "a16dcec078a01eeef8ee61bf64074b4e524a2a3f4b3be9326420cabe59c4778b",
+        "source": "https://files.pythonhosted.org/packages/86/41/585a168330ff063014880a80d744219dbf1dd7a1c706e75ab3425a987384/pandas-2.3.3-cp312-cp312-win_amd64.whl",
+        "license_expression": "BSD License"
+      },
+      {
+        "name": "pefile",
+        "version": "2024.8.26",
+        "filename": "pefile-2024.8.26-py3-none-any.whl",
+        "bytes": 74766,
+        "sha256": "76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f",
+        "source": "https://files.pythonhosted.org/packages/54/16/12b82f791c7f50ddec566873d5bdd245baa1491bac11d15ffb98aecc8f8b/pefile-2024.8.26-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "pillow",
+        "version": "13.1.0",
+        "filename": "pillow-13.1.0-cp312-cp312-win_amd64.whl",
+        "bytes": 7503159,
+        "sha256": "286d847c7cd91a73d687cceaaf8e5407b2c51021690336c111c71fefa7a1c5e9",
+        "source": "https://files.pythonhosted.org/packages/e9/48/194f9a72add03931758887e5a1f7bec7c8722a858481daf76df2a9a5bbe6/pillow-13.1.0-cp312-cp312-win_amd64.whl",
+        "license_expression": "MIT-CMU"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.1",
+        "filename": "pydantic-2.14.1-py3-none-any.whl",
+        "bytes": 488106,
+        "sha256": "9195d967ec791692a04438115466764fb8b9a27b31f14a760437694f40d6b454",
+        "source": "https://files.pythonhosted.org/packages/35/ea/a56b9fe5066f3537b7882f77e9c5dfb26d8c2eefdaed9b5fc73d57b4dc22/pydantic-2.14.1-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.1",
+        "filename": "pydantic_core-2.50.1-cp312-cp312-win_amd64.whl",
+        "bytes": 2172522,
+        "sha256": "132529c83901437ff642f585216831bf5fd7a91df66829907e155192ead62498",
+        "source": "https://files.pythonhosted.org/packages/c5/17/8bbd530b8659e9d963f5b16f6cb8e159f4cd174b4d6304e48969ab12dba8/pydantic_core-2.50.1-cp312-cp312-win_amd64.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "pyinstaller",
+        "version": "6.22.3",
+        "filename": "pyinstaller-6.22.3-py3-none-win_amd64.whl",
+        "bytes": 1454907,
+        "sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b",
+        "source": "https://files.pythonhosted.org/packages/24/83/c5422204772a27aef643280fdc887b7ef55679989096b21dceb1b9625fc4/pyinstaller-6.22.3-py3-none-win_amd64.whl",
+        "license_expression": "GNU General Public License v2 (GPLv2)"
+      },
+      {
+        "name": "pyinstaller-hooks-contrib",
+        "version": "2026.9",
+        "filename": "pyinstaller_hooks_contrib-2026.9-py3-none-any.whl",
+        "bytes": 462931,
+        "sha256": "fb3e67dd64122561724c48ad0366ac9e8c16e638b63bf7d85de03bf3fdbf06c3",
+        "source": "https://files.pythonhosted.org/packages/93/fe/ded0e20de0580257d97dbabb4db7ab4d96ad8ade7d41149e66308057cf52/pyinstaller_hooks_contrib-2026.9-py3-none-any.whl",
+        "license_expression": "Apache Software License; GNU General Public License v2 (GPLv2)"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "3.0.0",
+        "filename": "python_dateutil-3.0.0-py2.py3-none-any.whl",
+        "bytes": 94659,
+        "sha256": "3c79630202e4152c6add678446984236efe4f57e84d8e892aab0637bab82e9fd",
+        "source": "https://files.pythonhosted.org/packages/5a/17/cebee01d1c0c1441174cf0456ddc91b280d79acb65340c05e41d77866ee8/python_dateutil-3.0.0-py2.py3-none-any.whl",
+        "license_expression": "BSD License; Apache Software License"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4",
+        "filename": "python_dotenv-1.2.4-py3-none-any.whl",
+        "bytes": 23266,
+        "sha256": "42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc",
+        "source": "https://files.pythonhosted.org/packages/60/d1/38f3a3405989a89ac18390803e70c6ad7c7760da4f9b83cbeca0c44a0c72/python_dotenv-1.2.4-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.32",
+        "filename": "python_multipart-0.0.32-py3-none-any.whl",
+        "bytes": 30042,
+        "sha256": "ff6d3f776f16878c894e52e107296ffc890e913c611b1a4ec6c44e2821fe2e23",
+        "source": "https://files.pythonhosted.org/packages/e1/04/e8135ebd1ad02c56ec633277529b2602ff99ff634be76cdba5744cf554fd/python_multipart-0.0.32-py3-none-any.whl",
+        "license_expression": "Apache-2.0"
+      },
+      {
+        "name": "pytz",
+        "version": "2026.5",
+        "filename": "pytz-2026.5-py2.py3-none-any.whl",
+        "bytes": 506342,
+        "sha256": "e658af3757f9e26a9d25dd2aff38335acd92bc9104f890a894b2c1ba28311b03",
+        "source": "https://files.pythonhosted.org/packages/4f/ef/c66110d46fb800dda0bf33164182dfadabe26a90e4476844d502a23dca8e/pytz-2026.5-py2.py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "pywin32-ctypes",
+        "version": "0.2.3",
+        "filename": "pywin32_ctypes-0.2.3-py3-none-any.whl",
+        "bytes": 30756,
+        "sha256": "8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8",
+        "source": "https://files.pythonhosted.org/packages/de/3d/8161f7711c017e01ac9f008dfddd9410dff3674334c233bde66e7ba65bbf/pywin32_ctypes-0.2.3-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "pyyaml",
+        "version": "6.0.3",
+        "filename": "pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+        "bytes": 154003,
+        "sha256": "5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b",
+        "source": "https://files.pythonhosted.org/packages/86/bf/899e81e4cce32febab4fb42bb97dcdf66bc135272882d1987881a4b519e9/pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "reportlab",
+        "version": "5.1.2",
+        "filename": "reportlab-5.1.2-py3-none-any.whl",
+        "bytes": 2017267,
+        "sha256": "8ec602de18aff4db94f3b5846f877e66edbcb42969c4100b2ae5dd69a7f3e84e",
+        "source": "https://files.pythonhosted.org/packages/27/bb/603afbaa72589bd9519bef5d631c099407a6853465814e6a22b77a7b12d3/reportlab-5.1.2-py3-none-any.whl",
+        "license_expression": "BSD License"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.9.1",
+        "filename": "scikit_learn-1.9.1-cp312-cp312-win_amd64.whl",
+        "bytes": 8262238,
+        "sha256": "4b59abb30618121cc46b45972d6bf53a7128b4df4cd346c6ca6f4d5f9031e49c",
+        "source": "https://files.pythonhosted.org/packages/72/8d/27c054166bac671770d1ea0ef7716134fe8119c0df224a58c89fd735a61c/scikit_learn-1.9.1-cp312-cp312-win_amd64.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1",
+        "filename": "scipy-1.18.1-cp312-cp312-win_amd64.whl",
+        "bytes": 36658278,
+        "sha256": "5e4d44984abc0020154ea81b247adeddcc3ac5527b975ff798bd1ba0adc513c2",
+        "source": "https://files.pythonhosted.org/packages/39/e7/979fd14e75008623df31ba70d6bb144700f68feadcea042021c06a05bf82/scipy-1.18.1-cp312-cp312-win_amd64.whl",
+        "license_expression": "BSD License"
+      },
+      {
+        "name": "setuptools",
+        "version": "84.2.1",
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "bytes": 876263,
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "source": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0",
+        "filename": "six-1.17.0-py2.py3-none-any.whl",
+        "bytes": 11050,
+        "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+        "source": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "starlette",
+        "version": "1.9.0",
+        "filename": "starlette-1.9.0-py3-none-any.whl",
+        "bytes": 80335,
+        "sha256": "fd3f159936e882d06c1108f84688f7cda2cf85fc6a592a50edbd175e882c2ddc",
+        "source": "https://files.pythonhosted.org/packages/f3/93/181df62699d9b5aca1d87e5cfda131dac87e3cdaebf668662f7206ca3470/starlette-1.9.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.7.0",
+        "filename": "threadpoolctl-3.7.0-py3-none-any.whl",
+        "bytes": 26362,
+        "sha256": "cd8b60b5641b45c67bbf73c64c843235fc2d8a480c87389f52f5dbee893b86be",
+        "source": "https://files.pythonhosted.org/packages/43/3f/f88a53f60a472b46f4023f56d204dd7de33d34c5d2acbfa0d70a674e639e/threadpoolctl-3.7.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "bytes": 45571,
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "source": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+        "license_expression": "PSF-2.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4",
+        "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+        "bytes": 14750,
+        "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+        "source": "https://files.pythonhosted.org/packages/67/81/4add07e5172b7ac40d8ed5ff580409a7801a4fe26d529bdd915401dabfbe/typing_inspection-0.4.4-py3-none-any.whl",
+        "license_expression": "MIT"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.5",
+        "filename": "tzdata-2026.5-py2.py3-none-any.whl",
+        "bytes": 347996,
+        "sha256": "b683bd1b6659ddcd810ff02ad09ba821d4bf1065072805063eb35c49617905ac",
+        "source": "https://files.pythonhosted.org/packages/94/21/1e5995a1c920cce14e4bffae20c665ec10e7ed03ab25e006cd741092b718/tzdata-2026.5-py2.py3-none-any.whl",
+        "license_expression": "Apache-2.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0",
+        "filename": "uvicorn-0.54.0-py3-none-any.whl",
+        "bytes": 87427,
+        "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+        "source": "https://files.pythonhosted.org/packages/38/0c/b54a4fdd7f90a3af8b02ebc9ce6712c2c208b7926a2f7bad95c33ebbe943/uvicorn-0.54.0-py3-none-any.whl",
+        "license_expression": "BSD-3-Clause"
+      },
+      {
+        "name": "watchfiles",
+        "version": "1.3.0",
+        "filename": "watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+        "bytes": 290643,
+        "sha256": "1acabde19b67e673274e89a04d613b7fb1f122e2c4b8ec9a581e59c149264b61",
+        "source": "https://files.pythonhosted.org/packages/48/a1/1c4a1b3c8030cd03206232612be8a6e8799093490c220b0fcb935d02b75a/watchfiles-1.3.0-cp310-abi3-win_amd64.whl",
+        "license_expression": "MIT License"
+      },
+      {
+        "name": "websockets",
+        "version": "17.3",
+        "filename": "websockets-17.3-cp312-cp312-win_amd64.whl",
+        "bytes": 219024,
+        "sha256": "6644eecd99c4e8cdf72e646e17b391bb70b054f44becde37dcdc48cbec7e1527",
+        "source": "https://files.pythonhosted.org/packages/f7/e8/e52953a8280a1e51cb9307218443f68c8f4dc4b9952db6021d5c12d03c0f/websockets-17.3-cp312-cp312-win_amd64.whl",
+        "license_expression": "BSD-3-Clause"
+      }
+    ],
+    "freezer": "PyInstaller 6.22.3 / hooks 2026.9",
+    "verified_offline_install_inputs": 44,
+    "verified_notices": 91,
+    "release_disposition": "ReportLab 5.1.2 frozen requirement and OpenJPEG 2.5.4 suitability require separate disposition. No frozen payload verified."
+  },
+  "inference": {
+    "model_metadata": "https://huggingface.co/api/models/ggml-org/Qwen3-1.7B-GGUF/revision/daeb8e2d528a760970442092f6bf1e55c3b659eb?blobs=true",
+    "model_base_license": "https://huggingface.co/Qwen/Qwen3-1.7B/raw/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e/LICENSE",
+    "worker_upstream_commit": "2924a0e26b10f75e3f970443d5fca204cea4cae1",
+    "worker_license": "https://raw.githubusercontent.com/ggml-org/llama.cpp/2924a0e26b10f75e3f970443d5fca204cea4cae1/LICENSE",
+    "expected_inputs": {
+      "runtime_profile": "static-b12864",
+      "dlls": {},
+      "model": {
+        "bytes": 1282439264,
+        "sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
+      },
+      "server": {
+        "bytes": 22301184,
+        "sha256": "c46c30064f5139616a03409ff1a39a84b3b8c472b3db230af2544a364ce39d5d"
+      },
+      "notices": {
+        "llama-ui-MIT-LICENSE.txt": {
+          "bytes": 1056,
+          "sha256": "abef0b580843b8a63e72da5463cb38008d9689ca3cb29936045db6e56129dd65"
+        },
+        "llama.cpp-MIT-LICENSE.txt": {
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        "Qwen3-Apache-2.0-LICENSE.txt": {
+          "bytes": 11343,
+          "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        },
+        "THIRD-PARTY-SOURCES.txt": {
+          "bytes": 729,
+          "sha256": "33c98ee7db98b6fc437423a25eb4ea0807b5eaa6653bf0226263bd5efe933f6f"
+        }
+      }
+    },
+    "model_manifest": {
+      "schema_version": 2,
+      "model_file": "qwen3-1.7b-q4_k_m.gguf",
+      "model_alias": "pilotodin-qwen3-1.7b",
+      "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+      "server_sha256": "c46c30064f5139616a03409ff1a39a84b3b8c472b3db230af2544a364ce39d5d",
+      "runtime_dll_sha256": {},
+      "runtime_profile": "static-b12864",
+      "model_bytes": 1282439264
+    },
+    "model_manifest_file": {
+      "bytes": 377,
+      "sha256": "9bf9a2692c57d3c7ffa18455e245a9e4669a8f6ed72598241d70a5d83a4c4572"
+    },
+    "prior_physical_receipt_sha256": "8ddd047799b2cbcbee9a1d7edb913471670e90a320e79dd59b775bd29ac1c586",
+    "embedded_ui_sha256": "783a1bc35205569efdab7d15074aae6ea97bb9984cfe8ed964f3435ec615a6c1",
+    "embedded_ui_source": "https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12864/dist.tar.gz.sha256?download=true",
+    "embedded_ui_publisher_receipt_sha256": "7e6f2b7eb99eb1a8c55114e429f97f837e0918b2ef11db24adb89da151ce8093",
+    "release_disposition": "Canonical candidate bytes matched. Exact bundled UI and native third-party notice closure remains required."
+  },
+  "windows_tooling": {
+    "tauri_cli": "2.12.4",
+    "nsis": {
+      "source": "https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.13/nsis-3.13.zip",
+      "resolved": "https://release-assets.githubusercontent.com/github-production-release-asset/357697736/1a8ffa99-cbe2-4391-b822-d89b36916ce2",
+      "bytes": 2363925,
+      "sha256": "ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8",
+      "sha1": "db14f8af2ea346b786c6ae19343f61aaf5e09b8e"
+    },
+    "nsis_tauri_utils": {
+      "source": "https://github.com/tauri-apps/nsis-tauri-utils/releases/download/nsis_tauri_utils-v0.5.3/nsis_tauri_utils.dll",
+      "resolved": "https://release-assets.githubusercontent.com/github-production-release-asset/580520344/bbd0c219-8e7e-4362-a1af-4459926e1887",
+      "bytes": 34304,
+      "sha256": "5ba143b5db4a87d32d6e7802e033330aae56cbceabe0d1e3ba41948385ad4709",
+      "sha1": "75197fee3c6a814fe035788d1c34ead39349b860"
+    },
+    "required_files": {
+      "Bin/makensis.exe": {
+        "bytes": 468992,
+        "sha256": "65343c225ec88393cc4453b0963caf63f763f42f48cb55736d51893ff2e29d4a",
+        "sha1": "df848fbc996456d3f4638490f5fcd3fb79ec6ccb"
+      },
+      "COPYING": {
+        "bytes": 15632,
+        "sha256": "388357c1215ff403c5ebde3a5ecd273e68f8b79a579996775245d1ee65442aba",
+        "sha1": "8a8ecf11a3de93c8344565c9f89caf936ff331b5"
+      },
+      "Include/FileFunc.nsh": {
+        "bytes": 40522,
+        "sha256": "c144d49f6a5f657aee8366abcdc5798c587a43b9273820797aece1ebc50cefcd",
+        "sha1": "2c9b3efe542674a65ffabc1d77a3a29dccab9f56"
+      },
+      "Include/MUI2.nsh": {
+        "bytes": 50,
+        "sha256": "2c847d2009b55ff46f8bc1591ffda00f0194fb08ffebc0876cda669b7957b396",
+        "sha1": "f511168ba3d1feca585f143c0ff6554b7511c61e"
+      },
+      "Include/Win/COM.nsh": {
+        "bytes": 17248,
+        "sha256": "ece68ea2e0c50db3a241e133cb278126be9cfe779a6f70afabefd827b354a541",
+        "sha1": "1dcf0204ea4d08d34fadc9371e5a3210bac59723"
+      },
+      "Include/Win/Propkey.nsh": {
+        "bytes": 8509,
+        "sha256": "b97960d2f114e39bf3600c08656c235ea762cec3845c821c1d8d8b1a85b33468",
+        "sha1": "f5ecaea158fc6212dad00b0adead105b216def2d"
+      },
+      "Include/Win/RestartManager.nsh": {
+        "bytes": 3578,
+        "sha256": "3f1ca29b7ec6a5a604063792391d9b811d57484b002e6b87d50aaf584ff012cf",
+        "sha1": "17941ba5e0e469c7593e3fb11184f846a275c2d5"
+      },
+      "Include/WinMessages.nsh": {
+        "bytes": 36757,
+        "sha256": "97c154539b1761df7ce9b9df922be266697bbb28234d381dfa611529ccb50aec",
+        "sha1": "86a82533525213a03514ad120b92addba2f396d5"
+      },
+      "Include/nsDialogs.nsh": {
+        "bytes": 45506,
+        "sha256": "c7d9e29cae063eef051866692699d225e1d33a1919f3d20c39fb4a937de76422",
+        "sha1": "0adb235e34ceb009c57be9825635d2e1f2ed1a37"
+      },
+      "Include/x64.nsh": {
+        "bytes": 3962,
+        "sha256": "aea6ab8bae28e987d4ceac5385b29d781aab5c3a1879f66a4639be1ee7a5d269",
+        "sha1": "c3a6e5fd2c608784272c2e0252d4173a5b57bd27"
+      },
+      "NSIS.exe": {
+        "bytes": 91352,
+        "sha256": "78e17de55fa013be7620487e85b6676c204c6c51d7ebabb74ee8a9cfce6252a0",
+        "sha1": "6d45d4e8ccf18fe1fdac9164058f356102a2ecf2"
+      },
+      "Plugins/x86-unicode/NSISdl.dll": {
+        "bytes": 15360,
+        "sha256": "d3e61c4df837625ac0503cea5b6765a04d37fc35399899a5503b53a3108bfbf6",
+        "sha1": "05e9155694fcb8eb928632265199a4c8b315021f"
+      },
+      "Plugins/x86-unicode/StartMenu.dll": {
+        "bytes": 7680,
+        "sha256": "39870682e7d1c026cd2b33ca25591db28250dde17de7eb1feec404222d534ffc",
+        "sha1": "44cdb6a3bb285d6502888bc4aaa6fa951b059d1c"
+      },
+      "Plugins/x86-unicode/System.dll": {
+        "bytes": 12288,
+        "sha256": "afe032f942e2ed0bf7494ec08ba813f5739fb522c640bde81d30ecaf9f894432",
+        "sha1": "5d767e8f685449d86cd8d16c83a814ef8f7d6264"
+      },
+      "Plugins/x86-unicode/nsDialogs.dll": {
+        "bytes": 9728,
+        "sha256": "9c76f4d53ceee2a471c936e0899688405e1009ce962d140e9acb49ed68d114cb",
+        "sha1": "feba90c93db3fedd450a81eb2603f793332d1a83"
+      },
+      "Stubs/lzma-x86-unicode": {
+        "bytes": 38400,
+        "sha256": "7a37a19706b44313499402a80e1e973be5e64cdf1413b5ed81b3547956a983e0",
+        "sha1": "e65bc8df8249b07a710e670d0ef5e3aaa4fa8b24"
+      },
+      "Stubs/lzma_solid-x86-unicode": {
+        "bytes": 38912,
+        "sha256": "8c9b997c456a4e0fef32baf78bb3557e48403efec129d56a311b079a081bc699",
+        "sha1": "3e05db7aca53570d1e6d4ec7bdd10915fdee46e0"
+      },
+      "makensis.exe": {
+        "bytes": 2560,
+        "sha256": "4ec390d0f96f9728507fbc2f4e91311dd90bfc6c8ddfe2159357b3651ae151c0",
+        "sha1": "ff1ff6a37556bca3eb23acea98b2603c250b5fdd"
+      },
+      "Plugins/x86-unicode/additional/nsis_tauri_utils.dll": {
+        "bytes": 34304,
+        "sha256": "5ba143b5db4a87d32d6e7802e033330aae56cbceabe0d1e3ba41948385ad4709",
+        "sha1": "75197fee3c6a814fe035788d1c34ead39349b860"
+      }
+    },
+    "webview2": {
+      "source": "https://go.microsoft.com/fwlink/?linkid=2124701",
+      "resolved": "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/dce095bb-66f3-4fd6-b0f0-fe4592ee7bc4/MicrosoftEdgeWebView2RuntimeInstallerX64.exe",
+      "bytes": 295200992,
+      "sha256": "3676000d661ef2532b384d985c4e508862f3f7c0426a9e7c66895c28d9f0c8ac",
+      "sha1": "af85d4bbeb06cefa2a5f63b40150e00479a3397c",
+      "wrapper_version": "1.3.329.19",
+      "authenticode": {
+        "version": "1.3.329.19",
+        "description": "Microsoft Edge Update Setup",
+        "originalFilename": "MicrosoftEdgeUpdateSetup.exe",
+        "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "thumbprint": "1C74821BF8D0EC04326C05EAED18ADB3841B44F9",
+        "timestampSigner": "CN=Microsoft Time-Stamp Service, OU=nShield TSS ESN:A000-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+        "status": "Valid",
+        "bytes": 295200992,
+        "sha256": "3676000d661ef2532b384d985c4e508862f3f7c0426a9e7c66895c28d9f0c8ac"
+      }
+    },
+    "release_disposition": "Byte and signature qualified. Exact offline bundler consumption remains unverified. Tauri resolves the Evergreen GUID by HEAD before checking the cache."
+  },
+  "clean_windows_11": {
+    "status": "BLOCKED_NO_ADMITTED_GUEST",
+    "host": "Physical 7.80 GiB Windows laptop reserved for later installed-binary witness.",
+    "alternatives": [
+      "Separate authorized higher-memory Windows Hyper-V host",
+      "Authorized disposable Windows 11 VM with appropriate image rights and external networking disabled"
+    ]
+  },
+  "local_receipts_sha256": {
+    "python-input-receipt.json": "004fdd1bf8108897c6ebe3c9a5973b3ebe2a55cdb3254281ddaf608ac9cc9884",
+    "python-smoke-receipt.json": "3432155240d93f0e16185fbf9f3f15b4a83ff8beae58f163a5a3d196183bfa6e",
+    "offline-custody-receipt.json": "80bb88fa82e19e87c4d195ca4432faf4c6bdc20761c91bc73e4574bdd2d4b871",
+    "inference-receipt.json": "1e6446b8b07e06bfe9272b572799a144517b2dc6423a0693a1f03784674bc4cc",
+    "windows-tooling-receipt.json": "b4c6c6145c7608f8d5982b48f5ebb6b18f52ceb79a487d01fa79ff419b78a80e"
+  }
+}
