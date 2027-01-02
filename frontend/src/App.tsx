@@ -5,6 +5,7 @@ import type {ReactNode} from 'react';
 import {Activity, AlertCircle, ArrowDownRight, ArrowRight, BarChart3, BrainCircuit, Check, CheckCircle2, ChevronRight, CircleHelp, ClipboardCheck, Database, FileSpreadsheet, FlaskConical, FolderOpen, Layers, LoaderCircle, LockKeyhole, Play, Plus, RefreshCw, ShieldCheck, Sparkles, PanelLeftClose, PanelLeftOpen, Target, UploadCloud, WandSparkles, Search, Menu, X, Keyboard, Wifi, WifiOff, ChevronDown, Settings2, House, MessageSquareText} from 'lucide-react';
 import {Experiment, Prep, Profile, Project, Field, get, post, upload, notifyOperationsChanged} from './api';
 import {QualityWorkspace} from './QualityWorkspace';
+import {PilotODINBrand} from './PilotODINBrand';
 import {CategoryQualityAdvice} from './CategoryQualityReviewPrompt';
 import {hasWhitespaceCategoryCollision} from './categoryQualityAdvice';
 import {visibleFeatureHints} from './featureHintScope';
@@ -597,7 +598,7 @@ export function App({embeddedStage,embeddedProjectId,onEmbeddedNavigate,onPrimar
   return <div className={cls("app","studio-app",sidebarCollapsed&&"sidebar-collapsed",mobileOpen&&"mobile-open")}>
     {mobileOpen&&<button className="mobile-backdrop" aria-label="Close navigation" onClick={()=>setMobileOpen(false)}/>}
     <aside className="sidebar studio-sidebar">
-      <div className="brand studio-brand"><div className="brand-mark"><img src="/pilotodin-symbol.svg" alt="" /></div><div><div className="brand-name"><span className="brand-pilot">pilot</span><span>ODIN</span></div><div className="brand-sub">INTELLIGENCE STUDIO</div></div></div>
+      <div className="brand studio-brand"><PilotODINBrand/></div>
       <button className="sidebar-collapse studio-collapse" aria-label={sidebarCollapsed?"Expand navigation":"Collapse navigation"} title={sidebarCollapsed?"Expand navigation":"Collapse navigation"} onClick={()=>setSidebarCollapsed(v=>!v)}>{sidebarCollapsed?<PanelLeftOpen size={17}/>:<><PanelLeftClose size={17}/> Minimise sidebar</>}</button>
       <div className="studio-nav-scroll">
         <div className="workspace-label">YOUR PROJECT</div>

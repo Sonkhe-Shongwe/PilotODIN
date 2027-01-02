@@ -5,6 +5,7 @@ import {App} from './App';
 import {ProjectManager} from './ProjectManager';
 import {TaskCentre} from './TaskCentre';
 import {ShellClock} from './ShellClock';
+import {PilotODINBrand} from './PilotODINBrand';
 import {adaptivePollIntervalMs,createOperationsPoller,shouldPollOperationsBackground} from './taskCentreState';
 import {projectOptionLabels} from './projectOptionLabels';
 import {isCurrentProjectHeldArchived,parseProjectLifecycleSignal,preserveMountedUnavailableProject,publishProjectLifecycleSignal,PROJECT_LIFECYCLE_SIGNAL_KEY} from './projectLifecycleSignal';
@@ -1086,7 +1087,7 @@ export function UnifiedShell(){
  if(archivedSelection)projectOptions.push(<option key={projectId} value={projectId} disabled>Archived in another window (restore to continue)</option>);
  return <div className="po-unified-shell" data-native-close-ready={isNativeA4SmokeMode()&&nativeCloseRegistered?'true':undefined}>
   <header className="po-shell-title">
-   <div className="po-shell-brand"><img className="po-brand-symbol" src="/pilotodin-symbol.svg" alt="" aria-hidden="true"/><span className="po-brand-wordmark"><span className="po-pilot">pilot</span><b>ODIN</b></span></div>
+   <div className="po-shell-brand"><PilotODINBrand/></div>
    <span className="po-shell-spacer" aria-hidden="true"/>
    {motionReduced&&<span className="po-motion-reduced" role="status" title="Windows or your browser requests reduced motion. PilotODIN honours this accessibility setting.">Animations reduced by system</span>}
    <ShellClock/>

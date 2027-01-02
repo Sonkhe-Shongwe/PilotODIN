@@ -1,6 +1,7 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {UnifiedShell} from './UnifiedShell';
+import {PilotODINBrand} from './PilotODINBrand';
 import {isDesktop, startDesktopBackend} from './desktopBootstrap';
 import {configureDevelopmentAPI,configureInterceptedFixtureAPI} from './api';
 import {invoke} from '@tauri-apps/api/core';
@@ -16,6 +17,7 @@ import './finish-polish.css';
 import './identity.css';
 import './workspace-refinement.css';
 import './premium-results.css';
+import './brand.css';
 
 initializeAppearance();
 const root = createRoot(document.getElementById('root')!);
@@ -54,7 +56,7 @@ function showStarting(message: string, failed = false) {
   root.render(
     <div className="po-startup">
       <section role="status" className="po-startup-panel">
-        <div className="po-startup-brand">PilotODIN</div>
+        <div className="po-startup-brand"><PilotODINBrand/></div>
         <h1 style={{fontSize:26,margin:'0 0 10px'}}>{failed?'We could not start the engine':'Preparing your workspace'}</h1>
         <p>{message}</p>
         {failed && <button type="button" className="btn primary" onClick={()=>void initialise()}>Try again</button>}

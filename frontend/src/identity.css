@@ -19,9 +19,6 @@
   color: var(--po-chrome-ink);
   border-color: var(--po-chrome-edge);
 }
-.po-shell-brand .po-brand-symbol { width: 34px; height: 34px; }
-.po-shell-brand .po-pilot { color: var(--po-chrome-cyan); }
-.po-shell-brand b { color: var(--po-chrome-ink); }
 .po-shell-title .po-shell-spacer {
   align-self: stretch;
   min-width: 0;

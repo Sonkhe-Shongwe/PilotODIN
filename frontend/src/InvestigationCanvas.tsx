@@ -3,6 +3,7 @@
  * and persists investigations/evidence with the bounded backend contracts.
  */
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {PilotODINBrand} from './PilotODINBrand';
 import type {ReactNode,PointerEvent as ReactPointerEvent,KeyboardEvent as ReactKeyboardEvent,CSSProperties} from 'react';
 import {
   Activity, AlertCircle, ArrowLeft, ArrowRight, BarChart3, Bookmark, UploadCloud, FileDown, FileText, Home, FlaskConical, Settings2, Eye, Pin, Download, Compass, Send,
@@ -365,7 +366,7 @@ export function InvestigationCanvas(){
  return <div className={`ud-app ${odinOpen?'':'ud-odin-hidden'}`}>
    <input ref={fileInput} type="file" accept=".csv,.xlsx" hidden aria-label="Import dataset" onChange={e=>{const file=e.currentTarget.files?.[0];void importFile(file);e.currentTarget.value=''}}/>
    <aside className={`ud-sidebar ${navOpen?'ud-sidebar-open':''}`} aria-label="Primary navigation">
-     <div className="ud-brand" role="banner"><div className="ud-brand-icon"><img src="/pilotodin-symbol.svg" alt="" /></div><div><strong><span className="ud-wordmark-pilot">pilot</span><span className="ud-wordmark-odin">ODIN</span></strong><small>INTELLIGENCE STUDIO</small></div><button className="ud-side-close" title="Close menu" onClick={()=>setNavOpen(false)}><X size={17}/></button></div>
+     <div className="ud-brand" role="banner"><PilotODINBrand/><button className="ud-side-close" title="Close menu" onClick={()=>setNavOpen(false)}><X size={17}/></button></div>
      <div className="ud-side-scroll">
       <p className="ud-nav-caption">WORKSPACE</p>
       <nav className="ud-nav">

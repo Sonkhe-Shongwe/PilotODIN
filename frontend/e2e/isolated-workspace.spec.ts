@@ -1407,6 +1407,55 @@ test('Home shows working data completeness and opens Explore without backend wri
   expect(audit.blockedOrigins).toEqual([]);
 });
 
+test('Odin Eye adapts to compact and high-contrast chrome and reveals once',async({page,context})=>{
+  const audit=await installIsolatedAPI(context,true);
+  await page.addInitScript(id=>localStorage.setItem('pilotodin-current',id),TEST_PROJECT);
+  await page.addInitScript(()=>{
+    document.addEventListener('animationstart',event=>{
+      if(event.animationName!=='pilotodin-brand-reveal' || !(event.target instanceof HTMLElement))return;
+      event.target.dataset.reveals=String(Number(event.target.dataset.reveals??0)+1);
+    });
+  });
+  await page.emulateMedia({colorScheme:'light',reducedMotion:'no-preference',forcedColors:'none'});
+  await page.setViewportSize({width:1366,height:768});
+  await page.goto('/#/studio/overview');
+  const brand=page.getByRole('img',{name:'PilotODIN',exact:true});
+  const assertMaster=async(name:string)=>expect(brand).toHaveCSS('background-image',`url("${UI_ORIGIN}/brand/${name}.svg")`);
+  await expect(brand).toBeVisible();
+  await expect(brand).toHaveCSS('height','32px');
+  await assertMaster('pilotodin-lockup-dark');
+  await expect(brand).toHaveAttribute('data-reveals','1');
+  await expect(brand).toHaveCSS('animation-duration','0.22s');
+  await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Quality',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Data Quality',exact:true})).toBeVisible();
+  await page.emulateMedia({colorScheme:'dark'});
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await assertMaster('pilotodin-lockup-dark');
+  await page.setViewportSize({width:550,height:768});
+  await assertMaster('odin-eye-dark');
+  await expect(brand).toHaveCSS('width','28px');
+  await expect(brand).toHaveAttribute('data-reveals','1');
+  await expect(page.getByRole('combobox',{name:'Switch project'})).toBeInViewport();
+  await expect(page.getByRole('button',{name:'Task Centre',exact:true})).toBeInViewport();
+  await page.emulateMedia({forcedColors:'active',colorScheme:'dark'});
+  await assertMaster('odin-eye-white');
+  await expect(brand).toHaveCSS('animation-name','none');
+  await page.setViewportSize({width:1366,height:768});
+  await assertMaster('pilotodin-lockup-white');
+  await page.emulateMedia({colorScheme:'light'});
+  await assertMaster('pilotodin-lockup-black');
+  await page.setViewportSize({width:550,height:768});
+  await assertMaster('odin-eye-black');
+  await page.emulateMedia({forcedColors:'none',reducedMotion:'reduce'});
+  await page.reload();
+  await assertMaster('odin-eye-dark');
+  await expect(brand).toHaveCSS('animation-name','none');
+  await expect(brand).not.toHaveAttribute('data-reveals',/.+/);
+  expect(audit.writes).toEqual([]);
+  expect(audit.unexpectedReads).toEqual([]);
+  expect(audit.blockedOrigins).toEqual([]);
+});
+
 test('South African shell clock and date remain visible beside global controls',async({page,context})=>{
   const audit=await installIsolatedAPI(context,false);
   // The fixed, entirely synthetic timestamp makes visual review reproducible;

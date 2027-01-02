@@ -3,3 +3,7 @@
 qa/c5_managed_dev/*.json text eol=lf
 tools/p2_pdf_font_candidates.json text eol=lf
 tests/fixtures/*.csv text eol=lf
+
+# Preserve the supplied Odin Eye masters and notice byte-for-byte.
+frontend/public/brand/*.svg text eol=lf
+frontend/public/brand/Manrope-OFL.txt text eol=lf whitespace=-blank-at-eol
